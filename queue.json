@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 142,
+  "revision": 143,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/d4-plow-recovered-20261201",
       "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
-      "head_sha": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
+      "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
       "pr": null,
-      "checkpoint": "PR299main5651 accepted. FieldPR300f68863success/2runninglastread,no failures. D4nativecounter2negative420s afterrealpaidstations; recipewood/fiberpreparation+incorrectrenewablewoodcounter+testcascadefixedONLYtest,current85783/8a0published. ActualD4gameplaynotaccepted; nativecounter3next. 14productionconsumersstillscopedPASSpriorTree421.",
+      "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:23:42Z",
+      "updated_at": "2026-12-01T23:27:16Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -874,7 +874,7 @@
           "milestone": "D4/M6: produktive Zugtierarbeit am bestehenden Feld",
           "goal": "Ein bezahlter Holzpflug, ein tatsächlich geeignetes gehaltenes Zugtier und ein Bewohner bearbeiten dieselben bestehenden Gartenzellen physisch; speichern/Kaltstart/fortsetzen. ErsteEtappeNear;Fararbeit explizitsicheranhaltenbisgemeinsameTier/Pflugroutenwirklichzertifiziertsind. Reiten/Epochen/D4-Gesamtabschlussbleibenoffen.",
           "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
-          "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
+          "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
           "dependency_stage": "M7-FIELD-01",
           "integration_owner": "queue/root",
           "owners": {
@@ -890,9 +890,9 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Combinewarehouse/legacycompat+derivedstriporder/2xnewplow model/runtime; Rootcheckpointcleanactualcommit beforefresh14/native. Currentsourcebranchremains85783/8a0; productionrepairWIPnotpublishedyet.",
+          "next": "Freshcurrent180import/art120+same14focused (productionchanged), actualoldgardenprojectcompatibilityprobe usinggenuineNative3bytes, thenNative4current420+priorField1reader whenactualnewpartialexists. Alloriginalnegativeproofsdurable.",
           "branch": "feature/d4-plow-recovered-20261201",
-          "head_sha": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
+          "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
           "branches": {
             "model": "agent/d4-plow-model-20261201",
@@ -951,7 +951,7 @@
             },
             "acceptance": "NO D4 engine/compile/native/merge proof. Restore, verify, integrate Field, register two tests once/world420, materialize full source, checkpoint, then actual checks."
           },
-          "local_head_sha": "31be0d095cfad8e5351f0525b162f5a434c6b79b",
+          "local_head_sha": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
           "validation": {
             "status": "14 focused PASS on be7/tree421; current f308 differs only4actualengineUIDs; NO native/wholeCI/merge proof",
             "planned_tests": [
@@ -1197,20 +1197,35 @@
             "source_reusable": true,
             "images": 0,
             "actual_scope": "ALLordinaryprerequisitesPASS; normalwoodsource27→24/stock5→6, food6/fiber2/finalfood12, bothactualpaidplacedstations. PaidplowALL4wood2fiberphysicallydelivered; progress6.833/15after45.126wall/32.25physics, no blocks. NOanimal/plowsoil/coldaccepted.",
-            "originals_pending": "history/USER-0007/d4/native-counter3-originals/",
-            "cause": "Portableimplementinitialcraftatgardenunnecessarilyaddsrepeatedwarehousehaulingbefore15swork. Originaldesign intendedwarehouse/workbench. Actualtimingnot a reason to relaxguard."
+            "cause": "Portableimplementinitialcraftatgardenunnecessarilyaddsrepeatedwarehousehaulingbefore15swork. Originaldesign intendedwarehouse/workbench. Actualtimingnot a reason to relaxguard.",
+            "originals": "history/USER-0007/d4/native-counter3-originals/parts-manifest.json",
+            "archive_sha256": "2d8be42aee0d665d19c7b84905b69fa49cd3ac372627235e65c0b53ac15e18c7"
           },
           "product_repair": {
-            "status": "implementing_separate_owned_branches",
+            "status": "published_UNVERIFIED",
             "basis_local": "31be0d095cfad8e5351f0525b162f5a434c6b79b",
             "basis_public": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
             "goal": "Craftportableplowattheintendedexistingwarehouse/workbench; preserveolderexperimentalactivegardenprojectpositions. Finishnewplowdesignuseful2xcutting+continuousphysicaltwo-cellfurrows beforewide safeturns.",
             "contracts": "NewplowONLY2xproposeddesign; same8workcells/identity/25%growthcap; normalmanualcultivation unchanged;4wood2fiber/15simsecunchanged; allfreshdualactor/harness/ground/frontierproof maintained; original45/90/420guardsunchanged.",
-            "required": "FRESH14model/save/consumers onnewproductionTree plusactualnative+cold/Field1oldreader/fullCIbeforemerge. No2xclaimuntilactualtested."
+            "required": "FRESH14model/save/consumers onnewproductionTree plusactualnative+cold/Field1oldreader/fullCIbeforemerge. No2xclaimuntilactualtested.",
+            "actual_sources": {
+              "model": "3498acf0981026901381b9f9fe38d81c3264b405",
+              "runtime": "53589c7bdafc660ffed8f38876f169611e820c1b",
+              "root": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
+              "public": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
+              "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d"
+            }
+          },
+          "current_source": {
+            "tracked": 10065,
+            "missing": 0,
+            "bytes": 922221346,
+            "sha256": "f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a",
+            "clean": true
           }
         }
       ],
-      "next_step": "Combinewarehouse/legacycompat+derivedstriporder/2xnewplow model/runtime; Rootcheckpointcleanactualcommit beforefresh14/native. Currentsourcebranchremains85783/8a0; productionrepairWIPnotpublishedyet.",
+      "next_step": "Freshcurrent180import/art120+same14focused (productionchanged), actualoldgardenprojectcompatibilityprobe usinggenuineNative3bytes, thenNative4current420+priorField1reader whenactualnewpartialexists. Alloriginalnegativeproofsdurable.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1542,7 +1557,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:23:42Z",
+    "updated_at": "2026-12-01T23:27:16Z",
     "last_projection_revision": 131
   }
 }
