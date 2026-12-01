@@ -39,12 +39,16 @@ func _run() -> void:
 	if not failures.is_empty():
 		await _finish()
 		return
-	var path: String = "user://field-plow-playable.json"
+	var path: String = "user://saves/slot_d4_plow_checkpoint.json"
+	_expect(saves.is_slot_path(path), "Plow prerequisite must use the existing managed slot contract")
 	_expect(_copy_actual_slot(source, path), "Could not copy genuine plow prerequisite")
 	flow.load_game(path)
 	await _until(func() -> bool: return not flow.loading and current_scene.scene_file_path == flow.SPHERE_SCENE, 150000)
+	var loaded: bool = not flow.loading and current_scene.scene_file_path == flow.SPHERE_SCENE
+	_expect(loaded, "Genuine managed plow slot did not load: scene=" + current_scene.scene_file_path + " loading=" + str(flow.loading) + " error=" + str(saves.last_error))
 	tribe = current_scene.get_node_or_null("Nest/Tribe")
-	if tribe == null or not await _wait_for_tribe("plow genuine stage6 activation"):
+	_expect(tribe != null, "Loaded plow prerequisite has no actual Nest/Tribe")
+	if not loaded or tribe == null or not await _wait_for_tribe("plow genuine stage6 activation"):
 		await _finish()
 		return
 	_expect(tribe.village().schema == 6 and tribe.village().garden == 1 and not tribe.village().has(Field.FIELD), "Genuine prerequisite has changed schema/garden/field")
@@ -274,7 +278,7 @@ func _install_plow_prerequisite() -> bool:
 	var seen: Dictionary = {}
 	for entry: String in entries:
 		var relative: String = entry.trim_suffix("/")
-		if relative.is_empty() or entry.begins_with("/") or entry.contains("\\") or entry.contains(":") or entry.contains(String.chr(0)):
+		if relative.is_empty() or entry.begins_with("/") or entry.contains("\\") or entry.contains(":") or entry.to_utf8_buffer().has(0):
 			archive.close()
 			_expect(false, "Unsafe path in genuine plow prerequisite archive")
 			return false
