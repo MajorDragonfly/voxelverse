@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 58,
+  "revision": 59,
   "paused": false,
-  "intake_since_utc": "2026-12-01T16:23:46.964Z",
+  "intake_since_utc": "2026-12-01T16:45:27.412Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -125,7 +125,8 @@
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial",
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-replay"
           ],
-          "tested_tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4"
+          "tested_tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
+          "evidence": "history/USER-0007/m6-m7-flint-tools/headless-manifest.json"
         }
       ],
       "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",

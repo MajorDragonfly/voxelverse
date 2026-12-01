@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "task": "USER-0007",
+  "milestone": "M6/M7",
+  "proofs": [
+    {
+      "directory": "flint-tools-checks-initial",
+      "passed": true,
+      "source": {
+        "available": true,
+        "commit": "2e4f6dc4fe92a19746da77bfad5d3cde914a5696",
+        "tree": "2db15aaf533be3eb284b28a17387937944c195b0",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "caf60904148de49a8b2962827f3d774c965c87340cd92b73a541df4f8ffd8f08",
+        "source_sha256": "a676fa9e95569cc09296a75e3592bd563b79244284c99c034d9531586e376565",
+        "complete": true,
+        "file_count": 10031,
+        "bytes": 93598910,
+        "bytes_hashed": 93598910,
+        "seconds": 1.4162
+      },
+      "provenance_status": "prepared",
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.166,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work/tools/check_validation_contracts.py",
+            "--project",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--output",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-checks-initial/contracts.json"
+          ],
+          "log_sha256": "abe74a314e999c26b11ad3938c06e9b4c8fc1456651f6cdcd41bf8b56cb08bbb",
+          "process_passed": true,
+          "source_sha256": "a676fa9e95569cc09296a75e3592bd563b79244284c99c034d9531586e376565",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 13.463,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--import"
+          ],
+          "log_sha256": "cbd0cd5fa1804600da2cef72c2e14632f1f82399cd6b597a9747144695fac387",
+          "process_passed": true,
+          "source_sha256": "836068b4135a5e1532f42af95f2ee5e2702f6392b1f14794ae5e5625d604f234",
+          "source_status": "import_preparation"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.35,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work/tools/art/export_benchmark_source.py",
+            "--check"
+          ],
+          "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+          "process_passed": true,
+          "source_sha256": "836068b4135a5e1532f42af95f2ee5e2702f6392b1f14794ae5e5625d604f234",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "flint_tool_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.639,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/flint_tool_test.gd"
+          ],
+          "log_sha256": "15e825fcbf21cdb6e9f2abc99f179c58cb3663a23a1c3f1da75ad7b35ba2fd08",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "836068b4135a5e1532f42af95f2ee5e2702f6392b1f14794ae5e5625d604f234",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "construction_control_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.54,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/construction_control_test.gd"
+          ],
+          "log_sha256": "33cf26070c8626baf71238db0047a8dac714a4580eef804d9cbd97ade75b84ff",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "836068b4135a5e1532f42af95f2ee5e2702f6392b1f14794ae5e5625d604f234",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_age_economy_contract_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.33,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/tribal_age_economy_contract_test.gd"
+          ],
+          "log_sha256": "d93713a3ed020c0bb328a13fe92720f62ea9778b2ab8f6bb6eb7e18b28505b8a",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "836068b4135a5e1532f42af95f2ee5e2702f6392b1f14794ae5e5625d604f234",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "prepared",
+          "reusable_source": true
+        }
+      ]
+    },
+    {
+      "directory": "flint-tools-checks-guards",
+      "passed": true,
+      "source": {
+        "available": true,
+        "commit": "8283405ed6726b89b14869fdb81d8ac8b17d62c8",
+        "tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "11153a50d85f001f63801898b3ccd31aaa541be91cd3448b6351b4c8ce91d4a4",
+        "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+        "complete": true,
+        "file_count": 10032,
+        "bytes": 93599515,
+        "bytes_hashed": 93599515,
+        "seconds": 0.5893
+      },
+      "provenance_status": "stable",
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.216,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work/tools/check_validation_contracts.py",
+            "--project",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--output",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-checks-guards/contracts.json"
+          ],
+          "log_sha256": "abe74a314e999c26b11ad3938c06e9b4c8fc1456651f6cdcd41bf8b56cb08bbb",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "flint_tool_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.987,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/flint_tool_test.gd"
+          ],
+          "log_sha256": "02187ac1a3d904b65cb38e61e1163976ff7a2da004d5a6c897e3ce4195859709",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "construction_control_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.637,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/construction_control_test.gd"
+          ],
+          "log_sha256": "33cf26070c8626baf71238db0047a8dac714a4580eef804d9cbd97ade75b84ff",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_age_economy_contract_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.833,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/tribal_age_economy_contract_test.gd"
+          ],
+          "log_sha256": "d93713a3ed020c0bb328a13fe92720f62ea9778b2ab8f6bb6eb7e18b28505b8a",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r32_20_construction_details_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.289,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/r32_20_construction_details_test.gd"
+          ],
+          "log_sha256": "11bfa2536475242a2b23f9c3ff6a76495f8e999e71af11472e453674520bc0f1",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    {
+      "directory": "flint-tools-world-initial",
+      "passed": true,
+      "source": {
+        "available": true,
+        "commit": "8283405ed6726b89b14869fdb81d8ac8b17d62c8",
+        "tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "11153a50d85f001f63801898b3ccd31aaa541be91cd3448b6351b4c8ce91d4a4",
+        "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+        "complete": true,
+        "file_count": 10032,
+        "bytes": 93599515,
+        "bytes_hashed": 93599515,
+        "seconds": 0.5579
+      },
+      "provenance_status": "stable",
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.166,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work/tools/check_validation_contracts.py",
+            "--project",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--output",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial/contracts.json"
+          ],
+          "log_sha256": "abe74a314e999c26b11ad3938c06e9b4c8fc1456651f6cdcd41bf8b56cb08bbb",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r33_05_local_sources_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 149.144,
+          "command": [
+            "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+            "--script",
+            "res://tests/r33_05_local_sources_world_test.gd"
+          ],
+          "log_sha256": "60bde7fdb8736f3b81611a1cd5e7e8741f98b94073a715ac9df9d047e0236525",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "d486e02d2b602229fe424e76fad4e2d485e04f04113d39850d3d9a4ce0e061d0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "path": "headless-originals.tar.gz",
+    "bytes": 1440298,
+    "chars": 1920400,
+    "sha256": "a86c52cbc895fb18320b3fcc56addd19eeb0132f446cdf8c87a8bc980eedb524",
+    "blob": "a660296c44b31f41d9e4fa5f015070bee6e2a4ab"
+  },
+  "current_remote_head": "971da99d4c23b98d31dff8eb08b0aabff7a6cc6c",
+  "current_tree": "fafd30bfda912e1bdba527a790f14a152de1787f",
+  "limits": "These actual engine proofs apply to recorded earlier exact source1f7389/8283405. Later current sourcefafd30/e6cf97 adds caption and necessary real spherical consumer test adaptation, whose proofs run separately; do not relabel old engine results as new whole-tree acceptance. Sparse checkout excludes docs/evidence, docs/history and art/review. Complete current official CI and physical target-PC acceptance remain open."
+}
