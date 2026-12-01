@@ -72,7 +72,7 @@ def main():
               "walk_seconds": args.walk_seconds, "frame_cap": args.frame_cap, "settle_frames": args.settle_frames,
               "stage_timeout_seconds": args.stage_timeout, "resolution": args.size, "renderer": args.renderer}
     if args.mode == "route":
-        recipe["steering"] = "local_collision_v1"
+        recipe["steering"] = "local_collision_v2"
         if args.population_readiness:
             recipe["population_readiness"] = "r32_02_observed_v1"
     if args.mode == "developed":
@@ -92,7 +92,7 @@ def main():
         if not routes or len(routes[0]["breadcrumbs"]) < 2:
             parser.error("Route capture needs a completed physical outward route")
         config["fixed_route"] = routes[0]["breadcrumbs"]
-        recipe["steering"] = "fixed_breadcrumbs_v1"
+        recipe["steering"] = "fixed_breadcrumbs_v2"
         recipe["route_sha256"] = hashlib.sha256(json.dumps(config["fixed_route"], sort_keys=True).encode()).hexdigest()
     print(f"Performance output: {output}", flush=True)
     summary = {"passed": False, "recipe": recipe, "host": {"system": platform.system(),

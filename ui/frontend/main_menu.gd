@@ -225,6 +225,7 @@ func _show_new() -> void:
 	_template_summary = Style.paragraph(_body, _template_text(), 16)
 	_template_summary.name = "StartingCreatureSummary"
 	_action(_body, "BP_CHOOSE_START", _choose_start_template, "ChooseStartingCreature", "creature", false, true)
+	_action(_body, "DEMO_ROUTE_OPTION", _begin.bind(true), "BeginCreatureExpedition", "route", false, true)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	_body.add_child(actions)
@@ -240,7 +241,10 @@ func _show_tribal_test() -> void:
 	_action(_body, "TRIBAL_TEST_PREPARE", func(): TribalPlaytest.start(_flow), "BeginTribalPlaytest", "play", true)
 	_action(_body, "Zurück", _show_home, "Back", "back", false, true).grab_focus()
 
-func _begin() -> void:
+func _begin(expedition: bool = false) -> void:
+	if expedition:
+		_flow.new_game(_title_input.text, 0, "cube_sphere_m1_v1", _creature_template, true)
+		return
 	var seed_text: String = _seed_input.text.strip_edges()
 	if not seed_text.is_empty() and (not seed_text.is_valid_int() or int(seed_text) < 1 or int(seed_text) > 2147483647):
 		_show_error("Bitte einen Welt-Seed von 1 bis 2147483647 eingeben oder das Feld leer lassen.")
