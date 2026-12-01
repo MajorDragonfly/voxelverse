@@ -31,7 +31,7 @@ static func member(body: Dictionary) -> Dictionary:
 	return {}
 
 static func available(body: Dictionary, source: String, carrier: String, player: String) -> bool:
-	if active(body) or carrier == player or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
+	if active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
 	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == carrier or animal.get("pending", {}).get("actor_id") == carrier: return false
 	if carrier in body.get("tribal_neighbor", {}).get("aid", {}).get("carriers", []): return false
@@ -228,7 +228,7 @@ static func validate(body: Dictionary, campaign: Dictionary) -> String:
 			if place.is_empty() or place.anchor != endpoint.place or place.faction_id != data.job.faction_id: return "site_transport.endpoint"
 		var resident: Dictionary = member(body)
 		if resident.is_empty() or resident.id == campaign.player_object_id: return "site_transport.carrier"
-		if active(body) and Economy.EquipmentBinding.bound(village(body, data.job.source.settlement_id), str(resident.id)): return "site_transport.carrier_busy"
+		if active(body) and (Economy.PlowBinding.bound(village(body, data.job.source.settlement_id), str(resident.id)) or Economy.EquipmentBinding.bound(village(body, data.job.source.settlement_id), str(resident.id))): return "site_transport.carrier_busy"
 		if active(body) and (resident.order != "wait" or resident.cargo != "" or resident.construction_id != "" or resident.care_pen_id != "" or resident.paused_order != ""): return "site_transport.carrier_busy"
 	for kind: String in Ledger.KINDS:
 		var balance: int = 0

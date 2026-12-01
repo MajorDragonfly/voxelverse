@@ -1,5 +1,6 @@
 extends RefCounted
 ## One local own-species faction and a conserved, finite aid shipment.
+const PlowBinding = preload("res://world/tribe/field_plow_binding.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Rules = preload("res://core/progression/behavior_catalog.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
@@ -52,7 +53,7 @@ static func begin_result(data: Dictionary, village: Dictionary, selected: Array)
 		return result(false, "neighbor.selection_required", {"count": 2})
 	for id: String in selected:
 		var member: Dictionary = resident(village, id)
-		if EquipmentBinding.bound(village, id) or member.is_empty() or not member["cargo"].is_empty() or data["aid"]["shipments"].has(id):
+		if PlowBinding.bound(village, id) or EquipmentBinding.bound(village, id) or member.is_empty() or not member["cargo"].is_empty() or data["aid"]["shipments"].has(id):
 			return result(false, "neighbor.carriers_busy")
 	data["aid"]["status"] = "active"
 	data["schema"] = SCHEMA if data.anchor is Dictionary else LEGACY_SCHEMA

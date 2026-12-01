@@ -4,7 +4,10 @@ extends RefCounted
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Binding = preload("res://world/tribe/resident_equipment_binding.gd")
 const FIELD: String = "cultivated_field"
-const SCHEMA: int = 1
+const Plow = preload("res://world/tribe/field_plow_model.gd")
+const PlowBinding = preload("res://world/tribe/field_plow_binding.gd")
+const SCHEMA: int = 2
+const LEGACY_SCHEMA: int = 1
 const VILLAGE_SCHEMA: int = 7
 const CELLS: int = 8
 const WORK_SECONDS: float = 4.0
@@ -12,7 +15,7 @@ const ARRIVAL: float = 0.20
 const MAX_BONUS: float = 0.25
 
 static func unsupported(data: Variant) -> bool:
-	return data is Dictionary and data.get(FIELD) is Dictionary and data[FIELD].get("schema") != SCHEMA
+	return data is Dictionary and data.get(FIELD) is Dictionary and Plow.unsupported(data)
 
 static func work(data: Dictionary) -> Array:
 	return data.get(FIELD, {}).get("work", [])
@@ -53,6 +56,7 @@ static func equipped(data: Dictionary, identity: String) -> bool:
 static func preflight(data: Dictionary, member: Dictionary, allow_blocked: bool = false) -> String:
 	if not data.get("anchor") is Dictionary or int(data.get("garden", 0)) != 1: return "FIELD_NEEDS_GARDEN"
 	if not equipped(data, str(member.get("id", ""))): return "FIELD_NEEDS_TOOL"
+	if data.get("project", {}).get("kind") == Plow.KIND or not PlowBinding.draught(data).is_empty(): return "FIELD_BUSY"
 	if Binding.bound(data, str(member.get("id", ""))) or member.get("cargo", "") != "" or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or (member.get("blocked", false) and not allow_blocked): return "FIELD_BUSY"
 	for other: Dictionary in data.members:
 		if other.order == "cultivate" and other.id != member.id: return "FIELD_BUSY"
@@ -61,7 +65,7 @@ static func preflight(data: Dictionary, member: Dictionary, allow_blocked: bool 
 
 static func install(data: Dictionary) -> void:
 	if data.has(FIELD): return
-	data[FIELD] = {"schema": SCHEMA, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+	data[FIELD] = {"schema": LEGACY_SCHEMA, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
 	# Older binaries must refuse this save before considering an older backup.
 	data.schema = VILLAGE_SCHEMA
 
@@ -91,7 +95,9 @@ static func validate(data: Dictionary) -> String:
 			if member.order == "cultivate" or member.get("paused_order", "") == "cultivate": return "Feldauftrag ohne Feldvertrag."
 		return "Fehlender Feldvertrag." if data.get("schema") == VILLAGE_SCHEMA else ""
 	var value: Variant = data[FIELD]
-	if data.get("schema") != VILLAGE_SCHEMA or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != 2 or value.get("schema") != SCHEMA or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
+	if data.get("schema") != VILLAGE_SCHEMA or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != (4 if value.get("schema") == SCHEMA else 2) or (value.get("schema") != LEGACY_SCHEMA and value.get("schema") != SCHEMA) or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
+	var plow_problem: String = Plow.validate(data)
+	if not plow_problem.is_empty(): return plow_problem
 	var partial: bool = false
 	for seconds: Variant in value.work:
 		if not (seconds is int or seconds is float) or not is_finite(float(seconds)) or seconds < 0 or seconds > WORK_SECONDS: return "Ungültiger Feldfortschritt."

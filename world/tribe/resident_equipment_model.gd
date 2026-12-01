@@ -87,7 +87,7 @@ static func preflight(data: Dictionary, request: Dictionary) -> String:
 		if action == "pause_craft" and pending.state != "working": return "EQUIPMENT_BUSY"
 		if action == "resume_craft" and pending.state != "paused": return "EQUIPMENT_BUSY"
 		return ""
-	if bound(data, str(resident.id)) or resident.get("order") == "cultivate": return "EQUIPMENT_BUSY"
+	if bound(data, str(resident.id)) or Economy.PlowBinding.bound(data, str(resident.id)) or resident.get("order") == "cultivate": return "EQUIPMENT_BUSY"
 	# Equipment changes and hand work remain local to the existing warehouse.
 	# No teleporting freight, interrupted building delivery or off-body actor copy.
 	if resident.get("cargo", "") != "" or resident.get("construction_id", "") != "" or resident.get("care_pen_id", "") != "" or Economy.Home.distance(resident.position, data.anchor) > 3.0: return "EQUIPMENT_AT_WAREHOUSE"
@@ -234,7 +234,7 @@ static func validate(data: Dictionary) -> String:
 	# Paid receipts consume the same original/produced resource budget. Copies
 	# with new IDs cannot manufacture equipment while retaining those materials.
 	for resource: String in ["wood", "stone", "fiber"]:
-		var paid: int = spent(data, resource)
+		var paid: int = spent(data, resource) + Economy.PlowBinding.spent(data, resource)
 		if paid == 0: continue
 		var produced: int = int(data.get("economy", {}).get("produced", {}).get(resource, 0))
 		var original: int = 48 if resource in ["wood", "stone"] else 0

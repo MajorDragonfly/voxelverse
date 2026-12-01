@@ -108,7 +108,7 @@ func _run() -> void:
 	invalid[Field.FIELD].work[0] = 4.1
 	_expect(not Field.validate(invalid).is_empty(), "Unbounded soil progress accepted")
 	invalid = data.duplicate(true)
-	invalid[Field.FIELD].schema = 2
+	invalid[Field.FIELD].schema = Field.SCHEMA + 1
 	_expect(Field.unsupported(invalid), "Future nested field version was not protected")
 	var future_body: Dictionary = fixture.body.duplicate(true)
 	future_body.tribe = invalid
@@ -117,7 +117,7 @@ func _run() -> void:
 	_expect(converted.ok, "Cultivated origin could not migrate without changing owner")
 	if converted.ok:
 		var origin: String = Settlements.origin_id(converted.body)
-		converted.body.settlements.entries[origin].village[Field.FIELD].schema = 2
+		converted.body.settlements.entries[origin].village[Field.FIELD].schema = Field.SCHEMA + 1
 		_expect(Settlements.unsupported(converted.body), "Nested settlement field lost future protection")
 	var short_json: Dictionary = JSON.parse_string(JSON.stringify(data))
 	var short_problem: String = Tribe.validate(short_json, fixture.body, fixture.campaign)

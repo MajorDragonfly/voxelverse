@@ -8453,3 +8453,102 @@ msgstr "Alle acht Gartenzellen sind fertig bearbeitet."
 
 msgid "FIELD_UNREACHABLE"
 msgstr "Die Gartenwege müssen frei und geprüft sein."
+
+msgid "PLOW_TITLE"
+msgstr "Holzpflug"
+
+msgid "PLOW_BUILD"
+msgstr "Pflug bauen · 4 Holz, 2 Fasern"
+
+msgid "PLOW_ASSIGN"
+msgstr "Zugtier anspannen"
+
+msgid "PLOW_PAUSE"
+msgstr "Pflügen pausieren"
+
+msgid "PLOW_RESUME"
+msgstr "Pflügen fortsetzen"
+
+msgid "PLOW_DETACH"
+msgstr "Gespann lösen"
+
+msgid "PLOW_HINT"
+msgstr "Wähle einen Bewohner. Baue den Pflug am Garten. Lass ein eigenes Zugtier diesem Betreuer folgen und spanne es an. Pflügen braucht freien, trockenen Boden."
+
+msgid "PLOW_SELECT_ONE"
+msgstr "Wähle genau einen Bewohner als Betreuer."
+
+msgid "PLOW_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen. Der bisherige Auftrag bleibt erhalten."
+
+msgid "PLOW_PAUSED"
+msgstr "Das Gespann wartet. Der Feldfortschritt bleibt erhalten."
+
+msgid "PLOW_ACTORS"
+msgstr "Betreuer oder Zugtier ist nicht verfügbar."
+
+msgid "PLOW_GROUND"
+msgstr "Das Gespann wartet auf sicheren, trockenen Boden."
+
+msgid "PLOW_BLOCKED"
+msgstr "Der Weg ist blockiert. Räume Platz für das ganze Gespann frei."
+
+msgid "PLOW_WORKING"
+msgstr "Das Gespann zieht den Pflug durch die Erde."
+
+msgid "PLOW_APPROACH"
+msgstr "Das Gespann fährt die nächste Furche an."
+
+msgid "PLOW_NEEDS"
+msgstr "Der Betreuer holt Nahrung oder Wasser; das Gespann wartet."
+
+msgid "PLOW_UNAVAILABLE"
+msgstr "Das Gespann ist noch nicht bereit. Prüfe Garten, Materialien, Betreuer und eigenes Zugtier."
+
+msgid "PLOW_BUILT"
+msgstr "Der bezahlte Holzpflug ist fertig."
+
+msgid "PLOW_BUILD_STARTED"
+msgstr "Der Bewohner bringt Holz und Fasern zum Garten und baut den Pflug."
+
+msgid "PLOW_ASSIGNED"
+msgstr "Zugtier und Betreuer sind angespannt."
+
+msgid "PLOW_RESUMED"
+msgstr "Das Gespann setzt seine Feldarbeit fort."
+
+msgid "PLOW_DETACHED"
+msgstr "Das Gespann ist gelöst. Pflug und Feldfortschritt bleiben erhalten."
+
+msgid "PLOW_INACTIVE"
+msgstr "Kehre in dein aktives Dorf zurück und setze das Spiel fort."
+
+msgid "PLOW_STALE"
+msgstr "Wähle den Betreuer im aktuellen Dorf erneut aus."
+
+msgid "PLOW_INVALID"
+msgstr "Dieser Pflugauftrag ist derzeit nicht verfügbar."
+
+msgid "PLOW_NEEDS_GARDEN"
+msgstr "Baue zuerst einen Garten."
+
+msgid "PLOW_NEEDS_TOOLS"
+msgstr "Stelle zuerst das gemeinsame Steinwerkzeug her."
+
+msgid "PLOW_COMPLETE"
+msgstr "Alle acht Feldzellen sind bereits bearbeitet."
+
+msgid "PLOW_BUSY"
+msgstr "Betreuer, Zugtier oder Bauplatz ist belegt. Beende zuerst den laufenden Auftrag."
+
+msgid "PLOW_MATERIALS"
+msgstr "Lagere zuerst vier Holz und zwei Fasern im Dorf ein."
+
+msgid "PLOW_NEEDS_IMPLEMENT"
+msgstr "Baue zuerst den Holzpflug am Garten."
+
+msgid "PLOW_ANIMAL"
+msgstr "Wähle ein eigenes, lebendes Zugtier einer fremden Art. Lass es diesem Betreuer folgen."
+
+msgid "PLOW_HARNESS"
+msgstr "Dieses Tier hat derzeit keine verfügbaren Geschirrhalterungen."

@@ -38,6 +38,7 @@ var actors: Dictionary = {}
 var selected: Array[String] = []
 var navigation := Navigation.new()
 var domestication: Node
+var field_plow: Node3D
 var husbandry := HusbandryRuntime.new()
 var status: String = ""
 var _state: Node
@@ -93,6 +94,9 @@ func _ready() -> void:
 	domestication = preload("res://world/domestication/campaign_domestication.gd").new()
 	domestication.name = "Domestication"
 	add_child(domestication)
+	field_plow = preload("res://world/tribe/field_plow_runtime.gd").new()
+	field_plow.controller = self
+	add_child(field_plow)
 	site_transport = SiteTransportRuntime.new()
 	site_transport.controller = self
 	add_child(site_transport)
@@ -729,7 +733,13 @@ func _construction_problem(order: String, data: Dictionary) -> String:
 
 func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_limit: float = 18.0, workplace_id: String = "") -> bool:
 	var started: int = Time.get_ticks_usec()
+	if order == "field_plow":
+		status = preload("res://core/localization/ui_text.gd").text("PLOW_NEEDS_IMPLEMENT")
+		return false
 	for id: String in selected:
+		if is_instance_valid(field_plow) and field_plow.owns_handler(id):
+			status = preload("res://core/localization/ui_text.gd").text("PLOW_BUSY")
+			return false
 		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id):
 			status = preload("res://core/localization/ui_text.gd").text("EQUIPMENT_BUSY" if Model.Equipment.bound(village(), id) else "SITE_FREIGHT_BUSY")
 			return false
@@ -877,6 +887,9 @@ func _physics_process(delta: float) -> void:
 			site_transport.tick(member, actor, delta, simulation_delta)
 			continue
 		Work.prepare(village(), member, simulation_delta)
+		if field_plow.owns_handler(str(member.id)):
+			field_plow.tick(member, actor, delta, simulation_delta)
+			continue
 		resource_areas.dispatch(member)
 		var order: String = _effective_order(member)
 		var target: Vector3 = actor.global_position
@@ -950,7 +963,7 @@ func _workplace(center: Vector3, index: int) -> Vector3:
 		return target
 	return center
 
-func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: float, hunger: float, record: Dictionary = {}) -> bool:
+func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: float, hunger: float, record: Dictionary = {}, speed_limit: float = -1.0, exact_arrival: float = -1.0) -> bool:
 	if record.is_empty():
 		record = member_record(identity)
 	if not home.has_ground(actor.global_position):
@@ -960,14 +973,14 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 	Space.orient(actor)
 	var offset: Vector3 = (target - actor.global_position).slide(actor.up_direction)
 	var field_work: bool = record.get("order") == "cultivate" and record.get("stage") == "outbound" and record.get("cargo") == ""
-	var arrival_radius: float = Model.Field.ARRIVAL * 0.9 if field_work else MOVEMENT_ARRIVAL_RADIUS
+	var arrival_radius: float = exact_arrival if exact_arrival > 0.0 else Model.Field.ARRIVAL * 0.9 if field_work else MOVEMENT_ARRIVAL_RADIUS
 	var arrived: bool = offset.length() < arrival_radius
 	var direction := Vector3.ZERO
 	var lookahead: float = 1.2
 	if not arrived:
 		if not _goals.has(identity) or _goals[identity].distance_to(target) > 0.2:
 			_routes[identity] = navigation.route(actor.global_position, target)
-			if field_work and not _routes[identity].is_empty():
+			if (field_work or speed_limit > 0.0) and not _routes[identity].is_empty():
 				# The existing sampled graph ends at its nearest node. Only the
 				# fixed garden cells get a bounded final physical segment; safe_step
 				# and move_and_slide still check every movement and collision.
@@ -979,7 +992,7 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 		while not route.is_empty():
 			var next_offset: Vector3 = route[0] - actor.global_position
 			next_offset = next_offset.slide(actor.up_direction)
-			if next_offset.length() > (arrival_radius * 0.75 if field_work else 0.25):
+			if next_offset.length() > (arrival_radius * 0.75 if field_work or speed_limit > 0.0 else 0.25):
 				direction = next_offset.normalized()
 				# Stop the probe at the next waypoint; looking past a turn can
 				# incorrectly test a tree or water outside the planned path.
@@ -994,7 +1007,8 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 			status = "Die Bewohner setzen ihre Aufträge fort."
 	record["blocked"] = not arrived and direction == Vector3.ZERO
 	var speed: float = 3.8 * _state.simulation_delta(1.0) * (0.6 if hunger < 20.0 else 1.0)
-	if field_work: speed = minf(speed, lookahead / maxf(delta, 0.000001))
+	if speed_limit > 0.0: speed = minf(speed, speed_limit * _state.simulation_delta(1.0))
+	if field_work or speed_limit > 0.0: speed = minf(speed, lookahead / maxf(delta, 0.000001))
 	actor.velocity = direction * speed + actor.up_direction * (-0.5 if actor.is_on_floor() else maxf(-12.0, actor.velocity.dot(actor.up_direction) - 20.0 * delta))
 	if actor.is_on_floor(): Space.step(actor, direction * speed * delta, 0.55, 0.15)
 	var before_motion: Vector3 = actor.global_position

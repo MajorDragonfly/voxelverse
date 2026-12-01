@@ -1,0 +1,203 @@
+extends Node3D
+## One synchronous physical interval supplies both actors and ground blade proof.
+const Model = preload("res://world/tribe/field_plow_model.gd")
+const Field = preload("res://world/tribe/cultivated_field.gd")
+const Space = preload("res://world/surface/gameplay_space.gd")
+const Home = preload("res://world/home_group/home_group_state.gd")
+const Steering = preload("res://creatures/ai/wildlife_steering.gd")
+const Text = preload("res://core/localization/ui_text.gd")
+const BodyContract = preload("res://creatures/runtime/creature_body_contract.gd")
+const Visual = preload("res://world/tribe/field_plow_visual.gd")
+var controller: Node
+var _feedback_code: String = ""
+var feedback: String:
+	get:
+		if _feedback_code.is_empty(): return ""
+		var translated: String = Text.text(_feedback_code)
+		return Text.text("PLOW_UNAVAILABLE") if translated == _feedback_code else translated
+var _visual: Node3D
+var _identity: String = ""
+var _cell: int = -1
+var _phase: int = 0
+var _proof: Dictionary = {}
+var _last_tick: int = -1
+
+func _ready() -> void:
+	_visual = Visual.new()
+	add_child(_visual)
+	_visual.hide()
+	var controls := preload("res://ui/tribe/field_plow_controls.gd").new()
+	controls.runtime = self
+	controller.panel.add_plow_extension(controls)
+
+func _process(_delta: float) -> void:
+	if not controller.has_loaded_village() or binding().is_empty():
+		_visual.hide()
+		_reset_route()
+
+func binding() -> Dictionary:
+	return controller.village().get(Field.FIELD, {}).get("draught", {})
+
+func owns_handler(id: String) -> bool:
+	return binding().get("handler_id", "") == id
+
+func owns_animal(id: String) -> bool:
+	var joint: Dictionary = binding()
+	if joint.get("animal_id", "") != id: return false
+	var animal: Dictionary = controller.domestication.current_registry().get("animals", {}).get(id, {})
+	# Existing D2 wait/home commands keep their ordinary physical semantics.
+	return animal.get("order") == "follow" and animal.get("handler_id") == joint.get("handler_id")
+
+func context(animal_id: String) -> Dictionary:
+	var view: Dictionary = controller.body().duplicate(true)
+	var host: Node = controller.domestication
+	view[host.Saved.FIELD] = {"schema": host.Saved.SCHEMA, "registry": host.current_registry(), "sources": host.sources}
+	return {"body": view, "near": controller.is_active(), "harness_ready": not sockets(host.actor_for(animal_id)).is_empty()}
+
+func command(action: String, animal_id: String = "") -> Dictionary:
+	var result: Dictionary = {"ok": false, "code": "PLOW_SELECT_ONE"}
+	if controller.selected.size() == 1 and controller.is_active():
+		var request: Dictionary = {"village_id": controller.village().id, "resident_id": controller.selected[0], "action": action, "animal_id": animal_id}
+		var before: Dictionary = controller.village().duplicate(true)
+		result = Model.command(controller.village(), request, context(animal_id if not animal_id.is_empty() else str(binding().get("animal_id", ""))))
+		if result.ok and not controller._save_economy(before): result = {"ok": false, "code": "PLOW_SAVE_FAILED"}
+	_feedback_code = str(result.code)
+	controller.status = feedback
+	_reset_route()
+	controller.panel.refresh()
+	return result
+
+func sockets(actor: Node3D) -> Dictionary:
+	if not is_instance_valid(actor) or not actor.has_method("plow_sockets"): return {}
+	var result: Dictionary = actor.plow_sockets()
+	for key: String in ["left", "right"]:
+		var socket: Dictionary = result.get(key, {})
+		if socket.get("id") != "harness." + key or socket.get("schema") != BodyContract.SCHEMA: return {}
+		if not socket.get("world_transform") is Transform3D or not socket.get("body_transform") is Transform3D: return {}
+		var pose: Transform3D = socket.world_transform
+		var local_pose: Transform3D = socket.body_transform
+		if not pose.is_finite() or not local_pose.is_finite() or absf(pose.basis.determinant()) < 0.000001: return {}
+	return result
+
+func _blade(animal: CharacterBody3D) -> Dictionary:
+	var mounts: Dictionary = sockets(animal)
+	if mounts.is_empty(): return {}
+	var left: Vector3 = mounts.left.world_transform.origin
+	var right: Vector3 = mounts.right.world_transform.origin
+	var rear: Vector3 = animal.plow_rear_direction()
+	var point: Vector3 = (left + right) * 0.5 + rear * 1.0
+	var hit: Dictionary = Space.floor_hit(animal, point, 0.85, 6.0)
+	if hit.is_empty() or not Space.dry(animal, hit.position): return {}
+	if not _drawbar_clear(animal, left, right, hit.position): return {}
+	_visual.update_pose(left, right, hit.position, animal.up_direction)
+	return {"position": hit.position, "sockets": mounts}
+
+func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_delta: float) -> void:
+	var interval: int = Engine.get_physics_frames()
+	if interval == _last_tick: return
+	_last_tick = interval
+	_proof.clear()
+	var draught: Dictionary = binding()
+	var animal: CharacterBody3D = controller.domestication.actor_for(str(draught.get("animal_id", ""))) as CharacterBody3D
+	if draught.get("state") != "working" or not is_instance_valid(animal):
+		_hold(actor, animal, "PLOW_PAUSED" if draught.get("state") == "paused" else "PLOW_ACTORS")
+		return
+	if member.get("stage") in ["meal", "drink"]:
+		# Leave the attached animal and implement at their physical position.
+		# The handler walks to the existing supplies; an empty joint proof lets
+		# Work consume only the normal arrived meal/drink, never soil work.
+		_hold(actor, animal, "PLOW_NEEDS")
+		var arrived: bool = controller._walk(actor, str(member.id), controller.anchor(), delta, minf(float(member.hunger), float(member.hydration)), member)
+		member.position = Space.encode(self, actor.global_position)
+		if arrived:
+			var needs_effects: Array = []
+			controller.Work.step(controller.village(), member, simulation_delta, controller._work_rate(member), needs_effects)
+			controller._apply_work_effects(member, needs_effects)
+		return
+	var index: int = Field.next_cell(controller.village())
+	if index < 0:
+		_hold(actor, animal, "FIELD_COMPLETE")
+		return
+	var identity: String = str(member.id) + ":" + str(draught.animal_id)
+	if _identity != identity or _cell != index:
+		_reset_route()
+		_identity = identity
+		_cell = index
+	var blade_before: Dictionary = _blade(animal)
+	if blade_before.is_empty() or not actor.is_on_floor() or not animal.is_on_floor():
+		_hold(actor, animal, "PLOW_GROUND")
+		return
+	var center: Vector3 = Space.resolve(self, Field.cell_position(controller.village(), index))
+	var ground_from: Dictionary = Space.floor_hit(animal, Space.offset(self, center, Vector3(0, 0, -0.35)), 3.5, 7.0)
+	var ground_to: Dictionary = Space.floor_hit(animal, Space.offset(self, center, Vector3(0, 0, 0.35)), 3.5, 7.0)
+	if ground_from.is_empty() or ground_to.is_empty() or ground_from.normal.dot(animal.up_direction) < 0.70 or ground_to.normal.dot(animal.up_direction) < 0.70 or not Space.dry(animal, ground_from.position) or not Space.dry(animal, ground_to.position):
+		_hold(actor, animal, "PLOW_GROUND")
+		return
+	var forward: Vector3 = (Space.offset(self, center, Vector3(0, 0, 1)) - center).slide(animal.up_direction).normalized()
+	var side: Vector3 = forward.cross(animal.up_direction).normalized()
+	# Wide lead-in and return lane keep the combined animal/drawbar footprint
+	# outside the plot while changing direction. Only phase 3 cuts the soil.
+	var animal_lead: float = maxf(1.0, (animal.global_position - blade_before.position).dot(forward))
+	var handler_lead: float = animal_lead + 1.8
+	var start: Vector3 = center - forward * 0.50
+	var end: Vector3 = center + forward * 0.50
+	var blade_target: Vector3 = start - side * 3.0 - forward * 3.0 if _phase == 0 else start - forward * 3.0 if _phase == 1 else start if _phase == 2 else end
+	var handler_target: Vector3 = blade_target + forward * handler_lead
+	var animal_target: Vector3 = blade_target + forward * animal_lead
+	var handler_before: Vector3 = actor.global_position
+	var animal_before: Vector3 = animal.global_position
+	var cutting: bool = _phase == 3
+	var speed: float = 0.175 if cutting else 2.0
+	var handler_arrived: bool = controller._walk(actor, str(member.id), handler_target, delta, minf(float(member.hunger), float(member.hydration)), member, speed, 0.06)
+	var animal_arrived: bool = animal.plow_drive(animal_target, delta, speed, forward)
+	member.position = Space.encode(self, actor.global_position)
+	var blade_after: Dictionary = _blade(animal)
+	if blade_after.is_empty():
+		_hold(actor, animal, "PLOW_GROUND")
+		return
+	var blocked: bool = bool(member.get("blocked", false)) or animal.status == "Weg blockiert"
+	if handler_arrived and animal_arrived and _phase < 3: _phase += 1
+	var registry: Dictionary = controller.domestication.current_registry()
+	_proof = {"schema": 1, "owner": "near", "animal_id": draught.animal_id, "handler_id": member.id, "cell": index,
+		"animal": registry.get("animals", {}).get(draught.animal_id, {}).duplicate(true),
+		"traits": controller.domestication.resolve_suitability(str(registry.get("animals", {}).get(draught.animal_id, {}).get("species_id", ""))),
+		"animal_from": Space.encode(self, animal_before), "animal_to": Space.encode(self, animal.global_position),
+		"handler_from": Space.encode(self, handler_before), "handler_to": member.position,
+		"blade_from": Space.encode(self, blade_before.position), "blade_to": Space.encode(self, blade_after.position),
+		"stroke_ground_from": Space.encode(self, ground_from.position), "stroke_ground_to": Space.encode(self, ground_to.position),
+		"harness_ready": not sockets(animal).is_empty(), "grounded": actor.is_on_floor() and animal.is_on_floor(), "blocked": blocked or not cutting}
+	var effects: Array = []
+	controller.Work.step(controller.village(), member, simulation_delta, controller._work_rate(member), effects, _proof)
+	controller._apply_work_effects(member, effects)
+	_feedback_code = "PLOW_BLOCKED" if blocked else "PLOW_WORKING" if cutting else "PLOW_APPROACH"
+	if cutting and handler_arrived and animal_arrived and Field.next_cell(controller.village()) == index:
+		# A blocked or imperfect stroke earns only measured work. Return for a
+		# further real stroke; do not fill missing time at its endpoint.
+		_phase = 0
+
+func _hold(handler: CharacterBody3D, animal: CharacterBody3D, reason: String) -> void:
+	handler.velocity = Vector3.ZERO
+	if is_instance_valid(animal) and owns_animal(str(binding().get("animal_id", ""))): animal.velocity = Vector3.ZERO
+	if not is_instance_valid(animal) or not owns_animal(str(binding().get("animal_id", ""))) or _blade(animal).is_empty(): _visual.hide()
+	_feedback_code = reason
+	_reset_route()
+
+func _reset_route() -> void:
+	_phase = 0
+	_cell = -1
+	_identity = ""
+	_proof.clear()
+
+func _drawbar_clear(animal: CharacterBody3D, left: Vector3, right: Vector3, blade: Vector3) -> bool:
+	var excluded: Array[RID] = [animal.get_rid()]
+	var handler: CharacterBody3D = controller.actors.get(str(binding().get("handler_id", ""))) as CharacterBody3D
+	if is_instance_valid(handler): excluded.append(handler.get_rid())
+	var up: Vector3 = animal.up_direction
+	# Check the actual swept implement width and both traces against loaded
+	# static geometry. The animal's own capsule handles its physical movement.
+	var side: Vector3 = (right - left).normalized()
+	for endpoints: Array in [[left, blade + up * 0.25], [right, blade + up * 0.25], [blade - side * 0.16 + up * 0.12, blade + side * 0.16 + up * 0.12]]:
+		var ray := PhysicsRayQueryParameters3D.create(endpoints[0], endpoints[1], 1 | 2)
+		ray.exclude = excluded
+		if not animal.get_world_3d().direct_space_state.intersect_ray(ray).is_empty(): return false
+	return true

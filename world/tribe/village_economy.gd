@@ -1,4 +1,5 @@
 extends RefCounted
+const PlowBinding = preload("res://world/tribe/field_plow_binding.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Freight = preload("res://world/tribe/transport/freight_ledger.gd")
 ## Village-only economy. No species, ownership, taming or animal production here.
@@ -147,6 +148,13 @@ static func recovery_reserved(data: Dictionary, kind: String) -> int:
 	for member: Dictionary in data.members:
 		if member.get("construction_id", "") != "" and member.get("cargo") == kind: count += 1
 	return count
+
+static func personal_spent(data: Dictionary, kind: String) -> int:
+	# One resource budget for personal recipes and the garden-owned implement.
+	var total: int = EquipmentBinding.reserved(data, kind) + PlowBinding.spent(data, kind)
+	for item: Dictionary in data.get("resident_equipment", {}).get("items", {}).values():
+		total += int(EquipmentBinding.Recipes.definition(str(item.get("recipe_id", ""))).get("inputs", {}).get(kind, 0))
+	return total
 
 static func goods(data: Dictionary, kind: String) -> int:
 	return int(data["stock"].get(kind, 0)) + carried(data, kind)
@@ -310,7 +318,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 		elif site.has("remaining") or site.has("clock"):
 			return "Ursprünglicher Arbeitsplatz besitzt bereits eine Rohstoffquelle."
 	for kind: String in INTERVALS:
-		if remaining(data, kind) + goods(data, kind) > (48 if kind in ["wood", "stone"] else 0) + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
+		if remaining(data, kind) + goods(data, kind) + personal_spent(data, kind) > (48 if kind in ["wood", "stone"] else 0) + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
 		var built: bool = e["stations"].has(STATIONS.find_key(kind))
 		if not built and (float(e["clocks"][kind]) != 0 or int(e["produced"][kind]) != 0):
 			return "Rohstoffe entstehen erst nach dem Arbeitsplatzbau."
@@ -328,7 +336,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 			for key: String in data.deposits:
 				if data.deposits[key].id == member.cargo_source_id: resource = key
 			if resource.is_empty() or member.cargo != resource or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "": return "Fracht und Rohstoffquelle widersprechen sich."
-		if not number(member.get("hydration"), 0, 100) or member.get("profession") not in JOBS or not member.get("paused_order") is String or (member["paused_order"] != "" and member["paused_order"] not in (["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate"] + ORDERS)) or member.get("task") not in ["", "water", "food"] or not member.get("blocked") is bool:
+		if not number(member.get("hydration"), 0, 100) or member.get("profession") not in JOBS or not member.get("paused_order") is String or (member["paused_order"] != "" and member["paused_order"] not in (["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate", "field_plow"] + ORDERS)) or member.get("task") not in ["", "water", "food"] or not member.get("blocked") is bool:
 			return "Ungültiger Beruf oder unterbrochener Auftrag."
 		if e.schema == 1 and (member.get("order") in ["eggs", "laying_site"] or member.get("paused_order") in ["eggs", "laying_site"] or member.get("cargo") == "eggs" or member.get("profession") == "egg_carrier"): return "Eierauftrag benötigt Wirtschaftsformat 2."
 		if member["paused_order"] != "" and member["order"] != "wait":
