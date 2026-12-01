@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 29,
+  "revision": 30,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -14,11 +14,11 @@
       "status": "in_progress",
       "branch": "agent/demo-02-movement-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": null,
+      "head_sha": "18b292205a8671ad5af86247d491b54ca5abc693",
       "pr": null,
-      "checkpoint": "Technischen Teil von #167 am festen main-Stand messen, Erkenntnisse und geprüften Quellstand sichern. Referenz-PC-Messung gesondert offen.",
+      "checkpoint": "Katalogoptimierung auf Branch gesichert. Identische 12-Arten-Testreihe (SHA-256 730b1862…), Median 717,1 auf 32,8 ms. Die beiden Vergleichsläufe nutzen denselben Spielstand und dieselben Wegpunkte. Fach- und Integrationsprüfungen folgen.",
       "blocker": "Ausstehend ist das Ergebnis-ZIP vom Windows-Referenz-PC mit RTX 4070 Ti. Die vorhandene Linux-Headless-Probe prüft den Ablauf.",
-      "updated_at": "2026-12-01T12:05:24.237Z",
+      "updated_at": "2026-12-01T12:13:01.098Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/39946815582/artifacts/13685277739"
