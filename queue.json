@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 63,
+  "revision": 64,
   "paused": false,
   "intake_since_utc": "2026-12-01T16:45:27.412Z",
   "next_task_number": 8,
@@ -100,7 +100,20 @@
           "local_basis_sha": "d35eda21a3304d5b1eb0ea568f792e1ee6317150",
           "previous_local_tested_tree": "6a521027ac6a51bf1226c68226ae5260faf99b53",
           "current_tree": "af9145b7ea1b55dbd1d64e7906afbb7773c81167",
-          "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96"
+          "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+          "blocker": "Aktueller Frontend-CI-Job: normale Frontend- und HUD-Proben bestanden, native Pause-/Settings-Matrix im bestehenden720s-Vertrag zeitlich abgebrochen. Acht Fälle begonnen, letzter bei633.707s; keine vollständige native Freigabe. Keine Grenze geändert. Ein gezielter unveränderter Job-Gegenlauf wird angefordert.",
+          "retry": {
+            "fingerprint": "native_pause_settings_720s_timeout",
+            "first_failed_job": 142802510583,
+            "workflow": 46692247725,
+            "head_sha": "1625fa7c584709c5b561020aefcfbb57967c8538",
+            "first_failure_count": 1,
+            "targeted_retry_count": 0,
+            "original": "history/USER-0007/ci297-frontend-original.log",
+            "artifact": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46692247725/artifacts/15515180119",
+            "artifact_zip_sha256": "abbe866e73b2dcbf2dee3ad5f37791aee75ecf1a0cd3715ef74ae0d61e5f8518",
+            "source_guard_seconds": 720
+          }
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",

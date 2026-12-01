@@ -1,0 +1,86 @@
+2026-12-01T16:58:25.5724322Z     "--pause-menu-smoke"
+2026-12-01T16:58:25.5724550Z   ],
+2026-12-01T16:58:25.5724739Z   "timed_out": true,
+2026-12-01T16:58:25.5724947Z   "images": [
+2026-12-01T16:58:25.5725167Z     "creature-de-pause.png",
+2026-12-01T16:58:25.5725434Z     "creature-de-graphics.png",
+2026-12-01T16:58:25.5725691Z     "creature-de-audio.png",
+2026-12-01T16:58:25.5725944Z     "creature-en-pause.png",
+2026-12-01T16:58:25.5726194Z     "creature-en-graphics.png",
+2026-12-01T16:58:25.5726450Z     "creature-en-audio.png",
+2026-12-01T16:58:25.5726688Z     "tribe-de-pause.png",
+2026-12-01T16:58:25.5726926Z     "tribe-de-graphics.png",
+2026-12-01T16:58:25.5727410Z     "tribe-de-audio.png",
+2026-12-01T16:58:25.5727655Z     "tribe-en-pause.png",
+2026-12-01T16:58:25.5727887Z     "tribe-en-graphics.png",
+2026-12-01T16:58:25.5728128Z     "tribe-en-audio.png"
+2026-12-01T16:58:25.5728345Z   ],
+2026-12-01T16:58:25.5728528Z   "image_sizes": {
+2026-12-01T16:58:25.5728771Z     "creature-de-pause.png": [
+2026-12-01T16:58:25.5729005Z       1280,
+2026-12-01T16:58:25.5729187Z       720
+2026-12-01T16:58:25.5729366Z     ],
+2026-12-01T16:58:25.5729582Z     "creature-de-graphics.png": [
+2026-12-01T16:58:25.5729829Z       1280,
+2026-12-01T16:58:25.5730007Z       720
+2026-12-01T16:58:25.5730182Z     ],
+2026-12-01T16:58:25.5730578Z     "creature-de-audio.png": [
+2026-12-01T16:58:25.5730820Z       1280,
+2026-12-01T16:58:25.5731006Z       720
+2026-12-01T16:58:25.5731186Z     ],
+2026-12-01T16:58:25.5731383Z     "creature-en-pause.png": [
+2026-12-01T16:58:25.5731617Z       1280,
+2026-12-01T16:58:25.5731798Z       720
+2026-12-01T16:58:25.5732007Z     ],
+2026-12-01T16:58:25.5732215Z     "creature-en-graphics.png": [
+2026-12-01T16:58:25.5732458Z       1280,
+2026-12-01T16:58:25.5732640Z       720
+2026-12-01T16:58:25.5732814Z     ],
+2026-12-01T16:58:25.5733003Z     "creature-en-audio.png": [
+2026-12-01T16:58:25.5733236Z       1280,
+2026-12-01T16:58:25.5733419Z       720
+2026-12-01T16:58:25.5733592Z     ],
+2026-12-01T16:58:25.5733934Z     "tribe-de-pause.png": [
+2026-12-01T16:58:25.5734167Z       1280,
+2026-12-01T16:58:25.5734355Z       720
+2026-12-01T16:58:25.5734532Z     ],
+2026-12-01T16:58:25.5734727Z     "tribe-de-graphics.png": [
+2026-12-01T16:58:25.5734962Z       1280,
+2026-12-01T16:58:25.5735146Z       720
+2026-12-01T16:58:25.5735335Z     ],
+2026-12-01T16:58:25.5735627Z     "tribe-de-audio.png": [
+2026-12-01T16:58:25.5735889Z       1280,
+2026-12-01T16:58:25.5736090Z       720
+2026-12-01T16:58:25.5736276Z     ],
+2026-12-01T16:58:25.5736468Z     "tribe-en-pause.png": [
+2026-12-01T16:58:25.5736694Z       1280,
+2026-12-01T16:58:25.5736873Z       720
+2026-12-01T16:58:25.5737057Z     ],
+2026-12-01T16:58:25.5737248Z     "tribe-en-graphics.png": [
+2026-12-01T16:58:25.5737470Z       1280,
+2026-12-01T16:58:25.5737644Z       720
+2026-12-01T16:58:25.5737820Z     ],
+2026-12-01T16:58:25.5738007Z     "tribe-en-audio.png": [
+2026-12-01T16:58:25.5738221Z       1280,
+2026-12-01T16:58:25.5738396Z       720
+2026-12-01T16:58:25.5738590Z     ]
+2026-12-01T16:58:25.5738773Z   },
+2026-12-01T16:58:25.5739649Z   "scope": "Eight representative native cases: both phases and languages, 720p at 130% and 1080p at 80%; real sphere/tribal handoff, keyboard/mouse, pause/focus/back and graphics apply/discard. Full sixteen-case matrix separately headless. No target-PC acceptance."
+2026-12-01T16:58:25.5740799Z }
+2026-12-01T16:58:25.5741163Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-12-01T16:58:25.5741726Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-12-01T16:58:25.5742264Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-12-01T16:58:25.5742852Z OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+2026-12-01T16:58:25.5743262Z 
+2026-12-01T16:58:25.5743367Z PAUSE_MENU_STAGE creature
+2026-12-01T16:58:25.5743665Z PAUSE_MENU_CASE ["creature", "de", (1280, 720), 1.3] at_ms=67663
+2026-12-01T16:58:25.5744061Z PAUSE_MENU_CASE ["creature", "de", (1920, 1080), 0.8] at_ms=124761
+2026-12-01T16:58:25.5744440Z PAUSE_MENU_CASE ["creature", "en", (1280, 720), 1.3] at_ms=192671
+2026-12-01T16:58:25.5744818Z PAUSE_MENU_CASE ["creature", "en", (1920, 1080), 0.8] at_ms=258658
+2026-12-01T16:58:25.5745136Z PAUSE_MENU_STAGE tribe
+2026-12-01T16:58:25.5745420Z PAUSE_MENU_CASE ["tribe", "de", (1280, 720), 1.3] at_ms=397736
+2026-12-01T16:58:25.5745784Z PAUSE_MENU_CASE ["tribe", "de", (1920, 1080), 0.8] at_ms=469093
+2026-12-01T16:58:25.5746147Z PAUSE_MENU_CASE ["tribe", "en", (1280, 720), 1.3] at_ms=554306
+2026-12-01T16:58:25.5746506Z PAUSE_MENU_CASE ["tribe", "en", (1920, 1080), 0.8] at_ms=633707
+2026-12-01T16:58:25.5746867Z 
+2026-12-01T16:58:25.5817822Z ##[error]Process completed with exit code 1.
