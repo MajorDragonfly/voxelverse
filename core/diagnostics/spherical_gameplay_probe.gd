@@ -2,6 +2,7 @@ extends "res://core/diagnostics/spherical_campaign_probe.gd"
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 var production_kind: String = "milk"
+var tool_flint_sources: Array[String] = []
 
 func _run() -> void:
 	if "--egg-production" in OS.get_cmdline_user_args(): production_kind = "eggs"
@@ -55,6 +56,7 @@ func _run() -> void:
 	_expect(tribe.member_record(ids[0]).cargo == "wood", "Resident did not collect real wood: " + tribe.status)
 	_expect(tribe.issue_order("wait"), "Cannot pause loaded carrier.")
 	var cargo: String = tribe.member_record(ids[0]).cargo
+	if not await _prepare_tool_flint(tribe, ids[0]): await _finish(); return
 	_expect(tribe.neighbors.contact(), "No reachable neighbor: " + tribe.status)
 	_expect(not tribe.body().get("tribal_neighbor", {}).is_empty(), "Neighbor missing.")
 	print("SPHERE_VILLAGE_ACTIVE ", tribe.actors.size(), " ", cargo, " ", tribe.neighbors.actors.size())
@@ -114,9 +116,36 @@ func _until_work(predicate: Callable, tribe: Node, milliseconds: int) -> Diction
 		last = now
 	return elapsed
 
+func _prepare_tool_flint(tribe: Node, held_id: String) -> bool:
+	# Real idle residents gather in parallel with the original neighbor/rebase/
+	# checkpoint/reload sequence. The loaded wood carrier keeps its own cargo.
+	var sources = preload("res://world/tribe/local_resource_source_model.gd")
+	var admission: Dictionary = await _until_work(func() -> bool: return tribe.village().economy.has(sources.FIELD), tribe, 45000)
+	print("SPHERE_TOOL_SOURCE_ADMISSION ", JSON.stringify({"elapsed": admission, "active": tribe.is_active(), "ready": tribe.navigation.is_ready(), "pending": tribe.navigation.pending,
+		"cursor": tribe.resource_areas._source_cursor, "candidates": tribe.resource_areas._source_candidates.size(), "proposals": tribe.resource_areas._source_proposals.size(), "failed": tribe.resource_areas._source_failed,
+		"bank": tribe.village().economy.get(sources.FIELD, {})}))
+	if not _expect_step(tribe.village().economy.has(sources.FIELD), "Actual bounded finite-source admission did not finish before tool gathering."): return false
+	tool_flint_sources.clear()
+	for source: Dictionary in sources.sources(tribe.village(), "flint"):
+		if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[1], source): tool_flint_sources.append(source.id)
+	if not _expect_step(tool_flint_sources.size() >= 2, "Public spherical animal chain lacks two reachable finite tool flints."): return false
+	tool_flint_sources = tool_flint_sources.slice(0, 2)
+	var held: Dictionary = tribe.member_record(held_id).duplicate(true)
+	for identity: String in tool_flint_sources:
+		if not _expect_step(tribe.resource_areas.source_workers(identity, 1), "Cannot start independent finite tool flint gathering."): return false
+	return _expect_step(tribe.member_record(held_id) == held and held.cargo == "wood" and held.order == "wait", "Parallel finite source commands changed held original wood carrier.")
+
 func _animal_chain(tribe: Node) -> void:
 	_stage("build_workshops")
 	state.set_simulation_speed(4.0)
+	# Let the two independent finite-source jobs finish before stop/move can
+	# cancel them. They began while the original wood carrier was held.
+	await _until_work(func() -> bool: return int(tribe.village().stock.flint) == 2, tribe, 45000)
+	if not _expect_step(int(tribe.village().stock.flint) == 2, "Overlapped finite tool flint did not physically arrive."): return
+	var sources = preload("res://world/tribe/local_resource_source_model.gd")
+	if not _expect_step(tool_flint_sources.size() == 2, "Recorded finite source identities were lost across scene reload."): return
+	for identity: String in tool_flint_sources:
+		if not _expect_step(sources.get_source(tribe.village(), identity).get("remaining", -1) == 0, "Overlapped tool flint was not exhausted exactly once."): return
 	var data: Dictionary = tribe.village()
 	tribe.select_all()
 	tribe.issue_order("wait")
@@ -129,24 +158,8 @@ func _animal_chain(tribe: Node) -> void:
 	_expect(saves.save_now(), "Conserved reserve invalid: " + saves.last_error)
 	# The ordinary radial recipe requires actual finite flint; the conserved
 	# wood/stone reserve above must never mint or substitute this new material.
-	_expect(tribe.issue_order("move", tribe.anchor()), "Cannot return carriers before finite tool gathering.")
+	_expect(tribe.issue_order("move", tribe.anchor()), "Cannot return carriers before tool construction.")
 	await _until_work(func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), tribe, 20000)
-	var sources = preload("res://world/tribe/local_resource_source_model.gd")
-	var admission: Dictionary = await _until_work(func() -> bool: return tribe.village().economy.has(sources.FIELD), tribe, 45000)
-	print("SPHERE_TOOL_SOURCE_ADMISSION ", JSON.stringify({"elapsed": admission, "active": tribe.is_active(), "ready": tribe.navigation.is_ready(), "pending": tribe.navigation.pending,
-		"cursor": tribe.resource_areas._source_cursor, "candidates": tribe.resource_areas._source_candidates.size(), "proposals": tribe.resource_areas._source_proposals.size(), "failed": tribe.resource_areas._source_failed,
-		"bank": tribe.village().economy.get(sources.FIELD, {})}))
-	if not _expect_step(tribe.village().economy.has(sources.FIELD), "Actual bounded finite-source admission did not finish before tool gathering."): return
-	var flint_sources: Array[String] = []
-	for source: Dictionary in sources.sources(tribe.village(), "flint"):
-		if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): flint_sources.append(source.id)
-	if not _expect_step(flint_sources.size() >= 2, "Public spherical animal chain lacks two reachable finite tool flints."): return
-	for identity: String in flint_sources.slice(0, 2):
-		if not _expect_step(tribe.resource_areas.source_workers(identity, 1), "Cannot gather finite spherical tool flint."): return
-	await _until_work(func() -> bool: return int(tribe.village().stock.flint) == 2, tribe, 45000)
-	if not _expect_step(int(tribe.village().stock.flint) == 2, "Finite tool flint did not physically arrive."): return
-	for identity: String in flint_sources.slice(0, 2):
-		_expect(sources.get_source(tribe.village(), identity).remaining == 0, "Spherical tool flint was not exhausted exactly once.")
 	tribe.select_all()
 	_expect(tribe.issue_order("tool"), "Cannot start tool construction.")
 	await _until(func() -> bool: return tribe.village().tools == 1, 12000)
