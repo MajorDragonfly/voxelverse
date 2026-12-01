@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 59,
+  "revision": 60,
   "paused": false,
   "intake_since_utc": "2026-12-01T16:45:27.412Z",
   "next_task_number": 8,
@@ -68,7 +68,19 @@
           "next": "Aktuelle vollständige Gates des neuenHeads übernehmen, Fehler konkret reparieren; alle Abhängigkeiten undReviews vorMerge. Bereits laufendeCI nicht duplizieren.",
           "previous_local_tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "current_tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
-          "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96"
+          "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+          "blocker": "AktuelleCI724a9cf: GL-Umgebungsaufnahme Seed23757 scheitert mit 'Cluster fixture did not finish.' nach bestehendem6000-Frame-Guard; anschließend2Texture-Leakmeldungen beimFehlershutdown. Kein Zusammenhang mit unverändertenRenderquellen bewiesen; keineGuards/Quellegelockert. Ein gezielter identischer Job-Gegenlauf vorgesehen, keine übrigenlaufendenPrüfungen duplizieren.",
+          "retry": {
+            "fingerprint": "gl_environment_cluster_23757_generation_incomplete",
+            "first_failed_job": 142800927257,
+            "workflow": 46691589231,
+            "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
+            "first_failure_count": 1,
+            "targeted_retry_count": 0,
+            "original": "history/USER-0007/ci296-gl-environment-original.log",
+            "artifact": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46691589231/artifacts/15511568401",
+            "artifact_zip_sha256": "dff5abb7a554b0e83f2fec758dd5245c668bd53b865e0715d736dd37200a7656"
+          }
         },
         {
           "id": "M6-M7-FREIGHT-BALANCE",

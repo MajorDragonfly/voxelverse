@@ -1,0 +1,15 @@
+2026-12-01T16:43:30.2356839Z {"case": "cluster", "seed": 15838, "adapter": "llvmpipe (LLVM 21.1.8, 256 bits)", "software_renderer": true, "setup_ms": null, "setup_limit_seconds": null, "samples": 2, "passed": true}
+2026-12-01T16:45:44.4750565Z ERROR: Cluster fixture did not finish.
+2026-12-01T16:45:44.4752979Z ENVIRONMENT_CAPTURE {"adapter":"llvmpipe (LLVM 21.1.8, 256 bits)","adapter_api":"4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3","case":"cluster","failures":["Cluster fixture did not finish."],"fast_setup":true,"godot":"4.6.3-stable (official)","passed":false,"renderer":"gl_compatibility","resolution":[960,540],"samples":[],"seed":23757.0,"software_renderer":true,"target_hardware_acceptance":false}
+2026-12-01T16:45:44.4754038Z ERROR: Texture with GL ID of 138: leaked 349524 bytes.
+2026-12-01T16:45:44.4754409Z ERROR: Texture with GL ID of 138: leaked 349524 bytes.
+2026-12-01T16:45:44.4755245Z ERROR: Texture with GL ID of 139: leaked 349524 bytes.
+2026-12-01T16:45:44.4755928Z ERROR: Texture with GL ID of 139: leaked 349524 bytes.
+2026-12-01T16:45:44.4757241Z CAPTURE_FAILURE {"case": "cluster", "seed": 23757.0, "renderer": "gl_compatibility", "software_renderer": true, "setup_ms": null, "setup_limit_seconds": null, "passed": false, "failures": ["Cluster fixture did not finish."], "streaming": {"world_initialized": null, "pending_chunks": null, "horizon_ready": null, "forest_ready": null, "player_dead": null}}
+2026-12-01T16:45:44.4761072Z ERROR: Cluster fixture did not finish.
+2026-12-01T16:45:44.4763131Z ENVIRONMENT_CAPTURE {"adapter":"llvmpipe (LLVM 21.1.8, 256 bits)","adapter_api":"4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3","case":"cluster","failures":["Cluster fixture did not finish."],"fast_setup":true,"godot":"4.6.3-stable (official)","passed":false,"renderer":"gl_compatibility","resolution":[960,540],"samples":[],"seed":23757.0,"software_renderer":true,"target_hardware_acceptance":false}
+2026-12-01T16:45:44.4764190Z ERROR: Texture with GL ID of 138: leaked 349524 bytes.
+2026-12-01T16:45:44.4765100Z ERROR: Texture with GL ID of 139: leaked 349524 bytes.
+2026-12-01T16:45:44.4765720Z Render capture failed: cluster/23757
+2026-12-01T16:45:45.5627013Z SHA256 digest of uploaded artifact zip is dff5abb7a554b0e83f2fec758dd5245c668bd53b865e0715d736dd37200a7656
+2026-12-01T16:45:46.6471489Z Artifact download URL: https://github.com/MajorDragonfly/voxelverse/actions/runs/46691589231/artifacts/15511568401
