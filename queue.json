@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 42,
+  "revision": 43,
   "paused": false,
-  "intake_since_utc": "2026-12-01T14:17:52.420Z",
+  "intake_since_utc": "2026-12-01T14:49:58.835Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -51,17 +51,20 @@
       "source_comment_id": 7310619452,
       "source_index": 0,
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
-      "goal": "Voxelverse gemäß den bestehenden Kampagnenzielen fertigstellen",
-      "acceptance": "Spielbare und geprüfte Kampagne im regulären Einstieg, gemäß ROADMAP.md einschließlich bestätigter Phasenwechsel, Speicherkompatibilität und Referenz-PC-Abnahme.",
+      "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
+      "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "pending",
       "branch": null,
       "basis_sha": null,
       "head_sha": null,
       "pr": null,
-      "checkpoint": "Stündliche Fortsetzung bis zur vollständigen, geprüften Kampagne autorisiert. USER-0007 folgt der übernommenen Demo. Für die nächste spielbare Etappe ist endlicher Feuersteintransport zwischen echten Siedlungen mit echten Lagerbewegungen sowie Speichern/Laden ein geprüfter offener M6/M7-Ansatz. Anschließend die weiteren Roadmapziele über Mittelalter, Neuzeit und Weltraum abarbeiten und den Gesamtauftrag erst nach seinen Abnahmekriterien archivieren.",
+      "checkpoint": "Stündliche Fortsetzung bis zur vollständigen, geprüften Kampagne autorisiert. USER-0007 folgt der übernommenen Demo. Für die nächste spielbare Etappe ist endlicher Feuersteintransport zwischen echten Siedlungen mit echten Lagerbewegungen sowie Speichern/Laden ein geprüfter offener M6/M7-Ansatz. Anschließend die weiteren Roadmapziele über Mittelalter, Neuzeit und Weltraum abarbeiten und den Gesamtauftrag erst nach seinen Abnahmekriterien archivieren. Für den Stundenlauf die nächste Etappe am aktuellen Code mit der M6/M7-Abnahme abgleichen und das konkrete Spielergebnis sowie seinen Prüffall festhalten. Der Gesamtabschluss umfasst M10.",
       "blocker": null,
-      "updated_at": "2026-12-01T14:22:44.851Z",
-      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105"
+      "updated_at": "2026-12-01T14:51:40.992Z",
+      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
+      "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
+      "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
+      "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379"
     }
   ],
   "last_reported_revision": 41,
