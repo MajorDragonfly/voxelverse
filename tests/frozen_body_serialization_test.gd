@@ -5,6 +5,10 @@ const Evidence = preload("res://world/fauna/domestication/domestic_body_evidence
 const Catalog = preload("res://world/fauna/domestication/planet_fauna_catalog.gd")
 const PATH: String = "user://frozen_body_precision.json"
 const INDEX: String = "user://frozen_body_precision_index.json"
+const OLD_PATH: String = "user://frozen_body_unconditional_precision.json"
+# A companion from a native seed-15838 campaign. Its balance tail's local Y
+# position (binary32 0xbbf088e3) falls on a legacy JSON rounding boundary.
+const WITNESS_SPECIES_SEED: int = 4_465_532_981_222
 var failures: Array[String] = []
 var checks: int = 0
 func _initialize() -> void: call_deferred("_run")
@@ -18,12 +22,17 @@ func _run() -> void:
 		_expect(saves.select_slot(expected.slot), "Cold process rejected a legitimate body proof.")
 		_expect(saves._design_files.has("user://building_designs/keep.json"), "Cold load fell back past the new design.")
 		_expect(state.campaign.data.id == expected.campaign, "Cold load changed campaign identity.")
+		var species: Array = state.get_current_body_record().get("fauna_catalog", {}).get("species", [])
+		var restored: Array = species.filter(func(entry: Dictionary) -> bool: return int(entry.species_seed) == WITNESS_SPECIES_SEED)
+		_expect(restored.size() == 1 and Evidence.approved(restored[0])
+			and restored[0].body_evidence.source_sha256 == expected.hashes.get(restored[0].id), "Cold campaign lost the original companion or its approved body proof.")
 		_check_nested(Atomic.parse_dictionary(FileAccess.get_file_as_string(PATH)), expected.hashes)
 		await _finish()
 		return
 	var slot: String = saves.create_slot("Frozen proof + precise coordinates", 15838)
 	var hashes: Dictionary = {}
 	var entries: Array = []
+	var witness: Dictionary = {}
 	var old_failures: int = 0
 	for seed_value in [15838, 63352, 23757, 42]:
 		var body: Dictionary = state.get_current_body_record()
@@ -31,7 +40,14 @@ func _run() -> void:
 		descriptor.seed = seed_value
 		var catalog: Dictionary = Catalog.create_surface(descriptor, body.surface_context.spawn)
 		if seed_value == 15838: body.fauna_catalog = catalog
-		for entry: Dictionary in catalog.species:
+		for i in catalog.species.size():
+			var entry: Dictionary = catalog.species[i]
+			if seed_value == 15838 and entry.group == "companion":
+				# Ordinarily the species seed includes the new slot's random body ID.
+				# Recreate this known anatomy with the current campaign's own identities.
+				entry = Catalog.Generator.create(descriptor, "companion", WITNESS_SPECIES_SEED)
+				catalog.species[i] = entry
+				witness = entry
 			Evidence.confirm(entry, root)
 			_expect(Evidence.validate(entry).is_empty(), "Fresh body evidence was invalid.")
 			hashes[entry.id] = entry.body_evidence.source_sha256
@@ -43,6 +59,13 @@ func _run() -> void:
 		"owned_copy": entries[0].blueprint.duplicate(true)}
 	var original: String = var_to_str(nested)
 	_expect(old_failures > 0, "Regression no longer detects the unconditional full-precision writer.")
+	_expect(_canonical_tail_y(witness) == "-0.00734053691849113", "The native companion fixture lost its rounding-sensitive tail position.")
+	_expect(Atomic.write_serialized(OLD_PATH, JSON.stringify(witness, "", true, true), false) == OK, "Could not store the unconditional writer's bytes.")
+	var old_entry := Atomic.parse_dictionary(FileAccess.get_file_as_string(OLD_PATH))
+	_expect(old_entry.get("body_evidence", {}).get("source_sha256") == hashes[witness.id]
+		and _canonical_tail_y(old_entry) == "-0.00734053691849112"
+		and Evidence.fingerprint(old_entry) != hashes[witness.id] and not Evidence.validate(old_entry).is_empty(),
+		"Unconditional full precision did not invalidate this companion's unchanged proof.")
 	_expect(Atomic.write(PATH, nested, false) == OK, "Combined JSON could not be stored.")
 	_expect(var_to_str(nested) == original, "Serialization mutated the source body/campaign.")
 	for revision in range(3):
@@ -68,6 +91,11 @@ func _run() -> void:
 	_expect(code == 0 and str(output).contains("FROZEN_BODY_SERIALIZATION_PASSED"), "Cold-load regression failed: " + str(output))
 	print("FROZEN_BODY_SERIALIZATION_EVIDENCE ", JSON.stringify({"entries":entries.size(), "old_writer_rejections":old_failures, "checks":checks}))
 	await _finish()
+func _canonical_tail_y(entry: Dictionary) -> String:
+	var tail: Dictionary = entry.blueprint.parts.back()
+	if tail.part_id != "tail_balance": return ""
+	# Apply the same numeric normalization as the historical evidence hash.
+	return JSON.stringify(JSON.parse_string(JSON.stringify(tail.position["$vector3"][1])))
 func _coordinates() -> Dictionary:
 	return {"position": [149597870700.03125, -1000000000000.125, 6371000.123456789],
 		"u": 0.12345678901234567, "v": -0.9876543210987654, "tiny": 1.2345678901234567e-12}
