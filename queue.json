@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 132,
+  "revision": 133,
   "paused": false,
-  "intake_since_utc": "2026-12-01T22:17:01.835Z",
+  "intake_since_utc": "2026-12-01T22:55:49Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M6/M7PR299main5651 accepted; FieldPR300 f688wholeCIrunning. D4a07/f308candidatepublished,14focusedactualPASSpreUIDTree421; newplowmodel64checks includingcold/material/needs/blockedresume PASS. FouractualengineUIDscommitted. Nextcurrentimport/native420/oldField1reader; noD4acceptedfunction/mergeclaim.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:54:59Z",
+      "updated_at": "2026-12-01T22:55:49Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -877,7 +877,7 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Actual currentimport thennative420 physicaljointchain andrealoldField1reader rejection. Preserveoriginals; FieldPR300CIcontinued.",
+          "next": "Actual native420, preservealloriginals, thenpriorField1reader actualField2refusal beforevalidbackup. WholeCI/mainerge stillrequired.",
           "branch": "feature/d4-plow-recovered-20261201",
           "head_sha": "a07a5f31251e48aa655f2bfcb9c18ca7fe51559e",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
@@ -1086,10 +1086,27 @@
             ],
             "manifest_sha256": "f79ca80b6494b1fdbc6e7c164539a2c9372ec1014e66c768ef7ee5498b3c9cf9",
             "originals_pending": "history/USER-0007/d4/focused-originals/"
+          },
+          "actual_current_import": {
+            "passed": true,
+            "local_head": "32c52c231778d2092880549f156e19afa6887466",
+            "remote_head": "a07a5f31251e48aa655f2bfcb9c18ca7fe51559e",
+            "tree": "f3086ffcbaa34377584b18120803526be5de2815",
+            "source_sha256": "68c0d63c73d2f8a419f4d696cb2f76700232e08f7bafed5b0080c53bda651723",
+            "source_physical_missing": 0,
+            "import_seconds": 6.529,
+            "art_seconds": 5.076,
+            "unchanged": true
+          },
+          "native": {
+            "status": "about_to_start",
+            "limit_seconds": 420,
+            "tree": "f3086ffcbaa34377584b18120803526be5de2815",
+            "case": "Actual4wood2fiber/15simsec paidplow, realD1draught/handler/harness/soilphysicalwork, blocked/no-credit, failedD2save/coldresume/8cells/future3/reload/fourDEEN1920freshdraw."
           }
         }
       ],
-      "next_step": "Actual currentimport thennative420 physicaljointchain andrealoldField1reader rejection. Preserveoriginals; FieldPR300CIcontinued.",
+      "next_step": "Actual native420, preservealloriginals, thenpriorField1reader actualField2refusal beforevalidbackup. WholeCI/mainerge stillrequired.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1421,7 +1438,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:54:59Z",
+    "updated_at": "2026-12-01T22:55:49Z",
     "last_projection_revision": 131
   }
 }

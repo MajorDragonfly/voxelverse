@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "local_head": "32c52c231778d2092880549f156e19afa6887466",
+  "remote_head": "a07a5f31251e48aa655f2bfcb9c18ca7fe51559e",
+  "tree": "f3086ffcbaa34377584b18120803526be5de2815",
+  "source_sha256": "68c0d63c73d2f8a419f4d696cb2f76700232e08f7bafed5b0080c53bda651723",
+  "source_physical_missing": 0,
+  "import_seconds": 6.529,
+  "art_seconds": 5.076,
+  "unchanged": true
+}
