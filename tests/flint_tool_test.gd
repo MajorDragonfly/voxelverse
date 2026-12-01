@@ -50,6 +50,10 @@ func _run() -> void:
 	worker.erase("resource_source_id")
 	_expect(admitted == 2 and data.stock.wood == 3 and data.stock.flint == 2, "Arrived finite materials missing.")
 	_expect(Tribe.order_costs(data).tool == {"wood": 3, "flint": 2}, "New radial command did not request flint.")
+	for version: int in [5, 7]:
+		var unsupported: Dictionary = data.duplicate(true)
+		unsupported.economy.schema = version
+		_expect(Tribe.order_costs(unsupported).tool.is_empty(), "Unsupported radial format fell back to stone.")
 	_legacy_tools(body, campaign)
 	var pristine: Dictionary = data.duplicate(true)
 	data.project = Tribe.Housing.tool_project(data)
@@ -101,7 +105,7 @@ func _legacy_tools(body: Dictionary, campaign: Dictionary) -> void:
 	_expect(not Tribe.upgrade(old) and old == paid and Tribe.validate(old, body, campaign).is_empty(), "Already owned tool changed on upgrade.")
 
 func _corrupt_tool(body: Dictionary, campaign: Dictionary) -> void:
-	for mode: String in ["missing", "duplicate", "progress", "recipe", "control", "guard"]:
+	for mode: String in ["missing", "duplicate", "progress", "recipe", "control", "guard", "shape"]:
 		var copy: Dictionary = body.duplicate(true)
 		match mode:
 			"missing": copy.tribe.project.materials.flint -= 1
@@ -110,6 +114,7 @@ func _corrupt_tool(body: Dictionary, campaign: Dictionary) -> void:
 			"recipe": copy.tribe.project.tool_recipe = 2
 			"control": copy.tribe.project.control.schema = 3
 			"guard": copy.tribe.project.control.schema = 1
+			"shape": copy.tribe.project.control = "invalid"
 		_expect(not Tribe.validate(copy.tribe, copy, campaign).is_empty(), "Invalid tool case accepted: " + mode)
 		if mode in ["recipe", "control"]: _expect(Construction.unsupported(copy.tribe), "Future tool not protected: " + mode)
 

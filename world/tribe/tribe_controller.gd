@@ -705,6 +705,7 @@ func _construction_problem(order: String, data: Dictionary) -> String:
 		return "Schließe zuerst die laufende Arbeit ab."
 	if data.project.is_empty():
 		var costs: Dictionary = Model.order_costs(data)
+		if order == "tool" and costs.tool.is_empty(): return "Nicht unterstützter Werkzeugvertrag."
 		for resource: String in costs[order]:
 			if int(data.stock[resource]) < int(costs[order][resource]):
 				return "Es fehlen eingelagerte Materialien: %d %s." % [costs[order][resource], Economy.TITLES[resource]]

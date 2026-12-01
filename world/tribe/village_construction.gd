@@ -112,6 +112,7 @@ static func validate(data: Dictionary) -> String:
 	if (project.has("control") or project.has("attempt_id")) and unsupported(data): return "Baustellensteuerung benötigt einen unterstützten Wirtschaftsvertrag."
 	if project.has("attempt_id") and not Economy.text_id(project.attempt_id): return "Ungültiger Bauversuch."
 	if project.has("tool_recipe"):
+		if not project.get("control") is Dictionary: return "Ungültiger Werkzeugschutzvertrag."
 		if project.tool_recipe != 1 or project.get("control", {}).get("schema") != SCHEMA or project.get("kind") != "tool" or data.get("economy", {}).get("schema", 0) != 6 or project.get("id") != Housing.Ids.scoped("craft", data.id, "tool") or project.get("position") != data.anchor or project.get("entrance") != data.anchor:
 			return "Ungültiger Feuerstein-Werkzeugauftrag."
 	if not project.has("control"): return ""

@@ -22,9 +22,10 @@ const GARDEN_CAPACITY: int = 8
 
 static func order_costs(data: Dictionary) -> Dictionary:
 	var current: Dictionary = COSTS.duplicate()
-	# Planar legacy fixtures have no admitted finite surface flint contract.
-	if data.get("anchor") is Dictionary and data.get("economy", {}).get("schema") == 6:
-		current.tool = Housing.TOOL_COSTS
+	# Only the supported planar address format keeps new legacy commands.
+	# Unknown radial/economy formats must not silently fall back to stone.
+	if not data.get("anchor") is Array:
+		current.tool = Housing.TOOL_COSTS if data.get("anchor") is Dictionary and data.get("economy", {}).get("schema") == 6 else {}
 	return current.merged(Economy.COSTS)
 
 static func create(home: Dictionary, campaign: Dictionary, player: Dictionary, sites: Dictionary) -> Dictionary:
