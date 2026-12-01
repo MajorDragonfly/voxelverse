@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "in_progress",
+  "source": {
+    "available": true,
+    "commit": "0cc3e2c34037990535672b626601aac535ab2467",
+    "tree": "062f512579ac40e852ed617006edde879f5fea35",
+    "tracked_worktree_dirty": true,
+    "index_sha256": "74fb7273c0062996ec6b77692f84fae96f3a0b25c94930b4d3be771c16b2a19d",
+    "source_sha256": "94b17a5b944eba49cc05a1ffb2d1b9e41b9b8734e6927d70a685d6fe42d935cf",
+    "complete": true,
+    "file_count": 10018,
+    "bytes": 916021300,
+    "bytes_hashed": 916021300,
+    "seconds": 2.1123
+  },
+  "manifest": {
+    "path": "source-files-start.jsonl",
+    "sha256": "5c6ace76ae648e973f0cd557a682175299bee5db0643b410d674621c5b9f36ca"
+  }
+}
