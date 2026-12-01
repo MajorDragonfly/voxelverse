@@ -557,7 +557,7 @@ func refresh() -> void:
 	_goal.text = Text.text("TRIBE_GOAL_START")
 	if int(data["tools"]) > 0:
 		_goal.text = Text.text("TRIBE_GOAL_TOOL")
-	elif int(stock["wood"]) >= 3 and int(stock["stone"]) >= 2:
+	elif int(stock["wood"]) >= 3 and int(stock.get("flint", 0)) >= 2:
 		_goal.text = Text.text("TRIBE_GOAL_MATERIAL")
 	if not data["project"].is_empty():
 		var kind: String = data["project"]["kind"]

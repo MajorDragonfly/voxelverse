@@ -704,7 +704,7 @@ func _construction_problem(order: String, data: Dictionary) -> String:
 	if not data.project.is_empty() and data.project.kind != order:
 		return "Schließe zuerst die laufende Arbeit ab."
 	if data.project.is_empty():
-		var costs: Dictionary = Model.COSTS.merged(Economy.COSTS)
+		var costs: Dictionary = Model.order_costs(data)
 		for resource: String in costs[order]:
 			if int(data.stock[resource]) < int(costs[order][resource]):
 				return "Es fehlen eingelagerte Materialien: %d %s." % [costs[order][resource], Economy.TITLES[resource]]
@@ -732,7 +732,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 			if navigation.route(actors[identity].global_position, destination).is_empty():
 				status = "Mindestens ein ausgewählter Bewohner erreicht diesen Ort nicht."
 				return false
-	var costs: Dictionary = Model.COSTS.merged(Economy.COSTS)
+	var costs: Dictionary = Model.order_costs(data)
 	if order in costs:
 		var problem: String = _construction_problem(order, data)
 		if not problem.is_empty():
@@ -748,7 +748,9 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 			for kind: String in costs[order]:
 				data["stock"][kind] -= costs[order][kind]
 			data["project"] = {"kind": order, "progress": 0.0}
-			if order in Housing.BUILDS:
+			if order == "tool" and costs.tool.has("flint"):
+				data["project"] = Housing.tool_project(data)
+			elif order in Housing.BUILDS:
 				var index: int = data["husbandry"]["pens"].size() if order in Housing.ANIMAL_SITES else data["housing"]["homes"].size()
 				data["project"].merge(Housing.site(data, order, Space.encode(self, destination), index))
 				data["project"]["materials"] = costs[order].duplicate()

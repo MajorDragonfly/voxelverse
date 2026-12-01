@@ -3169,8 +3169,8 @@
     },
     {
       "key": "TRIBE_ORDER_TOOL",
-      "de": "Werkzeug · 3 Holz / 2 Stein",
-      "en": "Tool · 3 wood / 2 stone"
+      "de": "Werkzeug · 3 Holz / 2 Feuerstein",
+      "en": "Tool · 3 wood / 2 flint"
     },
     {
       "key": "TRIBE_ORDER_HUT",
@@ -9074,13 +9074,13 @@
     },
     {
       "key": "GUIDE_HINT_TRIBE_TOOL",
-      "de": "Lagere 3 Holz und 2 Stein ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug.",
-      "en": "Store 3 wood and 2 stone, then order the tool under “Build”."
+      "de": "Lagere 3 Holz und 2 Feuerstein aus örtlichen Fundstellen ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug.",
+      "en": "Store 3 wood and 2 flint gathered from local sources, then order the tool under “Build”."
     },
     {
       "key": "GUIDE_DETAIL_TRIBE_TOOL",
-      "de": "Wähle mindestens einen Bewohner als Arbeiter aus. Die Herstellung findet am Dorfplatz statt; warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht.",
-      "en": "Select at least one resident as a worker. Crafting happens at the village square; wait for it to finish. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
+      "de": "Wähle mindestens einen Bewohner als Arbeiter aus. Die reservierten Materialien werden einzeln zum Dorfplatz getragen; erst nach der Anlieferung wird das Werkzeug hergestellt. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht.",
+      "en": "Select at least one resident as a worker. Reserved materials are carried individually to the village square; crafting starts after delivery. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
     },
     {
       "key": "GUIDE_STEP_TRIBE_PLACE",

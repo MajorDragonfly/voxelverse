@@ -1900,7 +1900,7 @@ msgid "TRIBE_ORDER_SUPPLY"
 msgstr "Maintain food supply"
 
 msgid "TRIBE_ORDER_TOOL"
-msgstr "Tool · 3 wood / 2 stone"
+msgstr "Tool · 3 wood / 2 flint"
 
 msgid "TRIBE_ORDER_HUT"
 msgstr "Place hut · 6 wood / 3 stone"
@@ -5443,10 +5443,10 @@ msgid "GUIDE_STEP_TRIBE_TOOL"
 msgstr "Make a stone tool"
 
 msgid "GUIDE_HINT_TRIBE_TOOL"
-msgstr "Store 3 wood and 2 stone, then order the tool under “Build”."
+msgstr "Store 3 wood and 2 flint gathered from local sources, then order the tool under “Build”."
 
 msgid "GUIDE_DETAIL_TRIBE_TOOL"
-msgstr "Select at least one resident as a worker. Crafting happens at the village square; wait for it to finish. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
+msgstr "Select at least one resident as a worker. Reserved materials are carried individually to the village square; crafting starts after delivery. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
 
 msgid "GUIDE_STEP_TRIBE_PLACE"
 msgstr "Place a building"

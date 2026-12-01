@@ -1900,7 +1900,7 @@ msgid "TRIBE_ORDER_SUPPLY"
 msgstr "Versorgung sichern"
 
 msgid "TRIBE_ORDER_TOOL"
-msgstr "Werkzeug · 3 Holz / 2 Stein"
+msgstr "Werkzeug · 3 Holz / 2 Feuerstein"
 
 msgid "TRIBE_ORDER_HUT"
 msgstr "Hütte setzen · 6 Holz / 3 Stein"
@@ -5443,10 +5443,10 @@ msgid "GUIDE_STEP_TRIBE_TOOL"
 msgstr "Ein Steinwerkzeug herstellen"
 
 msgid "GUIDE_HINT_TRIBE_TOOL"
-msgstr "Lagere 3 Holz und 2 Stein ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug."
+msgstr "Lagere 3 Holz und 2 Feuerstein aus örtlichen Fundstellen ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug."
 
 msgid "GUIDE_DETAIL_TRIBE_TOOL"
-msgstr "Wähle mindestens einen Bewohner als Arbeiter aus. Die Herstellung findet am Dorfplatz statt; warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht."
+msgstr "Wähle mindestens einen Bewohner als Arbeiter aus. Die reservierten Materialien werden einzeln zum Dorfplatz getragen; erst nach der Anlieferung wird das Werkzeug hergestellt. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht."
 
 msgid "GUIDE_STEP_TRIBE_PLACE"
 msgstr "Ein Gebäude platzieren"

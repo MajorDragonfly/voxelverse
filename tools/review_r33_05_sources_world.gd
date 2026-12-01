@@ -157,6 +157,7 @@ func _run() -> void:
 	if not directory.is_empty(): Atomic.write(directory.path_join("source-ledger.json"), {"events": ledger, "final": body.tribe,
 		"renderer": RenderingServer.get_current_rendering_method(), "device": RenderingServer.get_video_adapter_name(),
 		"physical_review_time_scale": 2.0, "target_pc_acceptance": false}, false)
+	await _craft_first_flint_tool(tribe)
 	await _done_local()
 
 func _draw_local(tribe: Node, source: Dictionary) -> String:
@@ -208,3 +209,61 @@ func _done_local() -> void:
 	for failure: String in failures: push_error(failure)
 	if failures.is_empty(): print("R33_05_LOCAL_WORLD_PASSED: actual source clicks, finite terrain objects, physical pickup/arrival, two areas, rollback and certified far return.")
 	await preload("res://core/runtime_shutdown.gd").finish(tree, 0 if failures.is_empty() else 1)
+
+func _craft_first_flint_tool(tribe: Node) -> void:
+	# Continue the SAME actual source campaign after its existing near/far
+	# assertions. No source, stock, position or construction result is invented.
+	tribe.set_physics_process(true)
+	await _until(func() -> bool: return tribe.is_active() and not tribe.navigation.pending, 30000)
+	_expect(tribe.is_active(), "Craft continuation controller was not ready.")
+	if not tribe.is_active(): return
+	Engine.time_scale = 2.0
+	tribe.select_all()
+	_expect(tribe.issue_order("move", tribe.anchor()), "Craft workers could not return from existing source scenario.")
+	await _until(func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 30000)
+	tribe.select_member(tribe.village().members[1].id)
+	_expect(tribe.issue_order("wood"), "Craft wood gathering failed.")
+	await _until(func() -> bool: return tribe.village().stock.wood >= 3, 40000)
+	_expect(tribe.village().stock.wood >= 3, "Craft wood never physically reached storage.")
+	_expect(tribe.issue_order("wait"), "Could not stop gathered craft wood.")
+	var extra: String = ""
+	for source: Dictionary in Sources.entries(tribe.village()).values():
+		if source.resource_id == "flint" and source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source):
+			extra = source.id
+			break
+	_expect(extra != "", "No unconsumed reachable second finite flint exists.")
+	if extra == "": return
+	var ui: VBoxContainer = tribe.panel._resource_area
+	tribe.panel._tabs.current_tab = tribe.panel._tabs.get_tab_idx_from_control(tribe.panel._work_page)
+	ui.select_source(extra)
+	await _click(ui._add, tribe)
+	await _until(func() -> bool: return tribe.village().stock.flint == 2, 75000)
+	_expect(tribe.village().stock.flint == 2 and Sources.get_source(tribe.village(), extra).remaining == 0, "Second finite flint did not arrive before craft.")
+	if tribe.village().stock.flint != 2: return
+	tribe.set_physics_process(false)
+	tribe.select_all()
+	tribe.panel._tabs.current_tab = tribe.panel._tabs.get_tab_idx_from_control(tribe.panel._build_page)
+	var paid: Dictionary = tribe.village().stock.duplicate()
+	var before: Dictionary = tribe.village().duplicate(true)
+	var committed: String = FileAccess.get_file_as_string(saves.save_path)
+	DirAccess.make_dir_absolute(saves.save_path + ".tmp")
+	await _click(tribe.panel._buttons["tool"], tribe)
+	_expect(tribe.village() == before and FileAccess.get_file_as_string(saves.save_path) == committed, "Failed craft save lost materials or altered checkpoint.")
+	DirAccess.remove_absolute(saves.save_path + ".tmp")
+	await _click(tribe.panel._buttons["tool"], tribe)
+	_expect(tribe.village().project.get("tool_recipe") == 1 and tribe.village().project.control.schema == 2, "Real tool button did not create protected current material recipe.")
+	_expect(tribe.village().stock.wood == paid.wood - 3 and tribe.village().stock.flint == paid.flint - 2 and tribe.village().stock.stone == paid.stone, "Craft reservation used stone, free goods or duplicate charges.")
+	tribe.set_physics_process(true)
+	await _until(func() -> bool: return tribe.village().members.any(func(m: Dictionary) -> bool: return m.construction_id != ""), 10000)
+	tribe.set_physics_process(false)
+	_expect(tribe.village().members.any(func(m: Dictionary) -> bool: return m.construction_id != "") and tribe.village().tools == 0, "Actual residents skipped reserved material cargo.")
+	var held: String = Migration.fingerprint(tribe.village())
+	_expect(saves.save_now() and saves.load_now(), "Physical held tool save/reload failed: " + saves.last_error)
+	_expect(Migration.fingerprint(state.get_current_body_record().tribe) == held, "Reload changed held craft materials or work.")
+	tribe.set_physics_process(true)
+	await _until(func() -> bool: return tribe.is_active() and not tribe.navigation.pending, 30000)
+	await _until(func() -> bool: return tribe.village().tools == 1, 30000)
+	_expect(tribe.village().tools == 1 and tribe.village().project.is_empty() and tribe.village().stock.flint == 0, "Actual arrived-material craft did not finish exactly one tool.")
+	_expect(saves.save_now() and saves.load_now() and state.get_current_body_record().tribe.tools == 1, "Completed real tool did not survive save/reload.")
+	print("FLINT_TOOL_WORLD_PASSED: gathered wood + two distinct finite flints, actual source-worker/tool UI, failed-save rollback, resident material cargo, held reload and one completed tool.")
+	Engine.time_scale = 1.0

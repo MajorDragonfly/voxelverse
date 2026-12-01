@@ -7,6 +7,7 @@ const KINDS: Array[String] = ["hut", "tent"]
 const ANIMAL_SITES: Array[String] = ["pen", "laying_site"]
 const BUILDS: Array[String] = ["hut", "tent", "pen", "laying_site"]
 const COSTS: Dictionary = {"hut": {"wood": 6, "stone": 3}, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}}
+const TOOL_COSTS: Dictionary = {"wood": 3, "flint": 2}
 const BEDS: Dictionary = {"hut": 2, "tent": 1}
 const MAX_RESIDENTS: int = 6
 const MAX_HOMES: int = 6
@@ -62,10 +63,18 @@ static func supplied(project: Dictionary) -> bool:
 	return true
 
 static func material_project(project: Dictionary) -> bool:
-	return project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
+	return (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
 
 static func construction_costs(project: Dictionary) -> Dictionary:
+	if project.get("kind") == "tool" and project.has("tool_recipe"): return TOOL_COSTS
 	return COSTS.get(project.get("kind"), Economy.COSTS.get(project.get("kind"), {}))
+
+static func tool_project(data: Dictionary) -> Dictionary:
+	# New orders use arrived material cargo. Unmarked saved tool projects keep
+	# the original prepaid wood/stone contract and are never reinterpreted.
+	return {"kind": "tool", "tool_recipe": 1, "control": {"schema": 2, "state": "active"}, "id": Ids.scoped("craft", data.id, "tool"),
+		"position": data.anchor.duplicate(true), "entrance": data.anchor.duplicate(true),
+		"progress": 0.0, "materials": TOOL_COSTS.duplicate(), "delivered_materials": {"wood": 0, "flint": 0}}
 
 static func growth_blocker(data: Dictionary) -> String:
 	var count: int = data["members"].size()
@@ -155,7 +164,7 @@ static func validate(data: Dictionary) -> String:
 				return "Baumaterial fehlt oder wurde vervielfacht."
 			# remaining includes finite local sources; use their canonical initial
 			# quantity on the same budget side, without a second source ledger.
-			var budget: int = (48 if kind in ["wood", "stone"] else 0) + int(data["economy"]["produced"][kind]) + Economy.LocalSources.initial(data, kind)
+			var budget: int = (48 if kind in ["wood", "stone"] else 0) + int(data["economy"]["produced"].get(kind, 0)) + Economy.LocalSources.initial(data, kind)
 			if Economy.remaining(data, kind) + Economy.goods(data, kind) + int(costs[kind]) - refunded > budget + Economy.Freight.net(data, kind):
 				return "Reserviertes Baumaterial wurde zusätzlich ins Lager gebucht."
 		if float(project["progress"]) > 0 and project.get("control", {}).get("state") != "recovering" and not supplied(project):

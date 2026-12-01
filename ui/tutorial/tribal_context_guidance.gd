@@ -61,7 +61,7 @@ static func resolve(progress: RefCounted, context: Dictionary) -> Dictionary:
 	if step in ["tribe_tool", "tribe_place", "tribe_finish"]:
 		var kind: String = str(context.get("placement", ""))
 		if kind.is_empty(): kind = "tool" if int(data.tools) == 0 else "forester"
-		var costs: Dictionary = Model.COSTS.merged(Economy.COSTS).get(kind, {})
+		var costs: Dictionary = Model.order_costs(data).get(kind, {})
 		for resource: String in costs:
 			var deficit: int = int(costs[resource]) - int(data.stock.get(resource, 0))
 			if deficit > 0:
