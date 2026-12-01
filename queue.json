@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 129,
+  "revision": 130,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:17:01.835Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
       "head_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
       "pr": 300,
-      "checkpoint": "PR299verifiedmain5651; allfourM6/M7technicalinputs/tools/benchsubstagesDONE(296actuallymerged/297closedstackedinputancestor/298prior). USER7NOTdone. FieldPR300actualcurrentf688/b255 onmain5651, native312.885+oldreader4.579+currentcodeTree0ee accepted; metadataonlyonce/currentwhole306CIrunning. D4sourceModela357+Runtime8d556 actualGitbundlesdurable/UNVERIFIED; combineRootbeforeactualenginechecks. TargetPC/M10/GFX290preserved.",
+      "checkpoint": "PR299verifiedmain5651; allfourM6/M7technicalinputs/tools/benchsubstagesDONE(296actuallymerged/297closedstackedinputancestor/298prior). USER7NOTdone. FieldPR300actualcurrentf688/b255 onmain5651, native312.885+oldreader4.579+currentcodeTree0ee accepted; metadataonlyonce/currentwhole306CIrunning. D4sourceModela357+Runtime8d556 actualGitbundlesdurable/UNVERIFIED; combineRootbeforeactualenginechecks. TargetPC/M10/GFX290preserved. Executorreplacement538455ec50f8 rolledworkspaceback19:44; latestD4replaydeltasdurable, noD4validationclaimed.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:33:04.584Z",
+      "updated_at": "2026-12-01T22:42:49Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -877,7 +877,7 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "AfterRoottargeted#137assignment Model+Runtimeagreepureports thenimplementinseparatefixed-baseworktrees; NOenginesuntilRootcombinedcleancommit/checkpoint/freehost. No GFX/Bodyauthoring edits.",
+          "next": "Restore durable bundles and exact recorded deltas; assert target trees before combined integration.",
           "branch": "feature/d4-plow-01",
           "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
           "head_note": "Fixedsourcebase only; no D4codepublishedyet. Agentscommit/publishearlyafterselfcontainedstages.",
@@ -915,6 +915,28 @@
             "archive": "history/USER-0007/d4/source-checkpoints/",
             "basis": "74df5e6df673886c3e65963884dcb614d5c28529",
             "scope": "Gitbundlescaptureactualcommits/base-exclusive/source-only. Noengine/actualfunctionacceptanceyet;donotassumelocalprocessfiles."
+          },
+          "recovery": {
+            "status": "RECORDED_REPLAY_DURABLE_NOT_RESTORED",
+            "model": {
+              "base": "a357126e1f91a2bb49e46cb106603cc192ee62de",
+              "target": "4393f21c103eee436643045a101bfa4f94aa1a0c",
+              "expected_tree": "e56d14dca529c9d75da40af2eb6e983366d56b9e",
+              "artifact": "history/USER-0007/d4/recovery/model-a357-to-4393.json"
+            },
+            "runtime": {
+              "base": "8d55615ce130c36660f4513c4e759f855982f79f",
+              "target": "25f2efcb313fe83911c5287bbc09667908198546",
+              "expected_tree": "d7fbe98d9de735e0af3f675f4961e951d29e40e0",
+              "artifact": "history/USER-0007/d4/recovery/runtime-8d-to-25f.json"
+            },
+            "environment": {
+              "old_host": "725e51586891",
+              "current_host": "538455ec50f8",
+              "observed_at": "2026-12-01T22:42:49Z",
+              "issue": "Executor vanished and returned with workspace rolled back to ~19:44; run5/run6 absent. Root common integration never confirmed. Rebuild remote bundles/replay and assert exact trees before engines."
+            },
+            "acceptance": "NO D4 engine/compile/native/merge proof. Restore, verify, integrate Field, register two tests once/world420, materialize full source, checkpoint, then actual checks."
           }
         }
       ],
@@ -1250,7 +1272,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:33:04.584Z",
+    "updated_at": "2026-12-01T22:42:49Z",
     "last_projection_revision": 129
   }
 }

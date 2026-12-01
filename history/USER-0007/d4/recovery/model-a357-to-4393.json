@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "exact-recorded-replay",
+  "base_commit": "a357126e1f91a2bb49e46cb106603cc192ee62de",
+  "base_tree": "ebd864f0cd8a1ed277e01f1c53cd02f0878c7ca2",
+  "target_commit": "4393f21c103eee436643045a101bfa4f94aa1a0c",
+  "target_tree": "e56d14dca529c9d75da40af2eb6e983366d56b9e",
+  "changed_paths": [
+    {
+      "path": "tests/field_plow_test.gd",
+      "mode": "100644",
+      "insertions": 21,
+      "deletions": 2
+    }
+  ],
+  "provenance": "Replay text copied exactly from the executed successful tool call immediately before commit4393. No unavailable filesystem read or guessed full file. Apply only to exact durablea357; verify resulting Git tree equals target_tree before asserting full byte identity.",
+  "language": "python3",
+  "replay": "from pathlib import Path\np=Path('tests/field_plow_test.gd');s=p.read_text().replace('\\tvar data: Dictionary = fixture.body.tribe\\n\\tvar resident: Dictionary = data.members[1]\\n\\t_harvest(data, resident, \"wood\", 6)','\\tvar data: Dictionary = fixture.body.tribe\\n\\tfixture.body.village_simulation.owner = \"near\"\\n\\tvar resident: Dictionary = data.members[1]\\n\\t_harvest(data, resident, \"wood\", 6)',1)\ns=s.replace('\\tvar start: Dictionary = Plow.command(data,','\\tvar poor: Dictionary = data.duplicate(true)\\n\\tpoor.stock.wood = 3\\n\\tvar poor_before: String = Atomic.stringify(poor, \"\")\\n\\t_expect(not Plow.command(poor, _plow_request(poor, poor.members[1], \"build\"), {\"near\": true, \"body\": fixture.body}).ok and Atomic.stringify(poor, \"\") == poor_before, \"Rejected paid build changed legacy field or stock\")\\n\\tvar start: Dictionary = Plow.command(data,',1)\ns=s.replace('\\t_expect(not Equipment.command(data, _request(data, resident, \"craft\", {\"kind\": \"wooden_tool\"})).ok, \"Plow handler started concurrent handcraft\")','\\tvar bound_copy: Dictionary = data.duplicate(true)\\n\\tbound_copy.members[1].position = bound_copy.anchor.duplicate(true)\\n\\t_expect(not Equipment.command(bound_copy, _request(bound_copy, bound_copy.members[1], \"return\", {\"slot\": \"tool\"})).ok, \"Bound plow handler changed owned equipment at warehouse\")\\n\\tbound_copy[Field.FIELD].draught = {}\\n\\t_expect(Equipment.command(bound_copy, _request(bound_copy, bound_copy.members[1], \"return\", {\"slot\": \"tool\"})).ok, \"Unbound control could not return actual equipped tool\")')\nneedle='\\tproof = _joint(fixture, 0, -0.49, -0.0875)\\n\\tvar snapshot:';repl='''\\tproof = _joint(fixture, 0, -0.49, -0.0875)\n\\tproof.handler_from = Home.offset_place(proof.handler_to, Vector3(0, 0, 0.1))\n\\tWork.step(data, resident, 1.0, 1.0, [], proof)\n\\t_expect(Field.total_work(data) == before, \"Backward handler movement earned forward soil\")\n\\tproof = _joint(fixture, 0, -0.49, -0.0875)\n\\tproof.stroke_ground_to = Home.offset_place(proof.stroke_ground_to, Vector3(0.2, 0, 0))\n\\tWork.step(data, resident, 1.0, 1.0, [], proof)\n\\t_expect(Field.total_work(data) == before, \"Foreign ground projection certified another soil stroke\")\n\\tproof = _joint(fixture, 0, -0.49, -0.0875)\n\\tvar snapshot:''';assert needle in s;s=s.replace(needle,repl)\ns=s.replace('\\tSimulation.advance(fixture.body, fixture.campaign.elapsed_seconds + 0.25)','\\tfixture.campaign.elapsed_seconds += 0.25\\n\\tSimulation.advance(fixture.body, fixture.campaign.elapsed_seconds)').replace('\\t_expect(Plow.command(data, _plow_request(data, resident, \"resume\"), context).ok','\\tfixture.body.village_simulation.owner = \"near\"\\n\\t_expect(Plow.command(data, _plow_request(data, resident, \"resume\"), context).ok');p.write_text(s)\n"
+}

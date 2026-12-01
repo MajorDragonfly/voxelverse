@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "kind": "exact-recorded-replay",
+  "base_commit": "8d55615ce130c36660f4513c4e759f855982f79f",
+  "base_tree": "21bab6dbadfbce863fc06fce2c19a722cf9dd454",
+  "target_commit": "25f2efcb313fe83911c5287bbc09667908198546",
+  "target_tree": "d7fbe98d9de735e0af3f675f4961e951d29e40e0",
+  "language": "python3",
+  "replay": "from pathlib import Path\np=Path('tests/cultivated_field_world_test.gd');s=p.read_text().replace('tribe[Field.FIELD].schema = 2','tribe[Field.FIELD].schema = Field.SCHEMA + 1');p.write_text(s)\np=Path('world/tribe/tribe_controller.gd');s=p.read_text().replace('\\tvar started: int = Time.get_ticks_usec()\\n\\tfor id: String in selected:', '\\tvar started: int = Time.get_ticks_usec()\\n\\tif order == \"field_plow\":\\n\\t\\tstatus = preload(\"res://core/localization/ui_text.gd\").text(\"PLOW_NEEDS_IMPLEMENT\")\\n\\t\\treturn false\\n\\tfor id: String in selected:\\n\\t\\tif is_instance_valid(field_plow) and field_plow.owns_handler(id):\\n\\t\\t\\tstatus = preload(\"res://core/localization/ui_text.gd\").text(\"PLOW_BUSY\")\\n\\t\\t\\treturn false');p.write_text(s)\np=Path('world/tribe/field_plow_runtime.gd');s=p.read_text().replace('var _proof: Dictionary = {}','var _proof: Dictionary = {}\\nvar _last_tick: int = -1');s=s.replace('func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_delta: float) -> void:\\n\\t_proof.clear()', 'func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_delta: float) -> void:\\n\\tvar interval: int = Engine.get_physics_frames()\\n\\tif interval == _last_tick: return\\n\\t_last_tick = interval\\n\\t_proof.clear()');p.write_text(s)\np=Path('tests/field_plow_world_test.gd');s=p.read_text().replace('tribe.village().project.get(\"kind\") == \"field_plow\" and not tribe.village().has(Field.FIELD)', 'tribe.village().project.get(\"kind\") == \"field_plow\" and tribe.village().get(Field.FIELD, {}).get(\"schema\") == 2 and tribe.village()[Field.FIELD].plow_receipt.is_empty()');p.write_text(s)\n",
+  "provenance": "Runtime agent cached actual executed edit after durable8d bundle. Host rolled back; replay target must be verified by resulting tree. No engine or actual D4 acceptance."
+}
