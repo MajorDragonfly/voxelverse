@@ -1,0 +1,205 @@
+{
+  "passed": true,
+  "command": [
+    "/tmp/voxelverse-validation-editor-pbn1yn4q/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run4-construction-legacy-fix",
+    "--rendering-method",
+    "gl_compatibility",
+    "--resolution",
+    "1280x720",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/equipment_workbench_world_test.gd",
+    "--",
+    "--capture",
+    "/workspace/scratch/c2e0ac7bb64f/run4-bench-framing-final-native/captures"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 253.926,
+  "timeout_seconds": 420,
+  "errors": false,
+  "log_sha256": "9b9df9b01b5d58b48a79b18c5e6f0cbfb5908b653a3a3f46d41e14ba80373921",
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+      "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "338507ce56a8bfca6258f0d2808510e2d373ed43fd168073f984e426bb6a426e",
+      "source_sha256": "5884f12fab1afc67ddc0a2d44f60a7a9cd78df1e92939d43fcc64e30f304f410",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916294240,
+      "bytes_hashed": 916294240,
+      "seconds": 1.5124
+    },
+    "end": {
+      "available": true,
+      "commit": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+      "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "338507ce56a8bfca6258f0d2808510e2d373ed43fd168073f984e426bb6a426e",
+      "source_sha256": "5884f12fab1afc67ddc0a2d44f60a7a9cd78df1e92939d43fcc64e30f304f410",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916294240,
+      "bytes_hashed": 916294240,
+      "seconds": 2.7309
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "e8b6f7b09748ecc420e972726a938ce3cd1e16355b0c8248ac7a5eb2b1526ff1"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "e8b6f7b09748ecc420e972726a938ce3cd1e16355b0c8248ac7a5eb2b1526ff1"
+      }
+    },
+    "observations": [
+      {
+        "after": "native sphere bench/cold continuation completed or failed",
+        "source": {
+          "available": true,
+          "commit": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+          "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "338507ce56a8bfca6258f0d2808510e2d373ed43fd168073f984e426bb6a426e",
+          "source_sha256": "5884f12fab1afc67ddc0a2d44f60a7a9cd78df1e92939d43fcc64e30f304f410",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916294240,
+          "bytes_hashed": 916294240,
+          "seconds": 2.7309
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "cached_import": {
+    "manifest": "/workspace/scratch/c2e0ac7bb64f/run4-bench-framing-final-import/results.json",
+    "sha256": "14111dd9315bd6dab16bdbad59637643a902f95e81f8f0ee6338f88cea61d72f",
+    "source_manifest_sha256": "e8b6f7b09748ecc420e972726a938ce3cd1e16355b0c8248ac7a5eb2b1526ff1",
+    "source_commit": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+    "source_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+    "source_sha256": "5884f12fab1afc67ddc0a2d44f60a7a9cd78df1e92939d43fcc64e30f304f410",
+    "differences": [],
+    "scope": "Actual successful import on exact unchanged full source/resources; no duplicate import"
+  },
+  "images": {
+    "bench-held-de": {
+      "bytes": 1119243,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b7d2f77fabb26765d091bdc4b1604cd6adfbb75212e202ef935658782d160dab"
+    },
+    "bench-held-en": {
+      "bytes": 1117855,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8b9ffe06893bf520d645f490efe048f16b850efad71147902d185f9abc516684"
+    },
+    "bench-held-actions-de": {
+      "bytes": 1119243,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b7d2f77fabb26765d091bdc4b1604cd6adfbb75212e202ef935658782d160dab"
+    },
+    "bench-held-actions-en": {
+      "bytes": 1117855,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8b9ffe06893bf520d645f490efe048f16b850efad71147902d185f9abc516684"
+    },
+    "bench-completed-de": {
+      "bytes": 1192159,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "17da80c6809b7375784279adfa0ad22397135969a9955eae05ddd5429c4d878f"
+    },
+    "bench-completed-en": {
+      "bytes": 1190037,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9600874163e95ca6298a120a44d9bfbd14697478c1d3f22981b2f80bcefb3203"
+    },
+    "bench-craft-paused-actions-de": {
+      "bytes": 1134998,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4a28c20fb32a48a492e0f77a5941e15c382c5296fcf6f889cdde576ab22feb84"
+    },
+    "bench-craft-paused-actions-en": {
+      "bytes": 1132881,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b910faf99f3f89432f62c3743a90f11899ab6bf9a285bfa8289fb009ca892745"
+    }
+  },
+  "native_views": {
+    "bench-held-de": {
+      "body_fingerprint": "b6c506000269754398d9d044ed59fe0f786c6c94f18dc1fc9d5f27bb03297e0b",
+      "actual_native_draws": 4
+    },
+    "bench-held-en": {
+      "body_fingerprint": "b6c506000269754398d9d044ed59fe0f786c6c94f18dc1fc9d5f27bb03297e0b",
+      "actual_native_draws": 4
+    },
+    "bench-held-actions-de": {
+      "body_fingerprint": "b6c506000269754398d9d044ed59fe0f786c6c94f18dc1fc9d5f27bb03297e0b",
+      "actual_native_draws": 4
+    },
+    "bench-held-actions-en": {
+      "body_fingerprint": "b6c506000269754398d9d044ed59fe0f786c6c94f18dc1fc9d5f27bb03297e0b",
+      "actual_native_draws": 4
+    },
+    "bench-completed-de": {
+      "body_fingerprint": "b30428df816e42d0ad1435143ad15d329a1f03abc29c17726000c3fa25143091",
+      "actual_native_draws": 4
+    },
+    "bench-completed-en": {
+      "body_fingerprint": "b30428df816e42d0ad1435143ad15d329a1f03abc29c17726000c3fa25143091",
+      "actual_native_draws": 4
+    },
+    "bench-craft-paused-actions-de": {
+      "body_fingerprint": "e85b95fd41209db79892e454fcfb78785dcc332978aa7b504172b91c93ec65b4",
+      "actual_native_draws": 4
+    },
+    "bench-craft-paused-actions-en": {
+      "body_fingerprint": "e85b95fd41209db79892e454fcfb78785dcc332978aa7b504172b91c93ec65b4",
+      "actual_native_draws": 4
+    }
+  },
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run4-bench-framing-final-native/isolated-user",
+  "environment": {
+    "DISPLAY": "127.0.0.1:269",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2"
+  },
+  "scope": "Actual regular sphere resident handwork, original escrow and cancel, pause, save rollback, actual native cold-process continuation/equip/completed reload/future guard; eight full-world1920x1080 DE/EN views with body fingerprints and actual draw receipts. Not target-PC acceptance or FPS proof."
+}

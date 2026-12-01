@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 114,
+  "revision": 115,
   "paused": false,
-  "intake_since_utc": "2026-12-01T21:10:00.991Z",
+  "intake_since_utc": "2026-12-01T21:21:13.567Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "head_sha": "69c06fbc4043c8b07320e37e124073ed492b1de6",
       "pr": null,
-      "checkpoint": "M6/M7 actualruntimefreight passed272.382/420s,8DEENsplitviews/nativecoldarrival/reload/conservation,source321unchanged. FinalQAonly2testfiles4f4e/c53;freshimport10.637s/art5.485passed5884f12f/sourcecomplete. Actualbench420framingcounter startsnow;currentCI/gatespending,no merge. M7fieldproduction+actualworldtests/routeendpointfix separateownworktree,notyetdelivered.",
+      "checkpoint": "M6/M7 PR299final4f4e/c53 actualbenchPASS253.926/420s/8correctDEENviews+nativecold/reload/futureguard;freightPASS272.382source321scoped/runtimeunchanged;PR299currentfullCI/gatespending. IndependentM7field69c06/tree63ef cleanpublished;physicalfull10048files/0missing restoredBEFOREengines; newactualfreshimport180/art120+14focused startsaftercheckpoint. NoM7/D4/overallcompletion.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:17:52.553Z",
+      "updated_at": "2026-12-01T21:21:13.567Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -683,7 +683,21 @@
           "tree": "63efcb2a6ae8153a9c649dd057b05e4945c6cadf",
           "dependency_pr": 299,
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
-          "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup."
+          "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
+          "actual_preflight": {
+            "status": "checkpoint_before_fresh_import_and14focused",
+            "source_sha256": "f84baa7d463c35c6054882d937da183d73a2b779285dd5233eeeea9504fcaba3",
+            "file_count": 10048,
+            "missing": 0,
+            "bytes": 916336712,
+            "comparison": "Exactly25declaredfieldpaths differ vsfull52a/c53;10023remainingactualfiles+assets/fixturesidentical.",
+            "materialization": "Beforeengines6934inheritedsparseart/review+docs/evidencefiles854926946bytesrestoredbycopyfromsameGitblob/mode; earlier61MBprofilehistoricalINVALID/noengine.",
+            "focused_tests": 14,
+            "import_budget": 180,
+            "art_budget": 120,
+            "native_budget": 420,
+            "full_ci": "notstartedfieldPRyet;PR299dependencycurrentwholeCIrunning"
+          }
         }
       ],
       "next_step": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
@@ -928,7 +942,7 @@
           ],
           "static": "304tests/18contracts/2804messages pass",
           "runtime_unchanged": true,
-          "actual_current_counter": "Checkpointed actualnativebench420/eight1920views+nativecold/futureguard on final52a/c53;freshimportoncepassed;no9/36duplicate.",
+          "actual_current_counter": "PASS finalnative253.926/420s/eight1920x1080 views+actualnativecold/finalreload/futureguard/sourcec53stable",
           "construction_original_failure": "PR29911a source1 job142973967515: stalefixture newtool0flint→Details.empty→tracks_transport invalidaccess,420.061. Preservepaidlegacycase by explicitconservedpaidwood3stone2 fixture; original30s/420/assertions unchanged.",
           "bench_capture_fix": "Afteractual1920resize6frames,re-scroll intendedprogress/actions/equipment,4layoutframes,clip+viewport+translateditemassert immediatelybeforeoriginalfresh3Ddraw. Actualcounterrequired.",
           "source_bundle": "history/USER-0007/run4/run4-construction-legacy-fix.bundle",
@@ -937,7 +951,13 @@
           "actual_import_passed": true,
           "actual_import_seconds": 10.637,
           "actual_art_seconds": 5.485,
-          "source_sha256": "5884f12fab1afc67ddc0a2d44f60a7a9cd78df1e92939d43fcc64e30f304f410"
+          "source_sha256": "5884f12fab1afc67ddc0a2d44f60a7a9cd78df1e92939d43fcc64e30f304f410",
+          "bench_passed": true,
+          "bench_seconds": 253.926,
+          "bench_log_sha256": "9b9df9b01b5d58b48a79b18c5e6f0cbfb5908b653a3a3f46d41e14ba80373921",
+          "visual_accepted": true,
+          "root_visual_review": "BothpreviouslyomittedcompletedDE+EN actualStone tool#1 nowfullyvisible; independentagentall8progress/actions/equipmentreadable.",
+          "archive_pending": "15,743,548bytes SHA797c04b9a94c80a3746a7db23078429323ac3ac3f567f10b9a496f317ec9d9ed;23blobpartsuploading;1268retainedprofilefiles"
         },
         "current_bench_functional_originals": "history/USER-0007/run4/bench-functional-originals/manifest.json"
       }
@@ -995,6 +1015,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:17:52.553Z"
+    "updated_at": "2026-12-01T21:21:13.567Z"
   }
 }
