@@ -1,0 +1,18 @@
+[
+  {
+    "file": "/workspace/scratch/c2e0ac7bb64f/run3-workbench-originals-pre-counter.tar.gz",
+    "bytes": 1365527,
+    "sha256": "3563f6bee43c412b6637b10d25ebe8bb9c754c8753dd83d74a08c3b7ef27b771",
+    "base64_file": "/workspace/scratch/c2e0ac7bb64f/run3-workbench-originals-pre-counter.tar.gz.b64",
+    "base64_bytes": 1820704,
+    "blob": "18d5ea5aebb8fc806ff6c7bb87593944dc01f1c1"
+  },
+  {
+    "file": "/workspace/scratch/c2e0ac7bb64f/run3-workbench-fa335009.bundle",
+    "bytes": 22151,
+    "sha256": "2b375b08569aea24b48db5fcda4309a5488a0f1741957f0f4c59f7a9020c9309",
+    "base64_file": "/workspace/scratch/c2e0ac7bb64f/run3-workbench-fa335009.bundle.b64",
+    "base64_bytes": 29536,
+    "blob": "c3bc283a9375bf84fb1656273f98c57268f2916e"
+  }
+]
