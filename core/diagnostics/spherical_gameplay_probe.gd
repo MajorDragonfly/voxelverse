@@ -132,6 +132,11 @@ func _animal_chain(tribe: Node) -> void:
 	_expect(tribe.issue_order("move", tribe.anchor()), "Cannot return carriers before finite tool gathering.")
 	await _until_work(func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), tribe, 20000)
 	var sources = preload("res://world/tribe/local_resource_source_model.gd")
+	var admission: Dictionary = await _until_work(func() -> bool: return tribe.village().economy.has(sources.FIELD), tribe, 45000)
+	print("SPHERE_TOOL_SOURCE_ADMISSION ", JSON.stringify({"elapsed": admission, "active": tribe.is_active(), "ready": tribe.navigation.is_ready(), "pending": tribe.navigation.pending,
+		"cursor": tribe.resource_areas._source_cursor, "candidates": tribe.resource_areas._source_candidates.size(), "proposals": tribe.resource_areas._source_proposals.size(), "failed": tribe.resource_areas._source_failed,
+		"bank": tribe.village().economy.get(sources.FIELD, {})}))
+	if not _expect_step(tribe.village().economy.has(sources.FIELD), "Actual bounded finite-source admission did not finish before tool gathering."): return
 	var flint_sources: Array[String] = []
 	for source: Dictionary in sources.sources(tribe.village(), "flint"):
 		if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): flint_sources.append(source.id)

@@ -5443,10 +5443,10 @@ msgid "GUIDE_STEP_TRIBE_TOOL"
 msgstr "Make a stone tool"
 
 msgid "GUIDE_HINT_TRIBE_TOOL"
-msgstr "Store 3 wood and 2 flint gathered from local sources, then order the tool under “Build”."
+msgstr "Store the materials shown under “Build”, then order the tool."
 
 msgid "GUIDE_DETAIL_TRIBE_TOOL"
-msgstr "Select at least one resident as a worker. Reserved materials are carried individually to the village square; crafting starts after delivery. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
+msgstr "Select at least one resident as a worker. Check required materials and work progress in the village-square construction order and wait for completion. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
 
 msgid "GUIDE_STEP_TRIBE_PLACE"
 msgstr "Place a building"
@@ -8297,3 +8297,9 @@ msgstr "Drank fresh water."
 
 msgid "DEMO_FOREST_EDGE"
 msgstr "You are at the forest edge. Stay near the marker and walk among the trees."
+
+msgid "TRIBE_ORDER_TOOL_LEGACY"
+msgstr "Tool · 3 wood / 2 stone"
+
+msgid "TRIBE_GOAL_START_LEGACY"
+msgstr "First step: select residents and store wood, stone and food."

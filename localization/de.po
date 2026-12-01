@@ -5443,10 +5443,10 @@ msgid "GUIDE_STEP_TRIBE_TOOL"
 msgstr "Ein Steinwerkzeug herstellen"
 
 msgid "GUIDE_HINT_TRIBE_TOOL"
-msgstr "Lagere 3 Holz und 2 Feuerstein aus örtlichen Fundstellen ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug."
+msgstr "Lagere die im Reiter „Bauen“ angezeigten Materialien ein. Beauftrage dann das Werkzeug."
 
 msgid "GUIDE_DETAIL_TRIBE_TOOL"
-msgstr "Wähle mindestens einen Bewohner als Arbeiter aus. Die reservierten Materialien werden einzeln zum Dorfplatz getragen; erst nach der Anlieferung wird das Werkzeug hergestellt. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht."
+msgstr "Wähle mindestens einen Bewohner als Arbeiter aus. Beobachte benötigte Materialien und Arbeitsfortschritt im Bauauftrag am Dorfplatz und warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht."
 
 msgid "GUIDE_STEP_TRIBE_PLACE"
 msgstr "Ein Gebäude platzieren"
@@ -8297,3 +8297,9 @@ msgstr "Süßwasser getrunken."
 
 msgid "DEMO_FOREST_EDGE"
 msgstr "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume."
+
+msgid "TRIBE_ORDER_TOOL_LEGACY"
+msgstr "Werkzeug · 3 Holz / 2 Stein"
+
+msgid "TRIBE_GOAL_START_LEGACY"
+msgstr "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern."

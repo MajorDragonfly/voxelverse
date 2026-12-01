@@ -554,10 +554,16 @@ func refresh() -> void:
 	_supply.text = Text.text("TRIBE_STORE_HINT")
 	if int(data["garden"]) == 1:
 		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": data["deposits"]["food"]["remaining"], "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili(Model.GROW_SECONDS - float(data["growth"]))})})
-	_goal.text = Text.text("TRIBE_GOAL_START")
+	var legacy_tool: bool = data.get("anchor") is Array
+	_buttons["tool"].text = Text.text("TRIBE_ORDER_TOOL_LEGACY" if legacy_tool else "TRIBE_ORDER_TOOL")
+	var tool_costs: Dictionary = Model.order_costs(data).tool
+	var tool_ready: bool = not tool_costs.is_empty()
+	for kind: String in tool_costs:
+		if int(stock.get(kind, 0)) < int(tool_costs[kind]): tool_ready = false
+	_goal.text = Text.text("TRIBE_GOAL_START_LEGACY" if legacy_tool else "TRIBE_GOAL_START")
 	if int(data["tools"]) > 0:
 		_goal.text = Text.text("TRIBE_GOAL_TOOL")
-	elif int(stock["wood"]) >= 3 and int(stock.get("flint", 0)) >= 2:
+	elif tool_ready:
 		_goal.text = Text.text("TRIBE_GOAL_MATERIAL")
 	if not data["project"].is_empty():
 		var kind: String = data["project"]["kind"]

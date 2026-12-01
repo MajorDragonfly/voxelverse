@@ -92,6 +92,7 @@ func _run() -> void:
 		_expect(world_visuals._caption_text(site) == ("Dairy pen · occupied" if language == "en" else "Milchtierplatz · belegt"), "Animal site caption did not translate")
 		var construction: Dictionary = world_visuals._construction_caption({"kind": "hut", "control": {"state": "paused"}})
 		_expect(world_visuals._caption_text(construction) == Presentation.Text.format_text("CONSTRUCTION_TITLE", {"name": Presentation.Text.text("TRIBE_PROJECT_HUT"), "state": Presentation.Text.text("CONSTRUCTION_STATE_PAUSED")}), "Paused construction caption retained an old locale")
+		_expect(panel._buttons.tool.text == ("Tool · 3 wood / 2 stone" if language == "en" else "Werkzeug · 3 Holz / 2 Stein"), "Supported planar tool caption lost legacy recipe.")
 		_expect(panel._buttons.wood.text == ("Gather wood" if language == "en" else "Holz sammeln"), "Order label not translated")
 		_expect(panel._jobs.get_item_text(2) == ("Woodworker" if language == "en" else "Holzarbeiter"), "Profession not translated")
 		_expect(panel._stock.text.begins_with("Village storage" if language == "en" else "Lager am Dorfplatz"), "Storage heading not translated")

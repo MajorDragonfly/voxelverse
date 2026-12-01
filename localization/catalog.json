@@ -9074,13 +9074,13 @@
     },
     {
       "key": "GUIDE_HINT_TRIBE_TOOL",
-      "de": "Lagere 3 Holz und 2 Feuerstein aus örtlichen Fundstellen ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug.",
-      "en": "Store 3 wood and 2 flint gathered from local sources, then order the tool under “Build”."
+      "de": "Lagere die im Reiter „Bauen“ angezeigten Materialien ein. Beauftrage dann das Werkzeug.",
+      "en": "Store the materials shown under “Build”, then order the tool."
     },
     {
       "key": "GUIDE_DETAIL_TRIBE_TOOL",
-      "de": "Wähle mindestens einen Bewohner als Arbeiter aus. Die reservierten Materialien werden einzeln zum Dorfplatz getragen; erst nach der Anlieferung wird das Werkzeug hergestellt. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht.",
-      "en": "Select at least one resident as a worker. Reserved materials are carried individually to the village square; crafting starts after delivery. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
+      "de": "Wähle mindestens einen Bewohner als Arbeiter aus. Beobachte benötigte Materialien und Arbeitsfortschritt im Bauauftrag am Dorfplatz und warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht.",
+      "en": "Select at least one resident as a worker. Check required materials and work progress in the village-square construction order and wait for completion. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
     },
     {
       "key": "GUIDE_STEP_TRIBE_PLACE",
@@ -13831,6 +13831,16 @@
       "key": "DEMO_FOREST_EDGE",
       "de": "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume.",
       "en": "You are at the forest edge. Stay near the marker and walk among the trees."
+    },
+    {
+      "key": "TRIBE_ORDER_TOOL_LEGACY",
+      "de": "Werkzeug · 3 Holz / 2 Stein",
+      "en": "Tool · 3 wood / 2 stone"
+    },
+    {
+      "key": "TRIBE_GOAL_START_LEGACY",
+      "de": "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern.",
+      "en": "First step: select residents and store wood, stone and food."
     }
   ]
 }
