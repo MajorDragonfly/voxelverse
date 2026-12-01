@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 138,
+  "revision": 139,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:55:49Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651 accepted. FieldPR300f68863success/2runninglastread,no failures. D4nativecounter2negative420s afterrealpaidstations; recipewood/fiberpreparation+incorrectrenewablewoodcounter+testcascadefixedONLYtest,current85783/8a0published. ActualD4gameplaynotaccepted; nativecounter3next. 14productionconsumersstillscopedPASSpriorTree421.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:15:56Z",
+      "updated_at": "2026-12-01T23:16:54Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1114,10 +1114,11 @@
             "unchanged": true
           },
           "native": {
-            "status": "not_started_counter3",
+            "status": "about_to_start_counter3",
             "limit_seconds": 420,
             "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
-            "changes": "TESTONLYclosestvalidpublicsites; actualpoststationwoodstockincrease+finitesourcedecrease; food6→fiber2→food12(final12retained); renewablefiberproductionrequired; actualdiagnostics/failfastincludingpaidbuild. Allproductcosts/rates/45guards/global420UNCHANGED."
+            "changes": "TESTONLYclosestvalidpublicsites; actualpoststationwoodstockincrease+finitesourcedecrease; food6→fiber2→food12(final12retained); renewablefiberproductionrequired; actualdiagnostics/failfastincludingpaidbuild. Allproductcosts/rates/45guards/global420UNCHANGED.",
+            "output": "run6-plow-native3"
           },
           "native_counter1": {
             "passed": false,
@@ -1164,6 +1165,19 @@
               "rejectedplowbuildmissingfiber→testcontinued/Fieldkeyabsentscript94→420timeout"
             ],
             "originals_pending": "history/USER-0007/d4/native-counter2-originals/"
+          },
+          "staged_import": {
+            "passed": true,
+            "local_head": "31be0d095cfad8e5351f0525b162f5a434c6b79b",
+            "head": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
+            "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
+            "source_sha256": "1ebcf944f0c9e7b09ef09c11b5f6af90b2815ca705c73a12f2cd64c69e545587",
+            "tracked": 10065,
+            "missing": 0,
+            "bytes": 922216804,
+            "import_seconds": 6.736,
+            "art_seconds": 5.183,
+            "source_reusable": true
           }
         }
       ],
@@ -1499,7 +1513,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:15:56Z",
+    "updated_at": "2026-12-01T23:16:54Z",
     "last_projection_revision": 131
   }
 }
