@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 130,
+  "revision": 131,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:17:01.835Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "feature/m7-field-01",
-      "basis_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
-      "head_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
-      "pr": 300,
-      "checkpoint": "PR299verifiedmain5651; allfourM6/M7technicalinputs/tools/benchsubstagesDONE(296actuallymerged/297closedstackedinputancestor/298prior). USER7NOTdone. FieldPR300actualcurrentf688/b255 onmain5651, native312.885+oldreader4.579+currentcodeTree0ee accepted; metadataonlyonce/currentwhole306CIrunning. D4sourceModela357+Runtime8d556 actualGitbundlesdurable/UNVERIFIED; combineRootbeforeactualenginechecks. TargetPC/M10/GFX290preserved. Executorreplacement538455ec50f8 rolledworkspaceback19:44; latestD4replaydeltasdurable, noD4validationclaimed.",
+      "branch": "feature/d4-plow-recovered-20261201",
+      "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+      "head_sha": "edfa6373b5cb3ab939f9721048cac2cb98b70f88",
+      "pr": null,
+      "checkpoint": "PR299 verified main5651 accepted. FieldPR300 f688 native312.885/oldreader4.579 proven; currentwholeCI43success/no failures(lastread). D4exactsource restored, combinedpaidplow+blockedresume+physicalneeds+authenticfixture candidate edfa/421 publishedUNVERIFIED. Fullsource10061physical0missing. Nextactualimport/focused/native.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:42:49Z",
+      "updated_at": "2026-12-01T22:51:23Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -861,7 +861,7 @@
           "milestone": "D4/M6: produktive Zugtierarbeit am bestehenden Feld",
           "goal": "Ein bezahlter Holzpflug, ein tatsächlich geeignetes gehaltenes Zugtier und ein Bewohner bearbeiten dieselben bestehenden Gartenzellen physisch; speichern/Kaltstart/fortsetzen. ErsteEtappeNear;Fararbeit explizitsicheranhaltenbisgemeinsameTier/Pflugroutenwirklichzertifiziertsind. Reiten/Epochen/D4-Gesamtabschlussbleibenoffen.",
           "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
-          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "tree": "4210d751cf0ec0d169bb84e39c83c4b2664cd8af",
           "dependency_stage": "M7-FIELD-01",
           "integration_owner": "queue/root",
           "owners": {
@@ -877,10 +877,10 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Restore durable bundles and exact recorded deltas; assert target trees before combined integration.",
-          "branch": "feature/d4-plow-01",
-          "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
-          "head_note": "Fixedsourcebase only; no D4codepublishedyet. Agentscommit/publishearlyafterselfcontainedstages.",
+          "next": "Actual fresh180s import/art120s then14focused consumers underthreeheavylocks; preserveoriginals. FirstnativeD4 chain420 then real priorField1 reader/newField2 protection. CurrentPR300CI reuse; no merge beforeall4gates.",
+          "branch": "feature/d4-plow-recovered-20261201",
+          "head_sha": "edfa6373b5cb3ab939f9721048cac2cb98b70f88",
+          "head_note": "Published combined clean candidate. UNVERIFIED: NO engine/compile/native/merge evidence yet.",
           "branches": {
             "model": "agent/d4-plow-model-20261201",
             "runtime": "agent/d4-plow-runtime-20261201"
@@ -917,7 +917,7 @@
             "scope": "Gitbundlescaptureactualcommits/base-exclusive/source-only. Noengine/actualfunctionacceptanceyet;donotassumelocalprocessfiles."
           },
           "recovery": {
-            "status": "RECORDED_REPLAY_DURABLE_NOT_RESTORED",
+            "status": "EXACT_BOTH_SOURCE_TREES_RESTORED_THEN_COMBINED",
             "model": {
               "base": "a357126e1f91a2bb49e46cb106603cc192ee62de",
               "target": "4393f21c103eee436643045a101bfa4f94aa1a0c",
@@ -937,10 +937,40 @@
               "issue": "Executor vanished and returned with workspace rolled back to ~19:44; run5/run6 absent. Root common integration never confirmed. Rebuild remote bundles/replay and assert exact trees before engines."
             },
             "acceptance": "NO D4 engine/compile/native/merge proof. Restore, verify, integrate Field, register two tests once/world420, materialize full source, checkpoint, then actual checks."
+          },
+          "local_head_sha": "be7f8085744875f928482b773cb90b8fca574d1b",
+          "validation": {
+            "status": "not_executed",
+            "planned_tests": [
+              "field_plow_test",
+              "cultivated_field_test",
+              "construction_control_test",
+              "equipment_workbench_test",
+              "r33_06_equipment_model_test",
+              "r32_21_resource_area_test",
+              "neighbor_barter_contract_test",
+              "site_transport_test",
+              "settlement_collection_test",
+              "far_simulation_test",
+              "domestication_campaign_test",
+              "save_participants_test",
+              "save_slots_test",
+              "village_work_snapshot_test"
+            ],
+            "native": "field_plow_world_test registered once, existing420s class; authentic immutable schema6+alluserdata fixture ZIP bb6bab847ed4ae3d8cc7415278aa21ab11ef265ef148c993ce7bb67aa1fc0f44; actualmovement/paidbuild/cold/future/blocked assertions still required",
+            "source": {
+              "tracked": 10061,
+              "missing": 0,
+              "bytes": 922211125,
+              "sha256": "95753d9f73aea44bd39684b1e3d38486733ce362a1d8a0582a6a39183333ba85",
+              "clean": true,
+              "host": "538455ec50f8"
+            },
+            "static": "308tests/18contracts/2848DEENmessages; plan only, no engine"
           }
         }
       ],
-      "next_step": "AktuellePR300-Gesamt-CIübernehmen; parallelD4Model+Runtimeausfestem74dfBasisstandzusammenführen,RegistryeinmalRootergänzen,dannActualimport/focused/native420+Altleser nachRootcheckpoint. KeinGesamtabschluss/keineZiel-PC-Ersatzabnahme.",
+      "next_step": "Actual fresh180s import/art120s then14focused consumers underthreeheavylocks; preserveoriginals. FirstnativeD4 chain420 then real priorField1 reader/newField2 protection. CurrentPR300CI reuse; no merge beforeall4gates.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1272,7 +1302,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:42:49Z",
+    "updated_at": "2026-12-01T22:51:23Z",
     "last_projection_revision": 129
   }
 }
