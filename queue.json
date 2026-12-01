@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 73,
+  "revision": 74,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:14:05.695Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
       "head_sha": "e6392e02842c0ac18a7acbae2500f35972bb541d",
       "pr": 299,
-      "checkpoint": "M6/M7: Kreaturenexpedition #295 als ff8bdf06 nach vier offiziellen Gates integriert, USER-0006 archiviert. Neue physische Holz-/Feuerstein-Werkzeugfunktion PR299: Modell-/Welt-/Kaltstart-/native Fortsetzung bestanden an den jeweils belegten Quellständen; aktuelle Tutorial-CI-Lücke durch echte endliche Zutaten behoben, bestehender Weltvertrag mit allen11Meilensteinen179.273s grün auf981b551e/Treea3e96cc2. Ganze Produktionskette lokal weiterhin rot: unveränderte240sMilch-Wallgrenze bei284.533/300Produktionssekunden; vollständige aktuelleCI offen. Keine Wächter gelockert. PR296/297/298 ebenfalls noch nicht integriert; Originalfehler/Gegenläufe gesichert. M7–M10 und physische Ziel-PC-Abnahme offen. Abschließend P2-Hinweis korrigiert: aktuelleQuelle e6392e0/Tree dcc8a198 leitet zum echten Feuersteinobjekt/Arbeiten/Arbeiterhinzufügen. Beide bestehendeGuidancesuiten grün, Thread erledigt. AktuellerHead wartet auf vollständigeCI; Originale/Quellidentitäten/Nativbilder/Fortsetzungsprofil dauerhaftarchiviert.",
+      "checkpoint": "M6/M7: EndlicherNachbarhandel PR298 nach49/49Checks undvieroffiziellenGates tatsächlichals2cac11e/Tree4071340inmainintegriert undElterngeprüft. Spieler kann vorhandenesHolzphysischgegenvorhandeneNahrungtauschenundheimbringen. AktiverWerkzeugstandPR299weiteroffen; dessenabgeleiteterINT30-Nativwelttestüberschreibt_RunundübersprangdieechteFlintvorbereitung. KonkreterEin-Datei-Fix5269fea/Tree8bc58e lokalgesichert, gezieltefrischeImport-/Weltprüfungläuft; keineursprünglichenStufen/Budgetsabgeschwächt. NeueMainbasiswirdnachisolierterPrüfungintegriert. GanzeKampagneM7–M10/ZielPCbleibenoffen.",
       "blocker": null,
-      "updated_at": "2026-12-01T18:00:49.064Z",
+      "updated_at": "2026-12-01T18:17:43.586Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -66,11 +66,11 @@
           "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
           "tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "validation": "160 Transportkontrollen, Regionaltransport und echte Kugel-/UI-/Controllerprobe bestanden; Originale unter history/USER-0007/m6-m7-flint/ Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "Aktuelle vollständige Gates des neuenHeads übernehmen, Fehler konkret reparieren; alle Abhängigkeiten undReviews vorMerge. Bereits laufendeCI nicht duplizieren. Positive native Feuerstein-Zwischensiedlungslieferung bleibt zusätzlich offen; bisherige realeUI-Auswahl/Ablehnung und Modell/Freshprocesslieferung nicht als dieserNachweis ausgeben.",
+          "next": "NeueNachbarhandelsbasisintegrierenundneuenTreeaktuellprüfen; keinealteFullsuitewiederholen. PositiveechteFlint-Zwischensiedlungs-Nativlieferungzusätzlichbelegen.",
           "previous_local_tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "current_tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
           "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-          "blocker": "Gezielter unveränderter GL-Gegenlauf grün, Originalnegativbefund erhalten. Godot validation gate noch offen; Desktop/Environment/Dashboard aktuell grün. Kein Merge vor vollständiger Abnahme.",
+          "blocker": "AggregateGodotgate:contracts/runtimegrün, source=cancelled. Job142811062312abgebrochen, keinTestfehlerbewiesen; Originallog404BlobNotFound/Sourceartefaktfehlt. SiebenandereShardsgrün. Neueactualmain2cac11emussintegriertwerden; alteQuellCIkeinaktuellerIntegrationsnachweis.",
           "retry": {
             "fingerprint": "gl_environment_cluster_23757_generation_incomplete",
             "first_failed_job": 142800927257,
@@ -127,13 +127,13 @@
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",
-          "status": "waiting_ci",
+          "status": "done",
           "goal": "Einen Bewohner1echtes Holz zum befreundeten Nachbarstamm tragen, gegen1vorhandene Nahrung tauschen und heimkehren lassen",
           "branch": "agent/neighbor-barter-20261201",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-work",
           "basis_sha": "d69387053f17065714427500ba18bbd4d5b390a9",
-          "validation": "67 Modellkontrollen, echter Welt-/Controller-/UI-Test, alter Nachbarkontrakt und192Locale-Kontrollen bestanden. Echte Hin-/Rückwege, expliziter Abbruch, endlicher Bestand5Nahrung/1Holz, Save-Neustart sowie transaktionaler Rollback geprüft. Negative Vorläufe erhalten. Sparse-Checkout-Grenze; volle CI noch offen. Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "Aktuelle vollständige Gates des neuenHeads übernehmen, Fehler konkret reparieren; alle Abhängigkeiten undReviews vorMerge. Bereits laufendeCI nicht duplizieren.",
+          "validation": "67 Modellkontrollen, echter Welt-/Controller-/UI-Test, alter Nachbarkontrakt und192Locale-Kontrollen bestanden. Echte Hin-/Rückwege, expliziter Abbruch, endlicher Bestand5Nahrung/1Holz, Save-Neustart sowie transaktionaler Rollback geprüft. Negative Vorläufe erhalten. Sparse-Checkout-Grenze; volle CI noch offen. Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft. Alle49aktuelleChecks undvieroffizielleGates grün; Reviewsleer, baseff8enthalten, actualmain2cac11e/Tree4071340 mitbeidenElternverifiziert. Spielbarerendlicher1Holz→1Nahrung-Hin/Handels/Rückweg integriert.",
+          "next": "Im nächsten gemeinsamen Integrationsstand mit Werkzeug/Transport erhalten; GesamtM7/USER7bleibtoffen.",
           "head_sha": "716939c36d4f7674b5e08e917d05c945d9fc5164",
           "tested_tree": "5e5d7c139eae037cae1dd623614488485808181b",
           "local_head_sha": "35983ea3b83121c4b01a841627dd0fac7766fac8",
@@ -142,7 +142,8 @@
           "review": "Zusätzliche statische Endgegenprüfung am lokalen56582d8/Tree5e5d7c: kein konkreter Blocker; Rückruf/Save-Rollback/JSON-Schema/paused_order nachvollzogen. Keine neue Engineprüfung durch Reviewer.",
           "previous_local_tested_tree": "5e5d7c139eae037cae1dd623614488485808181b",
           "current_tree": "4071340cbc276bef41bcc14471fc967fe1933ea7",
-          "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96"
+          "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+          "merge_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01"
         },
         {
           "id": "M6-M7-FLINT-TOOLS",
@@ -151,7 +152,7 @@
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit. Aktueller Test-only2b0/remote981b: tribal_guidance_world_test PASS179.273s bei420sOriginalgrenze; alle11Meilensteine, echte2finiteFlints, Save/Restart/Rollback/UI erhalten. Native277.647s bleibt exakt9d/Tree4621; danach nur bisher unbenutzter Tutorial-Test geändert. Abschließende konkreteReviewkorrektur eb8d287/remotee6392e0/Tree dcc8a198: echte finiteQuelle/Arbeitsreiter/Arbeiterhinzufügung statt erfundenemFlintauftrag. int30_tribal_guidance_test179Kontrollen2.933s und tribal_guidance_test5.693s bestanden, SourceRun stabil282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4. Keine neue native Gesamt-/Ziel-PC-Abnahme behauptet.",
-          "next": "Laufende Gesamt-CI dieses aktuellenHeads übernehmen. Konkrete Fehler und unveränderte Milch-Produktionsgrenze prüfen, erforderliche tatsächliche Fachprüfungen, vier offizielle Gates und erledigteReviews vorÜbernahme belegen. Danach aktuelleTransport-/Fracht-/Handelslieferungen geordnet integrieren; nächsten erreichbarenM7-Werkbank-/Bewohnerarbeitsanschluss amaktuellenCode prüfen undphysisch mitSave/Neustart/Weiterarbeit umsetzen.",
+          "next": "GezieltebestehendeINT30World-Prüfungabnehmen, actualmain2cac11e konfliktbewusstintegrieren; danachaktuellenHeadveröffentlichenunddessenGesamtCIübernehmen. KeineanderenlaufendenFullchecksduplizieren.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
           "head_sha": "e6392e02842c0ac18a7acbae2500f35972bb541d",
           "local_head_sha": "eb8d287c635ddd5936a6c152722f188041bedf1a",
@@ -303,6 +304,13 @@
             "originals": "history/USER-0007/m6-m7-flint-tools/flint-tools-finite-guidance-originals.tar.gz",
             "result": "history/USER-0007/m6-m7-flint-tools/finite-guidance-result.json",
             "review_resolved": true
+          },
+          "local_candidate": {
+            "commit": "5269fea2b097f65da0c130f20f2897a2756f4ac8",
+            "tree": "8bc58ec45e49f758c97b69bd7e608ff7878e6f08",
+            "basis": "e6392e02842c0ac18a7acbae2500f35972bb541d",
+            "published": false,
+            "validation": "EinefrischeImport-/bestehendeINT30Weltprüfungläuft; keineNativefreigabe. AlterRunnerlogbestätigtnurUIhelper0/worldhelper1, konkreteinnereAssertionnichtgeliefert."
           }
         }
       ],
