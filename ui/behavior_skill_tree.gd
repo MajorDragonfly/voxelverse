@@ -612,6 +612,9 @@ func _book_size(viewport_size: Vector2, inset: float) -> Vector2:
 
 
 func _fit_window() -> void:
+	# Both the deferred minimum-size signal and _layout can enqueue this
+	# before scene removal; the old controls no longer own a viewport then.
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	# Container minimums settle after text wrapping. Reapply the bounded window
 	# when they shrink as well, instead of retaining the initial one-word width.
 	var viewport_size := get_viewport().get_visible_rect().size
