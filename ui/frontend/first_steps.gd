@@ -11,6 +11,7 @@ const TribeText = preload("res://ui/tribe/tribe_presentation.gd")
 const Keys = preload("res://core/input_preferences.gd")
 const HINT_ACTIONS := ["primary_action", "inspection_mode", "jump", "move_forward", "move_left",
 	"move_back", "move_right", "tribe_orbit", "tribe_focus_home", "tribe_focus_selection"]
+var _expedition: RefCounted
 var _tribal: RefCounted
 var _saves: Node
 var _flow: Node
@@ -38,7 +39,9 @@ func _ready() -> void:
 	_saves = get_node("/root/SaveGameService")
 	_flow = get_parent()
 	_tribal = preload("res://ui/frontend/tribal_guidance.gd").new(self)
+	_expedition = preload("res://ui/tutorial/creature_expedition_guidance.gd").new(self)
 	_saves.game_loaded.connect(func(_path: String):
+		_expedition.invalidate()
 		_observe_timer = 0.0)
 	get_node("/root/LocaleManager").language_changed.connect(_language_changed)
 	_panel = PanelContainer.new()
@@ -71,7 +74,12 @@ func _process(delta: float) -> void:
 	if home != _home:
 		_bind_home(home)
 	_tribal.bind(get_tree().get_first_node_in_group(&"tribe_controller"))
-	_tribal.refresh()
+	var expedition: bool = _saves.guidance.expedition_active()
+	if expedition:
+		_expedition.bind(_player, _tribal.tribe)
+	else:
+		_expedition.bind(null, null)
+		_tribal.refresh()
 	if not _live_session() or get_tree().paused:
 		hide()
 		return
@@ -80,8 +88,13 @@ func _process(delta: float) -> void:
 		_observe_timer = 0.5
 		_observe_world()
 	var progress = _saves.guidance
-	var step: String = progress.current_step()
 	var phase: int = int(get_node("/root/GameState").current_phase)
+	if expedition:
+		var view: Dictionary = _expedition.card
+		visible = phase == 0 and not view.is_empty() and not bool(_player.get("inspection_mode_enabled"))
+		if visible: _layout_card()
+		return
+	var step: String = progress.current_step()
 	visible = phase == 0 and not step.is_empty() and not bool(_player.get("inspection_mode_enabled"))
 	if not visible:
 		return
@@ -99,6 +112,9 @@ func _process(delta: float) -> void:
 		_footer.text = Text.text("GUIDE_FOOTER")
 		_card_layout_state.clear()
 	_bar.value = 100.0 * progress.amount(step) / float(Progress.GOALS[step])
+	_layout_card()
+
+func _layout_card() -> void:
 	var scaling := clampf(float(get_node("/root/DisplaySettings").ui_scale), 1.0, 1.5)
 	if scaling != _card_scale:
 		_card_scale = scaling
@@ -160,6 +176,18 @@ func _record_order(order: String) -> void:
 			_record("command")
 
 func _observe_world() -> void:
+	if _saves.guidance.expedition_active():
+		_expedition.observe()
+		var view: Dictionary = _expedition.card
+		if not view.is_empty() and _card_text_state != ["expedition", view]:
+			_card_text_state = ["expedition", view]
+			_heading.text = view.heading
+			_title.text = view.title
+			_hint.text = view.hint
+			_footer.text = view.footer
+			_bar.value = 100.0 * _saves.guidance.data.expedition.completed.size() / Progress.EXPEDITION_STEPS.size()
+			_card_layout_state.clear()
+		return
 	if not _live_session() or _saves.guidance.current_step().is_empty():
 		return
 	var state: Node = get_node("/root/GameState")
@@ -204,7 +232,9 @@ func build_help(parent: VBoxContainer) -> void:
 	body.name = "GuidanceHelp"
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(body)
-	Style.paragraph(body, Text.text("GUIDE_TITLE" if creature_phase else "GUIDE_TRIBAL_TITLE"), 26)
+	var expedition: bool = _saves.guidance.expedition_active()
+	var title_key: String = "DEMO_ROUTE_TITLE" if expedition else ("GUIDE_TITLE" if creature_phase else "GUIDE_TRIBAL_TITLE")
+	Style.paragraph(body, Text.text(title_key), 26)
 	var scroll := ScrollContainer.new()
 	scroll.name = "GuidanceChapters"
 	_help_scroll = scroll
@@ -215,6 +245,22 @@ func build_help(parent: VBoxContainer) -> void:
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
+	if expedition:
+		var progress = _saves.guidance
+		var active_step: String = progress.expedition_step()
+		for step: String in Progress.EXPEDITION_STEPS:
+			Style.paragraph(list, ("✓ " if progress.expedition_done(step) else "○ ") + Text.text("DEMO_STEP_" + step.to_upper()), 18)
+			if step == active_step: Style.paragraph(list, _expedition.hint(step), 16)
+		if active_step == "tribe" and is_instance_valid(_tribal.tribe):
+			Style.button(list, Text.text("TRIBE_AGE_ENTRY"), _open_expedition_confirmation, "ExpeditionTribalAgeEntry")
+		if active_step.is_empty(): Style.paragraph(list, Text.text("DEMO_ROUTE_FINISHED"), 18)
+		var hidden: bool = progress.data.skipped if creature_phase else progress.data.tribal.skipped
+		if hidden:
+			Style.button(list, Text.text("DEMO_ROUTE_RESUME"), restart, "RestartFirstSteps")
+		else:
+			Style.button(list, Text.text("GUIDE_SKIP"), skip, "SkipFirstSteps")
+		_layout_help()
+		return
 	Style.paragraph(list, Text.text("GUIDE_INTRO" if creature_phase else "GUIDE_TRIBAL_INTRO"), 18)
 	if creature_phase: Style.paragraph(list, context_hint(), 18)
 	else:
@@ -255,6 +301,11 @@ func build_help(parent: VBoxContainer) -> void:
 	Style.button(list, Text.text("GUIDE_SKIP"), skip, "SkipFirstSteps").disabled = not supported or (_saves.guidance.current_step().is_empty() if creature_phase else _saves.guidance.tribal_step().is_empty())
 
 	_layout_help()
+
+func _open_expedition_confirmation() -> void:
+	if not _flow.pause_open or _saves.guidance.expedition_step() != "tribe" or not is_instance_valid(_tribal.tribe): return
+	_flow.resume()
+	_tribal.tribe.panel.open_confirmation()
 
 func _layout_help() -> void:
 	if not is_instance_valid(_help_scroll) or not _help_scroll.is_visible_in_tree():
@@ -301,7 +352,7 @@ func restart() -> void:
 	if int(get_node("/root/GameState").current_phase) == 1:
 		_saves.guidance.restart_tribal()
 	else:
-		_saves.guidance.reset(true)
+		_saves.guidance.restart_creature()
 	_observe_timer = 0.0
 	_saves.schedule_autosave(0.2)
 	_flow.resume()
@@ -315,6 +366,7 @@ func skip() -> void:
 	_flow.resume()
 
 func _exit_tree() -> void:
+	if _expedition != null: _expedition.bind(null, null)
 	if _tribal != null: _tribal.bind(null)
 
 func _ignore_mouse(node: Node) -> void:

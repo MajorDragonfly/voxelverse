@@ -36,6 +36,33 @@ const CATEGORY_PAINT: String = "paint"
 const CATEGORY_FEET: String = "feet"
 const CATEGORY_HANDS: String = "hands"
 
+# Build once when the script loads. Only private indexes retain these definitions.
+static var _parts_by_id: Dictionary = {}
+static var _parts_by_category: Dictionary = {}
+
+
+static func _static_init() -> void:
+	var placeable: Array = _get_placeable_parts()
+	for part: Dictionary in placeable:
+		var category: String = part.category
+		if not _parts_by_category.has(category):
+			_parts_by_category[category] = []
+		_parts_by_category[category].append(part)
+
+	var terminals: Array[Dictionary] = get_terminal_parts()
+	for category: String in [CATEGORY_FEET, CATEGORY_HANDS]:
+		_parts_by_category[category] = terminals.filter(func(part: Dictionary) -> bool: return part.category == category)
+	var bodies: Array = get_body_parts()
+	var paints: Array = get_paint_parts()
+	_parts_by_category[CATEGORY_BODY] = bodies
+	_parts_by_category[CATEGORY_PAINT] = paints
+
+	# Match the historical first-match lookup order.
+	for group: Array in [terminals, bodies, paints, placeable]:
+		for part: Dictionary in group:
+			if not _parts_by_id.has(part.id):
+				_parts_by_id[part.id] = part
+
 
 static func get_categories() -> Array:
 	return [
@@ -259,45 +286,17 @@ static func get_paint_parts() -> Array:
 
 
 static func get_parts_for_category(category_id: String) -> Array:
-	if category_id in [CATEGORY_FEET, CATEGORY_HANDS]:
-		return get_terminal_parts().filter(func(part: Dictionary) -> bool: return part["category"] == category_id)
-	if category_id == CATEGORY_BODY:
-		return get_body_parts()
-
-	if category_id == CATEGORY_PAINT:
-		return get_paint_parts()
-
-	var all_parts: Array = _get_placeable_parts()
-	var result: Array = []
-
-	for part in all_parts:
-		if part.get("category", "") == category_id:
-			result.append(part)
-
-	return result
+	var parts: Array = _parts_by_category.get(category_id, [])
+	return parts.duplicate(true)
 
 
 static func get_part(part_id: String) -> Dictionary:
-	for part: Dictionary in get_terminal_parts():
-		if part["id"] == part_id:
-			return part.duplicate(true)
-	for body_part in get_body_parts():
-		if body_part.get("id", "") == part_id:
-			return body_part.duplicate(true)
-
-	for paint_part in get_paint_parts():
-		if paint_part.get("id", "") == part_id:
-			return paint_part.duplicate(true)
-
-	for part in _get_placeable_parts():
-		if part.get("id", "") == part_id:
-			return part.duplicate(true)
-
-	return {}
+	var part: Dictionary = _parts_by_id.get(part_id, {})
+	return part.duplicate(true)
 
 
 static func get_first_part_id_for_category(category_id: String) -> String:
-	var parts: Array = get_parts_for_category(category_id)
+	var parts: Array = _parts_by_category.get(category_id, [])
 
 	if parts.is_empty():
 		return ""

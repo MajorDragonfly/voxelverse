@@ -13776,6 +13776,11 @@
       "key": "DEMO_ROUTE_RESUME",
       "de": "Routenhinweise einschalten",
       "en": "Show route hints"
+    },
+    {
+      "key": "DEMO_HINT_TRIBE",
+      "de": "Rufe beide Gefährten mit N heim. Öffne über Esc → Erste Schritte den Stammeswechsel und bestätige ihn.",
+      "en": "Press N to call both companions home. Open Tribal age from Esc → First steps, then confirm."
     }
   ]
 }

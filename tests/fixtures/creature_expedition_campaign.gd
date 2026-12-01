@@ -1,0 +1,322 @@
+extends "res://core/diagnostics/spherical_creature_probe.gd"
+## Fixture placement bounds CI runtime. Discovery, studio saves, freshwater, home,
+## confirmation, hauling and save/load use the same inputs and services as players.
+
+const Parts = preload("res://creatures/editor/creature_part_library.gd")
+const UiText = preload("res://core/localization/ui_text.gd")
+const STEPS := ["design", "nest", "forest", "water", "develop", "home", "tribe", "gather"]
+# Seed 15838, face +X, measured from the spawn at u=0, v=-0.88. These fixed
+# addresses are independent of the route implementation and its waypoint lookup.
+const FOREST_U := 0.00015242183554
+const FOREST_V := -0.88000696282423
+const SHORE_U := 0.00014029575117
+const WET_U := 0.00013987758201
+const SHORE_V := -0.88001782492606
+var guide: Node
+var progression: Node
+var start_address: Dictionary
+var campaign_id: String
+var slot: String
+var earned_part: String
+var started_ms: int
+
+func _run() -> void:
+	started_ms = Time.get_ticks_msec()
+	saves = tree.root.get_node("SaveGameService")
+	state = tree.root.get_node("GameState")
+	flow = tree.root.get_node("SessionFlow")
+	progression = tree.root.get_node("ProgressionService")
+	guide = flow.get_node("FirstSteps")
+	saves.session_managed = true
+	saves.autosave_enabled = false
+	tree.change_scene_to_file(flow.TITLE_SCENE)
+	await tree.scene_changed
+	var ordinary: String = saves.create_slot("Ordinary seed 15838", 15838, Cube.MODE)
+	if _check(not ordinary.is_empty() and not saves.guidance.expedition_active(),
+			"An ordinary slot with the same seed must remain independent of expedition guidance."):
+		var before := FileAccess.get_file_as_string(ordinary)
+		flow.enter_frontend()
+		tree.current_scene._show_home()
+		await _expedition()
+		_expect(FileAccess.get_file_as_string(ordinary) == before, "The guided entry changed the original slot.")
+		if failures.is_empty():
+			_expect(saves.select_slot(ordinary) and not saves.guidance.expedition_active()
+					and saves.guidance.expedition_step().is_empty(), "Ordinary slot inherited an expedition on reload.")
+	if failures.is_empty():
+		print("CREATURE_EXPEDITION_WORLD_PASSED ", JSON.stringify({"elapsed_ms": Time.get_ticks_msec() - started_ms,
+			"mode": "fixture placement between landmarks, camera scan, real village work", "receipts": STEPS}))
+	tree.paused = false
+	for failure: String in failures: push_error(failure)
+	await preload("res://core/runtime_shutdown.gd").finish(tree, 0 if failures.is_empty() else 1)
+
+func _expedition() -> void:
+	if not _activate(tree.current_scene.find_child("NewGame", true, false)): return
+	var entry: Button = tree.current_scene.find_child("BeginCreatureExpedition", true, false)
+	if not _check(entry != null, "The regular new-game form has no guided entry."): return
+	tree.current_scene.find_child("AdventureName", true, false).text = "Creature expedition"
+	tree.current_scene.find_child("WorldSeed", true, false).text = "23757"
+	await _capture("01-new-game")
+	if not _activate(entry) or not await _world_ready(): return
+	slot = saves.save_path
+	campaign_id = state.campaign.data.id
+	saves.autosave_enabled = false
+	start_address = tree.current_scene.player.location().duplicate(true)
+	if not _check(saves.guidance.expedition_active() and saves.guidance.expedition_step() == "design"
+			and state.get_world_seed() == 15838 and state.current_phase == 0,
+			"Guided entry failed to create a fresh creature expedition at its advertised seed."): return
+	if not await _card_for("design"): return
+	if not await _design(): return
+	if not await _reached("nest"): return
+	# Save the home now. Two genuine companions alone do not satisfy the return
+	# objective before the forest and freshwater have been visited.
+	var home: Node = tree.current_scene.get_node("Nest/HomeGroup")
+	await _until(func() -> bool: return home.can_use_panel() and tree.current_scene.player.is_on_floor(), 15000)
+	var home_result: Dictionary = home.establish_home()
+	if not _check(home_result.ok and home.group_state().members.size() == 2, "Home setup failed: " + str(home_result)): return
+	guide._process(0.6)
+	_expect(not _done("home") and not _done("forest"), "Starting at a home completed the return or the forest.")
+	if not await _card_for("forest"): return
+	# The start is within five metres of the nest; the measured forest lies
+	# 729.4 metres away. Check the displayed distance, independently of guide data.
+	var distances: Array = range(724, 736)
+	_expect(distances.any(func(m: int) -> bool:
+		return guide._footer.text.contains(UiText.format_text("ATLAS_DISTANCE_M", {"distance": m}))),
+		"The visible forest hint has no distance to the real woodland: " + guide._footer.text)
+	await _capture("02b-route-at-nest")
+	if not await _landmarks(): return
+	if not await _develop(): return
+	if not await _place(start_address) or not await _reached("home"): return
+	if not await _village_and_delivery(): return
+	await _resume()
+
+func _design() -> bool:
+	if not await _open_studio(): return false
+	var editor: Node = tree.current_scene
+	_expect(not _done("design"), "Opening F2 counted as editing.")
+	editor._creature_name_edit.text = "Expedition observer"
+	if not _activate(editor.find_child("SaveCreature", true, false)): return false
+	_expect(editor._last_save_ok and not _done("design"), "A name-only save earned the design milestone.")
+	var old_body: Dictionary = editor.blueprint.body.duplicate(true)
+	editor._apply_body_preset("grazer")
+	_expect(editor.blueprint.body != old_body and not _done("design"), "An unsaved body edit earned design.")
+	await _capture("02-shaped-creature")
+	if not await _return_from_studio(): return false
+	var worn: Dictionary = tree.current_scene.player.get_node("CreatureRuntimeVisual").blueprint
+	return _check(float(worn.body.spine_length_scale) > 1.3, "Changed body failed to reach the live creature.") and await _reached("design")
+
+func _landmarks() -> bool:
+	var scene: Node3D = tree.current_scene
+	var player: CharacterBody3D = scene.player
+	player.current_thirst = 30
+	player._try_drink_water(player.global_position)
+	_expect(not _done("water") and player.current_thirst == 30, "Dry ground restored thirst or earned freshwater.")
+	if not await _place(Cube.address(start_address.body_id, 0, FOREST_U, FOREST_V)): return false
+	var sample: Dictionary = scene.terrain.surface.sample(player.location())
+	if not _check(sample.biome in ["forest", "dense_forest"] and not sample.water,
+			"Independent forest coordinates lost their dry woodland: " + str(sample)) or not await _reached("forest"): return false
+	if not await _card_for("water"): return false
+	await _capture("03-forest")
+	if not await _place(Cube.address(start_address.body_id, 0, SHORE_U, SHORE_V)): return false
+	var wet: Dictionary = Cube.address(start_address.body_id, 0, WET_U, SHORE_V)
+	var water_sample: Dictionary = scene.terrain.surface.sample(wet)
+	if not _check(water_sample.water and water_sample.water_kind == "lake", "Expected freshwater west of the bank: " + str(water_sample)): return false
+	wet.height = water_sample.water_level
+	var point: Vector3 = scene.adapter.to_local(wet)
+	var source: Dictionary = player.reachable_drink_source(point)
+	if not _check(not source.is_empty(), "The placeable bank cannot reach the measured wet point."): return false
+	guide._process(0.6)
+	player.guidance_action.emit("drink", 1.0)
+	_expect(not _done("water"), "Proximity or a generic signal counted as drinking.")
+	player.current_thirst = player.maximum_thirst
+	player._try_drink_water(point)
+	_expect(not _done("water"), "Drinking at full thirst awarded freshwater.")
+	player.current_thirst = 30
+	player._try_drink_water(point)
+	if not _check(player.current_thirst > 30, "Real freshwater did not replenish thirst.") or not await _reached("water"): return false
+	await _capture("04-freshwater")
+	return true
+
+func _develop() -> bool:
+	var scene: Node3D = tree.current_scene
+	# Pick from real resident fauna. Start at the original habitat for repeatable
+	# catalog access; home can be achieved here, independently of development.
+	if not await _place(start_address): return false
+	await _until(func() -> bool: return not _reward_animals(scene).is_empty(), 30000)
+	var candidates := _reward_animals(scene)
+	if not _check(not candidates.is_empty(), "No live local species offered a discoverable body part."): return false
+	var actor: Node3D = await _aim_at_wildlife(scene, candidates.slice(0, 3))
+	if not _check(is_instance_valid(actor), "Could not aim the real camera at a living local animal."): return false
+	var player: CharacterBody3D = scene.player
+	var scanner: Node = player.get_node("CreatureScanner")
+	player.toggle_inspection_mode()
+	scanner.set_physics_process(false)
+	for frame in range(8): scanner._physics_process(0.1)
+	var species_id: int = actor.species_seed
+	_expect(scanner.target == actor and scanner.ratio() > 0 and not progression.has_species_scan(species_id)
+			and not _done("develop"), "An unfinished scan revealed or developed the species.")
+	for frame in range(24): scanner._physics_process(0.1)
+	var species_key: String = progression.species_discovery_key(species_id)
+	var record: Dictionary = progression.discovered_species.get(species_key, {})
+	earned_part = str(record.get("unlocked_part", ""))
+	if not _check(scanner.known and progression.has_species_scan(species_id) and not earned_part.is_empty()
+			and progression.unlocked_parts.get(earned_part, {}).get("species_key") == species_key,
+			"Aimed scan did not produce the learned part and its species provenance."): return false
+	_expect(not _done("develop"), "An unequipped scan reward completed development.")
+	await _capture("05-species-scan")
+	player.toggle_inspection_mode()
+	scanner.set_physics_process(true)
+	if not await _open_studio(): return false
+	var editor: Node = tree.current_scene
+	var category: String = Parts.get_part(earned_part).category
+	editor._set_mode(category if category in ["body", "paint"] else "parts")
+	editor._on_category_button_pressed(category)
+	if not _activate(editor.find_child("Card_" + earned_part, true, false)): return false
+	_expect(not _done("develop"), "Previewing the newly earned part completed development.")
+	if not await _return_from_studio(): return false
+	var worn: Dictionary = tree.current_scene.player.get_node("CreatureRuntimeVisual").blueprint
+	return _check(_part_ids(worn).has(earned_part), "Scanned part was absent from the returned creature.") and await _reached("develop")
+
+func _reward_animals(scene: Node3D) -> Array:
+	var result: Array = []
+	for actor: Node3D in scene.population.animals.values():
+		if not is_instance_valid(actor) or actor.is_dead: continue
+		for id: String in _part_ids(actor.blueprint):
+			if not id.is_empty() and not Parts.get_part(id).is_empty() and not progression.is_part_unlocked(id):
+				result.append(actor)
+				break
+	return result
+
+func _part_ids(design: Dictionary) -> Array:
+	var ids: Array = [design.body.get("part_id", ""), design.paint.get("part_id", "")]
+	for placement: Dictionary in design.parts: ids.append(placement.get("part_id", ""))
+	return ids
+
+func _village_and_delivery() -> bool:
+	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
+	var home: Node = tree.current_scene.get_node("Nest/HomeGroup")
+	if not _check(home.issue_order("home").ok, "Could not call the saved companions home."): return false
+	await _until(func() -> bool: return tribe.blockers().is_empty(), 20000)
+	flow.toggle_pause()
+	if not _activate(flow.find_child("PauseFirstSteps", true, false)): return false
+	if not _activate(flow.find_child("ExpeditionTribalAgeEntry", true, false)): return false
+	if not _check(tribe.panel.confirmation_open and state.current_phase == 0 and not _done("tribe"),
+			"Guided help did not open the ordinary, uncommitted transition: " + str(tribe.blockers())): return false
+	await _capture("06-confirmation")
+	if not _activate(tribe.panel.cancel): return false
+	_expect(state.current_phase == 0 and not _done("tribe"), "Cancelling the transition founded a village.")
+	if not _check(tribe.panel.open_confirmation(), "The handoff could not be reopened.") or not _activate(tribe.panel.confirm): return false
+	await _until(func() -> bool: return tribe.is_active() and tribe.actors.size() == 3, 25000)
+	if not _check(tribe.is_active() and state.current_phase == 1 and tribe.village().members.size() == 3
+			and home.actors.is_empty(), "Confirmed group did not become three village residents.") or not await _reached("tribe"): return false
+	var village: Dictionary = tribe.village()
+	var actor_id: String = village.members[0].id
+	var stock: int = village.stock.wood
+	var deposits: int = village.deposits.wood.remaining
+	var serial: int = village.delivered
+	tribe.select_member(actor_id)
+	if not _check(tribe.issue_order("wood") and tribe.member_record(actor_id).order == "wood", "A resident could not commit the wood order."): return false
+	# A plausible sequence from an unknown actor or a resident who has only
+	# received an assignment is insufficient before the trip and stock transaction.
+	for alleged: String in ["unknown-resident", actor_id]:
+		tribe.community_event.emit(&"delivery", {"member_id": alleged, "tribe_id": village.id,
+			"resource": "wood", "amount": 1, "sequence": serial + 1})
+	_expect(not _done("gather") and int(tribe.village().stock.wood) == stock, "A forged delivery or order alone earned wood.")
+	var delivery: Dictionary = {}
+	tribe.community_event.connect(func(kind: StringName, details: Dictionary):
+		if kind == &"delivery" and details.member_id == actor_id and details.resource == "wood": delivery.assign(details))
+	await _until(func() -> bool: return not delivery.is_empty(), 60000)
+	village = tribe.village()
+	if not _check(not delivery.is_empty() and delivery.tribe_id == village.id and int(delivery.sequence) > serial
+			and int(village.stock.wood) > stock and int(village.deposits.wood.remaining) < deposits,
+			"Wood was not gathered and delivered by the ordered resident: " + str(delivery)) or not await _reached("gather"): return false
+	await _capture("07-first-wood")
+	return true
+
+func _resume() -> void:
+	for id: String in STEPS: _expect(_done(id), "Missing independent expedition receipt: " + id)
+	_expect(saves.guidance.expedition_step().is_empty(), "Finished expedition still offers a pending task.")
+	flow.toggle_pause()
+	if not _check(saves.save_now(), "Campaign checkpoint failed: " + saves.last_error): return
+	var data: Dictionary = tree.current_scene.get_node("Nest/Tribe").village()
+	var members: Array = data.members.map(func(member: Dictionary) -> String: return member.id)
+	var wood: int = data.stock.wood
+	flow.return_to_title()
+	await tree.scene_changed
+	flow.world_started.connect(flow.toggle_pause, CONNECT_ONE_SHOT)
+	flow.load_game(slot)
+	if not await _world_ready(): return
+	var loaded: Dictionary = state.get_current_body_record().get("tribe", {})
+	_expect(state.campaign.data.id == campaign_id and state.current_phase == 1 and not loaded.is_empty()
+			and int(loaded.stock.wood) == wood and loaded.members.map(func(member: Dictionary) -> String: return member.id) == members,
+			"Loading the slot lost the residents, the previously delivered wood or the campaign identity.")
+	for id: String in STEPS: _expect(_done(id), "Loading the campaign lost its receipt for " + id)
+	_expect(saves.guidance.expedition_step().is_empty(), "The completed route reopened after loading.")
+	flow.resume()
+	await _capture("08-loaded-village")
+	flow.return_to_title()
+	await tree.scene_changed
+
+func _open_studio() -> bool:
+	var scene_path: String = tree.current_scene.player.get_node("CreatureRuntimeVisual").CREATURE_EDITOR_SCENE
+	_key(KEY_F2)
+	await _until(func() -> bool: return tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, 15000)
+	return _check(tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, "F2 did not open the regular creature studio.")
+
+func _return_from_studio() -> bool:
+	if not _activate(tree.current_scene.find_child("PlayCreature", true, false)): return false
+	return await _world_ready()
+
+func _world_ready() -> bool:
+	await _until(func() -> bool: return not flow.loading and tree.current_scene != null and tree.current_scene.scene_file_path == Surface.SCENE and tree.current_scene.world_initialized, _load_timeout_ms())
+	return _expect_world()
+
+func _place(address: Dictionary) -> bool:
+	var scene: Node3D = tree.current_scene
+	var place := address.duplicate(true)
+	place.height = scene.terrain.surface.sample(place).height + 0.12
+	scene.player.place(place)
+	await tree.physics_frame
+	await tree.physics_frame
+	await _until(func() -> bool: return Space.ground_ready(self, scene.player.global_position) and scene.player.is_on_floor(), 20000)
+	return _check(Space.ground_ready(self, scene.player.global_position) and scene.player.is_on_floor(),
+			"Staged observer did not settle on actual terrain: " + str(place))
+
+func _done(id: String) -> bool:
+	return saves.guidance.expedition_done(id)
+
+func _card_for(step: String) -> bool:
+	var key := "DEMO_STEP_" + step.to_upper()
+	var title: String = tr(key)
+	await _until(func() -> bool: return guide.visible and guide._title.text == title, 5000)
+	return _check(guide.visible and title != key and guide._title.text == title and not guide._hint.text.is_empty(),
+			"Current expedition objective was not visible in the HUD: " + step)
+
+func _reached(id: String) -> bool:
+	await _until(func() -> bool: return _done(id), 5000)
+	print("EXPEDITION_STAGE ", JSON.stringify({"step": id, "elapsed_ms": Time.get_ticks_msec() - started_ms,
+		"done": _done(id), "next": saves.guidance.expedition_step()}))
+	return _check(_done(id), "Real gameplay did not earn expedition step " + id)
+
+func _activate(button: BaseButton) -> bool:
+	if not _check(is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled,
+			"Required game control is missing or unavailable: " + str(button)): return false
+	var activated := [false]
+	var mark := func() -> void: activated[0] = true
+	var control_id: String = button.name
+	button.pressed.connect(mark, CONNECT_ONE_SHOT)
+	button.grab_focus()
+	_key(KEY_ENTER)
+	if is_instance_valid(button) and button.pressed.is_connected(mark): button.pressed.disconnect(mark)
+	return _check(activated[0], "Keyboard activation did not reach " + control_id)
+
+func _key(code: Key) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = down
+		tree.root.push_input(event, true)
+
+func _check(condition: bool, message: String) -> bool:
+	_expect(condition, message)
+	return condition

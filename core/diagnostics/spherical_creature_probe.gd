@@ -72,12 +72,13 @@ func _run() -> void:
 	await tree.scene_changed
 	await _finish()
 
-func _aim_at_wildlife(scene: Node3D) -> Node3D:
+func _aim_at_wildlife(scene: Node3D, candidates: Array = []) -> Node3D:
 	# Budgeted loading does not promise that the first two animals are inside
 	# the player's 20 m scan radius. Stage the observer near real wildlife;
 	# keep the normal range, collision query and first-hit visibility checks.
 	var player: CharacterBody3D = scene.player
-	for animal: Node3D in scene.population.animals.values().slice(0, 2):
+	if candidates.is_empty(): candidates = scene.population.animals.values().slice(0, 2)
+	for animal: Node3D in candidates:
 		if not is_instance_valid(animal): continue
 		var collision: CollisionShape3D = animal.get_node_or_null("CollisionShape3D")
 		if collision == null: continue

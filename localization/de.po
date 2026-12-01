@@ -8264,3 +8264,6 @@ msgstr "Links"
 
 msgid "DEMO_ROUTE_RESUME"
 msgstr "Routenhinweise einschalten"
+
+msgid "DEMO_HINT_TRIBE"
+msgstr "Rufe beide Gefährten mit N heim. Öffne über Esc → Erste Schritte den Stammeswechsel und bestätige ihn."

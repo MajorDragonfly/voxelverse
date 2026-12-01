@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 func refresh() -> void:
 	_source.bind(controller if is_instance_valid(controller) else null)
 	var saves: Node = get_node_or_null("/root/SaveGameService")
-	view = Advice.resolve(saves.guidance, _source.read()) if saves != null else {}
+	view = Advice.resolve(saves.guidance, _source.read()) if saves != null and not saves.guidance.expedition_active() else {}
 	visible = not view.is_empty()
 	if not visible: return
 	var copy: Dictionary = Advice.render(view)

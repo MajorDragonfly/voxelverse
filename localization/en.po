@@ -8264,3 +8264,6 @@ msgstr "Turn left"
 
 msgid "DEMO_ROUTE_RESUME"
 msgstr "Show route hints"
+
+msgid "DEMO_HINT_TRIBE"
+msgstr "Press N to call both companions home. Open Tribal age from Esc → First steps, then confirm."
