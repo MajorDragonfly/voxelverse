@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 152,
+  "revision": 153,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:46:14Z",
   "next_task_number": 8,
@@ -1542,6 +1542,13 @@
             "failure": "Jointteamneverreachesphase0simultaneously; cageguard12.042alsofalse; original420.065timeout. ManifestERRORfalse duebufferedchildoutput doesNOTmeanacceptance.",
             "images_scope": "Twoactual1920DEEN readableplowviews withbodyfingerprint/4freshdrawseach BOTHshow0/8/+0%; captionspartialnotactualsoilprogress. NOcompleteviews.",
             "originals_pending": "history/USER-0007/d4/native-counter4-originals/"
+          },
+          "geometry_diagnosis": {
+            "status": "about_to_run_readonly",
+            "source": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
+            "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
+            "scope": "ActualHome.local_offset of realNative4proof; geometry-only/isolateduserdata/120s and all3locks, no physical/rootcauseclaim. FollowtargetedLIVEresume usingtruepaid/tamedcheckpoint.",
+            "expected": "phase0 animalremaining~2.98m/handler~3.70m from independentPythoncrosscheck; notaccepteduntilactualGDobserved."
           }
         }
       ],
@@ -1877,7 +1884,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:47:05Z",
+    "updated_at": "2026-12-01T23:49:29Z",
     "last_projection_revision": 131
   }
 }
