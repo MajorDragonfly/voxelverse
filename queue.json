@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 108,
+  "revision": 109,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:02:06Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7 PR299 current321: actualbench functionalPASS234.737s+nativecoldrestart/futureguard, visualacceptanceFALSE (2completedviews itemoutsideclip). Actualcurrentfreight420 with8splitDEENviews startsaftercheckpoint/importcache/sourcechecks. CI current11a source1 failed; exactlogs under diagnosis. Independent M7-FIELD-01 implementation startedsameUSER7 fixed11a dependency299; notdelivered.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:06:34.441Z",
+      "updated_at": "2026-12-01T21:07:47.722Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -881,18 +881,19 @@
         "current_bench_functional_seconds": 234.737,
         "current_bench_visual_acceptance": false,
         "freight_counter": {
-          "status": "checkpoint_before_actual_native",
+          "status": "corrected_preflight_checkpoint_before_actual_native",
           "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
           "local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
           "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
-          "harness_sha256": "3f6e84d0a05e70bd92d4a86b346c37b6982de930782adc6050003d7ff7e7b877",
+          "harness_sha256": "8f2241712e0150a4818fae652d78af5df7dc0d2342e41a3564154bc6fc4690e6",
           "cache_manifest_sha256": "5093c703740c10a73e62c9c5606de98a6f442ae3bf5e79f3d1b3ec810ba534f2",
-          "output": "run4-final-combined-freight-native-counter2",
+          "output": "run4-final-combined-freight-native-counter3",
           "budget": 420,
           "views": 8,
           "split_views": true,
           "reuse_import": "run4-final-bench-corrected-import/results.json",
-          "scope": "Actual current frozen source freight/native cold-child/arrival/reload. Bench functionalPASS234.737 retained; completedPNGframing blocked, separate TESTONLY fix. NewCI source1failure under read-only diagnosis; no overallpass/merge."
+          "scope": "Actual current frozen source freight/native cold-child/arrival/reload. Bench functionalPASS234.737 retained; completedPNGframing blocked, separate TESTONLY fix. NewCI source1failure under read-only diagnosis; no overallpass/merge.",
+          "preflight_failure": "counter2 noGodotstarted: reused PASSimportrecord has noerrorskey; adapternowmapsverifiedpassedexit0 toerrorsfalse. Actualnativescannerunchanged."
         }
       }
     }
