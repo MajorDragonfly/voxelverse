@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 94,
+  "revision": 95,
   "paused": false,
   "intake_since_utc": "2026-12-01T19:43:38Z",
   "next_task_number": 8,
@@ -508,7 +508,7 @@
             "scope": "5gezielteVerträgeinklusiveneuemModell-Kaltprozess, Altmodell/Lifecycle/UI/Backup/NeustartundSturm-Arbeitshalt bestanden. NeuerrealerWerkbank-Kugelweg/NativeKaltstartnochNICHTabgenommen."
           },
           "native_acceptance": {
-            "status": "running",
+            "status": "failed_concrete_lifecycle_and_aggregate_budget",
             "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
             "harness_sha256": "60bfa5bce16586607998f6403ee8b379b6e466b8348812a8246ebe6b86b8e745",
@@ -522,8 +522,8 @@
             "started_at": "2026-12-01T19:24:13Z",
             "last_known_at": "2026-12-01T19:26:36Z",
             "result": "Exec-server disconnected; recovery timed out45s; environment declared unavailable. Last actual log only pinned renderer init, no product assertion/error or final marker. No success or product-failure inference; retry counter unchanged.",
-            "host_end_confirmed": false,
-            "locks_release_confirmed": false,
+            "host_end_confirmed": true,
+            "locks_release_confirmed": true,
             "source_sha256": "3073017ac7d0bcb675d78b9cdd4aaf04025c155c6bf5eadbe886593bc3633dea",
             "native_originals_durable": false,
             "prior_interrupted_result": "unknown; originalnewhosthasnoGodot/Xvfb,all3locksfree",
@@ -533,7 +533,7 @@
             "active_harness_sha256": "884e03a990933180a944128b66ce3a045e648e0a6b9c146ce10a68794595a47c",
             "source_restored_verified": true,
             "old_cache_reused": false,
-            "next": "Fresh exact180import/art120 underall3locks, then samefrozen420nativeworld/coldrestart8captures unchanged assertions.",
+            "next": "FixboundedactualUIlifecycle and diagnosecapture/aggregatecost; retain420/alloriginalassertions/nativechild. Onlycounteronfinalcombinedsource afterdurablecheckpoint; no privateduplicate/retry.",
             "fresh_import": {
               "seconds": 9.753,
               "art_sources_seconds": 7.358,
@@ -543,9 +543,25 @@
               "source_reusable": true,
               "log_sha256": "124f5019be202b18a734c5c4254ad71293afd2992a4d243917985103c332e9c8"
             },
-            "last_actual": "Wood32.581s/stone26.954s finiteflint15.520s/home/tool7.396s/bencharrival passed. Intentionalfailedsave warning produced; actualcraftUI/pause/cancel/coldrestart pending. No fullworldacceptance inferred."
+            "last_actual": "Wood32.581s/stone26.954s finiteflint15.520s/home/tool7.396s/bencharrival passed. Intentionalfailedsave warning produced; actualcraftUI/pause/cancel/coldrestart pending. No fullworldacceptance inferred.",
+            "passed": false,
+            "wall_seconds": 420.065,
+            "deadline_seconds": 420,
+            "exit_code": 124,
+            "timed_out": true,
+            "ERROR": true,
+            "log_sha256": "4cd54abf588516141302a4450110bbd4bc29fea3353d0247c59ea881c880f7a3",
+            "source_status": "stable/reusable",
+            "images_actual": 6,
+            "images_expected": 8,
+            "completed_marker": false,
+            "partial_proof": "Actualwood/stone/finiteflintgathering, toolcompletion, residentarrivedbench, noinstantitem+escrow+exclusiveworkerports+failedwriterrollback+12framecraftpause/cancelrefund/distinctworkID+1.0167physics s work+worldpause/fullstate invariance and6nativeDEENviews passed beforecoldrestart. Noequipmentcompletion/coldacceptance inferred.",
+            "failures": [
+              "FourdetachedUI locale callbacks accessleftscene onreturntitle(worldmap/development/homegroup/behaviorSkillTree), originalerrorsstrictlyretained",
+              "Originalparent420expired duringactualnativecoldchild loading; childlogonlynative renderer, no worldready/workmarker. Notclassifiedasunchanged flaky rerun."
+            ]
           },
-          "blocker": null,
+          "blocker": "Actualnativeacceptance uncovered productscene-exit/languagecallbackfault; overall420alsoexpired duringcoldchild. Concrete fixes in progress; no user action required.",
           "static_review": {
             "source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "reviewer": "transport_review",
@@ -554,7 +570,7 @@
           "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown."
         }
       ],
-      "next_step": "M6/M7: diagnose actual currenthead749181 INT30 guidance failure from original CI; preserveassertions/budgets and repair concrete fault. Resume interruptedM7workbench sphere/coldrestart after verified recovered host/process/locks; integrate withcommon onlyfollowing actualproof. Main2cac/physicaltargetPC unchanged.",
+      "next_step": "Complete boundedscene-exit/languagecallbackfix andactualnativeprobecostfix withoutbudgets/assertion changes. Freezecombinedsource; freshimport+2guidanceheadless+originalUI14/world22native andactualbench sphere/coldrestart420. Existing749CIcannotauthorize newtree; fullcurrentheadgates/reviews/expectedmerge+mainverification required.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -654,8 +670,10 @@
         "static": "304tests/18contracts/2804messages/2languages; hygienePASS,251Python toolingtestsPASS(7skip)",
         "source_bundle": "history/USER-0007/run4/combined-code-e514.bundle",
         "source_bundle_sha256": "cccf1d09c4f21a0c0798b29afb92a4d00f4afb6ea5ace3511e6f8779ebe6c96a",
-        "acceptance": "UNTESTEDintegration. Metadatareviewchildpending. AfterbenchHOSTEND/frozenmetadata/rootcheckpoint onefreshcombinedimport+2guidanceheadless+originalUI14/world22native unchanged900 each. Actualbenchcombinedsphere420proofthenfullcurrentCI/four officialgates/reviews+expectedmerge.",
-        "guidance_harness_sha256": "3d18b45561e5a35947d108195250f88b499ccd160e5643af8a6ba005f0c2b16a"
+        "acceptance": "UNTESTEDfinalintegration; lifecycle/capturecounterfix pending beforeengine. Samecodeparent e514 preserved; sixmetadata child reviewedsource-only/dashboard18tests, percentagesunchanged.",
+        "guidance_harness_sha256": "3d18b45561e5a35947d108195250f88b499ccd160e5643af8a6ba005f0c2b16a",
+        "metadata_head": "dc2a096040faf6d97823adccdb6c7a1947e67e15",
+        "metadata_tree": "1d27493f1bfdfc38abef683f868541bf41a5602c"
       }
     }
   ],
