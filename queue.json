@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 72,
+  "revision": 73,
   "paused": false,
-  "intake_since_utc": "2026-12-01T18:00:23.770Z",
+  "intake_since_utc": "2026-12-01T18:14:05.695Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -359,9 +359,9 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "queue-20261201-1815-c2e0",
     "last_handoff_at": "2026-12-01T18:00:49.064Z"
   }
 }
