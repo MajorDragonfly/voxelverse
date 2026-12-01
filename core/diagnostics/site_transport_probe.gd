@@ -74,6 +74,9 @@ func _run() -> void:
 	_expect(Freight.active(tribe.body()), "Send control failed: " + tribe.site_transport.message + " / " + saves.last_error)
 	if not Freight.active(tribe.body()): await _done(); return
 	_expect(tribe.village().stock.wood == stock - 2 and Collection.village(tribe.body(), second).stock.wood == 0, "Shipment credited destination before walking.")
+	panel.refresh()
+	_expect(panel._balance.text.contains("Platz reserviert 2") or panel._balance.text.contains("reserved space 2"), "Active two-unit shipment omitted reserved capacity.")
+	_expect(panel._balance.text.contains("dort 46 Plätze frei") or panel._balance.text.contains("46 spaces free there"), "Incoming held freight did not reduce the displayed capacity.")
 	_expect(not tribe.issue_order("wood"), "Carrier accepted a competing village order.")
 	_expect(not tribe.assign_profession("forester"), "Carrier accepted a competing profession.")
 	_expect(not tribe.neighbors.start_aid_result().ok, "Carrier accepted competing neighbor aid.")
@@ -102,7 +105,54 @@ func _run() -> void:
 		TranslationServer.set_locale(locale)
 		panel.refresh()
 		_expect(not panel._title.text.contains("SITE_FREIGHT") and not panel._state.text.contains("SITE_FREIGHT") and not panel._send.text.contains("SITE_FREIGHT"), "Untranslated shipment controls: " + locale)
+		var before_balance: String = Atomic.stringify(tribe.body())
+		panel._resource.select(Freight.Ledger.KINDS.find("wood"))
+		panel._resource.item_selected.emit(panel._resource.selected)
+		_expect(panel._balance.visible and not panel._balance.text.contains("SITE_FREIGHT"), "Untranslated/hidden actual freight balances: " + locale)
+		_expect(panel._balance.text.contains("hier 3 verfügbar" if locale == "de" else "3 available here"), "Selected village does not show its three actually delivered units.")
+		_expect(panel._balance.text.contains("Hier: Platz reserviert 0 · Eingänge 3 · Ausgänge gebucht 0" if locale == "de" else "Here: reserved space 0 · imports 3 · booked exports 0"), "Actual receiver imports are not shown.")
+		_expect(panel._balance.text.contains("Dort: Platz reserviert 0 · Eingänge 0 · Ausgänge gebucht 3" if locale == "de" else "There: reserved space 0 · imports 0 · booked exports 3"), "Actual source booked exports are not shown.")
+		panel._resource.select(Freight.Ledger.KINDS.find("flint"))
+		panel._resource.item_selected.emit(panel._resource.selected)
+		_expect(panel._balance.text.contains("hier 0 verfügbar" if locale == "de" else "0 available here"), "Resource selection retained old wood quantity.")
+		_expect(panel._balance.text.contains("dort 48 Plätze frei" if locale == "de" else "48 spaces free there"), "Empty resource capacity is not shown.")
+		_expect(not panel._balance.tooltip_text.contains("SITE_FREIGHT"), "Accounting explanation is not localized.")
+		_expect(Atomic.stringify(tribe.body()) == before_balance, "Reading/swapping balances mutated the campaign.")
+	_expect(saves.save_now(), "Common save after balance reads failed: " + saves.last_error)
+	await _capture_balances(tribe, panel)
 	await _done()
+
+func _capture_balances(tribe: Node, panel: Node) -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if DisplayServer.get_name() == "headless" or "--capture-dir" not in args: return
+	var directory: String = args[args.find("--capture-dir") + 1]
+	DirAccess.make_dir_recursive_absolute(directory)
+	# Keep the actual HUD visible through its public pause ownership.
+	var was_paused: bool = tree.paused
+	if not was_paused: tribe.panel.toggle_game_pause()
+	tribe.select_member(tribe.village().members[0].id)
+	var page: Node
+	for index: int in tribe.panel._tabs.get_tab_count():
+		if tribe.panel._tabs.get_tab_control(index).name == "Siedlungen":
+			tribe.panel._tabs.current_tab = index
+			page = tribe.panel._tabs.get_tab_control(index)
+	DisplayServer.window_set_size(Vector2i(1280, 720))
+	get_viewport().size = Vector2i(1280, 720)
+	panel._resource.select(Freight.Ledger.KINDS.find("wood"))
+	for locale: String in ["de", "en"]:
+		TranslationServer.set_locale(locale)
+		panel.refresh()
+		for frame: int in 8: await tree.process_frame
+		tribe.panel._layout()
+		for frame: int in 4: await tree.process_frame
+		page.ensure_control_visible(panel._balance)
+		tribe.panel._scroll.ensure_control_visible(panel._balance)
+		for frame: int in 4: await tree.process_frame
+		_expect(page.get_global_rect().grow(2).encloses(panel._balance.get_global_rect()), "Freight balances are clipped by settlement scroll: " + locale)
+		_expect(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(panel._balance.get_global_rect()), "Freight balances escape the viewport: " + locale)
+		await RenderingServer.frame_post_draw
+		_expect(get_viewport().get_texture().get_image().save_png(directory.path_join("freight-balances-%s-1280x720.png" % locale)) == OK, "Freight balance capture failed: " + locale)
+	if not was_paused: tribe.panel.toggle_game_pause()
 
 func _done() -> void:
 	for failure: String in failures: push_error(failure)

@@ -13641,6 +13641,31 @@
       "key": "NAV_ANIMAL_UNAVAILABLE",
       "de": "Das Zieltier ist nicht mehr verfügbar. Wähle ein anderes Ziel oder beende die Verfolgung.",
       "en": "The target animal is no longer available. Choose another destination or stop tracking."
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_STOCK",
+      "de": "{resource}: hier {source} verfügbar · dort {target} im Lager · dort {free} Plätze frei",
+      "en": "{resource}: {source} available here · {target} stored there · {free} spaces free there"
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_LEDGER",
+      "de": "{site}: Platz reserviert {held} · Eingänge {imports} · Ausgänge gebucht {exports}",
+      "en": "{site}: reserved space {held} · imports {imports} · booked exports {exports}"
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_HINT",
+      "de": "Reservierter Platz ist keine zusätzliche Ware. Er sichert Ankunft oder Rücktransport. Ausgänge werden beim Versand gebucht, Eingänge erst bei der Ankunft.",
+      "en": "Reserved space is not extra goods. It secures arrival or return capacity. Exports are booked when dispatched; imports only on arrival."
+    },
+    {
+      "key": "SITE_FREIGHT_HERE",
+      "de": "Hier",
+      "en": "Here"
+    },
+    {
+      "key": "SITE_FREIGHT_THERE",
+      "de": "Dort",
+      "en": "There"
     }
   ]
 }

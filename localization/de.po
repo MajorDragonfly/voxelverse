@@ -8183,3 +8183,18 @@ msgstr "Letzter Standort: {name} · {distance}"
 
 msgid "NAV_ANIMAL_UNAVAILABLE"
 msgstr "Das Zieltier ist nicht mehr verfügbar. Wähle ein anderes Ziel oder beende die Verfolgung."
+
+msgid "SITE_FREIGHT_BALANCE_STOCK"
+msgstr "{resource}: hier {source} verfügbar · dort {target} im Lager · dort {free} Plätze frei"
+
+msgid "SITE_FREIGHT_BALANCE_LEDGER"
+msgstr "{site}: Platz reserviert {held} · Eingänge {imports} · Ausgänge gebucht {exports}"
+
+msgid "SITE_FREIGHT_BALANCE_HINT"
+msgstr "Reservierter Platz ist keine zusätzliche Ware. Er sichert Ankunft oder Rücktransport. Ausgänge werden beim Versand gebucht, Eingänge erst bei der Ankunft."
+
+msgid "SITE_FREIGHT_HERE"
+msgstr "Hier"
+
+msgid "SITE_FREIGHT_THERE"
+msgstr "Dort"

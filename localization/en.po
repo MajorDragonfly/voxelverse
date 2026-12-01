@@ -8183,3 +8183,18 @@ msgstr "Last location: {name} · {distance}"
 
 msgid "NAV_ANIMAL_UNAVAILABLE"
 msgstr "The target animal is no longer available. Choose another destination or stop tracking."
+
+msgid "SITE_FREIGHT_BALANCE_STOCK"
+msgstr "{resource}: {source} available here · {target} stored there · {free} spaces free there"
+
+msgid "SITE_FREIGHT_BALANCE_LEDGER"
+msgstr "{site}: reserved space {held} · imports {imports} · booked exports {exports}"
+
+msgid "SITE_FREIGHT_BALANCE_HINT"
+msgstr "Reserved space is not extra goods. It secures arrival or return capacity. Exports are booked when dispatched; imports only on arrival."
+
+msgid "SITE_FREIGHT_HERE"
+msgstr "Here"
+
+msgid "SITE_FREIGHT_THERE"
+msgstr "There"

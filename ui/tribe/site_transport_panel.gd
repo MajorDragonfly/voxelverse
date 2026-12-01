@@ -8,6 +8,7 @@ var _resource: OptionButton
 var _amount: SpinBox
 var _send: Button
 var _cancel: Button
+var _balance: Label
 var _state: Label
 var _destination: String = ""
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 	_resource.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_resource)
 	for kind: String in Model.Ledger.KINDS: _resource.add_item(Text.text("TRIBE_RESOURCE_" + kind.to_upper()))
+	_resource.item_selected.connect(func(_index: int) -> void: refresh())
 	_amount = SpinBox.new()
 	_amount.name = "FreightAmount"
 	_amount.min_value = 1
@@ -31,6 +33,9 @@ func _ready() -> void:
 	_amount.value = 1
 	_amount.allow_greater = false
 	row.add_child(_amount)
+	_balance = Style.label("", 13, Style.MUTED)
+	_balance.name = "FreightBalance"
+	add_child(_balance)
 	_send = Style.button("")
 	_send.name = "SendSiteFreight"
 	_send.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -62,6 +67,16 @@ func refresh() -> void:
 	_cancel.text = Text.text("SITE_FREIGHT_CANCEL")
 	_amount.tooltip_text = Text.text("SITE_FREIGHT_AMOUNT")
 	for index: int in Model.Ledger.KINDS.size(): _resource.set_item_text(index, Text.text("TRIBE_RESOURCE_" + Model.Ledger.KINDS[index].to_upper()))
+	var kind: String = Model.Ledger.KINDS[_resource.selected]
+	var origin: Dictionary = runtime.controller.village()
+	var destination: Dictionary = Model.village(body, _destination)
+	var available: int = int(origin.get("stock", {}).get(kind, 0))
+	var free: int = maxi(0, 48 - Model.Economy.reserve(destination, kind) - Model.Economy.pending(destination, kind)) if not destination.is_empty() else 0
+	_balance.visible = not destination.is_empty()
+	_balance.text = Text.format_text("SITE_FREIGHT_BALANCE_STOCK", {"resource": Text.text("TRIBE_RESOURCE_" + kind.to_upper()), "source": available, "target": int(destination.get("stock", {}).get(kind, 0)), "free": free})
+	for endpoint: Dictionary in [{"key": "SITE_FREIGHT_HERE", "village": origin}, {"key": "SITE_FREIGHT_THERE", "village": destination}]:
+		_balance.text += "\n" + Text.format_text("SITE_FREIGHT_BALANCE_LEDGER", {"site": Text.text(endpoint.key), "held": Model.Ledger.amount(endpoint.village, "held", kind), "imports": Model.Ledger.amount(endpoint.village, "imports", kind), "exports": Model.Ledger.amount(endpoint.village, "exports", kind)})
+	_balance.tooltip_text = Text.text("SITE_FREIGHT_BALANCE_HINT")
 	var reason: String = runtime.reason(_destination)
 	_send.disabled = not reason.is_empty()
 	_cancel.disabled = not runtime.controller.is_active() or not Model.active(body) or body[Model.FIELD].cancel_requested
