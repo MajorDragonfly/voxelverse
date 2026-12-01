@@ -1,0 +1,91 @@
+{
+  "log": "/workspace/scratch/c2e0ac7bb64f/run5-field-focused-counter3-final/focused/cultivated_field_test.log",
+  "original_problem_resolved": true,
+  "same_keys": true,
+  "all_exact_scalar_equal": true,
+  "comparison": [
+    {
+      "key": "body_id",
+      "original": "body_fd30e160c128cdff699b4e45f8728ec1",
+      "original_json_type": "str",
+      "restored": "body_fd30e160c128cdff699b4e45f8728ec1",
+      "restored_json_type": "str",
+      "exact_scalar_equal": true
+    },
+    {
+      "key": "face",
+      "original": 0,
+      "original_json_type": "int",
+      "restored": 0.0,
+      "restored_json_type": "float",
+      "exact_scalar_equal": true
+    },
+    {
+      "key": "height",
+      "original": 0.0,
+      "original_json_type": "float",
+      "restored": 0.0,
+      "restored_json_type": "float",
+      "exact_scalar_equal": true
+    },
+    {
+      "key": "mode",
+      "original": "cube_sphere_m1_v1",
+      "original_json_type": "str",
+      "restored": "cube_sphere_m1_v1",
+      "restored_json_type": "str",
+      "exact_scalar_equal": true
+    },
+    {
+      "key": "radius",
+      "original": 50000.0,
+      "original_json_type": "float",
+      "restored": 50000.0,
+      "restored_json_type": "float",
+      "exact_scalar_equal": true
+    },
+    {
+      "key": "u",
+      "original": 0.9999500000000001,
+      "original_json_type": "float",
+      "restored": 0.9999500000000001,
+      "restored_json_type": "float",
+      "exact_scalar_equal": true
+    },
+    {
+      "key": "v",
+      "original": 0.0,
+      "original_json_type": "float",
+      "restored": 0.0,
+      "restored_json_type": "float",
+      "exact_scalar_equal": true
+    }
+  ],
+  "raw_failures": [
+    "ERROR: Actual AtomicJson numeric restoration changed the original radial anchor"
+  ],
+  "context": {
+    "fractional6_5": false,
+    "home_anchor": {
+      "body_id": "body_fd30e160c128cdff699b4e45f8728ec1",
+      "face": 0.0,
+      "height": 0.0,
+      "mode": "cube_sphere_m1_v1",
+      "radius": 50000.0,
+      "u": 0.9999500000000001,
+      "v": 0.0
+    },
+    "schema6": true,
+    "schema7": true,
+    "validation": "",
+    "village_anchor": {
+      "body_id": "body_fd30e160c128cdff699b4e45f8728ec1",
+      "face": 0.0,
+      "height": 0.0,
+      "mode": "cube_sphere_m1_v1",
+      "radius": 50000.0,
+      "u": 0.9999500000000001,
+      "v": 0.0
+    }
+  }
+}

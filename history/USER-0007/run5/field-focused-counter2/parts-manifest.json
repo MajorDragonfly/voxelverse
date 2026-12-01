@@ -1,0 +1,44 @@
+{
+  "archive": "run5-field-counter2-originals.tar.gz",
+  "bytes": 2956246,
+  "sha256": "30084a876acaef39c2ed8be281bd17f99a094af9db9f2e23c55665a79a4ed91f",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run5-field-counter2-original-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "07cc09451ea23dfa573bece58ddb5bf6914bf42315be9556e81d3a6e06c7adf6",
+      "git_blob_sha": "f4f7b1c62a8d482d9fbb0a387675c65a1d6df8af"
+    },
+    {
+      "index": 2,
+      "path": "run5-field-counter2-original-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "2ad147e3c4a67dce74b421ee2e37879500b0e0d92af893d69162561bcdf9b9c1",
+      "git_blob_sha": "363a20b65dd4ac930b4484fc4ab6a191cdd17cca"
+    },
+    {
+      "index": 3,
+      "path": "run5-field-counter2-original-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "e166024d2e6bc338307fc9a26a963bd160593434358a741951cd1beb2255c183",
+      "git_blob_sha": "e7040bc7c1384dbebd934b88aec084de592f5387"
+    },
+    {
+      "index": 4,
+      "path": "run5-field-counter2-original-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "e3886f8cae82cf6143f311cc241c72daa3d13dab5047df5e9cfa08437b620d43",
+      "git_blob_sha": "a608586ed3d0ce85b96fd6aff535dea6cb6b300d"
+    },
+    {
+      "index": 5,
+      "path": "run5-field-counter2-original-parts/part-05.bin",
+      "bytes": 156246,
+      "sha256": "6fa56d50bc4e1cc2d0940def02b2f5a1ae2bbf47f83749efe15a017cf4071786",
+      "git_blob_sha": "50823a2fa97d5cdd74647d7b8912591b1429c1ae"
+    }
+  ],
+  "files_count": 34,
+  "scope": "Second actual M7-FIELD-01 counter: one fresh import PASS then only observed failed model rerun FAILED4.281s; originalfailure plusoneunsuccessfulretry. No native started and no overall acceptance."
+}
