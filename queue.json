@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 49,
+  "revision": 50,
   "paused": false,
   "intake_since_utc": "2026-12-01T15:13:58.377Z",
   "next_task_number": 8,
@@ -61,7 +61,7 @@
       "pr": 296,
       "checkpoint": "M6/M7 endlicher Feuersteintransport in PR #296 veröffentlicht. Lokaler Commit d35eda21a3304d5b1eb0ea568f792e1ee6317150 und Remote bd146ef7c7431a59288fdd8206e13cfeebba0b1b haben Tree2ac478617532e190ea421ec24722e4a5eb923814. 160 Transportkontrollen, Regionaltransport und echte Kugel-/UI-/Controllerprobe bestanden. Finite Entnahme, kompatible Altledger, unveränderte Ablehnung und Save/frischer Prozess geprüft. Originale/Ergebnisse liegen unter history/USER-0007/m6-m7-flint/ auf diesem operativen Branch. Vollständige Pflichtgates und native positive Feuersteinlieferansicht noch offen, daher nicht integriert/fertig behauptet. #294 technisch integriert; #295 am neuen Head f910003 wartet auf gemeinsame Gates. Währenddessen nächste unabhängige M6/M7-UI-Voraussetzung: echte verfügbare Mengen und Frachtbilanz der ausgewählten Ressource anzeigen, keine fiktiven Handelswerte und keine Phasenfreischaltung. Neue UI-Arbeit ausschließlich auf eigenem Worktree, finalen geprüften Flint-Quellstand erhalten. Gesamtauftrag bis M10 und physische Abnahme offen.",
       "blocker": null,
-      "updated_at": "2026-12-01T15:40:43.956Z",
+      "updated_at": "2026-12-01T15:50:00.575Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -72,7 +72,8 @@
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
         "https://github.com/MajorDragonfly/voxelverse/tree/agent/roadmap-flint-20261201",
-        "https://github.com/MajorDragonfly/voxelverse/pull/296"
+        "https://github.com/MajorDragonfly/voxelverse/pull/296",
+        "https://github.com/MajorDragonfly/voxelverse/pull/297"
       ],
       "stages": [
         {
@@ -93,9 +94,12 @@
           "branch": "agent/roadmap-freight-balance-20261201",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/freight-balance-work",
           "basis_sha": "d35eda21a3304d5b1eb0ea568f792e1ee6317150",
-          "head_sha": "f4812249e1d6ba876abe918aecee1aab8cca8c0d",
-          "validation": "Erster bestehender Runtime-Prüfweg155.953s bestanden, echte Lieferung3Holz und Import3, Read-only-Refresh und Save belegt. Native Erstaufnahme: richtiger Slot geladen, aber HUD wegen fremder Tree-Pause verborgen; Originalfehler erhalten. Korrigierter optionaler Capturehook nutzt öffentliche panel.toggle_game_pause und erhält ursprüngliche Pause; exakte Quelle in Prüfung.",
-          "next": "Headless-Ende übernehmen, freien nativen Host unter beiden Locks koordinieren, DE/EN-Bilder und Grenzen prüfen; danach finalen geprüften Commit veröffentlichen. Kein neues Timeout und keine doppelte Prüfregistrierung."
+          "head_sha": "06d79be47c2f21f1a21e1a0e6b597ada54b47f4c",
+          "validation": "Exakte Endquelle: source_contracts und bestehende Runtime168.105s bestanden. Echter Transport2gebunden/46frei, Holz3angekommen/Import3/Export3 und reines Lesen+Save unverändert. DE/EN1280x720 unabhängig betrachtet, lesbar/in bounds. Native Gesamtprobe noch negativ wegen Zustandsvergleich nach Capture; externer Felddiff läuft, keine Produktionstestabschwächung.",
+          "next": "Native Vorher/Nachher-Felddiagnose beenden, Originale archivieren, danach PR297 ggf.ready; gestapelt auf296, aktuelle gemeinsame Pflichtgates vor Übernahme.",
+          "pr": 297,
+          "local_head_sha": "ed2817cab8362ac6b6520036b5887ae436fb19ea",
+          "tested_tree": "6a521027ac6a51bf1226c68226ae5260faf99b53"
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",
@@ -104,8 +108,10 @@
           "branch": "agent/neighbor-barter-20261201",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-work",
           "basis_sha": "d69387053f17065714427500ba18bbd4d5b390a9",
-          "validation": "53 Modellprüfungen berichtet; echte Runtime-/UI-/Neustartabnahme noch offen. Statische Gegenprüfung hat planar/far-Zielnormalisierung korrigiert; Runtime-Scriptinferenz durch explizite Dictionary-Annotation repariert. Originale bleiben erhalten. Sparse-Checkout ohne historische docs/evidence wird als Grenze ausgewiesen.",
-          "next": "Aktuellen echten Welttest und Speicherneustart durchführen; Schema1/2/3 und Zukunftsschutz, endliche Bestände, Rückkehr/Abbruch, tatsächliche UI-Befehle prüfen. Neue Codecommits vor Übergabe veröffentlichen; Katalog/Registry seriell mit Frachtanzeige integrieren."
+          "validation": "67 Modellkontrollen, echter Welt-/Controller-/UI-Test, alter Nachbarkontrakt und192Locale-Kontrollen bestanden. Echte Hin-/Rückwege, expliziter Abbruch, endlicher Bestand5Nahrung/1Holz, Save-Neustart sowie transaktionaler Rollback geprüft. Negative Vorläufe erhalten. Sparse-Checkout-Grenze; volle CI noch offen.",
+          "next": "Exakten geprüften Commit remote veröffentlichen, eigenständigen PR erstellen; volle gemeinsame Abnahme, Katalog/Registry seriell integrieren.",
+          "head_sha": "56582d8c9de251169bb4eaf93d4ee964065a3683",
+          "tested_tree": "5e5d7c139eae037cae1dd623614488485808181b"
         }
       ]
     }
