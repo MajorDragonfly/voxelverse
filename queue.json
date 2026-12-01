@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 50,
+  "revision": 51,
   "paused": false,
-  "intake_since_utc": "2026-12-01T15:13:58.377Z",
+  "intake_since_utc": "2026-12-01T15:52:33.345Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -61,7 +61,7 @@
       "pr": 296,
       "checkpoint": "M6/M7 endlicher Feuersteintransport in PR #296 veröffentlicht. Lokaler Commit d35eda21a3304d5b1eb0ea568f792e1ee6317150 und Remote bd146ef7c7431a59288fdd8206e13cfeebba0b1b haben Tree2ac478617532e190ea421ec24722e4a5eb923814. 160 Transportkontrollen, Regionaltransport und echte Kugel-/UI-/Controllerprobe bestanden. Finite Entnahme, kompatible Altledger, unveränderte Ablehnung und Save/frischer Prozess geprüft. Originale/Ergebnisse liegen unter history/USER-0007/m6-m7-flint/ auf diesem operativen Branch. Vollständige Pflichtgates und native positive Feuersteinlieferansicht noch offen, daher nicht integriert/fertig behauptet. #294 technisch integriert; #295 am neuen Head f910003 wartet auf gemeinsame Gates. Währenddessen nächste unabhängige M6/M7-UI-Voraussetzung: echte verfügbare Mengen und Frachtbilanz der ausgewählten Ressource anzeigen, keine fiktiven Handelswerte und keine Phasenfreischaltung. Neue UI-Arbeit ausschließlich auf eigenem Worktree, finalen geprüften Flint-Quellstand erhalten. Gesamtauftrag bis M10 und physische Abnahme offen.",
       "blocker": null,
-      "updated_at": "2026-12-01T15:50:00.575Z",
+      "updated_at": "2026-12-01T15:52:48.071Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -73,7 +73,8 @@
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
         "https://github.com/MajorDragonfly/voxelverse/tree/agent/roadmap-flint-20261201",
         "https://github.com/MajorDragonfly/voxelverse/pull/296",
-        "https://github.com/MajorDragonfly/voxelverse/pull/297"
+        "https://github.com/MajorDragonfly/voxelverse/pull/297",
+        "https://github.com/MajorDragonfly/voxelverse/pull/298"
       ],
       "stages": [
         {
@@ -103,15 +104,18 @@
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "goal": "Einen Bewohner1echtes Holz zum befreundeten Nachbarstamm tragen, gegen1vorhandene Nahrung tauschen und heimkehren lassen",
           "branch": "agent/neighbor-barter-20261201",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-work",
           "basis_sha": "d69387053f17065714427500ba18bbd4d5b390a9",
           "validation": "67 Modellkontrollen, echter Welt-/Controller-/UI-Test, alter Nachbarkontrakt und192Locale-Kontrollen bestanden. Echte Hin-/Rückwege, expliziter Abbruch, endlicher Bestand5Nahrung/1Holz, Save-Neustart sowie transaktionaler Rollback geprüft. Negative Vorläufe erhalten. Sparse-Checkout-Grenze; volle CI noch offen.",
-          "next": "Exakten geprüften Commit remote veröffentlichen, eigenständigen PR erstellen; volle gemeinsame Abnahme, Katalog/Registry seriell integrieren.",
-          "head_sha": "56582d8c9de251169bb4eaf93d4ee964065a3683",
-          "tested_tree": "5e5d7c139eae037cae1dd623614488485808181b"
+          "next": "Aktuelle vier Pflichtgates/Review prüfen, tatsächliches main nach295/296 aufnehmen; Katalog/Registry verlustfrei seriell mit297 integrieren. Native Sicht-/Ziel-PC-Abnahme offen.",
+          "head_sha": "8637cad728ea113b34d51f73ba4e51e7156dd1a6",
+          "tested_tree": "5e5d7c139eae037cae1dd623614488485808181b",
+          "local_head_sha": "56582d8c9de251169bb4eaf93d4ee964065a3683",
+          "pr": 298,
+          "evidence": "history/USER-0007/m6-m7-neighbor-barter/manifest.json"
         }
       ]
     }

@@ -1,0 +1,193 @@
+{
+  "recorded_utc": "2026-12-01T15:49:52.105258+00:00",
+  "task": "USER-0007",
+  "roadmap": "M6/M7 bounded finite barter step; M7 and overall campaign incomplete",
+  "branch": "agent/neighbor-barter-20261201",
+  "base": "d69387053f17065714427500ba18bbd4d5b390a9",
+  "head": "56582d8c9de251169bb4eaf93d4ee964065a3683",
+  "tree": "5e5d7c139eae037cae1dd623614488485808181b",
+  "clean": true,
+  "source_scope": {
+    "sparse_exclusions": [
+      "docs/evidence/"
+    ],
+    "shared_object_clone": true,
+    "complete_authoritative_CI": "not executed locally; parent integration CI required"
+  },
+  "behavior": "After real aid/shelter completion, one selected idle own resident at home carries1existing wood to the same-species neighbor, exchanges for1finite existing food and physically returns it. Explicit Return goods and manual non-move reassignment return original wood before exchange; purchased food remains owned and returns after exchange. No new era unlock, species or save/economy owner.",
+  "proofs": [
+    {
+      "test": "neighbor_barter_contract",
+      "exit_code": 0,
+      "checks": 67,
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-model-6.log",
+      "bytes": 149,
+      "sha256": "25751872402118a901d629bde5e366e408cf042a955610bb30317ccd09c9732b"
+    },
+    {
+      "test": "tribal_neighbors_world",
+      "exit_code": 0,
+      "checks": null,
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-world-3.log",
+      "bytes": 3499,
+      "sha256": "52b7e600d058abe6a957e4204b07f33c5e2ec3977afe7864d2e8def7e6f0e8ed"
+    },
+    {
+      "test": "tribal_neighbors_contract",
+      "exit_code": 0,
+      "checks": null,
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-old-contract.log",
+      "bytes": 138,
+      "sha256": "c4360d010a127adec52b8d14d2bde252f832238f950031cbb16fcd532fc021b3"
+    },
+    {
+      "test": "neighbor_localization",
+      "exit_code": 0,
+      "checks": 192,
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-locale.log",
+      "bytes": 125,
+      "sha256": "d9d1059b9e4d335fbf9a697523f0f2990f1bfc14c09d8d743c14308cecd28b2b"
+    }
+  ],
+  "covered": [
+    "finite six exchanges and exhaustion",
+    "real UI/runtime start and explicit return clicks in headless world",
+    "failed start/cancel SaveGameService write rollback",
+    "fresh-process save/restart on outbound actual world leg and inbound pure-model leg",
+    "actual planar far Simulation.advance roundtrip",
+    "radial schema3->4 surface addresses and JSON inbound continuation",
+    "manual replacement order preservation, wait pause and old/future schema protection",
+    "DE/EN presentation192 checks"
+  ],
+  "static_checks": {
+    "validation_registry": "299 tests,18 contracts; registry check only, not all tests executed",
+    "localization_catalog": "2746 messages,2languages",
+    "git_diff_check": "pass"
+  },
+  "native_visual_check": "not run for barter in this child stage; headless real world/controller/UI proof passed",
+  "target_pc_acceptance": "still open; not claimed",
+  "integration": "not pushed, PR not created, not merged by this child; parent reviews/publishes",
+  "changes": [
+    {
+      "path": "localization/catalog.json",
+      "bytes": 435945,
+      "lines": 13751,
+      "sha256": "c3b73934efb237633b9fea93e194bf3c8aa230b709eef16a62541e4ac21ac7f2"
+    },
+    {
+      "path": "localization/de.po",
+      "bytes": 225615,
+      "lines": 8248,
+      "sha256": "b0ae6d02448c259f480a9d643e2bdd405b055295a0e856138463aa5e0ddd07be"
+    },
+    {
+      "path": "localization/en.po",
+      "bytes": 213107,
+      "lines": 8248,
+      "sha256": "bd62ba8d393d69dc50f844bc548dcb4fed9204a0b38889f10868e5dbac8dff99"
+    },
+    {
+      "path": "tests/neighbor_barter_contract_test.gd",
+      "bytes": 12782,
+      "lines": 184,
+      "sha256": "11c8fcbf660dc8966a0aacea8a01e9b094c6fb39d1438d1f2357386c1d46e488"
+    },
+    {
+      "path": "tests/neighbor_barter_contract_test.gd.uid",
+      "bytes": 19,
+      "lines": 1,
+      "sha256": "bec9d1dfca26ab232f097e6cf02cce0e439c285b8e309174a1c187c879c52cf3"
+    },
+    {
+      "path": "tests/tribal_neighbors_world_test.gd",
+      "bytes": 16518,
+      "lines": 247,
+      "sha256": "a6257a283df5ab6a41d149cb4065dc695b663f28f5dd026057456c797454aae7"
+    },
+    {
+      "path": "tools/validation/contracts.json",
+      "bytes": 17342,
+      "lines": 502,
+      "sha256": "9d021f49bb23d36ac59b40ccde7363df31cef5d603d5fc850698a6eae5aa28e9"
+    },
+    {
+      "path": "ui/tribe/neighbor_panel.gd",
+      "bytes": 3664,
+      "lines": 75,
+      "sha256": "5b97af431b10b71507e39449720811581f34826e16855abea975bff14def84a5"
+    },
+    {
+      "path": "ui/tribe/neighbor_presentation.gd",
+      "bytes": 3048,
+      "lines": 51,
+      "sha256": "ae5824e868f5af79ad74877f36e9aa930b776e0f52c333996e6333d2bbc7c956"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_barter.gd",
+      "bytes": 6812,
+      "lines": 117,
+      "sha256": "0743dc9fa36aede4d74a475f490a51de59eb2b73f163c620fcbbeb58dba695f5"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_barter.gd.uid",
+      "bytes": 20,
+      "lines": 1,
+      "sha256": "b9030d98ab967560256670e1420e01a5346e601648ef253d008f379d60bc8d83"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_runtime.gd",
+      "bytes": 13212,
+      "lines": 254,
+      "sha256": "b576244b819ae99e6da028ed239d29f8f81a02f2541743f33f8aa212a61df2c3"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_state.gd",
+      "bytes": 15737,
+      "lines": 268,
+      "sha256": "edf52fd6bf46b7d4180b160bf8b49ce92350e870355d1fd0c703cb9450c62282"
+    }
+  ],
+  "preserved_prior_logs": [
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-model-2.log",
+      "bytes": 10681,
+      "sha256": "081252792faf804480237318e7bd8308636a582f4191aa853b9be16ac6db2bc1"
+    },
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-model-3.log",
+      "bytes": 149,
+      "sha256": "f8b816824e62e956ab1bed46af3e746fb6a8128c9f466558e15aac1206689bf6"
+    },
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-model-4.log",
+      "bytes": 204,
+      "sha256": "40b68d5f3c4c85ca131dff9113db228308785e0304105e6e21eb4aae8ae4170f"
+    },
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-model-5.log",
+      "bytes": 1126,
+      "sha256": "251c6de3834be2ea053885d29e391c9d89e2c04a1c964b1e5e8da3172736ebbf"
+    },
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-model.log",
+      "bytes": 10681,
+      "sha256": "081252792faf804480237318e7bd8308636a582f4191aa853b9be16ac6db2bc1"
+    },
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-final-world-2.log",
+      "bytes": 3179,
+      "sha256": "88960a8cf48c9811a73da02b0c3360b0e3d3c93eaa4a32a6224820df890acf34"
+    },
+    {
+      "log": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-world.log",
+      "bytes": 3440041,
+      "sha256": "ffa13334c9f6644e036da2bd1c5dbbfd54f4547f9876c943f6041b468059a6aa"
+    }
+  ],
+  "prior_negative_causes": [
+    "Runtime village_before type inference corrected before final proof",
+    "Planar normalized target accidentally passed to Home.distance; restored saved place coordinates for arrival",
+    "Normal real Stop retained paused_order=move; allow only harmless paused move/wait and clear inside trade transaction",
+    "Radial JSON schema4.0 rejected by strict membership; cast after exact integral validation"
+  ]
+}
