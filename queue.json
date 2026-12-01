@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 151,
+  "revision": 152,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:46:14Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
       "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
       "pr": null,
-      "checkpoint": "PR299main5651accepted, FieldPR30065success/1Windowsrunninglastread. D4newworkshop14PASS+actuallegacyPUBLICsave4.453PASS; Native4paidcraft+tamePASSbutNOsoil,phase0approachfailed/420timeout,2screens0/8. Currentfe89/efdafbrozensource; targetedresume/geometrynext, nofunctiondone/mergeclaim.",
+      "checkpoint": "M6/M7workbench/tools/freight PR299+M7FIELDPR300ACTUALLYmain. PR300full67/fourofficialgates accepted exactf688, mergedfecb830 withTreeb255 andbothparentsexactverified. CurrentD4fe89/efd stillUNACCEPTED Native4paidcraft+tamePASS/soil0phase0approachfail; targetedsavedcontinuationnext. USER7overall/M10/targetPCopen.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:46:16Z",
+      "updated_at": "2026-12-01T23:47:05Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -681,7 +681,7 @@
         },
         {
           "id": "M7-FIELD-01",
-          "status": "waiting_ci",
+          "status": "done",
           "milestone": "M6/M7 agriculture; D4 real-field foundation",
           "goal": "Spieler bearbeitet8bestehendeGartenzellen mit tatsächlichhergestelltem/ausgerüstetemSteinwerkzeug.4Simsek/Zelle,gespeicherteTeilflächen,einBewohner,abgeleitetmax25%bestehendesNahrungswachstum;gleicheVorratskette.",
           "basis_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
@@ -690,10 +690,50 @@
           "worktree": "run5-field",
           "owner": "queue/field_cultivation",
           "integration_owner": "queue-20261201-1944-c2e0-2p7dg8c",
-          "dependency": "CurrentPR299mustactuallymergebeforefieldmainintegration. Independentownworktree implementation onfrozenruntime; doNOTmodifyPR299branch orworkbench-worldtest/QA branch.",
-          "acceptance": "Publicgarden+equippedcraftedstoneTool→residentwalks/workscells→partialprogresspersists; pause/assignmentchange/near-far/coldrestart safe; max25%growthratebenefit derivedoncefrom8cells, same20s/cap8 zero-fieldbaseline andsamefoodpickup/carry/store. Legacyvillages preserve6; lazyfirstcultivationupgrade7blocksoldreader/futureprimarybeforebackup; failurewriterrollback/exclusivity/DEEN/actualregularworld/cold tests.",
+          "dependency": "PR299+mainFielddeliveryintegrated",
+          "acceptance": {
+            "verified": true,
+            "pr": 300,
+            "current_head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+            "main": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+            "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+            "checks": 67,
+            "official_gates": [
+              {
+                "name": "Desktop export gate",
+                "id": 143087239574,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360179/job/143087239574",
+                "conclusion": "success",
+                "app": 15368
+              },
+              {
+                "name": "Godot validation gate",
+                "id": 143079123992,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360398/job/143079123992",
+                "conclusion": "success",
+                "app": 15368
+              },
+              {
+                "name": "Environment render gate",
+                "id": 143062763487,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360191/job/143062763487",
+                "conclusion": "success",
+                "app": 15368
+              },
+              {
+                "name": "Project dashboard gate",
+                "id": 143047036212,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360457/job/143047036212",
+                "conclusion": "success",
+                "app": 15368
+              }
+            ],
+            "actual_native_seconds": 312.885,
+            "actual_old_reader_seconds": 4.579,
+            "scope": "Technical existinggarden eightrealcells/actualequippedcraftedtool/physicalwork/25%boundedgrowth/savecoldresume/futureguard/reload. NativeFartravel/wholeM7/M10/targetPC remainopen."
+          },
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
-          "next": "Expected-head mergePR300 thenverifyactualmainTreeandparents, saveverifiedreceipt. Not USER7done.",
+          "next": "Accepted agriculture foundation; USER7continuesD4physicalplowteamapproach/currentrealcheckpoint. DoNOTarchiveUSER7/claimM7epochdone.",
           "updated_at": "2026-12-01T21:02:06Z",
           "head_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
           "local_head_sha": "da11742dc9e9fabe4b6f5b533b03a46eff41d419",
@@ -852,7 +892,7 @@
           "ci": {
             "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
             "url": "https://github.com/MajorDragonfly/voxelverse/pull/300/checks",
-            "status": "ALL67PASS/fourcurrentofficialgates; directexpectedheadmergeabouttostart",
+            "status": "ALL67PASS/fourcurrentofficialgates andexpectedheadmergeverifiedmain",
             "last_observation": {
               "at": "2026-12-01T23:39:13Z",
               "total": 66,
@@ -911,7 +951,9 @@
             "change_requested_reviews": 0,
             "allow_auto_merge": false,
             "decision": "AuthorizedroutineDIRECTmergeexpectedPRhead thenverifyactualmainTree+parents; USER7remainsopen."
-          }
+          },
+          "completed_at": "2026-12-01T23:47:05Z",
+          "merge_sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7"
         },
         {
           "id": "D4-PLOW-01",
@@ -1835,7 +1877,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:46:16Z",
+    "updated_at": "2026-12-01T23:47:05Z",
     "last_projection_revision": 131
   }
 }
