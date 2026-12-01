@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 31,
+  "revision": 32,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -16,7 +16,7 @@
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
       "head_sha": "18b292205a8671ad5af86247d491b54ca5abc693",
       "pr": 294,
-      "checkpoint": "Technischer Teil in PR #294. Vier Verbrauchertests plus Import, Quellenvertrag und Integrität bestanden. Zwei spielbare Besuche mit 12 Tieren, 6 Nestern und 12 Pflanzen je Besuch. Kalter Hinweg >100 ms 25→4, Rückweg nach Laden zeigt noch Spitzen. Pflichtprüfungen überwachen, RTX-Vergleich/weitere Ursache getrennt.",
+      "checkpoint": "Technischer Teil in PR #294. Vier Verbrauchertests plus Import, Quellenvertrag und Integrität bestanden. Zwei spielbare Besuche mit 12 Tieren, 6 Nestern und 12 Pflanzen je Besuch. Kalter Hinweg >100 ms 25→4, Rückweg nach Laden zeigt noch Spitzen. Pflichtprüfungen überwachen, RTX-Vergleich/weitere Ursache getrennt. Ein eigenständig startbares Vergleichspaket hat beide echten Release-PCKs mit derselben Ausgangswelt und 51 Wegpunkten unter Linux vollständig durchlaufen. Die native RTX-Messung steht aus.",
       "blocker": "Physische Vorher-/Nachher-Messung am Windows-Referenz-PC für #167 ist ausstehend.",
       "updated_at": "2026-12-01T12:15:42.137Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
@@ -33,11 +33,11 @@
       "status": "in_progress",
       "branch": "agent/demo-03-guided-expedition-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": null,
+      "head_sha": "e676c989d371b5a51103134e2386fa02ca4b0801",
       "pr": null,
-      "checkpoint": "Der priorisierte technische Bewegungsbefund ist gemessen und als #294 geliefert. Die Führung der regulären ersten Spielrunde baut auf unveränderten Kampagnen- und Speicher-APIs auf und kann ab jetzt unabhängig von der physischen RTX-Abnahme umgesetzt werden. Eigene Auswahl im neuen Spiel, reale Ziele an Nest/Wald/Ufer, Weiterentwicklung und bestätigter Stamm mit Lieferauftrag.",
+      "checkpoint": "Einstieg über Neues Spiel und optionaler Speichervertrag auf dem Aufgabenbranch gesichert. DE/EN-Texte geprüft; neue Kampagnenroute, echte Aktionen, Save-/Reload-Prüfung und Windows-Export in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-01T12:15:42.137Z",
+      "updated_at": "2026-12-01T12:23:23.132Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787"
     },
     {
@@ -57,7 +57,7 @@
       "updated_at": "2026-12-01T12:05:24.237Z"
     }
   ],
-  "last_reported_revision": 28,
+  "last_reported_revision": 32,
   "completed_recent": [
     {
       "id": "USER-0004",
