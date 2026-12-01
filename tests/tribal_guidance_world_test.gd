@@ -2,6 +2,7 @@ extends "tribal_playtest_test.gd"
 ## Public sphere entry; tutorial observes real commands, arrivals and construction.
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
+const Sources = Economy.LocalSources
 const Keys = preload("res://core/input_preferences.gd")
 const Copy = preload("res://ui/frontend/guidance_text.gd")
 const Layout = preload("res://ui/hud_layout.gd")
@@ -107,6 +108,7 @@ func _run() -> void:
 	await _click(tribe.panel._buttons.feed)
 	await _work_until("food_consumption", func() -> bool: return saves.guidance.tribal_done("tribe_supply"), 15000)
 	_expect(saves.guidance.tribal_done("tribe_supply") and tribe.village().meals > 0, "Real eating did not complete supply.")
+	if not await _gather_tool_flint(): await _finish(); return
 	# Move a bounded fixture quantity from the finite deposits into storage;
 	# crafting, placement, transport and completion still run through real work.
 	tribe.set_physics_process(false)
@@ -227,6 +229,36 @@ func _run() -> void:
 	flow.resume()
 	if failures.is_empty(): print("TRIBAL_GUIDANCE_WORLD_PASSED: 11 real-action milestones, rollback, transport, remapping, bilingual layout, pause, resume and save/load.")
 	await _finish()
+
+func _gather_tool_flint() -> bool:
+	# New radial tool orders require two REAL finite surface units. Keep the
+	# existing conserved wood/stone fixture below and every tutorial milestone.
+	tribe.select_all()
+	if not tribe.issue_order("move", tribe.anchor()):
+		_expect(false, "Tutorial carriers could not return before finite flint gathering.")
+		return false
+	await _work_until("flint_workers_home", func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 20000)
+	var home_ready: bool = tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == "")
+	_expect(home_ready, "Tutorial finite flint workers still own earlier cargo/orders.")
+	if not home_ready: return false
+	await _work_until("finite_flint_admission", func() -> bool: return tribe.village().economy.has(Sources.FIELD), 25000)
+	var identities: Array[String] = []
+	for source: Dictionary in Sources.sources(tribe.village(), "flint"):
+		if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): identities.append(source.id)
+	_expect(tribe.village().economy.has(Sources.FIELD) and identities.size() >= 2, "Tutorial actual source admission omitted two reachable finite flints.")
+	if identities.size() < 2: return false
+	identities = identities.slice(0, 2)
+	for identity: String in identities:
+		if not tribe.resource_areas.source_workers(identity, 1):
+			_expect(false, "Public tutorial finite flint worker command failed.")
+			return false
+	await _work_until("finite_flint_delivery", func() -> bool: return tribe.village().stock.flint == 2, 25000)
+	var arrived: bool = tribe.village().stock.flint == 2
+	for identity: String in identities:
+		arrived = arrived and Sources.get_source(tribe.village(), identity).remaining == 0
+	_expect(arrived, "Tutorial tool flint did not physically arrive/exhaust its two canonical sources.")
+	tribe.select_all()
+	return arrived
 
 func _work_until(context: String, predicate: Callable, milliseconds: int) -> void:
 	# Software GL can spend the original wall budget drawing only a few seconds
