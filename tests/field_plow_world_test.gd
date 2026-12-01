@@ -52,28 +52,80 @@ func _run() -> void:
 		await _finish()
 		return
 	_expect(tribe.village().schema == 6 and tribe.village().garden == 1 and not tribe.village().has(Field.FIELD), "Genuine prerequisite has changed schema/garden/field")
+	if not failures.is_empty():
+		await _finish()
+		return
 	var identity: String = tribe.village().members[1].id
 	# The normal economy supplies the implement and its production prerequisites.
-	await _gather_bench("wood", 10)
-	await _gather_bench("stone", 2)
-	await _plow_home()
+	if not await _plow_material("wood", 10):
+		await _finish()
+		return
+	if not await _plow_material("stone", 2):
+		await _finish()
+		return
+	if not await _plow_home():
+		await _finish()
+		return
 	var produced_before: Dictionary = tribe.village().economy.produced.duplicate(true)
 	tribe.select_all()
 	if not await _place_plow_station("forester"):
 		await _finish()
 		return
 	await _work_until("plow actual forester", func() -> bool: return tribe.village().economy.stations.has("forester") and tribe.village().project.is_empty(), 45000)
+	var forester_ready: bool = tribe.village().economy.stations.has("forester") and tribe.village().project.is_empty()
+	_expect(forester_ready, "Actual forester prerequisite did not finish")
+	if not forester_ready:
+		_plow_material_diagnostic("wood", 0)
+		await _finish()
+		return
 	tribe.select_all()
 	if not await _place_plow_station("fiberbed"):
 		await _finish()
 		return
 	await _work_until("plow actual fiberbed", func() -> bool: return tribe.village().economy.stations.has("fiberbed") and tribe.village().project.is_empty(), 45000)
-	await _gather_bench("wood", 4)
-	await _gather_bench("fiber", 2)
-	await _gather_bench("food", 12)
-	await _work_until("plow actual renewable materials", func() -> bool: return int(tribe.village().economy.produced.wood) > int(produced_before.wood) and int(tribe.village().economy.produced.fiber) > int(produced_before.fiber), 15000)
-	_expect(int(tribe.village().economy.produced.wood) > int(produced_before.wood) and int(tribe.village().economy.produced.fiber) > int(produced_before.fiber), "Normal wood/fiber production did not run")
-	await _plow_home()
+	var fiberbed_ready: bool = tribe.village().economy.stations.has("fiberbed") and tribe.village().project.is_empty()
+	_expect(fiberbed_ready, "Actual fiberbed prerequisite did not finish")
+	if not fiberbed_ready:
+		_plow_material_diagnostic("fiber", 0)
+		await _finish()
+		return
+	# The first forester retains the existing finite wood ledger. While its
+	# remaining stock exceeds the bounded renewable capacity, zero new wood
+	# production is correct. Require another real pickup from that same source.
+	var wood_stock_before: int = int(tribe.village().stock.wood)
+	var wood_remaining_before: int = int(tribe.village().deposits.wood.remaining)
+	if not await _plow_material("wood", maxi(wood_stock_before + 1, 4)):
+		await _finish()
+		return
+	var wood_picked_up: bool = int(tribe.village().stock.wood) > wood_stock_before and int(tribe.village().deposits.wood.remaining) < wood_remaining_before
+	_expect(wood_picked_up, "Post-station wood did not physically leave its finite source and arrive in stock")
+	print("FIELD_PLOW_WOOD_PICKUP ", JSON.stringify({"stock_before": wood_stock_before, "stock_after": tribe.village().stock.wood,
+		"remaining_before": wood_remaining_before, "remaining_after": tribe.village().deposits.wood.remaining,
+		"produced_before": produced_before.wood, "produced_after": tribe.village().economy.produced.wood}))
+	if not wood_picked_up:
+		_plow_material_diagnostic("wood", maxi(wood_stock_before + 1, 4))
+		await _finish()
+		return
+	# Stage ordinary food deliveries around the renewable fiber trip; retain
+	# the final twelve-food target and every original bounded gather guard.
+	if not await _plow_material("food", 6):
+		await _finish()
+		return
+	if not await _plow_material("fiber", 2):
+		await _finish()
+		return
+	if not await _plow_material("food", 12):
+		await _finish()
+		return
+	await _work_until("plow actual renewable fiber", func() -> bool: return int(tribe.village().economy.produced.fiber) > int(produced_before.fiber), 15000)
+	_expect(int(tribe.village().economy.produced.fiber) > int(produced_before.fiber), "Normal renewable fiber production did not run")
+	if not failures.is_empty():
+		_plow_material_diagnostic("fiber", 2)
+		await _finish()
+		return
+	if not await _plow_home():
+		await _finish()
+		return
 	tribe.select_member(identity)
 	var animal_id: String = ""
 	var paid_stock: Dictionary = tribe.village().stock.duplicate(true)
@@ -88,11 +140,24 @@ func _run() -> void:
 	tribe.panel.refresh()
 	var controls: Node = tribe.panel._plow_controls
 	await _click(controls._buttons.build)
-	_expect(tribe.village().project.get("kind") == "field_plow" and tribe.village().get(Field.FIELD, {}).get("schema") == 2 and tribe.village()[Field.FIELD].plow_receipt.is_empty(), "Public paid plow build did not use existing lazy project")
+	var build_started: bool = tribe.village().project.get("kind") == "field_plow" and tribe.village().get(Field.FIELD, {}).get("schema") == 2 and tribe.village()[Field.FIELD].plow_receipt.is_empty()
+	_expect(build_started, "Public paid plow build did not use existing lazy project: " + runtime.feedback)
+	if not build_started:
+		_plow_material_diagnostic("fiber", 2)
+		await _finish()
+		return
 	await _work_until("plow real material trips and fifteen second build", func() -> bool: return not tribe.village().get(Field.FIELD, {}).get("plow_receipt", {}).is_empty(), 45000)
+	var build_complete: bool = not tribe.village().get(Field.FIELD, {}).get("plow_receipt", {}).is_empty()
+	_expect(build_complete, "Actual paid plow construction did not finish")
+	if not build_complete:
+		_plow_material_diagnostic("fiber", 2)
+		await _finish()
+		return
 	_expect(tribe.village().stock.wood == paid_stock.wood - 4 and tribe.village().stock.fiber == paid_stock.fiber - 2, "Paid plow did not conserve4wood/2fiber")
 	_expect(tribe.village()[Field.FIELD].schema == 2, "Paid completion did not install Field2")
-	await _plow_home()
+	if not await _plow_home():
+		await _finish()
+		return
 	tribe.select_member(identity)
 	animal_id = await _tame_actual_draught(identity)
 	if animal_id.is_empty():
@@ -166,10 +231,17 @@ func _tame_actual_draught(handler: String) -> String:
 	_expect(false, "Actual D1 draught taming did not finish: " + host.status)
 	return ""
 
-func _plow_home() -> void:
+func _plow_home() -> bool:
+	var previous_failures: int = failures.size()
 	tribe.select_all()
 	_expect(tribe.issue_order("move", tribe.anchor()), "Plow carriers cannot return home")
 	await _work_until("plow carriers return home", func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 25000)
+	var arrived: bool = tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == "")
+	_expect(arrived, "Actual prerequisite carriers did not return home")
+	if not arrived or failures.size() != previous_failures:
+		_plow_material_diagnostic("", 0)
+		return false
+	return true
 
 func _plow_wait(label: String, predicate: Callable, milliseconds: int) -> void:
 	await _work_until(label, predicate, milliseconds)
@@ -322,19 +394,27 @@ func _install_plow_prerequisite() -> bool:
 	return true
 
 func _place_plow_station(kind: String) -> bool:
-	# Enter the ordinary placement tool, then submit an actual ground-ray click.
-	# A zero-destination order alone only opens the preview; it builds nothing.
+	# Rank real valid ground hits by actual distance before opening placement.
+	# The writer, live ghost and world click still check the selected site again.
+	var candidates: Array[Dictionary] = []
+	var positions: Array[Vector3] = []
+	for saved_site: Variant in tribe.village().sites:
+		positions.append(Space.resolve(tribe, saved_site))
+	for point_id: int in tribe.navigation.graph.get_point_ids():
+		positions.append(tribe.navigation.graph.get_point_position(point_id))
+	for position: Vector3 in positions:
+		var point: Vector2 = tribe.camera.unproject_position(position)
+		if not Rect2(Vector2.ZERO, Vector2(root.size)).has_point(point): continue
+		var hit: Dictionary = tribe.ground_hit(point)
+		if hit.is_empty() or not tribe.placement_check(kind, hit.position).ok: continue
+		candidates.append({"position": hit.position, "distance": tribe.anchor().distance_squared_to(hit.position)})
+	candidates.sort_custom(func(left: Dictionary, right: Dictionary) -> bool: return float(left.distance) < float(right.distance))
 	await _click(tribe.panel._buttons[kind])
 	if tribe.placement != kind:
 		_expect(false, "Cannot enter ordinary plow prerequisite placement: " + kind)
 		return false
-	var candidates: Array[Vector3] = []
-	for saved_site: Variant in tribe.village().sites:
-		candidates.append(Space.resolve(tribe, saved_site))
-	for point_id: int in tribe.navigation.graph.get_point_ids():
-		candidates.append(tribe.navigation.graph.get_point_position(point_id))
-	for candidate: Vector3 in candidates:
-		var point: Vector2 = tribe.camera.unproject_position(candidate)
+	for candidate: Dictionary in candidates:
+		var point: Vector2 = tribe.camera.unproject_position(candidate.position)
 		if not Rect2(Vector2.ZERO, Vector2(root.size)).has_point(point): continue
 		var hit: Dictionary = tribe.ground_hit(point)
 		if hit.is_empty() or not tribe.placement_check(kind, hit.position).ok: continue
@@ -347,3 +427,28 @@ func _place_plow_station(kind: String) -> bool:
 		return committed
 	_expect(false, "No visible reachable valid prerequisite site: " + kind + " · " + tribe.status)
 	return false
+
+func _plow_material(resource: String, target: int) -> bool:
+	var previous_failures: int = failures.size()
+	# Reuse the original public gather command and unchanged 45-second guard.
+	await _gather_bench(resource, target)
+	if int(tribe.village().stock.get(resource, 0)) < target or failures.size() != previous_failures:
+		_plow_material_diagnostic(resource, target)
+		return false
+	return true
+
+func _plow_material_diagnostic(resource: String, target: int) -> void:
+	var data: Dictionary = tribe.village()
+	var residents: Array[Dictionary] = []
+	for member: Dictionary in data.members:
+		var actor: Node3D = tribe.actors.get(str(member.id)) as Node3D
+		residents.append({"id": member.id, "position": member.position,
+			"physical_position": Space.encode(tribe, actor.global_position) if is_instance_valid(actor) else null,
+			"order": member.order, "paused_order": member.get("paused_order", ""),
+			"stage": member.stage, "cargo": member.cargo, "cargo_source_id": member.get("cargo_source_id", ""),
+			"workplace_id": member.get("workplace_id", ""), "destination": member.get("destination"), "blocked": member.blocked,
+			"hunger": member.hunger, "hydration": member.hydration})
+	print("FIELD_PLOW_MATERIAL_DIAGNOSTIC ", JSON.stringify({"resource": resource, "target": target,
+		"anchor": data.anchor, "stock": data.stock, "deposit": data.deposits.get(resource, {}),
+		"produced": data.economy.produced, "clocks": data.economy.clocks, "stations": data.economy.stations,
+		"project": data.project, "residents": residents, "navigation_ready": tribe.navigation.is_ready(), "status": tribe.status}))
