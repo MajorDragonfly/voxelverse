@@ -8,10 +8,12 @@ const Housing = preload("res://world/tribe/village_housing.gd")
 const Husbandry = preload("res://world/tribe/village_husbandry.gd")
 const Construction = preload("res://world/tribe/village_construction.gd")
 const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
-const SCHEMA: int = 6
+const Field = preload("res://world/tribe/cultivated_field.gd")
+const SCHEMA: int = 7
+const RADIAL_BASE_SCHEMA: int = 6
 const LEGACY_SCHEMA: int = 5
 const KINDS: Array[String] = ["wood", "stone", "food"]
-const ORDERS: Array[String] = ["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply"]
+const ORDERS: Array[String] = ["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate"]
 # Legacy prepaid costs remain the reader contract for unmarked saved projects.
 const COSTS: Dictionary = {"tool": {"wood": 3, "stone": 2}, "hut": {"wood": 6, "stone": 3}, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}, "garden": {"wood": 4, "stone": 1}}
 const WORK: Dictionary = {"tool": 10.0, "hut": 20.0, "tent": 15.0, "pen": 15.0, "laying_site": 15.0, "garden": 15.0}
@@ -39,7 +41,7 @@ static func create(home: Dictionary, campaign: Dictionary, player: Dictionary, s
 	var deposits: Dictionary = {}
 	for kind: String in KINDS:
 		deposits[kind] = {"id": Ids.scoped("resource", home["id"], kind), "position": sites[kind].duplicate(), "remaining": 48}
-	var data: Dictionary = {"schema": SCHEMA if home.anchor is Dictionary else LEGACY_SCHEMA, "id": Ids.scoped("tribe", home["id"], "settled"), "home_group_id": home["id"],
+	var data: Dictionary = {"schema": RADIAL_BASE_SCHEMA if home.anchor is Dictionary else LEGACY_SCHEMA, "id": Ids.scoped("tribe", home["id"], "settled"), "home_group_id": home["id"],
 		"body_id": home["body_id"], "species_id": home["species_id"], "faction_id": campaign["player_faction_id"],
 		"anchor": home["anchor"].duplicate(), "members": members, "deposits": deposits,
 		"stock": {"wood": 0, "stone": 0, "food": 0}, "tools": 0, "huts": 0,
@@ -54,7 +56,7 @@ static func create(home: Dictionary, campaign: Dictionary, player: Dictionary, s
 static func upgrade(data: Dictionary) -> bool:
 	# Validation precedes migration; never refill old deposits or replace IDs.
 	var old: int = int(data.get("schema", 0))
-	var target: int = SCHEMA if data.get("anchor") is Dictionary else LEGACY_SCHEMA
+	var target: int = (SCHEMA if data.has(Field.FIELD) else RADIAL_BASE_SCHEMA) if data.get("anchor") is Dictionary else LEGACY_SCHEMA
 	if old == target:
 		var economy_changed: bool = Economy.upgrade(data)
 		var husbandry_changed: bool = Husbandry.upgrade(data)
@@ -88,7 +90,7 @@ static func grow(data: Dictionary, delta: float) -> bool:
 	# Simulation time only: no harvest on load, wall clock or while paused.
 	if int(data["garden"]) == 0 or int(data["deposits"]["food"]["remaining"]) >= GARDEN_CAPACITY:
 		return false
-	data["growth"] = float(data["growth"]) + delta
+	data["growth"] = float(data["growth"]) + maxf(0.0, delta) * Field.growth_rate(data)
 	var changed: bool = false
 	while float(data["growth"]) >= GROW_SECONDS and int(data["deposits"]["food"]["remaining"]) < GARDEN_CAPACITY:
 		data["growth"] -= GROW_SECONDS
@@ -112,8 +114,8 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 	var instanced: bool = not settlement_id.is_empty()
 	if not value is Dictionary or not integer(value.get("schema"), 1, SCHEMA):
 		return "Nicht unterstützter Stammesstand."
-	if body.get("surface_mode") == Home.Cube.MODE and value.schema != SCHEMA: return "Radiales Dorf benötigt Stammesformat 6."
-	if value.schema == SCHEMA and body.get("surface_mode") != Home.Cube.MODE: return "Stammesformat 6 benötigt einen Kugelkörper."
+	if body.get("surface_mode") == Home.Cube.MODE and not radial_schema(value.schema): return "Radiales Dorf benötigt Stammesformat 6 oder 7."
+	if radial_schema(value.schema) and body.get("surface_mode") != Home.Cube.MODE: return "Radiales Stammesformat benötigt einen Kugelkörper."
 	var growing: bool = int(value["schema"]) >= 4
 	var expanded: bool = int(value["schema"]) >= 3
 	var renewable: bool = int(value["schema"]) >= 2
@@ -150,7 +152,7 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 			return "Zelte benötigen Stammesformat 4."
 		if int(value["schema"]) < 5 and (member["order"] in ["pen", "tend"] or member.get("paused_order", "") in ["pen", "tend"] or member.get("profession", "") == "keeper"):
 			return "Tierpflege benötigt Stammesformat 5."
-		if not renewable and (member["order"] in ["garden", "supply"] or member["stage"] == "meal"):
+		if not renewable and (member["order"] in ["garden", "supply", "cultivate"] or member["stage"] == "meal"):
 			return "Versorgungsauftrag benötigt Stammesformat 2."
 		if member["stage"] in ["meal", "drink"] and (member["cargo"] != "" or member["order"] in ["wait", "feed"]):
 			return "Ungültige Essenspause."
@@ -203,6 +205,14 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 					if not site is Dictionary or not local_point(site.get("position"), value.anchor): return "Ungültiger Arbeitsplatz."
 					if Home.distance(project.position, site.position) < 3.0: return "Arbeitsplatzbaustelle überlagert einen bestehenden Platz."
 			elif key not in Economy.STATIONS: return "Arbeitsplatzinstanz ohne Baumaterialvertrag."
+	var field_problem: String = Field.validate(value)
+	if not field_problem.is_empty(): return field_problem
+	for worker: Dictionary in members:
+		if worker.order != "cultivate": continue
+		for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
+			if animal.get("handler_id") == worker.id or animal.get("pending", {}).get("actor_id") == worker.id: return "Feldbewohner ist zugleich Tierbetreuer."
+		var neighbor: Dictionary = body.get("tribal_neighbor", {})
+		if neighbor.get("aid", {}).get("shipments", {}).has(worker.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood"] and neighbor.barter.get("carrier") == worker.id): return "Feldbewohner trägt zugleich Nachbarfracht."
 	var equipment_problem: String = Equipment.validate(value)
 	if not equipment_problem.is_empty(): return equipment_problem
 	var pending_equipment: Dictionary = Equipment.job(value)
@@ -236,3 +246,7 @@ static func point(value: Variant) -> bool:
 
 static func local_point(value: Variant, anchor: Variant) -> bool:
 	return Home.local_place(value, anchor)
+
+static func radial_schema(value: Variant) -> bool:
+	# JSON numbers may arrive as integral floats; compare numerically.
+	return value == RADIAL_BASE_SCHEMA or value == SCHEMA

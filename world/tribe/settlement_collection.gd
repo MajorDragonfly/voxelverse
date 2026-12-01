@@ -118,7 +118,7 @@ static func validate(body: Dictionary, campaign: Dictionary) -> String:
 		if not Economy.text_id(id) or not entry is Dictionary or entry.get("schema") != SCHEMA: return "settlements.unsupported_instance"
 		if entry.keys().size() != 4 or entry.get("settlement_id") != id: return "settlements.invalid_instance"
 		var village: Variant = entry.get("village")
-		if not village is Dictionary or village.get("schema") != Tribe.SCHEMA: return "settlements.unsupported_village"
+		if not village is Dictionary or not Tribe.radial_schema(village.get("schema")): return "settlements.unsupported_village"
 		if not Tribe.validate_settlement(village, body, campaign, id).is_empty(): return "settlements.invalid_village"
 		if village.anchor.radius != body.get("surface_context", {}).get("radius"): return "settlements.radius_mismatch"
 		if id == original and village.anchor != body.home_group.anchor: return "settlements.origin_moved"
@@ -213,7 +213,7 @@ static func unsupported(body: Dictionary) -> bool:
 		if not entry is Dictionary: continue
 		if entry.get("schema") != SCHEMA: return true
 		var data: Variant = entry.get("village")
-		if data is Dictionary and (Tribe.Equipment.unsupported(data) or Tribe.Construction.unsupported(data) or data.get("schema") != Tribe.SCHEMA or Economy.has_unsupported_contract(data.get("economy")) or Tribe.Husbandry.has_unsupported_contract(data.get("husbandry"))): return true
+		if data is Dictionary and (Tribe.Field.unsupported(data) or Tribe.Equipment.unsupported(data) or Tribe.Construction.unsupported(data) or not Tribe.radial_schema(data.get("schema")) or Economy.has_unsupported_contract(data.get("economy")) or Tribe.Husbandry.has_unsupported_contract(data.get("husbandry"))): return true
 		var simulation: Variant = entry.get("simulation")
 		if simulation is Dictionary and not simulation.is_empty() and simulation.get("schema") != 1: return true
 	return false

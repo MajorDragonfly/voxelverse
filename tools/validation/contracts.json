@@ -300,7 +300,9 @@
         "r33_06_equipment_ui_test",
         "r33_06_equipment_lifecycle_test",
         "equipment_workbench_test",
-        "equipment_workbench_world_test"
+        "equipment_workbench_world_test",
+        "cultivated_field_test",
+        "cultivated_field_world_test"
       ]
     },
     {

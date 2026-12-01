@@ -14036,6 +14036,61 @@
       "key": "EQUIPMENT_WORK_ACTIVITY_PAUSED",
       "de": "Werkbank · {name} pausiert",
       "en": "Workbench · {name} paused"
+    },
+    {
+      "key": "TRIBE_ORDER_CULTIVATE",
+      "de": "Garten bearbeiten",
+      "en": "Cultivate garden"
+    },
+    {
+      "key": "TRIBE_ACTIVITY_CULTIVATE",
+      "de": "Bearbeitet Gartenboden",
+      "en": "Cultivating garden soil"
+    },
+    {
+      "key": "FIELD_HINT",
+      "de": "Wähle einen Bewohner mit persönlich ausgerüstetem Steinwerkzeug. Acht Gartenzellen benötigen je 4 Sekunden tatsächliche Arbeit. Fertige Zellen beschleunigen das vorhandene Wurzelwachstum zusammen um höchstens 25 %. Warten oder ein anderer Auftrag unterbricht die Arbeit; der Bodenfortschritt bleibt erhalten.",
+      "en": "Select one resident with an equipped personal stone tool. Eight garden cells each need 4 seconds of actual work. Completed cells speed up existing root growth by up to 25% in total. Wait or another order suspends work; soil progress is kept."
+    },
+    {
+      "key": "FIELD_STATUS",
+      "de": "Boden {cells}/8 · Arbeit {percent}% · Wachstum +{bonus}%",
+      "en": "Soil {cells}/8 · Work {percent}% · Growth +{bonus}%"
+    },
+    {
+      "key": "FIELD_WORLD_STATUS",
+      "de": "Boden {cells}/8 · Wachstum +{bonus}%",
+      "en": "Soil {cells}/8 · Growth +{bonus}%"
+    },
+    {
+      "key": "FIELD_SELECT_ONE",
+      "de": "Wähle genau einen Bewohner für die Gartenarbeit.",
+      "en": "Select exactly one resident to cultivate the garden."
+    },
+    {
+      "key": "FIELD_NEEDS_GARDEN",
+      "de": "Baue zuerst den vorhandenen Wurzelgarten.",
+      "en": "Build the root garden first."
+    },
+    {
+      "key": "FIELD_NEEDS_TOOL",
+      "de": "Dieser Bewohner benötigt ein persönlich ausgerüstetes Steinwerkzeug von der Werkbank.",
+      "en": "This resident needs an equipped personal stone tool crafted at the workbench."
+    },
+    {
+      "key": "FIELD_BUSY",
+      "de": "Dieser Bewohner ist gebunden oder ein anderer Bewohner bearbeitet bereits den Garten.",
+      "en": "This resident is occupied, or another resident is already cultivating the garden."
+    },
+    {
+      "key": "FIELD_COMPLETE",
+      "de": "Alle acht Gartenzellen sind fertig bearbeitet.",
+      "en": "All eight garden cells have been cultivated."
+    },
+    {
+      "key": "FIELD_UNREACHABLE",
+      "de": "Die Gartenwege müssen frei und geprüft sein.",
+      "en": "The paths to the garden must be clear and checked."
     }
   ]
 }

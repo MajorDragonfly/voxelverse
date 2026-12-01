@@ -590,6 +590,22 @@ func issue_order(order: String, destination: Vector3 = Vector3.ZERO, movement_li
 	last_order_metrics["feedback_ms"] = (Time.get_ticks_usec() - feedback_started) / 1000.0
 	return _finish_order_timing(started, success)
 
+func _cultivation_problem(order: String) -> String:
+	if selected.size() != 1: return "FIELD_SELECT_ONE"
+	var member: Dictionary = member_record(str(selected[0]))
+	if order == "resume" and member.get("paused_order", "") != "cultivate": return "FIELD_BUSY"
+	var problem: String = Model.Field.preflight(village(), member)
+	if not problem.is_empty(): return problem
+	for animal: Dictionary in body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
+		if animal.get("handler_id") == member.id or animal.get("pending", {}).get("actor_id") == member.id: return "FIELD_BUSY"
+	var neighbor: Dictionary = body().get("tribal_neighbor", {})
+	if neighbor.get("aid", {}).get("shipments", {}).has(member.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood"] and neighbor.barter.get("carrier") == member.id): return "FIELD_BUSY"
+	if not navigation.is_ready(): return "FIELD_UNREACHABLE"
+	for index in range(Model.Field.CELLS):
+		var target: Vector3 = Space.resolve(self, Model.Field.cell_position(village(), index))
+		if navigation.route(actors[member.id].global_position, target).is_empty(): return "FIELD_UNREACHABLE"
+	return ""
+
 func _finish_order_timing(started: int, success: bool) -> bool:
 	last_order_metrics["total_ms"] = (Time.get_ticks_usec() - started) / 1000.0
 	last_order_metrics["ok"] = success
@@ -724,6 +740,13 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 		return false
 	var before: Dictionary = village().duplicate(true)
 	var data: Dictionary = village()
+	var cultivate: bool = order == "cultivate" or (order == "resume" and selected.any(func(identity: String) -> bool: return member_record(identity).get("paused_order", "") == "cultivate"))
+	if cultivate:
+		var problem: String = _cultivation_problem(order)
+		if not problem.is_empty():
+			status = preload("res://core/localization/ui_text.gd").text(problem)
+			return false
+		Model.Field.install(data)
 	if order == "move":
 		destination = navigation.snap(destination)
 		if not destination.is_finite() or destination.distance_to(anchor()) > clampf(movement_limit, 0.0, 20.0):
@@ -885,6 +908,8 @@ func _physics_process(delta: float) -> void:
 		elif Housing.material_project(village().project) and village()["project"].get("kind") == order:
 			construction = not Housing.pending(village()["project"])
 			target = Space.resolve(self, village()["project"]["entrance"]) if construction else anchor()
+		elif order == "cultivate":
+			target = Space.resolve(self, Model.Field.target(village(), member))
 		elif order == "garden":
 			target = Space.resolve(self, village()["deposits"]["food"]["position"])
 		elif order in Economy.STATIONS and not village()["project"].is_empty():
@@ -894,7 +919,7 @@ func _physics_process(delta: float) -> void:
 		var neighbor_target: Vector3 = neighbors.target(member)
 		if neighbor_target.is_finite():
 			target = neighbor_target
-		if not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
+		if order != "cultivate" and not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
 			var index: int = village()["members"].find(member)
 			target = _construction_workplace(target, index) if construction else _workplace(target, index)
 		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])))
@@ -934,18 +959,27 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 		return false
 	Space.orient(actor)
 	var offset: Vector3 = (target - actor.global_position).slide(actor.up_direction)
-	var arrived: bool = offset.length() < MOVEMENT_ARRIVAL_RADIUS
+	var field_work: bool = record.get("order") == "cultivate" and record.get("stage") == "outbound" and record.get("cargo") == ""
+	var arrival_radius: float = Model.Field.ARRIVAL * 0.9 if field_work else MOVEMENT_ARRIVAL_RADIUS
+	var arrived: bool = offset.length() < arrival_radius
 	var direction := Vector3.ZERO
 	var lookahead: float = 1.2
 	if not arrived:
 		if not _goals.has(identity) or _goals[identity].distance_to(target) > 0.2:
 			_routes[identity] = navigation.route(actor.global_position, target)
+			if field_work and not _routes[identity].is_empty():
+				# The existing sampled graph ends at its nearest node. Only the
+				# fixed garden cells get a bounded final physical segment; safe_step
+				# and move_and_slide still check every movement and collision.
+				if _routes[identity][-1].distance_to(target) <= 1.8:
+					_routes[identity].append(target)
+				else: _routes[identity] = PackedVector3Array()
 			_goals[identity] = target
 		var route: PackedVector3Array = _routes.get(identity, PackedVector3Array())
 		while not route.is_empty():
 			var next_offset: Vector3 = route[0] - actor.global_position
 			next_offset = next_offset.slide(actor.up_direction)
-			if next_offset.length() > 0.25:
+			if next_offset.length() > (arrival_radius * 0.75 if field_work else 0.25):
 				direction = next_offset.normalized()
 				# Stop the probe at the next waypoint; looking past a turn can
 				# incorrectly test a tree or water outside the planned path.
@@ -960,6 +994,7 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 			status = "Die Bewohner setzen ihre Aufträge fort."
 	record["blocked"] = not arrived and direction == Vector3.ZERO
 	var speed: float = 3.8 * _state.simulation_delta(1.0) * (0.6 if hunger < 20.0 else 1.0)
+	if field_work: speed = minf(speed, lookahead / maxf(delta, 0.000001))
 	actor.velocity = direction * speed + actor.up_direction * (-0.5 if actor.is_on_floor() else maxf(-12.0, actor.velocity.dot(actor.up_direction) - 20.0 * delta))
 	if actor.is_on_floor(): Space.step(actor, direction * speed * delta, 0.55, 0.15)
 	var before_motion: Vector3 = actor.global_position
@@ -988,11 +1023,12 @@ func _work(member: Dictionary, delta: float) -> void:
 	var before: Dictionary = Work.snapshot(village(), member)
 	var before_work: float = float(member["work"])
 	var before_craft: float = float(Model.Equipment.job(village()).get("progress", 0.0))
+	var before_field: float = Model.Field.total_work(village())
 	var before_progress: float = float(village()["project"].get("progress", 0.0))
 	var work_kind: String = Work.effective_order(village(), member)
 	if not neighbors.work(member):
 		_perform_work(member, delta)
-	if float(member["work"]) > before_work or float(village()["project"].get("progress", 0.0)) > before_progress or float(Model.Equipment.job(village()).get("progress", 0.0)) > before_craft:
+	if float(member["work"]) > before_work or float(village()["project"].get("progress", 0.0)) > before_progress or float(Model.Equipment.job(village()).get("progress", 0.0)) > before_craft or Model.Field.total_work(village()) > before_field:
 		if is_instance_valid(_visuals) and actors.has(str(member["id"])):
 			_visuals.show_work(actors[member["id"]], "tool" if Model.Equipment.bound(village(), str(member.id)) else work_kind)
 	get_node("/root/ProgressionService").record_tribal_work(before, str(member["id"]), self)
@@ -1138,6 +1174,8 @@ func prepare_far_simulation() -> Dictionary:
 	var data: Dictionary = village()
 	var places: Array = [data.anchor]
 	for deposit: Dictionary in data.deposits.values(): places.append(deposit.position)
+	if data.has(Model.Field.FIELD):
+		for index in range(Model.Field.CELLS): places.append(Model.Field.cell_position(data, index))
 	for site: Dictionary in data.economy.stations.values(): places.append(site.position)
 	for member: Dictionary in data.members:
 		places.append(member.position)

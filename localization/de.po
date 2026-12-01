@@ -8420,3 +8420,36 @@ msgstr "Werkbank · {name} wird hergestellt"
 
 msgid "EQUIPMENT_WORK_ACTIVITY_PAUSED"
 msgstr "Werkbank · {name} pausiert"
+
+msgid "TRIBE_ORDER_CULTIVATE"
+msgstr "Garten bearbeiten"
+
+msgid "TRIBE_ACTIVITY_CULTIVATE"
+msgstr "Bearbeitet Gartenboden"
+
+msgid "FIELD_HINT"
+msgstr "Wähle einen Bewohner mit persönlich ausgerüstetem Steinwerkzeug. Acht Gartenzellen benötigen je 4 Sekunden tatsächliche Arbeit. Fertige Zellen beschleunigen das vorhandene Wurzelwachstum zusammen um höchstens 25 %. Warten oder ein anderer Auftrag unterbricht die Arbeit; der Bodenfortschritt bleibt erhalten."
+
+msgid "FIELD_STATUS"
+msgstr "Boden {cells}/8 · Arbeit {percent}% · Wachstum +{bonus}%"
+
+msgid "FIELD_WORLD_STATUS"
+msgstr "Boden {cells}/8 · Wachstum +{bonus}%"
+
+msgid "FIELD_SELECT_ONE"
+msgstr "Wähle genau einen Bewohner für die Gartenarbeit."
+
+msgid "FIELD_NEEDS_GARDEN"
+msgstr "Baue zuerst den vorhandenen Wurzelgarten."
+
+msgid "FIELD_NEEDS_TOOL"
+msgstr "Dieser Bewohner benötigt ein persönlich ausgerüstetes Steinwerkzeug von der Werkbank."
+
+msgid "FIELD_BUSY"
+msgstr "Dieser Bewohner ist gebunden oder ein anderer Bewohner bearbeitet bereits den Garten."
+
+msgid "FIELD_COMPLETE"
+msgstr "Alle acht Gartenzellen sind fertig bearbeitet."
+
+msgid "FIELD_UNREACHABLE"
+msgstr "Die Gartenwege müssen frei und geprüft sein."

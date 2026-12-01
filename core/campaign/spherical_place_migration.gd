@@ -44,7 +44,7 @@ func convert(old: Dictionary, destination: Dictionary, player: Dictionary, encou
 		var village: Dictionary = old.tribe.duplicate(true)
 		Tribe.upgrade(village)
 		target.tribe = convert_tree(village)
-		target.tribe.schema = Tribe.SCHEMA
+		target.tribe.schema = Tribe.RADIAL_BASE_SCHEMA
 		_repair_entrances(target.tribe)
 	if old.has("tribal_neighbor"):
 		target.tribal_neighbor = convert_tree(old.tribal_neighbor)
