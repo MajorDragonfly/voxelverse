@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 144,
+  "revision": 145,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:30:59Z",
+      "updated_at": "2026-12-01T23:31:48Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1361,6 +1361,20 @@
             ],
             "manifest_sha256": "a11115989b756a28d4a637f666e8311900c9c2625994aec02535fc32e2728051",
             "originals_pending": "history/USER-0007/d4/workshop-focused-originals/"
+          },
+          "legacy_garden_project_probe": {
+            "status": "about_to_start",
+            "source_head": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
+            "local_head": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
+            "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
+            "primary_sha256": "a0678e5b0426e79d475a0b12e1ed538b7ab0e93a2981d4e18defc7c2065126b5",
+            "backup_sha256": "2c7f312048a17532fb018ab85a05ed43c6ff9b1013370edc720afef67f2d0e49",
+            "actual_saved_progress": 3.6333333333333253,
+            "live_counter3_progress": 6.83333333333331,
+            "case": "ExactgenuineNative3FULLuserdata/oldgardenproject→newReader/currentefdafb actualPUBLICmanagedselect_slot+save_now→allvillage/project/work/materials/stock/positions/receiptsunchanged; originals/source/cacheimmutable. Nofabrication/sessionguardbypass.",
+            "limit_seconds": 120,
+            "harness_sha256": "081b225146ff809b14d77998a71887865e73def34bee324fabfbaab1a90d5803",
+            "probe_sha256": "eab5aca922cfb73198e1fec7f6e63e306af714bbbdfb71483c9a629cb602207c"
           }
         }
       ],
@@ -1696,7 +1710,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:30:59Z",
+    "updated_at": "2026-12-01T23:31:48Z",
     "last_projection_revision": 131
   }
 }
