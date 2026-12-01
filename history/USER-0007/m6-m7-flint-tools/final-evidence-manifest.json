@@ -1,0 +1,28 @@
+[
+  {
+    "name": "flint-tools-tutorial-originals.tar.gz",
+    "bytes": 445944,
+    "chars": 594592,
+    "sha256": "be1d67c0d2482203940e0e4e559ab43ad1946b10e45654a972df20b658998a27",
+    "b64file": "/workspace/scratch/c2e0ac7bb64f/flint-tools-tutorial-originals.tar.gz.b64",
+    "blob": "c7584c33683ec154b99d6bf8f6c2b53c2d457cf0"
+  },
+  {
+    "name": "active-held-de.png",
+    "source_file": "flint-tool-active-de-1-1280x720.png",
+    "b64file": "/workspace/scratch/c2e0ac7bb64f/active-held-de.png.b64",
+    "chars": 763528,
+    "bytes": 572645,
+    "sha256": "93178116ec87fbf3e27cb98b5bc5d22e109e602ee4bb6e543d7b587c553a2de6",
+    "blob": "e0cba54602d6b4a2a9ce9a2ebd1d9dbee295e770"
+  },
+  {
+    "name": "continued-en.png",
+    "source_file": "flint-tool-completed-en-0-1280x720.png",
+    "b64file": "/workspace/scratch/c2e0ac7bb64f/continued-en.png.b64",
+    "chars": 812200,
+    "bytes": 609148,
+    "sha256": "159bc1101ad276aedeab2196db8e8bac33c801a5accce030bf71d649648a0ddb",
+    "blob": "36f797549bbe4eaf5e050215bcb1624992652bae"
+  }
+]
