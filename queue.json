@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 38,
+  "revision": 39,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -33,11 +33,11 @@
       "status": "in_progress",
       "branch": "agent/demo-03-guided-expedition-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": "ea578808a96ae991bb82a3b1f10ce6806d595503",
+      "head_sha": "9afc21bd08721e37b372dcd1b742d2a34132fad6",
       "pr": 295,
-      "checkpoint": "Spielbares Windows-Paket des aktuellen PR-Stands gebaut und über Neue Partie/Fortsetzen mit dem echten PCK geprüft. Hauptweltlauf alle acht Handlungen mit Holz und drei geladenen Bewohnern. Grafisch Wald und Trinkstelle samt sofortiger deutscher Karte bestätigt. Für den vollständig gerenderten Dorfnachweis prüfen wir die normale Bestätigung und die reale Physikzeit des Holzwegs. Zusätzlicher kontinuierlicher Fußversuch des geführten Slots blieb beim Kurvenlaufen auf Ost 437,8 m hängen: 35 s ohne Fortschritt, Gelände-Publikationsgeneration 19 gegenüber 77; alter eigenständiger direkter Hinweg und Heimweg gelangen. Vergleich mit gleichmäßiger Geradeausbewegung und deterministischer Vergleich des echten Streamers laufen. PR #295: fehlerhafter Artefakt-Upload nach erfolgreichem zielgenauem Wiederanlauf grün, echter HUD-Übergangsfehler in Untersuchung.",
+      "checkpoint": "PR #295 9afc21b enthält zwei durch normales Spielen gefundene Produktkorrekturen. Nach F2 am See zuvor unerwünscht 671,835 m zum Nest und volle Vitalwerte; repariert 0,000 m Versatz bei gleichem Blick und Erhalt aller drei Vitalwerte sowie des gescannten Seitenspitzenteils. Unter wiederholtem Drehen an Kachelgrenze Ost 437,8 m verworfen zuvor 3 Ladeaufträge; mit Fix kein verworfener Auftrag, tatsächlicher Strahltreffer auf neuen fein aufgelösten Boden, reguläre Umkehr bleibt grün. Neue positive/negative GUI-Abnahme auf 36 Layouts mit 1.070 Checks und echtem Holz/Save geladen. Echter Fußweg einschließlich Heimkehr, Bildabnahme und Export auf dem bereinigten Stand laufen. Vor-Gate-Status #294 3/4 grün. Aktive stündliche Weiterarbeit beauftragt. Siehe #295 für vollständige Tests auf neuem Head.",
       "blocker": null,
-      "updated_at": "2026-12-01T13:31:27.995Z",
+      "updated_at": "2026-12-01T13:51:22.244Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/295"
