@@ -1,0 +1,51 @@
+{
+  "archive": "run6-plow-workshop-focused-originals.tar.gz",
+  "bytes": 3705545,
+  "sha256": "10b2e3d8e6408e4fe225c09d3b1f2721679eae188035d275807524de256a26e4",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-workshop-focused-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "12daa55e62cc14dcb4ebd899535e8ec3e8370002e4203490368fbfc526caa504",
+      "git_blob_sha": "21bc258e06c78c5cd96b64c59228d9c37f33653a"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-workshop-focused-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "4bdc224375aa86301c5d7498102ab125ed90d2bd16098d0a80076be71b661d05",
+      "git_blob_sha": "d39fa664af3aacb21e92b85e5f95440c6a8339a7"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-workshop-focused-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "ccae0e36c750f6b3d9314b5f391193e248af2cfc434b6de9fd4eddd4b7e2282a",
+      "git_blob_sha": "553841edb87c6cb42482d6dca70de687615da179"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-workshop-focused-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "ab0b2dad721fe1192da9edd3817df1cb253aca42d33c9d91e99d31755be9b231",
+      "git_blob_sha": "66553d13a6608aef2bda37e34afb4ab18959054f"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-workshop-focused-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "307ab140855fa9ec6a172e16f57d4ba7bbd4a8f2fa3f01934b581e83b686542e",
+      "git_blob_sha": "efe4166d16e44fff4e9a7f1c6085ff10efdcedc8"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-workshop-focused-originals-parts/part-06.bin",
+      "bytes": 205545,
+      "sha256": "4a117baa6ce7a75a710bcce5d89c8ab2c2c447b8e498c1d0994f1d1643b92829",
+      "git_blob_sha": "ac5ce054c3b79baca771cbf5a234e3b3ae064c6d"
+    }
+  ],
+  "files_count": 44,
+  "scope": "ActualfreshWORKSHOPproductionfocusedPASS14of14 afterportableplowwarehousecraft+2xproductivefurrowchanges. Original759bd/treeefdafb/fullf39afcstable,field_plow_test178modelchecks. Native/gardenlegacyacceptance/fullCI/FPS/targetPC/D4overallremainseparate."
+}

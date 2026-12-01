@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 146,
+  "revision": 147,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:31:48Z",
+      "updated_at": "2026-12-01T23:33:13Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1360,7 +1360,8 @@
               }
             ],
             "manifest_sha256": "a11115989b756a28d4a637f666e8311900c9c2625994aec02535fc32e2728051",
-            "originals_pending": "history/USER-0007/d4/workshop-focused-originals/"
+            "originals": "history/USER-0007/d4/workshop-focused-originals/parts-manifest.json",
+            "archive_sha256": "10b2e3d8e6408e4fe225c09d3b1f2721679eae188035d275807524de256a26e4"
           },
           "legacy_garden_project_probe": {
             "status": "counter2_about_to_start",
@@ -1374,7 +1375,7 @@
             "case": "ExactgenuineNative3FULLuserdata/oldgardenproject→newReader/currentefdafb actualPUBLICmanagedselect_slot+save_now→allvillage/project/work/materials/stock/positions/receiptsunchanged; originals/source/cacheimmutable. Nofabrication/sessionguardbypass.",
             "limit_seconds": 120,
             "harness_sha256": "081b225146ff809b14d77998a71887865e73def34bee324fabfbaab1a90d5803",
-            "probe_sha256": "f4bc32c13cf430e0badf0b47c8c5f9f51d5dc2806276eb7db923ff86c947fb44",
+            "probe_sha256": "4c27e5c3b3180345125fd7c217d64689590001ba724055f2abe82ede54486a69",
             "counter1": {
               "passed": false,
               "seconds": 4.263,
@@ -1721,7 +1722,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:32:57Z",
+    "updated_at": "2026-12-01T23:33:13Z",
     "last_projection_revision": 131
   }
 }
