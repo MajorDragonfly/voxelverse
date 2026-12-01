@@ -1,0 +1,45 @@
+{
+  "bytes": 479597,
+  "chars": 639464,
+  "sha256": "f85f38d2e2b9f00d84e52f25e4d9614d6697971bb6ed8192bc8439d00f164227",
+  "overall_passed": false,
+  "source": {
+    "available": true,
+    "commit": "e6cf97ff72122c3a98011ddc3e325bb65c825a40",
+    "tree": "fafd30bfda912e1bdba527a790f14a152de1787f",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "7fd1f3d29ef1a2a0c2147072d513a7404caeef7c0e2fe647e3d0c97c9aa9ff14",
+    "source_sha256": "4821c41be86848020d236365bb1e5259f39382d7d34654c4b8ba08e97fe15fce",
+    "complete": true,
+    "file_count": 10032,
+    "bytes": 93602423,
+    "bytes_hashed": 93602423,
+    "seconds": 0.8372
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.216,
+      "log_sha256": "abe74a314e999c26b11ad3938c06e9b4c8fc1456651f6cdcd41bf8b56cb08bbb"
+    },
+    {
+      "name": "int30_village_resume_test",
+      "passed": true,
+      "seconds": 559.803,
+      "log_sha256": "b7d3bc6b6263fcf8f93709345125d8343a4030ac8841e8a68da2db7a6171aacc"
+    },
+    {
+      "name": "spherical_gameplay_test",
+      "passed": false,
+      "seconds": 141.895,
+      "log_sha256": "dc82ffdbe33c97092f187017d665cbee09ce4166ab9f4fb215e8bd2287dca43e"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "log_sha256": null
+    }
+  ]
+}

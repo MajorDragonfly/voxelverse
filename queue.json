@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 61,
+  "revision": 62,
   "paused": false,
   "intake_since_utc": "2026-12-01T16:45:27.412Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 296,
       "checkpoint": "M6/M7: Drei echte Gameplay-Etappen remote gesichert: #296 endlicher Feuersteintransport (160Modellkontrollen + regionale/echte Kugel-/UI-Runtime, Save/frischerProzess); #297 vorhandene Lager-/Frachtanzeige (reale Runtime168.105s + nativer DE/EN1280x720-Lauf112.1s EXIT0, kompletter Kampagnenkörper unverändert, eigenePause erhalten); #298 endlicher Nachbarhandel (67Modellkontrollen, echter Controller/UI-Weg mit expliziter Rückkehr, Save-Rollback und kaltem Neustart, Altvertrag und192Locale-Kontrollen). Alle positiven und ursprünglichen negativen Belege auf diesem operativen Branch archiviert. Keine der drei neuen Etappen bereits in main: offizielle vollständige aktuelle Pflichtgates laufen. #294 technisch als d693870 integriert/verifiziert; physische #167-Abnahme bleibt offen. #295 f910003 aktuell69/75Checks abgeschlossen, Render/Dashboardgrün; Godot/Desktopoffen. M7 und USER7 bisM10 bleiben offen. #295 inzwischen mit allen vier Pflichtgates tatsächlich auf main ff8bdf06 integriert undUSER6 archiviert. Folgeetappe M6/M7-FLINT-TOOLS auf dieser festen neuenmain-Basis gestartet; vorhandene Rohstoff-/Konstruktionskette nutzen, alte Projekte erhalten. Neue Werkzeugquelle remote6862d936 (Tree1f738912, lokal8283405) gesichert. Vier echte Fachtests grün, eigentlicher Welt-/Materialweg noch inPrüfung.",
       "blocker": null,
-      "updated_at": "2026-12-01T16:55:55.018Z",
+      "updated_at": "2026-12-01T17:00:21.621Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -127,12 +127,12 @@
           "goal": "Vorhandenen gesammelten Feuerstein+Holz im regulären Werkzeugbau physisch liefern/verarbeiten; Altwerkzeuge und bezahlte Altprojekte erhalten",
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
-          "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet.",
-          "next": "Spherical_gameplay_test am unveränderten e6cfbeenden; danach bekannteengeLegacy-UI-Korrektur(dataawareKosten/Caption) undnativefrischeNormalladungdesWerkzeugfrachtslots. VorvollerCI finalenHead/Tree sichern.",
+          "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit.",
+          "next": "GezieltenSpherical-Gegenlaufbeenden/Originaleerhalten. BeiErfolgkeineidentischenWiederholungen; dannnativefrischeNormalladungdesoriginalgehaltenenWerkzeugslots+Fertigstellung+Weiterarbeit/Save+DEEN unterbeidenHeavyLocks. AktuellenfinalenHeadfürPR/volleCIverwenden, Ziel-PC-Abnahmeseparat.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
-          "head_sha": "971da99d4c23b98d31dff8eb08b0aabff7a6cc6c",
-          "local_head_sha": "e6cf97ff72122c3a98011ddc3e325bb65c825a40",
-          "current_tree": "fafd30bfda912e1bdba527a790f14a152de1787f",
+          "head_sha": "00d2f7cb365970c40c474ced363749e46565ec8b",
+          "local_head_sha": "d2c28bfab0d6c530337d50d0ecbadef046235982",
+          "current_tree": "cfbf74e3ec4bf2098cf34fa90adac92ed138dd0f",
           "validation_paths": [
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-checks-guards",
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial",
@@ -140,7 +140,39 @@
           ],
           "tested_tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
           "evidence": "history/USER-0007/m6-m7-flint-tools/headless-manifest.json",
-          "partial_public_evidence": "history/USER-0007/m6-m7-flint-tools/public-int30-partial.json"
+          "partial_public_evidence": "history/USER-0007/m6-m7-flint-tools/public-int30-partial.json",
+          "consumer_retry": {
+            "first_pair_head": "971da99d4c23b98d31dff8eb08b0aabff7a6cc6c",
+            "first_pair_tree": "fafd30bfda912e1bdba527a790f14a152de1787f",
+            "first_pair_originals": "history/USER-0007/m6-m7-flint-tools/public-pair-first-originals.tar.gz",
+            "first_pair_source": {
+              "available": true,
+              "commit": "e6cf97ff72122c3a98011ddc3e325bb65c825a40",
+              "tree": "fafd30bfda912e1bdba527a790f14a152de1787f",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "7fd1f3d29ef1a2a0c2147072d513a7404caeef7c0e2fe647e3d0c97c9aa9ff14",
+              "source_sha256": "4821c41be86848020d236365bb1e5259f39382d7d34654c4b8ba08e97fe15fce",
+              "complete": true,
+              "file_count": 10032,
+              "bytes": 93602423,
+              "bytes_hashed": 93602423,
+              "seconds": 0.8372
+            },
+            "failed_case": "spherical_gameplay_test",
+            "first_failure_seconds": 141.895,
+            "targeted_case_retries": 1,
+            "retry_head": "00d2f7cb365970c40c474ced363749e46565ec8b",
+            "retry_tree": "cfbf74e3ec4bf2098cf34fa90adac92ed138dd0f",
+            "unchanged_int30_not_repeated": true
+          },
+          "sparse_fixture_exception": {
+            "path": "docs/evidence/int30-19-tribal-guidance/patches/localization-append.json",
+            "git_blob": "63e21a0accf217ccf5840acbf0ba255cee4aeeca",
+            "sha256": "a4b77ed53f8cc6beaa59249887e7590b81bca2432a805c4e94c99c7113bc5372",
+            "bytes": 13785,
+            "post_source_sha256": "ae4fbe1fdeae9b5305c41f49652093f8c9b16023ce7c6362ff9011e90233fade",
+            "note": "Exact alreadytrackedtestfixture materialized, noGitTree/codechange;pre/postactualworkinginventory differ and proofidentitiesmustremainseparate."
+          }
         }
       ],
       "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",
