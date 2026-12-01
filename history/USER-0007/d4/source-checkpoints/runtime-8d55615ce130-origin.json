@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "package": "D4-PLOW-01",
+  "component": "runtime",
+  "captured_utc": "2026-12-01T22:31:28.021290+00:00",
+  "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
+  "named_branch": "agent/d4-plow-runtime-20261201",
+  "ref": "refs/heads/agent/d4-plow-runtime-20261201",
+  "head_before_bundle": "8d55615ce130c36660f4513c4e759f855982f79f",
+  "bundle_head_sha": "8d55615ce130c36660f4513c4e759f855982f79f",
+  "tree_sha": "21bab6dbadfbce863fc06fce2c19a722cf9dd454",
+  "head_after_bundle": "8d55615ce130c36660f4513c4e759f855982f79f",
+  "branch_moved_during_capture": false,
+  "bundle": "d4-source-checkpoints/runtime.bundle",
+  "bytes": 21168,
+  "sha256": "f9e88a14f492105e99c69900aaf2d0b1c300a1bd971be703712750fbab1115fb",
+  "git_blob_sha": "53196517b2aa9cd85bc7dbc818bf65636ebf51bd",
+  "bundle_heads": [
+    "8d55615ce130c36660f4513c4e759f855982f79f refs/heads/agent/d4-plow-runtime-20261201"
+  ],
+  "bundle_verify": {
+    "exit_code": 0,
+    "stdout": "The bundle contains this ref:\n8d55615ce130c36660f4513c4e759f855982f79f refs/heads/agent/d4-plow-runtime-20261201\nThe bundle requires this ref:\n74df5e6df673886c3e65963884dcb614d5c28529 \nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/workspace/scratch/c2e0ac7bb64f/d4-source-checkpoints/runtime.bundle is okay\n"
+  },
+  "commits": [
+    "8d55615ce130c36660f4513c4e759f855982f79f test: require actual renewable wood and fiber production before paid plow",
+    "5bedbfd29eee2b99e43a456dc91dc32549a2b024 fix: release suspended harness visual for independent animal orders",
+    "0febd308b0903ad914a1661daf138896cba80a46 fix: let reconciled D2 wait and home retain physical behavior",
+    "2c222aae9be67da0d34eba561df44bda0f496b8c fix: certify actual projected soil stroke and drawbar clearance",
+    "937c6fd40fac8820fa1adc262517cb6fe8f277a0 fix: validate exact harness sockets and refresh localized team feedback",
+    "37620e2cb5cc0645de1e0fcf4bdc376c73928b9c fix: retain team needs and exercise physical blockage and atomic D2 rollback",
+    "8b2accb08d83e3237689ee8ee43d5aab50c8247f test: add genuine checkpoint plow world and cold continuation acceptance",
+    "b61f13c66f51d591c311041c9c2771dd7d6693f9 feat: connect physical draught team and plow controls to paid field model"
+  ],
+  "changed_files": [
+    "M\tlocalization/catalog.json",
+    "M\tlocalization/de.po",
+    "M\tlocalization/en.po",
+    "A\ttests/field_plow_world_test.gd",
+    "A\tui/tribe/field_plow_controls.gd",
+    "M\tui/tribe/tribe_panel.gd",
+    "M\tui/tribe/tribe_presentation.gd",
+    "M\tworld/domestication/campaign_animal.gd",
+    "M\tworld/domestication/campaign_domestication.gd",
+    "A\tworld/tribe/field_plow_runtime.gd",
+    "A\tworld/tribe/field_plow_visual.gd",
+    "M\tworld/tribe/tribe_controller.gd"
+  ],
+  "changed_file_count": 12,
+  "diffstat": " localization/catalog.json                     | 165 +++++++++++++++++\n localization/de.po                            |  99 ++++++++++\n localization/en.po                            |  99 ++++++++++\n tests/field_plow_world_test.gd                | 250 ++++++++++++++++++++++++++\n ui/tribe/field_plow_controls.gd               |  54 ++++++\n ui/tribe/tribe_panel.gd                       |   7 +\n ui/tribe/tribe_presentation.gd                |   3 +\n world/domestication/campaign_animal.gd        |  39 ++++\n world/domestication/campaign_domestication.gd |  10 ++\n world/tribe/field_plow_runtime.gd             | 190 ++++++++++++++++++++\n world/tribe/field_plow_visual.gd              |  32 ++++\n world/tribe/tribe_controller.gd               |  18 +-\n 12 files changed, 961 insertions(+), 5 deletions(-)\n",
+  "source_checks": {
+    "git_diff_check": "PASS onexactbase..bundlehead",
+    "runtime_tests": "UNVERIFIED/noenginesstartedbyarchiver",
+    "module_contracts": "Notrunbyarchiver; no fabricated static/runtimeacceptance."
+  },
+  "worktree_status_at_capture": "",
+  "scope": "Committed WIPsourcecheckpoint only. No uncommittedchanges included;not playableaccepted/notD4complete. Bundle pinned to actual list-headsSHA despite concurrent agentcommits. No localcheckout requiredafterRootdurableGitbinding."
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 128,
+  "revision": 129,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:17:01.835Z",
   "next_task_number": 8,
@@ -35,17 +35,17 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "feature/m7-field-01",
-      "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-      "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
-      "pr": null,
-      "checkpoint": "PR299ACTUALLYMERGED5651aa0d, mainTreeEXACTc53/parents2cac+4f4everified; twoM6/M7technicalsubstagesdone, USER7NOTdone. FieldNative312.885+oldreader4.579accepted/completeoriginalsdurable; integrateactualmainintoFieldbranchandpublishcurrentFieldCI. D4model/runtimeonownbranchesactive/unverified, protected290unchanged.",
+      "basis_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+      "head_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+      "pr": 300,
+      "checkpoint": "PR299verifiedmain5651; allfourM6/M7technicalinputs/tools/benchsubstagesDONE(296actuallymerged/297closedstackedinputancestor/298prior). USER7NOTdone. FieldPR300actualcurrentf688/b255 onmain5651, native312.885+oldreader4.579+currentcodeTree0ee accepted; metadataonlyonce/currentwhole306CIrunning. D4sourceModela357+Runtime8d556 actualGitbundlesdurable/UNVERIFIED; combineRootbeforeactualenginechecks. TargetPC/M10/GFX290preserved.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:25:50.307Z",
+      "updated_at": "2026-12-01T22:33:04.584Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M6/M7: Landwirtschaft mit vorhandener persönlicher Werkbank und Steinwerkzeug",
+      "milestone": "M7 Landwirtschaft / D4 produktive Zugtierarbeit",
       "stage_goal": "Spieler bearbeitet8bestehendeGartenzellen mit tatsächlichhergestelltem/ausgerüstetemSteinwerkzeug.4Simsek/Zelle,gespeicherteTeilflächen,einBewohner,abgeleitetmax25%bestehendesNahrungswachstum;gleicheVorratskette.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
@@ -59,7 +59,7 @@
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
-          "status": "waiting_ci",
+          "status": "done",
           "goal": "Endliche Feuersteinlieferung zwischen echten Siedlungen",
           "branch": "agent/roadmap-flint-20261201",
           "pr": 296,
@@ -159,11 +159,15 @@
             "host_assessment": "Raw flag true for dying authorized PID 855; prior same-project row and subsequent empty process inventory; no different project observed. Preserve original.",
             "archive": "history/USER-0007/run3/run3-common-flint-native-evidence.tar.gz.part1..3",
             "root_visual_review": "All8 actual native DE/EN resource-balance/state screenshots inspected individually; targeted values/buttons/status visible within intended views; no claim entire compact HUD is perfect."
-          }
+          },
+          "completed_at": "2026-12-01T22:33:04.584Z",
+          "merge_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+          "integrated_via_pr": 299,
+          "acceptance": "Actualinputheadisinverifiedmain5651ancestry; combinedPR299all69success/fourofficialGates/current69proofs/mainTree+parentsverified."
         },
         {
           "id": "M6-M7-FREIGHT-BALANCE",
-          "status": "waiting_ci",
+          "status": "done",
           "goal": "Verfügbare Mengen, gebundene Fracht und tatsächliche Import-/Exportzähler der ausgewählten Ressource in der bestehenden Transportoberfläche",
           "branch": "agent/roadmap-freight-balance-20261201",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/freight-balance-work",
@@ -227,7 +231,12 @@
               "durable": false,
               "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
             }
-          }
+          },
+          "completed_at": "2026-12-01T22:33:04.584Z",
+          "merge_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+          "integrated_via_pr": 299,
+          "acceptance": "Actualinputheadisinverifiedmain5651ancestry; combinedPR299all69success/fourofficialGates/current69proofs/mainTree+parentsverified.",
+          "pr_resolution": "Closedascompletedstackedinput/supersededbyactual299integration; merged=false,no separate297mergeclaimed;head1625unchanged."
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",
@@ -675,7 +684,7 @@
           "status": "waiting_ci",
           "milestone": "M6/M7 agriculture; D4 real-field foundation",
           "goal": "Spieler bearbeitet8bestehendeGartenzellen mit tatsächlichhergestelltem/ausgerüstetemSteinwerkzeug.4Simsek/Zelle,gespeicherteTeilflächen,einBewohner,abgeleitetmax25%bestehendesNahrungswachstum;gleicheVorratskette.",
-          "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+          "basis_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
           "basis_tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
           "branch": "feature/m7-field-01",
           "worktree": "run5-field",
@@ -684,11 +693,11 @@
           "dependency": "CurrentPR299mustactuallymergebeforefieldmainintegration. Independentownworktree implementation onfrozenruntime; doNOTmodifyPR299branch orworkbench-worldtest/QA branch.",
           "acceptance": "Publicgarden+equippedcraftedstoneTool→residentwalks/workscells→partialprogresspersists; pause/assignmentchange/near-far/coldrestart safe; max25%growthratebenefit derivedoncefrom8cells, same20s/cap8 zero-fieldbaseline andsamefoodpickup/carry/store. Legacyvillages preserve6; lazyfirstcultivationupgrade7blocksoldreader/futureprimarybeforebackup; failurewriterrollback/exclusivity/DEEN/actualregularworld/cold tests.",
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
-          "next": "Allscopedmodel/native/actualoldreaderaccepted. IntegratePR299first; updateFieldbranchwithconfirmedmain+centralstatusonce, publishFieldPR/currentwholeCI thenreview/expected-headmerge/main. TargetPCstillopen.",
+          "next": "Adoptcurrent300CI, fixconcretefailures/reviews; fourofficialgates/currentbranch/deps→expected-headmerge/mainverify. Oldreader/native/model scopedproofs preserved. TargetPCseparate.",
           "updated_at": "2026-12-01T21:02:06Z",
-          "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
-          "local_head_sha": "70b91ea87d128467ef9a4018ce3ff7825283873f",
-          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "head_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+          "local_head_sha": "da11742dc9e9fabe4b6f5b533b03a46eff41d419",
+          "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
           "dependency_pr": 299,
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
@@ -836,6 +845,14 @@
             "log_sha256": "d863331a6272d8950fcc0488c6888b5df9e1d970e2954b9127d1624db05fc32d",
             "actual_diagnostic": "backupvalidation='',unsupported=false,body_problem='',rootblobexists=true;actualold321readerrefusesnew7beforebackup,blockswrite/noStatechange/preservesbothbytes.",
             "originals": "history/USER-0007/run5/old-reader-positive/parts-manifest.json"
+          },
+          "pr": 300,
+          "code_snapshot": "a69bd2c286f554d60b44a30c6afafbdf1e963819",
+          "code_tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "ci": {
+            "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+            "url": "https://github.com/MajorDragonfly/voxelverse/pull/300/checks",
+            "status": "currentwhole306/runtime/integration/exports/render/dashboardrunning;NOduplicate localfullsuite"
           }
         },
         {
@@ -882,10 +899,26 @@
           "far_policy": "FirstplayableNearincrement: suspendboundplowFar/zero-work+savedbinding/nearresume untilrealjointanimal+plowroutecertificateexists; no fake resident-onlyFarcredit/D4overallclaim.",
           "checkpoint": "history/USER-0007/d4/actual-schema6-garden-tool.json",
           "checkpoint_sha256": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e",
-          "checkpoint_support": "MUSTcopycompleteauthenticpositiveNativeuserdata/regions/designs fromfield-native-positivearchive; JSONaloneinvalidRegionStore. Exactpriorstage6garden/sharedtool/personaltool realbytes121713B, no worldfabrication."
+          "checkpoint_support": "MUSTcopycompleteauthenticpositiveNativeuserdata/regions/designs fromfield-native-positivearchive; JSONaloneinvalidRegionStore. Exactpriorstage6garden/sharedtool/personaltool realbytes121713B, no worldfabrication.",
+          "source_checkpoints": {
+            "status": "COMMITTED_WIP_UNVERIFIED_DURABLE_BUNDLES",
+            "model": {
+              "head": "a357126e1f91a2bb49e46cb106603cc192ee62de",
+              "tree": "ebd864f0cd8a1ed277e01f1c53cd02f0878c7ca2",
+              "branch": "agent/d4-plow-model-20261201"
+            },
+            "runtime": {
+              "head": "8d55615ce130c36660f4513c4e759f855982f79f",
+              "tree": "21bab6dbadfbce863fc06fce2c19a722cf9dd454",
+              "branch": "agent/d4-plow-runtime-20261201"
+            },
+            "archive": "history/USER-0007/d4/source-checkpoints/",
+            "basis": "74df5e6df673886c3e65963884dcb614d5c28529",
+            "scope": "Gitbundlescaptureactualcommits/base-exclusive/source-only. Noengine/actualfunctionacceptanceyet;donotassumelocalprocessfiles."
+          }
         }
       ],
-      "next_step": "Finishactualoldreaderfulluserdata120+FieldcurrentCI/dependency299integration; inparallelimplementD4paidplowmodel/runtime underRootsingleintegrationowner, realphysics/save/cold. WholeUSER7/M10/targetPCremainopen.",
+      "next_step": "AktuellePR300-Gesamt-CIübernehmen; parallelD4Model+Runtimeausfestem74dfBasisstandzusammenführen,RegistryeinmalRootergänzen,dannActualimport/focused/native420+Altleser nachRootcheckpoint. KeinGesamtabschluss/keineZiel-PC-Ersatzabnahme.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1217,7 +1250,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:25:50.307Z",
-    "last_projection_revision": 124
+    "updated_at": "2026-12-01T22:33:04.584Z",
+    "last_projection_revision": 129
   }
 }

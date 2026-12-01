@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "package": "D4-PLOW-01",
+  "component": "model",
+  "captured_utc": "2026-12-01T22:31:27.851958+00:00",
+  "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
+  "named_branch": "agent/d4-plow-model-20261201",
+  "ref": "refs/heads/agent/d4-plow-model-20261201",
+  "head_before_bundle": "a357126e1f91a2bb49e46cb106603cc192ee62de",
+  "bundle_head_sha": "a357126e1f91a2bb49e46cb106603cc192ee62de",
+  "tree_sha": "ebd864f0cd8a1ed277e01f1c53cd02f0878c7ca2",
+  "head_after_bundle": "a357126e1f91a2bb49e46cb106603cc192ee62de",
+  "branch_moved_during_capture": false,
+  "bundle": "d4-source-checkpoints/model.bundle",
+  "bytes": 13133,
+  "sha256": "0cf3d8c0cd3b1e05e34de03969274d7ab35b2ed9636c43e6d6fc18683097cee6",
+  "git_blob_sha": "cc9371ad480d9a8769a0c31e104317f6eb30bc80",
+  "bundle_heads": [
+    "a357126e1f91a2bb49e46cb106603cc192ee62de refs/heads/agent/d4-plow-model-20261201"
+  ],
+  "bundle_verify": {
+    "exit_code": 0,
+    "stdout": "The bundle contains this ref:\na357126e1f91a2bb49e46cb106603cc192ee62de refs/heads/agent/d4-plow-model-20261201\nThe bundle requires this ref:\n74df5e6df673886c3e65963884dcb614d5c28529 \nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/workspace/scratch/c2e0ac7bb64f/d4-source-checkpoints/model.bundle is okay\n"
+  },
+  "commits": [
+    "a357126e1f91a2bb49e46cb106603cc192ee62de Bound productive plow sweeps and cover paid work, loss, Far pause and cold state",
+    "c503c836f945e1a1d85ffb23ac2885be5feb700a Integrate paid plow construction, shared field work and safe Far suspension",
+    "22d2c01f47a9a5d26fb45f1f8e5c21a8f4c0d001 Define paid field plow ownership and real joint sweep model ports"
+  ],
+  "changed_files": [
+    "M\ttests/cultivated_field_test.gd",
+    "A\ttests/field_plow_test.gd",
+    "A\ttests/field_plow_test.gd.uid",
+    "M\tworld/tribe/cultivated_field.gd",
+    "A\tworld/tribe/field_plow_binding.gd",
+    "A\tworld/tribe/field_plow_binding.gd.uid",
+    "A\tworld/tribe/field_plow_model.gd",
+    "A\tworld/tribe/field_plow_model.gd.uid",
+    "M\tworld/tribe/neighbors/neighbor_barter.gd",
+    "M\tworld/tribe/neighbors/neighbor_state.gd",
+    "M\tworld/tribe/production_catalog.gd",
+    "M\tworld/tribe/resident_equipment_model.gd",
+    "M\tworld/tribe/resource_area_model.gd",
+    "M\tworld/tribe/settlement_collection.gd",
+    "M\tworld/tribe/transport/site_transport_state.gd",
+    "M\tworld/tribe/tribe_state.gd",
+    "M\tworld/tribe/village_construction.gd",
+    "M\tworld/tribe/village_economy.gd",
+    "M\tworld/tribe/village_housing.gd",
+    "M\tworld/tribe/village_simulation.gd",
+    "M\tworld/tribe/village_work.gd"
+  ],
+  "changed_file_count": 21,
+  "diffstat": " tests/cultivated_field_test.gd                |   4 +-\n tests/field_plow_test.gd                      | 155 +++++++++++++++++\n tests/field_plow_test.gd.uid                  |   1 +\n world/tribe/cultivated_field.gd               |  14 +-\n world/tribe/field_plow_binding.gd             |  24 +++\n world/tribe/field_plow_binding.gd.uid         |   1 +\n world/tribe/field_plow_model.gd               | 231 ++++++++++++++++++++++++++\n world/tribe/field_plow_model.gd.uid           |   1 +\n world/tribe/neighbors/neighbor_barter.gd      |   2 +-\n world/tribe/neighbors/neighbor_state.gd       |   3 +-\n world/tribe/production_catalog.gd             |   1 +\n world/tribe/resident_equipment_model.gd       |   4 +-\n world/tribe/resource_area_model.gd            |   5 +-\n world/tribe/settlement_collection.gd          |   2 +-\n world/tribe/transport/site_transport_state.gd |   4 +-\n world/tribe/tribe_state.gd                    |   8 +-\n world/tribe/village_construction.gd           |   1 +\n world/tribe/village_economy.gd                |  12 +-\n world/tribe/village_housing.gd                |   6 +-\n world/tribe/village_simulation.gd             |   3 +\n world/tribe/village_work.gd                   |  14 +-\n 21 files changed, 470 insertions(+), 26 deletions(-)\n",
+  "source_checks": {
+    "git_diff_check": "PASS onexactbase..bundlehead",
+    "runtime_tests": "UNVERIFIED/noenginesstartedbyarchiver",
+    "module_contracts": "Notrunbyarchiver; no fabricated static/runtimeacceptance."
+  },
+  "worktree_status_at_capture": "",
+  "scope": "Committed WIPsourcecheckpoint only. No uncommittedchanges included;not playableaccepted/notD4complete. Bundle pinned to actual list-headsSHA despite concurrent agentcommits. No localcheckout requiredafterRootdurableGitbinding."
+}
