@@ -3,7 +3,8 @@ extends RefCounted
 const Rules = preload("res://core/progression/behavior_catalog.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
-const SCHEMA: int = 3
+const Barter = preload("res://world/tribe/neighbors/neighbor_barter.gd")
+const SCHEMA: int = 4
 const LEGACY_SCHEMA: int = 2
 const COST: Dictionary = {"food": 6, "wood": 4}
 const BUILD_SECONDS: float = 12.0
@@ -71,6 +72,8 @@ static func resident(village: Dictionary, id: String) -> Dictionary:
 	return {}
 
 static func target(data: Dictionary, village: Dictionary, member: Dictionary) -> Variant:
+	if Barter.active(data) and data.barter.carrier == member.id:
+		return Barter.target(data, village, member)
 	var shipment: Dictionary = data["aid"]["shipments"].get(member["id"], {})
 	if shipment.is_empty() or member["order"] == "wait":
 		return Vector3.INF
@@ -88,6 +91,8 @@ static func target(data: Dictionary, village: Dictionary, member: Dictionary) ->
 
 ## Called only after the shared movement controller reached the selected target.
 static func work(data: Dictionary, village: Dictionary, member: Dictionary) -> bool:
+	if Barter.active(data) and data.barter.carrier == member.id:
+		return Barter.work(data, village, member)
 	var aid: Dictionary = data["aid"]
 	var shipment: Dictionary = aid["shipments"].get(member["id"], {})
 	if shipment.is_empty() or member["order"] == "wait" or (member["stage"] in ["meal", "drink"] and member["cargo"].is_empty()):
@@ -161,16 +166,26 @@ static func progress(data: Dictionary) -> Dictionary:
 		"name": data["name"], "status": aid["status"], "residents": data["members"].size(),
 		"received": aid["received"].duplicate(true), "required": COST.duplicate(true),
 		"contributors": aid["carriers"].size(),
-		"shelter_percent": roundi(float(aid["build_seconds"]) / BUILD_SECONDS * 100)}
+		"shelter_percent": roundi(float(aid["build_seconds"]) / BUILD_SECONDS * 100),
+		"trade": {"food": int(data.stock.food), "wood": int(data.stock.wood), "leg": str(data.get("barter", {}).get("leg", "idle")), "exchanges": int(data.get("barter", {}).get("exchanges", 0)), "active": Barter.active(data)}}
+
+static func begin_trade_result(data: Dictionary, village: Dictionary, selected: Array) -> Dictionary:
+	if has_unsupported_contract(data): return result(false, "neighbor.trade_invalid")
+	return Barter.begin(data, village, selected)
+
+static func cancel_trade_result(data: Dictionary, village: Dictionary) -> Dictionary:
+	if has_unsupported_contract(data): return result(false, "neighbor.trade_invalid")
+	return Barter.cancel(data, village)
 
 static func has_unsupported_contract(data: Variant) -> bool:
-	return data is Dictionary and (Rules.is_newer_version(data.get("schema"), SCHEMA) or (data.get("schema") == SCHEMA and not data.get("anchor") is Dictionary))
+	return data is Dictionary and (Rules.is_newer_version(data.get("schema"), SCHEMA) or (data.get("schema") == 3 and not data.get("anchor") is Dictionary) or (data.get("barter") is Dictionary and Rules.is_newer_version(data.barter.get("schema"), Barter.SCHEMA)))
 
 static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -> String:
 	if not data is Dictionary or not Rules.is_integer(data.get("schema"), 1, SCHEMA) or village.is_empty():
 		return "Nicht unterstütztes Nachbarlager."
-	if village.anchor is Dictionary and data.schema != SCHEMA: return "Radiales Nachbarlager benötigt Format 3."
-	if data.schema == SCHEMA and not village.anchor is Dictionary: return "Radiales Nachbarlager benötigt einen Kugelheimatort."
+	if village.anchor is Dictionary and int(data.schema) not in [3, SCHEMA]: return "Radiales Nachbarlager benötigt Format 3 oder 4."
+	if data.schema == 3 and not village.anchor is Dictionary: return "Radiales Nachbarlager benötigt einen Kugelheimatort."
+	if data.has("barter") and data.schema != SCHEMA: return "Handel benötigt Nachbarformat 4."
 	var id: String = faction_id(campaign, village["body_id"])
 	if data.get("id") != id or data.get("species_id") != campaign["player_species_id"] or data.get("id") == campaign["player_faction_id"] or data.get("body_id") != village["body_id"] or data.get("village_id") != village["id"] or data.get("phase") != 1 or data.get("name") != "Uferbund":
 		return "Nachbarfraktion und eigene Spezies stimmen nicht überein."
@@ -215,11 +230,15 @@ static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -
 		total += int(aid["carriers"][actor])
 	if not data.get("stock") is Dictionary or not data.get("technology") is Dictionary or not _number(aid.get("build_seconds"), 0.0, BUILD_SECONDS):
 		return "Ungültiger Nachbarbestand."
+	var trade_problem := Barter.validate(data, village)
+	if not trade_problem.is_empty(): return trade_problem
 	var complete: bool = aid["status"] == "completed"
 	for resource: String in COST:
 		if not Rules.is_integer(aid["received"].get(resource), 0, COST[resource]) or not Rules.is_integer(aid["withdrawn"].get(resource), 0, 1000000000) or not Rules.is_integer(aid["returned"].get(resource), 0, 1000000000):
 			return "Ungültige Liefermenge."
-		if int(aid["withdrawn"][resource]) != int(aid["received"][resource]) + int(aid["returned"][resource]) + int(carried[resource]) or int(aid["received"][resource]) + int(carried[resource]) > int(COST[resource]) or data["stock"].get(resource) != int(aid["received"][resource]) - (4 if complete and resource == "wood" else 0):
+		var exchange: int = int(data.get("barter", {}).get("exchanges", 0))
+		var expected_stock: int = int(aid["received"][resource]) - (4 if complete and resource == "wood" else 0) + (exchange if resource == "wood" else -exchange)
+		if int(aid["withdrawn"][resource]) != int(aid["received"][resource]) + int(aid["returned"][resource]) + int(carried[resource]) or int(aid["received"][resource]) + int(carried[resource]) > int(COST[resource]) or data["stock"].get(resource) != expected_stock:
 			return "Hilfswaren wurden vervielfacht oder verloren."
 	if total != int(aid["received"]["food"]) + int(aid["received"]["wood"]):
 		return "Lieferquittungen passen nicht zum Ziellager."
