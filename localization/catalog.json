@@ -7083,6 +7083,11 @@
       "en": "A companion cannot yet reach the village site. Bring it closer."
     },
     {
+      "key": "TRIBE_AGE_LOADING_GROUND",
+      "de": "Der Boden am Heimatplatz wird geladen. Das Spiel bleibt pausiert, während die Wege deiner Gruppe und die Arbeitsplätze geprüft werden.",
+      "en": "Loading the ground around your home. The game stays paused while your group's paths and work sites are checked."
+    },
+    {
       "key": "TRIBE_AGE_PLAYER",
       "de": "Deine Kreatur erreicht den Dorfplatz noch nicht.",
       "en": "Your creature cannot yet reach the village site."
@@ -13641,6 +13646,191 @@
       "key": "NAV_ANIMAL_UNAVAILABLE",
       "de": "Das Zieltier ist nicht mehr verfügbar. Wähle ein anderes Ziel oder beende die Verfolgung.",
       "en": "The target animal is no longer available. Choose another destination or stop tracking."
+    },
+    {
+      "key": "DEMO_ROUTE_OPTION",
+      "de": "Geführte Kreaturenrunde · Seed 15838",
+      "en": "Guided creature adventure · seed 15838"
+    },
+    {
+      "key": "DEMO_ROUTE_TITLE",
+      "de": "Kreaturenexpedition",
+      "en": "Creature expedition"
+    },
+    {
+      "key": "DEMO_STEP_DESIGN",
+      "de": "Gestalte deine Kreatur",
+      "en": "Shape your creature"
+    },
+    {
+      "key": "DEMO_STEP_NEST",
+      "de": "Besuche dein Nest",
+      "en": "Visit your nest"
+    },
+    {
+      "key": "DEMO_STEP_FOREST",
+      "de": "Erreiche den Wald",
+      "en": "Reach the forest"
+    },
+    {
+      "key": "DEMO_STEP_WATER",
+      "de": "Trinke am See",
+      "en": "Drink at the lake"
+    },
+    {
+      "key": "DEMO_STEP_DEVELOP",
+      "de": "Entwickle deine Kreatur",
+      "en": "Develop your creature"
+    },
+    {
+      "key": "DEMO_STEP_HOME",
+      "de": "Kehre zur Nestgruppe zurück",
+      "en": "Return to your nest group"
+    },
+    {
+      "key": "DEMO_STEP_TRIBE",
+      "de": "Gründe deinen Stamm",
+      "en": "Found your tribe"
+    },
+    {
+      "key": "DEMO_STEP_GATHER",
+      "de": "Lass Holz einlagern",
+      "en": "Have wood delivered"
+    },
+    {
+      "key": "DEMO_HINT_DESIGN",
+      "de": "Öffne mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück.",
+      "en": "Press F2 to open the workshop. Change the body, colour or parts, then return to the world with your creature."
+    },
+    {
+      "key": "DEMO_HINT_NEST",
+      "de": "Gehe zum Nest deiner eigenen Spezies.",
+      "en": "Walk to your species’ nest."
+    },
+    {
+      "key": "DEMO_HINT_FOREST",
+      "de": "Folge der Richtungsanzeige bis zwischen die Bäume.",
+      "en": "Follow the direction indicator into the trees."
+    },
+    {
+      "key": "DEMO_HINT_WATER",
+      "de": "Gehe ans flache Ufer, ziele aufs Süßwasser und trinke mit {interact}.",
+      "en": "Walk to the shallow bank, aim at the fresh water and drink with {interact}."
+    },
+    {
+      "key": "DEMO_HINT_SCAN",
+      "de": "Schalte mit {scan} den Scanmodus ein. Halte ein lebendes Wildtier im Zielkreis, bis der Scan abgeschlossen ist.",
+      "en": "Press {scan} to enter scan mode. Keep a living wild animal inside the circle until the scan finishes."
+    },
+    {
+      "key": "DEMO_HINT_EQUIP",
+      "de": "Dein Scan hat „{part}“ freigeschaltet. Baue das Teil mit F2 in der Werkstatt ein und kehre in die Welt zurück.",
+      "en": "Your scan unlocked “{part}”. Press F2 to equip it in the workshop, then return to the world."
+    },
+    {
+      "key": "DEMO_HINT_SKILL",
+      "de": "Freunde dich mit einem Wildtier an. Öffne mit {book} das Entwicklungsbuch und kaufe eine Kreaturenfähigkeit.",
+      "en": "Befriend a wild animal. Press {book} to open the development journal and buy a creature skill."
+    },
+    {
+      "key": "DEMO_HINT_HOME",
+      "de": "Kehre zum Nest zurück. Öffne mit N die Nestgruppe und lege hier bei Bedarf ihre Heimat fest.",
+      "en": "Return to the nest. Press N to open your nest group and establish its home here if needed."
+    },
+    {
+      "key": "DEMO_HINT_GATHER",
+      "de": "Wähle einen Bewohner und gib ihm den Auftrag „{order}“.",
+      "en": "Select a resident and give them the order “{order}”."
+    },
+    {
+      "key": "DEMO_HINT_DELIVERY",
+      "de": "Dein Bewohner sammelt Holz und bringt es zum Lager. Lass das Spiel weiterlaufen.",
+      "en": "Your resident is gathering wood and taking it to storage. Keep the simulation running."
+    },
+    {
+      "key": "DEMO_ROUTE_FINISHED",
+      "de": "Die erste Holzlieferung ist angekommen. Du kannst mit deinem Stamm in dieser Welt weiterspielen.",
+      "en": "Your first load of wood arrived. You can keep playing with your tribe in this world."
+    },
+    {
+      "key": "DEMO_ROUTE_BEARING",
+      "de": "{direction} · {distance}",
+      "en": "{direction} · {distance}"
+    },
+    {
+      "key": "DEMO_DIR_AHEAD",
+      "de": "Geradeaus",
+      "en": "Ahead"
+    },
+    {
+      "key": "DEMO_DIR_RIGHT",
+      "de": "Rechts",
+      "en": "Turn right"
+    },
+    {
+      "key": "DEMO_DIR_BACK",
+      "de": "Umdrehen",
+      "en": "Turn around"
+    },
+    {
+      "key": "DEMO_DIR_LEFT",
+      "de": "Links",
+      "en": "Turn left"
+    },
+    {
+      "key": "DEMO_ROUTE_RESUME",
+      "de": "Routenhinweise einschalten",
+      "en": "Show route hints"
+    },
+    {
+      "key": "DEMO_HINT_TRIBE",
+      "de": "Rufe beide Gefährten mit N heim. Öffne über Esc → Erste Schritte den Stammeswechsel und bestätige ihn.",
+      "en": "Press N to call both companions home. Open Tribal age from Esc → First steps, then confirm."
+    },
+    {
+      "key": "DEMO_EARLY_TRIBE",
+      "de": "Mit der Bestätigung überspringst du diese offenen Kreaturenziele. Wähle „{cancel}“, um sie zuerst zu spielen.\n{steps}",
+      "en": "Founding your tribe now skips these unfinished creature goals. Choose “{cancel}” to play them first.\n{steps}"
+    },
+    {
+      "key": "DEMO_ROUTE_SKIPPED_STEP",
+      "de": "{step} · Beim Stammeswechsel übersprungen",
+      "en": "{step} · Skipped when founding the tribe"
+    },
+    {
+      "key": "DEMO_LEAVE_ROUTE",
+      "de": "Mit der normalen Spielhilfe weiterspielen",
+      "en": "Continue with the regular game guide"
+    },
+    {
+      "key": "DEMO_RETURN_PLANET",
+      "de": "Öffne im Pausenmenü „{travel}“ und wähle für dieses Ziel „{planet}“.",
+      "en": "Open “{travel}” from the pause menu and select “{planet}” for this objective."
+    },
+    {
+      "key": "DRINK_NEEDS_FRESHWATER",
+      "de": "Zum Trinken brauchst du erreichbares Süßwasser.",
+      "en": "Move within reach of fresh water to drink."
+    },
+    {
+      "key": "DRINK_UNAVAILABLE",
+      "de": "Du kannst gerade nicht trinken.",
+      "en": "You cannot drink right now."
+    },
+    {
+      "key": "DRINK_ALREADY_FULL",
+      "de": "Du hast keinen Durst.",
+      "en": "You are already hydrated."
+    },
+    {
+      "key": "DRINK_SUCCESS",
+      "de": "Süßwasser getrunken.",
+      "en": "Drank fresh water."
+    },
+    {
+      "key": "DEMO_FOREST_EDGE",
+      "de": "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume.",
+      "en": "You are at the forest edge. Stay near the marker and walk among the trees."
     },
     {
       "key": "SITE_FREIGHT_BALANCE_STOCK",

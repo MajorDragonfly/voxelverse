@@ -205,14 +205,18 @@ func _walk_fixed_outward(player: CharacterBody3D) -> void:
 
 func _walk_return(player: CharacterBody3D) -> void:
 	var deadline: int = Time.get_ticks_msec() + int((recipe.walk_seconds * 2 + recipe.stage_timeout_seconds) * 1000)
+	var jump_tick: int = -1
 	Input.action_press("move_forward")
 	var points: Array = config.fixed_route if config.has("fixed_route") else breadcrumbs
 	for index in range(points.size() - 1, -1, -1):
 		var destination: Dictionary = points[index]
 		next_steer = 0
+		var closest: float = INF
+		var last_approach: int = Time.get_ticks_msec()
 		while _distance(player.location(), destination) > 0.65:
 			if player.is_dead or Time.get_ticks_msec() > deadline:
 				report.blockage = {"actual": player.location(), "target": destination, "is_dead": player.is_dead,
+					"waypoint_index": index, "distance_m": _distance(player.location(), destination),
 					"health": player.current_health, "hunger": player.current_hunger, "thirst": player.current_thirst,
 					"terrain_wait": player.waiting_for_terrain, "on_floor": player.is_on_floor(), "collisions": [], "wildlife": []}
 				for animal: Node3D in get_nodes_in_group(&"wildlife"):
@@ -226,14 +230,43 @@ func _walk_return(player: CharacterBody3D) -> void:
 						"collider": str(collider.get_path()) if collider is Node else str(collider)})
 				print("PERFORMANCE_BLOCKAGE ", JSON.stringify(report.blockage))
 				failures.append("Physical return blocked or player died; no teleport used.")
+				Input.action_release("jump")
 				Input.action_release("move_forward")
 				return
 			var up: Vector3 = current_scene.adapter.up_at(player.location())
 			var delta: Vector3 = current_scene.adapter.to_local(destination) - player.global_position
-			_steer_route(player, delta.slide(up).normalized(), minf(0.9, delta.slide(up).length()))
+			var tangent: Vector3 = delta.slide(up)
+			var now: int = Time.get_ticks_msec()
+			if tangent.length() < closest - 0.1:
+				closest = tangent.length()
+				last_approach = now
+			var tick: int = Engine.get_physics_frames()
+			if jump_tick >= 0 and tick > jump_tick:
+				Input.action_release("jump")
+				if player.is_on_floor(): jump_tick = -1
+			if jump_tick < 0 and now - last_approach >= 650 and player.is_on_floor() and not player.waiting_for_terrain:
+				last_approach = now
+				if _near_pursuer(player):
+					Input.action_press("jump")
+					jump_tick = tick
+					report["return_jump_inputs"] = int(report.get("return_jump_inputs", 0)) + 1
+			# The ground steering ray cannot pick a heading at the top of a jump.
+			# Hold normal forward input toward the same waypoint until landing.
+			if jump_tick >= 0:
+				player.global_basis = Cube.frame(up, tangent.normalized())
+				Input.action_press("move_forward")
+			else:
+				_steer_route(player, tangent.normalized(), minf(0.9, tangent.length()))
 			await _tick()
+	Input.action_release("jump")
 	Input.action_release("move_forward")
 	segments.append({"stage": "return_outcome", "cycle": cycle, "distance_from_start_m": _distance(player.location(), breadcrumbs[0])})
+
+func _near_pursuer(player: CharacterBody3D) -> bool:
+	for animal: Node3D in get_nodes_in_group(&"wildlife"):
+		if animal.global_position.distance_squared_to(player.global_position) > 9.0 or animal.is_dead: continue
+		if animal.get_ai_debug_state().get("intent") == "chase": return true
+	return false
 
 func _steer_route(player: CharacterBody3D, desired: Vector3, lookahead: float = 0.9) -> void:
 	# A breadcrumb can become occupied by a moving animal after the outward

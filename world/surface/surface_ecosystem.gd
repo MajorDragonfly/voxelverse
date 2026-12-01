@@ -14,6 +14,7 @@ const MAX_ANIMALS: int = 4
 const Fauna = preload("res://world/surface/living_fauna_archive.gd")
 const SceneryShader = preload("res://world/surface/visuals/surface_scenery.gdshader")
 const SCENERY_FADE_SECONDS: float = 0.35
+const WOODLAND_RANGE: float = 24.0
 var scenery_transitions_enabled: bool = false
 # Retiring visuals have no collisions, workers or simulation. At most one
 # previous near set survives a teleport; normal movement retires a narrow row.
@@ -159,6 +160,23 @@ func _refresh() -> void:
 		data.node.collision_layer = 2 if distance < 90.0 else 0
 		for visual: MultiMeshInstance3D in data.node.get_children():
 			visual.multimesh.mesh = Assets.get_mesh(visual.get_meta("asset"), 0 if distance < 80.0 else 1, visual.get_meta("variant", 0))
+
+
+func has_woodland_at(point: Vector3) -> bool:
+	# Active 64 m cells only. These trunks are published together with their
+	# authored meshes, after spawn and home clearings have been applied.
+	var trees: int = 0
+	for patch: Dictionary in patches.values():
+		var root: Obstacles = patch.node
+		if not root.is_visible_in_tree() or patch.get("coverage", 1.0) < 0.75: continue
+		var local_point: Vector3 = root.to_local(point)
+		for instance: Dictionary in root.instances:
+			if not Obstacles.STEMS.has(instance.asset_id): continue
+			var trunk: Transform3D = instance.transform
+			if trunk.origin.distance_squared_to(local_point) > WOODLAND_RANGE * WOODLAND_RANGE: continue
+			trees += 1
+			if trees >= 2: return true
+	return false
 
 
 func scenery_coverage() -> Dictionary:

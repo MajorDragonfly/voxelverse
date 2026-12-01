@@ -84,6 +84,8 @@ func _run() -> void:
 	_expect(Atomic.parse_dictionary(FileAccess.get_file_as_string(original)).onboarding == Atomic.parse_dictionary(JSON.stringify(future)), "Saving discarded future guide data.")
 	var next: String = saves.create_slot("Neues Abenteuer", 23757, "legacy_plane_v9")
 	_expect(not next.is_empty() and saves.guidance.completed_count() == 0 and saves.guidance.current_step() == "look", "New adventure inherited old tutorial progress.")
+	_check_expedition_model()
+	_check_expedition_slots(saves, next)
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
@@ -93,3 +95,63 @@ func _run() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
+
+func _check_expedition_model() -> void:
+	var guide := Progress.new()
+	for version: int in [1, 2, 3]:
+		guide.import_state({"schema": version, "progress": {"look": 0.25}})
+		_expect(not guide.expedition_active() and guide.amount("look") == 0.25, "Ordinary save opted in or lost legacy progress")
+	guide.begin_expedition()
+	_expect(guide.expedition_step() == "design" and not guide.complete_expedition_step("gather"), "Invalid starting expedition objective")
+	_expect(guide.complete_expedition_step("water") and not guide.complete_expedition_step("water") and not guide.complete_expedition_step("bogus"), "Visited place should count exactly once")
+	guide.restart_creature()
+	guide.begin_expedition()
+	_expect(guide.expedition_done("water") and guide.expedition_step() == "design", "Help restart or repeated opt-in erased a visit")
+	for step: String in Progress.EXPEDITION_STEPS:
+		if step != "water":
+			_expect(guide.expedition_step() == step and guide.complete_expedition_step(step), "Missing ordered expedition prompt: " + step)
+	_expect(guide.expedition_step().is_empty() and guide.expedition_active() and guide.completed_count() == 0, "Finishing the route changed generic progress")
+	var saved: Dictionary = guide.export_state()
+	guide.reset(true)
+	guide.begin_expedition()
+	guide.complete_expedition_step("nest")
+	guide.set_expedition_hints(false)
+	guide.import_state(Atomic.parse_dictionary(JSON.stringify(guide.export_state())))
+	_expect(not guide.expedition_guiding() and guide.tribal_step() == "tribe_camera" and guide.expedition_done("nest"),
+		"Leaving the route must survive reloading without suppressing ordinary tribal help")
+	guide.complete_expedition_step("tribe")
+	_expect(not guide.expedition_guiding() and guide.unfinished_creature_stops() == ["design", "forest", "water", "develop", "home"],
+		"Early handoff reopened disabled hints or marked missing creature goals as achieved")
+	guide.set_expedition_hints(true)
+	_expect(guide.expedition_guiding(), "Could not resume guided gathering")
+	_expect(guide.expedition_step() == "gather" and guide.complete_expedition_step("gather"), "Early confirmed tribe lost the handoff")
+	_expect(not guide.expedition_guiding() and guide.expedition_step().is_empty() and not guide.expedition_done("home")
+		and guide.tribal_step() == "tribe_camera", "First delivery failed to return ordinary help or fabricated earlier work")
+	for future: Dictionary in [{"schema": 5, "progress": {}, "unfamiliar": [8]}, {"schema": 4, "progress": {}, "expedition": {"schema": 2, "completed": ["alien"]}}]:
+		guide.import_state(future)
+		guide.begin_expedition()
+		guide.restart_creature()
+		_expect(not guide.expedition_active() and not guide.complete_expedition_step("nest") and guide.export_state() == future, "Unrecognized future guide changed")
+	guide.import_state(Atomic.parse_dictionary(JSON.stringify(saved)))
+	_expect(guide.expedition_done("gather") and guide.expedition_step().is_empty(), "Completed route did not survive JSON reload")
+
+func _check_expedition_slots(saves: Node, ordinary: String) -> void:
+	var ordinary_bytes: String = FileAccess.get_file_as_string(ordinary)
+	var templates = preload("res://assembly/exchange/creature_start_templates.gd")
+	var chosen: Dictionary = templates.packages()[0]
+	var path: String = saves.create_slot("Geführte Runde", 42, "cube_sphere_m1_v1", chosen, true)
+	_expect(not path.is_empty(), "Could not create expedition slot: " + saves.last_error)
+	if path.is_empty(): return
+	var first: Dictionary = saves._read_save(path)
+	_expect(first.game_state.world_seed == Progress.EXPEDITION_SEED and first.onboarding.expedition.completed == ["design"], "First slot write lost fixed seed or selected design receipt")
+	var start_design: Dictionary = Atomic.parse_dictionary(first.design_files[templates.Creature.SAVE_PATH])
+	_expect(start_design.appearance.base_color == chosen.blueprint.appearance.base_color and first.game_state.campaign.design_refs[templates.Creature.SAVE_PATH].design_id == start_design.design_id, "Selected starting design not present in the campaign snapshot")
+	_expect(saves.guidance.complete_expedition_step("nest") and saves.save_now(), "Could not persist nest visit")
+	saves.guidance.reset(true)
+	_expect(saves.load_now() and saves.guidance.expedition_step() == "forest", "Resuming did not restore expedition objectives")
+	var committed: String = FileAccess.get_file_as_string(path)
+	var previous: Dictionary = saves.guidance.export_state()
+	saves.save_started.connect(func(_target: String): saves._write_blocked = true, CONNECT_ONE_SHOT)
+	var failed: String = saves.create_slot("Failed guided start", 0, "cube_sphere_m1_v1", {}, true)
+	_expect(failed.is_empty() and not saves.session_active and saves.guidance.export_state() == previous, "Rejected slot creation left a new active expedition")
+	_expect(FileAccess.get_file_as_string(ordinary) == ordinary_bytes and FileAccess.get_file_as_string(path) == committed, "Starting another expedition changed an existing slot")

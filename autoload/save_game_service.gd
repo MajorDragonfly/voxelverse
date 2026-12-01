@@ -553,11 +553,16 @@ func cache_slot_preview(png: PackedByteArray, world_seed: int) -> void:
 		_slot_preview = {"world_seed": world_seed, "png": Marshalls.raw_to_base64(png)}
 
 
-func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surface.Cube.MODE, creature_template: Dictionary = {}) -> String:
+func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surface.Cube.MODE, creature_template: Dictionary = {}, expedition: bool = false) -> String:
 	if not _acquire_userdata(): return ""
 	if surface_mode not in [Surface.LEGACY, Surface.Cube.MODE]:
 		_report_failure("Unbekannter Oberflächentyp.")
 		return ""
+	if expedition:
+		if surface_mode != Surface.Cube.MODE:
+			_report_failure("Neue Abenteuer beginnen auf einem Kugelplaneten.")
+			return ""
+		seed_value = guidance.EXPEDITION_SEED
 	# Validate against a fresh starter context before changing the live campaign.
 	var initial_creature: Dictionary = PlayerBlueprint.create_default()
 	if not creature_template.is_empty():
@@ -571,6 +576,7 @@ func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surf
 		_report_failure("Der Ordner für Spielstände konnte nicht angelegt werden.")
 		return ""
 	var path: String = SLOT_DIRECTORY + "/slot_" + Crypto.new().generate_random_bytes(12).hex_encode() + ".json"
+	var previous_guidance: Dictionary = guidance.export_state() if expedition else {}
 	# Campaign reset leaves legacy design files on disk. An explicit empty
 	# snapshot prevents a new campaign inheriting another campaign's creature.
 	var state := get_node("/root/GameState")
@@ -582,6 +588,7 @@ func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surf
 		var old: Dictionary = state.get_current_body()
 		# The explicit new-game command created the body with this policy.
 		if old.is_empty():
+			if expedition: guidance.import_state(previous_guidance)
 			_report_failure("Kein geeigneter Startbereich auf diesem Planeten gefunden. Bitte einen anderen Seed wählen.")
 			return ""
 		var spawn: Dictionary = old.surface_context.spawn
@@ -595,6 +602,10 @@ func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surf
 		_design_files[PlayerBlueprint.SAVE_PATH] = JSON.stringify(PlayerBlueprint.serialize_snapshot(initial_creature), "\t")
 	slot_name = title.strip_edges().left(48)
 	guidance.reset(true)
+	if expedition:
+		guidance.begin_expedition()
+		if not creature_template.is_empty():
+			guidance.complete_expedition_step("design")
 	if slot_name.is_empty():
 		slot_name = "Mein Abenteuer"
 	save_path = path
@@ -602,6 +613,7 @@ func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surf
 	session_active = true
 	if not save_now():
 		session_active = false
+		if expedition: guidance.import_state(previous_guidance)
 		return ""
 	return path
 
@@ -1068,6 +1080,11 @@ func rollback_body_transfer() -> bool:
 func queue_current_world_restore() -> void:
 	_pending_region_state = _get_saved_region_state_for_current_world()
 	_autosave_timer = 2.0
+
+
+func queue_editor_return() -> void:
+	_pending_player_state = _last_player_state.duplicate(true)
+	queue_current_world_restore()
 
 
 func schedule_autosave(delay: float = 2.0) -> void:

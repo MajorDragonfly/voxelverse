@@ -6,6 +6,7 @@ signal respawned
 signal gameplay_message(text: String)
 signal creature_attacked(target: Node, damage: float)
 signal guidance_action(action: String, value: float)
+signal freshwater_drank(point: Vector3)
 
 const STARVATION_DAMAGE_INTERVAL: float = 1.0
 const DEHYDRATION_DAMAGE_INTERVAL: float = 1.0
@@ -354,19 +355,23 @@ func _try_bite_action() -> void:
 
 
 func _try_drink_water(point: Vector3 = Vector3.INF) -> void:
-	if Space.adapter(self) != null:
+	var on_sphere: bool = Space.adapter(self) != null
+	if on_sphere:
 		if not point.is_finite(): point = global_position
 		if reachable_drink_source(point).is_empty():
-			show_gameplay_message("Zum Trinken brauchst du erreichbares Süßwasser.")
+			show_gameplay_message(tr("DRINK_NEEDS_FRESHWATER"))
 			return
 	if not can_perform_action(&"drink"):
-		show_gameplay_message("You cannot drink yet.")
+		show_gameplay_message(tr("DRINK_UNAVAILABLE"))
 		return
 	if current_thirst >= maximum_thirst - 0.01:
-		show_gameplay_message("Not thirsty.")
+		show_gameplay_message(tr("DRINK_ALREADY_FULL"))
 		return
+	var before: float = current_thirst
 	restore_thirst(water_drink_amount)
-	show_gameplay_message("Drank water.")
+	if on_sphere and current_thirst > before:
+		freshwater_drank.emit(point)
+	show_gameplay_message(tr("DRINK_SUCCESS"))
 	guidance_action.emit("drink", 1.0)
 
 

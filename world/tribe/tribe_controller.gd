@@ -178,11 +178,33 @@ func blockers() -> Array[String]:
 	if player.global_position.distance_to(home.home_position()) > 5.0:
 		return ["Kehre zum Heimatplatz zurück, um mit deiner Gruppe fortzuschreiten."]
 	for member: Dictionary in group["members"]:
-		if not home.actors.has(member["id"]) or Space.resolve(self, member["position"]).distance_to(home.home_position()) > 6.0:
+		if not is_instance_valid(home.actors.get(member["id"])) or Space.resolve(self, member["position"]).distance_to(home.home_position()) > 6.0:
 			return ["Rufe beide Gefährten mit N → Heimkehren zum Heimatplatz."]
 	if not _state.campaign.data["pending_transition"].is_empty() or _transaction:
 		return ["Ein anderer Übergang wird noch abgeschlossen."]
 	return []
+
+func confirmation_ground_pending() -> bool:
+	# A returning party can straddle the edge of the current fine collision
+	# cover. Keep actual order, distance or phase blockers actionable.
+	if Space.adapter(self) == null or not blockers().is_empty(): return false
+	if not Space.ground_ready(self, home.home_position()) or not Space.ground_ready(self, player.global_position):
+		return true
+	for actor: Node3D in home.actors.values():
+		if not Space.ground_ready(self, actor.global_position): return true
+	return false
+
+func advance_confirmation_ground(delta: float) -> void:
+	if not get_tree().paused or not panel.confirmation_open or not panel._waiting_for_founding_ground:
+		return
+	var surface: RefCounted = Space.adapter(self)
+	if surface == null or not is_instance_valid(player): return
+	# Only the technical tile/shape queue advances inside this modal. Ordinary
+	# scene processing, including terrain presentation and actors, stays paused.
+	var up: Vector3 = Space.up(self, player.global_position)
+	surface.terrain.set_motion_hint(up, Vector3.ZERO)
+	surface.terrain.stream_at(up)
+	surface.terrain.advance_streaming(delta)
 
 func prepare_confirmation() -> String:
 	_prepared.clear()
@@ -195,9 +217,9 @@ func prepare_confirmation() -> String:
 	if sites.is_empty():
 		return "Für das erste Dorf fehlen sichere Wege und fünf freie Arbeitsplätze. Verlege den Heimatplatz auf eine größere trockene Fläche."
 	for actor: Node3D in home.actors.values():
-		if navigation.route(actor.global_position, home.home_position()).is_empty():
+		if not home.has_ground(actor.global_position) or navigation.route(actor.global_position, home.home_position()).is_empty():
 			return "Ein Gefährte erreicht den Dorfplatz noch nicht. Hole ihn näher heran."
-	if navigation.route(player.global_position, home.home_position()).is_empty():
+	if not home.has_ground(player.global_position) or navigation.route(player.global_position, home.home_position()).is_empty():
 		return "Deine Kreatur erreicht den Dorfplatz noch nicht."
 	_prepared = Model.create(home.group_state(), _state.campaign.data, player.export_runtime_state(), sites)
 	var problem: String = Model.validate(_prepared, body(), _state.campaign.data)

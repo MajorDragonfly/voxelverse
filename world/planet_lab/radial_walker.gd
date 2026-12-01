@@ -94,8 +94,10 @@ func _physics_process(delta: float) -> void:
 		# A bounded streamer can take longer than the player to reach its next
 		# cells. Hold movement at the prepared edge instead of silently walking
 		# onto coarse geometry. Gravity/contact continue while the job finishes.
-		waiting_for_terrain = not terrain.ground_ready(Cube.global_position(position + desired * delta * 2.0, terrain.origin))
+		var next_point: Array = Cube.global_position(position + desired * delta * 2.0, terrain.origin)
+		waiting_for_terrain = not terrain.ground_ready(next_point)
 		if waiting_for_terrain:
+			terrain.prioritize_walking_floor(next_point)
 			desired = Vector3.ZERO
 	var vertical: float = velocity.dot(up_direction)
 	var sample: Dictionary = terrain.surface.sample(address_value)
