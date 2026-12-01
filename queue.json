@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 43,
+  "revision": 44,
   "paused": false,
   "intake_since_utc": "2026-12-01T14:49:58.835Z",
   "next_task_number": 8,
@@ -106,8 +106,8 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "running",
+    "state": "idle",
     "resume_on_new_request": true,
-    "owner": "codex-roadmap-hourly-7314892379"
+    "owner": null
   }
 }
