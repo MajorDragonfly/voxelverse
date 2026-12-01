@@ -1,0 +1,30 @@
+{
+  "failed_ci_job": 142667205431,
+  "old_commit": "ea578808a96ae991bb82a3b1f10ce6806d595503",
+  "test_local_commit": "3a897ada17be937299b3745b5d80f6af690be803",
+  "test_tree": "94e31666edfa3a4a65ca9534727b33822f48e78f",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "full_hud_run": {
+    "passed": true,
+    "cases": 36,
+    "checks": 1070,
+    "results_sha256": "f0a97268ce6ed85ba6b32f58743de671b7832b32cc6892c2230a0e59e1f8804c"
+  },
+  "remote_failure_reproduced": false,
+  "disabled_button": [
+    {
+      "state": "before",
+      "hovered": true,
+      "pressed": false,
+      "helper_reported_rejection": false,
+      "log_sha256": "8e93bc7625351ae183fb397fda13c5fa737c3af0ad4290c56d2998e72fbcb8f2"
+    },
+    {
+      "state": "fixed",
+      "hovered": true,
+      "pressed": false,
+      "helper_reported_rejection": true,
+      "log_sha256": "237603daee310781759acfda2af5c772f929d8eda178291fae24bb1bc7c01568"
+    }
+  ]
+}

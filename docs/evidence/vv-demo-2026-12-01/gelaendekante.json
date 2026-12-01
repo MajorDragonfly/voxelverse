@@ -1,0 +1,87 @@
+{
+  "before_release": "ea578808a96ae991bb82a3b1f10ce6806d595503",
+  "fix_local_commit": "4280db8c8a207b00a3f9705b52dfe310d4d7f0fb",
+  "fix_local_tree": "21102421fa59ea64859eac4b07542a384e2d57ee",
+  "godot": "4.6.3.stable",
+  "seed": 15838,
+  "terrain_revision": 4,
+  "start_target_separation_m": 0.08,
+  "sampled_before_m_per_cell": 6.07586,
+  "sampled_after_m_per_cell": 1.51896,
+  "checks": [
+    {
+      "case": "original",
+      "marker": "TERRAIN_FRONTIER",
+      "source_log_sha256": "d800760750bf333c4065441283e6974cd06df32b9b5d0c57b84418f47ede9860",
+      "result": {
+        "discarded": 3,
+        "failures": [
+          "Repeated steering discarded useful work before the new floor could publish."
+        ],
+        "new_level": 17,
+        "old_level": 17,
+        "passed": false,
+        "turns": 207
+      }
+    },
+    {
+      "case": "corrected",
+      "marker": "TERRAIN_FRONTIER",
+      "source_log_sha256": "20af18c7141bf57fad78a8d4108464759fa78314ee3df9356a8041a70012cb36",
+      "result": {
+        "discarded": 0,
+        "failures": [],
+        "new_level": 19,
+        "old_level": 17,
+        "passed": true,
+        "turns": 1200
+      }
+    },
+    {
+      "case": "ordinary_direction_change",
+      "marker": "TERRAIN_LOOKAHEAD",
+      "source_log_sha256": "c632cd014ec193f8b8d6f8542cc01ed94cd80de714d4a38fae3bdaff468cd9fc",
+      "result": {
+        "failures": [],
+        "metrics": {
+          "collisions": 24,
+          "discarded_jobs": 1,
+          "discarded_publications": 1,
+          "generation": 13,
+          "lookahead_m": 31.9072993661393,
+          "max_operation_usec": {
+            "collider": 1311,
+            "land": 1959,
+            "node": 1416,
+            "shape": 236,
+            "water": 2937
+          },
+          "operations": {
+            "collider": 54,
+            "land": 1231,
+            "node": 1231,
+            "shape": 54,
+            "water": 1022
+          },
+          "pending_collisions": 0,
+          "pending_uploads": 0,
+          "published_generation": 13,
+          "refresh_queued": false,
+          "residency_checks": 972,
+          "residency_states": {
+            "cache": true,
+            "empty": true,
+            "mesh_before_node": true,
+            "retired": true,
+            "shared": true
+          },
+          "resident_peak": 1158,
+          "staging_meshes": 0,
+          "tiles": 645,
+          "worker_active": false
+        },
+        "passed": true
+      }
+    }
+  ]
+}

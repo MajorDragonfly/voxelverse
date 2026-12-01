@@ -1,0 +1,117 @@
+{
+  "scope": "Zwei gezielte Linux-Headless-Gegenproben mit Godot 4.6.3.stable.official.7d41c59c4.",
+  "published_combined_fix": "a9b09344a425d91ddc37bfc31e838948be9d873c",
+  "predator_wind_up": {
+    "test": "tests/living_creature_ai_test.gd",
+    "change": "Der Test wartet nach der Annäherung auf das erste reale Angriffssignal. Die vorherige feste Wartezeit von 65 Physikticks endete noch während des Alarmzustands.",
+    "fixed_test_sha256": "cac7580e2c1e16c06b2f65332a0acdd83a16dde6be1c516e47ce3acf944888c6",
+    "runner_sha256": "b7793bc8499031de9206f74ada2d089203aebd8b841c77e1593025ae5b0f4fdb",
+    "cases": [
+      {
+        "run": "baseline60-trace",
+        "commit": "0cc3e2c34037990535672b626601aac535ab2467",
+        "tree": "062f512579ac40e852ed617006edde879f5fea35",
+        "fixed_fps": 60,
+        "log_sha256": "abde1a57d7638c29ad8084cf591524bdcf254acbf2bd9cdf130d0d549cd41d11",
+        "passed": false,
+        "failures": [
+          "Cannot begin target-switch wind-up"
+        ],
+        "trace_at_65": {
+          "can_bite": false,
+          "elapsed_ticks": 65,
+          "intent": "alert",
+          "limit": 1.55,
+          "range": 1.25048983097076,
+          "selected_player": true,
+          "until_sense": 4.85722573273506e-17,
+          "warning": 0.0
+        },
+        "extra_trace_script_sha256": "0a415e5f9994233257255c84ec16b5343f2ce8e1ee80e2f91a774840d317e5a7"
+      },
+      {
+        "run": "original60",
+        "commit": "18b292205a8671ad5af86247d491b54ca5abc693",
+        "tree": "ac0df37b3e16e49773565d6330e12ec4de3e1e8c",
+        "fixed_fps": 60,
+        "log_sha256": "44ed25a4a75dffbdb81b61b3f7bf251361e09ad8e414fab4b6049db626b70aac",
+        "passed": false,
+        "failures": [
+          "Cannot begin target-switch wind-up"
+        ]
+      },
+      {
+        "run": "fixed60",
+        "commit": "a83ea2753d9465b4d7e4fc496ac2d8a6e5fbff3d",
+        "tree": "bc1e4db464d4cb1f3d4cc434639877d71402d877",
+        "fixed_fps": 60,
+        "log_sha256": "9b61a4f81170784ec1fbb602d83c9b7d0b01b9139df730c4a2811589b38d4427",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "run": "fixed120",
+        "commit": "a83ea2753d9465b4d7e4fc496ac2d8a6e5fbff3d",
+        "tree": "bc1e4db464d4cb1f3d4cc434639877d71402d877",
+        "fixed_fps": 120,
+        "log_sha256": "c4df91154d922c482e1aeb48b7c4f6d8e766645564930ea057956739e58a9ee9",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "run": "fixed-ci",
+        "commit": "a83ea2753d9465b4d7e4fc496ac2d8a6e5fbff3d",
+        "tree": "bc1e4db464d4cb1f3d4cc434639877d71402d877",
+        "fixed_fps": null,
+        "log_sha256": "d84a38213685109d538ed2e398af62927bbc26535cf6aea0ea2285fa5d202634",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "wildlife_floor_admission": {
+    "test": "tests/wildlife_ai_world_test.gd",
+    "test_sha256": "511d3ac1ea1aa3b3c24317381d1af7bd6fd67b810366dc77f4dbe4b59a111524",
+    "base_commit": "18b292205a8671ad5af86247d491b54ca5abc693",
+    "base_tree": "ac0df37b3e16e49773565d6330e12ec4de3e1e8c",
+    "fix_commit": "bbaa236be6eb65108519304e5ce29d3f3aafc2ac",
+    "fix_tree": "68745253efbe449cddcd50b371c89419767f14e9",
+    "method": "Gleicher verschärfter Test auf dem Ausgangscheckout. Für Rot die zwei Laufzeitdateien aus dem Ausgangscommit, für Grün die geprüften korrigierten Dateibytes. Nur diese beiden Laufzeitdateien wechselten zwischen den Läufen.",
+    "patched_runtime_sha256": {
+      "world/world_manager.gd": "4e07cbe7c64a7b648b18a328d08af1550be60dda0ceb93f02cffd1d4e14dc72f",
+      "world/fauna/fauna_streamer_v7.gd": "0a0d64eceecf3a8ea698af1b857a80302c396f5f1a36305d88fc041756b7b837"
+    },
+    "runner_sha256": "a5d646ea08186b87923ee8e8fdeb51c26cb80baabe814d255374595727d149d5",
+    "cases": [
+      {
+        "case": "before",
+        "passed": false,
+        "population": 10,
+        "grounded": 8,
+        "moved": 8,
+        "states": {
+          "rest": 3,
+          "wander": 7
+        },
+        "failure_counts": {
+          "A new ordinary animal occupied a habitat before its terrain floor was available.": 4
+        },
+        "log_sha256": "0bddeeee22fe1cc8b784e65bdd1b390ec50ff3745018638f4cff5475b6b9a884"
+      },
+      {
+        "case": "after",
+        "passed": true,
+        "population": 11,
+        "grounded": 9,
+        "moved": 6,
+        "states": {
+          "flee": 1,
+          "rest": 3,
+          "wander": 7
+        },
+        "failure_counts": {},
+        "log_sha256": "4527c8c76d089800afed9a4703b507159c8a4a7d3ffbe5f27ad077b8f58928dd"
+      }
+    ]
+  }
+}

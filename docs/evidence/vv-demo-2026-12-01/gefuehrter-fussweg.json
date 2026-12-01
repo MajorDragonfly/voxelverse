@@ -1,0 +1,686 @@
+{
+  "scope": "Zwei unabhängige Diagnoseversuche mit neuen geführten Slots am selben Quellstand. Ein dritter Lauf setzt die originale Sicherung des zweiten nach einer Reparatur als regulären Wiederherstellungszweig fort. Der frühere physische Weg bis zum See verlief im regulären Spiel ohne Expeditionskarte (lauf-und-spielstand.json). Der vollständige achtstufige Quellprojekttest prüfte die Aktionen mit gesetzten Stationspositionen (expeditionschecks.json).",
+  "units": "Distanzen in Metern, Zeiten in Sekunden. Ost entspricht positivem x. Die Kampagnenzeit stammt aus dem laufenden Kampagnenzustand. Die Probe erfasst Lade- und Menüzeiten mit ihrer eigenen Wanduhr.",
+  "attempts": [
+    {
+      "id": "gefuehrter-neustart-01",
+      "purpose": "Physischer Diagnoseversuch vom normalen Menüeintrag der geführten Kreaturenexpedition bis zum Waldziel. Die Figur legte den Weg mit regulären Bewegungseingaben zurück.",
+      "source": {
+        "local_commit": "cd1009b9aa32cf8e29301cf9ed923e012439f5dd",
+        "published_commit": "ea578808a96ae991bb82a3b1f10ce6806d595503",
+        "tree": "f65f80d5ca69a2579ffea6325237a68df0729bcb",
+        "clean": true
+      },
+      "runtime": {
+        "platform": "Linux headless",
+        "engine": "4.6.3.stable.official.7d41c59c4",
+        "physics_ticks_per_s": 60,
+        "time_scale": 1.0
+      },
+      "start": {
+        "entry": "Neues Spiel / Geführte Kreaturenrunde · Seed 15838",
+        "new_slot": true,
+        "seed": 15838,
+        "template": "normal default",
+        "next": "design",
+        "receipts": []
+      },
+      "nest": {
+        "residents": 2,
+        "receipts": [
+          "design",
+          "nest"
+        ],
+        "next": "forest"
+      },
+      "end": {
+        "passed": false,
+        "errors": [
+          "No physical progress for 35 s: forest"
+        ],
+        "alive": true,
+        "ever_died": false,
+        "receipts": [
+          "design",
+          "nest"
+        ],
+        "next": "forest",
+        "jump_inputs": 19,
+        "natural_drinks": 0,
+        "physical_stops": [],
+        "scan_attempts": 0,
+        "reload_verified": false,
+        "hp": 94.9999971900667,
+        "hunger": 76.2119745349355,
+        "thirst": 66.1187500000151
+      },
+      "times_seconds": {
+        "probe_wall": 181.593,
+        "campaign_elapsed": 112.920833333331,
+        "world_ready_wall": 33.715,
+        "walking_started_wall": 68.269,
+        "physical_walk_wall": 113.324,
+        "physical_walk_campaign": 112.304167,
+        "host_process_including_start_and_exit": 188.775489
+      },
+      "last_position": {
+        "offset_from_nest_m_x_z": [
+          437.791870117188,
+          -14.7529220581055
+        ],
+        "forest_target_m_x_z": [
+          729.0,
+          25.0
+        ],
+        "remaining_to_forest_m": 293.908935546875,
+        "total_accumulated_player_m": 608.142556967767,
+        "walk_from_nest_accumulated_m": 607.082531
+      },
+      "stop_condition": {
+        "threshold_wall_s": 35,
+        "required_gain_toward_target_m": 0.8,
+        "condition": "Mindestens 35 s ohne Verbesserung des bisherigen besten Abstandes zum Waldziel um mehr als 0,8 m. Die Figur bewegte sich dabei seitlich.",
+        "player_waiting_for_terrain": true,
+        "streaming_sample_at_stop": {
+          "generation": 77,
+          "published_generation": 19,
+          "worker_active": true,
+          "refresh_queued": true,
+          "pending_uploads": 0,
+          "pending_collisions": 0,
+          "discarded_jobs": 16,
+          "discarded_publications": 1
+        }
+      },
+      "on_disk_autosave": {
+        "sha256": "4b127d939dd962bad828df105ff61f13099155bdeef0e3ec3fc25303af984917",
+        "receipts": [
+          "design",
+          "nest"
+        ],
+        "campaign_elapsed_s": 81.99030899999875,
+        "history_snapshots": 8
+      },
+      "raw_sha256": {
+        "source.json": "436ef8a54cd834cf0557fe77db356793b35aaaf419045cb10b76ed0b7fad9733",
+        "walk.jsonl": "67a3a616a34292fbb7756827d8ecb1b6511ad795405b0c47870e5a01fb66fb0b",
+        "engine.log": "487a5f189526eb0562cc3e73d89b0a617822a8386e5f48ea581d2498c8650bcb",
+        "continuous_start.gd": "6e02c973b663bd0e2d3d3393b7e8f7bbe9a8ff64a7b7a1ae833fb8f2e82336e7",
+        "continuous_route.gd": "a0f7b7ddf588a45c319894b839fee48306967c5945e70548b823c49d4f77de13"
+      },
+      "host_observation": {
+        "exit_code": 1,
+        "foreign_engine_observed": false,
+        "host_trace_sha256": "f511007e89b4408f59f7c4a5b30d2d5dbe36f39914264502bf6cbf66114f8fd3"
+      }
+    },
+    {
+      "id": "gefuehrter-neustart-02",
+      "purpose": "Separater neuer geführter Slot mit gleicher Quellfassung und stabiler Vorwärtsrichtung an noch nicht bereitgestelltem Terrain. Die Gehprobe wartet länger auf einen messbaren Distanzgewinn.",
+      "source": {
+        "local_commit": "cd1009b9aa32cf8e29301cf9ed923e012439f5dd",
+        "published_commit": "ea578808a96ae991bb82a3b1f10ce6806d595503",
+        "tree": "f65f80d5ca69a2579ffea6325237a68df0729bcb",
+        "clean": true
+      },
+      "runtime": {
+        "platform": "Linux headless",
+        "engine": "4.6.3.stable.official.7d41c59c4",
+        "physics_ticks_per_s": 60,
+        "time_scale": 1.0
+      },
+      "start": {
+        "entry": "Neues Spiel / Geführte Kreaturenrunde · Seed 15838",
+        "new_slot": true,
+        "seed": 15838,
+        "template": "normal default",
+        "next": "design",
+        "receipts": []
+      },
+      "nest": {
+        "residents": 2,
+        "receipts": [
+          "design",
+          "nest"
+        ],
+        "next": "forest"
+      },
+      "end": {
+        "passed": false,
+        "errors": [
+          "Selected discovered part or studio location did not survive proper return"
+        ],
+        "alive": true,
+        "ever_died": false,
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop"
+        ],
+        "next": "home",
+        "jump_inputs": 0,
+        "natural_drinks": 1,
+        "physical_stops": [
+          "forest",
+          "dry_bank",
+          "north_of_lake"
+        ],
+        "scan_attempts": 1,
+        "reload_verified": false,
+        "hp": 101.249997190067,
+        "hunger": 99.9964895000236,
+        "thirst": 99.995
+      },
+      "times_seconds": {
+        "probe_wall": 273.285,
+        "campaign_elapsed": 161.274494666673,
+        "world_ready_wall": 36.068,
+        "walking_started_wall": 72.407,
+        "since_first_walk_wall": 200.878,
+        "since_first_walk_campaign": 160.76594,
+        "host_process_including_start_and_exit": 277.005213
+      },
+      "last_position": {
+        "offset_from_nest_m_x_z": [
+          0.0,
+          0.0
+        ],
+        "last_walking_target_m_x_z": [
+          671.0,
+          30.0
+        ],
+        "total_accumulated_player_m": 865.889068586311
+      },
+      "milestones": [
+        {
+          "event": "arrival",
+          "stage": "forest",
+          "game_s": 141.273079666668,
+          "wall_s": 216.123,
+          "walked_m": 760.799164196036,
+          "offset": [
+            726.899536132812,
+            24.657844543457
+          ],
+          "remaining_m": 2.12814927101135
+        },
+        {
+          "event": "physical_forest",
+          "stage": "forest",
+          "game_s": 141.273079666668,
+          "wall_s": 216.132,
+          "walked_m": 760.799164196036,
+          "offset": [
+            726.899536132812,
+            24.657844543457
+          ],
+          "biome": "dense_forest",
+          "wet": false,
+          "trunks_at_player": true,
+          "real_near_trees": {
+            "near_vs_measured_oak_m": 0.0278831869363785,
+            "nearest_m": 11.8346185684204,
+            "within_24m": 11,
+            "within_45m": 33,
+            "wrong_buffer": 0,
+            "wrong_ground": 0
+          }
+        },
+        {
+          "event": "arrival",
+          "stage": "dry_bank",
+          "game_s": 153.261041333341,
+          "wall_s": 228.24,
+          "walked_m": 833.772995261035,
+          "offset": [
+            671.704223632812,
+            63.5491905212402
+          ],
+          "remaining_m": 0.836157917976379
+        },
+        {
+          "event": "drink_result",
+          "stage": "drink",
+          "game_s": 153.344371333341,
+          "wall_s": 228.318,
+          "walked_m": 833.86953373023,
+          "offset": [
+            671.704223632812,
+            63.5491905212402
+          ],
+          "natural_event_count": 1,
+          "thirst_before": 54.0166876000079,
+          "thirst_after": 88.9916886000079,
+          "wet_kind": "lake",
+          "headless_mouse_mode": 0,
+          "input_scope": "Der Skriptlauf löst primäre Interaktion am echten Seeufer aus. Wenn der Headless-Modus den Mauszeiger freigibt, ruft die Probe dieselbe Spieleraktion direkt auf. Gezählt wird das normale Süßwasserereignis."
+        },
+        {
+          "event": "arrival",
+          "stage": "north_of_lake",
+          "game_s": 158.729227333339,
+          "wall_s": 234.759,
+          "walked_m": 865.792543908141,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "remaining_m": 2.43732452392578
+        },
+        {
+          "event": "genuine_species_scan",
+          "stage": "scan_local_fauna",
+          "game_s": 161.274494666673,
+          "wall_s": 237.409,
+          "walked_m": 865.889068586311,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "scan_physics_processing": true,
+          "unlocked_part": "spikes_side"
+        },
+        {
+          "event": "studio_return",
+          "stage": "equip_scanned_part",
+          "game_s": 161.274494666673,
+          "wall_s": 273.285,
+          "walked_m": 865.889068586311,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "equipped_part": "spikes_side",
+          "before_after_displacement_m": 671.834533691406,
+          "same_slot": true
+        }
+      ],
+      "observed_terrain_wait_samples": 4,
+      "on_disk_autosave": {
+        "sha256": "12baf15bbd96351b9be6ad44fc35b5c94ce6aece5be51c22e883bf550b4fc993",
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop"
+        ],
+        "campaign_elapsed_s": 161.63841533333954,
+        "history_snapshots": 8
+      },
+      "raw_sha256": {
+        "source.json": "cd23d7b9c62ad1c0b1159249fbbc4a1be31d104aa40124435a8600a18c2b7b35",
+        "summary.json": "e27476b425fcb3c831f6e905ad19a202caa4edbe2d9c28241ca6c92275da04a8",
+        "walk.jsonl": "d0205d904dfb4c53272a3e5f77443a778a9610e6713fa9c539eb7f848fe0c680",
+        "engine.log": "96b542f9c19cf442a6c9c04a4b959ea09236350848185917a0e33d77fab0c1e5",
+        "continuous_start.gd": "6e02c973b663bd0e2d3d3393b7e8f7bbe9a8ff64a7b7a1ae833fb8f2e82336e7",
+        "continuous_route.gd": "092a53bc69cae71c1ce74f63e8e580b06c3bcac170b531359048eef10af2afc5"
+      },
+      "host_observation": {
+        "exit_code": 1,
+        "max_simultaneous_engines": 1,
+        "foreign_observed": false,
+        "host_trace_sha256": "153e8512654fbe845fa5a805b83f8a61af290e22a20778b65930bb32e35b44a5"
+      },
+      "workshop_return": {
+        "same_campaign": true,
+        "same_slot": true,
+        "position_delta_m": 671.834533691406,
+        "snapshot_before_studio_ordinal_14": {
+          "save_sha256": "680d9715585e2fa8c54b6b5f123dba1483c160bb1e2c2c7b2cfe9514f3e1ff85",
+          "address": {
+            "face": 0.0,
+            "u": 0.00014030581313967755,
+            "v": -0.8800090340762999,
+            "height": 27.512272014282644
+          },
+          "health_ratio": 0.9382716032251587,
+          "hunger_ratio": 0.6602724291677354,
+          "thirst_ratio": 0.8661265160000917,
+          "receipts_on_disk": [
+            "design",
+            "nest",
+            "forest",
+            "water"
+          ]
+        },
+        "primary_save_after_return": {
+          "save_sha256": "12baf15bbd96351b9be6ad44fc35b5c94ce6aece5be51c22e883bf550b4fc993",
+          "address": {
+            "face": 0,
+            "u": 0.0,
+            "v": -0.8799999999999996,
+            "height": 25.779112751595676
+          },
+          "health_ratio": 1.0,
+          "hunger_ratio": 0.9995080209808078,
+          "thirst_ratio": 0.999299275,
+          "receipts_on_disk": [
+            "design",
+            "nest",
+            "forest",
+            "water",
+            "develop"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fortsetzung-ab-uferautosave-14",
+      "purpose": "Fortsetzung des zweiten Versuchs auf einem reparierten Quellstand. Die reguläre Wiederherstellung erzeugt aus dem historischen Uferspielstand einen neuen Zweig. Der primäre Originalspielstand behielt seinen SHA-256.",
+      "source": {
+        "local_commit": "3867ef9970710e5875124210bd9af0065c11d936",
+        "tree": "314213b142fddb15fc94e21755896bab81397c61",
+        "clean": true
+      },
+      "runtime": {
+        "platform": "Linux headless",
+        "engine": "4.6.3.stable.official.7d41c59c4",
+        "physics_ticks_per_s": 60,
+        "time_scale": 1.0
+      },
+      "restoration": {
+        "origin": "gefuehrter-neustart-02",
+        "snapshot_ordinal": 14,
+        "snapshot_sha256": "680d9715585e2fa8c54b6b5f123dba1483c160bb1e2c2c7b2cfe9514f3e1ff85",
+        "original_primary_sha256": "12baf15bbd96351b9be6ad44fc35b5c94ce6aece5be51c22e883bf550b4fc993",
+        "origin_inspected": true,
+        "recovery_kind": "recovery",
+        "separate_slot": true,
+        "separate_campaign_id": true,
+        "campaign_elapsed_s_at_start": 161.274494666673,
+        "offset_from_nest_m_at_start": [
+          671.051025390625,
+          32.4367904663086
+        ],
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water"
+        ]
+      },
+      "load_and_workshop": [
+        {
+          "event": "native_shore_load",
+          "first_sample": true,
+          "frames_since_ready": 0,
+          "game_s": 161.274494666673,
+          "wall_s": 38.457,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "displacement_m": 0.0,
+          "maximum_ratio_difference": 4.99999999999945e-05,
+          "same_slot": true,
+          "worn_revision": 2,
+          "worn_parts": [
+            "body_balanced_core",
+            "paint_plain",
+            "eyes_beady",
+            "mouth_grazer",
+            "legs_walker",
+            "tail_balance"
+          ],
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water"
+          ],
+          "same_body_as_reference": true
+        },
+        {
+          "event": "native_shore_load",
+          "first_sample": false,
+          "frames_since_ready": 55,
+          "game_s": 162.30552333334,
+          "wall_s": 39.674,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "displacement_m": 0.0,
+          "maximum_ratio_difference": 0.00314308599999902,
+          "same_slot": true,
+          "worn_revision": 2,
+          "worn_parts": [
+            "body_balanced_core",
+            "paint_plain",
+            "eyes_beady",
+            "mouth_grazer",
+            "legs_walker",
+            "tail_balance"
+          ],
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water"
+          ],
+          "same_body_as_reference": true
+        },
+        {
+          "event": "studio_ready_after_restore",
+          "first_sample": true,
+          "frames_since_ready": 0,
+          "game_s": 162.30552333334,
+          "wall_s": 74.81,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "displacement_m": 0.0,
+          "maximum_ratio_difference": 4.99999999999945e-05,
+          "same_slot": true,
+          "worn_revision": 3,
+          "worn_parts": [
+            "body_balanced_core",
+            "paint_plain",
+            "eyes_beady",
+            "mouth_grazer",
+            "legs_walker",
+            "tail_balance",
+            "spikes_side"
+          ],
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water",
+            "develop"
+          ],
+          "same_body_as_reference": true
+        },
+        {
+          "event": "studio_ready_after_restore",
+          "first_sample": false,
+          "frames_since_ready": 55,
+          "game_s": 163.32975433334,
+          "wall_s": 77.092,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "displacement_m": 0.0,
+          "maximum_ratio_difference": 0.00312269299999901,
+          "same_slot": true,
+          "worn_revision": 3,
+          "worn_parts": [
+            "body_balanced_core",
+            "paint_plain",
+            "eyes_beady",
+            "mouth_grazer",
+            "legs_walker",
+            "tail_balance",
+            "spikes_side"
+          ],
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water",
+            "develop"
+          ],
+          "same_body_as_reference": true
+        }
+      ],
+      "progress": [
+        {
+          "event": "receipt",
+          "stage": "equip_scanned_part",
+          "game_s": 163.32975433334,
+          "wall_s": 77.093,
+          "offset": [
+            671.051025390625,
+            32.4367904663086
+          ],
+          "walked_m": 0.0,
+          "receipt": "develop",
+          "earned": true
+        },
+        {
+          "event": "arrival",
+          "stage": "return_approach",
+          "game_s": 241.938492888917,
+          "wall_s": 157.213,
+          "offset": [
+            233.404205322266,
+            28.3155632019043
+          ],
+          "walked_m": 462.358429791231,
+          "remaining_m": 2.42482662200928
+        },
+        {
+          "event": "arrival",
+          "stage": "return_west_raw",
+          "game_s": 264.395154575785,
+          "wall_s": 180.836,
+          "offset": [
+            121.358070373535,
+            19.1757926940918
+          ],
+          "walked_m": 577.46640999458,
+          "remaining_m": 2.3646137714386
+        },
+        {
+          "event": "arrival",
+          "stage": "return_to_nest",
+          "game_s": 285.235061666689,
+          "wall_s": 202.283,
+          "offset": [
+            3.34665107727051,
+            0.230377614498138
+          ],
+          "walked_m": 702.117202107154,
+          "remaining_m": 3.35457110404968
+        },
+        {
+          "event": "receipt",
+          "stage": "return_to_nest",
+          "game_s": 285.235061666689,
+          "wall_s": 202.284,
+          "offset": [
+            3.34665107727051,
+            0.230377614498138
+          ],
+          "walked_m": 702.117202107154,
+          "receipt": "home",
+          "earned": true
+        },
+        {
+          "event": "back_at_real_nest",
+          "stage": "return_to_nest",
+          "game_s": 285.235061666689,
+          "wall_s": 202.284,
+          "offset": [
+            3.34665107727051,
+            0.230377614498138
+          ],
+          "walked_m": 702.117202107154
+        }
+      ],
+      "end": {
+        "passed": false,
+        "errors": [
+          "Required game control is missing or unavailable: ConfirmTribalAge"
+        ],
+        "alive": true,
+        "ever_died": false,
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop",
+          "home"
+        ],
+        "next": "tribe",
+        "physical_stops": [
+          "return_approach",
+          "return_west_raw",
+          "return_to_nest"
+        ],
+        "reload_verified": false,
+        "jump_inputs": 0,
+        "hp": 94.9999971900667,
+        "hunger": 39.9104078651708,
+        "thirst": 49.4144815000179,
+        "offset": [
+          3.34665107727051,
+          0.230377614498138
+        ],
+        "walked_m": 702.117202107154
+      },
+      "times_seconds": {
+        "probe_wall": 203.859,
+        "campaign_elapsed_at_end": 285.235061666689,
+        "campaign_elapsed_in_this_run": 123.960567,
+        "host_process_including_start_and_exit": 207.776845
+      },
+      "on_disk_save": {
+        "sha256": "ce38ca0305ad0ed507ccdf98a3a0305af9183a7c77daeea19cb6fbe77a5a9127",
+        "campaign_elapsed_s": 285.23506166668875,
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop",
+          "home"
+        ],
+        "matches_recovery_campaign": true
+      },
+      "raw_sha256": {
+        "source.json": "9dc1d4f585d651c02a9fd154ded9dac68608af30c8382c90c98f7f3b0979c4f6",
+        "walk.jsonl": "61d1135dd10a2600aed725c8d21d36b043d2d7eaa0a3412f00d94588e88ef632",
+        "engine.log": "8ddeef72e0f743aa278fee3c70829c56feb1563fae2699e77ff950474e0ab845",
+        "shore_continuation.py": "857c0efc4d5319f3a78a987775b66ce6d3467c01db3f2dcd093b7c33f54fbf52",
+        "continuous_start.gd": "6e02c973b663bd0e2d3d3393b7e8f7bbe9a8ff64a7b7a1ae833fb8f2e82336e7",
+        "continuous_route.gd": "00c75c04fc755047a92b9bdc72388833bef324b1c4467fd11ce6fee3948cdc0f",
+        "summary.json": "9e4a11d336e0c06d4aeccafd11b74ee5d0f2923333119677c097e83c5e4e9042"
+      },
+      "host_observation": {
+        "exit_code": 1,
+        "max_simultaneous_engines": 1,
+        "foreign_observed": false,
+        "host_trace_sha256": "5deb2c37f7fd064d6f7ef357e58cc9865ebe653af19c524cb4f2e0862eb2d215"
+      },
+      "nest_checkpoint_before_confirmation": {
+        "save_sha256": "ce38ca0305ad0ed507ccdf98a3a0305af9183a7c77daeea19cb6fbe77a5a9127",
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop",
+          "home"
+        ],
+        "campaign_elapsed_s": 285.23506166668875
+      }
+    }
+  ]
+}

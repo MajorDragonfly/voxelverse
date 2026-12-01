@@ -1,0 +1,208 @@
+{
+  "source_commit": "01fe10079063ed16f02e9bfa02180a2605b96210",
+  "source_tree": "61f5b3a8e0f253aa31521deaa4ff6783df0b3631",
+  "checkout_changes": [],
+  "slot_name": "slot_9a0862b927d1d8ceb1a1f84d.json",
+  "input_bytes": 70779,
+  "input_sha256": "ce38ca0305ad0ed507ccdf98a3a0305af9183a7c77daeea19cb6fbe77a5a9127",
+  "original_preserved": true,
+  "scope": "A real save, early village handoff, first wood and reload. Earlier creature goals may be incomplete.",
+  "renderer": "gl_compatibility",
+  "script_sha256": "8878c8130e6034e2f7a5d19733ce53d6823ca4ae61e7ab4bb78b8776b5649ecb",
+  "wall_seconds": 202.51,
+  "returncode": 0,
+  "passed": true,
+  "pngs": {
+    "06-confirmation.png": "e2f8538b3ecdc90f7a3b1791fb12df000fd3739f5c53c521301627d1a311f5c1",
+    "07-first-wood.png": "bac5b8520726d71102ffda7a9cd6755e228d8f27f1ccaf873aaef15dfb9768a5",
+    "08-loaded-village.png": "2931052ad0b14711e8e6c834fa46bf94b15461994ec5ba7e7ef555a6efc9e785"
+  },
+  "EXPEDITION_REPLAY_INITIAL": {
+    "campaign": "campaign_dbb958b5eff0e7859602a3c70f0409c7",
+    "earlier": [
+      "design",
+      "nest",
+      "forest",
+      "water",
+      "develop",
+      "home"
+    ],
+    "locale": "de",
+    "phase": 0
+  },
+  "EXPEDITION_HANDOFF": {
+    "active": false,
+    "companions": [
+      {
+        "id": "object_f0a7b716b9a5c92f37bcbc85434e0708",
+        "live_from_home_m": -1.0,
+        "order": "home",
+        "saved_from_home_m": 3.21
+      },
+      {
+        "id": "object_4786cc58356d523f9d668ba0548bc525",
+        "live_from_home_m": -1.0,
+        "order": "home",
+        "saved_from_home_m": 3.54
+      }
+    ],
+    "confirm_disabled": true,
+    "confirmation_error": "",
+    "confirmation_open": false,
+    "ground": true,
+    "loading": false,
+    "nav_complete": 2,
+    "nav_generation": 3,
+    "nav_pending": false,
+    "nav_points": 0,
+    "nav_ready": false,
+    "paused": false,
+    "phase": 1,
+    "player_m": 3.36,
+    "preflight": "",
+    "prepared": false,
+    "receipt": true,
+    "same_signature": false,
+    "save_error": "",
+    "saving": false,
+    "status": "",
+    "transition_busy": false,
+    "tribal_camera": false,
+    "village_actors": 0,
+    "village_members": 3
+  },
+  "EXPEDITION_VILLAGE_ACTIVE": {
+    "active": true,
+    "companions": [
+      {
+        "id": "object_f0a7b716b9a5c92f37bcbc85434e0708",
+        "live_from_home_m": -1.0,
+        "order": "home",
+        "saved_from_home_m": 3.21
+      },
+      {
+        "id": "object_4786cc58356d523f9d668ba0548bc525",
+        "live_from_home_m": -1.0,
+        "order": "home",
+        "saved_from_home_m": 3.54
+      }
+    ],
+    "confirm_disabled": true,
+    "confirmation_error": "",
+    "confirmation_open": false,
+    "ground": true,
+    "loading": false,
+    "nav_complete": 5,
+    "nav_generation": 5,
+    "nav_pending": false,
+    "nav_points": 5219,
+    "nav_ready": true,
+    "paused": false,
+    "phase": 1,
+    "player_m": 3.36,
+    "preflight": "",
+    "prepared": false,
+    "receipt": true,
+    "same_signature": false,
+    "save_error": "",
+    "saving": false,
+    "status": "Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge.",
+    "transition_busy": false,
+    "tribal_camera": true,
+    "village_actors": 3,
+    "village_members": 3,
+    "wait": {
+      "physics_ticks": 176,
+      "wall_ms": 22822
+    }
+  },
+  "EXPEDITION_WOOD_TRIP": {
+    "campaign_seconds": 7.06,
+    "delivery": {
+      "amount": 1,
+      "member_id": "object_abb3964b04e163a08ad761b62a583372",
+      "resource": "wood",
+      "sequence": 1,
+      "tribe_id": "tribe_8a908546cce920f4c845f4a6f25137fa"
+    },
+    "end": {
+      "blocked": false,
+      "cargo": "",
+      "delivered": 1,
+      "navigation_generation": 5,
+      "navigation_pending": false,
+      "navigation_ready": true,
+      "order": "wood",
+      "owner": "near",
+      "paused": false,
+      "remaining": 47,
+      "resident": "object_abb3964b04e163a08ad761b62a583372",
+      "source_m": 5.78,
+      "stage": "outbound",
+      "status": "Auftrag gespeichert.",
+      "stock": 1,
+      "store_m": 1.62,
+      "tribal_camera": true,
+      "waypoints": 1,
+      "weather_hold": false,
+      "work": 0.0
+    },
+    "initial": {
+      "blocked": false,
+      "cargo": "",
+      "delivered": 0,
+      "navigation_generation": 5,
+      "navigation_pending": false,
+      "navigation_ready": true,
+      "order": "wood",
+      "owner": "near",
+      "paused": false,
+      "remaining": 48,
+      "resident": "object_abb3964b04e163a08ad761b62a583372",
+      "source_m": 5.27,
+      "stage": "outbound",
+      "status": "Auftrag gespeichert.",
+      "stock": 0,
+      "store_m": 3.36,
+      "tribal_camera": true,
+      "waypoints": 0,
+      "weather_hold": false,
+      "work": 0.0
+    },
+    "order_receipt": {
+      "accepted": true,
+      "id": "1286762143893:1",
+      "kind": "wood"
+    },
+    "physics_seconds": 6.98,
+    "pickup": {
+      "blocked": false,
+      "cargo": "wood",
+      "delivered": 0,
+      "navigation_generation": 5,
+      "navigation_pending": false,
+      "navigation_ready": true,
+      "order": "wood",
+      "owner": "near",
+      "paused": false,
+      "remaining": 47,
+      "resident": "object_abb3964b04e163a08ad761b62a583372",
+      "source_m": 1.46,
+      "stage": "return",
+      "status": "Auftrag gespeichert.",
+      "stock": 0,
+      "store_m": 7.18,
+      "tribal_camera": true,
+      "waypoints": 1,
+      "weather_hold": false,
+      "work": 0.0
+    },
+    "wall_ms": 50970
+  },
+  "EXPEDITION_VILLAGE_VIEW": {
+    "camera": "/root/SphericalCampaign/@Camera3D@3123",
+    "header": "Lager am Dorfplatz · 3/6",
+    "residents": 3,
+    "stock": "Holz 1"
+  }
+}

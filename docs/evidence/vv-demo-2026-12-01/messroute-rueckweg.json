@@ -1,0 +1,64 @@
+{
+  "source_pr": 295,
+  "ci_job_id": 142655640758,
+  "release_commit": "ea578808a96ae991bb82a3b1f10ce6806d595503",
+  "acceptance_radius_m": 0.65,
+  "linux_headless": true,
+  "target_pc_acceptance": false,
+  "runs": [
+    {
+      "steering": "fixed_breadcrumbs_v1",
+      "source": {
+        "changed_file_sha256": {},
+        "changes": [],
+        "commit": "d163989e333c4d476f9908614cec9e396523da05",
+        "dirty": false,
+        "tree": "5adbc40711bbc45e232d85c2beeacae180e026b3"
+      },
+      "godot": "4.6.3-stable (official)",
+      "capture_sha256": "6a1143dae58feecd9bb7a7db6c1c528ff387e3c4965e3927ee8be3af6395aa22",
+      "route_sha256": "4184624ff07d8cba5b23f4c2f421a1e9447a02094238d29df81998f21c7d72f2",
+      "fixed_waypoints": 44,
+      "cycles": 2,
+      "distance_from_start_m": [
+        0.600664973258972,
+        0.0445116832852364
+      ],
+      "jump_inputs": 0,
+      "animals": [
+        12,
+        12
+      ]
+    },
+    {
+      "steering": "fixed_breadcrumbs_v2",
+      "source": {
+        "changed_file_sha256": {
+          "tools/performance_route_probe.gd": "e48d41f19745252b11c0a1cd6208a0d6f7ef14a8a1e8b5c13e66a681d65f9a3c",
+          "tools/profile_performance.py": "744336185683e835c42b7ac51243d0e39e360768eda25df9e56ce29d707f57b6"
+        },
+        "changes": [
+          "M tools/performance_route_probe.gd",
+          " M tools/profile_performance.py"
+        ],
+        "commit": "d163989e333c4d476f9908614cec9e396523da05",
+        "dirty": true,
+        "tree": "5adbc40711bbc45e232d85c2beeacae180e026b3"
+      },
+      "godot": "4.6.3-stable (official)",
+      "capture_sha256": "7a29f06150bd44758148a9646ba163209fbca29ba4b363792b214f28e02c04eb",
+      "route_sha256": "4184624ff07d8cba5b23f4c2f421a1e9447a02094238d29df81998f21c7d72f2",
+      "fixed_waypoints": 44,
+      "cycles": 2,
+      "distance_from_start_m": [
+        0.221881091594696,
+        0.067992277443409
+      ],
+      "jump_inputs": 1,
+      "animals": [
+        12,
+        12
+      ]
+    }
+  ]
+}

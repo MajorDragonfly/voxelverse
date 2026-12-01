@@ -1,0 +1,188 @@
+{
+  "scope": "Windows-Release-PCKs im Linux-Editor über --main-pack, headless. Je ein Lauf je Build, zwei kurze Zyklen. Zeitmessung auf dem CPU-Host. Ziel-PC und RTX offen.",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "target_pc_acceptance": false,
+  "order": [
+    "Basis",
+    "Neu"
+  ],
+  "fixture_sha256": "74b3cd20cd9155e60e6074c14067f045f6cba9dc0068367bea403cbe00ad4f54",
+  "waypoints": 51,
+  "route_sha256": "a4b04fe7a9c03baa00acd8b2d28844e73c61896204aca49b6f68e8dde438b480",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "logical_cpus": 9,
+  "gpu_measured": false,
+  "recipe": {
+    "cycles": 2.0,
+    "frame_cap": 60.0,
+    "mode": "route",
+    "population_readiness": "r32_02_observed_v1",
+    "protocol": 2.0,
+    "renderer": "headless",
+    "resolution": [
+      1920.0,
+      1080.0
+    ],
+    "route_sha256": "a4b04fe7a9c03baa00acd8b2d28844e73c61896204aca49b6f68e8dde438b480",
+    "seed": 15838.0,
+    "settle_frames": 60.0,
+    "stage_timeout_seconds": 120.0,
+    "steering": "fixed_breadcrumbs_v1",
+    "walk_seconds": 8.0
+  },
+  "cycle_labels": {
+    "0": "nach erstem Laden",
+    "1": "nach Speichern und erneutem Laden"
+  },
+  "runs": {
+    "Basis": {
+      "build": {
+        "commit": "0cc3e2c34037990535672b626601aac535ab2467",
+        "tree": "062f512579ac40e852ed617006edde879f5fea35",
+        "pck_sha256": "ecdc565587e43bdd43cc437ca47b9335e5affc02f1158a09a467203176376d77"
+      },
+      "route_passed": true,
+      "segments": [
+        {
+          "cycle": 0,
+          "stage": "walk_outward",
+          "frames": 159,
+          "p50_ms": 27.247,
+          "p95_ms": 159.271,
+          "p99_ms": 230.313,
+          "max_ms": 257.731,
+          "spikes_over_ms": {
+            "33": 65,
+            "50": 43,
+            "100": 26
+          }
+        },
+        {
+          "cycle": 0,
+          "stage": "walk_return",
+          "frames": 183,
+          "p50_ms": 28.976,
+          "p95_ms": 117.667,
+          "p99_ms": 170.468,
+          "max_ms": 190.48,
+          "spikes_over_ms": {
+            "33": 80,
+            "50": 47,
+            "100": 17
+          }
+        },
+        {
+          "cycle": 1,
+          "stage": "walk_outward",
+          "frames": 168,
+          "p50_ms": 23.588,
+          "p95_ms": 128.658,
+          "p99_ms": 202.595,
+          "max_ms": 297.926,
+          "spikes_over_ms": {
+            "33": 64,
+            "50": 57,
+            "100": 17
+          }
+        },
+        {
+          "cycle": 1,
+          "stage": "walk_return",
+          "frames": 343,
+          "p50_ms": 25.198,
+          "p95_ms": 60.108,
+          "p99_ms": 86.736,
+          "max_ms": 122.166,
+          "spikes_over_ms": {
+            "33": 91,
+            "50": 23,
+            "100": 2
+          }
+        }
+      ],
+      "raw_sha256": {
+        "frames.csv": "14c286748228492a2222d0b2c47c5ce257a64acc1d48f8d87e0a9918134423ad",
+        "capture.json": "ad99d7fa1f757659ca72de466d25870862518fc2fb0a39db00db161133601e73",
+        "route-summary.json": "65ec12d3e9eefc1e6234c484c7b9b4cbf34c085d837bcedbfa2249f4c15e2614",
+        "engine.log": "9e7a153a87e478e0d328916bb1ba8906869e99c48cbfea3cf16fce46421f70bb"
+      }
+    },
+    "Neu": {
+      "build": {
+        "commit": "18b292205a8671ad5af86247d491b54ca5abc693",
+        "tree": "ac0df37b3e16e49773565d6330e12ec4de3e1e8c",
+        "pck_sha256": "bf267a9a056467d4de5a6aec3fb16e4911169590251fdb074c3c2541ef4da2a8"
+      },
+      "route_passed": true,
+      "segments": [
+        {
+          "cycle": 0,
+          "stage": "walk_outward",
+          "frames": 271,
+          "p50_ms": 18.788,
+          "p95_ms": 67.135,
+          "p99_ms": 186.841,
+          "max_ms": 240.152,
+          "spikes_over_ms": {
+            "33": 58,
+            "50": 22,
+            "100": 7
+          }
+        },
+        {
+          "cycle": 0,
+          "stage": "walk_return",
+          "frames": 319,
+          "p50_ms": 17.719,
+          "p95_ms": 46.806,
+          "p99_ms": 100.558,
+          "max_ms": 168.392,
+          "spikes_over_ms": {
+            "33": 42,
+            "50": 13,
+            "100": 4
+          }
+        },
+        {
+          "cycle": 1,
+          "stage": "walk_outward",
+          "frames": 302,
+          "p50_ms": 17.7375,
+          "p95_ms": 59.103,
+          "p99_ms": 113.985,
+          "max_ms": 200.769,
+          "spikes_over_ms": {
+            "33": 50,
+            "50": 22,
+            "100": 5
+          }
+        },
+        {
+          "cycle": 1,
+          "stage": "walk_return",
+          "frames": 360,
+          "p50_ms": 16.761499999999998,
+          "p95_ms": 37.694,
+          "p99_ms": 83.496,
+          "max_ms": 200.298,
+          "spikes_over_ms": {
+            "33": 28,
+            "50": 9,
+            "100": 2
+          }
+        }
+      ],
+      "raw_sha256": {
+        "frames.csv": "ac9e6b86d9ec88eb4dc96177a00e1259dcdb4223db34bb04711b9956bc96d098",
+        "capture.json": "4d33903072b023d620d2acd3073ad607f3402becb088cd8c95ebed4432ef6826",
+        "route-summary.json": "210d906c36070c2f15079aa5757945121f09f18abde654a55302ee0b37135fb8",
+        "engine.log": "b22fea47957585985bba05be6ee974e7c5ada7a3ba988043a85b152310424b00"
+      }
+    }
+  },
+  "comparison_result_sha256": "e49f8193eb22e5a690faadd3b5bef8dcb245747e970cea100226058294b42594",
+  "comparison_kit_sha256": "c2f9187b5fc1afc23937c48f587a9e44967120ae2d0b7cf8744b38841bbc85ca",
+  "summary": "Über 100 ms lagen in den vier Abschnitten 26/17/17/2 Frames beim Ausgangsstand und 7/4/5/2 beim Kandidaten. Der längste Frame auf dem Rückweg nach erneutem Laden stieg von rund 122 auf 200 ms."
+}

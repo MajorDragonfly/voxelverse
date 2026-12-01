@@ -1,0 +1,274 @@
+{
+  "scope": "Linux headless, Quelle des Performance-Kandidaten vor Einbau der Expeditionskarte. Normales neues Spiel mit Seed 15838 und Bewegungs-/Interaktionseingaben. Wald dicht und trocken im Erstlauf. Beim Wiederherstellen wurden Baumbestand am entfernten Waldziel und geladene Umgebung am damaligen Spielerstandort separat ausgelesen. Sichtprüfung siehe gesonderter Expeditionsnachweis.",
+  "seed": 15838,
+  "equivalent_published_source": "18b292205a8671ad5af86247d491b54ca5abc693",
+  "offset_convention": "Meter relativ zum Startnest in der lokalen Ebene (x, z).",
+  "runs": {
+    "expedition-walk-run": {
+      "source": {
+        "commit": "0986f96237d92d6a5fd0edbdc6e279924a7e6507",
+        "tree": "ac0df37b3e16e49773565d6330e12ec4de3e1e8c",
+        "godot": "4.6.3.stable.official.7d41c59c4",
+        "probe_sha256": "1d620a32b5ef9c489c41a13d5efd2be1a2f9d99886d1032f39315cdeff9471fc"
+      },
+      "passed": false,
+      "errors": [
+        "No forward progress for 28 wall seconds during home"
+      ],
+      "entry": "Begin",
+      "reached": [
+        "forest",
+        "shore",
+        "drink",
+        "leave_lakeshore"
+      ],
+      "landmark_offsets_and_distances_m": [
+        {
+          "stage": "forest",
+          "at": [
+            726.601745605469,
+            24.6370220184326
+          ],
+          "distance_to_target_m": 2.42556738853455,
+          "traveled_m": 754.581760309404
+        },
+        {
+          "stage": "shore",
+          "at": [
+            671.785949707031,
+            63.7091979980469
+          ],
+          "distance_to_target_m": 0.838023126125336,
+          "traveled_m": 826.232305112993
+        },
+        {
+          "stage": "leave_lakeshore",
+          "at": [
+            671.058410644531,
+            32.487060546875
+          ],
+          "distance_to_target_m": 2.4877462387085,
+          "traveled_m": 858.370197403943
+        }
+      ],
+      "time_scale": 1.0,
+      "physics_ticks_per_s": 60,
+      "save_sha256": "8f22555a8a26bb03291370c48af1d35e82e87bba8e2f04b95b4d1f72c4612b72",
+      "history_snapshots": 8,
+      "audit": {
+        "source.json": "506c978bb2c07fea1e8cb56359655efaa9f303de560fd2c830b4607c426be50e",
+        "summary.json": "18994f45bc46f0ee4d5583e851ca85ced5477b9426b1b89ade2a8ba4a6c6f19e",
+        "walk.jsonl": "52a3a82dffa4983156eddf11ea519164ed6e6f62a09b084e4b179118d88d67d0",
+        "engine.log": "317272186aefac8dba8f8b6ba0aaeb53838355b240f2a332a00b710407136259",
+        "expedition-walk-run-host.jsonl": "6c8d06daeab23e24b713b6b9d2d9654e036659f3e600f965ba2fcabaad5f2600"
+      },
+      "last_observation": {
+        "at": [
+          146.016342163086,
+          21.0161914825439
+        ],
+        "terrain_wait": false,
+        "traveled_m": 1593.45114857471,
+        "wall_s": 322.243875,
+        "simulation_s": 278.702504666686
+      },
+      "forest_biome": "dense_forest",
+      "targets": {
+        "forest": {
+          "offset_m": [
+            729.0,
+            25.0
+          ],
+          "biome": "dense_forest",
+          "water": false
+        },
+        "shore": {
+          "offset_m": [
+            671.0,
+            64.0
+          ],
+          "biome": "grassland",
+          "water": false
+        },
+        "water": {
+          "offset_m": [
+            669.0,
+            64.0
+          ],
+          "biome": "lake",
+          "water": true
+        }
+      },
+      "drinking": {
+        "thirst_before": 57.7052869000107,
+        "thirst_after": 92.685378433344,
+        "ordinary_primary_drink_events": 1
+      },
+      "host_sampling": {
+        "max_simultaneous_godot": 1,
+        "unattributed_samples": 1,
+        "previously_assigned": true
+      }
+    },
+    "expedition-recover": {
+      "source": {
+        "commit": "0986f96237d92d6a5fd0edbdc6e279924a7e6507",
+        "tree": "ac0df37b3e16e49773565d6330e12ec4de3e1e8c",
+        "godot": "4.6.3.stable.official.7d41c59c4",
+        "probe_sha256": "5da9e813121872e704760aeb9834c44e1826941aba9e7ff51914d51c73d59e3d"
+      },
+      "passed": true,
+      "errors": [],
+      "entry": "Continue physical save",
+      "reached": [
+        "resume_cross_west",
+        "home",
+        "save_reload"
+      ],
+      "landmark_offsets_and_distances_m": [
+        {
+          "stage": "resume_cross_west",
+          "at": [
+            125.40510559082,
+            21.11496925354
+          ],
+          "distance_to_target_m": 2.40510630607605,
+          "traveled_m": 21.886376876384
+        },
+        {
+          "stage": "home",
+          "at": [
+            3.79201412200928,
+            0.795505821704865
+          ],
+          "distance_to_target_m": 3.87455797195435,
+          "traveled_m": 152.161847261712
+        }
+      ],
+      "time_scale": 1.0,
+      "physics_ticks_per_s": 60,
+      "save_sha256": "d5a94c9dcd2f3ffb281e2a98a9c933355512beda3a5bb03289af93f073d56407",
+      "history_snapshots": 8,
+      "audit": {
+        "source.json": "57f24b4cf9adb70bdbe5212eb8fbaf50436a90bf8872e8addbfba0373885f927",
+        "summary.json": "9a9dc2a68c651efb3ba3535d7088ff1ddad155932712e3c3d885d335cf962951",
+        "walk.jsonl": "b462342c6f0afdd3b527ec4a9c4d33a3a15ad5b222f479e2c986187bfdc49d98",
+        "engine.log": "b7e25c729f423e3bf46ab65f8fea32ebe92f202892bab81147e9b79133ef09a4",
+        "expedition-recover-host.jsonl": "f1a7137949950e44a044816e7e934b7f1e6ef0dbfe93b34b1a14c4f47b76df97"
+      },
+      "walk_length_m": 152.161847261712,
+      "walk_wall_s": 27.419514,
+      "walk_simulation_s": 25.9470176666622,
+      "home": {
+        "remaining_m": 3.87455797195435,
+        "alive_after_reload": true,
+        "same_slot_after_reload": true,
+        "position_delta_after_reload_m": 0.0
+      }
+    },
+    "expedition-history-west": {
+      "source": {
+        "commit": "0986f96237d92d6a5fd0edbdc6e279924a7e6507",
+        "tree": "ac0df37b3e16e49773565d6330e12ec4de3e1e8c",
+        "godot": "4.6.3.stable.official.7d41c59c4",
+        "probe_sha256": "f37cbd73dd5fd6b2538311971760f4a099da7490fb7e47720880a8bf21d77c6b"
+      },
+      "passed": true,
+      "errors": [],
+      "entry": "Load restored history #7",
+      "reached": [
+        "history_approach",
+        "history_west_crossing",
+        "home",
+        "save_reload"
+      ],
+      "landmark_offsets_and_distances_m": [
+        {
+          "stage": "history_approach",
+          "at": [
+            233.434661865234,
+            28.3158264160156
+          ],
+          "distance_to_target_m": 2.4550609588623,
+          "traveled_m": 215.163541391492
+        },
+        {
+          "stage": "history_west_crossing",
+          "at": [
+            121.373847961426,
+            19.1737861633301
+          ],
+          "distance_to_target_m": 2.38020086288452,
+          "traveled_m": 330.438711084425
+        },
+        {
+          "stage": "home",
+          "at": [
+            3.7002329826355,
+            1.09507548809052
+          ],
+          "distance_to_target_m": 3.85887479782104,
+          "traveled_m": 460.697462910015
+        }
+      ],
+      "time_scale": 1.0,
+      "physics_ticks_per_s": 60,
+      "save_sha256": "c71d7abfeb9084ef9a34b0b72484bab762ab9ed3a1326693a7a67c2d7bae4e28",
+      "history_snapshots": 4,
+      "audit": {
+        "source.json": "c74f8e4f85648960545694b4b1fd5c1970c93dfc94ebb825515ce56b960717f9",
+        "summary.json": "194fed3837440989ae6874c2ad7c5c5aede9f4f085c198487548a7ef88ea091d",
+        "walk.jsonl": "12729e3c46f6d8b8a1f3aada5e3aba8f4c672f6a302b55986e7928a22486f28a",
+        "engine.log": "68fb362624d10e93d6d96f6ce2272d074dc62471fbf7240edf67fce9fe333769",
+        "expedition-history-west-host.jsonl": "55ca2e930869840851bb00acc40633bda4a60dc4d5eb2a5562a9467d36e1347a"
+      },
+      "walk_length_m": 460.697462910015,
+      "walk_wall_s": 83.502504,
+      "walk_simulation_s": 78.9993733333484,
+      "home": {
+        "remaining_m": 3.85887479782104,
+        "alive_after_reload": true,
+        "same_slot_after_reload": true,
+        "position_delta_after_reload_m": 0.0
+      },
+      "history": {
+        "ordinal": 7,
+        "source_snapshot_sha256": "3194f8799ddf1514238100498400b0470ecd858829a28541a4e853a8d60afdff",
+        "restored_to_separate_slot": true,
+        "body_identity_preserved": true,
+        "design_reference_preserved": true
+      },
+      "explicit_inputs": {
+        "explicit_save_requests": 1,
+        "forward_holds": 3,
+        "jump_presses": 1,
+        "reloads": 1,
+        "title_returns": 1
+      },
+      "trees_at_snapshot_observation": {
+        "observer_offset_m": [
+          437.727264404297,
+          33.2138442993164
+        ],
+        "forest_target_in_distant_set": {
+          "active_tree_batch_instances": 625,
+          "generated_visible_set": true,
+          "nearest_asset": "ancient_oak_v2",
+          "nearest_m": 11.52219581604,
+          "nearest_offset_m": [
+            740.326477050781,
+            27.1146869659424
+          ],
+          "within_12m": 1,
+          "within_25m": 10
+        },
+        "loaded_near_scenery_at_observer": {
+          "asset": "ancient_oak_v2",
+          "nearest_m": 18.5032806396484,
+          "published_instances": 2,
+          "published_patches": 2
+        }
+      }
+    }
+  }
+}

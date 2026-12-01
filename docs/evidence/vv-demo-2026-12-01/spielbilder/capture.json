@@ -1,0 +1,208 @@
+{
+  "series": "Zwei reguläre deutsche Spielstände mit getrennter Herkunft.",
+  "early": {
+    "source_at_start": {
+      "commit": "fcabd077d7919f5e479a2feda4e6dcee86468af0",
+      "tree": "50d2e379756ed1ce7896ad43a0800eb22a8dff77",
+      "checkout_changes": []
+    },
+    "source_at_exit": {
+      "commit": "fcabd077d7919f5e479a2feda4e6dcee86468af0",
+      "tree": "50d2e379756ed1ce7896ad43a0800eb22a8dff77",
+      "checkout_changes": []
+    },
+    "renderer": "gl_compatibility",
+    "requested_locale": "de",
+    "observed_locale": "de",
+    "passed": false,
+    "returncode": 0,
+    "timeout": false,
+    "runtime_wall_seconds": 266.65,
+    "scope": "Regular campaign and GUI; fixture placement between measured landmarks; real scan, design, drink, transition, wood delivery and save/load.",
+    "timing_scope": "Includes loading, screenshots and staged setup. No human playtime measurement.",
+    "stages": [
+      {
+        "done": true,
+        "elapsed_ms": 107399,
+        "next": "forest",
+        "step": "design"
+      },
+      {
+        "done": true,
+        "elapsed_ms": 107399,
+        "next": "forest",
+        "step": "nest"
+      },
+      {
+        "done": true,
+        "elapsed_ms": 198090,
+        "next": "water",
+        "step": "forest"
+      },
+      {
+        "done": true,
+        "elapsed_ms": 204910,
+        "next": "develop",
+        "step": "water"
+      }
+    ],
+    "objective_hud": [
+      {
+        "actual": "Gestalte deine Kreatur",
+        "dead": false,
+        "expected": "Gestalte deine Kreatur",
+        "hint": "Öffne mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück.",
+        "inspect": false,
+        "live": true,
+        "next": "design",
+        "observe_timer": 0.5,
+        "paused": false,
+        "step": "design",
+        "visible": true,
+        "wait": {
+          "frames": 0,
+          "game_seconds": 0.0,
+          "wall_ms": 0
+        }
+      },
+      {
+        "actual": "Erreiche den Wald",
+        "dead": false,
+        "expected": "Erreiche den Wald",
+        "hint": "Folge der Richtungsanzeige bis zwischen die Bäume.",
+        "inspect": false,
+        "live": true,
+        "next": "forest",
+        "observe_timer": 0.0,
+        "paused": false,
+        "step": "forest",
+        "visible": true,
+        "wait": {
+          "frames": 0,
+          "game_seconds": 0.0,
+          "wall_ms": 0
+        }
+      },
+      {
+        "actual": "Trinke am See",
+        "dead": false,
+        "expected": "Trinke am See",
+        "hint": "Gehe ans flache Ufer, ziele aufs Süßwasser und trinke mit Linksklick.",
+        "inspect": false,
+        "live": true,
+        "next": "water",
+        "observe_timer": 0.5,
+        "paused": false,
+        "step": "water",
+        "visible": true,
+        "wait": {
+          "frames": 0,
+          "game_seconds": 0.0,
+          "wall_ms": 0
+        }
+      },
+      {
+        "actual": "Entwickle deine Kreatur",
+        "dead": false,
+        "expected": "Entwickle deine Kreatur",
+        "hint": "Schalte mit E den Scanmodus ein. Halte ein lebendes Wildtier im Zielkreis, bis der Scan abgeschlossen ist.",
+        "inspect": false,
+        "live": true,
+        "next": "develop",
+        "observe_timer": 0.5,
+        "paused": false,
+        "step": "develop",
+        "visible": true,
+        "wait": {
+          "frames": 0,
+          "game_seconds": 0.0,
+          "wall_ms": 0
+        }
+      }
+    ],
+    "woodland_view": {
+      "near_vs_measured_oak_m": 21.7448253631592,
+      "nearest_m": 17.5600719451904,
+      "visible_crowns": [
+        {
+          "asset": "ancient_oak_v2",
+          "distance_m": 25.2,
+          "screen": [
+            0.41,
+            0.49
+          ]
+        },
+        {
+          "asset": "ancient_oak_v2",
+          "distance_m": 25.8,
+          "screen": [
+            0.6,
+            0.49
+          ]
+        },
+        {
+          "asset": "ancient_oak_v2",
+          "distance_m": 30.3,
+          "screen": [
+            0.49,
+            0.53
+          ]
+        }
+      ],
+      "within_24m": 2,
+      "within_45m": 6,
+      "wrong_buffer": 0,
+      "wrong_ground": 0
+    },
+    "wood_trip": null,
+    "village_view": null,
+    "screenshots": {
+      "01-new-game.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "fe10b95543fbe70d7875f2eee2c8c7bd0a6fd71a185f32c2f38a3b2dc141a55b"
+      },
+      "02-shaped-creature.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "26c44db547e5402891a361e3350c45f44021f85faab6cd657330c6f758d7d494"
+      },
+      "02b-route-at-nest.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "da7c390a1d352e2c656e6dfdff4f8ac76fe57ec9fb5b9ba339cc2ff871477cdd"
+      },
+      "03-forest.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "36aead4cf183dc23989f9162077f8d9961c4a2317f213091bcf7aba90bebd7bc"
+      },
+      "04-freshwater.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "a0a514a291976691594e49fa6584a2bc5c75d4263c85279d4e71b84fe98c4918"
+      },
+      "05-species-scan.png": {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "0c4c52f3c9c36b0a7fb40614e1294b6569cd865ca17aea6268b14b036716a311"
+      }
+    }
+  },
+  "later": "dorfspielstand.json",
+  "early_scope": "Bilder 01 bis 05 einschließlich 02b. Die ursprüngliche Prüfaufnahme endete beim Einordnen der tatsächlich gescannten Farbe im Prüfskript.",
+  "later_scope": "Bilder 06 bis 08 aus der regulär geladenen Sicherung des separat zu Fuß zurückgekehrten Charakters mit sechs Expeditionsquittungen.",
+  "scope": "Die beiden Serien sind separat reproduzierbar. Alle Bilddateien sind unbearbeitete Aufnahmen aus dem Spiel."
+}
