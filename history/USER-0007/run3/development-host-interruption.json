@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-01T19:27:19Z",
+  "environment_id": "ccarenv_b64_Y2NhcmVudl82YTlkN2YxNDE2OWM4MTkxYTM1N2UxMDBlZjUzNTgxOQ",
+  "observed_error": "CreateProcess Rejected: Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "environment_status": "unavailable",
+  "active_run": {
+    "status": "unverified_infrastructure_interrupted",
+    "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+    "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
+    "harness_sha256": "60bfa5bce16586607998f6403ee8b379b6e466b8348812a8246ebe6b86b8e745",
+    "budget_seconds": 420,
+    "images": 8,
+    "capture_size": [
+      1920,
+      1080
+    ],
+    "scope": "Regularsphere actualrawmaterials/publicsharedtool then real8second work, pause/cancel/conservation/fullcapacity/savefailure/coldnativeprocessmidwork/complete/equip/reload/futureprimary rejection; unchanged assertions/deadlines. Allotherenginesended.",
+    "started_at": "2026-12-01T19:24:13Z",
+    "last_known_at": "2026-12-01T19:26:36Z",
+    "result": "Exec-server disconnected; recovery timed out45s; environment declared unavailable. Last actual log only pinned renderer init, no product assertion/error or final marker. No success or product-failure inference; retry counter unchanged.",
+    "host_end_confirmed": false,
+    "locks_release_confirmed": false,
+    "source_sha256": "3073017ac7d0bcb675d78b9cdd4aaf04025c155c6bf5eadbe886593bc3633dea",
+    "native_originals_durable": false
+  },
+  "retained_proofs": {
+    "workbench_bundle": "history/USER-0007/run3/run3-workbench-f2383d1b.bundle",
+    "focused": {
+      "head": "fa33500913fbb6e29c37dceb8648648865da1f8e",
+      "tree": "6dbc0eb6876dcd758529b23267bea2b1db2d6d85",
+      "source_sha256": "8b391ce2de306c52e70a70a96553663305b8146c039666463338a9e4c6e6c483",
+      "passed": true,
+      "new_model_seconds": 5.988,
+      "old_model_seconds": 3.024,
+      "lifecycle_seconds": 2.626,
+      "legacy_real_ui_seconds": 124.458,
+      "extreme_weather_seconds": 23.335,
+      "source_integrity": "stable/reusable",
+      "scope": "5gezielteVerträgeinklusiveneuemModell-Kaltprozess, Altmodell/Lifecycle/UI/Backup/NeustartundSturm-Arbeitshalt bestanden. NeuerrealerWerkbank-Kugelweg/NativeKaltstartnochNICHTabgenommen."
+    },
+    "common_pause_manifest": "history/USER-0007/run3/common-native-pause-manifest.json"
+  },
+  "not_yet_uploaded": {
+    "name": "run3-common-pause-native-evidence.tar.gz",
+    "size": 4147729,
+    "sha256": "8d49e470fb9b960cebbdae96b40d3eb2fbdbe5f8190b274ed154e514b643a654",
+    "durable": false,
+    "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
+  }
+}
