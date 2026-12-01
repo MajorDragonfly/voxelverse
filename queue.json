@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 115,
+  "revision": 116,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:21:13.567Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M6/M7 PR299final4f4e/c53 actualbenchPASS253.926/420s/8correctDEENviews+nativecold/reload/futureguard;freightPASS272.382source321scoped/runtimeunchanged;PR299currentfullCI/gatespending. IndependentM7field69c06/tree63ef cleanpublished;physicalfull10048files/0missing restoredBEFOREengines; newactualfreshimport180/art120+14focused startsaftercheckpoint. NoM7/D4/overallcompletion.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:21:13.567Z",
+      "updated_at": "2026-12-01T21:22:05.254Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -685,7 +685,7 @@
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "checkpoint_before_fresh_import_and14focused",
+            "status": "ActualfreshimportPASS;14focusedrunning, noNativefieldyet",
             "source_sha256": "f84baa7d463c35c6054882d937da183d73a2b779285dd5233eeeea9504fcaba3",
             "file_count": 10048,
             "missing": 0,
@@ -957,7 +957,12 @@
           "bench_log_sha256": "9b9df9b01b5d58b48a79b18c5e6f0cbfb5908b653a3a3f46d41e14ba80373921",
           "visual_accepted": true,
           "root_visual_review": "BothpreviouslyomittedcompletedDE+EN actualStone tool#1 nowfullyvisible; independentagentall8progress/actions/equipmentreadable.",
-          "archive_pending": "15,743,548bytes SHA797c04b9a94c80a3746a7db23078429323ac3ac3f567f10b9a496f317ec9d9ed;23blobpartsuploading;1268retainedprofilefiles"
+          "archive_pending": null,
+          "originals": "history/USER-0007/run4/final-bench-originals/manifest.json",
+          "archive_sha256": "797c04b9a94c80a3746a7db23078429323ac3ac3f567f10b9a496f317ec9d9ed",
+          "retained_profile_files": 1268,
+          "raw_foreign_host_flag": true,
+          "host_caveat": "119canonicalslashchild325samples;135transient1unproven(noPPIDargv),preserved,noFPS/targetPCclaim."
         },
         "current_bench_functional_originals": "history/USER-0007/run4/bench-functional-originals/manifest.json"
       }
@@ -1015,6 +1020,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:21:13.567Z"
+    "updated_at": "2026-12-01T21:22:05.254Z"
   }
 }

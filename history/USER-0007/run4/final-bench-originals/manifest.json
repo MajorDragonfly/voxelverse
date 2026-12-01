@@ -1,0 +1,287 @@
+{
+  "whole_path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-originals.tar.gz",
+  "whole_bytes": 15743548,
+  "whole_sha256": "797c04b9a94c80a3746a7db23078429323ac3ac3f567f10b9a496f317ec9d9ed",
+  "whole_git_blob_sha": "60ab9d7ecca5730ace8007b6f3dc7e3a1fed90f2",
+  "parts": [
+    {
+      "index": 1,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-01.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "d5619ae095b41e6d8fa802defa7c8b67fa76970261ecce76282448227ed04b7e",
+      "git_blob_sha": "971cba3ad539ddb5461587f99fc16a453178c7f2"
+    },
+    {
+      "index": 2,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-02.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "2eb973f1614c1634e23183246296170732011278c26b3121b0d2569d493f5359",
+      "git_blob_sha": "4022c81a3ec0b1d77a96d74c2b21f656fb1e6972"
+    },
+    {
+      "index": 3,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-03.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "d7cc2de1f7f7ba3e450e8b9c76f8652c9b7e03d438a4356ae1e3fcd4b0577cd1",
+      "git_blob_sha": "283cdd34855936b38a156891535dc8c5bea4c8ff"
+    },
+    {
+      "index": 4,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-04.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "5d705726d3aaed925cf1b397c954f56177a1682fa6168de0727b2aed8758eecb",
+      "git_blob_sha": "af7986b6695fb7867d18e959140249184c8ec978"
+    },
+    {
+      "index": 5,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-05.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "562f4a2892e6fe068d20c2ee596cb38ae14d096099175ae859bf5427452c3885",
+      "git_blob_sha": "9f9fc7ef3fe002c1fc40714b31a3d9183f5b34b1"
+    },
+    {
+      "index": 6,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-06.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "5c33c8f4689fb16b36674cde2c1e3eb3112a3ddabf937964bf97cddc249f6a8e",
+      "git_blob_sha": "68c5c9e41136e00bb38a312410535eeafd263306"
+    },
+    {
+      "index": 7,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-07.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "180a0e23d1bef43574977477cc91aff0bfbad331a55c1975ae2fd9e5acc3ae51",
+      "git_blob_sha": "e092aa433bb42c610b94e095a78c67b7bb456302"
+    },
+    {
+      "index": 8,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-08.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "d04861013b568fe75a8a8e86767b636ce85ea31659367615b63e0b7f80a4469d",
+      "git_blob_sha": "601deba7dc9c41771a1edaf6e477e831894294a6"
+    },
+    {
+      "index": 9,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-09.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "3fbb3a7838b7b15af70444eb6063866cb2c88f88cedb8fec94863407f4f230e4",
+      "git_blob_sha": "892f1ac0e048dad3ed55aa381e0a2972948bc4ac"
+    },
+    {
+      "index": 10,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-10.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "118b572b1ccbd0aa782872f9dd2f7af9d37734698114403dc8f9d1eba48b6e1d",
+      "git_blob_sha": "f21790a4dc0290a84c0c2e435623753aee600163"
+    },
+    {
+      "index": 11,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-11.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "6fa85b00b1d258c528567bbeadfe4a1d003b74893cd8e977b170947fe81ed981",
+      "git_blob_sha": "fb296a06cb6aaf072e27497877021822d6b7862d"
+    },
+    {
+      "index": 12,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-12.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "337a4f8031fc79b8228c3bb8c1f3115120a410e2fb9f9ec4cb11305a7771b590",
+      "git_blob_sha": "330fd69b97bacb6dca99700ca296e9caf5d94d81"
+    },
+    {
+      "index": 13,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-13.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "0ca97131f60e3d375c80b2cee88849807f6466fd9c18ca387db027b4f2c21100",
+      "git_blob_sha": "c61a29028b77f0b6ee78087276c47f20062ced56"
+    },
+    {
+      "index": 14,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-14.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "fdbd3de179f4673a548f393cdfec4b55c3a020a85de8cd2f6038f5a78deb8e86",
+      "git_blob_sha": "3a73b3e4046296aa23acaa2616d8d650d741a975"
+    },
+    {
+      "index": 15,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-15.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "68b5e996ad45e6a4a14c50a70460edf689d6f6049505c91cdccab3b3577d96ff",
+      "git_blob_sha": "4f281530d8096df701e25b812ca8f002126a3204"
+    },
+    {
+      "index": 16,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-16.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "0a1f349f3dc4b757a0759da935e1816daac1b13f294dffd5e1f873732241af64",
+      "git_blob_sha": "050645127513cf7e7a13f731d1507aae6dd27194"
+    },
+    {
+      "index": 17,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-17.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "b7834a58142656196222f197627f3196cc09b47b9679903f9f579b32a5d73193",
+      "git_blob_sha": "b02e72d323e131f896bc8b1d209682566ff25ab0"
+    },
+    {
+      "index": 18,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-18.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "41ff35fd8a6be4b279954a10334de3310de3473637b04c8a602444dbaf8afae9",
+      "git_blob_sha": "0779214a88325781f4e60749b6035356c201f6c7"
+    },
+    {
+      "index": 19,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-19.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "f6a201a50980c1cc5047f33ed63bafe970bfa0bdb8235f15d9f22473b2e0dcb0",
+      "git_blob_sha": "e98042b900c4aec958660c170b09fac5826e63fc"
+    },
+    {
+      "index": 20,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-20.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "03bfc21044cec1170424339e33d2dd2b2d3c1718a43aff4971f305313c9c4ec1",
+      "git_blob_sha": "1c74c9cca9daecd48d7ce74e1f907c31b4a9c0ac"
+    },
+    {
+      "index": 21,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-21.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "f68871dda3718ddf153ae26886bc30fa4a41f72164915518620bd55103eaae64",
+      "git_blob_sha": "e06d31dcb95681adaf5d96f1d56d4725a896cbc0"
+    },
+    {
+      "index": 22,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-22.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "885ded3981ee15b14e23c782fd6f128fb901497bed4c12f1f4970eac37d8cbf8",
+      "git_blob_sha": "338fcb859a97e928a4856e26f62e3e63f53eef09"
+    },
+    {
+      "index": 23,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-final-positive-parts/part-23.bin",
+      "bytes": 343548,
+      "base64_chars": 458064,
+      "sha256": "3f4ecb7e990556b57fab74572fb15d3049b723fe0f631edb33492f6e196f9670",
+      "git_blob_sha": "80086161901827f4a5634411800ab51c1e249c7d"
+    }
+  ],
+  "receipts": [
+    {
+      "index": 1,
+      "sha": "971cba3ad539ddb5461587f99fc16a453178c7f2"
+    },
+    {
+      "index": 2,
+      "sha": "4022c81a3ec0b1d77a96d74c2b21f656fb1e6972"
+    },
+    {
+      "index": 3,
+      "sha": "283cdd34855936b38a156891535dc8c5bea4c8ff"
+    },
+    {
+      "index": 4,
+      "sha": "af7986b6695fb7867d18e959140249184c8ec978"
+    },
+    {
+      "index": 5,
+      "sha": "9f9fc7ef3fe002c1fc40714b31a3d9183f5b34b1"
+    },
+    {
+      "index": 6,
+      "sha": "68c5c9e41136e00bb38a312410535eeafd263306"
+    },
+    {
+      "index": 7,
+      "sha": "e092aa433bb42c610b94e095a78c67b7bb456302"
+    },
+    {
+      "index": 8,
+      "sha": "601deba7dc9c41771a1edaf6e477e831894294a6"
+    },
+    {
+      "index": 9,
+      "sha": "892f1ac0e048dad3ed55aa381e0a2972948bc4ac"
+    },
+    {
+      "index": 10,
+      "sha": "f21790a4dc0290a84c0c2e435623753aee600163"
+    },
+    {
+      "index": 11,
+      "sha": "fb296a06cb6aaf072e27497877021822d6b7862d"
+    },
+    {
+      "index": 12,
+      "sha": "330fd69b97bacb6dca99700ca296e9caf5d94d81"
+    },
+    {
+      "index": 13,
+      "sha": "c61a29028b77f0b6ee78087276c47f20062ced56"
+    },
+    {
+      "index": 14,
+      "sha": "3a73b3e4046296aa23acaa2616d8d650d741a975"
+    },
+    {
+      "index": 15,
+      "sha": "4f281530d8096df701e25b812ca8f002126a3204"
+    },
+    {
+      "index": 16,
+      "sha": "050645127513cf7e7a13f731d1507aae6dd27194"
+    },
+    {
+      "index": 17,
+      "sha": "b02e72d323e131f896bc8b1d209682566ff25ab0"
+    },
+    {
+      "index": 18,
+      "sha": "0779214a88325781f4e60749b6035356c201f6c7"
+    },
+    {
+      "index": 19,
+      "sha": "e98042b900c4aec958660c170b09fac5826e63fc"
+    },
+    {
+      "index": 20,
+      "sha": "1c74c9cca9daecd48d7ce74e1f907c31b4a9c0ac"
+    },
+    {
+      "index": 21,
+      "sha": "e06d31dcb95681adaf5d96f1d56d4725a896cbc0"
+    },
+    {
+      "index": 22,
+      "sha": "338fcb859a97e928a4856e26f62e3e63f53eef09"
+    },
+    {
+      "index": 23,
+      "sha": "80086161901827f4a5634411800ab51c1e249c7d"
+    }
+  ],
+  "scope": "Exact52a/treec53, all functional/native and eight manual visual targets accepted; target-PC acceptance separate. Git blobs only, root binds."
+}
