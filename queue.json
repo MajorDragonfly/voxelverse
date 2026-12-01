@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 137,
+  "revision": 138,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:55:49Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/d4-plow-recovered-20261201",
       "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
-      "head_sha": "7cd9235467593606b778b1cf9cd1413db01a15d8",
+      "head_sha": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
       "pr": null,
-      "checkpoint": "PR299main5651 accepted; FieldPR300f688wholeCI55success/no failureslastread. D4nativecounter1NEGATIVE155.394 invalidtestslotpathbeforegameplay. Correctedtestonlycurrent7cd/1d5published; production14consumersPASSpriorTree421. Currentimport/nativecounter2next, no D4acceptedgameplayyet.",
+      "checkpoint": "PR299main5651 accepted. FieldPR300f68863success/2runninglastread,no failures. D4nativecounter2negative420s afterrealpaidstations; recipewood/fiberpreparation+incorrectrenewablewoodcounter+testcascadefixedONLYtest,current85783/8a0published. ActualD4gameplaynotaccepted; nativecounter3next. 14productionconsumersstillscopedPASSpriorTree421.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:02:14Z",
+      "updated_at": "2026-12-01T23:15:56Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -874,7 +874,7 @@
           "milestone": "D4/M6: produktive Zugtierarbeit am bestehenden Feld",
           "goal": "Ein bezahlter Holzpflug, ein tatsächlich geeignetes gehaltenes Zugtier und ein Bewohner bearbeiten dieselben bestehenden Gartenzellen physisch; speichern/Kaltstart/fortsetzen. ErsteEtappeNear;Fararbeit explizitsicheranhaltenbisgemeinsameTier/Pflugroutenwirklichzertifiziertsind. Reiten/Epochen/D4-Gesamtabschlussbleibenoffen.",
           "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
-          "tree": "1d5e531212904ca2ad1a62d642362ad15457e27d",
+          "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
           "dependency_stage": "M7-FIELD-01",
           "integration_owner": "queue/root",
           "owners": {
@@ -890,9 +890,9 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Freshcurrenttestsourceimport only, then correctednative420. Notrepeatunchangedfailure; actualnewguard/harnessfix. Prior14consumerPASSscopeunchangedproduction; allfuturemergegates required.",
+          "next": "Actual currenttest-only Tree8a0 freshimport thennative420; no duplicate14consumerfullrun on unchangedproduction. Two distinctdiagnosedfixturefailuresfixed, notblindunchangedretry.",
           "branch": "feature/d4-plow-recovered-20261201",
-          "head_sha": "7cd9235467593606b778b1cf9cd1413db01a15d8",
+          "head_sha": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
           "branches": {
             "model": "agent/d4-plow-model-20261201",
@@ -951,7 +951,7 @@
             },
             "acceptance": "NO D4 engine/compile/native/merge proof. Restore, verify, integrate Field, register two tests once/world420, materialize full source, checkpoint, then actual checks."
           },
-          "local_head_sha": "523525420649e7a122a9c9723674c8415e52e007",
+          "local_head_sha": "31be0d095cfad8e5351f0525b162f5a434c6b79b",
           "validation": {
             "status": "14 focused PASS on be7/tree421; current f308 differs only4actualengineUIDs; NO native/wholeCI/merge proof",
             "planned_tests": [
@@ -1114,13 +1114,10 @@
             "unchanged": true
           },
           "native": {
-            "status": "running_counter2",
-            "limit": 420,
-            "tree": "1d5e531212904ca2ad1a62d642362ad15457e27d",
-            "change": "ONLYnewtestharness: valid user://saves/slot_d4_plow_checkpoint.json, explicitloadedscene/tribe/errorasserts, NULbytecheckwithoutconstructingNULString. No productionchange/guardweakening.",
-            "output": "run6-plow-native2",
-            "import": "run6-plow-slotfix-import/results.json",
-            "session_note": "Managedslotfixedonlytest/explicitloadassert/NULbytecheck, unchanged420 originalbudgets, noNULwarningsinnewrun. Shadercacheautomaticfallbackwarningpreserved."
+            "status": "not_started_counter3",
+            "limit_seconds": 420,
+            "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
+            "changes": "TESTONLYclosestvalidpublicsites; actualpoststationwoodstockincrease+finitesourcedecrease; food6→fiber2→food12(final12retained); renewablefiberproductionrequired; actualdiagnostics/failfastincludingpaidbuild. Allproductcosts/rates/45guards/global420UNCHANGED."
           },
           "native_counter1": {
             "passed": false,
@@ -1149,10 +1146,28 @@
             "import_seconds": 8.349,
             "art_seconds": 5.131,
             "source_reusable": true
+          },
+          "native_counter2": {
+            "passed": false,
+            "exit_code": 124,
+            "timed_out": true,
+            "wall_seconds": 420.032,
+            "limit_seconds": 420,
+            "tested_tree": "1d5e531212904ca2ad1a62d642362ad15457e27d",
+            "log_sha256": "cb8062396c05bd4d3c252dde2869589814f48f5dee110c1c951e312ac54b23cb",
+            "images": 0,
+            "actual_scope": "Managedslot/sphere/realwood35.072s+forester22.179s/fiberbed20.585s PAIDpublicbuild proven. NOplowwork/cold/visualacceptance.",
+            "failures": [
+              "fiber target2: only1at45.187s/19.6physicsseconds; placedsitefar and12snormalfiberproduction",
+              "food12target45.643s missed; later13actualstock",
+              "renewablewoodcounterincorrectexpected: firstforesterkeepsfinitewoodaboveCAP8, producedwood0 legitimate",
+              "rejectedplowbuildmissingfiber→testcontinued/Fieldkeyabsentscript94→420timeout"
+            ],
+            "originals_pending": "history/USER-0007/d4/native-counter2-originals/"
           }
         }
       ],
-      "next_step": "Freshcurrenttestsourceimport only, then correctednative420. Notrepeatunchangedfailure; actualnewguard/harnessfix. Prior14consumerPASSscopeunchangedproduction; allfuturemergegates required.",
+      "next_step": "Actual currenttest-only Tree8a0 freshimport thennative420; no duplicate14consumerfullrun on unchangedproduction. Two distinctdiagnosedfixturefailuresfixed, notblindunchangedretry.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1484,7 +1499,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:02:14Z",
+    "updated_at": "2026-12-01T23:15:56Z",
     "last_projection_revision": 131
   }
 }
