@@ -69,7 +69,7 @@ func latest_slot() -> Dictionary:
 			return slot
 	return {}
 
-func new_game(title: String, seed_value: int = 0, surface_mode: String = "cube_sphere_m1_v1", creature_template: Dictionary = {}) -> void:
+func new_game(title: String, seed_value: int = 0, surface_mode: String = "cube_sphere_m1_v1", creature_template: Dictionary = {}, expedition: bool = false) -> void:
 	if _shutting_down or loading or not _at_title():
 		return
 	if surface_mode != "cube_sphere_m1_v1":
@@ -79,7 +79,7 @@ func new_game(title: String, seed_value: int = 0, surface_mode: String = "cube_s
 	await get_tree().process_frame
 	if _shutting_down: return
 	var saves := get_node("/root/SaveGameService")
-	if str(saves.create_slot(title, seed_value, surface_mode, creature_template)).is_empty():
+	if str(saves.create_slot(title, seed_value, surface_mode, creature_template, expedition)).is_empty():
 		_fail_loading("Neues Spiel konnte nicht gespeichert werden. " + str(saves.last_error))
 		return
 	await _request_world()

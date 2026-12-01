@@ -1,7 +1,10 @@
 extends RefCounted
 
 ## Optional UI progress only. Never grants rewards or changes the campaign phase.
-const SCHEMA: int = 3
+const TRIBAL_SCHEMA: int = 3
+const SCHEMA: int = 4
+const EXPEDITION_SEED: int = 15838
+const EXPEDITION_STEPS: Array[String] = ["design", "nest", "forest", "water", "develop", "home", "tribe", "gather"]
 const CHAPTERS: Array[String] = ["explore", "survive", "home", "tribe"]
 const CHAPTER_STEPS: Dictionary = {
 	"explore": ["look", "move", "jump", "inspect"],
@@ -19,15 +22,26 @@ const TRIBE_CHAPTER_STEPS := {
 }
 const TRIBE_STEPS: Array[String] = ["tribe_camera", "tribe_single", "tribe_group", "tribe_order", "tribe_delivery", "tribe_supply", "tribe_tool", "tribe_place", "tribe_finish", "tribe_profession", "tribe_workplace"]
 var data: Dictionary
+var _expedition_supported: bool = false
 
 func _init() -> void:
 	reset()
 
 func reset(enabled: bool = false) -> void:
-	data = {"schema": SCHEMA, "skipped": not enabled, "focus": "explore", "progress": {}}
+	_expedition_supported = false
+	data = {"schema": TRIBAL_SCHEMA}
+	_reset_chapters(enabled)
+
+func _reset_chapters(enabled: bool) -> void:
+	data.skipped = not enabled
+	data.focus = "explore"
+	data.progress = {}
 	for step in STEPS:
 		data.progress[step] = 0.0
 	_reset_tribal(enabled)
+
+func restart_creature() -> void:
+	if supported(): _reset_chapters(true)
 
 func import_state(value: Variant) -> void:
 	reset()
@@ -37,10 +51,18 @@ func import_state(value: Variant) -> void:
 	if not (version is float or version is int) or not is_finite(float(version)):
 		return
 	# Do not round unknown fractional versions down to a supported contract.
-	if float(version) not in [1.0, 2.0, float(SCHEMA)] and float(version) > 1.0:
+	if float(version) not in [1.0, 2.0, float(TRIBAL_SCHEMA), float(SCHEMA)] and float(version) > 1.0:
 		data = value.duplicate(true)
 		return
-	if float(version) not in [1.0, 2.0, float(SCHEMA)] or not value.get("progress") is Dictionary:
+	if float(version) == SCHEMA:
+		if not value.get("progress") is Dictionary or not _valid_expedition(value.get("expedition")):
+			# Preserve unfamiliar route data as one opaque optional participant.
+			data = value.duplicate(true)
+			return
+		data.schema = SCHEMA
+		data.expedition = value.expedition.duplicate(true)
+		_expedition_supported = true
+	if float(version) < 1.0 or not value.get("progress") is Dictionary:
 		return
 	data.skipped = value.get("skipped", true) != false
 	if value.get("focus") is String and value.focus in CHAPTERS:
@@ -54,7 +76,7 @@ func import_state(value: Variant) -> void:
 	if float(version) == 1.0 and chapter_completed("explore") == 4:
 		data.skipped = true
 
-	if float(version) == SCHEMA and value.get("tribal") is Dictionary:
+	if float(version) >= TRIBAL_SCHEMA and value.get("tribal") is Dictionary:
 		var tribal: Dictionary = value.tribal
 		data.tribal.skipped = tribal.get("skipped", true) != false
 		if tribal.get("focus") in TRIBE_CHAPTERS: data.tribal.focus = tribal.focus
@@ -68,7 +90,58 @@ func export_state() -> Dictionary:
 	return data.duplicate(true)
 
 func supported() -> bool:
-	return data.get("schema") == SCHEMA
+	return data.get("schema") == TRIBAL_SCHEMA or _expedition_supported
+
+static func _valid_expedition(value: Variant) -> bool:
+	if not value is Dictionary or not value.get("completed") is Array:
+		return false
+	var revision: Variant = value.get("schema")
+	if not (revision is int or revision is float) or revision != 1:
+		return false
+	var completed: Array = value.completed
+	if completed.size() > EXPEDITION_STEPS.size():
+		return false
+	var seen: Dictionary = {}
+	for step: Variant in completed:
+		if not step is String or step not in EXPEDITION_STEPS or seen.has(step):
+			return false
+		if step == "gather" and not seen.has("tribe"):
+			return false
+		seen[step] = true
+	return true
+
+func begin_expedition() -> void:
+	if not supported() or expedition_active():
+		return
+	data.schema = SCHEMA
+	data.expedition = {"schema": 1, "completed": []}
+	_expedition_supported = true
+
+func expedition_active() -> bool:
+	return _expedition_supported
+
+func expedition_done(step: String) -> bool:
+	return expedition_active() and step in data.expedition.completed
+
+func expedition_step() -> String:
+	if not expedition_active():
+		return ""
+	if expedition_done("tribe"):
+		return "" if expedition_done("gather") else "gather"
+	for step: String in EXPEDITION_STEPS:
+		if not expedition_done(step):
+			return step
+	return ""
+
+func complete_expedition_step(step: String) -> bool:
+	if not expedition_active() or step not in EXPEDITION_STEPS or expedition_done(step):
+		return false
+	if step == "gather" and not expedition_done("tribe"):
+		return false
+	if step != "gather" and expedition_done("tribe"):
+		return false
+	data.expedition.completed.append(step)
+	return true
 
 func amount(step: String) -> float:
 	return float(data.progress.get(step, 0.0)) if supported() and step in STEPS else 0.0

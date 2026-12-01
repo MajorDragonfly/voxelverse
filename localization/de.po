@@ -8183,3 +8183,84 @@ msgstr "Letzter Standort: {name} · {distance}"
 
 msgid "NAV_ANIMAL_UNAVAILABLE"
 msgstr "Das Zieltier ist nicht mehr verfügbar. Wähle ein anderes Ziel oder beende die Verfolgung."
+
+msgid "DEMO_ROUTE_OPTION"
+msgstr "Geführte Kreaturenrunde · Seed 15838"
+
+msgid "DEMO_ROUTE_TITLE"
+msgstr "Kreaturenexpedition"
+
+msgid "DEMO_STEP_DESIGN"
+msgstr "Gestalte deine Kreatur"
+
+msgid "DEMO_STEP_NEST"
+msgstr "Besuche dein Nest"
+
+msgid "DEMO_STEP_FOREST"
+msgstr "Erreiche den Wald"
+
+msgid "DEMO_STEP_WATER"
+msgstr "Trinke am See"
+
+msgid "DEMO_STEP_DEVELOP"
+msgstr "Entwickle deine Kreatur"
+
+msgid "DEMO_STEP_HOME"
+msgstr "Kehre zur Nestgruppe zurück"
+
+msgid "DEMO_STEP_TRIBE"
+msgstr "Gründe deinen Stamm"
+
+msgid "DEMO_STEP_GATHER"
+msgstr "Lass Holz einlagern"
+
+msgid "DEMO_HINT_DESIGN"
+msgstr "Öffne mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück."
+
+msgid "DEMO_HINT_NEST"
+msgstr "Gehe zum Nest deiner eigenen Spezies."
+
+msgid "DEMO_HINT_FOREST"
+msgstr "Folge der Richtungsanzeige bis zwischen die Bäume."
+
+msgid "DEMO_HINT_WATER"
+msgstr "Gehe ans flache Ufer, ziele aufs Süßwasser und trinke mit {interact}."
+
+msgid "DEMO_HINT_SCAN"
+msgstr "Schalte mit {scan} den Scanmodus ein. Halte ein lebendes Wildtier im Zielkreis, bis der Scan abgeschlossen ist."
+
+msgid "DEMO_HINT_EQUIP"
+msgstr "Dein Scan hat „{part}“ freigeschaltet. Baue das Teil mit F2 in der Werkstatt ein und kehre in die Welt zurück."
+
+msgid "DEMO_HINT_SKILL"
+msgstr "Freunde dich mit einem Wildtier an. Öffne mit {book} das Entwicklungsbuch und kaufe eine Kreaturenfähigkeit."
+
+msgid "DEMO_HINT_HOME"
+msgstr "Kehre zum Nest zurück. Öffne mit N die Nestgruppe und lege hier bei Bedarf ihre Heimat fest."
+
+msgid "DEMO_HINT_GATHER"
+msgstr "Wähle einen Bewohner und gib ihm den Auftrag „{order}“."
+
+msgid "DEMO_HINT_DELIVERY"
+msgstr "Dein Bewohner sammelt Holz und bringt es zum Lager. Lass das Spiel weiterlaufen."
+
+msgid "DEMO_ROUTE_FINISHED"
+msgstr "Das Holz ist eingelagert. Du kannst mit deinem Stamm in dieser Welt weiterspielen."
+
+msgid "DEMO_ROUTE_BEARING"
+msgstr "{direction} · {distance}"
+
+msgid "DEMO_DIR_AHEAD"
+msgstr "Geradeaus"
+
+msgid "DEMO_DIR_RIGHT"
+msgstr "Rechts"
+
+msgid "DEMO_DIR_BACK"
+msgstr "Umdrehen"
+
+msgid "DEMO_DIR_LEFT"
+msgstr "Links"
+
+msgid "DEMO_ROUTE_RESUME"
+msgstr "Routenhinweise einschalten"

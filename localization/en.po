@@ -8183,3 +8183,84 @@ msgstr "Last location: {name} · {distance}"
 
 msgid "NAV_ANIMAL_UNAVAILABLE"
 msgstr "The target animal is no longer available. Choose another destination or stop tracking."
+
+msgid "DEMO_ROUTE_OPTION"
+msgstr "Guided creature adventure · seed 15838"
+
+msgid "DEMO_ROUTE_TITLE"
+msgstr "Creature expedition"
+
+msgid "DEMO_STEP_DESIGN"
+msgstr "Shape your creature"
+
+msgid "DEMO_STEP_NEST"
+msgstr "Visit your nest"
+
+msgid "DEMO_STEP_FOREST"
+msgstr "Reach the forest"
+
+msgid "DEMO_STEP_WATER"
+msgstr "Drink at the lake"
+
+msgid "DEMO_STEP_DEVELOP"
+msgstr "Develop your creature"
+
+msgid "DEMO_STEP_HOME"
+msgstr "Return to your nest group"
+
+msgid "DEMO_STEP_TRIBE"
+msgstr "Found your tribe"
+
+msgid "DEMO_STEP_GATHER"
+msgstr "Have wood delivered"
+
+msgid "DEMO_HINT_DESIGN"
+msgstr "Press F2 to open the workshop. Change the body, colour or parts, then return to the world with your creature."
+
+msgid "DEMO_HINT_NEST"
+msgstr "Walk to your species’ nest."
+
+msgid "DEMO_HINT_FOREST"
+msgstr "Follow the direction indicator into the trees."
+
+msgid "DEMO_HINT_WATER"
+msgstr "Walk to the shallow bank, aim at the fresh water and drink with {interact}."
+
+msgid "DEMO_HINT_SCAN"
+msgstr "Press {scan} to enter scan mode. Keep a living wild animal inside the circle until the scan finishes."
+
+msgid "DEMO_HINT_EQUIP"
+msgstr "Your scan unlocked “{part}”. Press F2 to equip it in the workshop, then return to the world."
+
+msgid "DEMO_HINT_SKILL"
+msgstr "Befriend a wild animal. Press {book} to open the development journal and buy a creature skill."
+
+msgid "DEMO_HINT_HOME"
+msgstr "Return to the nest. Press N to open your nest group and establish its home here if needed."
+
+msgid "DEMO_HINT_GATHER"
+msgstr "Select a resident and give them the order “{order}”."
+
+msgid "DEMO_HINT_DELIVERY"
+msgstr "Your resident is gathering wood and taking it to storage. Keep the simulation running."
+
+msgid "DEMO_ROUTE_FINISHED"
+msgstr "The wood is in storage. You can keep playing with your tribe in this world."
+
+msgid "DEMO_ROUTE_BEARING"
+msgstr "{direction} · {distance}"
+
+msgid "DEMO_DIR_AHEAD"
+msgstr "Ahead"
+
+msgid "DEMO_DIR_RIGHT"
+msgstr "Turn right"
+
+msgid "DEMO_DIR_BACK"
+msgstr "Turn around"
+
+msgid "DEMO_DIR_LEFT"
+msgstr "Turn left"
+
+msgid "DEMO_ROUTE_RESUME"
+msgstr "Show route hints"
