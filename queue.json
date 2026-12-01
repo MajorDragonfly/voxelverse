@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 126,
+  "revision": 127,
   "paused": false,
-  "intake_since_utc": "2026-12-01T21:48:56.542Z",
+  "intake_since_utc": "2026-12-01T22:17:01.835Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
       "pr": null,
-      "checkpoint": "M7FieldnativeFULLPASS312.885/4views/cold/realexport/paidcosts; complete1288originalfiles+genuine6checkpointnowdurable. Oldreader1onlybackupcompatfixturefailed(missingauthenticRegionStoreuserdata); allnewprimaryrefusal/byteguardsPASSED; fullauthenticuserdataoldreader120nowcheckpointed. NextD4-PLOW-01 model/runtime sourceauthorizedseparatebase74df, sharedfieldsunderRoot, noD4completion/epoch/Farclaims; currentPR299Windowsfinalgatepending.",
+      "checkpoint": "PR299current4f4e/c53 ALL69CI+fourOfficialapp15368GatesSUCCESS,behind0,draftfalse,allreviewthreadsresolved; expected-headroutine merge checkpointed, actualmainverifyrequiredafter. Fieldcurrent74df actualnative312.885+oldreader4.579FULLPASS/originalsdurable; awaitingFieldcurrentwholeCI+dependencymerge. D4model/runtimecodeonownbase74worktrees activeRootownership, no D4acceptanceyet.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:11:05.883Z",
+      "updated_at": "2026-12-01T22:17:01.835Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -666,7 +666,7 @@
         },
         {
           "id": "M7-FIELD-01",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "milestone": "M6/M7 agriculture; D4 real-field foundation",
           "goal": "Spieler bearbeitet8bestehendeGartenzellen mit tatsächlichhergestelltem/ausgerüstetemSteinwerkzeug.4Simsek/Zelle,gespeicherteTeilflächen,einBewohner,abgeleitetmax25%bestehendesNahrungswachstum;gleicheVorratskette.",
           "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
@@ -678,7 +678,7 @@
           "dependency": "CurrentPR299mustactuallymergebeforefieldmainintegration. Independentownworktree implementation onfrozenruntime; doNOTmodifyPR299branch orworkbench-worldtest/QA branch.",
           "acceptance": "Publicgarden+equippedcraftedstoneTool→residentwalks/workscells→partialprogresspersists; pause/assignmentchange/near-far/coldrestart safe; max25%growthratebenefit derivedoncefrom8cells, same20s/cap8 zero-fieldbaseline andsamefoodpickup/carry/store. Legacyvillages preserve6; lazyfirstcultivationupgrade7blocksoldreader/futureprimarybeforebackup; failurewriterrollback/exclusivity/DEEN/actualregularworld/cold tests.",
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
-          "next": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
+          "next": "Allscopedmodel/native/actualoldreaderaccepted. IntegratePR299first; updateFieldbranchwithconfirmedmain+centralstatusonce, publishFieldPR/currentwholeCI thenreview/expected-headmerge/main. TargetPCstillopen.",
           "updated_at": "2026-12-01T21:02:06Z",
           "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
           "local_head_sha": "70b91ea87d128467ef9a4018ce3ff7825283873f",
@@ -800,7 +800,7 @@
             "visual_review": "All4currentpositiveviewsindependentlyreviewedDEENpartial/complete actualsoil/selectedresident/HUDvisible;rootpriorpartialDE/completeENcomponentviewsscopeinitialnegative separatelypreserved."
           },
           "old_reader": {
-            "status": "checkpoint_before_full_authentic_userdata_counter",
+            "status": "passed",
             "source_local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
             "source_tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
             "actual_native_source": "run5-field-staged-native",
@@ -820,7 +820,16 @@
               "output": "run5-field-old-reader-full-userdata",
               "budget": 120,
               "scope": "CopyALL1252authenticNativeuserdatafiles19802264B (regions/designsupportincluded) intoNEWisolatedroot, verifyexactbytes/originalunchanged, thenactual2slotoverride. Sameactualold321source/cachecopy/alloriginalasserts+diagnostics; no productionchange/no native repeat."
-            }
+            },
+            "passed": true,
+            "seconds": 4.579,
+            "original_cache_unchanged": true,
+            "native_userdata_unchanged": true,
+            "backup_compatible": true,
+            "all_original_asserts_passed": true,
+            "log_sha256": "d863331a6272d8950fcc0488c6888b5df9e1d970e2954b9127d1624db05fc32d",
+            "actual_diagnostic": "backupvalidation='',unsupported=false,body_problem='',rootblobexists=true;actualold321readerrefusesnew7beforebackup,blockswrite/noStatechange/preservesbothbytes.",
+            "originals": "history/USER-0007/run5/old-reader-positive/parts-manifest.json"
           }
         },
         {
@@ -923,40 +932,13 @@
             "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
           }
         },
-        "status": "current_two_test_fixes_fullCI_pending",
+        "status": "ready_to_merge",
         "head_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
         "ci": {
           "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-          "url": "https://github.com/MajorDragonfly/voxelverse/pull/299/checks",
-          "status": "67success/1Windows_exportrunning",
-          "snapshot_at": "2026-12-01T22:02:01.964Z",
-          "gates": [
-            {
-              "name": "Godot validation gate",
-              "status": "completed",
-              "conclusion": "success",
-              "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-              "app": 15368,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46745707036/job/143021900739"
-            },
-            {
-              "name": "Environment render gate",
-              "status": "completed",
-              "conclusion": "success",
-              "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-              "app": 15368,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46745707044/job/143009665064"
-            },
-            {
-              "name": "Project dashboard gate",
-              "status": "completed",
-              "conclusion": "success",
-              "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-              "app": 15368,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46745707439/job/142994729533"
-            }
-          ],
-          "required_missing": "Desktop export gate;Windows job142999716127 stillrunning; no merge"
+          "status": "ALL69SUCCESS/fourOfficialGatesapp15368",
+          "snapshot_at": "2026-12-01T22:17:01.835Z",
+          "url": "https://github.com/MajorDragonfly/voxelverse/pull/299/checks"
         },
         "guidance_failure": {
           "job": 142923892272,
@@ -1219,7 +1201,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:11:05.883Z",
+    "updated_at": "2026-12-01T22:17:01.835Z",
     "last_projection_revision": 124
   }
 }

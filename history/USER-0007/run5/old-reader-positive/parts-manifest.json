@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "archive": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-originals.tar.gz",
+  "bytes": 1262307,
+  "sha256": "a11fe68ce58c8551cd50825c221a5f3b7e9a4faa144f08879001ddba7df3bdba",
+  "parts": [
+    {
+      "path": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-parts/part-01.bin",
+      "base64": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-parts/part-01.b64",
+      "bytes": 600000,
+      "base64_chars": 800000,
+      "sha256": "97fcb5d9cfe1f7519dbcc6116edec13b0cdad6e49384723f4f2ef8b1c9eb393c",
+      "git_blob_sha": "a1ff71f11125d72c478da6187d8f4ba7a3b2136e"
+    },
+    {
+      "path": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-parts/part-02.bin",
+      "base64": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-parts/part-02.b64",
+      "bytes": 600000,
+      "base64_chars": 800000,
+      "sha256": "702540c4c97c37e1b92e1f95d80952fa7aabc96737954252add78518ab8f7151",
+      "git_blob_sha": "122bd6189d3d5eb535ef71e2846560e5ee4e6186"
+    },
+    {
+      "path": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-parts/part-03.bin",
+      "base64": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-parts/part-03.b64",
+      "bytes": 62307,
+      "base64_chars": 83076,
+      "sha256": "d5d36972ce9da1a461fe2ae179eb1d3cb7deaa8c5e71d9b3fd44f42de8252f7f",
+      "git_blob_sha": "f5669cef5a1356452fbc63778cc7a450339fe568"
+    }
+  ],
+  "files_count": 18,
+  "members": [
+    {
+      "path": "run5-field-old-reader-full-userdata/frozen-cache-before.json",
+      "bytes": 83449,
+      "sha256": "c14d7ccd488def5680fd895af30af5a7e413982ba94d2d40e009fd38c9d35e0f"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/manifest.json",
+      "bytes": 5395,
+      "sha256": "5dca701b6ff511cd2cb0b0bf1c961f3b23f1bebf1b904097305b12c7489b1e9a"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/native-userdata-after.json",
+      "bytes": 281772,
+      "sha256": "c3dcd550ce5969625d022e7c0da99ac8bfb3bec561a895a77073ae670a2a0050"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/native-userdata-before.json",
+      "bytes": 281772,
+      "sha256": "c3dcd550ce5969625d022e7c0da99ac8bfb3bec561a895a77073ae670a2a0050"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/old-reader-host.jsonl",
+      "bytes": 5435,
+      "sha256": "7252de726aa243c34c085891882481720cc85f16f91b9ca867b899a993c5bf19"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/old-reader.log",
+      "bytes": 1890,
+      "sha256": "d863331a6272d8950fcc0488c6888b5df9e1d970e2954b9127d1624db05fc32d"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/run-start.json",
+      "bytes": 681,
+      "sha256": "15c72f79399a8f8575aad54a8c304df876be5548a3163b02f759f27e4ea6f6e5"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/source-files-end.jsonl",
+      "bytes": 2121059,
+      "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/source-files-start.jsonl",
+      "bytes": 2121059,
+      "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/isolated-user/actual-field-primary.json",
+      "bytes": 128257,
+      "sha256": "2480d9e6fa30ae0f2b47a76990e030c08132fd1425255fcd4d1cc6db1879ad87"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/isolated-user/actual-field-primary.json.bak",
+      "bytes": 121713,
+      "sha256": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/logs/godot2026-12-01T23.11.22.log",
+      "bytes": 5901,
+      "sha256": "36321c365b465a3370486b218a7015dbea3d777954cf017dcc45c3f247d20f58"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/logs/godot.log",
+      "bytes": 1868,
+      "sha256": "8e89a345cc5023c2bad043ca99bca3e4c13a8ed54446c0bad9126815b5a41b35"
+    },
+    {
+      "path": "run5-field-old-reader-positive-userdata-delta.json",
+      "bytes": 326653,
+      "sha256": "1acf606f831fb5609dd9df99bf51eec9233261c8f27b260aaeb8347be5ca4989"
+    },
+    {
+      "path": "field-validation-final46/old-reader-diagnostic-probe.gd",
+      "bytes": 3620,
+      "sha256": "5e40096c1bafd13ba71fd6e37e29bbf6c2956856d1bd72b12fc949239e4e22a3"
+    },
+    {
+      "path": "field-validation-final46/field-old-reader-full-userdata.py",
+      "bytes": 8063,
+      "sha256": "39cc5fd11f90334f2a44d0a652d98a5fb16de7009e756ad2b9bb4a1bedb04f36"
+    },
+    {
+      "path": "run5-field-old-reader-full-userdata-command.json",
+      "bytes": 1941,
+      "sha256": "736b5bee236c929809af2804f9cecd0dfe6a4263e58d035c44a627b7898177c8"
+    },
+    {
+      "path": "run5-field-old-reader-backup-forensics.json",
+      "bytes": 1544,
+      "sha256": "2eaa9ce2336b5d9116243dc8b87d1d03a86f9c0cf7b71d9012b82128956cde50"
+    }
+  ],
+  "userdata_delta": {
+    "base_archive_sha256": "7a9b5ef31192677fac8d7dd6d1143687648ccbc7840412e903cd58e554e6ee7d",
+    "base_archive_git": "history/USER-0007/run5/field-native-positive",
+    "base_inventory_files": 1252,
+    "unchanged_files": 1251,
+    "added": 3,
+    "modified": 1,
+    "removed": 0,
+    "map": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-positive-userdata-delta.json",
+    "map_sha256": "1acf606f831fb5609dd9df99bf51eec9233261c8f27b260aaeb8347be5ca4989"
+  },
+  "excluded": "916MB actual-old-project-copy (exact Git321/10042filehash inventory/cache proof preserved);1251 unchanged userdata base files referenced by exact durable Nativepositive archive7a9b5e and hashes. All actual added/modified bytes and removal map included.",
+  "actual_result": {
+    "passed": true,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/review_r32_02_host_slot.py",
+      "--project",
+      "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata/actual-old-project-copy",
+      "--output",
+      "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata/old-reader-host.jsonl",
+      "--label",
+      "M7-FIELD-01-actual-old-reader-copy",
+      "--",
+      "/tmp/voxelverse-validation-editor-izr8ebu0/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata/actual-old-project-copy",
+      "--script",
+      "/workspace/scratch/c2e0ac7bb64f/field-validation-final46/old-reader-diagnostic-probe.gd",
+      "--",
+      "--protected-primary",
+      "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata/isolated-user/actual-field-primary.json"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "timeout_seconds": 120,
+    "wall_seconds": 4.579,
+    "log_sha256": "d863331a6272d8950fcc0488c6888b5df9e1d970e2954b9127d1624db05fc32d",
+    "source": {
+      "schema": 1,
+      "start": {
+        "available": true,
+        "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+        "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+        "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+        "complete": true,
+        "file_count": 10042,
+        "bytes": 916291843,
+        "bytes_hashed": 916291843,
+        "seconds": 4.5015
+      },
+      "end": {
+        "available": true,
+        "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+        "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+        "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+        "complete": true,
+        "file_count": 10042,
+        "bytes": 916291843,
+        "bytes_hashed": 916291843,
+        "seconds": 1.3777
+      },
+      "status": "stable",
+      "reusable": true,
+      "manifests": {
+        "start": {
+          "path": "source-files-start.jsonl",
+          "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+        },
+        "end": {
+          "path": "source-files-end.jsonl",
+          "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+        }
+      },
+      "observations": [
+        {
+          "after": "actual old reader load/write refusal",
+          "source": {
+            "available": true,
+            "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+            "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+            "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+            "complete": true,
+            "file_count": 10042,
+            "bytes": 916291843,
+            "bytes_hashed": 916291843,
+            "seconds": 1.3777
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        }
+      ],
+      "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+    },
+    "actual_primary_source": "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/field-old-reader-primary.json",
+    "actual_compatible_backup_source": "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/field-old-reader-compatible.json",
+    "original_slot_sha256": {
+      "primary": "2480d9e6fa30ae0f2b47a76990e030c08132fd1425255fcd4d1cc6db1879ad87",
+      "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+    },
+    "after_slot_sha256": {
+      "primary": "2480d9e6fa30ae0f2b47a76990e030c08132fd1425255fcd4d1cc6db1879ad87",
+      "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+    },
+    "old_project_copy": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata/actual-old-project-copy",
+    "original_cache_unchanged": true,
+    "probe_sha256": "5e40096c1bafd13ba71fd6e37e29bbf6c2956856d1bd72b12fc949239e4e22a3",
+    "profile": "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata/isolated-user",
+    "native_userdata": {
+      "source_profile": "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native/isolated-user",
+      "files": 1252,
+      "bytes": 19802264,
+      "manifest_before": "native-userdata-before.json",
+      "manifest_after": "native-userdata-after.json",
+      "manifest_sha256": "c3dcd550ce5969625d022e7c0da99ac8bfb3bec561a895a77073ae670a2a0050",
+      "copy_exact_before_slot_override": true,
+      "original_profile_unchanged": true
+    },
+    "scope": "Actual unchanged321 source/cache copied from frozen old reader; complete authentic native userdata dependencies, real field7 primary and real6 backup bytes. Old SaveGameService must refuse load/fallback/write, import no state, preserve both byte streams. Frozen checkout/cache are read only."
+  },
+  "diagnostic": {
+    "backup_validation_problem": "",
+    "backup_unsupported": false,
+    "body_problem": "",
+    "root_blob_exists": true,
+    "old_schema": 6,
+    "primary_schema": 7,
+    "pass_marker": "CULTIVATED_FIELD_ACTUAL_OLD_READER_PASSED"
+  },
+  "userdata_reconstruction_verified": {
+    "actual_base_archive_sha256_verified": true,
+    "base_files": 1252,
+    "final_files": 1255,
+    "every_final_path_size_sha256_checked": true
+  }
+}
