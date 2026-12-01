@@ -55,6 +55,20 @@ func _run() -> void:
 	var stock: int = tribe.village().stock.wood
 	var panel: Node = tribe.panel._tabs.find_child("SiteFreight", true, false)
 	_expect(panel != null, "Missing playable shipment controls.")
+	# Select the new resource in the real UI and pass its identifier through
+	# SiteTransportRuntime. No flint is invented for this negative stock case.
+	var flint_index: int = Freight.Ledger.KINDS.find("flint")
+	_expect(flint_index >= 0 and panel._resource.item_count == Freight.Ledger.KINDS.size(), "Playable freight choices omit flint.")
+	_expect(not panel._resource.get_item_text(flint_index).contains("TRIBE_RESOURCE"), "Flint freight choice is not localized.")
+	var empty_flint_stock: Dictionary = tribe.village().stock.duplicate(true)
+	var empty_flint_job: Dictionary = tribe.body().get(Freight.FIELD, {}).duplicate(true)
+	_expect(empty_flint_stock.flint == 0, "Negative UI flint fixture must have no gathered flint.")
+	panel._resource.select(flint_index)
+	panel._amount.value = 1
+	panel._send.pressed.emit()
+	_expect(tribe.site_transport.message == "SITE_FREIGHT_STOCK", "Flint UI choice did not reach the real finite-stock command.")
+	_expect(tribe.village().stock == empty_flint_stock and tribe.body().get(Freight.FIELD, {}) == empty_flint_job, "Rejected flint UI command changed goods or freight.")
+	panel._resource.select(Freight.Ledger.KINDS.find("wood"))
 	panel._amount.value = 2
 	panel._send.pressed.emit()
 	_expect(Freight.active(tribe.body()), "Send control failed: " + tribe.site_transport.message + " / " + saves.last_error)

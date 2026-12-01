@@ -255,7 +255,7 @@ static func has_unsupported_contract(value: Variant) -> bool:
 	if int(value.get("schema", 0)) < 3 and value.get("stations") is Dictionary:
 		for key: Variant in value.stations:
 			if key not in STATIONS: return true
-	if value.get("freight") is Dictionary and value.freight.get("schema") != 1: return true
+	if value.get("freight") is Dictionary and value.freight.get("schema") != 1 and value.freight.get("schema") != 2: return true
 	if value.get("receipts") is Dictionary:
 		for receipt: Variant in value.receipts.values():
 			if Batch.unsupported(receipt): return true
