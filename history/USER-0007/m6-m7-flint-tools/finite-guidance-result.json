@@ -1,0 +1,237 @@
+{
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "source": {
+    "available": true,
+    "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+    "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+    "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+    "complete": true,
+    "file_count": 10032,
+    "bytes": 61231781,
+    "bytes_hashed": 61231781,
+    "seconds": 1.5467
+  },
+  "passed": true,
+  "execution": "headless_source_project",
+  "selected_tests": [
+    "int30_tribal_guidance_test",
+    "tribal_guidance_test"
+  ],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "user_data": "isolated_per_check"
+  },
+  "provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+      "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+      "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 61231781,
+      "bytes_hashed": 61231781,
+      "seconds": 1.5467
+    },
+    "end": {
+      "available": true,
+      "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+      "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+      "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 61231781,
+      "bytes_hashed": 61231781,
+      "seconds": 0.5968
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "9b5a3a9969f5dbaa18fd759359d5174d5c16d656a7baa50d5700f22a2e798870"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "9b5a3a9969f5dbaa18fd759359d5174d5c16d656a7baa50d5700f22a2e798870"
+      }
+    },
+    "observations": [
+      {
+        "after": "selection",
+        "source": {
+          "available": true,
+          "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 61231781,
+          "bytes_hashed": 0,
+          "seconds": 0.3734
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "source_contracts",
+        "source": {
+          "available": true,
+          "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 61231781,
+          "bytes_hashed": 0,
+          "seconds": 0.3824
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "int30_tribal_guidance_test",
+        "source": {
+          "available": true,
+          "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 61231781,
+          "bytes_hashed": 0,
+          "seconds": 0.3525
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "tribal_guidance_test",
+        "source": {
+          "available": true,
+          "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 61231781,
+          "bytes_hashed": 0,
+          "seconds": 0.3256
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "finish",
+        "source": {
+          "available": true,
+          "commit": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 61231781,
+          "bytes_hashed": 61231781,
+          "seconds": 0.5968
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "change_plan": null,
+  "checks": [
+    {
+      "name": "source_contracts",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.216,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work/tools/check_validation_contracts.py",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-finite-guidance/contracts.json"
+      ],
+      "log_sha256": "9eaaaab691a30a3e69606343358d22d1c26d8b253db0887fc62e70a60f49bdb9",
+      "process_passed": true,
+      "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "int30_tribal_guidance_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.933,
+      "command": [
+        "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+        "--script",
+        "res://tests/int30_tribal_guidance_test.gd"
+      ],
+      "log_sha256": "5473bb89cacb57874449d0281def1265a192f87b90b30a86d4d0374ad6ddca09",
+      "contract": "frontend_locale",
+      "process_passed": true,
+      "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "tribal_guidance_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.693,
+      "command": [
+        "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+        "--script",
+        "res://tests/tribal_guidance_test.gd"
+      ],
+      "log_sha256": "f7a7a6d97f493132e707fc0eb59ce0e7c55e342abf04353c15b70a7fdf36b7b5",
+      "contract": "frontend_locale",
+      "process_passed": true,
+      "source_sha256": "282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "source_integrity",
+      "kind": "source_provenance",
+      "passed": true,
+      "status": "stable",
+      "reusable_source": true
+    }
+  ]
+}
