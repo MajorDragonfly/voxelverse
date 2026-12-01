@@ -1,0 +1,105 @@
+{
+  "feature": "tribal-guidance",
+  "passed": false,
+  "records": [
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1920x1080x24",
+        "python3",
+        "tools/review_int30_tribal_guidance.py",
+        "--godot",
+        "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--mode",
+        "ui",
+        "--output",
+        "/tmp/int30-feature-tribal-guidance/ui"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1920x1080x24",
+        "python3",
+        "tools/review_int30_tribal_guidance.py",
+        "--godot",
+        "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--mode",
+        "world",
+        "--output",
+        "/tmp/int30-feature-tribal-guidance/world"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "combined_source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "20a9539430c136bad12f12739deedfe46d3d7898",
+      "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+      "source_sha256": "5d2f9d8f4a60b1208183088e82ffa956ebfd26a8b51752dd6d5be38913d0fd29",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 916158727,
+      "bytes_hashed": 916158727,
+      "seconds": 1.1887
+    },
+    "end": {
+      "available": true,
+      "commit": "20a9539430c136bad12f12739deedfe46d3d7898",
+      "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+      "source_sha256": "5d2f9d8f4a60b1208183088e82ffa956ebfd26a8b51752dd6d5be38913d0fd29",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 916158727,
+      "bytes_hashed": 916158727,
+      "seconds": 1.2764
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "5da953c357582998304c92d4d568d2cfaf7758eab24e625c8f090e21a3ab6f1b"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "5da953c357582998304c92d4d568d2cfaf7758eab24e625c8f090e21a3ab6f1b"
+      }
+    },
+    "observations": [
+      {
+        "after": "native_helpers",
+        "source": {
+          "available": true,
+          "commit": "20a9539430c136bad12f12739deedfe46d3d7898",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "5d2f9d8f4a60b1208183088e82ffa956ebfd26a8b51752dd6d5be38913d0fd29",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 916158727,
+          "bytes_hashed": 916158727,
+          "seconds": 1.2764
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "renderer": "gl_compatibility",
+  "scope": "Supplied native input and capture flows; software rendering, no target-PC or full-gate acceptance"
+}

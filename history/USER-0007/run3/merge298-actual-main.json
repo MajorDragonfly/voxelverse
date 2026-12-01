@@ -1,0 +1,40 @@
+{
+  "sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+  "node_id": "C_kwDOS4-9ctoAKDJjYWMxMWU5MTdhYTJiN2U2MDc2ZjkwMmM5ZWM5ZTk1NjQyMzllMDE",
+  "url": "https://api.github.com/repos/MajorDragonfly/voxelverse/git/commits/2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+  "html_url": "https://github.com/MajorDragonfly/voxelverse/commit/2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+  "author": {
+    "name": "MajorDragonfly",
+    "email": "lars_vdg@gmx.de",
+    "date": "2026-12-01T18:16:30Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-01T18:16:30Z"
+  },
+  "tree": {
+    "sha": "4071340cbc276bef41bcc14471fc967fe1933ea7",
+    "url": "https://api.github.com/repos/MajorDragonfly/voxelverse/git/trees/4071340cbc276bef41bcc14471fc967fe1933ea7"
+  },
+  "message": "Merge pull request #298 from MajorDragonfly/agent/neighbor-barter-20261201\n\nM6/M7: finite neighbor barter with walking deliveries and save recovery",
+  "parents": [
+    {
+      "sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+      "url": "https://api.github.com/repos/MajorDragonfly/voxelverse/git/commits/ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+      "html_url": "https://github.com/MajorDragonfly/voxelverse/commit/ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96"
+    },
+    {
+      "sha": "716939c36d4f7674b5e08e917d05c945d9fc5164",
+      "url": "https://api.github.com/repos/MajorDragonfly/voxelverse/git/commits/716939c36d4f7674b5e08e917d05c945d9fc5164",
+      "html_url": "https://github.com/MajorDragonfly/voxelverse/commit/716939c36d4f7674b5e08e917d05c945d9fc5164"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDw7+CRC1aQ7uu5UhlAAA1T0QAKKYmwtfaE0ohOuxCjBAoJz/\nqa5csiQ1aWHyo+QTC+br8MHbOO6Hw5bC8PNxJ/kmEDhPwrKsWW8l7FhBU4NptjNj\nEJGPImx/LCPdX/N382dOOTH7Pj6HdD5DX/fTvek8SLpvDdzd/fsjfkdK00tTvryq\nzkyE8U1+qvNOCAmC6J4eqS0V34Dmknkw8hlsTBKWczL5ISiSzpjYKKP4tKqZz7ge\nUmEDbmcNlo8Bg9vfm4GQINsqBY9afzT2vNidGTvIhdgFOoXaTRVcqx/jh95Mvbxn\nCmkEsf/Blxs3cObxlmnheLfnykFkejHxonn9g4pW3Rv+rJz3tiP5jlj3X0bxeAyZ\nYwWwe7eClnJONCSZJzsh+2DBfx+qLd/rJRr0ThnJ5KKlS2wqblz+pw8EnIhHI1bj\n7tuPTSwDQH17buODrK9ng1sw0YC1fHEh/JK92jzXPIWH0avznhib0+6q/hpvGON2\n6mxkIyLQWLudWwwVDNLeQUdr5b+PYPZeUq8pHLmpFjFwUPQY17AojN1m1CbrlEza\n6x3EPOm5fF/9eMrpEEvbPzJjCC+TiQ/pVDqjDXO0W7IfsdMC9MBOHCzixPMU7olu\nwTzmSaNOnhe7U5fiIclHt1cDZmonhJO/RNt6Cf0MSk8xnX/SgCGJet42tPU77jsT\nQ8xmc4WYuMHDvT9vvazh\n=m0sU\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 4071340cbc276bef41bcc14471fc967fe1933ea7\nparent ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96\nparent 716939c36d4f7674b5e08e917d05c945d9fc5164\nauthor MajorDragonfly <lars_vdg@gmx.de> 1796148990 +0100\ncommitter GitHub <noreply@github.com> 1796148990 +0100\n\nMerge pull request #298 from MajorDragonfly/agent/neighbor-barter-20261201\n\nM6/M7: finite neighbor barter with walking deliveries and save recovery",
+    "verified_at": "2026-12-01T18:16:31Z"
+  }
+}

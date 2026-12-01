@@ -1,0 +1,26 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+INT30_GUIDANCE_SETUP: preparing real scene resources (not a cold-start benchmark)
+INT30_GUIDANCE_SETUP: title ready
+INT30_GUIDANCE_SETUP: load finished=true trace={"context":{"body_id":"body_13e9597aba47e67dee980839056aec30","resource_cached":true,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":983.314,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":28.907,"phase":"state_settle","start_ms":983.314},{"completed":true,"duration_ms":0.745,"phase":"threaded_load","start_ms":1012.221},{"completed":true,"duration_ms":0.324,"phase":"scene_instantiation","start_ms":1012.966},{"completed":true,"duration_ms":26657.52,"phase":"scene_ready","start_ms":1013.29},{"completed":true,"duration_ms":1757.97,"phase":"start_terrain","start_ms":27670.81},{"completed":true,"duration_ms":0.291,"phase":"arrival","start_ms":29428.78}],"sequence":1,"status":"ready","total_ms":29429.071}
+INT30_GUIDANCE_WORLD_STAGE: 01-no-selection-de
+INT30_GUIDANCE_WORLD_STAGE: 02-selected-de
+INT30_GUIDANCE_WORLD_STAGE: 03-rejected-order-de
+INT30_GUIDANCE_WORLD_STAGE: 04-blocked-route-de
+INT30_GUIDANCE_WORLD_STAGE: 05-cargo-in-transit-de
+INT30_GUIDANCE_WORLD_STAGE: 06-empty-pantry-de
+INT30_GUIDANCE_WORLD_STAGE: 07-food-ready-de
+INT30_GUIDANCE_WORLD_STAGE: 08-missing-materials-de
+INT30_GUIDANCE_WORK_TIMEOUT: {"members":[{"blocked":false,"cargo":"","id":"object_d1164e0e570259ffee5be70ab40ab311","order":"food","position":{"body_id":"body_13e9597aba47e67dee980839056aec30","face":0,"height":25.5143231321126,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000867155175555165,"v":-0.87999834684464},"stage":"outbound","work":0.0},{"blocked":false,"cargo":"","id":"object_e00c780e95aa0687e59f4d5d8f185bd9","order":"wait","position":{"body_id":"body_13e9597aba47e67dee980839056aec30","face":0,"height":25.4958792496473,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000290178732041154,"v":-0.880000394966109},"stage":"outbound","work":0.0},{"blocked":false,"cargo":"","id":"object_4221812d0d1ed665467c0504656be02b","order":"wait","position":{"body_id":"body_13e9597aba47e67dee980839056aec30","face":0,"height":25.495362973772,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000522704860599733,"v":-0.880000696277353},"stage":"outbound","work":0.0}],"physics_s":25.0,"project":{},"selected":["object_d1164e0e570259ffee5be70ab40ab311","object_e00c780e95aa0687e59f4d5d8f185bd9","object_4221812d0d1ed665467c0504656be02b"],"stage":"tool completion","status":"Es fehlen eingelagerte Materialien: 2 Feuerstein.","wall_ms":25784}
+TRIBAL_TUTORIAL_CHECK_FAILED: Actual work did not finish: tool completion
+ERROR: Actual work did not finish: tool completion
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:142)
+       [2] _wait_work (res://tests/int30_tribal_guidance_world_test.gd:251)
+       [3] _until (res://tests/tribal_playtest_test.gd:149)
+{"failures":["Actual work did not finish: tool completion"],"passed":false,"test":"tribal_playtest"}

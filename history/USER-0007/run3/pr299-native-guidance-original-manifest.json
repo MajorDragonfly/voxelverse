@@ -1,0 +1,46 @@
+{
+  "zip_sha256": "1b0820cff3b55bc3934a171c3f546a7d72ff409e7357fbcc6629e4d6062ad55d",
+  "zip_bytes": 8218303,
+  "parts": [
+    {
+      "name": "pr299-native-guidance-original.zip.part1",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "72cc11321d89a8299042daf06cde7b986caf22a7ff765aac1bd9acfce5cc4c10",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/pr299-native-guidance-original.zip.part1.b64",
+      "blob": "4e639f48660dfdd55c3e4d0813b178d8353d66a1"
+    },
+    {
+      "name": "pr299-native-guidance-original.zip.part2",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "fb783232cdadddc06604bbf2860dc314aa9893bf1228ba6b943966ae8ffef402",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/pr299-native-guidance-original.zip.part2.b64",
+      "blob": "ddbf8702309c9e319ec99ed31f7d79f2be49b810"
+    },
+    {
+      "name": "pr299-native-guidance-original.zip.part3",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "8f1b17654aa1b99f91316c36d6ce60d4bbb27e9c87173a145fced678f11387ad",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/pr299-native-guidance-original.zip.part3.b64",
+      "blob": "2246a902e607166a2c290dd6c1918b1dc8beec5f"
+    },
+    {
+      "name": "pr299-native-guidance-original.zip.part4",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "570e1f95a8b55e88b2265c12181f2fc3159f4fc1fe641c24390972f54ab76efe",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/pr299-native-guidance-original.zip.part4.b64",
+      "blob": "3c7b81870e804dc6e059ec4a6cc93cb1fb6a1ec9"
+    },
+    {
+      "name": "pr299-native-guidance-original.zip.part5",
+      "bytes": 218303,
+      "chars": 291072,
+      "sha256": "904c244d28b0318c7299ac139702cffacb800a73918970039f36ad352e733d0b",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/pr299-native-guidance-original.zip.part5.b64",
+      "blob": "19d1bce907c4ab76213377747e78627715d4c27f"
+    }
+  ]
+}

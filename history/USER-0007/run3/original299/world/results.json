@@ -1,0 +1,110 @@
+{
+  "passed": false,
+  "fixture": "world",
+  "renderer": "gl_compatibility",
+  "command": [
+    "/tmp/voxelverse-validation-editor-9nj0_rte/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/home/runner/work/voxelverse/voxelverse",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/int30_tribal_guidance_world_test.gd",
+    "--",
+    "--capture",
+    "/tmp/int30-feature-tribal-guidance/world"
+  ],
+  "exit_code": 1,
+  "screenshots": {
+    "05-cargo-in-transit-de.png": "b3a4af1165553e4bf9d1271749cb40f8ebba734dce2e7e4e86b77163b54e1da6",
+    "03-rejected-order-de.png": "98509bfd63bb7d2ee3575bae91403995cd234fc8ed941955a36bd6633b87b51d",
+    "02-selected-de.png": "0ea26f776625e51bc68fb5834982f9186072b7354b429bad6820031e0dba3f14",
+    "07-food-ready-de.png": "f3a33a1ac15fe6dd778b9d60b373fd3bd83fa3b45d20610827d51284a9dc3274",
+    "04-blocked-route-de.png": "2ea670b47158a03036d5e660746066d8bf1c5c035e3595bebfd270de50d8034e",
+    "08-missing-materials-de.png": "bc57a0e719ad1968f8431ffe6baff1db63cc063cccd4885c1def8879902698e6",
+    "06-empty-pantry-de.png": "95d71265863687501c74788055a19a3f8ab6efff3bb7c14c88274fb2415d930f",
+    "01-no-selection-de.png": "bb7065b38fa97390b24485d668f008290aa03d8938ed5d168fb864773222cdd3"
+  },
+  "missing": [
+    "09-valid-preview-de.png",
+    "10-reserved-site-materials-de.png",
+    "11-paused-construction-de.png",
+    "12-resumed-help-de.png",
+    "help-context-de.png",
+    "help-context-en.png",
+    "layout-de-1280-150.png",
+    "layout-de-1920-150.png",
+    "layout-de-800-150.png",
+    "layout-en-1280-150.png",
+    "layout-en-1920-150.png",
+    "layout-en-800-150.png"
+  ],
+  "capture_policy": "Actual 3D world rasterized at capture boundaries; physics and GUI live throughout",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "log_sha256": "1e3bca122d008476bd97459a95e94bfb1dbb8a3e62e89c93b0c8ae448fe9e775",
+  "source_provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "20a9539430c136bad12f12739deedfe46d3d7898",
+      "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+      "source_sha256": "5d2f9d8f4a60b1208183088e82ffa956ebfd26a8b51752dd6d5be38913d0fd29",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 916158727,
+      "bytes_hashed": 916158727,
+      "seconds": 1.171
+    },
+    "end": {
+      "available": true,
+      "commit": "20a9539430c136bad12f12739deedfe46d3d7898",
+      "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+      "source_sha256": "5d2f9d8f4a60b1208183088e82ffa956ebfd26a8b51752dd6d5be38913d0fd29",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 916158727,
+      "bytes_hashed": 916158727,
+      "seconds": 1.1357
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "5da953c357582998304c92d4d568d2cfaf7758eab24e625c8f090e21a3ab6f1b"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "5da953c357582998304c92d4d568d2cfaf7758eab24e625c8f090e21a3ab6f1b"
+      }
+    },
+    "observations": [
+      {
+        "after": "render",
+        "source": {
+          "available": true,
+          "commit": "20a9539430c136bad12f12739deedfe46d3d7898",
+          "tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "d1bd4f02dfa8fbe7bcb98e86542fbbc553191d5b627c2f5b490282e2c300edf7",
+          "source_sha256": "5d2f9d8f4a60b1208183088e82ffa956ebfd26a8b51752dd6d5be38913d0fd29",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 916158727,
+          "bytes_hashed": 916158727,
+          "seconds": 1.1357
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  }
+}

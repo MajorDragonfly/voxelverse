@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 74,
+  "revision": 75,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:14:05.695Z",
   "next_task_number": 8,
@@ -35,8 +35,8 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
-      "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-      "head_sha": "e6392e02842c0ac18a7acbae2500f35972bb541d",
+      "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+      "head_sha": "5918affba5433b258e4a76b1fc8ad72fff10aaf2",
       "pr": 299,
       "checkpoint": "M6/M7: EndlicherNachbarhandel PR298 nach49/49Checks undvieroffiziellenGates tatsächlichals2cac11e/Tree4071340inmainintegriert undElterngeprüft. Spieler kann vorhandenesHolzphysischgegenvorhandeneNahrungtauschenundheimbringen. AktiverWerkzeugstandPR299weiteroffen; dessenabgeleiteterINT30-Nativwelttestüberschreibt_RunundübersprangdieechteFlintvorbereitung. KonkreterEin-Datei-Fix5269fea/Tree8bc58e lokalgesichert, gezieltefrischeImport-/Weltprüfungläuft; keineursprünglichenStufen/Budgetsabgeschwächt. NeueMainbasiswirdnachisolierterPrüfungintegriert. GanzeKampagneM7–M10/ZielPCbleibenoffen.",
       "blocker": null,
@@ -147,16 +147,16 @@
         },
         {
           "id": "M6-M7-FLINT-TOOLS",
-          "status": "waiting_ci",
+          "status": "in_progress",
           "goal": "Vorhandenen gesammelten Feuerstein+Holz im regulären Werkzeugbau physisch liefern/verarbeiten; Altwerkzeuge und bezahlte Altprojekte erhalten",
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit. Aktueller Test-only2b0/remote981b: tribal_guidance_world_test PASS179.273s bei420sOriginalgrenze; alle11Meilensteine, echte2finiteFlints, Save/Restart/Rollback/UI erhalten. Native277.647s bleibt exakt9d/Tree4621; danach nur bisher unbenutzter Tutorial-Test geändert. Abschließende konkreteReviewkorrektur eb8d287/remotee6392e0/Tree dcc8a198: echte finiteQuelle/Arbeitsreiter/Arbeiterhinzufügung statt erfundenemFlintauftrag. int30_tribal_guidance_test179Kontrollen2.933s und tribal_guidance_test5.693s bestanden, SourceRun stabil282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4. Keine neue native Gesamt-/Ziel-PC-Abnahme behauptet.",
-          "next": "GezieltebestehendeINT30World-Prüfungabnehmen, actualmain2cac11e konfliktbewusstintegrieren; danachaktuellenHeadveröffentlichenunddessenGesamtCIübernehmen. KeineanderenlaufendenFullchecksduplizieren.",
+          "next": "Aktuellen7ab1a8-Tree einmal im bestehendennativenINT30Weltvertrag prüfen: alle20Originalansichten/12Aktionen/HelpDEEN/6Layouts+PauseSpeichernFortsetzung. TatsächlicheMergequelle/Hashes undOriginalbilder sichern. VieraktuelleoffizielleGates+erforderlicheFachprüfungen/Reviews vorÜbernahme; alte121sHeadlessquelle separat.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
-          "head_sha": "e6392e02842c0ac18a7acbae2500f35972bb541d",
-          "local_head_sha": "eb8d287c635ddd5936a6c152722f188041bedf1a",
-          "current_tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
+          "head_sha": "5918affba5433b258e4a76b1fc8ad72fff10aaf2",
+          "local_head_sha": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
+          "current_tree": "7ab1a8d0b364fa6aecc58b683d363f0cad2eb559",
           "validation_paths": [
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-checks-guards",
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial",
@@ -311,6 +311,19 @@
             "basis": "e6392e02842c0ac18a7acbae2500f35972bb541d",
             "published": false,
             "validation": "EinefrischeImport-/bestehendeINT30Weltprüfungläuft; keineNativefreigabe. AlterRunnerlogbestätigtnurUIhelper0/worldhelper1, konkreteinnereAssertionnichtgeliefert."
+          },
+          "integration_base_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+          "derived_tutorial_repair": {
+            "candidate_head": "b8445fc4081aad83e98eecf57c65033ba1176068",
+            "candidate_tree": "8bc58ec45e49f758c97b69bd7e608ff7878e6f08",
+            "local_candidate": "5269fea2b097f65da0c130f20f2897a2756f4ac8",
+            "passed_headless": true,
+            "seconds": 121.543,
+            "source_sha256": "81bbb2d04df8da1b88c459cdbed9212e0f3e6551cdd7540621322187a063d10e",
+            "log_sha256": "9481408f0e1f98a48dd3448b68505ea2038abb0607769ddf9ad2190b767dcdd7",
+            "original_ci_job": 142864060002,
+            "originals": "history/USER-0007/run3/pr299-native-guidance-original-manifest.json",
+            "native_current_tree_pending": true
           }
         }
       ],
