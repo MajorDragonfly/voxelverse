@@ -1,0 +1,49 @@
+{
+  "bytes": 456988,
+  "chars": 609320,
+  "sha256": "746bf92257c07638eef6ee44627cd0f41ffdcaeaf85916fbde2782dc494e4c55",
+  "overall_passed": false,
+  "source": {
+    "available": true,
+    "commit": "d2c28bfab0d6c530337d50d0ecbadef046235982",
+    "tree": "cfbf74e3ec4bf2098cf34fa90adac92ed138dd0f",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "707bcf7f3a638cc9b93567362ff0670749bfca122240c819c05546187c92bf27",
+    "source_sha256": "ae4fbe1fdeae9b5305c41f49652093f8c9b16023ce7c6362ff9011e90233fade",
+    "complete": true,
+    "file_count": 10032,
+    "bytes": 61224036,
+    "bytes_hashed": 61224036,
+    "seconds": 0.6298
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.166,
+      "exit_code": 0,
+      "log_sha256": "929ff34f277201aa832710f38b68d6e15daf722bdf394346fa0243412683c91f"
+    },
+    {
+      "name": "int30_tribal_guidance_test",
+      "passed": true,
+      "seconds": 3.041,
+      "exit_code": 0,
+      "log_sha256": "471ad20fda991c87a2a1a65204552532c0c58256e79f061d16b2b4e24647180c"
+    },
+    {
+      "name": "spherical_gameplay_test",
+      "passed": false,
+      "seconds": 900.042,
+      "exit_code": 124,
+      "log_sha256": "838c47d09a3de30773ea85698dc4b3eb1d3ccbf74df8555765b557b4db0c5d34"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "exit_code": null,
+      "log_sha256": null
+    }
+  ]
+}

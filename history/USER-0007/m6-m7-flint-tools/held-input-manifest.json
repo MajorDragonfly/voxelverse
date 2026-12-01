@@ -1,0 +1,8 @@
+{
+  "bytes": 978830,
+  "chars": 1305108,
+  "sha256": "79bf97b692880914bd33d0c79ccc99c5799555ce461852100578c80468c11fd3",
+  "held_primary_sha256": "686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6",
+  "completed_primary_sha256": "1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550",
+  "scope": "Complete original held test profile with all regional content blobs, plus original completed slot and capture provenance. Both source files unchanged; held is exact actual backup copied as primary, no state edits."
+}
