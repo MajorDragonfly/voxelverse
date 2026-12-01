@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 95,
+  "revision": 96,
   "paused": false,
-  "intake_since_utc": "2026-12-01T19:43:38Z",
+  "intake_since_utc": "2026-12-01T19:58:03Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
-      "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
+      "head_sha": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
       "pr": 299,
-      "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common exact749181 publishedtoPR299; currentfullCI46725960940/guidance46725961306/frontend46725961206 running, fourgates/currentreviews+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen. Environment becameunavailable19:26UTC duringf238nativeworld: UNVERIFIED infrastructure-interrupted, not productfail/pass; host-end/locksunknown. Workbenchbundle/fivegreens/harnessdurable. Common749181 fullCI continuesonGitHub, nofailedchecks asof19:26:48; dashboardgatepassed.",
+      "checkpoint": "M6/M7: acceptedmain2cac/#298 unchanged. CommonPR299 nowpublished5989d3a(tree1673), sameTreeasfrozenlocal5989a50; includesreal8sresidentworkbench, commonfinite3wood2flinttool/freight, ownedtacticalpauseguidancefix and4actualscene-exitlocaleconsumer repairs. Static304/18/catalog2804/hygiene251tooltests+dashboardchecks passed. Actualf238nativefailed420+detachedlocaleerrors; sixpartialviews/validmidjob retained, nocold/completionaccepted. Optionalnativecapturecounter retainsallphysics/input/assertions/coldnative/420 andforcesfull3D8frames. Newcurrenttree runtime/fullCI pending. TargetPC/M7–M10 open.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:51:35Z",
+      "updated_at": "2026-12-01T20:04:40Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -570,20 +570,20 @@
           "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown."
         }
       ],
-      "next_step": "Complete boundedscene-exit/languagecallbackfix andactualnativeprobecostfix withoutbudgets/assertion changes. Freezecombinedsource; freshimport+2guidanceheadless+originalUI14/world22native andactualbench sphere/coldrestart420. Existing749CIcannotauthorize newtree; fullcurrentheadgates/reviews/expectedmerge+mainverification required.",
+      "next_step": "Onefreshfinalcombinedimport then9namedheadless regressions+originalnativeUI14/world22helpers900each; afterHOSTEND actualbench native420/coldchild8views reusefullverifiedsameimport; currentfullCI/fourofficialgates/reviews/base+expectedheadmerge mainverification remainrequired.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
         "base_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
-        "code_snapshot": "208ab868f8f988d8f87c8e2709b724ac58471ddd",
-        "candidate_commit": "749181de322d8331849623ea3cb5f056b2afc4fe",
-        "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
-        "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+        "code_snapshot": "8ffe0352be5f84f8d0495b7efb3b8a605c3e6dd8",
+        "candidate_commit": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
+        "local_commit": "5989a50cb6261d796ab4ddde42310417bf738214",
+        "tree": "1673afabb40098ae0efcf3f28a098e6bb8ae54b6",
         "ref_updated": true,
         "static_passed": "302Tests/18Verträge/Katalog2793/2+Dashboardkonsistenz/18Tooltests. NativeGemeinsamabnahmestehtaus.",
-        "next": "Publish exact prepared common749181/treea458 to PR299 once guarded; consume current-head full CI including22guidanceviews/fourofficialgates/reviews before expected-headmerge+mainverification. Independently execute frozenf238 workbench real sphere native420 after host slot free.",
+        "next": "Onefreshfinalcombinedimport then9namedheadless regressions+originalnativeUI14/world22helpers900each; afterHOSTEND actualbench native420/coldchild8views reusefullverifiedsameimport; currentfullCI/fourofficialgates/reviews/base+expectedheadmerge mainverification remainrequired.",
         "native_flint": {
           "passed": true,
           "seconds": 313.325,
@@ -623,17 +623,12 @@
             "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
           }
         },
-        "status": "waiting_ci",
-        "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
+        "status": "waiting_ci_and_targeted_acceptance",
+        "head_sha": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
         "ci": {
-          "source": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725960940",
-          "pause_frontend": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961206",
-          "guidance22": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961306",
-          "last_observed_at": "2026-12-01T19:28:41Z",
-          "count": 63,
-          "success_count": 14,
-          "failed_count": 0,
-          "snapshot": "history/USER-0007/run3/common-current-ci-handoff.json"
+          "head": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
+          "url": "https://github.com/MajorDragonfly/voxelverse/pull/299/checks",
+          "status": "new currentheadfullCIstarted; consume, do not manuallyduplicatefullsuite"
         },
         "guidance_failure": {
           "job": 142923892272,
@@ -656,11 +651,12 @@
             "files": 2,
             "scope": "Ownership-specific card read-onlyrefresh + meaningfulDEENowned/nonownedpause regression; no engine proof yet. Will validate finalcombinedcode instead of duplicating standalonefulltest."
           }
-        }
+        },
+        "current_tree_proof": "No successful runtime evidence yet on1673tree. Older313/420freight and383pause are scopedonlypreviousa458tree."
       },
       "combined_craft_candidate": {
-        "head": "e5140e9e15b59fe95e4b68591ff39c9403693d46",
-        "tree": "4b2ecbe71e9570f10d6bb117c24aea6137963b47",
+        "head": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
+        "tree": "1673afabb40098ae0efcf3f28a098e6bb8ae54b6",
         "branch": "agent/r4-bench-common",
         "worktree": "run4-bench-common",
         "common_parent": "749181de322d8331849623ea3cb5f056b2afc4fe",
@@ -670,10 +666,49 @@
         "static": "304tests/18contracts/2804messages/2languages; hygienePASS,251Python toolingtestsPASS(7skip)",
         "source_bundle": "history/USER-0007/run4/combined-code-e514.bundle",
         "source_bundle_sha256": "cccf1d09c4f21a0c0798b29afb92a4d00f4afb6ea5ace3511e6f8779ebe6c96a",
-        "acceptance": "UNTESTEDfinalintegration; lifecycle/capturecounterfix pending beforeengine. Samecodeparent e514 preserved; sixmetadata child reviewedsource-only/dashboard18tests, percentagesunchanged.",
+        "acceptance": "UNTESTEDcurrentintegration. Privatef238negativeactualERRORand420timeoutretained. Targetedcounterplannedhere only, allsourcefrozen; no oldsource runtimepasspromoted.",
         "guidance_harness_sha256": "3d18b45561e5a35947d108195250f88b499ccd160e5643af8a6ba005f0c2b16a",
-        "metadata_head": "dc2a096040faf6d97823adccdb6c7a1947e67e15",
-        "metadata_tree": "1d27493f1bfdfc38abef683f868541bf41a5602c"
+        "metadata_head": "5989a50cb6261d796ab4ddde42310417bf738214",
+        "metadata_tree": "1673afabb40098ae0efcf3f28a098e6bb8ae54b6",
+        "local_head": "5989a50cb6261d796ab4ddde42310417bf738214",
+        "code_snapshot": "8ffe0352be5f84f8d0495b7efb3b8a605c3e6dd8",
+        "published": true
+      },
+      "targeted_acceptance": {
+        "status": "starting",
+        "local_head": "5989a50cb6261d796ab4ddde42310417bf738214",
+        "remote_head": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
+        "tree": "1673afabb40098ae0efcf3f28a098e6bb8ae54b6",
+        "source_worktree": "run4-bench-common",
+        "guidance_harness_sha256": "45011de9c87c5c64bb511789c9899245a5d6fc929c00a97f4bcc4fdbd056c995",
+        "headless_tests": [
+          "int30_tribal_guidance_test",
+          "int30_tribal_guidance_ui_test",
+          "behavior_skill_tree_test",
+          "home_group_test",
+          "world_map_test",
+          "equipment_workbench_test",
+          "r33_06_equipment_model_test",
+          "r33_06_equipment_lifecycle_test",
+          "r33_07_extreme_weather_test"
+        ],
+        "native_guidance": {
+          "ui_views": 14,
+          "world_views": 22,
+          "budget_each": 900
+        },
+        "native_bench": {
+          "budget": 420,
+          "views": 8,
+          "child": "actualnative",
+          "harness_sha256": "05a70e0811ad36598a21102e59bdf1ff573311b8bab33e6bb2d8c3b7cf586f71",
+          "start_only_after": "Guidance HOSTEND, checkpoint and SourceRun import reuse fullmanifest equality"
+        },
+        "locks": [
+          "/tmp/voxelverse-heavy.lock",
+          "/tmp/voxelverse-r32-db514e109ac6-heavy.lock",
+          "/tmp/voxelverse-r32-725e51586891-heavy.lock"
+        ]
       }
     }
   ],
