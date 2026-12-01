@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 121,
+  "revision": 122,
   "paused": false,
-  "intake_since_utc": "2026-12-01T21:30:46.179Z",
+  "intake_since_utc": "2026-12-01T21:48:56.542Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-field-01",
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-      "head_sha": "14385da46c48a72053c16a73a9b84385fe2a4848",
+      "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
       "pr": null,
-      "checkpoint": "M7fieldcurrent14385/tree8dfb actualmodelPASS4.496 withcold/food/preciseactualsave. Newfixtureproblemsresolvedandallnegativespreserved, no furthermodelretry. Nativeordinaryfield420/4DEENviews+actualcold+actualrouteexportcopyconsumer startsaftercheckpoint, currentfreshimportreused. 13earlierconsumersretain63efscope/runtimeunchanged; currentwholeCI/merge/targetPCstillrequired. PR299wholeCIpending.",
+      "checkpoint": "M7regularfieldactualpartial→NATIVEcold8cells/futureguard/reload/4viewsallpassedcomponents; overallfirstNativeNEGATIVE333.764soleoverloadedwood12fixture. StagedplayablematerialprocurementTESTONLYfixed current74df/tree0ee, costsunchanged/all45/25/420guardskept; import-only now thenactualnativecounter2. Currentmodel4.496pass remains8dfbscope, no repeatedmodel. PR29965checksSUCCESS/2running,current4gatesnotallready.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:38:44.354Z",
+      "updated_at": "2026-12-01T21:48:56.542Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -680,23 +680,19 @@
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
           "next": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
           "updated_at": "2026-12-01T21:02:06Z",
-          "head_sha": "14385da46c48a72053c16a73a9b84385fe2a4848",
-          "local_head_sha": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
-          "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+          "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
+          "local_head_sha": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
           "dependency_pr": 299,
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "ActualcurrentmodelPASS4.496;checkpoint_before_actual_native_field420+4views/nativecold+actualexportcopyconsumer",
-            "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+            "status": "checkpoint_before_staged_material_import_then_native_counter2",
+            "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
             "file_count": 10048,
             "missing": 0,
-            "bytes": 916342298,
-            "changes": "ONEtestfileonly/productionunchanged;logicalEXACTsetmembershipmatchesactualJSONtypes/order;all7scalar+schema/cold/Farassertionsretained",
-            "focused_tests": [
-              "cultivated_field_test"
-            ],
-            "retry_limit": "FINALsecondretryofdistinctcontainerassert; iffailingarchiveblockerandSTOPmodelrestarts.",
+            "bytes": 916343966,
+            "changes": "ONLYworldtestprocurement: originalbench8wood4stone→actualsharedtool+garden→publicwooduntilpersonalrecipe3stock→allcarriershome→actualpersonalcraft. Scalaractualpaidcostchecks3+4+3wood/1+2stone/2finiteflint; no freeinputs andovershootcargoallowed. All45/25/420guardsretained, currentmodelunchangedNOrepeat.",
             "import_budget": 180,
             "art_budget": 120,
             "native_budget": 420
@@ -765,6 +761,22 @@
             "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
             "source_reusable": true,
             "scope": "Currentmodelactualcold/soilarrival/pause/exclusivity/saveversions/exactactualAtomicwholecontext/originalanchor+allscalars/foodregenpickupstock/Farownership passed. Previous13consumersretainoriginal63efscope; productionunchanged, wholecurrentCIstillrequired."
+          },
+          "native_counter1": {
+            "head": "14385da46c48a72053c16a73a9b84385fe2a4848",
+            "local_head": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+            "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+            "passed": false,
+            "seconds": 333.764,
+            "deadline": 420,
+            "timed_out": false,
+            "only_failure": "InitialNEWfixture wood12/45s didnotdeliver12 (wall45.173/physics25.717); requiredpaidrecipes10wood3stone2flint. NOotherSCRIPTERROR/functionassert failure.",
+            "actual_components": "Real sharedtool/garden/personaltool/equip/partialsoil1.0167+DEENviews+actualpublic8endpointsexport/Farcopy8complete+NATIVEcoldall8/max1.25+futureprimarybeforebackup+completedreload allpassed; originaloverallnegative retained.",
+            "views": 4,
+            "root_visual_review": "partialDE +completeEN Soil8/8 Work100% +25% labels readable; agentother3/all4readable, nighttimecompletionbuttargetnotclipped.",
+            "real_saves_retained": true,
+            "old_reader": "notstarted: existingharnesscorrectlyrequiresnativeoverallPASS; no gatewaiver.",
+            "originals_pending": "12892823bytes SHAd8450e93c089709ba49cfe2517319b0e0f52662c1566b05a3141d6a7ebaef73e/19parts uploading"
           }
         }
       ],
@@ -1089,6 +1101,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:38:44.354Z"
+    "updated_at": "2026-12-01T21:48:56.542Z"
   }
 }
