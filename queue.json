@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 141,
+  "revision": 142,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651 accepted. FieldPR300f68863success/2runninglastread,no failures. D4nativecounter2negative420s afterrealpaidstations; recipewood/fiberpreparation+incorrectrenewablewoodcounter+testcascadefixedONLYtest,current85783/8a0published. ActualD4gameplaynotaccepted; nativecounter3next. 14productionconsumersstillscopedPASSpriorTree421.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:17:58Z",
+      "updated_at": "2026-12-01T23:23:42Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -890,7 +890,7 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Actual currenttest-only Tree8a0 freshimport thennative420; no duplicate14consumerfullrun on unchangedproduction. Two distinctdiagnosedfixturefailuresfixed, notblindunchangedretry.",
+          "next": "Combinewarehouse/legacycompat+derivedstriporder/2xnewplow model/runtime; Rootcheckpointcleanactualcommit beforefresh14/native. Currentsourcebranchremains85783/8a0; productionrepairWIPnotpublishedyet.",
           "branch": "feature/d4-plow-recovered-20261201",
           "head_sha": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
@@ -1114,7 +1114,7 @@
             "unchanged": true
           },
           "native": {
-            "status": "running_counter3",
+            "status": "counter3_failed_actual_craft",
             "limit_seconds": 420,
             "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
             "changes": "TESTONLYclosestvalidpublicsites; actualpoststationwoodstockincrease+finitesourcedecrease; food6→fiber2→food12(final12retained); renewablefiberproductionrequired; actualdiagnostics/failfastincludingpaidbuild. Allproductcosts/rates/45guards/global420UNCHANGED.",
@@ -1186,10 +1186,31 @@
             "import_seconds": 6.736,
             "art_seconds": 5.183,
             "source_reusable": true
+          },
+          "native_counter3": {
+            "passed": false,
+            "exit_code": 1,
+            "timed_out": false,
+            "wall_seconds": 262.997,
+            "tested_tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
+            "log_sha256": "e3a2259291aa32de3ceda7d0b62c912d059fe5ccc52eabe8cb397014e8740fcb",
+            "source_reusable": true,
+            "images": 0,
+            "actual_scope": "ALLordinaryprerequisitesPASS; normalwoodsource27→24/stock5→6, food6/fiber2/finalfood12, bothactualpaidplacedstations. PaidplowALL4wood2fiberphysicallydelivered; progress6.833/15after45.126wall/32.25physics, no blocks. NOanimal/plowsoil/coldaccepted.",
+            "originals_pending": "history/USER-0007/d4/native-counter3-originals/",
+            "cause": "Portableimplementinitialcraftatgardenunnecessarilyaddsrepeatedwarehousehaulingbefore15swork. Originaldesign intendedwarehouse/workbench. Actualtimingnot a reason to relaxguard."
+          },
+          "product_repair": {
+            "status": "implementing_separate_owned_branches",
+            "basis_local": "31be0d095cfad8e5351f0525b162f5a434c6b79b",
+            "basis_public": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
+            "goal": "Craftportableplowattheintendedexistingwarehouse/workbench; preserveolderexperimentalactivegardenprojectpositions. Finishnewplowdesignuseful2xcutting+continuousphysicaltwo-cellfurrows beforewide safeturns.",
+            "contracts": "NewplowONLY2xproposeddesign; same8workcells/identity/25%growthcap; normalmanualcultivation unchanged;4wood2fiber/15simsecunchanged; allfreshdualactor/harness/ground/frontierproof maintained; original45/90/420guardsunchanged.",
+            "required": "FRESH14model/save/consumers onnewproductionTree plusactualnative+cold/Field1oldreader/fullCIbeforemerge. No2xclaimuntilactualtested."
           }
         }
       ],
-      "next_step": "Actual currenttest-only Tree8a0 freshimport thennative420; no duplicate14consumerfullrun on unchangedproduction. Two distinctdiagnosedfixturefailuresfixed, notblindunchangedretry.",
+      "next_step": "Combinewarehouse/legacycompat+derivedstriporder/2xnewplow model/runtime; Rootcheckpointcleanactualcommit beforefresh14/native. Currentsourcebranchremains85783/8a0; productionrepairWIPnotpublishedyet.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1521,7 +1542,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:20:33Z",
+    "updated_at": "2026-12-01T23:23:42Z",
     "last_projection_revision": 131
   }
 }
