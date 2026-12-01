@@ -1,0 +1,59 @@
+{
+  "archive": "run5-field-focused-originals.tar.gz",
+  "bytes": 4381702,
+  "sha256": "97da9674e3fc82b7790e365d9cbcfcaa5bd471c2fe1e67b32d898d10fbd84589",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run5-field-focused-original-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "48ed2583bc7af5198007b8f8d30d80fb155cc18bde99d9a3ba9a77d9a4dc3a48",
+      "git_blob_sha": "97cc57954463c3e051b0bb91df8effdae0b20cf2"
+    },
+    {
+      "index": 2,
+      "path": "run5-field-focused-original-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8a5f3ce77e8535e2ef996ea7d09fab8a7fb04afcc2f04986acaadf91640d295d",
+      "git_blob_sha": "32732f37f619b8c2273e158448fd6016470291a0"
+    },
+    {
+      "index": 3,
+      "path": "run5-field-focused-original-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "634d014a8e0249e0120de62d99760e0b480834b7cc703adf035a151d096aeb79",
+      "git_blob_sha": "40c9faf1a9933e356f7aaf02b16ddf2a2af6115b"
+    },
+    {
+      "index": 4,
+      "path": "run5-field-focused-original-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "e9c9f42ee463ddb4b3366365189645d9898ecc3dbb7e4fff8fbbb9a717429293",
+      "git_blob_sha": "55c90d230c18f35cfc1050601a3b7f03ac51e6b7"
+    },
+    {
+      "index": 5,
+      "path": "run5-field-focused-original-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "9b6b9045f200784c80baff8bdc1099c2715e9cb57c38d4a6f073b4bc7c0d12e5",
+      "git_blob_sha": "67cf4c86de69b1435b8b61716f6d7fc5abf7b788"
+    },
+    {
+      "index": 6,
+      "path": "run5-field-focused-original-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "e0422344f44c7593265ab406435fbc607dd8d2c59ee0afa23450d5b4a727a65f",
+      "git_blob_sha": "51339023a56cb5cc21ff45893360285e08475efe"
+    },
+    {
+      "index": 7,
+      "path": "run5-field-focused-original-parts/part-07.bin",
+      "bytes": 181702,
+      "sha256": "f0f17d8a9829aaea4059a49d856f941490c8b8ea064e3b74bb20411b63b480a9",
+      "git_blob_sha": "ab9ad1ae4b64c4c0871d3ec563617aeb6626016c"
+    }
+  ],
+  "files_count": 52,
+  "scope": "Original initial M7-FIELD-01 focused negative:13/14 tests PASS; lone cultivated_field_test float exact-equality assertion failed, actual cold child PASSED. No overall acceptance. Source stable; aggregator reusablefalse due failedcheck, not source changes.",
+  "root_binding_needed": true
+}

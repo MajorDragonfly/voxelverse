@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 117,
+  "revision": 118,
   "paused": false,
-  "intake_since_utc": "2026-12-01T21:21:13.567Z",
+  "intake_since_utc": "2026-12-01T21:30:46.179Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-field-01",
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-      "head_sha": "8b3fbe26cd421d647a55d80ca16460565fca2cb8",
+      "head_sha": "104e1a566249a33624dd1bc123f23d6a2f7faf22",
       "pr": null,
-      "checkpoint": "M7fieldcurrent8b3f/tree2173 productionunchangedafter13/14actualfocusedconsumerpasses. ConcreteNEWtestJSONfixtureprecisioncorrected(testonly), actualrouteexportconsumercoverageadded(testonly); onechangedsourceimport+ONLYnewmodelcounter starts, no13consumerduplicate. Nativefield420/actualoldreader stillpending. PR299currentc53bench253.926PASS andfreight272.382scoped321;fullCI/gates/reviewsstillpending.",
+      "checkpoint": "M7fieldproductionunchangedsince13actualconsumerPASS. NewmodeltesthasmixedJSONcontextfailure; original+onefailedretrydiagnosedexactanchorrounding/readerbypass. Finaltestonlyfixcurrent104e/cef98 usesACTUALcompleteAtomicreader andsamecontext; finalsecondmodelretryafteronechangedsourceimport nowcheckpointed. Nooverallmodel/nativefieldpassyet. PR299finalbench253.926PASS/freight272.382scoped/currentfullCIpending.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:27:36.064Z",
+      "updated_at": "2026-12-01T21:30:46.179Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -678,22 +678,23 @@
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
           "next": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
           "updated_at": "2026-12-01T21:02:06Z",
-          "head_sha": "8b3fbe26cd421d647a55d80ca16460565fca2cb8",
-          "local_head_sha": "ce225c58a1c65c9ff1db02b4808a6a6bcf86b6db",
-          "tree": "2173a170800aa2f4cbc26303d489dbdfcd011346",
+          "head_sha": "104e1a566249a33624dd1bc123f23d6a2f7faf22",
+          "local_head_sha": "edb3657e76030657d9e7ef6dec57bc80734dbc6f",
+          "tree": "cef98bbcb0118e70ed47489a70a987bb0fb1635a",
           "dependency_pr": 299,
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "checkpoint_before_counter2_import_and_only_newmodel",
-            "source_sha256": "32b6d91c768ac9a2c4cb40a6b38b1904c0656e0893881e2640a049953ccf0ea6",
+            "status": "checkpoint_before_FINAL_second_retry_of_newmodel",
+            "source_sha256": "f49841bb6068678f936e80781a257806ef97186fd0b1b139d347022fb2778a94",
             "file_count": 10048,
             "missing": 0,
-            "bytes": 916340472,
-            "changes": "ONLY2testfilesafteractual13consumerpasses; productionunchanged. Additionalnativeprobeactualpublicrouteexport→deepcopyFarconsumer, explicitnotnativeFartravel.",
+            "bytes": 916341439,
+            "changes": "ONEtestfileonlyvsce225;actualAtomic.stringify+parse_dictionaryWHOLEfixture/samebody+campaign,exactrestoredoriginalanchorasserts+all6/7/fractionalchecks;productionunchanged",
             "focused_tests": [
               "cultivated_field_test"
             ],
+            "retry_limit": "ThisisFINALsecondretryofsamefixturefailure. Ifstillfailsarchiveblocker/no furtherunchangedmodelrestarts.",
             "import_budget": 180,
             "art_budget": 120,
             "native_budget": 420
@@ -712,7 +713,20 @@
             "failure_seconds": 4.692,
             "failure": "NewtestserializesvillagealonewithlossydefaultJSONandcomparesroundedanchoragainstuntouchedhome; originalshortcasefailedIntegralJSONschema. Actualcoldwholefixturepassed. Productionexactanchorcheckretained; counter2printsactualshort/fullproblem+anchors andusesactualAtomicJsonfull_precision flags; same6.0/7.0/fractionalassertions.",
             "source_status": "stable/allchecksunchanged/source_integritytrue; aggregate reusablefalse testfailure, notsourcechange",
-            "originals_pending": "run5-field-focused-originals.tar.gz4381702bytes SHA97da9674e3fc82b7790e365d9cbcfcaa5bd471c2fe1e67b32d898d10fbd84589/7blobpartsuploading"
+            "originals_pending": null,
+            "originals": "history/USER-0007/run5/field-focused-counter1/parts-manifest.json"
+          },
+          "counter2": {
+            "head": "8b3fbe26cd421d647a55d80ca16460565fca2cb8",
+            "local_head": "ce225c58a1c65c9ff1db02b4808a6a6bcf86b6db",
+            "tree": "2173a170800aa2f4cbc26303d489dbdfcd011346",
+            "source_sha256": "32b6d91c768ac9a2c4cb40a6b38b1904c0656e0893881e2640a049953ccf0ea6",
+            "failed_test": "cultivated_field_test",
+            "seconds": 4.281,
+            "source_status": "stable/integritytrue/unchanged",
+            "failure": "FullprecisionflagsALONEinsufficient: ordinaryJSON.parseStringroundsu0.9999500000000001→0.99995 andvillagevalidatedagainstUNSERIALIZEDhome. Actualshort/fullvalidation='Ungültiger Dorfplatz';schema6/7true,fractionfalse;actualcoldpassed. CorrecttestmustuseACTUALAtomicnumeric-restoringreaderonWHOLEsharedcontext, productionanchorcheckuntouched.",
+            "retry_number": 1,
+            "originals_pending": "completecounter2archiveuploadinprogress"
           }
         }
       ],
@@ -1036,6 +1050,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:27:36.064Z"
+    "updated_at": "2026-12-01T21:30:46.179Z"
   }
 }
