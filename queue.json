@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 46,
+  "revision": 47,
   "paused": false,
-  "intake_since_utc": "2026-12-01T14:49:58.835Z",
+  "intake_since_utc": "2026-12-01T15:13:58.377Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -16,14 +16,15 @@
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
       "head_sha": "74131ad9c4e70d767eb464939290d32159a3c9fa",
       "pr": 294,
-      "checkpoint": "Vergleichs-Windows-Paket mit den echten vorher/nachher PCKs liegt Lars vor. Physische RTX-Aufzeichnung ausstehend. Die aktuelle Codeseite #294 auf 74131ad hat die instabilen Prüfungen für Biss, Startboden und historische Körper mit jeweils kontrollierter Gegenprobe korrigiert. Aktuelle offizielle Checks weiterverfolgen. Bei vier grünen Gates sowie aktuellem Branch/Review kann diese technische Vorleistung gemergt werden, während die gesonderte Hardwareabnahme offen bleibt.",
+      "checkpoint": "Technische Vorleistung #294 nach vier aktuellen erfolgreichen Pflichtgates auf 74131ad integriert als d69387053f17065714427500ba18bbd4d5b390a9. Tatsächliches main-Tree70df3a8df31d2dc63a7656aec868b0f5c70c0abc mit beiden Eltern verifiziert. Physische RTX-Vorher-/Nachher-Messung bleibt separat offen.",
       "blocker": "Physische Vorher-/Nachher-Messung am Windows-Referenz-PC für #167 ist ausstehend.",
-      "updated_at": "2026-12-01T14:22:44.851Z",
+      "updated_at": "2026-12-01T15:19:30.472Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/tree/b7d7b7e258ddf9f3c44a408abdead39d74b6b0d5/docs/evidence/vv-demo-2026-12-01"
-      ]
+      ],
+      "merge_sha": "d69387053f17065714427500ba18bbd4d5b390a9"
     },
     {
       "id": "USER-0006",
@@ -34,11 +35,11 @@
       "status": "blocked",
       "branch": "agent/demo-03-guided-expedition-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": "d3ebb92e26f090a38ab785941174938094f9b401",
+      "head_sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
       "pr": 295,
-      "checkpoint": "Windows-Ausgabe d3ebb92, Tree 0c5f9fd, ZIP SHA256 aacfcb2ca8bbe26eb7f3ca896c67d5c8fe5d83195d6e560a2063fc37a47a92f9 ausgeliefert. 1467 geprüfte PCK-Datenblöcke; normaler deutscher Menüstart/Weiterspielen aus dem echten Export. Verifizierter Fußweg, Scan & ausgerüstetes Teil, 0 m Werkstattversatz, Heimweg. Direkte Gründung nach 172 m normaler Rückkehr: Boden aufbauen bei echter Pause mit 0,0 Spielsekunden und gleichen Vitalwerten. Echte Holzlieferung, danach alle 8 Quittungen/dieselben 3 Bewohner/Holz 1 im selben neu geladenen Slot. 9 echte Bildansichten in zwei rückverfolgbaren Spielständen. Vollständige aktuelle GitHub-Prüfungen laufen. Im nächsten Lauf zuerst #294 und #295 prüfen, konkrete Fehlschläge reparieren. #294 vor #295 integrieren; nach #294 tatsächliches neues main in #295 aufnehmen und bei vier grünen offiziellen Gates auf aktuellem SHA mergen, falls native Auto-Merge weiter nicht verfügbar ist. Danach Runden-Dashboard und archivierte Abnahme aktualisieren. Die menschliche Spielzeitspanne 15–20 min bleibt Zielwert.",
+      "checkpoint": "Windows-Ausgabe d3ebb92, Tree 0c5f9fd, ZIP SHA256 aacfcb2ca8bbe26eb7f3ca896c67d5c8fe5d83195d6e560a2063fc37a47a92f9 ausgeliefert. 1467 geprüfte PCK-Datenblöcke; normaler deutscher Menüstart/Weiterspielen aus dem echten Export. Verifizierter Fußweg, Scan & ausgerüstetes Teil, 0 m Werkstattversatz, Heimweg. Direkte Gründung nach 172 m normaler Rückkehr: Boden aufbauen bei echter Pause mit 0,0 Spielsekunden und gleichen Vitalwerten. Echte Holzlieferung, danach alle 8 Quittungen/dieselben 3 Bewohner/Holz 1 im selben neu geladenen Slot. 9 echte Bildansichten in zwei rückverfolgbaren Spielständen. Vollständige aktuelle GitHub-Prüfungen laufen. Im nächsten Lauf zuerst #294 und #295 prüfen, konkrete Fehlschläge reparieren. #294 vor #295 integrieren; nach #294 tatsächliches neues main in #295 aufnehmen und bei vier grünen offiziellen Gates auf aktuellem SHA mergen, falls native Auto-Merge weiter nicht verfügbar ist. Danach Runden-Dashboard und archivierte Abnahme aktualisieren. Die menschliche Spielzeitspanne 15–20 min bleibt Zielwert. Technische Voraussetzung #294 jetzt integriert. Tatsächliches neues main d693870 in PR295 aufgenommen als f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8; identischer Quelltree0c5f9fd059960a76feec03b95058b1fe60394e40. Neue offizielle Prüfungen laufen, bisher kein Fehlschlag. USER7 bearbeitet während dieser externen Wartezeit die unabhängige M6/M7-Feuerstein-Etappe.",
       "blocker": "Wartet auf abgeschlossene native Exportprüfung und Integration der technischen Voraussetzung #294; danach neuer gemeinsamer Merge-Stand.",
-      "updated_at": "2026-12-01T14:22:44.851Z",
+      "updated_at": "2026-12-01T15:19:30.472Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -55,18 +56,23 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "agent/roadmap-flint-20261201",
-      "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": null,
+      "basis_sha": "d69387053f17065714427500ba18bbd4d5b390a9",
+      "head_sha": "bd146ef7c7431a59288fdd8206e13cfeebba0b1b",
       "pr": null,
-      "checkpoint": "Aktiv: Integration der Voraussetzungen #294 vor #295 plus unabhängige M6/M7-Transportetappe. freight_ledger.KINDS lässt Feuerstein bisher nicht durch. Subagent ergänzt versionierte Ledger-Migration und echten UI-/Wirtschaftsweg mit bestehendem Transporttest einschließlich Save/Restart. Eigene Reservierung #137/7315517959; vier betroffene Dateien: freight_ledger.gd, site_transport_state.gd, village_economy.gd, tests/site_transport_test.gd. Gesamtauftrag und physische Ziel-PC-Abnahme bleiben offen.",
+      "checkpoint": "M6/M7-Feuersteintransport umgesetzt und auf Branch agent/roadmap-flint-20261201 veröffentlicht: bd146ef7c7431a59288fdd8206e13cfeebba0b1b, vollständiger Tree 2ac478617532e190ea421ec24722e4a5eb923814, identisch zu lokalem Prüfcommit d35eda21a3304d5b1eb0ea568f792e1ee6317150. 160 Quellprüfungen des bestehenden site_transport_test und regional_transport_test bestanden, echte Kampagnen-/UI-Probe läuft. Ledger-Schema2 enthält flint, alte7-Ressourcen-Ledger werden beim erfolgreichen Auftrag verlustfrei erweitert, alte Daten und zukünftige Schemata geschützt. Bestehende Oberfläche wählt flint und sendet über realen Controller; endliche Entnahme, Abbruch/Rückkehr und Save/Restart-Lieferung geprüft. Nächster Schritt: laufende echte UI-Probe aus flint-checks-ui übernehmen, PR anlegen und vier vollständige Gates abnehmen; nicht als integriert markieren. Danach M6/M7-Handel anhand tatsächlich eingetroffener Fracht vorbereiten. #295 weiter verfolgen, neuer Head f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8 wartet auf Gates. Gesamtauftrag M10 und physische Abnahme bleiben offen.",
       "blocker": null,
-      "updated_at": "2026-12-01T15:12:40.198Z",
+      "updated_at": "2026-12-01T15:19:30.472Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6/M7",
-      "stage_goal": "Endlichen Feuerstein zwischen echten Siedlungslagern transportieren; Bestände und Fracht bleiben bei Speichern/Neustart erhalten."
+      "stage_goal": "Endlichen Feuerstein zwischen echten Siedlungslagern transportieren; Bestände und Fracht bleiben bei Speichern/Neustart erhalten.",
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/pull/294",
+        "https://github.com/MajorDragonfly/voxelverse/pull/295",
+        "https://github.com/MajorDragonfly/voxelverse/tree/agent/roadmap-flint-20261201"
+      ]
     }
   ],
   "last_reported_revision": 41,
