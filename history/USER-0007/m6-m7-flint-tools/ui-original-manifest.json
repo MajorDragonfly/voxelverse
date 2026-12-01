@@ -1,0 +1,45 @@
+{
+  "bytes": 474520,
+  "chars": 632696,
+  "sha256": "6cd3df4ab649763bb64c219d931569331b412ca1d283adbd9072ae551c39cc9f",
+  "overall_passed": false,
+  "source": {
+    "available": true,
+    "commit": "d2c28bfab0d6c530337d50d0ecbadef046235982",
+    "tree": "cfbf74e3ec4bf2098cf34fa90adac92ed138dd0f",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "707bcf7f3a638cc9b93567362ff0670749bfca122240c819c05546187c92bf27",
+    "source_sha256": "dbc6e156c670650577e7964d2843bb9e1e14a5585e5f96f6b1a6e863fb136444",
+    "complete": true,
+    "file_count": 10032,
+    "bytes": 93604313,
+    "bytes_hashed": 93604313,
+    "seconds": 0.5828
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.166,
+      "log_sha256": "929ff34f277201aa832710f38b68d6e15daf722bdf394346fa0243412683c91f"
+    },
+    {
+      "name": "tribe_localization_test",
+      "passed": true,
+      "seconds": 34.799,
+      "log_sha256": "b8df3ebed9e2684840f81724ba2d8340290c2b992df441bf77acd8180423a7d4"
+    },
+    {
+      "name": "int30_tribal_guidance_test",
+      "passed": false,
+      "seconds": 2.829,
+      "log_sha256": "5116f3e1ba012e059cb932165df6b33f9632b65d28f9f9b56f2a47d14426e3dc"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "log_sha256": null
+    }
+  ]
+}
