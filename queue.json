@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 127,
+  "revision": 128,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:17:01.835Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
       "pr": null,
-      "checkpoint": "PR299current4f4e/c53 ALL69CI+fourOfficialapp15368GatesSUCCESS,behind0,draftfalse,allreviewthreadsresolved; expected-headroutine merge checkpointed, actualmainverifyrequiredafter. Fieldcurrent74df actualnative312.885+oldreader4.579FULLPASS/originalsdurable; awaitingFieldcurrentwholeCI+dependencymerge. D4model/runtimecodeonownbase74worktrees activeRootownership, no D4acceptanceyet.",
+      "checkpoint": "PR299ACTUALLYMERGED5651aa0d, mainTreeEXACTc53/parents2cac+4f4everified; twoM6/M7technicalsubstagesdone, USER7NOTdone. FieldNative312.885+oldreader4.579accepted/completeoriginalsdurable; integrateactualmainintoFieldbranchandpublishcurrentFieldCI. D4model/runtimeonownbranchesactive/unverified, protected290unchanged.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:17:01.835Z",
+      "updated_at": "2026-12-01T22:25:50.307Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -251,7 +251,7 @@
         },
         {
           "id": "M6-M7-FLINT-TOOLS",
-          "status": "waiting_ci",
+          "status": "done",
           "goal": "Vorhandenen gesammelten Feuerstein+Holz im regulären Werkzeugbau physisch liefern/verarbeiten; Altwerkzeuge und bezahlte Altprojekte erhalten",
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
@@ -456,11 +456,14 @@
           "common_pr": 299,
           "common_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
           "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
-          "current_pr": 299
+          "current_pr": 299,
+          "completed_at": "2026-12-01T22:25:50.307Z",
+          "merge_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+          "acceptance": "TechnicaldeliveryPR2994f4e/c53:all69checks/fourofficialGatesAPP15368/currentbranch/reviewthreads+actualexpected-headmerge/mainTree/parentsverified. Nativebench253.926currentc53/freight272.382runtime321scoped. TargetPCandoverallUSER7remainopen."
         },
         {
           "id": "M7-WORKBENCH-01",
-          "status": "waiting_ci",
+          "status": "done",
           "goal": "Vorhandene persönliche Ausrüstung als echte begrenzte Bewohnerarbeit am Lager/Werkbank herstellen statt sofortigen Gegenstand erzeugen; bestehenden Inventar-/ID-/Rezept-/Savevertrag erhalten.",
           "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
           "branch": "agent/m7-workbench-craft-run3",
@@ -662,7 +665,10 @@
           },
           "common_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
           "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
-          "current_pr": 299
+          "current_pr": 299,
+          "completed_at": "2026-12-01T22:25:50.307Z",
+          "merge_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+          "acceptance": "TechnicaldeliveryPR2994f4e/c53:all69checks/fourofficialGatesAPP15368/currentbranch/reviewthreads+actualexpected-headmerge/mainTree/parentsverified. Nativebench253.926currentc53/freight272.382runtime321scoped. TargetPCandoverallUSER7remainopen."
         },
         {
           "id": "M7-FIELD-01",
@@ -892,7 +898,7 @@
         "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
         "ref_updated": true,
         "static_passed": "304Tests/18contracts/2804messages; actualcurrentnativebench253.926PASS/eightreadableviews",
-        "next": "Current4f4e wholeCI/fourofficialgates/currentbranch/dependencies/reviewthreads requiredbeforeexpected-headmerge/mainverification; no olderheadchecks reused.",
+        "next": "PR299merged69green/fourGates/currenthead/reviews;actualmain5651Treec53verified. FinishowninputPRsupersessionthenFieldbranchmainintegration/currentCI. No overallUSER7/targetPCcompletion.",
         "native_flint": {
           "passed": true,
           "seconds": 313.325,
@@ -932,7 +938,7 @@
             "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
           }
         },
-        "status": "ready_to_merge",
+        "status": "merged_verified_main",
         "head_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
         "ci": {
           "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
@@ -965,7 +971,17 @@
         },
         "current_tree_proof": "Actualcurrentc53nativebench253.926/420passed,cold/finalreload/futureguard/8views; currentruntimefreight272.382source321(only2testfilediff) passed; 9headless+36nativeguidance scoped8bc.",
         "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-        "local_head": "52a728fe7cbdc465248d60c7b79b1818427fcd0c"
+        "local_head": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+        "merge": {
+          "sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+          "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+          "parents": [
+            "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+            "4f4e5b5f1b9608ba148ae0737adf16219d7eb906"
+          ],
+          "pr": 299,
+          "verified_at": "2026-12-01T22:17:39.613Z"
+        }
       },
       "combined_craft_candidate": {
         "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
@@ -1201,7 +1217,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:17:01.835Z",
+    "updated_at": "2026-12-01T22:25:50.307Z",
     "last_projection_revision": 124
   }
 }
