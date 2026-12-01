@@ -1,0 +1,44 @@
+{
+  "archive": "run5-field-scalar-counter-originals.tar.gz",
+  "bytes": 2954190,
+  "sha256": "6fa08c17f000a48d90c4c424a0ff13e589ebf76387f264e004ff75ba5894618e",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run5-field-scalar-counter-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "4db77a2110110aa939deb4b3f200ffffb815f441e2658abb014ce77767275cec",
+      "git_blob_sha": "ea8d5f74d8bc6aa20c04aa3dca877b15458b1301"
+    },
+    {
+      "index": 2,
+      "path": "run5-field-scalar-counter-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "cea3910678f3cacce3fbb1cdf8b24e19ac171c7e59b2b14477d7ac0764d84703",
+      "git_blob_sha": "de10f0231b3fff94bd99bc5945b27044dd9b5ad8"
+    },
+    {
+      "index": 3,
+      "path": "run5-field-scalar-counter-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "b381636c73a8eb79a6ed71f0473796960cdfa72779512a4fa4c3cd4f1fcfe632",
+      "git_blob_sha": "a6fe8ac9a66a03d491570f450f54b3c58b4b4bbf"
+    },
+    {
+      "index": 4,
+      "path": "run5-field-scalar-counter-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "5d3a234215a2e4d7df8c93e73295758a96d3575a0b8fd6d182e5701ec71dd6cb",
+      "git_blob_sha": "2c41d00b7471c2f1f069d95c238d2dd784f1798a"
+    },
+    {
+      "index": 5,
+      "path": "run5-field-scalar-counter-originals-parts/part-05.bin",
+      "bytes": 154190,
+      "sha256": "58dd069c4e9cc79190b339765a255a99cf804fad58ab129cb9b2be32291b2c9a",
+      "git_blob_sha": "a029f1a84393450b92daa7b5af8f71b48ae736f9"
+    }
+  ],
+  "files_count": 34,
+  "scope": "Fourthactualfieldcounter negative: all7exactscalarcomparisons TRUE; original coherentJSONvillagevalidationempty/scalarschema6/7pass/fraction6.5refused. Soleadditional keysArraycontainer assertionFAILED4.589s. Nooverallacceptance/native."
+}

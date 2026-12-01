@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+      "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "6f8a6370035b38306e4bf49069dec2f4df0d751f8d28ee3646fc77eacb153fdf",
+      "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+      "complete": true,
+      "file_count": 10048,
+      "bytes": 916342298,
+      "bytes_hashed": 916342298,
+      "seconds": 1.6149
+    },
+    "end": {
+      "available": true,
+      "commit": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+      "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "6f8a6370035b38306e4bf49069dec2f4df0d751f8d28ee3646fc77eacb153fdf",
+      "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+      "complete": true,
+      "file_count": 10048,
+      "bytes": 916342298,
+      "bytes_hashed": 916342298,
+      "seconds": 1.441
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "c02992164add4ae29df93955666058e5ad57eed2dddbb8ccd65b84de31f89fb8"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "c02992164add4ae29df93955666058e5ad57eed2dddbb8ccd65b84de31f89fb8"
+      }
+    },
+    "observations": [
+      {
+        "after": "import",
+        "source": {
+          "available": true,
+          "commit": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+          "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "6f8a6370035b38306e4bf49069dec2f4df0d751f8d28ee3646fc77eacb153fdf",
+          "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+          "complete": true,
+          "file_count": 10048,
+          "bytes": 916342298,
+          "bytes_hashed": 916342298,
+          "seconds": 1.2008
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "focused",
+        "source": {
+          "available": true,
+          "commit": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+          "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "6f8a6370035b38306e4bf49069dec2f4df0d751f8d28ee3646fc77eacb153fdf",
+          "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+          "complete": true,
+          "file_count": 10048,
+          "bytes": 916342298,
+          "bytes_hashed": 916342298,
+          "seconds": 1.3098
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "focused field acceptance finished",
+        "source": {
+          "available": true,
+          "commit": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+          "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "6f8a6370035b38306e4bf49069dec2f4df0d751f8d28ee3646fc77eacb153fdf",
+          "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+          "complete": true,
+          "file_count": 10048,
+          "bytes": 916342298,
+          "bytes_hashed": 916342298,
+          "seconds": 1.441
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "phases": [
+    {
+      "phase": "import",
+      "command": [
+        "/usr/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field/tools/validate_godot.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field",
+        "--skip-main",
+        "--tests",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field-focused-final-container/import"
+      ],
+      "started_unix": 1796161043.811414,
+      "owned_process_group": 60,
+      "exit_code": 0,
+      "ended_unix": 1796161064.1672752,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "passed": true
+    },
+    {
+      "phase": "focused",
+      "command": [
+        "/usr/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field/tools/validate_godot.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field",
+        "--skip-main",
+        "--skip-import",
+        "--tests",
+        "cultivated_field_test",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field-focused-final-container/focused"
+      ],
+      "started_unix": 1796161065.3819225,
+      "owned_process_group": 925,
+      "exit_code": 0,
+      "ended_unix": 1796161075.3130178,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "passed": true
+    }
+  ],
+  "tests": [
+    "cultivated_field_test"
+  ],
+  "wrapper_sha256": "82353ae7b47bbf994edb966845cb66e3fe134e257ca19ea1866218fda86d3505",
+  "scope": "Original180s fresh import/art120s once, then explicit registered shared-work/save/migration/collection/equipment consumers with original runner deadlines. Full conservative306-test/main plan remains integration work."
+}

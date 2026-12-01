@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 120,
+  "revision": 121,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:30:46.179Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "head_sha": "14385da46c48a72053c16a73a9b84385fe2a4848",
       "pr": null,
-      "checkpoint": "M7productionunchanged/13consumerPASS. InitialIntegralJSONcasePASSnow/actualreaderprecisionpreserved; supplementarykeycontainerassertfailsdespiteall7scalarTRUE. Exactset-membershipfixcurrent14385/tree8dfb finaldistinctsecondretry checkpointed, no productionrelaxation/no moremodelrestartsifstillfails. Nativefield420+actualoldreaderpending; PR299currentfullCIpending afterpassedbench253.926/freight272.382.",
+      "checkpoint": "M7fieldcurrent14385/tree8dfb actualmodelPASS4.496 withcold/food/preciseactualsave. Newfixtureproblemsresolvedandallnegativespreserved, no furthermodelretry. Nativeordinaryfield420/4DEENviews+actualcold+actualrouteexportcopyconsumer startsaftercheckpoint, currentfreshimportreused. 13earlierconsumersretain63efscope/runtimeunchanged; currentwholeCI/merge/targetPCstillrequired. PR299wholeCIpending.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:37:17.724Z",
+      "updated_at": "2026-12-01T21:38:44.354Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -687,7 +687,7 @@
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "checkpoint_before_FINAL_distinct_container_second_retry",
+            "status": "ActualcurrentmodelPASS4.496;checkpoint_before_actual_native_field420+4views/nativecold+actualexportcopyconsumer",
             "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
             "file_count": 10048,
             "missing": 0,
@@ -753,7 +753,18 @@
             "originalIntegralJSONcase": "PASS/validationempty;closed",
             "all_anchor_scalars": "All7actualexactscalar==TRUE; originalfaceint0/restoredfloat0.0 supported; allnumericvaluesidentical.",
             "failure": "OnlyKEYARRAY==containercomparison fails despitebothsort; newassertoverconstrainskeyarraystorage. Rootone-linefix exactset=equalsize+existingEVERYkey.has+exactscalar(noepsilon/cast), no productionrelaxation.",
-            "originals_pending": "completefourthnegativearchiveuploadinprogress"
+            "originals_pending": null,
+            "originals": "history/USER-0007/run5/field-focused-scalar-counter/parts-manifest.json"
+          },
+          "current_model": {
+            "passed": true,
+            "seconds": 4.496,
+            "head": "14385da46c48a72053c16a73a9b84385fe2a4848",
+            "local_head": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+            "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
+            "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
+            "source_reusable": true,
+            "scope": "Currentmodelactualcold/soilarrival/pause/exclusivity/saveversions/exactactualAtomicwholecontext/originalanchor+allscalars/foodregenpickupstock/Farownership passed. Previous13consumersretainoriginal63efscope; productionunchanged, wholecurrentCIstillrequired."
           }
         }
       ],
@@ -1078,6 +1089,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:37:17.724Z"
+    "updated_at": "2026-12-01T21:38:44.354Z"
   }
 }
