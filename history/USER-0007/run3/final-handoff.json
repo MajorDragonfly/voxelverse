@@ -1,0 +1,162 @@
+{
+  "at": "2026-12-01T19:28:41Z",
+  "task": "USER-0007",
+  "milestone": "M6/M7",
+  "overall_completion": false,
+  "accepted_this_run": {
+    "pr": 298,
+    "main": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+    "checks": 49,
+    "four_gates": true
+  },
+  "current_common": {
+    "pr": 299,
+    "branch": "agent/roadmap-flint-tools-20261201",
+    "base_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+    "code_snapshot": "208ab868f8f988d8f87c8e2709b724ac58471ddd",
+    "candidate_commit": "749181de322d8331849623ea3cb5f056b2afc4fe",
+    "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+    "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+    "ref_updated": true,
+    "static_passed": "302Tests/18Verträge/Katalog2793/2+Dashboardkonsistenz/18Tooltests. NativeGemeinsamabnahmestehtaus.",
+    "next": "Publish exact prepared common749181/treea458 to PR299 once guarded; consume current-head full CI including22guidanceviews/fourofficialgates/reviews before expected-headmerge+mainverification. Independently execute frozenf238 workbench real sphere native420 after host slot free.",
+    "native_flint": {
+      "passed": true,
+      "seconds": 313.325,
+      "deadline_seconds": 420,
+      "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+      "images": 8,
+      "source_status": "prepared",
+      "source_reusable": true,
+      "proof_archive_sha256": "d8d2c2edc3db6ac0d620ee4751cd912c9723ccc37d5e984d31b0ab8251ceeb23",
+      "host_assessment": "Raw flag true for dying authorized PID 855; prior same-project row and subsequent empty process inventory; no different project observed. Preserve original.",
+      "archive": "history/USER-0007/run3/run3-common-flint-native-evidence.tar.gz.part1..3",
+      "root_visual_review": "All8 actual native DE/EN resource-balance/state screenshots inspected individually; targeted values/buttons/status visible within intended views; no claim entire compact HUD is perfect."
+    },
+    "native_pause": {
+      "status": "passed",
+      "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+      "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+      "deadline_seconds": 720,
+      "cases": 8,
+      "images": 12,
+      "harness_sha256": "9042d0b66351872e2329db122fad8def2992cfc5615c687b09117ba49ed4286a",
+      "reuse": "Full 10036-record inventory matches prior successful13.055s import;177 actual source/cache MD5+SHA checked. Six unchanged sparse historical descriptors explicitly recorded. No runtime asset omitted.",
+      "checks": 383,
+      "probe_seconds": 209.753,
+      "host_envelope_seconds": 215.116,
+      "source_status": "stable",
+      "source_reusable": true,
+      "actual_pngs": 12,
+      "host_end": "Godot/Xvfb zero, global/legacy/dynamic locks verified free. Raw dying-authorized-process flag preserved pending individual assessment.",
+      "originals": "Full original archive being assembled; no original failure overwritten.",
+      "original_manifest": "history/USER-0007/run3/common-native-pause-manifest.json",
+      "archive_pending": {
+        "name": "run3-common-pause-native-evidence.tar.gz",
+        "size": 4147729,
+        "sha256": "8d49e470fb9b960cebbdae96b40d3eb2fbdbe5f8190b274ed154e514b643a654",
+        "durable": false,
+        "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
+      }
+    },
+    "status": "waiting_ci",
+    "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
+    "ci": {
+      "source": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725960940",
+      "pause_frontend": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961206",
+      "guidance22": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961306",
+      "last_observed_at": "2026-12-01T19:28:41Z",
+      "count": 63,
+      "success_count": 14,
+      "failed_count": 0,
+      "snapshot": "history/USER-0007/run3/common-current-ci-handoff.json"
+    }
+  },
+  "workbench": {
+    "id": "M7-WORKBENCH-01",
+    "status": "blocked",
+    "goal": "Vorhandene persönliche Ausrüstung als echte begrenzte Bewohnerarbeit am Lager/Werkbank herstellen statt sofortigen Gegenstand erzeugen; bestehenden Inventar-/ID-/Rezept-/Savevertrag erhalten.",
+    "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+    "branch": "agent/m7-workbench-craft-run3",
+    "owner": "queue/workbench_craft",
+    "validation": "303registeredtests/18contracts/catalog2795static. Fiveactualfocusedchecks onFA335 passed (model5.988,legacy3.024,lifecycle2.626,realUI124.458,weather23.335 seconds). F238 changes only native capture test; same runtime/model. Actualsphere acceptance pending.",
+    "testcase": "Realer verfügbarer Bewohner startet am vorhandenen Werkbankpunkt; keineInstantfertigstellung, PauseohneFortschritt, eindeutigerbestehenderGegenstand, Abbruch/Materialerhalt, echterSave/NeustartimZwischenstand+Weiterarbeit, fertigerReloadohneDuplikat, Savefehlerrollback undZukunftsschutz.",
+    "next": "Recover fullf238source from durable Gitbundle(history/USER-0007/run3/run3-workbench-f2383d1b.bundle), guarded420harness andfivegreen originals. Establish actual host/process/lock state before native test; inspect existingrun result first, do not blindly duplicate. Complete actual regularsphere/coldrestart8views then integrate against currentcommon/main preserving finite sharedtool3wood2flint and separate personal equipment3wood2stone.",
+    "local_candidate": {
+      "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+      "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
+      "source_bundle": "history/USER-0007/run3/run3-workbench-f2383d1b.bundle",
+      "tested_runtime_head": "fa33500913fbb6e29c37dceb8648648865da1f8e",
+      "five_focused_checks_passed": true,
+      "world_native_pending": true
+    },
+    "actual_checks": {
+      "first_import": {
+        "seconds": 11.264,
+        "passed": false,
+        "exit_code": 0,
+        "reason": "StrikterLogscanerkennttatsächlichenParsefehlerimneuenTransport-Validatoradapter; lokale data/valueReferenzkorrigiert."
+      },
+      "changed_source_import": {
+        "seconds": 8.692,
+        "passed": true,
+        "art_sources_seconds": 6.045,
+        "source": "e99b650",
+        "generated_uids_committed": 3
+      },
+      "focused_source": "e99b650",
+      "focused_passed": false,
+      "failures": "NeueModell-/alteModell-/Lifecycle-/UI-Tests fandenJSON-Zahlentypfehler durchSchema-Arraymembership; UI25.913svorLangmatrixfehlgeschlagen. Far-Modellfixturehatteinheritednonruntimeneighborplaceholder. Originalbelegevollständigarchiviert.",
+      "originals": "history/USER-0007/run3/run3-workbench-originals-pre-counter.tar.gz"
+    },
+    "focused_current": {
+      "head": "fa33500913fbb6e29c37dceb8648648865da1f8e",
+      "tree": "6dbc0eb6876dcd758529b23267bea2b1db2d6d85",
+      "source_sha256": "8b391ce2de306c52e70a70a96553663305b8146c039666463338a9e4c6e6c483",
+      "passed": true,
+      "new_model_seconds": 5.988,
+      "old_model_seconds": 3.024,
+      "lifecycle_seconds": 2.626,
+      "legacy_real_ui_seconds": 124.458,
+      "extreme_weather_seconds": 23.335,
+      "source_integrity": "stable/reusable",
+      "scope": "5gezielteVerträgeinklusiveneuemModell-Kaltprozess, Altmodell/Lifecycle/UI/Backup/NeustartundSturm-Arbeitshalt bestanden. NeuerrealerWerkbank-Kugelweg/NativeKaltstartnochNICHTabgenommen."
+    },
+    "native_acceptance": {
+      "status": "unverified_infrastructure_interrupted",
+      "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+      "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
+      "harness_sha256": "60bfa5bce16586607998f6403ee8b379b6e466b8348812a8246ebe6b86b8e745",
+      "budget_seconds": 420,
+      "images": 8,
+      "capture_size": [
+        1920,
+        1080
+      ],
+      "scope": "Regularsphere actualrawmaterials/publicsharedtool then real8second work, pause/cancel/conservation/fullcapacity/savefailure/coldnativeprocessmidwork/complete/equip/reload/futureprimary rejection; unchanged assertions/deadlines. Allotherenginesended.",
+      "started_at": "2026-12-01T19:24:13Z",
+      "last_known_at": "2026-12-01T19:26:36Z",
+      "result": "Exec-server disconnected; recovery timed out45s; environment declared unavailable. Last actual log only pinned renderer init, no product assertion/error or final marker. No success or product-failure inference; retry counter unchanged.",
+      "host_end_confirmed": false,
+      "locks_release_confirmed": false,
+      "source_sha256": "3073017ac7d0bcb675d78b9cdd4aaf04025c155c6bf5eadbe886593bc3633dea",
+      "native_originals_durable": false
+    },
+    "blocker": "Temporarily unavailable development host interrupts actual sphere/native/coldprocess acceptance. Confirm original processes/locks on host recovery or safe replacement before another engine. No user decision currently required.",
+    "static_review": {
+      "source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+      "reviewer": "transport_review",
+      "result": "No concrete blocker found in examined material escrow/refundcapacity/cancel-savefailure rollback, workerexclusivity/near-farwork/pause, legacy integralJSON/futureprimary-beforebackup guards. No engine run or edits; actualsphere proof still required."
+    }
+  },
+  "next": "Continue existingPR299 current749181 CI remotely; onlymergeafterallcurrentrequiredchecks/fourofficialgates/reviews+base verified. Onhostreturn inspectinterruptedf238run/processes/locks before newengine; recover/uploadpendingnativepauseoriginals; completeactualworkbench sphere/coldrestart thenintegrate. Don't assume localprocess/checkout persists. No overallcompletion/automationpause.",
+  "environment": "Unavailable since19:26UTC. Do not assume localcheckout/process; fetchinstructions andqueueboundfixedGithead eachrun. Verify host safety before startingengine; interruptedworkbench result unknown.",
+  "pending_pause_original_bytes": {
+    "name": "run3-common-pause-native-evidence.tar.gz",
+    "size": 4147729,
+    "sha256": "8d49e470fb9b960cebbdae96b40d3eb2fbdbe5f8190b274ed154e514b643a654",
+    "durable": false,
+    "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
+  },
+  "automation": "Keep enabled; neither USER7/M10 nor target-PC acceptance complete. Transient environment failure is not reason to disable."
+}

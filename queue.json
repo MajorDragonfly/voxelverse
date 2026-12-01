@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 88,
+  "revision": 89,
   "paused": false,
-  "intake_since_utc": "2026-12-01T19:19:52Z",
+  "intake_since_utc": "2026-12-01T19:28:08Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
       "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
       "pr": 299,
       "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common exact749181 publishedtoPR299; currentfullCI46725960940/guidance46725961306/frontend46725961206 running, fourgates/currentreviews+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen. Environment becameunavailable19:26UTC duringf238nativeworld: UNVERIFIED infrastructure-interrupted, not productfail/pass; host-end/locksunknown. Workbenchbundle/fivegreens/harnessdurable. Common749181 fullCI continuesonGitHub, nofailedchecks asof19:26:48; dashboardgatepassed.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:27:19Z",
+      "updated_at": "2026-12-01T19:28:41Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -59,18 +59,18 @@
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "goal": "Endliche Feuersteinlieferung zwischen echten Siedlungen",
           "branch": "agent/roadmap-flint-20261201",
           "pr": 296,
           "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
           "tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "validation": "160 Transportkontrollen, Regionaltransport und echte Kugel-/UI-/Controllerprobe bestanden; Originale unter history/USER-0007/m6-m7-flint/ Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "Native finite flint delivery on final common passed in 313.325/420s with 8 DE/EN views and real cold child arrival. Common pause and full integration remain.",
+          "next": "CommonPR299 head749181 currentfullCI/fourofficialgates/22guidanceviews/requiredfrontend/currentreviews+base await; expected-headmerge+main verification required. Do not separatelymerge obsolete296/297input heads or rerun old canceled sourcegate.",
           "previous_local_tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "current_tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
           "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-          "blocker": "Alter724a9cf-Tree: SourceShard6 cancelled, OriginalGatelog belegt contracts/runtimegrün+sourcecancelled. KeinSourcefehlerbehauptet. Seit298main2cacistneueBasisintegriert; neuegemeinsameQuelle/aktuelleGatesundpositiveNativeFlintlieferungwerdengeprüft, keineblindealteVollwiederholung.",
+          "blocker": null,
           "retry": {
             "fingerprint": "gl_environment_cluster_23757_generation_incomplete",
             "first_failed_job": 142800927257,
@@ -143,7 +143,23 @@
               "host_note": "Rawforeign=trueweilgleicherautorisierterChildprojektpfadmitTrailingSlash; tatsächlicheaufgelösteQuelleidentisch, Rawmonitorerhalten.",
               "original_archive_sha256": "10daf8ced2b5f36f0b34cc2e8de28307339554996b2962ef5cb004ac37ff0e40"
             }
-          ]
+          ],
+          "common_pr": 299,
+          "common_head": "749181de322d8331849623ea3cb5f056b2afc4fe",
+          "common_tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+          "native_common_result": {
+            "passed": true,
+            "seconds": 313.325,
+            "deadline_seconds": 420,
+            "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+            "images": 8,
+            "source_status": "prepared",
+            "source_reusable": true,
+            "proof_archive_sha256": "d8d2c2edc3db6ac0d620ee4751cd912c9723ccc37d5e984d31b0ab8251ceeb23",
+            "host_assessment": "Raw flag true for dying authorized PID 855; prior same-project row and subsequent empty process inventory; no different project observed. Preserve original.",
+            "archive": "history/USER-0007/run3/run3-common-flint-native-evidence.tar.gz.part1..3",
+            "root_visual_review": "All8 actual native DE/EN resource-balance/state screenshots inspected individually; targeted values/buttons/status visible within intended views; no claim entire compact HUD is perfect."
+          }
         },
         {
           "id": "M6-M7-FREIGHT-BALANCE",
@@ -154,7 +170,7 @@
           "basis_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
           "head_sha": "1625fa7c584709c5b561020aefcfbb57967c8538",
           "validation": "Exakte Quelle source_contracts + reale Runtime168.105s bestanden. Native112.1s EXIT0 unter unverändertem420sVertrag: tatsächliche Steuerung bereit, öffentliche eigene Pause wirksam, DE/EN1280x720 unabhängig lesbar/inbounds; ganzer Kampagnenkörper vor/nach Refresh/Capture identischerSHA396c0def. Keine Bestands-/Zeitmutation, Pausenbesitz erhalten. Originale aller Fehlversuche und Endbelege archiviert. Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "KonkreterengerFrontenddiagnosefix aufeigenemWorktreeinVorbereitung; original720s, alle8Fälle/12Bilder/Input-/Frame-/Grafikprüfungen erhalten. NurwennNachweisvollständiggleichbleibt, unaufgezeichnetespausiertes3Draster anvorhandenerINT30-Capturepolicyorientieren; andernfallsausschließlichTail-Timings, keinGuardschwächen. NochkeineEngine/neueAbnahme.",
+          "next": "CommonPR299 head749181 currentfullCI/fourofficialgates/22guidanceviews/requiredfrontend/currentreviews+base await; expected-headmerge+main verification required. Do not separatelymerge obsolete296/297input heads or rerun old canceled sourcegate.",
           "pr": 297,
           "local_head_sha": "388d6de5e8a599dee32a271e15cf31c9287f2a05",
           "tested_tree": "6a521027ac6a51bf1226c68226ae5260faf99b53",
@@ -163,7 +179,7 @@
           "previous_local_tested_tree": "6a521027ac6a51bf1226c68226ae5260faf99b53",
           "current_tree": "af9145b7ea1b55dbd1d64e7906afbb7773c81167",
           "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-          "blocker": "Zwei tatsächliche native Frontend-Matrixläufe am unveränderten720s-Vertrag zeitlich fehlgeschlagen. Ein gezielter Gegenlauf ausgeführt und ebenfalls rot; keine weiteren blinden Wiederholungen, konkrete Ursache diagnostizieren. NormaleFrontend-/HUD-Teile grün, keine vollständige native Abnahme.",
+          "blocker": "Originalfrontend failure corrected; actualcommon native383/8/12 passed. Currenthead GitHubrequiredfrontend remains running; fouroldgatesalone do not authorize merge.",
           "retry": {
             "fingerprint": "native_pause_settings_720s_timeout",
             "first_failed_job": 142802510583,
@@ -182,7 +198,36 @@
             "retry_original": "history/USER-0007/ci297-frontend-retry.log"
           },
           "diagnosis": "Beide Originaljobs: Frontend/HUD grün, acht native Menüfälle begonnen, keine protokollierte Assertion/ScriptException; finale Stammes/EN1080-Phase endet nicht vor720s. Ursache noch nicht dynamisch lokalisiert. Statische Prüfung fand fortlaufendes3D während zahlreicher Menü-Prozessframes als möglichen Kostenfaktor; bloße Hypothese, kein bewiesener Code-/Rendererfehler. Keine Grenze/Prüfung/Renderersteuerung geändert. Nächster enger Schritt: Originaltiming am letzten Menüfall/Apply/Discard/Taktikteil lokalisieren, dann nur belegte Ursache beheben.",
-          "current_gates": "Vier offizielleGates am1625fa7 grün; zusätzlicher erforderlicherFrontendjob bleibt nach ursprünglichem720s-Limit und einem identischen Gegenlauf rot. Deshalb keineÜbernahme."
+          "current_gates": "Vier offizielleGates am1625fa7 grün; zusätzlicher erforderlicherFrontendjob bleibt nach ursprünglichem720s-Limit und einem identischen Gegenlauf rot. Deshalb keineÜbernahme.",
+          "common_pr": 299,
+          "common_head": "749181de322d8331849623ea3cb5f056b2afc4fe",
+          "common_tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+          "native_common_pause": {
+            "status": "passed",
+            "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+            "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+            "deadline_seconds": 720,
+            "cases": 8,
+            "images": 12,
+            "harness_sha256": "9042d0b66351872e2329db122fad8def2992cfc5615c687b09117ba49ed4286a",
+            "reuse": "Full 10036-record inventory matches prior successful13.055s import;177 actual source/cache MD5+SHA checked. Six unchanged sparse historical descriptors explicitly recorded. No runtime asset omitted.",
+            "checks": 383,
+            "probe_seconds": 209.753,
+            "host_envelope_seconds": 215.116,
+            "source_status": "stable",
+            "source_reusable": true,
+            "actual_pngs": 12,
+            "host_end": "Godot/Xvfb zero, global/legacy/dynamic locks verified free. Raw dying-authorized-process flag preserved pending individual assessment.",
+            "originals": "Full original archive being assembled; no original failure overwritten.",
+            "original_manifest": "history/USER-0007/run3/common-native-pause-manifest.json",
+            "archive_pending": {
+              "name": "run3-common-pause-native-evidence.tar.gz",
+              "size": 4147729,
+              "sha256": "8d49e470fb9b960cebbdae96b40d3eb2fbdbe5f8190b274ed154e514b643a654",
+              "durable": false,
+              "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
+            }
+          }
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",
@@ -206,12 +251,12 @@
         },
         {
           "id": "M6-M7-FLINT-TOOLS",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "goal": "Vorhandenen gesammelten Feuerstein+Holz im regulären Werkzeugbau physisch liefern/verarbeiten; Altwerkzeuge und bezahlte Altprojekte erhalten",
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit. Aktueller Test-only2b0/remote981b: tribal_guidance_world_test PASS179.273s bei420sOriginalgrenze; alle11Meilensteine, echte2finiteFlints, Save/Restart/Rollback/UI erhalten. Native277.647s bleibt exakt9d/Tree4621; danach nur bisher unbenutzter Tutorial-Test geändert. Abschließende konkreteReviewkorrektur eb8d287/remotee6392e0/Tree dcc8a198: echte finiteQuelle/Arbeitsreiter/Arbeiterhinzufügung statt erfundenemFlintauftrag. int30_tribal_guidance_test179Kontrollen2.933s und tribal_guidance_test5.693s bestanden, SourceRun stabil282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4. Keine neue native Gesamt-/Ziel-PC-Abnahme behauptet.",
-          "next": "Aktuellen7ab1a8-Tree einmal im bestehendennativenINT30Weltvertrag prüfen: alle20Originalansichten/12Aktionen/HelpDEEN/6Layouts+PauseSpeichernFortsetzung. TatsächlicheMergequelle/Hashes undOriginalbilder sichern. VieraktuelleoffizielleGates+erforderlicheFachprüfungen/Reviews vorÜbernahme; alte121sHeadlessquelle separat.",
+          "next": "CommonPR299 head749181 currentfullCI/fourofficialgates/22guidanceviews/requiredfrontend/currentreviews+base await; expected-headmerge+main verification required. Do not separatelymerge obsolete296/297input heads or rerun old canceled sourcegate.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
           "head_sha": "5918affba5433b258e4a76b1fc8ad72fff10aaf2",
           "local_head_sha": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
@@ -402,15 +447,15 @@
             "all_originals_durable": true
           },
           "final_ci_candidate": {
-            "local_commit": "5d16bbad018228af0279cae2e6e4790485292f9f",
-            "commit": "b0dc12b4d89d060aaa01582025f7189da8b3bb9f",
-            "tree": "5618d8ed381dc611a6012a1a86b3f678ace9bb6c",
-            "ref_updated": false,
-            "static_passed": true,
-            "engine_tested": false,
-            "goal": "Original20nativeViews plus2echtefiniteFlinthinweisDEENViews; vorhandeneWood/StoneConservationfixtureunverändertfrüher. Finale gemeinsameCI prüft22, keinunveränderterlokaler262sRepeat.",
-            "patch": "history/USER-0007/run3/source-tool-22-views.patch"
-          }
+            "head": "749181de322d8331849623ea3cb5f056b2afc4fe",
+            "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+            "published": true,
+            "guidance_views_required": 22,
+            "prior20view_proof_scope": "7ab1a8d0 only"
+          },
+          "common_pr": 299,
+          "common_head": "749181de322d8331849623ea3cb5f056b2afc4fe",
+          "common_tree": "a4588bdefdb90dc111a307239c033a9f66929b6c"
         },
         {
           "id": "M7-WORKBENCH-01",
@@ -548,12 +593,17 @@
         "ci": {
           "source": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725960940",
           "pause_frontend": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961206",
-          "guidance22": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961306"
+          "guidance22": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961306",
+          "last_observed_at": "2026-12-01T19:28:41Z",
+          "count": 63,
+          "success_count": 14,
+          "failed_count": 0,
+          "snapshot": "history/USER-0007/run3/common-current-ci-handoff.json"
         }
       }
     }
   ],
-  "last_reported_revision": 72,
+  "last_reported_revision": 89,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -601,10 +651,10 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "running",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "queue-20261201-1815-c2e0",
-    "last_handoff_at": "2026-12-01T18:00:49.064Z",
-    "updated_at": "2026-12-01T19:19:19Z"
+    "owner": null,
+    "last_handoff_at": "2026-12-01T19:28:41Z",
+    "updated_at": "2026-12-01T19:28:41Z"
   }
 }
