@@ -1,0 +1,108 @@
+{
+  "whole_path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-originals.tar.gz",
+  "whole_bytes": 14008864,
+  "whole_sha256": "2398486f6a674304c90ef5b72a9dbe1ac4cf99ed4087528c34e9b5996e579149",
+  "whole_git_blob_sha": "86ae14629a5f248969d5b19cd18dfbd3ee1673be",
+  "parts": [
+    {
+      "index": 1,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-01.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "f8e8d4dbdb6e74f646aa52890c3375085628923825eb6c2c7e85f43fbcc71121",
+      "git_blob_sha": "9bf1ede8bb0fe0f348003a02e6ddb95709ca8a45",
+      "uploaded_sha": "9bf1ede8bb0fe0f348003a02e6ddb95709ca8a45"
+    },
+    {
+      "index": 2,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-02.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "4fe2bb56fd526ce525fc293e7ad7e65e0db059ab178b167b3237d523f8517460",
+      "git_blob_sha": "a72ee8114be73ea0b0d3b3aad57d4c93d064a499",
+      "uploaded_sha": "a72ee8114be73ea0b0d3b3aad57d4c93d064a499"
+    },
+    {
+      "index": 3,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-03.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "acee4e8940a55db420f9fb75b0796f91b541f899f57e08f4f1671e73a7431f68",
+      "git_blob_sha": "e1966cab6343b2221d036de5da5e34595c804cb6",
+      "uploaded_sha": "e1966cab6343b2221d036de5da5e34595c804cb6"
+    },
+    {
+      "index": 4,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-04.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "94a97103ce6b5f2aca52d095973ae6e4e285bb1c108b4a5875e76a0a55df210d",
+      "git_blob_sha": "a4d5ef370b62d68e9b4bb050a298a27185e56ee8",
+      "uploaded_sha": "a4d5ef370b62d68e9b4bb050a298a27185e56ee8"
+    },
+    {
+      "index": 5,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-05.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "e573ba60facab63be8373c25241cf244e466a4424510e3fdd683f4b97f97aa73",
+      "git_blob_sha": "285fd1dbf6d1756e79caf7d6880f6601f56dec99",
+      "uploaded_sha": "285fd1dbf6d1756e79caf7d6880f6601f56dec99"
+    },
+    {
+      "index": 6,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-06.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "19aa329885d147e2a0d0c4c1f93fbc99c68e28da25e5d9c2863e1506596d6c8e",
+      "git_blob_sha": "ff380dbcd5fc3386c517e2921c7e8f1310e81b7b",
+      "uploaded_sha": "ff380dbcd5fc3386c517e2921c7e8f1310e81b7b"
+    },
+    {
+      "index": 7,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-07.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "f2e8cd847ca8498728ebae7debe6adc6e2445059fb7e9d7689473fc5ffac21ac",
+      "git_blob_sha": "1eb39891be8ee4abe380cdd191b6ec9c6f91e315",
+      "uploaded_sha": "1eb39891be8ee4abe380cdd191b6ec9c6f91e315"
+    },
+    {
+      "index": 8,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-08.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "4da6f599409861346c08940a2bb4abdf7a30c517db396e2cd0b4478aefe953e9",
+      "git_blob_sha": "d46228fd087fb9704a5cacd16948125a27443d1c",
+      "uploaded_sha": "d46228fd087fb9704a5cacd16948125a27443d1c"
+    },
+    {
+      "index": 9,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-09.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "20053bb1a7f27ca546900bab2b4a46777a6a401fe5a8442dceda457ac8fb29be",
+      "git_blob_sha": "0ea260756a66fe5e6b0d7676dde47e25eb565a09",
+      "uploaded_sha": "0ea260756a66fe5e6b0d7676dde47e25eb565a09"
+    },
+    {
+      "index": 10,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-10.bin",
+      "bytes": 1400000,
+      "base64_chars": 1866668,
+      "sha256": "76ba691386df20a61a949ca69d507dea25e6ae57b8f4074b641fb682cfe7a8d8",
+      "git_blob_sha": "1e958d8432d019e4b95bff236f7856f30b3d8d38",
+      "uploaded_sha": "1e958d8432d019e4b95bff236f7856f30b3d8d38"
+    },
+    {
+      "index": 11,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-negative-parts/part-11.bin",
+      "bytes": 8864,
+      "base64_chars": 11820,
+      "sha256": "f5f2caa7cf1a7d85a5993ce6e22365c47f597879563a38afa6830a6af2c992ba",
+      "git_blob_sha": "7f48e582784d17b8a7820c9b447ed4a71a8e3715",
+      "uploaded_sha": "7f48e582784d17b8a7820c9b447ed4a71a8e3715"
+    }
+  ],
+  "scope": "Strict d135 native bench420 timeout due public title blocked by intentional futurefile rejection; noERROR; originalprofile/save/regionblobs/8PNGs/childlog retained"
+}

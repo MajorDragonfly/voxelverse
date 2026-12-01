@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 104,
+  "revision": 105,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:32:35Z",
   "next_task_number": 8,
@@ -570,7 +570,7 @@
           },
           "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown.",
           "integrated_native_counter": {
-            "status": "fresh_import_passed_native_counter2_starting",
+            "status": "root_owned_counter3_recovery_starting",
             "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
             "local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
             "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
@@ -578,14 +578,38 @@
             "budget_seconds": 420,
             "expected_images": 8,
             "import_output": "run4-final-bench-corrected-import",
-            "output": "run4-final-bench-native-counter2",
+            "output": "run4-final-bench-native-counter3-recovery",
             "next": "Oneactualfreshimportonlyoriginal180/art120under3locks; saveactualresultthenrootSTARTnative420same8views/bodydraw/nativechild/allfutureasserts/finalreload unchanged. No forcedguardreset/budgetexpansion.",
             "import_passed": true,
             "import_seconds": 8.044,
             "art_sources_seconds": 6.67,
             "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
             "import_source_status": "stable/reusable",
-            "import_originals": "history/USER-0007/run4/corrected-bench-import-results.json"
+            "import_originals": "history/USER-0007/run4/corrected-bench-import-results.json",
+            "interrupted_counter2": {
+              "output": "run4-final-bench-native-counter2",
+              "manifest_exists": false,
+              "images": 0,
+              "log_bytes": 243,
+              "log_sha256": "aa13d690dee2b763417b81a8f088465bdbc216a23faba751929541c12a672754",
+              "source_start": {
+                "available": true,
+                "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+                "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+                "tracked_worktree_dirty": false,
+                "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+                "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+                "complete": true,
+                "file_count": 10042,
+                "bytes": 916291843,
+                "bytes_hashed": 916291843,
+                "seconds": 1.5001
+              },
+              "status": "unverified_infrastructure_interruption",
+              "reason": "Worker was interrupted directly after engine header/VSync; no GLinit/world/results/captures. Rootactualcheck20:41 engines[]/all3locksfree. No productfailure/unchangedretrycounter increment."
+            },
+            "import_reused": "run4-final-bench-corrected-import/results.json; original8.044s/source62be completeequality; no reimport",
+            "root_owns_execution": true
           },
           "integrated_native_counter_first": {
             "status": "failed_fixture_guard_sequence",
@@ -618,11 +642,8 @@
               "parent": "d135e42be92a9e07043e9bf872d3b83da068c049",
               "scope": "Existingworldtest+3linespublicsaves.load_now/assertsuccess/failfastbeforeoriginaltitle+reload. Futureguardassertions/deadlines/nativechild unchanged. No engineyet."
             },
-            "negative_archive_pending": {
-              "file": "run4-final-bench-negative-originals.tar.gz",
-              "bytes": 14008864,
-              "sha256": "2398486f6a674304c90ef5b72a9dbe1ac4cf99ed4087528c34e9b5996e579149"
-            }
+            "negative_archive_pending": null,
+            "negative_archive": "history/USER-0007/run4/bench-sequence-negative/part-01.bin..part-11.bin"
           }
         }
       ],

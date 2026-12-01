@@ -1,0 +1,20 @@
+{
+  "output": "run4-final-bench-native-counter2",
+  "manifest_exists": false,
+  "images": 0,
+  "log_bytes": 243,
+  "log_sha256": "aa13d690dee2b763417b81a8f088465bdbc216a23faba751929541c12a672754",
+  "source_start": {
+    "available": true,
+    "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+    "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+    "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+    "complete": true,
+    "file_count": 10042,
+    "bytes": 916291843,
+    "bytes_hashed": 916291843,
+    "seconds": 1.5001
+  }
+}
