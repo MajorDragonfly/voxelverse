@@ -69,11 +69,14 @@ func _target_switch() -> void:
 	var predator: CharacterBody3D = _animal("predator", Vector3(0, 100.05, 0), 411)
 	predator._ambient_heading = Vector3.ZERO
 	predator._decision_timer = 1000.0
-	await _frames(65)
-	predator._cancel_bite()
-	predator._attack_timer = 0.0
-	predator._try_predator_attack(player)
-	_expect(predator._bite_target != null, "Cannot begin target-switch wind-up")
+	# Acquisition and the warning-to-chase transition occur on sensing ticks.
+	# Switch during the first real wind-up, before the bite can land.
+	for tick in range(2 * Engine.physics_ticks_per_second):
+		await physics_frame
+		if predator._bite_target != null:
+			break
+	_expect(predator._bite_target != null and predator._bite_target.get_ref() == player and player.health == 100.0,
+		"Predator did not begin its first wind-up against the player: " + str(predator.get_ai_debug_state()))
 	var replacement := Observer.new()
 	scene.add_child(replacement)
 	replacement.position = Vector3(-1.25, 100.05, 0)

@@ -3,6 +3,7 @@ extends SceneTree
 ## generated terrain, retaining population bounds and the existing scene API.
 
 var failures: Array[String] = []
+var observed_spawns: Dictionary = {}
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -28,6 +29,7 @@ func _run() -> void:
 		await physics_frame
 		await process_frame
 		fauna = get_nodes_in_group(&"wildlife")
+		_check_new_spawns(fauna)
 		if fauna.size() >= 8 and current_scene.get_node("WorldManager").world_initialized:
 			break
 	_expect(fauna.size() >= 8, "Normal main streamer did not populate wildlife.")
@@ -38,6 +40,8 @@ func _run() -> void:
 	for frame in range(120 if "--capture" in args else 300):
 		await physics_frame
 		await process_frame
+		_check_new_spawns(get_nodes_in_group(&"wildlife"))
+	_expect(not observed_spawns.is_empty(), "No ordinary animal entered the streamed terrain.")
 	var moved: int = 0
 	var grounded: int = 0
 	var states: Dictionary = {}
@@ -72,6 +76,16 @@ func _run() -> void:
 		await process_frame
 	print(JSON.stringify({"test": "wildlife_ai_world", "passed": failures.is_empty(), "population": fauna.size(), "moved": moved, "grounded": grounded, "states": states, "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_new_spawns(fauna: Array[Node]) -> void:
+	var chunks: Dictionary = current_scene.get_node("WorldManager").loaded_chunks
+	for actor: CharacterBody3D in fauna:
+		var id: int = actor.get_instance_id()
+		if observed_spawns.has(id) or not actor.catalog_species.is_empty(): continue
+		observed_spawns[id] = true
+		var ray := PhysicsRayQueryParameters3D.create(actor.global_position + Vector3.UP * 0.2, actor.global_position - Vector3.UP * 2.0, 1)
+		var floor_hit: Dictionary = actor.get_world_3d().direct_space_state.intersect_ray(ray)
+		_expect(not floor_hit.is_empty() and chunks.values().has(floor_hit.collider), "A new ordinary animal occupied a habitat before its terrain floor was available.")
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
