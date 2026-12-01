@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 79,
+  "revision": 80,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:31:33.758Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
       "head_sha": "5918affba5433b258e4a76b1fc8ad72fff10aaf2",
       "pr": 299,
-      "checkpoint": "M6/M7: EndlicherNachbarhandel PR298 nach49/49Checks undvieroffiziellenGates tatsächlichals2cac11e/Tree4071340inmainintegriert undElterngeprüft. Spieler kann vorhandenesHolzphysischgegenvorhandeneNahrungtauschenundheimbringen. AktiverWerkzeugstandPR299weiteroffen; dessenabgeleiteterINT30-Nativwelttestüberschreibt_RunundübersprangdieechteFlintvorbereitung. KonkreterEin-Datei-Fix5269fea/Tree8bc58e lokalgesichert, gezieltefrischeImport-/Weltprüfungläuft; keineursprünglichenStufen/Budgetsabgeschwächt. NeueMainbasiswirdnachisolierterPrüfungintegriert. GanzeKampagneM7–M10/ZielPCbleibenoffen.",
+      "checkpoint": "M6/M7: EndlicherNachbarhandel #298 inmain2cac11e/Tree4071340nach49/49Checks/vieroffiziellenGatesintegriert. Werkzeugstand5918aff/Tree7ab1a8bestand262.129snativealle20Originalansichten sowieQuellen/Tool/Bau/Pause/Hilfe/Layout/Reload; Originalevollständigarchiviert. Zusätzliche2Flinthinweis-Views für finale gemeinsameCI sind nochungeprüfterseparaterKandidat. PositiveFlint-Zwischensiedlungslieferung wirdjetztamgesicherten9e6f258/Treee83185native420geprüft. NativePausefrontendfix a21behältalle38Assertions/Eingaben/Frames/12Views/720s undwartetaufnächstenSlot. UnabhängigeM7-Werkbank-Bewohnerarbeitaufmain2cac inisolierterUmsetzung; keinSpielgesamtabschluss/keineZielPCAbnahme.",
       "blocker": null,
-      "updated_at": "2026-12-01T18:32:01.667Z",
+      "updated_at": "2026-12-01T18:41:09.024Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -59,14 +59,14 @@
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
-          "status": "waiting_ci",
+          "status": "in_progress",
           "goal": "Endliche Feuersteinlieferung zwischen echten Siedlungen",
           "branch": "agent/roadmap-flint-20261201",
           "pr": 296,
           "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
           "tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "validation": "160 Transportkontrollen, Regionaltransport und echte Kugel-/UI-/Controllerprobe bestanden; Originale unter history/USER-0007/m6-m7-flint/ Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "NeueNachbarhandelsbasisintegrierenundneuenTreeaktuellprüfen; keinealteFullsuitewiederholen. PositiveechteFlint-Zwischensiedlungs-Nativlieferungzusätzlichbelegen.",
+          "next": "NachSourcecheckpointfrischenImportundgenaueineNATIVE420sPrüfungdesbestehendenTransportwegs ausführen: alteHolz/Savefehler/Pause/UI/nearfar-Prüfungen+echtesFlintfundobjekt→öffentlicheArbeiterzuweisung→Einlagerung→UI-Versand→Nativechildfrischladen→physischeAnkunft/exakteZähler/Kapazität→fertigerReload.4echteDEENInFlight/AnkunftbilderuntereigenerUIpause+Körperinvarianz. DanachOriginale/aktuelleQuelle sichern und gemeinsame299Integrationvollprüfen.",
           "previous_local_tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "current_tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
           "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
@@ -106,6 +106,18 @@
             "probe_tree": "a029bee8693274c7028431583dd5b5a96a9de914",
             "tested": false,
             "note": "KonkretepositiveöffentlicheFlinttransport-/Kaltstartprobe vorNativegegenprüfung; zusätzlicheNativechild-/Sichtbelegewerdennochvorbereitet. NochkeinRemoteRefgeändert."
+          },
+          "native_candidate": {
+            "commit": "41ef56a88335d53183f3b31946b3dfa332681c2e",
+            "local_commit": "9e6f258f79e35deffa1b7c0e729af559017444b6",
+            "tree": "e83185a822417c9e9d47d72d5f064083fca0b4dc",
+            "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+            "published_as_object": true,
+            "feature_ref_updated": false,
+            "tested": false,
+            "stage": "Freshimport180 thenoneoriginal420nativeexistingruntimecase; noheadlessduplicate.",
+            "patch": "history/USER-0007/run3/source-positive-flint-probe.patch",
+            "harness": "history/USER-0007/run3/positive-flint-native-harness.py"
           }
         },
         {
