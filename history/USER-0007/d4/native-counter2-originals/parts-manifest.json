@@ -1,0 +1,100 @@
+{
+  "archive": "run6-plow-native-counter2-originals.tar.gz",
+  "bytes": 8917206,
+  "sha256": "d401224a6038960cfc079e488a9d53fc83522710fccafc5ff3a9df415166e7e1",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-native-counter2-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "52c95b2a980588d5b68839e14217e499ee455b3ea45a4de83a9a7213588280bb",
+      "git_blob_sha": "0888f2e3b26a4f1cc9b4bf8215efdf2d5061b6d8"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-native-counter2-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "12756862bde7f544eb7368bf16971d1c1d35a512e16bbe406e35692f8357d320",
+      "git_blob_sha": "bc7f8760212a943f408d4251ee026f13ea59cfdf"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-native-counter2-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "32241defe25c8b0c64c22d66184476a4850ba627db6c053b57a9228d6108dc3b",
+      "git_blob_sha": "822da82fe250ae6f0b8b45ee0683f370f9b65556"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-native-counter2-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "3e5c3862bcff47861d60f91b6cdff238f89a0cb9aa08ecf104ed426642e72bfa",
+      "git_blob_sha": "4a47102f15f8f6f073c2325b8374501ef65692e1"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-native-counter2-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "d35312ff53204d9abea3b6dabb415aed6353a72adcb89db3f71e6a71c2021e55",
+      "git_blob_sha": "0983bd2038f3eda5703e2d57e32799aa19ccd28e"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-native-counter2-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "faeb8e66a5cc7089ee988bdd7d3e7b5c0e6e02a824507719155f7068cdf36d41",
+      "git_blob_sha": "868434a541cdad6bced98bf18beeb005abeac45b"
+    },
+    {
+      "index": 7,
+      "path": "run6-plow-native-counter2-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "14d3ceea3904536f919c499a98e74928b9ad1804bea8ba4799c2b3daf49a95f6",
+      "git_blob_sha": "0b33dbe5920f941339409bb88170328cb3141110"
+    },
+    {
+      "index": 8,
+      "path": "run6-plow-native-counter2-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "3c719094d9c4991042726f16edf21664092cef52eb36576eb9ba8e419070b053",
+      "git_blob_sha": "ab6b2cc151c609920a793643da6a6a1b94b7afd6"
+    },
+    {
+      "index": 9,
+      "path": "run6-plow-native-counter2-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "d2397ada5eb9e01feefaffe38cf1433af641a790479a86d29ecfb51b5dbbd486",
+      "git_blob_sha": "beb58e6ef85bcfbb1689b016154b490620521328"
+    },
+    {
+      "index": 10,
+      "path": "run6-plow-native-counter2-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "d763461859a4a6061a906510efa5b4801a29617bee0a33b001c710af3ea7f58d",
+      "git_blob_sha": "43b1247ba4d834de577cad37b75f823e2f88c83b"
+    },
+    {
+      "index": 11,
+      "path": "run6-plow-native-counter2-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "6c1a9cb08a19cf8da0bade81f53118ac90f7e6e6af102602b02b1b6c26b1537b",
+      "git_blob_sha": "eea56fbe096bffd9061a788aedc8ea1829621cec"
+    },
+    {
+      "index": 12,
+      "path": "run6-plow-native-counter2-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "331b52a1f0a654f23a836c78c498fbb0ae84827b38f1e5374652ec5e9e1ab7c7",
+      "git_blob_sha": "2103acb45b25b1e9e74be7ac4d2e4137d96edb14"
+    },
+    {
+      "index": 13,
+      "path": "run6-plow-native-counter2-originals-parts/part-13.bin",
+      "bytes": 517206,
+      "sha256": "87121c91fef71cc3c06b98af96a63c0e558efed9095eaf8464635ae7f997eb1d",
+      "git_blob_sha": "72ae792df6b6d4cb815487bb7fd2b7a0c2f3de7f"
+    }
+  ],
+  "files_count": 2233,
+  "scope": "SECONDD4nativecounterNEGATIVE:420.032/420s timeout/exit124/errorsTRUE,0PNGs/0Plowstages.NoD4nativeacceptance.Source523525/tree1d5e/fullb2f153stable/reusable. Originalfirstcounter unmanagedslotpathissuechangedinthissource; thisactualnewfailurepreserved."
+}
