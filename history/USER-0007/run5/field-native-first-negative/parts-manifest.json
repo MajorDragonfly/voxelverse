@@ -1,0 +1,142 @@
+{
+  "archive": "run5-field-native-first-negative.tar.gz",
+  "bytes": 12892823,
+  "sha256": "d8450e93c089709ba49cfe2517319b0e0f52662c1566b05a3141d6a7ebaef73e",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run5-field-native-first-negative-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "1844bb7d13618c0dd2871ef71cebc3d7784362bb33905fef2076f68b52953707",
+      "git_blob_sha": "6ab5a54d5447121c21eafe211f58a94342ef715b"
+    },
+    {
+      "index": 2,
+      "path": "run5-field-native-first-negative-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "b39228670689ea51fbb577a3ce997a81957c62c475b138e60c3a33504c090b57",
+      "git_blob_sha": "bc38a4870c7d6e464a3e03eefddf2f52d1821662"
+    },
+    {
+      "index": 3,
+      "path": "run5-field-native-first-negative-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "b6464dbffe3fce86ce2e1132e479799da0624fa6b02796fb1ae0aa450bffe926",
+      "git_blob_sha": "e6aad3f7710f43bc77383bc60079a090a02c44ce"
+    },
+    {
+      "index": 4,
+      "path": "run5-field-native-first-negative-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "7871c6f523c0cda349250087feb9884517c18842d0233292c7d26bcd1f729799",
+      "git_blob_sha": "762dce68ed3af17e401d5f84d81d678529bbb5ef"
+    },
+    {
+      "index": 5,
+      "path": "run5-field-native-first-negative-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "e0bde4af23b888cc2c1f3fe9274bf6628b0be60b1840a5430489c3e996be620b",
+      "git_blob_sha": "b7fe8c89a21adb5c3fdc524ca2bad835bd06260d"
+    },
+    {
+      "index": 6,
+      "path": "run5-field-native-first-negative-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "60b8ece41c82cbbbca422cea4a676c43b32b578580a51d1baea1108b01aea8b4",
+      "git_blob_sha": "1621963fcebb625af2fd39c4e70e8e17f7e3287f"
+    },
+    {
+      "index": 7,
+      "path": "run5-field-native-first-negative-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "6aaa73e853e61bf7108e674498ced241a2d8646bf3a61a0d27024b5da8ae54cc",
+      "git_blob_sha": "15a6ebf1f579b6831ef3eeb4f67acb05f0789218"
+    },
+    {
+      "index": 8,
+      "path": "run5-field-native-first-negative-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "e45e3a2ea169ec41a2e8462facb5e6d2ca773c3762c60efc5ea0d32a20c88b0e",
+      "git_blob_sha": "7f23fa8e97da1db9e2419f5ed5351ab2da47022d"
+    },
+    {
+      "index": 9,
+      "path": "run5-field-native-first-negative-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "10f195beb39c2f8090b4a33723d084d9135bd13aa8fb64f2a30dbd96c966f9c4",
+      "git_blob_sha": "928eb0665993704cfa77fb87c083477d70db93b3"
+    },
+    {
+      "index": 10,
+      "path": "run5-field-native-first-negative-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "d47f2d6e6e434bcffa80df179fb4738ddbdae4a0211df8da3d8415cb02910fc4",
+      "git_blob_sha": "01353b601c6eb287497f2b8d5811fefea2aedc12"
+    },
+    {
+      "index": 11,
+      "path": "run5-field-native-first-negative-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "4ab772e1f8d3ad312e0b67d48becd65f37ed44c0be97f098fd4617e5136e68c4",
+      "git_blob_sha": "ca24d76fe1c2536fc10d8b36eb9d968d9e1153b6"
+    },
+    {
+      "index": 12,
+      "path": "run5-field-native-first-negative-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "90f186207dfcc3859c62de699817443deae0547fa4014f49a160b21836bfc5d0",
+      "git_blob_sha": "3d9619adcb2990d0f9457007d2f54488ca394254"
+    },
+    {
+      "index": 13,
+      "path": "run5-field-native-first-negative-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "7fa0c40527004961ea54e7eecc9e9c12e7c4490c7fd968ccddf7e54ffb71336d",
+      "git_blob_sha": "6ab9b2ddac5e0031c863829d144f5675f574bf8c"
+    },
+    {
+      "index": 14,
+      "path": "run5-field-native-first-negative-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "56d0f7c58ade3cda2d67b2a1eccf868ea0d5dcbab46b9874d82908fcbd5bb1f9",
+      "git_blob_sha": "5d26b8cf43ea2dc47439f7add107edf6a4a0bb66"
+    },
+    {
+      "index": 15,
+      "path": "run5-field-native-first-negative-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "85fa919c4b405b9e10f44cefba160707b454ca6c9a40e121df4efde3428c9d5d",
+      "git_blob_sha": "94c55e7ec79b155b6c5bbe6df7eca42cdd17c12e"
+    },
+    {
+      "index": 16,
+      "path": "run5-field-native-first-negative-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "9fd7e1cdf4606ec8bb480a4fd8035b823995cb0e1ef4eece1de22ac6f6f5cbc8",
+      "git_blob_sha": "89aa5a88ae47f9f589704a19ca90351b29c54bf5"
+    },
+    {
+      "index": 17,
+      "path": "run5-field-native-first-negative-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "33371dfd933ea0efb629177edd9269543bfcc7ffd142695459f0f72756177658",
+      "git_blob_sha": "391b50b0bb3fef65a7e36d8f5a94ea58895657b2"
+    },
+    {
+      "index": 18,
+      "path": "run5-field-native-first-negative-parts/part-18.bin",
+      "bytes": 700000,
+      "sha256": "fefba107aaf4ee9ad14b06d80fdb3dcc7e711ecfafe8d51a2a50d28d2dad5821",
+      "git_blob_sha": "1d6162e8e603ab9ebfcac43b64c42c52276f40c3"
+    },
+    {
+      "index": 19,
+      "path": "run5-field-native-first-negative-parts/part-19.bin",
+      "bytes": 292823,
+      "sha256": "48df0fd8c9342ce5fde445e740e12f23345e892daa20ae225f14cd9eb90265eb",
+      "git_blob_sha": "145b37aff226b0325086e935564b86f69bcd7c16"
+    }
+  ],
+  "files_count": 1338,
+  "scope": "FIRSTactualnativefieldnegative:EXIT1/errorsTRUE,333.764/420s NOTtimeout. Soleinitialwood12fixturework45s assertionfailed; actualfieldgarden/tool/equip/partial/nativecold/8cellcomplete/futureguard/reload/far-export steps completed. NooverallnativePASS. SeparateexactsourcefocusedmodelPASS4.496 included."
+}

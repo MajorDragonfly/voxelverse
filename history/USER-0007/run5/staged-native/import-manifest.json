@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+      "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+      "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+      "complete": true,
+      "file_count": 10048,
+      "bytes": 916343966,
+      "bytes_hashed": 916343966,
+      "seconds": 1.7389
+    },
+    "end": {
+      "available": true,
+      "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+      "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+      "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+      "complete": true,
+      "file_count": 10048,
+      "bytes": 916343966,
+      "bytes_hashed": 916343966,
+      "seconds": 1.506
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "dbc910a25cd820c678f4fee0072242625799204f22a0fe7a94d975e114f21994"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "dbc910a25cd820c678f4fee0072242625799204f22a0fe7a94d975e114f21994"
+      }
+    },
+    "observations": [
+      {
+        "after": "import",
+        "source": {
+          "available": true,
+          "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+          "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+          "complete": true,
+          "file_count": 10048,
+          "bytes": 916343966,
+          "bytes_hashed": 916343966,
+          "seconds": 1.2006
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "focused field acceptance finished",
+        "source": {
+          "available": true,
+          "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+          "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+          "complete": true,
+          "file_count": 10048,
+          "bytes": 916343966,
+          "bytes_hashed": 916343966,
+          "seconds": 1.506
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "phases": [
+    {
+      "phase": "import",
+      "command": [
+        "/usr/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field/tools/validate_godot.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field",
+        "--skip-main",
+        "--tests",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native-import/import"
+      ],
+      "started_unix": 1796161744.8944788,
+      "owned_process_group": 60,
+      "exit_code": 0,
+      "ended_unix": 1796161764.5743234,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "passed": true
+    }
+  ],
+  "tests": [],
+  "wrapper_sha256": "4b66c4018259e11c6dff53308320d3ce6a7979e07983f6b83f1dd2d79ee2b7e5",
+  "scope": "Original180s fresh import/art120s only; zero model/tests repeated. Full conservative306-test/main plan remains integration work."
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 122,
+  "revision": 123,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:48:56.542Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
       "pr": null,
-      "checkpoint": "M7regularfieldactualpartial→NATIVEcold8cells/futureguard/reload/4viewsallpassedcomponents; overallfirstNativeNEGATIVE333.764soleoverloadedwood12fixture. StagedplayablematerialprocurementTESTONLYfixed current74df/tree0ee, costsunchanged/all45/25/420guardskept; import-only now thenactualnativecounter2. Currentmodel4.496pass remains8dfbscope, no repeatedmodel. PR29965checksSUCCESS/2running,current4gatesnotallready.",
+      "checkpoint": "M7current74df/tree0ee staged-procurementsource importPASS, modelunchangedno repeat. Actualnative420counter2 startsnow, realcosts10wood3stone2flintbyplayablestages/alloriginal45/25/420guards. Firstnative333.764negative solelywood12buffer; fullactualcold8cells/4viewsandallcomponentproofs preserved complete1338files/actual6&7slots. PR299currentCIstillrequiredbeforemerge.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:48:56.542Z",
+      "updated_at": "2026-12-01T21:56:50.298Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -687,7 +687,7 @@
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "checkpoint_before_staged_material_import_then_native_counter2",
+            "status": "Actualstaged-sourceimportPASS;checkpoint_before_actual_native_counter2",
             "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
             "file_count": 10048,
             "missing": 0,
@@ -776,7 +776,8 @@
             "root_visual_review": "partialDE +completeEN Soil8/8 Work100% +25% labels readable; agentother3/all4readable, nighttimecompletionbuttargetnotclipped.",
             "real_saves_retained": true,
             "old_reader": "notstarted: existingharnesscorrectlyrequiresnativeoverallPASS; no gatewaiver.",
-            "originals_pending": "12892823bytes SHAd8450e93c089709ba49cfe2517319b0e0f52662c1566b05a3141d6a7ebaef73e/19parts uploading"
+            "originals_pending": null,
+            "originals": "history/USER-0007/run5/field-native-first-negative/parts-manifest.json"
           }
         }
       ],
@@ -1101,6 +1102,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:48:56.542Z"
+    "updated_at": "2026-12-01T21:56:50.298Z"
   }
 }
