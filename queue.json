@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 98,
+  "revision": 99,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:08:01Z",
   "next_task_number": 8,
@@ -678,7 +678,7 @@
         "published": true
       },
       "targeted_acceptance": {
-        "status": "counter_after_concrete_source_fix_starting",
+        "status": "current_counter2_headless_running",
         "local_head": "d135e42be92a9e07043e9bf872d3b83da068c049",
         "remote_head": "53134fbd923eb322b4b121c166d799f7a854b6b7",
         "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
@@ -734,13 +734,21 @@
           "guidance_model_checks": 179,
           "guidance_ui_checks": 88,
           "failure": "TwoSCRIPTERROR detached_fit_window viewportnull. Exit0notwaived; originalnegativefilesretained; noNativephases started.",
-          "archive_pending": {
-            "file": "run4-final-combined-guidance-negative-evidence.tar.gz",
-            "size": 2981872,
-            "sha256": "f2c503a43c87ce4cf653da972d4ea65899164341458c7076f26e522ae7679449"
-          }
+          "archive_pending": null,
+          "archive": "history/USER-0007/run4/regression1-originals/run4-regression1-originals-part-01.bin..02.bin"
         },
-        "output": "run4-final-combined-guidance-counter2"
+        "output": "run4-final-combined-guidance-counter2",
+        "current_progress": {
+          "import_passed": true,
+          "import_seconds": 6.785,
+          "preparation_seconds": 18.733,
+          "source": "unchanged d135/8bc0",
+          "guidance_model_seconds": 2.272,
+          "guidance_ui_seconds": 4.586,
+          "behavior_skill_tree_seconds": 4.687,
+          "home_group_seconds": 16.746,
+          "scope": "First5namedcases actualPASS; previouslyfailing_fit_window strictPASS/noSCRIPTERROR. Remainingcases/nativepending."
+        }
       }
     }
   ],

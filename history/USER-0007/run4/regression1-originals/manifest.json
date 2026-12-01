@@ -1,0 +1,21 @@
+{
+  "whole_file": "run4-final-combined-guidance-negative-evidence.tar.gz",
+  "bytes": 2981872,
+  "sha256": "f2c503a43c87ce4cf653da972d4ea65899164341458c7076f26e522ae7679449",
+  "parts": [
+    {
+      "name": "run4-regression1-originals-part-01.bin",
+      "chars": 2533336,
+      "bytes": 1900000,
+      "git_sha": "f5ac57bd696e076822564bad0af31030fb9ffd46",
+      "uploaded_sha": "f5ac57bd696e076822564bad0af31030fb9ffd46"
+    },
+    {
+      "name": "run4-regression1-originals-part-02.bin",
+      "chars": 1442496,
+      "bytes": 1081872,
+      "git_sha": "66b8250e3bb9ecd3955fd292e6d60c797c0cd039",
+      "uploaded_sha": "66b8250e3bb9ecd3955fd292e6d60c797c0cd039"
+    }
+  ]
+}
