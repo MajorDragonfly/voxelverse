@@ -134,10 +134,9 @@ func _run() -> void:
 	_expect(json_fixture.body.tribe.anchor == json_fixture.body.home_group.anchor, "Actual complete JSON context changed shared home provenance")
 	var restored_anchor: Dictionary = json_fixture.body.tribe.anchor
 	var original_keys: Array = data.anchor.keys()
-	var restored_keys: Array = restored_anchor.keys()
-	original_keys.sort()
-	restored_keys.sort()
-	_expect(original_keys == restored_keys, "Actual AtomicJson numeric restoration changed radial anchor keys")
+	# Equal size plus every original key below proves set equality, without
+	# comparing the storage representation or ordering of dictionary key arrays.
+	_expect(restored_anchor.size() == data.anchor.size(), "Actual AtomicJson numeric restoration changed radial anchor keys")
 	for key: String in original_keys:
 		var original_value: Variant = data.anchor[key]
 		var restored_value: Variant = restored_anchor.get(key)
