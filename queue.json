@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 92,
+  "revision": 93,
   "paused": false,
   "intake_since_utc": "2026-12-01T19:43:38Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common exact749181 publishedtoPR299; currentfullCI46725960940/guidance46725961306/frontend46725961206 running, fourgates/currentreviews+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen. Environment becameunavailable19:26UTC duringf238nativeworld: UNVERIFIED infrastructure-interrupted, not productfail/pass; host-end/locksunknown. Workbenchbundle/fivegreens/harnessdurable. Common749181 fullCI continuesonGitHub, nofailedchecks asof19:26:48; dashboardgatepassed.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:46:57Z",
+      "updated_at": "2026-12-01T19:51:35Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -508,7 +508,7 @@
             "scope": "5gezielteVerträgeinklusiveneuemModell-Kaltprozess, Altmodell/Lifecycle/UI/Backup/NeustartundSturm-Arbeitshalt bestanden. NeuerrealerWerkbank-Kugelweg/NativeKaltstartnochNICHTabgenommen."
           },
           "native_acceptance": {
-            "status": "recovered_pending_fresh_import_then_native",
+            "status": "running",
             "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
             "harness_sha256": "60bfa5bce16586607998f6403ee8b379b6e466b8348812a8246ebe6b86b8e745",
@@ -533,7 +533,17 @@
             "active_harness_sha256": "884e03a990933180a944128b66ce3a045e648e0a6b9c146ce10a68794595a47c",
             "source_restored_verified": true,
             "old_cache_reused": false,
-            "next": "Fresh exact180import/art120 underall3locks, then samefrozen420nativeworld/coldrestart8captures unchanged assertions."
+            "next": "Fresh exact180import/art120 underall3locks, then samefrozen420nativeworld/coldrestart8captures unchanged assertions.",
+            "fresh_import": {
+              "seconds": 9.753,
+              "art_sources_seconds": 7.358,
+              "contracts_seconds": 0.466,
+              "passed": true,
+              "source_status": "prepared",
+              "source_reusable": true,
+              "log_sha256": "124f5019be202b18a734c5c4254ad71293afd2992a4d243917985103c332e9c8"
+            },
+            "last_actual": "Wood32.581s/stone26.954s finiteflint15.520s/home/tool7.396s/bencharrival passed. Intentionalfailedsave warning produced; actualcraftUI/pause/cancel/coldrestart pending. No fullworldacceptance inferred."
           },
           "blocker": null,
           "static_review": {
@@ -620,7 +630,16 @@
           "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
           "failure": "UI helper passed; native worldproducedall22captures but8assertions failed onlyat2newDEENfiniteflinthint views: cardempty+3localizedcontrollabels missingeach. Original20stagescompleted; no deadlinefailure. Diagnose state/refresh ownership before deciding product orconsumerfix.",
           "status": "diagnosing",
-          "repeats": 0
+          "repeats": 0,
+          "archive": "history/USER-0007/run4/guidance-original/part-01.bin..part-09.bin",
+          "cause": "Actual product consumer gap: card refresh Source.read() rejects paused controller; TribePanel intentionallykeepsHUDvisible duringownedtacticalpause. Finite resolver/localization correct. Proposedfixedread-only read(true) solelywhenactualpanelowns_world_pause; generic/menu/inactivehidden unchanged. Original22views/eightassertions preserved.",
+          "local_fix": {
+            "head": "f8bbc1c6fa91ac2247371a96c8c61e59786c2efe",
+            "tree": "663655480042cfcf8919b91de2b7929736117270",
+            "parent": "749181de322d8331849623ea3cb5f056b2afc4fe",
+            "files": 2,
+            "scope": "Ownership-specific card read-onlyrefresh + meaningfulDEENowned/nonownedpause regression; no engine proof yet. Will validate finalcombinedcode instead of duplicating standalonefulltest."
+          }
         }
       }
     }
