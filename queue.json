@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 90,
+  "revision": 91,
   "paused": false,
   "intake_since_utc": "2026-12-01T19:43:38Z",
   "next_task_number": 8,
@@ -532,7 +532,8 @@
             "source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "reviewer": "transport_review",
             "result": "No concrete blocker found in examined material escrow/refundcapacity/cancel-savefailure rollback, workerexclusivity/near-farwork/pause, legacy integralJSON/futureprimary-beforebackup guards. No engine run or edits; actualsphere proof still required."
-          }
+          },
+          "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown."
         }
       ],
       "next_step": "M6/M7: diagnose actual currenthead749181 INT30 guidance failure from original CI; preserveassertions/budgets and repair concrete fault. Resume interruptedM7workbench sphere/coldrestart after verified recovered host/process/locks; integrate withcommon onlyfollowing actualproof. Main2cac/physicaltargetPC unchanged.",
