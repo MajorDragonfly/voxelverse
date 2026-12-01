@@ -2,6 +2,9 @@ extends "res://core/diagnostics/settlement_runtime_probe.gd"
 const Freight = preload("res://world/tribe/transport/site_transport_state.gd")
 const Sources = preload("res://world/tribe/local_resource_source_model.gd")
 const FLINT_FILE: String = "user://site-flint-restart.json"
+var _native_flint_capture: bool = false
+var _previous_disable_3d: bool = false
+var _native_flint_frames: int = 0
 
 func _run() -> void:
 	saves = tree.root.get_node("SaveGameService")
@@ -9,6 +12,13 @@ func _run() -> void:
 	flow = tree.root.get_node("SessionFlow")
 	saves.session_managed = true
 	saves.autosave_enabled = false
+	_native_flint_capture = DisplayServer.get_name() != "headless" and "--site-flint-capture-dir" in OS.get_cmdline_user_args()
+	if _native_flint_capture:
+		_previous_disable_3d = tree.root.disable_3d
+		RenderingServer.frame_post_draw.connect(func() -> void: _native_flint_frames += 1)
+		# Input, navigation and physics remain live between recorded native
+		# frames. Unrecorded full-world raster work supplies no transport proof.
+		tree.root.disable_3d = true
 	if "--site-flint-restart" in OS.get_cmdline_user_args():
 		await _restart_flint()
 		await _done()
@@ -35,7 +45,10 @@ func _run() -> void:
 	print("SECOND_SITE candidate ", candidate, " distance ", candidate.distance_to(tribe.anchor()))
 	tribe.select_member(residents[2])
 	_expect(tribe.issue_order("move", candidate), "Founder movement was rejected.")
+	var founder_started: int = Time.get_ticks_msec()
+	var founder_frame: int = Engine.get_physics_frames()
 	await _until(func() -> bool: return tribe.member_record(residents[2]).order == "wait", 20000)
+	print("SITE_FLINT_FOUNDER ", JSON.stringify({"wall_ms": Time.get_ticks_msec() - founder_started, "physics_seconds": float(Engine.get_physics_frames() - founder_frame) / Engine.physics_ticks_per_second, "member": tribe.member_record(residents[2])}))
 	if not tribe.settlements.founding_reason().is_empty(): _expect(false, "Founder failed to arrive: " + tribe.settlements.founding_reason()); await _done(); return
 	var location: Dictionary = tribe.member_record(residents[2]).position.duplicate(true)
 	var home_before: Dictionary = tribe.body().home_group.duplicate(true)
@@ -243,15 +256,32 @@ func _capture_flint(tribe: Node, stage: String) -> void:
 		for frame: int in 3: await tree.process_frame
 		for control: Control in [panel._resource, panel._send, panel._state]:
 			_expect(control.is_visible_in_tree() and tree.root.get_visible_rect().encloses(control.get_global_rect()), "Flint evidence control outside viewport: " + stage + "/" + locale + "/" + control.name)
-		await RenderingServer.frame_post_draw
-		var image: Image = get_viewport().get_texture().get_image()
+		var image: Image = _draw_flint_world()
 		_expect(image.get_size() == Vector2i(1280, 720), "Flint evidence viewport is not 1280x720.")
 		_expect(image.save_png(folder.path_join("flint-" + stage + "-" + locale + ".png")) == OK, "Flint evidence PNG failed.")
 		_expect(Migration.fingerprint(tribe.body()) == before, "Paused flint evidence changed authoritative body state.")
 		print("SITE_FLINT_NATIVE_VIEW ", stage, " ", locale, " renderer=", RenderingServer.get_current_rendering_method(), " body=", before)
 	if not was_paused: tribe.panel.toggle_game_pause()
 
+func _open(path: String, pause_when_ready: bool = false) -> void:
+	await super._open(path, pause_when_ready)
+	if _native_flint_capture and not flow.loading and tree.current_scene.scene_file_path == "res://main/spherical_campaign.tscn":
+		_draw_flint_world()
+		print("SITE_FLINT_NATIVE_READY renderer=", RenderingServer.get_current_rendering_method(), " frames=", _native_flint_frames)
+
+func _draw_flint_world() -> Image:
+	var previous: bool = tree.root.disable_3d
+	tree.root.disable_3d = false
+	var before: int = _native_flint_frames
+	RenderingServer.force_draw(false)
+	RenderingServer.force_sync()
+	_expect(_native_flint_frames > before, "Finite flint boundary did not produce an actual native world frame.")
+	var image: Image = get_viewport().get_texture().get_image()
+	tree.root.disable_3d = previous
+	return image
+
 func _done() -> void:
+	if _native_flint_capture: tree.root.disable_3d = _previous_disable_3d
 	for failure: String in failures: push_error(failure)
 	if failures.is_empty(): print("SITE_TRANSPORT_RUNTIME_PASSED: real sphere, walked founder/carrier, gathered goods, UI send, failed-save rollback, pause, selection handoff, wood/flint deliveries, cold restart and DE/EN.")
 	await preload("res://core/runtime_shutdown.gd").finish(tree, 0 if failures.is_empty() else 1)
