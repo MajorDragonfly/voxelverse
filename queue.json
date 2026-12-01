@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 135,
+  "revision": 136,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:55:49Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651 accepted; FieldPR300f688wholeCI55success/no failureslastread. D4nativecounter1NEGATIVE155.394 invalidtestslotpathbeforegameplay. Correctedtestonlycurrent7cd/1d5published; production14consumersPASSpriorTree421. Currentimport/nativecounter2next, no D4acceptedgameplayyet.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:00:50Z",
+      "updated_at": "2026-12-01T23:01:40Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1101,10 +1101,12 @@
             "unchanged": true
           },
           "native": {
-            "status": "not_started_counter2",
+            "status": "about_to_start_counter2",
             "limit": 420,
             "tree": "1d5e531212904ca2ad1a62d642362ad15457e27d",
-            "change": "ONLYnewtestharness: valid user://saves/slot_d4_plow_checkpoint.json, explicitloadedscene/tribe/errorasserts, NULbytecheckwithoutconstructingNULString. No productionchange/guardweakening."
+            "change": "ONLYnewtestharness: valid user://saves/slot_d4_plow_checkpoint.json, explicitloadedscene/tribe/errorasserts, NULbytecheckwithoutconstructingNULString. No productionchange/guardweakening.",
+            "output": "run6-plow-native2",
+            "import": "run6-plow-slotfix-import/results.json"
           },
           "native_counter1": {
             "passed": false,
@@ -1120,6 +1122,18 @@
             "cause": "Test target user://field-plow-playable.json violates public is_slot_path guard. Publicloadrefused; testearlyreturnhadno_expect. Strictwrapperrequiredmarkers/4views correctlynegative despiteexit0.",
             "originals_pending": "history/USER-0007/d4/native-counter1-originals/",
             "cache_warning": "1254UnicodeNULwarnings fromtestString.chr(0), oneperfixtureentry; fixed byteNULcheck. Single shadercachefallback preserved, noactualscriptERROR."
+          },
+          "slotfix_import": {
+            "passed": true,
+            "head": "7cd9235467593606b778b1cf9cd1413db01a15d8",
+            "local_head": "523525420649e7a122a9c9723674c8415e52e007",
+            "tree": "1d5e531212904ca2ad1a62d642362ad15457e27d",
+            "source_sha256": "b2f1532ab37c18f770d93afa24d10cae6f342a5e6026d079e7acff9f1cfa7824",
+            "missing": 0,
+            "tracked": 10065,
+            "import_seconds": 8.349,
+            "art_seconds": 5.131,
+            "source_reusable": true
           }
         }
       ],
@@ -1455,7 +1469,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:00:50Z",
+    "updated_at": "2026-12-01T23:01:40Z",
     "last_projection_revision": 131
   }
 }
