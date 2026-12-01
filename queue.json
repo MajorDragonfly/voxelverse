@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 39,
+  "revision": 40,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -14,11 +14,11 @@
       "status": "blocked",
       "branch": "agent/demo-02-movement-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": "a9b09344a425d91ddc37bfc31e838948be9d873c",
+      "head_sha": "74131ad9c4e70d767eb464939290d32159a3c9fa",
       "pr": 294,
-      "checkpoint": "Technik in #294. Der Katalog verkürzt Erzeugung und Spitzen; gepaarter ausführbarer Windows-Vergleich liegt Lars vor. Neue vollständige CI auf a9b0934 nach echten Korrekturen: Bissvorlauf war bereits im Basisstand auf Tick 65 instabil; drei Varianten korrigiert grün. Vier vorher ungestützte neue Tiere in der flachen Diagnosewelt jetzt durch echten Terrainboden geschützt. Native RTX-Messung am Zielgerät weiterhin offen.",
+      "checkpoint": "Vergleichsmessung der Bewegungsruckler im bereitgestellten Windows-Paar auf Lars' RTX steht aus. Die vier Gates von #294 wurden auf 74131ad neu gestartet. Vorausgegangen waren grüne Linux-/Windows-Exporte und Bildprüfungen, aber ein instabiler Test historischer Körpernachweise, weil die zufällig erzeugte Körper-ID die Prüftiere variieren ließ. Reales stabiles Gegenbeispiel eines gespeicherten Spürläufers in zwei unabhängigen Kampagnen mit intakter Kompatibilität, Rollback und Kaltstart bestätigt.",
       "blocker": "Physische Vorher-/Nachher-Messung am Windows-Referenz-PC für #167 ist ausstehend.",
-      "updated_at": "2026-12-01T12:57:47.319Z",
+      "updated_at": "2026-12-01T14:05:58.054Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294"
@@ -35,12 +35,13 @@
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
       "head_sha": "9afc21bd08721e37b372dcd1b742d2a34132fad6",
       "pr": 295,
-      "checkpoint": "PR #295 9afc21b enthält zwei durch normales Spielen gefundene Produktkorrekturen. Nach F2 am See zuvor unerwünscht 671,835 m zum Nest und volle Vitalwerte; repariert 0,000 m Versatz bei gleichem Blick und Erhalt aller drei Vitalwerte sowie des gescannten Seitenspitzenteils. Unter wiederholtem Drehen an Kachelgrenze Ost 437,8 m verworfen zuvor 3 Ladeaufträge; mit Fix kein verworfener Auftrag, tatsächlicher Strahltreffer auf neuen fein aufgelösten Boden, reguläre Umkehr bleibt grün. Neue positive/negative GUI-Abnahme auf 36 Layouts mit 1.070 Checks und echtem Holz/Save geladen. Echter Fußweg einschließlich Heimkehr, Bildabnahme und Export auf dem bereinigten Stand laufen. Vor-Gate-Status #294 3/4 grün. Aktive stündliche Weiterarbeit beauftragt. Siehe #295 für vollständige Tests auf neuem Head.",
+      "checkpoint": "Korrigierter Windows-Build auf 9afc21b veröffentlicht. Echte UI, Wald, Ufer, Scan, F2-Erhalt am See (0,000 m), 702,117 m Heimweg und sechs echte Quittungen. Aus dessen primärem Heimspielstand per regulärer bestätigter Gründung einen Bewohner Holz holen lassen (Quelle 48→47, Lager 0→1); danach exakt dieselben drei Bewohner, Holz 1 und alle acht Quittungen am wieder geladenen Slot. Neun echte deutsche Spielbilder samt getrennter Quellen im Nachweis. Warme Ankunft ohne Neuladen: Früh geöffneter Dialog hält bei noch im Aufbau befindlichem Nachbarboden die Wegprüfung der Gefährten an, gezielte Produktkorrektur in Arbeit. Scanfarbe (paint_crystal_bloom) im Testskript über dokumentierte Werksstattkategorie korrigiert, tatsächliches Anlegen im Studio bereits bestätigt. Neue #294-Abhängigkeit 74131ad vor Freigabe mitführen.",
       "blocker": null,
-      "updated_at": "2026-12-01T13:51:22.244Z",
+      "updated_at": "2026-12-01T14:05:58.054Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/pull/295"
+        "https://github.com/MajorDragonfly/voxelverse/pull/295",
+        "https://github.com/MajorDragonfly/voxelverse/tree/1fc833b35a24c6d252b0b97dba8b25de12af87c2/docs/evidence/vv-demo-2026-12-01"
       ]
     },
     {
