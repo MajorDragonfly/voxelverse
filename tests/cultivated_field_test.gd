@@ -126,7 +126,14 @@ func _run() -> void:
 	var json_data: Dictionary = JSON.parse_string(JSON.stringify(data, "", true, true))
 	var json_problem: String = Tribe.validate(json_data, fixture.body, fixture.campaign)
 	print("CULTIVATED_FIELD_JSON_DIAGNOSTIC ", JSON.stringify({"short_validation": short_problem, "short_anchor": short_json.anchor, "original_anchor": data.anchor, "full_validation": json_problem, "full_anchor": json_data.anchor, "schema6": Tribe.radial_schema(6.0), "schema7": Tribe.radial_schema(7.0), "fractional6_5": Tribe.radial_schema(6.5)}, "", true, true))
-	_expect(json_problem.is_empty() and Tribe.radial_schema(6.0) and Tribe.radial_schema(7.0) and not Tribe.radial_schema(6.5), "Integral JSON schema compatibility changed: " + json_problem)
+	# The actual save reader restores the complete shared context, including
+	# home provenance and precise numeric tokens, before village validation.
+	var json_fixture: Dictionary = Atomic.parse_dictionary(Atomic.stringify(fixture, ""))
+	var coherent_problem: String = Tribe.validate(json_fixture.body.tribe, json_fixture.body, json_fixture.campaign)
+	print("CULTIVATED_FIELD_COMPLETE_JSON_CONTEXT ", JSON.stringify({"validation": coherent_problem, "village_anchor": json_fixture.body.tribe.anchor, "home_anchor": json_fixture.body.home_group.anchor, "schema6": Tribe.radial_schema(6.0), "schema7": Tribe.radial_schema(7.0), "fractional6_5": Tribe.radial_schema(6.5)}, "", true, true))
+	_expect(json_fixture.body.tribe.anchor == json_fixture.body.home_group.anchor, "Actual complete JSON context changed shared home provenance")
+	_expect(json_fixture.body.tribe.anchor == data.anchor, "Actual AtomicJson numeric restoration changed the original radial anchor")
+	_expect(coherent_problem.is_empty() and Tribe.radial_schema(6.0) and Tribe.radial_schema(7.0) and not Tribe.radial_schema(6.5), "Integral JSON schema compatibility changed: " + coherent_problem)
 	_expect(Atomic.write(CHECKPOINT, fixture, false) == OK, "Partial soil checkpoint failed")
 	var output: Array = []
 	var code: int = OS.execute(OS.get_executable_path(), PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--field-cold"]), output, true)
