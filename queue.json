@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 103,
+  "revision": 104,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:32:35Z",
   "next_task_number": 8,
@@ -570,7 +570,7 @@
           },
           "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown.",
           "integrated_native_counter": {
-            "status": "fresh_changed_source_preparation_pending",
+            "status": "fresh_import_passed_native_counter2_starting",
             "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
             "local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
             "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
@@ -579,7 +579,13 @@
             "expected_images": 8,
             "import_output": "run4-final-bench-corrected-import",
             "output": "run4-final-bench-native-counter2",
-            "next": "Oneactualfreshimportonlyoriginal180/art120under3locks; saveactualresultthenrootSTARTnative420same8views/bodydraw/nativechild/allfutureasserts/finalreload unchanged. No forcedguardreset/budgetexpansion."
+            "next": "Oneactualfreshimportonlyoriginal180/art120under3locks; saveactualresultthenrootSTARTnative420same8views/bodydraw/nativechild/allfutureasserts/finalreload unchanged. No forcedguardreset/budgetexpansion.",
+            "import_passed": true,
+            "import_seconds": 8.044,
+            "art_sources_seconds": 6.67,
+            "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+            "import_source_status": "stable/reusable",
+            "import_originals": "history/USER-0007/run4/corrected-bench-import-results.json"
           },
           "integrated_native_counter_first": {
             "status": "failed_fixture_guard_sequence",
@@ -620,7 +626,7 @@
           }
         }
       ],
-      "next_step": "Freshchanged-sourceimportonly180/art120, actualcorrectedbench420/nativecold8views thencurrentfreight420/8views usingthatoneverifiedimport. Prior9+36Runtimeproofsscoped8bc, no locallocalduplicate9/36. Fullcurrent11aCI/fourofficialgates/reviews expectedmerge/main stillrequired.",
+      "next_step": "Actualnativebenchcounter2 oncurrent11a/tree321 after8.044freshimport, unchanged420/nativecoldchild/all8views/finalcompletedreload/futureguard. Afterwards currentfreight420/8views reusethisexactimport; fullcurrent11aCI/fourofficialgates/reviews/mainverification beforemerge.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -725,7 +731,7 @@
         "published": true
       },
       "targeted_acceptance": {
-        "status": "prior_8bc_runtime_proofs_preserved_current_bench_freight_pending",
+        "status": "actual_corrected_bench420_counter_starting",
         "local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
         "remote_head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
         "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
@@ -817,8 +823,9 @@
         "original_manifest": "history/USER-0007/run4/current-guidance-counter2-manifest.json",
         "current_positive_archive": "history/USER-0007/run4/current-guidance-originals/part-01.bin..part-10.bin",
         "prior_passed_proof_tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
-        "current_actual_import_passed": false,
-        "current_actual_bench_passed": false
+        "current_actual_import_passed": true,
+        "current_actual_bench_passed": false,
+        "current_import_seconds": 8.044
       }
     }
   ],

@@ -1,0 +1,227 @@
+{
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "source": {
+    "available": true,
+    "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+    "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+    "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+    "complete": true,
+    "file_count": 10042,
+    "bytes": 916291843,
+    "bytes_hashed": 916291843,
+    "seconds": 3.4384
+  },
+  "passed": true,
+  "execution": "headless_source_project",
+  "selected_tests": [],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "user_data": "isolated_per_check"
+  },
+  "provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+      "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916291843,
+      "bytes_hashed": 916291843,
+      "seconds": 3.4384
+    },
+    "end": {
+      "available": true,
+      "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+      "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916291843,
+      "bytes_hashed": 916291843,
+      "seconds": 1.5267
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+      }
+    },
+    "observations": [
+      {
+        "after": "selection",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 0,
+          "seconds": 0.5847
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "source_contracts",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 0,
+          "seconds": 0.4884
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "import",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 0,
+          "seconds": 0.4842
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "art_sources",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 0,
+          "seconds": 0.54
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "finish",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 916291843,
+          "seconds": 1.5267
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "change_plan": null,
+  "checks": [
+    {
+      "name": "source_contracts",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.165,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/check_validation_contracts.py",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-corrected-import/contracts.json"
+      ],
+      "log_sha256": "070728360a31b15cc321281834d401a1df1a8bac662b8efd64528b11218b51d3",
+      "process_passed": true,
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "import",
+      "kind": "editor_import",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 8.044,
+      "command": [
+        "/tmp/voxelverse-validation-editor-gh9lgeh_/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+        "--import"
+      ],
+      "log_sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f",
+      "process_passed": true,
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "art_sources",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 6.67,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/art/export_benchmark_source.py",
+        "--check"
+      ],
+      "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+      "process_passed": true,
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "source_integrity",
+      "kind": "source_provenance",
+      "passed": true,
+      "status": "stable",
+      "reusable_source": true
+    }
+  ]
+}
