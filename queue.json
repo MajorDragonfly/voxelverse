@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 150,
+  "revision": 151,
   "paused": false,
-  "intake_since_utc": "2026-12-01T23:20:31Z",
+  "intake_since_utc": "2026-12-01T23:46:14Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651accepted, FieldPR30065success/1Windowsrunninglastread. D4newworkshop14PASS+actuallegacyPUBLICsave4.453PASS; Native4paidcraft+tamePASSbutNOsoil,phase0approachfailed/420timeout,2screens0/8. Currentfe89/efdafbrozensource; targetedresume/geometrynext, nofunctiondone/mergeclaim.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:42:55Z",
+      "updated_at": "2026-12-01T23:46:16Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -693,7 +693,7 @@
           "dependency": "CurrentPR299mustactuallymergebeforefieldmainintegration. Independentownworktree implementation onfrozenruntime; doNOTmodifyPR299branch orworkbench-worldtest/QA branch.",
           "acceptance": "Publicgarden+equippedcraftedstoneTool→residentwalks/workscells→partialprogresspersists; pause/assignmentchange/near-far/coldrestart safe; max25%growthratebenefit derivedoncefrom8cells, same20s/cap8 zero-fieldbaseline andsamefoodpickup/carry/store. Legacyvillages preserve6; lazyfirstcultivationupgrade7blocksoldreader/futureprimarybeforebackup; failurewriterrollback/exclusivity/DEEN/actualregularworld/cold tests.",
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
-          "next": "Adoptcurrent300CI, fixconcretefailures/reviews; fourofficialgates/currentbranch/deps→expected-headmerge/mainverify. Oldreader/native/model scopedproofs preserved. TargetPCseparate.",
+          "next": "Expected-head mergePR300 thenverifyactualmainTreeandparents, saveverifiedreceipt. Not USER7done.",
           "updated_at": "2026-12-01T21:02:06Z",
           "head_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
           "local_head_sha": "da11742dc9e9fabe4b6f5b533b03a46eff41d419",
@@ -852,7 +852,7 @@
           "ci": {
             "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
             "url": "https://github.com/MajorDragonfly/voxelverse/pull/300/checks",
-            "status": "currentwhole306/runtime/integration/exports/render/dashboardrunning;NOduplicate localfullsuite",
+            "status": "ALL67PASS/fourcurrentofficialgates; directexpectedheadmergeabouttostart",
             "last_observation": {
               "at": "2026-12-01T23:39:13Z",
               "total": 66,
@@ -866,6 +866,51 @@
               ],
               "remaining": "Windowsdesktop exportjob143052852553 started22:44:03Z; adoptlive, no duplicate."
             }
+          },
+          "final_acceptance": {
+            "pr": 300,
+            "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+            "expected_main": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+            "tested_tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+            "all_checks": 67,
+            "official_gates": [
+              {
+                "name": "Desktop export gate",
+                "id": 143087239574,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360179/job/143087239574",
+                "conclusion": "success",
+                "app": 15368
+              },
+              {
+                "name": "Godot validation gate",
+                "id": 143079123992,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360398/job/143079123992",
+                "conclusion": "success",
+                "app": 15368
+              },
+              {
+                "name": "Environment render gate",
+                "id": 143062763487,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360191/job/143062763487",
+                "conclusion": "success",
+                "app": 15368
+              },
+              {
+                "name": "Project dashboard gate",
+                "id": 143047036212,
+                "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46760360457/job/143047036212",
+                "conclusion": "success",
+                "app": 15368
+              }
+            ],
+            "current_branch": true,
+            "behind": 0,
+            "mergeable": true,
+            "draft": false,
+            "unresolved_threads": 0,
+            "change_requested_reviews": 0,
+            "allow_auto_merge": false,
+            "decision": "AuthorizedroutineDIRECTmergeexpectedPRhead thenverifyactualmainTree+parents; USER7remainsopen."
           }
         },
         {
@@ -1790,7 +1835,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:42:55Z",
+    "updated_at": "2026-12-01T23:46:16Z",
     "last_projection_revision": 131
   }
 }
