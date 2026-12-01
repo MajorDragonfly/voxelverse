@@ -8297,3 +8297,66 @@ msgstr "Süßwasser getrunken."
 
 msgid "DEMO_FOREST_EDGE"
 msgstr "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume."
+
+msgid "NEIGHBOR_TRADE"
+msgstr "Tauschen: 1 Holz gegen 1 Nahrung"
+
+msgid "NEIGHBOR_TRADE_HINT"
+msgstr "Wähle einen freien Bewohner am Heimatlager. Er bringt Holz zu den befreundeten Nachbarn und deren vorhandene Nahrung zurück. Mit »Ware heimholen« kehrt die getragene Ware sicher heim."
+
+msgid "NEIGHBOR_TRADE_REQUIRES_FRIEND"
+msgstr "Erst die gemeinsame Unterkunft fertigstellen."
+
+msgid "NEIGHBOR_TRADE_BUSY"
+msgstr "Ein Tauschtransport läuft bereits."
+
+msgid "NEIGHBOR_TRADE_SELECT_ONE"
+msgstr "Wähle genau einen freien Bewohner."
+
+msgid "NEIGHBOR_TRADE_AT_HOME"
+msgstr "Der Träger muss zuerst zum Heimatlager zurückkehren."
+
+msgid "NEIGHBOR_TRADE_NO_STOCK"
+msgstr "Zum Tausch fehlen eigenes Holz oder Nahrung im Nachbarlager."
+
+msgid "NEIGHBOR_TRADE_NO_CAPACITY"
+msgstr "Das Heimatlager hat keinen freien Platz für Nahrung."
+
+msgid "NEIGHBOR_TRADE_INVALID"
+msgstr "Dieser Handelsstand kann nicht verwendet werden."
+
+msgid "NEIGHBOR_TRADE_STARTED"
+msgstr "Ein Bewohner bringt 1 Holz zu den Nachbarn und 1 Nahrung heim."
+
+msgid "NEIGHBOR_TRADE_SAVE_FAILED"
+msgstr "Tausch konnte nicht gespeichert werden. Vorräte und Auftrag sind unverändert."
+
+msgid "NEIGHBOR_TRADE_DETAIL"
+msgstr "Tausch: {status}. Nachbarlager: {food} Nahrung, {wood} Holz. Abgeschlossene Warenwechsel: {exchanges}."
+
+msgid "NEIGHBOR_TRADE_IDLE"
+msgstr "bereit"
+
+msgid "NEIGHBOR_TRADE_OUTBOUND"
+msgstr "Holz unterwegs"
+
+msgid "NEIGHBOR_TRADE_INBOUND"
+msgstr "Nahrung auf dem Heimweg"
+
+msgid "NEIGHBOR_TRADE_RETURN"
+msgstr "Holz kehrt zurück"
+
+msgid "NEIGHBOR_TRADE_DONE"
+msgstr "Nahrung eingelagert"
+
+msgid "NEIGHBOR_TRADE_CANCELLED"
+msgstr "Holz zurückgebracht"
+
+msgid "NEIGHBOR_TRADE_RETURN_CONTROL"
+msgstr "Ware heimholen"
+
+msgid "NEIGHBOR_TRADE_NO_ACTIVE"
+msgstr "Kein laufender Tauschauftrag."
+
+msgid "NEIGHBOR_TRADE_RETURNING"
+msgstr "Getragene Waren kehren ins Heimatlager zurück."

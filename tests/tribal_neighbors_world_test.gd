@@ -127,6 +127,39 @@ func _run() -> void:
 	_expect(progression.get_behavior_wallet(1)["earned"]["social"] == 3, "Actual help did not earn exactly three separate tribal points")
 	_expect(tribe.village()["members"].map(func(m: Dictionary) -> String: return m["id"]) == ids and tribe.body()["animal_retention_fixture"] == JSON.parse_string(JSON.stringify(animal)), "Own residents or foreign animal changed")
 	var view: Dictionary = progression.get_development_path()
+	# The same real resident/UI/runtime now carries a finite barter shipment.
+	tribe.select_member(ids[0])
+	_expect(tribe.issue_order("move", tribe.anchor()), "Cannot send trader home")
+	await _until(func() -> bool: return Model.Home.distance(tribe.member_record(ids[0]).position, tribe.village().anchor) <= 2.9 and not _neighbor().aid.shipments.has(ids[0]), 700)
+	_expect(tribe.issue_order("wait"), "Cannot prepare idle home trader")
+	_expect(tribe.member_record(ids[0]).paused_order == "move", "Real stopped home move lost resumable order before trade")
+	before = {"village": tribe.village().duplicate(true), "neighbor": _neighbor().duplicate(true)}
+	saves.save_path = "user://missing-neighbor-parent/save.json"
+	_expect(not tribe.neighbors.start_trade(), "Unpersisted barter reported success")
+	_expect(tribe.neighbors.last_result.code == "neighbor.trade_save_failed" and _neighbor() == before.neighbor and tribe.village() == before.village, "Failed barter save changed stock, courier or ledger")
+	saves.save_path = SAVE
+	tribe.panel._neighbors.refresh()
+	await _click(tribe.panel._neighbors.trade_button)
+	_expect(_neighbor().get("barter", {}).get("leg") == "outbound" and tribe.member_record(ids[0]).cargo == "wood", "Actual trade control did not pick up wood")
+	var outbound: Dictionary = {"village": tribe.village().duplicate(true), "neighbor": _neighbor().duplicate(true)}
+	saves.save_path = "user://missing-neighbor-parent/save.json"
+	_expect(not tribe.neighbors.cancel_trade() and _neighbor() == outbound.neighbor and tribe.village() == outbound.village, "Failed return save changed live goods")
+	saves.save_path = SAVE
+	tribe.panel._neighbors.refresh()
+	await _click(tribe.panel._neighbors.return_trade_button)
+	await _until(func() -> bool: return _neighbor().get("barter", {}).get("leg") == "cancelled", 700)
+	_expect(_neighbor().get("barter", {}).get("leg") == "cancelled" and tribe.member_record(ids[0]).cargo == "" and _neighbor().stock == before.neighbor.stock, "Return goods control did not bring actual wood home")
+	tribe.panel._neighbors.refresh()
+	await _click(tribe.panel._neighbors.trade_button)
+	_expect(_neighbor().get("barter", {}).get("leg") == "outbound", "Cannot retry returned barter")
+	paused = true
+	await _cold_restart()
+	_expect(saves.load_now(), "Cannot reload actual outbound barter")
+	paused = false
+	await _until(func() -> bool: return tribe._active and not tribe.navigation.pending, 1200)
+	await _until(func() -> bool: return int(_neighbor().get("barter", {}).get("food_home", 0)) == 1, 700)
+	_expect(_neighbor().get("barter", {}).get("food_home") == 1 and _neighbor().stock.food == int(before.neighbor.stock.food)-1 and _neighbor().stock.wood == int(before.neighbor.stock.wood)+1 and tribe.member_record(ids[0]).cargo == "", "Actual courier did not exchange and return finite food")
+	_expect(progression.get_behavior_wallet(1)["earned"]["social"] == 3, "Barter repaid the aid reward")
 	for epoch: Dictionary in view["epochs"]:
 		_expect(not epoch["available"], "Neighbor completion unlocked an unimplemented era")
 		if epoch["target"] == 2:

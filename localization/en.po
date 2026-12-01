@@ -8297,3 +8297,66 @@ msgstr "Drank fresh water."
 
 msgid "DEMO_FOREST_EDGE"
 msgstr "You are at the forest edge. Stay near the marker and walk among the trees."
+
+msgid "NEIGHBOR_TRADE"
+msgstr "Barter: 1 wood for 1 food"
+
+msgid "NEIGHBOR_TRADE_HINT"
+msgstr "Select one idle resident at the home stockpile. They carry wood to the friendly neighbors and return with their existing food. Use Return goods to bring carried goods safely home."
+
+msgid "NEIGHBOR_TRADE_REQUIRES_FRIEND"
+msgstr "Complete the shared shelter first."
+
+msgid "NEIGHBOR_TRADE_BUSY"
+msgstr "A barter shipment is already in progress."
+
+msgid "NEIGHBOR_TRADE_SELECT_ONE"
+msgstr "Select exactly one idle resident."
+
+msgid "NEIGHBOR_TRADE_AT_HOME"
+msgstr "The courier must return to the home stockpile first."
+
+msgid "NEIGHBOR_TRADE_NO_STOCK"
+msgstr "Barter requires your wood and existing food at the neighbor stockpile."
+
+msgid "NEIGHBOR_TRADE_NO_CAPACITY"
+msgstr "The home stockpile has no free food capacity."
+
+msgid "NEIGHBOR_TRADE_INVALID"
+msgstr "This barter state cannot be used."
+
+msgid "NEIGHBOR_TRADE_STARTED"
+msgstr "One resident carries 1 wood to the neighbors and brings 1 food home."
+
+msgid "NEIGHBOR_TRADE_SAVE_FAILED"
+msgstr "Could not save barter. Stock and orders are unchanged."
+
+msgid "NEIGHBOR_TRADE_DETAIL"
+msgstr "Barter: {status}. Neighbor stock: {food} food, {wood} wood. Completed exchanges: {exchanges}."
+
+msgid "NEIGHBOR_TRADE_IDLE"
+msgstr "ready"
+
+msgid "NEIGHBOR_TRADE_OUTBOUND"
+msgstr "wood in transit"
+
+msgid "NEIGHBOR_TRADE_INBOUND"
+msgstr "food returning home"
+
+msgid "NEIGHBOR_TRADE_RETURN"
+msgstr "wood returning home"
+
+msgid "NEIGHBOR_TRADE_DONE"
+msgstr "food stored"
+
+msgid "NEIGHBOR_TRADE_CANCELLED"
+msgstr "wood returned"
+
+msgid "NEIGHBOR_TRADE_RETURN_CONTROL"
+msgstr "Return goods"
+
+msgid "NEIGHBOR_TRADE_NO_ACTIVE"
+msgstr "No barter shipment is active."
+
+msgid "NEIGHBOR_TRADE_RETURNING"
+msgstr "Carried goods are returning to the home stockpile."
