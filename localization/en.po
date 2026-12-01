@@ -8473,7 +8473,7 @@ msgid "PLOW_DETACH"
 msgstr "Detach team"
 
 msgid "PLOW_HINT"
-msgstr "Choose a resident. Build the plow at the garden. Have an owned draught animal follow this handler, then attach it. Plowing needs clear, dry ground."
+msgstr "Choose one resident. Build the plow at the workbench. Have an owned draught animal follow this handler and attach it. Plowing requires clear, dry ground."
 
 msgid "PLOW_SELECT_ONE"
 msgstr "Choose exactly one resident as handler."
@@ -8509,7 +8509,7 @@ msgid "PLOW_BUILT"
 msgstr "The paid wooden plow is ready."
 
 msgid "PLOW_BUILD_STARTED"
-msgstr "The resident is carrying wood and fiber to the garden to build the plow."
+msgstr "The resident is crafting the wooden plow at the workbench using wood and fiber."
 
 msgid "PLOW_ASSIGNED"
 msgstr "The draught animal and handler are attached."
@@ -8545,7 +8545,7 @@ msgid "PLOW_MATERIALS"
 msgstr "Store four wood and two fiber in the village first."
 
 msgid "PLOW_NEEDS_IMPLEMENT"
-msgstr "Build the wooden plow at the garden first."
+msgstr "Build the wooden plow at the workbench first."
 
 msgid "PLOW_ANIMAL"
 msgstr "Choose a living, owned draught animal of another species. Have it follow this handler."

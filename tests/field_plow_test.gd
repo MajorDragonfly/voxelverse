@@ -88,7 +88,16 @@ func _run() -> void:
 	var start: Dictionary = Plow.command(data, _plow_request(data, resident, "build"), {"near": true, "body": fixture.body})
 	_expect(start.ok and data[Field.FIELD].schema == 2 and Field.total_work(data) == partial and data.stock.wood == stock.wood - 4 and data.stock.fiber == stock.fiber - 2 and data[Field.FIELD].plow_receipt.is_empty(), "Paid project replaced old soil or fabricated a completed implement")
 	_expect(Tribe.validate(data, fixture.body, fixture.campaign).is_empty(), "Started plow project is invalid: " + Tribe.validate(data, fixture.body, fixture.campaign))
-	var cancelled: Dictionary = data.duplicate(true)
+	_expect(Home.distance(data.project.position, Home.offset_place(data.anchor, Vector3(0, 0, 1.3))) == 0.0, "New portable plow did not use warehouse crafting site")
+	var legacy: Dictionary = data.duplicate(true)
+	legacy.project.position = Home.offset_place(legacy.deposits.food.position, Vector3(0, 0, 1.3))
+	legacy.project.entrance = legacy.project.position.duplicate(true)
+	var legacy_site: Dictionary = legacy.project.position.duplicate(true)
+	_expect(Plow.validate(legacy).is_empty() and Home.distance(legacy_site, Plow.parked_position(legacy)) > 0.01, "Paid legacy garden site was rejected or fixture did not distinguish sites")
+	var legacy_completed: Dictionary = legacy.duplicate(true)
+	_arrived_build(legacy_completed, legacy_completed.members[1])
+	_expect(legacy_completed[Field.FIELD].plow_receipt.id == Plow.receipt_id(legacy_completed) and legacy_completed.stock == legacy.stock and Field.total_work(legacy_completed) == partial and Home.distance(legacy_site, legacy.project.position) == 0.0, "Legacy site continuation moved/refunded paid project or changed soil")
+	var cancelled: Dictionary = legacy.duplicate(true)
 	var carrier: Dictionary = cancelled.members[1]
 	carrier.position = cancelled.anchor.duplicate(true)
 	Work.step(cancelled, carrier, 0.25, 1.0, [])
@@ -109,6 +118,22 @@ func _run() -> void:
 	_expect(not Equipment.command(bound_copy, _request(bound_copy, bound_copy.members[1], "return", {"slot": "tool"})).ok, "Bound plow handler changed owned equipment at warehouse")
 	bound_copy[Field.FIELD].draught = {}
 	_expect(Equipment.command(bound_copy, _request(bound_copy, bound_copy.members[1], "return", {"slot": "tool"})).ok, "Unbound control could not return actual equipped tool")
+	var ordered: Dictionary = data.duplicate(true)
+	for index: int in Plow.CELL_ORDER:
+		_expect(Plow.next_cell(ordered) == index, "Partial saved cells lost straight-furrow order")
+		ordered[Field.FIELD].work[index] = 4.0
+	_expect(Plow.next_cell(ordered) == -1, "Completed ordered field retained work")
+	ordered[Field.FIELD].work = [4.0, 4.0, 4.0, 4.0, 1.5, 0.0, 0.0, 0.0]
+	var restored_order: Dictionary = Atomic.parse_dictionary(Atomic.stringify(ordered, ""))
+	_expect(Plow.next_cell(restored_order) == 4 and float(restored_order[Field.FIELD].work[4]) == 1.5, "Old row-order partial save lost remaining cells")
+	for previous in range(-1, 9):
+		for next in range(-1, 9):
+			_expect(Plow.can_continue_stroke(previous, next) == (previous >= 0 and previous < 4 and next == previous + 4), "Unsafe lateral/foreign furrow continuation")
+	var fast_fixture: Dictionary = fixture.duplicate(true)
+	var fast_data: Dictionary = fast_fixture.body.tribe
+	fast_data[Field.FIELD].work[0] = 0.0
+	Work.step(fast_data, fast_data.members[1], 0.5, 1.0, [], _joint(fast_fixture, 0, -0.49, 0.0))
+	_expect(float(fast_data[Field.FIELD].work[0]) == 1.0, "Measured plow sweep did not apply exactly twice the productive time cap")
 	var before: float = Field.total_work(data)
 	Work.step(data, resident, 100.0, 1.0, [])
 	_expect(Field.total_work(data) == before, "Missing near joint proof produced plowing")
@@ -216,7 +241,7 @@ func _cold_plow() -> void:
 	var resident: Dictionary = data.members[1]
 	_expect(Field.total_work(data) > 1 and Field.completed(data) == 0 and Plow.Binding.active(data, str(resident.id)), "Closed process advanced soil or lost pair ownership")
 	var implement: String = data[Field.FIELD].plow_receipt.id
-	for index in range(8): Work.step(data, resident, 4.0, 1.0, [], _joint(fixture, index, -0.49, 0.49))
+	for index: int in Plow.CELL_ORDER: Work.step(data, resident, 4.0, 1.0, [], _joint(fixture, index, -0.49, 0.49))
 	_expect(Field.completed(data) == 8 and Field.growth_rate(data) == 1.25 and data[Field.FIELD].plow_receipt.id == implement and Plow.Binding.draught(data).state == "paused", "Cold joint work did not complete exactly one paid field")
 	var total: float = Field.total_work(data)
 	for repeat in range(4): Work.step(data, resident, 100.0, 1.0, [])

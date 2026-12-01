@@ -14124,8 +14124,8 @@
     },
     {
       "key": "PLOW_HINT",
-      "de": "Wähle einen Bewohner. Baue den Pflug am Garten. Lass ein eigenes Zugtier diesem Betreuer folgen und spanne es an. Pflügen braucht freien, trockenen Boden.",
-      "en": "Choose a resident. Build the plow at the garden. Have an owned draught animal follow this handler, then attach it. Plowing needs clear, dry ground."
+      "de": "Wähle einen Bewohner. Baue den Pflug an der Werkbank. Lass ein eigenes Zugtier diesem Betreuer folgen und spanne es an. Pflügen braucht freien, trockenen Boden.",
+      "en": "Choose one resident. Build the plow at the workbench. Have an owned draught animal follow this handler and attach it. Plowing requires clear, dry ground."
     },
     {
       "key": "PLOW_SELECT_ONE",
@@ -14184,8 +14184,8 @@
     },
     {
       "key": "PLOW_BUILD_STARTED",
-      "de": "Der Bewohner bringt Holz und Fasern zum Garten und baut den Pflug.",
-      "en": "The resident is carrying wood and fiber to the garden to build the plow."
+      "de": "Der Bewohner fertigt den Holzpflug an der Werkbank aus Holz und Fasern.",
+      "en": "The resident is crafting the wooden plow at the workbench using wood and fiber."
     },
     {
       "key": "PLOW_ASSIGNED",
@@ -14244,8 +14244,8 @@
     },
     {
       "key": "PLOW_NEEDS_IMPLEMENT",
-      "de": "Baue zuerst den Holzpflug am Garten.",
-      "en": "Build the wooden plow at the garden first."
+      "de": "Baue zuerst den Holzpflug an der Werkbank.",
+      "en": "Build the wooden plow at the workbench first."
     },
     {
       "key": "PLOW_ANIMAL",

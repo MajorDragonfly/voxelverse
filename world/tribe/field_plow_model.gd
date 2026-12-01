@@ -12,6 +12,8 @@ const RECIPE: String = "field.wooden_plow"
 const SCHEMA: int = 2
 const BUILD_SECONDS: float = 15.0
 const CELL_WORK: float = 4.0
+const WORK_MULTIPLIER: float = 2.0
+const CELL_ORDER: Array = [0, 4, 1, 5, 2, 6, 3, 7]
 const STROKE_LENGTH: float = 0.7
 const WIDTH: float = 0.20
 
@@ -33,16 +35,25 @@ static func cell_position(data: Dictionary, index: int) -> Variant:
 	return Home.offset_place(data.deposits.food.position, Vector3((index % 4 - 1.5) * 0.4, 0, (index / 4 - 0.5) * 0.75))
 
 static func next_cell(data: Dictionary) -> int:
-	for index in range(data.get(FIELD, {}).get("work", []).size()):
-		if float(data[FIELD].work[index]) < CELL_WORK: return index
+	for index: int in CELL_ORDER:
+		if index < data.get(FIELD, {}).get("work", []).size() and float(data[FIELD].work[index]) < CELL_WORK: return index
 	return -1
+
+static func can_continue_stroke(previous: int, next: int) -> bool:
+	return previous >= 0 and previous < 4 and next == previous + 4
 
 static func stroke(data: Dictionary, index: int) -> Dictionary:
 	var center: Variant = cell_position(data, index)
 	return {"start": Home.offset_place(center, Vector3(0, 0, -STROKE_LENGTH / 2.0)), "end": Home.offset_place(center, Vector3(0, 0, STROKE_LENGTH / 2.0)), "length": STROKE_LENGTH}
 
 static func parked_position(data: Dictionary) -> Variant:
-	return Home.offset_place(data.deposits.food.position, Vector3(0, 0, 1.3))
+	return Home.offset_place(data.anchor, Vector3(0, 0, 1.3))
+
+static func _project_site_valid(data: Dictionary) -> bool:
+	# Existing experimental garden projects keep their paid site and progress.
+	for site: Variant in [parked_position(data), Home.offset_place(data.deposits.food.position, Vector3(0, 0, 1.3))]:
+		if Home.distance(data.project.position, site) <= 0.01 and Home.distance(data.project.entrance, site) <= 0.01: return true
+	return false
 
 static func _install(data: Dictionary) -> void:
 	if not data.has(FIELD): data[FIELD] = {"schema": 1, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
@@ -185,7 +196,7 @@ static func validate(data: Dictionary, body: Dictionary = {}) -> String:
 	var receipt: Dictionary = field.plow_receipt
 	if not receipt.is_empty() and (receipt.size() != 3 or receipt.get("id") != receipt_id(data) or receipt.get("recipe_id") != RECIPE or receipt.get("recipe_revision") != recipe().revision): return "Ungültiger bezahlter Pflugbeleg."
 	if data.project.get("kind") == KIND:
-		if data.project.size() != 11 or not Home.local_place(data.project.get("position"), data.anchor) or not Home.local_place(data.project.get("entrance"), data.anchor) or Home.distance(data.project.position, parked_position(data)) > 0.01 or Home.distance(data.project.entrance, parked_position(data)) > 0.01: return "Ungültiger Pflugbauplatz."
+		if data.project.size() != 11 or not Home.local_place(data.project.get("position"), data.anchor) or not Home.local_place(data.project.get("entrance"), data.anchor) or not _project_site_valid(data): return "Ungültiger Pflugbauplatz."
 		if not receipt.is_empty() or data.project.get("id") != Ids.scoped("craft", str(data.id), KIND) or data.project.get("recipe_id") != RECIPE or data.project.get("recipe_revision") != recipe().revision: return "Ungültige Pflugbaustelle."
 	var pair: Dictionary = field.draught
 	if pair.is_empty(): return ""
@@ -231,7 +242,8 @@ static func advance(data: Dictionary, resident: Dictionary, delta: float, rate: 
 	if from.z < -STROKE_LENGTH / 2.0 - 0.15 or to.z > STROKE_LENGTH / 2.0 + 0.15 or from.z > frontier + 0.15: return
 	var covered: float = clampf((to.z + STROKE_LENGTH / 2.0) / STROKE_LENGTH, 0.0, 1.0) * CELL_WORK
 	if covered <= previous: return
-	var earned: float = minf(delta * rate, covered - previous)
-	work[index] = CELL_WORK if covered == CELL_WORK and CELL_WORK - previous <= delta * rate else minf(CELL_WORK, previous + earned)
+	var time_cap: float = delta * rate * WORK_MULTIPLIER
+	var earned: float = minf(time_cap, covered - previous)
+	work[index] = CELL_WORK if covered == CELL_WORK and CELL_WORK - previous <= time_cap else minf(CELL_WORK, previous + earned)
 	if next_cell(data) < 0: pair.state = "paused"
 	effects.append({"kind": "changed"})

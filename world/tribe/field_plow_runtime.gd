@@ -95,8 +95,10 @@ func _blade(animal: CharacterBody3D) -> Dictionary:
 func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_delta: float) -> void:
 	var interval: int = Engine.get_physics_frames()
 	if interval == _last_tick: return
+	var previous_interval: int = _last_tick
+	var previous_proof: Dictionary = _proof
 	_last_tick = interval
-	_proof.clear()
+	_proof = {}
 	var draught: Dictionary = binding()
 	var animal: CharacterBody3D = controller.domestication.actor_for(str(draught.get("animal_id", ""))) as CharacterBody3D
 	if draught.get("state") != "working" or not is_instance_valid(animal):
@@ -114,19 +116,23 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 			controller.Work.step(controller.village(), member, simulation_delta, controller._work_rate(member), needs_effects)
 			controller._apply_work_effects(member, needs_effects)
 		return
-	var index: int = Field.next_cell(controller.village())
+	var index: int = Model.next_cell(controller.village())
 	if index < 0:
 		_hold(actor, animal, "FIELD_COMPLETE")
 		return
 	var identity: String = str(member.id) + ":" + str(draught.animal_id)
-	if _identity != identity or _cell != index:
-		_reset_route()
-		_identity = identity
-		_cell = index
 	var blade_before: Dictionary = _blade(animal)
 	if blade_before.is_empty() or not actor.is_on_floor() or not animal.is_on_floor():
 		_hold(actor, animal, "PLOW_GROUND")
 		return
+	if _identity != identity or _cell != index:
+		# Only the adjacent second half of this same straight furrow can keep
+		# cutting. Cold loads, rebindings, gaps, blockage and moved actors take
+		# the original wide return lane and obtain fresh physical proof.
+		var straight: bool = _identity == identity and _phase == 3 and previous_interval == interval - 1 and Model.can_continue_stroke(_cell, index) and _same_physical_context(previous_proof, member, actor, animal, blade_before)
+		if not straight: _reset_route()
+		_identity = identity
+		_cell = index
 	var center: Vector3 = Space.resolve(self, Field.cell_position(controller.village(), index))
 	var ground_from: Dictionary = Space.floor_hit(animal, Space.offset(self, center, Vector3(0, 0, -0.35)), 3.5, 7.0)
 	var ground_to: Dictionary = Space.floor_hit(animal, Space.offset(self, center, Vector3(0, 0, 0.35)), 3.5, 7.0)
@@ -147,7 +153,8 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	var handler_before: Vector3 = actor.global_position
 	var animal_before: Vector3 = animal.global_position
 	var cutting: bool = _phase == 3
-	var speed: float = 0.175 if cutting else 2.0
+	var work_rate: float = controller._work_rate(member)
+	var speed: float = Model.STROKE_LENGTH / Model.CELL_WORK * Model.WORK_MULTIPLIER * work_rate if cutting else 2.0
 	var handler_arrived: bool = controller._walk(actor, str(member.id), handler_target, delta, minf(float(member.hunger), float(member.hydration)), member, speed, 0.06)
 	var animal_arrived: bool = animal.plow_drive(animal_target, delta, speed, forward)
 	member.position = Space.encode(self, actor.global_position)
@@ -167,10 +174,10 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 		"stroke_ground_from": Space.encode(self, ground_from.position), "stroke_ground_to": Space.encode(self, ground_to.position),
 		"harness_ready": not sockets(animal).is_empty(), "grounded": actor.is_on_floor() and animal.is_on_floor(), "blocked": blocked or not cutting}
 	var effects: Array = []
-	controller.Work.step(controller.village(), member, simulation_delta, controller._work_rate(member), effects, _proof)
+	controller.Work.step(controller.village(), member, simulation_delta, work_rate, effects, _proof)
 	controller._apply_work_effects(member, effects)
 	_feedback_code = "PLOW_BLOCKED" if blocked else "PLOW_WORKING" if cutting else "PLOW_APPROACH"
-	if cutting and handler_arrived and animal_arrived and Field.next_cell(controller.village()) == index:
+	if cutting and handler_arrived and animal_arrived and Model.next_cell(controller.village()) == index:
 		# A blocked or imperfect stroke earns only measured work. Return for a
 		# further real stroke; do not fill missing time at its endpoint.
 		_phase = 0
@@ -201,3 +208,12 @@ func _drawbar_clear(animal: CharacterBody3D, left: Vector3, right: Vector3, blad
 		ray.exclude = excluded
 		if not animal.get_world_3d().direct_space_state.intersect_ray(ray).is_empty(): return false
 	return true
+
+func _same_physical_context(previous: Dictionary, member: Dictionary, handler: CharacterBody3D, animal: CharacterBody3D, blade: Dictionary) -> bool:
+	if previous.get("owner") != "near" or previous.get("handler_id") != member.id or previous.get("animal_id") != binding().get("animal_id"): return false
+	if previous.get("blocked", true) or not previous.get("grounded", false) or not previous.get("harness_ready", false): return false
+	for key: String in ["handler_to", "animal_to", "blade_to"]:
+		if not Home.local_place(previous.get(key), controller.village().anchor): return false
+	# Re-read both live actors and ground contact. Saved paths or a previous
+	# harness pose alone cannot preserve a cutting phase across a discontinuity.
+	return Home.distance(previous.handler_to, Space.encode(self, handler.global_position)) <= 0.05 and Home.distance(previous.animal_to, Space.encode(self, animal.global_position)) <= 0.05 and Home.distance(previous.blade_to, Space.encode(self, blade.position)) <= 0.05

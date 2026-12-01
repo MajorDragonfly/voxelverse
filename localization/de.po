@@ -8473,7 +8473,7 @@ msgid "PLOW_DETACH"
 msgstr "Gespann lösen"
 
 msgid "PLOW_HINT"
-msgstr "Wähle einen Bewohner. Baue den Pflug am Garten. Lass ein eigenes Zugtier diesem Betreuer folgen und spanne es an. Pflügen braucht freien, trockenen Boden."
+msgstr "Wähle einen Bewohner. Baue den Pflug an der Werkbank. Lass ein eigenes Zugtier diesem Betreuer folgen und spanne es an. Pflügen braucht freien, trockenen Boden."
 
 msgid "PLOW_SELECT_ONE"
 msgstr "Wähle genau einen Bewohner als Betreuer."
@@ -8509,7 +8509,7 @@ msgid "PLOW_BUILT"
 msgstr "Der bezahlte Holzpflug ist fertig."
 
 msgid "PLOW_BUILD_STARTED"
-msgstr "Der Bewohner bringt Holz und Fasern zum Garten und baut den Pflug."
+msgstr "Der Bewohner fertigt den Holzpflug an der Werkbank aus Holz und Fasern."
 
 msgid "PLOW_ASSIGNED"
 msgstr "Zugtier und Betreuer sind angespannt."
@@ -8545,7 +8545,7 @@ msgid "PLOW_MATERIALS"
 msgstr "Lagere zuerst vier Holz und zwei Fasern im Dorf ein."
 
 msgid "PLOW_NEEDS_IMPLEMENT"
-msgstr "Baue zuerst den Holzpflug am Garten."
+msgstr "Baue zuerst den Holzpflug an der Werkbank."
 
 msgid "PLOW_ANIMAL"
 msgstr "Wähle ein eigenes, lebendes Zugtier einer fremden Art. Lass es diesem Betreuer folgen."
