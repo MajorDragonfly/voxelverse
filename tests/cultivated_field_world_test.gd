@@ -1,6 +1,7 @@
 extends "res://tests/equipment_workbench_world_test.gd"
 ## Ordinary sphere and inherited public input helpers; the bench probe is unchanged.
 const Field = preload("res://world/tribe/cultivated_field.gd")
+const FieldSimulation = preload("res://world/tribe/village_simulation.gd")
 const FIELD_CHECKPOINT: String = "user://cultivated-field-world.json"
 
 func _run() -> void:
@@ -107,6 +108,7 @@ func _run() -> void:
 	await _frames(12)
 	_expect(tribe.village() == before, "Tactical pause advanced soil or food")
 	await _field_views("field-partial")
+	await _exported_field_probe(identity)
 	_expect(saves.save_now(), "Partial soil common save failed: " + saves.last_error)
 	_expect(_copy_actual_slot(path, "user://field-old-reader-primary.json"), "Could not preserve the actual partial schema7 primary for the old reader")
 	_expect(Atomic.write(FIELD_CHECKPOINT, {"path": path, "worker": identity, "village": tribe.village().duplicate(true)}, false) == OK, "Partial soil expectation did not save")
@@ -204,3 +206,33 @@ func _copy_actual_slot(source: String, destination: String) -> bool:
 	copy.store_buffer(original)
 	copy.close()
 	return FileAccess.get_file_as_bytes(destination) == original
+
+func _exported_field_probe(identity: String) -> void:
+	# Actual geometry/export consumer, then an isolated diagnostic simulation.
+	# This does not claim a public native Far-travel or obstacle-handoff test.
+	var original: String = BenchMigration.fingerprint(tribe.body())
+	var exported: Dictionary = await tribe.prepare_far_simulation()
+	_expect(paused and not exported.is_empty(), "Paused actual field could not export certified routes")
+	if exported.is_empty(): return
+	for index in range(Field.CELLS):
+		var point: Variant = Field.cell_position(tribe.village(), index)
+		var road: Array = FieldSimulation.road_to(exported, point)
+		_expect(not road.is_empty() and road.back() == point, "Actual export lost precise field endpoint " + str(index))
+	var probe: Dictionary = tribe.village_body().duplicate(true)
+	probe.village_simulation = exported.duplicate(true)
+	var data: Dictionary = probe.tribe
+	var partial: float = Field.total_work(data)
+	var food: Dictionary = {"remaining": data.deposits.food.remaining, "stock": data.stock.food, "grown": data.grown}
+	var origin: Dictionary = {"village": data.id, "food": data.deposits.food.id, "members": data.members.map(func(m: Dictionary) -> String: return str(m.id)), "items": Equipment.inventory_snapshot(data)}
+	var clock: float = float(exported.cursor)
+	for tick in range(320):
+		FieldSimulation.advance(probe, clock + (tick + 1) * FieldSimulation.STEP)
+		if Field.completed(data) == Field.CELLS: break
+	_expect(partial > 0 and Field.total_work(data) > partial and Field.completed(data) == Field.CELLS and Field.growth_rate(data) == 1.25 and Equipment.member(data, identity).order == "wait", "Actual exported field routes did not continue/finish bounded soil work in the Far model")
+	_expect(data.id == origin.village and data.deposits.food.id == origin.food and data.members.map(func(m: Dictionary) -> String: return str(m.id)) == origin.members and Equipment.inventory_snapshot(data) == origin.items, "Export/model integration changed canonical identities or equipment")
+	_expect(data.deposits.food.remaining == food.remaining and data.stock.food == food.stock and data.grown == food.grown, "Full original food source gained extra food through soil/export probe")
+	probe.village_simulation.owner = "near"
+	var held: Array = Field.work(data).duplicate()
+	_expect(not FieldSimulation.advance(probe, clock + 100.0) and Field.work(data) == held, "Far model also advanced a near-owned field")
+	_expect(BenchMigration.fingerprint(tribe.body()) == original, "Read-only actual route-export probe mutated paused canonical body")
+	print("CULTIVATED_FIELD_ACTUAL_EXPORT_MODEL ", JSON.stringify({"endpoints": Field.CELLS, "partial": partial, "completed": Field.completed(data), "growth_rate": Field.growth_rate(data), "canonical_body": original, "scope": "Actual public export endpoints consumed by a deep-copy Far model; no native Far travel claim"}))

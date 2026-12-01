@@ -119,8 +119,14 @@ func _run() -> void:
 		var origin: String = Settlements.origin_id(converted.body)
 		converted.body.settlements.entries[origin].village[Field.FIELD].schema = 2
 		_expect(Settlements.unsupported(converted.body), "Nested settlement field lost future protection")
-	var json_data: Dictionary = JSON.parse_string(JSON.stringify(data))
-	_expect(Tribe.validate(json_data, fixture.body, fixture.campaign).is_empty() and Tribe.radial_schema(6.0) and Tribe.radial_schema(7.0) and not Tribe.radial_schema(6.5), "Integral JSON schema compatibility changed")
+	var short_json: Dictionary = JSON.parse_string(JSON.stringify(data))
+	var short_problem: String = Tribe.validate(short_json, fixture.body, fixture.campaign)
+	# Match AtomicJson's actual persistent scalar precision. A lossy, village-only
+	# serialization changes its radial anchor against the untouched home record.
+	var json_data: Dictionary = JSON.parse_string(JSON.stringify(data, "", true, true))
+	var json_problem: String = Tribe.validate(json_data, fixture.body, fixture.campaign)
+	print("CULTIVATED_FIELD_JSON_DIAGNOSTIC ", JSON.stringify({"short_validation": short_problem, "short_anchor": short_json.anchor, "original_anchor": data.anchor, "full_validation": json_problem, "full_anchor": json_data.anchor, "schema6": Tribe.radial_schema(6.0), "schema7": Tribe.radial_schema(7.0), "fractional6_5": Tribe.radial_schema(6.5)}, "", true, true))
+	_expect(json_problem.is_empty() and Tribe.radial_schema(6.0) and Tribe.radial_schema(7.0) and not Tribe.radial_schema(6.5), "Integral JSON schema compatibility changed: " + json_problem)
 	_expect(Atomic.write(CHECKPOINT, fixture, false) == OK, "Partial soil checkpoint failed")
 	var output: Array = []
 	var code: int = OS.execute(OS.get_executable_path(), PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--field-cold"]), output, true)
