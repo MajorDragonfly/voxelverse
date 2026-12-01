@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 89,
+  "revision": 90,
   "paused": false,
-  "intake_since_utc": "2026-12-01T19:28:08Z",
+  "intake_since_utc": "2026-12-01T19:43:38Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
       "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
       "pr": 299,
       "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common exact749181 publishedtoPR299; currentfullCI46725960940/guidance46725961306/frontend46725961206 running, fourgates/currentreviews+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen. Environment becameunavailable19:26UTC duringf238nativeworld: UNVERIFIED infrastructure-interrupted, not productfail/pass; host-end/locksunknown. Workbenchbundle/fivegreens/harnessdurable. Common749181 fullCI continuesonGitHub, nofailedchecks asof19:26:48; dashboardgatepassed.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:28:41Z",
+      "updated_at": "2026-12-01T19:44:01Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -535,7 +535,7 @@
           }
         }
       ],
-      "next_step": "Continue existingPR299 current749181 CI remotely; onlymergeafterallcurrentrequiredchecks/fourofficialgates/reviews+base verified. Onhostreturn inspectinterruptedf238run/processes/locks before newengine; recover/uploadpendingnativepauseoriginals; completeactualworkbench sphere/coldrestart thenintegrate. Don't assume localprocess/checkout persists. No overallcompletion/automationpause.",
+      "next_step": "M6/M7: diagnose actual currenthead749181 INT30 guidance failure from original CI; preserveassertions/budgets and repair concrete fault. Resume interruptedM7workbench sphere/coldrestart after verified recovered host/process/locks; integrate withcommon onlyfollowing actualproof. Main2cac/physicaltargetPC unchanged.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -651,10 +651,10 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T19:28:41Z"
+    "updated_at": "2026-12-01T19:44:01Z"
   }
 }
