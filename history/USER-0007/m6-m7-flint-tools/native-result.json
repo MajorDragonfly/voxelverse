@@ -1,0 +1,141 @@
+{
+  "helper_sha256": "f4a751b2b723d526b413f35dfe0d888130bbc2dce150914532ab9553b8d0d7ec",
+  "actual_profile_provenance": {
+    "source_actual_backup": "/workspace/scratch/c2e0ac7bb64f/flint-tools-replay/completed/Voxelverse/saves/slot_7e265a26ef46ee342cebb277.json.bak",
+    "relative_save": "user://saves/slot_7e265a26ef46ee342cebb277.json",
+    "body_id": "body_cf7b169ee250f49215555ef1edd8ffd7",
+    "primary_sha256": "686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6",
+    "raw_source_sha256": "686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6",
+    "stage": "held",
+    "origin": "Byte-identical actual held-material save checkpoint retained as backup by normal runner save; copied as primary filename for normal SessionFlow replay, no JSON/state modifications."
+  },
+  "command": [
+    "/workspace/scratch/2f8386eb9e8b/render-env/run-display",
+    "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--resolution",
+    "1280x720",
+    "--script",
+    "/workspace/scratch/c2e0ac7bb64f/flint-tools-native/replay.gd",
+    "--",
+    "--capture-dir",
+    "/workspace/scratch/c2e0ac7bb64f/flint-tools-native"
+  ],
+  "head": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
+  "tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
+  "harness_sha256": "c8048d7954c28d5636a5562fcbfaf8606690e899e39b7b44ec9856492018c8d4",
+  "source_before": "",
+  "host_before": {
+    "time_unix": 1796145670.594827,
+    "loadavg": [
+      1.10205078125,
+      1.318359375,
+      1.75830078125
+    ],
+    "godot": [],
+    "foreign_godot": [],
+    "cpu.stat": null,
+    "cpu.pressure": null,
+    "memory.current": null,
+    "memory.peak": null,
+    "memory.events": null,
+    "memory.pressure": null
+  },
+  "started": 1796145671.0002317,
+  "provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
+      "tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ca3307dd7b06f224b6a0f61dcab9ba2ab4de569f2b770f58825e80ab4d1f1913",
+      "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 61225073,
+      "bytes_hashed": 61225073,
+      "seconds": 1.8436
+    },
+    "end": {
+      "available": true,
+      "commit": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
+      "tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ca3307dd7b06f224b6a0f61dcab9ba2ab4de569f2b770f58825e80ab4d1f1913",
+      "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+      "complete": true,
+      "file_count": 10032,
+      "bytes": 61225073,
+      "bytes_hashed": 61225073,
+      "seconds": 0.5764
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "c88d463aa6aabef13c43c8e37d75bfcbfae23e0bb681b4a6ee06ff22558983af"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "c88d463aa6aabef13c43c8e37d75bfcbfae23e0bb681b4a6ee06ff22558983af"
+      }
+    },
+    "observations": [
+      {
+        "after": "native",
+        "source": {
+          "available": true,
+          "commit": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
+          "tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "ca3307dd7b06f224b6a0f61dcab9ba2ab4de569f2b770f58825e80ab4d1f1913",
+          "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+          "complete": true,
+          "file_count": 10032,
+          "bytes": 61225073,
+          "bytes_hashed": 61225073,
+          "seconds": 0.5764
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "exit_code": 0,
+  "source_after": "",
+  "host_after": {
+    "time_unix": 1796145948.646677,
+    "loadavg": [
+      2.33935546875,
+      2.0205078125,
+      1.96044921875
+    ],
+    "godot": [],
+    "foreign_godot": [],
+    "cpu.stat": null,
+    "cpu.pressure": null,
+    "memory.current": null,
+    "memory.peak": null,
+    "memory.events": null,
+    "memory.pressure": null
+  },
+  "finished": 1796145948.6470642,
+  "images": {
+    "flint-tool-active-de-1-1280x720.png": "93178116ec87fbf3e27cb98b5bc5d22e109e602ee4bb6e543d7b587c553a2de6",
+    "flint-tool-active-de-0-1280x720.png": "e15ee050d1d708dfddfcd34356b5a83aa2a24f71d1d6e54c6bc987d5263442e5",
+    "flint-tool-active-en-0-1280x720.png": "9c8a00df18c47e562833298b50af5aef69614d0d44af397d778aaad77f3fafbc",
+    "flint-tool-active-en-1-1280x720.png": "ff65cba4d3984bdc877e51884b694230c57d137246e026e13c5e146747a6e7a0",
+    "flint-tool-completed-de-0-1280x720.png": "0aaf06e3a20885240c13114cbb4e97d76baa60d54bacdbe4a5a83bc0ea4b87e3",
+    "flint-tool-completed-en-0-1280x720.png": "159bc1101ad276aedeab2196db8e8bac33c801a5accce030bf71d649648a0ddb"
+  },
+  "source_integrity_passed": true
+}

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 65,
+  "revision": 66,
   "paused": false,
-  "intake_since_utc": "2026-12-01T17:17:53.125Z",
+  "intake_since_utc": "2026-12-01T17:27:18.390Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/roadmap-flint-20261201",
+      "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-      "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
-      "pr": 296,
-      "checkpoint": "M6/M7: Drei echte Gameplay-Etappen remote gesichert: #296 endlicher Feuersteintransport (160Modellkontrollen + regionale/echte Kugel-/UI-Runtime, Save/frischerProzess); #297 vorhandene Lager-/Frachtanzeige (reale Runtime168.105s + nativer DE/EN1280x720-Lauf112.1s EXIT0, kompletter Kampagnenkörper unverändert, eigenePause erhalten); #298 endlicher Nachbarhandel (67Modellkontrollen, echter Controller/UI-Weg mit expliziter Rückkehr, Save-Rollback und kaltem Neustart, Altvertrag und192Locale-Kontrollen). Alle positiven und ursprünglichen negativen Belege auf diesem operativen Branch archiviert. Keine der drei neuen Etappen bereits in main: offizielle vollständige aktuelle Pflichtgates laufen. #294 technisch als d693870 integriert/verifiziert; physische #167-Abnahme bleibt offen. #295 f910003 aktuell69/75Checks abgeschlossen, Render/Dashboardgrün; Godot/Desktopoffen. M7 und USER7 bisM10 bleiben offen. #295 inzwischen mit allen vier Pflichtgates tatsächlich auf main ff8bdf06 integriert undUSER6 archiviert. Folgeetappe M6/M7-FLINT-TOOLS auf dieser festen neuenmain-Basis gestartet; vorhandene Rohstoff-/Konstruktionskette nutzen, alte Projekte erhalten. Neue Werkzeugquelle remote6862d936 (Tree1f738912, lokal8283405) gesichert. Vier echte Fachtests grün, eigentlicher Welt-/Materialweg noch inPrüfung.",
+      "head_sha": "85dd63abeb106c608cefb4886d0ce167effc88a7",
+      "pr": 299,
+      "checkpoint": "M6/M7: main ff8bdf06 enthält die nach vier offiziellen Gates integrierte Kreaturenexpedition #295; USER-0006 ist mit Receipt archiviert. Transport #296 (724a9cf), Frachtanzeige #297 (1625fa7) und endlicher Nachbarhandel #298 (716939c) enthalten diese Basis und warten auf aktuelle gemeinsame Gates. Originale der GL-Cluster- und nativen Frontend-CI-Fehler sind gesichert; Grenzen unverändert, gezielte Gegenläufe begrenzt. Aktive neue Funktion ist PR #299: erstes Werkzeug aus vorhandenen3Holz/2endlichenFeuersteinen über echte Bewohner-Materiallieferung. Legacyprojekte und Zukunftsschutz bleiben erhalten. Vier gezielte Fachtests, echter Quellen-/Werkzeugweg149.144s und öffentlicher Dorf-/Dreifach-Kaltstart559.803s sind an ihren archivierten Quellständen bestanden. Aktueller nativer9d082/85dd63ab-Stand (Tree4621) bestand277.647s: echter gehaltener Save frisch geladen, Werkzeug fertiggestellt, neues Holz angeliefert und gespeichert; sechs DE/EN-Ansichten unabhängig geprüft. Der ganze 900s-Produktionsweg ist noch nicht abgenommen; seine konkrete parallel vorbereitete Enddiagnose läuft unverändert begrenzt. M7–M10 und physische Ziel-PC-Abnahme bleiben offen.",
       "blocker": null,
-      "updated_at": "2026-12-01T17:20:44.620Z",
+      "updated_at": "2026-12-01T17:33:49.951Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -53,7 +53,8 @@
         "https://github.com/MajorDragonfly/voxelverse/tree/agent/roadmap-flint-20261201",
         "https://github.com/MajorDragonfly/voxelverse/pull/296",
         "https://github.com/MajorDragonfly/voxelverse/pull/297",
-        "https://github.com/MajorDragonfly/voxelverse/pull/298"
+        "https://github.com/MajorDragonfly/voxelverse/pull/298",
+        "https://github.com/MajorDragonfly/voxelverse/pull/299"
       ],
       "stages": [
         {
@@ -114,7 +115,7 @@
             "artifact_zip_sha256": "abbe866e73b2dcbf2dee3ad5f37791aee75ecf1a0cd3715ef74ae0d61e5f8518",
             "source_guard_seconds": 720,
             "retry_request_accepted": true,
-            "retry_started_at": "2026-12-01T17:20:44.620Z"
+            "retry_recorded_at": "2026-12-01T17:20:44.620Z"
           }
         },
         {
@@ -143,7 +144,7 @@
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit.",
-          "next": "Zuerst native Neuaufnahme des unveränderten echten gehaltenen Slots am veröffentlichten85dd63ab/Tree4621 (lokal9d082). Unter beiden Heavy-Locks, tatsächliche Controllerbereitschaft und öffentliche eigene Pause prüfen, Werkzeug fertigstellen und gewöhnlich weiterarbeiten/speichern; DE/EN-Sichten prüfen. Danach ausschließlich den konkret geänderten Spherical-Prüfpfad innerhalb unveränderter900s ausführen. Noch keinPR/Gesamtpass bis Ergebnissen.",
+          "next": "Nur der konkret geänderte 900s-Spherical-Gegenlauf läuft als Diagnose weiter; frühe parallele echte Flintaufträge haben bisherigen Holz-/Save-/Reloadpfad überstanden, Werkzeug/Werkstatt erreicht. Ganze unveränderte übrige Prüfungen übernehmen. Native Originalbilder/Manifeste und Fortsetzungsprofil nach dem zeitgebundenen Lauf vollständig archivieren. PR299 ist reviewbar, aber noch nicht übernommen.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
           "head_sha": "85dd63abeb106c608cefb4886d0ce167effc88a7",
           "local_head_sha": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
@@ -153,7 +154,7 @@
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial",
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-replay"
           ],
-          "tested_tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
+          "tested_tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
           "evidence": "history/USER-0007/m6-m7-flint-tools/headless-manifest.json",
           "partial_public_evidence": "history/USER-0007/m6-m7-flint-tools/public-int30-partial.json",
           "consumer_retry": {
@@ -202,7 +203,39 @@
           "ui_original_evidence": "history/USER-0007/m6-m7-flint-tools/ui-originals.tar.gz",
           "blocker": "Die vollständige Spherical-Produktionsprüfung ist noch nicht abgenommen. Der reparierte Quellenstart durchlief Werkzeuge, Werkstätten, Tierhaltung, Milch und A–B–A-Reise, überschritt aber am abschließenden zurückgekehrten Neustart die unveränderten900s (900.042s/Exit124). Original und exakte Quelle archiviert. Kein Zeitlimit gelockert.",
           "held_input": "history/USER-0007/m6-m7-flint-tools/actual-held-input.tar.gz",
-          "sparse_inventory_change": "288 historische art/review Dateien nach deklarierter Sparse-Ausnahme nun tatsächlich fehlend; genau1 bereits getrackte Guidance-Testfixture wieder vorhanden. Kein anderer Pfad und kein Runtime-Quellcode geändert. Vorher-/Nachher-Quellhashes getrennt ausweisen."
+          "sparse_inventory_change": "288 historische art/review Dateien nach deklarierter Sparse-Ausnahme nun tatsächlich fehlend; genau1 bereits getrackte Guidance-Testfixture wieder vorhanden. Kein anderer Pfad und kein Runtime-Quellcode geändert. Vorher-/Nachher-Quellhashes getrennt ausweisen.",
+          "pr": 299,
+          "previous_scoped_tested_tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
+          "native_result": "history/USER-0007/m6-m7-flint-tools/native-result.json",
+          "native_validation": {
+            "passed": true,
+            "seconds": 277.647,
+            "guard_seconds": 420,
+            "local_head": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
+            "remote_head": "85dd63abeb106c608cefb4886d0ce167effc88a7",
+            "tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
+            "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+            "images": 6,
+            "locales": [
+              "de",
+              "en"
+            ],
+            "viewport": [
+              1280,
+              720
+            ],
+            "independently_viewed_all_images": true,
+            "active_paused_body_sha256": "2b8db2070864f561798ea49f03b6e70d6f6e627b005c3cfdecc892431d8603c0",
+            "completed_paused_body_sha256": "557ae80c087a1d77ba7b3840c416d5c638ffcf93d2763a3a0da1ed784364923a",
+            "result": {
+              "tools": 1,
+              "flint": 0,
+              "wood": 1,
+              "project_empty": true
+            },
+            "note": "Normale frische Ladung des echten gehaltenen Auftrags, tatsächliche Fertigstellung, weitere physische Holzlieferung und Speichern bestanden. Während der jeweiligen Pausenansichten blieb der vollständige Körperdatensatz unverändert. Software-Renderer ist keine Ziel-PC-/FPS-Abnahme."
+          },
+          "current_validation_scope": "Aktuelle Quelle: echte native Werkzeug-/Sammel-/Speicherfortsetzung und DE/EN-Zielanzeigen bestanden; gesamte 900s-Produktionsprobe und vollständige offizielle CI noch offen."
         }
       ],
       "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",
