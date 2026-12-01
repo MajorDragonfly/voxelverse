@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 83,
+  "revision": 84,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:31:33.758Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: EndlicherNachbarhandel #298 inmain2cac11e/Tree4071340nach49/49Checks/vieroffiziellenGatesintegriert. Werkzeugstand5918aff/Tree7ab1a8bestand262.129snativealle20Originalansichten sowieQuellen/Tool/Bau/Pause/Hilfe/Layout/Reload; Originalevollständigarchiviert. Zusätzliche2Flinthinweis-Views für finale gemeinsameCI sind nochungeprüfterseparaterKandidat. PositiveFlint-Zwischensiedlungslieferung wirdjetztamgesicherten9e6f258/Treee83185native420geprüft. NativePausefrontendfix a21behältalle38Assertions/Eingaben/Frames/12Views/720s undwartetaufnächstenSlot. UnabhängigeM7-Werkbank-Bewohnerarbeitaufmain2cac inisolierterUmsetzung; keinSpielgesamtabschluss/keineZielPCAbnahme.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:08:11.487Z",
+      "updated_at": "2026-12-01T19:19:19Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -66,7 +66,7 @@
           "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
           "tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "validation": "160 Transportkontrollen, Regionaltransport und echte Kugel-/UI-/Controllerprobe bestanden; Originale unter history/USER-0007/m6-m7-flint/ Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "Captureframing1e+13d inFINALCOMMON integrieren; einaktueller420sNativeGegenlaufamgemeinsamenWerkzeug/Flint/FrachtTree, keineweiterealtePrivatbaumwiederholung.8wirklicheDEENViewsjeStage:Resource/Balance/SendundStategetrennt,alleRoot/Outer/InnerClipgrenzen+pausedKörperinvarianz/full3D. Physik-/Warte-/420Grenzenbehalten.",
+          "next": "Native finite flint delivery on final common passed in 313.325/420s with 8 DE/EN views and real cold child arrival. Common pause and full integration remain.",
           "previous_local_tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "current_tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
           "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
@@ -423,13 +423,12 @@
           "testcase": "Realer verfügbarer Bewohner startet am vorhandenen Werkbankpunkt; keineInstantfertigstellung, PauseohneFortschritt, eindeutigerbestehenderGegenstand, Abbruch/Materialerhalt, echterSave/NeustartimZwischenstand+Weiterarbeit, fertigerReloadohneDuplikat, Savefehlerrollback undZukunftsschutz.",
           "next": "NachgemeinsamenNativeFlint/PauseSlotsdenneuenregulärenWerkbank-KugelwegmitrealenRohstoffen/8sAnwesenheitsarbeit/öffentlicherPause/Abbruch/Schreibfehler/RückgabeKapazität/echtemMidworkNeustart/Equip/fertigemReload/Zukunftsschutz ausführen; alleOriginalprüfungen/Sourceidentitäten sichern. KeinMergevoraktuellerGesamtintegration.",
           "local_candidate": {
-            "commit": "fa33500913fbb6e29c37dceb8648648865da1f8e",
-            "tree": "6dbc0eb6876dcd758529b23267bea2b1db2d6d85",
-            "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
-            "published_ref": false,
-            "engine_tested": true,
-            "bundle": "history/USER-0007/run3/run3-workbench-fa335009.bundle",
-            "bundle_sha256": "2b375b08569aea24b48db5fcda4309a5488a0f1741957f0f4c59f7a9020c9309"
+            "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+            "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
+            "source_bundle": "history/USER-0007/run3/run3-workbench-f2383d1b.bundle",
+            "tested_runtime_head": "fa33500913fbb6e29c37dceb8648648865da1f8e",
+            "five_focused_checks_passed": true,
+            "world_native_pending": true
           },
           "actual_checks": {
             "first_import": {
@@ -478,7 +477,18 @@
         "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
         "ref_updated": false,
         "static_passed": "302Tests/18Verträge/Katalog2793/2+Dashboardkonsistenz/18Tooltests. NativeGemeinsamabnahmestehtaus.",
-        "next": "JetztgenaueinefrischeImport180+420NativeFlintprobeaufdiesemgemeinsamenTree.8wirklicheDEENAnsichten(Resource/Balance/SendundStategetrennt)mitRoot/Outer/InnerClip/FreshDraw/Körperinvarianz,echterColdchildAnkunft. Originale420/20/30/45Grenzenbeibehalten. DanachgleichesCommonimoriginalenPausehelper7208Fälle12Views prüfen; erstdanacheinmalals299gemeinsamveröffentlichen/aktuelleGesamtCIübernehmen. 22GuidanceViewsundvieroffizielleGatesweiteroffen. WerkbanknichtCommoninput."
+        "next": "Original native tools/review_pause_menu.py: 720s, 8 cases, 12 screenshots on unchanged common b495/a458. Reuse fully verified successful 13.055s import (177 resources; identical 10036-record source inventory). Harness SHA256 9042d0b66351872e2329db122fad8def2992cfc5615c687b09117ba49ed4286a. Then publish combined PR299 and current full CI including 22 guidance views. Separate workbench world follows.",
+        "native_flint": {
+          "passed": true,
+          "seconds": 313.325,
+          "deadline_seconds": 420,
+          "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+          "images": 8,
+          "source_status": "prepared",
+          "source_reusable": true,
+          "proof_archive_sha256": "d8d2c2edc3db6ac0d620ee4751cd912c9723ccc37d5e984d31b0ab8251ceeb23",
+          "host_assessment": "Raw flag true for dying authorized PID 855; prior same-project row and subsequent empty process inventory; no different project observed. Preserve original."
+        }
       }
     }
   ],
@@ -533,6 +543,7 @@
     "state": "running",
     "resume_on_new_request": true,
     "owner": "queue-20261201-1815-c2e0",
-    "last_handoff_at": "2026-12-01T18:00:49.064Z"
+    "last_handoff_at": "2026-12-01T18:00:49.064Z",
+    "updated_at": "2026-12-01T19:19:19Z"
   }
 }

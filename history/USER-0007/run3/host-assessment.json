@@ -1,0 +1,76 @@
+{
+  "raw_foreign_godot_observed": true,
+  "flagged_rows": [
+    {
+      "row": 1311,
+      "previous": {
+        "time_unix": 1796152438.4770732,
+        "loadavg": [
+          1.67724609375,
+          1.12744140625,
+          0.80029296875
+        ],
+        "godot": [
+          {
+            "pid": 855,
+            "name": "Godot_v4.6.3-st",
+            "project": "/workspace/scratch/c2e0ac7bb64f/run3-common-integration"
+          }
+        ],
+        "foreign_godot": [],
+        "cpu.stat": null,
+        "cpu.pressure": null,
+        "memory.current": null,
+        "memory.peak": null,
+        "memory.events": null,
+        "memory.pressure": null
+      },
+      "flagged": {
+        "time_unix": 1796152438.728567,
+        "loadavg": [
+          1.67724609375,
+          1.12744140625,
+          0.80029296875
+        ],
+        "godot": [
+          {
+            "pid": 855,
+            "name": "Godot_v4.6.3-st",
+            "project": null
+          }
+        ],
+        "foreign_godot": [
+          {
+            "pid": 855,
+            "name": "Godot_v4.6.3-st",
+            "project": null
+          }
+        ],
+        "cpu.stat": null,
+        "cpu.pressure": null,
+        "memory.current": null,
+        "memory.peak": null,
+        "memory.events": null,
+        "memory.pressure": null
+      },
+      "next": {
+        "time_unix": 1796152438.9793956,
+        "loadavg": [
+          1.67724609375,
+          1.12744140625,
+          0.80029296875
+        ],
+        "godot": [],
+        "foreign_godot": [],
+        "cpu.stat": null,
+        "cpu.pressure": null,
+        "memory.current": null,
+        "memory.peak": null,
+        "memory.events": null,
+        "memory.pressure": null
+      }
+    }
+  ],
+  "assessment": "Only flagged sample is the same formerly owned PID855 with command line unavailable immediately at shutdown; previous sample identifies the exact common project and next has no Godot. No differently identified project was observed. Original sampler flag remains preserved. This explains a process-exit observation race; no FPS/target-PC claim.",
+  "final_engine_inventory": []
+}
