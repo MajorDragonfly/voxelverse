@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 84,
+  "revision": 85,
   "paused": false,
-  "intake_since_utc": "2026-12-01T18:31:33.758Z",
+  "intake_since_utc": "2026-12-01T19:19:52Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: EndlicherNachbarhandel #298 inmain2cac11e/Tree4071340nach49/49Checks/vieroffiziellenGatesintegriert. Werkzeugstand5918aff/Tree7ab1a8bestand262.129snativealle20Originalansichten sowieQuellen/Tool/Bau/Pause/Hilfe/Layout/Reload; Originalevollständigarchiviert. Zusätzliche2Flinthinweis-Views für finale gemeinsameCI sind nochungeprüfterseparaterKandidat. PositiveFlint-Zwischensiedlungslieferung wirdjetztamgesicherten9e6f258/Treee83185native420geprüft. NativePausefrontendfix a21behältalle38Assertions/Eingaben/Frames/12Views/720s undwartetaufnächstenSlot. UnabhängigeM7-Werkbank-Bewohnerarbeitaufmain2cac inisolierterUmsetzung; keinSpielgesamtabschluss/keineZielPCAbnahme.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:19:19Z",
+      "updated_at": "2026-12-01T19:21:58Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -487,7 +487,19 @@
           "source_status": "prepared",
           "source_reusable": true,
           "proof_archive_sha256": "d8d2c2edc3db6ac0d620ee4751cd912c9723ccc37d5e984d31b0ab8251ceeb23",
-          "host_assessment": "Raw flag true for dying authorized PID 855; prior same-project row and subsequent empty process inventory; no different project observed. Preserve original."
+          "host_assessment": "Raw flag true for dying authorized PID 855; prior same-project row and subsequent empty process inventory; no different project observed. Preserve original.",
+          "archive": "history/USER-0007/run3/run3-common-flint-native-evidence.tar.gz.part1..3",
+          "root_visual_review": "All8 actual native DE/EN resource-balance/state screenshots inspected individually; targeted values/buttons/status visible within intended views; no claim entire compact HUD is perfect."
+        },
+        "native_pause": {
+          "status": "running",
+          "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+          "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+          "deadline_seconds": 720,
+          "cases": 8,
+          "images": 12,
+          "harness_sha256": "9042d0b66351872e2329db122fad8def2992cfc5615c687b09117ba49ed4286a",
+          "reuse": "Full 10036-record inventory matches prior successful13.055s import;177 actual source/cache MD5+SHA checked. Six unchanged sparse historical descriptors explicitly recorded. No runtime asset omitted."
         }
       }
     }
