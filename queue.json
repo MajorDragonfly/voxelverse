@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 37,
+  "revision": 38,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -35,9 +35,9 @@
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
       "head_sha": "ea578808a96ae991bb82a3b1f10ce6806d595503",
       "pr": 295,
-      "checkpoint": "PR #295 bereit zur Prüfung. Alle acht Aktionen einschließlich Holz im echten Dorflager und Save/Load im integrierten Weltlauf bestätigt (7/7 Herausgabeprüfungen, 31/31 beim ersten vollständigen Fachdurchgang). Neues Waldkriterium prüft tatsächlich ausgeblendete/eingeblendete Instanzen, Trinkaktion aktualisiert sofort die deutsche Zielkarte. Reale Fußroute ohne Versetzen und erneutes Laden am Nest belegt. Vollständige GitHub-Prüfungen laufen am aktuellen Head. Finaler deutscher Bilddurchlauf auf gleichwertigem Spielcode und anschließender Windows-Export in Arbeit. Windows-RTX-Nachmessung separat unter USER-0005.",
+      "checkpoint": "Spielbares Windows-Paket des aktuellen PR-Stands gebaut und über Neue Partie/Fortsetzen mit dem echten PCK geprüft. Hauptweltlauf alle acht Handlungen mit Holz und drei geladenen Bewohnern. Grafisch Wald und Trinkstelle samt sofortiger deutscher Karte bestätigt. Für den vollständig gerenderten Dorfnachweis prüfen wir die normale Bestätigung und die reale Physikzeit des Holzwegs. Zusätzlicher kontinuierlicher Fußversuch des geführten Slots blieb beim Kurvenlaufen auf Ost 437,8 m hängen: 35 s ohne Fortschritt, Gelände-Publikationsgeneration 19 gegenüber 77; alter eigenständiger direkter Hinweg und Heimweg gelangen. Vergleich mit gleichmäßiger Geradeausbewegung und deterministischer Vergleich des echten Streamers laufen. PR #295: fehlerhafter Artefakt-Upload nach erfolgreichem zielgenauem Wiederanlauf grün, echter HUD-Übergangsfehler in Untersuchung.",
       "blocker": null,
-      "updated_at": "2026-12-01T13:16:28.346Z",
+      "updated_at": "2026-12-01T13:31:27.995Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/295"
