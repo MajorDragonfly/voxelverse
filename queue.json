@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 96,
+  "revision": 97,
   "paused": false,
-  "intake_since_utc": "2026-12-01T19:58:03Z",
+  "intake_since_utc": "2026-12-01T20:08:01Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: acceptedmain2cac/#298 unchanged. CommonPR299 nowpublished5989d3a(tree1673), sameTreeasfrozenlocal5989a50; includesreal8sresidentworkbench, commonfinite3wood2flinttool/freight, ownedtacticalpauseguidancefix and4actualscene-exitlocaleconsumer repairs. Static304/18/catalog2804/hygiene251tooltests+dashboardchecks passed. Actualf238nativefailed420+detachedlocaleerrors; sixpartialviews/validmidjob retained, nocold/completionaccepted. Optionalnativecapturecounter retainsallphysics/input/assertions/coldnative/420 andforcesfull3D8frames. Newcurrenttree runtime/fullCI pending. TargetPC/M7–M10 open.",
       "blocker": null,
-      "updated_at": "2026-12-01T20:04:40Z",
+      "updated_at": "2026-12-01T20:08:37Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -559,7 +559,8 @@
             "failures": [
               "FourdetachedUI locale callbacks accessleftscene onreturntitle(worldmap/development/homegroup/behaviorSkillTree), originalerrorsstrictlyretained",
               "Originalparent420expired duringactualnativecoldchild loading; childlogonlynative renderer, no worldready/workmarker. Notclassifiedasunchanged flaky rerun."
-            ]
+            ],
+            "archive": "history/USER-0007/run4/bench-native-originals/part-01.bin..part-10.bin"
           },
           "blocker": "Actualnativeacceptance uncovered productscene-exit/languagecallbackfault; overall420alsoexpired duringcoldchild. Concrete fixes in progress; no user action required.",
           "static_review": {
@@ -675,7 +676,7 @@
         "published": true
       },
       "targeted_acceptance": {
-        "status": "starting",
+        "status": "failed_headless_strict_log_gate",
         "local_head": "5989a50cb6261d796ab4ddde42310417bf738214",
         "remote_head": "5989d3a699c1bc614cb42a154d1f1d10a952baa8",
         "tree": "1673afabb40098ae0efcf3f28a098e6bb8ae54b6",
@@ -708,7 +709,24 @@
           "/tmp/voxelverse-heavy.lock",
           "/tmp/voxelverse-r32-db514e109ac6-heavy.lock",
           "/tmp/voxelverse-r32-725e51586891-heavy.lock"
-        ]
+        ],
+        "import_seconds": 8.848,
+        "import_passed": true,
+        "headless_seconds": 71.188,
+        "headless_passed": 8,
+        "headless_total": 9,
+        "native_phases_started": 0,
+        "failed_test": "behavior_skill_tree_test",
+        "failure": "Two actual SCRIPT ERROR nullviewport `_fit_window` ui/behavior_skill_tree.gd617 afterdeferredwindowcallbackdetaches; exit0/PROGRESSION_UI_OK notwaived. Newguidance model179/UI88checks PASS; other6PASS includingweather19.774.",
+        "headless_source_integrity": "unchanged/reusable source; failedsuiteoverallnotaccepted",
+        "host_end": "Godot/Xvfb0 andall3locksFREE",
+        "host_assessment": "Rawtrue retained;89samples canonicalsameprojecttrailingSlash fromauthorizedcoldchildren+2authorizedexits, unexplained0.",
+        "next_fix": {
+          "local_commit": "69fe442c545b484f01beec37a20236117244ccfc",
+          "tree": "3a8e887dd5c48e2b2c20425ef3fceda7c135120f",
+          "parent": "5989a50cb6261d796ab4ddde42310417bf738214",
+          "scope": "OneactualUIfile +3lines detached/queued guardat_fit_window entry; existingasyncdetachregressionunchanged; no engineyet."
+        }
       }
     }
   ],
