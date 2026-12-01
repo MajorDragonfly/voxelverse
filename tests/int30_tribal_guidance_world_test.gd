@@ -131,6 +131,15 @@ func _run() -> void:
 	await _click(tribe.panel.find_child("SelectAll", true, false))
 	saves.guidance.select_tribal("tribe_build")
 	await _expect_card("materials", "08-missing-materials-de")
+	# This derived consumer overrides _run(), so it must execute the new finite
+	# prerequisite too. Keep its existing native work guards, not the base
+	# consumer's shorter wall-only waits, and keep every prescribed capture.
+	tribe.set_physics_process(true)
+	var flint_arrived: bool = await _gather_context_tool_flint()
+	tribe.set_physics_process(false)
+	if not flint_arrived:
+		await _finish()
+		return
 	# Existing conservation fixture for the remainder; commands and work stay real.
 	for resource: String in ["wood", "stone"]:
 		tribe.village().deposits[resource].remaining -= 12
@@ -190,6 +199,31 @@ func _run() -> void:
 		file.store_string(JSON.stringify({"stages": evidence, "failures": failures}, "\t"))
 	if failures.is_empty(): print("INT30_TRIBAL_GUIDANCE_WORLD_PASSED")
 	await _finish()
+
+func _gather_context_tool_flint() -> bool:
+	tribe.select_all()
+	if not tribe.issue_order("move", tribe.anchor()):
+		_expect(false, "Context tutorial carriers could not return before finite gathering")
+		return false
+	if not await _wait_work(func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 20, "flint workers home"): return false
+	if not await _wait_work(func() -> bool: return tribe.village().economy.has(Sources.FIELD), 25, "finite flint admission"): return false
+	var identities: Array[String] = []
+	for source: Dictionary in Sources.sources(tribe.village(), "flint"):
+		if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): identities.append(source.id)
+	_expect(identities.size() >= 2, "Context tutorial lacks two actual reachable finite flints")
+	if identities.size() < 2: return false
+	identities = identities.slice(0, 2)
+	for identity: String in identities:
+		if not tribe.resource_areas.source_workers(identity, 1):
+			_expect(false, "Context tutorial finite source-worker command failed")
+			return false
+	if not await _wait_work(func() -> bool: return tribe.village().stock.flint == 2, 25, "finite flint warehouse arrival"): return false
+	for identity: String in identities:
+		if Sources.get_source(tribe.village(), identity).remaining != 0:
+			_expect(false, "Context tutorial flint was not exhausted exactly once")
+			return false
+	tribe.select_all()
+	return true
 
 func _expect_card(code: String, stage: String) -> void:
 	card.refresh()
