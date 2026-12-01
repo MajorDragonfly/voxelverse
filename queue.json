@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 30,
+  "revision": 31,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -11,17 +11,17 @@
       "source_index": 1,
       "goal": "VV-DEMO-02: größten Bewegungsruckler messen und beheben",
       "acceptance": "#167: reproduzierbare Vorher-/Nachher-Route auf Referenzhardware, dokumentierte Frametime-/Readiness-Verbesserung und intakte Kollision, Save/Load und Population.",
-      "status": "in_progress",
+      "status": "blocked",
       "branch": "agent/demo-02-movement-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
       "head_sha": "18b292205a8671ad5af86247d491b54ca5abc693",
-      "pr": null,
-      "checkpoint": "Katalogoptimierung auf Branch gesichert. Identische 12-Arten-Testreihe (SHA-256 730b1862…), Median 717,1 auf 32,8 ms. Die beiden Vergleichsläufe nutzen denselben Spielstand und dieselben Wegpunkte. Fach- und Integrationsprüfungen folgen.",
-      "blocker": "Ausstehend ist das Ergebnis-ZIP vom Windows-Referenz-PC mit RTX 4070 Ti. Die vorhandene Linux-Headless-Probe prüft den Ablauf.",
-      "updated_at": "2026-12-01T12:13:01.098Z",
+      "pr": 294,
+      "checkpoint": "Technischer Teil in PR #294. Vier Verbrauchertests plus Import, Quellenvertrag und Integrität bestanden. Zwei spielbare Besuche mit 12 Tieren, 6 Nestern und 12 Pflanzen je Besuch. Kalter Hinweg >100 ms 25→4, Rückweg nach Laden zeigt noch Spitzen. Pflichtprüfungen überwachen, RTX-Vergleich/weitere Ursache getrennt.",
+      "blocker": "Physische Vorher-/Nachher-Messung am Windows-Referenz-PC für #167 ist ausstehend.",
+      "updated_at": "2026-12-01T12:15:42.137Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/39946815582/artifacts/13685277739"
+        "https://github.com/MajorDragonfly/voxelverse/pull/294"
       ]
     },
     {
@@ -30,14 +30,14 @@
       "source_index": 2,
       "goal": "VV-DEMO-03: kurze spielbare Kreaturen-Demo mit Stammes-Checkpoint",
       "acceptance": "Vorgeschlagene 15–20 Minuten im regulären Einstieg: Kreatur gestalten, Nest/Wald/Wasser, spürbarer Entwicklungsschritt, Stammes-Checkpoint und Sammelauftrag. Save/Load und vergleichbare Spielbilder.",
-      "status": "pending",
-      "branch": null,
-      "basis_sha": null,
+      "status": "in_progress",
+      "branch": "agent/demo-03-guided-expedition-20261201",
+      "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
       "head_sha": null,
       "pr": null,
-      "checkpoint": "Vorhandene Route und Produktions-/Tutorial-Anschlüsse nutzen; nach priorisiertem Bewegungsbefund zusammenhängend umsetzen.",
-      "blocker": "Folgepaket nach USER-0005 gemäß Auftragsreihenfolge.",
-      "updated_at": "2026-11-09T14:28:33.173Z",
+      "checkpoint": "Der priorisierte technische Bewegungsbefund ist gemessen und als #294 geliefert. Die Führung der regulären ersten Spielrunde baut auf unveränderten Kampagnen- und Speicher-APIs auf und kann ab jetzt unabhängig von der physischen RTX-Abnahme umgesetzt werden. Eigene Auswahl im neuen Spiel, reale Ziele an Nest/Wald/Ufer, Weiterentwicklung und bestätigter Stamm mit Lieferauftrag.",
+      "blocker": null,
+      "updated_at": "2026-12-01T12:15:42.137Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787"
     },
     {
