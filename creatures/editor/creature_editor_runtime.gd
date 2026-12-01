@@ -8,6 +8,7 @@ const RuntimeBlueprint = preload(
 )
 const BlueprintLibraryPanel = preload("res://ui/blueprints/creature_library_panel.gd")
 var _library_panel: Control
+var _expedition_design_origin: String = ""
 
 
 func _build_palette() -> void:
@@ -59,6 +60,8 @@ func _ready() -> void:
 	_merge_current_creature_parts_into_progression()
 	_sync_progression_into_blueprint()
 	_refresh_all()
+	if saves != null and saves.session_active and saves.guidance.expedition_active() and not saves.guidance.expedition_done("design"):
+		_expedition_design_origin = _visual_design_fingerprint()
 	if not blueprint.get("compatibility_warnings", []).is_empty():
 		_set_builder_status("\n".join(blueprint["compatibility_warnings"]))
 
@@ -80,13 +83,30 @@ func _save_blueprint() -> void:
 		_last_save_ok = false
 		_set_builder_status("EDITOR_STATUS_SAVE_FAILED")
 		return
+	var edited: bool = not _expedition_design_origin.is_empty() and _visual_design_fingerprint() != _expedition_design_origin
 	_sync_progression_into_blueprint()
 	super._save_blueprint()
 	var save_service := get_node_or_null("/root/SaveGameService")
 	if _last_save_ok and save_service != null and save_service.has_method("save_now"):
+		var previous: Dictionary = {}
+		if edited and save_service.session_active and save_service.guidance.expedition_active() and not save_service.guidance.expedition_done("design"):
+			previous = save_service.guidance.export_state()
+			save_service.guidance.complete_expedition_step("design")
 		if not bool(save_service.call("save_now")):
+			if not previous.is_empty(): save_service.guidance.import_state(previous)
 			_last_save_ok = false
 			_set_builder_status("EDITOR_STATUS_CAMPAIGN_SAVE_FAILED")
+		elif save_service.guidance.expedition_done("design"):
+			_expedition_design_origin = ""
+		elif not _expedition_design_origin.is_empty():
+			# A no-op save may normalize a binding. Only subsequent authored
+			# changes, never the normalization or a revision bump, count.
+			_expedition_design_origin = _visual_design_fingerprint()
+
+
+func _visual_design_fingerprint() -> String:
+	return JSON.stringify([blueprint.get("body", {}), blueprint.get("paint", {}),
+		blueprint.get("appearance", {}), blueprint.get("parts", [])]).sha256_text()
 
 
 func _refresh_stats_panel() -> void:

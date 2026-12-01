@@ -31,6 +31,7 @@ LONG_TESTS = {"tribal_guidance_world_test", "settlement_runtime_test", "site_tra
 LONG_TESTS.update({"surface_support_test", "weather_runtime_test", "graphics_settings_test", "tribal_playtest_test"})
 LONG_TESTS.add("r32_20_construction_world_test")  # Bounded real-site lifecycle review.
 LONG_TESTS.add("pause_menu_test")  # One cold sphere plus ordinary tribal handoff and input/layout matrix.
+LONG_TESTS.add("creature_expedition_world_test")  # Three creature loads, a physical delivery and a village reload.
 # This world check opens two cold campaigns (each bounded at 90 s), then
 # observes real colony streaming and reload. CI reached the second load at
 # the old 120 s aggregate cutoff; use the existing bounded world-test budget.
