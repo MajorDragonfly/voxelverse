@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 147,
+  "revision": 148,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:33:13Z",
+      "updated_at": "2026-12-01T23:33:40Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1114,17 +1114,13 @@
             "unchanged": true
           },
           "native": {
-            "status": "counter3_failed_actual_craft",
+            "status": "about_to_start_counter4",
+            "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
+            "output": "run6-plow-native4",
             "limit_seconds": 420,
-            "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
-            "changes": "TESTONLYclosestvalidpublicsites; actualpoststationwoodstockincrease+finitesourcedecrease; food6→fiber2→food12(final12retained); renewablefiberproductionrequired; actualdiagnostics/failfastincludingpaidbuild. Allproductcosts/rates/45guards/global420UNCHANGED.",
-            "output": "run6-plow-native3",
-            "started_utc": "2026-12-01T23:16:57Z",
-            "live_observation": {
-              "at": "2026-12-01T23:20:33Z",
-              "status": "running",
-              "scope": "Actualnative3prerequisites sofar: wood37.819/forester15.191/fiberbed15.970/poststationwood9.969/food6 24.857/fiber2 13.581PASSoriginalguards; woodfinite27→24/stock5→6. NOplowfunction/wholeacceptanceyet."
-            }
+            "source_sha256": "f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a",
+            "source": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
+            "scope": "Newportablewarehousecraft+2xactualmeasuredcutting+continuousforwardfurrows; ALLpriorphysical/blocked/cold/future/cost/assertions/45/90/420guards. Noactualnativeacceptanceyet."
           },
           "native_counter1": {
             "passed": false,
@@ -1364,7 +1360,7 @@
             "archive_sha256": "10b2e3d8e6408e4fe225c09d3b1f2721679eae188035d275807524de256a26e4"
           },
           "legacy_garden_project_probe": {
-            "status": "counter2_about_to_start",
+            "status": "passed",
             "source_head": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
             "local_head": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
             "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
@@ -1386,7 +1382,30 @@
               "log_sha256": "40ff8b3079c27ff43db88c26ed7ec9d36ba67e50612ee1709b5d21d86eb77ac6",
               "originals_pending": "legacy-garden-project-counter1-originals"
             },
-            "counter2_change": "ONLYdiagnostic invokesactualSessionFlow.enter_frontend before publicselect_slot; no sessionflags assigned/validationwaiver. OriginalsourceTreeefdafbunchanged; same120/allasserts."
+            "counter2_change": "ONLYdiagnostic invokesactualSessionFlow.enter_frontend before publicselect_slot; no sessionflags assigned/validationwaiver. OriginalsourceTreeefdafbunchanged; same120/allasserts.",
+            "counter2": {
+              "passed": true,
+              "exit_code": 0,
+              "timed_out": false,
+              "wall_seconds": 4.453,
+              "log_sha256": "ae06840b20d3f9e1f91923fa59aa72eed712bb865af63e61e52c825ebf12f6a9",
+              "probe_sha256": "4c27e5c3b3180345125fd7c217d64689590001ba724055f2abe82ede54486a69",
+              "original_cache_unchanged": true,
+              "native_original_primary_sha256": "a0678e5b0426e79d475a0b12e1ed538b7ab0e93a2981d4e18defc7c2065126b5",
+              "native_original_backup_sha256": "2c7f312048a17532fb018ab85a05ed43c6ff9b1013370edc720afef67f2d0e49",
+              "native_userdata": {
+                "source_profile": "/workspace/scratch/c2e0ac7bb64f/run6-plow-native3/isolated-user",
+                "files": 2041,
+                "bytes": 30468991,
+                "manifest_before": "native-userdata-before.json",
+                "manifest_after": "native-userdata-after.json",
+                "manifest_sha256": "c73605ed44722382d1ea78e8464d108f8839ae262442f0494593d4fc9c7a0b36",
+                "copy_exact_before_slot_override": true,
+                "original_profile_unchanged": true
+              },
+              "scope": "Actualmanagedpublicselect_slot+save_now onrealNative3gardenproject preservingentirevillagecanonicalfingerprint; oldprimary/backup supportVALID; allnativeoriginals/source/cache unchanged."
+            },
+            "originals_pending": "history/USER-0007/d4/legacy-garden-project-originals/"
           }
         }
       ],
@@ -1722,7 +1741,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:33:13Z",
+    "updated_at": "2026-12-01T23:33:40Z",
     "last_projection_revision": 131
   }
 }
