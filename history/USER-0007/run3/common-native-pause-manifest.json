@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "head": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+  "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+  "checks": 383,
+  "native_budget_seconds": 720,
+  "probe_last_stage_ms": 209753,
+  "host_wall_seconds": 215.116,
+  "source_wrapper_wall_seconds": 214.221,
+  "original_helper": "tools/review_pause_menu.py",
+  "original_engine_command": [
+    "/tmp/voxelverse-validation-editor-bw1jejxf/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run3-common-integration",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--",
+    "--pause-menu-smoke"
+  ],
+  "case_starts": 8,
+  "case_ends": 8,
+  "images": {
+    "creature-de-pause.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "67bde325d34a750816b24e17ba0c6b26427f8863a859aa4d2903ee9a9f7f8199"
+    },
+    "creature-de-graphics.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "86876ca0894e20f96050d80ad9b87e5bd127ef70a25a96eae21b76064b72e6d8"
+    },
+    "creature-de-audio.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "a13330ef1677256e9bd29470c9c6f877c0df490f4967e55c7522eb9a850f6066"
+    },
+    "creature-en-pause.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "3d13f0d99af3f6444c4d66b642e8add57b9edd9b9d5795407d43a0dc3a7d8fb0"
+    },
+    "creature-en-graphics.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "0b880aa93a74b19fcde646834258b1d38eb01d307c09720578cd2bbfc528e24d"
+    },
+    "creature-en-audio.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "9bcbe1e21135d1bc4869b3a5ecc5f6889d5ab9bb47283321ed31a3eec9ab2410"
+    },
+    "tribe-de-pause.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "842abe3201d5b84a912270d32211d8ab19ce2e43f9aff53e843aafa33696c0aa"
+    },
+    "tribe-de-graphics.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "3bcb3100fe82e4d2e7bdb4c566800c2ee18e000c34359af2c09f1541d00d5ef0"
+    },
+    "tribe-de-audio.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "4347a6b8b55d6b03a0e3b5711aa11610d86c67636d6356cae8bd34c7f2baba48"
+    },
+    "tribe-en-pause.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "3d7fe7b4dda1e6b701c7208e721f9af87233403956f9c650a09f95a35a76cfbc"
+    },
+    "tribe-en-graphics.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "81b97e4cd162bfe449007dd6892a54597103504fa3ea0d7ce3ef608cd0bf780b"
+    },
+    "tribe-en-audio.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "4ef9709ee726072bfdb3db0a7f9dbbde94456f74fa1bf0200627763e99f7a5d2"
+    }
+  },
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+      "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "7cd2ff031f4adef794205b6e9199a66d31aae4bda4a80d4b5e6977336db6e03b",
+      "source_sha256": "c626f0a38b266cf4a7e0fcdb19026fd3c0a4871a31e820f46fde410837b07abf",
+      "complete": true,
+      "file_count": 10036,
+      "bytes": 61308284,
+      "bytes_hashed": 61308284,
+      "seconds": 0.538
+    },
+    "end": {
+      "available": true,
+      "commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+      "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "7cd2ff031f4adef794205b6e9199a66d31aae4bda4a80d4b5e6977336db6e03b",
+      "source_sha256": "c626f0a38b266cf4a7e0fcdb19026fd3c0a4871a31e820f46fde410837b07abf",
+      "complete": true,
+      "file_count": 10036,
+      "bytes": 61308284,
+      "bytes_hashed": 61308284,
+      "seconds": 0.6262
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "2018d5a3bfaef45bdb728d5e15a6d9cd18ad4285b3e5cb50b1fad1f76dd78ea4"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "2018d5a3bfaef45bdb728d5e15a6d9cd18ad4285b3e5cb50b1fad1f76dd78ea4"
+      }
+    },
+    "observations": [
+      {
+        "after": "completed exact native pause helper",
+        "source": {
+          "available": true,
+          "commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+          "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "7cd2ff031f4adef794205b6e9199a66d31aae4bda4a80d4b5e6977336db6e03b",
+          "source_sha256": "c626f0a38b266cf4a7e0fcdb19026fd3c0a4871a31e820f46fde410837b07abf",
+          "complete": true,
+          "file_count": 10036,
+          "bytes": 61308284,
+          "bytes_hashed": 61308284,
+          "seconds": 0.6262
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "import_reuse": {
+    "imports_executed": 0,
+    "prior_successful_import_seconds": 13.055,
+    "proof": "reused-import-proof.json",
+    "actual_validated_resources": 177,
+    "identical_sparse_historical_import_exclusions": [
+      "docs/evidence/m6-growth/growth-collapsed.png.import",
+      "docs/evidence/m6-growth/growth-desktop.png.import",
+      "docs/evidence/m6-growth/growth-narrow.png.import",
+      "docs/evidence/m6/economy-collapsed.png.import",
+      "docs/evidence/m6/economy-desktop.png.import",
+      "docs/evidence/m6/economy-narrow.png.import"
+    ]
+  },
+  "host_assessment": "host-assessment.json",
+  "raw_host_foreign_flag": true,
+  "canonical_foreign_process_observed": false,
+  "logs": {
+    "source-proof.json": "eb489c6b6acb40be1d841a3c6b79fa5cccd6f8952fb778b11194dcea0491e382",
+    "helper.log": "5c5701d5fbd3d8fc5d82460eacc982e853380cbb6b7efde6ee641b5da3ebd4fc",
+    "pause/render.log": "772dfaaf78cd166ac8a94ed33c72f2ba34b8b2b9ea9dd5dfe2f3d5318c5811e6",
+    "host-assessment.json": "25e740a204ec3a85ad5030b55da4dff52f3054744bd29a9deb898869daf3fe81"
+  },
+  "scope": "Actual final common native pause/settings route, all8cases/12full3Dviews, realpause/graphicsapply-discard/tactical; unchanged720budget/inputwaits/assertions; no target-PC/FPS/wholecampaign claim.",
+  "full_3d_timing_markers": 44,
+  "explicit_force_draw_checkpoints": 38
+}

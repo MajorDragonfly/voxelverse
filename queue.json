@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 86,
+  "revision": 87,
   "paused": false,
   "intake_since_utc": "2026-12-01T19:19:52Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
-      "head_sha": "5918affba5433b258e4a76b1fc8ad72fff10aaf2",
+      "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
       "pr": 299,
-      "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common fullCI/22guidanceviews/currentreview+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen.",
+      "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common exact749181 publishedtoPR299; currentfullCI46725960940/guidance46725961306/frontend46725961206 running, fourgates/currentreviews+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:23:58Z",
+      "updated_at": "2026-12-01T19:25:06Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -477,7 +477,7 @@
           }
         }
       ],
-      "next_step": "Publish exact prepared common749181/treea458 to PR299 once guarded; consume current-head full CI including22guidanceviews/fourofficialgates/reviews before expected-headmerge+mainverification. Independently execute frozenf238 workbench real sphere native420 after host slot free.",
+      "next_step": "Bestehende Gesamt-CI auf PR299 Head749181 übernehmen, konkrete Fehler beheben; vor Übernahme aktuelle vier offizielle Gates/alle Pflichtprüfungen/22 native Guidanceansichten/Reviews/Basis prüfen und erwarteten Head mergen, main verifizieren. Parallel auf derselben USER-0007 den gestarteten M7-Werkbank-Kugelprüfweg f238420s beenden; danach nur bewiesenen Stand verlustfrei an gemeinsamen integrierten Code anbinden. Ziel-PC und M7–M10 bleiben offen.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -488,7 +488,7 @@
         "candidate_commit": "749181de322d8331849623ea3cb5f056b2afc4fe",
         "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
         "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
-        "ref_updated": false,
+        "ref_updated": true,
         "static_passed": "302Tests/18Verträge/Katalog2793/2+Dashboardkonsistenz/18Tooltests. NativeGemeinsamabnahmestehtaus.",
         "next": "Publish exact prepared common749181/treea458 to PR299 once guarded; consume current-head full CI including22guidanceviews/fourofficialgates/reviews before expected-headmerge+mainverification. Independently execute frozenf238 workbench real sphere native420 after host slot free.",
         "native_flint": {
@@ -520,7 +520,15 @@
           "source_reusable": true,
           "actual_pngs": 12,
           "host_end": "Godot/Xvfb zero, global/legacy/dynamic locks verified free. Raw dying-authorized-process flag preserved pending individual assessment.",
-          "originals": "Full original archive being assembled; no original failure overwritten."
+          "originals": "Full original archive being assembled; no original failure overwritten.",
+          "original_manifest": "history/USER-0007/run3/common-native-pause-manifest.json"
+        },
+        "status": "waiting_ci",
+        "head_sha": "749181de322d8331849623ea3cb5f056b2afc4fe",
+        "ci": {
+          "source": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725960940",
+          "pause_frontend": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961206",
+          "guidance22": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961306"
         }
       }
     }

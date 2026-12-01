@@ -1,0 +1,30 @@
+{
+  "raw_host_file": "/workspace/scratch/c2e0ac7bb64f/run3-common-pause-native.host.jsonl",
+  "raw_foreign_godot_observed": true,
+  "authorized_pids": {
+    "90": {
+      "first_authorized_sample": 8,
+      "name": "Godot_v4.6.3-st",
+      "project": "/workspace/scratch/c2e0ac7bb64f/run3-common-integration"
+    },
+    "106": {
+      "first_authorized_sample": 8,
+      "name": "Godot_v4.6.3-st",
+      "project": "/workspace/scratch/c2e0ac7bb64f/run3-common-integration"
+    }
+  },
+  "raw_foreign_samples": [
+    {
+      "sample": 854,
+      "time_unix": 1796152989.9574518,
+      "raw_process": {
+        "pid": 90,
+        "name": "Godot_v4.6.3-st",
+        "project": null
+      },
+      "canonical_dying_authorized_pid": true
+    }
+  ],
+  "canonical_foreign_process_observed": false,
+  "interpretation": "Rawmonitor flag preserved. Every flagged sample is classified individually using an earlier exact project/PID/name authorization; no rawentry altered or omitted."
+}
