@@ -235,7 +235,7 @@ func _positive_flint(tribe: Node, path: String, origin: String, second: String, 
 	flow.return_to_title()
 	await tree.scene_changed
 	var output: Array = []
-	var args: PackedStringArray = ["--path", ProjectSettings.globalize_path("res://"), "--audio-driver", "Dummy"]
+	var args: PackedStringArray = ["--path", ProjectSettings.globalize_path("res://").trim_suffix("/"), "--audio-driver", "Dummy"]
 	if DisplayServer.get_name() == "headless": args.append("--headless")
 	else: args.append_array(["--rendering-method", RenderingServer.get_current_rendering_method(), "--resolution", "1280x720"])
 	args.append_array(["--script", "res://tests/site_transport_runtime_test.gd", "--", "--site-flint-restart"])
@@ -302,15 +302,25 @@ func _capture_flint(tribe: Node, stage: String) -> void:
 		panel.refresh()
 		panel._resource.select(Freight.Ledger.KINDS.find("flint"))
 		for frame: int in 4: await tree.process_frame
-		page.ensure_control_visible(panel._state)
-		for frame: int in 3: await tree.process_frame
-		for control: Control in [panel._resource, panel._send, panel._state]:
-			_expect(control.is_visible_in_tree() and tree.root.get_visible_rect().encloses(control.get_global_rect()), "Flint evidence control outside viewport: " + stage + "/" + locale + "/" + control.name)
-		var image: Image = _draw_flint_world()
-		_expect(image.get_size() == Vector2i(1280, 720), "Flint evidence viewport is not 1280x720.")
-		_expect(image.save_png(folder.path_join("flint-" + stage + "-" + locale + ".png")) == OK, "Flint evidence PNG failed.")
-		_expect(Migration.fingerprint(tribe.body()) == before, "Paused flint evidence changed authoritative body state.")
-		print("SITE_FLINT_NATIVE_VIEW ", stage, " ", locale, " renderer=", RenderingServer.get_current_rendering_method(), " body=", before)
+		# The stock controls and the status are separately reachable scroll
+		# views. Do not assert that the entire taller page fits simultaneously.
+		var stock_targets: Array = [panel._resource, panel._send]
+		if panel.get("_balance") != null: stock_targets.insert(1, panel.get("_balance"))
+		for view: Dictionary in [{"suffix": "", "targets": stock_targets}, {"suffix": "-state", "targets": [panel._state]}]:
+			var target: Control = view.targets.back()
+			page.ensure_control_visible(target)
+			for frame: int in 3: await tree.process_frame
+			tribe.panel._scroll.ensure_control_visible(target)
+			for frame: int in 3: await tree.process_frame
+			for control: Control in view.targets:
+				var bounds: Rect2 = control.get_global_rect()
+				var visible: bool = control.is_visible_in_tree() and tree.root.get_visible_rect().encloses(bounds) and tribe.panel._scroll.get_global_rect().encloses(bounds) and page.get_global_rect().encloses(bounds)
+				_expect(visible, "Flint evidence control clipped: " + stage + "/" + locale + view.suffix + "/" + control.name + " / " + str([bounds, tribe.panel._scroll.get_global_rect(), page.get_global_rect()]))
+			var image: Image = _draw_flint_world()
+			_expect(image.get_size() == Vector2i(1280, 720), "Flint evidence viewport is not 1280x720.")
+			_expect(image.save_png(folder.path_join("flint-" + stage + "-" + locale + view.suffix + ".png")) == OK, "Flint evidence PNG failed.")
+			_expect(Migration.fingerprint(tribe.body()) == before, "Paused flint evidence changed authoritative body state.")
+			print("SITE_FLINT_NATIVE_VIEW ", stage, " ", locale, " view=", view.suffix, " renderer=", RenderingServer.get_current_rendering_method(), " body=", before)
 	if not was_paused: tribe.panel.toggle_game_pause()
 
 func _open(path: String, pause_when_ready: bool = false) -> void:
