@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "pr": 299,
+  "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
+  "run": 46738796606,
+  "job": 142973967515,
+  "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46738796606/job/142973967515",
+  "source": {
+    "available": true,
+    "commit": "04f468f718fb5f3b707f2aa81e243b6b0500b99a",
+    "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+    "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+    "complete": true,
+    "file_count": 10042,
+    "bytes": 916291843,
+    "bytes_hashed": 916291843,
+    "seconds": 3.4264
+  },
+  "artifact": {
+    "id": 15538584008,
+    "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46738796606/artifacts/15538584008",
+    "path": "run4-ci-source1-negative.zip",
+    "bytes": 1150939,
+    "sha256": "01c949d041cf4a130d2d6c7dd87152194d0bb2d7e0593ed247d04c78fc1d3ca0",
+    "members": [
+      {
+        "path": "art_sources.log",
+        "bytes": 142,
+        "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+      },
+      {
+        "path": "asset_pipeline_test.log",
+        "bytes": 18008,
+        "sha256": "b2962762a5e635eae57db910f9284312de25b06d19da5e8f6048e6455cf2d36a"
+      },
+      {
+        "path": "audio_music_runtime_test.log",
+        "bytes": 18074,
+        "sha256": "0be7415aeab670d26b044f24cee7725126ef77e5525ad8f6943dd4c65f54fed5"
+      },
+      {
+        "path": "blueprint_contract_test.log",
+        "bytes": 19214,
+        "sha256": "65a2891777f9b486598b87968076a128c22ea63d7725e5f1cdf17acbd0e20377"
+      },
+      {
+        "path": "community_catalog_client_test.log",
+        "bytes": 18084,
+        "sha256": "d34be1b4c542e4377dd23f6c5075b6d9b07620e9c3bcbd235b29f427fe7df130"
+      },
+      {
+        "path": "contracts.json",
+        "bytes": 3869,
+        "sha256": "17f50b0d2f5d1fff4502be5a3c96a5ca05a0a787e25b2073424debadab936791"
+      },
+      {
+        "path": "creature_animal_feet_test.log",
+        "bytes": 18360,
+        "sha256": "9fb5af47b79521f2bd2dee241a9fbda28192e569bf8dcf739fdd64362231c580"
+      },
+      {
+        "path": "creature_design_library_test.log",
+        "bytes": 18460,
+        "sha256": "c1dc7fefc8486fc67dad4ffded8c6e9c4259c6533db3d2ff6654a849efdf5400"
+      },
+      {
+        "path": "creature_ear_family_test.log",
+        "bytes": 18279,
+        "sha256": "dbfdeafdc1bd69fbc3af6780b7e6e13b331e69eac2769a82ad717a0d78f77e87"
+      },
+      {
+        "path": "creature_editor_v7_runtime_test.log",
+        "bytes": 18303,
+        "sha256": "f5f397a5e65f158d7053cf9284b8fa60cfdddabe8db31efadb9783e4cf2f0205"
+      },
+      {
+        "path": "creature_mouth_provider_test.log",
+        "bytes": 18422,
+        "sha256": "73c78de7b5c4b8f56788bccf4771956460b4731b6a18a8317c36ba019e7b1bf1"
+      },
+      {
+        "path": "creature_scan_test.log",
+        "bytes": 19052,
+        "sha256": "d6c153071cd560b54cac7f2bfbfcd906d8cf4987ce79fd7039c4b6f5f567839d"
+      },
+      {
+        "path": "discovery_journal_test.log",
+        "bytes": 21742,
+        "sha256": "ff9a09e366abe2b2d585b4a8dbd5b17a5b8598b6b916ac5de5973467ae9c3cc5"
+      },
+      {
+        "path": "domestic_habitat_recovery_test.log",
+        "bytes": 18504,
+        "sha256": "097103da0d467a375d6d3ea26f3f13e8e46a3ffff79a847ba3a14978c5d565a1"
+      },
+      {
+        "path": "domestic_surface_runtime_test.log",
+        "bytes": 27700,
+        "sha256": "7306b63e32776d421ff52a8ebac44c5a02ceb863c33302d3427ba4e434dc7bdd"
+      },
+      {
+        "path": "editor_localization_test.log",
+        "bytes": 18327,
+        "sha256": "2d46a01c9b92de5a47b68082662dd0302a410f53fb3df0f917b4066e9f77dea0"
+      },
+      {
+        "path": "encounter_archive_test.log",
+        "bytes": 22601,
+        "sha256": "15ef61f43595ed278933f575e85f05b064ce432adbf00a587aa4e41890bdcbd1"
+      },
+      {
+        "path": "equipment_workbench_test.log",
+        "bytes": 18374,
+        "sha256": "3def16b5ed50578bd59e4002d42a12aa52c420f76d45512d85529a8cef5d3c38"
+      },
+      {
+        "path": "import.log",
+        "bytes": 237569,
+        "sha256": "b008df63733d65606f956da10dbd4995f5d87fa86bb3e38a8b735de18cf177f2"
+      },
+      {
+        "path": "int30_tribal_guidance_test.log",
+        "bytes": 18061,
+        "sha256": "bf556aa72b54ffd40220f2bdd33af7ba1f9e0dd1e59ab3c938e8454df7c13493"
+      },
+      {
+        "path": "large_planet_runtime_test.log",
+        "bytes": 21073,
+        "sha256": "1f86787f7d1c9940960c5887aa67da50db743fc2b3651cf73d3f3cf46c972a21"
+      },
+      {
+        "path": "owned_animal_register_test.log",
+        "bytes": 18206,
+        "sha256": "069b4510a649bc6e8ca8b1c89731684c4de2332460dea7331be4cf2f282f91ae"
+      },
+      {
+        "path": "phase_handoff_test.log",
+        "bytes": 23772,
+        "sha256": "5b1c5e3a2ae1452c873aaf3b6a40d23d681d4d9d68c19261b86ff9736540b3a1"
+      },
+      {
+        "path": "planet_generation_acceptance_test.log",
+        "bytes": 18002,
+        "sha256": "be717ccda751782ffdb1d0c642380ed4706a449f023e82e9f35175ea56801e05"
+      },
+      {
+        "path": "planet_sphere_runtime_test.log",
+        "bytes": 18445,
+        "sha256": "fbf7ccd754ac1c2d17dcc25d011e38ea4b204f5497c2f8ceb5fc88ac7fe6571a"
+      },
+      {
+        "path": "r32_07_scenery_margin_test.log",
+        "bytes": 18280,
+        "sha256": "568c38dc754965578f3a7fa687f7cfeb7461ad545120fdd63c37129974779a5b"
+      },
+      {
+        "path": "r32_15_campaign_menu_test.log",
+        "bytes": 26258,
+        "sha256": "7cd31ec40724df0129cbe83b12d2d04986fd269a2d9b331c1aad14973eb2f8e8"
+      },
+      {
+        "path": "r32_20_construction_world_test.log",
+        "bytes": 24832,
+        "sha256": "1724c3f220c91cdd9c9fadd5fed41de9c49d3e48a7d58690aa7f155050551b52"
+      },
+      {
+        "path": "r33_07_extreme_weather_test.log",
+        "bytes": 20987,
+        "sha256": "a27e0fdf16a12f252b448a315fb8deffed4a3a370d19bd11ae15ab836240d120"
+      },
+      {
+        "path": "regional_weather_test.log",
+        "bytes": 18119,
+        "sha256": "3ef3a8613ff91560ec56ab3cc39151d55e6cd6e82c5dcfaf2208b069b416d73a"
+      },
+      {
+        "path": "results.json",
+        "bytes": 106617,
+        "sha256": "422950430011cc2d8b13667bffe090c474823ed31987e91e4b2cf61a52ba8e82"
+      },
+      {
+        "path": "run-owner.json",
+        "bytes": 49,
+        "sha256": "ef2a2daceff465641d15fb96e292b95ea8d500755f07bd4b6e66fd76cb45ebe4"
+      },
+      {
+        "path": "run-start.json",
+        "bytes": 681,
+        "sha256": "7cfc2bab8b683819904513fe482d15f17c40233b6255045e4dfbdef2b938edd7"
+      },
+      {
+        "path": "runtime_geometry_batch_test.log",
+        "bytes": 18270,
+        "sha256": "4290eed5d5ee1ea9b186540fd370b4de003658df9a66be8a1c0c0897b267f089"
+      },
+      {
+        "path": "source-files-end.jsonl",
+        "bytes": 2121059,
+        "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+      },
+      {
+        "path": "source-files-start.jsonl",
+        "bytes": 2121059,
+        "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+      },
+      {
+        "path": "source_contracts.log",
+        "bytes": 168,
+        "sha256": "070728360a31b15cc321281834d401a1df1a8bac662b8efd64528b11218b51d3"
+      },
+      {
+        "path": "spherical_developed_migration_test.log",
+        "bytes": 24692,
+        "sha256": "71b549aeffa6f45a0ef1bd2018a8795ffbb29bfa97789a631cd0ceea4048417f"
+      },
+      {
+        "path": "terrain_lookahead_test.log",
+        "bytes": 23403,
+        "sha256": "0e01b1730111385b2af451d71340fb344a2c96a6b65e8ce5baa778b988f4aa91"
+      },
+      {
+        "path": "tribal_age_husbandry_contract_test.log",
+        "bytes": 18064,
+        "sha256": "3c6b303461454a12dc5bf53f01947ad2b0265e2083327f73e9ecd4340afd0958"
+      },
+      {
+        "path": "tribal_age_world_test.log",
+        "bytes": 35922,
+        "sha256": "76b82639cec12e24dc62b1a68f220176f27ff2addc57be3ed4b886bbc1e82e88"
+      },
+      {
+        "path": "tribal_economy_progress_test.log",
+        "bytes": 18052,
+        "sha256": "d139c1ba7d0187aa778ced218f3afd2c9718430af56d4bd32e375fd9f51fe0c1"
+      },
+      {
+        "path": "wildlife_ai_world_test.log",
+        "bytes": 34968,
+        "sha256": "508a7560c1b27227aca6f55469ae01b787250d5661b63bf39ca89179a3882d9e"
+      },
+      {
+        "path": "wildlife_foraging_test.log",
+        "bytes": 18367,
+        "sha256": "f7ae169f2fa7d89d95a3817cd97703e92b16103d03248d28000e1b3e1494b220"
+      },
+      {
+        "path": "world_layered_v7_test.log",
+        "bytes": 21683,
+        "sha256": "8c8c9c06017fc1896c679a71ec01bb01ac6a65e0d39bb96afbfb1ae12faeba10"
+      },
+      {
+        "path": "world_map_localization_test.log",
+        "bytes": 19628,
+        "sha256": "fd4ad534522cf482f17e6f9f444c2e99cc5da668b4e3d0a97ddd0f31a3b5084a"
+      },
+      {
+        "path": "world_map_test.log",
+        "bytes": 19584,
+        "sha256": "c13ff0885a1e080ccc364951bf94a7058399d5975ee850a99904541121f1302d"
+      }
+    ]
+  },
+  "failure": {
+    "test": "r32_20_construction_world_test",
+    "seconds": 420.061,
+    "exit_code": 124,
+    "log_sha256": "1724c3f220c91cdd9c9fadd5fed41de9c49d3e48a7d58690aa7f155050551b52",
+    "error": "Invalid access to property or key 'tracks_transport' on a base object of type 'Dictionary'.",
+    "at": "res://tests/r32_20_construction_world_test.gd:57",
+    "cause": "Stale fresh-world test supplies only wood/stone then expects a new prepaid tool; current radial controller correctly requires finite flint, so it creates no project and Details.read returns empty.",
+    "proposal": "Explicit conserved paid legacy wood/stone tool fixture before unchanged real button and resident completion, retaining no-transport assertion. Guard empty view with fail-fast/end-review; all original guards and cases remain."
+  },
+  "read_only": true,
+  "engines_started": false,
+  "source_edits": false
+}

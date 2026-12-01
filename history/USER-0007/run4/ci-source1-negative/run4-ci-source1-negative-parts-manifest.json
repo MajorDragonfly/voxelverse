@@ -1,0 +1,21 @@
+{
+  "archive": "/workspace/scratch/c2e0ac7bb64f/run4-ci-source1-negative.zip",
+  "bytes": 1150939,
+  "sha256": "01c949d041cf4a130d2d6c7dd87152194d0bb2d7e0593ed247d04c78fc1d3ca0",
+  "parts": [
+    {
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-ci-source1-negative.parts/part-01.bin",
+      "base64": "/workspace/scratch/c2e0ac7bb64f/run4-ci-source1-negative.parts/part-01.b64",
+      "bytes": 1000000,
+      "sha256": "0681fca82e3b1fd14f217c0820ff3d8c8eac51100bf1d5cfc3a1cfe8517c5e2a",
+      "git_blob_sha": "69ad2b23f385e2382ca8cac70a247b45897c3012"
+    },
+    {
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-ci-source1-negative.parts/part-02.bin",
+      "base64": "/workspace/scratch/c2e0ac7bb64f/run4-ci-source1-negative.parts/part-02.b64",
+      "bytes": 150939,
+      "sha256": "491c6288632e90d48bce9bd831faef712e437df3153a1c17c3287befdfe809cc",
+      "git_blob_sha": "8a5dcf31c2566058e231ad677d4f76ad2e54695a"
+    }
+  ]
+}

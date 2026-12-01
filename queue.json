@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 110,
+  "revision": 111,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:10:00.991Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7 PR299 current321: actualbench functionalPASS234.737s+nativecoldrestart/futureguard, visualacceptanceFALSE (2completedviews itemoutsideclip). Actualcurrentfreight420 with8splitDEENviews startsaftercheckpoint/importcache/sourcechecks. CI current11a source1 failed; exactlogs under diagnosis. Independent M7-FIELD-01 implementation startedsameUSER7 fixed11a dependency299; notdelivered.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:10:00.991Z",
+      "updated_at": "2026-12-01T21:11:02.819Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -256,7 +256,7 @@
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit. Aktueller Test-only2b0/remote981b: tribal_guidance_world_test PASS179.273s bei420sOriginalgrenze; alle11Meilensteine, echte2finiteFlints, Save/Restart/Rollback/UI erhalten. Native277.647s bleibt exakt9d/Tree4621; danach nur bisher unbenutzter Tutorial-Test geändert. Abschließende konkreteReviewkorrektur eb8d287/remotee6392e0/Tree dcc8a198: echte finiteQuelle/Arbeitsreiter/Arbeiterhinzufügung statt erfundenemFlintauftrag. int30_tribal_guidance_test179Kontrollen2.933s und tribal_guidance_test5.693s bestanden, SourceRun stabil282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4. Keine neue native Gesamt-/Ziel-PC-Abnahme behauptet.",
-          "next": "Freshchanged-sourceimportonly180/art120, actualcorrectedbench420/nativecold8views thencurrentfreight420/8views usingthatoneverifiedimport. Prior9+36Runtimeproofsscoped8bc, no locallocalduplicate9/36. Fullcurrent11aCI/fourofficialgates/reviews expectedmerge/main stillrequired.",
+          "next": "Current4f4e/c53 actualbench420 aftersinglefreshimport+currentfullCI/fourofficialgates/reviews; actualfreightcounter3 on frozen321underway, runtimeunchanged2testfilefixonly. USER7 fieldstageindependentimplementationcontinues.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
           "head_sha": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
           "local_head_sha": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
@@ -454,8 +454,8 @@
             "prior20view_proof_scope": "7ab1a8d0 only"
           },
           "common_pr": 299,
-          "common_head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
-          "common_tree": "3211034b8425cd4f5c0feef2475adf10905746a5"
+          "common_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+          "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6"
         },
         {
           "id": "M7-WORKBENCH-01",
@@ -466,7 +466,7 @@
           "owner": "queue/workbench_craft",
           "validation": "303registeredtests/18contracts/catalog2795static. Fiveactualfocusedchecks onFA335 passed (model5.988,legacy3.024,lifecycle2.626,realUI124.458,weather23.335 seconds). F238 changes only native capture test; same runtime/model. Actualsphere acceptance pending.",
           "testcase": "Realer verfügbarer Bewohner startet am vorhandenen Werkbankpunkt; keineInstantfertigstellung, PauseohneFortschritt, eindeutigerbestehenderGegenstand, Abbruch/Materialerhalt, echterSave/NeustartimZwischenstand+Weiterarbeit, fertigerReloadohneDuplikat, Savefehlerrollback undZukunftsschutz.",
-          "next": "Recover fullf238source from durable Gitbundle(history/USER-0007/run3/run3-workbench-f2383d1b.bundle), guarded420harness andfivegreen originals. Establish actual host/process/lock state before native test; inspect existingrun result first, do not blindly duplicate. Complete actual regularsphere/coldrestart8views then integrate against currentcommon/main preserving finite sharedtool3wood2flint and separate personal equipment3wood2stone.",
+          "next": "Current4f4e/c53 actualbench420 aftersinglefreshimport+currentfullCI/fourofficialgates/reviews; actualfreightcounter3 on frozen321underway, runtimeunchanged2testfilefixonly. USER7 fieldstageindependentimplementationcontinues.",
           "local_candidate": {
             "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
@@ -658,7 +658,9 @@
             },
             "negative_archive_pending": null,
             "negative_archive": "history/USER-0007/run4/bench-sequence-negative/part-01.bin..part-11.bin"
-          }
+          },
+          "common_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+          "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6"
         },
         {
           "id": "M7-FIELD-01",
@@ -909,7 +911,10 @@
           "runtime_unchanged": true,
           "actual_current_counter": "pending freightHOSTEND then one freshimport180/art120 andbench420; newfullCIrunning",
           "construction_original_failure": "PR29911a source1 job142973967515: stalefixture newtool0flint→Details.empty→tracks_transport invalidaccess,420.061. Preservepaidlegacycase by explicitconservedpaidwood3stone2 fixture; original30s/420/assertions unchanged.",
-          "bench_capture_fix": "Afteractual1920resize6frames,re-scroll intendedprogress/actions/equipment,4layoutframes,clip+viewport+translateditemassert immediatelybeforeoriginalfresh3Ddraw. Actualcounterrequired."
+          "bench_capture_fix": "Afteractual1920resize6frames,re-scroll intendedprogress/actions/equipment,4layoutframes,clip+viewport+translateditemassert immediatelybeforeoriginalfresh3Ddraw. Actualcounterrequired.",
+          "source_bundle": "history/USER-0007/run4/run4-construction-legacy-fix.bundle",
+          "negative_originals": "history/USER-0007/run4/ci-source1-negative/run4-ci-source1-negative-manifest.json",
+          "prior_ci_assessment": "11a 64success, knownsource1failureONLY; source6+Windows cancelledduringnewheadupdate(no additionalprovedproductfailure). Current4f4e fullCI required."
         },
         "current_bench_functional_originals": "history/USER-0007/run4/bench-functional-originals/manifest.json"
       }
@@ -967,6 +972,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:10:00.991Z"
+    "updated_at": "2026-12-01T21:11:02.819Z"
   }
 }
