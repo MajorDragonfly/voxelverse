@@ -181,8 +181,9 @@ func _landmarks() -> bool:
 
 func _quiet_message(player: CharacterBody3D) -> bool:
 	var label: Label = player.get_node("HUD/GameplayMessage")
-	await _until(func() -> bool: return not label.is_visible_in_tree(), 15000)
-	return _check(not label.is_visible_in_tree(), "Stale action feedback remained over the current landmark: " + label.text)
+	var wait := await _wait_presentation(func() -> bool: return not label.is_visible_in_tree(), 7.0)
+	return _check(not label.is_visible_in_tree(), "Stale action feedback remained over the current landmark: "
+			+ str({"text": label.text, "timer": player._message_timer, "wait": wait}))
 
 func _forest_view(scene: Node3D) -> bool:
 	var began := Time.get_ticks_msec()
@@ -379,9 +380,30 @@ func _done(id: String) -> bool:
 func _card_for(step: String) -> bool:
 	var key := "DEMO_STEP_" + step.to_upper()
 	var title: String = tr(key)
-	await _until(func() -> bool: return guide.visible and guide._title.text == title, 5000)
-	return _check(guide.visible and title != key and guide._title.text == title and not guide._hint.text.is_empty(),
-			"Current expedition objective was not visible in the HUD: " + step)
+	var matches := func() -> bool:
+		return guide.visible and title != key and guide._title.text == title and not guide._hint.text.is_empty()
+	var wait := await _wait_presentation(matches, 4.0)
+	var details := {"step": step, "expected": title, "actual": guide._title.text, "hint": guide._hint.text,
+		"visible": guide.visible, "next": saves.guidance.expedition_step(), "observe_timer": guide._observe_timer,
+		"live": guide._live_session(), "paused": tree.paused, "inspect": tree.current_scene.player.inspection_mode_enabled,
+		"dead": tree.current_scene.player.is_dead, "wait": wait}
+	print("EXPEDITION_HUD ", JSON.stringify(details))
+	if not matches.call(): await _capture("diagnostic-hud-" + step)
+	return _check(matches.call(), "Current expedition objective was not visible in the HUD: " + str(details))
+
+func _wait_presentation(ready: Callable, maximum_game_seconds: float) -> Dictionary:
+	# Both the regular HUD poll and the player-message timer use process delta.
+	# A software-rendered frame can take seconds of wall time while Godot caps
+	# its simulation delta. Observe real frames without driving either system.
+	var started := Time.get_ticks_msec()
+	var game_seconds := 0.0
+	var frames := 0
+	var wall_guard := 30000 if DisplayServer.get_name() == "headless" else 90000
+	while not ready.call() and game_seconds < maximum_game_seconds and Time.get_ticks_msec() - started < wall_guard:
+		await tree.process_frame
+		game_seconds += guide.get_process_delta_time()
+		frames += 1
+	return {"frames": frames, "game_seconds": snappedf(game_seconds, 0.01), "wall_ms": Time.get_ticks_msec() - started}
 
 func _reached(id: String) -> bool:
 	await _until(func() -> bool: return _done(id), 5000)

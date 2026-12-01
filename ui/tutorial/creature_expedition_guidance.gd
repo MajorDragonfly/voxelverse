@@ -150,7 +150,10 @@ func _drink(point: Vector3) -> void:
 	var place: Dictionary = Space.address(player, point)
 	if route.distance_to(place, route.shore) > Route.SHORE_RANGE: return
 	var source: Dictionary = player.reachable_drink_source(point)
-	if source.get("kind") == "lake": _record("water")
+	if source.get("kind") == "lake" and _record("water"):
+		# Drinking earns its receipt between world observations. Show the next
+		# objective with the action feedback, even when streaming slows frames.
+		guide._observe_world()
 
 func _observe_development(body: Dictionary) -> void:
 	development_dirty = false
