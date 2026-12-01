@@ -4248,6 +4248,9 @@ msgstr "Für das erste Dorf fehlen sichere Wege und fünf freie Arbeitsplätze. 
 msgid "TRIBE_AGE_COMPANION"
 msgstr "Ein Gefährte erreicht den Dorfplatz noch nicht. Hole ihn näher heran."
 
+msgid "TRIBE_AGE_LOADING_GROUND"
+msgstr "Der Boden am Heimatplatz wird geladen. Das Spiel bleibt pausiert, während die Wege deiner Gruppe und die Arbeitsplätze geprüft werden."
+
 msgid "TRIBE_AGE_PLAYER"
 msgstr "Deine Kreatur erreicht den Dorfplatz noch nicht."
 

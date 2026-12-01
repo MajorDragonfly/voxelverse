@@ -33,6 +33,8 @@ var _dialog_scroll: ScrollContainer
 var _dialog_content: VBoxContainer
 var _confirmation_problem: String = ""
 var _confirmation_error: String = ""
+var _waiting_for_founding_ground: bool = false
+var _founding_ground_was_ready: bool = false
 var _message: Label
 var _hud: PanelContainer
 var _top_bar: PanelContainer
@@ -444,15 +446,20 @@ func _show_resident_detail(data: Dictionary, _member: Dictionary, activity: Stri
 func open_confirmation() -> bool:
 	if confirmation_open or get_tree().paused or controller._active:
 		return false
-	_confirmation_problem = controller.prepare_confirmation()
+	_confirmation_problem = ""
 	_confirmation_error = ""
-	confirm.disabled = not _confirmation_problem.is_empty()
-	_refresh_confirmation_text()
+	_founding_ground_was_ready = false
+	_waiting_for_founding_ground = controller.confirmation_ground_pending()
+	if _waiting_for_founding_ground:
+		_owns_pause = true
+		get_tree().paused = true
+		confirm.disabled = true
+		_refresh_confirmation_text()
+	else:
+		_prepare_founding_confirmation()
 	_dialog_scroll.scroll_vertical = 0
 	confirmation_open = true
 	_previous_mouse = Input.mouse_mode
-	_owns_pause = true
-	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_shade.show()
 	entry.hide()
@@ -460,10 +467,19 @@ func open_confirmation() -> bool:
 	(confirm if not confirm.disabled else cancel).grab_focus()
 	return true
 
+func _prepare_founding_confirmation() -> void:
+	_waiting_for_founding_ground = false
+	_confirmation_problem = controller.prepare_confirmation()
+	confirm.disabled = not _confirmation_problem.is_empty()
+	_refresh_confirmation_text()
+	_owns_pause = true
+	get_tree().paused = true
+
 func cancel_confirmation() -> void:
 	if not confirmation_open:
 		return
 	confirmation_open = false
+	_waiting_for_founding_ground = false
 	_shade.hide()
 	controller._prepared.clear()
 	controller._token = ""
@@ -489,6 +505,9 @@ func _confirm() -> void:
 func _refresh_confirmation_text() -> void:
 	# Re-render the captured outcome, never prepare/retry a transition on locale change.
 	cancel.text = Text.text("TRIBE_AGE_CANCEL" if _confirmation_error.is_empty() else "TRIBE_AGE_RETURN")
+	if _waiting_for_founding_ground:
+		_detail.text = Text.text("TRIBE_AGE_LOADING_GROUND")
+		return
 	_detail.text = Text.text("TRIBE_AGE_DETAIL")
 	var progress = get_node("/root/SaveGameService").guidance
 	if progress.expedition_guiding() and _confirmation_problem.is_empty() and _confirmation_error.is_empty():
@@ -650,7 +669,19 @@ func toggle_game_pause() -> void:
 	_owns_pause = get_tree().paused
 	refresh()
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	if not _waiting_for_founding_ground or not _owns_pause or not get_tree().paused: return
+	var ready: bool = not controller.confirmation_ground_pending()
+	# Let the physics server register newly published shapes before the
+	# normal checks cast their ground and clearance rays.
+	if ready and _founding_ground_was_ready:
+		_prepare_founding_confirmation()
+		_layout()
+	_founding_ground_was_ready = ready
+
+func _process(delta: float) -> void:
+	if _waiting_for_founding_ground and _owns_pause and get_tree().paused:
+		controller.advance_confirmation_ground(delta)
 	if controller.camera_rig != null and not controller.is_active():
 		controller.camera_rig.cancel_input()
 		_camera_menu.get_popup().hide()

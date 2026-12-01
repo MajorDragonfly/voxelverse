@@ -7083,6 +7083,11 @@
       "en": "A companion cannot yet reach the village site. Bring it closer."
     },
     {
+      "key": "TRIBE_AGE_LOADING_GROUND",
+      "de": "Der Boden am Heimatplatz wird geladen. Das Spiel bleibt pausiert, während die Wege deiner Gruppe und die Arbeitsplätze geprüft werden.",
+      "en": "Loading the ground around your home. The game stays paused while your group's paths and work sites are checked."
+    },
+    {
       "key": "TRIBE_AGE_PLAYER",
       "de": "Deine Kreatur erreicht den Dorfplatz noch nicht.",
       "en": "Your creature cannot yet reach the village site."

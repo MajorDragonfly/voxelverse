@@ -20,6 +20,7 @@ var campaign_id: String
 var slot: String
 var earned_part: String
 var started_ms: int
+var reloaded_proof: Dictionary = {}
 
 func _run() -> void:
 	started_ms = Time.get_ticks_msec()
@@ -40,13 +41,19 @@ func _run() -> void:
 		flow.enter_frontend()
 		tree.current_scene._show_home()
 		await _expedition()
+		var receipts: Array = reloaded_proof.get("receipts", [])
+		_expect(not slot.is_empty() and not campaign_id.is_empty() and reloaded_proof.get("slot") == slot
+				and reloaded_proof.get("campaign") == campaign_id and receipts.size() == STEPS.size()
+				and STEPS.all(func(step: String) -> bool: return step in receipts),
+				"Expedition did not finish its same-slot village reload with all eight receipts: " + str(reloaded_proof))
 		_expect(FileAccess.get_file_as_string(ordinary) == before, "The guided entry changed the original slot.")
 		if failures.is_empty():
 			_expect(saves.select_slot(ordinary) and not saves.guidance.expedition_active()
 					and saves.guidance.expedition_step().is_empty(), "Ordinary slot inherited an expedition on reload.")
 	if failures.is_empty():
 		print("CREATURE_EXPEDITION_WORLD_PASSED ", JSON.stringify({"elapsed_ms": Time.get_ticks_msec() - started_ms,
-			"mode": "fixture placement between landmarks, camera scan, real village work", "receipts": STEPS}))
+			"mode": "fixture placement between landmarks, camera scan, real village work", "reload": reloaded_proof,
+			"receipts": reloaded_proof.receipts}))
 	tree.paused = false
 	for failure: String in failures: push_error(failure)
 	await preload("res://core/runtime_shutdown.gd").finish(tree, 0 if failures.is_empty() else 1)
@@ -73,6 +80,7 @@ func _expedition() -> void:
 	# objective before the forest and freshwater have been visited.
 	var home: Node = tree.current_scene.get_node("Nest/HomeGroup")
 	await _wait_physics_ready(func() -> bool: return home.can_use_panel() and tree.current_scene.player.is_on_floor(), 12)
+	if not _missing_home_confirmation(tree.current_scene.get_node("Nest/Tribe")): return
 	var home_result: Dictionary = home.establish_home()
 	if not _check(home_result.ok and home.group_state().members.size() == 2, "Home setup failed: " + str(home_result)): return
 	guide._process(0.6)
@@ -95,7 +103,7 @@ func _expedition() -> void:
 func _early_handoff_help() -> bool:
 	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
 	if not await _founders_ready(tribe): return false
-	if not _check(tribe.panel.open_confirmation() and not tribe.panel.confirm.disabled, "Early founding was blocked by the optional route."): return false
+	if not await _companion_ground_confirmation(tribe): return false
 	var detail: String = tribe.panel._detail.text
 	var progress = saves.guidance
 	if not _check(detail.contains(tr("DEMO_STEP_FOREST")) and detail.contains(tr("DEMO_STEP_DEVELOP")) and not detail.contains(tr("DEMO_STEP_DESIGN")),
@@ -110,6 +118,58 @@ func _early_handoff_help() -> bool:
 	if not _check(flow.find_child("GuideChapter_explore", true, false) != null, "Leaving the route hid the ordinary creature help."): return false
 	if not _activate(flow.find_child("ResumeExpeditionHints", true, false)): return false
 	return _check(progress.expedition_guiding() and progress.expedition_step() == "forest", "Resume lost the creature route position.")
+
+func _missing_home_confirmation(tribe: Node) -> bool:
+	var reasons: Array = tribe.blockers()
+	if not _check(tribe.home.group_state().is_empty() and not reasons.is_empty(), "Expected an unestablished home."): return false
+	var reason: String = preload("res://ui/tribe/tribe_presentation.gd").legacy_status(reasons[0])
+	if not _check(tribe.panel.open_confirmation() and tribe.panel.confirm.disabled and tree.paused
+			and not tribe.panel._waiting_for_founding_ground and tribe.panel._confirmation_problem == reasons[0]
+			and tribe.panel._detail.is_visible_in_tree() and tribe.panel._detail.text.contains(reason),
+			"Missing home did not show its founding blocker immediately."): return false
+	return _activate(tribe.panel.cancel)
+
+func _companion_ground_confirmation(tribe: Node) -> bool:
+	var companion: Node3D = tribe.home.actors.values().front()
+	await _wait_physics_ready(func() -> bool: return not tribe.confirmation_ground_pending() and tribe.home.has_ground(companion.global_position), 20)
+	var hit: Dictionary = tribe.home._floor_hit(companion.global_position)
+	var floor_body := hit.get("collider") as StaticBody3D
+	if not _check(is_instance_valid(floor_body) and tree.current_scene.terrain.active.values().has(floor_body),
+			"Founding fixture could not locate the companion's actual collision tile."): return false
+	var shape := floor_body.shape_owner_get_owner(floor_body.shape_find_owner(hit.shape)) as CollisionShape3D
+	if not _check(is_instance_valid(shape) and not shape.disabled, "The companion's ground shape is unavailable."): return false
+	# Seed 15838 puts the two initial companions across a tile boundary from
+	# the player and nest. Suspend their actual floor for this preflight only.
+	var old_generation: int = tribe.navigation.generation
+	shape.disabled = true
+	var companion_missing: bool = not Space.ground_ready(self, companion.global_position) and Space.ground_ready(self, tribe.home.home_position()) \
+		and Space.ground_ready(self, tribe.player.global_position) and tribe.blockers().is_empty()
+	var waiting: bool = tribe.panel.open_confirmation() and tribe.panel.confirmation_open and tribe.panel.confirm.disabled \
+		and tribe.panel._waiting_for_founding_ground and tree.paused and tribe.panel._detail.text == tr("TRIBE_AGE_LOADING_GROUND")
+	var cancelled: bool = waiting and _activate(tribe.panel.cancel) and not tribe.panel.confirmation_open \
+		and not tree.paused and state.current_phase == 0 and not _done("tribe")
+	var reopened: bool = cancelled and tribe.panel.open_confirmation() and tribe.panel._waiting_for_founding_ground
+	shape.disabled = false
+	if not _check(companion_missing and reopened, "Missing companion floor did not offer a paused, cancellable founding check."): return false
+	if not await _founding_confirmation_ready(tribe): return false
+	print("EXPEDITION_FOUNDING_GROUND ", JSON.stringify({"companion_tile": str(floor_body.get_path()), "generation_before": old_generation,
+		"generation_after": tribe.navigation.generation, "phase_before_click": state.current_phase}))
+	return _check(tribe.navigation.generation > old_generation and tribe.navigation.is_ready()
+			and state.current_phase == 0 and not _done("tribe"), "Restored ground did not recheck village paths before confirmation.")
+
+func _founding_confirmation_ready(tribe: Node) -> bool:
+	var panel: Node = tribe.panel
+	if panel._waiting_for_founding_ground:
+		if not _check(panel.confirmation_open and panel.confirm.disabled and tree.paused
+				and panel._detail.text == tr("TRIBE_AGE_LOADING_GROUND"), "Founding terrain was not prepared in the paused dialog."): return false
+		var clock: float = state.campaign.data.elapsed_seconds
+		var player: CharacterBody3D = tribe.player
+		var vitals := [player.current_health, player.current_hunger, player.current_thirst]
+		await _wait_physics_ready(func() -> bool: return not panel._waiting_for_founding_ground, 20)
+		if not _check(state.campaign.data.elapsed_seconds == clock and vitals == [player.current_health, player.current_hunger, player.current_thirst],
+				"Campaign time or creature survival advanced while preparing founding terrain."): return false
+	return _check(panel.confirmation_open and not panel.confirm.disabled and tree.paused and not tribe._token.is_empty(),
+			"Founding preflight did not enable the normal confirmation: " + str(_handoff_state(tribe)))
 
 func _design() -> bool:
 	if not await _open_studio(): return false
@@ -239,16 +299,26 @@ func _develop() -> bool:
 	await _capture("05-species-scan")
 	player.toggle_inspection_mode()
 	scanner.set_physics_process(true)
+	return await _equip_scan_reward(earned_part)
+
+func _equip_scan_reward(part_id: String) -> bool:
 	if not await _open_studio(): return false
 	var editor: Node = tree.current_scene
-	var category: String = Parts.get_part(earned_part).category
+	var category := ""
+	for section: Dictionary in Parts.get_categories():
+		if Parts.get_parts_for_category(section.id).any(func(part: Dictionary) -> bool: return part.id == part_id):
+			category = section.id
+			break
+	if not _check(not category.is_empty(), "Scanned reward is missing from the studio catalog: " + part_id): return false
 	editor._set_mode(category if category in ["body", "paint"] else "parts")
-	editor._on_category_button_pressed(category)
-	if not _activate(editor.find_child("Card_" + earned_part, true, false)): return false
-	_expect(not _done("develop"), "Previewing the newly earned part completed development.")
+	if editor.current_category != category: editor._on_category_button_pressed(category)
+	if not _activate(editor.find_child("Card_" + part_id, true, false)): return false
+	if not _check(part_id in _part_ids(editor.blueprint) and not _done("develop"),
+			"Studio failed to preview the earned reward before saving: " + part_id): return false
 	if not await _return_from_studio(): return false
 	var worn: Dictionary = tree.current_scene.player.get_node("CreatureRuntimeVisual").blueprint
-	return _check(_part_ids(worn).has(earned_part), "Scanned part was absent from the returned creature.") and await _reached("develop")
+	print("EXPEDITION_DEVELOPMENT ", JSON.stringify({"part": part_id, "category": category, "equipped": part_id in _part_ids(worn)}))
+	return _check(part_id in _part_ids(worn), "Scanned reward was absent from the returned creature: " + part_id) and await _reached("develop")
 
 func _reward_animals(scene: Node3D) -> Array:
 	var result: Array = []
@@ -272,13 +342,15 @@ func _village_and_delivery() -> bool:
 	var recalled: Dictionary = home.issue_order("home")
 	if not _check(recalled.ok, "Could not call the saved companions home: " + str(recalled)): return false
 	if not await _founders_ready(tribe) or not _open_tribal_confirmation(tribe): return false
+	if not await _founding_confirmation_ready(tribe): return false
 	if not _check(tribe.panel.confirmation_open and not tribe.panel.confirm.disabled and state.current_phase == 0 and not _done("tribe"),
 			"Guided help did not open the ordinary, available transition: " + str(_handoff_state(tribe))): return false
 	await _capture("06-confirmation")
 	if not _activate(tribe.panel.cancel): return false
 	_expect(state.current_phase == 0 and not _done("tribe"), "Cancelling the transition founded a village.")
-	if not _check(tribe.panel.open_confirmation() and not tribe.panel.confirm.disabled,
+	if not _check(tribe.panel.open_confirmation(),
 			"The handoff could not be reopened: " + str(_handoff_state(tribe))): return false
+	if not await _founding_confirmation_ready(tribe): return false
 	if not _activate(tribe.panel.confirm): return false
 	# SaveGameService commits the campaign and emits its phase event inside the
 	# confirmation callback. Only collision, navigation, actors and camera wait.
@@ -462,8 +534,11 @@ func _resume(expected_steps: Array = STEPS) -> void:
 	print("EXPEDITION_VILLAGE_VIEW ", JSON.stringify({"camera": str(tribe.camera.get_path()),
 		"residents": tribe.actors.size(), "stock": stock_label.text, "header": tribe.panel._stock.text}))
 	await _capture("08-loaded-village")
+	var proof := {"slot": saves.save_path, "campaign": state.campaign.data.id,
+		"receipts": saves.guidance.data.expedition.completed.duplicate()}
 	flow.return_to_title()
 	await tree.scene_changed
+	reloaded_proof = proof
 
 func _open_studio() -> bool:
 	var scene_path: String = tree.current_scene.player.get_node("CreatureRuntimeVisual").CREATURE_EDITOR_SCENE

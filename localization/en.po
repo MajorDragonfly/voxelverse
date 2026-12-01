@@ -4248,6 +4248,9 @@ msgstr "Your first village needs safe paths and five free work sites. Move your 
 msgid "TRIBE_AGE_COMPANION"
 msgstr "A companion cannot yet reach the village site. Bring it closer."
 
+msgid "TRIBE_AGE_LOADING_GROUND"
+msgstr "Loading the ground around your home. The game stays paused while your group's paths and work sites are checked."
+
 msgid "TRIBE_AGE_PLAYER"
 msgstr "Your creature cannot yet reach the village site."
 

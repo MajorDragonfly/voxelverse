@@ -206,6 +206,10 @@ func _collect_job() -> void:
 
 
 func _process(delta: float) -> void:
+	advance_streaming(delta)
+
+
+func advance_streaming(delta: float) -> void:
 	last_build_count = 0
 	if not _retired.is_empty():
 		_transition += delta / TRANSITION_SECONDS
