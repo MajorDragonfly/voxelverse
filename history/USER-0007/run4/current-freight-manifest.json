@@ -1,0 +1,200 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "name": "import",
+      "kind": "editor_import",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 8.044,
+      "command": [
+        "/tmp/voxelverse-validation-editor-gh9lgeh_/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+        "--import"
+      ],
+      "log_sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f",
+      "process_passed": true,
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "source_status": "unchanged",
+      "errors": false,
+      "reused": true,
+      "original": "/workspace/scratch/c2e0ac7bb64f/run4-final-bench-corrected-import/results.json",
+      "original_sha256": "3edbcb8957784f803969b8990ed6fbd826d568ad9615180cca408fefeed1f92d",
+      "cache_manifest": "/workspace/scratch/c2e0ac7bb64f/run4-final-freight-corrected-cache-manifest.json",
+      "cache_manifest_sha256": "5093c703740c10a73e62c9c5606de98a6f442ae3bf5e79f3d1b3ec810ba534f2"
+    },
+    {
+      "command": [
+        "/tmp/voxelverse-validation-editor-ehdl9tmn/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+        "--rendering-method",
+        "gl_compatibility",
+        "--resolution",
+        "1280x720",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/site_transport_runtime_test.gd",
+        "--",
+        "--site-flint-capture-dir",
+        "/workspace/scratch/c2e0ac7bb64f/run4-final-combined-freight-native-counter3/captures"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 272.382,
+      "timeout_seconds": 420,
+      "errors": false,
+      "log_sha256": "5830937b1477d510f4ccc1d020ae1973778ef92fb561803ecd6d3bdaf347b487"
+    }
+  ],
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+      "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916291843,
+      "bytes_hashed": 916291843,
+      "seconds": 1.6308
+    },
+    "end": {
+      "available": true,
+      "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+      "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+      "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916291843,
+      "bytes_hashed": 916291843,
+      "seconds": 4.1729
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "ccd244fc6c04938f4b406964d78d256c484c7af98f79665e0c793e1ef925ae9d"
+      }
+    },
+    "observations": [
+      {
+        "after": "verified identical source and prepared import reuse",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 916291843,
+          "seconds": 1.4527
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "native finite flint cold restart completed",
+        "source": {
+          "available": true,
+          "commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+          "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1d231e8f9edab9226bd0604d59a702ac5b422b6271db88ce0fd50ce0072eef2b",
+          "source_sha256": "62be4e2aa65a46efb5c89856f44a7f9a590ecc6758d9fbc6793daebbd096bfbb",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916291843,
+          "bytes_hashed": 916291843,
+          "seconds": 4.1729
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "images": {
+    "flint-inflight-de.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "68e556458a06e1b134e69ad6d496c8979f15e6adf8eb4a4b899813ba3a172bae"
+    },
+    "flint-inflight-de-state.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "7c774fe4099639cbccfbff9652d66cac24c7bf179318eaa32132eefacc9e4a7f"
+    },
+    "flint-inflight-en.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "dd68545eff5718ba9e0c668418714acf11f4673d28b2f5574cd301d7820703d6"
+    },
+    "flint-inflight-en-state.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "b572409a43c862a47710de5011762667ddc34ff905a4e0863c668004e0793581"
+    },
+    "flint-delivered-de.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "59db1b100a8cd7bf980df6ebab71308bcd81b4721e543e0e15e38f0c3997e4fe"
+    },
+    "flint-delivered-de-state.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "bad8141fb55654e0c5f84865f086d4d5eb21023985a57f3e2581669f1a15055d"
+    },
+    "flint-delivered-en.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "ffc468a54db7f61748a57033709c28902dc9aa83dbdf53a38803a1ad651981a4"
+    },
+    "flint-delivered-en-state.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "8bc144afcff275ef01672f07b8a37209683b52efdd47c8a979de2a7e9df1a15e"
+    }
+  },
+  "environment": {
+    "DISPLAY": "127.0.0.1:265",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2"
+  },
+  "scope": "Final common integration; original sphere/wood assertions plus public finite flint gather/UI shipment/native cold child physical arrival and completed reload; no target-PC acceptance."
+}
