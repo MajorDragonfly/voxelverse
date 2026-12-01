@@ -2,12 +2,14 @@ extends "res://tests/tribal_guidance_world_test.gd"
 ## Regular campaign, actual resident input/work, common save and cold process.
 const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
 const BenchSources = preload("res://world/tribe/local_resource_source_model.gd")
+const BenchText = preload("res://core/localization/ui_text.gd")
 const BenchMigration = preload("res://core/campaign/spherical_migration.gd")
 const CHECKPOINT: String = "user://equipment-workbench-world.json"
 var detail: PanelContainer
 var _native_bench_capture: bool = false
 var _bench_previous_disable_3d: bool = false
 var _bench_draws: int = 0
+var _bench_capture_targets: Array[Control] = []
 
 func _run() -> void:
 	flow = root.get_node("SessionFlow")
@@ -203,12 +205,14 @@ func _bench_views(prefix: String) -> void:
 		await _frames(4)
 		_expect(_physical(tribe.panel._scroll).grow(1).encloses(_physical(control)), "Actual bench text is not reachable in scroll")
 		_expect(not control.text.contains("EQUIPMENT_"), "Actual bench view is untranslated")
+		_bench_capture_targets = [control]
 		if prefix != "bench-craft-paused": await _capture(prefix + "-" + locale)
 		if not Equipment.job(tribe.village()).is_empty():
 			for button: Control in [detail.craft_control, detail.craft_cancel]:
 				await tribe.panel._scroll_to_detail(button)
 				await _frames(3)
 				_expect(_physical(tribe.panel._scroll).grow(1).encloses(_physical(button)), "Actual bench action is clipped: " + str(button.name))
+			_bench_capture_targets = [detail.craft_control, detail.craft_cancel]
 			await _capture(prefix + "-actions-" + locale)
 	root.get_node("LocaleManager")._apply(previous)
 	_expect(tribe.village() == before, "Read-only bench views changed actual work or item ownership")
@@ -227,6 +231,19 @@ func _capture(label: String) -> void:
 	if root.size != Vector2i(1920, 1080):
 		root.size = Vector2i(1920, 1080)
 		await _frames(6)
+	# Resizing changes both HUD height and text wrapping. Reach and verify
+	# the intended subject at the actual PNG size, not the working viewport.
+	_expect(not _bench_capture_targets.is_empty(), "Native bench capture has no intended subject: " + label)
+	for target: Control in _bench_capture_targets:
+		await tribe.panel._scroll_to_detail(target)
+	await _frames(4)
+	var viewport: Rect2 = Rect2(Vector2.ZERO, Vector2(root.size))
+	var clip: Rect2 = _physical(tribe.panel._scroll)
+	for target: Control in _bench_capture_targets:
+		var subject: Rect2 = _physical(target)
+		_expect(target.is_visible_in_tree() and clip.grow(1).encloses(subject) and viewport.grow(1).encloses(subject), "Actual PNG clips bench subject: " + str({"label": label, "target": target.name, "subject": subject, "clip": clip, "viewport": viewport}))
+	if label.begins_with("bench-completed-"):
+		_expect(detail.equipment.text.contains(BenchText.text("EQUIPMENT_KIND_STONE_TOOL")), "Completed PNG does not name the equipped stone tool: " + detail.equipment.text)
 	root.disable_3d = false
 	var before_draw: int = _bench_draws
 	RenderingServer.force_draw(false)
