@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "epoch": 9,
-  "owner": "queue-20261201-1624-c2e0",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-01T16:24:04.538Z",
-  "updated_at": "2026-12-01T16:24:04.538Z",
-  "expires_at": "2026-12-01T18:14:04.538Z"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-01T18:00:49.064Z",
+  "expires_at": null
 }
