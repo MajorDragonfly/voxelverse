@@ -42,13 +42,15 @@ func _run() -> void:
 	# The real player remains physics-enabled, so book/menu entry guards are exercised.
 	state.set_process(false)
 	await _matrix("creature")
-	await _click(tribe.panel.entry)
-	await _click(tribe.panel.confirm)
+	if not await _confirm_after_layouts():
+		await _done()
+		return
 	await _until(func() -> bool: return tribe.is_active() and tribe.navigation.is_ready(), 90000)
-	_expect(tribe.is_active() and state.current_phase == 1, "Confirmed handoff did not activate the tribe: "
-		+ JSON.stringify({"phase":state.current_phase,"active":tribe.is_active(),"navigation_ready":tribe.navigation.is_ready(),
-			"paused":paused,"save_error":saves.last_error,"startup":flow.startup_diagnostics()}))
-	if not tribe.is_active(): await _done(); return
+	_expect(tribe.is_active() and tribe.navigation.is_ready(), "Committed village did not finish activating: "
+		+ JSON.stringify({"phase":state.current_phase,"active":tribe.is_active(),"actors":tribe.actors.size(),
+			"navigation_ready":tribe.navigation.is_ready(),"navigation_pending":tribe.navigation.pending,
+			"paused":paused,"status":tribe.status,"startup":flow.startup_diagnostics()}))
+	if not tribe.is_active() or not tribe.navigation.is_ready(): await _done(); return
 	tribe.set_physics_process(false)
 	await _matrix("tribe")
 	if "--layout-only" in args:
@@ -133,6 +135,32 @@ func _run() -> void:
 		_expect(Fingerprint.fingerprint(tribe.village().stock) == Fingerprint.fingerprint(saved.campaign.bodies[state.active_body_id].tribe.stock), "Reload duplicated or lost stored goods")
 		await _picture("tribe-cold-reload")
 	await _done()
+
+func _confirm_after_layouts() -> bool:
+	var home: Node = tribe.home
+	var anchor: Vector3 = home.home_position()
+	# The layout matrix leaves creature physics running. Regroup through the
+	# ordinary command only when a resident actually left the founding area.
+	var separated: bool = home.group_state().members.any(func(member: Dictionary) -> bool:
+		return Space.resolve(tribe, member.position).distance_to(anchor) > 6.0)
+	if separated and tribe.player.global_position.distance_to(anchor) <= 5.0:
+		var result: Dictionary = home.issue_order("home")
+		_expect(result.ok, "Companions could not be called home: " + str(result))
+		if not result.ok: return false
+		await _until(func() -> bool: return tribe.blockers().is_empty(), 20000)
+	if not await _click(tribe.panel.entry): return false
+	var panel: Node = tribe.panel
+	var offered: bool = panel.confirmation_open and not panel.confirm.disabled
+	_expect(offered, "Ordinary confirmation is unavailable after the layout matrix: " + JSON.stringify({
+		"problem": panel._confirmation_problem, "detail": panel._detail.text, "blockers": tribe.blockers(),
+		"confirmation_open": panel.confirmation_open, "recalled": separated}))
+	if not offered or not await _click(panel.confirm): return false
+	var committed: bool = state.current_phase == 1 and not paused and state.campaign.data.completed_transitions.values().any(
+		func(receipt: Dictionary) -> bool: return receipt.get("confirmed") == true and receipt.get("from") == 0 and receipt.get("to") == 1 \
+			and receipt.get("body_id") == state.active_body_id and receipt.get("tribe_id") == tribe.village().get("id"))
+	_expect(committed, "Accepted click did not commit this village: " + JSON.stringify({
+		"phase": state.current_phase, "paused": paused, "error": panel._confirmation_error, "save_error": saves.last_error}))
+	return committed
 
 func _matrix(phase: String) -> void:
 	var player: Node = current_scene.player
@@ -307,7 +335,7 @@ func _connected_free(screen: Rect2, occupied: Array[Rect2]) -> float:
 		best = maxf(best, area)
 	return best/(screen.size.x*screen.size.y)
 
-func _click(button: Button) -> void:
+func _click(button: Button) -> bool:
 	await _frames(3)
 	await _paint_layout()
 	if tribe != null and tribe.panel._scroll.is_ancestor_of(button):
@@ -329,10 +357,18 @@ func _click(button: Button) -> void:
 	await _pointer(point)
 	point = button.get_global_transform_with_canvas() * (button.size*0.5)
 	await _pointer(point)
-	_expect(button.is_visible_in_tree() and root.gui_get_hovered_control() == button, "Button is covered: " + str(button.name) + " by " + str(root.gui_get_hovered_control()))
-	if button.is_visible_in_tree() and root.gui_get_hovered_control() == button:
-		await _world_click(point, MOUSE_BUTTON_LEFT)
-		await _paint_layout()
+	var name := String(button.name)
+	var reachable: bool = button.is_visible_in_tree() and root.gui_get_hovered_control() == button and not button.disabled
+	_expect(reachable, "Cannot activate " + name + ": " + str({"disabled":button.disabled, "hovered":root.gui_get_hovered_control()}))
+	if not reachable: return false
+	var pressed := [false]
+	var observe := func() -> void: pressed[0] = true
+	button.pressed.connect(observe, CONNECT_ONE_SHOT)
+	await _world_click(point, MOUSE_BUTTON_LEFT)
+	if is_instance_valid(button) and button.pressed.is_connected(observe): button.pressed.disconnect(observe)
+	await _paint_layout()
+	_expect(pressed[0], "Real pointer click did not activate " + name)
+	return pressed[0]
 
 func _show_in_scroll(control: Control) -> void:
 	var scroll: ScrollContainer = tribe.panel._scroll

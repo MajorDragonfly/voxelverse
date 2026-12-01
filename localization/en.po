@@ -4248,6 +4248,9 @@ msgstr "Your first village needs safe paths and five free work sites. Move your 
 msgid "TRIBE_AGE_COMPANION"
 msgstr "A companion cannot yet reach the village site. Bring it closer."
 
+msgid "TRIBE_AGE_LOADING_GROUND"
+msgstr "Loading the ground around your home. The game stays paused while your group's paths and work sites are checked."
+
 msgid "TRIBE_AGE_PLAYER"
 msgstr "Your creature cannot yet reach the village site."
 
@@ -8183,6 +8186,117 @@ msgstr "Last location: {name} · {distance}"
 
 msgid "NAV_ANIMAL_UNAVAILABLE"
 msgstr "The target animal is no longer available. Choose another destination or stop tracking."
+
+msgid "DEMO_ROUTE_OPTION"
+msgstr "Guided creature adventure · seed 15838"
+
+msgid "DEMO_ROUTE_TITLE"
+msgstr "Creature expedition"
+
+msgid "DEMO_STEP_DESIGN"
+msgstr "Shape your creature"
+
+msgid "DEMO_STEP_NEST"
+msgstr "Visit your nest"
+
+msgid "DEMO_STEP_FOREST"
+msgstr "Reach the forest"
+
+msgid "DEMO_STEP_WATER"
+msgstr "Drink at the lake"
+
+msgid "DEMO_STEP_DEVELOP"
+msgstr "Develop your creature"
+
+msgid "DEMO_STEP_HOME"
+msgstr "Return to your nest group"
+
+msgid "DEMO_STEP_TRIBE"
+msgstr "Found your tribe"
+
+msgid "DEMO_STEP_GATHER"
+msgstr "Have wood delivered"
+
+msgid "DEMO_HINT_DESIGN"
+msgstr "Press F2 to open the workshop. Change the body, colour or parts, then return to the world with your creature."
+
+msgid "DEMO_HINT_NEST"
+msgstr "Walk to your species’ nest."
+
+msgid "DEMO_HINT_FOREST"
+msgstr "Follow the direction indicator into the trees."
+
+msgid "DEMO_HINT_WATER"
+msgstr "Walk to the shallow bank, aim at the fresh water and drink with {interact}."
+
+msgid "DEMO_HINT_SCAN"
+msgstr "Press {scan} to enter scan mode. Keep a living wild animal inside the circle until the scan finishes."
+
+msgid "DEMO_HINT_EQUIP"
+msgstr "Your scan unlocked “{part}”. Press F2 to equip it in the workshop, then return to the world."
+
+msgid "DEMO_HINT_SKILL"
+msgstr "Befriend a wild animal. Press {book} to open the development journal and buy a creature skill."
+
+msgid "DEMO_HINT_HOME"
+msgstr "Return to the nest. Press N to open your nest group and establish its home here if needed."
+
+msgid "DEMO_HINT_GATHER"
+msgstr "Select a resident and give them the order “{order}”."
+
+msgid "DEMO_HINT_DELIVERY"
+msgstr "Your resident is gathering wood and taking it to storage. Keep the simulation running."
+
+msgid "DEMO_ROUTE_FINISHED"
+msgstr "Your first load of wood arrived. You can keep playing with your tribe in this world."
+
+msgid "DEMO_ROUTE_BEARING"
+msgstr "{direction} · {distance}"
+
+msgid "DEMO_DIR_AHEAD"
+msgstr "Ahead"
+
+msgid "DEMO_DIR_RIGHT"
+msgstr "Turn right"
+
+msgid "DEMO_DIR_BACK"
+msgstr "Turn around"
+
+msgid "DEMO_DIR_LEFT"
+msgstr "Turn left"
+
+msgid "DEMO_ROUTE_RESUME"
+msgstr "Show route hints"
+
+msgid "DEMO_HINT_TRIBE"
+msgstr "Press N to call both companions home. Open Tribal age from Esc → First steps, then confirm."
+
+msgid "DEMO_EARLY_TRIBE"
+msgstr "Founding your tribe now skips these unfinished creature goals. Choose “{cancel}” to play them first.\n{steps}"
+
+msgid "DEMO_ROUTE_SKIPPED_STEP"
+msgstr "{step} · Skipped when founding the tribe"
+
+msgid "DEMO_LEAVE_ROUTE"
+msgstr "Continue with the regular game guide"
+
+msgid "DEMO_RETURN_PLANET"
+msgstr "Open “{travel}” from the pause menu and select “{planet}” for this objective."
+
+msgid "DRINK_NEEDS_FRESHWATER"
+msgstr "Move within reach of fresh water to drink."
+
+msgid "DRINK_UNAVAILABLE"
+msgstr "You cannot drink right now."
+
+msgid "DRINK_ALREADY_FULL"
+msgstr "You are already hydrated."
+
+msgid "DRINK_SUCCESS"
+msgstr "Drank fresh water."
+
+msgid "DEMO_FOREST_EDGE"
+msgstr "You are at the forest edge. Stay near the marker and walk among the trees."
 
 msgid "NEIGHBOR_TRADE"
 msgstr "Barter: 1 wood for 1 food"
