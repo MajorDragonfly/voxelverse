@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 116,
+  "revision": 117,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:21:13.567Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-field-01",
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-      "head_sha": "69c06fbc4043c8b07320e37e124073ed492b1de6",
+      "head_sha": "8b3fbe26cd421d647a55d80ca16460565fca2cb8",
       "pr": null,
-      "checkpoint": "M6/M7 PR299final4f4e/c53 actualbenchPASS253.926/420s/8correctDEENviews+nativecold/reload/futureguard;freightPASS272.382source321scoped/runtimeunchanged;PR299currentfullCI/gatespending. IndependentM7field69c06/tree63ef cleanpublished;physicalfull10048files/0missing restoredBEFOREengines; newactualfreshimport180/art120+14focused startsaftercheckpoint. NoM7/D4/overallcompletion.",
+      "checkpoint": "M7fieldcurrent8b3f/tree2173 productionunchangedafter13/14actualfocusedconsumerpasses. ConcreteNEWtestJSONfixtureprecisioncorrected(testonly), actualrouteexportconsumercoverageadded(testonly); onechangedsourceimport+ONLYnewmodelcounter starts, no13consumerduplicate. Nativefield420/actualoldreader stillpending. PR299currentc53bench253.926PASS andfreight272.382scoped321;fullCI/gates/reviewsstillpending.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:22:05.254Z",
+      "updated_at": "2026-12-01T21:27:36.064Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -678,25 +678,41 @@
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
           "next": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
           "updated_at": "2026-12-01T21:02:06Z",
-          "head_sha": "69c06fbc4043c8b07320e37e124073ed492b1de6",
-          "local_head_sha": "46febf7be53ddd2dba5a5f77d1d3f26bb99e598d",
-          "tree": "63efcb2a6ae8153a9c649dd057b05e4945c6cadf",
+          "head_sha": "8b3fbe26cd421d647a55d80ca16460565fca2cb8",
+          "local_head_sha": "ce225c58a1c65c9ff1db02b4808a6a6bcf86b6db",
+          "tree": "2173a170800aa2f4cbc26303d489dbdfcd011346",
           "dependency_pr": 299,
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "ActualfreshimportPASS;14focusedrunning, noNativefieldyet",
-            "source_sha256": "f84baa7d463c35c6054882d937da183d73a2b779285dd5233eeeea9504fcaba3",
+            "status": "checkpoint_before_counter2_import_and_only_newmodel",
+            "source_sha256": "32b6d91c768ac9a2c4cb40a6b38b1904c0656e0893881e2640a049953ccf0ea6",
             "file_count": 10048,
             "missing": 0,
-            "bytes": 916336712,
-            "comparison": "Exactly25declaredfieldpaths differ vsfull52a/c53;10023remainingactualfiles+assets/fixturesidentical.",
-            "materialization": "Beforeengines6934inheritedsparseart/review+docs/evidencefiles854926946bytesrestoredbycopyfromsameGitblob/mode; earlier61MBprofilehistoricalINVALID/noengine.",
-            "focused_tests": 14,
+            "bytes": 916340472,
+            "changes": "ONLY2testfilesafteractual13consumerpasses; productionunchanged. Additionalnativeprobeactualpublicrouteexport→deepcopyFarconsumer, explicitnotnativeFartravel.",
+            "focused_tests": [
+              "cultivated_field_test"
+            ],
             "import_budget": 180,
             "art_budget": 120,
-            "native_budget": 420,
-            "full_ci": "notstartedfieldPRyet;PR299dependencycurrentwholeCIrunning"
+            "native_budget": 420
+          },
+          "counter1": {
+            "head": "69c06fbc4043c8b07320e37e124073ed492b1de6",
+            "local_head": "46febf7be53ddd2dba5a5f77d1d3f26bb99e598d",
+            "tree": "63efcb2a6ae8153a9c649dd057b05e4945c6cadf",
+            "source_sha256": "f84baa7d463c35c6054882d937da183d73a2b779285dd5233eeeea9504fcaba3",
+            "import_passed": true,
+            "import_seconds": 10.255,
+            "art_seconds": 5.295,
+            "focused_passed": 13,
+            "focused_total": 14,
+            "failed_test": "cultivated_field_test",
+            "failure_seconds": 4.692,
+            "failure": "NewtestserializesvillagealonewithlossydefaultJSONandcomparesroundedanchoragainstuntouchedhome; originalshortcasefailedIntegralJSONschema. Actualcoldwholefixturepassed. Productionexactanchorcheckretained; counter2printsactualshort/fullproblem+anchors andusesactualAtomicJsonfull_precision flags; same6.0/7.0/fractionalassertions.",
+            "source_status": "stable/allchecksunchanged/source_integritytrue; aggregate reusablefalse testfailure, notsourcechange",
+            "originals_pending": "run5-field-focused-originals.tar.gz4381702bytes SHA97da9674e3fc82b7790e365d9cbcfcaa5bd471c2fe1e67b32d898d10fbd84589/7blobpartsuploading"
           }
         }
       ],
@@ -1020,6 +1036,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:22:05.254Z"
+    "updated_at": "2026-12-01T21:27:36.064Z"
   }
 }
