@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 34,
+  "revision": 35,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -14,11 +14,11 @@
       "status": "blocked",
       "branch": "agent/demo-02-movement-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": "18b292205a8671ad5af86247d491b54ca5abc693",
+      "head_sha": "a9b09344a425d91ddc37bfc31e838948be9d873c",
       "pr": 294,
-      "checkpoint": "Technischer Teil in PR #294. Vier Verbrauchertests plus Import, Quellenvertrag und Integrität bestanden. Zwei spielbare Besuche mit 12 Tieren, 6 Nestern und 12 Pflanzen je Besuch. Kalter Hinweg >100 ms 25→4, Rückweg nach Laden zeigt noch Spitzen. Pflichtprüfungen überwachen, RTX-Vergleich/weitere Ursache getrennt. Ein eigenständig startbares Vergleichspaket hat beide echten Release-PCKs mit derselben Ausgangswelt und 51 Wegpunkten unter Linux vollständig durchlaufen. Die native RTX-Messung steht aus.",
+      "checkpoint": "Technik in #294. Der Katalog verkürzt Erzeugung und Spitzen; gepaarter ausführbarer Windows-Vergleich liegt Lars vor. Neue vollständige CI auf a9b0934 nach echten Korrekturen: Bissvorlauf war bereits im Basisstand auf Tick 65 instabil; drei Varianten korrigiert grün. Vier vorher ungestützte neue Tiere in der flachen Diagnosewelt jetzt durch echten Terrainboden geschützt. Native RTX-Messung am Zielgerät weiterhin offen.",
       "blocker": "Physische Vorher-/Nachher-Messung am Windows-Referenz-PC für #167 ist ausstehend.",
-      "updated_at": "2026-12-01T12:15:42.137Z",
+      "updated_at": "2026-12-01T12:57:47.319Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294"
@@ -33,11 +33,11 @@
       "status": "in_progress",
       "branch": "agent/demo-03-guided-expedition-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": "4eb8e04bdd6fd766dc17d511ed6884f0304ff02c",
+      "head_sha": "29b805acc78367b0bee176c14c3b52a842cd3bd5",
       "pr": 295,
-      "checkpoint": "Windows-Spiel 4eb8e04, Tree 2bfb8074, Paket-SHA d9da6404319b02152faa464b59fe8857a2742888c053696906a9deae5ad9b3e5 an Lars ausgeliefert; echte PCK inkl. deutschem Einstieg/neuem Slot und Speichern gestartet. Vorheriger Kampagnentest 8/8 + testlaufweit 31/31 grün. Weltstrecke zu Fuß samt Trinken, nach Kaltladen ohne Umweg zum Nest und positionsgleiches Wiederladen. Frühes Stammeswechseln/Hint-Ende ergänzt; grafischen Folgecheck, durchgehenden Heimweg und CI weiterführen. PR294-KI-Prüfung bei 60 FPS bereits vor Änderung reproduziert, weiterer Bodentest in Diagnose.",
+      "checkpoint": "Erster 43,7-MiB-Windows-Build an Lars ausgeliefert. Acht echte Kampagnenaktionen und Save/Load, 31/31 lokale Prüfungen, 9 Grafikbilder. Rückweg ab echtem Autosave über 460,70 m zum Nest durchgehend geschafft inkl. Kachelnaht und unveränderter Position beim Neuladen. Nach Bildprüfung verlangt nachgebesserte Waldstation echte veröffentlichte Bäume; Trinkmeldung lokalisiert, Bildabnahme für die tatsächliche nachgeladene Stammeskamera verschärft. 8/8 gezielte Vorprüfungen grün. Jetzt endgültige Grafik/Spielstand-, native Export- und Pflichtprüfungen auf PR #295 mit #294 als Abhängigkeit.",
       "blocker": null,
-      "updated_at": "2026-12-01T12:44:22.167Z",
+      "updated_at": "2026-12-01T12:57:47.319Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/295"
@@ -55,12 +55,12 @@
       "basis_sha": null,
       "head_sha": null,
       "pr": null,
-      "checkpoint": "Bestehende USER-0005 und USER-0006 zuerst berücksichtigen. Unabhängige Etappen am tatsächlichen Spielstand wählen.",
+      "checkpoint": "Lars hat die stündliche Bearbeitung bei geschlossenem Chat bis zur geprüften Fertigstellung bestätigt. Bestehende Aufgabe reaktiviert. Das fertige Hauptspiel schließt die Roadmap-Epochen ein. Nach der Demo sind u.a. realer Transport von Feuerstein und aus realen Importen beobachtbarer Handel mögliche nächste M6/M7-Etappen, ohne fremde laufende Pakete zu übernehmen.",
       "blocker": null,
-      "updated_at": "2026-12-01T12:05:24.237Z"
+      "updated_at": "2026-12-01T12:57:47.319Z"
     }
   ],
-  "last_reported_revision": 32,
+  "last_reported_revision": 34,
   "completed_recent": [
     {
       "id": "USER-0004",
