@@ -309,7 +309,8 @@
         "neighbor_localization_test",
         "tribal_neighbors_contract_test",
         "tribal_neighbors_generated_test",
-        "tribal_neighbors_world_test"
+        "tribal_neighbors_world_test",
+        "neighbor_barter_contract_test"
       ]
     },
     {

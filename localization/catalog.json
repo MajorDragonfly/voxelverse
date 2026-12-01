@@ -13851,6 +13851,111 @@
       "key": "TG_FINITE_MATERIALS_NEXT",
       "de": "Nutze noch {remaining} volle Fundstellen: Wähle „{source}“ in der Welt und dann im Reiter „{tab}“ „{add}“. Warte auf die Einlagerung.",
       "en": "Use {remaining} more unexhausted sources: select “{source}” in the world, then “{add}” under “{tab}”. Wait for warehouse delivery."
+    },
+    {
+      "key": "NEIGHBOR_TRADE",
+      "de": "Tauschen: 1 Holz gegen 1 Nahrung",
+      "en": "Barter: 1 wood for 1 food"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_HINT",
+      "de": "Wähle einen freien Bewohner am Heimatlager. Er bringt Holz zu den befreundeten Nachbarn und deren vorhandene Nahrung zurück. Mit »Ware heimholen« kehrt die getragene Ware sicher heim.",
+      "en": "Select one idle resident at the home stockpile. They carry wood to the friendly neighbors and return with their existing food. Use Return goods to bring carried goods safely home."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_REQUIRES_FRIEND",
+      "de": "Erst die gemeinsame Unterkunft fertigstellen.",
+      "en": "Complete the shared shelter first."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_BUSY",
+      "de": "Ein Tauschtransport läuft bereits.",
+      "en": "A barter shipment is already in progress."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_SELECT_ONE",
+      "de": "Wähle genau einen freien Bewohner.",
+      "en": "Select exactly one idle resident."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_AT_HOME",
+      "de": "Der Träger muss zuerst zum Heimatlager zurückkehren.",
+      "en": "The courier must return to the home stockpile first."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_NO_STOCK",
+      "de": "Zum Tausch fehlen eigenes Holz oder Nahrung im Nachbarlager.",
+      "en": "Barter requires your wood and existing food at the neighbor stockpile."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_NO_CAPACITY",
+      "de": "Das Heimatlager hat keinen freien Platz für Nahrung.",
+      "en": "The home stockpile has no free food capacity."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_INVALID",
+      "de": "Dieser Handelsstand kann nicht verwendet werden.",
+      "en": "This barter state cannot be used."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_STARTED",
+      "de": "Ein Bewohner bringt 1 Holz zu den Nachbarn und 1 Nahrung heim.",
+      "en": "One resident carries 1 wood to the neighbors and brings 1 food home."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_SAVE_FAILED",
+      "de": "Tausch konnte nicht gespeichert werden. Vorräte und Auftrag sind unverändert.",
+      "en": "Could not save barter. Stock and orders are unchanged."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_DETAIL",
+      "de": "Tausch: {status}. Nachbarlager: {food} Nahrung, {wood} Holz. Abgeschlossene Warenwechsel: {exchanges}.",
+      "en": "Barter: {status}. Neighbor stock: {food} food, {wood} wood. Completed exchanges: {exchanges}."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_IDLE",
+      "de": "bereit",
+      "en": "ready"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_OUTBOUND",
+      "de": "Holz unterwegs",
+      "en": "wood in transit"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_INBOUND",
+      "de": "Nahrung auf dem Heimweg",
+      "en": "food returning home"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_RETURN",
+      "de": "Holz kehrt zurück",
+      "en": "wood returning home"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_DONE",
+      "de": "Nahrung eingelagert",
+      "en": "food stored"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_CANCELLED",
+      "de": "Holz zurückgebracht",
+      "en": "wood returned"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_RETURN_CONTROL",
+      "de": "Ware heimholen",
+      "en": "Return goods"
+    },
+    {
+      "key": "NEIGHBOR_TRADE_NO_ACTIVE",
+      "de": "Kein laufender Tauschauftrag.",
+      "en": "No barter shipment is active."
+    },
+    {
+      "key": "NEIGHBOR_TRADE_RETURNING",
+      "de": "Getragene Waren kehren ins Heimatlager zurück.",
+      "en": "Carried goods are returning to the home stockpile."
     }
   ]
 }
