@@ -1,0 +1,52 @@
+{
+  "id": 142811062312,
+  "name": "source (6, r32_10_state_signs_test, r32_15_settings_navigation_test, r32_21_resource_area_test, t...",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "run_id": 46691589354,
+  "logs_url": null,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run ./.github/actions/setup-godot-editor",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Import and run disjoint headless Godot checks",
+      "status": "in_progress",
+      "conclusion": null,
+      "number": 4
+    },
+    {
+      "name": "Upload diagnostics",
+      "status": "pending",
+      "conclusion": null,
+      "number": 5
+    },
+    {
+      "name": "Post Run ./.github/actions/setup-godot-editor",
+      "status": "pending",
+      "conclusion": null,
+      "number": 9
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "pending",
+      "conclusion": null,
+      "number": 10
+    }
+  ]
+}

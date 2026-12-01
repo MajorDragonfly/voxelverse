@@ -1,0 +1,221 @@
+{
+  "recorded_utc": "2026-12-01T18:20:41.545417+00:00",
+  "scope": "OnlyuserspaceXvfb/Mesa environmental setup; no Godot launch or game acceptance",
+  "launcher": "/workspace/scratch/c2e0ac7bb64f/run3-render-env/native_display.py",
+  "usage": "native_display.py --display 263 --width 1920 --height 1080 -- <command>; omit --xvfb from repository review tools so authentication is preserved",
+  "display_default": "127.0.0.1:263",
+  "display_bounds": [
+    100,
+    999
+  ],
+  "screen_default": [
+    1920,
+    1080,
+    24
+  ],
+  "screen_bounds": {
+    "width": [
+      640,
+      4096
+    ],
+    "height": [
+      480,
+      2160
+    ],
+    "depth": 24
+  },
+  "environment": {
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "LD_LIBRARY_PATH": "/workspace/scratch/c2e0ac7bb64f/run3-render-env/root/usr/lib/x86_64-linux-gnu",
+    "LIBGL_DRIVERS_PATH": "/workspace/scratch/c2e0ac7bb64f/run3-render-env/root/usr/lib/x86_64-linux-gnu/dri",
+    "XAUTHORITY": "per-run0600 temporary cookiefile deleted onexit; cookie not logged",
+    "LD_PRELOAD": "loopback_bind.so applied ONLYXvfb process; not reviewtool/Godot"
+  },
+  "source": "Debian13trixie main officialHTTPS deb.debian.org, authenticatedAPT InRelease with /usr/share/keyrings/debian-archive-keyring.gpg; systemfilesunmodified",
+  "packages": [
+    {
+      "file": "libgbm1_25.0.7-2+deb13u1_amd64.deb",
+      "metadata": "Package: libgbm1\nVersion: 25.0.7-2+deb13u1\nArchitecture: amd64",
+      "bytes": 44592,
+      "sha256": "31fb6d76b9ceaf13848fa617df53f85f62626b4fe7464a93811c720af6d5f2dd"
+    },
+    {
+      "file": "libgl1-mesa-dri_25.0.7-2+deb13u1_amd64.deb",
+      "metadata": "Package: libgl1-mesa-dri\nVersion: 25.0.7-2+deb13u1\nArchitecture: amd64",
+      "bytes": 46240,
+      "sha256": "722fad9944bdfd29eb6421576331a2697f83bc4b3551d693edb7aefdde6bb198"
+    },
+    {
+      "file": "libglx-mesa0_25.0.7-2+deb13u1_amd64.deb",
+      "metadata": "Package: libglx-mesa0\nVersion: 25.0.7-2+deb13u1\nArchitecture: amd64",
+      "bytes": 143408,
+      "sha256": "2e6ab57de9931e890621d3ade04213b06e7142a4ae8a72a1756c44d0271aaeb7"
+    },
+    {
+      "file": "mesa-libgallium_25.0.7-2+deb13u1_amd64.deb",
+      "metadata": "Package: mesa-libgallium\nVersion: 25.0.7-2+deb13u1\nArchitecture: amd64",
+      "bytes": 9630224,
+      "sha256": "3e610f29321cdcc61337c86e6b4031ff60f0c9915fe19e6a862ac06480620ff4"
+    },
+    {
+      "file": "mesa-utils-bin_9.0.0-2+b2_amd64.deb",
+      "metadata": "Package: mesa-utils-bin\nVersion: 9.0.0-2+b2\nArchitecture: amd64",
+      "bytes": 158032,
+      "sha256": "26ab6bf7ff781cb903a6b1b3518a1926a799024289853cc3693ee0dd922e1e13"
+    },
+    {
+      "file": "xserver-common_2%3a21.1.16-1.3+deb13u4_all.deb",
+      "metadata": "Package: xserver-common\nVersion: 2:21.1.16-1.3+deb13u4\nArchitecture: all",
+      "bytes": 2410256,
+      "sha256": "94bc0dcceeefabd4f706af19b3424de7f827758d0ebad5c18c52e73365d7f3ab"
+    },
+    {
+      "file": "xvfb_2%3a21.1.16-1.3+deb13u4_amd64.deb",
+      "metadata": "Package: xvfb\nVersion: 2:21.1.16-1.3+deb13u4\nArchitecture: amd64",
+      "bytes": 3198660,
+      "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6"
+    }
+  ],
+  "diagnostic": {
+    "server_command": [
+      "/workspace/scratch/c2e0ac7bb64f/run3-render-env/root/usr/bin/Xvfb",
+      ":263",
+      "-screen",
+      "0",
+      "1920x1080x24",
+      "-nolisten",
+      "unix",
+      "-nolisten",
+      "local",
+      "-listen",
+      "tcp",
+      "-auth",
+      "/workspace/scratch/c2e0ac7bb64f/run3-render-env/xauth-r0n368hu/authority",
+      "-noreset"
+    ],
+    "display": "127.0.0.1:263",
+    "screen": [
+      1920,
+      1080,
+      24
+    ],
+    "access_control": "MIT-MAGIC-COOKIE-1, private0600 temporary authority",
+    "listeners": "IP bind restricted to loopback by Xvfb-only LD_PRELOAD; UNIX/local disabled",
+    "software_threads": 2,
+    "logs": "/workspace/scratch/c2e0ac7bb64f/run3-render-env/logs/display-263-1796149212600479817",
+    "listening_addresses": [
+      "127.0.0.1:6263",
+      "[::1]:6263"
+    ],
+    "loopback_verified": true,
+    "authorized_exit": 0,
+    "unauthorized_exit": 255,
+    "glxinfo": "name of display: 127.0.0.1:263\ndisplay: 127.0.0.1:263  screen: 0\ndirect rendering: Yes\nExtended renderer info (GLX_MESA_query_renderer):\n    Vendor: Mesa (0xffffffff)\n    Device: llvmpipe (LLVM 19.1.7, 256 bits) (0xffffffff)\n    Version: 25.0.7\n    Accelerated: no\n    Video memory: 9967MB\n    Unified memory: yes\n    Preferred profile: core (0x1)\n    Max core profile version: 4.5\n    Max compat profile version: 4.5\n    Max GLES1 profile version: 1.1\n    Max GLES[23] profile version: 3.2\nMemory info (GL_ATI_meminfo):\n    VBO free memory - total: 31 MB, largest block: 31 MB\n    VBO free aux. memory - total: 9170 MB, largest block: 9170 MB\n    Texture free memory - total: 31 MB, largest block: 31 MB\n    Texture free aux. memory - total: 9170 MB, largest block: 9170 MB\n    Renderbuffer free memory - total: 31 MB, largest block: 31 MB\n    Renderbuffer free aux. memory - total: 9170 MB, largest block: 9170 MB\nMemory info (GL_NVX_gpu_memory_info):\n    Dedicated video memory: 379969 MB\n    Total available memory: 389936 MB\n    Currently available dedicated video memory: 31 MB\nOpenGL vendor string: Mesa\nOpenGL renderer string: llvmpipe (LLVM 19.1.7, 256 bits)\nOpenGL core profile version string: 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1\nOpenGL core profile shading language version string: 4.50\nOpenGL core profile context flags: (none)\nOpenGL core profile profile mask: core profile\n\nOpenGL version string: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1\nOpenGL shading language version string: 4.50\nOpenGL context flags: (none)\nOpenGL profile mask: compatibility profile\n\nOpenGL ES profile version string: OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1\nOpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20\n\n",
+    "security_check": true
+  },
+  "godot_executions": 0,
+  "warnings_preserved": [
+    "getifaddrs Operationnotpermitted in Xvfb diagnostic; softwareGLworks",
+    "ss netlink Operationnotpermitted fallback; exactlisteners127.0.0.1/[::1] shown",
+    "initial -nolock rootonlywarning removed from final launcher",
+    "first ss header parsing false-negative preserved diagnosis-final.log; corrected LISTENline parsing"
+  ],
+  "files": [
+    {
+      "path": "native_display.py",
+      "bytes": 5500,
+      "sha256": "10a8c93596b4b999595155daff31101758d7394ce01995aaed3129d7732b8e56"
+    },
+    {
+      "path": "loopback_bind.c",
+      "bytes": 1373,
+      "sha256": "a3f7ec1ef70da15a87c3e3c384e4997b253b6592a8b70af2cdfcd64391aad9eb"
+    },
+    {
+      "path": "loopback_bind.so",
+      "bytes": 15528,
+      "sha256": "59f539b166caf9d846ae1ee4b176e50fc63fb9ffd5c7dd9aff459f9870bbac68"
+    },
+    {
+      "path": "logs/apt-policy-initial.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/apt-policy.log",
+      "bytes": 1100,
+      "sha256": "b5b94f562094c00d3333d3cdccfd95c39ef03cbeaee7c3cbbba7222eed1e5105"
+    },
+    {
+      "path": "logs/apt-update.log",
+      "bytes": 267,
+      "sha256": "a806506e64dad339016c2e1bcf0125b918f6fd3e7eb75845df980732e1137b41"
+    },
+    {
+      "path": "logs/bind-shim-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/debian-https-check.log",
+      "bytes": 1558,
+      "sha256": "7135c7ae72a7778c9560afd437f2dded2f21d5bc03fc69705c7040419877425a"
+    },
+    {
+      "path": "logs/diagnosis-final.log",
+      "bytes": 2699,
+      "sha256": "2f2dc8bdd764ff64e4ef6479b01204230eacb61e7f93a64bced64486827dc084"
+    },
+    {
+      "path": "logs/diagnosis-initial.log",
+      "bytes": 2608,
+      "sha256": "b2856986e86da2d1f3bb6b87b2b97de34e4dc535682ad28c66bba3bd60475ef8"
+    },
+    {
+      "path": "logs/diagnosis-verified.log",
+      "bytes": 2685,
+      "sha256": "a5ab84d430087423de35b510e6b4cf65ab39ceca7d78fa854970028d976baf8f"
+    },
+    {
+      "path": "logs/mesa-ldd.log",
+      "bytes": 3056,
+      "sha256": "6eaec235137833dd8ae1d33041f5c82414b797556d57cd7345320f1112c864a4"
+    },
+    {
+      "path": "logs/package-depends-extra.log",
+      "bytes": 759,
+      "sha256": "5fb8e1a0954bee39234f99dfab92d5e70f2ab679f20b36ce0baab084affa7072"
+    },
+    {
+      "path": "logs/package-depends.log",
+      "bytes": 1051,
+      "sha256": "af1f90f2a9585aaa090b13d79ce4b320d89bf4d299625cbae97a0c8c03e9282a"
+    },
+    {
+      "path": "logs/package-download-extra.log",
+      "bytes": 337,
+      "sha256": "31a16354d1da037aac558372b919e6a36571401a286f98c32634b18361bc1eb0"
+    },
+    {
+      "path": "logs/package-download.log",
+      "bytes": 427,
+      "sha256": "18d7e833154e9c3efe07642ca1ae4022a715eca2b3873a2382c61bf7105c0bbe"
+    },
+    {
+      "path": "logs/package-extract.log",
+      "bytes": 475,
+      "sha256": "c6a4dfafdce31de78f44c35a270376f3a2b55e0e434e21e2110ac2fc20d205eb"
+    },
+    {
+      "path": "logs/xvfb-help.log",
+      "bytes": 4876,
+      "sha256": "6c2831d8822701f3bdccd40aabe9dcbfda320b48c5c69ebcb65447368f79d513"
+    },
+    {
+      "path": "logs/xvfb-ldd.log",
+      "bytes": 2131,
+      "sha256": "93fb74f532d2a95019ab664d4661f4f4f1fcbdc1f68fe7e9e22ff6b6f068f160"
+    }
+  ]
+}

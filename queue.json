@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 75,
+  "revision": 76,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:14:05.695Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: EndlicherNachbarhandel PR298 nach49/49Checks undvieroffiziellenGates tatsächlichals2cac11e/Tree4071340inmainintegriert undElterngeprüft. Spieler kann vorhandenesHolzphysischgegenvorhandeneNahrungtauschenundheimbringen. AktiverWerkzeugstandPR299weiteroffen; dessenabgeleiteterINT30-Nativwelttestüberschreibt_RunundübersprangdieechteFlintvorbereitung. KonkreterEin-Datei-Fix5269fea/Tree8bc58e lokalgesichert, gezieltefrischeImport-/Weltprüfungläuft; keineursprünglichenStufen/Budgetsabgeschwächt. NeueMainbasiswirdnachisolierterPrüfungintegriert. GanzeKampagneM7–M10/ZielPCbleibenoffen.",
       "blocker": null,
-      "updated_at": "2026-12-01T18:17:43.586Z",
+      "updated_at": "2026-12-01T18:26:19.998Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -70,7 +70,7 @@
           "previous_local_tested_tree": "2ac478617532e190ea421ec24722e4a5eb923814",
           "current_tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
           "integration_base_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-          "blocker": "AggregateGodotgate:contracts/runtimegrün, source=cancelled. Job142811062312abgebrochen, keinTestfehlerbewiesen; Originallog404BlobNotFound/Sourceartefaktfehlt. SiebenandereShardsgrün. Neueactualmain2cac11emussintegriertwerden; alteQuellCIkeinaktuellerIntegrationsnachweis.",
+          "blocker": "Alter724a9cf-Tree: SourceShard6 cancelled, OriginalGatelog belegt contracts/runtimegrün+sourcecancelled. KeinSourcefehlerbehauptet. Seit298main2cacistneueBasisintegriert; neuegemeinsameQuelle/aktuelleGatesundpositiveNativeFlintlieferungwerdengeprüft, keineblindealteVollwiederholung.",
           "retry": {
             "fingerprint": "gl_environment_cluster_23757_generation_incomplete",
             "first_failed_job": 142800927257,
@@ -83,7 +83,29 @@
             "artifact_zip_sha256": "dff5abb7a554b0e83f2fec758dd5245c668bd53b865e0715d736dd37200a7656",
             "retry_request_accepted": true,
             "targeted_retry_passed": true,
-            "targeted_retry_gate_job": 142856645242
+            "targeted_retry_gate_job": 142856645242,
+            "source_cancelled": {
+              "job": 142811062312,
+              "gate_job": 142874212106,
+              "workflow": 46691589354,
+              "conclusion": "cancelled",
+              "aggregate": {
+                "contracts": "success",
+                "source": "cancelled",
+                "runtime": "success"
+              },
+              "original_source_log": "BlobNotFound404; keinfehlgeschlagenerTestbelegt",
+              "artifact_missing": true,
+              "no_actual_source_retry": true
+            }
+          },
+          "local_candidate": {
+            "integration": "811e7120029030960a5bcab190b1ed74d6ff0449",
+            "integration_tree": "0ec2b11ad44ff74d17be02412890cf4f215862ed",
+            "probe_commit": "c7da7ae115410539aa774084deff110893d8e0c8",
+            "probe_tree": "a029bee8693274c7028431583dd5b5a96a9de914",
+            "tested": false,
+            "note": "KonkretepositiveöffentlicheFlinttransport-/Kaltstartprobe vorNativegegenprüfung; zusätzlicheNativechild-/Sichtbelegewerdennochvorbereitet. NochkeinRemoteRefgeändert."
           }
         },
         {
@@ -95,7 +117,7 @@
           "basis_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
           "head_sha": "1625fa7c584709c5b561020aefcfbb57967c8538",
           "validation": "Exakte Quelle source_contracts + reale Runtime168.105s bestanden. Native112.1s EXIT0 unter unverändertem420sVertrag: tatsächliche Steuerung bereit, öffentliche eigene Pause wirksam, DE/EN1280x720 unabhängig lesbar/inbounds; ganzer Kampagnenkörper vor/nach Refresh/Capture identischerSHA396c0def. Keine Bestands-/Zeitmutation, Pausenbesitz erhalten. Originale aller Fehlversuche und Endbelege archiviert. Stand01.12.16:32UTC: tatsächliches mainff8 nach295 integriert; neuer gemeinsamer Tree noch NICHT als alte lokale Engineabnahme behauptet, neue aktuelle offizielleCI läuft.",
-          "next": "Aktuelle vollständige Gates des neuenHeads übernehmen, Fehler konkret reparieren; alle Abhängigkeiten undReviews vorMerge. Bereits laufendeCI nicht duplizieren.",
+          "next": "KonkreterengerFrontenddiagnosefix aufeigenemWorktreeinVorbereitung; original720s, alle8Fälle/12Bilder/Input-/Frame-/Grafikprüfungen erhalten. NurwennNachweisvollständiggleichbleibt, unaufgezeichnetespausiertes3Draster anvorhandenerINT30-Capturepolicyorientieren; andernfallsausschließlichTail-Timings, keinGuardschwächen. NochkeineEngine/neueAbnahme.",
           "pr": 297,
           "local_head_sha": "388d6de5e8a599dee32a271e15cf31c9287f2a05",
           "tested_tree": "6a521027ac6a51bf1226c68226ae5260faf99b53",
