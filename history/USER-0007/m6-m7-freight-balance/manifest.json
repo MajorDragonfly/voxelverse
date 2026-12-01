@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "task": "USER-0007",
+  "milestone": "M6/M7",
+  "local_head": "ed2817cab8362ac6b6520036b5887ae436fb19ea",
+  "remote_head": "06d79be47c2f21f1a21e1a0e6b597ada54b47f4c",
+  "tree": "6a521027ac6a51bf1226c68226ae5260faf99b53",
+  "pr": 297,
+  "headless": {
+    "exit_code": 0,
+    "runtime_seconds": 168.105,
+    "stable_source_sha256": "deca6de1c35774e134c971efbb177a03e49dfcb82658f37014c306e8b1ffae84"
+  },
+  "native": {
+    "exit_code": 0,
+    "seconds": 112.1,
+    "renderer": "Mesa llvmpipe OpenGL 4.5; Godot 4.6.3",
+    "resolution": "1280x720",
+    "locales": [
+      "de",
+      "en"
+    ],
+    "images_independently_inspected": true,
+    "body_sha_before_and_after": "396c0def4cbb96b175634aabee17f859f6025bffa0aed80bf7967e8b2de345f4",
+    "pause_owner_preserved": true,
+    "original_contract_seconds": 420
+  },
+  "archives": [
+    {
+      "name": "freight-balance-checks-proofs.tar.gz",
+      "sha256": "7750ee521042ce8564a975f02e86415dda023ace6919c9cc53ca88ebad94d444",
+      "bytes": 1001118,
+      "blob": "d0c04a197be592d46bec20c9c83f8268d1359001"
+    },
+    {
+      "name": "freight-balance-checks-final-proofs.tar.gz",
+      "sha256": "8f26419274c1b8f34736725d30af110cd7949751043a4477bb5337959b2f886c",
+      "bytes": 977491,
+      "blob": "a3fe328ff8689e9b6104a32d800247b75dba4ff7"
+    },
+    {
+      "name": "freight-balance-checks-owned-pause-proofs.tar.gz",
+      "sha256": "f8ec44284f1687ab506fe73706886aac7d44df0a7286af9e4357e6677d99ff76",
+      "bytes": 492157,
+      "blob": "619e2a4c01f86b72550b9a2dae4b1d9cfba7e8bb"
+    },
+    {
+      "name": "freight-balance-checks-restored-pause-proofs.tar.gz",
+      "sha256": "8a68ab756f1571593047835c1c2cd74c292d574bd7742a57c7b0ec91564eaf61",
+      "bytes": 977549,
+      "blob": "ed040fdd6b8398af4804b871879512beb68ed9c1"
+    },
+    {
+      "name": "freight-balance-native-proofs.tar.gz",
+      "sha256": "d652655bfb122b685fc784521ba71f6fc978c686a3c2599fb4e05f4410b1babb",
+      "bytes": 886030,
+      "blob": "05411983bb77900f590370ddbec48c76ac964691"
+    },
+    {
+      "name": "freight-balance-native-diagnostics-proofs.tar.gz",
+      "sha256": "3e58de405390ecf8a0e98016ffe2adaccc20ea8e6d2271a9750e490599365fa2",
+      "bytes": 1197193,
+      "blob": "f0642097ac278e48887950c0f47d0bf47a745f4a"
+    },
+    {
+      "name": "freight-balance-native-owned-pause-proofs.tar.gz",
+      "sha256": "bd98ffce14f048d74457de49c2fc0461cf9ef546788328c563ebc5e7bfc70952",
+      "bytes": 1030267,
+      "blob": "98315cba642938552ffce9df167ee6719d155fff"
+    },
+    {
+      "name": "freight-balance-native-ready-proofs.tar.gz",
+      "sha256": "d1eed3a8a045c52df34e65d6e97b985ee098d253bcfecd9bdb91a9eb08f4b529",
+      "bytes": 1264463,
+      "blob": "b4b25a68dd6de7a49ef51895babd5f6cb71d28cd"
+    }
+  ],
+  "archive_scope": "All top-level actual checks files, full source manifests, native harnesses, logs, before/after campaign JSON and all original screenshots; runtime user profiles/renderer caches excluded. Original negative runs preserved, not counted as successes.",
+  "limits": "Official current-head gates/dependency integration and Lars target-PC acceptance remain open; no M7/M10 completion claim."
+}
