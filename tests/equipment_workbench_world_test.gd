@@ -179,6 +179,9 @@ func _cold_bench() -> void:
 	var future_bytes: String = FileAccess.get_file_as_string(future_path)
 	_expect(not saves.load_now() and not saves.save_now() and FileAccess.get_file_as_string(future_path) == future_bytes, "Future bench file fell back to backup or was overwritten")
 	saves.save_path = expected.path
+	var compatible_loaded: bool = saves.load_now()
+	_expect(compatible_loaded, "Compatible completed slot did not restore after the future-file guard: " + saves.last_error)
+	if not compatible_loaded: return
 	flow.return_to_title()
 	await scene_changed
 	flow.world_started.connect(flow.toggle_pause, CONNECT_ONE_SHOT)
