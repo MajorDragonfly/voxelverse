@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 149,
+  "revision": 150,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
       "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
       "pr": null,
-      "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
+      "checkpoint": "PR299main5651accepted, FieldPR30065success/1Windowsrunninglastread. D4newworkshop14PASS+actuallegacyPUBLICsave4.453PASS; Native4paidcraft+tamePASSbutNOsoil,phase0approachfailed/420timeout,2screens0/8. Currentfe89/efdafbrozensource; targetedresume/geometrynext, nofunctiondone/mergeclaim.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:39:13Z",
+      "updated_at": "2026-12-01T23:42:55Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -890,7 +890,7 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Actualmanagedlegacygardenprojectread/load/save usinggenuineNative3bytes thenNative4samecurrentefdafb420; priorField1futureprotection afterrealpartialexists.",
+          "next": "Targetedgeometry/route/arrivaldiagnosis onTRUEsavedNative4checkpoint withcompletedpaidplow+tamedpausedbinding (0soil); retainFULLsupport+exactpartialprimary/PLOW_CHECKPOINT. No fabricatedpositions/stock/time. Root_walkalreadyboundedfinalsegment; Campaign.headingalreadyreturnsfinalheading. Requireevidencebeforemovementfix. Continueactualfutureversion/oldreader independentlyasappropriate. All45/90/420guardsretained; noNative/gameplaymergeacceptance.",
           "branch": "feature/d4-plow-recovered-20261201",
           "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
@@ -1114,7 +1114,7 @@
             "unchanged": true
           },
           "native": {
-            "status": "running_counter4",
+            "status": "counter4_failed_actual_joint_approach",
             "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
             "output": "run6-plow-native4",
             "limit_seconds": 420,
@@ -1413,10 +1413,52 @@
             "originals": "history/USER-0007/d4/legacy-garden-project-originals/parts-manifest.json",
             "archive_sha256": "e34cae53dbece350a538a6e243a71aa756882c2069295b45511d53bd10202f14",
             "preservation_receipt": "history/USER-0007/d4/legacy-garden-project-preservation.json"
+          },
+          "native_counter4": {
+            "passed": false,
+            "exit_code": 124,
+            "timed_out": true,
+            "wall_seconds": 420.065,
+            "errors": false,
+            "log_sha256": "bb0529cd076542c9f27ea6435ee8a19f9ff9306399d421fcbd1c1faa78eb1d18",
+            "images": {
+              "plow-partial-de": {
+                "bytes": 613979,
+                "size": [
+                  1920,
+                  1080
+                ],
+                "sha256": "5f32c350de2c0d9f8cda2fed2a57a21280e48df3fd2949c091a67113707c0e11"
+              },
+              "plow-partial-en": {
+                "bytes": 626295,
+                "size": [
+                  1920,
+                  1080
+                ],
+                "sha256": "0cecaa937da50949306c6acd9cc0e3ba4d9092c269685054ea4fd51847773c95"
+              }
+            },
+            "native_views": {
+              "plow-partial-de": {
+                "body_fingerprint": "bcae9171f4c917cca010266f62b64d6a8dd20f8e5af470fed316ef5fb23bb5e9",
+                "actual_native_draws": 4
+              },
+              "plow-partial-en": {
+                "body_fingerprint": "bcae9171f4c917cca010266f62b64d6a8dd20f8e5af470fed316ef5fb23bb5e9",
+                "actual_native_draws": 4
+              }
+            },
+            "tested_tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
+            "source_reusable": true,
+            "actual_scope": "Portableplowactual4wood2fiber/15workconstruction24.464sPASS45; actualD1draughttamed6paidfoodoffers/trust100/follow/validharness. NOworkedsoil: firststroke45.037/42.2phys→all0/cell0/phase0approach. Grounded/harnessready proof; blockedtrueincludesNOTcutting.",
+            "failure": "Jointteamneverreachesphase0simultaneously; cageguard12.042alsofalse; original420.065timeout. ManifestERRORfalse duebufferedchildoutput doesNOTmeanacceptance.",
+            "images_scope": "Twoactual1920DEEN readableplowviews withbodyfingerprint/4freshdrawseach BOTHshow0/8/+0%; captionspartialnotactualsoilprogress. NOcompleteviews.",
+            "originals_pending": "history/USER-0007/d4/native-counter4-originals/"
           }
         }
       ],
-      "next_step": "Actualmanagedlegacygardenprojectread/load/save usinggenuineNative3bytes thenNative4samecurrentefdafb420; priorField1futureprotection afterrealpartialexists.",
+      "next_step": "Targetedgeometry/route/arrivaldiagnosis onTRUEsavedNative4checkpoint withcompletedpaidplow+tamedpausedbinding (0soil); retainFULLsupport+exactpartialprimary/PLOW_CHECKPOINT. No fabricatedpositions/stock/time. Root_walkalreadyboundedfinalsegment; Campaign.headingalreadyreturnsfinalheading. Requireevidencebeforemovementfix. Continueactualfutureversion/oldreader independentlyasappropriate. All45/90/420guardsretained; noNative/gameplaymergeacceptance.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1748,7 +1790,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:39:13Z",
+    "updated_at": "2026-12-01T23:42:55Z",
     "last_projection_revision": 131
   }
 }
