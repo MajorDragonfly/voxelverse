@@ -160,17 +160,63 @@ func start_aid_result() -> Dictionary:
 	controller._goals.clear()
 	return _publish(outcome if saved else Model.result(false, "neighbor.aid_save_failed"))
 
+func start_trade() -> bool:
+	return start_trade_result().ok
+
+func start_trade_result() -> Dictionary:
+	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
+		return _publish(Model.result(false, "neighbor.unavailable"))
+	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known"))
+	if controller.selected.size() != 1: return _publish(Model.result(false, "neighbor.trade_select_one"))
+	var id: String = str(controller.selected[0])
+	if controller.SiteTransport.bound(controller.body(), id) or not controller.actors.has(id) or not is_instance_valid(controller.actors[id]): return _publish(Model.result(false, "neighbor.carriers_busy"))
+	if controller.actors[id].get("is_dead") == true: return _publish(Model.result(false, "neighbor.carriers_busy"))
+	if controller.navigation.route(controller.actors[id].global_position, controller.anchor()).is_empty() or controller.navigation.route(controller.anchor(), Space.resolve(self, data().anchor)).is_empty(): return _publish(Model.result(false, "neighbor.route_blocked"))
+	var previous := data().duplicate(true)
+	var village_before: Dictionary = controller.village().duplicate(true)
+	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected)
+	if not outcome.ok: return _publish(outcome)
+	controller._transaction = true
+	var saved: bool = controller._saves.save_now()
+	controller._transaction = false
+	if not saved:
+		controller.body()["tribal_neighbor"] = previous
+		Settlements.replace_village(controller.body(), village_before)
+	controller._routes.clear()
+	controller._goals.clear()
+	return _publish(outcome if saved else Model.result(false, "neighbor.trade_save_failed"))
+
 func target(member: Dictionary) -> Vector3:
 	return Space.resolve(self, Model.target(data(), controller.village(), member)) if not data().is_empty() else Vector3.INF
+
+func cancel_trade() -> bool:
+	if get_tree().paused or not controller.is_active():
+		return _publish(Model.result(false, "neighbor.unavailable")).ok
+	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known")).ok
+	var previous: Dictionary = data().duplicate(true)
+	var village_before: Dictionary = controller.village().duplicate(true)
+	var outcome: Dictionary = Model.cancel_trade_result(data(), controller.village())
+	if not outcome.ok: return _publish(outcome).ok
+	controller._transaction = true
+	var saved: bool = controller._saves.save_now()
+	controller._transaction = false
+	if not saved:
+		controller.body()["tribal_neighbor"] = previous
+		Settlements.replace_village(controller.body(), village_before)
+	controller._routes.clear()
+	controller._goals.clear()
+	return _publish(outcome if saved else Model.result(false, "neighbor.trade_save_failed")).ok
 
 func work(member: Dictionary) -> bool:
 	if data().is_empty():
 		return false
-	var before: Dictionary = data()["aid"].duplicate(true)
+	var before: Dictionary = data().duplicate(true)
 	var handled: bool = Model.work(data(), controller.village(), member)
-	if handled and before != data()["aid"]:
+	if handled and before != data():
 		controller._saves.schedule_autosave(1.0)
 		controller._visuals.rebuild(controller.village())
+		if before.get("barter", {}).get("leg", "") in Model.Barter.ACTIVE and data().get("barter", {}).get("leg", "") in ["completed", "cancelled"]:
+			_publish(Model.result(true, "neighbor.trade_completed" if data().barter.leg == "completed" else "neighbor.trade_cancelled"))
 		refresh()
 	return handled
 

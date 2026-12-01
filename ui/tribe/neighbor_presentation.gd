@@ -15,6 +15,19 @@ const RESULT_KEYS := {
 	"neighbor.aid_started": "NEIGHBOR_AID_STARTED",
 	"neighbor.aid_save_failed": "NEIGHBOR_AID_SAVE_FAILED",
 	"neighbor.shelter_completed": "NEIGHBOR_SHELTER_COMPLETED",
+	"neighbor.trade_requires_friend": "NEIGHBOR_TRADE_REQUIRES_FRIEND",
+	"neighbor.trade_busy": "NEIGHBOR_TRADE_BUSY",
+	"neighbor.trade_select_one": "NEIGHBOR_TRADE_SELECT_ONE",
+	"neighbor.trade_at_home": "NEIGHBOR_TRADE_AT_HOME",
+	"neighbor.trade_no_stock": "NEIGHBOR_TRADE_NO_STOCK",
+	"neighbor.trade_no_capacity": "NEIGHBOR_TRADE_NO_CAPACITY",
+	"neighbor.trade_invalid": "NEIGHBOR_TRADE_INVALID",
+	"neighbor.trade_started": "NEIGHBOR_TRADE_STARTED",
+	"neighbor.trade_save_failed": "NEIGHBOR_TRADE_SAVE_FAILED",
+	"neighbor.trade_completed": "NEIGHBOR_TRADE_DONE",
+	"neighbor.trade_cancelled": "NEIGHBOR_TRADE_CANCELLED",
+	"neighbor.trade_no_active": "NEIGHBOR_TRADE_NO_ACTIVE",
+	"neighbor.trade_returning": "NEIGHBOR_TRADE_RETURNING",
 }
 const STATUS_KEYS := {"offered": "NEIGHBOR_OFFERED", "active": "NEIGHBOR_ACTIVE",
 	"building": "NEIGHBOR_BUILDING", "completed": "NEIGHBOR_COMPLETED"}
@@ -25,9 +38,14 @@ static func result_text(outcome: Dictionary) -> String:
 static func detail_text(facts: Dictionary) -> String:
 	if not facts.get("known", false):
 		return Text.text("NEIGHBOR_EMPTY")
-	return Text.format_text("NEIGHBOR_DETAIL", {
+	var detail: String = Text.format_text("NEIGHBOR_DETAIL", {
 		"name": facts.name, "residents": facts.residents,
 		"status": Text.text(STATUS_KEYS.get(facts.status, "NEIGHBOR_UNKNOWN_RESULT")),
 		"food": int(facts.received.food), "food_required": int(facts.required.food),
 		"wood": int(facts.received.wood), "wood_required": int(facts.required.wood),
 		"contributors": facts.contributors, "shelter": facts.shelter_percent})
+	if facts.get("met", false) and facts.has("trade"):
+		var trade: Dictionary = facts.trade
+		var status_key: String = {"idle": "NEIGHBOR_TRADE_IDLE", "outbound": "NEIGHBOR_TRADE_OUTBOUND", "inbound": "NEIGHBOR_TRADE_INBOUND", "return_wood": "NEIGHBOR_TRADE_RETURN", "completed": "NEIGHBOR_TRADE_DONE", "cancelled": "NEIGHBOR_TRADE_CANCELLED"}.get(trade.leg, "NEIGHBOR_TRADE_INVALID")
+		detail += "\n" + Text.format_text("NEIGHBOR_TRADE_DETAIL", {"food": trade.food, "wood": trade.wood, "exchanges": trade.exchanges, "status": Text.text(status_key)})
+	return detail
