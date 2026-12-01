@@ -13841,6 +13841,16 @@
       "key": "TRIBE_GOAL_START_LEGACY",
       "de": "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern.",
       "en": "First step: select residents and store wood, stone and food."
+    },
+    {
+      "key": "TG_FINITE_MATERIALS_REASON",
+      "de": "Im Lager fehlen noch {count} {resource}. Getragen, aber nicht eingelagert: {carried}.",
+      "en": "Storage still needs {count} {resource}. Carried but not stored: {carried}."
+    },
+    {
+      "key": "TG_FINITE_MATERIALS_NEXT",
+      "de": "Nutze noch {remaining} volle Fundstellen: Wähle „{source}“ in der Welt und dann im Reiter „{tab}“ „{add}“. Warte auf die Einlagerung.",
+      "en": "Use {remaining} more unexhausted sources: select “{source}” in the world, then “{add}” under “{tab}”. Wait for warehouse delivery."
     }
   ]
 }

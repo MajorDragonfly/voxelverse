@@ -70,6 +70,10 @@ static func resolve(progress: RefCounted, context: Dictionary) -> Dictionary:
 					if _warehouse_cargo(member) and member.cargo == resource: carried += 1
 				if carried >= deficit:
 					return _view(step, "materials_in_transit", {"count": deficit, "resource": Presentation.resource_title(resource)})
+				if resource == "flint":
+					# No generic flint order button/deposit exists. Direct the
+					# player to finite world objects and their actual source UI.
+					return _view(step, "finite_materials", {"count": deficit, "carried": carried, "remaining": deficit - carried})
 				var prerequisite: Dictionary = _resource(step, data, resource)
 				if prerequisite.code != "gather": return prerequisite
 				return _view(step, "materials", {"count": deficit, "carried": carried,
@@ -133,8 +137,13 @@ static func render(view: Dictionary) -> Dictionary:
 	if view.is_empty(): return {}
 	var step: String = view.step
 	var prefix: String = "TG_" + str(view.code).to_upper()
-	var reason: String = Text.format_text(prefix + "_REASON", view.values)
-	var next: String = Text.format_text(prefix + "_NEXT", view.values)
+	var values: Dictionary = view.values.duplicate(true)
+	if view.code == "finite_materials":
+		# Resolve real UI labels at render time, including after a locale switch.
+		values.merge({"resource": Presentation.resource_title("flint"), "source": Text.text("LOCAL_SOURCE_flint"),
+			"tab": Text.text("TRIBE_WORK_TAB"), "add": Text.text("RESOURCE_AREA_ADD")}, true)
+	var reason: String = Text.format_text(prefix + "_REASON", values)
+	var next: String = Text.format_text(prefix + "_NEXT", values)
 	if view.code == "default":
 		reason = Copy.title(step)
 		next = Copy.hint(step)

@@ -8303,3 +8303,9 @@ msgstr "Tool · 3 wood / 2 stone"
 
 msgid "TRIBE_GOAL_START_LEGACY"
 msgstr "First step: select residents and store wood, stone and food."
+
+msgid "TG_FINITE_MATERIALS_REASON"
+msgstr "Storage still needs {count} {resource}. Carried but not stored: {carried}."
+
+msgid "TG_FINITE_MATERIALS_NEXT"
+msgstr "Use {remaining} more unexhausted sources: select “{source}” in the world, then “{add}” under “{tab}”. Wait for warehouse delivery."

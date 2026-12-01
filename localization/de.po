@@ -8303,3 +8303,9 @@ msgstr "Werkzeug · 3 Holz / 2 Stein"
 
 msgid "TRIBE_GOAL_START_LEGACY"
 msgstr "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern."
+
+msgid "TG_FINITE_MATERIALS_REASON"
+msgstr "Im Lager fehlen noch {count} {resource}. Getragen, aber nicht eingelagert: {carried}."
+
+msgid "TG_FINITE_MATERIALS_NEXT"
+msgstr "Nutze noch {remaining} volle Fundstellen: Wähle „{source}“ in der Welt und dann im Reiter „{tab}“ „{add}“. Warte auf die Einlagerung."
