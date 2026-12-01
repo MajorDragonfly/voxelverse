@@ -1,4 +1,5 @@
 extends RefCounted
+const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 ## Persisted work boundaries, never a second material store. Sources are borrowed
 ## from deposits, workplaces and local objects; pickup/delivery stay VillageWork.
 const Home = preload("res://world/home_group/home_group_state.gd")
@@ -82,7 +83,7 @@ static func assign(data: Dictionary, identity: String, members: Array) -> bool:
 	if area.is_empty(): return false
 	var seen: Array = []
 	for member: Dictionary in members:
-		if not eligible(member) or member not in data.members or member.id in seen: return false
+		if EquipmentBinding.bound(data, str(member.id)) or not eligible(member) or member not in data.members or member.id in seen: return false
 		seen.append(member.id)
 	for member: Dictionary in members:
 		if member.get("resource_area_id", "") != identity:
@@ -105,7 +106,7 @@ static func set_workers(data: Dictionary, identity: String, count: int, unavaila
 	var free: Array = []
 	for member: Dictionary in data.members:
 		if member.get("resource_area_id", "") == identity: assigned.append(member)
-		elif member.id not in unavailable and eligible(member) and member.cargo == "" and member.get("resource_area_id", "") == "" and member.order in ["wait", "move"] and member.paused_order == "": free.append(member)
+		elif not EquipmentBinding.bound(data, str(member.id)) and member.id not in unavailable and eligible(member) and member.cargo == "" and member.get("resource_area_id", "") == "" and member.order in ["wait", "move"] and member.paused_order == "": free.append(member)
 	if count > assigned.size() + free.size(): return false
 	while assigned.size() > count: release(data, assigned.pop_back())
 	if assigned.size() < count: return assign(data, identity, free.slice(0, count - assigned.size()))

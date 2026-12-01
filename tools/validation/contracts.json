@@ -285,7 +285,7 @@
         "tribal_shelter_labels_test",
         "tribal_camera_test",
         "tribal_camera_world_test",
-      "tribal_camera_floor_world_test",
+        "tribal_camera_floor_world_test",
         "int30_village_view_test",
         "int30_village_resume_test",
         "r32_20_construction_details_test",
@@ -298,7 +298,9 @@
         "r33_05_local_sources_world_test",
         "r33_06_equipment_model_test",
         "r33_06_equipment_ui_test",
-        "r33_06_equipment_lifecycle_test"
+        "r33_06_equipment_lifecycle_test",
+        "equipment_workbench_test",
+        "equipment_workbench_world_test"
       ]
     },
     {

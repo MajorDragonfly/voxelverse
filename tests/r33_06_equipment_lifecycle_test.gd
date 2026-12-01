@@ -26,7 +26,7 @@ func _run() -> void:
 	var resident: Dictionary=data.members[1]
 	_harvest(data,resident,"wood",6)
 	_harvest(data,resident,"stone",4)
-	var result: Dictionary=Equipment.command(data,_request(data,resident.id,"craft",{"kind":"stone_tool"}))
+	var result: Dictionary=_craft(data,resident.id,"stone_tool")
 	_expect(result.ok,"Radial paid craft failed")
 	var item: String=result.get("item_id","")
 	_expect(Equipment.command(data,_request(data,resident.id,"equip",{"slot":"tool","item_id":item})).ok,"Radial equip failed")
@@ -47,7 +47,7 @@ func _run() -> void:
 	_expect(not Equipment.command(b.tribe,_request(a.tribe,resident.id,"return",{"slot":"tool"})).ok,"Old village request changed different village")
 	_expect(Settlements.select(body,origin).is_empty() and Equipment.owned(Settlements.village(body),resident.id,"tool").id==item,"Return selection lost actual owned item")
 	var future: Dictionary=body.duplicate(true)
-	future.settlements.entries[other].village[Equipment.FIELD].schema=2
+	future.settlements.entries[other].village[Equipment.FIELD].schema=Equipment.SCHEMA+1
 	_expect(Settlements.unsupported(future) and Participants.unsupported_body(future),"Future empty secondary-village equipment bypassed registered guard")
 	future=body.duplicate(true)
 	future.settlements.entries[origin].village[Equipment.FIELD].items[item].recipe_revision=2
@@ -83,7 +83,7 @@ func _run() -> void:
 	var live_member: Dictionary=live_village.members[1]
 	_harvest(live_village,live_member,"wood",3)
 	_harvest(live_village,live_member,"stone",2)
-	var live_item: Dictionary=Equipment.command(live_village,_request(live_village,live_member.id,"craft",{"kind":"stone_tool"}))
+	var live_item: Dictionary=_craft(live_village,live_member.id,"stone_tool")
 	_expect(live_item.ok and Equipment.command(live_village,_request(live_village,live_member.id,"equip",{"slot":"tool","item_id":live_item.item_id})).ok,"Valid body fixture could not equip paid item")
 	var body_items: Dictionary=Equipment.items(live_village).duplicate(true)
 	_expect(Tribe.validate(live_village,first_body,state.campaign.data).is_empty(),"Body-switch fixture has invalid canonical identities")
@@ -129,7 +129,7 @@ func _local_source_balance(original: Dictionary, body: Dictionary, campaign: Dic
 	worker.order="wait"
 	_expect(worker.cargo=="" and sources.withdrawn(data,"wood")==1,"05/06 source cargo not delivered once")
 	var stock: Dictionary=data.stock.duplicate(true)
-	var item: Dictionary=Equipment.command(data,_request(data,resident_id,"craft",{"kind":"stone_tool"}))
+	var item: Dictionary=_craft(data,resident_id,"stone_tool")
 	_expect(item.ok and data.stock.wood==stock.wood-3 and data.stock.stone==stock.stone-2,"05/06 shared stock could not manufacture paid item")
 	_expect(Equipment.validate(data).is_empty() and Tribe.validate(data,body,campaign).is_empty(),"05/06 paid ledger rejected after real source delivery: "+Tribe.validate(data,body,campaign))
 	var duplicate: Dictionary=data.duplicate(true)
@@ -138,3 +138,13 @@ func _local_source_balance(original: Dictionary, body: Dictionary, campaign: Dic
 	var restored: Dictionary=JSON.parse_string(JSON.stringify(data))
 	_expect(Equipment.validate(restored).is_empty() and Equipment.inventory_snapshot(restored)==Equipment.inventory_snapshot(data),"05/06 JSON restore changed paid ownership or local-source budget")
 	print("R33_06_LOCAL_SOURCE_SCOPE: serial R33-05 + R33-06 case executed")
+
+func _craft(data: Dictionary, identity: String, kind: String) -> Dictionary:
+	var result: Dictionary = Equipment.command(data, _request(data, identity, "craft", {"kind": kind}))
+	if result.ok and not Equipment.job(data).is_empty():
+		_expect(Equipment.items(data).size() == int(data[Equipment.FIELD].next_sequence) - 1, "Work reservation created an item before work")
+		var effects: Array = []
+		Work.step(data, Equipment.member(data, identity), Equipment.WORK_SECONDS, 1.0, effects)
+		result.item_id = Equipment.Ids.scoped("equipment", data.id, str(int(data[Equipment.FIELD].next_sequence) - 1))
+		_expect(Equipment.job(data).is_empty() and Equipment.items(data).has(result.item_id), "Actual arrived model work did not complete equipment")
+	return result

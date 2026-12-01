@@ -82,7 +82,7 @@ static func cargo_count(data: Dictionary, kind: String) -> int:
 	return count
 
 static func available_storage(data: Dictionary, kind: String) -> int:
-	return STORAGE - int(data["stock"][kind]) - cargo_count(data, kind) - Economy.Freight.amount(data, "held", kind) - Economy.recovery_reserved(data, kind)
+	return STORAGE - int(data["stock"][kind]) - cargo_count(data, kind) - Economy.Freight.amount(data, "held", kind) - Economy.recovery_reserved(data, kind) - Equipment.Binding.reserved(data, kind)
 
 static func grow(data: Dictionary, delta: float) -> bool:
 	# Simulation time only: no harvest on load, wall clock or while paused.
@@ -171,7 +171,7 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 		var produced: int = int(value.get("grown", 0)) if kind == "food" and renewable else 0
 		if expanded and kind in ["wood", "stone"]:
 			produced = int(value.get("economy", {}).get("produced", {}).get(kind, 0))
-		if int(deposit["remaining"]) + int(value["stock"][kind]) + carried > 48 + produced + Economy.LocalSources.withdrawn(value, kind) + Economy.Freight.net(value, kind) or int(value["stock"][kind]) + cargo_count(value, kind) + Economy.Freight.amount(value, "held", kind) + Economy.recovery_reserved(value, kind) > STORAGE:
+		if int(deposit["remaining"]) + int(value["stock"][kind]) + carried > 48 + produced + Economy.LocalSources.withdrawn(value, kind) + Economy.Freight.net(value, kind) or int(value["stock"][kind]) + cargo_count(value, kind) + Economy.Freight.amount(value, "held", kind) + Economy.recovery_reserved(value, kind) + Equipment.Binding.reserved(value, kind) > STORAGE:
 			return "Material wurde vervielfacht."
 	for key in ["tools", "huts", "delivered", "meals"]:
 		if not integer(value.get(key), 0, 1000000000 if renewable else 144):
@@ -205,6 +205,11 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 			elif key not in Economy.STATIONS: return "Arbeitsplatzinstanz ohne Baumaterialvertrag."
 	var equipment_problem: String = Equipment.validate(value)
 	if not equipment_problem.is_empty(): return equipment_problem
+	var pending_equipment: Dictionary = Equipment.job(value)
+	if not pending_equipment.is_empty():
+		for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
+			if animal.get("handler_id") == pending_equipment.resident_id or animal.get("pending", {}).get("actor_id") == pending_equipment.resident_id: return "Werkbankbewohner ist zugleich Tierbetreuer."
+		if body.get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(pending_equipment.resident_id): return "Werkbankbewohner trägt zugleich Nachbarhilfe."
 	var control_problem: String = Construction.validate(value)
 	if not control_problem.is_empty(): return control_problem
 	if expanded:

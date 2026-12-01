@@ -23,6 +23,8 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	for index in range(data.members.size()):
 		if building or recovering or data.members[index].id == member.id:
 			before.members[index] = data.members[index].duplicate(true)
+	if Model.Equipment.bound(data, str(member.id)):
+		before[Model.Equipment.FIELD] = data[Model.Equipment.FIELD].duplicate(true)
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
 	if data.economy.has(Economy.LocalSources.FIELD):
@@ -74,6 +76,7 @@ static func prepare(data: Dictionary, member: Dictionary, delta: float) -> void:
 
 static func target(data: Dictionary, member: Dictionary) -> Variant:
 	var order: String = effective_order(data, member)
+	if Model.Equipment.bound(data, str(member.id)): return data.anchor
 	if order == "wait": return member.position
 	if member.construction_id != "": return data.anchor if Model.Construction.state(data.project) == "recovering" else data.project.entrance
 	if member.cargo != "" or member.stage in ["meal", "drink"]: return data.anchor
@@ -95,6 +98,9 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 
 static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array) -> void:
 	var order: String = effective_order(data, member)
+	if Model.Equipment.bound(data, str(member.id)):
+		Model.Equipment.advance(data, member, delta, rate, effects)
+		return
 	if order == "wait":
 		return
 	if member["construction_id"] != "" and Model.Construction.state(data.project) == "recovering":

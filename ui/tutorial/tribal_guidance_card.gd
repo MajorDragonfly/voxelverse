@@ -64,7 +64,9 @@ func _process(delta: float) -> void:
 func refresh() -> void:
 	_source.bind(controller if is_instance_valid(controller) else null)
 	var saves: Node = get_node_or_null("/root/SaveGameService")
-	view = Advice.resolve(saves.guidance, _source.read()) if saves != null and not saves.guidance.expedition_guiding() else {}
+	# The tribe HUD stays available while its own tactical pause is active.
+	# Read that same frozen context; ordinary/menu pause keeps the card hidden.
+	view = Advice.resolve(saves.guidance, _source.read(_owns_tactical_pause())) if saves != null and not saves.guidance.expedition_guiding() else {}
 	visible = not view.is_empty()
 	if not visible: return
 	var copy: Dictionary = Advice.render(view)
@@ -73,6 +75,15 @@ func refresh() -> void:
 	_next.text = copy.next
 	_detail.text = copy.detail
 	_toggle.text = Text.text("TG_EXPLAIN")
+
+func _owns_tactical_pause() -> bool:
+	if not is_instance_valid(controller) or not is_inside_tree() or not get_tree().paused: return false
+	var panel: Node = controller.get("panel")
+	if not is_instance_valid(panel) or not panel.has_method("owns_world_pause") or not panel.owns_world_pause(): return false
+	# Esc/F8 can overlay the HUD without releasing its tactical pause owner.
+	var flow: Node = get_node_or_null("/root/SessionFlow")
+	var settings: Node = get_node_or_null("/root/DisplaySettings")
+	return (flow == null or not flow.pause_open) and (settings == null or not settings.is_menu_open())
 
 func _exit_tree() -> void:
 	_source.bind(null)

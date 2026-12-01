@@ -88,7 +88,7 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 		Economy.Areas.dispatch(data, member, func(_worker: Dictionary, source: Dictionary) -> bool:
 			return not road_to(simulation, source.position).is_empty(),
 			not Economy.at_target(data, member, str(member.order)) if member.order in Economy.Areas.KINDS else true)
-		if member.order == "wait" or member.blocked: continue
+		if (member.order == "wait" and not Model.Equipment.bound(data, str(member.id))) or member.blocked: continue
 		var target: Variant = Work.target(data, member)
 		if member.care_pen_id != "":
 			var pen: Dictionary = H.pen(data, member.care_pen_id)

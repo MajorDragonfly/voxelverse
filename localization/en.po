@@ -8071,7 +8071,7 @@ msgid "EQUIPMENT_INACTIVE"
 msgstr "Equipment is available only in the active, running village."
 
 msgid "EQUIPMENT_BUSY"
-msgstr "This resident is assigned to a stock transport."
+msgstr "This resident is already assigned to another task."
 
 msgid "EQUIPMENT_SAVE_FAILED"
 msgstr "Saving failed. Ownership and materials remain unchanged."
@@ -8387,3 +8387,36 @@ msgstr "Here"
 
 msgid "SITE_FREIGHT_THERE"
 msgstr "There"
+
+msgid "EQUIPMENT_WORK_PROGRESS"
+msgstr "Workbench · {name} · {seconds}/{total} work seconds"
+
+msgid "EQUIPMENT_WORK_PAUSE"
+msgstr "Pause hand work"
+
+msgid "EQUIPMENT_WORK_RESUME"
+msgstr "Resume hand work"
+
+msgid "EQUIPMENT_WORK_CANCEL"
+msgstr "Cancel · return materials to storage"
+
+msgid "EQUIPMENT_WORK_STARTED"
+msgstr "Hand work started at the workbench. The item appears only after actual work."
+
+msgid "EQUIPMENT_WORK_PAUSED"
+msgstr "Hand work paused. Materials stay reserved."
+
+msgid "EQUIPMENT_WORK_CANCELLED"
+msgstr "Hand work cancelled. Reserved materials are back in storage."
+
+msgid "EQUIPMENT_WORK_CRAFT"
+msgstr "Start hand work → village stock"
+
+msgid "EQUIPMENT_WORK_HINT"
+msgstr "Reserves the listed stored materials. The selected available resident works for eight simulation seconds at village storage; pause and closed game produce nothing."
+
+msgid "EQUIPMENT_WORK_ACTIVITY"
+msgstr "Workbench · crafting {name}"
+
+msgid "EQUIPMENT_WORK_ACTIVITY_PAUSED"
+msgstr "Workbench · {name} paused"

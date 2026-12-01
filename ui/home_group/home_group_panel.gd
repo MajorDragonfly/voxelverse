@@ -158,6 +158,7 @@ func _build() -> void:
 	_surface.hide()
 
 func _layout() -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	# The game's 1920-wide stretch canvas otherwise reduces menu text below
 	# readable sizes in smaller windows. Keep this layer in window-sized units.
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
@@ -218,6 +219,7 @@ func _process(_delta: float) -> void:
 	_update_hud_visibility()
 
 func refresh_status() -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	_update_hud_visibility()
 	if not controller.problem.is_empty():
 		_hud.text = Text.text("HOME_HUD_INVALID")
@@ -257,11 +259,11 @@ func _button(text: String, action: Callable) -> Button:
 	return button
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and is_inside_tree() and not is_queued_for_deletion():
 		call_deferred("_refresh_language")
 
 func _refresh_language() -> void:
-	if not is_instance_valid(controller): return
+	if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(controller) or not controller.is_inside_tree(): return
 	# Keep the existing rows and actors; language changes issue no commands.
 	_refresh_texts()
 	refresh_status()

@@ -93,8 +93,8 @@ func _run() -> void:
 	invalid[Equipment.FIELD].items[replacement.item_id].owner_id = second
 	_expect(not Equipment.validate(invalid).is_empty(), "Two tools in one resident slot accepted")
 	invalid = data.duplicate(true)
-	invalid[Equipment.FIELD].schema = 2
-	_expect(Equipment.unsupported(invalid) and not Equipment.install(invalid) and invalid[Equipment.FIELD].schema == 2, "Future equipment reset or accepted")
+	invalid[Equipment.FIELD].schema = Equipment.SCHEMA + 1
+	_expect(Equipment.unsupported(invalid) and not Equipment.install(invalid) and invalid[Equipment.FIELD].schema == Equipment.SCHEMA + 1, "Future equipment reset or accepted")
 	invalid = data.duplicate(true)
 	invalid[Equipment.FIELD].items[identity].recipe_revision = 2
 	_expect(Equipment.unsupported(invalid), "Future recipe revision accepted")

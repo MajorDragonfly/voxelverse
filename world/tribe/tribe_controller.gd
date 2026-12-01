@@ -513,7 +513,7 @@ func adjust_resource_workers(identity: String, change: int) -> bool:
 		# Fill a free resident first; never steal a constructor or freight carrier.
 		for preferred: bool in [true, false]:
 			for member: Dictionary in village().members:
-				if SiteTransport.bound(body(), member.id) or member.construction_id != "" or member.cargo != "": continue
+				if SiteTransport.bound(body(), member.id) or Model.Equipment.bound(village(), str(member.id)) or member.construction_id != "" or member.cargo != "": continue
 				if _works_at_resource(member, site): continue
 				if (member.order in ["wait", "move"]) == preferred:
 					chosen = member.id
@@ -521,7 +521,7 @@ func adjust_resource_workers(identity: String, change: int) -> bool:
 			if not chosen.is_empty(): break
 	else:
 		for member: Dictionary in village().members:
-			if _works_at_resource(member, site) and not SiteTransport.bound(body(), member.id) and member.construction_id == "" and member.cargo == "":
+			if _works_at_resource(member, site) and not SiteTransport.bound(body(), member.id) and not Model.Equipment.bound(village(), str(member.id)) and member.construction_id == "" and member.cargo == "":
 				chosen = member.id
 				break
 	if chosen.is_empty():
@@ -665,8 +665,8 @@ func placement_check(kind: String, target: Vector3) -> Dictionary:
 		result.reason = "Hier ist kein geladener Boden."
 		return result
 	for identity: String in selected:
-		if SiteTransport.bound(body(), identity):
-			result.reason = preload("res://core/localization/ui_text.gd").text("SITE_FREIGHT_BUSY")
+		if SiteTransport.bound(body(), identity) or Model.Equipment.bound(village(), identity):
+			result.reason = preload("res://core/localization/ui_text.gd").text("EQUIPMENT_BUSY" if Model.Equipment.bound(village(), identity) else "SITE_FREIGHT_BUSY")
 			return result
 	if not navigation.is_ready():
 		result.reason = "Die Dorfwege werden geprüft. Bitte einen Moment warten."
@@ -714,8 +714,8 @@ func _construction_problem(order: String, data: Dictionary) -> String:
 func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_limit: float = 18.0, workplace_id: String = "") -> bool:
 	var started: int = Time.get_ticks_usec()
 	for id: String in selected:
-		if SiteTransport.bound(body(), id):
-			status = preload("res://core/localization/ui_text.gd").text("SITE_FREIGHT_BUSY")
+		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id):
+			status = preload("res://core/localization/ui_text.gd").text("EQUIPMENT_BUSY" if Model.Equipment.bound(village(), id) else "SITE_FREIGHT_BUSY")
 			return false
 	if not navigation.is_ready() and order in ["move"] + Economy.STATIONS.keys() + Housing.BUILDS:
 		status = "Die Dorfwege werden geprüft. Bitte einen Moment warten."
@@ -845,7 +845,8 @@ func _physics_process(delta: float) -> void:
 		if not navigation.is_ready(): break
 		var actor: CharacterBody3D = actors[member["id"]]
 		var weather: Node = get_tree().get_first_node_in_group(&"campaign_weather")
-		if weather != null and weather.has_method("suspends_resident_work") and weather.suspends_resident_work(actor, str(member.order)):
+		var weather_order: String = "tool" if Model.Equipment.bound(village(), str(member.id)) else str(member.order)
+		if weather != null and weather.has_method("suspends_resident_work") and weather.suspends_resident_work(actor, weather_order):
 			# Reversible hold: do not dispatch, prepare, deliver or rewrite the order.
 			actor.velocity = Vector3.ZERO
 			continue
@@ -879,7 +880,7 @@ func _physics_process(delta: float) -> void:
 		elif Model.Construction.state(village().project) == "recovering" and village().project.get("kind") == order:
 			target = Space.resolve(self, Model.Construction.recovery_target(village(), member))
 			construction = target.distance_to(anchor()) > 0.1
-		elif order in ["feed", "drink", "tool", "build", "tend"]:
+		elif Model.Equipment.bound(village(), str(member.id)) or order in ["feed", "drink", "tool", "build", "tend"]:
 			target = anchor()
 		elif Housing.material_project(village().project) and village()["project"].get("kind") == order:
 			construction = not Housing.pending(village()["project"])
@@ -893,7 +894,7 @@ func _physics_process(delta: float) -> void:
 		var neighbor_target: Vector3 = neighbors.target(member)
 		if neighbor_target.is_finite():
 			target = neighbor_target
-		if not Model.Construction.idle(village(), member) and order != "wait" and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
+		if not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
 			var index: int = village()["members"].find(member)
 			target = _construction_workplace(target, index) if construction else _workplace(target, index)
 		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])))
@@ -983,16 +984,17 @@ func _effective_order(member: Dictionary) -> String:
 	return str(village()["project"].get("kind", "build")) if member["order"] == "build" else str(member["order"])
 
 func _work(member: Dictionary, delta: float) -> void:
-	if member["order"] == "wait": return
+	if member["order"] == "wait" and not Model.Equipment.bound(village(), str(member.id)): return
 	var before: Dictionary = Work.snapshot(village(), member)
 	var before_work: float = float(member["work"])
+	var before_craft: float = float(Model.Equipment.job(village()).get("progress", 0.0))
 	var before_progress: float = float(village()["project"].get("progress", 0.0))
 	var work_kind: String = Work.effective_order(village(), member)
 	if not neighbors.work(member):
 		_perform_work(member, delta)
-	if float(member["work"]) > before_work or float(village()["project"].get("progress", 0.0)) > before_progress:
+	if float(member["work"]) > before_work or float(village()["project"].get("progress", 0.0)) > before_progress or float(Model.Equipment.job(village()).get("progress", 0.0)) > before_craft:
 		if is_instance_valid(_visuals) and actors.has(str(member["id"])):
-			_visuals.show_work(actors[member["id"]], work_kind)
+			_visuals.show_work(actors[member["id"]], "tool" if Model.Equipment.bound(village(), str(member.id)) else work_kind)
 	get_node("/root/ProgressionService").record_tribal_work(before, str(member["id"]), self)
 
 func _perform_work(member: Dictionary, delta: float) -> void:
@@ -1041,7 +1043,7 @@ func _drink(member: Dictionary) -> bool:
 
 func assign_profession(profession: String) -> bool:
 	for id: String in selected:
-		if SiteTransport.bound(body(), id): return false
+		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id): return false
 	if not is_active() or selected.is_empty() or profession not in Economy.JOBS:
 		return false
 	var before: Dictionary = village().duplicate(true)

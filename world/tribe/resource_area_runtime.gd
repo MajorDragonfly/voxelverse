@@ -273,7 +273,7 @@ func source_workers(identity: String, change: int) -> bool:
 		if assigned_count >= int(source.remaining): return false
 	var worker: Dictionary = {}
 	for member: Dictionary in data.members:
-		if controller.SiteTransport.bound(controller.body(), member.id) or not Model.eligible(member): continue
+		if controller.SiteTransport.bound(controller.body(), member.id) or Economy.EquipmentBinding.bound(data, str(member.id)) or not Model.eligible(member): continue
 		var assigned: bool = member.get("resource_area_id", "") == "" and member.get("resource_source_id", "") == identity
 		if (change < 0 and assigned) or (change > 0 and not assigned and member.cargo == "" and member.order in ["wait", "move"] and member.paused_order == ""):
 			worker = member

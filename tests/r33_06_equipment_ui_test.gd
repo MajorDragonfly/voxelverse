@@ -137,7 +137,7 @@ func _run() -> void:
 	var accepted: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(save_path))
 	var future: Dictionary = accepted.duplicate(true)
 	var body_id: String = state.active_body_id
-	future.game_state.campaign.bodies[body_id].tribe[Equipment.FIELD].schema=2
+	future.game_state.campaign.bodies[body_id].tribe[Equipment.FIELD].schema=Equipment.SCHEMA+1
 	_expect(saves._has_unsupported_contract(future),"Future version not registered in central SaveService guard")
 	future.game_state.campaign.bodies[body_id].tribe[Equipment.FIELD].schema=1
 	future.game_state.campaign.bodies[body_id].tribe[Equipment.FIELD].items[tool].recipe_revision=2

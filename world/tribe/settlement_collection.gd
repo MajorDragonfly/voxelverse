@@ -230,7 +230,7 @@ static func found(body: Dictionary, campaign: Dictionary, member_id: String, anc
 	var founder: Dictionary = {}
 	for member: Dictionary in source.members:
 		if member.id == member_id: founder = member
-	if founder.is_empty() or founder.cargo != "" or founder.construction_id != "" or founder.care_pen_id != "" or founder.order != "wait" or founder.paused_order != "" or founder.get("workplace_id", "") != "": return _failure("settlements.founder_busy")
+	if Tribe.Equipment.bound(source, member_id) or founder.is_empty() or founder.cargo != "" or founder.construction_id != "" or founder.care_pen_id != "" or founder.order != "wait" or founder.paused_order != "" or founder.get("workplace_id", "") != "": return _failure("settlements.founder_busy")
 	for slot: String in Tribe.Equipment.SLOTS:
 		if not Tribe.Equipment.owned(source, member_id, slot).is_empty(): return _failure("settlements.founder_busy")
 	for animal: Dictionary in result.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():

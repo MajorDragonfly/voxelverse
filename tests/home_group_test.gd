@@ -268,8 +268,13 @@ func _capture(label: String) -> void:
 	image.save_png(capture_dir.path_join(label + ".png"))
 
 func _cleanup() -> void:
-	scene.queue_free()
+	# Defer the translated status refresh, then detach its controller/player
+	# before that callback runs; a valid Node reference is not a live scene.
+	TranslationServer.set_locale("en" if TranslationServer.get_locale().begins_with("de") else "de")
+	scene.get_parent().remove_child(scene)
 	await _frames(4)
+	_expect(not home.panel.is_inside_tree(), "Home locale teardown fixture retained an active panel.")
+	scene.free()
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:

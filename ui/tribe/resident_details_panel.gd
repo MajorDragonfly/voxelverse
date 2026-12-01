@@ -25,6 +25,9 @@ var return_buttons: Dictionary = {}
 var craft_choice: OptionButton
 var craft_cost: Label
 var craft_button: Button
+var craft_progress: Label
+var craft_control: Button
+var craft_cancel: Button
 var equipment_controls: VBoxContainer
 var last_result: Dictionary = {}
 
@@ -102,6 +105,12 @@ func _build_equipment(parent: Node) -> void:
 	craft_cost = _label(equipment_controls, "EquipmentMaterialCosts", 14, Style.MUTED)
 	craft_button = _equipment_button(equipment_controls, "EquipmentCraft")
 	craft_button.pressed.connect(func() -> void: _send({"action": "craft", "kind": _craft_kind()}))
+	craft_progress = _label(equipment_controls, "EquipmentWorkProgress", 14, Style.TEXT)
+	craft_control = _equipment_button(equipment_controls, "EquipmentWorkPause")
+	craft_control.pressed.connect(func() -> void:
+		_send({"action": craft_control.get_meta("action", ""), "work_id": craft_control.get_meta("work_id", "")}))
+	craft_cancel = _equipment_button(equipment_controls, "EquipmentWorkCancel")
+	craft_cancel.pressed.connect(func() -> void: _send({"action": "cancel_craft", "work_id": craft_cancel.get_meta("work_id", "")}))
 	craft_choice.item_selected.connect(func(_index: int) -> void:
 		# The host refresh supplies current stock, never a retained dictionary.
 		if refresh_handler.is_valid(): refresh_handler.call())
@@ -168,10 +177,25 @@ func _refresh_equipment(data: Dictionary) -> void:
 	for resource: String in definition.get("inputs", {}):
 		costs.append("%d %s" % [int(definition.inputs[resource]), Presentation.resource_title(resource)])
 	craft_cost.text = Text.format_text("EQUIPMENT_COSTS", {"materials": ", ".join(costs)})
-	craft_button.text = Text.text("EQUIPMENT_CRAFT")
+	craft_button.text = Text.text("EQUIPMENT_WORK_CRAFT" if data.anchor is Dictionary else "EQUIPMENT_CRAFT")
 	var problem: String = Equipment.preflight(data, _request({"action": "craft", "kind": _craft_kind()}))
 	craft_button.disabled = not command_handler.is_valid() or not problem.is_empty()
-	craft_button.tooltip_text = Text.text("EQUIPMENT_CRAFT_HINT") if problem.is_empty() else Text.text(problem)
+	craft_button.tooltip_text = Text.text("EQUIPMENT_WORK_HINT" if data.anchor is Dictionary else "EQUIPMENT_CRAFT_HINT") if problem.is_empty() else Text.text(problem)
+	var pending: Dictionary = Equipment.job(data)
+	var owns_work: bool = not pending.is_empty() and pending.resident_id == observation.id
+	craft_progress.visible = owns_work
+	craft_control.visible = owns_work
+	craft_cancel.visible = owns_work
+	if owns_work:
+		activity.text = Text.format_text("EQUIPMENT_WORK_ACTIVITY_PAUSED" if pending.state == "paused" else "EQUIPMENT_WORK_ACTIVITY", {"name": Text.text("EQUIPMENT_KIND_" + str(pending.kind).to_upper())})
+		craft_progress.text = Text.format_text("EQUIPMENT_WORK_PROGRESS", {"name": Text.text("EQUIPMENT_KIND_" + str(pending.kind).to_upper()), "seconds": snappedf(float(pending.progress), 0.1), "total": Equipment.WORK_SECONDS})
+		craft_control.text = Text.text("EQUIPMENT_WORK_RESUME" if pending.state == "paused" else "EQUIPMENT_WORK_PAUSE")
+		craft_control.set_meta("action", "resume_craft" if pending.state == "paused" else "pause_craft")
+		craft_control.set_meta("work_id", pending.id)
+		craft_cancel.text = Text.text("EQUIPMENT_WORK_CANCEL")
+		craft_cancel.set_meta("work_id", pending.id)
+		craft_control.disabled = not command_handler.is_valid()
+		craft_cancel.disabled = not command_handler.is_valid()
 
 
 func _style_popup(choice: OptionButton) -> void:

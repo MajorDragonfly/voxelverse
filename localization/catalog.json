@@ -13454,8 +13454,8 @@
     },
     {
       "key": "EQUIPMENT_BUSY",
-      "de": "Dieser Bewohner ist an einen Lagertransport gebunden.",
-      "en": "This resident is assigned to a stock transport."
+      "de": "Dieser Bewohner ist bereits an einen anderen Auftrag gebunden.",
+      "en": "This resident is already assigned to another task."
     },
     {
       "key": "EQUIPMENT_SAVE_FAILED",
@@ -13981,6 +13981,61 @@
       "key": "SITE_FREIGHT_THERE",
       "de": "Dort",
       "en": "There"
+    },
+    {
+      "key": "EQUIPMENT_WORK_PROGRESS",
+      "de": "Werkbank · {name} · {seconds}/{total} Arbeitssekunden",
+      "en": "Workbench · {name} · {seconds}/{total} work seconds"
+    },
+    {
+      "key": "EQUIPMENT_WORK_PAUSE",
+      "de": "Handarbeit pausieren",
+      "en": "Pause hand work"
+    },
+    {
+      "key": "EQUIPMENT_WORK_RESUME",
+      "de": "Handarbeit fortsetzen",
+      "en": "Resume hand work"
+    },
+    {
+      "key": "EQUIPMENT_WORK_CANCEL",
+      "de": "Abbrechen · Materialien zurück ins Lager",
+      "en": "Cancel · return materials to storage"
+    },
+    {
+      "key": "EQUIPMENT_WORK_STARTED",
+      "de": "Handarbeit an der Werkbank begonnen. Der Gegenstand entsteht erst nach tatsächlicher Arbeit.",
+      "en": "Hand work started at the workbench. The item appears only after actual work."
+    },
+    {
+      "key": "EQUIPMENT_WORK_PAUSED",
+      "de": "Handarbeit pausiert. Material bleibt reserviert.",
+      "en": "Hand work paused. Materials stay reserved."
+    },
+    {
+      "key": "EQUIPMENT_WORK_CANCELLED",
+      "de": "Handarbeit abgebrochen. Reserviertes Material liegt wieder im Lager.",
+      "en": "Hand work cancelled. Reserved materials are back in storage."
+    },
+    {
+      "key": "EQUIPMENT_WORK_CRAFT",
+      "de": "Handarbeit beginnen → Dorfbestand",
+      "en": "Start hand work → village stock"
+    },
+    {
+      "key": "EQUIPMENT_WORK_HINT",
+      "de": "Reserviert die angegebenen Lagergüter. Der ausgewählte freie Bewohner arbeitet acht Simulationssekunden am Dorfplatz; Pause und geschlossenes Spiel erzeugen nichts.",
+      "en": "Reserves the listed stored materials. The selected available resident works for eight simulation seconds at village storage; pause and closed game produce nothing."
+    },
+    {
+      "key": "EQUIPMENT_WORK_ACTIVITY",
+      "de": "Werkbank · {name} wird hergestellt",
+      "en": "Workbench · crafting {name}"
+    },
+    {
+      "key": "EQUIPMENT_WORK_ACTIVITY_PAUSED",
+      "de": "Werkbank · {name} pausiert",
+      "en": "Workbench · {name} paused"
     }
   ]
 }

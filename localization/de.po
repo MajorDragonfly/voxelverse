@@ -8071,7 +8071,7 @@ msgid "EQUIPMENT_INACTIVE"
 msgstr "Ausrüstung ist nur im aktiven, laufenden Dorf verfügbar."
 
 msgid "EQUIPMENT_BUSY"
-msgstr "Dieser Bewohner ist an einen Lagertransport gebunden."
+msgstr "Dieser Bewohner ist bereits an einen anderen Auftrag gebunden."
 
 msgid "EQUIPMENT_SAVE_FAILED"
 msgstr "Speichern fehlgeschlagen. Besitz und Materialien bleiben unverändert."
@@ -8387,3 +8387,36 @@ msgstr "Hier"
 
 msgid "SITE_FREIGHT_THERE"
 msgstr "Dort"
+
+msgid "EQUIPMENT_WORK_PROGRESS"
+msgstr "Werkbank · {name} · {seconds}/{total} Arbeitssekunden"
+
+msgid "EQUIPMENT_WORK_PAUSE"
+msgstr "Handarbeit pausieren"
+
+msgid "EQUIPMENT_WORK_RESUME"
+msgstr "Handarbeit fortsetzen"
+
+msgid "EQUIPMENT_WORK_CANCEL"
+msgstr "Abbrechen · Materialien zurück ins Lager"
+
+msgid "EQUIPMENT_WORK_STARTED"
+msgstr "Handarbeit an der Werkbank begonnen. Der Gegenstand entsteht erst nach tatsächlicher Arbeit."
+
+msgid "EQUIPMENT_WORK_PAUSED"
+msgstr "Handarbeit pausiert. Material bleibt reserviert."
+
+msgid "EQUIPMENT_WORK_CANCELLED"
+msgstr "Handarbeit abgebrochen. Reserviertes Material liegt wieder im Lager."
+
+msgid "EQUIPMENT_WORK_CRAFT"
+msgstr "Handarbeit beginnen → Dorfbestand"
+
+msgid "EQUIPMENT_WORK_HINT"
+msgstr "Reserviert die angegebenen Lagergüter. Der ausgewählte freie Bewohner arbeitet acht Simulationssekunden am Dorfplatz; Pause und geschlossenes Spiel erzeugen nichts."
+
+msgid "EQUIPMENT_WORK_ACTIVITY"
+msgstr "Werkbank · {name} wird hergestellt"
+
+msgid "EQUIPMENT_WORK_ACTIVITY_PAUSED"
+msgstr "Werkbank · {name} pausiert"
