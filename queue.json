@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 69,
+  "revision": 70,
   "paused": false,
   "intake_since_utc": "2026-12-01T17:54:34.436Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
-      "head_sha": "981b551e119e8ef889a34e7953fd0b52f4780a1e",
+      "head_sha": "e6392e02842c0ac18a7acbae2500f35972bb541d",
       "pr": 299,
       "checkpoint": "M6/M7: Kreaturenexpedition #295 als ff8bdf06 nach vier offiziellen Gates integriert, USER-0006 archiviert. Neue physische Holz-/Feuerstein-Werkzeugfunktion PR299: Modell-/Welt-/Kaltstart-/native Fortsetzung bestanden an den jeweils belegten Quellständen; aktuelle Tutorial-CI-Lücke durch echte endliche Zutaten behoben, bestehender Weltvertrag mit allen11Meilensteinen179.273s grün auf981b551e/Treea3e96cc2. Ganze Produktionskette lokal weiterhin rot: unveränderte240sMilch-Wallgrenze bei284.533/300Produktionssekunden; vollständige aktuelleCI offen. Keine Wächter gelockert. PR296/297/298 ebenfalls noch nicht integriert; Originalfehler/Gegenläufe gesichert. M7–M10 und physische Ziel-PC-Abnahme offen.",
       "blocker": null,
-      "updated_at": "2026-12-01T17:55:11.645Z",
+      "updated_at": "2026-12-01T17:58:15.393Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -148,11 +148,11 @@
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit. Aktueller Test-only2b0/remote981b: tribal_guidance_world_test PASS179.273s bei420sOriginalgrenze; alle11Meilensteine, echte2finiteFlints, Save/Restart/Rollback/UI erhalten. Native277.647s bleibt exakt9d/Tree4621; danach nur bisher unbenutzter Tutorial-Test geändert.",
-          "next": "Aktuelle vollständigeCI auf981b551e übernehmen; konkrete Fehler reparieren, vier offizielle Gates, bestehende tatsächliche Fachverträge und Reviews vor Integration. Keine identischen Vollprüfungen duplizieren. Danach bestehende persönliche Werkzeug-/Werkbankarbeit als nächsten erreichbaren M7-Spielschritt am aktuellen Code prüfen.",
+          "next": "Kurze bestehende Guidance-/Localeprüfungen der konkretenReviewkorrektur übernehmen; anschließend aktuellen PR-Head/allePflichtgates und vollständigeProduktionsprüfung/Reviews abnehmen. Native9d- undTutorial2b-Nachweise bleiben separat. Keine erneuten identischen Vollprüfungen.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
-          "head_sha": "981b551e119e8ef889a34e7953fd0b52f4780a1e",
-          "local_head_sha": "2b0fe9a59a82b66d1bfa07de178d518a2f2dde3d",
-          "current_tree": "a3e96cc2fa5863896ec4f21a9c710b130d17c359",
+          "head_sha": "e6392e02842c0ac18a7acbae2500f35972bb541d",
+          "local_head_sha": "eb8d287c635ddd5936a6c152722f188041bedf1a",
+          "current_tree": "dcc8a19848ff361603365032b2a99db02d3d207f",
           "validation_paths": [
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-checks-guards",
             "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial",
@@ -272,8 +272,10 @@
             "thread": "PRRT_kwDOS4-9cs6-Md2S",
             "comment": 4758232088,
             "head": "981b551e119e8ef889a34e7953fd0b52f4780a1e",
-            "status": "repair_in_progress",
-            "finding": "Fehlender Feuerstein muss zu endlichen Quellen und source_workers führen, kein nicht vorhandener allgemeiner Flintauftrag."
+            "status": "implemented_focused_checks_running",
+            "finding": "Fehlender Feuerstein muss zu endlichen Quellen und source_workers führen, kein nicht vorhandener allgemeiner Flintauftrag.",
+            "fix_head": "e6392e02842c0ac18a7acbae2500f35972bb541d",
+            "fix_tree": "dcc8a19848ff361603365032b2a99db02d3d207f"
           }
         }
       ],
