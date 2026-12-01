@@ -1,0 +1,96 @@
+{
+  "whole_path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-originals.tar.gz",
+  "whole_bytes": 14370246,
+  "whole_sha256": "68f881640f9d77f84885861f8eaa379b216640cdfb35c9a7e73807e5201bd56c",
+  "whole_git_blob_sha": "fcba771d804668758b60bd0860393d6038ce0312",
+  "parts": [
+    {
+      "index": 1,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-01.bin",
+      "bytes": 1400000,
+      "sha256": "794b49289da4f4403947274a66f5ded24a8cc479452c1abf07b89ad8758141f9",
+      "git_blob_sha": "70d867b8b2d3ca2a0f7a6604737544f0738cb3ad"
+    },
+    {
+      "index": 2,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-02.bin",
+      "bytes": 1400000,
+      "sha256": "07aa8b20c46f3adcd5a86d35861dab9831adb897ddf6cc362765eefd5651cce1",
+      "git_blob_sha": "b99f0eeebb3f40a162828b843b3b63168dcb220d"
+    },
+    {
+      "index": 3,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-03.bin",
+      "bytes": 1400000,
+      "sha256": "b5f8d0adc465ee9529859b91d44acb86437185ae5dcd948bd0130438bb081d7c",
+      "git_blob_sha": "5e014123fe5eaeea726b3bb9c767ac356198e75d"
+    },
+    {
+      "index": 4,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-04.bin",
+      "bytes": 1400000,
+      "sha256": "a6b3874bbfe873bd22c3c400b7b17ce40e541b2318a9b4d5ef8f901ab3b01612",
+      "git_blob_sha": "51d720ecdcc85dd5b86d83f0b9aa5ca6dee329ae"
+    },
+    {
+      "index": 5,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-05.bin",
+      "bytes": 1400000,
+      "sha256": "a415b8ebba952231c0a0195cbb11941e07f4cab5d3715a162f64128023823749",
+      "git_blob_sha": "cfb7153a728d4d79af67e6b202604d378b06e33d"
+    },
+    {
+      "index": 6,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-06.bin",
+      "bytes": 1400000,
+      "sha256": "73a1b6d2f1a4512e1cf36b78ee922303f680337eab3a3e69ba5ef9eac06cb704",
+      "git_blob_sha": "36daa86bfea17271959172545ea94b76a32c40a9"
+    },
+    {
+      "index": 7,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-07.bin",
+      "bytes": 1400000,
+      "sha256": "d616d95e6c52650a8c83364e6d33df7ce1d9f92bb27b6269625c953dc311ffbf",
+      "git_blob_sha": "56f625218ae0e7aeb7abe81c846813d2464a7149"
+    },
+    {
+      "index": 8,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-08.bin",
+      "bytes": 1400000,
+      "sha256": "f20960ef8f9fa44e8459fe8ce41b648e917994720e9a951bb26f6d2ee9e8139a",
+      "git_blob_sha": "52803bb8f20c2f9abb4ae8a76602a4f8f58f0754"
+    },
+    {
+      "index": 9,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-09.bin",
+      "bytes": 1400000,
+      "sha256": "dcc6c311c93cc0014a95e56d39983239daf992a4b65a37bdf76f34824bdea749",
+      "git_blob_sha": "1dd6181e5ad1fe502a27690af391c6e5c64616d8"
+    },
+    {
+      "index": 10,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-10.bin",
+      "bytes": 1400000,
+      "sha256": "44f39d2309762a8f029c213cd65636f842f618406f873d32c2e1f08e4186fd14",
+      "git_blob_sha": "d2e0a2e088ad1dfe4d1b4f8189d70f33bdc66e75"
+    },
+    {
+      "index": 11,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-bench-counter3-functional-parts/part-11.bin",
+      "bytes": 370246,
+      "sha256": "3de6e87e4616812246a615b5e933feffce271fac3d20c9e6b95170cafb585c95",
+      "git_blob_sha": "8d0a9eb4faafa6a3c103257bb661fcd1d448f479"
+    }
+  ],
+  "schema": 1,
+  "scope": "Actual current c855/tree321 native bench counter3 functional original evidence; visual acceptance is explicitly incomplete.",
+  "functional_passed": true,
+  "functional_seconds": 234.737,
+  "visual_acceptance": false,
+  "visual_limitation": "Completed DE and EN PNGs omit the equipped-item text below the scroll viewport; new framing fix requires actual native counter.",
+  "source_local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+  "source_remote_head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
+  "source_tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+  "host_caveat": "Raw foreign flag remains true. Canonical project process samples and authorized cold child are assessed separately; transient PIDs85,133 lack proven ownership. No blanket host-isolation or performance claim.",
+  "durability": "Blob objects uploaded; durable only after Root atomically binds all eleven in the operational Git tree."
+}

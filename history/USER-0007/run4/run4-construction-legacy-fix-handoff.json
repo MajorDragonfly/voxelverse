@@ -1,0 +1,38 @@
+{
+  "worktree": "/workspace/scratch/c2e0ac7bb64f/run4-construction-legacy-fix",
+  "branch": "agent/r32-20-legacy-fixture-run4",
+  "base_local": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+  "base_remote": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
+  "head": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+  "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+  "files": [
+    {
+      "path": "tests/equipment_workbench_world_test.gd",
+      "mode": "100644",
+      "bytes": 16738,
+      "chars": 16738,
+      "sha256": "bd6fc53247733a94f7c2df0e35b16a40b7d11248427af6ec578e9b7b9d9cb137",
+      "git_blob_sha": "c09811fbeaa00169e475d653ea9dc7b5252bc569"
+    },
+    {
+      "path": "tests/r32_20_construction_world_test.gd",
+      "mode": "100644",
+      "bytes": 19993,
+      "chars": 19993,
+      "sha256": "2a6021ea1f1ef7d64b80f99186f25e716f35a0da29ba69ca8ac254b77e3ca998",
+      "git_blob_sha": "859db95d4e60131e0431d516be58246e397fdf33"
+    }
+  ],
+  "bundle": {
+    "path": "/workspace/scratch/c2e0ac7bb64f/run4-construction-legacy-fix.bundle",
+    "bytes": 7103,
+    "sha256": "fca0372320c9fc3c83bff6856ee59a08e1adfc3fb6819e8f5bffa26fdc837d33",
+    "git_blob_sha": "730b43bdbc897da089ab9d4ff134813ae1af3573"
+  },
+  "checks": {
+    "diff_check": "pass",
+    "source_contracts": "304 tests/18 contracts/2804 messages static pass",
+    "plan": "targeted1of304 village test; plan only"
+  },
+  "engines_started": false
+}

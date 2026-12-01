@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 109,
+  "revision": 110,
   "paused": false,
-  "intake_since_utc": "2026-12-01T21:02:06Z",
+  "intake_since_utc": "2026-12-01T21:10:00.991Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/roadmap-flint-tools-20261201",
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
-      "head_sha": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
+      "head_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "pr": 299,
       "checkpoint": "M6/M7 PR299 current321: actualbench functionalPASS234.737s+nativecoldrestart/futureguard, visualacceptanceFALSE (2completedviews itemoutsideclip). Actualcurrentfreight420 with8splitDEENviews startsaftercheckpoint/importcache/sourcechecks. CI current11a source1 failed; exactlogs under diagnosis. Independent M7-FIELD-01 implementation startedsameUSER7 fixed11a dependency299; notdelivered.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:07:47.722Z",
+      "updated_at": "2026-12-01T21:10:00.991Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -688,7 +688,7 @@
         "code_snapshot": "31a0ea71d7fd97eb88ce6e9796936212ef0afb1b",
         "candidate_commit": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
         "local_commit": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
-        "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+        "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
         "ref_updated": true,
         "static_passed": "302Tests/18Verträge/Katalog2793/2+Dashboardkonsistenz/18Tooltests. NativeGemeinsamabnahmestehtaus.",
         "next": "Freshchanged-sourceimportonly180/art120, actualcorrectedbench420/nativecold8views thencurrentfreight420/8views usingthatoneverifiedimport. Prior9+36Runtimeproofsscoped8bc, no locallocalduplicate9/36. Fullcurrent11aCI/fourofficialgates/reviews expectedmerge/main stillrequired.",
@@ -731,7 +731,7 @@
             "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
           }
         },
-        "status": "waiting_ci",
+        "status": "current_two_test_fixes_fullCI_pending",
         "head_sha": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
         "ci": {
           "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
@@ -760,7 +760,9 @@
             "scope": "Ownership-specific card read-onlyrefresh + meaningfulDEENowned/nonownedpause regression; no engine proof yet. Will validate finalcombinedcode instead of duplicating standalonefulltest."
           }
         },
-        "current_tree_proof": "No successful runtime evidence yet on1673tree. Older313/420freight and383pause are scopedonlypreviousa458tree."
+        "current_tree_proof": "No successful runtime evidence yet on1673tree. Older313/420freight and383pause are scopedonlypreviousa458tree.",
+        "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+        "local_head": "52a728fe7cbdc465248d60c7b79b1818427fcd0c"
       },
       "combined_craft_candidate": {
         "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
@@ -894,7 +896,22 @@
           "reuse_import": "run4-final-bench-corrected-import/results.json",
           "scope": "Actual current frozen source freight/native cold-child/arrival/reload. Bench functionalPASS234.737 retained; completedPNGframing blocked, separate TESTONLY fix. NewCI source1failure under read-only diagnosis; no overallpass/merge.",
           "preflight_failure": "counter2 noGodotstarted: reused PASSimportrecord has noerrorskey; adapternowmapsverifiedpassedexit0 toerrorsfalse. Actualnativescannerunchanged."
-        }
+        },
+        "current_qa_fix": {
+          "remote_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+          "local_head": "52a728fe7cbdc465248d60c7b79b1818427fcd0c",
+          "tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+          "changed": [
+            "tests/equipment_workbench_world_test.gd",
+            "tests/r32_20_construction_world_test.gd"
+          ],
+          "static": "304tests/18contracts/2804messages pass",
+          "runtime_unchanged": true,
+          "actual_current_counter": "pending freightHOSTEND then one freshimport180/art120 andbench420; newfullCIrunning",
+          "construction_original_failure": "PR29911a source1 job142973967515: stalefixture newtool0flint→Details.empty→tracks_transport invalidaccess,420.061. Preservepaidlegacycase by explicitconservedpaidwood3stone2 fixture; original30s/420/assertions unchanged.",
+          "bench_capture_fix": "Afteractual1920resize6frames,re-scroll intendedprogress/actions/equipment,4layoutframes,clip+viewport+translateditemassert immediatelybeforeoriginalfresh3Ddraw. Actualcounterrequired."
+        },
+        "current_bench_functional_originals": "history/USER-0007/run4/bench-functional-originals/manifest.json"
       }
     }
   ],
@@ -950,6 +967,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:06:34.441Z"
+    "updated_at": "2026-12-01T21:10:00.991Z"
   }
 }
