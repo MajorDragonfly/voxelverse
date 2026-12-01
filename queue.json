@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 91,
+  "revision": 92,
   "paused": false,
   "intake_since_utc": "2026-12-01T19:43:38Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: #298 finite neighbor barter acceptedmain2cac with49checks/four officialgates. Common749181/treea458 actual finiteflint native delivery313.325/420,8DEENviews,coldprocess arrival+reload passed; full originals/negatives archived. Same common nativepause passed383checks/8cases/12PNGs in209.753probe215.116envelope underoriginal720, SourceRunstable/reusable. Common exact749181 publishedtoPR299; currentfullCI46725960940/guidance46725961306/frontend46725961206 running, fourgates/currentreviews+merge stillpending. Independent M7workbench f238 runtimeFA335 five focusedchecks green; actualsphere native420 startsnext, sourcebundle+originals durable. OverallM7–M10 andactualtargetPC remainopen. Environment becameunavailable19:26UTC duringf238nativeworld: UNVERIFIED infrastructure-interrupted, not productfail/pass; host-end/locksunknown. Workbenchbundle/fivegreens/harnessdurable. Common749181 fullCI continuesonGitHub, nofailedchecks asof19:26:48; dashboardgatepassed.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:44:01Z",
+      "updated_at": "2026-12-01T19:46:57Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -459,7 +459,7 @@
         },
         {
           "id": "M7-WORKBENCH-01",
-          "status": "blocked",
+          "status": "in_progress",
           "goal": "Vorhandene persönliche Ausrüstung als echte begrenzte Bewohnerarbeit am Lager/Werkbank herstellen statt sofortigen Gegenstand erzeugen; bestehenden Inventar-/ID-/Rezept-/Savevertrag erhalten.",
           "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
           "branch": "agent/m7-workbench-craft-run3",
@@ -508,7 +508,7 @@
             "scope": "5gezielteVerträgeinklusiveneuemModell-Kaltprozess, Altmodell/Lifecycle/UI/Backup/NeustartundSturm-Arbeitshalt bestanden. NeuerrealerWerkbank-Kugelweg/NativeKaltstartnochNICHTabgenommen."
           },
           "native_acceptance": {
-            "status": "unverified_infrastructure_interrupted",
+            "status": "recovered_pending_fresh_import_then_native",
             "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
             "harness_sha256": "60bfa5bce16586607998f6403ee8b379b6e466b8348812a8246ebe6b86b8e745",
@@ -525,9 +525,17 @@
             "host_end_confirmed": false,
             "locks_release_confirmed": false,
             "source_sha256": "3073017ac7d0bcb675d78b9cdd4aaf04025c155c6bf5eadbe886593bc3633dea",
-            "native_originals_durable": false
+            "native_originals_durable": false,
+            "prior_interrupted_result": "unknown; originalnewhosthasnoGodot/Xvfb,all3locksfree",
+            "new_hostname": "725e51586891",
+            "worktree": "run4-workbench",
+            "branch": "agent/m7-workbench-craft-run4",
+            "active_harness_sha256": "884e03a990933180a944128b66ce3a045e648e0a6b9c146ce10a68794595a47c",
+            "source_restored_verified": true,
+            "old_cache_reused": false,
+            "next": "Fresh exact180import/art120 underall3locks, then samefrozen420nativeworld/coldrestart8captures unchanged assertions."
           },
-          "blocker": "Temporarily unavailable development host interrupts actual sphere/native/coldprocess acceptance. Confirm original processes/locks on host recovery or safe replacement before another engine. No user decision currently required.",
+          "blocker": null,
           "static_review": {
             "source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "reviewer": "transport_review",
@@ -600,6 +608,19 @@
           "success_count": 14,
           "failed_count": 0,
           "snapshot": "history/USER-0007/run3/common-current-ci-handoff.json"
+        },
+        "guidance_failure": {
+          "job": 142923892272,
+          "artifact": 15532415872,
+          "artifact_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46725961306/artifacts/15532415872",
+          "zip_sha256": "92306325de5151c46b13360d2fbe822f5389626e2879f12054925b33bb03dbb1",
+          "zip_bytes": 16101145,
+          "files": 63,
+          "head": "749181de322d8331849623ea3cb5f056b2afc4fe",
+          "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
+          "failure": "UI helper passed; native worldproducedall22captures but8assertions failed onlyat2newDEENfiniteflinthint views: cardempty+3localizedcontrollabels missingeach. Original20stagescompleted; no deadlinefailure. Diagnose state/refresh ownership before deciding product orconsumerfix.",
+          "status": "diagnosing",
+          "repeats": 0
         }
       }
     }

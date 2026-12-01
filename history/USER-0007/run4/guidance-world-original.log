@@ -1,0 +1,95 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+INT30_GUIDANCE_SETUP: preparing real scene resources (not a cold-start benchmark)
+INT30_GUIDANCE_SETUP: title ready
+INT30_GUIDANCE_SETUP: load finished=true trace={"context":{"body_id":"body_f5aa9841580164193ed288addaf43d71","resource_cached":true,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":1063.936,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":26.16,"phase":"state_settle","start_ms":1063.936},{"completed":true,"duration_ms":0.62,"phase":"threaded_load","start_ms":1090.096},{"completed":true,"duration_ms":0.279,"phase":"scene_instantiation","start_ms":1090.716},{"completed":true,"duration_ms":28866.7,"phase":"scene_ready","start_ms":1090.995},{"completed":true,"duration_ms":1756.283,"phase":"start_terrain","start_ms":29957.695},{"completed":true,"duration_ms":0.239,"phase":"arrival","start_ms":31713.978}],"sequence":1,"status":"ready","total_ms":31714.217}
+INT30_GUIDANCE_WORLD_STAGE: 01-no-selection-de
+INT30_GUIDANCE_WORLD_STAGE: 02-selected-de
+INT30_GUIDANCE_WORLD_STAGE: 03-rejected-order-de
+INT30_GUIDANCE_WORLD_STAGE: 04-blocked-route-de
+INT30_GUIDANCE_WORLD_STAGE: 05-cargo-in-transit-de
+INT30_GUIDANCE_WORLD_STAGE: 06-empty-pantry-de
+INT30_GUIDANCE_WORLD_STAGE: 07-food-ready-de
+INT30_GUIDANCE_WORLD_STAGE: 08-missing-materials-de
+TRIBAL_TUTORIAL_CHECK_FAILED: finite-flint-materials-de: {  }
+INT30_GUIDANCE_WORLD_STAGE: finite-flint-materials-de
+TRIBAL_TUTORIAL_CHECK_FAILED: Finite advice omitted actual localized control: de/LOCAL_SOURCE_flint
+TRIBAL_TUTORIAL_CHECK_FAILED: Finite advice omitted actual localized control: de/TRIBE_WORK_TAB
+TRIBAL_TUTORIAL_CHECK_FAILED: Finite advice omitted actual localized control: de/RESOURCE_AREA_ADD
+TRIBAL_TUTORIAL_CHECK_FAILED: finite-flint-materials-en: {  }
+INT30_GUIDANCE_WORLD_STAGE: finite-flint-materials-en
+TRIBAL_TUTORIAL_CHECK_FAILED: Finite advice omitted actual localized control: en/LOCAL_SOURCE_flint
+TRIBAL_TUTORIAL_CHECK_FAILED: Finite advice omitted actual localized control: en/TRIBE_WORK_TAB
+TRIBAL_TUTORIAL_CHECK_FAILED: Finite advice omitted actual localized control: en/RESOURCE_AREA_ADD
+INT30_GUIDANCE_WORLD_STAGE: 09-valid-preview-de
+INT30_GUIDANCE_WORLD_STAGE: 10-reserved-site-materials-de
+INT30_GUIDANCE_WORLD_STAGE: 11-paused-construction-de
+INT30_GUIDANCE_WORLD_STAGE: help-context-de
+INT30_GUIDANCE_WORLD_STAGE: help-context-en
+INT30_GUIDANCE_WORLD_STAGE: layout-de-800-150
+INT30_GUIDANCE_WORLD_STAGE: layout-de-1280-150
+INT30_GUIDANCE_WORLD_STAGE: layout-de-1920-150
+INT30_GUIDANCE_WORLD_STAGE: layout-en-800-150
+INT30_GUIDANCE_WORLD_STAGE: layout-en-1280-150
+INT30_GUIDANCE_WORLD_STAGE: layout-en-1920-150
+INT30_GUIDANCE_WORLD_STAGE: 12-resumed-help-de
+ERROR: finite-flint-materials-de: {  }
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: Finite advice omitted actual localized control: de/LOCAL_SOURCE_flint
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: Finite advice omitted actual localized control: de/TRIBE_WORK_TAB
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: Finite advice omitted actual localized control: de/RESOURCE_AREA_ADD
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: finite-flint-materials-en: {  }
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: Finite advice omitted actual localized control: en/LOCAL_SOURCE_flint
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: Finite advice omitted actual localized control: en/TRIBE_WORK_TAB
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+ERROR: Finite advice omitted actual localized control: en/RESOURCE_AREA_ADD
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _run (res://tests/int30_tribal_guidance_world_test.gd:202)
+       [2] _expect_card (res://tests/int30_tribal_guidance_world_test.gd:268)
+       [3] _capture (res://tests/int30_tribal_guidance_world_test.gd:359)
+{"failures":["finite-flint-materials-de: {  }","Finite advice omitted actual localized control: de/LOCAL_SOURCE_flint","Finite advice omitted actual localized control: de/TRIBE_WORK_TAB","Finite advice omitted actual localized control: de/RESOURCE_AREA_ADD","finite-flint-materials-en: {  }","Finite advice omitted actual localized control: en/LOCAL_SOURCE_flint","Finite advice omitted actual localized control: en/TRIBE_WORK_TAB","Finite advice omitted actual localized control: en/RESOURCE_AREA_ADD"],"passed":false,"test":"tribal_playtest"}

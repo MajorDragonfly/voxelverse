@@ -1,0 +1,14 @@
+{
+  "original_harness": "/workspace/scratch/c2e0ac7bb64f/run4-workbench-native-harness.py",
+  "original_sha256": "60bfa5bce16586607998f6403ee8b379b6e466b8348812a8246ebe6b86b8e745",
+  "active_harness": "/workspace/scratch/c2e0ac7bb64f/run4-workbench-native-active.py",
+  "active_sha256": "884e03a990933180a944128b66ce3a045e648e0a6b9c146ce10a68794595a47c",
+  "changes": "Only recovered-worktree/output/import paths and stricter exact fresh-import equality; same source assertions/native420/group cleanup/isolated profile/eight PNGs/ERROR/success markers",
+  "project": "/workspace/scratch/c2e0ac7bb64f/run4-workbench",
+  "source_commit": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+  "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
+  "source_sha256": "3073017ac7d0bcb675d78b9cdd4aaf04025c155c6bf5eadbe886593bc3633dea",
+  "import_output": "/workspace/scratch/c2e0ac7bb64f/run4-workbench-import",
+  "native_output": "/workspace/scratch/c2e0ac7bb64f/run4-workbench-native-proof",
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run4-workbench-native-proof/isolated-user"
+}
