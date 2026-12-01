@@ -1,0 +1,114 @@
+{
+  "archive": "run6-plow-native-counter4-originals.tar.gz",
+  "bytes": 10418381,
+  "sha256": "b5b6e818d1c71dab4706f4574e7b3ded6ea46a8a0cf953e6c855affc1f4480a9",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-native-counter4-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "f0954105988cf3f984b5121aadd98192afe195e1959b5f5b66bd4a85a9bad48a",
+      "git_blob_sha": "4a0e1d8f17ef645d0c7af806175541fe38e1c24e"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-native-counter4-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "2d7434427b985e333d2f6f88ac5a46f1e51fef1518ed73a114b4a2276422428a",
+      "git_blob_sha": "c0c162f3b06712ca6263ea2348702390fdb82cfe"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-native-counter4-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "7c10c374619ff65af2098f6d777de893b6f489d493c6843eaf4e8f0a2df363a0",
+      "git_blob_sha": "fc353a2131dfc18a63a18cfe3087ef8dea1b9654"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-native-counter4-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "c5d5272a2771349a4431dfdf811032008a40c7fedc8069fe259e491df6c04b28",
+      "git_blob_sha": "a556be77351c75d5ecca87d261590af9e70026cc"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-native-counter4-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "e65572ed1b1a613c020577691bbb4a49b79501c6d655bfa6cf3c8d21947f8e30",
+      "git_blob_sha": "a0416c5dd2f624552b13740c4bd3b7ad22da9ddc"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-native-counter4-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "2b443dc5886afefb2c538d97c330d61015ecc2a8ec621fc6f8126c817e434ee1",
+      "git_blob_sha": "107849bbc4bfc204690ff30d8a5d089f487b9fa4"
+    },
+    {
+      "index": 7,
+      "path": "run6-plow-native-counter4-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "40adf07671b8887eb23cd81b0a50f792e834175db36196d4f12b15d08b736904",
+      "git_blob_sha": "eca7e8bbe62eba9af2225fe0862e6d4ee83043bd"
+    },
+    {
+      "index": 8,
+      "path": "run6-plow-native-counter4-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "de677d5d9a692bdc1215616a0c0e1ded608cdd92bce504d671482d650fbcf7ef",
+      "git_blob_sha": "fcef6eee9197694894f16d92b9c3a1a3f219a219"
+    },
+    {
+      "index": 9,
+      "path": "run6-plow-native-counter4-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "5d123bf03ad4e648c7869b961f970fa6f7ae76c86d0eff401b9738f391a62ed7",
+      "git_blob_sha": "6fd7475f141435df44d8a816927211623e87241d"
+    },
+    {
+      "index": 10,
+      "path": "run6-plow-native-counter4-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "8453b0150930abf9e5d3df350f3a0d9f405f354692a215865492ff829e400edd",
+      "git_blob_sha": "404c6e6e906646758f5c6dc64d9c77d634fc69a5"
+    },
+    {
+      "index": 11,
+      "path": "run6-plow-native-counter4-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "c8946b2c08a3ceafbea7e4009f5aa8e69c9fd837d480f648903bb75bf4781afd",
+      "git_blob_sha": "5a28267c2145ab27bc4a7440eaaf78562a02d45f"
+    },
+    {
+      "index": 12,
+      "path": "run6-plow-native-counter4-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "b15324d50a46a1fe06f12b4b879c76559d0babc5ce930d8954d5d53147174745",
+      "git_blob_sha": "0b9d7adf292718abbc84817befa72a9021f97d1b"
+    },
+    {
+      "index": 13,
+      "path": "run6-plow-native-counter4-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "4ea42f9a6f0327148b7255434f17320aa737555629a0690246b567eb7c50e72c",
+      "git_blob_sha": "e2bc402ee8bbdd0db8e8f2507b64d8bccdc1edd0"
+    },
+    {
+      "index": 14,
+      "path": "run6-plow-native-counter4-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "0c764a23b84c6f2a8bc929790b225bd1fcda5c2563f11085f5749483a690bc06",
+      "git_blob_sha": "6494201f236dc40168a5fa63ff26818db33c037e"
+    },
+    {
+      "index": 15,
+      "path": "run6-plow-native-counter4-originals-parts/part-15.bin",
+      "bytes": 618381,
+      "sha256": "186eaa71d00754bea08290b18da5266a6d1774632dbad5ec8a6f8c444fbdb563",
+      "git_blob_sha": "14a3e2f66d67ee70ac4e93dc336e5a5f13e39914"
+    }
+  ],
+  "files_count": 2365,
+  "scope": "FOURTHD4nativecounterNEGATIVE:420.065/420timeout/exit124,manifesterrorsFALSE/rawbufferedchildkilled. Actualnewwarehouseplowcraft24.464PASS+6actualD1offers/tamePASS; actualsoilwork45.037wall/42.2physFAILED0of8 phase0approach,blockedcageguard12.042false. Two1920DEENcaptures0of8 areREADABLEONLY,notworkedpartialproof. NoD4nativeacceptance."
+}

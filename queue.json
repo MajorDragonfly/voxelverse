@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 153,
+  "revision": 154,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:46:14Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M6/M7workbench/tools/freight PR299+M7FIELDPR300ACTUALLYmain. PR300full67/fourofficialgates accepted exactf688, mergedfecb830 withTreeb255 andbothparentsexactverified. CurrentD4fe89/efd stillUNACCEPTED Native4paidcraft+tamePASS/soil0phase0approachfail; targetedsavedcontinuationnext. USER7overall/M10/targetPCopen.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:47:05Z",
+      "updated_at": "2026-12-01T23:54:33Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1541,14 +1541,26 @@
             "actual_scope": "Portableplowactual4wood2fiber/15workconstruction24.464sPASS45; actualD1draughttamed6paidfoodoffers/trust100/follow/validharness. NOworkedsoil: firststroke45.037/42.2phys→all0/cell0/phase0approach. Grounded/harnessready proof; blockedtrueincludesNOTcutting.",
             "failure": "Jointteamneverreachesphase0simultaneously; cageguard12.042alsofalse; original420.065timeout. ManifestERRORfalse duebufferedchildoutput doesNOTmeanacceptance.",
             "images_scope": "Twoactual1920DEEN readableplowviews withbodyfingerprint/4freshdrawseach BOTHshow0/8/+0%; captionspartialnotactualsoilprogress. NOcompleteviews.",
-            "originals_pending": "history/USER-0007/d4/native-counter4-originals/"
+            "originals": "history/USER-0007/d4/native-counter4-originals/parts-manifest.json",
+            "archive_sha256": "b5b6e818d1c71dab4706f4574e7b3ded6ea46a8a0cf953e6c855affc1f4480a9"
           },
           "geometry_diagnosis": {
-            "status": "about_to_run_readonly",
+            "status": "observed_only_no_cause_proven",
+            "seconds": 4.252,
             "source": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
             "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
-            "scope": "ActualHome.local_offset of realNative4proof; geometry-only/isolateduserdata/120s and all3locks, no physical/rootcauseclaim. FollowtargetedLIVEresume usingtruepaid/tamedcheckpoint.",
-            "expected": "phase0 animalremaining~2.98m/handler~3.70m from independentPythoncrosscheck; notaccepteduntilactualGDobserved."
+            "log_sha256": "eff0b04c7c4175d105c821707e758ea4c409d0144c46bd8706b716180bcc06ed",
+            "probe_sha256": "5d51d191fa9185b051251e071b4bebd0ec4943583fe5f1335320d096e98dc849",
+            "actual": "RealHomecoords confirm phase0target animal[-2.6,.2314,1.125]/handler[-2.6,.2314,2.925], remaining2.978/3.704m; no physicalrootcauseproven."
+          },
+          "live_route_diagnosis": {
+            "status": "about_to_start",
+            "limit_seconds": 120,
+            "observe_physics_seconds": 15,
+            "scope": "Actualnativecoldload/publicresume trueNative4pausedpair/paidplow/0soil; recordedgoals/routes/lead/heading/poses/realrays, no fabricatedstate or functionacceptance.",
+            "primary_sha256": "c8a69625b12ebfb9a418646f56a98b0938cc5233588af7392309cd4b6e6a00e5",
+            "expected_checkpoint_sha256": "ff6472030d8fbcbc392872e999140609745ee4f5dbe264ffd62612ee1cbb4797",
+            "probe_sha256": "c5daebe2f879402b8f4f7c0e165b4e757d0a905c8a7863580479117b0bc08342"
           }
         }
       ],
@@ -1884,7 +1896,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:49:29Z",
-    "last_projection_revision": 131
+    "updated_at": "2026-12-01T23:54:33Z",
+    "last_projection_revision": 153
   }
 }

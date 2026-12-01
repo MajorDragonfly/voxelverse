@@ -1,0 +1,11 @@
+# Native4 actual originals
+
+Actual run result: NEGATIVE. Wall 420.065 s, timeout 420 s, exit 124, timed_out true. Raw native.log SHA256 bb0529cd076542c9f27ea6435ee8a19f9ff9306399d421fcbd1c1faa78eb1d18. Manifest errors=false is not acceptance: killed child output may be buffered. Paid craft passed (24.464/45 s) and actual six-food D1 draught tame/trust100/follow+harness passed. Joint soil work failed (45.037 wall/42.2 physics s), all eight work cells 0, cell0/phase0 approach. Cage guard 12.042 false. Two 1920x1080 DE/EN captures show readable 0/8 only; no partial-soil or complete native acceptance.
+
+Reconstruct by concatenating part-01.bin through part-15.bin in numeric order. Gzip tar: 10418381 bytes; SHA256 b5b6e818d1c71dab4706f4574e7b3ded6ea46a8a0cf953e6c855affc1f4480a9. Full original file inventory and hashes are in originals-manifest.json and inside the archive. 2365 archive members, including all 2345 actual isolated-user files and 2085 region files. Full retained plow-old-field-reader-primary.json, compatible.json, and field-plow-world.json are preserved for targeted continuation. No literal PLOW_CHECKPOINT string is present in archived profile JSON; filenames and full bytes are preserved without alteration.
+
+Archive native log is run6-plow-native4/native.log. It also preserves captures, source-files-start/end.jsonl, manifest, run-start, filtered diagnostic, complete isolated profile, host JSONL, and external driver run6-plow-native.py. Frozen source files match Git 759bd07bb0e8729e9f8488704bd918fcc265f37d (tree efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d); full source SHA256 f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a before and after. No source/.godot bulk copies.
+
+POST-RUN DIAGNOSTIC: run6-plow-native4/diagnostics/geometry_probe.gd was added after Native4 for read-only analysis. It is included separately by path and is not an executed source or proof of the actual Native4 result.
+
+Import originals are reused from history/USER-0007/d4/workshop-focused-originals/ archive SHA256 10b2e3d8e6408e4fe225c09d3b1f2721679eae188035d275807524de256a26e4. Original import results/source identity are referenced by originals-manifest.json. Host records retain raw foreign-process flags; PPID/argv unavailable, no blanket isolation or FPS claim.
