@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 36,
+  "revision": 37,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -57,7 +57,8 @@
       "pr": null,
       "checkpoint": "Lars hat die stündliche Bearbeitung bei geschlossenem Chat bis zur geprüften Fertigstellung bestätigt. Bestehende Aufgabe reaktiviert. Das fertige Hauptspiel schließt die Roadmap-Epochen ein. Nach der Demo sind u.a. realer Transport von Feuerstein und aus realen Importen beobachtbarer Handel mögliche nächste M6/M7-Etappen, ohne fremde laufende Pakete zu übernehmen.",
       "blocker": null,
-      "updated_at": "2026-12-01T12:57:47.319Z"
+      "updated_at": "2026-12-01T13:18:20.863Z",
+      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105"
     }
   ],
   "last_reported_revision": 34,
