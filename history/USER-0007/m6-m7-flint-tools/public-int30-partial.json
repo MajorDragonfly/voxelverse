@@ -1,0 +1,18 @@
+{
+  "bytes": 242026,
+  "chars": 322704,
+  "sha256": "c717e25de8dc56bb8d51ad04fd72336448dc900e1221416bd7dbdae2ce7b96b8",
+  "manifest": {
+    "schema": 1,
+    "partial_runner": true,
+    "completed_check": "int30_village_resume_test",
+    "seconds": 559.803,
+    "log_sha256": "b7d3bc6b6263fcf8f93709345125d8343a4030ac8841e8a68da2db7a6171aacc",
+    "source_commit": "e6cf97ff72122c3a98011ddc3e325bb65c825a40",
+    "tree": "fafd30bfda912e1bdba527a790f14a152de1787f",
+    "source_sha256": "4821c41be86848020d236365bb1e5259f39382d7d34654c4b8ba08e97fe15fce",
+    "remaining_check": "spherical_gameplay_test still running; no overall pair-pass claim",
+    "proofs": "Original finite wood/stone gathering plus two actual finite flint deliveries, firsttool, hut and three original fresh-process cargo cases. Unchanged900s contract.",
+    "execution_metadata": "This is a partial checkpoint; full actual command and final boundary metadata will be taken from completed paired results.json, not reconstructed."
+  }
+}
