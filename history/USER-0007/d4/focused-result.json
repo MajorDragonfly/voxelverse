@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "be7f8085744875f928482b773cb90b8fca574d1b",
+      "tree": "4210d751cf0ec0d169bb84e39c83c4b2664cd8af",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "b8fa5f6076e7c182da55ecbde2df49649dab6f848002cee9a68d20902a769456",
+      "source_sha256": "95753d9f73aea44bd39684b1e3d38486733ce362a1d8a0582a6a39183333ba85",
+      "complete": true,
+      "file_count": 10061,
+      "bytes": 922211125,
+      "bytes_hashed": 922211125,
+      "seconds": 5.7878
+    },
+    "end": {
+      "available": true,
+      "commit": "be7f8085744875f928482b773cb90b8fca574d1b",
+      "tree": "4210d751cf0ec0d169bb84e39c83c4b2664cd8af",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "b8fa5f6076e7c182da55ecbde2df49649dab6f848002cee9a68d20902a769456",
+      "source_sha256": "68c0d63c73d2f8a419f4d696cb2f76700232e08f7bafed5b0080c53bda651723",
+      "complete": true,
+      "file_count": 10065,
+      "bytes": 922211204,
+      "bytes_hashed": 922211204,
+      "seconds": 1.3094
+    },
+    "status": "prepared",
+    "reusable": true,
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.165
+    },
+    {
+      "name": "field_plow_test",
+      "passed": true,
+      "seconds": 5.029
+    },
+    {
+      "name": "cultivated_field_test",
+      "passed": true,
+      "seconds": 4.478
+    },
+    {
+      "name": "construction_control_test",
+      "passed": true,
+      "seconds": 4.926
+    },
+    {
+      "name": "equipment_workbench_test",
+      "passed": true,
+      "seconds": 4.927
+    },
+    {
+      "name": "r33_06_equipment_model_test",
+      "passed": true,
+      "seconds": 2.22
+    },
+    {
+      "name": "r32_21_resource_area_test",
+      "passed": true,
+      "seconds": 5.027
+    },
+    {
+      "name": "neighbor_barter_contract_test",
+      "passed": true,
+      "seconds": 4.478
+    },
+    {
+      "name": "site_transport_test",
+      "passed": true,
+      "seconds": 7.181
+    },
+    {
+      "name": "settlement_collection_test",
+      "passed": true,
+      "seconds": 4.726
+    },
+    {
+      "name": "far_simulation_test",
+      "passed": true,
+      "seconds": 5.785
+    },
+    {
+      "name": "domestication_campaign_test",
+      "passed": true,
+      "seconds": 45.935
+    },
+    {
+      "name": "save_participants_test",
+      "passed": true,
+      "seconds": 4.676
+    },
+    {
+      "name": "save_slots_test",
+      "passed": true,
+      "seconds": 2.523
+    },
+    {
+      "name": "village_work_snapshot_test",
+      "passed": true,
+      "seconds": 5.579
+    },
+    {
+      "name": "source_integrity",
+      "passed": true
+    }
+  ],
+  "manifest_sha256": "f79ca80b6494b1fdbc6e7c164539a2c9372ec1014e66c768ef7ee5498b3c9cf9"
+}
