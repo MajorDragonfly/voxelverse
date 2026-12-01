@@ -1,0 +1,70 @@
+{
+  "name": "flint-tools-final-sphere-originals.tar.gz",
+  "b64file": "/workspace/scratch/c2e0ac7bb64f/flint-tools-final-sphere-originals.b64",
+  "bytes": 451288,
+  "chars": 601720,
+  "sha256": "99b7fe965754e5f3f820f9ca9a141ae4c943d9267a234bb61eb51fe8e6b0d6e9",
+  "passed": false,
+  "source": {
+    "available": true,
+    "commit": "9d082e60fb9acabd3a15d67be4cbab52b5cebdff",
+    "tree": "4621c7791d7fbdfcf78599d6cd71302a0ef5ff41",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "ca3307dd7b06f224b6a0f61dcab9ba2ab4de569f2b770f58825e80ab4d1f1913",
+    "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+    "complete": true,
+    "file_count": 10032,
+    "bytes": 61225073,
+    "bytes_hashed": 61225073,
+    "seconds": 0.5939
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.216,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work/tools/check_validation_contracts.py",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-sphere-overlap/contracts.json"
+      ],
+      "log_sha256": "929ff34f277201aa832710f38b68d6e15daf722bdf394346fa0243412683c91f",
+      "process_passed": true,
+      "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "spherical_gameplay_test",
+      "kind": "headless_godot",
+      "passed": false,
+      "exit_code": 1,
+      "seconds": 673.141,
+      "command": [
+        "/workspace/scratch/2f8386eb9e8b/godot_engine/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+        "--script",
+        "res://tests/spherical_gameplay_test.gd"
+      ],
+      "log_sha256": "8a1eeb77bffaf014d03e1f4c386ff24087966975956cea603c8f00e028648673",
+      "contract": "spherical_gameplay",
+      "process_passed": false,
+      "source_sha256": "4f4f127ec12b1acc7ee3cfe6ae3ed7b5792fd147a6f3a37c891de0100e467d4c",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "source_integrity",
+      "kind": "source_provenance",
+      "passed": true,
+      "status": "stable",
+      "reusable_source": false
+    }
+  ]
+}
