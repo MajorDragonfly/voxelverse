@@ -1,0 +1,51 @@
+{
+  "archive": "run6-plow-focused-originals.tar.gz",
+  "bytes": 3728854,
+  "sha256": "9723e916f4ee522217b036dc0dcff30b48959ade79b238fb2fb6c2d7cb708c15",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-focused-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "053ca484cbcf3423b5a0bc3238bbf338662dca5236c193b4d762c6f8fe4c969c",
+      "git_blob_sha": "09450ef676e38a9c9380df125203f76d87a32689"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-focused-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "c32fea7d4f1aa4422efb6d0f5fe9be19b09e13c0b265fc0cf22cbc90212b9aa6",
+      "git_blob_sha": "93dba6cf4bfccaf8e1a31c2d9351993462bfab4c"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-focused-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "56e133786b492616819d55b4e150502a05050dcc1687d8978244869905d41f27",
+      "git_blob_sha": "82458d6434bf24a41c7e54348afa9afcf8b71c86"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-focused-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "2e9e7f667b87dfb97b9a4b8664cd25af933899723c344a5b2f7b5198f1bc5a25",
+      "git_blob_sha": "26097dc2ef17bf2d7e061c7c4a9b347d43a0fc9f"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-focused-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "6b76998c7db7cfcca4b8911acdd5a27e7b7ab5cc6f50b9dcbedbc787b11e8dc1",
+      "git_blob_sha": "dd7e677a534e154482b7d00ae339ae7696ccf2fa"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-focused-originals-parts/part-06.bin",
+      "bytes": 228854,
+      "sha256": "f0fd32d0d058081524fad901aaa53a1a4446b34a456f116d986ad02c7ea0011a",
+      "git_blob_sha": "1a2f435e9540bff81fca2ba1053a551fa7163b27"
+    }
+  ],
+  "files_count": 47,
+  "scope": "OriginalD4focusedactualPASS14of14+freshimport: be7f/tree4210 sourcebefore95753/10061; importgeneratedexact4UID79bytes explicitpreparedtransition to68c0/10065. Fourteenactualfocusedtests stable/reusable onpreparedsource68c0, notnative/D4/FPS/target-PC/overallcampaignacceptance. Later32c52UIDcommit has same actualfullsource68c0 butdifferentGitTree; no whole-currentCIclaim."
+}

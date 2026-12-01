@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 133,
+  "revision": 134,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:55:49Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M6/M7PR299main5651 accepted; FieldPR300 f688wholeCIrunning. D4a07/f308candidatepublished,14focusedactualPASSpreUIDTree421; newplowmodel64checks includingcold/material/needs/blockedresume PASS. FouractualengineUIDscommitted. Nextcurrentimport/native420/oldField1reader; noD4acceptedfunction/mergeclaim.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:55:49Z",
+      "updated_at": "2026-12-01T22:57:14Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1085,7 +1085,9 @@
               }
             ],
             "manifest_sha256": "f79ca80b6494b1fdbc6e7c164539a2c9372ec1014e66c768ef7ee5498b3c9cf9",
-            "originals_pending": "history/USER-0007/d4/focused-originals/"
+            "originals": "history/USER-0007/d4/focused-originals/parts-manifest.json",
+            "archive_sha256": "9723e916f4ee522217b036dc0dcff30b48959ade79b238fb2fb6c2d7cb708c15",
+            "raw_host_caveat": "Canonical/slash children preserved; two transient PID96 samples lacked argv/project, ownership unproven. No FPS/targetPC acceptance."
           },
           "actual_current_import": {
             "passed": true,
@@ -1099,10 +1101,11 @@
             "unchanged": true
           },
           "native": {
-            "status": "about_to_start",
+            "status": "running",
             "limit_seconds": 420,
             "tree": "f3086ffcbaa34377584b18120803526be5de2815",
-            "case": "Actual4wood2fiber/15simsec paidplow, realD1draught/handler/harness/soilphysicalwork, blocked/no-credit, failedD2save/coldresume/8cells/future3/reload/fourDEEN1920freshdraw."
+            "case": "Actual4wood2fiber/15simsec paidplow, realD1draught/handler/harness/soilphysicalwork, blocked/no-credit, failedD2save/coldresume/8cells/future3/reload/fourDEEN1920freshdraw.",
+            "started_utc": "2026-12-01T22:56:00Z"
           }
         }
       ],
@@ -1438,7 +1441,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:55:49Z",
+    "updated_at": "2026-12-01T22:57:14Z",
     "last_projection_revision": 131
   }
 }
