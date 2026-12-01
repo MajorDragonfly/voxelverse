@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 82,
+  "revision": 83,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:31:33.758Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: EndlicherNachbarhandel #298 inmain2cac11e/Tree4071340nach49/49Checks/vieroffiziellenGatesintegriert. Werkzeugstand5918aff/Tree7ab1a8bestand262.129snativealle20Originalansichten sowieQuellen/Tool/Bau/Pause/Hilfe/Layout/Reload; Originalevollständigarchiviert. Zusätzliche2Flinthinweis-Views für finale gemeinsameCI sind nochungeprüfterseparaterKandidat. PositiveFlint-Zwischensiedlungslieferung wirdjetztamgesicherten9e6f258/Treee83185native420geprüft. NativePausefrontendfix a21behältalle38Assertions/Eingaben/Frames/12Views/720s undwartetaufnächstenSlot. UnabhängigeM7-Werkbank-Bewohnerarbeitaufmain2cac inisolierterUmsetzung; keinSpielgesamtabschluss/keineZielPCAbnahme.",
       "blocker": null,
-      "updated_at": "2026-12-01T19:02:59.747Z",
+      "updated_at": "2026-12-01T19:08:11.487Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -421,13 +421,13 @@
           "owner": "queue/workbench_craft",
           "validation": "27Dateien/303Testsund18Verträge/Katalog2795statischgeprüft. NochkeinEnginepass. NeueWerkbankarbeit8tatsächlicheArbeitssekunden/einJob/Escrow/bestehendeItems+Preise/PauseResumeCancel+Kapazitätsrefund/Exklusivports; neueModell-/WeltKaltstartverbraucherregistriert. SourcegefrorenfürerstenImportundgezielteModell-/dreiAlttests; UIDPräparationdanachgenausichern.",
           "testcase": "Realer verfügbarer Bewohner startet am vorhandenen Werkbankpunkt; keineInstantfertigstellung, PauseohneFortschritt, eindeutigerbestehenderGegenstand, Abbruch/Materialerhalt, echterSave/NeustartimZwischenstand+Weiterarbeit, fertigerReloadohneDuplikat, Savefehlerrollback undZukunftsschutz.",
-          "next": "GenaugezielterGegenlaufaufFA335: neueModellprobe+alteModell/Lifecycle; wenn grünAlteUIeinmalundrelevanterSturmkontrakt. VerifizierterAsset-/UIDstandnach8.692sImportwiederverwenden; neueQuellhashesstrengseparat. DanachrealeKugel-/NativeKaltstartabnahme. KeineAbnahme/keinMergebehauptet.",
+          "next": "NachgemeinsamenNativeFlint/PauseSlotsdenneuenregulärenWerkbank-KugelwegmitrealenRohstoffen/8sAnwesenheitsarbeit/öffentlicherPause/Abbruch/Schreibfehler/RückgabeKapazität/echtemMidworkNeustart/Equip/fertigemReload/Zukunftsschutz ausführen; alleOriginalprüfungen/Sourceidentitäten sichern. KeinMergevoraktuellerGesamtintegration.",
           "local_candidate": {
             "commit": "fa33500913fbb6e29c37dceb8648648865da1f8e",
             "tree": "6dbc0eb6876dcd758529b23267bea2b1db2d6d85",
             "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
             "published_ref": false,
-            "engine_tested": false,
+            "engine_tested": true,
             "bundle": "history/USER-0007/run3/run3-workbench-fa335009.bundle",
             "bundle_sha256": "2b375b08569aea24b48db5fcda4309a5488a0f1741957f0f4c59f7a9020c9309"
           },
@@ -449,6 +449,19 @@
             "focused_passed": false,
             "failures": "NeueModell-/alteModell-/Lifecycle-/UI-Tests fandenJSON-Zahlentypfehler durchSchema-Arraymembership; UI25.913svorLangmatrixfehlgeschlagen. Far-Modellfixturehatteinheritednonruntimeneighborplaceholder. Originalbelegevollständigarchiviert.",
             "originals": "history/USER-0007/run3/run3-workbench-originals-pre-counter.tar.gz"
+          },
+          "focused_current": {
+            "head": "fa33500913fbb6e29c37dceb8648648865da1f8e",
+            "tree": "6dbc0eb6876dcd758529b23267bea2b1db2d6d85",
+            "source_sha256": "8b391ce2de306c52e70a70a96553663305b8146c039666463338a9e4c6e6c483",
+            "passed": true,
+            "new_model_seconds": 5.988,
+            "old_model_seconds": 3.024,
+            "lifecycle_seconds": 2.626,
+            "legacy_real_ui_seconds": 124.458,
+            "extreme_weather_seconds": 23.335,
+            "source_integrity": "stable/reusable",
+            "scope": "5gezielteVerträgeinklusiveneuemModell-Kaltprozess, Altmodell/Lifecycle/UI/Backup/NeustartundSturm-Arbeitshalt bestanden. NeuerrealerWerkbank-Kugelweg/NativeKaltstartnochNICHTabgenommen."
           }
         }
       ],
@@ -459,12 +472,13 @@
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
         "base_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
-        "code_snapshot": "7ffd47b8c2e67da5d2e344d517a43e40bce8357e",
-        "metadata_candidate": "e1daa591a845a34a9e238461b83ce7072f9d9f16",
-        "metadata_tree": "712ff105d2a4dbc21cd701a0b294f0ff111ae296",
+        "code_snapshot": "208ab868f8f988d8f87c8e2709b724ac58471ddd",
+        "candidate_commit": "749181de322d8331849623ea3cb5f056b2afc4fe",
+        "local_commit": "b495389a7c1920a36e43c348344bec72e5aa3ffd",
+        "tree": "a4588bdefdb90dc111a307239c033a9f66929b6c",
         "ref_updated": false,
-        "whole_tree_engine_accepted": false,
-        "pending": "WeitereCapture-only13d-Framingkorrektur seriellintegrieren, neuengeprüftenCodeSnapshot/Dashboardreferenzsichern. NativeFlintamaktuellenCommonTree+Pause720dortabnehmen, dannfinalen299RefmitExpectedHead5918publizieren/vollständigeaktuelleCIübernehmen. Werkbankseparat, nichtCommoninput."
+        "static_passed": "302Tests/18Verträge/Katalog2793/2+Dashboardkonsistenz/18Tooltests. NativeGemeinsamabnahmestehtaus.",
+        "next": "JetztgenaueinefrischeImport180+420NativeFlintprobeaufdiesemgemeinsamenTree.8wirklicheDEENAnsichten(Resource/Balance/SendundStategetrennt)mitRoot/Outer/InnerClip/FreshDraw/Körperinvarianz,echterColdchildAnkunft. Originale420/20/30/45Grenzenbeibehalten. DanachgleichesCommonimoriginalenPausehelper7208Fälle12Views prüfen; erstdanacheinmalals299gemeinsamveröffentlichen/aktuelleGesamtCIübernehmen. 22GuidanceViewsundvieroffizielleGatesweiteroffen. WerkbanknichtCommoninput."
       }
     }
   ],
