@@ -41,9 +41,9 @@ func _run() -> void:
 	if not await _wait_for_tribe("bench initial activation"):
 		await _finish()
 		return
-	# Real public gathering supplies both the existing shared unlock and recipe.
-	await _gather_bench("wood", 12)
-	await _gather_bench("stone", 6)
+	# Procure the shared tool and garden first; personal craft is a later need.
+	await _gather_bench("wood", 8)
+	await _gather_bench("stone", 4)
 	tribe.select_all()
 	_expect(tribe.issue_order("move", tribe.anchor()), "Workers could not return before finite gathering")
 	await _work_until("bench workers home", func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 25000)
@@ -61,19 +61,29 @@ func _run() -> void:
 	tribe.select_all()
 	_expect(tribe.issue_order("move", tribe.anchor()), "Workers could not return before shared tool")
 	await _work_until("bench shared tool home", func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 25000)
+	var shared_stock: Dictionary = tribe.village().stock.duplicate(true)
 	await _click(tribe.panel._buttons.tool)
 	await _work_until("bench shared tool", func() -> bool: return tribe.village().tools == 1, 45000)
 	if tribe.village().tools != 1:
 		_expect(false, "Actual shared tool did not finish")
 		await _finish()
 		return
+	_expect(tribe.village().stock.wood == shared_stock.wood - 3 and tribe.village().stock.flint == shared_stock.flint - 2, "Actual shared tool did not pay its original3wood/2flint")
 	tribe.select_all()
+	var garden_stock: Dictionary = tribe.village().stock.duplicate(true)
 	_expect(tribe.issue_order("garden"), "Existing paid garden order rejected")
 	await _work_until("field actual garden construction", func() -> bool: return tribe.village().garden == 1, 30000)
 	if tribe.village().garden != 1:
 		_expect(false, "Existing garden construction did not finish")
 		await _finish()
 		return
+	_expect(tribe.village().stock.wood == garden_stock.wood - 4 and tribe.village().stock.stone == garden_stock.stone - 1, "Actual garden did not pay its original4wood/1stone")
+	# Normal player procurement: gather the outstanding personal recipe, then
+	# physically return every carrier before selecting its crafter.
+	await _gather_bench("wood", 3)
+	tribe.select_all()
+	_expect(tribe.issue_order("move", tribe.anchor()), "Personal-recipe carriers could not return home")
+	await _work_until("field personal recipe carriers home", func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 25000)
 	var identity: String = tribe.village().members[1].id
 	tribe.select_member(identity)
 	_expect(not tribe.issue_order("cultivate") and not tribe.village().has(Field.FIELD), "Shared unlock substituted for equipped personal tool")
@@ -81,8 +91,11 @@ func _run() -> void:
 	await _work_until("field workbench arrival", func() -> bool: return tribe.member_record(identity).order == "wait" and tribe.member_record(identity).cargo == "", 25000)
 	detail = tribe.panel._resident_detail
 	tribe.panel.refresh()
+	var personal_stock: Dictionary = tribe.village().stock.duplicate(true)
 	await _click(detail.craft_button)
 	_expect(Equipment.bound(tribe.village(), identity), "Field prerequisite did not start actual bench work")
+	_expect(tribe.village().stock.wood == personal_stock.wood - 3 and tribe.village().stock.stone == personal_stock.stone - 2, "Actual personal tool did not reserve its original3wood/2stone")
+	print("CULTIVATED_FIELD_STAGED_PROCUREMENT ", JSON.stringify({"shared_wood": 3, "shared_flint": 2, "garden_wood": 4, "garden_stone": 1, "personal_wood": 3, "personal_stone": 2, "total_paid_wood": 10, "total_paid_stone": 3, "stock_wood": tribe.village().stock.wood, "stock_stone": tribe.village().stock.stone, "wood_remaining": tribe.village().deposits.wood.remaining, "stone_remaining": tribe.village().deposits.stone.remaining}))
 	await _work_until("field personal tool craft", func() -> bool: return Equipment.job(tribe.village()).is_empty(), 15000)
 	tribe.panel.refresh()
 	await _click(detail.equip_buttons.tool)
