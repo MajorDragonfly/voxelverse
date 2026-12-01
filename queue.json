@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 143,
+  "revision": 144,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:27:16Z",
+      "updated_at": "2026-12-01T23:30:59Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -890,7 +890,7 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Freshcurrent180import/art120+same14focused (productionchanged), actualoldgardenprojectcompatibilityprobe usinggenuineNative3bytes, thenNative4current420+priorField1reader whenactualnewpartialexists. Alloriginalnegativeproofsdurable.",
+          "next": "Actualmanagedlegacygardenprojectread/load/save usinggenuineNative3bytes thenNative4samecurrentefdafb420; priorField1futureprotection afterrealpartialexists.",
           "branch": "feature/d4-plow-recovered-20261201",
           "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
@@ -1202,7 +1202,7 @@
             "archive_sha256": "2d8be42aee0d665d19c7b84905b69fa49cd3ac372627235e65c0b53ac15e18c7"
           },
           "product_repair": {
-            "status": "published_UNVERIFIED",
+            "status": "14actualfocusedPASS_currentefdafb_noNativeacceptance",
             "basis_local": "31be0d095cfad8e5351f0525b162f5a434c6b79b",
             "basis_public": "85783f61bfd8821c5a5fc16492aaf791e27e3010",
             "goal": "Craftportableplowattheintendedexistingwarehouse/workbench; preserveolderexperimentalactivegardenprojectpositions. Finishnewplowdesignuseful2xcutting+continuousphysicaltwo-cellfurrows beforewide safeturns.",
@@ -1222,10 +1222,149 @@
             "bytes": 922221346,
             "sha256": "f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a",
             "clean": true
+          },
+          "workshop_focused": {
+            "passed": true,
+            "source": {
+              "schema": 1,
+              "start": {
+                "available": true,
+                "commit": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
+                "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
+                "tracked_worktree_dirty": false,
+                "index_sha256": "ee75be3d8719d7323a7dc00defee9b8e28cdbab4dad5145416a1ab6452db05af",
+                "source_sha256": "f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a",
+                "complete": true,
+                "file_count": 10065,
+                "bytes": 922221346,
+                "bytes_hashed": 922221346,
+                "seconds": 6.4518
+              },
+              "end": {
+                "available": true,
+                "commit": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
+                "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
+                "tracked_worktree_dirty": false,
+                "index_sha256": "ee75be3d8719d7323a7dc00defee9b8e28cdbab4dad5145416a1ab6452db05af",
+                "source_sha256": "f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a",
+                "complete": true,
+                "file_count": 10065,
+                "bytes": 922221346,
+                "bytes_hashed": 922221346,
+                "seconds": 1.2822
+              },
+              "status": "stable",
+              "reusable": true,
+              "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+            },
+            "checks": [
+              {
+                "name": "source_contracts",
+                "passed": true,
+                "seconds": 0.165
+              },
+              {
+                "name": "field_plow_test",
+                "passed": true,
+                "seconds": 4.979
+              },
+              {
+                "name": "cultivated_field_test",
+                "passed": true,
+                "seconds": 4.759
+              },
+              {
+                "name": "construction_control_test",
+                "passed": true,
+                "seconds": 4.936
+              },
+              {
+                "name": "equipment_workbench_test",
+                "passed": true,
+                "seconds": 4.679
+              },
+              {
+                "name": "r33_06_equipment_model_test",
+                "passed": true,
+                "seconds": 2.329
+              },
+              {
+                "name": "r32_21_resource_area_test",
+                "passed": true,
+                "seconds": 4.628
+              },
+              {
+                "name": "neighbor_barter_contract_test",
+                "passed": true,
+                "seconds": 4.487
+              },
+              {
+                "name": "site_transport_test",
+                "passed": true,
+                "seconds": 7.666
+              },
+              {
+                "name": "settlement_collection_test",
+                "passed": true,
+                "seconds": 4.675
+              },
+              {
+                "name": "far_simulation_test",
+                "passed": true,
+                "seconds": 5.031
+              },
+              {
+                "name": "domestication_campaign_test",
+                "passed": true,
+                "seconds": 45.97
+              },
+              {
+                "name": "save_participants_test",
+                "passed": true,
+                "seconds": 4.727
+              },
+              {
+                "name": "save_slots_test",
+                "passed": true,
+                "seconds": 2.421
+              },
+              {
+                "name": "village_work_snapshot_test",
+                "passed": true,
+                "seconds": 5.529
+              },
+              {
+                "name": "source_integrity",
+                "passed": true
+              }
+            ],
+            "import": [
+              {
+                "name": "source_contracts",
+                "passed": true,
+                "seconds": 0.165
+              },
+              {
+                "name": "import",
+                "passed": true,
+                "seconds": 8.438
+              },
+              {
+                "name": "art_sources",
+                "passed": true,
+                "seconds": 5.177
+              },
+              {
+                "name": "source_integrity",
+                "passed": true
+              }
+            ],
+            "manifest_sha256": "a11115989b756a28d4a637f666e8311900c9c2625994aec02535fc32e2728051",
+            "originals_pending": "history/USER-0007/d4/workshop-focused-originals/"
           }
         }
       ],
-      "next_step": "Freshcurrent180import/art120+same14focused (productionchanged), actualoldgardenprojectcompatibilityprobe usinggenuineNative3bytes, thenNative4current420+priorField1reader whenactualnewpartialexists. Alloriginalnegativeproofsdurable.",
+      "next_step": "Actualmanagedlegacygardenprojectread/load/save usinggenuineNative3bytes thenNative4samecurrentefdafb420; priorField1futureprotection afterrealpartialexists.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1557,7 +1696,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:27:16Z",
+    "updated_at": "2026-12-01T23:30:59Z",
     "last_projection_revision": 131
   }
 }
