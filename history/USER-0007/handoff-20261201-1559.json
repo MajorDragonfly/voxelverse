@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "task": "USER-0007",
+  "at": "2026-12-01T15:59:26.184Z",
+  "main": "d69387053f17065714427500ba18bbd4d5b390a9",
+  "ci": [
+    {
+      "pr": 295,
+      "sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "checked_at": "2026-12-01T15:58:50.648Z",
+      "total": 75,
+      "completed": 69,
+      "gates": [
+        {
+          "name": "Environment render gate",
+          "status": "completed",
+          "result": "success",
+          "app_id": 15368,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676552256/job/142772231623"
+        },
+        {
+          "name": "Project dashboard gate",
+          "status": "completed",
+          "result": "success",
+          "app_id": 15368,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676552025/job/142745897815"
+        }
+      ],
+      "failed": [],
+      "running_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676551734",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676552293"
+      ]
+    },
+    {
+      "pr": 296,
+      "sha": "bd146ef7c7431a59288fdd8206e13cfeebba0b1b",
+      "checked_at": "2026-12-01T15:58:50.649Z",
+      "total": 35,
+      "completed": 23,
+      "gates": [
+        {
+          "name": "Project dashboard gate",
+          "status": "completed",
+          "result": "success",
+          "app_id": 15368,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46678115123/job/142751553313"
+        }
+      ],
+      "failed": [],
+      "running_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46678115055",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46678114467",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46678115057"
+      ]
+    },
+    {
+      "pr": 297,
+      "sha": "06d79be47c2f21f1a21e1a0e6b597ada54b47f4c",
+      "checked_at": "2026-12-01T15:58:50.649Z",
+      "total": 45,
+      "completed": 18,
+      "gates": [
+        {
+          "name": "Project dashboard gate",
+          "status": "queued",
+          "result": null,
+          "app_id": 15368,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46685477386/job/142778150413"
+        },
+        {
+          "name": "Project dashboard gate",
+          "status": "completed",
+          "result": "cancelled",
+          "app_id": 15368,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815204/job/142772131694"
+        }
+      ],
+      "failed": [
+        {
+          "name": "runtime",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815450/job/142778332209"
+        },
+        {
+          "name": "source",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815450/job/142778331784"
+        },
+        {
+          "name": "INT30 medieval-preview",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147416"
+        },
+        {
+          "name": "INT30 shipyard",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147335"
+        },
+        {
+          "name": "INT30 building-templates",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147319"
+        },
+        {
+          "name": "INT30 animal-navigation",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147174"
+        },
+        {
+          "name": "INT30 galaxy-browser",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147160"
+        },
+        {
+          "name": "INT30 owned-animals",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147052"
+        },
+        {
+          "name": "INT30 design-library",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815604/job/142772147049"
+        },
+        {
+          "name": "contracts",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815450/job/142772135682"
+        },
+        {
+          "name": "Project dashboard gate",
+          "result": "cancelled",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815204/job/142772131694"
+        }
+      ],
+      "running_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815450",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46685477558",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46685478110",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46685477386",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815524",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815512",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815319",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815596",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815595",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815493",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815527",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815648",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815530",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815178",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815243",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46683815092"
+      ]
+    },
+    {
+      "pr": 298,
+      "sha": "8637cad728ea113b34d51f73ba4e51e7156dd1a6",
+      "checked_at": "2026-12-01T15:58:50.649Z",
+      "total": 38,
+      "completed": 3,
+      "gates": [
+        {
+          "name": "Project dashboard gate",
+          "status": "completed",
+          "result": "success",
+          "app_id": 15368,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073316/job/142773047361"
+        }
+      ],
+      "failed": [],
+      "running_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073076",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073905",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073948",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684074197",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073126",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684074030",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073998",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073983",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073941",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073950",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073982",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073720",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073227",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073147",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46684073056"
+      ]
+    }
+  ],
+  "note": "CI snapshot includes cancelled earlier #297 jobs and newer running checks; cancelled entries are not accepted gates. No source acceptance until four successful official current-head gates, current base and resolved reviews. All local native engines ended and host locks released.",
+  "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",
+  "evidence": [
+    "history/USER-0007/m6-m7-flint/",
+    "history/USER-0007/m6-m7-freight-balance/",
+    "history/USER-0007/m6-m7-neighbor-barter/"
+  ],
+  "overall_acceptance": "M7 through M10 and physical target-PC acceptance remain open; automation stays enabled."
+}
