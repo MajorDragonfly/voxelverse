@@ -1,0 +1,235 @@
+{
+  "same_approach": "172 m vor dem echten Heimatplatz",
+  "runs": [
+    {
+      "case": "expedition-warm-nest",
+      "engine_trace_sha256": "547026161b73594b568c377fd588c4c17e21f15f710e2393e470d75276e752dc",
+      "summary_sha256": "500a74914eb28c98907c996a39a0c8dc090526aecfba0144a33f40d2ec0eaf99",
+      "seed": 15838,
+      "observations": [
+        {
+          "event": "authentic_confirmation",
+          "stage": "found_tribe",
+          "game_s": 285.707242666691,
+          "wall_s": 73.487,
+          "hp": 94.9999971900667,
+          "hunger": 39.8111062119186,
+          "thirst": 49.2730463000176,
+          "walked_m": 181.823668435914,
+          "confirm_disabled": true,
+          "confirmation_problem": "Ein Gefährte erreicht den Dorfplatz noch nicht. Hole ihn näher heran."
+        },
+        {
+          "event": "authentic_confirmation",
+          "stage": "retry_from_saved_home",
+          "game_s": 289.271615000024,
+          "wall_s": 79.243,
+          "hp": 98.4999971900667,
+          "hunger": 39.0603424723967,
+          "thirst": 48.2037346000175,
+          "walked_m": 185.018148899777,
+          "confirm_disabled": true,
+          "confirmation_problem": "Ein Gefährte erreicht den Dorfplatz noch nicht. Hole ihn näher heran."
+        },
+        {
+          "event": "end",
+          "stage": "retry_from_saved_home",
+          "game_s": 289.271615000024,
+          "wall_s": 79.244,
+          "hp": 98.4999971900667,
+          "hunger": 39.0603424723967,
+          "thirst": 48.2037346000175,
+          "walked_m": 185.018148899777,
+          "passed": false,
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water",
+            "develop",
+            "home"
+          ],
+          "delivery": {},
+          "reload_verified": false,
+          "errors": [
+            "Normal confirmation still unavailable after reaching the anchor: Ein Gefährte erreicht den Dorfplatz noch nicht. Hole ihn näher heran."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "expedition-warm-nest-fixed",
+      "engine_trace_sha256": "443d5d54f8813392d9c247ad21f0e7abca9c6740c1dd8a0586158e99e8d6b0f7",
+      "summary_sha256": "50eec80c8bcc4b6e77cf10a3e3e8f042f9ea7789adc8f5aead819e096b7e49b1",
+      "seed": 15838,
+      "observations": [
+        {
+          "event": "native_ground_wait_start",
+          "stage": "found_tribe",
+          "game_s": 284.739061000026,
+          "wall_s": 70.024,
+          "hp": 94.9999971900667,
+          "hunger": 40.0150343149971,
+          "thirst": 49.563500800018,
+          "walked_m": 183.858845549636,
+          "paused": false,
+          "automatic": true,
+          "enabled": false,
+          "matches_locale": true
+        },
+        {
+          "event": "native_ground_wait_end",
+          "stage": "found_tribe",
+          "game_s": 292.253361484874,
+          "wall_s": 78.811,
+          "hp": 90.4596746094215,
+          "hunger": 38.4322972145154,
+          "thirst": 47.3092106545634,
+          "walked_m": 184.631226974539,
+          "paused": true,
+          "automatic": true,
+          "wall_wait_s": 8.787,
+          "simulation_wait_s": 7.51430048484838,
+          "physics_ticks": 445,
+          "new_preflight_problem": ""
+        },
+        {
+          "event": "authentic_confirmation",
+          "stage": "found_tribe",
+          "game_s": 292.253361484874,
+          "wall_s": 78.862,
+          "hp": 90.4596746094215,
+          "hunger": 38.4322972145154,
+          "thirst": 47.3092106545634,
+          "walked_m": 184.631226974539,
+          "confirm_disabled": false,
+          "confirmation_problem": ""
+        },
+        {
+          "event": "real_delivery",
+          "stage": "wood_delivery",
+          "game_s": 301.678899333359,
+          "wall_s": 97.635,
+          "hp": 90.4596746094215,
+          "hunger": 37.8802972145147,
+          "thirst": 99.585999999998,
+          "walked_m": 184.631226974539
+        },
+        {
+          "event": "end",
+          "stage": "save_and_reload",
+          "game_s": 304.238824111136,
+          "wall_s": 141.088,
+          "walked_m": 184.631226974539,
+          "passed": true,
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water",
+            "develop",
+            "home",
+            "tribe",
+            "gather"
+          ],
+          "delivery": {
+            "amount": 1,
+            "member_id": "object_abb3964b04e163a08ad761b62a583372",
+            "resource": "wood",
+            "sequence": 1,
+            "tribe_id": "tribe_8a908546cce920f4c845f4a6f25137fa"
+          },
+          "reload_verified": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "expedition-warm-nest-paused",
+      "engine_trace_sha256": "c858482452b6cdaebdd9891e341d2b07f44679d18cf02d39a2ed08c3bdcc1bb2",
+      "summary_sha256": "0e2567f7576e717d94b1d6477b33ec38db7e17fdce2ffd024ce314e7925e20f1",
+      "seed": 15838,
+      "observations": [
+        {
+          "event": "native_ground_wait_start",
+          "stage": "found_tribe",
+          "game_s": 284.48935133336,
+          "wall_s": 68.25,
+          "hp": 94.9999971900667,
+          "hunger": 40.0676308021532,
+          "thirst": 49.6384139000184,
+          "walked_m": 181.353070817888,
+          "paused": true,
+          "automatic": true,
+          "enabled": false,
+          "matches_locale": true
+        },
+        {
+          "event": "native_ground_wait_end",
+          "stage": "found_tribe",
+          "game_s": 284.48935133336,
+          "wall_s": 82.168,
+          "hp": 94.9999971900667,
+          "hunger": 40.0676308021532,
+          "thirst": 49.6384139000184,
+          "walked_m": 182.125425815582,
+          "paused": true,
+          "automatic": true,
+          "wall_wait_s": 13.918,
+          "simulation_wait_s": 0.0,
+          "physics_ticks": 815,
+          "new_preflight_problem": ""
+        },
+        {
+          "event": "authentic_confirmation",
+          "stage": "found_tribe",
+          "game_s": 284.48935133336,
+          "wall_s": 82.244,
+          "hp": 94.9999971900667,
+          "hunger": 40.0676308021532,
+          "thirst": 49.6384139000184,
+          "walked_m": 182.125425815582,
+          "confirm_disabled": false,
+          "confirmation_problem": ""
+        },
+        {
+          "event": "real_delivery",
+          "stage": "wood_delivery",
+          "game_s": 294.157395000026,
+          "wall_s": 101.975,
+          "hp": 94.9999971900667,
+          "hunger": 39.5062974688191,
+          "thirst": 99.578999999998,
+          "walked_m": 182.125425815582
+        },
+        {
+          "event": "end",
+          "stage": "save_and_reload",
+          "game_s": 296.924061666692,
+          "wall_s": 144.548,
+          "walked_m": 182.125425815582,
+          "passed": true,
+          "receipts": [
+            "design",
+            "nest",
+            "forest",
+            "water",
+            "develop",
+            "home",
+            "tribe",
+            "gather"
+          ],
+          "delivery": {
+            "amount": 1,
+            "member_id": "object_abb3964b04e163a08ad761b62a583372",
+            "resource": "wood",
+            "sequence": 1,
+            "tribe_id": "tribe_8a908546cce920f4c845f4a6f25137fa"
+          },
+          "reload_verified": true,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

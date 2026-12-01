@@ -1,5 +1,5 @@
 {
-  "scope": "Zwei unabhängige Diagnoseversuche mit neuen geführten Slots am selben Quellstand. Ein dritter Lauf setzt die originale Sicherung des zweiten nach einer Reparatur als regulären Wiederherstellungszweig fort. Der frühere physische Weg bis zum See verlief im regulären Spiel ohne Expeditionskarte (lauf-und-spielstand.json). Der vollständige achtstufige Quellprojekttest prüfte die Aktionen mit gesetzten Stationspositionen (expeditionschecks.json).",
+  "scope": "Zwei neue geführte Slots am Ausgangsstand. Der dritte Lauf setzt die originale Sicherung des zweiten nach einer Reparatur als regulären Wiederherstellungszweig fort. Der vierte, grafische Lauf startet aus der bytegleichen primären Sicherung am Nest und bestätigt das Dorf nach erneutem Laden. Jeder Abschnitt nennt seinen Quellbaum und seine Ausführungsumgebung. Früherer physischer Weg ohne Expeditionskarte: lauf-und-spielstand.json. Unabhängiger Quellprojekttest mit gesetzten Stationspositionen: expeditionschecks.json.",
   "units": "Distanzen in Metern, Zeiten in Sekunden. Ost entspricht positivem x. Die Kampagnenzeit stammt aus dem laufenden Kampagnenzustand. Die Probe erfasst Lade- und Menüzeiten mit ihrer eigenen Wanduhr.",
   "attempts": [
     {
@@ -680,6 +680,102 @@
           "home"
         ],
         "campaign_elapsed_s": 285.23506166668875
+      }
+    },
+    {
+      "id": "grafische-fortsetzung-ab-heimweg",
+      "purpose": "Separater grafischer Schlussabschnitt mit einer isolierten bytegleichen Kopie des primären Nestspielstands aus dem vorigen physischen Lauf. Das reguläre Dorf wurde gegründet, ein Bewohner holte Holz, lagerte es ein und das Dorf wurde über den gespeicherten Slot erneut geöffnet.",
+      "source": {
+        "local_commit": "01fe10079063ed16f02e9bfa02180a2605b96210",
+        "tree": "61f5b3a8e0f253aa31521deaa4ff6783df0b3631",
+        "clean": true
+      },
+      "runtime": {
+        "platform": "Linux, grafischer Software-Renderer",
+        "rendering_method": "gl_compatibility",
+        "locale": "de"
+      },
+      "input": {
+        "origin": "fortsetzung-ab-uferautosave-14",
+        "native_primary_sha256": "ce38ca0305ad0ed507ccdf98a3a0305af9183a7c77daeea19cb6fbe77a5a9127",
+        "input_bytes": 70779,
+        "original_preserved": true,
+        "initial_receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop",
+          "home"
+        ]
+      },
+      "village": {
+        "phase": 1,
+        "receipt": true,
+        "tribal_camera": true,
+        "village_actors": 3,
+        "village_members": 3
+      },
+      "wood_delivery": {
+        "order_accepted": true,
+        "order_kind": "wood",
+        "after_order": {
+          "order": "wood",
+          "cargo": "",
+          "remaining": 48,
+          "stock": 0
+        },
+        "picked_up": {
+          "order": "wood",
+          "cargo": "wood",
+          "remaining": 47,
+          "stock": 0
+        },
+        "delivered": {
+          "order": "wood",
+          "cargo": "",
+          "remaining": 47,
+          "stock": 1
+        },
+        "receipt": {
+          "resource": "wood",
+          "amount": 1,
+          "sequence": 1
+        },
+        "campaign_seconds": 7.06,
+        "physics_seconds": 6.98,
+        "wall_ms": 50970
+      },
+      "after_reload": {
+        "active_camera_under_campaign": true,
+        "header": "Lager am Dorfplatz · 3/6",
+        "residents": 3,
+        "stock": "Holz 1",
+        "same_campaign_as_input": true,
+        "final_save_sha256": "43b95f402b9af66337d139ea809f2e7bfa2b256bfff84dee5131c38778c7c894",
+        "receipts": [
+          "design",
+          "nest",
+          "forest",
+          "water",
+          "develop",
+          "home",
+          "tribe",
+          "gather"
+        ]
+      },
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 202.51,
+      "images_sha256": {
+        "06-confirmation.png": "e2f8538b3ecdc90f7a3b1791fb12df000fd3739f5c53c521301627d1a311f5c1",
+        "07-first-wood.png": "bac5b8520726d71102ffda7a9cd6755e228d8f27f1ccaf873aaef15dfb9768a5",
+        "08-loaded-village.png": "2931052ad0b14711e8e6c834fa46bf94b15461994ec5ba7e7ef555a6efc9e785"
+      },
+      "raw_sha256": {
+        "replay.json": "13fa7a679eaffd6c7912ab08b33daa58e9f3ea4a37bf153f02dea3093441b2b6",
+        "runtime.log": "013525dd488f4f6591f95c67e1b325a55485dc2ce1749efc5f93a33f9d8a5645",
+        "replay_expedition_village.gd": "8878c8130e6034e2f7a5d19733ce53d6823ca4ae61e7ab4bb78b8776b5649ecb"
       }
     }
   ]

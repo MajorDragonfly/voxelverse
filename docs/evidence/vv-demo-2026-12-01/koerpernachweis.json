@@ -1,0 +1,48 @@
+{
+  "before": "a9b09344a425d91ddc37bfc31e838948be9d873c",
+  "after": "74131ad9c4e70d767eb464939290d32159a3c9fa",
+  "species_seed": "4465532981222",
+  "observed_control": {
+    "part": "tail_balance",
+    "property": "parts[4].position.$vector3[1]",
+    "component_binary32": "0xbbf088e3",
+    "historic_text": "-0.00734053691849113",
+    "unconditional_writer_text": "-0.00734053691849112"
+  },
+  "runs": [
+    {
+      "case": "coordinates",
+      "sha256": "b2cc4cfcb7b699471c1115f24658560f37930299778e3900cf9066afb36fe9b7",
+      "marker": []
+    },
+    {
+      "case": "domestic-evidence",
+      "sha256": "8fe5a27a87f6e869792eaffac11f175ab2363968198482ac6a82c1e97b049806",
+      "marker": []
+    },
+    {
+      "case": "witness-first",
+      "sha256": "c22dad5fdfb3edf45c3292236a8cf9db90da42a0078873b8b709cc941698aba3",
+      "marker": [
+        "FROZEN_BODY_SERIALIZATION_PASSED"
+      ],
+      "observed": {
+        "checks": 107,
+        "entries": 16,
+        "old_writer_rejections": 8
+      }
+    },
+    {
+      "case": "witness-new-campaign",
+      "sha256": "19966f27ccefeef6d02c66662f700a099d1becf2f162e1e5ab14c86ac763f78a",
+      "marker": [
+        "FROZEN_BODY_SERIALIZATION_PASSED"
+      ],
+      "observed": {
+        "checks": 107,
+        "entries": 16,
+        "old_writer_rejections": 4
+      }
+    }
+  ]
+}

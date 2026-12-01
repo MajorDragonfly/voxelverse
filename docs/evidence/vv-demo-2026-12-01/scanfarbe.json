@@ -1,0 +1,27 @@
+{
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "weltseed": 15838,
+  "art": {"name": "Korovek · Scavenger", "seed": 47130977, "schlüssel": "species_649ed8fe44ffda0760dab6dac12c204a"},
+  "belohnung": "paint_crystal_bloom",
+  "rot": {
+    "commit": "fcabd077d7919f5e479a2feda4e6dcee86468af0",
+    "befund": "Der Scan schaltete die Farbe frei. Der Bildtest brach beim Zugriff auf das fehlende Kategoriefeld ab und meldete trotzdem acht Ziele. Der Spielstand enthielt vier.",
+    "diagnosespielstand_sha256": "451c71ed398ae626698d0443426cb50a36dfc1f588efc11ec56fa53de230744c"
+  },
+  "grün": {
+    "geprüfter_commit": "512bad783df5e736384b2918b07be2d5d8ccb228",
+    "integrierter_commit": "8ba225a442a168608f40306aad0d0ac060525e18",
+    "ausgangslage": "Vollständiger Vorgängerspielstand einschließlich Regionsdaten. Seine Slotdatei war bytegleich mit der Sicherung des Fehlerfalls.",
+    "vorgängerspielstand_sha256": "1f57ee0535a5cbcc4fa9c096d0bc3ac78cf5d9f82a057ee28f62763f541962f6",
+    "befund": "Einen lebenden Korovek erneut gescannt, seine Farbe über die Studiokarte ausgerüstet und dieselbe Figur im selben Slot neu geladen. Art, Farbanstrich und Entwicklungsziel blieben gespeichert.",
+    "entwurfsrevision": 3,
+    "gespeicherte_ziele": ["design", "nest", "forest", "water", "develop"],
+    "nächstes_ziel": "home",
+    "ergebnis_spielstand_sha256": "3c1b7c5b2b79e681a323a0cf979ff6459008f213ddeb1d7b9dee37584ff57eab",
+    "protokoll_sha256": "fb2acf40b17c7d113990120876e3083e2d0e77b4a8bc3f4a38cdac45fa5ac572"
+  },
+  "abbruchkontrolle": {
+    "befund": "Ein vorzeitig beendetes Szenario ohne verifizierten Dorf-Neustart endete mit Code 1 und ohne Erfolgsmeldung.",
+    "protokoll_sha256": "880e67b1b82135ebce1bf052bb8030ea1ec87bce9fd42286ea8b06364f6aa3c9"
+  }
+}

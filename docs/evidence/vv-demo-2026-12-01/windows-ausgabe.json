@@ -1,0 +1,21 @@
+{
+  "filename": "Voxelverse_Kreaturenexpedition_Windows.zip",
+  "bytes": 45831485,
+  "sha256": "aacfcb2ca8bbe26eb7f3ca896c67d5c8fe5d83195d6e560a2063fc37a47a92f9",
+  "commit": "d3ebb92e26f090a38ab785941174938094f9b401",
+  "tree": "0c5f9fd059960a76feec03b95058b1fe60394e40",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "platform": "Windows x86-64",
+  "build_kind": "windows_release_cross_export",
+  "smoke_scope": "Linux headless / exact Windows PCK / German title / guided world / initial save / continue same slot",
+  "target_pc_acceptance": false,
+  "files": {
+    "Voxelverse/Voxelverse.exe": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+    "Voxelverse/Voxelverse.pck": "1c5a5ddf9beedf971f74f1172ad54c023bba3e244a0bdf4160fd0867ef4374ff",
+    "Voxelverse/Godot-Lizenzhinweise.txt": "6c1a1534657fde3fb5c493b2234fcb0337e01613dacbcd715f77f1f079ab628f",
+    "Voxelverse/Spielanleitung.txt": "76dcfcaaaef47739e5f0738c45f4b4c9a051bf5b53fda39cafe1bb17b642bc1f",
+    "Voxelverse/Buildinfo.json": "cfa9cf1ea3a8eab7db170f0daf2dd13424b685c8b492814b05daf8454b940217"
+  },
+  "pck_entries_checked": 1467,
+  "export_exclude_groups_checked": 12
+}
