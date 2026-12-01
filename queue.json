@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 93,
+  "revision": 94,
   "paused": false,
   "intake_since_utc": "2026-12-01T19:43:38Z",
   "next_task_number": 8,
@@ -641,6 +641,21 @@
             "scope": "Ownership-specific card read-onlyrefresh + meaningfulDEENowned/nonownedpause regression; no engine proof yet. Will validate finalcombinedcode instead of duplicating standalonefulltest."
           }
         }
+      },
+      "combined_craft_candidate": {
+        "head": "e5140e9e15b59fe95e4b68591ff39c9403693d46",
+        "tree": "4b2ecbe71e9570f10d6bb117c24aea6137963b47",
+        "branch": "agent/r4-bench-common",
+        "worktree": "run4-bench-common",
+        "common_parent": "749181de322d8331849623ea3cb5f056b2afc4fe",
+        "workbench_input": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+        "guidance_fix": "f8bbc1c6fa91ac2247371a96c8c61e59786c2efe",
+        "full_inventory": "10042trackedfiles/0missing; clean; no engine/importyet",
+        "static": "304tests/18contracts/2804messages/2languages; hygienePASS,251Python toolingtestsPASS(7skip)",
+        "source_bundle": "history/USER-0007/run4/combined-code-e514.bundle",
+        "source_bundle_sha256": "cccf1d09c4f21a0c0798b29afb92a4d00f4afb6ea5ace3511e6f8779ebe6c96a",
+        "acceptance": "UNTESTEDintegration. Metadatareviewchildpending. AfterbenchHOSTEND/frozenmetadata/rootcheckpoint onefreshcombinedimport+2guidanceheadless+originalUI14/world22native unchanged900 each. Actualbenchcombinedsphere420proofthenfullcurrentCI/four officialgates/reviews+expectedmerge.",
+        "guidance_harness_sha256": "3d18b45561e5a35947d108195250f88b499ccd160e5643af8a6ba005f0c2b16a"
       }
     }
   ],

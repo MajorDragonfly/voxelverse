@@ -1,0 +1,68 @@
+{
+  "package": "USER-0007 M6/M7 workbench/common source integration",
+  "commit": "e5140e9e15b59fe95e4b68591ff39c9403693d46",
+  "tree": "4b2ecbe71e9570f10d6bb117c24aea6137963b47",
+  "parents": [
+    "dd277e40244e3bfd70254e2effe3162f9a055a31",
+    "f8bbc1c6fa91ac2247371a96c8c61e59786c2efe"
+  ],
+  "common_source": "749181de322d8331849623ea3cb5f056b2afc4fe",
+  "workbench_source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
+  "guidance_source": "f8bbc1c6fa91ac2247371a96c8c61e59786c2efe",
+  "worktree": "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+  "branch": "agent/r4-bench-common",
+  "changed_paths": [
+    "docs/MODULE_CONTRACTS.md",
+    "localization/catalog.json",
+    "localization/de.po",
+    "localization/en.po",
+    "tests/equipment_workbench_test.gd",
+    "tests/equipment_workbench_test.gd.uid",
+    "tests/equipment_workbench_world_test.gd",
+    "tests/equipment_workbench_world_test.gd.uid",
+    "tests/int30_tribal_guidance_ui_test.gd",
+    "tests/r33_06_equipment_lifecycle_test.gd",
+    "tests/r33_06_equipment_model_test.gd",
+    "tests/r33_06_equipment_ui_test.gd",
+    "tools/validate_godot.py",
+    "tools/validation/contracts.json",
+    "ui/tribe/resident_details_panel.gd",
+    "ui/tutorial/tribal_guidance_card.gd",
+    "world/domestication/campaign_domestication.gd",
+    "world/tribe/neighbors/neighbor_barter.gd",
+    "world/tribe/neighbors/neighbor_state.gd",
+    "world/tribe/resident_equipment_binding.gd",
+    "world/tribe/resident_equipment_binding.gd.uid",
+    "world/tribe/resident_equipment_model.gd",
+    "world/tribe/resident_equipment_runtime.gd",
+    "world/tribe/resource_area_model.gd",
+    "world/tribe/resource_area_runtime.gd",
+    "world/tribe/settlement_collection.gd",
+    "world/tribe/transport/site_transport_state.gd",
+    "world/tribe/tribe_controller.gd",
+    "world/tribe/tribe_state.gd",
+    "world/tribe/village_economy.gd",
+    "world/tribe/village_simulation.gd",
+    "world/tribe/village_work.gd"
+  ],
+  "clean": true,
+  "inventory": {
+    "tracked": 10042,
+    "missing": [],
+    "sparse": "false"
+  },
+  "static_checks": {
+    "catalog": "2804 messages / 2 languages PASS",
+    "contract_registry": "304 tests / 18 contracts PASS",
+    "hygiene": "PASS after exact HEAD boundary restored and full materialization",
+    "tooling_unittest": "251 tests / 7 skipped / 24.972s / PASS",
+    "validation_plan": "full 304/304 and main/runtime required; plan only"
+  },
+  "conflict_resolution": "Three localization files only; canonical catalog merged by message key with three-way existing-value resolution, all common and workbench keys retained; existing generator rebuilt PO once. Remaining runtime/registry changes auto-merged and read directly.",
+  "limits": [
+    "UNTESTED integration: no Godot/headless/import/native run in this task",
+    "All six generated central metadata files unchanged",
+    "No remote ref/GitHub writes or main merge",
+    "Branch proofs do not establish combined-source runtime acceptance"
+  ]
+}
