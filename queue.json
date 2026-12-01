@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 76,
+  "revision": 77,
   "paused": false,
-  "intake_since_utc": "2026-12-01T18:14:05.695Z",
+  "intake_since_utc": "2026-12-01T18:31:33.758Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,13 +40,13 @@
       "pr": 299,
       "checkpoint": "M6/M7: EndlicherNachbarhandel PR298 nach49/49Checks undvieroffiziellenGates tatsächlichals2cac11e/Tree4071340inmainintegriert undElterngeprüft. Spieler kann vorhandenesHolzphysischgegenvorhandeneNahrungtauschenundheimbringen. AktiverWerkzeugstandPR299weiteroffen; dessenabgeleiteterINT30-Nativwelttestüberschreibt_RunundübersprangdieechteFlintvorbereitung. KonkreterEin-Datei-Fix5269fea/Tree8bc58e lokalgesichert, gezieltefrischeImport-/Weltprüfungläuft; keineursprünglichenStufen/Budgetsabgeschwächt. NeueMainbasiswirdnachisolierterPrüfungintegriert. GanzeKampagneM7–M10/ZielPCbleibenoffen.",
       "blocker": null,
-      "updated_at": "2026-12-01T18:26:19.998Z",
+      "updated_at": "2026-12-01T18:32:01.667Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6/M7",
-      "stage_goal": "Ersten Werkzeugbau an echte Holz-/Feuersteinlieferung anschließen; bezahlte Altprojekte und Zukunftsschutz erhalten.",
+      "stage_goal": "Gemeinsame M6/M7-Werkzeug-/Transport-/Frachtabnahme abschließen; unabhängig erste echte persönliche Handwerksarbeit auf vorhandener Werkbank ermöglichen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -347,6 +347,17 @@
             "originals": "history/USER-0007/run3/pr299-native-guidance-original-manifest.json",
             "native_current_tree_pending": true
           }
+        },
+        {
+          "id": "M7-WORKBENCH-01",
+          "status": "in_progress",
+          "goal": "Vorhandene persönliche Ausrüstung als echte begrenzte Bewohnerarbeit am Lager/Werkbank herstellen statt sofortigen Gegenstand erzeugen; bestehenden Inventar-/ID-/Rezept-/Savevertrag erhalten.",
+          "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+          "branch": "agent/m7-workbench-craft-run3",
+          "owner": "queue/workbench_craft",
+          "validation": "Noch keine Code-/Engineabnahme. Bestehender Instantpfad anhand aktuellem Modell/Runtime konkret gelesen; enger Anschluss an vorhandene Arbeits-/Exklusivitäts-/Persistenzverträge wird umgesetzt, keine neueEpoche oder zweitenBestände.",
+          "testcase": "Realer verfügbarer Bewohner startet am vorhandenen Werkbankpunkt; keineInstantfertigstellung, PauseohneFortschritt, eindeutigerbestehenderGegenstand, Abbruch/Materialerhalt, echterSave/NeustartimZwischenstand+Weiterarbeit, fertigerReloadohneDuplikat, Savefehlerrollback undZukunftsschutz.",
+          "next": "Konkreten kleinsten kohärenten Vertrag umsetzen undQuellcommit/Tree früh sichern; bei grundlegender Vertragsgrenze exaktenBefund sichern. Engineprüfung seriell nach299/296/297-Hostslot."
         }
       ],
       "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",
