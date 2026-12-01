@@ -8,6 +8,8 @@ const Home = preload("res://world/home_group/home_group_state.gd")
 const Keys = preload("res://core/input_preferences.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Atlas = preload("res://ui/world_map/atlas_presentation.gd")
+const Registry = preload("res://core/campaign/body_registry.gd")
+const Economy = preload("res://world/tribe/village_economy.gd")
 const Journal = preload("res://ui/discovery/journal_presentation.gd")
 
 var route := Route.new()
@@ -22,6 +24,8 @@ var scan_complete: bool = false
 var available_part: String = ""
 var development_dirty: bool = true
 var card: Dictionary = {}
+var return_planet: int = -1
+var delivery_notice_until: int = 0
 
 func _init(owner: CanvasLayer) -> void:
 	guide = owner
@@ -50,6 +54,8 @@ func bind(next_player: Node, next_tribe: Node) -> void:
 		if is_instance_valid(tribe): tribe.community_event.connect(_work)
 
 func invalidate() -> void:
+	return_planet = -1
+	delivery_notice_until = 0
 	viewed_body = ""
 	scan_complete = false
 	available_part = ""
@@ -66,9 +72,13 @@ func _live() -> bool:
 	return is_instance_valid(player) and guide._live_session() and not guide.get_tree().paused \
 		and guide._saves.guidance.expedition_active() and player.has_method("location")
 
-func _record(step: String) -> void:
-	if guide._saves.guidance.complete_expedition_step(step):
-		guide._saves.schedule_autosave(0.3)
+func _record(step: String) -> bool:
+	if not guide._saves.guidance.complete_expedition_step(step): return false
+	guide._saves.schedule_autosave(0.3)
+	return true
+
+func announcing_delivery() -> bool:
+	return delivery_notice_until > Time.get_ticks_msec()
 
 func _route_body() -> Dictionary:
 	var body: Dictionary = state.get_current_body_record()
@@ -80,18 +90,25 @@ func _route_body() -> Dictionary:
 
 func observe() -> void:
 	card = {}
+	return_planet = -1
 	if not _live(): return
-	var body: Dictionary = _route_body()
-	if body.is_empty(): return
 	var progress = guide._saves.guidance
+	if progress.expedition_done("gather"): return
 	if int(state.current_phase) == 1:
-		if is_instance_valid(tribe) and tribe.is_active():
-			var village: Dictionary = tribe.village()
-			if village.get("members", []).size() >= 3 and not str(village.get("id", "")).is_empty():
-				_record("tribe")
-				_tribal_card(village)
+		var founding: Dictionary = _founding_receipt()
+		if founding.is_empty(): return
+		_record("tribe")
+		if not progress.expedition_guiding(): return
+		if founding.body_id != state.active_body_id:
+			_return_card(state.campaign.data.bodies.get(founding.body_id, {}))
+		elif is_instance_valid(tribe) and tribe.is_active():
+			_tribal_card(tribe.village())
 		return
 	if int(state.current_phase) != 0: return
+	var body: Dictionary = _route_body()
+	if body.is_empty():
+		_return_card(Registry.by_seed(state.campaign.data, Progress.EXPEDITION_SEED, state.active_system_id))
+		return
 	var here: Dictionary = player.location()
 	var home: Node = guide._home
 	if is_instance_valid(home) and home.can_use_panel() and player.global_position.distance_to(home.home_position()) <= Route.HOME_RANGE \
@@ -107,6 +124,19 @@ func observe() -> void:
 	if development_dirty and not progress.expedition_done("develop"):
 		_observe_development(body)
 	_present_creature(progress.expedition_step(), body, here)
+
+func _founding_receipt() -> Dictionary:
+	for receipt: Dictionary in state.campaign.data.completed_transitions.values():
+		if receipt.get("from") == 0 and receipt.get("to") == 1 and receipt.get("confirmed") == true \
+				and not str(receipt.get("body_id", "")).is_empty() and not str(receipt.get("tribe_id", "")).is_empty():
+			return receipt
+	return {}
+
+func _return_card(body: Dictionary) -> void:
+	if not guide._saves.guidance.expedition_guiding() or body.get("id") == state.active_body_id or not body.get("visit", {}).has("planet_index"): return
+	return_planet = int(body.visit.planet_index)
+	var step: String = guide._saves.guidance.expedition_step()
+	card = {"heading": heading(), "title": Text.text("DEMO_STEP_" + step.to_upper()), "hint": hint(step), "footer": Text.text("GUIDE_FOOTER")}
 
 func _drink(point: Vector3) -> void:
 	if not _live() or int(state.current_phase) != 0 or _route_body().is_empty(): return
@@ -139,7 +169,8 @@ func _observe_development(body: Dictionary) -> void:
 
 func _work(kind: StringName, details: Dictionary) -> void:
 	if kind != &"delivery" or details.get("resource") != "wood" or details.get("amount") != 1: return
-	if not _live() or int(state.current_phase) != 1 or not is_instance_valid(tribe) or not tribe.is_active() or _route_body().is_empty(): return
+	if not _live() or int(state.current_phase) != 1 or not is_instance_valid(tribe) or not tribe.is_active(): return
+	if _founding_receipt().get("body_id") != state.active_body_id: return
 	var village: Dictionary = tribe.village()
 	if details.get("tribe_id") != village.get("id") or int(village.get("delivered", 0)) <= 0 \
 			or details.get("sequence") != village.delivered or int(village.stock.get("wood", 0)) <= 0: return
@@ -149,7 +180,10 @@ func _work(kind: StringName, details: Dictionary) -> void:
 	if resident.get("order") != "wood" or resident.get("cargo") != "" or resident.get("stage") != "outbound": return
 	if Home.distance(resident.position, village.anchor) > 3.0: return
 	_record("tribe")
-	_record("gather")
+	var was_guiding: bool = guide._saves.guidance.expedition_guiding()
+	if _record("gather") and was_guiding:
+		delivery_notice_until = Time.get_ticks_msec() + 5000
+		tribe.panel.set_guidance(Text.text("DEMO_ROUTE_FINISHED"), heading())
 
 func heading() -> String:
 	var progress = guide._saves.guidance
@@ -159,6 +193,8 @@ func heading() -> String:
 	return Text.format_text("GUIDE_CARD_COUNT", {"chapter": Text.text("DEMO_ROUTE_TITLE"), "done": count, "total": Progress.EXPEDITION_STEPS.size()})
 
 func hint(step: String) -> String:
+	if return_planet >= 0:
+		return Text.format_text("DEMO_RETURN_PLANET", {"travel": Text.text("PT17_TRAVEL_CHOOSE"), "planet": Text.text("PT17_TRAVEL_PLANET") % (return_planet + 1)})
 	match step:
 		"water": return Text.format_text("DEMO_HINT_WATER", {"interact": Keys.binding_label("primary_action")})
 		"develop":
@@ -173,7 +209,7 @@ func hint(step: String) -> String:
 	return Text.text("DEMO_HINT_" + step.to_upper())
 
 func _present_creature(step: String, body: Dictionary, here: Dictionary) -> void:
-	if step.is_empty() or guide._saves.guidance.data.skipped: return
+	if step.is_empty() or not guide._saves.guidance.expedition_guiding(): return
 	var destination: Dictionary = route.target(step, body)
 	if step == "develop" and not scan_complete:
 		var scene: Node = player.get_parent()
@@ -195,14 +231,16 @@ func _present_creature(step: String, body: Dictionary, here: Dictionary) -> void
 
 func _tribal_card(village: Dictionary) -> void:
 	if not is_instance_valid(tribe.panel): return
-	if guide._saves.guidance.data.tribal.skipped:
-		tribe.panel.set_guidance("", "")
-		return
 	var step: String = guide._saves.guidance.expedition_step()
 	var detail: String = hint(step)
 	if step == "gather":
 		for resident: Dictionary in village.members:
-			if resident.order == "wood":
+			if resident.order != "wood": continue
+			if resident.blocked:
+				detail = Text.text("TG_BLOCKED_NEXT")
+			elif resident.cargo.is_empty() and int(Economy.source(village, resident, "wood").get("remaining", 0)) <= 0:
+				detail = Text.text("TG_ASSIGNED_SOURCE_EMPTY_NEXT")
+			else:
 				detail = Text.text("DEMO_HINT_DELIVERY")
-				break
+			break
 	tribe.panel.set_guidance(detail, heading())

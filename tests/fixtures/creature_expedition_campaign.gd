@@ -31,6 +31,7 @@ func _run() -> void:
 	saves.autosave_enabled = false
 	tree.change_scene_to_file(flow.TITLE_SCENE)
 	await tree.scene_changed
+	if "--capture" in OS.get_cmdline_user_args(): print("EXPEDITION_CAPTURE_LOCALE ", TranslationServer.get_locale())
 	var ordinary: String = saves.create_slot("Ordinary seed 15838", 15838, Cube.MODE)
 	if _check(not ordinary.is_empty() and not saves.guidance.expedition_active(),
 			"An ordinary slot with the same seed must remain independent of expedition guidance."):
@@ -75,6 +76,7 @@ func _expedition() -> void:
 	if not _check(home_result.ok and home.group_state().members.size() == 2, "Home setup failed: " + str(home_result)): return
 	guide._process(0.6)
 	_expect(not _done("home") and not _done("forest"), "Starting at a home completed the return or the forest.")
+	if not await _early_handoff_help(): return
 	if not await _card_for("forest"): return
 	# The start is within five metres of the nest; the measured forest lies
 	# 729.4 metres away. Check the displayed distance, independently of guide data.
@@ -88,6 +90,25 @@ func _expedition() -> void:
 	if not await _place(start_address) or not await _reached("home"): return
 	if not await _village_and_delivery(): return
 	await _resume()
+
+func _early_handoff_help() -> bool:
+	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
+	await _until(func() -> bool: return tribe.blockers().is_empty(), 20000)
+	if not _check(tribe.panel.open_confirmation() and not tribe.panel.confirm.disabled, "Early founding was blocked by the optional route."): return false
+	var detail: String = tribe.panel._detail.text
+	var progress = saves.guidance
+	if not _check(detail.contains(tr("DEMO_STEP_FOREST")) and detail.contains(tr("DEMO_STEP_DEVELOP")) and not detail.contains(tr("DEMO_STEP_DESIGN")),
+			"Early confirmation did not list just the remaining creature goals."): return false
+	if not _activate(tribe.panel.cancel): return false
+	flow.toggle_pause()
+	if not _activate(flow.find_child("PauseFirstSteps", true, false)) or not _activate(flow.find_child("LeaveExpeditionHints", true, false)): return false
+	if not _check(not progress.expedition_guiding() and state.current_phase == 0 and saves.save_path == slot and not _done("tribe"),
+			"Leaving guided play switched campaign or phase."): return false
+	flow.toggle_pause()
+	if not _activate(flow.find_child("PauseFirstSteps", true, false)): return false
+	if not _check(flow.find_child("GuideChapter_explore", true, false) != null, "Leaving the route hid the ordinary creature help."): return false
+	if not _activate(flow.find_child("ResumeExpeditionHints", true, false)): return false
+	return _check(progress.expedition_guiding() and progress.expedition_step() == "forest", "Resume lost the creature route position.")
 
 func _design() -> bool:
 	if not await _open_studio(): return false
@@ -251,6 +272,11 @@ func _resume() -> void:
 			"Loading the slot lost the residents, the previously delivered wood or the campaign identity.")
 	for id: String in STEPS: _expect(_done(id), "Loading the campaign lost its receipt for " + id)
 	_expect(saves.guidance.expedition_step().is_empty(), "The completed route reopened after loading.")
+	flow.resume()
+	flow.toggle_pause()
+	if not _activate(flow.find_child("PauseFirstSteps", true, false)): return
+	if not _check(flow.find_child("GuideChapter_tribe_view", true, false) != null
+			and flow.find_child("ResumeExpeditionHints", true, false) == null, "Completed route suppressed standard tribal help on reload."): return
 	flow.resume()
 	await _capture("08-loaded-village")
 	flow.return_to_title()

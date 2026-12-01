@@ -114,9 +114,19 @@ func _check_expedition_model() -> void:
 	var saved: Dictionary = guide.export_state()
 	guide.reset(true)
 	guide.begin_expedition()
+	guide.complete_expedition_step("nest")
+	guide.set_expedition_hints(false)
+	guide.import_state(Atomic.parse_dictionary(JSON.stringify(guide.export_state())))
+	_expect(not guide.expedition_guiding() and guide.tribal_step() == "tribe_camera" and guide.expedition_done("nest"),
+		"Leaving the route must survive reloading without suppressing ordinary tribal help")
 	guide.complete_expedition_step("tribe")
+	_expect(not guide.expedition_guiding() and guide.unfinished_creature_stops() == ["design", "forest", "water", "develop", "home"],
+		"Early handoff reopened disabled hints or marked missing creature goals as achieved")
+	guide.set_expedition_hints(true)
+	_expect(guide.expedition_guiding(), "Could not resume guided gathering")
 	_expect(guide.expedition_step() == "gather" and guide.complete_expedition_step("gather"), "Early confirmed tribe lost the handoff")
-	_expect(guide.expedition_step().is_empty() and not guide.expedition_done("home"), "Early handoff fabricated earlier work")
+	_expect(not guide.expedition_guiding() and guide.expedition_step().is_empty() and not guide.expedition_done("home")
+		and guide.tribal_step() == "tribe_camera", "First delivery failed to return ordinary help or fabricated earlier work")
 	for future: Dictionary in [{"schema": 5, "progress": {}, "unfamiliar": [8]}, {"schema": 4, "progress": {}, "expedition": {"schema": 2, "completed": ["alien"]}}]:
 		guide.import_state(future)
 		guide.begin_expedition()

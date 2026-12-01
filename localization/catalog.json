@@ -13744,8 +13744,8 @@
     },
     {
       "key": "DEMO_ROUTE_FINISHED",
-      "de": "Das Holz ist eingelagert. Du kannst mit deinem Stamm in dieser Welt weiterspielen.",
-      "en": "The wood is in storage. You can keep playing with your tribe in this world."
+      "de": "Die erste Holzlieferung ist angekommen. Du kannst mit deinem Stamm in dieser Welt weiterspielen.",
+      "en": "Your first load of wood arrived. You can keep playing with your tribe in this world."
     },
     {
       "key": "DEMO_ROUTE_BEARING",
@@ -13781,6 +13781,26 @@
       "key": "DEMO_HINT_TRIBE",
       "de": "Rufe beide Gefährten mit N heim. Öffne über Esc → Erste Schritte den Stammeswechsel und bestätige ihn.",
       "en": "Press N to call both companions home. Open Tribal age from Esc → First steps, then confirm."
+    },
+    {
+      "key": "DEMO_EARLY_TRIBE",
+      "de": "Mit der Bestätigung überspringst du diese offenen Kreaturenziele. Wähle „{cancel}“, um sie zuerst zu spielen.\n{steps}",
+      "en": "Founding your tribe now skips these unfinished creature goals. Choose “{cancel}” to play them first.\n{steps}"
+    },
+    {
+      "key": "DEMO_ROUTE_SKIPPED_STEP",
+      "de": "{step} · Beim Stammeswechsel übersprungen",
+      "en": "{step} · Skipped when founding the tribe"
+    },
+    {
+      "key": "DEMO_LEAVE_ROUTE",
+      "de": "Mit der normalen Spielhilfe weiterspielen",
+      "en": "Continue with the regular game guide"
+    },
+    {
+      "key": "DEMO_RETURN_PLANET",
+      "de": "Öffne im Pausenmenü „{travel}“ und wähle für dieses Ziel „{planet}“.",
+      "en": "Open “{travel}” from the pause menu and select “{planet}” for this objective."
     }
   ]
 }

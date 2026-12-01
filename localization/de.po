@@ -8245,7 +8245,7 @@ msgid "DEMO_HINT_DELIVERY"
 msgstr "Dein Bewohner sammelt Holz und bringt es zum Lager. Lass das Spiel weiterlaufen."
 
 msgid "DEMO_ROUTE_FINISHED"
-msgstr "Das Holz ist eingelagert. Du kannst mit deinem Stamm in dieser Welt weiterspielen."
+msgstr "Die erste Holzlieferung ist angekommen. Du kannst mit deinem Stamm in dieser Welt weiterspielen."
 
 msgid "DEMO_ROUTE_BEARING"
 msgstr "{direction} · {distance}"
@@ -8267,3 +8267,15 @@ msgstr "Routenhinweise einschalten"
 
 msgid "DEMO_HINT_TRIBE"
 msgstr "Rufe beide Gefährten mit N heim. Öffne über Esc → Erste Schritte den Stammeswechsel und bestätige ihn."
+
+msgid "DEMO_EARLY_TRIBE"
+msgstr "Mit der Bestätigung überspringst du diese offenen Kreaturenziele. Wähle „{cancel}“, um sie zuerst zu spielen.\n{steps}"
+
+msgid "DEMO_ROUTE_SKIPPED_STEP"
+msgstr "{step} · Beim Stammeswechsel übersprungen"
+
+msgid "DEMO_LEAVE_ROUTE"
+msgstr "Mit der normalen Spielhilfe weiterspielen"
+
+msgid "DEMO_RETURN_PLANET"
+msgstr "Öffne im Pausenmenü „{travel}“ und wähle für dieses Ziel „{planet}“."

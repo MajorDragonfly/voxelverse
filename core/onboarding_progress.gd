@@ -86,6 +86,10 @@ func import_state(value: Variant) -> void:
 				if (amount_value is float or amount_value is int) and is_finite(float(amount_value)):
 					data.tribal.progress[step] = clampf(float(amount_value), 0.0, tribal_goal(step))
 
+	# Initial guided saves reused the current chapter's skip switch.
+	if _expedition_supported and not data.expedition.has("hints_hidden") and (data.skipped or data.tribal.skipped):
+		data.expedition.hints_hidden = true
+
 func export_state() -> Dictionary:
 	return data.duplicate(true)
 
@@ -93,7 +97,7 @@ func supported() -> bool:
 	return data.get("schema") == TRIBAL_SCHEMA or _expedition_supported
 
 static func _valid_expedition(value: Variant) -> bool:
-	if not value is Dictionary or not value.get("completed") is Array:
+	if not value is Dictionary or not value.get("completed") is Array or not value.get("hints_hidden", false) is bool:
 		return false
 	var revision: Variant = value.get("schema")
 	if not (revision is int or revision is float) or revision != 1:
@@ -114,7 +118,7 @@ func begin_expedition() -> void:
 	if not supported() or expedition_active():
 		return
 	data.schema = SCHEMA
-	data.expedition = {"schema": 1, "completed": []}
+	data.expedition = {"schema": 1, "completed": [], "hints_hidden": false}
 	_expedition_supported = true
 
 func expedition_active() -> bool:
@@ -122,6 +126,20 @@ func expedition_active() -> bool:
 
 func expedition_done(step: String) -> bool:
 	return expedition_active() and step in data.expedition.completed
+
+func expedition_guiding() -> bool:
+	return expedition_active() and not data.expedition.get("hints_hidden", false) and not expedition_done("gather")
+
+func set_expedition_hints(enabled: bool) -> void:
+	if expedition_active(): data.expedition.hints_hidden = not enabled
+
+func unfinished_creature_stops() -> Array[String]:
+	var missing: Array[String] = []
+	if expedition_active():
+		for step: String in EXPEDITION_STEPS:
+			if step in ["tribe", "gather"]: break
+			if not expedition_done(step): missing.append(step)
+	return missing
 
 func expedition_step() -> String:
 	if not expedition_active():

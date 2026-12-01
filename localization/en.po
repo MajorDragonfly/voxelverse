@@ -8245,7 +8245,7 @@ msgid "DEMO_HINT_DELIVERY"
 msgstr "Your resident is gathering wood and taking it to storage. Keep the simulation running."
 
 msgid "DEMO_ROUTE_FINISHED"
-msgstr "The wood is in storage. You can keep playing with your tribe in this world."
+msgstr "Your first load of wood arrived. You can keep playing with your tribe in this world."
 
 msgid "DEMO_ROUTE_BEARING"
 msgstr "{direction} · {distance}"
@@ -8267,3 +8267,15 @@ msgstr "Show route hints"
 
 msgid "DEMO_HINT_TRIBE"
 msgstr "Press N to call both companions home. Open Tribal age from Esc → First steps, then confirm."
+
+msgid "DEMO_EARLY_TRIBE"
+msgstr "Founding your tribe now skips these unfinished creature goals. Choose “{cancel}” to play them first.\n{steps}"
+
+msgid "DEMO_ROUTE_SKIPPED_STEP"
+msgstr "{step} · Skipped when founding the tribe"
+
+msgid "DEMO_LEAVE_ROUTE"
+msgstr "Continue with the regular game guide"
+
+msgid "DEMO_RETURN_PLANET"
+msgstr "Open “{travel}” from the pause menu and select “{planet}” for this objective."

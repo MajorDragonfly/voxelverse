@@ -490,6 +490,13 @@ func _refresh_confirmation_text() -> void:
 	# Re-render the captured outcome, never prepare/retry a transition on locale change.
 	cancel.text = Text.text("TRIBE_AGE_CANCEL" if _confirmation_error.is_empty() else "TRIBE_AGE_RETURN")
 	_detail.text = Text.text("TRIBE_AGE_DETAIL")
+	var progress = get_node("/root/SaveGameService").guidance
+	if progress.expedition_guiding() and _confirmation_problem.is_empty() and _confirmation_error.is_empty():
+		var remaining := PackedStringArray()
+		for step: String in progress.unfinished_creature_stops():
+			remaining.append(Text.text("DEMO_STEP_" + step.to_upper()))
+		if not remaining.is_empty():
+			_detail.text = Text.format_text("DEMO_EARLY_TRIBE", {"steps": " · ".join(remaining), "cancel": cancel.text}) + "\n\n" + _detail.text
 	if not _confirmation_problem.is_empty():
 		_detail.text = Text.format_text("TRIBE_AGE_BLOCKED", {"reason": Presentation.legacy_status(_confirmation_problem)})
 	if not _confirmation_error.is_empty():
