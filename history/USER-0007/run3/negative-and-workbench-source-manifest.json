@@ -1,0 +1,24 @@
+{
+  "archives": [
+    {
+      "name": "run3-flint-negative-originals.tar.gz",
+      "bytes": 891018,
+      "chars": 1188024,
+      "sha256": "3f5b1e58dfbc59429e03503d1b008590e84d021a976a0afbd40e544d327d7ce3",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-flint-negative-originals.tar.gz.b64",
+      "blob": "453a18eb6ba11eb6ac2ed7b25cccacd03d13d962"
+    },
+    {
+      "name": "run3-workbench-6b-source.bundle",
+      "bytes": 20115,
+      "chars": 26820,
+      "sha256": "18fc398d637b7fdac4beecbf0bb648822fd5a6e4c75222bf10af80dc0359e9af",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-workbench-6b-source.bundle.b64",
+      "blob": "0bb770e86e522fa05e1a47dc29515268c0f3fc17"
+    }
+  ],
+  "bench_commit": "6b5f14a8a6b63d14a26753f24c2cce4f787ac9db",
+  "bench_tree": "62d6280b5a9bac68164a94d93b30a97a902cc655",
+  "bench_base": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+  "bundle_heads": "6b5f14a8a6b63d14a26753f24c2cce4f787ac9db refs/heads/agent/m7-workbench-craft-run3\n"
+}
