@@ -121,6 +121,13 @@ func get_current_player_chunk() -> Vector2i:
 	return current_player_chunk
 
 
+func has_terrain_floor_at(point: Vector3) -> bool:
+	var chunk: Node3D = loaded_chunks.get(_world_position_to_chunk(point))
+	if chunk == null: return false
+	var ray := PhysicsRayQueryParameters3D.create(point + Vector3.UP, point - Vector3.UP, 1)
+	return get_world_3d().direct_space_state.intersect_ray(ray).get("collider") == chunk
+
+
 func refresh_streaming() -> void:
 	if world_initialized:
 		_plan_streaming()

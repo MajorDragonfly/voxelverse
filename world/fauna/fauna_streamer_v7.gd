@@ -62,6 +62,7 @@ func _bind_runtime_services() -> void:
 func _spawn_one_creature() -> void:
 	if not DomesticFauna.Catalog.eligible(get_node("/root/GameState").get_current_body()):
 		return
+	var terrain := get_tree().get_first_node_in_group(&"world_manager") as WorldManager
 	var random := RandomNumberGenerator.new()
 	random.seed = (
 		WorldGenerator.get_world_seed()
@@ -115,6 +116,10 @@ func _spawn_one_creature() -> void:
 		var saved: Dictionary = get_node("/root/ProgressionService").get_saved_creature_encounter(object_id)
 		if saved.get("dead", false) and float(saved.get("carcass_food", 0.0)) <= 0.0:
 			continue
+		var ground := Vector3(world_x, WorldGenerator.get_visual_terrain_height(world_x, world_z), world_z)
+		# A generated height can exist before its streamed chunk has a physical floor.
+		if terrain != null and not saved.has("habitat") and not terrain.has_terrain_floor_at(ground):
+			continue
 		var species_entry: Dictionary
 		if saved.has("habitat"):
 			species_entry = saved["habitat"].duplicate(true)
@@ -149,11 +154,7 @@ func _spawn_one_creature() -> void:
 		creature.set_meta("species_seed", species_seed)
 		creature.set_meta("ecological_role", role)
 		add_child(creature)
-		creature.global_position = Vector3(
-			world_x,
-			WorldGenerator.get_visual_terrain_height(world_x, world_z) + 0.9,
-			world_z
-		)
+		creature.global_position = ground + Vector3.UP * 0.9
 		_active_fauna.append(creature)
 		preload("res://world/fauna/legacy_population_state.gd").capture(creature)
 		return
