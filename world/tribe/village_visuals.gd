@@ -4,6 +4,7 @@ extends Node3D
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
+const Field = preload("res://world/tribe/cultivated_field.gd")
 const WorkMotion = preload("res://world/tribe/village_work_motion.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
@@ -66,6 +67,7 @@ func rebuild(data: Dictionary) -> void:
 	var view := {"id": data.id, "anchor": data.anchor, "deposits": data.deposits,
 		"stations": data.economy.stations, "incoming": data.economy.incoming,
 		"garden": data.garden, "project": data.project, "tools": data.tools,
+		"soil": Field.work(data).map(func(seconds: float) -> int: return floori(seconds / Field.WORK_SECONDS * 4.0)),
 		"pens": data.husbandry.pens, "records": data.husbandry.records}
 	if _drawn_state == view and get_child_count() > 0:
 		return
@@ -96,6 +98,13 @@ func rebuild(data: Dictionary) -> void:
 			_box(location + Vector3(0, 0.08, 0), Vector3(1.8, 0.16, 1.8), Color("634933"))
 			for side in [-1, 1]:
 				_box(location + Vector3(side * 0.95, 0.16, 0), Vector3(0.12, 0.25, 2), Color("ab8151"))
+			for i in range(Field.work(data).size()):
+				var soil: Vector3 = location + Field.cell_offset(i) + Vector3(0, 0.17, 0)
+				var strips: int = floori(float(Field.work(data)[i]) / Field.WORK_SECONDS * 4.0)
+				for strip in range(strips):
+					_box(soil + Vector3((strip - 1.5) * 0.085, 0, 0), Vector3(0.055, 0.035, 0.63), Color("ad7546"))
+			if data.has(Field.FIELD):
+				_label(location + Vector3(0, 3.0, 0), {"key": "FIELD_WORLD_STATUS", "values": {"cells": Field.completed(data), "bonus": roundi((Field.growth_rate(data) - 1.0) * 100.0)}}, Color("ead19a"))
 			for i in range(8):
 				var root_position: Vector3 = location + Vector3((i % 4 - 1.5) * 0.4, 0.23, (i / 4 - 0.5) * 0.75)
 				_box(root_position, Vector3(0.12, 0.25 if i < amount else 0.08, 0.12), Color("7caa53") if i < amount else Color("46643c"))

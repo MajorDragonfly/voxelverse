@@ -8420,3 +8420,36 @@ msgstr "Workbench · crafting {name}"
 
 msgid "EQUIPMENT_WORK_ACTIVITY_PAUSED"
 msgstr "Workbench · {name} paused"
+
+msgid "TRIBE_ORDER_CULTIVATE"
+msgstr "Cultivate garden"
+
+msgid "TRIBE_ACTIVITY_CULTIVATE"
+msgstr "Cultivating garden soil"
+
+msgid "FIELD_HINT"
+msgstr "Select one resident with an equipped personal stone tool. Eight garden cells each need 4 seconds of actual work. Completed cells speed up existing root growth by up to 25% in total. Wait or another order suspends work; soil progress is kept."
+
+msgid "FIELD_STATUS"
+msgstr "Soil {cells}/8 · Work {percent}% · Growth +{bonus}%"
+
+msgid "FIELD_WORLD_STATUS"
+msgstr "Soil {cells}/8 · Growth +{bonus}%"
+
+msgid "FIELD_SELECT_ONE"
+msgstr "Select exactly one resident to cultivate the garden."
+
+msgid "FIELD_NEEDS_GARDEN"
+msgstr "Build the root garden first."
+
+msgid "FIELD_NEEDS_TOOL"
+msgstr "This resident needs an equipped personal stone tool crafted at the workbench."
+
+msgid "FIELD_BUSY"
+msgstr "This resident is occupied, or another resident is already cultivating the garden."
+
+msgid "FIELD_COMPLETE"
+msgstr "All eight garden cells have been cultivated."
+
+msgid "FIELD_UNREACHABLE"
+msgstr "The paths to the garden must be clear and checked."

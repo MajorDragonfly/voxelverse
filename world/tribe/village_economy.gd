@@ -328,7 +328,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 			for key: String in data.deposits:
 				if data.deposits[key].id == member.cargo_source_id: resource = key
 			if resource.is_empty() or member.cargo != resource or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "": return "Fracht und Rohstoffquelle widersprechen sich."
-		if not number(member.get("hydration"), 0, 100) or member.get("profession") not in JOBS or not member.get("paused_order") is String or (member["paused_order"] != "" and member["paused_order"] not in (["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply"] + ORDERS)) or member.get("task") not in ["", "water", "food"] or not member.get("blocked") is bool:
+		if not number(member.get("hydration"), 0, 100) or member.get("profession") not in JOBS or not member.get("paused_order") is String or (member["paused_order"] != "" and member["paused_order"] not in (["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate"] + ORDERS)) or member.get("task") not in ["", "water", "food"] or not member.get("blocked") is bool:
 			return "Ungültiger Beruf oder unterbrochener Auftrag."
 		if e.schema == 1 and (member.get("order") in ["eggs", "laying_site"] or member.get("paused_order") in ["eggs", "laying_site"] or member.get("cargo") == "eggs" or member.get("profession") == "egg_carrier"): return "Eierauftrag benötigt Wirtschaftsformat 2."
 		if member["paused_order"] != "" and member["order"] != "wait":

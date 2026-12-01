@@ -25,6 +25,8 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 			before.members[index] = data.members[index].duplicate(true)
 	if Model.Equipment.bound(data, str(member.id)):
 		before[Model.Equipment.FIELD] = data[Model.Equipment.FIELD].duplicate(true)
+	if order == "cultivate" and data.has(Model.Field.FIELD):
+		before[Model.Field.FIELD] = data[Model.Field.FIELD].duplicate(true)
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
 	if data.economy.has(Economy.LocalSources.FIELD):
@@ -91,6 +93,7 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 	if Model.Construction.state(data.project) == "recovering" and data.project.get("kind") == order: return Model.Construction.recovery_target(data, member)
 	if Housing.material_project(data.project) and data.project.get("kind") == order:
 		return data.anchor if Housing.pending(data.project) else data.project.entrance
+	if order == "cultivate": return Model.Field.target(data, member)
 	if order == "garden": return data.deposits.food.position
 	if order in Economy.STATIONS and not data.project.is_empty(): return data.project.position
 	if order == "move": return member.destination
@@ -138,7 +141,9 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		member["stage"] = "outbound"
 		effects.append({"kind": "changed"})
 		return
-	if order == "tend":
+	if order == "cultivate":
+		Model.Field.advance(data, member, delta, rate, effects)
+	elif order == "tend":
 		effects.append({"kind": "care_pickup"})
 	elif Economy.Resources.uses_batches(order):
 		if Economy.collect(data, member, order): effects.append({"kind": "changed"})

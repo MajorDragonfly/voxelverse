@@ -255,7 +255,7 @@ static func _unsupported_body_section(id: String, body: Dictionary) -> bool:
 		"tribal_neighbor": return Neighbor.has_unsupported_contract(value)
 		"fauna_catalog": return body.has(id) and FaunaCatalog.has_unsupported(value)
 		"tribe":
-			return value is Dictionary and (Tribe.Equipment.unsupported(value) or Tribe.Construction.unsupported(value) or Tribe.Economy.has_unsupported_contract(value.get("economy")) or Tribe.Husbandry.has_unsupported_contract(value.get("husbandry")) or int(value.get("schema", 0)) > Tribe.SCHEMA or (value.get("schema") == Tribe.SCHEMA and not value.get("anchor") is Dictionary))
+			return value is Dictionary and (Tribe.Field.unsupported(value) or Tribe.Equipment.unsupported(value) or Tribe.Construction.unsupported(value) or Tribe.Economy.has_unsupported_contract(value.get("economy")) or Tribe.Husbandry.has_unsupported_contract(value.get("husbandry")) or int(value.get("schema", 0)) > Tribe.SCHEMA or (Tribe.radial_schema(value.get("schema")) and not value.get("anchor") is Dictionary))
 		_: return true
 	return false
 
@@ -265,4 +265,4 @@ static func migrate_bodies(campaign: Dictionary, report: Array[String]) -> void:
 	for body: Dictionary in campaign.get("bodies", {}).values():
 		for section: Dictionary in BODY_SECTIONS:
 			if section.id == "tribe" and body.has("tribe") and Tribe.upgrade(body.tribe):
-				report.append("Tribe -> %d; residents, orders, cargo, stock and economy retained. Existing huts and paid construction keep their sites; new shelters, residents and husbandry develop in play." % Tribe.SCHEMA)
+				report.append("Tribe -> %d; residents, orders, cargo, stock and economy retained. Existing huts and paid construction keep their sites; new shelters, residents and husbandry develop in play." % int(body.tribe.schema))

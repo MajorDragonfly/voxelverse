@@ -41,7 +41,7 @@ func pulse(kind: String) -> void:
 	if _remaining <= 0.0: _clock = 0.0
 	if kind != _kind:
 		_kind = kind
-		var color := Color("b5c0be") if kind in ["stone", "quarry", "tool"] else Color("b6a16a") if kind in ["garden", "food", "fiber", "fiberbed"] else Color("9f7652")
+		var color := Color("b5c0be") if kind in ["stone", "quarry", "tool", "cultivate"] else Color("b6a16a") if kind in ["garden", "food", "fiber", "fiberbed"] else Color("9f7652")
 		_head.material_override = _material(color)
 	_remaining = VISIBLE_SECONDS
 	show()

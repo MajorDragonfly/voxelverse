@@ -8,7 +8,7 @@ const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const ORDER_SYMBOLS := {
 	"wood": "wood", "stone": "stone", "food": "food", "supply": "route",
-	"tool": "tools", "hut": "house", "tent": "tribe", "garden": "leaf",
+	"tool": "tools", "hut": "house", "tent": "tribe", "garden": "leaf", "cultivate": "tools",
 	"feed": "food", "wait": "pause", "resume": "play", "water": "water",
 	"provision": "food", "drink": "water", "well": "water", "forester": "wood",
 	"quarry": "stone", "fiberbed": "leaf", "fiber": "fiber", "milk": "milk",
@@ -250,14 +250,14 @@ func _build() -> void:
 	all.name = "SelectAll"
 	orders.add_child(all)
 	all.pressed.connect(controller.select_all)
-	var titles: Array = ["wood", "stone", "food", "supply", "tool", "hut", "tent", "garden", "feed", "wait", "resume", "water", "provision", "drink"]
+	var titles: Array = ["wood", "stone", "food", "supply", "tool", "hut", "tent", "garden", "cultivate", "feed", "wait", "resume", "water", "provision", "drink"]
 	for order: String in titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
 		button.name = "Order_" + order
 		if order in ["tool", "hut", "tent", "garden"]:
 			builds.add_child(button)
-		elif order in ["supply", "feed", "drink"]:
+		elif order in ["supply", "feed", "drink", "cultivate"]:
 			care.add_child(button)
 		else:
 			orders.add_child(button)
@@ -267,6 +267,7 @@ func _build() -> void:
 	for kind: String in Housing.KINDS:
 		_buttons[kind].tooltip_text = Text.text("TRIBE_HOUSING_HINT")
 	_buttons["garden"].tooltip_text = Text.text("TRIBE_GARDEN_HINT")
+	_buttons["cultivate"].tooltip_text = Text.text("FIELD_HINT")
 	var workplaces := HFlowContainer.new()
 	_work_page.add_child(workplaces)
 	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "fiber", "milk"]
@@ -553,7 +554,10 @@ func refresh() -> void:
 		amount.get_parent().visible = amount.visible
 	_supply.text = Text.text("TRIBE_STORE_HINT")
 	if int(data["garden"]) == 1:
-		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": data["deposits"]["food"]["remaining"], "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili(Model.GROW_SECONDS - float(data["growth"]))})})
+		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": data["deposits"]["food"]["remaining"], "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data["growth"])) / Model.Field.growth_rate(data))})})
+	_buttons["cultivate"].visible = data.anchor is Dictionary and int(data.garden) == 1
+	if data.has(Model.Field.FIELD):
+		_supply.text += " · " + Text.format_text("FIELD_STATUS", {"cells": Model.Field.completed(data), "percent": roundi(Model.Field.total_work(data) / (Model.Field.CELLS * Model.Field.WORK_SECONDS) * 100.0), "bonus": roundi((Model.Field.growth_rate(data) - 1.0) * 100.0)})
 	var legacy_tool: bool = data.get("anchor") is Array
 	_buttons["tool"].text = Text.text("TRIBE_ORDER_TOOL_LEGACY" if legacy_tool else "TRIBE_ORDER_TOOL")
 	var tool_costs: Dictionary = Model.order_costs(data).tool
@@ -998,6 +1002,7 @@ func _refresh_language() -> void:
 		_jobs.set_item_text(i, Presentation.job_title(Economy.JOBS.keys()[i]))
 	_buttons["supply"].tooltip_text = Text.text("TRIBE_SUPPLY_HINT")
 	_buttons["garden"].tooltip_text = Text.text("TRIBE_GARDEN_HINT")
+	_buttons["cultivate"].tooltip_text = Text.text("FIELD_HINT")
 	for kind: String in Housing.KINDS:
 		_buttons[kind].tooltip_text = Text.text("TRIBE_HOUSING_HINT")
 	for order: String in ["well", "forester", "quarry", "fiberbed", "fiber", "milk"]:

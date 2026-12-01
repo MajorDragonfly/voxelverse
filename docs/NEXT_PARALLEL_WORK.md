@@ -5,9 +5,9 @@ Bewertet am 2026-12-01. Basis und veröffentlichte Lieferungen: [Projektübersic
 
 ## Prioritäten
 
-1. USER-0007 entlang der jeweils aktuellen ROADMAP.md auf main in spielbaren, geprüften Etappen fortsetzen: dieselbe Spezies von Kreatur über Stamm und Antike/Mittelalter bis Neuzeit/Weltmacht und Weltraum; M10-Inhalt, Balancing und Veröffentlichung bleiben Teil des Gesamtauftrags.
-2. Gemeinsamen Kandidaten #299 gegen main 2cac11e tatsächlich prüfen: Feuersteinwerkzeug, physischer endlicher Frachttransport, lesbare Bilanzen, persönliche Werkbank und Anleitung unter UI-eigener Pause. Die früheren nativen Nachweise gehören zum alten Tree; der neue gemeinsame Tree braucht seine aktuellen Fach-/Verbraucher-/nativen Prüfungen, 22 Anleitungsansichten, vier offizielle Gates und erledigte Review-Threads vor der Übernahme.
-3. Nach der gemeinsamen Übernahme die nächste erreichbare spielbare Lücke von M6/M7 anhand Voraussetzungen und Abnahmekriterien wählen. Geführte Demo, endlicher Nachbartausch und Materiallogistik sind Zwischenlieferungen; M7–M10 sind nicht abgeschlossen.
+1. M7-FIELD-01 mit aktueller Gesamt-CI, erledigten Reviews und bestätigter Übernahme abschließen.
+2. D4-PLOW-01 als tatsächliche Zugtierarbeit am vorhandenen Feld prüfen; sichere Fernpause vor gemeinsamer Routenabnahme.
+3. Nächste spielbare Roadmap-Lücke für die zusammenhängende Kampagne wählen; bestätigte Epochenwechsel und M10 bleiben Abnahmeziele.
 
 ## Vorbereitete Pakete
 
@@ -18,7 +18,7 @@ Bewertet am 2026-12-01. Basis und veröffentlichte Lieferungen: [Projektübersic
 
 ## Abgegrenzte Zuweisung
 
-Die verbindliche Runde wird in [Issue #137](https://github.com/MajorDragonfly/voxelverse/issues/137) geführt. Die einzige verbindliche Nutzerwarteschlange ist queue.json auf coordination/queue-lease; #137 zeigt ihren gekürzten bestätigten Stand und dient der dokumentierten Projekt-/Hostkoordination. Diese datierte Ansicht erzeugt weder eine zweite Warteschlange noch eine neue Besitzerliste. Operative Lease, Pause, Receipts und Übergaben bleiben ausschließlich im Queue-Verfahren. GFX-REF-02/PR #290 bleibt ohne ausdrückliche Übergabe beim bisherigen Besitzer; fremde Pakete und Merge-Sperren bleiben erhalten. #189/#246/#259 sowie geschützte Diagnosezweige und die historischen Diagnoseausschlüsse bleiben geschützt. Kandidat 31a0ea71 ist der tatsächlich veröffentlichte datierte Code-Eingang vor dieser Metadatenaktualisierung; derselbe Code-Tree 007f0995 entspricht der lokalen Testkorrektur 663a7053. Er ist kein Live-Selbstverweis. Die technische Abnahme des gemeinsamen Kandidaten #296/#297/#299 bleibt offen; er ist keine bereits übernommene Spiellieferung.
+Die verbindliche Runde wird in [Issue #137](https://github.com/MajorDragonfly/voxelverse/issues/137) geführt. USER-0007 bleibt offen; die einzige Aufgabenquelle ist queue.json auf coordination/queue-lease, #137 zeigt ihre Projektion. Root integriert die getrennten Feld-/Pflug-Arbeitsstände und pflegt diese Statusquelle einmal je Runde. GFX-REF-02/PR#290 bleibt beim bisherigen Besitzer. Der letzte technisch bestätigte gemeinsame Kandidat#299 ist in main5651 übernommen; die Feld-Funktion wird separat geprüft.
 
 `python3 tools/work_packet.py list` zeigt den aktuellen ausführbaren Katalog; `show PAKET-ID` oder `start PAKET-ID --owner CHAT` liefert Dateien, Grenzen und Prüfverträge. Der Integrationsbesitzer ergänzt neue kleine Briefe und prüft `conflicts` vor paralleler Zuweisung.
 

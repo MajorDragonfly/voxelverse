@@ -1,0 +1,105 @@
+extends RefCounted
+## Soil work belongs to the existing garden, never to a second food inventory.
+## Cell addresses and IDs derive from its unchanged deposit; only work is saved.
+const Home = preload("res://world/home_group/home_group_state.gd")
+const Binding = preload("res://world/tribe/resident_equipment_binding.gd")
+const FIELD: String = "cultivated_field"
+const SCHEMA: int = 1
+const VILLAGE_SCHEMA: int = 7
+const CELLS: int = 8
+const WORK_SECONDS: float = 4.0
+const ARRIVAL: float = 0.20
+const MAX_BONUS: float = 0.25
+
+static func unsupported(data: Variant) -> bool:
+	return data is Dictionary and data.get(FIELD) is Dictionary and data[FIELD].get("schema") != SCHEMA
+
+static func work(data: Dictionary) -> Array:
+	return data.get(FIELD, {}).get("work", [])
+
+static func cell_offset(index: int) -> Vector3:
+	return Vector3((index % 4 - 1.5) * 0.4, 0, (index / 4 - 0.5) * 0.75)
+
+static func cell_position(data: Dictionary, index: int) -> Variant:
+	return Home.offset_place(data.deposits.food.position, cell_offset(index))
+
+static func cell_id(data: Dictionary, index: int) -> String:
+	return str(data.deposits.food.id) + ":soil:" + str(index)
+
+static func next_cell(data: Dictionary) -> int:
+	for index in range(work(data).size()):
+		if float(work(data)[index]) < WORK_SECONDS: return index
+	return -1
+
+static func completed(data: Dictionary) -> int:
+	var count: int = 0
+	for seconds: float in work(data):
+		if seconds >= WORK_SECONDS: count += 1
+	return count
+
+static func total_work(data: Dictionary) -> float:
+	var total: float = 0.0
+	for seconds: float in work(data): total += seconds
+	return total
+
+static func growth_rate(data: Dictionary) -> float:
+	return 1.0 + MAX_BONUS * float(completed(data)) / CELLS
+
+static func equipped(data: Dictionary, identity: String) -> bool:
+	for item: Dictionary in data.get("resident_equipment", {}).get("items", {}).values():
+		if item.get("owner_id") == identity and item.get("kind") == "stone_tool": return true
+	return false
+
+static func preflight(data: Dictionary, member: Dictionary, allow_blocked: bool = false) -> String:
+	if not data.get("anchor") is Dictionary or int(data.get("garden", 0)) != 1: return "FIELD_NEEDS_GARDEN"
+	if not equipped(data, str(member.get("id", ""))): return "FIELD_NEEDS_TOOL"
+	if Binding.bound(data, str(member.get("id", ""))) or member.get("cargo", "") != "" or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or (member.get("blocked", false) and not allow_blocked): return "FIELD_BUSY"
+	for other: Dictionary in data.members:
+		if other.order == "cultivate" and other.id != member.id: return "FIELD_BUSY"
+	if data.has(FIELD) and next_cell(data) < 0: return "FIELD_COMPLETE"
+	return ""
+
+static func install(data: Dictionary) -> void:
+	if data.has(FIELD): return
+	data[FIELD] = {"schema": SCHEMA, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+	# Older binaries must refuse this save before considering an older backup.
+	data.schema = VILLAGE_SCHEMA
+
+static func target(data: Dictionary, member: Dictionary) -> Variant:
+	var index: int = next_cell(data)
+	return cell_position(data, index) if index >= 0 else member.position
+
+static func advance(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array) -> void:
+	if member.order != "cultivate" or not preflight(data, member).is_empty() or not is_finite(delta) or not is_finite(rate) or delta <= 0.0 or rate <= 0.0: return
+	var index: int = next_cell(data)
+	if index < 0: return
+	var offset: Vector3 = Home.local_offset(cell_position(data, index), member.position)
+	# Match physical tangential arrival while allowing the standing body origin
+	# above the soil, within the existing three-metre gathering reach.
+	if Vector2(offset.x, offset.z).length() > ARRIVAL or absf(offset.y) > 3.0: return
+	var seconds: Array = work(data)
+	# An arrived step works exactly one real cell. Excess time cannot skip travel.
+	seconds[index] = minf(WORK_SECONDS, float(seconds[index]) + delta * rate)
+	if next_cell(data) < 0:
+		member.order = "wait"
+		member.paused_order = ""
+	effects.append({"kind": "changed"})
+
+static func validate(data: Dictionary) -> String:
+	if not data.has(FIELD):
+		for member: Dictionary in data.members:
+			if member.order == "cultivate" or member.get("paused_order", "") == "cultivate": return "Feldauftrag ohne Feldvertrag."
+		return "Fehlender Feldvertrag." if data.get("schema") == VILLAGE_SCHEMA else ""
+	var value: Variant = data[FIELD]
+	if data.get("schema") != VILLAGE_SCHEMA or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != 2 or value.get("schema") != SCHEMA or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
+	var partial: bool = false
+	for seconds: Variant in value.work:
+		if not (seconds is int or seconds is float) or not is_finite(float(seconds)) or seconds < 0 or seconds > WORK_SECONDS: return "Ungültiger Feldfortschritt."
+		if partial and seconds != 0: return "Feldzellen wurden ohne Wegarbeit übersprungen."
+		if seconds < WORK_SECONDS: partial = true
+	var workers: int = 0
+	for member: Dictionary in data.members:
+		if member.order != "cultivate": continue
+		workers += 1
+		if not preflight(data, member, true).is_empty() or member.get("resource_area_id", "") != "" or member.get("resource_source_id", "") != "" or member.get("workplace_id", "") != "": return "Feldbewohner ist doppelt zugewiesen."
+	return "Mehrere Feldbewohner." if workers > 1 else ""
