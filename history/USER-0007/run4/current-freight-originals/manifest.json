@@ -1,0 +1,141 @@
+{
+  "whole_path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-originals.tar.gz",
+  "whole_bytes": 6799998,
+  "whole_sha256": "f592da4d8fdaeba30cda6f3479b949dbcf66b9db0914bd378ca3a3ae8e1c5354",
+  "whole_git_blob_sha": "464c0edb865050eb19301b4ed99f70469688da5f",
+  "parts": [
+    {
+      "index": 1,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-01.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "e4554eb735f441f8ae3a95c38527af2a87ec306bb66880ce409e7b1a21593258",
+      "git_blob_sha": "ba1de116ce3f843a95ea5beeee5598be97d791a8"
+    },
+    {
+      "index": 2,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-02.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "bfac7bd6a46b370ca87cbcc3ed7748dfb826fded502220de22661952a2cc9730",
+      "git_blob_sha": "e825b5b07deb0d5da62f91aedc77507820286f96"
+    },
+    {
+      "index": 3,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-03.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "560458f4d52f1995cc68c2a9fb4ae9ebd22e82258a23b47c09e4764d4350e676",
+      "git_blob_sha": "34e255497421ad84372b3fba024b6c66098986a5"
+    },
+    {
+      "index": 4,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-04.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "72f650baa9f9ba7aaf95b8ead0003f5b381edccf3a5c909e541b160b0d1ed804",
+      "git_blob_sha": "493658450c100d7e4fab5c1f2e758a247d4ca153"
+    },
+    {
+      "index": 5,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-05.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "cadc1f403148537a647c9a79d63390521438f058490e5f9e70b7fac90643bf2b",
+      "git_blob_sha": "de140ab64e8235674202c6571c21d83184ff14f2"
+    },
+    {
+      "index": 6,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-06.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "717cc7e4d7acdc00baccf69309d68e4663b7dec699fbb6e36274d2b724d1c6a4",
+      "git_blob_sha": "19f614424e03aa1f88816faccd28da6b1b635fe1"
+    },
+    {
+      "index": 7,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-07.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "3a062f9d232ce544a83360cc17e300a8065fe4fd9d99af59fb4fe212c5992b99",
+      "git_blob_sha": "c0c42ca5203b01626559f0ed411f275af1c673f0"
+    },
+    {
+      "index": 8,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-08.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "169fec289df83d170839936c3b8e5e4d49231d953753c15a6b0f7faa8dc57d0b",
+      "git_blob_sha": "6856728b3155943529f575964caa4bd46b2d3f0b"
+    },
+    {
+      "index": 9,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-09.bin",
+      "bytes": 700000,
+      "base64_chars": 933336,
+      "sha256": "8bc0d3ac1f613a1d8d80ad95890603368ec0527164a93a2dbf46d76214345c65",
+      "git_blob_sha": "36c2279ab31b1ddfb4bb0df1fe519873aca92dbc"
+    },
+    {
+      "index": 10,
+      "path": "/workspace/scratch/c2e0ac7bb64f/run4-freight-positive-upload-parts/part-10.bin",
+      "bytes": 499998,
+      "base64_chars": 666664,
+      "sha256": "8e3f3580343f1d2d308c35af7bed8474c10b1cd820f0841e27fa46b599ec9d7e",
+      "git_blob_sha": "b77c59972ed947db7d99dd00f45d0a6a5f817902"
+    }
+  ],
+  "upload_receipts": [
+    {
+      "index": 1,
+      "expected": "ba1de116ce3f843a95ea5beeee5598be97d791a8",
+      "sha": "ba1de116ce3f843a95ea5beeee5598be97d791a8"
+    },
+    {
+      "index": 2,
+      "sha": "e825b5b07deb0d5da62f91aedc77507820286f96",
+      "expected": "e825b5b07deb0d5da62f91aedc77507820286f96"
+    },
+    {
+      "index": 3,
+      "sha": "34e255497421ad84372b3fba024b6c66098986a5",
+      "expected": "34e255497421ad84372b3fba024b6c66098986a5"
+    },
+    {
+      "index": 4,
+      "sha": "493658450c100d7e4fab5c1f2e758a247d4ca153",
+      "expected": "493658450c100d7e4fab5c1f2e758a247d4ca153"
+    },
+    {
+      "index": 5,
+      "sha": "de140ab64e8235674202c6571c21d83184ff14f2",
+      "expected": "de140ab64e8235674202c6571c21d83184ff14f2"
+    },
+    {
+      "index": 6,
+      "sha": "19f614424e03aa1f88816faccd28da6b1b635fe1",
+      "expected": "19f614424e03aa1f88816faccd28da6b1b635fe1"
+    },
+    {
+      "index": 7,
+      "sha": "c0c42ca5203b01626559f0ed411f275af1c673f0",
+      "expected": "c0c42ca5203b01626559f0ed411f275af1c673f0"
+    },
+    {
+      "index": 8,
+      "sha": "6856728b3155943529f575964caa4bd46b2d3f0b",
+      "expected": "6856728b3155943529f575964caa4bd46b2d3f0b"
+    },
+    {
+      "index": 9,
+      "sha": "36c2279ab31b1ddfb4bb0df1fe519873aca92dbc",
+      "expected": "36c2279ab31b1ddfb4bb0df1fe519873aca92dbc"
+    },
+    {
+      "index": 10,
+      "sha": "b77c59972ed947db7d99dd00f45d0a6a5f817902",
+      "expected": "b77c59972ed947db7d99dd00f45d0a6a5f817902"
+    }
+  ],
+  "upload_scope": "Git blobs only; no tree/commit/ref; root must bind atomically"
+}

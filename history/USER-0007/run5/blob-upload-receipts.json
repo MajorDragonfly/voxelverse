@@ -1,0 +1,184 @@
+{
+  "head": "46febf7be53ddd2dba5a5f77d1d3f26bb99e598d",
+  "tree": "63efcb2a6ae8153a9c649dd057b05e4945c6cadf",
+  "original_head": "42c228989d83fc9b39ce165519cafb77306b2283",
+  "original_tree": "9082a16a3e34f240af3c9befaaed4cd59ebcc64e",
+  "base_remote": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+  "base_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+  "unbound": true,
+  "receipts": [
+    {
+      "path": "core/campaign/spherical_place_migration.gd",
+      "mode": "100644",
+      "sha": "1ffb9f663de5495ce68c4dfcd3acb65490a7bf0a",
+      "bytes": 12529,
+      "sha256": "b40b38bec4e81bea5faf7a7cc5763a9214b9f32caea3801ea0d0ae7f5769f381"
+    },
+    {
+      "path": "core/persistence/save_participants.gd",
+      "mode": "100644",
+      "sha": "3961d65436454700bc098b50780358e5830477ae",
+      "bytes": 15807,
+      "sha256": "483055f9613cba34ac932a8623dc1fe06930be042e4ba082a984abef19159e55"
+    },
+    {
+      "path": "docs/MODULE_CONTRACTS.md",
+      "mode": "100644",
+      "sha": "80f19d977e38621edf1a42e3f89b6ec977ab2d97",
+      "bytes": 38063,
+      "sha256": "f3ba2345dda75b52c196c4b93abd0b735f4d50f11afa55875a8f1adc73b8d275"
+    },
+    {
+      "path": "localization/catalog.json",
+      "mode": "100644",
+      "sha": "2b7fdae24849fb4b411d217bad8e32ca87ceeca6",
+      "bytes": 449249,
+      "sha256": "a3d2156d3fdafcf0f7a6727d086866e4a8adfddc533b4d2a3489e22db8915ee3"
+    },
+    {
+      "path": "localization/de.po",
+      "mode": "100644",
+      "sha": "e037e454ca52b2c9a38e16f535d62545558a95b3",
+      "bytes": 232363,
+      "sha256": "ec17ef231cb48faeec7a34b1bf365cafed6401a77e53e15f88f58dc9f528677a"
+    },
+    {
+      "path": "localization/en.po",
+      "mode": "100644",
+      "sha": "ec82c496073bc9493c1f63566e5e40b0beb2521d",
+      "bytes": 219458,
+      "sha256": "390c76877850c3415536c8dc5881ccfb9898a6f0c006f1744fee94cce1615ed2"
+    },
+    {
+      "path": "tests/cultivated_field_test.gd",
+      "mode": "100644",
+      "sha": "045360532c2d3dd3da4f843b7cacf8198db94db9",
+      "bytes": 11185,
+      "sha256": "3446bbfa6f669642dfc78b92279826b66cb67929faafecce0a15fd7dc29c4e6a"
+    },
+    {
+      "path": "tests/cultivated_field_test.gd.uid",
+      "mode": "100644",
+      "sha": "d229cf980b0a0fed9b698922b8f8041686c24522",
+      "bytes": 20,
+      "sha256": "78435b775a58f4427733b02eb07979f665dc1d42cf61f68762b1ba6b94858fc9"
+    },
+    {
+      "path": "tests/cultivated_field_world_test.gd",
+      "mode": "100644",
+      "sha": "3008db7e6195ffe0ac553551ed27f563ecb8e0f1",
+      "bytes": 13030
+    },
+    {
+      "path": "tests/cultivated_field_world_test.gd.uid",
+      "mode": "100644",
+      "sha": "583ab1db120a8c0ec999726d390095a111e25785",
+      "bytes": 20,
+      "sha256": "89035b7ef23ba8b8fa408e2c8506aacb7955346f60d7f32ae2705e8daa5065e1"
+    },
+    {
+      "path": "tools/validation/contracts.json",
+      "mode": "100644",
+      "sha": "d5d229a22923cc3f414baea457e92bb8e0c625f9",
+      "bytes": 17596,
+      "sha256": "11609e6f597ba38daa1ca3cd411aabaffd23db06e50042dbc74b8f98b46a71ea"
+    },
+    {
+      "path": "ui/tribe/tribe_panel.gd",
+      "mode": "100644",
+      "sha": "319b137b547707e3c04ede0565d6cbdd41ef78f8",
+      "bytes": 51674,
+      "sha256": "11777c22d4f0b6ce2f3557a4206e9451748864139440aa2f85f83ff16030952d"
+    },
+    {
+      "path": "ui/tribe/tribe_presentation.gd",
+      "mode": "100644",
+      "sha": "7c4d7482fe17bf1439b1ddebb13f0adde336a125",
+      "bytes": 10341,
+      "sha256": "85c12707decbf005810eff0585944f0a9614de75276ab2dff0aba1bd99a4a8b8"
+    },
+    {
+      "path": "ui/tutorial/tribal_context_guidance.gd",
+      "mode": "100644",
+      "sha": "423efe3788ae8006848bc3f835bad8a5be1607ec",
+      "bytes": 9152,
+      "sha256": "72fd10bd9de7f5829c00f99e375656e1e68a2909fa49334f06f3bbddb0ccb2ba"
+    },
+    {
+      "path": "world/tribe/cultivated_field.gd",
+      "mode": "100644",
+      "sha": "1f627f3af5e6680bcf73b55bf83f754f60722b2e",
+      "bytes": 5485,
+      "sha256": "a6b98c2e8a8f3b84e3763cc9062aba56ad696024016c2e8c00477eef7b6a08de"
+    },
+    {
+      "path": "world/tribe/cultivated_field.gd.uid",
+      "mode": "100644",
+      "sha": "4ca22b844cdef32fa24884ddb6f83f5010ce5b72",
+      "bytes": 20,
+      "sha256": "229a681e13a9a1dec97b9d7c407781cf6dc64587dae94e972216401b95616e54"
+    },
+    {
+      "path": "world/tribe/resident_equipment_model.gd",
+      "mode": "100644",
+      "sha": "459f548110b89365a496ae32c80742e5cd441691",
+      "bytes": 14874,
+      "sha256": "64d01f637ece5fc9682b209cdd8e79c04d7386d2265e5e42fd28a35c99e967f0"
+    },
+    {
+      "path": "world/tribe/settlement_collection.gd",
+      "mode": "100644",
+      "sha": "3f11781283da07677b974042bc99c433d08396c8",
+      "bytes": 15821,
+      "sha256": "accbdb54c0ea768680f10987d0b774a1afa199f0feb13e1aae758c2440ac7998"
+    },
+    {
+      "path": "world/tribe/tribe_controller.gd",
+      "mode": "100644",
+      "sha": "145e47fd2f27097aade756d811657eed9a8bfb58",
+      "bytes": 62633,
+      "sha256": "d46673972ac80e3b60b663d7f4c3b748dbfbcc3982292f00e424a17c2a01381b"
+    },
+    {
+      "path": "world/tribe/tribe_state.gd",
+      "mode": "100644",
+      "sha": "885cba81b3c6094aea71ff194f2b7c08c1b7b2b1",
+      "bytes": 17261,
+      "sha256": "1dd852807f5f8a6cbca6c3ad35f382629705f88c8636b97b0ce409c6e55edc15"
+    },
+    {
+      "path": "world/tribe/village_economy.gd",
+      "mode": "100644",
+      "sha": "bfde19c75f250c207e47cba7b3039d3c924bb9c7",
+      "bytes": 23436,
+      "sha256": "b92acd0fededfba5fc90dc7fae3797f1092f7c893e21586df8d342a58d3ef45c"
+    },
+    {
+      "path": "world/tribe/village_visuals.gd",
+      "mode": "100644",
+      "sha": "df03b8e3b78829a3d5882a04de8cf351542badd6",
+      "bytes": 12949,
+      "sha256": "f51beb011a4b136ec7f020ab945f59cc4a0f7cd10e0ae67676c05dda82df99a1"
+    },
+    {
+      "path": "world/tribe/village_work.gd",
+      "mode": "100644",
+      "sha": "b93787c62c3e076b043d839c2ba4615592647024",
+      "bytes": 12598,
+      "sha256": "381c35617f90cfd8856df72ae2d49c7781e78675874e48e20b1c7c5423ee44d6"
+    },
+    {
+      "path": "world/tribe/village_work_motion.gd",
+      "mode": "100644",
+      "sha": "9b1882db366be6891c133926ed7c87d7e600dcc5",
+      "bytes": 2664,
+      "sha256": "870e4984ca8c04c5dbb0765ef3a251c9ce035592bcabb3f887ccc1ede163c0c1"
+    },
+    {
+      "path": "tools/validate_godot.py",
+      "mode": "100644",
+      "sha": "514187651fce25eea8c11c7510e96920d9743ed4",
+      "bytes": 17627
+    }
+  ]
+}
