@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 145,
+  "revision": 146,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -1363,7 +1363,7 @@
             "originals_pending": "history/USER-0007/d4/workshop-focused-originals/"
           },
           "legacy_garden_project_probe": {
-            "status": "about_to_start",
+            "status": "counter2_about_to_start",
             "source_head": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
             "local_head": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
             "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
@@ -1374,7 +1374,18 @@
             "case": "ExactgenuineNative3FULLuserdata/oldgardenproject→newReader/currentefdafb actualPUBLICmanagedselect_slot+save_now→allvillage/project/work/materials/stock/positions/receiptsunchanged; originals/source/cacheimmutable. Nofabrication/sessionguardbypass.",
             "limit_seconds": 120,
             "harness_sha256": "081b225146ff809b14d77998a71887865e73def34bee324fabfbaab1a90d5803",
-            "probe_sha256": "eab5aca922cfb73198e1fec7f6e63e306af714bbbdfb71483c9a629cb602207c"
+            "probe_sha256": "f4bc32c13cf430e0badf0b47c8c5f9f51d5dc2806276eb7db923ff86c947fb44",
+            "counter1": {
+              "passed": false,
+              "seconds": 4.263,
+              "exit_code": 1,
+              "source_reusable": true,
+              "validation": "Actualprimary+backup VALID/unsupportedfalse; no source/data corruption.",
+              "failure": "DiagnosticscriptneverenteredregularTitleSessionFlow, so SaveService.session_managed defaultfalse. Correct assertion rejectedtestbeforeload/save. NOT productcompatibilityfailure.",
+              "log_sha256": "40ff8b3079c27ff43db88c26ed7ec9d36ba67e50612ee1709b5d21d86eb77ac6",
+              "originals_pending": "legacy-garden-project-counter1-originals"
+            },
+            "counter2_change": "ONLYdiagnostic invokesactualSessionFlow.enter_frontend before publicselect_slot; no sessionflags assigned/validationwaiver. OriginalsourceTreeefdafbunchanged; same120/allasserts."
           }
         }
       ],
@@ -1710,7 +1721,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:31:48Z",
+    "updated_at": "2026-12-01T23:32:57Z",
     "last_projection_revision": 131
   }
 }
