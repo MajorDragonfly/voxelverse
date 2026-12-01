@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 78,
+  "revision": 79,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:31:33.758Z",
   "next_task_number": 8,
@@ -360,7 +360,9 @@
             "independently_viewed_by_integrator": 6,
             "original_guards_preserved": true,
             "limits": "RelevanteGuidancelesbar/zugänglich. SekundäresWetterbei800/150untenbeschnitten; weitereBewohnererreichbarimScroll. SoftwareGL,keineZielPC-/GesamtUIAbnahme.",
-            "original_archive_sha256": "b713d148772c2bc78c84aef9056e6859512d229279f3a0cdb6a6b23a7f271352"
+            "original_archive_sha256": "b713d148772c2bc78c84aef9056e6859512d229279f3a0cdb6a6b23a7f271352",
+            "originals": "history/USER-0007/run3/native20-originals-manifest.json",
+            "all_originals_durable": true
           },
           "final_ci_candidate": {
             "local_commit": "5d16bbad018228af0279cae2e6e4790485292f9f",

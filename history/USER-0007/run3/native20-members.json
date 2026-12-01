@@ -1,0 +1,11 @@
+{
+  "archive": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz",
+  "sha256": "b713d148772c2bc78c84aef9056e6859512d229279f3a0cdb6a6b23a7f271352",
+  "bytes": 11736694,
+  "b64": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.b64",
+  "b64_bytes": 15648928,
+  "members": 40,
+  "verified_original_bytes": true,
+  "source_head": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
+  "source_tree": "7ab1a8d0b364fa6aecc58b683d363f0cad2eb559"
+}

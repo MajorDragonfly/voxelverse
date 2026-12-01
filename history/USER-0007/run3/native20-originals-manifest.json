@@ -1,0 +1,54 @@
+{
+  "bytes": 11736694,
+  "sha256": "b713d148772c2bc78c84aef9056e6859512d229279f3a0cdb6a6b23a7f271352",
+  "parts": [
+    {
+      "name": "run3-int30-original-proof.tar.gz.part1",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "0bdc08fce2b305482f3950afcbc1a027a1bde5efcf244862130c54d3f43b43e1",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.part1.b64",
+      "blob": "2c0c828fd9b8fb986a41df5724ebdb41cb357a9d"
+    },
+    {
+      "name": "run3-int30-original-proof.tar.gz.part2",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "c700c187e4ffb233ee9f8ba7c719ab58abe51d03ae784bda9177cc5da941052c",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.part2.b64",
+      "blob": "cc6a92ace1e9e252090d6a9832b59941c4f7f412"
+    },
+    {
+      "name": "run3-int30-original-proof.tar.gz.part3",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "58822234f3151b66279b10fa1d41741d7e07410cf724326eb1b93dfff41f00b8",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.part3.b64",
+      "blob": "b4ccc1e91b885de0c665483ed68b8b3a5e78d490"
+    },
+    {
+      "name": "run3-int30-original-proof.tar.gz.part4",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "6d69689f878514ec3f5d7551131434499c6b94c1c6b8a0143a1d2753afcee70e",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.part4.b64",
+      "blob": "9ec69bfac4698541b37a961f12668260fe39319e"
+    },
+    {
+      "name": "run3-int30-original-proof.tar.gz.part5",
+      "bytes": 2000000,
+      "chars": 2666668,
+      "sha256": "43b8aff844352f7a009c59cf60bc46b87d3342d69291b0c488280e91c8c6200c",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.part5.b64",
+      "blob": "a76d6ad1a0cb30b99d19d785cc071f0b2b0ca5da"
+    },
+    {
+      "name": "run3-int30-original-proof.tar.gz.part6",
+      "bytes": 1736694,
+      "chars": 2315592,
+      "sha256": "317734c605d0dff651e0a7cf994e43e26a3ad3972ecadf513e5c32b94df6ef19",
+      "b64file": "/workspace/scratch/c2e0ac7bb64f/run3-int30-original-proof.tar.gz.part6.b64",
+      "blob": "224f893833adb695782633e48a232665426ffb47"
+    }
+  ]
+}
