@@ -1,0 +1,45 @@
+{
+  "actual_native_backup": "run5-field-staged-native/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/field-old-reader-compatible.json",
+  "backup_sha256": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e",
+  "native_profile_file_count": 1252,
+  "old_probe_profile_file_count": 3,
+  "records": [
+    {
+      "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+      "tribe_schema": 6,
+      "has_field": false,
+      "orders": [
+        [
+          "wait",
+          ""
+        ],
+        [
+          "wait",
+          ""
+        ],
+        [
+          "wait",
+          ""
+        ]
+      ],
+      "population_schema": 2,
+      "storage": {
+        "format": "sha256_trie_v1",
+        "root": "f5e4b9e62d381e3ea2529030a0015c78ae0a8706ee8beef9db646129c3a96b74",
+        "schema": 1
+      },
+      "root_in_native_profile": [
+        {
+          "path": "run5-field-staged-native/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/regions/blobs/f5/f5e4b9e62d381e3ea2529030a0015c78ae0a8706ee8beef9db646129c3a96b74.json",
+          "bytes": 1177,
+          "sha256": "f5e4b9e62d381e3ea2529030a0015c78ae0a8706ee8beef9db646129c3a96b74",
+          "matches_content_address": true
+        }
+      ],
+      "root_matches_in_old_profile": []
+    }
+  ],
+  "cause_status": "Filesystem and exact old-reader code strongly identify missing immutable RegionStore blob; actual engine validation string pending diagnostic probe. No product failure inferred without it.",
+  "diagnostic_only": true,
+  "engines_started": false
+}

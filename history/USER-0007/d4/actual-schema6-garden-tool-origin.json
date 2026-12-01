@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "origin_path": "run5-field-staged-native/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/field-old-reader-compatible.json",
+  "archive_member_path": "run5-field-staged-native/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/field-old-reader-compatible.json",
+  "scratch_copy": "d4-checkpoint/actual-schema6-garden-tool.json",
+  "bytes": 121713,
+  "sha256": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e",
+  "git_blob_sha": "3aeafd5928c838356b99a8ba8cb6dadf5c425457",
+  "source_head": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+  "source_tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+  "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+  "native_receipt": {
+    "manifest": "run5-field-staged-native/manifest.json",
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 312.885,
+    "budget": 420
+  },
+  "village": {
+    "json_pointer": "/game_state/campaign/bodies/body_fb6240fc41657c31bd91eb4907010648/tribe",
+    "schema": 6,
+    "garden": 1,
+    "members_count": 3,
+    "equipped_stone_tool_ids": [
+      "equipment_7a847292c2a79413185c86f758b4fd79"
+    ]
+  },
+  "scope": "Exactbytescopiedfromactualretainednativecompatible checkpoint, no worlddata created/edited. Schema6gardenbuiltandstone_toolequipped beforefirstcultivation; reused only as certified livecheckpoint, D4notaccepted."
+}

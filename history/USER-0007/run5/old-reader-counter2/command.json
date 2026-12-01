@@ -1,0 +1,39 @@
+{
+  "executed": false,
+  "command": [
+    "flock",
+    "-n",
+    "/tmp/voxelverse-heavy.lock",
+    "flock",
+    "-n",
+    "/tmp/voxelverse-r32-db514e109ac6-heavy.lock",
+    "python3",
+    "/workspace/scratch/c2e0ac7bb64f/field-validation-final46/field-old-reader-full-userdata.py",
+    "--old-project",
+    "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+    "--native-output",
+    "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native",
+    "--godot",
+    "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+    "--output",
+    "/workspace/scratch/c2e0ac7bb64f/run5-field-old-reader-full-userdata"
+  ],
+  "cwd": "/workspace/scratch/c2e0ac7bb64f",
+  "harness": "/workspace/scratch/c2e0ac7bb64f/field-validation-final46/field-old-reader-full-userdata.py",
+  "harness_sha256": "39cc5fd11f90334f2a44d0a652d98a5fb16de7009e756ad2b9bb4a1bedb04f36",
+  "probe": "/workspace/scratch/c2e0ac7bb64f/field-validation-final46/old-reader-diagnostic-probe.gd",
+  "probe_sha256": "5e40096c1bafd13ba71fd6e37e29bbf6c2956856d1bd72b12fc949239e4e22a3",
+  "native_profile": "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native/isolated-user",
+  "native_profile_files": 1252,
+  "native_profile_bytes": 19802264,
+  "native_profile_manifest": "/workspace/scratch/c2e0ac7bb64f/run5-field-native-userdata-for-old-reader.json",
+  "native_profile_manifest_sha256": "c3dcd550ce5969625d022e7c0da99ac8bfb3bec561a895a77073ae670a2a0050",
+  "timeout_seconds": 120,
+  "requires_parent_checkpoint_and_free_host": true,
+  "locks": [
+    "/tmp/voxelverse-heavy.lock",
+    "/tmp/voxelverse-r32-db514e109ac6-heavy.lock",
+    "dynamic host lock acquired by original inner review_r32_02_host_slot.py"
+  ],
+  "unchanged_assertions": "Actualbackupcompatibility/primaryfuture/refusalfallback/write/noGamestateMutation/bytes/cache/source/all120 unchanged; complete authentic nativeprofile copied into new output before slot override."
+}
