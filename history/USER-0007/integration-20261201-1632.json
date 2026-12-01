@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "at": "2026-12-01T16:32:50.143Z",
+  "main": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+  "flint": {
+    "head": "724a9cf3eb3c11d400e0303c393b860fb756519f",
+    "tree": "ba483d763296ae553d208d4914a2246b95b5a71c",
+    "local": "70424f557034597b11dc95a9e59939c6e8a9bd0e",
+    "changes": "Only accepted main merged, five feature files unchanged"
+  },
+  "freight_balance": {
+    "head": "1625fa7c584709c5b561020aefcfbb57967c8538",
+    "tree": "af9145b7ea1b55dbd1d64e7906afbb7773c81167",
+    "local": "388d6de5e8a599dee32a271e15cf31c9287f2a05",
+    "localization": "Both keysets retained,33DEMO keys+five balance keys,2768total; generatedPO/checkpassed. No productionlogic changed by merge."
+  },
+  "barter": {
+    "head": "716939c36d4f7674b5e08e917d05c945d9fc5164",
+    "tree": "4071340cbc276bef41bcc14471fc967fe1933ea7",
+    "local": "35983ea3b83121c4b01a841627dd0fac7766fac8",
+    "details": "barter-integration-evidence.json"
+  },
+  "validation": "New merge trees need new complete official current-head CI; original focused passes apply to previous exact trees only."
+}

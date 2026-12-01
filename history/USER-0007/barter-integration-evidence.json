@@ -1,0 +1,120 @@
+{
+  "recorded_utc": "2026-12-01T16:31:03.889435+00:00",
+  "branch": "agent/neighbor-barter-integrated-20261201",
+  "head": "35983ea3b83121c4b01a841627dd0fac7766fac8",
+  "tree": "4071340cbc276bef41bcc14471fc967fe1933ea7",
+  "parents": [
+    "8637cad728ea113b34d51f73ba4e51e7156dd1a6",
+    "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96"
+  ],
+  "current_main": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+  "prior_remote_pr298_head": "8637cad728ea113b34d51f73ba4e51e7156dd1a6",
+  "preserved_prior_checked_checkout": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-work",
+  "prior_checked_head": "56582d8c9de251169bb4eaf93d4ee964065a3683",
+  "conflicts": [
+    "localization/catalog.json",
+    "localization/de.po",
+    "localization/en.po"
+  ],
+  "resolution": "Union all original/base keys,38main additions and21barter additions, then regeneratePO via catalog.py; no differing existing-key collisions. Registry merged automatically preserving both newmain tests and barter test.",
+  "static_checks": {
+    "catalog": "2784messages,2languages PASS",
+    "registry": "301tests,18contracts PASS; not engine executions",
+    "git_diff_check": "PASS",
+    "clean_worktree": true
+  },
+  "feature_source_and_dedicated_tests_unchanged_from_prior_remote": true,
+  "engines_started": 0,
+  "new_ci_required": true,
+  "checkout": {
+    "path": "/workspace/scratch/c2e0ac7bb64f/neighbor-barter-integrated-work",
+    "sparse_exclusions": [
+      "docs/evidence/",
+      "docs/history/",
+      "art/review/"
+    ],
+    "alternates": "/workspace/scratch/c2e0ac7bb64f/roadmap-work/.git/objects",
+    "new_loose_objects": "retained in this checkout; no GC/pack copying"
+  },
+  "changes_vs_actual_main": [
+    {
+      "path": "localization/catalog.json",
+      "bytes": 442648,
+      "lines": 13941,
+      "sha256": "630835e9fa31077fadb50d4c176e01c563a8d0afa6d3d986754b3828aa9bb7f9"
+    },
+    {
+      "path": "localization/de.po",
+      "bytes": 228947,
+      "lines": 8362,
+      "sha256": "d374d10de6a36c0d54a4c1fbae1d801163b2f52381cca83b9a01118ad6855a7f"
+    },
+    {
+      "path": "localization/en.po",
+      "bytes": 216295,
+      "lines": 8362,
+      "sha256": "a7931a62a53c1efd467a488098204e62100cddf5e2a2468a191273c902c2ca92"
+    },
+    {
+      "path": "tests/neighbor_barter_contract_test.gd",
+      "bytes": 12782,
+      "lines": 184,
+      "sha256": "11c8fcbf660dc8966a0aacea8a01e9b094c6fb39d1438d1f2357386c1d46e488"
+    },
+    {
+      "path": "tests/neighbor_barter_contract_test.gd.uid",
+      "bytes": 19,
+      "lines": 1,
+      "sha256": "bec9d1dfca26ab232f097e6cf02cce0e439c285b8e309174a1c187c879c52cf3"
+    },
+    {
+      "path": "tests/tribal_neighbors_world_test.gd",
+      "bytes": 16518,
+      "lines": 247,
+      "sha256": "a6257a283df5ab6a41d149cb4065dc695b663f28f5dd026057456c797454aae7"
+    },
+    {
+      "path": "tools/validation/contracts.json",
+      "bytes": 17417,
+      "lines": 504,
+      "sha256": "8a7954cee38591792bdb699e7e55e3ea3697eb01ec3102787fe09dc8b040f64f"
+    },
+    {
+      "path": "ui/tribe/neighbor_panel.gd",
+      "bytes": 3664,
+      "lines": 75,
+      "sha256": "5b97af431b10b71507e39449720811581f34826e16855abea975bff14def84a5"
+    },
+    {
+      "path": "ui/tribe/neighbor_presentation.gd",
+      "bytes": 3048,
+      "lines": 51,
+      "sha256": "ae5824e868f5af79ad74877f36e9aa930b776e0f52c333996e6333d2bbc7c956"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_barter.gd",
+      "bytes": 6812,
+      "lines": 117,
+      "sha256": "0743dc9fa36aede4d74a475f490a51de59eb2b73f163c620fcbbeb58dba695f5"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_barter.gd.uid",
+      "bytes": 20,
+      "lines": 1,
+      "sha256": "b9030d98ab967560256670e1420e01a5346e601648ef253d008f379d60bc8d83"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_runtime.gd",
+      "bytes": 13212,
+      "lines": 254,
+      "sha256": "b576244b819ae99e6da028ed239d29f8f81a02f2541743f33f8aa212a61df2c3"
+    },
+    {
+      "path": "world/tribe/neighbors/neighbor_state.gd",
+      "bytes": 15737,
+      "lines": 268,
+      "sha256": "edf52fd6bf46b7d4180b160bf8b49ce92350e870355d1fd0c703cb9450c62282"
+    }
+  ],
+  "stat": "localization/catalog.json                    | 105 +++++++++++++++\n localization/de.po                           |  63 +++++++++\n localization/en.po                           |  63 +++++++++\n tests/neighbor_barter_contract_test.gd       | 184 +++++++++++++++++++++++++++\n tests/neighbor_barter_contract_test.gd.uid   |   1 +\n tests/tribal_neighbors_world_test.gd         |  33 +++++\n tools/validation/contracts.json              |   3 +-\n ui/tribe/neighbor_panel.gd                   |  18 ++-\n ui/tribe/neighbor_presentation.gd            |  20 ++-\n world/tribe/neighbors/neighbor_barter.gd     | 117 +++++++++++++++++\n world/tribe/neighbors/neighbor_barter.gd.uid |   1 +\n world/tribe/neighbors/neighbor_runtime.gd    |  50 +++++++-\n world/tribe/neighbors/neighbor_state.gd      |  31 ++++-\n 13 files changed, 677 insertions(+), 12 deletions(-)"
+}
