@@ -1082,6 +1082,11 @@ func queue_current_world_restore() -> void:
 	_autosave_timer = 2.0
 
 
+func queue_editor_return() -> void:
+	_pending_player_state = _last_player_state.duplicate(true)
+	queue_current_world_restore()
+
+
 func schedule_autosave(delay: float = 2.0) -> void:
 	_autosave_timer = clampf(delay, 0.1, autosave_interval)
 

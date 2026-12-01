@@ -80,6 +80,7 @@
         "surface_support_test",
         "radial_step_test",
         "step_camera_test",
+        "terrain_frontier_test",
         "terrain_lookahead_test",
         "terrain_transition_test",
         "living_fauna_archive_test",

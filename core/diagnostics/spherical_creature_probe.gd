@@ -43,6 +43,14 @@ func _run() -> void:
 	await _until(func() -> bool: return home.actors.size() == 2, 10000)
 	var identity: String = state.campaign.data.id
 	var original_home: Dictionary = state.get_current_body_record().home_group.duplicate(true)
+	var away: Dictionary = scene.adapter.offset(home_location, scene.adapter.frame_at(home_location) * Vector3(12.0, 0, 0))
+	away.height = scene.adapter.sample(away).height + 0.1
+	player.place(away, home_heading)
+	await _until(func() -> bool: return player.is_on_floor() and Space.ground_ready(self, player.global_position), 10000)
+	player.current_health = player.maximum_health * 0.73
+	player.current_hunger = player.maximum_hunger * 0.56
+	player.current_thirst = player.maximum_thirst * 0.68
+	var needs: Dictionary = player.export_runtime_state()
 	var location: Dictionary = player.location()
 	var visual: Node = player.get_node("CreatureRuntimeVisual")
 	var editor_path: String = visual.CREATURE_EDITOR_SCENE
@@ -66,6 +74,9 @@ func _run() -> void:
 	_expect(state.get_current_body_record().home_group.id == original_home.id and Home.distance(state.get_current_body_record().home_group.anchor, original_home.anchor) < 0.005, "Editor moved home or replaced companions.")
 	var returned: Dictionary = Space.encode(self, player.global_position)
 	_expect(Home.distance(returned, _radius(location)) < 1.5, "Editor returned player to a different place: " + JSON.stringify({"before": _radius(location), "after": returned, "saved": saves._last_player_state.get("surface_address")}))
+	var restored: Dictionary = player.export_runtime_state()
+	for ratio_name: String in ["health_ratio", "hunger_ratio", "thirst_ratio"]:
+		_expect(absf(restored[ratio_name] - needs[ratio_name]) < 0.015, "Editor changed " + ratio_name + ": " + str([needs[ratio_name], restored[ratio_name]]))
 	await _water(scene)
 	_expect(saves.save_now(), "Radial creature/water state did not save: " + saves.last_error)
 	flow.return_to_title()

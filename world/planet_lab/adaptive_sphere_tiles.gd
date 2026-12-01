@@ -55,6 +55,7 @@ var job_samples: Array[Dictionary] = []
 var _last_query_direction: Vector3 = Vector3.ZERO
 var publish_deferrals: int = 0
 var _focus_direction: Vector3 = Vector3.ZERO
+var _blocked_floor: Array = []
 var _refresh_requested: bool = true
 var _generation: int = 0
 var _job_generation: int = -1
@@ -83,6 +84,15 @@ func set_motion_hint(direction: Vector3, desired_velocity: Vector3) -> void:
 	lookahead_direction = (direction + lead / float(surface.body.radius)).normalized()
 
 
+func prioritize_walking_floor(point: Array) -> void:
+	# Only the walker can request this priority, after its real floor check failed.
+	if not _blocked_floor.is_empty(): return
+	_blocked_floor = point.duplicate()
+	_focus_direction = Cube.vector(Cube.normalized(point))
+	_last_query_direction = _requested_direction
+	_refresh_requested = true
+
+
 func configure(descriptor: Dictionary) -> void:
 	surface = Surface.new(descriptor)
 	layout = Layout.new(float(descriptor.radius))
@@ -108,13 +118,20 @@ func stream_at(direction: Vector3, force: bool = false) -> void:
 	# subsequent requests must follow their own position, not the spawn point.
 	if force: lookahead_direction = Vector3.ZERO
 	var focus: Vector3 = direction if force or lookahead_direction == Vector3.ZERO else lookahead_direction
+	if not _blocked_floor.is_empty():
+		if force or direction.distance_to(_focus_direction) * float(surface.body.radius) > MAX_LOOKAHEAD_METERS or ground_ready(_blocked_floor):
+			_blocked_floor.clear()
+		else:
+			# Keep the requested floor buildable while the player looks or steers
+			# around it. set_motion_hint still records the latest desired heading.
+			focus = _focus_direction
 	if force or direction.distance_to(_last_query_direction) * float(surface.body.radius) >= REFOCUS_METERS \
 			or focus.distance_to(_focus_direction) * float(surface.body.radius) >= REFOCUS_METERS:
 		var previous_hint: Vector3 = _focus_direction - _last_query_direction
 		var next_hint: Vector3 = focus - direction
 		# Forward progress queues a newer focus but keeps useful work alive.
 		# Cancelling it every 8 m would starve uploads at normal walking speeds.
-		if previous_hint.dot(next_hint) < 0.0 or direction.distance_to(_last_query_direction) * float(surface.body.radius) > MAX_LOOKAHEAD_METERS * 2.0:
+		if (previous_hint.dot(next_hint) < 0.0 and _blocked_floor.is_empty()) or direction.distance_to(_last_query_direction) * float(surface.body.radius) > MAX_LOOKAHEAD_METERS * 2.0:
 			_generation += 1
 		_last_query_direction = direction
 		_focus_direction = focus
@@ -341,15 +358,17 @@ func _publish() -> void:
 		return
 	if not leaves.is_empty() and surface.body.get("terrain_revision", 1) >= 3:
 		var here: Dictionary = Cube.from_direction(surface.body.id, [_requested_direction.x, _requested_direction.y, _requested_direction.z])
-		var owner: Dictionary = layout.find_at(here.face, here.u, here.v, _staging)
-		if owner.is_empty() or Support.cell_width(owner.width, surface.body.radius) > Support.MAX_GROUND_CELL_METERS:
+		var covers_floor: bool = _staging_has_fine_floor(here)
+		if covers_floor and not _blocked_floor.is_empty():
+			covers_floor = _staging_has_fine_floor(Cube.from_cartesian(surface.body.id, _blocked_floor, surface.body.radius))
+		if not covers_floor:
 			# Do not replace the walker's prepared floor with stale coarse data.
 			# Keep the old complete cover and recompute around its current point.
 			publish_deferrals += 1
 			_last_query_direction = _requested_direction
-			_focus_direction = _requested_direction
+			if _blocked_floor.is_empty(): _focus_direction = _requested_direction
 			_generation += 1
-			_request(_requested_direction)
+			_request(_focus_direction)
 			return
 	# Movement during uploads can change the physical owners. Prepare those
 	# through the same bounded queue, never build 24 bodies during handoff.
@@ -377,6 +396,7 @@ func _publish() -> void:
 	tiles.assign(leaves.values())
 	_collision_pending.clear()
 	_update_collisions(_requested_direction)
+	_blocked_floor.clear()
 	_retired = retired
 	_transition = 0.0
 	_set_phase(0.0)
@@ -390,6 +410,11 @@ func _publish() -> void:
 		max_initial_publish_usec = Time.get_ticks_usec() - started
 	else:
 		max_publish_usec = maxi(max_publish_usec, Time.get_ticks_usec() - started)
+
+
+func _staging_has_fine_floor(address: Dictionary) -> bool:
+	var owner: Dictionary = layout.find_at(address.face, address.u, address.v, _staging)
+	return not owner.is_empty() and Support.cell_width(owner.width, surface.body.radius) <= Support.MAX_GROUND_CELL_METERS
 
 
 func _update_collisions(direction: Vector3) -> void:

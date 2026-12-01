@@ -72,7 +72,7 @@ func _expedition() -> void:
 	# Save the home now. Two genuine companions alone do not satisfy the return
 	# objective before the forest and freshwater have been visited.
 	var home: Node = tree.current_scene.get_node("Nest/HomeGroup")
-	await _until(func() -> bool: return home.can_use_panel() and tree.current_scene.player.is_on_floor(), 15000)
+	await _wait_physics_ready(func() -> bool: return home.can_use_panel() and tree.current_scene.player.is_on_floor(), 12)
 	var home_result: Dictionary = home.establish_home()
 	if not _check(home_result.ok and home.group_state().members.size() == 2, "Home setup failed: " + str(home_result)): return
 	guide._process(0.6)
@@ -94,7 +94,7 @@ func _expedition() -> void:
 
 func _early_handoff_help() -> bool:
 	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
-	await _until(func() -> bool: return tribe.blockers().is_empty(), 20000)
+	if not await _founders_ready(tribe): return false
 	if not _check(tribe.panel.open_confirmation() and not tribe.panel.confirm.disabled, "Early founding was blocked by the optional route."): return false
 	var detail: String = tribe.panel._detail.text
 	var progress = saves.guidance
@@ -190,7 +190,8 @@ func _forest_view(scene: Node3D) -> bool:
 	var next_sample := began
 	var report: Dictionary = {}
 	var limit := 90000 if DisplayServer.get_name() == "headless" else 150000
-	while Time.get_ticks_msec() - began < limit:
+	var first_frame := Engine.get_physics_frames()
+	while Time.get_ticks_msec() - began < limit and Engine.get_physics_frames() - first_frame < 90 * Engine.physics_ticks_per_second:
 		await tree.process_frame
 		if Time.get_ticks_msec() < next_sample: continue
 		next_sample = Time.get_ticks_msec() + 700
@@ -214,7 +215,7 @@ func _develop() -> bool:
 	# Pick from real resident fauna. Start at the original habitat for repeatable
 	# catalog access; home can be achieved here, independently of development.
 	if not await _place(start_address): return false
-	await _until(func() -> bool: return not _reward_animals(scene).is_empty(), 30000)
+	await _wait_physics_ready(func() -> bool: return not _reward_animals(scene).is_empty(), 25)
 	var candidates := _reward_animals(scene)
 	if not _check(not candidates.is_empty(), "No live local species offered a discoverable body part."): return false
 	var actor: Node3D = await _aim_at_wildlife(scene, candidates.slice(0, 3))
@@ -267,46 +268,160 @@ func _part_ids(design: Dictionary) -> Array:
 func _village_and_delivery() -> bool:
 	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
 	var home: Node = tree.current_scene.get_node("Nest/HomeGroup")
-	if not _check(home.issue_order("home").ok, "Could not call the saved companions home."): return false
-	await _until(func() -> bool: return tribe.blockers().is_empty(), 20000)
-	flow.toggle_pause()
-	if not _activate(flow.find_child("PauseFirstSteps", true, false)): return false
-	if not _activate(flow.find_child("ExpeditionTribalAgeEntry", true, false)): return false
-	if not _check(tribe.panel.confirmation_open and state.current_phase == 0 and not _done("tribe"),
-			"Guided help did not open the ordinary, uncommitted transition: " + str(tribe.blockers())): return false
+	await _wait_physics_ready(func() -> bool: return home.can_use_panel() and home.actors.size() == 2, 15)
+	var recalled: Dictionary = home.issue_order("home")
+	if not _check(recalled.ok, "Could not call the saved companions home: " + str(recalled)): return false
+	if not await _founders_ready(tribe) or not _open_tribal_confirmation(tribe): return false
+	if not _check(tribe.panel.confirmation_open and not tribe.panel.confirm.disabled and state.current_phase == 0 and not _done("tribe"),
+			"Guided help did not open the ordinary, available transition: " + str(_handoff_state(tribe))): return false
 	await _capture("06-confirmation")
 	if not _activate(tribe.panel.cancel): return false
 	_expect(state.current_phase == 0 and not _done("tribe"), "Cancelling the transition founded a village.")
-	if not _check(tribe.panel.open_confirmation(), "The handoff could not be reopened.") or not _activate(tribe.panel.confirm): return false
-	await _until(func() -> bool: return tribe.is_active() and tribe.actors.size() == 3, 25000)
-	if not _check(tribe.is_active() and state.current_phase == 1 and tribe.village().members.size() == 3
-			and home.actors.is_empty(), "Confirmed group did not become three village residents.") or not await _reached("tribe"): return false
+	if not _check(tribe.panel.open_confirmation() and not tribe.panel.confirm.disabled,
+			"The handoff could not be reopened: " + str(_handoff_state(tribe))): return false
+	if not _activate(tribe.panel.confirm): return false
+	# SaveGameService commits the campaign and emits its phase event inside the
+	# confirmation callback. Only collision, navigation, actors and camera wait.
+	var after_click := _handoff_state(tribe)
+	print("EXPEDITION_HANDOFF ", JSON.stringify(after_click))
+	if not _check(state.current_phase == 1 and after_click.receipt and not tribe.panel.confirmation_open,
+			"The normal confirmation did not commit the village: " + str(after_click)): return false
+	if not await _active_village(tribe) or not await _reached("tribe"): return false
+	return await _order_first_wood(tribe)
+
+func _open_tribal_confirmation(_tribe: Node) -> bool:
+	flow.toggle_pause()
+	return _activate(flow.find_child("PauseFirstSteps", true, false)) and _activate(flow.find_child("ExpeditionTribalAgeEntry", true, false))
+
+func _founders_ready(tribe: Node) -> bool:
+	var ready := func() -> bool: return tribe.home.actors.size() == 2 and tribe.blockers().is_empty()
+	var wait := await _wait_physics_ready(ready, 20)
+	return _check(ready.call(), "Founders could not assemble: " + str({"wait": wait, "village": _handoff_state(tribe)}))
+
+func _active_village(tribe: Node) -> bool:
+	var ready := func() -> bool:
+		return tribe.is_active() and tribe.village().get("members", []).size() == 3 and tribe.actors.size() == 3 \
+			and tribe.home.actors.is_empty() and tribe.navigation.is_ready() and is_instance_valid(tribe.camera) \
+			and tree.root.get_camera_3d() == tribe.camera and not tribe.player.is_physics_processing()
+	var wait := await _wait_physics_ready(ready, 30)
+	var result := _handoff_state(tribe)
+	result["wait"] = wait
+	print("EXPEDITION_VILLAGE_ACTIVE ", JSON.stringify(result))
+	return _check(ready.call(), "Confirmed group did not activate its three residents and camera: " + str(result))
+
+func _handoff_state(tribe: Node) -> Dictionary:
+	var home: Node = tribe.home
+	var village: Dictionary = tribe.village()
+	var home_anchor: Vector3 = home.home_position()
+	var companions: Array = []
+	for member: Dictionary in home.group_state().get("members", []):
+		var actor: Node3D = home.actors.get(member.id)
+		companions.append({"id": member.id, "order": member.order,
+			"saved_from_home_m": snappedf(Space.resolve(tribe, member.position).distance_to(home_anchor), 0.01),
+			"live_from_home_m": snappedf(actor.global_position.distance_to(home_anchor), 0.01) if is_instance_valid(actor) else -1.0})
+	var receipt: bool = state.campaign.data.completed_transitions.values().any(func(row: Dictionary) -> bool:
+		return row.get("confirmed") == true and row.get("from") == 0 and row.get("to") == 1 \
+			and row.get("body_id") == state.active_body_id and row.get("tribe_id") == village.get("id", ""))
+	return {"phase": state.current_phase, "receipt": receipt, "confirmation_open": tribe.panel.confirmation_open,
+		"confirm_disabled": tribe.panel.confirm.disabled, "preflight": tribe.panel._confirmation_problem,
+		"confirmation_error": tribe.panel._confirmation_error, "save_error": saves.last_error, "saving": saves._saving,
+		"transition_busy": saves.is_phase_transition_active(), "prepared": not tribe._prepared.is_empty(),
+		"same_signature": not tribe._token.is_empty() and tribe._current_signature() == tribe._signature,
+		"companions": companions, "player_m": snappedf(tribe.player.global_position.distance_to(home_anchor), 0.01),
+		"ground": home.has_ground(home_anchor), "loading": flow.loading, "paused": tree.paused,
+		"village_members": village.get("members", []).size(), "village_actors": tribe.actors.size(), "active": tribe.is_active(),
+		"nav_pending": tribe.navigation.pending, "nav_ready": tribe.navigation.is_ready(), "nav_points": tribe.navigation.graph.get_point_count(),
+		"nav_generation": tribe.navigation.generation, "nav_complete": tribe.navigation.completed_generation,
+		"tribal_camera": is_instance_valid(tribe.camera) and tree.root.get_camera_3d() == tribe.camera, "status": tribe.status}
+
+func _order_first_wood(tribe: Node) -> bool:
 	var village: Dictionary = tribe.village()
 	var actor_id: String = village.members[0].id
 	var stock: int = village.stock.wood
-	var deposits: int = village.deposits.wood.remaining
 	var serial: int = village.delivered
 	tribe.select_member(actor_id)
-	if not _check(tribe.issue_order("wood") and tribe.member_record(actor_id).order == "wood", "A resident could not commit the wood order."): return false
+	var order_receipt: Dictionary = {}
+	tribe.order_resolved.connect(func(kind: StringName, id: String, accepted: bool):
+		order_receipt.assign({"kind": str(kind), "id": id, "accepted": accepted}), CONNECT_ONE_SHOT)
+	if not _check(tribe.issue_order("wood") and order_receipt.get("accepted") == true
+			and order_receipt.get("kind") == "wood" and not str(order_receipt.get("id", "")).is_empty()
+			and tribe.selected == [actor_id] and tribe.member_record(actor_id).order == "wood",
+			"A resident could not commit the wood order: " + str(order_receipt)): return false
 	# A plausible sequence from an unknown actor or a resident who has only
 	# received an assignment is insufficient before the trip and stock transaction.
 	for alleged: String in ["unknown-resident", actor_id]:
 		tribe.community_event.emit(&"delivery", {"member_id": alleged, "tribe_id": village.id,
 			"resource": "wood", "amount": 1, "sequence": serial + 1})
 	_expect(not _done("gather") and int(tribe.village().stock.wood) == stock, "A forged delivery or order alone earned wood.")
+	return await _observe_wood_delivery(tribe, actor_id, order_receipt)
+
+func _observe_wood_delivery(tribe: Node, actor_id: String, order_receipt: Dictionary) -> bool:
 	var delivery: Dictionary = {}
 	tribe.community_event.connect(func(kind: StringName, details: Dictionary):
 		if kind == &"delivery" and details.member_id == actor_id and details.resource == "wood": delivery.assign(details))
-	await _until(func() -> bool: return not delivery.is_empty(), 60000)
-	village = tribe.village()
-	if not _check(not delivery.is_empty() and delivery.tribe_id == village.id and int(delivery.sequence) > serial
-			and int(village.stock.wood) > stock and int(village.deposits.wood.remaining) < deposits,
-			"Wood was not gathered and delivered by the ordered resident: " + str(delivery)) or not await _reached("gather"): return false
+	# Work.step needs three actual simulation seconds at the source, plus both
+	# physical journeys. Count the engine's real physics ticks. The separate
+	# wall guard also stops a paused game or a stalled renderer.
+	var first_tick := Engine.get_physics_frames()
+	var start_wall := Time.get_ticks_msec()
+	var start_campaign: float = state.campaign.data.elapsed_seconds
+	var wall_guard := 60000 if DisplayServer.get_name() == "headless" else 240000
+	var ticks: int = 0
+	var pickup: Dictionary = {}
+	var initial := _wood_trip_state(tribe, actor_id)
+	print("EXPEDITION_WOOD_WORK ", JSON.stringify(initial))
+	var next_report: int = 3 * Engine.physics_ticks_per_second
+	while delivery.is_empty() and ticks < 30 * Engine.physics_ticks_per_second and Time.get_ticks_msec() - start_wall < wall_guard:
+		await tree.physics_frame
+		ticks = Engine.get_physics_frames() - first_tick
+		if pickup.is_empty() and tribe.member_record(actor_id).cargo == "wood":
+			pickup = _wood_trip_state(tribe, actor_id)
+		if ticks >= next_report:
+			print("EXPEDITION_WOOD_WORK ", JSON.stringify({"physics_ticks": ticks, "wall_ms": Time.get_ticks_msec() - start_wall,
+				"resident": _wood_trip_state(tribe, actor_id)}))
+			next_report += 3 * Engine.physics_ticks_per_second
+	var end := _wood_trip_state(tribe, actor_id)
+	var trip := {"order_receipt": order_receipt, "initial": initial, "pickup": pickup, "delivery": delivery, "end": end,
+		"physics_seconds": snappedf(float(ticks) / Engine.physics_ticks_per_second, 0.01),
+		"campaign_seconds": snappedf(float(state.campaign.data.elapsed_seconds) - start_campaign, 0.01),
+		"wall_ms": Time.get_ticks_msec() - start_wall}
+	print("EXPEDITION_WOOD_TRIP ", JSON.stringify(trip))
+	var valid_pickup: bool = pickup.get("stage") == "return" and pickup.get("remaining") == initial.remaining - 1 \
+		and pickup.get("stock") == initial.stock and float(pickup.get("source_m", INF)) <= 3.01
+	var valid_delivery: bool = delivery.get("tribe_id") == tribe.village().id and delivery.get("amount") == 1 \
+		and int(delivery.get("sequence", -1)) == initial.delivered + 1 and end.stock == initial.stock + 1 and end.remaining == initial.remaining - 1 \
+		and end.cargo == "" and end.order == "wood" and end.store_m <= 3.01
+	if not valid_pickup or not valid_delivery: await _capture("diagnostic-wood-trip")
+	if not _check(valid_pickup and valid_delivery, "Resident did not collect wood at the source and deliver it to storage: " + str(trip)) or not await _reached("gather"): return false
+	var completion: Label = tribe.panel._guidance_hint
+	if not _check(completion.is_visible_in_tree() and completion.text == tr("DEMO_ROUTE_FINISHED"),
+			"First wood delivery did not announce expedition completion in the village HUD: " + completion.text): return false
+	var stock_label: Label = tribe.panel.find_child("Stock_wood", true, false)
+	var stock_shown := func() -> bool:
+		return tree.root.get_camera_3d() == tribe.camera and stock_label.is_visible_in_tree() and stock_label.text.ends_with(" " + str(end.stock))
+	await _wait_presentation(stock_shown, 4.0)
+	if not _check(stock_shown.call(), "First wood delivery never reached the visible village stock: " + stock_label.text): return false
 	await _capture("07-first-wood")
 	return true
 
-func _resume() -> void:
-	for id: String in STEPS: _expect(_done(id), "Missing independent expedition receipt: " + id)
+func _wood_trip_state(tribe: Node, actor_id: String) -> Dictionary:
+	var village: Dictionary = tribe.village()
+	var member: Dictionary = tribe.member_record(actor_id)
+	var source: Dictionary = village.deposits.wood
+	var weather: Node = tree.get_first_node_in_group(&"campaign_weather")
+	return {"resident": actor_id, "order": member.order, "stage": member.stage, "cargo": member.cargo,
+		"work": snappedf(member.work, 0.01), "blocked": member.blocked,
+		"source_m": snappedf(Home.distance(member.position, source.position), 0.01),
+		"store_m": snappedf(Home.distance(member.position, village.anchor), 0.01),
+		"remaining": source.remaining, "stock": village.stock.wood, "delivered": village.delivered,
+		"navigation_ready": tribe.navigation.is_ready(), "navigation_pending": tribe.navigation.pending,
+		"navigation_generation": tribe.navigation.generation, "waypoints": tribe._routes.get(actor_id, PackedVector3Array()).size(),
+		"owner": tribe.village_body().get("village_simulation", {}).get("owner", "near"), "paused": tree.paused,
+		"weather_hold": weather != null and weather.suspends_resident_work(tribe.actors[actor_id], str(member.order)),
+		"tribal_camera": tree.root.get_camera_3d() == tribe.camera, "status": tribe.status}
+
+func _resume(expected_steps: Array = STEPS) -> void:
+	for id: String in expected_steps: _expect(_done(id), "Missing independent expedition receipt: " + id)
 	_expect(saves.guidance.expedition_step().is_empty(), "Finished expedition still offers a pending task.")
 	flow.toggle_pause()
 	if not _check(saves.save_now(), "Campaign checkpoint failed: " + saves.last_error): return
@@ -322,7 +437,7 @@ func _resume() -> void:
 	_expect(state.campaign.data.id == campaign_id and state.current_phase == 1 and not loaded.is_empty()
 			and int(loaded.stock.wood) == wood and loaded.members.map(func(member: Dictionary) -> String: return member.id) == members,
 			"Loading the slot lost the residents, the previously delivered wood or the campaign identity.")
-	for id: String in STEPS: _expect(_done(id), "Loading the campaign lost its receipt for " + id)
+	for id: String in expected_steps: _expect(_done(id), "Loading the campaign lost its receipt for " + id)
 	_expect(saves.guidance.expedition_step().is_empty(), "The completed route reopened after loading.")
 	flow.resume()
 	flow.toggle_pause()
@@ -341,8 +456,9 @@ func _resume() -> void:
 		var stored: int = tribe.village().stock.wood
 		return stored >= wood and stock_label.is_visible_in_tree() and tribe.panel._top_bar.is_visible_in_tree() \
 			and stock_label.text.ends_with(" " + str(stored)) and not tribe.panel._stock.text.is_empty()
-	await _until(ready, 60000 if DisplayServer.get_name() == "headless" else 180000)
-	if not _check(ready.call(), "Loaded village never took over the camera, residents and visible stock HUD: " + str(tribe.status)): return
+	var wait := await _wait_physics_ready(ready, 40)
+	if not _check(ready.call(), "Loaded village never took over the camera, residents and visible stock HUD: "
+			+ str({"wait": wait, "village": _handoff_state(tribe), "actual_stock_label": stock_label.text})): return
 	print("EXPEDITION_VILLAGE_VIEW ", JSON.stringify({"camera": str(tribe.camera.get_path()),
 		"residents": tribe.actors.size(), "stock": stock_label.text, "header": tribe.panel._stock.text}))
 	await _capture("08-loaded-village")
@@ -352,7 +468,7 @@ func _resume() -> void:
 func _open_studio() -> bool:
 	var scene_path: String = tree.current_scene.player.get_node("CreatureRuntimeVisual").CREATURE_EDITOR_SCENE
 	_key(KEY_F2)
-	await _until(func() -> bool: return tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, 15000)
+	await _wait_physics_ready(func() -> bool: return tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, 15)
 	return _check(tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, "F2 did not open the regular creature studio.")
 
 func _return_from_studio() -> bool:
@@ -360,7 +476,12 @@ func _return_from_studio() -> bool:
 	return await _world_ready()
 
 func _world_ready() -> bool:
-	await _until(func() -> bool: return not flow.loading and tree.current_scene != null and tree.current_scene.scene_file_path == Surface.SCENE and tree.current_scene.world_initialized, _load_timeout_ms())
+	# Loading includes threaded disk IO and has SessionFlow's own wall deadline.
+	var settled := func() -> bool:
+		if flow.loading: return false
+		if tree.current_scene != null and tree.current_scene.scene_file_path == Surface.SCENE and tree.current_scene.world_initialized: return true
+		return flow.startup_diagnostics().get("status") == "failed"
+	await super._until(settled, _load_timeout_ms())
 	return _expect_world()
 
 func _place(address: Dictionary) -> bool:
@@ -370,7 +491,7 @@ func _place(address: Dictionary) -> bool:
 	scene.player.place(place)
 	await tree.physics_frame
 	await tree.physics_frame
-	await _until(func() -> bool: return Space.ground_ready(self, scene.player.global_position) and scene.player.is_on_floor(), 20000)
+	await _wait_physics_ready(func() -> bool: return Space.ground_ready(self, scene.player.global_position) and scene.player.is_on_floor(), 15)
 	return _check(Space.ground_ready(self, scene.player.global_position) and scene.player.is_on_floor(),
 			"Staged observer did not settle on actual terrain: " + str(place))
 
@@ -405,8 +526,21 @@ func _wait_presentation(ready: Callable, maximum_game_seconds: float) -> Diction
 		frames += 1
 	return {"frames": frames, "game_seconds": snappedf(game_seconds, 0.01), "wall_ms": Time.get_ticks_msec() - started}
 
+func _wait_physics_ready(ready: Callable, maximum_physics_seconds: int) -> Dictionary:
+	var started := Time.get_ticks_msec()
+	var first_tick := Engine.get_physics_frames()
+	var max_ticks := maximum_physics_seconds * Engine.physics_ticks_per_second
+	var wall_guard := 60000 if DisplayServer.get_name() == "headless" else 180000
+	while not ready.call() and Engine.get_physics_frames() - first_tick < max_ticks and Time.get_ticks_msec() - started < wall_guard:
+		await tree.process_frame
+	return {"physics_ticks": Engine.get_physics_frames() - first_tick, "wall_ms": Time.get_ticks_msec() - started}
+
+func _until(ready: Callable, milliseconds: int) -> void:
+	# The inherited wildlife aiming helper also waits for physical terrain.
+	await _wait_physics_ready(ready, ceili(milliseconds / 1000.0))
+
 func _reached(id: String) -> bool:
-	await _until(func() -> bool: return _done(id), 5000)
+	await _wait_presentation(func() -> bool: return _done(id), 4.0)
 	print("EXPEDITION_STAGE ", JSON.stringify({"step": id, "elapsed_ms": Time.get_ticks_msec() - started_ms,
 		"done": _done(id), "next": saves.guidance.expedition_step()}))
 	return _check(_done(id), "Real gameplay did not earn expedition step " + id)

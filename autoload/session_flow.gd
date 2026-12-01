@@ -113,7 +113,7 @@ func return_from_editor() -> Error:
 	if not saves.session_active or get_node("/root/GameState").campaign_scene() != SPHERE_SCENE:
 		return get_tree().change_scene_to_file(TITLE_SCENE)
 	if not saves.save_now(): return ERR_CANT_CREATE
-	saves.queue_current_world_restore()
+	saves.queue_editor_return()
 	_show_loading("Deine Kreatur kehrt in die Kampagne zurück …")
 	_request_world()
 	return OK
