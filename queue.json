@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 105,
+  "revision": 106,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:32:35Z",
   "next_task_number": 8,
@@ -562,7 +562,7 @@
             ],
             "archive": "history/USER-0007/run4/bench-native-originals/part-01.bin..part-10.bin"
           },
-          "blocker": "Testsequencing after intentionallyfutureblockedslot correctedviaactualcompatibleload; actualchangedTreecounterbeforeacceptance. Runtimeguardremainsstrict, no productchanges for thisfault.",
+          "blocker": "Functionalchainpassed; completed-itemnativeframe targetnotvisible requireshonestvisualproofcorrection. FullCI+currentfreightalsoopen.",
           "static_review": {
             "source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "reviewer": "transport_review",
@@ -570,7 +570,7 @@
           },
           "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown.",
           "integrated_native_counter": {
-            "status": "root_owned_counter3_recovery_starting",
+            "status": "functional_passed_visual_framing_review",
             "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
             "local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
             "tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
@@ -609,7 +609,21 @@
               "reason": "Worker was interrupted directly after engine header/VSync; no GLinit/world/results/captures. Rootactualcheck20:41 engines[]/all3locksfree. No productfailure/unchangedretrycounter increment."
             },
             "import_reused": "run4-final-bench-corrected-import/results.json; original8.044s/source62be completeequality; no reimport",
-            "root_owns_execution": true
+            "root_owns_execution": true,
+            "functional_passed": true,
+            "overall_visual_acceptance": false,
+            "wall_seconds": 234.737,
+            "exit_code": 0,
+            "timed_out": false,
+            "errors": false,
+            "source_status": "stable/reusable",
+            "images_actual": 8,
+            "native_draw_body_receipts": 8,
+            "log_sha256": "91f62245b344634f47d14a50fc0c6db6b4a407dd5ffe6f58dd23b53984844738",
+            "original_manifest": "history/USER-0007/run4/corrected-bench-functional-manifest.json",
+            "host_end": "RootobservedGodot/Xvfb0/all3locksFREE20:49:12Z",
+            "actual_scope": "Regulargather/tool/craft8workseconds/escrow/cancel/pause/savefailure/nativecoldcompletion/equip/futureguard/publiccompatibleload/finalrealreload/noitemduplication passed.",
+            "visual_blocker": "RootactualcompletedEN1920PNG showsresidenthealth/needs/cargo butequip labelnotvisible. Bounds/scrolllikelycheckedat1280before_capture1920reflow. DoNOTclaimall8visuallyaccepted; investigateexactcapturetarget/framing beforeacceptance. Gameplayassertions/source unchanged."
           },
           "integrated_native_counter_first": {
             "status": "failed_fixture_guard_sequence",
@@ -647,7 +661,7 @@
           }
         }
       ],
-      "next_step": "Actualnativebenchcounter2 oncurrent11a/tree321 after8.044freshimport, unchanged420/nativecoldchild/all8views/finalcompletedreload/futureguard. Afterwards currentfreight420/8views reusethisexactimport; fullcurrent11aCI/fourofficialgates/reviews/mainverification beforemerge.",
+      "next_step": "Resolveactualcompleted-itemcaptureframing atthecapturedresolutionwithoutweakeningguards; preservefunctional235/420proof. Currentfreight420/8views stillrequiredaftercachefreeze/ownedcleanup; current11aCI/fourofficialgates/reviews+expectedmerge/main required. NooverallM7/M10/targetPCcompletion.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -845,8 +859,10 @@
         "current_positive_archive": "history/USER-0007/run4/current-guidance-originals/part-01.bin..part-10.bin",
         "prior_passed_proof_tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
         "current_actual_import_passed": true,
-        "current_actual_bench_passed": false,
-        "current_import_seconds": 8.044
+        "current_actual_bench_passed": true,
+        "current_import_seconds": 8.044,
+        "current_bench_functional_seconds": 234.737,
+        "current_bench_visual_acceptance": false
       }
     }
   ],
