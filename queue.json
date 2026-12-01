@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 33,
+  "revision": 34,
   "paused": false,
   "intake_since_utc": "2026-12-01T12:05:24.237Z",
   "next_task_number": 8,
@@ -33,11 +33,11 @@
       "status": "in_progress",
       "branch": "agent/demo-03-guided-expedition-20261201",
       "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
-      "head_sha": "73116e531dc972b297c988a04b9b34f42e6e702b",
+      "head_sha": "4eb8e04bdd6fd766dc17d511ed6884f0304ff02c",
       "pr": 295,
-      "checkpoint": "Geführte Runde einschließlich echter Aktionen, acht Fortschritten, Erstlieferung und Speicherschutz in PR #295 (mit unverändertem #294). Physischer Hinweg und Trinken bestätigt. Heimweg an Kachelgrenze wird diagnostiziert; Kampagnentest, Bildabnahme und Win64-Export laufen.",
+      "checkpoint": "Windows-Spiel 4eb8e04, Tree 2bfb8074, Paket-SHA d9da6404319b02152faa464b59fe8857a2742888c053696906a9deae5ad9b3e5 an Lars ausgeliefert; echte PCK inkl. deutschem Einstieg/neuem Slot und Speichern gestartet. Vorheriger Kampagnentest 8/8 + testlaufweit 31/31 grün. Weltstrecke zu Fuß samt Trinken, nach Kaltladen ohne Umweg zum Nest und positionsgleiches Wiederladen. Frühes Stammeswechseln/Hint-Ende ergänzt; grafischen Folgecheck, durchgehenden Heimweg und CI weiterführen. PR294-KI-Prüfung bei 60 FPS bereits vor Änderung reproduziert, weiterer Bodentest in Diagnose.",
       "blocker": null,
-      "updated_at": "2026-12-01T12:30:42.877Z",
+      "updated_at": "2026-12-01T12:44:22.167Z",
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/295"
