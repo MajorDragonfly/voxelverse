@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 56,
+  "revision": 57,
   "paused": false,
   "intake_since_utc": "2026-12-01T16:23:46.964Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
       "head_sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
       "pr": 296,
-      "checkpoint": "M6/M7: Drei echte Gameplay-Etappen remote gesichert: #296 endlicher Feuersteintransport (160Modellkontrollen + regionale/echte Kugel-/UI-Runtime, Save/frischerProzess); #297 vorhandene Lager-/Frachtanzeige (reale Runtime168.105s + nativer DE/EN1280x720-Lauf112.1s EXIT0, kompletter Kampagnenkörper unverändert, eigenePause erhalten); #298 endlicher Nachbarhandel (67Modellkontrollen, echter Controller/UI-Weg mit expliziter Rückkehr, Save-Rollback und kaltem Neustart, Altvertrag und192Locale-Kontrollen). Alle positiven und ursprünglichen negativen Belege auf diesem operativen Branch archiviert. Keine der drei neuen Etappen bereits in main: offizielle vollständige aktuelle Pflichtgates laufen. #294 technisch als d693870 integriert/verifiziert; physische #167-Abnahme bleibt offen. #295 f910003 aktuell69/75Checks abgeschlossen, Render/Dashboardgrün; Godot/Desktopoffen. M7 und USER7 bisM10 bleiben offen. #295 inzwischen mit allen vier Pflichtgates tatsächlich auf main ff8bdf06 integriert undUSER6 archiviert. Folgeetappe M6/M7-FLINT-TOOLS auf dieser festen neuenmain-Basis gestartet; vorhandene Rohstoff-/Konstruktionskette nutzen, alte Projekte erhalten.",
+      "checkpoint": "M6/M7: Drei echte Gameplay-Etappen remote gesichert: #296 endlicher Feuersteintransport (160Modellkontrollen + regionale/echte Kugel-/UI-Runtime, Save/frischerProzess); #297 vorhandene Lager-/Frachtanzeige (reale Runtime168.105s + nativer DE/EN1280x720-Lauf112.1s EXIT0, kompletter Kampagnenkörper unverändert, eigenePause erhalten); #298 endlicher Nachbarhandel (67Modellkontrollen, echter Controller/UI-Weg mit expliziter Rückkehr, Save-Rollback und kaltem Neustart, Altvertrag und192Locale-Kontrollen). Alle positiven und ursprünglichen negativen Belege auf diesem operativen Branch archiviert. Keine der drei neuen Etappen bereits in main: offizielle vollständige aktuelle Pflichtgates laufen. #294 technisch als d693870 integriert/verifiziert; physische #167-Abnahme bleibt offen. #295 f910003 aktuell69/75Checks abgeschlossen, Render/Dashboardgrün; Godot/Desktopoffen. M7 und USER7 bisM10 bleiben offen. #295 inzwischen mit allen vier Pflichtgates tatsächlich auf main ff8bdf06 integriert undUSER6 archiviert. Folgeetappe M6/M7-FLINT-TOOLS auf dieser festen neuenmain-Basis gestartet; vorhandene Rohstoff-/Konstruktionskette nutzen, alte Projekte erhalten. Neue Werkzeugquelle remote6862d936 (Tree1f738912, lokal8283405) gesichert. Vier echte Fachtests grün, eigentlicher Welt-/Materialweg noch inPrüfung.",
       "blocker": null,
-      "updated_at": "2026-12-01T16:32:50.143Z",
+      "updated_at": "2026-12-01T16:37:32.979Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -114,9 +114,16 @@
           "goal": "Vorhandenen gesammelten Feuerstein+Holz im regulären Werkzeugbau physisch liefern/verarbeiten; Altwerkzeuge und bezahlte Altprojekte erhalten",
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
-          "validation": "Noch ungeprüfte neue Etappe; aktueller bestehender Crafting-Anschluss wird bearbeitet.",
-          "next": "Konkreter Anschluss verwendet kontrollierte Materialprojekte mit bestehender control-Schema2-Absicherung, Altcontrol1/markerlose vorausbezahlte Projekte bleiben gültig. Sourcecommit vor langen Prüfungen sichern, echte Welt/Save/Neustartbelege durchführen.",
-          "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work"
+          "validation": "Vier gezielte Prüfungen am exakten8283405-Quellstand bestanden: Werkzeug/kalterNeustart5.987s, Altbausteuerung5.637s, Legacywirtschaft2.833s, Konstruktionsdetails5.289s; source_contracts0.216s. Erste Importvorbereitung separat mit erzeugterUID erhalten. Echte erweiterte420s-LocalSources-Weltprobe läuft; noch keine endgültige Spiel-/Integrationsfreigabe.",
+          "next": "Echte Aufnahme→physischeMateriallieferung→Werkzeugfertigstellung→Save/Neustart im vorhandenen Welttest prüfen. Konkrete Fehler reparieren/Originale erhalten; danach nativeBild/Controllerweg und aktuellevolleGates.",
+          "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
+          "head_sha": "6862d936e770d418311fc7d885b55edccdad712f",
+          "local_head_sha": "8283405ed6726b89b14869fdb81d8ac8b17d62c8",
+          "current_tree": "1f738912f9bda29970fbadfdddb0b1c81beb5dd4",
+          "validation_paths": [
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-focus-final",
+            "/workspace/scratch/c2e0ac7bb64f/flint-tools-world-initial"
+          ]
         }
       ],
       "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",
