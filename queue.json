@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 100,
+  "revision": 101,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:08:01Z",
   "next_task_number": 8,
@@ -38,7 +38,7 @@
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
       "head_sha": "53134fbd923eb322b4b121c166d799f7a854b6b7",
       "pr": 299,
-      "checkpoint": "Current53134fb/tree8bc0 (locald135) actualfreshimport6.785/art6.189 andall9targetedheadlessPASS72.809, nativeUI14views/102checksPASS12.496; originalworld22native900currentlyrunning. Actual_lifecycle/_fit_window regressionfixedandstrictgreen. FullcurrentCI/bench420+coldnative/mainmerge/PC/M7–M10remainpending.",
+      "checkpoint": "Current53134fb/tree8bc0:9strictnamedregressionsPASS, nativeguidanceUI14PASS12.496s/world22PASS231.531/900 inclbothfixedDEENfinitecards/save+reload, sourceSTABLE/reusable. Earliernegativesunaltered. Hostrawcaveatfirstpreparationversion-likePIDunprovenretained(noFPS/hardwareclaim). Nowactualintegratedbench420/nativecoldchildcounter usingverifiedsameimport; sourcefrozen. FullcurrentCI/fourofficialgates/reviews+expectedmerge/main andM7–M10/actualPC remainopen.",
       "blocker": null,
       "updated_at": "2026-12-01T20:10:38Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
@@ -568,7 +568,23 @@
             "reviewer": "transport_review",
             "result": "No concrete blocker found in examined material escrow/refundcapacity/cancel-savefailure rollback, workerexclusivity/near-farwork/pause, legacy integralJSON/futureprimary-beforebackup guards. No engine run or edits; actualsphere proof still required."
           },
-          "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown."
+          "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown.",
+          "integrated_native_counter": {
+            "status": "starting_after_actual_guidance_HOSTEND",
+            "head": "53134fbd923eb322b4b121c166d799f7a854b6b7",
+            "local_head": "d135e42be92a9e07043e9bf872d3b83da068c049",
+            "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+            "harness_sha256": "05a70e0811ad36598a21102e59bdf1ff573311b8bab33e6bb2d8c3b7cf586f71",
+            "budget_seconds": 420,
+            "expected_images": 8,
+            "capture_size": [
+              1920,
+              1080
+            ],
+            "reuse_import": "run4-final-combined-guidance-counter2/preparation/results.json",
+            "reuse_requirements": "Passedactual6.785import, exactfullsource/end-manifest SHA+entries andcache, sameHEAD/tree, no newimport. Onmismatchstopbeforerenderer/engine.",
+            "scope": "Actualspheregathering/firstsharedfiniteflinttool/8simulationsecondspersonalwork/escrow/pausecancelrollback/fullcapacity/realnativecoldprocess/equip/finalreload/futureprimary-beforebackup guard, alloriginalassertions+budgets. StrictERROR/bothmarkers+8truefresh3Ddraw/bodyhashreceipts."
+          }
         }
       ],
       "next_step": "Exactcurrent53134fb/tree8bc0: scoped9headlesscounter thenoriginalUI14/world22native900each; integratedbench420withnativecoldchild afterHOSTEND+checkpoint. AllcurrentCI/fourofficialgates/reviews+expected-headmerge/main verification pending.",
@@ -678,7 +694,7 @@
         "published": true
       },
       "targeted_acceptance": {
-        "status": "current_headless9_and_native_ui14_passed_world22_running",
+        "status": "guidance_and_9_regressions_passed_bench_next",
         "local_head": "d135e42be92a9e07043e9bf872d3b83da068c049",
         "remote_head": "53134fbd923eb322b4b121c166d799f7a854b6b7",
         "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
@@ -712,16 +728,16 @@
           "/tmp/voxelverse-r32-db514e109ac6-heavy.lock",
           "/tmp/voxelverse-r32-725e51586891-heavy.lock"
         ],
-        "import_seconds": 8.848,
+        "import_seconds": 6.785,
         "import_passed": true,
-        "headless_seconds": 71.188,
-        "headless_passed": null,
+        "headless_seconds": 72.809,
+        "headless_passed": 9,
         "headless_total": 9,
-        "native_phases_started": 0,
+        "native_phases_started": 2,
         "failed_test": null,
         "failure": "Two actual SCRIPT ERROR nullviewport `_fit_window` ui/behavior_skill_tree.gd617 afterdeferredwindowcallbackdetaches; exit0/PROGRESSION_UI_OK notwaived. Newguidance model179/UI88checks PASS; other6PASS includingweather19.774.",
         "headless_source_integrity": "pendingcurrentcounter",
-        "host_end": "Godot/Xvfb0 andall3locksFREE",
+        "host_end": "Godot/Xvfb0;3locksverifiedfree",
         "host_assessment": "Rawtrue retained;89samples canonicalsameprojecttrailingSlash fromauthorizedcoldchildren+2authorizedexits, unexplained0.",
         "next_fix": null,
         "first_counter": {
@@ -756,7 +772,18 @@
           "bench420_status": "pending_afterHOSTENDandcheckpoint",
           "source": "unchanged/reusable",
           "proof_prefix": "history/USER-0007/run4/counter2"
-        }
+        },
+        "native_ui_views": 14,
+        "native_ui_seconds": 12.496,
+        "native_world_views": 22,
+        "native_world_seconds": 231.531,
+        "native_world_deadline": 900,
+        "source_status": "stable/reusable",
+        "source_tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+        "guidance_total_host_seconds": 345.753,
+        "root_visual_review": "BothactualpreviouslyfailingfiniteDE/ENcards nowvisible/readable withactualFlint/Workareas/+1gatherer labels, correct2deficit andpublicpause.",
+        "host_caveat": "RawforeignflagTRUE preserved.91canonicalsameproject trailingSlash coldchildsamples+3authorizedPIDexits;1earlypreparationPID105 projectnull no priorownershipproof. Coincidesexpected--version but NOT proven; no blanketfully-isolatedhost/performanceclaim.",
+        "original_manifest": "history/USER-0007/run4/current-guidance-counter2-manifest.json"
       }
     }
   ],

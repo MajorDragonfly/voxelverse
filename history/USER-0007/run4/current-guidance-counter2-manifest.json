@@ -1,0 +1,469 @@
+{
+  "head": "d135e42be92a9e07043e9bf872d3b83da068c049",
+  "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+  "wrapper_sha256": "45011de9c87c5c64bb511789c9899245a5d6fc929c00a97f4bcc4fdbd056c995",
+  "started_unix": 1796155860.0416472,
+  "results": [
+    {
+      "label": "preparation",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/validate_godot.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+        "--tests",
+        "--skip-main",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run4-final-combined-guidance-counter2/preparation"
+      ],
+      "native_helper_budget_seconds": null,
+      "owned_helper_pid_pgid": 67,
+      "started_unix": 1796155860.0421963,
+      "exit_code": 0,
+      "cleanup": "owned helper group exited",
+      "ended_unix": 1796155878.7742133,
+      "wall_seconds": 18.733,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "log_sha256": "307d46cf1262c2e37ab0ac6f28775ce86390aeda79241b5345586d9cb7d2187e",
+      "passed": true
+    },
+    {
+      "label": "headless",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/validate_godot.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+        "--tests",
+        "int30_tribal_guidance_test",
+        "int30_tribal_guidance_ui_test",
+        "behavior_skill_tree_test",
+        "home_group_test",
+        "world_map_test",
+        "equipment_workbench_test",
+        "r33_06_equipment_model_test",
+        "r33_06_equipment_lifecycle_test",
+        "r33_07_extreme_weather_test",
+        "--skip-main",
+        "--skip-import",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run4-final-combined-guidance-counter2/headless"
+      ],
+      "native_helper_budget_seconds": null,
+      "owned_helper_pid_pgid": 936,
+      "started_unix": 1796155880.2095096,
+      "exit_code": 0,
+      "cleanup": "owned helper group exited",
+      "ended_unix": 1796155953.0144334,
+      "wall_seconds": 72.809,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "log_sha256": "602faf4e938da67a51e73fb3eb5841eca70fef6ceab3a8ecc88e113d4461f1e6",
+      "passed": true
+    },
+    {
+      "label": "ui",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/review_int30_tribal_guidance.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--mode",
+        "ui",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run4-final-combined-guidance-counter2/ui"
+      ],
+      "native_helper_budget_seconds": 900,
+      "owned_helper_pid_pgid": 1355,
+      "started_unix": 1796155954.4811497,
+      "exit_code": 0,
+      "cleanup": "owned helper group exited",
+      "ended_unix": 1796155966.9764915,
+      "wall_seconds": 12.496,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "log_sha256": "56fe868031082ab35b17e70e1bff3ab71f52d6c35fa6af2e65c11b68ebc0acaf",
+      "passed": true
+    },
+    {
+      "label": "world",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run4-bench-common/tools/review_int30_tribal_guidance.py",
+        "--godot",
+        "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+        "--mode",
+        "world",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run4-final-combined-guidance-counter2/world"
+      ],
+      "native_helper_budget_seconds": 900,
+      "owned_helper_pid_pgid": 1456,
+      "started_unix": 1796155968.5012286,
+      "exit_code": 0,
+      "cleanup": "owned helper group exited",
+      "ended_unix": 1796156200.0313468,
+      "wall_seconds": 231.531,
+      "inner_passed": true,
+      "inner_source_reusable": true,
+      "log_sha256": "56fe868031082ab35b17e70e1bff3ab71f52d6c35fa6af2e65c11b68ebc0acaf",
+      "passed": true
+    }
+  ],
+  "headless_tests": [
+    "int30_tribal_guidance_test",
+    "int30_tribal_guidance_ui_test",
+    "behavior_skill_tree_test",
+    "home_group_test",
+    "world_map_test",
+    "equipment_workbench_test",
+    "r33_06_equipment_model_test",
+    "r33_06_equipment_lifecycle_test",
+    "r33_07_extreme_weather_test"
+  ],
+  "scope": "One fresh original import; explicitly named registered guidance/GUI-lifecycle/equipment/weather regression tests; original nativeUI14/world22 helpers with unchanged900s each. No standalone premerge run or broad suite.",
+  "budgets_unchanged": true,
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+      "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+      "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916289889,
+      "bytes_hashed": 916289889,
+      "seconds": 2.8701
+    },
+    "end": {
+      "available": true,
+      "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+      "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+      "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916289889,
+      "bytes_hashed": 916289889,
+      "seconds": 1.3188
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "83fef917101ac854f69650746f1a880580109fcb97903a0da0a292d691a76938"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "83fef917101ac854f69650746f1a880580109fcb97903a0da0a292d691a76938"
+      }
+    },
+    "observations": [
+      {
+        "after": "import",
+        "source": {
+          "available": true,
+          "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+          "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916289889,
+          "bytes_hashed": 916289889,
+          "seconds": 1.4019
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "headless guidance",
+        "source": {
+          "available": true,
+          "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+          "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916289889,
+          "bytes_hashed": 916289889,
+          "seconds": 1.4525
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "native guidance ui",
+        "source": {
+          "available": true,
+          "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+          "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916289889,
+          "bytes_hashed": 916289889,
+          "seconds": 1.5104
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "native guidance world",
+        "source": {
+          "available": true,
+          "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+          "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916289889,
+          "bytes_hashed": 916289889,
+          "seconds": 1.2166
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "finished original guidance acceptance",
+        "source": {
+          "available": true,
+          "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+          "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916289889,
+          "bytes_hashed": 916289889,
+          "seconds": 1.3188
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "ended_unix": 1796156202.6225324,
+  "passed": true,
+  "ui_images": {
+    "01-no-selection-de.png": "9db64d44811d63e577845fb03f45467021ca8214ddedf282e3a981f5e36bfa52",
+    "02-gathering-de.png": "1f64d050bf667102e2ca4f844189c87e28348950adc66704da73b5cb4f6285e5",
+    "03-blocked-state-de.png": "af2c7bbc90f370a53d5e2a0c1b0d10b04b2478441cecee312cf15f8f2fac34fd",
+    "04-cargo-in-transit-de.png": "93b5bba0a1af3bf1d25f6c8e1a0501e8d235289aa318b0ef2174cf9a5cc92d1b",
+    "05-empty-pantry-de.png": "bffc6fdf01ab104a83c470486807cb093dcb70c2e0011ed483dac79dd006c11f",
+    "06-missing-materials-de.png": "05deea8c5c6be6a3d11f1104a881288656ba9b4a0bab658e45808deb238f68d2",
+    "07-reserved-site-materials-de.png": "a6924a417f1a2ca2e4dd06897c328092c2e8f5f672deb59829596312f6274333",
+    "08-paused-construction-de.png": "94975e7a3f2f363a99dc96dfb490c7f5a140c730ccd6c52c7bd113e0c58e9d5f",
+    "layout-de-1280-150.png": "2b726e6e232aa1cb11d57bbb2ed29fd8996b257408592f8435b9cd0564f09639",
+    "layout-de-1920-150.png": "4e3d01635202ccd913dc475fcebb8d1a61dd271297d6f1295930ea74135c4b2a",
+    "layout-de-800-150.png": "1f556ec0cbc753ca77a01097697a43807b15cdf4ba66422b52ffdd29a798786f",
+    "layout-en-1280-150.png": "25f586bdd0b6933d9c7b54a10362bca969b0c1f5b105d498ca463bcdcac1bff8",
+    "layout-en-1920-150.png": "139ca90fd17153e0394e832f46326087a8a69897f8c84261a4fe4f2f013f3dc6",
+    "layout-en-800-150.png": "cc7f2f33974b5f9b143c3d8e1032ef9e141c978b0b59bcfb863947c563ab7b03"
+  },
+  "world_images": {
+    "01-no-selection-de.png": "0c759257cc9cecb603eec1ed561cc30509000e3f8d32445c6a0a250859d9f67a",
+    "02-selected-de.png": "481d5f9a02fe6a7f965a16537c6b762ce589f24555303710fd62761a76a5bd57",
+    "03-rejected-order-de.png": "188e9d763a437a929b5e5098cbec0d685804e094ca7358ae8129c8e19dc68199",
+    "04-blocked-route-de.png": "d08f1daf2e5f72b83339b70d86570ea06ca691818b625782797b45b723db393f",
+    "05-cargo-in-transit-de.png": "e150eb9cd32205ecd158764259520073a8137a7b0abc0a2ce77ccc96eb5901cd",
+    "06-empty-pantry-de.png": "9d0ebc489b368cb09103f790a4fc36c3effc2993f7eb6e9a89143e95c2f37036",
+    "07-food-ready-de.png": "971e7fcee3a36e959b43454186598627342a2b64e104ad7e9bb2239a0c428d9b",
+    "08-missing-materials-de.png": "599362ff14e765672d32f5df145d7855a28d3f395d0a533c636b6a20004eec5c",
+    "09-valid-preview-de.png": "5ddf269b316989299380d6d37ca41250ddbd0081c9320841534fc98788063635",
+    "10-reserved-site-materials-de.png": "d0bee9a436d5e536a049a4ddbf8d2829d1da36c67cbc1935a364a1b713ad9737",
+    "11-paused-construction-de.png": "fb8e97bba9bd4002a98e8f635f026d062f897d61f12991f059387ec3c4e41317",
+    "12-resumed-help-de.png": "5a187514b930bb2cdf17eef3dfae9f41f08d051a501addf80a8ef0a17b2a0221",
+    "finite-flint-materials-de.png": "826131e9a63a9254719900136c0c4c7d07eed5201b5c34d0b2742ec5112b28ed",
+    "finite-flint-materials-en.png": "ae47a4117015db5f86bf461b69b8f7d2b2ae16f763dc58c51bf7b0909b50967d",
+    "help-context-de.png": "ae4f42a5c426102a20f7ca85c19931f7654e04d0b044c11381a5935ae5d1aaa5",
+    "help-context-en.png": "1777817d64192cc3f553c348d19332a66a03cb9cadd2005c187828dfdb8c2d32",
+    "layout-de-1280-150.png": "75463d7f54d2501434ecaed7260406aceee47328f285ad0f3d83e86197873152",
+    "layout-de-1920-150.png": "b381436e9ed817bb6038b4395d0034ba403cc51e31f0fd41de72de663e2b4fa9",
+    "layout-de-800-150.png": "5d4035ae7a060e9f5f4f8e505a9ed4fb3942d21be4200174d28243495392b3a8",
+    "layout-en-1280-150.png": "7cbe4446e9e70d630051cc3e72fb433dd7e7203ac45cee48eeb9cc928449adfa",
+    "layout-en-1920-150.png": "1a45ba3bad5df1d964b9c322d5521074ef02460b1c7e655ecd8df0568a1e9726",
+    "layout-en-800-150.png": "a083b3a9e21dd504103d71ada432430aa3e2d2a87c65e998a4630056ae643979"
+  },
+  "published_same_tree_alias": "53134fbd923eb322b4b121c166d799f7a854b6b7",
+  "host_assessment": "host-assessment.json",
+  "raw_host_foreign_flag": true,
+  "unexplained_foreign_samples": 1,
+  "images": {
+    "ui": {
+      "01-no-selection-de.png": {
+        "sha256": "9db64d44811d63e577845fb03f45467021ca8214ddedf282e3a981f5e36bfa52",
+        "bytes": 18963
+      },
+      "02-gathering-de.png": {
+        "sha256": "1f64d050bf667102e2ca4f844189c87e28348950adc66704da73b5cb4f6285e5",
+        "bytes": 21185
+      },
+      "03-blocked-state-de.png": {
+        "sha256": "af2c7bbc90f370a53d5e2a0c1b0d10b04b2478441cecee312cf15f8f2fac34fd",
+        "bytes": 22836
+      },
+      "04-cargo-in-transit-de.png": {
+        "sha256": "93b5bba0a1af3bf1d25f6c8e1a0501e8d235289aa318b0ef2174cf9a5cc92d1b",
+        "bytes": 20956
+      },
+      "05-empty-pantry-de.png": {
+        "sha256": "bffc6fdf01ab104a83c470486807cb093dcb70c2e0011ed483dac79dd006c11f",
+        "bytes": 20950
+      },
+      "06-missing-materials-de.png": {
+        "sha256": "05deea8c5c6be6a3d11f1104a881288656ba9b4a0bab658e45808deb238f68d2",
+        "bytes": 21856
+      },
+      "07-reserved-site-materials-de.png": {
+        "sha256": "a6924a417f1a2ca2e4dd06897c328092c2e8f5f672deb59829596312f6274333",
+        "bytes": 20814
+      },
+      "08-paused-construction-de.png": {
+        "sha256": "94975e7a3f2f363a99dc96dfb490c7f5a140c730ccd6c52c7bd113e0c58e9d5f",
+        "bytes": 16544
+      },
+      "layout-de-1280-150.png": {
+        "sha256": "2b726e6e232aa1cb11d57bbb2ed29fd8996b257408592f8435b9cd0564f09639",
+        "bytes": 18873
+      },
+      "layout-de-1920-150.png": {
+        "sha256": "4e3d01635202ccd913dc475fcebb8d1a61dd271297d6f1295930ea74135c4b2a",
+        "bytes": 42034
+      },
+      "layout-de-800-150.png": {
+        "sha256": "1f556ec0cbc753ca77a01097697a43807b15cdf4ba66422b52ffdd29a798786f",
+        "bytes": 14375
+      },
+      "layout-en-1280-150.png": {
+        "sha256": "25f586bdd0b6933d9c7b54a10362bca969b0c1f5b105d498ca463bcdcac1bff8",
+        "bytes": 18361
+      },
+      "layout-en-1920-150.png": {
+        "sha256": "139ca90fd17153e0394e832f46326087a8a69897f8c84261a4fe4f2f013f3dc6",
+        "bytes": 40648
+      },
+      "layout-en-800-150.png": {
+        "sha256": "cc7f2f33974b5f9b143c3d8e1032ef9e141c978b0b59bcfb863947c563ab7b03",
+        "bytes": 14204
+      }
+    },
+    "world": {
+      "01-no-selection-de.png": {
+        "sha256": "0c759257cc9cecb603eec1ed561cc30509000e3f8d32445c6a0a250859d9f67a",
+        "bytes": 516951
+      },
+      "02-selected-de.png": {
+        "sha256": "481d5f9a02fe6a7f965a16537c6b762ce589f24555303710fd62761a76a5bd57",
+        "bytes": 530693
+      },
+      "03-rejected-order-de.png": {
+        "sha256": "188e9d763a437a929b5e5098cbec0d685804e094ca7358ae8129c8e19dc68199",
+        "bytes": 530262
+      },
+      "04-blocked-route-de.png": {
+        "sha256": "d08f1daf2e5f72b83339b70d86570ea06ca691818b625782797b45b723db393f",
+        "bytes": 526775
+      },
+      "05-cargo-in-transit-de.png": {
+        "sha256": "e150eb9cd32205ecd158764259520073a8137a7b0abc0a2ce77ccc96eb5901cd",
+        "bytes": 523604
+      },
+      "06-empty-pantry-de.png": {
+        "sha256": "9d0ebc489b368cb09103f790a4fc36c3effc2993f7eb6e9a89143e95c2f37036",
+        "bytes": 512412
+      },
+      "07-food-ready-de.png": {
+        "sha256": "971e7fcee3a36e959b43454186598627342a2b64e104ad7e9bb2239a0c428d9b",
+        "bytes": 524981
+      },
+      "08-missing-materials-de.png": {
+        "sha256": "599362ff14e765672d32f5df145d7855a28d3f395d0a533c636b6a20004eec5c",
+        "bytes": 534857
+      },
+      "09-valid-preview-de.png": {
+        "sha256": "5ddf269b316989299380d6d37ca41250ddbd0081c9320841534fc98788063635",
+        "bytes": 635511
+      },
+      "10-reserved-site-materials-de.png": {
+        "sha256": "d0bee9a436d5e536a049a4ddbf8d2829d1da36c67cbc1935a364a1b713ad9737",
+        "bytes": 549870
+      },
+      "11-paused-construction-de.png": {
+        "sha256": "fb8e97bba9bd4002a98e8f635f026d062f897d61f12991f059387ec3c4e41317",
+        "bytes": 546477
+      },
+      "12-resumed-help-de.png": {
+        "sha256": "5a187514b930bb2cdf17eef3dfae9f41f08d051a501addf80a8ef0a17b2a0221",
+        "bytes": 513145
+      },
+      "finite-flint-materials-de.png": {
+        "sha256": "826131e9a63a9254719900136c0c4c7d07eed5201b5c34d0b2742ec5112b28ed",
+        "bytes": 617048
+      },
+      "finite-flint-materials-en.png": {
+        "sha256": "ae47a4117015db5f86bf461b69b8f7d2b2ae16f763dc58c51bf7b0909b50967d",
+        "bytes": 617788
+      },
+      "help-context-de.png": {
+        "sha256": "ae4f42a5c426102a20f7ca85c19931f7654e04d0b044c11381a5935ae5d1aaa5",
+        "bytes": 354654
+      },
+      "help-context-en.png": {
+        "sha256": "1777817d64192cc3f553c348d19332a66a03cb9cadd2005c187828dfdb8c2d32",
+        "bytes": 360268
+      },
+      "layout-de-1280-150.png": {
+        "sha256": "75463d7f54d2501434ecaed7260406aceee47328f285ad0f3d83e86197873152",
+        "bytes": 536150
+      },
+      "layout-de-1920-150.png": {
+        "sha256": "b381436e9ed817bb6038b4395d0034ba403cc51e31f0fd41de72de663e2b4fa9",
+        "bytes": 1050721
+      },
+      "layout-de-800-150.png": {
+        "sha256": "5d4035ae7a060e9f5f4f8e505a9ed4fb3942d21be4200174d28243495392b3a8",
+        "bytes": 244033
+      },
+      "layout-en-1280-150.png": {
+        "sha256": "7cbe4446e9e70d630051cc3e72fb433dd7e7203ac45cee48eeb9cc928449adfa",
+        "bytes": 534326
+      },
+      "layout-en-1920-150.png": {
+        "sha256": "1a45ba3bad5df1d964b9c322d5521074ef02460b1c7e655ecd8df0568a1e9726",
+        "bytes": 1018852
+      },
+      "layout-en-800-150.png": {
+        "sha256": "a083b3a9e21dd504103d71ada432430aa3e2d2a87c65e998a4630056ae643979",
+        "bytes": 252044
+      }
+    }
+  },
+  "visual_review": "visual-review.json",
+  "strict_original_logs_preserved": true,
+  "import_reuse_reference": "preparation/results.json"
+}
