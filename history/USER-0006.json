@@ -1,0 +1,53 @@
+{
+  "id": "USER-0006",
+  "source_comment_id": 6742493787,
+  "source_index": 2,
+  "goal": "VV-DEMO-03: kurze spielbare Kreaturen-Demo mit Stammes-Checkpoint",
+  "acceptance": "Vorgeschlagene 15–20 Minuten im regulären Einstieg: Kreatur gestalten, Nest/Wald/Wasser, spürbarer Entwicklungsschritt, Stammes-Checkpoint und Sammelauftrag. Save/Load und vergleichbare Spielbilder.",
+  "status": "done",
+  "branch": "agent/demo-03-guided-expedition-20261201",
+  "basis_sha": "0cc3e2c34037990535672b626601aac535ab2467",
+  "head_sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+  "pr": 295,
+  "checkpoint": "Windows-Ausgabe d3ebb92, Tree 0c5f9fd, ZIP SHA256 aacfcb2ca8bbe26eb7f3ca896c67d5c8fe5d83195d6e560a2063fc37a47a92f9 ausgeliefert. 1467 geprüfte PCK-Datenblöcke; normaler deutscher Menüstart/Weiterspielen aus dem echten Export. Verifizierter Fußweg, Scan & ausgerüstetes Teil, 0 m Werkstattversatz, Heimweg. Direkte Gründung nach 172 m normaler Rückkehr: Boden aufbauen bei echter Pause mit 0,0 Spielsekunden und gleichen Vitalwerten. Echte Holzlieferung, danach alle 8 Quittungen/dieselben 3 Bewohner/Holz 1 im selben neu geladenen Slot. 9 echte Bildansichten in zwei rückverfolgbaren Spielständen. Vollständige aktuelle GitHub-Prüfungen laufen. Im nächsten Lauf zuerst #294 und #295 prüfen, konkrete Fehlschläge reparieren. #294 vor #295 integrieren; nach #294 tatsächliches neues main in #295 aufnehmen und bei vier grünen offiziellen Gates auf aktuellem SHA mergen, falls native Auto-Merge weiter nicht verfügbar ist. Danach Runden-Dashboard und archivierte Abnahme aktualisieren. Die menschliche Spielzeitspanne 15–20 min bleibt Zielwert. Technische Voraussetzung #294 jetzt integriert. Tatsächliches neues main d693870 in PR295 aufgenommen als f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8; identischer Quelltree0c5f9fd059960a76feec03b95058b1fe60394e40. Neue offizielle Prüfungen laufen, bisher kein Fehlschlag. USER7 bearbeitet während dieser externen Wartezeit die unabhängige M6/M7-Feuerstein-Etappe. Tatsächlich am01.12.2026 nach77/77Checks und vier offiziellen aktuellen Gates integriert. main ff8bdf06/Tree0c5f9fd verifiziert mit beiden Eltern; identisch zum getesteten Merge-Tree. Kein Nachweis einer menschlichen15–20minSpielzeit/Ziel-PC-Abnahme; das bleibt Kampagnen-/M10-Abnahme, Demo-Code/Export und belegte Aktionen sind geliefert.",
+  "blocker": null,
+  "updated_at": "2026-12-01T16:27:41.926Z",
+  "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-6742493787",
+  "validation_links": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/295",
+    "https://github.com/MajorDragonfly/voxelverse/tree/b7d7b7e258ddf9f3c44a408abdead39d74b6b0d5/docs/evidence/vv-demo-2026-12-01",
+    "https://github.com/MajorDragonfly/voxelverse/pull/295#issuecomment-7314132631"
+  ],
+  "completed_at": "2026-12-01T16:27:41.926Z",
+  "merge_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+  "official_gates": [
+    {
+      "name": "Godot validation gate",
+      "head_sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "conclusion": "success",
+      "app": 15368,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676552293/job/142788622670"
+    },
+    {
+      "name": "Desktop export gate",
+      "head_sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "conclusion": "success",
+      "app": 15368,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676551734/job/142783044432"
+    },
+    {
+      "name": "Environment render gate",
+      "head_sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "conclusion": "success",
+      "app": 15368,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676552256/job/142772231623"
+    },
+    {
+      "name": "Project dashboard gate",
+      "head_sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "conclusion": "success",
+      "app": 15368,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46676552025/job/142745897815"
+    }
+  ]
+}

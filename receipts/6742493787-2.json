@@ -3,6 +3,7 @@
   "source_comment_id": 6742493787,
   "source_index": 2,
   "task_id": "USER-0006",
-  "location": "queue.json",
-  "received_at": "2026-11-09T14:28:33.173Z"
+  "location": "history/USER-0006.json",
+  "received_at": "2026-11-09T14:28:33.173Z",
+  "archived_at": "2026-12-01T16:27:41.926Z"
 }
