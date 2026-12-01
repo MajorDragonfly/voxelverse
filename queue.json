@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 148,
+  "revision": 149,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651accepted, FieldPR30063success/2running(noerrorslastread), D4counter3materialdeliveryPASS/crafttimeincomplete originals15blobsdurable. Newportableworkbenchcraft+2xmeasuredcontinuousfurrows+oldgardenprojectcompat fe89/efda publishedUNVERIFIED. Fresh14/native/realoldsavecompat needed beforeanyacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:33:40Z",
+      "updated_at": "2026-12-01T23:39:13Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -854,17 +854,17 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/pull/300/checks",
             "status": "currentwhole306/runtime/integration/exports/render/dashboardrunning;NOduplicate localfullsuite",
             "last_observation": {
-              "at": "2026-12-01T23:17:58Z",
-              "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
-              "total": 65,
-              "success": 63,
-              "in_progress": 2,
+              "at": "2026-12-01T23:39:13Z",
+              "total": 66,
+              "success": 65,
+              "in_progress": 1,
               "failures": 0,
-              "remaining": [
-                "Windowsdesktop export",
-                "source shard7"
+              "official_success": [
+                "Godot validation gate",
+                "Environment render gate",
+                "Project dashboard gate"
               ],
-              "scope": "Awaitallfourcurrentofficialgates; NOmergeyet."
+              "remaining": "Windowsdesktop exportjob143052852553 started22:44:03Z; adoptlive, no duplicate."
             }
           }
         },
@@ -1114,13 +1114,18 @@
             "unchanged": true
           },
           "native": {
-            "status": "about_to_start_counter4",
+            "status": "running_counter4",
             "tree": "efdafb6f3d9db34ba05a85a8bd8fd4d5741e760d",
             "output": "run6-plow-native4",
             "limit_seconds": 420,
             "source_sha256": "f39afc50b4d0676a5ea3399b0d15147bcbc9188ced6bc4f9c269ab134f3c751a",
             "source": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
-            "scope": "Newportablewarehousecraft+2xactualmeasuredcutting+continuousforwardfurrows; ALLpriorphysical/blocked/cold/future/cost/assertions/45/90/420guards. Noactualnativeacceptanceyet."
+            "scope": "Newportablewarehousecraft+2xactualmeasuredcutting+continuousforwardfurrows; ALLpriorphysical/blocked/cold/future/cost/assertions/45/90/420guards. Noactualnativeacceptanceyet.",
+            "live_observation": {
+              "at": "2026-12-01T23:39:13Z",
+              "passed_sofar": "Allactualmaterial+renewablefiber/stationprerequisites; NEWportableworkbenchplowbuild24.464wall/17.917physicsPASS45guard includingactual4wood2fiber/15work; realliveD1draughtapproach/offersongoing.",
+              "not_yet_accepted": "Pairedanimal/handler/bladeactualsoil, blocked/failure/cold/eightcellcompletion/futureguard/4nativeviews. NOwholeNative/mergeacceptance."
+            }
           },
           "native_counter1": {
             "passed": false,
@@ -1405,7 +1410,9 @@
               },
               "scope": "Actualmanagedpublicselect_slot+save_now onrealNative3gardenproject preservingentirevillagecanonicalfingerprint; oldprimary/backup supportVALID; allnativeoriginals/source/cache unchanged."
             },
-            "originals_pending": "history/USER-0007/d4/legacy-garden-project-originals/"
+            "originals": "history/USER-0007/d4/legacy-garden-project-originals/parts-manifest.json",
+            "archive_sha256": "e34cae53dbece350a538a6e243a71aa756882c2069295b45511d53bd10202f14",
+            "preservation_receipt": "history/USER-0007/d4/legacy-garden-project-preservation.json"
           }
         }
       ],
@@ -1741,7 +1748,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:33:40Z",
+    "updated_at": "2026-12-01T23:39:13Z",
     "last_projection_revision": 131
   }
 }

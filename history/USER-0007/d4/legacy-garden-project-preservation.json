@@ -1,0 +1,113 @@
+{
+  "D4_LEGACY_GARDEN_VALIDATION": {
+    "backup_problem": "",
+    "managed_session": true,
+    "managed_slot": "user://saves/slot_legacy_garden_probe.json",
+    "primary_bytes": 127145,
+    "primary_problem": "",
+    "unsupported": false
+  },
+  "D4_LEGACY_GARDEN_PRESERVATION": {
+    "before_village": "1a6ec6c4ab843749717747029ac0af3d913b28c8aa97f908edf36c261910ce66",
+    "distance_to_new_site": 6.40730428695679,
+    "distance_to_old_site": 0,
+    "loaded_village": "1a6ec6c4ab843749717747029ac0af3d913b28c8aa97f908edf36c261910ce66",
+    "persisted_village": "1a6ec6c4ab843749717747029ac0af3d913b28c8aa97f908edf36c261910ce66",
+    "project_after": {
+      "attempt_id": "construction_29ffce2bac7aa371688b5a94309ae9bf",
+      "control": {
+        "schema": 2,
+        "state": "active"
+      },
+      "delivered_materials": {
+        "fiber": 2,
+        "wood": 4
+      },
+      "entrance": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599985746667,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000,
+        "u": -0.00000110813324097995,
+        "v": -0.879998607446457
+      },
+      "id": "craft_f728e3139f862bef851f0fe703b706f4",
+      "kind": "field_plow",
+      "materials": {
+        "fiber": 0,
+        "wood": 0
+      },
+      "position": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599985746667,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000,
+        "u": -0.00000110813324097995,
+        "v": -0.879998607446457
+      },
+      "progress": 3.63333333333333,
+      "recipe_id": "field.wooden_plow",
+      "recipe_revision": 1
+    },
+    "project_before": {
+      "attempt_id": "construction_29ffce2bac7aa371688b5a94309ae9bf",
+      "control": {
+        "schema": 2,
+        "state": "active"
+      },
+      "delivered_materials": {
+        "fiber": 2,
+        "wood": 4
+      },
+      "entrance": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599985746667,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000,
+        "u": -0.00000110813324097995,
+        "v": -0.879998607446457
+      },
+      "id": "craft_f728e3139f862bef851f0fe703b706f4",
+      "kind": "field_plow",
+      "materials": {
+        "fiber": 0,
+        "wood": 0
+      },
+      "position": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599985746667,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000,
+        "u": -0.00000110813324097995,
+        "v": -0.879998607446457
+      },
+      "progress": 3.63333333333333,
+      "recipe_id": "field.wooden_plow",
+      "recipe_revision": 1
+    },
+    "stock_after": {
+      "eggs": 0,
+      "fiber": 0,
+      "flint": 0,
+      "food": 12,
+      "milk": 0,
+      "stone": 1,
+      "water": 0,
+      "wood": 4
+    },
+    "stock_before": {
+      "eggs": 0,
+      "fiber": 0,
+      "flint": 0,
+      "food": 12,
+      "milk": 0,
+      "stone": 1,
+      "water": 0,
+      "wood": 4
+    }
+  }
+}
