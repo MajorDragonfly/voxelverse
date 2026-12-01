@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 136,
+  "revision": 137,
   "paused": false,
   "intake_since_utc": "2026-12-01T22:55:49Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR299main5651 accepted; FieldPR300f688wholeCI55success/no failureslastread. D4nativecounter1NEGATIVE155.394 invalidtestslotpathbeforegameplay. Correctedtestonlycurrent7cd/1d5published; production14consumersPASSpriorTree421. Currentimport/nativecounter2next, no D4acceptedgameplayyet.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:01:40Z",
+      "updated_at": "2026-12-01T23:02:14Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -852,7 +852,20 @@
           "ci": {
             "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
             "url": "https://github.com/MajorDragonfly/voxelverse/pull/300/checks",
-            "status": "currentwhole306/runtime/integration/exports/render/dashboardrunning;NOduplicate localfullsuite"
+            "status": "currentwhole306/runtime/integration/exports/render/dashboardrunning;NOduplicate localfullsuite",
+            "last_observation": {
+              "at": "2026-12-01T23:02:14Z",
+              "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+              "total": 65,
+              "success": 56,
+              "in_progress": 9,
+              "failures": 0,
+              "official_success": [
+                "Environment render gate",
+                "Project dashboard gate"
+              ],
+              "scope": "StillmissingGodotvalidation+Desktopgates. NOmerge/wholeacceptance."
+            }
           }
         },
         {
@@ -1101,12 +1114,13 @@
             "unchanged": true
           },
           "native": {
-            "status": "about_to_start_counter2",
+            "status": "running_counter2",
             "limit": 420,
             "tree": "1d5e531212904ca2ad1a62d642362ad15457e27d",
             "change": "ONLYnewtestharness: valid user://saves/slot_d4_plow_checkpoint.json, explicitloadedscene/tribe/errorasserts, NULbytecheckwithoutconstructingNULString. No productionchange/guardweakening.",
             "output": "run6-plow-native2",
-            "import": "run6-plow-slotfix-import/results.json"
+            "import": "run6-plow-slotfix-import/results.json",
+            "session_note": "Managedslotfixedonlytest/explicitloadassert/NULbytecheck, unchanged420 originalbudgets, noNULwarningsinnewrun. Shadercacheautomaticfallbackwarningpreserved."
           },
           "native_counter1": {
             "passed": false,
@@ -1120,8 +1134,9 @@
             "log_sha256": "3b9942554055bf57d306111a5a23a8e30f76ba4e1313d55bc50d000d4eeaae86",
             "actual_scope": "Initialbytecopy+publicloadattempt ONLY; NOsphere/plowstage/coldclaim.",
             "cause": "Test target user://field-plow-playable.json violates public is_slot_path guard. Publicloadrefused; testearlyreturnhadno_expect. Strictwrapperrequiredmarkers/4views correctlynegative despiteexit0.",
-            "originals_pending": "history/USER-0007/d4/native-counter1-originals/",
-            "cache_warning": "1254UnicodeNULwarnings fromtestString.chr(0), oneperfixtureentry; fixed byteNULcheck. Single shadercachefallback preserved, noactualscriptERROR."
+            "cache_warning": "1254UnicodeNULwarnings fromtestString.chr(0), oneperfixtureentry; fixed byteNULcheck. Single shadercachefallback preserved, noactualscriptERROR.",
+            "originals": "history/USER-0007/d4/native-counter1-originals/parts-manifest.json",
+            "archive_sha256": "974f5a533ce56d80bc27a01efd7b1c06348536fba3cbf134e9118c281bc47ef9"
           },
           "slotfix_import": {
             "passed": true,
@@ -1469,7 +1484,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:01:40Z",
+    "updated_at": "2026-12-01T23:02:14Z",
     "last_projection_revision": 131
   }
 }
