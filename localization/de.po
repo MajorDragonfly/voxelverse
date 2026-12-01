@@ -8372,3 +8372,18 @@ msgstr "Kein laufender Tauschauftrag."
 
 msgid "NEIGHBOR_TRADE_RETURNING"
 msgstr "Getragene Waren kehren ins Heimatlager zurück."
+
+msgid "SITE_FREIGHT_BALANCE_STOCK"
+msgstr "{resource}: hier {source} verfügbar · dort {target} im Lager · dort {free} Plätze frei"
+
+msgid "SITE_FREIGHT_BALANCE_LEDGER"
+msgstr "{site}: Platz reserviert {held} · Eingänge {imports} · Ausgänge gebucht {exports}"
+
+msgid "SITE_FREIGHT_BALANCE_HINT"
+msgstr "Reservierter Platz ist keine zusätzliche Ware. Er sichert Ankunft oder Rücktransport. Ausgänge werden beim Versand gebucht, Eingänge erst bei der Ankunft."
+
+msgid "SITE_FREIGHT_HERE"
+msgstr "Hier"
+
+msgid "SITE_FREIGHT_THERE"
+msgstr "Dort"

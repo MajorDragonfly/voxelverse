@@ -7,9 +7,39 @@ var flow: Node
 var settings: Node
 var audio: Node
 var captures: String = ""
+var _native_draws: int = 0
+
+# Only this standalone native pause consumer uses the optimization. Derived
+# R32/INT30 probes retain their own rendering policy; headless stays identical.
+func _native_pause_consumer() -> bool:
+	return not captures.is_empty() and get_script().resource_path == "res://core/diagnostics/pause_menu_probe.gd" and DisplayServer.get_name() != "headless"
+
+func _ui_wait_rendering(previous_3d: bool) -> void:
+	if _native_pause_consumer():
+		# Disable rasterization only, never processing, input, layout or physics.
+		# An input which releases pause restores the world before its next draw.
+		get_viewport().disable_3d = previous_3d or get_tree().paused
+
+func _restore_ui_rendering(previous_3d: bool) -> void:
+	if _native_pause_consumer(): get_viewport().disable_3d = previous_3d
+
+func _timing(stage: String) -> void:
+	print("PAUSE_MENU_TIMING ", stage, " at_ms=", Time.get_ticks_msec(), " paused=", get_tree().paused, " full_3d=", not get_viewport().disable_3d, " native_draws=", _native_draws)
+
+func _world_draw(stage: String) -> void:
+	if not _native_pause_consumer(): return
+	_expect(not get_viewport().disable_3d, "UI wait failed to restore the 3D viewport: " + stage)
+	var before: int = _native_draws
+	# A joined real world draw brackets every 3D-sensitive pause/graphics check.
+	# This adds no process-frame waits or simulation ticks.
+	RenderingServer.force_draw(false)
+	RenderingServer.force_sync()
+	_expect(_native_draws > before, "Full world checkpoint did not draw: " + stage)
+	_timing(stage)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	RenderingServer.frame_post_draw.connect(func() -> void: _native_draws += 1)
 	call_deferred("_run")
 
 func _run() -> void:
@@ -43,9 +73,12 @@ func _run() -> void:
 	await _finish()
 
 func _tactical_pause(tribe: Node) -> void:
+	_timing("tactical/start")
+	_world_draw("tactical/before")
 	var tree := get_tree()
 	tree.root.gui_release_focus()
 	await _key(KEY_SPACE)
+	_world_draw("tactical/paused")
 	_expect(tree.paused and tribe.panel.owns_world_pause(), "Space did not enter tactical pause")
 	await _key(KEY_ESCAPE)
 	_expect(flow.pause_open and tree.paused, "Tactical pause blocked Esc")
@@ -53,24 +86,29 @@ func _tactical_pause(tribe: Node) -> void:
 	_expect(settings.is_menu_open(), "Tactical pause blocked settings")
 	settings._graphics_settings.controls.exposure.grab_focus()
 	await _key(KEY_SPACE)
+	_world_draw("tactical/settings-space")
 	_expect(tree.paused and settings.is_menu_open(), "Space unpaused the world behind settings")
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
 	_expect(tree.paused and not flow.pause_open and tribe.panel.owns_world_pause(), "Menu exit stole tactical pause")
 	tree.root.gui_release_focus()
 	await _key(KEY_SPACE)
+	_world_draw("tactical/resumed")
 	_expect(not tree.paused and tribe.is_active(), "Space did not resume after closing the menu")
 	# The direct settings shortcut must preserve that same existing owner.
 	await _key(KEY_SPACE)
 	await _key(KEY_F8)
 	settings._vsync_option.grab_focus()
 	await _key(KEY_SPACE)
+	_world_draw("tactical/direct-settings-space")
 	_expect(tree.paused and settings.is_menu_open(), "F8 settings leaked Space into tactical pause")
 	await _key(KEY_ESCAPE)
 	_expect(tree.paused and not settings.is_menu_open() and tribe.panel.owns_world_pause(), "F8 settings discarded tactical pause")
 	tree.root.gui_release_focus()
 	await _key(KEY_SPACE)
+	_world_draw("tactical/after")
 	_expect(not tree.paused and tribe.is_active(), "F8 return did not restore tactical controls")
+	_timing("tactical/end")
 
 func _phase_route(phase: String) -> void:
 	print("PAUSE_MENU_STAGE ", phase)
@@ -85,6 +123,7 @@ func _phase_route(phase: String) -> void:
 				# 720p at 130% and 1080p at 80%, with all twelve requested images.
 				if not captures.is_empty() and ((dimensions.y == 720 and scaling < 1.0) or (dimensions.y == 1080 and scaling > 1.0)):
 					continue
+				var case_started: int = Time.get_ticks_msec()
 				print("PAUSE_MENU_CASE ", [phase, locale, dimensions, scaling], " at_ms=", Time.get_ticks_msec())
 				settings.display_mode = 0
 				settings.resolution = dimensions
@@ -97,11 +136,13 @@ func _phase_route(phase: String) -> void:
 				_expect(flow.pause_open and tree.paused, "Esc failed in " + phase)
 				if not flow.pause_open: return
 				_expect(_focus_name() == "ResumeGame", "Pause lacks keyboard focus")
+				_world_draw(phase + "/paused-before")
 				var position_before := player.global_position
 				var time_before: float = get_node("/root/GameState").campaign.data.elapsed_seconds
 				await _key(KEY_W)
 				await _key(KEY_J)
 				await _key(KEY_M)
+				_world_draw(phase + "/paused-after-input")
 				_expect(player.global_position == position_before and get_node("/root/GameState").campaign.data.elapsed_seconds == time_before, "World input/simulation leaked through pause")
 				_expect(tree.root.get_visible_rect().encloses(flow._content.get_global_rect()), "Pause actions clipped: " + str([phase, locale, dimensions, scaling]))
 				if dimensions.y == 720 and scaling == 1.3: await _capture(phase + "-" + locale + "-pause")
@@ -139,12 +180,17 @@ func _phase_route(phase: String) -> void:
 					_expect(flow.pause_open and tree.paused and flow._pause_page == "pause", "Esc resumed from subpage: " + id)
 					_expect(_focus_name() == id, "Back lost originating focus: " + id)
 				await _key(KEY_ESCAPE)
+				_world_draw(phase + "/case-resumed")
 				_expect(not tree.paused and not flow.pause_open and Input.mouse_mode == original_mouse, "Final Esc failed to restore gameplay")
+				print("PAUSE_MENU_CASE_END ", [phase, locale, dimensions, scaling], " at_ms=", Time.get_ticks_msec(), " elapsed_ms=", Time.get_ticks_msec() - case_started)
+	_timing(phase + "/apply-discard/start")
+	_world_draw(phase + "/apply-discard/before")
 	# Applied graphics persist; an abandoned draft is discarded on reopen.
 	await _key(KEY_ESCAPE)
 	await _click(flow._overlay.find_child("PauseSettings", true, false))
 	settings._graphics_settings.controls.exposure.value = 0.93
 	await _click(settings._menu_panel.find_child("Apply", true, false))
+	_world_draw(phase + "/apply-discard/applied")
 	_expect(is_equal_approx(settings.graphics_values.exposure, 0.93), "Apply ignored graphics")
 	await _key(KEY_ESCAPE)
 	await _click(flow._overlay.find_child("PauseSettings", true, false))
@@ -152,19 +198,26 @@ func _phase_route(phase: String) -> void:
 	settings._graphics_settings.controls.exposure.value = 1.04
 	await _key(KEY_ESCAPE)
 	await _click(flow._overlay.find_child("PauseSettings", true, false))
+	_world_draw(phase + "/apply-discard/discarded")
 	_expect(is_equal_approx(settings._graphics_settings.draft.exposure, 0.93), "Dismissed draft overwrote saved graphics")
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
 
+	_world_draw(phase + "/apply-discard/after")
+	_timing(phase + "/apply-discard/end")
+
 func _key(code: Key) -> void:
+	var previous_3d: bool = get_viewport().disable_3d
 	for pressed: bool in [true, false]:
 		var event := InputEventKey.new()
 		event.keycode = code
 		event.physical_keycode = code
 		event.pressed = pressed
 		get_viewport().push_input(event, true)
+		_ui_wait_rendering(previous_3d)
 		await get_tree().process_frame
 	await _frames(2)
+	_restore_ui_rendering(previous_3d)
 
 func _click(control: Control) -> void:
 	if not is_instance_valid(control):
@@ -178,6 +231,7 @@ func _focus_name() -> String:
 	return str(focus.name) if is_instance_valid(focus) else "<none>"
 
 func _click_at(point: Vector2) -> void:
+	var previous_3d: bool = get_viewport().disable_3d
 	var motion := InputEventMouseMotion.new()
 	motion.position = point
 	get_viewport().push_input(motion, true)
@@ -188,11 +242,18 @@ func _click_at(point: Vector2) -> void:
 		event.button_index = MOUSE_BUTTON_LEFT
 		event.pressed = pressed
 		get_viewport().push_input(event, true)
+		_ui_wait_rendering(previous_3d)
 		await get_tree().process_frame
 	await _frames(3)
+	_restore_ui_rendering(previous_3d)
 
 func _frames(count: int) -> void:
-	for i in range(count): await get_tree().process_frame
+	var previous_3d: bool = get_viewport().disable_3d
+	_ui_wait_rendering(previous_3d)
+	for i in range(count):
+		await get_tree().process_frame
+		_ui_wait_rendering(previous_3d)
+	_restore_ui_rendering(previous_3d)
 
 func _until(predicate: Callable, milliseconds: int) -> void:
 	var end := Time.get_ticks_msec() + milliseconds
@@ -201,7 +262,10 @@ func _until(predicate: Callable, milliseconds: int) -> void:
 
 func _capture(name: String) -> void:
 	if captures.is_empty(): return
+	if _native_pause_consumer(): _expect(not get_viewport().disable_3d, "Capture lost the full 3D world: " + name)
+	var before: int = _native_draws
 	await RenderingServer.frame_post_draw
+	if _native_pause_consumer(): _expect(_native_draws > before, "Capture lacks a native draw: " + name)
 	var picture := get_viewport().get_texture().get_image()
 	_expect(picture.get_size() == Vector2i(1280, 720), "Capture did not use the requested 720p window")
 	_expect(picture.save_png(captures.path_join(name + ".png")) == OK, "Screenshot failed")

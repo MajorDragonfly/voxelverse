@@ -13956,6 +13956,31 @@
       "key": "NEIGHBOR_TRADE_RETURNING",
       "de": "Getragene Waren kehren ins Heimatlager zurück.",
       "en": "Carried goods are returning to the home stockpile."
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_STOCK",
+      "de": "{resource}: hier {source} verfügbar · dort {target} im Lager · dort {free} Plätze frei",
+      "en": "{resource}: {source} available here · {target} stored there · {free} spaces free there"
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_LEDGER",
+      "de": "{site}: Platz reserviert {held} · Eingänge {imports} · Ausgänge gebucht {exports}",
+      "en": "{site}: reserved space {held} · imports {imports} · booked exports {exports}"
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_HINT",
+      "de": "Reservierter Platz ist keine zusätzliche Ware. Er sichert Ankunft oder Rücktransport. Ausgänge werden beim Versand gebucht, Eingänge erst bei der Ankunft.",
+      "en": "Reserved space is not extra goods. It secures arrival or return capacity. Exports are booked when dispatched; imports only on arrival."
+    },
+    {
+      "key": "SITE_FREIGHT_HERE",
+      "de": "Hier",
+      "en": "Here"
+    },
+    {
+      "key": "SITE_FREIGHT_THERE",
+      "de": "Dort",
+      "en": "There"
     }
   ]
 }

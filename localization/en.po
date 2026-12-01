@@ -8372,3 +8372,18 @@ msgstr "No barter shipment is active."
 
 msgid "NEIGHBOR_TRADE_RETURNING"
 msgstr "Carried goods are returning to the home stockpile."
+
+msgid "SITE_FREIGHT_BALANCE_STOCK"
+msgstr "{resource}: {source} available here · {target} stored there · {free} spaces free there"
+
+msgid "SITE_FREIGHT_BALANCE_LEDGER"
+msgstr "{site}: reserved space {held} · imports {imports} · booked exports {exports}"
+
+msgid "SITE_FREIGHT_BALANCE_HINT"
+msgstr "Reserved space is not extra goods. It secures arrival or return capacity. Exports are booked when dispatched; imports only on arrival."
+
+msgid "SITE_FREIGHT_HERE"
+msgstr "Here"
+
+msgid "SITE_FREIGHT_THERE"
+msgstr "There"

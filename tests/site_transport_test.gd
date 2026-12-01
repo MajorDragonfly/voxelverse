@@ -16,9 +16,9 @@ func _run() -> void:
 		var body: Dictionary = state.get_current_body_record()
 		_expect(_fingerprint(body) == expected.fingerprint, "Restart changed stocks, capacity, identity or partial travel.")
 		var b: Dictionary = Freight.village(body, Freight.job(body).destination.settlement_id)
-		var previous: int = int(b.stock.wood)
+		var previous: int = int(b.stock.flint)
 		_finish_far(body)
-		_expect(b.stock.wood == previous + 3 and Freight.job(body).status == "delivered", "Fresh process did not deliver once.")
+		_expect(b.stock.flint == previous + 3 and Freight.job(body).status == "delivered", "Fresh process did not deliver once.")
 		_expect(Freight.validate(body, state.campaign.data).is_empty(), "Restart broke freight balance.")
 		_expect(saves.save_now(SAVE), "Completed native shipment did not save: " + saves.last_error)
 		await _done()
@@ -30,15 +30,39 @@ func _run() -> void:
 	var body: Dictionary = state.get_current_body_record()
 	_setup(body, state.campaign.data)
 	var pristine: Dictionary = body.duplicate(true)
+	# Seven-resource ledgers in existing slots remain readable without granting flint.
+	var legacy: Dictionary = Freight.Ledger.create()
+	legacy.schema = 1
+	for field: String in ["imports", "exports", "held"]: legacy[field].erase("flint")
+	_expect(Freight.Ledger.valid(legacy), "Legacy seven-resource ledger rejected.")
+	var decoded_legacy: Dictionary = Atomic.parse_dictionary(Atomic.stringify(legacy))
+	_expect(Freight.Ledger.valid(decoded_legacy), "Decoded legacy ledger rejected its numeric schema.")
+	var old_counters: Dictionary = legacy.duplicate(true)
+	old_counters.imports.wood = 9
+	old_counters.exports.wood = 6
+	old_counters.held.wood = 2
+	Freight.Ledger.upgrade(old_counters)
+	_expect(Freight.Ledger.valid(old_counters) and old_counters.imports.wood == 9 and old_counters.exports.wood == 6 and old_counters.held.wood == 2 and old_counters.imports.flint == 0, "Ledger upgrade changed historical goods or granted flint.")
+	var future_ledger: Dictionary = legacy.duplicate(true)
+	future_ledger.schema = 99
+	_expect(Freight.Economy.has_unsupported_contract({"schema": Freight.Economy.SCHEMA, "freight": future_ledger}), "Future ledger version not protected.")
+	for endpoint_id: String in Settlements.ids(body):
+		Freight.village(body, endpoint_id).economy.freight = legacy.duplicate(true)
+	var empty_legacy: String = _fingerprint(body)
+	_expect(not _reserve(body, "flint", 1).ok and _fingerprint(body) == empty_legacy, "Empty flint request changed legacy stock/ledger/version.")
+	_expect(saves.save_now(), "Legacy seven-resource endpoint ledgers cannot save: " + saves.last_error)
 	for kind: String in Freight.Ledger.KINDS:
 		body.clear(); body.merge(pristine.duplicate(true)); _clocks(body, 100.0)
 		var ids: Array = Settlements.ids(body)
 		var a: Dictionary = Freight.village(body, ids[0])
 		var b: Dictionary = Freight.village(body, ids[1])
 		_seed(a, kind, 4)
+		# Successful commands migrate both old endpoint ledgers, without mutating failed ones.
+		for endpoint: Dictionary in [a, b]: endpoint.economy.freight = legacy.duplicate(true)
 		var result: Dictionary = _reserve(body, kind, 3)
 		_expect(result.ok, "Reserve failed for " + kind + ": " + str(result))
 		if not result.ok: continue
+		_expect(a.economy.freight.schema == 2 and b.economy.freight.schema == 2, "Successful shipment did not upgrade endpoint ledgers.")
 		_expect(a.stock[kind] == 1 and b.stock[kind] == 0 and Freight.Economy.reserve(a, kind) == 4 and Freight.Economy.reserve(b, kind) == 3, "Stock/capacity reservation failed for " + kind)
 		_expect(saves.save_now(), "Reserved native save failed for " + kind + ": " + saves.last_error)
 		var reserved: Dictionary = body.duplicate(true)
@@ -159,6 +183,13 @@ func _run() -> void:
 		elif contract == "route": future[Freight.FIELD].job.route.schema = 99
 		else: future[Freight.FIELD].job.resource_revision = 99
 		_expect(Freight.unsupported(future), "Future contract failed protection: " + contract)
+	# Restart the new finite resource mid-route through the real common save.
+	body.clear(); body.merge(pristine.duplicate(true)); _clocks(body, 100.0)
+	_seed(Freight.village(body, Settlements.ids(body)[0]), "flint", 4)
+	_expect(_reserve(body, "flint", 3).ok, "Finite flint restart reservation failed.")
+	Freight.depart(body); Freight.handoff(body, "far"); _clocks(body, 100.25)
+	Freight.advance(body, 100.25)
+	_expect(Freight.job(body).status == "moving", "Flint restart fixture did not retain an in-flight load.")
 	# Reaching the existing long-term counter cap is a rejected, read-only command.
 	var capped: Dictionary = unloaded.duplicate(true)
 	var capped_ids: Array = Settlements.ids(capped)
@@ -212,7 +243,17 @@ func _setup(body: Dictionary, campaign: Dictionary) -> void:
 	for id: String in Settlements.ids(body): _certify(Settlements.view(body, id), campaign)
 
 func _seed(data: Dictionary, kind: String, amount: int) -> void:
-	if kind in ["wood", "stone", "food"]:
+	if kind == "flint":
+		var bank = Freight.Economy.LocalSources
+		for dx: int in range(-4, 5):
+			for dy: int in range(-4, 5):
+				if data.stock.flint >= amount: break
+				var source: Dictionary = bank.candidate(data.anchor, dx, dy)
+				if source.resource_id != "flint" or not bank.record_valid(data, source): continue
+				if not bank.admit(data, source): continue
+				if bank.take(bank.get_source(data, source.id)): data.stock.flint += 1
+		_expect(data.stock.flint == amount, "Could not withdraw finite source flint.")
+	elif kind in ["wood", "stone", "food"]:
 		data.deposits[kind].remaining -= amount
 		data.stock[kind] += amount
 	elif kind in ["water", "fiber"]:
@@ -253,5 +294,5 @@ func _finish_far(body: Dictionary) -> void:
 
 func _done() -> void:
 	for failure: String in failures: push_error(failure)
-	if failures.is_empty(): print("SITE_TRANSPORT_PASSED: %d checks; seven resources, native save/restart, held capacity, returns, pause, network eviction, owner handoff and future schema." % checks)
+	if failures.is_empty(): print("SITE_TRANSPORT_PASSED: %d checks; eight resources including finite flint, native save/restart, held capacity, returns, pause, network eviction, owner handoff and future schema." % checks)
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)

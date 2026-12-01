@@ -73,6 +73,7 @@ static func reserve(body: Dictionary, campaign: Dictionary, source: String, dest
 	if Ledger.amount(a, "exports", kind) + amount > 1000000000 or Ledger.amount(b, "imports", kind) + amount > 1000000000: return {"ok": false, "code": "limit"}
 	for data: Dictionary in [a, b]:
 		if not data.economy.has("freight"): data.economy.freight = Ledger.create()
+		else: Ledger.upgrade(data.economy.freight)
 	# Escrow removes spendable stock; source capacity is held for a possible
 	# return, destination capacity for arrival. Neither is a second goods copy.
 	a.stock[kind] -= amount
