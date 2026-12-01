@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 119,
+  "revision": 120,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:30:46.179Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-field-01",
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-      "head_sha": "5166f10392ba00b5e48da48a151c77a9b01c6d7f",
+      "head_sha": "14385da46c48a72053c16a73a9b84385fe2a4848",
       "pr": null,
-      "checkpoint": "M7fieldoriginalJSONschemafailureRESOLVED byactualcompleteAtomicreader;NEWextraDictionarytypedcontainerassertconclusivelyisolated(faceint0vsfloat0.0/allscalarsidentical), TESTONLYexactper-keyfix current5166/tree344f checkpointed. No productionchange/13consumerrepeat; onechangedsourceimport+newmodelcounter starts. Nativefield/oldreaderpending. PR299c53actualbenchPASS253.926/freight321PASS272.382; fullcurrentCIpending.",
+      "checkpoint": "M7productionunchanged/13consumerPASS. InitialIntegralJSONcasePASSnow/actualreaderprecisionpreserved; supplementarykeycontainerassertfailsdespiteall7scalarTRUE. Exactset-membershipfixcurrent14385/tree8dfb finaldistinctsecondretry checkpointed, no productionrelaxation/no moremodelrestartsifstillfails. Nativefield420+actualoldreaderpending; PR299currentfullCIpending afterpassedbench253.926/freight272.382.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:34:23.098Z",
+      "updated_at": "2026-12-01T21:37:17.724Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -256,7 +256,7 @@
           "basis_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
           "branch": "agent/roadmap-flint-tools-20261201",
           "validation": "Vier Fachtests und echte erweiterte LocalSources-Weltprobe149.144s auf8283405/Tree1f7389 bestanden. Tatsächliche2finiteFeuersteine+Holz→echterWerkzeugknopf→Materialfracht→genau1Werkzeug; fehlgeschlagenesSpeichern und gehaltene/fertigeSame-Process-Reloads geprüft. Modell-Kaltstart separat. TatsächlichgehaltenesBackupSHA686a36c556017b167c2dfb67b57d66947302189aaf8494e8d7d48d56b7ec64d6 undfertigerSlotSHA1c1efda369c174ea48852b7af131cda452ac3f6612a4cee4a7fd218f1021d550 erhalten. Danach ausschließlichCaption+zwei nötigeRadial-Prüfverbraucher geändert; neuerTreefafd30 nichtfalschalsalteWeltabnahmeausgegeben. Auf aktuelleme6cf/Treefafd30 öffentlicherDorf-Prüfwegint30_village_resume_test tatsächlich559.803s EXIT0 im900s-Vertrag: finiteFlintwerkzeuge, Hüttenbau unddreiOriginal-KaltstartsmitBau-/Sammel-/Fernfracht bestanden. VollständigeszweitesPaarglied spherical_gameplay_test läuftnoch; keinGesamterfolgbehauptet. ErsteröffentlicherPaarlaufgesamtnichtbestanden: int30559.803sgrün, spherical141.895srot wegen2fehlendererreichbarerFeuersteinevorfestgehaltenerQuellenpublikation. Originalvollständigarchiviert. KonkreterPrüfvorbereitungsfix wartetaufvorhandenenQuellenbankabschluss innerhalb unveränderter45sWork/Nav und900sGesamtgrenze, mitPhasen-/Cursor-/Bankdiagnose; keinRefill/keineSuchausweitung. ZusätzlicheLegacy-UI readiness/Captionkorrigiert, bezahlteAltprojektansichtbehalten. UI-Locale34.799sgrün; Guidance fehlendesexplizitesSparse-Fixtureerkannt(Exit0zurechtalsFehlergewertet), exaktGit-fixturewiederhergestellt, Guidance3.041sgrün. AktuellersphericalGegenlaufnochinArbeit. Aktueller Test-only2b0/remote981b: tribal_guidance_world_test PASS179.273s bei420sOriginalgrenze; alle11Meilensteine, echte2finiteFlints, Save/Restart/Rollback/UI erhalten. Native277.647s bleibt exakt9d/Tree4621; danach nur bisher unbenutzter Tutorial-Test geändert. Abschließende konkreteReviewkorrektur eb8d287/remotee6392e0/Tree dcc8a198: echte finiteQuelle/Arbeitsreiter/Arbeiterhinzufügung statt erfundenemFlintauftrag. int30_tribal_guidance_test179Kontrollen2.933s und tribal_guidance_test5.693s bestanden, SourceRun stabil282ebec4a079bc0cf705fd4266f52dee4e256b2f444f7a9cbe74eda6c08157c4. Keine neue native Gesamt-/Ziel-PC-Abnahme behauptet.",
-          "next": "Current4f4e/c53actualbench420aftersinglefreshimport+currentfullCI/fourofficialgates/reviews;actualfreightcounter3onfrozen321underway,runtimeunchanged2testfilefixonly.USER7fieldstageindependentimplementationcontinues.",
+          "next": "Actualnativebench253.926PASS/currentc53;freight272.382PASS/runtime321scoped. Currentwhole4f4e CI/fourGates+reviews+branch/deps thenexpected-headmerge/mainverification.",
           "worktree": "/workspace/scratch/c2e0ac7bb64f/flint-tools-work",
           "head_sha": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
           "local_head_sha": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
@@ -455,18 +455,19 @@
           },
           "common_pr": 299,
           "common_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-          "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6"
+          "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+          "current_pr": 299
         },
         {
           "id": "M7-WORKBENCH-01",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "goal": "Vorhandene persönliche Ausrüstung als echte begrenzte Bewohnerarbeit am Lager/Werkbank herstellen statt sofortigen Gegenstand erzeugen; bestehenden Inventar-/ID-/Rezept-/Savevertrag erhalten.",
           "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
           "branch": "agent/m7-workbench-craft-run3",
           "owner": "queue/workbench_craft",
           "validation": "303registeredtests/18contracts/catalog2795static. Fiveactualfocusedchecks onFA335 passed (model5.988,legacy3.024,lifecycle2.626,realUI124.458,weather23.335 seconds). F238 changes only native capture test; same runtime/model. Actualsphere acceptance pending.",
           "testcase": "Realer verfügbarer Bewohner startet am vorhandenen Werkbankpunkt; keineInstantfertigstellung, PauseohneFortschritt, eindeutigerbestehenderGegenstand, Abbruch/Materialerhalt, echterSave/NeustartimZwischenstand+Weiterarbeit, fertigerReloadohneDuplikat, Savefehlerrollback undZukunftsschutz.",
-          "next": "Current4f4e/c53actualbench420aftersinglefreshimport+currentfullCI/fourofficialgates/reviews;actualfreightcounter3onfrozen321underway,runtimeunchanged2testfilefixonly.USER7fieldstageindependentimplementationcontinues.",
+          "next": "Actualnativebench253.926PASS/currentc53;freight272.382PASS/runtime321scoped. Currentwhole4f4e CI/fourGates+reviews+branch/deps thenexpected-headmerge/mainverification.",
           "local_candidate": {
             "head": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "tree": "fe964cd1217701824d5088b088b5edb31f1918eb",
@@ -660,7 +661,8 @@
             "negative_archive": "history/USER-0007/run4/bench-sequence-negative/part-01.bin..part-11.bin"
           },
           "common_head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
-          "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6"
+          "common_tree": "c53dc8fc4f5085f48faf0656b9992f1a7daeacb6",
+          "current_pr": 299
         },
         {
           "id": "M7-FIELD-01",
@@ -678,22 +680,23 @@
           "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
           "next": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
           "updated_at": "2026-12-01T21:02:06Z",
-          "head_sha": "5166f10392ba00b5e48da48a151c77a9b01c6d7f",
-          "local_head_sha": "f3ed2af556b37b7ae329a668743531e3729db085",
-          "tree": "344f10da36865397da1e207f45f1de8ed312100e",
+          "head_sha": "14385da46c48a72053c16a73a9b84385fe2a4848",
+          "local_head_sha": "5dd5f63b101ca433ba158b3d958c713d14dca89c",
+          "tree": "8dfb5b5a867bee27c09ed6786d31f3f55f8c93ee",
           "dependency_pr": 299,
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "checkpoint_before_distinct_numeric_container_assert_counter",
-            "source_sha256": "2b4a94662feba1b1b1815f3a68e34dad7bdae68fee77f2d5e6d2bbe087e7c61d",
+            "status": "checkpoint_before_FINAL_distinct_container_second_retry",
+            "source_sha256": "0fc9825176eb7d2841251634e5443582b8e4762c4f0fa2c4cff469afd385bcd2",
             "file_count": 10048,
             "missing": 0,
-            "bytes": 916342228,
-            "changes": "ONEtestfileonly/productionunchanged;newadditionaltypedcontainerassertcorrectedbyEXACTscalarcomparisonwithtype/value diagnostics, no productionprecisioncheckrelaxed",
+            "bytes": 916342298,
+            "changes": "ONEtestfileonly/productionunchanged;logicalEXACTsetmembershipmatchesactualJSONtypes/order;all7scalar+schema/cold/Farassertionsretained",
             "focused_tests": [
               "cultivated_field_test"
             ],
+            "retry_limit": "FINALsecondretryofdistinctcontainerassert; iffailingarchiveblockerandSTOPmodelrestarts.",
             "import_budget": 180,
             "art_budget": 120,
             "native_budget": 420
@@ -738,7 +741,19 @@
             "original_failure": "RESOLVED/CLOSED: actualWHOLEAtomicreader validates='';schema6/7true,fractionfalse,exactoriginalu restored. No moreunchangedIntegralJSONretries.",
             "distinct_new_failure": "NewextraDictionary==originalanchorassertfailssolelyoriginalfaceint0vsrestoredfloat0.0; same7keys/everyactualscalar EXACTLYsame. ActualNumbers.restore deliberatelyreturnsfloatsforsmallJSONints; productionguardvalidatesemptyerror. Read-onlytype/value diagnosisconclusive.",
             "next_distinct_fix": "TESTONLYsamekeysets+everykeyscalar== (NOepsilon/cast), retainsallpreviousschema/cold/Farchecks. Thisdoesnotretryunchangedresolvedfailure.",
-            "originals_pending": "completecounter3archiveuploadinprogress"
+            "originals_pending": null,
+            "originals": "history/USER-0007/run5/field-focused-counter3/parts-manifest.json"
+          },
+          "distinct_scalar_counter": {
+            "head": "5166f10392ba00b5e48da48a151c77a9b01c6d7f",
+            "local_head": "f3ed2af556b37b7ae329a668743531e3729db085",
+            "tree": "344f10da36865397da1e207f45f1de8ed312100e",
+            "model_passed": false,
+            "source_stable": true,
+            "originalIntegralJSONcase": "PASS/validationempty;closed",
+            "all_anchor_scalars": "All7actualexactscalar==TRUE; originalfaceint0/restoredfloat0.0 supported; allnumericvaluesidentical.",
+            "failure": "OnlyKEYARRAY==containercomparison fails despitebothsort; newassertoverconstrainskeyarraystorage. Rootone-linefix exactset=equalsize+existingEVERYkey.has+exactscalar(noepsilon/cast), no productionrelaxation.",
+            "originals_pending": "completefourthnegativearchiveuploadinprogress"
           }
         }
       ],
@@ -1063,6 +1078,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:34:23.098Z"
+    "updated_at": "2026-12-01T21:37:17.724Z"
   }
 }

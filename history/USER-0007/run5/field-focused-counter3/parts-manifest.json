@@ -1,0 +1,44 @@
+{
+  "archive": "run5-field-counter3-originals.tar.gz",
+  "bytes": 2952564,
+  "sha256": "38e6907ad49f38d7915f57f278b5275fed09632f2e241f2d1b89f1d3d2b93e65",
+  "parts": [
+    {
+      "index": 1,
+      "path": "run5-field-counter3-original-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "6814e63aa6082d0fb390bace70d1d45e327fd465991ba3f950cec02bd322134c",
+      "git_blob_sha": "2dd1f973b8e646a298ebaf17bfd02d0bad95da3d"
+    },
+    {
+      "index": 2,
+      "path": "run5-field-counter3-original-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "92b0dfc474d08d8bf3aa47ec00b9636270c08040f9612fda5f32a50014639081",
+      "git_blob_sha": "8e07319fcb786a222d9d30e98d8722a04d6b4baa"
+    },
+    {
+      "index": 3,
+      "path": "run5-field-counter3-original-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "e347cd6b35e8d3707f34b5b1f48431d11d1ea62c60719b5494f55157b7cadbe6",
+      "git_blob_sha": "991b9ee9a0c75b5a0ffe8fe2f2aa8766bdd09fd9"
+    },
+    {
+      "index": 4,
+      "path": "run5-field-counter3-original-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "1d8a470a5156bbc2253dfdbc50686e2a692695896fa4b15bd384a74a5e780676",
+      "git_blob_sha": "5bfc183cad137c5010d44404f08c7556b9963e2a"
+    },
+    {
+      "index": 5,
+      "path": "run5-field-counter3-original-parts/part-05.bin",
+      "bytes": 152564,
+      "sha256": "5ed80bf651f0454fded25b2c08d5db25f45ff8795a016c6b979bb2b8508f2ae6",
+      "git_blob_sha": "dee76b164e2f0cfc24a055a97d00ecb29bee4c27"
+    }
+  ],
+  "files_count": 34,
+  "scope": "Third actual M7-FIELD-01 counter: original IntegralJSON schema validation failure RESOLVED, validation empty and exactu restored; new additional typedDictionary equality assertion FAILED4.382s despite all exact scalarvalues equal. No native started, no overall acceptance."
+}
