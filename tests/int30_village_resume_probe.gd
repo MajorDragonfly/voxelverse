@@ -76,7 +76,24 @@ func _run() -> void:
 		await _work_until(tribe, func() -> bool: return int(tribe.village().stock.stone) >= 6, 45000)
 		_expect(int(tribe.village().stock.stone) >= 6 and saw_work, "Real stone/work tool not observed.")
 		if not failures.is_empty(): await _done(); return
-		print("INT30_STAGE: stone delivered, build tool")
+		print("INT30_STAGE: stone delivered, gather finite tool flint")
+		tribe.select_all()
+		_expect(tribe.issue_order("move", tribe.anchor()), "Cannot return material carriers before finite gathering.")
+		await _work_until(tribe, func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 20000)
+		var flint_sources: Array[String] = []
+		for source: Dictionary in Model.Economy.LocalSources.sources(tribe.village(), "flint"):
+			if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): flint_sources.append(source.id)
+		_expect(flint_sources.size() >= 2, "Actual public village lacks two reachable finite flint objects.")
+		if flint_sources.size() < 2: await _done(); return
+		for identity: String in flint_sources.slice(0, 2):
+			_expect(tribe.resource_areas.source_workers(identity, 1), "Cannot assign actual finite tool flint gathering.")
+		await _work_until(tribe, func() -> bool: return int(tribe.village().stock.flint) == 2, 45000)
+		_expect(int(tribe.village().stock.flint) == 2, "Actual finite tool flint did not reach warehouse.")
+		for identity: String in flint_sources.slice(0, 2):
+			_expect(Model.Economy.LocalSources.get_source(tribe.village(), identity).remaining == 0, "Tool flint source was not consumed exactly once.")
+		if not failures.is_empty(): await _done(); return
+		tribe.select_all()
+		print("INT30_STAGE: finite flint delivered, build tool")
 		_expect(tribe.issue_order("tool"), "Tool construction failed: " + tribe.status)
 		await _work_until(tribe, func() -> bool: return int(tribe.village().tools) == 1, 20000)
 		_expect(int(tribe.village().tools) == 1, "Tool was not built from delivered resources.")

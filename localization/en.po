@@ -2212,7 +2212,7 @@ msgid "TRIBE_GARDEN_NEXT"
 msgstr "Next root in {seconds} s"
 
 msgid "TRIBE_GOAL_START"
-msgstr "First step: select residents and store wood, stone and food."
+msgstr "First step: select residents and store wood, flint, stone and food."
 
 msgid "TRIBE_GOAL_TOOL"
 msgstr "Stone tool ready · Place huts or tents on open sites and secure food and water."

@@ -2212,7 +2212,7 @@ msgid "TRIBE_GARDEN_NEXT"
 msgstr "Nächste Wurzel in {seconds} s"
 
 msgid "TRIBE_GOAL_START"
-msgstr "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern."
+msgstr "Erster Schritt: Bewohner auswählen und Holz, Feuerstein, Stein und Nahrung einlagern."
 
 msgid "TRIBE_GOAL_TOOL"
 msgstr "Steinwerkzeug bereit · Setze Hütten oder Zelte auf freie Plätze und sichere Nahrung und Wasser."

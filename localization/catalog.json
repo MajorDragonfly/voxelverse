@@ -3689,8 +3689,8 @@
     },
     {
       "key": "TRIBE_GOAL_START",
-      "de": "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern.",
-      "en": "First step: select residents and store wood, stone and food."
+      "de": "Erster Schritt: Bewohner auswählen und Holz, Feuerstein, Stein und Nahrung einlagern.",
+      "en": "First step: select residents and store wood, flint, stone and food."
     },
     {
       "key": "TRIBE_GOAL_TOOL",
