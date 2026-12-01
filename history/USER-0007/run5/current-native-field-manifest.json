@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "command": [
+    "/tmp/voxelverse-validation-editor-60qhfmng/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run5-field",
+    "--rendering-method",
+    "gl_compatibility",
+    "--resolution",
+    "1280x720",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/cultivated_field_world_test.gd",
+    "--",
+    "--capture",
+    "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native/captures"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 312.885,
+  "timeout_seconds": 420,
+  "errors": false,
+  "log_sha256": "990bc6efdfb521a646a111e74309b8005a3525d577d550f7a6e2a7e36d86d66f",
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+      "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+      "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+      "complete": true,
+      "file_count": 10048,
+      "bytes": 916343966,
+      "bytes_hashed": 916343966,
+      "seconds": 5.3138
+    },
+    "end": {
+      "available": true,
+      "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+      "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+      "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+      "complete": true,
+      "file_count": 10048,
+      "bytes": 916343966,
+      "bytes_hashed": 916343966,
+      "seconds": 2.689
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "dbc910a25cd820c678f4fee0072242625799204f22a0fe7a94d975e114f21994"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "dbc910a25cd820c678f4fee0072242625799204f22a0fe7a94d975e114f21994"
+      }
+    },
+    "observations": [
+      {
+        "after": "native sphere bench/cold continuation completed or failed",
+        "source": {
+          "available": true,
+          "commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "ad1816e967045afa0d5e64dd452c2d24eb85fc1f12d8f47dc4f52e9c4e14acdb",
+          "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+          "complete": true,
+          "file_count": 10048,
+          "bytes": 916343966,
+          "bytes_hashed": 916343966,
+          "seconds": 2.689
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "cached_import": {
+    "manifest": "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native-import/import/results.json",
+    "sha256": "b9421f84600fefbcfefc141e7dce4fd9d4104532a55a322bff2fd44da59c22ac",
+    "source_manifest_sha256": "dbc910a25cd820c678f4fee0072242625799204f22a0fe7a94d975e114f21994",
+    "source_commit": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+    "source_tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+    "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
+    "differences": [],
+    "scope": "Actual successful import on exact unchanged full source/resources; no duplicate import"
+  },
+  "images": {
+    "field-partial-de": {
+      "bytes": 1146606,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "090d11a551cf8d1b3e1f956d794990589a39bbd104ccae085462b86bcbb80853"
+    },
+    "field-partial-en": {
+      "bytes": 1151879,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "3249ee0030a934ad18464640c65c534337537f776b8b799fb4682bafa08361a2"
+    },
+    "field-complete-de": {
+      "bytes": 1012564,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "f2e89f50327eaf9a01dfa25268ead1ad12998b09dc16cc99b0f08cbc2f3b0b90"
+    },
+    "field-complete-en": {
+      "bytes": 1016585,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "da8e7158b4150bcd85de6c58927041ea8e754997a8bc7d57fdafd63b0f6d92d6"
+    }
+  },
+  "native_views": {
+    "field-partial-de": {
+      "body_fingerprint": "e4e05ff85dd5d6b3faea7a70a38568dae313ed65ca110c795e24843903558a9f",
+      "actual_native_draws": 4
+    },
+    "field-partial-en": {
+      "body_fingerprint": "e4e05ff85dd5d6b3faea7a70a38568dae313ed65ca110c795e24843903558a9f",
+      "actual_native_draws": 4
+    },
+    "field-complete-de": {
+      "body_fingerprint": "cae5c1079b1f16126192f3e39fa0d0fd10373966dda6fa48904cf57422e909f4",
+      "actual_native_draws": 4
+    },
+    "field-complete-en": {
+      "body_fingerprint": "cae5c1079b1f16126192f3e39fa0d0fd10373966dda6fa48904cf57422e909f4",
+      "actual_native_draws": 4
+    }
+  },
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run5-field-staged-native/isolated-user",
+  "environment": {
+    "DISPLAY": "127.0.0.1:269",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2"
+  },
+  "scope": "Actual regular sphere crafted/equipped tool to paid garden, physical partial soil, failed initial save rollback, pause and saved cold continuation/resume/completion, future-primary refusal and final reload; four full-world1920x1080 DE/EN views with body fingerprints and actual draw receipts. Actual primary/compatible backup retained for old-reader proof. No target-PC/FPS/D4/epoch claim."
+}

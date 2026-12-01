@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 124,
+  "revision": 125,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:48:56.542Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
       "head_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
       "pr": null,
-      "checkpoint": "M7current74df/tree0ee staged-procurementsource importPASS, modelunchangedno repeat. Actualnative420counter2 startsnow, realcosts10wood3stone2flintbyplayablestages/alloriginal45/25/420guards. Firstnative333.764negative solelywood12buffer; fullactualcold8cells/4viewsandallcomponentproofs preserved complete1338files/actual6&7slots. PR299currentCIstillrequiredbeforemerge.",
+      "checkpoint": "M7fieldcurrent74df/tree0ee FULLactualnativePASS312.885/420s/4DEENviews/sourceStableReusable includingnormalplayerprocurement/soil/realnativecold/futureguard/finalreload. Modelpass4.496remains8dfbscope/13consumers63ef. Actualold6reader120nowcheckpointedusingREALpositive6/7slots; currentfieldwholeCI+dependency299merge/main/PCstillopen.",
       "blocker": null,
-      "updated_at": "2026-12-01T22:02:01.964Z",
+      "updated_at": "2026-12-01T22:03:46.990Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -687,7 +687,7 @@
           "validation": "UNGEPRUEFTEruntimeQuelle. Cleanstatic306registeredtests/2815DEENmessages;Root21validation_plan+16validation_contractstoolingpassed. Actualimport/focused/nativecoldandoldreader stillpending. NoD4/M7/epochcompletion.",
           "testcase": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
           "actual_preflight": {
-            "status": "Actualstaged-sourceimportPASS;checkpoint_before_actual_native_counter2",
+            "status": "Actualnativecurrent0eePASS312.885/420; checkpoint_before_actual_old_schema6_reader120",
             "source_sha256": "ae986fa0f11576f795500993541997c0025cc983b9d72d6ef9a8c09865c49548",
             "file_count": 10048,
             "missing": 0,
@@ -780,13 +780,29 @@
             "originals": "history/USER-0007/run5/field-native-first-negative/parts-manifest.json"
           },
           "native_counter2": {
-            "status": "running",
+            "status": "passed",
             "head": "74df5e6df673886c3e65963884dcb614d5c28529",
             "local_head": "70b91ea87d128467ef9a4018ce3ff7825283873f",
             "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
             "output": "run5-field-staged-native",
             "deadline": 420,
-            "progress": "Initial8woodPASS31.866/45s; actualpartial+2views+public8endpointsexport/Farcopycomplete. Coldchildrunning; no overallacceptanceyet."
+            "progress": "Publicstagedmaterials/actualpaid10wood3stone2flint/garden+personaltool/equip→partial→real8export/Farcopy→NATIVEcold→8complete/+25/nooffline→futureprimaryguard/compatibleload→completedreload allpassed.",
+            "passed": true,
+            "seconds": 312.885,
+            "exit_code": 0,
+            "errors": false,
+            "source_reusable": true,
+            "views": 4,
+            "log_sha256": "990bc6efdfb521a646a111e74309b8005a3525d577d550f7a6e2a7e36d86d66f",
+            "originals_pending": "allactualpositiveoriginals+retainedactual6/7slots archive/blobuploadinprogress"
+          },
+          "old_reader": {
+            "status": "checkpoint_before_actual_old_source321_probe",
+            "source_local_head": "c8559b8cc88c09fc9a9757a978f1350c7e7512b1",
+            "source_tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+            "actual_native_source": "run5-field-staged-native",
+            "budget": 120,
+            "scope": "Verifiedcopyoffrozenoldsource+cache; REALpositiveNative6compatiblebackup+7partialprimarybytes;actualoldSaveService mustrefuseload/fallback/write/preservebothstreams;frozencheckout/cacheunchanged."
           }
         },
         {
@@ -1163,7 +1179,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T22:02:01.964Z",
+    "updated_at": "2026-12-01T22:03:46.990Z",
     "last_projection_revision": 124
   }
 }
