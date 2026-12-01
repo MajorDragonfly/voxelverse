@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 101,
+  "revision": 102,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:08:01Z",
   "next_task_number": 8,
@@ -562,7 +562,7 @@
             ],
             "archive": "history/USER-0007/run4/bench-native-originals/part-01.bin..part-10.bin"
           },
-          "blocker": "Actualnativeacceptance uncovered productscene-exit/languagecallbackfault; overall420alsoexpired duringcoldchild. Concrete fixes in progress; no user action required.",
+          "blocker": "Testsequencing after intentionallyfutureblockedslot correctedviaactualcompatibleload; actualchangedTreecounterbeforeacceptance. Runtimeguardremainsstrict, no productchanges for thisfault.",
           "static_review": {
             "source": "f2383d1b81c849966eb3140de83341de9cf0bba1",
             "reviewer": "transport_review",
@@ -570,7 +570,7 @@
           },
           "recovery": "Newhost725e51586891 noGodot/Xvfb; global/legacy/dynamiclocksfree. Localworktree rolledbackca22/ab14, f238objects/cache/proofs absent. Bindverifiedexisting f238bundle and5focused-originalGitblobs now explicitly, restorefromGit andfreshimport; interruptednativeoutcome remainsunknown.",
           "integrated_native_counter": {
-            "status": "starting_after_actual_guidance_HOSTEND",
+            "status": "failed_fixture_guard_sequence",
             "head": "53134fbd923eb322b4b121c166d799f7a854b6b7",
             "local_head": "d135e42be92a9e07043e9bf872d3b83da068c049",
             "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
@@ -583,11 +583,32 @@
             ],
             "reuse_import": "run4-final-combined-guidance-counter2/preparation/results.json",
             "reuse_requirements": "Passedactual6.785import, exactfullsource/end-manifest SHA+entries andcache, sameHEAD/tree, no newimport. Onmismatchstopbeforerenderer/engine.",
-            "scope": "Actualspheregathering/firstsharedfiniteflinttool/8simulationsecondspersonalwork/escrow/pausecancelrollback/fullcapacity/realnativecoldprocess/equip/finalreload/futureprimary-beforebackup guard, alloriginalassertions+budgets. StrictERROR/bothmarkers+8truefresh3Ddraw/bodyhashreceipts."
+            "scope": "Actualspheregathering/firstsharedfiniteflinttool/8simulationsecondspersonalwork/escrow/pausecancelrollback/fullcapacity/realnativecoldprocess/equip/finalreload/futureprimary-beforebackup guard, alloriginalassertions+budgets. StrictERROR/bothmarkers+8truefresh3Ddraw/bodyhashreceipts.",
+            "passed": false,
+            "wall_seconds": 420.034,
+            "timed_out": true,
+            "errors": false,
+            "log_sha256": "a66a7f7486de8042b29172d4ca3fc16943eb354ebe1b771e0f3e3c3fde14d73c",
+            "images_actual": 8,
+            "parent_draw_receipts": 6,
+            "child_draw_receipts": 2,
+            "partial_actual": "Regularmaterials+finiteflintfirstsharedtool, actualpersonal8swork/coldcompletion/equip/all8nativeviews passed; old4detachedcallbackERRORs absent. Overallfailed becausefinalcompletedreloadnotstarted/markersabsent.",
+            "cause": "After intentionalfutureprimaryrejection SaveGameService correctly keepswritesblocked until compatibleload. Testrestoredsave_path butcalledreturn_to_title beforepubliccompatibleload; SceneFlow correctlyrefused_save, so awaitscene_changed hung. No evidenceofslowfinalworldreload or productguardbug.",
+            "fix": {
+              "local_head": "663a70534530204347b7eeec76c05f9cb6ca5522",
+              "tree": "007f0995d798c75fb2dd1847ef8768df813238b2",
+              "parent": "d135e42be92a9e07043e9bf872d3b83da068c049",
+              "scope": "Existingworldtest+3linespublicsaves.load_now/assertsuccess/failfastbeforeoriginaltitle+reload. Futureguardassertions/deadlines/nativechild unchanged. No engineyet."
+            },
+            "negative_archive_pending": {
+              "file": "run4-final-bench-negative-originals.tar.gz",
+              "bytes": 14008864,
+              "sha256": "2398486f6a674304c90ef5b72a9dbe1ac4cf99ed4087528c34e9b5996e579149"
+            }
           }
         }
       ],
-      "next_step": "Exactcurrent53134fb/tree8bc0: scoped9headlesscounter thenoriginalUI14/world22native900each; integratedbench420withnativecoldchild afterHOSTEND+checkpoint. AllcurrentCI/fourofficialgates/reviews+expected-headmerge/main verification pending.",
+      "next_step": "Publishbounded3linefixturecompatible-loadcorrection onnewfixedTree. FreshactualimportbecausecompleteSourceRunchanged, thenoriginal420nativebenchcounter(all8actualdrawreceipts/nativecoldchild/finalrealreload); no redundantlocal9/36 rerun ofunchangedruntime, priorproofscoped8bc andnewwholecurrentCI required. ThenactualcurrentTreefreight8/420 duechangedstorage/UIintegration. Allcurrentgates/reviews/expectedmerge+mainverification stillmandatory.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -783,7 +804,8 @@
         "guidance_total_host_seconds": 345.753,
         "root_visual_review": "BothactualpreviouslyfailingfiniteDE/ENcards nowvisible/readable withactualFlint/Workareas/+1gatherer labels, correct2deficit andpublicpause.",
         "host_caveat": "RawforeignflagTRUE preserved.91canonicalsameproject trailingSlash coldchildsamples+3authorizedPIDexits;1earlypreparationPID105 projectnull no priorownershipproof. Coincidesexpected--version but NOT proven; no blanketfully-isolatedhost/performanceclaim.",
-        "original_manifest": "history/USER-0007/run4/current-guidance-counter2-manifest.json"
+        "original_manifest": "history/USER-0007/run4/current-guidance-counter2-manifest.json",
+        "current_positive_archive": "history/USER-0007/run4/current-guidance-originals/part-01.bin..part-10.bin"
       }
     }
   ],
