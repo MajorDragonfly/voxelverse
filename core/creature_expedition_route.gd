@@ -2,14 +2,14 @@ extends RefCounted
 ## Body-fixed route on the original living planet. Map offsets are east/south
 ## metres from its canonical spawn, independent of the current floating origin.
 const Progress = preload("res://core/onboarding_progress.gd")
-const Projection = preload("res://core/map/surface_map_projection.gd")
+const SurfaceMapProjection = preload("res://core/map/surface_map_projection.gd")
 const FOREST := Vector2(729.0, 25.0)
 const SHORE := Vector2(671.0, 64.0)
 const FOREST_RANGE: float = 20.0
 const SHORE_RANGE: float = 22.0
 const HOME_RANGE: float = 5.0
 
-var projection := Projection.new()
+var projection := SurfaceMapProjection.new()
 var body_id: String = ""
 var forest: Dictionary = {}
 var shore: Dictionary = {}
