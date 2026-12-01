@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "fixture": "world",
+  "renderer": "gl_compatibility",
+  "command": [
+    "/tmp/voxelverse-validation-editor-11p8rakg/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run3-work",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/int30_tribal_guidance_world_test.gd",
+    "--",
+    "--capture",
+    "/workspace/scratch/c2e0ac7bb64f/run3-int30-world-native"
+  ],
+  "exit_code": 0,
+  "screenshots": {
+    "12-resumed-help-de.png": "aedd75ba23f7495980d3fa245cf858d693aa8a56206e5dcf5d6d4e54c39d3e24",
+    "layout-en-1920-150.png": "1d52de77a0a30b4438bf4b71ff1e2e002164ce482fcede95c132daf68a774056",
+    "layout-en-800-150.png": "2d5c942080273f267b0ee7b8f1f880f809d8f0185c6bd84d5eff140485e13d04",
+    "layout-de-800-150.png": "c2173a1e801a20e7704e0cb0a2b72b605f78fbb1fd940ee2fddb81fd0dd4a647",
+    "01-no-selection-de.png": "c54bb07ce5c8cd3def10d45158e262c8168f943010c2a93397fb8769161279e1",
+    "layout-de-1280-150.png": "994c8180326a964a335faa1c5c17356a1b53e2fc033b72ef79cafa160b601d9f",
+    "layout-en-1280-150.png": "194129a819a1d568bb7cf60a97d955a3c47d1fce0a0c69ecc23f70abbc222163",
+    "07-food-ready-de.png": "4351a874614654900f8e21ae74041fc92806d4e39d86e78265f43dae330fa2b9",
+    "11-paused-construction-de.png": "df309cfd0a1fac1dfc0c778288d3d0b856cacabe7cd9ec097639ba755e1aa646",
+    "help-context-de.png": "b6b01c6287d88fcb312de6f90049e089dc446275b2dff4732e6e0d30a3446c84",
+    "06-empty-pantry-de.png": "8ee03cda6e862a5d7ab461a9d85ffeae4e8dc2a57da727b32342868e40130ef4",
+    "10-reserved-site-materials-de.png": "df629f11356f81b670b11f3f8ed81caaf51a6fe4fc1787a818292758d4ce4f05",
+    "help-context-en.png": "2e2f676fa2c5a25cd7b1423a67e83bae6fcc55862f57d22f0950ebb2d3b51b61",
+    "05-cargo-in-transit-de.png": "3d1ced3fad70f80fd9f33619ecbfc618ed316442b9a69ba65845a1a4d0dc4acc",
+    "03-rejected-order-de.png": "d57b66efdfbe345aa6df90b333437aae162fa1700d7e2fbe0f0d343a435b2295",
+    "08-missing-materials-de.png": "9c4cfeb8998da825ec8403ab29e8583b55a4797e9506d3c1f85e38717eac6747",
+    "09-valid-preview-de.png": "18097394d6483672d809ece1716977542da55c248b2860e73aaa18fe9804377c",
+    "layout-de-1920-150.png": "63b3f28db3e9a64ad91fa316085374496bd3bfbb2270211437576328ae5677d4",
+    "04-blocked-route-de.png": "401509106d5fc1ce5dae0bbe1beec29b0aaf6abc801b0a83f12c2b41b03fbcf5",
+    "02-selected-de.png": "4db68ae28e1a9673dcc141e7d3530c482a602c61facf04df0c6749e6d6e4b06c"
+  },
+  "missing": [],
+  "capture_policy": "Actual 3D world rasterized at capture boundaries; physics and GUI live throughout",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "log_sha256": "b1f8d4ee554869029daf9f7141c6f6a2ebe61f559a1dc6280c9f3fade07cad8b",
+  "source_provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
+      "tree": "7ab1a8d0b364fa6aecc58b683d363f0cad2eb559",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "a5f8f82fb6ac31a438f525475306fe8f986ff6ee14228224b05c4aaf8cdf290a",
+      "source_sha256": "f76469bf5ca930a830a2cf84be97c3f1c7bfdacafecf47612d16164e12733636",
+      "complete": true,
+      "file_count": 10036,
+      "bytes": 61270191,
+      "bytes_hashed": 61270191,
+      "seconds": 0.6238
+    },
+    "end": {
+      "available": true,
+      "commit": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
+      "tree": "7ab1a8d0b364fa6aecc58b683d363f0cad2eb559",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "a5f8f82fb6ac31a438f525475306fe8f986ff6ee14228224b05c4aaf8cdf290a",
+      "source_sha256": "f76469bf5ca930a830a2cf84be97c3f1c7bfdacafecf47612d16164e12733636",
+      "complete": true,
+      "file_count": 10036,
+      "bytes": 61270191,
+      "bytes_hashed": 61270191,
+      "seconds": 0.8424
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "229bfcf5c28578485eda630f12d6b3d78e90594e0ca76114527d045ea8d93ce2"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "229bfcf5c28578485eda630f12d6b3d78e90594e0ca76114527d045ea8d93ce2"
+      }
+    },
+    "observations": [
+      {
+        "after": "render",
+        "source": {
+          "available": true,
+          "commit": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
+          "tree": "7ab1a8d0b364fa6aecc58b683d363f0cad2eb559",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "a5f8f82fb6ac31a438f525475306fe8f986ff6ee14228224b05c4aaf8cdf290a",
+          "source_sha256": "f76469bf5ca930a830a2cf84be97c3f1c7bfdacafecf47612d16164e12733636",
+          "complete": true,
+          "file_count": 10036,
+          "bytes": 61270191,
+          "bytes_hashed": 61270191,
+          "seconds": 0.8424
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  }
+}

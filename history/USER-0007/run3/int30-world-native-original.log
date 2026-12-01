@@ -1,0 +1,30 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+INT30_GUIDANCE_SETUP: preparing real scene resources (not a cold-start benchmark)
+INT30_GUIDANCE_SETUP: title ready
+INT30_GUIDANCE_SETUP: load finished=true trace={"context":{"body_id":"body_3207fe89a982e103b8319e873634f8b2","resource_cached":true,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":1521.892,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":36.295,"phase":"state_settle","start_ms":1521.892},{"completed":true,"duration_ms":1.419,"phase":"threaded_load","start_ms":1558.187},{"completed":true,"duration_ms":0.655,"phase":"scene_instantiation","start_ms":1559.606},{"completed":true,"duration_ms":28427.805,"phase":"scene_ready","start_ms":1560.261},{"completed":true,"duration_ms":2388.073,"phase":"start_terrain","start_ms":29988.066},{"completed":true,"duration_ms":0.766,"phase":"arrival","start_ms":32376.139}],"sequence":1,"status":"ready","total_ms":32376.905}
+INT30_GUIDANCE_WORLD_STAGE: 01-no-selection-de
+INT30_GUIDANCE_WORLD_STAGE: 02-selected-de
+INT30_GUIDANCE_WORLD_STAGE: 03-rejected-order-de
+INT30_GUIDANCE_WORLD_STAGE: 04-blocked-route-de
+INT30_GUIDANCE_WORLD_STAGE: 05-cargo-in-transit-de
+INT30_GUIDANCE_WORLD_STAGE: 06-empty-pantry-de
+INT30_GUIDANCE_WORLD_STAGE: 07-food-ready-de
+INT30_GUIDANCE_WORLD_STAGE: 08-missing-materials-de
+INT30_GUIDANCE_WORLD_STAGE: 09-valid-preview-de
+INT30_GUIDANCE_WORLD_STAGE: 10-reserved-site-materials-de
+INT30_GUIDANCE_WORLD_STAGE: 11-paused-construction-de
+INT30_GUIDANCE_WORLD_STAGE: help-context-de
+INT30_GUIDANCE_WORLD_STAGE: help-context-en
+INT30_GUIDANCE_WORLD_STAGE: layout-de-800-150
+INT30_GUIDANCE_WORLD_STAGE: layout-de-1280-150
+INT30_GUIDANCE_WORLD_STAGE: layout-de-1920-150
+INT30_GUIDANCE_WORLD_STAGE: layout-en-800-150
+INT30_GUIDANCE_WORLD_STAGE: layout-en-1280-150
+INT30_GUIDANCE_WORLD_STAGE: layout-en-1920-150
+INT30_GUIDANCE_WORLD_STAGE: 12-resumed-help-de
+INT30_TRIBAL_GUIDANCE_WORLD_PASSED
+{"failures":[],"passed":true,"test":"tribal_playtest"}

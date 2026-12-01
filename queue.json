@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 77,
+  "revision": 78,
   "paused": false,
   "intake_since_utc": "2026-12-01T18:31:33.758Z",
   "next_task_number": 8,
@@ -346,6 +346,31 @@
             "original_ci_job": 142864060002,
             "originals": "history/USER-0007/run3/pr299-native-guidance-original-manifest.json",
             "native_current_tree_pending": true
+          },
+          "derived_native_validation": {
+            "passed": true,
+            "seconds": 262.129,
+            "local_commit": "8fe0226864b3252b7a328f67324d81626bf3b7fc",
+            "head": "5918affba5433b258e4a76b1fc8ad72fff10aaf2",
+            "tree": "7ab1a8d0b364fa6aecc58b683d363f0cad2eb559",
+            "source_sha256": "f76469bf5ca930a830a2cf84be97c3f1c7bfdacafecf47612d16164e12733636",
+            "images": 20,
+            "missing": [],
+            "all_viewed_by_agent": true,
+            "independently_viewed_by_integrator": 6,
+            "original_guards_preserved": true,
+            "limits": "RelevanteGuidancelesbar/zugänglich. SekundäresWetterbei800/150untenbeschnitten; weitereBewohnererreichbarimScroll. SoftwareGL,keineZielPC-/GesamtUIAbnahme.",
+            "original_archive_sha256": "b713d148772c2bc78c84aef9056e6859512d229279f3a0cdb6a6b23a7f271352"
+          },
+          "final_ci_candidate": {
+            "local_commit": "5d16bbad018228af0279cae2e6e4790485292f9f",
+            "commit": "b0dc12b4d89d060aaa01582025f7189da8b3bb9f",
+            "tree": "5618d8ed381dc611a6012a1a86b3f678ace9bb6c",
+            "ref_updated": false,
+            "static_passed": true,
+            "engine_tested": false,
+            "goal": "Original20nativeViews plus2echtefiniteFlinthinweisDEENViews; vorhandeneWood/StoneConservationfixtureunverändertfrüher. Finale gemeinsameCI prüft22, keinunveränderterlokaler262sRepeat.",
+            "patch": "history/USER-0007/run3/source-tool-22-views.patch"
           }
         },
         {
