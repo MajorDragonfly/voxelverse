@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 68,
+  "revision": 69,
   "paused": false,
-  "intake_since_utc": "2026-12-01T17:27:18.390Z",
+  "intake_since_utc": "2026-12-01T17:54:34.436Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 299,
       "checkpoint": "M6/M7: Kreaturenexpedition #295 als ff8bdf06 nach vier offiziellen Gates integriert, USER-0006 archiviert. Neue physische Holz-/Feuerstein-Werkzeugfunktion PR299: Modell-/Welt-/Kaltstart-/native Fortsetzung bestanden an den jeweils belegten Quellständen; aktuelle Tutorial-CI-Lücke durch echte endliche Zutaten behoben, bestehender Weltvertrag mit allen11Meilensteinen179.273s grün auf981b551e/Treea3e96cc2. Ganze Produktionskette lokal weiterhin rot: unveränderte240sMilch-Wallgrenze bei284.533/300Produktionssekunden; vollständige aktuelleCI offen. Keine Wächter gelockert. PR296/297/298 ebenfalls noch nicht integriert; Originalfehler/Gegenläufe gesichert. M7–M10 und physische Ziel-PC-Abnahme offen.",
       "blocker": null,
-      "updated_at": "2026-12-01T17:51:35.808Z",
+      "updated_at": "2026-12-01T17:55:11.645Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -119,7 +119,8 @@
             "failure_count": 2,
             "retry_failed_job": 142830949474,
             "retry_original": "history/USER-0007/ci297-frontend-retry.log"
-          }
+          },
+          "diagnosis": "Beide Originaljobs: Frontend/HUD grün, acht native Menüfälle begonnen, keine protokollierte Assertion/ScriptException; finale Stammes/EN1080-Phase endet nicht vor720s. Ursache noch nicht dynamisch lokalisiert. Statische Prüfung fand fortlaufendes3D während zahlreicher Menü-Prozessframes als möglichen Kostenfaktor; bloße Hypothese, kein bewiesener Code-/Rendererfehler. Keine Grenze/Prüfung/Renderersteuerung geändert. Nächster enger Schritt: Originaltiming am letzten Menüfall/Apply/Discard/Taktikteil lokalisieren, dann nur belegte Ursache beheben."
         },
         {
           "id": "M6-M7-NEIGHBOR-BARTER",
@@ -266,7 +267,14 @@
           "native_images": [
             "history/USER-0007/m6-m7-flint-tools/active-held-de.png",
             "history/USER-0007/m6-m7-flint-tools/continued-en.png"
-          ]
+          ],
+          "review_blocker": {
+            "thread": "PRRT_kwDOS4-9cs6-Md2S",
+            "comment": 4758232088,
+            "head": "981b551e119e8ef889a34e7953fd0b52f4780a1e",
+            "status": "repair_in_progress",
+            "finding": "Fehlender Feuerstein muss zu endlichen Quellen und source_workers führen, kein nicht vorhandener allgemeiner Flintauftrag."
+          }
         }
       ],
       "next_step": "Bestehende CI295/296/297/298 übernehmen und konkrete Fehler beheben; keine identischen Vollprüfungen neu starten. #295 mit vier aktuellen offiziellen Gates/Reviews übernehmen und main verifizieren. Danach #296 tatsächliches neues main aufnehmen/aktuelle gemeinsame Gates, dann gestapeltes297 und298 mit verlustfrei seriell gemergten Katalog-/Registryänderungen. Noch offene positive physische Feuerstein-Lieferansicht bei gemeinsamer Abnahme belegen. Als nächstes spielbares M7-Ziel eine echte Handwerkskette aus vorhandenen Rohstoffen mit zugewiesenem Bewohner, endlichen Ein-/Ausgängen sowie Save/Neustart prüfen/umsetzen; vor Start aktuellen integrierten Code/Roadmap/Zuständigkeit prüfen. Keine erfundene Mittelalterfreischaltung.",
