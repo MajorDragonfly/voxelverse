@@ -4,6 +4,7 @@ extends "res://core/diagnostics/spherical_creature_probe.gd"
 
 const Parts = preload("res://creatures/editor/creature_part_library.gd")
 const UiText = preload("res://core/localization/ui_text.gd")
+const LandmarkView = preload("res://tests/fixtures/expedition_landmark_view.gd")
 const STEPS := ["design", "nest", "forest", "water", "develop", "home", "tribe", "gather"]
 # Seed 15838, face +X, measured from the spawn at u=0, v=-0.88. These fixed
 # addresses are independent of the route implementation and its waypoint lookup.
@@ -134,9 +135,13 @@ func _landmarks() -> bool:
 	if not await _place(Cube.address(start_address.body_id, 0, FOREST_U, FOREST_V)): return false
 	var sample: Dictionary = scene.terrain.surface.sample(player.location())
 	if not _check(sample.biome in ["forest", "dense_forest"] and not sample.water,
-			"Independent forest coordinates lost their dry woodland: " + str(sample)) or not await _reached("forest"): return false
+			"Independent forest coordinates lost their dry woodland: " + str(sample)): return false
+	var usual_orbit: Basis = player.camera_pivot.basis
+	if not await _forest_view(scene) or not await _reached("forest"): return false
 	if not await _card_for("water"): return false
+	if not await _quiet_message(player): return false
 	await _capture("03-forest")
+	player.camera_pivot.basis = usual_orbit
 	if not await _place(Cube.address(start_address.body_id, 0, SHORE_U, SHORE_V)): return false
 	var wet: Dictionary = Cube.address(start_address.body_id, 0, WET_U, SHORE_V)
 	var water_sample: Dictionary = scene.terrain.surface.sample(wet)
@@ -153,9 +158,55 @@ func _landmarks() -> bool:
 	_expect(not _done("water"), "Drinking at full thirst awarded freshwater.")
 	player.current_thirst = 30
 	player._try_drink_water(point)
+	var message: Label = player.get_node("HUD/GameplayMessage")
+	_expect(message.is_visible_in_tree() and message.text == tr("DRINK_SUCCESS") and message.text != "DRINK_SUCCESS",
+			"Successful drinking did not show the current language: " + message.text)
 	if not _check(player.current_thirst > 30, "Real freshwater did not replenish thirst.") or not await _reached("water"): return false
+	if not await _card_for("develop") or not await _quiet_message(player): return false
+	var towards_lake: Vector3 = (point - player.global_position).slide(player.up_direction).normalized()
+	var water_view := point
+	for distance: float in [6.0, 12.0, 18.0, 24.0]:
+		var place: Dictionary = scene.adapter.offset(player.location(), towards_lake * distance)
+		var lake: Dictionary = scene.terrain.surface.sample(place)
+		if not lake.water or lake.water_kind != "lake": break
+		place.height = lake.water_level
+		water_view = scene.adapter.to_local(place)
+	LandmarkView.turn_toward(player, water_view)
+	await tree.physics_frame
+	await tree.physics_frame
+	if not _check(player.camera.is_position_in_frustum(water_view), "The current player camera cannot see the adjacent lake."): return false
 	await _capture("04-freshwater")
+	player.camera_pivot.basis = usual_orbit
 	return true
+
+func _quiet_message(player: CharacterBody3D) -> bool:
+	var label: Label = player.get_node("HUD/GameplayMessage")
+	await _until(func() -> bool: return not label.is_visible_in_tree(), 15000)
+	return _check(not label.is_visible_in_tree(), "Stale action feedback remained over the current landmark: " + label.text)
+
+func _forest_view(scene: Node3D) -> bool:
+	var began := Time.get_ticks_msec()
+	var next_sample := began
+	var report: Dictionary = {}
+	var limit := 90000 if DisplayServer.get_name() == "headless" else 150000
+	while Time.get_ticks_msec() - began < limit:
+		await tree.process_frame
+		if Time.get_ticks_msec() < next_sample: continue
+		next_sample = Time.get_ticks_msec() + 700
+		report = LandmarkView.trees(scene)
+		var found: Array = report.trees
+		report.erase("trees")
+		if report.within_24m < 2 or found.size() < 3: continue
+		LandmarkView.look_into_woodland(scene.player, found)
+		await tree.physics_frame
+		await tree.physics_frame
+		var seen := LandmarkView.visible_trees(scene.player, found)
+		report["visible_crowns"] = seen
+		if seen.size() >= 3:
+			print("EXPEDITION_WOODLAND ", JSON.stringify(report))
+			return true
+	print("EXPEDITION_WOODLAND ", JSON.stringify(report))
+	return _check(false, "No visible stand of real, ground-anchored trees at the forest waypoint: " + str(scene.flora.streaming_diagnostics()))
 
 func _develop() -> bool:
 	var scene: Node3D = tree.current_scene
@@ -278,6 +329,21 @@ func _resume() -> void:
 	if not _check(flow.find_child("GuideChapter_tribe_view", true, false) != null
 			and flow.find_child("ResumeExpeditionHints", true, false) == null, "Completed route suppressed standard tribal help on reload."): return
 	flow.resume()
+	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
+	var stock_label: Label = tribe.panel.find_child("Stock_wood", true, false)
+	var ready := func() -> bool:
+		if not tribe.is_active() or tribe.navigation.pending or not is_instance_valid(tribe.camera): return false
+		if tree.root.get_camera_3d() != tribe.camera or not tribe.camera.current or tribe.player.is_physics_processing(): return false
+		if tribe.actors.size() != members.size() or not tribe.home.actors.is_empty(): return false
+		for id: String in members:
+			if not tribe.actors.has(id): return false
+		var stored: int = tribe.village().stock.wood
+		return stored >= wood and stock_label.is_visible_in_tree() and tribe.panel._top_bar.is_visible_in_tree() \
+			and stock_label.text.ends_with(" " + str(stored)) and not tribe.panel._stock.text.is_empty()
+	await _until(ready, 60000 if DisplayServer.get_name() == "headless" else 180000)
+	if not _check(ready.call(), "Loaded village never took over the camera, residents and visible stock HUD: " + str(tribe.status)): return
+	print("EXPEDITION_VILLAGE_VIEW ", JSON.stringify({"camera": str(tribe.camera.get_path()),
+		"residents": tribe.actors.size(), "stock": stock_label.text, "header": tribe.panel._stock.text}))
 	await _capture("08-loaded-village")
 	flow.return_to_title()
 	await tree.scene_changed

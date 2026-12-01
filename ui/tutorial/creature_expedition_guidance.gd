@@ -23,6 +23,7 @@ var viewed_body: String = ""
 var scan_complete: bool = false
 var available_part: String = ""
 var development_dirty: bool = true
+var at_forest_edge: bool = false
 var card: Dictionary = {}
 var return_planet: int = -1
 var delivery_notice_until: int = 0
@@ -54,6 +55,7 @@ func bind(next_player: Node, next_tribe: Node) -> void:
 		if is_instance_valid(tribe): tribe.community_event.connect(_work)
 
 func invalidate() -> void:
+	at_forest_edge = false
 	return_planet = -1
 	delivery_notice_until = 0
 	viewed_body = ""
@@ -90,6 +92,7 @@ func _route_body() -> Dictionary:
 
 func observe() -> void:
 	card = {}
+	at_forest_edge = false
 	return_planet = -1
 	if not _live(): return
 	var progress = guide._saves.guidance
@@ -120,7 +123,10 @@ func observe() -> void:
 		var sample: Dictionary = player.terrain.surface.sample(here)
 		if not sample.water and sample.biome in ["forest", "dense_forest"] and absf(float(here.height) - float(sample.height)) <= 3.0 \
 				and Space.ground_ready(player, player.global_position):
-			_record("forest")
+			at_forest_edge = true
+			var flora: Node = player.get_parent().get("flora")
+			if is_instance_valid(flora) and flora.has_woodland_at(player.global_position):
+				_record("forest")
 	if development_dirty and not progress.expedition_done("develop"):
 		_observe_development(body)
 	_present_creature(progress.expedition_step(), body, here)
@@ -196,6 +202,7 @@ func hint(step: String) -> String:
 	if return_planet >= 0:
 		return Text.format_text("DEMO_RETURN_PLANET", {"travel": Text.text("PT17_TRAVEL_CHOOSE"), "planet": Text.text("PT17_TRAVEL_PLANET") % (return_planet + 1)})
 	match step:
+		"forest": return Text.text("DEMO_FOREST_EDGE" if at_forest_edge else "DEMO_HINT_FOREST")
 		"water": return Text.format_text("DEMO_HINT_WATER", {"interact": Keys.binding_label("primary_action")})
 		"develop":
 			if not scan_complete:

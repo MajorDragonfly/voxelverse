@@ -13801,6 +13801,31 @@
       "key": "DEMO_RETURN_PLANET",
       "de": "Öffne im Pausenmenü „{travel}“ und wähle für dieses Ziel „{planet}“.",
       "en": "Open “{travel}” from the pause menu and select “{planet}” for this objective."
+    },
+    {
+      "key": "DRINK_NEEDS_FRESHWATER",
+      "de": "Zum Trinken brauchst du erreichbares Süßwasser.",
+      "en": "Move within reach of fresh water to drink."
+    },
+    {
+      "key": "DRINK_UNAVAILABLE",
+      "de": "Du kannst gerade nicht trinken.",
+      "en": "You cannot drink right now."
+    },
+    {
+      "key": "DRINK_ALREADY_FULL",
+      "de": "Du hast keinen Durst.",
+      "en": "You are already hydrated."
+    },
+    {
+      "key": "DRINK_SUCCESS",
+      "de": "Süßwasser getrunken.",
+      "en": "Drank fresh water."
+    },
+    {
+      "key": "DEMO_FOREST_EDGE",
+      "de": "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume.",
+      "en": "You are at the forest edge. Stay near the marker and walk among the trees."
     }
   ]
 }

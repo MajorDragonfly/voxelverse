@@ -92,6 +92,7 @@ func _publication_contract() -> void:
 		while not Assets.prepare_lods(batch.asset_id, batch.species.geometry_variant): await process_frame
 	eco._begin_publication(data)
 	var root_id: int = eco._publication.root.get_instance_id()
+	_expect(not eco.has_woodland_at(adapter.to_local(center)), "A detached or pending tree batch counted as woodland")
 	var steps: int = 0
 	while not eco._publication.is_empty() and steps < 100:
 		_expect(not eco.patches.has(data.cell.id) and not adapter.attached.has(data.cell.id), "Partial patch escaped into active world")
@@ -112,6 +113,12 @@ func _publication_contract() -> void:
 	_expect(patch.instances == 9 and patch.node.shape_count == 6, "Publication lost or duplicated vegetation/collision")
 	_expect(patch.node.position.distance_to(adapter.to_local(center)) < 0.001, "Staged patch used an obsolete floating origin")
 	_expect(patch.node.basis.is_equal_approx(Basis.IDENTITY), "Patch double-rotated radial instance frames")
+	_expect(eco.has_woodland_at(adapter.to_local(center)) and not eco.has_woodland_at(patch.node.to_global(Vector3(32, 0, 0)))
+		and not eco.has_woodland_at(patch.node.to_global(Vector3(0, 0, 70))),
+		"Woodland observation did not require two local, published trunks")
+	patch.coverage = 0.0
+	_expect(not eco.has_woodland_at(patch.node.global_position), "An invisible tree patch earned woodland")
+	patch.erase("coverage")
 	for index in range(3):
 		var visual: MultiMeshInstance3D = patch.node.get_child(index)
 		var batch: Dictionary = expected.batches[index]
@@ -127,6 +134,7 @@ func _publication_contract() -> void:
 			_expect(submitted_color.is_equal_approx(batch.custom[instance]), "Instance attributes changed during publication")
 	terrain.rebase([terrain.origin[0]-32.0, terrain.origin[1]+17.0, terrain.origin[2]-5.0])
 	_expect(patch.node.position.distance_to(adapter.to_local(center)) < 0.001, "Published patch lost origin tracking")
+	_expect(eco.has_woodland_at(adapter.to_local(center)), "Published woodland stayed at an obsolete floating origin")
 	print("SURFACE_PUBLICATION_CONTRACT ", JSON.stringify({"steps":steps,"instances":patch.instances,"shapes":patch.node.shape_count,"diagnostics":eco.streaming_diagnostics()}))
 	_remove_patch(data.cell.id)
 

@@ -8279,3 +8279,18 @@ msgstr "Mit der normalen Spielhilfe weiterspielen"
 
 msgid "DEMO_RETURN_PLANET"
 msgstr "Öffne im Pausenmenü „{travel}“ und wähle für dieses Ziel „{planet}“."
+
+msgid "DRINK_NEEDS_FRESHWATER"
+msgstr "Zum Trinken brauchst du erreichbares Süßwasser."
+
+msgid "DRINK_UNAVAILABLE"
+msgstr "Du kannst gerade nicht trinken."
+
+msgid "DRINK_ALREADY_FULL"
+msgstr "Du hast keinen Durst."
+
+msgid "DRINK_SUCCESS"
+msgstr "Süßwasser getrunken."
+
+msgid "DEMO_FOREST_EDGE"
+msgstr "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume."

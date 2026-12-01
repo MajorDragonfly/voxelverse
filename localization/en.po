@@ -8279,3 +8279,18 @@ msgstr "Continue with the regular game guide"
 
 msgid "DEMO_RETURN_PLANET"
 msgstr "Open “{travel}” from the pause menu and select “{planet}” for this objective."
+
+msgid "DRINK_NEEDS_FRESHWATER"
+msgstr "Move within reach of fresh water to drink."
+
+msgid "DRINK_UNAVAILABLE"
+msgstr "You cannot drink right now."
+
+msgid "DRINK_ALREADY_FULL"
+msgstr "You are already hydrated."
+
+msgid "DRINK_SUCCESS"
+msgstr "Drank fresh water."
+
+msgid "DEMO_FOREST_EDGE"
+msgstr "You are at the forest edge. Stay near the marker and walk among the trees."
