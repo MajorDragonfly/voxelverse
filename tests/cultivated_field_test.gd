@@ -132,7 +132,18 @@ func _run() -> void:
 	var coherent_problem: String = Tribe.validate(json_fixture.body.tribe, json_fixture.body, json_fixture.campaign)
 	print("CULTIVATED_FIELD_COMPLETE_JSON_CONTEXT ", JSON.stringify({"validation": coherent_problem, "village_anchor": json_fixture.body.tribe.anchor, "home_anchor": json_fixture.body.home_group.anchor, "schema6": Tribe.radial_schema(6.0), "schema7": Tribe.radial_schema(7.0), "fractional6_5": Tribe.radial_schema(6.5)}, "", true, true))
 	_expect(json_fixture.body.tribe.anchor == json_fixture.body.home_group.anchor, "Actual complete JSON context changed shared home provenance")
-	_expect(json_fixture.body.tribe.anchor == data.anchor, "Actual AtomicJson numeric restoration changed the original radial anchor")
+	var restored_anchor: Dictionary = json_fixture.body.tribe.anchor
+	var original_keys: Array = data.anchor.keys()
+	var restored_keys: Array = restored_anchor.keys()
+	original_keys.sort()
+	restored_keys.sort()
+	_expect(original_keys == restored_keys, "Actual AtomicJson numeric restoration changed radial anchor keys")
+	for key: String in original_keys:
+		var original_value: Variant = data.anchor[key]
+		var restored_value: Variant = restored_anchor.get(key)
+		var scalar_equal: bool = restored_anchor.has(key) and restored_value == original_value
+		print("CULTIVATED_FIELD_ANCHOR_SCALAR ", JSON.stringify({"key": key, "original": original_value, "original_type": typeof(original_value), "restored": restored_value, "restored_type": typeof(restored_value), "exact_scalar_equal": scalar_equal}, "", true, true))
+		_expect(scalar_equal, "Actual AtomicJson numeric restoration changed original radial anchor scalar: " + key)
 	_expect(coherent_problem.is_empty() and Tribe.radial_schema(6.0) and Tribe.radial_schema(7.0) and not Tribe.radial_schema(6.5), "Integral JSON schema compatibility changed: " + coherent_problem)
 	_expect(Atomic.write(CHECKPOINT, fixture, false) == OK, "Partial soil checkpoint failed")
 	var output: Array = []
