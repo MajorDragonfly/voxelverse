@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 140,
+  "revision": 141,
   "paused": false,
-  "intake_since_utc": "2026-12-01T22:55:49Z",
+  "intake_since_utc": "2026-12-01T23:20:31Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -1119,7 +1119,12 @@
             "tree": "8a0c6c73832d9191162cd756154744aa07ec75a9",
             "changes": "TESTONLYclosestvalidpublicsites; actualpoststationwoodstockincrease+finitesourcedecrease; food6→fiber2→food12(final12retained); renewablefiberproductionrequired; actualdiagnostics/failfastincludingpaidbuild. Allproductcosts/rates/45guards/global420UNCHANGED.",
             "output": "run6-plow-native3",
-            "started_utc": "2026-12-01T23:16:57Z"
+            "started_utc": "2026-12-01T23:16:57Z",
+            "live_observation": {
+              "at": "2026-12-01T23:20:33Z",
+              "status": "running",
+              "scope": "Actualnative3prerequisites sofar: wood37.819/forester15.191/fiberbed15.970/poststationwood9.969/food6 24.857/fiber2 13.581PASSoriginalguards; woodfinite27→24/stock5→6. NOplowfunction/wholeacceptanceyet."
+            }
           },
           "native_counter1": {
             "passed": false,
@@ -1516,7 +1521,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:17:58Z",
+    "updated_at": "2026-12-01T23:20:33Z",
     "last_projection_revision": 131
   }
 }
