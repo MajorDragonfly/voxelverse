@@ -4,7 +4,7 @@ extends RefCounted
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
-const SCHEMA: int = 1
+const SCHEMA: int = 2
 
 static func state(project: Dictionary) -> String:
 	return str(project.get("control", {}).get("state", "active"))
@@ -100,20 +100,25 @@ static func _finish(data: Dictionary) -> void:
 
 static func unsupported(value: Variant) -> bool:
 	if not value is Dictionary or not value.get("project") is Dictionary: return false
+	if value.project.has("tool_recipe") and value.project.tool_recipe != 1: return true
 	var economy: Variant = value.get("economy")
 	if value.project.has("control") or value.project.has("attempt_id"):
 		if not economy is Dictionary or not Economy.integer(economy.get("schema"), 4, Economy.SCHEMA): return true
 	var control: Variant = value.project.get("control")
-	return control is Dictionary and (control.get("schema") != SCHEMA or control.get("state") not in ["active", "paused", "recovering"])
+	return control is Dictionary and ((control.get("schema") != 1 and control.get("schema") != SCHEMA) or control.get("state") not in ["active", "paused", "recovering"])
 
 static func validate(data: Dictionary) -> String:
 	var project: Dictionary = data.project
 	if (project.has("control") or project.has("attempt_id")) and unsupported(data): return "Baustellensteuerung benötigt einen unterstützten Wirtschaftsvertrag."
 	if project.has("attempt_id") and not Economy.text_id(project.attempt_id): return "Ungültiger Bauversuch."
+	if project.has("tool_recipe"):
+		if not project.get("control") is Dictionary: return "Ungültiger Werkzeugschutzvertrag."
+		if project.tool_recipe != 1 or project.get("control", {}).get("schema") != SCHEMA or project.get("kind") != "tool" or data.get("economy", {}).get("schema", 0) != 6 or project.get("id") != Housing.Ids.scoped("craft", data.id, "tool") or project.get("position") != data.anchor or project.get("entrance") != data.anchor:
+			return "Ungültiger Feuerstein-Werkzeugauftrag."
 	if not project.has("control"): return ""
 	if data.get("economy", {}).get("schema", 0) < 4: return "Baustellensteuerung benötigt Wirtschaftsformat 4."
 	var control: Variant = project.control
-	if not control is Dictionary or control.get("schema") != SCHEMA or control.get("state") not in ["active", "paused", "recovering"]: return "Ungültige Baustellensteuerung."
+	if not control is Dictionary or (control.get("schema") != 1 and control.get("schema") != SCHEMA) or control.get("state") not in ["active", "paused", "recovering"]: return "Ungültige Baustellensteuerung."
 	if control.state != "recovering":
 		return "Unerwartete Materialrückgabe." if control.has("refunded") else ""
 	if not Housing.material_project(project) or not control.get("refunded") is Dictionary or not project.get("materials") is Dictionary or not project.get("delivered_materials") is Dictionary or control.refunded.size() != costs(project).size(): return "Ungültiger Rückbauauftrag."

@@ -140,9 +140,15 @@ func _run() -> void:
 	# Unloading an open scene must release its owned pause.
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	ui.open_panel()
-	scene.queue_free()
+	# Reproduce a locale callback already suspended on container layout, plus
+	# queued translation notifications, when the old scene is detached first.
+	TranslationServer.set_locale("en")
+	ui._refresh_language()
+	scene.get_parent().remove_child(scene)
 	await _frames()
 	_expect(not paused, "Unloading the scene stranded the global pause.")
+	_expect(not ui.is_inside_tree() and not ui._development.is_inside_tree(), "Locale teardown fixture retained active skill/development UI.")
+	scene.free()
 	_finish()
 
 

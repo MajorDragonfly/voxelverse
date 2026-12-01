@@ -210,9 +210,13 @@ func _expect(condition: bool, message: String) -> void:
 	if not condition: failures.append(message)
 
 func _finish() -> void:
-	if is_instance_valid(scene): scene.queue_free()
+	if is_instance_valid(scene) and scene.is_inside_tree():
+		# A departing scene can still own an already queued locale callback.
+		TranslationServer.set_locale("en" if TranslationServer.get_locale().begins_with("de") else "de")
+		scene.get_parent().remove_child(scene)
 	await _frames(3)
 	_expect(not paused and get_nodes_in_group(&"world_map").is_empty(), "Map leaked pause or nodes after scene exit.")
+	if is_instance_valid(scene): scene.free()
 	for failure in failures: push_error(failure)
 	print("WORLD_MAP_OK" if failures.is_empty() else "WORLD_MAP_FAILED")
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)

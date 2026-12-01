@@ -136,6 +136,16 @@ func _run() -> void:
 		tribe.village().deposits[resource].remaining -= 12
 		tribe.village().stock[resource] += 12
 	_expect(saves.save_now(), "Conserving build fixture failed validation: " + saves.last_error)
+	await _finite_flint_views()
+	# This derived consumer overrides _run(), so it must execute the new finite
+	# prerequisite too. Keep its existing native work guards, not the base
+	# consumer's shorter wall-only waits, and keep every prescribed capture.
+	tribe.set_physics_process(true)
+	var flint_arrived: bool = await _gather_context_tool_flint()
+	tribe.set_physics_process(false)
+	if not flint_arrived:
+		await _finish()
+		return
 	await _click(tribe.panel._buttons.tool)
 	tribe.set_physics_process(true)
 	if not await _wait_work(func() -> bool: return tribe.village().tools > 0, 25, "tool completion"):
@@ -190,6 +200,60 @@ func _run() -> void:
 		file.store_string(JSON.stringify({"stages": evidence, "failures": failures}, "\t"))
 	if failures.is_empty(): print("INT30_TRIBAL_GUIDANCE_WORLD_PASSED")
 	await _finish()
+
+func _finite_flint_views() -> void:
+	# Real material advice before any finite flint is gathered. Tactical pause
+	# belongs to the public panel; preserve the existing pause owner and locale.
+	var locale: String = TranslationServer.get_locale()
+	var was_paused: bool = paused
+	var owned_pause: bool = tribe.panel.owns_world_pause()
+	_expect(tribe.is_active() and not tribe.navigation.pending and (not was_paused or owned_pause), "Finite advice capture needs ready controller and available pause ownership")
+	if not tribe.is_active() or tribe.navigation.pending or (was_paused and not owned_pause): return
+	if not was_paused: tribe.panel.toggle_game_pause()
+	_expect(paused and tribe.panel.owns_world_pause(), "Finite advice capture failed public tactical pause")
+	if not paused or not tribe.panel.owns_world_pause(): return
+	var village: Dictionary = tribe.village().duplicate(true)
+	var progress: Dictionary = saves.guidance.export_state()
+	var saved: String = FileAccess.get_file_as_string(saves.save_path)
+	var text = preload("res://core/localization/ui_text.gd")
+	for language: String in ["de", "en"]:
+		root.get_node("LocaleManager")._apply(language)
+		await _expect_card("finite_materials", "finite-flint-materials-" + language)
+		for key: String in ["LOCAL_SOURCE_flint", "TRIBE_WORK_TAB", "RESOURCE_AREA_ADD"]:
+			_expect(card._next.text.contains(text.text(key)), "Finite advice omitted actual localized control: " + language + "/" + key)
+		for label: Control in [card._reason, card._next, card._toggle]:
+			_expect(_physical(tribe.panel._scroll).encloses(_physical(label)), "Finite advice clipped: " + language + "/" + label.name)
+	_expect(paused and tribe.panel.owns_world_pause() and tribe.village() == village
+		and saves.guidance.export_state() == progress and FileAccess.get_file_as_string(saves.save_path) == saved,
+		"Finite advice reading/capture changed pause ownership, work, progress or saved bytes")
+	root.get_node("LocaleManager")._apply(locale)
+	if not was_paused: tribe.panel.toggle_game_pause()
+	_expect(paused == was_paused and tribe.panel.owns_world_pause() == owned_pause, "Finite advice did not restore original tactical pause ownership")
+
+func _gather_context_tool_flint() -> bool:
+	tribe.select_all()
+	if not tribe.issue_order("move", tribe.anchor()):
+		_expect(false, "Context tutorial carriers could not return before finite gathering")
+		return false
+	if not await _wait_work(func() -> bool: return tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wait" and m.cargo == ""), 20, "flint workers home"): return false
+	if not await _wait_work(func() -> bool: return tribe.village().economy.has(Sources.FIELD), 25, "finite flint admission"): return false
+	var identities: Array[String] = []
+	for source: Dictionary in Sources.sources(tribe.village(), "flint"):
+		if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): identities.append(source.id)
+	_expect(identities.size() >= 2, "Context tutorial lacks two actual reachable finite flints")
+	if identities.size() < 2: return false
+	identities = identities.slice(0, 2)
+	for identity: String in identities:
+		if not tribe.resource_areas.source_workers(identity, 1):
+			_expect(false, "Context tutorial finite source-worker command failed")
+			return false
+	if not await _wait_work(func() -> bool: return tribe.village().stock.flint == 2, 25, "finite flint warehouse arrival"): return false
+	for identity: String in identities:
+		if Sources.get_source(tribe.village(), identity).remaining != 0:
+			_expect(false, "Context tutorial flint was not exhausted exactly once")
+			return false
+	tribe.select_all()
+	return true
 
 func _expect_card(code: String, stage: String) -> void:
 	card.refresh()

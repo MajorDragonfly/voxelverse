@@ -52,9 +52,28 @@ func _run() -> void:
 	_expect(saves.save_now(), "Conserving test stock invalid: " + saves.last_error)
 	# The prepaid counter must not impersonate physical transport, including
 	# during actual crafting through the controller and real resident work.
+	# New radial tool orders require finite flint. This case deliberately
+	# resumes an already-paid legacy wood/stone save, whose original recipe
+	# must survive unchanged; do not create a new flint order to test it.
+	data.project = {"kind": "tool", "progress": 0.0}
+	var prepaid_costs: Dictionary = Construction.costs(data.project)
+	_expect(prepaid_costs == {"wood": 3, "stone": 2}, "Legacy prepaid tool recipe changed")
+	var before_prepaid: Dictionary = data.stock.duplicate()
+	for kind: String in prepaid_costs: data.stock[kind] -= prepaid_costs[kind]
+	_expect(data.stock.wood == before_prepaid.wood - 3 and data.stock.stone == before_prepaid.stone - 2
+		and data.stock.flint == before_prepaid.flint and not Construction.Housing.material_project(data.project), "Legacy prepaid fixture lost its paid recipe")
+	if not saves.save_now():
+		_expect(false, "Legacy prepaid fixture cannot save: " + saves.last_error)
+		await _end_review()
+		return
 	await _click(tribe.panel._buttons.tool)
 	tribe.panel.refresh()
-	_expect(not Details.read(data).tracks_transport and tribe.panel._construction._details.text.contains("kein Transportnachweis"), "Real tool claims delivered materials")
+	var prepaid_view: Dictionary = Details.read(data)
+	if prepaid_view.is_empty():
+		_expect(false, "Real controller did not retain the legacy prepaid tool project: " + tribe.status)
+		await _end_review()
+		return
+	_expect(not prepaid_view.tracks_transport and tribe.panel._construction._details.text.contains("kein Transportnachweis"), "Real tool claims delivered materials")
 	await _capture("01-prepaid-tool-de")
 	tribe.set_physics_process(true)
 	if not await _work(func() -> bool: return tribe.village().tools > 0, 30, "tool completion"):

@@ -1900,7 +1900,7 @@ msgid "TRIBE_ORDER_SUPPLY"
 msgstr "Versorgung sichern"
 
 msgid "TRIBE_ORDER_TOOL"
-msgstr "Werkzeug · 3 Holz / 2 Stein"
+msgstr "Werkzeug · 3 Holz / 2 Feuerstein"
 
 msgid "TRIBE_ORDER_HUT"
 msgstr "Hütte setzen · 6 Holz / 3 Stein"
@@ -2212,7 +2212,7 @@ msgid "TRIBE_GARDEN_NEXT"
 msgstr "Nächste Wurzel in {seconds} s"
 
 msgid "TRIBE_GOAL_START"
-msgstr "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern."
+msgstr "Erster Schritt: Bewohner auswählen und Holz, Feuerstein, Stein und Nahrung einlagern."
 
 msgid "TRIBE_GOAL_TOOL"
 msgstr "Steinwerkzeug bereit · Setze Hütten oder Zelte auf freie Plätze und sichere Nahrung und Wasser."
@@ -5443,10 +5443,10 @@ msgid "GUIDE_STEP_TRIBE_TOOL"
 msgstr "Ein Steinwerkzeug herstellen"
 
 msgid "GUIDE_HINT_TRIBE_TOOL"
-msgstr "Lagere 3 Holz und 2 Stein ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug."
+msgstr "Lagere die im Reiter „Bauen“ angezeigten Materialien ein. Beauftrage dann das Werkzeug."
 
 msgid "GUIDE_DETAIL_TRIBE_TOOL"
-msgstr "Wähle mindestens einen Bewohner als Arbeiter aus. Die Herstellung findet am Dorfplatz statt; warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht."
+msgstr "Wähle mindestens einen Bewohner als Arbeiter aus. Beobachte benötigte Materialien und Arbeitsfortschritt im Bauauftrag am Dorfplatz und warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht."
 
 msgid "GUIDE_STEP_TRIBE_PLACE"
 msgstr "Ein Gebäude platzieren"
@@ -8071,7 +8071,7 @@ msgid "EQUIPMENT_INACTIVE"
 msgstr "Ausrüstung ist nur im aktiven, laufenden Dorf verfügbar."
 
 msgid "EQUIPMENT_BUSY"
-msgstr "Dieser Bewohner ist an einen Lagertransport gebunden."
+msgstr "Dieser Bewohner ist bereits an einen anderen Auftrag gebunden."
 
 msgid "EQUIPMENT_SAVE_FAILED"
 msgstr "Speichern fehlgeschlagen. Besitz und Materialien bleiben unverändert."
@@ -8298,6 +8298,18 @@ msgstr "Süßwasser getrunken."
 msgid "DEMO_FOREST_EDGE"
 msgstr "Du bist am Waldrand. Bleib nahe am Ziel und geh zwischen die Bäume."
 
+msgid "TRIBE_ORDER_TOOL_LEGACY"
+msgstr "Werkzeug · 3 Holz / 2 Stein"
+
+msgid "TRIBE_GOAL_START_LEGACY"
+msgstr "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern."
+
+msgid "TG_FINITE_MATERIALS_REASON"
+msgstr "Im Lager fehlen noch {count} {resource}. Getragen, aber nicht eingelagert: {carried}."
+
+msgid "TG_FINITE_MATERIALS_NEXT"
+msgstr "Nutze noch {remaining} volle Fundstellen: Wähle „{source}“ in der Welt und dann im Reiter „{tab}“ „{add}“. Warte auf die Einlagerung."
+
 msgid "NEIGHBOR_TRADE"
 msgstr "Tauschen: 1 Holz gegen 1 Nahrung"
 
@@ -8360,3 +8372,51 @@ msgstr "Kein laufender Tauschauftrag."
 
 msgid "NEIGHBOR_TRADE_RETURNING"
 msgstr "Getragene Waren kehren ins Heimatlager zurück."
+
+msgid "SITE_FREIGHT_BALANCE_STOCK"
+msgstr "{resource}: hier {source} verfügbar · dort {target} im Lager · dort {free} Plätze frei"
+
+msgid "SITE_FREIGHT_BALANCE_LEDGER"
+msgstr "{site}: Platz reserviert {held} · Eingänge {imports} · Ausgänge gebucht {exports}"
+
+msgid "SITE_FREIGHT_BALANCE_HINT"
+msgstr "Reservierter Platz ist keine zusätzliche Ware. Er sichert Ankunft oder Rücktransport. Ausgänge werden beim Versand gebucht, Eingänge erst bei der Ankunft."
+
+msgid "SITE_FREIGHT_HERE"
+msgstr "Hier"
+
+msgid "SITE_FREIGHT_THERE"
+msgstr "Dort"
+
+msgid "EQUIPMENT_WORK_PROGRESS"
+msgstr "Werkbank · {name} · {seconds}/{total} Arbeitssekunden"
+
+msgid "EQUIPMENT_WORK_PAUSE"
+msgstr "Handarbeit pausieren"
+
+msgid "EQUIPMENT_WORK_RESUME"
+msgstr "Handarbeit fortsetzen"
+
+msgid "EQUIPMENT_WORK_CANCEL"
+msgstr "Abbrechen · Materialien zurück ins Lager"
+
+msgid "EQUIPMENT_WORK_STARTED"
+msgstr "Handarbeit an der Werkbank begonnen. Der Gegenstand entsteht erst nach tatsächlicher Arbeit."
+
+msgid "EQUIPMENT_WORK_PAUSED"
+msgstr "Handarbeit pausiert. Material bleibt reserviert."
+
+msgid "EQUIPMENT_WORK_CANCELLED"
+msgstr "Handarbeit abgebrochen. Reserviertes Material liegt wieder im Lager."
+
+msgid "EQUIPMENT_WORK_CRAFT"
+msgstr "Handarbeit beginnen → Dorfbestand"
+
+msgid "EQUIPMENT_WORK_HINT"
+msgstr "Reserviert die angegebenen Lagergüter. Der ausgewählte freie Bewohner arbeitet acht Simulationssekunden am Dorfplatz; Pause und geschlossenes Spiel erzeugen nichts."
+
+msgid "EQUIPMENT_WORK_ACTIVITY"
+msgstr "Werkbank · {name} wird hergestellt"
+
+msgid "EQUIPMENT_WORK_ACTIVITY_PAUSED"
+msgstr "Werkbank · {name} pausiert"

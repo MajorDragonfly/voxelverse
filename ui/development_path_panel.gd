@@ -157,7 +157,7 @@ func _update_selection() -> void:
 
 
 func refresh() -> void:
-	if _home == null:
+	if not is_inside_tree() or is_queued_for_deletion() or _home == null:
 		return
 	var data: Dictionary = get_node("/root/ProgressionService").get_development_path()
 	var phase: int = int(data["current_phase"])
@@ -295,5 +295,5 @@ func _set_minimum_height(control: Control, value: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and is_inside_tree() and not is_queued_for_deletion():
 		call_deferred("refresh")

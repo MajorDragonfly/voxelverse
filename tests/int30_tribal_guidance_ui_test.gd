@@ -5,12 +5,15 @@ class ObservedHost extends Host:
 	signal guidance_action(action: String, amount: float)
 	signal community_event(kind: StringName, details: Dictionary)
 	var panel: Node
+	var _active: bool = true
 	func is_active() -> bool:
 		return enabled and (not is_inside_tree() or not get_tree().paused)
 class GuideShell extends CanvasLayer:
 	var _saves: Node
 	func _live_session() -> bool: return true
 class PanelStub extends Node:
+	var owns_pause: bool = false
+	func owns_world_pause() -> bool: return owns_pause and is_inside_tree() and get_tree().paused
 	func set_guidance(_caption: String, _detail: String) -> void: pass
 var host: Node
 var card: PanelContainer
@@ -104,6 +107,39 @@ func _run() -> void:
 	paused = true
 	card.refresh()
 	_expect(not card.visible and progress.export_state() == tutorial and host.snapshot == village, "Paused card mutated work/progress")
+	# The real public tribe panel keeps its HUD during owned tactical pause.
+	# Its read-only help must remain available, including after locale changes.
+	var rewards: Dictionary = root.get_node("ProgressionService").export_state()
+	for language: String in ["de", "en"]:
+		translations._apply(language)
+		host.panel.owns_pause = true
+		card.refresh()
+		var expected: Dictionary = Advice.render(Advice.resolve(progress, {"active": true, "village": host.snapshot.duplicate(true), "selected": host.selected.duplicate(), "navigation_pending": false, "placement": "", "preview": {}}))
+		_expect(card.visible and card.view.get("code") == "build_paused" and not expected.is_empty(), "Owned tactical pause hid actual advice: " + language)
+		if not expected.is_empty():
+			_expect(card._reason.text == expected.reason and card._next.text == expected.next, "Owned tactical pause retained stale locale/context: " + language)
+		await _click(card._toggle)
+		await _click(card._toggle)
+		_expect(paused and host.panel.owns_world_pause() and host.snapshot == village and progress.export_state() == tutorial
+			and root.get_node("ProgressionService").export_state() == rewards, "Owned paused help changed work/progress/rewards: " + language)
+		host.panel.owns_pause = false
+		card.refresh()
+		_expect(not card.visible and host.snapshot == village and progress.export_state() == tutorial, "Non-owned pause exposed actionable advice: " + language)
+	# An Esc menu retains the HUD's tactical owner but hides contextual actions.
+	host.panel.owns_pause = true
+	var flow: Node = root.get_node("SessionFlow")
+	var menu_was_open: bool = flow.pause_open
+	flow.pause_open = true
+	card.refresh()
+	_expect(not card.visible and host.snapshot == village and progress.export_state() == tutorial, "Esc overlay exposed the tactical card")
+	flow.pause_open = menu_was_open
+	# Ownership cannot make an inactive host live.
+	host._active = false
+	card.refresh()
+	_expect(not card.visible, "Owned pause exposed an inactive host")
+	host._active = true
+	host.panel.owns_pause = false
+	translations._apply("de")
 	paused = false
 	host.enabled = false
 	card.refresh()

@@ -1,21 +1,20 @@
 {
   "schema": 1,
   "repository": "MajorDragonfly/voxelverse",
-  "reviewed_on": "2026-10-08",
+  "reviewed_on": "2026-12-01",
   "scope_version": 1,
   "scope": "Vollständige Singleplayer-Zielvision: Kreatur → Stamm → Antike/Mittelalter → Neuzeit/Weltmacht → Weltraum; gemeinsame Editoren, Community-Vorlagen und ausgereifte Veröffentlichung. Gewichtung und Schätzintervalle sind die anfängliche Planungsbewertung, keine gemessene Fertigquote.",
   "coordination_issue": 137,
   "main": {
     "branch": "main",
-    "sha": "9ecc8a7bb4ca44c26d162191c61650147b15011c",
-    "evidence": "https://github.com/MajorDragonfly/voxelverse/commit/9ecc8a7bb4ca44c26d162191c61650147b15011c"
+    "sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+    "evidence": "https://github.com/MajorDragonfly/voxelverse/commit/2cac11e917aa2b7e6076f902c9ec9e9564239e01"
   },
   "candidate": {
-    "branch": "agent/integration-r33-20261007",
-    "sha": "ac2567bda31bdfa6ed8dc974cec7df3d1f8bc0ad",
-    "pr": 283,
-    "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/283",
-    "merged_into": "9ecc8a7bb4ca44c26d162191c61650147b15011c"
+    "branch": "agent/roadmap-flint-tools-20261201",
+    "sha": "31a0ea71d7fd97eb88ce6e9796936212ef0afb1b",
+    "pr": 299,
+    "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/299"
   },
   "areas": [
     {
@@ -1672,13 +1671,58 @@
       "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/282",
       "integrated_sha": "d94222be16ae40570d604158b91485fe7bfccbf4",
       "limits": "Über #283 in main 9ecc8a7b integriert; vollständiger Tree ba479d78 mit 294/294 Quelltests, Runtime 27/27, Produktions-/Reisekette, Linux/Windows jeweils 42/42 und vier tatsächlich ausgeführten Pflichtgates technisch abgenommen. Ziel-PC-/Sicht-/Hör-/Spielkomfortabnahme und Fachissues bleiben offen; Originalnachweise erhalten."
+    },
+    {
+      "id": "VV-DEMO-02-TECH",
+      "title": "Technische Bewegungs-Voraussetzung",
+      "area": "foundation",
+      "status": "accepted",
+      "pr": 294,
+      "head": "74131ad9c4e70d767eb464939290d32159a3c9fa",
+      "depends_on": [],
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/294",
+      "integrated_sha": "d69387053f17065714427500ba18bbd4d5b390a9",
+      "acceptance_evidence": "https://github.com/MajorDragonfly/voxelverse/commit/d69387053f17065714427500ba18bbd4d5b390a9",
+      "accepted_by": "Projektkoordination: technische Gates und überprüfte Übernahme",
+      "build_id": "Git-Tree 70df3a8df31d2dc63a7656aec868b0f5c70c0abc",
+      "limits": "Vier offizielle Gates erfolgreich; erwartete main-Eltern geprüft. Nur technische Voraussetzung abgenommen. USER-0005: physischer Vorher-/Nachher-Nachweis und Lars’ Ziel-PC-Abnahme bleiben blockiert/offen."
+    },
+    {
+      "id": "VV-DEMO-03",
+      "title": "Geführte Expedition als Demo-Zwischenlieferung",
+      "area": "creature",
+      "status": "accepted",
+      "pr": 295,
+      "head": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "depends_on": [],
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/295",
+      "integrated_sha": "ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+      "acceptance_evidence": "https://github.com/MajorDragonfly/voxelverse/commit/ff8bdf06c5d4d3a1f6397284a190ec4767cc8d96",
+      "accepted_by": "Projektkoordination: technische Gates und überprüfte Übernahme",
+      "build_id": "Git-Tree 0c5f9fd059960a76feec03b95058b1fe60394e40",
+      "limits": "77 Checks und vier offizielle Gates erfolgreich; USER-0006 archiviert. Demo-Zwischenlieferung, kein Abschluss der Kampagne und keine Ziel-PC-Abnahme."
+    },
+    {
+      "id": "VV-TRIBE-BARTER-01",
+      "title": "Endlicher Nachbartausch mit tatsächlichem Rückweg",
+      "area": "tribe",
+      "status": "accepted",
+      "pr": 298,
+      "head": "716939c36d4f7674b5e08e917d05c945d9fc5164",
+      "depends_on": [],
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/298",
+      "integrated_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+      "acceptance_evidence": "https://github.com/MajorDragonfly/voxelverse/commit/2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+      "accepted_by": "Projektkoordination: technische Gates und überprüfte Übernahme",
+      "build_id": "Git-Tree 4071340cbc276bef41bcc14471fc967fe1933ea7",
+      "limits": "49 Checks und vier offizielle Gates erfolgreich, Review-Threads erledigt und main-Eltern geprüft. M6/M7-Voraussetzung; kein Abschluss von M7 oder USER-0007. Ziel-PC-Abnahme offen."
     }
   ],
   "priorities": [
-    "UI-DESIGN-01/#281 im Abschlusschat fortsetzen: heutige Korrekturen und Expedition-Design mit dem integrierten R33-Stand abgleichen; echte DE/EN-Eingaben und direkte Verbraucher vor einer gemeinsamen technischen Abnahme prüfen.",
-    "R33-02-Performance und R33-08-Forward+-Diagnose im Abschlusschat fortsetzen; neue schwere Läufe nur im konkreten hostbezogenen Slot aus #137. Originale, Grenzen und Schutzbranches erhalten; gemessene Regressionen nicht als Produktgewinn übernehmen.",
-    "Nachmerge-CI am unveränderten main-Tree beobachten: Godot und Desktop laufen, Dashboard ist grün; Environment-Plan nach Checkout-Abbruch gezielt wiederholt. Erfolgreiche tatsächliche Integrationsgates von #283 bleiben belegt.",
-    "Lars' Ziel-PC-/1080p-/60-FPS-, Sicht-/Hör-/Spielkomfort- und Langzeittests bleiben gesondert offen."
+    "USER-0007 entlang der jeweils aktuellen ROADMAP.md auf main in spielbaren, geprüften Etappen fortsetzen: dieselbe Spezies von Kreatur über Stamm und Antike/Mittelalter bis Neuzeit/Weltmacht und Weltraum; M10-Inhalt, Balancing und Veröffentlichung bleiben Teil des Gesamtauftrags.",
+    "Gemeinsamen Kandidaten #299 gegen main 2cac11e tatsächlich prüfen: Feuersteinwerkzeug, physischer endlicher Frachttransport, lesbare Bilanzen, persönliche Werkbank und Anleitung unter UI-eigener Pause. Die früheren nativen Nachweise gehören zum alten Tree; der neue gemeinsame Tree braucht seine aktuellen Fach-/Verbraucher-/nativen Prüfungen, 22 Anleitungsansichten, vier offizielle Gates und erledigte Review-Threads vor der Übernahme.",
+    "Nach der gemeinsamen Übernahme die nächste erreichbare spielbare Lücke von M6/M7 anhand Voraussetzungen und Abnahmekriterien wählen. Geführte Demo, endlicher Nachbartausch und Materiallogistik sind Zwischenlieferungen; M7–M10 sind nicht abgeschlossen.",
+    "Lars’ tatsächlichen Ziel-PC separat abnehmen; 1080p/60-FPS, Sicht, Ton, Bedienkomfort und Langzeitverhalten bleiben ohne Nachweis offen. Geschützte Diagnosezweige, fremde Zuständigkeiten und beide Host-/Heavy-Locks erhalten."
   ],
   "blockers": [
     "Ziel-PC-/Sicht-/Hör-/Spielkomfort- und Langzeit-FPS-Abnahme offen; technische Gates ersetzen sie nicht.",
@@ -1688,15 +1732,15 @@
     "Originale R32-/R33-Negative sowie #189/#246/#259 erhalten. #274/#276/#278/#279 bleiben opt-in QA-Diagnose; kein Fachissueabschluss durch technische Aufnahme.",
     "Weitere Sturmfamilien, Balancing, Ausrüstungs-/Gebäude-/Tier-/Fernfolgen, Mittelalter, Neuzeit und vollständige Weltraumschleife bleiben Entwicklungsziele."
   ],
-  "campaign_summary": "R32 ist über #249 und R33 über #283 in main integriert. Der R33-Merge 9ecc8a7b vom 08.10.2026 15:47 UTC hat denselben tatsächlich geprüften Tree ba479d78 wie der erhaltene Integrationshead ac2567bd. #271 Weltkarte, #277 Kamera, aktueller #280 Ressourcenstand, #275 Ausrüstung und #282 normaler Sandsturm sind serielle Merge-Vorfahren samt gemeinsamen Besitzerports; alle fünf Produkt-PRs sind gemergt. Quellen vor Ausrüstung; after-r33-05.patch folgt beiden. Technische Gesamtabnahme: 294/294 Quelltests genau einmal in 18 Verträgen, Runtime 27/27, Produktions-/Reisekette, Linux und Windows jeweils 42/42 mit 25 PCK-Verbrauchern und vier tatsächlich ausgeführte Pflichtgates erfolgreich. Originalgates: Godot 37788504560, Desktop 37788504684, Environment 37788504523, Dashboard 37788504698; alle 24 Abnahmeworkflows grün. Originalartefakte und Grenzen stehen in #283/#137. Spätere main-Push-Läufe sind getrennte Wiederholungen; Godot/Desktop und der gezielt wiederholte Environment-Plan laufen noch, Dashboard ist grün. UI-Design, Performance und Forward+-Diagnose werden separat abgeschlossen; diese technischen Nachweise sind keine Ziel-PC-Abnahme.",
-  "coordination_note": "R33-01 bleibt Integrationsbesitzer; #137 ist die einzige aktuelle Besitzer-/Rundenquelle samt Hostslots. Lars hat am 08.10.2026 die Fortsetzung aller begonnenen Arbeiten im Abschlusschat beauftragt; bestehende Fachbranches und Schutzregeln bleiben erhalten. UI-DESIGN-01/#281, Performance #272 und Forward+-Diagnose #273 werden fortgesetzt, ihre Produktabnahme ist offen. #274/#276/#278/#279 sind Diagnose, keine Produktinputs; #189/#246/#259 geschützt. Diese erzeugten Ansichten sind datierter Abgleich, keine zweite Live-Zuweisung.",
+  "campaign_summary": "Stand 01.12.2026: main 2cac11e enthält die überprüften Übernahmen #294 (d693870, nur technische Bewegungs-/Demo-Voraussetzung), #295 (ff8bdf0, geführte Expedition als Demo-Zwischenlieferung) und #298 (2cac11e, endlicher Nachbartausch mit tatsächlichem Rückweg und dauerhaften Spielständen). Der gemeinsame Kandidat #299 vereint die Eingänge #296/#297: endlichen Feuersteintransport, reale Frachtbilanzen und Werkzeughandwerk aus Holz plus tatsächlich gesammeltem Feuerstein mit Altprojekt-/Spielstandsschutz. Der neue datierte Code-Eingang 31a0ea71 (derselbe Code-Tree wie lokal 663a7053) ergänzt die persönliche Werkbank mit tatsächlicher Bewohnerarbeit und Spielstandsfortsetzung sowie eine Korrektur für lesbare Anleitung während der UI-eigenen taktischen Pause. Enthaltener Code ist nicht automatisch abgenommen. Der frühere native Frachtlauf (313.325 s innerhalb 420 s, acht DE/EN-Ansichten) und der frühere native Pausenlauf (383 s, acht Ansichten/zwölf Prüfungen) gehören ausschließlich zum vorherigen Tree a4588bde / veröffentlichten Stand 749181 und belegen nicht den jetzigen gemeinsamen Tree. Fünf gezielte Werkbank-Laufzeitnachweise auf FA335 bleiben auf ihren Quellumfang beschränkt. Der private native f238-Lauf scheiterte nach 420 s mit Szenenende-/UI-Fehlern und sechs Teilansichten; Kaltstartfortsetzung und Fertigstellung wurden nicht nachgewiesen. Die anschließende Korrektur schützt vier verzögerte Locale-UI-Rückrufe nach dem Szenenende und erweitert drei bestehende GUI-Regressionen. Der anschließende gezielte GUI-Gegenlauf auf 5989 bestand acht von neun Fällen, einschließlich 179 Anleitungs- und 88 UI-Prüfungen. Der verbleibende SkillTree-Fall meldete zwei Null-Viewport-Fehler in _fit_window trotz Prozesscode 0 und wurde deshalb als Fehler gewertet. Der zusätzliche Guard für diesen verzögerten Fensteranpassungsaufruf wurde anschließend auf d135/Tree 8bc0f09c durch alle neun strikten GUI-Fälle sowie 14 native UI- und 22 Welt-Anleitungsansichten erfolgreich geprüft; dieser Nachweis gilt ausschließlich für 8bc0f09c. Der anschließende native Werkbanklauf auf 8bc erreichte tatsächliche Fertigstellung, Ausrüstung und acht Ansichten, überschritt aber nach 420.034 s die unveränderte Grenze: Der korrekt schützende Zukunftsdatei-Guard verweigerte den danach versuchten Szenenwechsel. Eine ausschließlich dreizeilige Test-Sequenzkorrektur lädt jetzt den kompatiblen Spielstand über saves.load_now mit Erfolgsprüfung und frühem Abbruch, bevor die ursprüngliche Titel-/Neuladefolge beginnt. Produktlaufzeit und Zukunftsschutz bleiben unverändert; alle ursprünglichen Zukunftsprüfungen, acht Ansichten, der native Kindprozess und 420 s bleiben erhalten. Der neue Tree braucht frischen Import, tatsächliche Werkbank-/Fracht-Gegenläufe innerhalb je 420 s und die vollständige gemeinsame CI; diese Prüfungen stehen aus. Die native Probe rendert die vollständige 3D-Welt an acht tatsächlichen Aufnahmegrenzen; sämtliche ursprünglichen Frames, Physikprüfungen, der native Kindprozess und die 420-s-Grenze bleiben erhalten. Dieser korrigierte Gegenlauf und die finale gemeinsame CI stehen noch aus. Die Korrektur der acht fehlgeschlagenen Anleitungsprüfungen unter eigener Pause ist enthalten, braucht aber ihren tatsächlichen neuen Prüfnachweis. Aktuelle gemeinsame Quell-/Verbraucherprüfungen, vollständige CI, vier offizielle Gates, native Prüfungen einschließlich 22 Anleitungsansichten und Lars’ Ziel-PC-Abnahme bleiben offen. Quellenstand: 2804 Nachrichten in zwei Sprachen und 304 registrierte Tests in 18 Verträgen; Registrierung ist keine Ausführung. Diese Arbeiten ermöglichen M6/M7, schließen M7–M10 und USER-0007 nicht ab. Antike/Mittelalter, Neuzeit/Weltmacht, Weltraum, Inhalt, Balancing und Veröffentlichung bleiben Entwicklungsziele. Historische R32/R33-Abnahmen, geschützte Einträge und Originalnegative bleiben erhalten.",
+  "coordination_note": "Die einzige verbindliche Nutzerwarteschlange ist queue.json auf coordination/queue-lease; #137 zeigt ihren gekürzten bestätigten Stand und dient der dokumentierten Projekt-/Hostkoordination. Diese datierte Ansicht erzeugt weder eine zweite Warteschlange noch eine neue Besitzerliste. Operative Lease, Pause, Receipts und Übergaben bleiben ausschließlich im Queue-Verfahren. GFX-REF-02/PR #290 bleibt ohne ausdrückliche Übergabe beim bisherigen Besitzer; fremde Pakete und Merge-Sperren bleiben erhalten. #189/#246/#259 sowie geschützte Diagnosezweige und die historischen Diagnoseausschlüsse bleiben geschützt. Kandidat 31a0ea71 ist der tatsächlich veröffentlichte datierte Code-Eingang vor dieser Metadatenaktualisierung; derselbe Code-Tree 007f0995 entspricht der lokalen Testkorrektur 663a7053. Er ist kein Live-Selbstverweis. Die technische Abnahme des gemeinsamen Kandidaten #296/#297/#299 bleibt offen; er ist keine bereits übernommene Spiellieferung.",
   "target_hardware": "Ryzen 7 9800X3D, RTX 4070 Ti, 32 GB / 5200 MT/s",
   "target_goal": "Vorläufiges Ziel: 1920 × 1080 bei 60 FPS. Preset, Treiber und Messwerte gehören in die Abnahme; keine Mindesthardwarefestlegung.",
   "acceptance": {
     "status": "pending",
-    "summary": "Ziel-PC-, Langzeit-FPS-, Sicht-, Hör- und Spielkomfortabnahme offen. R33 ist über #283 am 08.10.2026 technisch mit Vollsuite, Produktions-/Reisekette, nativen Linux/Windows-Exporten und vier tatsächlich ausgeführten Pflichtgates in main integriert; Belege in #283/#137. UI-Design, Performancegewinn und Forward+-Publikationsursache bleiben separate offene Kriterien. Software-Mesa ist keine Hardwarefreigabe."
+    "summary": "Ziel-PC-, Langzeit-FPS-, Sicht-, Hör- und Spielkomfortabnahme bleiben offen. Technisch überprüfte Übernahmen #294/#295/#298 sind in ihren PRs dokumentiert. Neuer gemeinsamer Kandidat #299 mit #296/#297-Eingängen, Werkbank und Anleitungskorrektur braucht aktuelle Quell-/Integrationsprüfungen, native Prüfungen und vier offizielle Gates. Frühere native Fracht-/Pausenbelege gelten ausschließlich für a4588bde/749181; private Werkbankbelege ersetzen keine gemeinsame Abnahme. Historische R32/R33-Nachweise behalten ihren ursprünglichen Umfang. Software-Mesa ersetzt weder Lars’ tatsächlichen Ziel-PC noch M10-Veröffentlichungsabnahme."
   },
-  "remaining_summary": "Mittelalter, Neuzeit und die vollständige Weltraumschleife bleiben Entwicklungsziele.",
+  "remaining_summary": "Durchgehende Kugelkampagne derselben gestalteten Spezies: M6/M7 weiter ausbauen; Antike/Mittelalter, Neuzeit/Weltmacht, Weltraumschleife sowie Inhalt, Balancing und Veröffentlichung bis M10 und vereinbarte Abnahmen bleiben offen.",
   "integration_inputs": [
     {
       "pr": 110,

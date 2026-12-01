@@ -808,10 +808,12 @@ func _edit_navigation(edit: Callable) -> bool:
 	return true
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and is_inside_tree() and not is_queued_for_deletion():
 		call_deferred("_refresh_language")
 
 func _refresh_language() -> void:
+	# A locale refresh queued in the old scene can outlive its tree membership.
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	# Do not rebuild the list or request new terrain: selection, focus, scroll,
 	# projection and the exploration record all belong to the existing session.
 	if not is_instance_valid(_panel) or not is_instance_valid(tracker): return

@@ -1,4 +1,5 @@
 extends RefCounted
+const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Freight = preload("res://world/tribe/transport/freight_ledger.gd")
 ## Village-only economy. No species, ownership, taming or animal production here.
 const Home = preload("res://world/home_group/home_group_state.gd")
@@ -135,7 +136,7 @@ static func carried(data: Dictionary, kind: String) -> int:
 	return count
 
 static func reserve(data: Dictionary, kind: String) -> int:
-	return int(data["stock"].get(kind, 0)) + carried(data, kind) + Freight.amount(data, "held", kind) + recovery_reserved(data, kind)
+	return int(data["stock"].get(kind, 0)) + carried(data, kind) + Freight.amount(data, "held", kind) + recovery_reserved(data, kind) + EquipmentBinding.reserved(data, kind)
 
 static func recovery_reserved(data: Dictionary, kind: String) -> int:
 	var project: Variant = data.get("project", {})
@@ -255,7 +256,7 @@ static func has_unsupported_contract(value: Variant) -> bool:
 	if int(value.get("schema", 0)) < 3 and value.get("stations") is Dictionary:
 		for key: Variant in value.stations:
 			if key not in STATIONS: return true
-	if value.get("freight") is Dictionary and value.freight.get("schema") != 1: return true
+	if value.get("freight") is Dictionary and value.freight.get("schema") != 1 and value.freight.get("schema") != 2: return true
 	if value.get("receipts") is Dictionary:
 		for receipt: Variant in value.receipts.values():
 			if Batch.unsupported(receipt): return true

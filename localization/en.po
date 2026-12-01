@@ -1900,7 +1900,7 @@ msgid "TRIBE_ORDER_SUPPLY"
 msgstr "Maintain food supply"
 
 msgid "TRIBE_ORDER_TOOL"
-msgstr "Tool · 3 wood / 2 stone"
+msgstr "Tool · 3 wood / 2 flint"
 
 msgid "TRIBE_ORDER_HUT"
 msgstr "Place hut · 6 wood / 3 stone"
@@ -2212,7 +2212,7 @@ msgid "TRIBE_GARDEN_NEXT"
 msgstr "Next root in {seconds} s"
 
 msgid "TRIBE_GOAL_START"
-msgstr "First step: select residents and store wood, stone and food."
+msgstr "First step: select residents and store wood, flint, stone and food."
 
 msgid "TRIBE_GOAL_TOOL"
 msgstr "Stone tool ready · Place huts or tents on open sites and secure food and water."
@@ -5443,10 +5443,10 @@ msgid "GUIDE_STEP_TRIBE_TOOL"
 msgstr "Make a stone tool"
 
 msgid "GUIDE_HINT_TRIBE_TOOL"
-msgstr "Store 3 wood and 2 stone, then order the tool under “Build”."
+msgstr "Store the materials shown under “Build”, then order the tool."
 
 msgid "GUIDE_DETAIL_TRIBE_TOOL"
-msgstr "Select at least one resident as a worker. Crafting happens at the village square; wait for it to finish. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
+msgstr "Select at least one resident as a worker. Check required materials and work progress in the village-square construction order and wait for completion. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
 
 msgid "GUIDE_STEP_TRIBE_PLACE"
 msgstr "Place a building"
@@ -8071,7 +8071,7 @@ msgid "EQUIPMENT_INACTIVE"
 msgstr "Equipment is available only in the active, running village."
 
 msgid "EQUIPMENT_BUSY"
-msgstr "This resident is assigned to a stock transport."
+msgstr "This resident is already assigned to another task."
 
 msgid "EQUIPMENT_SAVE_FAILED"
 msgstr "Saving failed. Ownership and materials remain unchanged."
@@ -8298,6 +8298,18 @@ msgstr "Drank fresh water."
 msgid "DEMO_FOREST_EDGE"
 msgstr "You are at the forest edge. Stay near the marker and walk among the trees."
 
+msgid "TRIBE_ORDER_TOOL_LEGACY"
+msgstr "Tool · 3 wood / 2 stone"
+
+msgid "TRIBE_GOAL_START_LEGACY"
+msgstr "First step: select residents and store wood, stone and food."
+
+msgid "TG_FINITE_MATERIALS_REASON"
+msgstr "Storage still needs {count} {resource}. Carried but not stored: {carried}."
+
+msgid "TG_FINITE_MATERIALS_NEXT"
+msgstr "Use {remaining} more unexhausted sources: select “{source}” in the world, then “{add}” under “{tab}”. Wait for warehouse delivery."
+
 msgid "NEIGHBOR_TRADE"
 msgstr "Barter: 1 wood for 1 food"
 
@@ -8360,3 +8372,51 @@ msgstr "No barter shipment is active."
 
 msgid "NEIGHBOR_TRADE_RETURNING"
 msgstr "Carried goods are returning to the home stockpile."
+
+msgid "SITE_FREIGHT_BALANCE_STOCK"
+msgstr "{resource}: {source} available here · {target} stored there · {free} spaces free there"
+
+msgid "SITE_FREIGHT_BALANCE_LEDGER"
+msgstr "{site}: reserved space {held} · imports {imports} · booked exports {exports}"
+
+msgid "SITE_FREIGHT_BALANCE_HINT"
+msgstr "Reserved space is not extra goods. It secures arrival or return capacity. Exports are booked when dispatched; imports only on arrival."
+
+msgid "SITE_FREIGHT_HERE"
+msgstr "Here"
+
+msgid "SITE_FREIGHT_THERE"
+msgstr "There"
+
+msgid "EQUIPMENT_WORK_PROGRESS"
+msgstr "Workbench · {name} · {seconds}/{total} work seconds"
+
+msgid "EQUIPMENT_WORK_PAUSE"
+msgstr "Pause hand work"
+
+msgid "EQUIPMENT_WORK_RESUME"
+msgstr "Resume hand work"
+
+msgid "EQUIPMENT_WORK_CANCEL"
+msgstr "Cancel · return materials to storage"
+
+msgid "EQUIPMENT_WORK_STARTED"
+msgstr "Hand work started at the workbench. The item appears only after actual work."
+
+msgid "EQUIPMENT_WORK_PAUSED"
+msgstr "Hand work paused. Materials stay reserved."
+
+msgid "EQUIPMENT_WORK_CANCELLED"
+msgstr "Hand work cancelled. Reserved materials are back in storage."
+
+msgid "EQUIPMENT_WORK_CRAFT"
+msgstr "Start hand work → village stock"
+
+msgid "EQUIPMENT_WORK_HINT"
+msgstr "Reserves the listed stored materials. The selected available resident works for eight simulation seconds at village storage; pause and closed game produce nothing."
+
+msgid "EQUIPMENT_WORK_ACTIVITY"
+msgstr "Workbench · crafting {name}"
+
+msgid "EQUIPMENT_WORK_ACTIVITY_PAUSED"
+msgstr "Workbench · {name} paused"

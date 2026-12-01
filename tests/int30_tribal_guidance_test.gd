@@ -173,9 +173,46 @@ func _run() -> void:
 	context.village.schema = 99
 	_expect(Advice.resolve(progress, context).is_empty(), "Future village treated as known")
 	_source_cases()
+	_finite_flint_cases()
 	for failure: String in failures: push_error(failure)
 	print(JSON.stringify({"test": "int30_tribal_guidance", "checks": checks, "passed": failures.is_empty(), "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _finite_flint_cases() -> void:
+	# A radial advice snapshot uses the same new-order recipe as the real
+	# sphere; physical source pickup/arrival is covered by the world consumer.
+	var context: Dictionary = _context()
+	var old: Dictionary = context.village
+	var anchor: Dictionary = Home.Cube.address(old.body_id, 0, 0.0, -0.88)
+	anchor.merge({"radius": 6371000.0, "height": 25.5})
+	var campaign := Campaign.new()
+	campaign.reset("finite-flint-advice")
+	var home: Dictionary = Home.create(old.body_id, campaign.data.player_species_id, Vector3.ZERO)
+	home.merge({"schema": Home.SCHEMA, "surface_mode": Home.Cube.MODE, "anchor": anchor}, true)
+	for member: Dictionary in home.members: member.position = Home.offset_place(anchor, Home.vector(member.position))
+	context.village = Model.create(home, campaign.data, {"surface_address": anchor},
+		{"wood": Home.offset_place(anchor, Vector3(-5, 0, -4)), "stone": Home.offset_place(anchor, Vector3(5, 0, -4)),
+		"food": Home.offset_place(anchor, Vector3(-5, 0, 4)), "huts": [Home.offset_place(anchor, Vector3(5, 0, 4))]})
+	context.selected = [context.village.members[0].id]
+	context.village.stock.wood = 3
+	context.village.deposits.wood.remaining -= 3
+	_step("tribe_tool")
+	var view: Dictionary = _code(context, "finite_materials", "Radial flint deficit uses actual source controls")
+	_expect(view.values.count == 2 and view.values.remaining == 2 and not view.values.has("order"), "Flint advice invented a generic order or wrong source count")
+	for locale: String in ["de", "en"]:
+		TranslationServer.set_locale(locale)
+		var before: Dictionary = view.duplicate(true)
+		var rendered: Dictionary = Advice.render(view)
+		_expect(rendered.next.contains(Advice.Text.text("LOCAL_SOURCE_flint")) and rendered.next.contains(Advice.Text.text("TRIBE_WORK_TAB")) and rendered.next.contains(Advice.Text.text("RESOURCE_AREA_ADD")), "Finite flint advice omitted actual localized world-source/tab/add controls: " + locale)
+		_expect(view == before and not rendered.next.contains("TRIBE_COMMAND") and not rendered.next.contains("{remaining}"), "Rendering mutated finite advice or exposed an invented command")
+	context.village.members[0].cargo = "flint"
+	view = _code(context, "finite_materials", "One carried flint requires only one additional source")
+	_expect(view.values.count == 2 and view.values.carried == 1 and view.values.remaining == 1, "Partial carried flint was requested twice")
+	context.village.members[1].cargo = "flint"
+	_code(context, "materials_in_transit", "Two carried flints need arrival rather than extra gathering")
+	for member: Dictionary in context.village.members: member.cargo = ""
+	context.village.stock.flint = 2
+	_code(context, "tool", "Stored radial flint enables the normal tool action")
 
 func _source_cases() -> void:
 	var first := Host.new()

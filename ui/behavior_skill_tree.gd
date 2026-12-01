@@ -385,7 +385,7 @@ func _draw_skill_connector(id: String, frame: Control) -> void:
 
 
 func refresh(refresh_development: bool = true) -> void:
-	if _purchase == null:
+	if not is_inside_tree() or is_queued_for_deletion() or _purchase == null:
 		return
 	var progression := get_node("/root/ProgressionService")
 	_refresh_view_label()
@@ -570,6 +570,7 @@ func _open_journal() -> void:
 
 
 func _layout() -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	var viewport_size := get_viewport().get_visible_rect().size
 	_font_scale = clampf(float(get_node("/root/DisplaySettings").ui_scale), 1.0, 1.5)
 	var inset := 12.0 if viewport_size.x < 1000 else 24.0
@@ -611,6 +612,9 @@ func _book_size(viewport_size: Vector2, inset: float) -> Vector2:
 
 
 func _fit_window() -> void:
+	# Both the deferred minimum-size signal and _layout can enqueue this
+	# before scene removal; the old controls no longer own a viewport then.
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	# Container minimums settle after text wrapping. Reapply the bounded window
 	# when they shrink as well, instead of retaining the initial one-word width.
 	var viewport_size := get_viewport().get_visible_rect().size
@@ -674,11 +678,12 @@ func _refresh_message() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and is_inside_tree() and not is_queued_for_deletion():
 		call_deferred("_refresh_language")
 
 
 func _refresh_language() -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	# Translate existing Controls only. No phase selection, purchase, reload or
 	# development-path rebuild: focus, selected phase/node and pause stay owned.
 	_language_revision += 1
@@ -692,9 +697,11 @@ func _refresh_language() -> void:
 	_refresh_message()
 	_layout()
 	# Container layout is deferred; restore pixels after translated text wraps.
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if is_inside_tree() and revision == _language_revision:
+	var tree: SceneTree = get_tree()
+	await tree.process_frame
+	if not is_inside_tree() or is_queued_for_deletion(): return
+	await tree.process_frame
+	if is_inside_tree() and not is_queued_for_deletion() and revision == _language_revision:
 		_scroll.scroll_vertical = scroll_before
 
 

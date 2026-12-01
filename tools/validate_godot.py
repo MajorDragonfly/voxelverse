@@ -49,6 +49,7 @@ LONG_TESTS.update({"spherical_creature_test", "player_recovery_world_test", "wil
 LONG_TESTS.add("r33_05_local_sources_world_test")
 LONG_TESTS.add("r32_21_resource_area_world_test")  # real public entry, physical trips, UI and restart
 
+LONG_TESTS.add("equipment_workbench_world_test")  # actual sphere gathering, bench work and cold continuation
 LONG_TESTS.add("r33_06_equipment_ui_test")  # paid tool/fiberbed, three physical material routes, rollback and cold restart
 
 LONG_TESTS.update({'int30_world_map_campaign_test'})  # INT30-11 cold campaign/map restart

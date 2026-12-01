@@ -82,6 +82,7 @@ def main():
         'missing-materials', 'reserved-site-materials', 'paused-construction']
     expected = {f'{i:02d}-{label}-de.png' for i, label in enumerate(labels, 1)}
     if args.mode == 'world': expected.update(f'help-context-{locale}.png' for locale in ['de', 'en'])
+    if args.mode == 'world': expected.update(f'finite-flint-materials-{locale}.png' for locale in ['de', 'en'])
     expected.update(f'layout-{locale}-{width}-150.png' for locale in ['de', 'en'] for width in [800, 1280, 1920])
     images = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in output.glob('*.png')}
     missing = sorted(expected - images.keys())

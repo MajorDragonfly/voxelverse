@@ -12,12 +12,21 @@ const SCHEMA: int = 6
 const LEGACY_SCHEMA: int = 5
 const KINDS: Array[String] = ["wood", "stone", "food"]
 const ORDERS: Array[String] = ["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply"]
+# Legacy prepaid costs remain the reader contract for unmarked saved projects.
 const COSTS: Dictionary = {"tool": {"wood": 3, "stone": 2}, "hut": {"wood": 6, "stone": 3}, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}, "garden": {"wood": 4, "stone": 1}}
 const WORK: Dictionary = {"tool": 10.0, "hut": 20.0, "tent": 15.0, "pen": 15.0, "laying_site": 15.0, "garden": 15.0}
 const STORAGE: int = 48
 const FOOD_TARGET: int = 12
 const GROW_SECONDS: float = 20.0
 const GARDEN_CAPACITY: int = 8
+
+static func order_costs(data: Dictionary) -> Dictionary:
+	var current: Dictionary = COSTS.duplicate()
+	# Only the supported planar address format keeps new legacy commands.
+	# Unknown radial/economy formats must not silently fall back to stone.
+	if not data.get("anchor") is Array:
+		current.tool = Housing.TOOL_COSTS if data.get("anchor") is Dictionary and data.get("economy", {}).get("schema") == 6 else {}
+	return current.merged(Economy.COSTS)
 
 static func create(home: Dictionary, campaign: Dictionary, player: Dictionary, sites: Dictionary) -> Dictionary:
 	var members: Array = []
@@ -73,7 +82,7 @@ static func cargo_count(data: Dictionary, kind: String) -> int:
 	return count
 
 static func available_storage(data: Dictionary, kind: String) -> int:
-	return STORAGE - int(data["stock"][kind]) - cargo_count(data, kind) - Economy.Freight.amount(data, "held", kind) - Economy.recovery_reserved(data, kind)
+	return STORAGE - int(data["stock"][kind]) - cargo_count(data, kind) - Economy.Freight.amount(data, "held", kind) - Economy.recovery_reserved(data, kind) - Equipment.Binding.reserved(data, kind)
 
 static func grow(data: Dictionary, delta: float) -> bool:
 	# Simulation time only: no harvest on load, wall clock or while paused.
@@ -162,7 +171,7 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 		var produced: int = int(value.get("grown", 0)) if kind == "food" and renewable else 0
 		if expanded and kind in ["wood", "stone"]:
 			produced = int(value.get("economy", {}).get("produced", {}).get(kind, 0))
-		if int(deposit["remaining"]) + int(value["stock"][kind]) + carried > 48 + produced + Economy.LocalSources.withdrawn(value, kind) + Economy.Freight.net(value, kind) or int(value["stock"][kind]) + cargo_count(value, kind) + Economy.Freight.amount(value, "held", kind) + Economy.recovery_reserved(value, kind) > STORAGE:
+		if int(deposit["remaining"]) + int(value["stock"][kind]) + carried > 48 + produced + Economy.LocalSources.withdrawn(value, kind) + Economy.Freight.net(value, kind) or int(value["stock"][kind]) + cargo_count(value, kind) + Economy.Freight.amount(value, "held", kind) + Economy.recovery_reserved(value, kind) + Equipment.Binding.reserved(value, kind) > STORAGE:
 			return "Material wurde vervielfacht."
 	for key in ["tools", "huts", "delivered", "meals"]:
 		if not integer(value.get(key), 0, 1000000000 if renewable else 144):
@@ -196,6 +205,11 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 			elif key not in Economy.STATIONS: return "Arbeitsplatzinstanz ohne Baumaterialvertrag."
 	var equipment_problem: String = Equipment.validate(value)
 	if not equipment_problem.is_empty(): return equipment_problem
+	var pending_equipment: Dictionary = Equipment.job(value)
+	if not pending_equipment.is_empty():
+		for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
+			if animal.get("handler_id") == pending_equipment.resident_id or animal.get("pending", {}).get("actor_id") == pending_equipment.resident_id: return "Werkbankbewohner ist zugleich Tierbetreuer."
+		if body.get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(pending_equipment.resident_id): return "Werkbankbewohner trägt zugleich Nachbarhilfe."
 	var control_problem: String = Construction.validate(value)
 	if not control_problem.is_empty(): return control_problem
 	if expanded:

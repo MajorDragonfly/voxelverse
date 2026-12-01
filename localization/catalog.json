@@ -3169,8 +3169,8 @@
     },
     {
       "key": "TRIBE_ORDER_TOOL",
-      "de": "Werkzeug · 3 Holz / 2 Stein",
-      "en": "Tool · 3 wood / 2 stone"
+      "de": "Werkzeug · 3 Holz / 2 Feuerstein",
+      "en": "Tool · 3 wood / 2 flint"
     },
     {
       "key": "TRIBE_ORDER_HUT",
@@ -3689,8 +3689,8 @@
     },
     {
       "key": "TRIBE_GOAL_START",
-      "de": "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern.",
-      "en": "First step: select residents and store wood, stone and food."
+      "de": "Erster Schritt: Bewohner auswählen und Holz, Feuerstein, Stein und Nahrung einlagern.",
+      "en": "First step: select residents and store wood, flint, stone and food."
     },
     {
       "key": "TRIBE_GOAL_TOOL",
@@ -9074,13 +9074,13 @@
     },
     {
       "key": "GUIDE_HINT_TRIBE_TOOL",
-      "de": "Lagere 3 Holz und 2 Stein ein. Beauftrage dann im Reiter „Bauen“ das Werkzeug.",
-      "en": "Store 3 wood and 2 stone, then order the tool under “Build”."
+      "de": "Lagere die im Reiter „Bauen“ angezeigten Materialien ein. Beauftrage dann das Werkzeug.",
+      "en": "Store the materials shown under “Build”, then order the tool."
     },
     {
       "key": "GUIDE_DETAIL_TRIBE_TOOL",
-      "de": "Wähle mindestens einen Bewohner als Arbeiter aus. Die Herstellung findet am Dorfplatz statt; warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht.",
-      "en": "Select at least one resident as a worker. Crafting happens at the village square; wait for it to finish. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
+      "de": "Wähle mindestens einen Bewohner als Arbeiter aus. Beobachte benötigte Materialien und Arbeitsfortschritt im Bauauftrag am Dorfplatz und warte auf den Abschluss. Das fertige Werkzeug wird für Gebäude benötigt. Ein Klick ohne Material oder ein nur begonnener Auftrag genügt nicht.",
+      "en": "Select at least one resident as a worker. Check required materials and work progress in the village-square construction order and wait for completion. The completed tool is required for buildings. Clicking without materials or merely starting the order is not enough."
     },
     {
       "key": "GUIDE_STEP_TRIBE_PLACE",
@@ -13454,8 +13454,8 @@
     },
     {
       "key": "EQUIPMENT_BUSY",
-      "de": "Dieser Bewohner ist an einen Lagertransport gebunden.",
-      "en": "This resident is assigned to a stock transport."
+      "de": "Dieser Bewohner ist bereits an einen anderen Auftrag gebunden.",
+      "en": "This resident is already assigned to another task."
     },
     {
       "key": "EQUIPMENT_SAVE_FAILED",
@@ -13833,6 +13833,26 @@
       "en": "You are at the forest edge. Stay near the marker and walk among the trees."
     },
     {
+      "key": "TRIBE_ORDER_TOOL_LEGACY",
+      "de": "Werkzeug · 3 Holz / 2 Stein",
+      "en": "Tool · 3 wood / 2 stone"
+    },
+    {
+      "key": "TRIBE_GOAL_START_LEGACY",
+      "de": "Erster Schritt: Bewohner auswählen und Holz, Stein und Nahrung einlagern.",
+      "en": "First step: select residents and store wood, stone and food."
+    },
+    {
+      "key": "TG_FINITE_MATERIALS_REASON",
+      "de": "Im Lager fehlen noch {count} {resource}. Getragen, aber nicht eingelagert: {carried}.",
+      "en": "Storage still needs {count} {resource}. Carried but not stored: {carried}."
+    },
+    {
+      "key": "TG_FINITE_MATERIALS_NEXT",
+      "de": "Nutze noch {remaining} volle Fundstellen: Wähle „{source}“ in der Welt und dann im Reiter „{tab}“ „{add}“. Warte auf die Einlagerung.",
+      "en": "Use {remaining} more unexhausted sources: select “{source}” in the world, then “{add}” under “{tab}”. Wait for warehouse delivery."
+    },
+    {
       "key": "NEIGHBOR_TRADE",
       "de": "Tauschen: 1 Holz gegen 1 Nahrung",
       "en": "Barter: 1 wood for 1 food"
@@ -13936,6 +13956,86 @@
       "key": "NEIGHBOR_TRADE_RETURNING",
       "de": "Getragene Waren kehren ins Heimatlager zurück.",
       "en": "Carried goods are returning to the home stockpile."
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_STOCK",
+      "de": "{resource}: hier {source} verfügbar · dort {target} im Lager · dort {free} Plätze frei",
+      "en": "{resource}: {source} available here · {target} stored there · {free} spaces free there"
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_LEDGER",
+      "de": "{site}: Platz reserviert {held} · Eingänge {imports} · Ausgänge gebucht {exports}",
+      "en": "{site}: reserved space {held} · imports {imports} · booked exports {exports}"
+    },
+    {
+      "key": "SITE_FREIGHT_BALANCE_HINT",
+      "de": "Reservierter Platz ist keine zusätzliche Ware. Er sichert Ankunft oder Rücktransport. Ausgänge werden beim Versand gebucht, Eingänge erst bei der Ankunft.",
+      "en": "Reserved space is not extra goods. It secures arrival or return capacity. Exports are booked when dispatched; imports only on arrival."
+    },
+    {
+      "key": "SITE_FREIGHT_HERE",
+      "de": "Hier",
+      "en": "Here"
+    },
+    {
+      "key": "SITE_FREIGHT_THERE",
+      "de": "Dort",
+      "en": "There"
+    },
+    {
+      "key": "EQUIPMENT_WORK_PROGRESS",
+      "de": "Werkbank · {name} · {seconds}/{total} Arbeitssekunden",
+      "en": "Workbench · {name} · {seconds}/{total} work seconds"
+    },
+    {
+      "key": "EQUIPMENT_WORK_PAUSE",
+      "de": "Handarbeit pausieren",
+      "en": "Pause hand work"
+    },
+    {
+      "key": "EQUIPMENT_WORK_RESUME",
+      "de": "Handarbeit fortsetzen",
+      "en": "Resume hand work"
+    },
+    {
+      "key": "EQUIPMENT_WORK_CANCEL",
+      "de": "Abbrechen · Materialien zurück ins Lager",
+      "en": "Cancel · return materials to storage"
+    },
+    {
+      "key": "EQUIPMENT_WORK_STARTED",
+      "de": "Handarbeit an der Werkbank begonnen. Der Gegenstand entsteht erst nach tatsächlicher Arbeit.",
+      "en": "Hand work started at the workbench. The item appears only after actual work."
+    },
+    {
+      "key": "EQUIPMENT_WORK_PAUSED",
+      "de": "Handarbeit pausiert. Material bleibt reserviert.",
+      "en": "Hand work paused. Materials stay reserved."
+    },
+    {
+      "key": "EQUIPMENT_WORK_CANCELLED",
+      "de": "Handarbeit abgebrochen. Reserviertes Material liegt wieder im Lager.",
+      "en": "Hand work cancelled. Reserved materials are back in storage."
+    },
+    {
+      "key": "EQUIPMENT_WORK_CRAFT",
+      "de": "Handarbeit beginnen → Dorfbestand",
+      "en": "Start hand work → village stock"
+    },
+    {
+      "key": "EQUIPMENT_WORK_HINT",
+      "de": "Reserviert die angegebenen Lagergüter. Der ausgewählte freie Bewohner arbeitet acht Simulationssekunden am Dorfplatz; Pause und geschlossenes Spiel erzeugen nichts.",
+      "en": "Reserves the listed stored materials. The selected available resident works for eight simulation seconds at village storage; pause and closed game produce nothing."
+    },
+    {
+      "key": "EQUIPMENT_WORK_ACTIVITY",
+      "de": "Werkbank · {name} wird hergestellt",
+      "en": "Workbench · crafting {name}"
+    },
+    {
+      "key": "EQUIPMENT_WORK_ACTIVITY_PAUSED",
+      "de": "Werkbank · {name} pausiert",
+      "en": "Workbench · {name} paused"
     }
   ]
 }
