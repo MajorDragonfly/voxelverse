@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 123,
+  "revision": 124,
   "paused": false,
   "intake_since_utc": "2026-12-01T21:48:56.542Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M7current74df/tree0ee staged-procurementsource importPASS, modelunchangedno repeat. Actualnative420counter2 startsnow, realcosts10wood3stone2flintbyplayablestages/alloriginal45/25/420guards. Firstnative333.764negative solelywood12buffer; fullactualcold8cells/4viewsandallcomponentproofs preserved complete1338files/actual6&7slots. PR299currentCIstillrequiredbeforemerge.",
       "blocker": null,
-      "updated_at": "2026-12-01T21:56:50.298Z",
+      "updated_at": "2026-12-01T22:02:01.964Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -778,7 +778,40 @@
             "old_reader": "notstarted: existingharnesscorrectlyrequiresnativeoverallPASS; no gatewaiver.",
             "originals_pending": null,
             "originals": "history/USER-0007/run5/field-native-first-negative/parts-manifest.json"
+          },
+          "native_counter2": {
+            "status": "running",
+            "head": "74df5e6df673886c3e65963884dcb614d5c28529",
+            "local_head": "70b91ea87d128467ef9a4018ce3ff7825283873f",
+            "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+            "output": "run5-field-staged-native",
+            "deadline": 420,
+            "progress": "Initial8woodPASS31.866/45s; actualpartial+2views+public8endpointsexport/Farcopycomplete. Coldchildrunning; no overallacceptanceyet."
           }
+        },
+        {
+          "id": "D4-PLOW-01",
+          "status": "pending",
+          "milestone": "D4/M6: produktive Zugtierarbeit am bestehenden Feld",
+          "goal": "Ein bezahlter Holzpflug, ein tatsächlich geeignetes gehaltenes Zugtier und ein Bewohner bearbeiten dieselben bestehenden Gartenzellen physisch; speichern/Kaltstart/fortsetzen. ErsteEtappeNear;Fararbeit explizitsicheranhaltenbisgemeinsameTier/Pflugroutenwirklichzertifiziertsind. Reiten/Epochen/D4-Gesamtabschlussbleibenoffen.",
+          "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
+          "tree": "0ee74c12e09741af6811454fc2b92fb21c1de310",
+          "dependency_stage": "M7-FIELD-01",
+          "integration_owner": "queue/root",
+          "owners": {
+            "model_save": "queue/field_cultivation",
+            "runtime_ui": "pending"
+          },
+          "coordination_check": {
+            "body_updated": "2026-12-01T21:51:11Z",
+            "body_read": "2026-12-01T21:57:13.887Z",
+            "recent_read": "2026-12-01T22:00:42.941Z",
+            "recent_pages": 1,
+            "recent_comments": 20,
+            "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
+          },
+          "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
+          "next": "Read-onlyinterfacespreparationuntilFieldnative2positive andRoot#137assignment/GO; no sourcecode yet."
         }
       ],
       "next_step": "AfterPR299benchHOSTEND onefreshimport180/art120 andfocusedstrictconsumers thennativefield420 retainingreal6/7savecopies;actualoldreaderprobe;currentfullCI+dependency299mainintegrationbeforemerge.",
@@ -839,7 +872,35 @@
         "ci": {
           "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
           "url": "https://github.com/MajorDragonfly/voxelverse/pull/299/checks",
-          "status": "55success11inprogress/no failure at21:28snapshot"
+          "status": "67success/1Windows_exportrunning",
+          "snapshot_at": "2026-12-01T22:02:01.964Z",
+          "gates": [
+            {
+              "name": "Godot validation gate",
+              "status": "completed",
+              "conclusion": "success",
+              "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+              "app": 15368,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46745707036/job/143021900739"
+            },
+            {
+              "name": "Environment render gate",
+              "status": "completed",
+              "conclusion": "success",
+              "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+              "app": 15368,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46745707044/job/143009665064"
+            },
+            {
+              "name": "Project dashboard gate",
+              "status": "completed",
+              "conclusion": "success",
+              "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+              "app": 15368,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46745707439/job/142994729533"
+            }
+          ],
+          "required_missing": "Desktop export gate;Windows job142999716127 stillrunning; no merge"
         },
         "guidance_failure": {
           "job": 142923892272,
@@ -1102,6 +1163,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T21:56:50.298Z"
+    "updated_at": "2026-12-01T22:02:01.964Z",
+    "last_projection_revision": 124
   }
 }
