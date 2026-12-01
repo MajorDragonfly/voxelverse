@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "fixture": "ui",
+  "renderer": "gl_compatibility",
+  "command": [
+    "/tmp/voxelverse-validation-editor-8rr36rnd/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run4-bench-common",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/int30_tribal_guidance_ui_test.gd",
+    "--",
+    "--capture",
+    "/workspace/scratch/c2e0ac7bb64f/run4-final-combined-guidance-counter2/ui"
+  ],
+  "exit_code": 0,
+  "screenshots": {
+    "layout-de-1920-150.png": "4e3d01635202ccd913dc475fcebb8d1a61dd271297d6f1295930ea74135c4b2a",
+    "03-blocked-state-de.png": "af2c7bbc90f370a53d5e2a0c1b0d10b04b2478441cecee312cf15f8f2fac34fd",
+    "layout-en-800-150.png": "cc7f2f33974b5f9b143c3d8e1032ef9e141c978b0b59bcfb863947c563ab7b03",
+    "layout-de-800-150.png": "1f556ec0cbc753ca77a01097697a43807b15cdf4ba66422b52ffdd29a798786f",
+    "02-gathering-de.png": "1f64d050bf667102e2ca4f844189c87e28348950adc66704da73b5cb4f6285e5",
+    "07-reserved-site-materials-de.png": "a6924a417f1a2ca2e4dd06897c328092c2e8f5f672deb59829596312f6274333",
+    "layout-en-1280-150.png": "25f586bdd0b6933d9c7b54a10362bca969b0c1f5b105d498ca463bcdcac1bff8",
+    "layout-de-1280-150.png": "2b726e6e232aa1cb11d57bbb2ed29fd8996b257408592f8435b9cd0564f09639",
+    "01-no-selection-de.png": "9db64d44811d63e577845fb03f45467021ca8214ddedf282e3a981f5e36bfa52",
+    "04-cargo-in-transit-de.png": "93b5bba0a1af3bf1d25f6c8e1a0501e8d235289aa318b0ef2174cf9a5cc92d1b",
+    "06-missing-materials-de.png": "05deea8c5c6be6a3d11f1104a881288656ba9b4a0bab658e45808deb238f68d2",
+    "05-empty-pantry-de.png": "bffc6fdf01ab104a83c470486807cb093dcb70c2e0011ed483dac79dd006c11f",
+    "08-paused-construction-de.png": "94975e7a3f2f363a99dc96dfb490c7f5a140c730ccd6c52c7bd113e0c58e9d5f",
+    "layout-en-1920-150.png": "139ca90fd17153e0394e832f46326087a8a69897f8c84261a4fe4f2f013f3dc6"
+  },
+  "missing": [],
+  "capture_policy": "Isolated rendered UI and arrived-work fixture",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "log_sha256": "330ed44f50b0a1de80d9ac78ea54fbba33266749de65e9f4411dabf719749400",
+  "source_provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+      "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+      "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916289889,
+      "bytes_hashed": 916289889,
+      "seconds": 1.4476
+    },
+    "end": {
+      "available": true,
+      "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+      "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+      "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+      "complete": true,
+      "file_count": 10042,
+      "bytes": 916289889,
+      "bytes_hashed": 916289889,
+      "seconds": 1.2597
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "83fef917101ac854f69650746f1a880580109fcb97903a0da0a292d691a76938"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "83fef917101ac854f69650746f1a880580109fcb97903a0da0a292d691a76938"
+      }
+    },
+    "observations": [
+      {
+        "after": "render",
+        "source": {
+          "available": true,
+          "commit": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "2773e6c9816443c0bf6bdc3f02c4284813111ad7d9149d6eced5079c72f8cccc",
+          "source_sha256": "e9586b397193db810c31e188fc4d2b2c3eed2a08f16d0453e1de5e5488433d4d",
+          "complete": true,
+          "file_count": 10042,
+          "bytes": 916289889,
+          "bytes_hashed": 916289889,
+          "seconds": 1.2597
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  }
+}

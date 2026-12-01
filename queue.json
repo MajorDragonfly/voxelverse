@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 99,
+  "revision": 100,
   "paused": false,
   "intake_since_utc": "2026-12-01T20:08:01Z",
   "next_task_number": 8,
@@ -38,7 +38,7 @@
       "basis_sha": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
       "head_sha": "53134fbd923eb322b4b121c166d799f7a854b6b7",
       "pr": 299,
-      "checkpoint": "M6/M7 currentPR299 head53134fb/tree8bc0 sameTreeasfrozenlocald135. Includesfinite sharedtool/freight + real8sworkbench + ownedpausehelp + fourUIscene-exitguards andnewdeferred_fit_windowguard. Prior5989counter8/9headlessPASS(179guidance/88UI), strict2viewporterrors stoppedbeforeNative; originalbenchF238negative420+6partialviews fullyGitarchived. Current9headless/originalnative14+22/coldbench420 andwholecurrentCI stillpending. Main2cac andactualtargetPC remainunchanged/open.",
+      "checkpoint": "Current53134fb/tree8bc0 (locald135) actualfreshimport6.785/art6.189 andall9targetedheadlessPASS72.809, nativeUI14views/102checksPASS12.496; originalworld22native900currentlyrunning. Actual_lifecycle/_fit_window regressionfixedandstrictgreen. FullcurrentCI/bench420+coldnative/mainmerge/PC/M7–M10remainpending.",
       "blocker": null,
       "updated_at": "2026-12-01T20:10:38Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
@@ -678,7 +678,7 @@
         "published": true
       },
       "targeted_acceptance": {
-        "status": "current_counter2_headless_running",
+        "status": "current_headless9_and_native_ui14_passed_world22_running",
         "local_head": "d135e42be92a9e07043e9bf872d3b83da068c049",
         "remote_head": "53134fbd923eb322b4b121c166d799f7a854b6b7",
         "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
@@ -739,15 +739,23 @@
         },
         "output": "run4-final-combined-guidance-counter2",
         "current_progress": {
+          "head": "53134fbd923eb322b4b121c166d799f7a854b6b7",
+          "local_head": "d135e42be92a9e07043e9bf872d3b83da068c049",
+          "tree": "8bc0f09cf62831c1a21a6f21f08aef68f96f9b23",
           "import_passed": true,
           "import_seconds": 6.785,
-          "preparation_seconds": 18.733,
-          "source": "unchanged d135/8bc0",
-          "guidance_model_seconds": 2.272,
-          "guidance_ui_seconds": 4.586,
-          "behavior_skill_tree_seconds": 4.687,
-          "home_group_seconds": 16.746,
-          "scope": "First5namedcases actualPASS; previouslyfailing_fit_window strictPASS/noSCRIPTERROR. Remainingcases/nativepending."
+          "art_sources_seconds": 6.189,
+          "headless_passed": 9,
+          "headless_total": 9,
+          "headless_phase_seconds": 72.809,
+          "native_ui_passed": true,
+          "native_ui_seconds": 12.496,
+          "native_ui_checks": 102,
+          "native_ui_images": 14,
+          "native_world22_status": "running",
+          "bench420_status": "pending_afterHOSTENDandcheckpoint",
+          "source": "unchanged/reusable",
+          "proof_prefix": "history/USER-0007/run4/counter2"
         }
       }
     }
