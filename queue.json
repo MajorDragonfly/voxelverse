@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 106,
+  "revision": 107,
   "paused": false,
-  "intake_since_utc": "2026-12-01T20:32:35Z",
+  "intake_since_utc": "2026-12-01T21:02:06Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -46,7 +46,7 @@
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6/M7",
-      "stage_goal": "Gemeinsame M6/M7-Werkzeug-/Transport-/Frachtabnahme abschließen; unabhängig erste echte persönliche Handwerksarbeit auf vorhandener Werkbank ermöglichen.",
+      "stage_goal": "Complete current M6/M7 bench/freight acceptance and independently implement tool→garden-soil cultivation on separate dependency branch.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -659,9 +659,26 @@
             "negative_archive_pending": null,
             "negative_archive": "history/USER-0007/run4/bench-sequence-negative/part-01.bin..part-11.bin"
           }
+        },
+        {
+          "id": "M7-FIELD-01",
+          "status": "in_progress",
+          "milestone": "M6/M7 agriculture; D4 real-field foundation",
+          "goal": "Craft/equip existing stone tool, then selectedresidentphysicallycultivates8stablecells ofexistinggarden. Savedpartialworkedarea andsingleboundedderivedgrowthbenefit onexistingfoodowner; samecrop/stock/IDs, no offline/pause production.",
+          "basis_sha": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
+          "basis_tree": "3211034b8425cd4f5c0feef2475adf10905746a5",
+          "branch": "feature/m7-field-01",
+          "worktree": "run5-field",
+          "owner": "queue/field_cultivation",
+          "integration_owner": "queue-20261201-1944-c2e0-2p7dg8c",
+          "dependency": "CurrentPR299mustactuallymergebeforefieldmainintegration. Independentownworktree implementation onfrozenruntime; doNOTmodifyPR299branch orworkbench-worldtest/QA branch.",
+          "acceptance": "Publicgarden+equippedcraftedstoneTool→residentwalks/workscells→partialprogresspersists; pause/assignmentchange/near-far/coldrestart safe; max25%growthratebenefit derivedoncefrom8cells, same20s/cap8 zero-fieldbaseline andsamefoodpickup/carry/store. Legacyvillages preserve6; lazyfirstcultivationupgrade7blocksoldreader/futureprimarybeforebackup; failurewriterrollback/exclusivity/DEEN/actualregularworld/cold tests.",
+          "write_groups": "Newcycle-freefieldmodel; tribe_state/village_work/controller/panel/visuals; necessaryschema consumers/saveguards; canonicalcatalog/contracts/tests. ExistingfrozenPR299runtimeunchanged, noGFX290terrain/shaders, no centralizeddashboard writesbyworker.",
+          "next": "RootGOownbranchimplementationaftertargeted#137ownercheck(noexistingfieldowner). Noengines/remoteuntilcleanactualcommit+Rootcheckpoint+freehost. D4animalplow/confirmedepoch/M7–M10completion remainopen.",
+          "updated_at": "2026-12-01T21:02:06Z"
         }
       ],
-      "next_step": "Resolveactualcompleted-itemcaptureframing atthecapturedresolutionwithoutweakeningguards; preservefunctional235/420proof. Currentfreight420/8views stillrequiredaftercachefreeze/ownedcleanup; current11aCI/fourofficialgates/reviews+expectedmerge/main required. NooverallM7/M10/targetPCcompletion.",
+      "next_step": "Fixactualcompleted-itemcaptureframing, currentfreight420/8views+CI beforePR299merge. Inparallelownnewfieldbranch addsrealcultivation work/save/growth onexistinggarden underRootintegrationownership; fieldmergewaitsPR299. No overalldone/PCacceptance.",
       "stage_test_case": "Transport/Handel im regulären Siedlungs-/Nachbarpanel: reale Bestände aufnehmen, hin- und zurücklaufen, Empfang nur einmal verbuchen; vor/nach Austausch abbrechen; während Fracht speichern, Prozess neu starten und weiterlaufen; verfügbare Mengen/Platz/Import-/Exportanzeige in DE/EN ohne Zustandsmutation. Ursprüngliche Fehlversuche separat bewahren.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -918,6 +935,6 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T19:44:01Z"
+    "updated_at": "2026-12-01T21:02:06Z"
   }
 }
