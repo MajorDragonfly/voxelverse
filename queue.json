@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 248,
+  "revision": 249,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -37,7 +37,7 @@
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
-      "pr": null,
+      "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13FachPASS; actualgenuineSave9→10+separatecold7.205PASS. NewD4PR3015b0aba exactnative355.357/420andfrozenField1reader4.443/120PASS, fulloriginalarchivesbound; currentofficial2gatesgreen/remainingCIpending, nomerge. Path302aeactualnative190.387+reader3.622PASS, depends301/retarget/newgates. GenuineM6Earn1publicwell+water6saved/enginePASS butoriginalwrapperKeyErrorpreservedandrecoveredwithoutengine. Earn2coldcontinuedfullprofileactual258.891/420EXIT0/partial: well+TWOpaidphysicallybuilthuts, food12water12, source/cache/originalprofileunchanged, protectedpaid8field/D2retained. Pythonwrapperversionuncertaintyexplicit, actualGDstable/3speed/engineproof separate. Nextgenuineprofessions/gardenregrowth/neighbor/allresident180ssupply; sixfacts/visibleconfirmedphase2+coldstillOPEN. USER5PC167/M10unchanged.",
       "blocker": null,
       "updated_at": "2026-12-02T05:10:17Z",
@@ -57,7 +57,8 @@
         "https://github.com/MajorDragonfly/voxelverse/pull/299",
         "https://github.com/MajorDragonfly/voxelverse/pull/300",
         "https://github.com/MajorDragonfly/voxelverse/pull/301",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46779593975"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46779593975",
+        "https://github.com/MajorDragonfly/voxelverse/pull/303"
       ],
       "stages": [
         {
@@ -3514,14 +3515,15 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "GenuineM6coldSupply1actual136.59/420EXIT0partialwithfrozenhelpersandunchangedfullsource/cache/originalprofile: fourearnedfacts(housing/craft/farming/professions), grown2, food32water16,4residents. Noall6/phase2claim.",
+        "status": "GenuineM6coldSupply1actual136.59/420EXIT0partialwithfrozenhelpersandunchangedfullsource/cache/originalprofile: fourearnedfacts(housing/craft/farming/professions), grown2, food32water16,4residents. Noall6/phase2claim. DraftPR303current9e9039basedPath302openedforcurrentfullCI; no merge/fullfeatureclaim.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
         "local_head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
         "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "ContinueexactSupply1fullSave10profile. Externalcarriers-home3mguardwasoverstrict: selectedcarriersactuallymovecompleted/orderwait/cargoempty, validformationnot3m. Adapthelperreadiness toactualpublicmovecompletion; leaveproductionaidroute/selection/cargo/bindingchecksand45sboundunchanged. Thenactual2-carrierneighboraid+allresident180smeals/drinks; sixfactsbeforephase2confirmation."
+        "next_step": "ContinueexactSupply1fullSave10profile. Externalcarriers-home3mguardwasoverstrict: selectedcarriersactuallymovecompleted/orderwait/cargoempty, validformationnot3m. Adapthelperreadiness toactualpublicmovecompletion; leaveproductionaidroute/selection/cargo/bindingchecksand45sboundunchanged. Thenactual2-carrierneighboraid+allresident180smeals/drinks; sixfactsbeforephase2confirmation.",
+        "pr": 303
       },
       "integration_candidates": [
         {
@@ -3591,7 +3593,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:10:17Z",
+    "updated_at": "2026-12-02T05:11:18Z",
     "last_projection_revision": 205
   }
 }
