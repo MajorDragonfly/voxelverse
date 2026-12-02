@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T10:54:19Z",
+  "pr": 303,
+  "head": "de6e3c2573e1e20b86b71df22c7e3bd8398e7533",
+  "merge_ref": "f40bf747020d87c167a4529cc58ce29be628003d",
+  "source_sha256": "0fdb1c40821f83ebcda3b10af53d742ff8adf3b933ae95fecac181f09ce2e760",
+  "fingerprint": "VALIDATION_CONTRACTS_FAILED: Unregistered test: medieval_phase_handoff_test; Unregistered test: save_schema10_layout_test",
+  "runs": [
+    {
+      "run": 46865399093,
+      "job": 143405316145,
+      "name": "Project dashboard"
+    },
+    {
+      "run": 46865398809,
+      "job": 143405313219,
+      "name": "Domestic fauna D1"
+    },
+    {
+      "run": 46865398762,
+      "job": 143405312802,
+      "name": "Planet diversity V9",
+      "artifact": 15595767369,
+      "artifact_zip_sha256": "aed497f9af652b2528366741d3d47ed0258fe77c1b143ea89e9bc6cf758c6c0e"
+    }
+  ],
+  "cause": "Dependency propagation replaced PR303 contracts.json/validate_godot.py with the PR302 versions instead of three-way merging both test registrations and long-test metadata.",
+  "fix": "Three-way merge ae2436 base, PR303 old head2fd49 ours and PR302 current c37386b theirs for tools/validation/contracts.json and tools/validate_godot.py; keep the other four dependency files."
+}
