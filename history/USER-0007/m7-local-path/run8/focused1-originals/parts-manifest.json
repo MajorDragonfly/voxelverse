@@ -1,0 +1,23 @@
+{
+  "archive": "run8-path-focused1-originals.tar.gz",
+  "bytes": 1033413,
+  "sha256": "e495e1b07c82c369fe8ced8639562c55418c6bee3ef0e0b6f0b4840814f6b8ec",
+  "files_count": 32,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-path-focused1-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "7b84ca046ceaf8985735ca2949efe7df17ca9734b207191a6d025478e9cfef53",
+      "git_blob_sha": "6902311188c34fa9b860d55746237dbdbfb53b76"
+    },
+    {
+      "index": 2,
+      "path": "run8-path-focused1-originals-parts/part-02.bin",
+      "bytes": 333413,
+      "sha256": "29f73177c10940b565c0bda2ea8cb3aa66040ad7bd2c0ea7f45810a65c877adf",
+      "git_blob_sha": "379418e50bf68823395b1526e95121cc82eaa217"
+    }
+  ],
+  "scope": "Actual Path focused12tests/import8.806/art7.613 PASS stable/reusable,10081complete source entries922343000B. UID/editor import11.896exit0 preparationONLY. No NativePath acceptance yet; oldVillage7 externalhelpers preparedNOTexecuted."
+}
