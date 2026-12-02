@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 242,
+  "revision": 243,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13focusedFachPASS; genuineSave9→10+separatecold7.205PASS. NEW D4current5b0aba/localb852/Tree9d9c/source9670380b actualfullnative355.357/420PASS all8paidcells/weather/freeworker/rollback/cold/reload/fourfreshDEEN. ActualfrozenField1reader4.443/120PASScompatiblebackupFIRST/newerprimaryrefusal0protectedimport/bytepreservation/full2375profileimmutable. Fullneworiginalarchivesbeingbound; current5bCIstillrunning, no merge. Path302aeactualnative190.387+Village7reader3.622PASS; integrationdepends301. NextgenuineM6publicwell/foodwater/twohuts frompreservedSave10profile; partialonly untilsixearnedfacts+phase2confirmed/coldproof. USER5actualPC167 andM10remainopen.",
       "blocker": null,
-      "updated_at": "2026-12-02T04:54:53Z",
+      "updated_at": "2026-12-02T04:58:24Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -3191,6 +3191,20 @@
             "bytes": 9674010,
             "members": 2393
           }
+        },
+        "m6_earning1": {
+          "status": "engine_partial_saved_wrapper_postprocess_failed",
+          "engine_exit_code": 0,
+          "engine_final_marker": {
+            "test": "tribal_playtest",
+            "passed": true,
+            "failures": []
+          },
+          "all_six_proved": false,
+          "actual_progress": "Publiccollectedstone→paidphysicallybuiltwell; actualwater6food4wood1stone1huts0 commonSave10saved. Protectedpaid8field/D2checked. FirstGDset_game_speed4wasunsupportednoop, actualnormalspeedused.",
+          "original_failure": "RunnerpostprocessKeyError: provenance['end']['files']; SourceRun summary omits files into externalJSONL. Rawengine/profile/cache/sourceinventories/host retained; nonengine evidence reconstructionpending. NOoverallwrapperPASSclaim.",
+          "source_head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+          "next": "Correctexternalpostprocessorfromactualoriginals; coldcontinuegenuinewellprofileusingvalidpublic3speedandunchanged420guard; earnfoodwater/twohuts. No fakecounter/stock/pose."
         }
       },
       "native_counterexample": {
@@ -3243,7 +3257,7 @@
         "local_head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
         "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "ActualboundedpublicM6well/material/food/water/twohuts on fullgenuineSave10profile; commoncheckpointwithprotectedfield/D2; neverinferall6orphase2frompartial."
+        "next_step": "Genuinewellbuilt/water6saved; preservefirstwrapperKeyErrorand reconstructexactnonengine receipt; nextcoldcontinueactualSaved10atvalidpublic3speedtofoodwater/twohuts. Sixfacts/phase2stillopen."
       },
       "integration_candidates": [
         {
@@ -3313,7 +3327,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:56:54Z",
+    "updated_at": "2026-12-02T04:58:24Z",
     "last_projection_revision": 205
   }
 }
