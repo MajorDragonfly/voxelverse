@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "task_id": "USER-0007",
+  "recorded_at": "2026-12-02T09:06:30Z",
+  "commit": "7602a8d185ace92a7f11e8d771f0086330da862c",
+  "tree": "edc230cb9ce97eca8fc01710849629a1d735dca4",
+  "process_passed": true,
+  "seconds": 315.235,
+  "exit_code": 0,
+  "log_sha256": "f23c3572d0a2b4fb004ec774cfa034c78193b8e9415f50d2817bf1cc31c8bc6c",
+  "source_sha256": "06020ae4c4a3d5bdb85b1fbb31d979fd534af566e482947573df8aa13ecfd5c4",
+  "reusable": false,
+  "reason": "Source boundary began before the commit and ended after it. Tracked file manifests are byte-identical, but commit/tree/index/provenance changed; preserved and not counted.",
+  "next": "One clean targeted rerun on fixed commit."
+}
