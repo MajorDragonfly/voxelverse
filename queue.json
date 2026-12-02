@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 259,
+  "revision": 260,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13FachPASS; actualgenuineSave9→10+separatecold7.205PASS. NewD4PR3015b0aba exactnative355.357/420andfrozenField1reader4.443/120PASS, fulloriginalarchivesbound; currentofficial2gatesgreen/remainingCIpending, nomerge. Path302aeactualnative190.387+reader3.622PASS, depends301/retarget/newgates. GenuineM6Earn1publicwell+water6saved/enginePASS butoriginalwrapperKeyErrorpreservedandrecoveredwithoutengine. Earn2coldcontinuedfullprofileactual258.891/420EXIT0/partial: well+TWOpaidphysicallybuilthuts, food12water12, source/cache/originalprofileunchanged, protectedpaid8field/D2retained. Pythonwrapperversionuncertaintyexplicit, actualGDstable/3speed/engineproof separate. Nextgenuineprofessions/gardenregrowth/neighbor/allresident180ssupply; sixfacts/visibleconfirmedphase2+coldstillOPEN. USER5PC167/M10unchanged.",
       "blocker": null,
-      "updated_at": "2026-12-02T05:35:09Z",
+      "updated_at": "2026-12-02T05:41:10Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -3955,6 +3955,51 @@
             "members": 3930,
             "full_profile": 3866
           }
+        },
+        "epoch_visible_native1": {
+          "passed": false,
+          "checks": [
+            {
+              "phase": "warm",
+              "passed": false,
+              "exit_code": 1,
+              "timed_out": false,
+              "wall_seconds": 122.592,
+              "command": [
+                "/tmp/voxelverse-validation-editor-ehoku9rb/Godot_v4.6.3-stable_linux.x86_64",
+                "--path",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+                "--rendering-method",
+                "gl_compatibility",
+                "--resolution",
+                "1920x1080",
+                "--audio-driver",
+                "Dummy",
+                "--script",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch-native1/helpers/epoch_visible_warm.gd",
+                "--",
+                "--capture",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch-native1/captures",
+                "--source-slot",
+                "user://saves/slot_d4_plow_checkpoint.json"
+              ],
+              "log_sha256": "ab79dbcb4864473c2198dcaab1cf04c2c75ac9b5a51b1384cacb22e5571d39df"
+            }
+          ],
+          "wall_seconds": 122.822,
+          "timeout_seconds": 420,
+          "input_slot": "user://saves/slot_d4_plow_checkpoint.json",
+          "input_slot_sha256": "8cd70d9da50554fa8202edf2910f856ca9556a8c69493449b3bdbb64d0293547",
+          "earned_manifest_sha256": "99cab717b443047611dd5122563431975b277313066a28ce6d8fd58591395a04",
+          "input_inventory_sha256": "e40707618afa72ffe9e6f8070b0156fac059adae59b04eedb409edc1ca4088d8",
+          "original_profile_unchanged": true,
+          "full_profile_copied_before_engine": true,
+          "foreign_godot_observed": false,
+          "external_scripts_unchanged": true,
+          "harness_sha256": "a870dcde862874a76f6225fc12583e5091accebe5023fd9d3a93de7963bb27c4",
+          "helper_originals_and_copies_unchanged": true,
+          "images": {},
+          "diagnosis": "Externalv4SceneTreeomittedrealTitlebootstrap, current_scene=null. ActualSessionFlow.load_game line87 returnsunless_at_title line474, so120sloadassert/122.592warmfailure; NOworld/phase2started, no images. Originalgenuineall6profileunchanged. Preservefulloriginals; v5addsactualpublicTitleScene+awaitscene_changed only, unchanged120/45/420/no privatewriterflag."
         }
       },
       "native_counterexample": {
@@ -4007,7 +4052,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "STARTactualnativevisiblev4/current62/247/b5a/f2 fromgenuineALL6Supply4slotSHA8cd70d9d. ActualpublicDEcancel, realFSfailedwriter/unchangedoriginals/tokeninvalid, explicitCancel/reopenfreshENtoken/OK, phase2atomicretention, separatecold+M8locked; 420sharedbound/display296. ParseractuallyPASS2scripts; outcomeUNVERIFIED. Productivephase2+old9readerthenD4diagnosis/integrationstillrequired.",
+        "next_step": "Actuallyparsev5thenNative2fromsamegenuineall6Supply4profile; fixrealTitleentrybeforeload, publiccancel/failedFSwriter/freshconfirm/cold. No projectsourcechange/no falsenativePASS. Productivephase2+cold/old9readerandD4grounddiagnosisstillopen.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4093,7 +4138,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:37:32Z",
+    "updated_at": "2026-12-02T05:41:10Z",
     "last_projection_revision": 205
   }
 }
