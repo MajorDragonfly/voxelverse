@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 348,
+  "revision": 349,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:55:22.747Z",
   "next_task_number": 8,
@@ -35,12 +35,12 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
-      "basis_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
-      "head_sha": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
+      "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
+      "head_sha": "8a2a914af5ae4922344234e6c4a1407d6b910e59",
       "pr": 305,
-      "checkpoint": "M7: PR305 Lagertechnik steht gestapelt auf PR304 am Head 384f325/tree578f6d7. Der Spieler kann nach Wohnbau und dem siedlungsgebundenen Versorgungsmeilenstein im regulären Bauen-Reiter das Lagerbuch aktivieren und danach echte Lieferungen und Entnahmen verfolgen; Freischaltung erzeugt weder Vorrat noch Kapazität. 72 fokussierte Lager-/Mehrsiedlungs-/Rollback-/Kaltstartprüfungen, Housing und aktuelles Economy-Schema bestanden. Endliche Quellen und Siedlungsfracht erreichen einschließlich Reserve, Rückgabe, Ankunft und Neustart ihre PASS-Marker; nur die bekannte fehlende lokale Audio-Importablage lässt deren äußere 4.7.2-Harness-Auswertung rot. Offizielle 4.6.3-Gates für PR305 stehen aus; PR304 bleibt davor integrationspflichtig.",
+      "checkpoint": "M7: PR305 Lagertechnik steht am Head 8a2a914 mit unverändertem Spieltree 578f6d7 auf main; PR304/Housing ist als Voraussetzung im Branch enthalten und muss zuerst integriert werden. Der Spieler kann nach Wohnbau und dem siedlungsgebundenen Versorgungsmeilenstein im regulären Bauen-Reiter das Lagerbuch aktivieren und echte Lieferungen, Entnahmen, Frachtreserven, Rückgaben und Ankünfte verfolgen; Freischaltung erzeugt weder Vorrat noch Kapazität. 72 fokussierte Lager-/Mehrsiedlungs-/Rollback-/Kaltstartprüfungen, Housing und aktuelles Economy-Schema bestanden. Vier offizielle PR305-Gates laufen am identischen Implementierungs-Tree; Dashboard ist bereits erfolgreich. PR304 hat Dashboard erfolgreich, Godot/Desktop laufen und Environment wartet.",
       "blocker": null,
-      "updated_at": "2026-12-02T17:11:48.320Z",
+      "updated_at": "2026-12-02T17:17:47.639Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -93,7 +93,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140685",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928266135",
         "https://github.com/MajorDragonfly/voxelverse/pull/305",
-        "https://github.com/MajorDragonfly/voxelverse/commit/384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+        "https://github.com/MajorDragonfly/voxelverse/commit/384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
+        "https://github.com/MajorDragonfly/voxelverse/commit/8a2a914af5ae4922344234e6c4a1407d6b910e59",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456577",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932457232",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456689",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456658"
       ],
       "stages": [
         {
@@ -1685,7 +1690,7 @@
           "updated_at": "2026-12-02T16:42:17.133Z"
         }
       ],
-      "next_step": "Resume exact-head 3775a2b runs Godot46927697519/Desktop46927697605/Environment46927697459/Dashboard46927697568; no duplicate. Merge only after four successes and clear current review.",
+      "next_step": "Laufende PR304-Gates Godot46927697519/Desktop46928140696/Environment46928140685/Dashboard46928266135 übernehmen. Nach vier Erfolgen und klarem Review PR304 auf erwarteten Head 3775a2b integrieren; danach PR305 auf aktualisiertem main prüfen, erforderlichenfalls exakten Head neu auslösen, vier Pflichtgates und Review abschließen und integrieren.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5313,11 +5318,13 @@
         },
         "pr305": {
           "pr": 305,
-          "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
+          "head": "8a2a914af5ae4922344234e6c4a1407d6b910e59",
+          "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
           "tree": "578f6d7478b3436266dfcda9899cc342e3d71359",
-          "base_branch": "feature/m7-medtech-housing-20261202",
+          "base_branch": "main",
+          "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
           "status": "waiting_official_gates",
-          "draft": true,
+          "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
             "storage_contract": "success",
@@ -5327,6 +5334,28 @@
             "economy_schema_contract": "success",
             "freight_and_local_source_markers": "success",
             "host_noise": "audio import cache"
+          },
+          "official_gates": {
+            "godot": {
+              "run": 46932456577,
+              "status": "queued",
+              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+            },
+            "desktop": {
+              "run": 46932457232,
+              "status": "queued",
+              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+            },
+            "environment": {
+              "run": 46932456689,
+              "status": "queued",
+              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+            },
+            "dashboard": {
+              "run": 46932456658,
+              "status": "success",
+              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+            }
           },
           "next_playable_step": {
             "id": "M7-MEDTECH-NEXT",
@@ -5394,7 +5423,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202165505-m7storage",
     "last_handoff_at": "2026-12-02T16:53:11.738Z",
-    "updated_at": "2026-12-02T17:11:48.320Z",
+    "updated_at": "2026-12-02T17:17:47.639Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5405,8 +5434,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T17:11:48.320Z",
-      "next_step": "Adopt PR305 CI without duplicating its full checks; finish PR304 gates/integration first, then rebase PR305 on main, resolve review findings, require four official gates and integrate. Continue with the next executable M7 gameplay gap afterward."
+      "at": "2026-12-02T17:17:47.639Z",
+      "next_step": "Laufende PR304-Gates Godot46927697519/Desktop46928140696/Environment46928140685/Dashboard46928266135 übernehmen. Nach vier Erfolgen und klarem Review PR304 auf erwarteten Head 3775a2b integrieren; danach PR305 auf aktualisiertem main prüfen, erforderlichenfalls exakten Head neu auslösen, vier Pflichtgates und Review abschließen und integrieren."
     }
   }
 }
