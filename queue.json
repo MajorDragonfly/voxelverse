@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 223,
+  "revision": 224,
   "paused": false,
   "intake_since_utc": "2026-12-02T03:37:06Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "pr": 302,
-      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred. Run9 actual cold UI proof43.636s PASS/publicBuildNext/pause/doublecancel/physicalreturn/commonSAVE retains1paidreceipt3stone; fullarchivebbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 bound. CurrentfullNativePath3/420 active ae2436 public/local90a78 treec025 source47f281; outcomeUNVERIFIED. PR301exact841 source6 CI failedactualfield_plow_world_test420.251timeout/raw8d4c87844e269221f485748cfb856ab2af3f63e1e61f7e6d62d3b48252c6a5c6; weatherholdandresumemarkersPASS, exactlaterwaitunderdiagnosis/noassumption. No merges. ACTUAL NativePath3 PASS190.387/420 originalsource90a78/c025/47f stable/all10081physical/raw41b8b53acdf9d8902073879230b11a6f65663684ddb0c9f7284413dbfba2efdb/fouractual1920DEENdrawviews. Genuinefullcorridor4paidsections/cancelrecovery/partialcold/completedreload/future9guard/actualwholeintervalwalking1.20 tested. Notyetmerged/olderVillage7readerpending/PCandfullM10open. ActualolderVillage7reader PASS3.622/120 atpublic0e975/764472/4a8a, genuineNative3fullprofile1867files30023717B exactcopy/originalunchanged, actualcompatiblebackupFIRSTload thenVillage8primaryrefusesload/save0signals/bothbytesunchanged/raw ee4b0bac76c4b23e5f7a613093abcb891dface99d2f6b2f05a2b2eb7349e43a5. D4headless1 exact841/34c/ee8 currentfailedCIcounter/420 nowactive withfullauthenticchildlogs retained; outcomeUNVERIFIED. ACTUALD4exactheadlesscounterPASS293.392/420 current841/34c/ee8/reusable/all10065physical; raw0436e4b77e1f5d9bbedae02122e6d890047106e93ce93d92e723c80949a056f2 actual8cells/cold/reload/noerrors; unchangedCInegative420remainsseparatelydocumented, causeNOTproven/noenginebudgetorproductionchanges. NativeD4fourfreshviewsnext; current301officialfailedgateNOTwaived.",
+      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred. Run9 actual cold UI proof43.636s PASS/publicBuildNext/pause/doublecancel/physicalreturn/commonSAVE retains1paidreceipt3stone; fullarchivebbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 bound. CurrentfullNativePath3/420 active ae2436 public/local90a78 treec025 source47f281; outcomeUNVERIFIED. PR301exact841 source6 CI failedactualfield_plow_world_test420.251timeout/raw8d4c87844e269221f485748cfb856ab2af3f63e1e61f7e6d62d3b48252c6a5c6; weatherholdandresumemarkersPASS, exactlaterwaitunderdiagnosis/noassumption. No merges. ACTUAL NativePath3 PASS190.387/420 originalsource90a78/c025/47f stable/all10081physical/raw41b8b53acdf9d8902073879230b11a6f65663684ddb0c9f7284413dbfba2efdb/fouractual1920DEENdrawviews. Genuinefullcorridor4paidsections/cancelrecovery/partialcold/completedreload/future9guard/actualwholeintervalwalking1.20 tested. Notyetmerged/olderVillage7readerpending/PCandfullM10open. ActualolderVillage7reader PASS3.622/120 atpublic0e975/764472/4a8a, genuineNative3fullprofile1867files30023717B exactcopy/originalunchanged, actualcompatiblebackupFIRSTload thenVillage8primaryrefusesload/save0signals/bothbytesunchanged/raw ee4b0bac76c4b23e5f7a613093abcb891dface99d2f6b2f05a2b2eb7349e43a5. D4headless1 exact841/34c/ee8 currentfailedCIcounter/420 nowactive withfullauthenticchildlogs retained; outcomeUNVERIFIED. ACTUALD4exactheadlesscounterPASS293.392/420 current841/34c/ee8/reusable/all10065physical; raw0436e4b77e1f5d9bbedae02122e6d890047106e93ce93d92e723c80949a056f2 actual8cells/cold/reload/noerrors; unchangedCInegative420remainsseparatelydocumented, causeNOTproven/noenginebudgetorproductionchanges. NativeD4fourfreshviewsnext; current301officialfailedgateNOTwaived. CompleteNative3positiveoriginals05d00d23/12329646B1882members andactualolderVillage7readeroriginalsc601edcb/10196657B1893members durablybound. RootvisuallyinspectedALL4fresh1920DEENPNGs; currentpathUIreadable, ENcommonGermanstatusfootergapM10open. CurrentexactD4native1/420 underalllocks/display294 active, scopeUNVERIFIEDuntilresult, head841/34c/ee8. Nochanges/gatewaivers/merges.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:46:33Z",
+      "updated_at": "2026-12-02T03:48:15Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2008,7 +2008,11 @@
             },
             "reusable": true
           },
-          "originals": "Native3 positive complete archive uploading; do not substitute a targeted probe.",
+          "originals": {
+            "prefix": "history/USER-0007/m7-local-path/run9/native3-positive-originals",
+            "sha256": "05d00d23f0900f0d94fe5e54c0ed13e8688b27702529cb93008ad9d77f37dfd9",
+            "bytes": 12329646
+          },
           "older_reader": {
             "passed": true,
             "seconds": 3.622,
@@ -2026,7 +2030,12 @@
               },
               "reusable": true
             },
-            "native_originals_unchanged": true
+            "native_originals_unchanged": true,
+            "originals": {
+              "prefix": "history/USER-0007/m7-local-path/run9/village7-reader-originals",
+              "sha256": "c601edcb5f560611567b7723a9a2907fa091b2c46c681f66ac1bb8d75222affd",
+              "bytes": 10196657
+            }
           }
         },
         "d4_headless_counter": {
@@ -2154,7 +2163,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:46:33Z",
+    "updated_at": "2026-12-02T03:48:15Z",
     "last_projection_revision": 205
   }
 }

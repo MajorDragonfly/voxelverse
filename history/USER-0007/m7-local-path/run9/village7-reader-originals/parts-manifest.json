@@ -1,0 +1,115 @@
+{
+  "archive": "run9-village7-reader-originals.tar.gz",
+  "sha256": "c601edcb5f560611567b7723a9a2907fa091b2c46c681f66ac1bb8d75222affd",
+  "bytes": 10196657,
+  "files_count": 1893,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-village7-reader-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "a861deaffff2166dc83b7d051e85b13bd8e0a98b170c187c5c7f72c3f496ad84",
+      "git_blob_sha": "705bf75e39790639389e81bf5fa5ec2c22e88b25"
+    },
+    {
+      "index": 2,
+      "path": "run9-village7-reader-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "687184f386b1a6d4f827413c8f44041e67f2f21a1c9cc02c0f792030688e0c7b",
+      "git_blob_sha": "cc8f93edbdfa27a0267f29a3396fbc960af467f6"
+    },
+    {
+      "index": 3,
+      "path": "run9-village7-reader-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "66944a72d93f67417fe6f6e3eaf0d4cb858133e713f4cce27404161db097e917",
+      "git_blob_sha": "bece66096234e3e2e13ba73bd974994e448dc072"
+    },
+    {
+      "index": 4,
+      "path": "run9-village7-reader-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "eb7844998ffdd42f9b4af0ba423075acdd3fb107f9fa22e8991660d03beb1a8c",
+      "git_blob_sha": "3a5ef388194e4ee3c82271713ab1726580ab7cb4"
+    },
+    {
+      "index": 5,
+      "path": "run9-village7-reader-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "4f8d80fa6f7ff1f6529e8c1a67d13fed61c0afee5f4c743de222602bfb831684",
+      "git_blob_sha": "d0cf77ad95c268a7560107a01144602978757418"
+    },
+    {
+      "index": 6,
+      "path": "run9-village7-reader-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "5d6dca2e6f02d4340c89dca4d2ffb2815edc6f1312a8e16624655b28a6779332",
+      "git_blob_sha": "7be12f299693cebef4da63439b8ada4d3ca0cdcc"
+    },
+    {
+      "index": 7,
+      "path": "run9-village7-reader-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "e36be2445e384d1437bc8b72081829f6b20f066c20baf55de533bed7064f0fb6",
+      "git_blob_sha": "8cb6a980dbd41f3bd812bab861a33bc23c277ac5"
+    },
+    {
+      "index": 8,
+      "path": "run9-village7-reader-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "6dc42c7db484541ae3dd3af5bacd1e226b4c33d3d0b789b60f7f35c565630583",
+      "git_blob_sha": "a547400aa20d319079f54eaa52ca0d8273d952c1"
+    },
+    {
+      "index": 9,
+      "path": "run9-village7-reader-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "713f55e4b7482c6b5657735d1aeed59a8b832a87104c592a3d6215415b11ad8d",
+      "git_blob_sha": "93198c790d9ba79af100f4d918864a3cae0852b9"
+    },
+    {
+      "index": 10,
+      "path": "run9-village7-reader-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "78b8e96902d0e392d59375866be106730e1fefc9f0e1723928a50822423c427d",
+      "git_blob_sha": "366f5ea4c370ce76756434a1c6d5c03d60172953"
+    },
+    {
+      "index": 11,
+      "path": "run9-village7-reader-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "9d30342cc0a564e46573894c80a96a2b01e8133a3ccc3d8d8baf066b309ee2c4",
+      "git_blob_sha": "3429594de75799ec936c32f7b468815d0582c2fa"
+    },
+    {
+      "index": 12,
+      "path": "run9-village7-reader-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "3acfc17c239fce47daaf242dc420ac86013377ecf672806d9378c874d48f7e9e",
+      "git_blob_sha": "d374adbfad3d2ccf3796479ca7835ad3d5be72e0"
+    },
+    {
+      "index": 13,
+      "path": "run9-village7-reader-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "b5cbef0e54514a127761356dfcd9e6bbf05031bbe6d8176cb8e39df342afa1c4",
+      "git_blob_sha": "f5f0f4739f172f2b6d58eaeadf35833ba68fe6fa"
+    },
+    {
+      "index": 14,
+      "path": "run9-village7-reader-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "10cf324fb31492bd853474c1b590d68577efe96433b8507b784d783a9aaa7a02",
+      "git_blob_sha": "2b6556e7e7fe999556f779322427450f04f220e1"
+    },
+    {
+      "index": 15,
+      "path": "run9-village7-reader-originals-parts/part-15.bin",
+      "bytes": 396657,
+      "sha256": "40de363065c7fcc7c94a4a9130b4df174360ca09bc07e61275f5467a119c7943",
+      "git_blob_sha": "e4c5e5a877b4ce1ffd24015fd769f5ba0b117f34"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-local-path/run9/village7-reader-originals/",
+  "scope": "Actual older Village7 reader vs Native3 genuine Village8 save. Backup validated/loaded first, newer primary load/write refused with zero load signals and no state import. Scope older-reader protection only."
+}
