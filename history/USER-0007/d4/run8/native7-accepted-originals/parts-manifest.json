@@ -1,0 +1,129 @@
+{
+  "archive": "run8-native7-accepted-originals.tar.gz",
+  "bytes": 11851795,
+  "sha256": "bd5b6ef8ebdf099adff40dba74630c947c79337554ec4f6c3f0cca9d592a59d9",
+  "files_count": 2377,
+  "profile_files": 2364,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-native7-accepted-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "99893c8ac65bc815cec3537fc1958a29b7bc987e6150071e47205b8150680af4",
+      "git_blob_sha": "d5c4857615a7b87f4c069f2d4cd0edcc50d45a81"
+    },
+    {
+      "index": 2,
+      "path": "run8-native7-accepted-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "c9e0cf804e4aa989bf3cfc862e59165e041d64de04b39f55984898fd8cf43341",
+      "git_blob_sha": "67067dc774b826ebc2e759a780929a24f819b8f2"
+    },
+    {
+      "index": 3,
+      "path": "run8-native7-accepted-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "115e1760bff00670e999149400d061e2f96d4472985cf4c8e5113c8373be4881",
+      "git_blob_sha": "b12ef323bf29a1d7c60ad7d820d2f993900630ce"
+    },
+    {
+      "index": 4,
+      "path": "run8-native7-accepted-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "f51979288bf399312a17416c3625d3864966bf29da5089f8b4d1f2f4af2abf4e",
+      "git_blob_sha": "2e1cfacbfa171fd6973d659a0cb7d4c9fb0d3b2e"
+    },
+    {
+      "index": 5,
+      "path": "run8-native7-accepted-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "caa51af358ef909aa37fe41406e59b6a179c36217a1c05c1a741945a6c8c2ce3",
+      "git_blob_sha": "36fe7364b030722db3bd63bd9c057b49dd9fd4a6"
+    },
+    {
+      "index": 6,
+      "path": "run8-native7-accepted-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "2e006fe88e57d4a551fe51b85c569e86839381c51113be22841be7a2ee1ad018",
+      "git_blob_sha": "8d4d12c4d99ab3973eef003d844197bc6b6feedf"
+    },
+    {
+      "index": 7,
+      "path": "run8-native7-accepted-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "44d417f03e9aa5466925288592c7a604e3771ed8bfe65dafeea83ae96fe9d5c0",
+      "git_blob_sha": "7655fc48a8c130a3f41ae5b3f89edba7a74f1e54"
+    },
+    {
+      "index": 8,
+      "path": "run8-native7-accepted-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "7136f986569a765d4b4962db621f9bab206a43ce253a5cba68fe93bf897ead32",
+      "git_blob_sha": "cf291d33488fe32f3873e94c0260d0e5df0e728c"
+    },
+    {
+      "index": 9,
+      "path": "run8-native7-accepted-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "76069809077709445c832c01301f7304d44853ccaf504075404c2989735e52d7",
+      "git_blob_sha": "f20e1c539efa67409abe896437e704dd47507a90"
+    },
+    {
+      "index": 10,
+      "path": "run8-native7-accepted-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "18105109c647ad4cc337a854b17eff72fae83f7f8da2438944f5ea0d1c458604",
+      "git_blob_sha": "34ec337514849d3b0a91a49c3deee67187035103"
+    },
+    {
+      "index": 11,
+      "path": "run8-native7-accepted-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "3af91c1ef0d66e10be14634171431d0ce6cc21316c574f06f710c9e0b1804b79",
+      "git_blob_sha": "519c14c00edda7076a9bfe8871bbe9c616e319b2"
+    },
+    {
+      "index": 12,
+      "path": "run8-native7-accepted-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "67cb1e3fa84e2dea58912607107327ecfce045141da82959b3d815f8e7f59b0c",
+      "git_blob_sha": "56f0dd77280804a85c1e495c0fdd4eec481e5d94"
+    },
+    {
+      "index": 13,
+      "path": "run8-native7-accepted-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "76879f72fa9a77d625228df294cca7b296cd4d753f5593ab023d609419ac75d7",
+      "git_blob_sha": "3273f1a9f6c6cf549893d2cc298d7ab527061444"
+    },
+    {
+      "index": 14,
+      "path": "run8-native7-accepted-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "909a0b95fd358c696be395faeb8516d33408a2d16e886962db148e9f5a610ac4",
+      "git_blob_sha": "443f3661fac4dd2abc37802b4f0a27d03cfa9067"
+    },
+    {
+      "index": 15,
+      "path": "run8-native7-accepted-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "363d4a4fc2cf8a27943dd21e0bdd26a8be4b742d2a683463279e2f37c2fc5511",
+      "git_blob_sha": "d487319edc140cfbddf59aeaa9fdd3137352cf50"
+    },
+    {
+      "index": 16,
+      "path": "run8-native7-accepted-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "fbc21fd3505fa6dd6f822ed2ef77841dee83240d3fee1ee5689006406e27a876",
+      "git_blob_sha": "3e665af45634e4cf2804899e483e94a2a0fdf4f5"
+    },
+    {
+      "index": 17,
+      "path": "run8-native7-accepted-originals-parts/part-17.bin",
+      "bytes": 651795,
+      "sha256": "2a56481fb21dad19a30e1039d794b71debbedc27567da6bd8a65bcca6bf76f24",
+      "git_blob_sha": "29e965aa140a54affaf32b00acaab46ba2838a14"
+    }
+  ],
+  "scope": "Native7 actual full field-plow world test PASS419.42/420exit0/errorsfalse on unchanged code. Paidmaterials/work/D1tame/pairedpartial/collision0credit/D2rollback/publicsave/nativecold90/all8/future3protection/finalreload/fourfresh4draw1920DEEN passed. Scoped native plow test only; no targethardware/fullD4/Reiten/Far/M10/release acceptance. Native6 overalltimeoutNEGATIVE separately preserved."
+}

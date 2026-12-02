@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "scope": "Actual old Field1 reader protects authentic newer Field2 primary; unrelated full campaign/target PC remain open",
+  "passed": true,
+  "seconds": 4.854,
+  "limit_seconds": 120,
+  "log_sha256": "021c432c18cebd71ef6c80db96d46c5773cc1dd097976e42ef4f8ce1f67f4775",
+  "old_source": {
+    "head": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+    "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+    "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8",
+    "tracked_files": 10049
+  },
+  "native_input": {
+    "name": "Native7",
+    "passed": true,
+    "head": "667b403dd791f93c53c96d557bcd2182c15e0e83",
+    "public_alias": "2492f0ee5049bb9be015906b9b0076c4dc62325d",
+    "tree": "a8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e",
+    "source_sha256": "7e963f66f318e94cd9cda93c58edf3eda6b31803f825204f04aa48a09febac00",
+    "manifest_sha256": "2a2ff5e76ac35b3716e5ef0a42c8c43cc652f7b6bf246d1a56a4d60ed29c66e9",
+    "full_profile_files": 2364,
+    "full_profile_bytes": 34249193,
+    "all_files_copied_before_overrides": true
+  },
+  "original_and_after_sha256": {
+    "primary": "870505462a01c390c9e1075d333a988a6864caf689493516c238cd6046cb8b32",
+    "compatible_backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+  },
+  "assertions": [
+    "Real unchanged old SaveGameService validates compatible backup first",
+    "New Field2 primary detected before backup fallback",
+    "load false; save false; no state import; loaded count0",
+    "Both byte streams preserved",
+    "Frozen old source/cache, native manifest and full native profile, recovered positive originals unchanged"
+  ],
+  "metadata_note": "Historical harness scope string says Native6; actual invocation, source binding, native manifest digest and full profile are Native7. No acceptance is inferred from failed Native6."
+}

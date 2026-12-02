@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "artifact": "history/USER-0007/d4/run8/native7-accepted-originals/",
+  "raw_foreign_godot_observed": true,
+  "source_classifier": "tools/review_r32_02_host_slot.py snapshot compares raw project strings without path normalization",
+  "expected_project": "/workspace/scratch/c2e0ac7bb64f/run8-d4",
+  "recorded_forms": [
+    "/workspace/scratch/c2e0ac7bb64f/run8-d4",
+    "/workspace/scratch/c2e0ac7bb64f/run8-d4/"
+  ],
+  "foreign_records": [
+    {
+      "pid": 97,
+      "project": "/workspace/scratch/c2e0ac7bb64f/run8-d4/",
+      "samples": 512
+    },
+    {
+      "pid": 113,
+      "project": "/workspace/scratch/c2e0ac7bb64f/run8-d4/",
+      "samples": 1
+    },
+    {
+      "pid": 97,
+      "project": null,
+      "samples": 1,
+      "note": "exit cmdline unavailable"
+    }
+  ],
+  "evidence": "Test lines203-209 spawn own cold child with ProjectSettings.globalize_path(res://), producing trailing slash. No different project was observed. Complete argv/PPID/process-group ancestry was not logged; individual transient process ancestry is not independently proven.",
+  "interpretation": "Retain raw flag and original evidence. This is not evidence of an unrelated project; no exclusive-host performance/CPU/driver or target-PC claim is made. All three caller heavy locks held."
+}
