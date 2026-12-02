@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 260,
+  "revision": 261,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -4052,7 +4052,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Actuallyparsev5thenNative2fromsamegenuineall6Supply4profile; fixrealTitleentrybeforeload, publiccancel/failedFSwriter/freshconfirm/cold. No projectsourcechange/no falsenativePASS. Productivephase2+cold/old9readerandD4grounddiagnosisstillopen.",
+        "next_step": "Native2current62fromsameimmutablegenuineall6Supply4slot: v5actualTitlebootstrapfixed, BOTHwarm+coldactuallyparserPASS/sourceREUSABLE; nativeoutcomeUNVERIFIED420/display297. Preparedproductivev2parserFAILseparateoriginalsbeingdiagnosed, doNOTclaimparserbatchfullyPASS. Native1missingTitlefailurepreserved, no projectcodechanged.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4138,7 +4138,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:41:10Z",
+    "updated_at": "2026-12-02T05:42:39Z",
     "last_projection_revision": 205
   }
 }
