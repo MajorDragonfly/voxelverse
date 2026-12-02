@@ -1,0 +1,58 @@
+{
+  "archive": "run6-plow-rig-entry-prerequisites-originals.tar.gz",
+  "bytes": 4693238,
+  "sha256": "e0fd72153518f3c75f7fcfa1704011cd7e8c4eda6edfc7202dbb263d3002742b",
+  "files_count": 44,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "4fb5e85ff3d80cf16df2da5587a39d588f4700f8e121d423895c5a7edab66e79",
+      "git_blob_sha": "1515ce45613bf4355f93d8167c0f2d46309f2513"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "a03783d06ce34669798774985d7d2f9058c09eeb2d705a57d562f7cc1f5a24aa",
+      "git_blob_sha": "2ff4959d300b56c9a6e429caea096cdc541cc85a"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "5cb5c89b2258b034f202d02caa5af3cb59f1f1ffd262ad7dac9e00a42d43fe35",
+      "git_blob_sha": "22958cec5a57816feecbf30295213ed78303824f"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "08d8f409ed011d800bbbef1734971a2f295cb65aa32d062e1b2f8c67f528e5c1",
+      "git_blob_sha": "5ddd7cbb1cce2cdd595bc8caf2906792dc449ed6"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "da83c64c479ec537e5ac5df01669efbd72eed174d82063a3bd480b0f342e650a",
+      "git_blob_sha": "dcff6a681f9e5951e12b6b3477a02362c7f094c2"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "7f2a7e658d74494795bb90eeb30a77571bcecbfd4bdd4c99db373c4692f5944d",
+      "git_blob_sha": "70cd6efe516559270580eb24011a0148132e8ea3"
+    },
+    {
+      "index": 7,
+      "path": "run6-plow-rig-entry-prerequisites-originals-parts/part-07.bin",
+      "bytes": 493238,
+      "sha256": "203b9f2a2ef597afab8921a623d823e8e649cd555d4f22f425029845ae438988",
+      "git_blob_sha": "cad508f3c8e666e03c021cd8d1e8bc6e2330666d"
+    }
+  ],
+  "scope": "Scoped prerequisite checks ONLY. Actual rig-entry import/art and five affected consumers PASS; separate old Field1 import11.303/art5.134 PASS. No Native/probe3 claim, no full308/main acceptance."
+}
