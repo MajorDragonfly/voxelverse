@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 339,
+  "revision": 340,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:11:58Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-housing-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "5c44b1de0200bb6bd682463b63238c505c9f88b1",
+      "head_sha": "a7c24259d2bb0f6581005142845a277a84f8c247",
       "pr": 304,
-      "checkpoint": "M7 Phasenüberleitung PR303 ist verifiziert als main f958bb3 integriert. PR304 Wohntechnik-Fix 5c44b1d/tree4dfc28c korrigiert Godot-4.6-Typisierung, bewahrt nur kanonisch leere Technikverträge bei Economy6→7 und führt endliche Quellen/Werkzeugbau durch Schema7. Der Spielerweg bleibt: Phase2 zahlt einmal Holz6/Stein3, erhält den dauerhaften Wohnbeleg und speichert eine eigene Residenzvorlage; Phase1 bleibt gesperrt. Fokussierter Wohnbau-, Rollback-, Mehrsiedlungs-Migrations- und separater Neustarttest: 63 Prüfungen bestanden auf lokaler 4.7.2-Vorprüfung; offizielles 4.6.3-CI am neuen Head ist maßgeblich und läuft.",
+      "checkpoint": "M7 PR303 Phasenüberleitung ist auf main f958bb3 integriert. PR304 Wohntechnik steht auf a7c2425/tree78a3be1. Drei Review-/CI-Ursachen sind behoben: endliche Quellen und aktive Feuerstein-Werkzeugprojekte akzeptieren Economy7, Godot4.6 erhält typisierte Entitlements, und neuere verschachtelte Wohnbelege werden vor Backup-Fallback als nicht unterstützte Zukunftsdaten blockiert. Der reguläre Spielerweg (Phase2: Holz6/Stein3 einmal zahlen, dauerhaften Wohnbeleg erhalten, eigene Residenzvorlage speichern; Phase1 gesperrt) bleibt erhalten. Wohnbau/Mehrsiedlung/Rollback/Kaltstart lokal 63 Prüfungen erfolgreich; Teilnehmer-Zukunftsschutz erreichte den PASS-Marker, lokaler Prozessstatus blieb nur wegen bekannter 4.7.2-Audioimports rot. Frisches offizielles 4.6.3-CI und aktuelles Review laufen.",
       "blocker": null,
-      "updated_at": "2026-12-02T16:27:04.302Z",
+      "updated_at": "2026-12-02T16:28:48.683Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -74,7 +74,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46910929962",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46910930548",
         "https://github.com/MajorDragonfly/voxelverse/commit/f958bb3ee227062e91043a6800f35c3d2e9c6711",
-        "https://github.com/MajorDragonfly/voxelverse/commit/5c44b1de0200bb6bd682463b63238c505c9f88b1"
+        "https://github.com/MajorDragonfly/voxelverse/commit/5c44b1de0200bb6bd682463b63238c505c9f88b1",
+        "https://github.com/MajorDragonfly/voxelverse/commit/a7c24259d2bb0f6581005142845a277a84f8c247"
       ],
       "stages": [
         {
@@ -1658,15 +1659,15 @@
           "goal": "In a real phase-2 village, spend the existing hut material contract once to unlock the residence template through the shared economy, enter the editor from normal tribe UI, save a residence copy, and preserve unlock/stock across rollback and cold restart.",
           "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
           "branch": "feature/m7-medtech-housing-20261202",
-          "head_sha": "5c44b1de0200bb6bd682463b63238c505c9f88b1",
-          "tree_sha": "4dfc28c2dafa136aeec5e9152d0ce382099e2eee",
+          "head_sha": "a7c24259d2bb0f6581005142845a277a84f8c247",
+          "tree_sha": "78a3be164d96401f6a850321b904b0d08334628f",
           "pr": 304,
-          "validation": "Focused housing/UI purchase, exact rollback, canonical schema6→7 migration, finite-source compatibility, all-settlement migration and separate-process cold restart passed locally (63 checks). Independent review finding about unknown legacy fields fixed. Official 4.6.3 current-head CI pending.",
-          "next_step": "Use only CI triggered by head5c44b1d; fix a concrete current-head failure, otherwise require four official gates and clear review before exact-head merge.",
-          "updated_at": "2026-12-02T16:27:04.302Z"
+          "validation": "Housing/UI/rollback/multi-settlement/cold restart 63 checks passed; future nested receipt backup guard reached SAVE_PARTICIPANTS_PASSED locally, with local 4.7.2 audio-import host noise. Three prior review findings addressed on current head; official 4.6.3 CI/re-review pending.",
+          "next_step": "Use only fresh current-head a7c2425 gates and review; merge exact head after four official successes and no unresolved threads.",
+          "updated_at": "2026-12-02T16:28:48.683Z"
         }
       ],
-      "next_step": "Observe fresh PR304 CI on 5c44b1d, resolve current-head review findings, then merge exact head only after all four official gates succeed; verify main and continue the next M7 playable gap.",
+      "next_step": "Monitor fresh PR304 CI/review on a7c2425; merge only after four official gates succeed and all review threads are resolved, then verify main and continue M7.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5235,10 +5236,10 @@
         },
         "pr304": {
           "pr": 304,
-          "head": "5c44b1de0200bb6bd682463b63238c505c9f88b1",
-          "tree": "4dfc28c2dafa136aeec5e9152d0ce382099e2eee",
+          "head": "a7c24259d2bb0f6581005142845a277a84f8c247",
+          "tree": "78a3be164d96401f6a850321b904b0d08334628f",
           "base_branch": "main",
-          "status": "waiting_fresh_current_head_ci",
+          "status": "waiting_fresh_current_head_ci_review",
           "draft": false,
           "mergeable": true,
           "local_validation": {
@@ -5246,8 +5247,14 @@
             "housing_contract": "success",
             "checks": 63,
             "cold_restart": "success",
-            "independent_review": "finding fixed"
-          }
+            "save_participants_marker": "success",
+            "host_noise": "audio import cache"
+          },
+          "review_fixes": [
+            "economy7 local sources",
+            "economy7 active flint tool project",
+            "future nested housing receipt backup guard"
+          ]
         }
       },
       "current_milestone": {
@@ -5309,7 +5316,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202161300-hskljbz4",
     "last_handoff_at": "2026-12-02T15:14:39.595Z",
-    "updated_at": "2026-12-02T16:27:04.302Z",
+    "updated_at": "2026-12-02T16:28:48.683Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5320,8 +5327,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T16:27:04.302Z",
-      "next_step": "Observe fresh PR304 CI on 5c44b1d, resolve current-head review findings, then merge exact head only after all four official gates succeed; verify main and continue the next M7 playable gap."
+      "at": "2026-12-02T16:28:48.683Z",
+      "next_step": "Monitor fresh PR304 CI/review on a7c2425; merge only after four official gates succeed and all review threads are resolved, then verify main and continue M7."
     }
   }
 }
