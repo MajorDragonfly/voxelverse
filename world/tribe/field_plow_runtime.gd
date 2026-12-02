@@ -170,8 +170,16 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	var cutting: bool = _phase == 3
 	var work_rate: float = controller._work_rate(member)
 	var speed: float = Model.STROKE_LENGTH / Model.CELL_WORK * Model.WORK_MULTIPLIER * work_rate if cutting else 2.0
-	var handler_arrived: bool = controller._walk(actor, str(member.id), handler_target, delta, minf(float(member.hunger), float(member.hydration)), member, speed, 0.06)
-	var animal_arrived: bool = animal.plow_drive(animal_target, delta, speed, forward)
+	if cutting and not _cut_clear(actor, animal, handler_target, animal_target):
+		# Hold the whole pair before either actor moves, retaining the entered
+		# furrow and paid partial work. No proof or soil work is issued here.
+		actor.velocity = Vector3.ZERO
+		animal.velocity = Vector3.ZERO
+		member.blocked = true
+		_feedback_code = "PLOW_BLOCKED"
+		return
+	var handler_arrived: bool = controller._walk(actor, str(member.id), handler_target, delta, minf(float(member.hunger), float(member.hydration)), member, speed, 0.06, cutting)
+	var animal_arrived: bool = animal.plow_drive(animal_target, delta, speed, forward, cutting)
 	member.position = Space.encode(self, actor.global_position)
 	var blade_after: Dictionary = _blade(animal)
 	if blade_after.is_empty():
@@ -272,3 +280,9 @@ func _calibrate_rig(animal: CharacterBody3D, blade: Dictionary) -> bool:
 	_rig_lead = lead
 	_rig_side = lateral
 	return true
+
+func _cut_clear(handler: CharacterBody3D, animal: CharacterBody3D, handler_target: Vector3, animal_target: Vector3) -> bool:
+	var handler_offset: Vector3 = (handler_target - handler.global_position).slide(handler.up_direction)
+	if handler_offset.length() >= 0.06 and not controller.home.safe_step(handler, handler_offset.normalized(), minf(1.2, handler_offset.length())): return false
+	var animal_offset: Vector3 = (animal_target - animal.global_position).slide(animal.up_direction)
+	return animal_offset.length() < 0.06 or Steering.safe_direction(animal, animal_offset.normalized(), animal.STEP, minf(0.5, animal_offset.length()))

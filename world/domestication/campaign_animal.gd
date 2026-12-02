@@ -201,7 +201,7 @@ func plow_sockets() -> Dictionary:
 func plow_rear_direction() -> Vector3:
 	return _preview.global_basis.z.slide(up_direction).normalized()
 
-func plow_drive(target: Vector3, delta: float, speed: float, facing: Vector3) -> bool:
+func plow_drive(target: Vector3, delta: float, speed: float, facing: Vector3, direct_cut: bool = false) -> bool:
 	if is_dead or not runtime.is_active() or not runtime.animal_is_near(object_id): return false
 	Space.orient(self)
 	if Steering.ground(self, global_position).is_empty():
@@ -209,11 +209,19 @@ func plow_drive(target: Vector3, delta: float, speed: float, facing: Vector3) ->
 		return false
 	var offset: Vector3 = (target - global_position).slide(up_direction)
 	var arrived: bool = offset.length() < 0.06
-	var desired: Vector3 = Vector3.ZERO if arrived else runtime.heading(self, target)
+	var desired: Vector3 = Vector3.ZERO
+	if not arrived: desired = offset.normalized() if direct_cut else runtime.heading(self, target)
 	# The graph provides the safe approach. Its nearest node is followed by a
 	# bounded checked segment to the exact canonical field route waypoint.
 	if not arrived and desired.is_zero_approx() and offset.length() < 1.8: desired = offset.normalized()
-	var direction: Vector3 = Steering.choose(self, desired, STEP, _side, minf(0.5, offset.length()))
+	var direction: Vector3 = Vector3.ZERO
+	if direct_cut:
+		# Cutting may hold for an obstacle; it must not steer the drawbar off
+		# the entered furrow or turn through an intermediate graph sample.
+		if not desired.is_zero_approx() and Steering.safe_direction(self, desired, STEP, minf(0.5, offset.length())):
+			direction = desired
+	else:
+		direction = Steering.choose(self, desired, STEP, _side, minf(0.5, offset.length()))
 	var pace: float = minf(speed * runtime._state.simulation_delta(1.0), offset.length() / maxf(delta, 0.000001))
 	velocity = direction * pace + up_direction * (-0.5 if is_on_floor() else maxf(-15, velocity.dot(up_direction) - 20 * delta))
 	if is_on_floor(): Space.step(self, direction * pace * delta, STEP, 0.15)
