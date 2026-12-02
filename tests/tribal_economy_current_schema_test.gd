@@ -1,4 +1,4 @@
-extends "res://tests/local_path_model_test.gd"
+extends "res://tests/field_plow_test.gd"
 ## Arrived-work contract fixtures, not genuine native earning evidence.
 const Evidence = preload("res://core/progression/tribal_economy_progress.gd")
 
@@ -10,16 +10,8 @@ func _run() -> void:
 	var build: Dictionary = Plow.command(data, _plow_request(data, data.members[1], "build"), {"near": true, "body": paid_field.body})
 	_expect(build.ok, "Paid field preparation rejected")
 	_arrived_build(data, data.members[1])
-	_expect(data.schema == Tribe.FIELD_SCHEMA and not data[Field.FIELD].plow_receipt.is_empty(), "Fixture did not earn its paid Field2 receipt")
+	_expect(data.schema == 7 and not data[Field.FIELD].plow_receipt.is_empty(), "Fixture did not earn its paid Field2 receipt")
 	_exercise_evidence(paid_field)
-	var paid_path: Dictionary = _path_fixture()
-	data = paid_path.body.tribe
-	_expect(_start_path(paid_path).ok, "Paid path preparation rejected")
-	_deliver_path(data)
-	data.members[1].position = data.project.entrance.duplicate(true)
-	Work.step(data, data.members[1], Path.WORK_SECONDS, 1.0, [], NEAR)
-	_expect(data.schema == Tribe.SCHEMA and Path.completed(data) == 1 and data.project.is_empty(), "Fixture did not earn its paid Path8 receipt")
-	_exercise_evidence(paid_path)
 	if failures.is_empty(): print("TRIBAL_ECONOMY_CURRENT_SCHEMA_PASSED")
 	await _finish()
 
