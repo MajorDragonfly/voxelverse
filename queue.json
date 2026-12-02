@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 246,
+  "revision": 247,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3352,6 +3352,17 @@
           "source_reusable": true,
           "wrapper_provenance_limitation": "Final on-disk SHA c0649d2ff9fec664c9193adbc13cce3badb0b99d082c1ca20a8892a5ffe857fc is NOT exactexecutedversionproof: runnerwritten05:01:43.423857Z afterhoststart05:01:34.352067Z. ActualGD unchangedbeforestart fc55245e; engine/helper/sourceproof separate. Originalssaved.",
           "scope": "Genuinepartialwell+twohuts/food12water12afterrealcoldload/public3speed/materialtrips/paidconstruction/commonSave10, retainedpaid8field/D2. Noall-six/phase2/M7complete/native/targetPCacceptance."
+        },
+        "m6_earning_originals": {
+          "prefix": "history/USER-0007/m7-epoch-entry/run9/earning-originals",
+          "sha256": "d9086c2496b0c4e8f20dece6483e356cbf6b6eff67cde0e46332ab989a3fb264",
+          "bytes": 20985816,
+          "members": 5695,
+          "full_profiles": [
+            2662,
+            2990
+          ],
+          "scope": "CompleteEarn1enginepartial/originalwrappernegative/recovery+Earn2actualcoldpublicwell/twohutsfood12water12partial; explicit executedPYwrapperversionuncertain/GDstableaudit. No sixfacts/phase2acceptance."
         }
       },
       "native_counterexample": {
@@ -3397,7 +3408,7 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "CurrentEpoch13FachPASS; genuineformatwarm+coldPASS. ActualnewD4native355.357/420andfrozenField1reader4.443/120PASS; currentCIpending.",
+        "status": "GenuineM6well+2huts/food12water12actuallyearnedandsavedaftercoldcontinuation258.891/420; originalprofiles/failures/auditdurablybound. Actualsupply1nowrunsfrozenprehashedwrapper+GD currentEpoch; all6stillUNVERIFIED.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
@@ -3474,7 +3485,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:06:20Z",
+    "updated_at": "2026-12-02T05:08:28Z",
     "last_projection_revision": 205
   }
 }
