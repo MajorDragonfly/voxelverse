@@ -1,0 +1,11 @@
+# PATH2 negative originals
+
+PATH2 NEGATIVEtotal0.35s/startup0.002sexit125 BEFOREscene. Ownedproc cmdline emptystring despitecorrectexe/stat; owneridentityinvalid/classifiedforeigntrue retained raw. Noimages/orders/work/cold/nativeacceptance. Externalwrapper0399unchanged/profile/source/helpersstable; genuinequarryBuild1slot9a99input. Frozenprepared/parser15/display310 retained. D4parser16 different sourcee436/1db/ee59 is separate actualparse-only evidence, noNativePASS claim. Futureboundedidentityacquisition not applied retroactively.
+
+Original passed=false, warmexit125/startup0.002s/total0.35s BEFOREscene. Empty rawcmdline=[''] despitecorrectexe/stat makes owner_identity_valid=false/classified_foreign_godot_observed=true/classification_complete=false. Rawforeign_godot_observed=false and raw_nonparent=false also retained; these are distinct predicates, not retroactively relabeled. Emptywarm logSHAe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. No gameplay/orders/work/PNG/cold result. Oldexecutedwrapper0399f574677fe030e3610c4c119e78750507d4e8e2ff85eb61ab018909ff5097 unchanged. Futureboundedstartupidentityacquisition is not a result of this run.
+
+Full4035-file profile, authenticQuarryBuild1slot9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae original/input unchanged. Frozenprepared13helpers/parser15/hosts/safe display310/sourcecacheinventories retained. PATHsource247cfb592bb98d92a69d215fe773a5ea4e39a235/b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef/f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f stable/reusable. Rawaspirational acceptance scope/sourceobservationlabel preserved, not actual pass.
+
+D4parser16 sourcee436/Tree1db/sourceee59 is a DIFFERENTsource, included as separateparse-only receipt/inventories/logs. No D4nativePASS from parser16; no attribution to PATH2source. Originalfiles retain exactfullpins. No auth/sourcecheckout/cachebulk/currentprojectscan.
+
+Reassemble19 numbered binary parts and verify SHA256 9afb80f9846c7d901f09350338d2d0deada6c72760525fa26846bc44f0a3e5a8 /12782759bytes before safe extraction. 4085members; allperfileSHArecords retained and alluploadedpart/manifestGitSHAsverified. No engine/source/ref/queue mutation.

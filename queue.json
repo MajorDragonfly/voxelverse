@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 296,
+  "revision": 297,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:14:51Z",
   "next_task_number": 8,
@@ -4894,6 +4894,13 @@
             "seconds": 0.35,
             "exit_code": 125,
             "reason": "Ownedprocess earlyexec snapshot cmdline=[''] at0.002s; exe/stat/parentPGID/session match but completeargv unavailable. No scene/work/images/cold. Conservative refusal preserved; originals unchanged."
+          },
+          "archive": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/phase2-path2-negative-originals",
+            "sha256": "9afb80f9846c7d901f09350338d2d0deada6c72760525fa26846bc44f0a3e5a8",
+            "bytes": 12782759,
+            "members": 4085,
+            "profile_files": 4035
           }
         }
       },
@@ -4962,6 +4969,13 @@
             "job": 143282381793,
             "tested_merge": "1a36cedebf9c74f1686b36a4d25e3100ab3a7728",
             "fingerprint": "warmNoPartial/PLOW_GROUND beforeweather; outer420.144/124; coldload42.972/nav7.085/actualwork53.760 afterlatewarmtitle363.258. No deadawait/60-90-150deadlineproof; no unchangedretry."
+          },
+          "ci": {
+            "head": "62dccb0204183edb046a624f32525d3b8bf773c3",
+            "workflow": 46839940638,
+            "source6_job": 143318143740,
+            "status": "running_queued_reuse_existing",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46839940638"
           }
         },
         {
@@ -5024,7 +5038,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T08:17:56Z",
+    "updated_at": "2026-12-02T08:19:58Z",
     "last_projection_revision": 289,
     "last_projection_head": "7a9060cfd7c2256566b7a2ed98114cec191273f3",
     "last_projection_at": "2026-12-02T07:43:30Z",
