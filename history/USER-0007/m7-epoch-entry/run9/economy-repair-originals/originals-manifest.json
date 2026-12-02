@@ -1,0 +1,1935 @@
+{
+  "schema": 1,
+  "scope": "Economyrepair unit/model/format prerequisite originals ONLY. OldD4actual2.453negative preserved(3lostprofessions/supplyassertions,nofixtureerror). Narrow2line3..Tribe.SCHEMA schema7 repair unchangedconditions. D4focused5FachPASS afterimportUIDsource9670380b then exactfrozenReadyimport7.084/regression1.926PASS. EpochALL13FachPASS/import9.611/art4.282 withactualpaidField7+Path8evidence/future9reject. No newworld/nativephase2/publicplayability/hardwareacceptance.",
+  "actual_runs": {
+    "run9-d4-economy-negative1": {
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 2.453,
+      "timeout_seconds": 120,
+      "command": [
+        "/tmp/voxelverse-validation-editor-30aswzzd/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+        "--script",
+        "/workspace/scratch/c2e0ac7bb64f/run9-d4-economy-prepared/standalone_schema7_regression.gd"
+      ],
+      "errors": true,
+      "log_sha256": "75d1d84eb3308af68d15a2aba8130a5cbcdadf151478966dc4154f8bc9b2ac79",
+      "source": {
+        "schema": 1,
+        "start": {
+          "available": true,
+          "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+          "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1399ee2eb4acc85cd33f8e278e5089253b10367779c1e71533c8f79f2e66b68b",
+          "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc",
+          "complete": true,
+          "file_count": 10065,
+          "bytes": 922241743,
+          "bytes_hashed": 922241743,
+          "seconds": 5.1411
+        },
+        "end": {
+          "available": true,
+          "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+          "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "1399ee2eb4acc85cd33f8e278e5089253b10367779c1e71533c8f79f2e66b68b",
+          "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc",
+          "complete": true,
+          "file_count": 10065,
+          "bytes": 922241743,
+          "bytes_hashed": 922241743,
+          "seconds": 0.9593
+        },
+        "status": "stable",
+        "reusable": true,
+        "manifests": {
+          "start": {
+            "path": "source-files-start.jsonl",
+            "sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+          },
+          "end": {
+            "path": "source-files-end.jsonl",
+            "sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+          }
+        },
+        "observations": [
+          {
+            "after": "Actual complete native paid-plow playthrough ended or failed",
+            "source": {
+              "available": true,
+              "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+              "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "1399ee2eb4acc85cd33f8e278e5089253b10367779c1e71533c8f79f2e66b68b",
+              "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc",
+              "complete": true,
+              "file_count": 10065,
+              "bytes": 922241743,
+              "bytes_hashed": 922241743,
+              "seconds": 0.9593
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          }
+        ],
+        "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+      },
+      "all_tracked_physical_after": true,
+      "tracked_count": 10065,
+      "images": {},
+      "native_views": {},
+      "profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-economy-negative1/isolated-user",
+      "reuse_import": {
+        "manifest": "/workspace/scratch/c2e0ac7bb64f/run9-d4-focused/results.json",
+        "sha256": "22b2ffc00d55cdf766a6f1e6204137c0ec6cbf0ffcf16ce0f139e8b128584aae",
+        "source_manifest_sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+      },
+      "wrapper_sha256": "7869eb67e6776b93d4dde2dad55adca648ec62c6f10d42239d81e4e8a5ba6c72",
+      "scope": "Actual unchanged D4 source schema7 M6 economy-evidence model regression before production fix; arrived-work paid-implement/renewable receipts/needs/supply, strict120s. Negative is retained, no native/phase2/hardware acceptance."
+    },
+    "run9-d4-economy-focused1": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+        "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+        "source_sha256": "49240da3e32e476849edd15539195cc1bf65304d2630df4e62c2e215803d46e0",
+        "complete": true,
+        "file_count": 10066,
+        "bytes": 922247209,
+        "bytes_hashed": 922247209,
+        "seconds": 2.9866
+      },
+      "passed": true,
+      "execution": "headless_source_project",
+      "selected_tests": [
+        "tribal_economy_current_schema_test",
+        "field_plow_test",
+        "tribal_progression_test",
+        "village_work_snapshot_test",
+        "save_participants_test"
+      ],
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "user_data": "isolated_per_check"
+      },
+      "provenance": {
+        "schema": 1,
+        "start": {
+          "available": true,
+          "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+          "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+          "source_sha256": "49240da3e32e476849edd15539195cc1bf65304d2630df4e62c2e215803d46e0",
+          "complete": true,
+          "file_count": 10066,
+          "bytes": 922247209,
+          "bytes_hashed": 922247209,
+          "seconds": 2.9866
+        },
+        "end": {
+          "available": true,
+          "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+          "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "complete": true,
+          "file_count": 10067,
+          "bytes": 922247229,
+          "bytes_hashed": 922247229,
+          "seconds": 1.1073
+        },
+        "status": "prepared",
+        "reusable": true,
+        "manifests": {
+          "start": {
+            "path": "source-files-start.jsonl",
+            "sha256": "312f71da812e14616b955f0410ab6a3617694413cd7ebca41b24ecff0bf96b2a"
+          },
+          "end": {
+            "path": "source-files-end.jsonl",
+            "sha256": "199d1549a5d6c1408136eeda1913ba0b02302452699924d4193a8aea86794b67"
+          }
+        },
+        "observations": [
+          {
+            "after": "selection",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "49240da3e32e476849edd15539195cc1bf65304d2630df4e62c2e215803d46e0",
+              "complete": true,
+              "file_count": 10066,
+              "bytes": 922247209,
+              "bytes_hashed": 0,
+              "seconds": 0.3524
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "source_contracts",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "49240da3e32e476849edd15539195cc1bf65304d2630df4e62c2e215803d46e0",
+              "complete": true,
+              "file_count": 10066,
+              "bytes": 922247209,
+              "bytes_hashed": 0,
+              "seconds": 0.3578
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "import",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 20,
+              "seconds": 0.5201
+            },
+            "changes": [
+              {
+                "path": "tests/tribal_economy_current_schema_test.gd.uid",
+                "kind": "content_or_membership",
+                "before": null,
+                "after": {
+                  "path": "tests/tribal_economy_current_schema_test.gd.uid",
+                  "kind": "file",
+                  "executable": false,
+                  "bytes": 20,
+                  "sha256": "b2ad7b4c7d49fb2020860c85ec1ee11e707a4f5c29bf87f8e61c5a0ae1af90e1",
+                  "godot_uid": true,
+                  "tracked": false
+                }
+              }
+            ],
+            "git_changes": [],
+            "status": "import_preparation"
+          },
+          {
+            "after": "art_sources",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3792
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "tribal_economy_current_schema_test",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3127
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "field_plow_test",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3426
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "tribal_progression_test",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3241
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "village_work_snapshot_test",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.4011
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "save_participants_test",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.353
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "finish",
+            "source": {
+              "available": true,
+              "commit": "d6456b9e1890c7ce5b9f623caedfb1e694769d0b",
+              "tree": "1780bf7d438d0b2fe4b7b2497fa7d3cd5c7a0a1e",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "c8d63f2fbafcb90ce34d0a5f6fb77be05fe218267cd841035104bdc112124a95",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 922247229,
+              "seconds": 1.1073
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          }
+        ],
+        "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+      },
+      "change_plan": null,
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.115,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4/tools/check_validation_contracts.py",
+            "--project",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--output",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4-economy-focused1/contracts.json"
+          ],
+          "log_sha256": "5a5e08ff811065166f49f70a546c614c5843d78d9ee4a034b37543adb9072b76",
+          "process_passed": true,
+          "source_sha256": "49240da3e32e476849edd15539195cc1bf65304d2630df4e62c2e215803d46e0",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 8.216,
+          "command": [
+            "/tmp/voxelverse-validation-editor-2m0pvjii/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--import"
+          ],
+          "log_sha256": "bfb8266d79403e5ea40181a99fb0fd4601a4e6b51b7b86df39cd376867c911b1",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "import_preparation"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.642,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4/tools/art/export_benchmark_source.py",
+            "--check"
+          ],
+          "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_economy_current_schema_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.871,
+          "command": [
+            "/tmp/voxelverse-validation-editor-2m0pvjii/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--script",
+            "res://tests/tribal_economy_current_schema_test.gd"
+          ],
+          "log_sha256": "85718ac9401b38b3a33f3368196d8898bd0267c8deea8035e1226babefbeb46a",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "field_plow_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.732,
+          "command": [
+            "/tmp/voxelverse-validation-editor-2m0pvjii/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--script",
+            "res://tests/field_plow_test.gd"
+          ],
+          "log_sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_progression_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.873,
+          "command": [
+            "/tmp/voxelverse-validation-editor-2m0pvjii/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--script",
+            "res://tests/tribal_progression_test.gd"
+          ],
+          "log_sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "village_work_snapshot_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.378,
+          "command": [
+            "/tmp/voxelverse-validation-editor-2m0pvjii/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--script",
+            "res://tests/village_work_snapshot_test.gd"
+          ],
+          "log_sha256": "0ea68114e7304b1e9bfd04b6c256abae42cd4b9d8fabf4ba415dd9796167d62d",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "save_participants_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.88,
+          "command": [
+            "/tmp/voxelverse-validation-editor-2m0pvjii/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--script",
+            "res://tests/save_participants_test.gd"
+          ],
+          "log_sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "prepared",
+          "reusable_source": true
+        }
+      ]
+    },
+    "run9-d4-economy-ready": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+        "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+        "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+        "complete": true,
+        "file_count": 10067,
+        "bytes": 922247229,
+        "bytes_hashed": 922247229,
+        "seconds": 1.1217
+      },
+      "passed": true,
+      "execution": "headless_source_project",
+      "selected_tests": [
+        "tribal_economy_current_schema_test"
+      ],
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "user_data": "isolated_per_check"
+      },
+      "provenance": {
+        "schema": 1,
+        "start": {
+          "available": true,
+          "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+          "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "complete": true,
+          "file_count": 10067,
+          "bytes": 922247229,
+          "bytes_hashed": 922247229,
+          "seconds": 1.1217
+        },
+        "end": {
+          "available": true,
+          "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+          "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "complete": true,
+          "file_count": 10067,
+          "bytes": 922247229,
+          "bytes_hashed": 922247229,
+          "seconds": 1.099
+        },
+        "status": "stable",
+        "reusable": true,
+        "manifests": {
+          "start": {
+            "path": "source-files-start.jsonl",
+            "sha256": "a08c851e2f1b2de7fc2cf693ca3f4513a0cbc2d41c05ae02d802ce3cd4e8c4c6"
+          },
+          "end": {
+            "path": "source-files-end.jsonl",
+            "sha256": "a08c851e2f1b2de7fc2cf693ca3f4513a0cbc2d41c05ae02d802ce3cd4e8c4c6"
+          }
+        },
+        "observations": [
+          {
+            "after": "selection",
+            "source": {
+              "available": true,
+              "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+              "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3481
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "source_contracts",
+            "source": {
+              "available": true,
+              "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+              "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.4431
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "import",
+            "source": {
+              "available": true,
+              "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+              "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3634
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "art_sources",
+            "source": {
+              "available": true,
+              "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+              "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3268
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "tribal_economy_current_schema_test",
+            "source": {
+              "available": true,
+              "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+              "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 0,
+              "seconds": 0.3245
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "finish",
+            "source": {
+              "available": true,
+              "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+              "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+              "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+              "complete": true,
+              "file_count": 10067,
+              "bytes": 922247229,
+              "bytes_hashed": 922247229,
+              "seconds": 1.099
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          }
+        ],
+        "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+      },
+      "change_plan": null,
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.224,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4/tools/check_validation_contracts.py",
+            "--project",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--output",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4-economy-ready/contracts.json"
+          ],
+          "log_sha256": "5a5e08ff811065166f49f70a546c614c5843d78d9ee4a034b37543adb9072b76",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.084,
+          "command": [
+            "/tmp/voxelverse-validation-editor-aa901fhc/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--import"
+          ],
+          "log_sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.381,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4/tools/art/export_benchmark_source.py",
+            "--check"
+          ],
+          "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_economy_current_schema_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.926,
+          "command": [
+            "/tmp/voxelverse-validation-editor-aa901fhc/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--script",
+            "res://tests/tribal_economy_current_schema_test.gd"
+          ],
+          "log_sha256": "85718ac9401b38b3a33f3368196d8898bd0267c8deea8035e1226babefbeb46a",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    "run9-epoch-focused5": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+        "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+        "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+        "complete": true,
+        "file_count": 10089,
+        "bytes": 922388434,
+        "bytes_hashed": 922388434,
+        "seconds": 4.7559
+      },
+      "passed": true,
+      "execution": "headless_source_project",
+      "selected_tests": [
+        "tribal_economy_current_schema_test",
+        "medieval_phase_handoff_test",
+        "save_schema10_layout_test",
+        "body_identity_test",
+        "save_participants_test",
+        "save_slots_test",
+        "phase_handoff_test",
+        "development_path_test",
+        "tribal_progression_test",
+        "village_work_snapshot_test",
+        "field_plow_test",
+        "local_path_model_test",
+        "local_path_geometry_test"
+      ],
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "user_data": "isolated_per_check"
+      },
+      "provenance": {
+        "schema": 1,
+        "start": {
+          "available": true,
+          "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+          "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "complete": true,
+          "file_count": 10089,
+          "bytes": 922388434,
+          "bytes_hashed": 922388434,
+          "seconds": 4.7559
+        },
+        "end": {
+          "available": true,
+          "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+          "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "complete": true,
+          "file_count": 10089,
+          "bytes": 922388434,
+          "bytes_hashed": 922388434,
+          "seconds": 1.3416
+        },
+        "status": "stable",
+        "reusable": true,
+        "manifests": {
+          "start": {
+            "path": "source-files-start.jsonl",
+            "sha256": "67f2d486d0b87e24254ec75c2213e76da8a17d226ae022f647bd04250fb8abf9"
+          },
+          "end": {
+            "path": "source-files-end.jsonl",
+            "sha256": "67f2d486d0b87e24254ec75c2213e76da8a17d226ae022f647bd04250fb8abf9"
+          }
+        },
+        "observations": [
+          {
+            "after": "selection",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3893
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "source_contracts",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.4925
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "import",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.44
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "art_sources",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3843
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "tribal_economy_current_schema_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3365
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "medieval_phase_handoff_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3315
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "save_schema10_layout_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3237
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "body_identity_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3537
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "save_participants_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3412
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "save_slots_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3429
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "phase_handoff_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3701
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "development_path_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3521
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "tribal_progression_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3406
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "village_work_snapshot_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3734
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "field_plow_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3899
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "local_path_model_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3543
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "local_path_geometry_test",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 0,
+              "seconds": 0.3209
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          },
+          {
+            "after": "finish",
+            "source": {
+              "available": true,
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "tracked_worktree_dirty": false,
+              "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "complete": true,
+              "file_count": 10089,
+              "bytes": 922388434,
+              "bytes_hashed": 922388434,
+              "seconds": 1.3416
+            },
+            "changes": [],
+            "git_changes": [],
+            "status": "unchanged"
+          }
+        ],
+        "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+      },
+      "change_plan": null,
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.165,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch/tools/check_validation_contracts.py",
+            "--project",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--output",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch-focused5/contracts.json"
+          ],
+          "log_sha256": "7835658a97607c1b923d963daac89bd2f26cc590af5eaa019239ee32b72418fe",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 9.611,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--import"
+          ],
+          "log_sha256": "bfb8266d79403e5ea40181a99fb0fd4601a4e6b51b7b86df39cd376867c911b1",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.282,
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch/tools/art/export_benchmark_source.py",
+            "--check"
+          ],
+          "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_economy_current_schema_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.971,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/tribal_economy_current_schema_test.gd"
+          ],
+          "log_sha256": "1854913ab05c983441507b551360fd09fb4c84ffb8ec3b4547211045ac118df8",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "medieval_phase_handoff_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.871,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/medieval_phase_handoff_test.gd"
+          ],
+          "log_sha256": "001141899d7deb46015c5ddd892330d923c394caeee2f4e4dcc082b7f82adfa3",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "save_schema10_layout_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.77,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/save_schema10_layout_test.gd"
+          ],
+          "log_sha256": "797880bb39efb4a82de37e3d6e128fc0e6a9cd8a9760a1fc6135824ab82ffa1d",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "body_identity_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.725,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/body_identity_test.gd"
+          ],
+          "log_sha256": "f91db79f85df1d545c8dd7b798bf227b2bf757deefe99fdd3095402b9e6ec08b",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "save_participants_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.825,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/save_participants_test.gd"
+          ],
+          "log_sha256": "5fb16a74fc2f0aeab90b49c8d9e5b69be6fde731b0c4398e8ed5e7baf5eff8bb",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "save_slots_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.972,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/save_slots_test.gd"
+          ],
+          "log_sha256": "fdc1905d42ac5e849f0060f11960c8f536ae7954df04abdc8bcaa1983d1eb6c6",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "phase_handoff_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 10.266,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/phase_handoff_test.gd"
+          ],
+          "log_sha256": "20c4e888571f44ef78febfcb1abdaada32af2821b6819ae647533a9e8925faf5",
+          "contract": "campaign",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "development_path_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.783,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/development_path_test.gd"
+          ],
+          "log_sha256": "b3290a894fd7eee9e223f6256615ccba80ebd63ce90a6cbdcb5608753c58de60",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_progression_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.77,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/tribal_progression_test.gd"
+          ],
+          "log_sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "village_work_snapshot_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.276,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/village_work_snapshot_test.gd"
+          ],
+          "log_sha256": "460f971a8cbd2c71d36794e36c9b2faa632be09009bc8a676de0976396ca84b5",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "field_plow_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.979,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/field_plow_test.gd"
+          ],
+          "log_sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "local_path_model_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.631,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/local_path_model_test.gd"
+          ],
+          "log_sha256": "074dc84ca5a5f447a6e3e565a6c4846054d9275862bff8fab8b5448df6760e64",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "local_path_geometry_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 1.67,
+          "command": [
+            "/tmp/voxelverse-validation-editor-epksyr39/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--verbose",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--script",
+            "res://tests/local_path_geometry_test.gd"
+          ],
+          "log_sha256": "4b9fbc44e3228eca445c7b900fe132bfb87f3be1d7071b072220402a724b49e0",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    }
+  },
+  "source_scope": "D4negative841/34c/ee8 distinct from D4focused d645/1780 initial49240da3 ->9670380b afterUIDgeneration, exactreadyb852/9d9c/public5b0aba9670380b. Epoch7d8c/57d63/public9e9039/source8e5aae96 preservedseparately. No fullsourceworktrees/.godot or largepayloadduplication.",
+  "files": [
+    {
+      "path": "run9-d4-economy-focused1/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run9-d4-economy-focused1/contracts.json",
+      "bytes": 3869,
+      "sha256": "f76c3175fbf083031377fe2fb3e35ce9a236d8b4f48152cf86e8ba85d186ba72"
+    },
+    {
+      "path": "run9-d4-economy-focused1/field_plow_test.log",
+      "bytes": 18325,
+      "sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33"
+    },
+    {
+      "path": "run9-d4-economy-focused1/import.log",
+      "bytes": 27550,
+      "sha256": "bfb8266d79403e5ea40181a99fb0fd4601a4e6b51b7b86df39cd376867c911b1"
+    },
+    {
+      "path": "run9-d4-economy-focused1/results.json",
+      "bytes": 16033,
+      "sha256": "e41425dcf7f06e3ef23f8f598d48adf81749fefeb1cc9c6201acbe633648860f"
+    },
+    {
+      "path": "run9-d4-economy-focused1/run-owner.json",
+      "bytes": 45,
+      "sha256": "6364b55f7f5d7985b5ec71d27c796617d7b5a6c13b06427beb5b99404d8446ca"
+    },
+    {
+      "path": "run9-d4-economy-focused1/run-start.json",
+      "bytes": 681,
+      "sha256": "09582a6ea166f909d338e8e6039afb095182c14dd2552a01397f11a54c9058e1"
+    },
+    {
+      "path": "run9-d4-economy-focused1/save_participants_test.log",
+      "bytes": 36220,
+      "sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05"
+    },
+    {
+      "path": "run9-d4-economy-focused1/source-files-end.jsonl",
+      "bytes": 2125830,
+      "sha256": "199d1549a5d6c1408136eeda1913ba0b02302452699924d4193a8aea86794b67"
+    },
+    {
+      "path": "run9-d4-economy-focused1/source-files-start.jsonl",
+      "bytes": 2125618,
+      "sha256": "312f71da812e14616b955f0410ab6a3617694413cd7ebca41b24ecff0bf96b2a"
+    },
+    {
+      "path": "run9-d4-economy-focused1/source_contracts.log",
+      "bytes": 168,
+      "sha256": "5a5e08ff811065166f49f70a546c614c5843d78d9ee4a034b37543adb9072b76"
+    },
+    {
+      "path": "run9-d4-economy-focused1/tribal_economy_current_schema_test.log",
+      "bytes": 18114,
+      "sha256": "85718ac9401b38b3a33f3368196d8898bd0267c8deea8035e1226babefbeb46a"
+    },
+    {
+      "path": "run9-d4-economy-focused1/tribal_progression_test.log",
+      "bytes": 18042,
+      "sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d"
+    },
+    {
+      "path": "run9-d4-economy-focused1/village_work_snapshot_test.log",
+      "bytes": 18420,
+      "sha256": "0ea68114e7304b1e9bfd04b6c256abae42cd4b9d8fabf4ba415dd9796167d62d"
+    },
+    {
+      "path": "run9-d4-economy-focused1-host.jsonl",
+      "bytes": 50374,
+      "sha256": "579da1cdf0d1189104723be89eda608b25dc58dcb5f0d0a68a9fee42fc5bc54c"
+    },
+    {
+      "path": "run9-d4-economy-negative-runner.py",
+      "bytes": 4973,
+      "sha256": "7869eb67e6776b93d4dde2dad55adca648ec62c6f10d42239d81e4e8a5ba6c72"
+    },
+    {
+      "path": "run9-d4-economy-negative1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/logs/godot.log",
+      "bytes": 18882,
+      "sha256": "5123df8e53d85674d5784fb34c4bd35e18e68c2628a4e275aa34d78d0dfa23dd"
+    },
+    {
+      "path": "run9-d4-economy-negative1/manifest.json",
+      "bytes": 3746,
+      "sha256": "ebafd940f7d6401893bb2377fd035bd008477b90cb4dbe68a69a8024a977f3d1"
+    },
+    {
+      "path": "run9-d4-economy-negative1/native-filtered.log",
+      "bytes": 19031,
+      "sha256": "75d1d84eb3308af68d15a2aba8130a5cbcdadf151478966dc4154f8bc9b2ac79"
+    },
+    {
+      "path": "run9-d4-economy-negative1/native.log",
+      "bytes": 19031,
+      "sha256": "75d1d84eb3308af68d15a2aba8130a5cbcdadf151478966dc4154f8bc9b2ac79"
+    },
+    {
+      "path": "run9-d4-economy-negative1/run-start.json",
+      "bytes": 681,
+      "sha256": "47a17041d9f074028c94732ba417e83691ad62c115bbd4507f2343087ab51741"
+    },
+    {
+      "path": "run9-d4-economy-negative1/source-files-end.jsonl",
+      "bytes": 2125426,
+      "sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+    },
+    {
+      "path": "run9-d4-economy-negative1/source-files-start.jsonl",
+      "bytes": 2125426,
+      "sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+    },
+    {
+      "path": "run9-d4-economy-negative1-host.jsonl",
+      "bytes": 10672,
+      "sha256": "3f5164ec3b9000e432b2b94d7d2a558a89a40fe7d460cc967587ec729ed0a021"
+    },
+    {
+      "path": "run9-d4-economy-prepared/core/progression/tribal_economy_progress.gd",
+      "bytes": 8594,
+      "sha256": "70710c676ad9325b8e926d9f5d986339c13cd1a2ed565cf088fc26820e0d49fe"
+    },
+    {
+      "path": "run9-d4-economy-prepared/d4-economy-schema7.patch",
+      "bytes": 6716,
+      "sha256": "7e9453c963757745567d6005e99762c766430134c8fa8df85c90ff8dd90968d5"
+    },
+    {
+      "path": "run9-d4-economy-prepared/manifest.json",
+      "bytes": 1165,
+      "sha256": "e99a512ad3537a3debe1fa4ab342c6554c3b6f02dd4084c9bf9ca7ef28ab2e99"
+    },
+    {
+      "path": "run9-d4-economy-prepared/standalone_schema7_regression.gd",
+      "bytes": 5362,
+      "sha256": "96e6516cc163a03448902601109637cc6baadbe3dad28969d06033e1ea64f69e"
+    },
+    {
+      "path": "run9-d4-economy-prepared/tests/tribal_economy_current_schema_test.gd",
+      "bytes": 5362,
+      "sha256": "96e6516cc163a03448902601109637cc6baadbe3dad28969d06033e1ea64f69e"
+    },
+    {
+      "path": "run9-d4-economy-ready/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run9-d4-economy-ready/contracts.json",
+      "bytes": 3869,
+      "sha256": "7ca161b3c998b1a5220a480142e573141a2df88177ee26c6f75329dd10d779a0"
+    },
+    {
+      "path": "run9-d4-economy-ready/import.log",
+      "bytes": 27273,
+      "sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f"
+    },
+    {
+      "path": "run9-d4-economy-ready/results.json",
+      "bytes": 9650,
+      "sha256": "0faec007f0f9742af2a6158ce67c582e465bb701c27092b6b1a577d948c812dd"
+    },
+    {
+      "path": "run9-d4-economy-ready/run-owner.json",
+      "bytes": 46,
+      "sha256": "46a2fe7f9512533f567adb12df011f41b1101a987a154f0fa5a84cfb6b0640db"
+    },
+    {
+      "path": "run9-d4-economy-ready/run-start.json",
+      "bytes": 681,
+      "sha256": "c5b98fa95baabf998c03165bf3438b3c10af38af7d3cc3790b1c8b250376cb47"
+    },
+    {
+      "path": "run9-d4-economy-ready/source-files-end.jsonl",
+      "bytes": 2125829,
+      "sha256": "a08c851e2f1b2de7fc2cf693ca3f4513a0cbc2d41c05ae02d802ce3cd4e8c4c6"
+    },
+    {
+      "path": "run9-d4-economy-ready/source-files-start.jsonl",
+      "bytes": 2125829,
+      "sha256": "a08c851e2f1b2de7fc2cf693ca3f4513a0cbc2d41c05ae02d802ce3cd4e8c4c6"
+    },
+    {
+      "path": "run9-d4-economy-ready/source_contracts.log",
+      "bytes": 168,
+      "sha256": "5a5e08ff811065166f49f70a546c614c5843d78d9ee4a034b37543adb9072b76"
+    },
+    {
+      "path": "run9-d4-economy-ready/tribal_economy_current_schema_test.log",
+      "bytes": 18114,
+      "sha256": "85718ac9401b38b3a33f3368196d8898bd0267c8deea8035e1226babefbeb46a"
+    },
+    {
+      "path": "run9-d4-economy-ready-host.jsonl",
+      "bytes": 23093,
+      "sha256": "87caa0f346199c15d78863dd7648fbdd69c53b5aca432388009ab77d0d749609"
+    },
+    {
+      "path": "run9-epoch-earn-prepared/earn_m6_build_stage.gd",
+      "bytes": 6676,
+      "sha256": "b2742abc6c92b0de299c554e4a7e546c5173c2fb75ed421d6afd8dea4b2233d1"
+    },
+    {
+      "path": "run9-epoch-earn-prepared/manifest.json",
+      "bytes": 296,
+      "sha256": "9c55291da83220c44e659c508bcbcb1313cb861d8bc63f4a007d5ccb2faf5179"
+    },
+    {
+      "path": "run9-epoch-earn-prepared/public-api-and-resume.txt",
+      "bytes": 3269,
+      "sha256": "71024615459b343a24b4ee51fef1b2451c07edb72007e238a95755a552eff0ee"
+    },
+    {
+      "path": "run9-epoch-economy-prepared/base.txt",
+      "bytes": 41,
+      "sha256": "ab72295884d822b716179a87530cf9cc305c782b848cb70961e1bfac3cd93e51"
+    },
+    {
+      "path": "run9-epoch-economy-prepared/core/progression/tribal_economy_progress.gd",
+      "bytes": 8594,
+      "sha256": "70710c676ad9325b8e926d9f5d986339c13cd1a2ed565cf088fc26820e0d49fe"
+    },
+    {
+      "path": "run9-epoch-economy-prepared/economy-current-schema.patch",
+      "bytes": 7209,
+      "sha256": "25f052b7925df8a4b0c38ef2f9d8418dc37c9b472361a54a8e9a533355d297a0"
+    },
+    {
+      "path": "run9-epoch-economy-prepared/manifest.json",
+      "bytes": 615,
+      "sha256": "6b5d3d07059a7ceced8e12d4f5a9bf87c0a78195fbf1ab8a386ceba4c9630ef8"
+    },
+    {
+      "path": "run9-epoch-economy-prepared/tests/tribal_economy_current_schema_test.gd",
+      "bytes": 5847,
+      "sha256": "2c68ea3c773da2bc65bd9e0eed66c31b0e2cc4f8d7a4c614b2969b7ab12ec59e"
+    },
+    {
+      "path": "run9-epoch-focused5/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run9-epoch-focused5/body_identity_test.log",
+      "bytes": 19034,
+      "sha256": "f91db79f85df1d545c8dd7b798bf227b2bf757deefe99fdd3095402b9e6ec08b"
+    },
+    {
+      "path": "run9-epoch-focused5/contracts.json",
+      "bytes": 3869,
+      "sha256": "467dfbd57bdf82b6382eb317548c6ccb32139b32ce3c096bfb473db1e1dc88a4"
+    },
+    {
+      "path": "run9-epoch-focused5/development_path_test.log",
+      "bytes": 19349,
+      "sha256": "b3290a894fd7eee9e223f6256615ccba80ebd63ce90a6cbdcb5608753c58de60"
+    },
+    {
+      "path": "run9-epoch-focused5/field_plow_test.log",
+      "bytes": 18325,
+      "sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33"
+    },
+    {
+      "path": "run9-epoch-focused5/import.log",
+      "bytes": 27550,
+      "sha256": "bfb8266d79403e5ea40181a99fb0fd4601a4e6b51b7b86df39cd376867c911b1"
+    },
+    {
+      "path": "run9-epoch-focused5/local_path_geometry_test.log",
+      "bytes": 18109,
+      "sha256": "4b9fbc44e3228eca445c7b900fe132bfb87f3be1d7071b072220402a724b49e0"
+    },
+    {
+      "path": "run9-epoch-focused5/local_path_model_test.log",
+      "bytes": 19339,
+      "sha256": "074dc84ca5a5f447a6e3e565a6c4846054d9275862bff8fab8b5448df6760e64"
+    },
+    {
+      "path": "run9-epoch-focused5/medieval_phase_handoff_test.log",
+      "bytes": 18100,
+      "sha256": "001141899d7deb46015c5ddd892330d923c394caeee2f4e4dcc082b7f82adfa3"
+    },
+    {
+      "path": "run9-epoch-focused5/phase_handoff_test.log",
+      "bytes": 23748,
+      "sha256": "20c4e888571f44ef78febfcb1abdaada32af2821b6819ae647533a9e8925faf5"
+    },
+    {
+      "path": "run9-epoch-focused5/results.json",
+      "bytes": 27145,
+      "sha256": "e4af6bb448b9957643dbae70bb990c68d90d8f17f7384fc9205c4b0946462d91"
+    },
+    {
+      "path": "run9-epoch-focused5/run-owner.json",
+      "bytes": 46,
+      "sha256": "6100521d97c4c9c133258934e618d36928dd03b2870500a919ed38505532bc28"
+    },
+    {
+      "path": "run9-epoch-focused5/run-start.json",
+      "bytes": 681,
+      "sha256": "bb4c6f0cc25ceb89f8f85d7ffc58a5cf124cf77fe8ac1ba89852f6ef782ad3c5"
+    },
+    {
+      "path": "run9-epoch-focused5/save_participants_test.log",
+      "bytes": 36220,
+      "sha256": "5fb16a74fc2f0aeab90b49c8d9e5b69be6fde731b0c4398e8ed5e7baf5eff8bb"
+    },
+    {
+      "path": "run9-epoch-focused5/save_schema10_layout_test.log",
+      "bytes": 18162,
+      "sha256": "797880bb39efb4a82de37e3d6e128fc0e6a9cd8a9760a1fc6135824ab82ffa1d"
+    },
+    {
+      "path": "run9-epoch-focused5/save_slots_test.log",
+      "bytes": 21054,
+      "sha256": "fdc1905d42ac5e849f0060f11960c8f536ae7954df04abdc8bcaa1983d1eb6c6"
+    },
+    {
+      "path": "run9-epoch-focused5/source-files-end.jsonl",
+      "bytes": 2130045,
+      "sha256": "67f2d486d0b87e24254ec75c2213e76da8a17d226ae022f647bd04250fb8abf9"
+    },
+    {
+      "path": "run9-epoch-focused5/source-files-start.jsonl",
+      "bytes": 2130045,
+      "sha256": "67f2d486d0b87e24254ec75c2213e76da8a17d226ae022f647bd04250fb8abf9"
+    },
+    {
+      "path": "run9-epoch-focused5/source_contracts.log",
+      "bytes": 168,
+      "sha256": "7835658a97607c1b923d963daac89bd2f26cc590af5eaa019239ee32b72418fe"
+    },
+    {
+      "path": "run9-epoch-focused5/tribal_economy_current_schema_test.log",
+      "bytes": 18115,
+      "sha256": "1854913ab05c983441507b551360fd09fb4c84ffb8ec3b4547211045ac118df8"
+    },
+    {
+      "path": "run9-epoch-focused5/tribal_progression_test.log",
+      "bytes": 18042,
+      "sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d"
+    },
+    {
+      "path": "run9-epoch-focused5/village_work_snapshot_test.log",
+      "bytes": 18420,
+      "sha256": "460f971a8cbd2c71d36794e36c9b2faa632be09009bc8a676de0976396ca84b5"
+    },
+    {
+      "path": "run9-epoch-focused5-host.jsonl",
+      "bytes": 109369,
+      "sha256": "efddb7d8ac6d1855022afcf985fe9abcc45dab3915d32c301519595c38a91e9d"
+    }
+  ]
+}

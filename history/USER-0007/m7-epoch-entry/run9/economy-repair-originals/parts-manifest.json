@@ -1,0 +1,51 @@
+{
+  "archive": "run9-economy-repair-originals.tar.gz",
+  "bytes": 4000648,
+  "sha256": "3e05950676af6e4b657fde878c3d7c866fffab27b088fedc275b568e7f1af045",
+  "files_count": 72,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-economy-repair-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "6c70a29f9eca20090684ec29452f3f64da2a6ada4b7fb942503215b152320eb1",
+      "git_blob_sha": "439fd2db695c6005390cfb973511afed8917cdc9"
+    },
+    {
+      "index": 2,
+      "path": "run9-economy-repair-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "d9f58469b433585b0f36d508ef47a30e43d6c75a2d042bcde7de12a8c99d7a10",
+      "git_blob_sha": "55541493491a8be968e69a832700141561a9a7c1"
+    },
+    {
+      "index": 3,
+      "path": "run9-economy-repair-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "45082476b26465174fe70391bfd7dd7a4d644f7b7d18a6e2d4bf78ebb1549a71",
+      "git_blob_sha": "987b2119577fbb9c28f41c23a6fc64f8567bce80"
+    },
+    {
+      "index": 4,
+      "path": "run9-economy-repair-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "d6b73c3174184d80ddc02359c4c10ed281173208fd7f2924b35b6ec7e6bbb1a0",
+      "git_blob_sha": "4ec6ebe3670014d00b3228e25174f3e86486aa50"
+    },
+    {
+      "index": 5,
+      "path": "run9-economy-repair-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "cba44ccc200f53d7c4289e024b940efc9837abc0890bb4597f7d9a5a395aed36",
+      "git_blob_sha": "af0a09eeff3cd7fb5b6833a9b32d34b863a1885b"
+    },
+    {
+      "index": 6,
+      "path": "run9-economy-repair-originals-parts/part-06.bin",
+      "bytes": 500648,
+      "sha256": "b912da2c4b9c3a885fc75f48cbc6444c9ca1cce481c81f92e808f475108e14c6",
+      "git_blob_sha": "6cd8cbb662498fc02bb1f6e04197d2426dbd040e"
+    }
+  ],
+  "scope": "Economyrepair unit/model/format prerequisite originals ONLY. OldD4actual2.453negative preserved(3lostprofessions/supplyassertions,nofixtureerror). Narrow2line3..Tribe.SCHEMA schema7 repair unchangedconditions. D4focused5FachPASS afterimportUIDsource9670380b then exactfrozenReadyimport7.084/regression1.926PASS. EpochALL13FachPASS/import9.611/art4.282 withactualpaidField7+Path8evidence/future9reject. No newworld/nativephase2/publicplayability/hardwareacceptance."
+}
