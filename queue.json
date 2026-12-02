@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 241,
+  "revision": 242,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3145,6 +3145,12 @@
             "sha256": "d3f9fb5c527f94a5009728ffa3b2ce4bc58ae9726a38544dc1f360259dc393a8",
             "bytes": 11833791,
             "members": 2390
+          },
+          "visual_review": {
+            "views": 4,
+            "inspected_individually": true,
+            "targeted_result": "DE/EN plowcontrols/costs/fiveactions visible withinpanel. Completedboth8/8+25%; partialviews0/8alone do notprove quantitativepartialwork. Actualcheckpoint/coldlogindependent.",
+            "remaining": "ExistingGermanhistoricalactionfooterremainsinEN; darknightworldandcrowdedworldlabelsnotgraphical/targetPCacceptance. M10 localization/usabilitygap."
           }
         },
         "d4_field1_reader2": {
@@ -3307,7 +3313,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:56:31Z",
+    "updated_at": "2026-12-02T04:56:54Z",
     "last_projection_revision": 205
   }
 }
