@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 263,
+  "revision": 264,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -4048,7 +4048,14 @@
           "harness_sha256": "a870dcde862874a76f6225fc12583e5091accebe5023fd9d3a93de7963bb27c4",
           "helper_originals_and_copies_unchanged": true,
           "images": {},
-          "diagnosis": "ActualTitlebootstrappassed/worldloaded, thenoriginal45s predicate is_active&&medieval_runtime_available stayedfalse. Warm81.737/total82.096exit1/notimedout; noUI/capture/phase2. ExactfalseguardNOTYETknown, don'tassumephysics/rendering/harness/product. Nextreadonlyallpreconditiondiagnostic underunchangedguards. Originalall6inputunchanged."
+          "diagnosis": "ActualTitlebootstrappassed/worldloaded, thenoriginal45s predicate is_active&&medieval_runtime_available stayedfalse. Warm81.737/total82.096exit1/notimedout; noUI/capture/phase2. ExactfalseguardNOTYETknown, don'tassumephysics/rendering/harness/product. Nextreadonlyallpreconditiondiagnostic underunchangedguards. Originalall6inputunchanged.",
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/visible2-negative-originals",
+            "sha256": "afa6a346a880535c0b2f72aeafb7ea5d89fa078f4c79317850c71de1da0cdff2",
+            "bytes": 11682606,
+            "members": 3900,
+            "full_profile": 3880
+          }
         }
       },
       "native_counterexample": {
@@ -4125,7 +4132,8 @@
             "exit_code": 124,
             "fingerprint": "No actual partial plow work BEFORE weatherprobe; PLOW_GROUND; then secondary restoredweather0→0 assertion. PLOW_GROUND conflatesfloor/settle/blade/drawbar/targetdry; NOTevidenceofwetweather. Needread-onlytelemetrysubcausebeforeholdresetscell. No unchangedCIretry/timeoutwaiver.",
             "originals": "history/USER-0007/d4/run9/current5b-ci-source6-originals"
-          }
+          },
+          "next_step": "Actualcurrentb852/9d9/967warmdiagnostic1inprogress, exactoriginalpublicsetup/45ssoilpartial/420outer, pre-controllerreadonlyfloor/blade/socket/ray/target/water/weather telemetry. Firstdiagnostic run, notfullsuite/CIretry; outcomeUNVERIFIED."
         },
         {
           "pr": 302,
@@ -4187,7 +4195,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:47:32Z",
+    "updated_at": "2026-12-02T05:49:37Z",
     "last_projection_revision": 205
   }
 }
