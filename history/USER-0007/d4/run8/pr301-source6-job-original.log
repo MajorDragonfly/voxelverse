@@ -1,0 +1,484 @@
+﻿2026-12-02T00:36:20.8501637Z Current runner version: '2.338.2'
+2026-12-02T00:36:20.8520438Z ##[group]Runner Image Provisioner
+2026-12-02T00:36:20.8520990Z Hosted Compute Agent
+2026-12-02T00:36:20.8521327Z Version: 20261111.635
+2026-12-02T00:36:20.8521785Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T00:36:20.8522212Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T00:36:20.8522637Z Worker ID: {2fdaff5b-f353-421f-907a-0f86724e8012}
+2026-12-02T00:36:20.8523094Z Region: southcentralus
+2026-12-02T00:36:20.8523427Z Cloud: Azure
+2026-12-02T00:36:20.8523824Z ##[endgroup]
+2026-12-02T00:36:20.8524571Z ##[group]Operating System
+2026-12-02T00:36:20.8524955Z Ubuntu
+2026-12-02T00:36:20.8525276Z 26.04.1
+2026-12-02T00:36:20.8525581Z LTS
+2026-12-02T00:36:20.8525956Z ##[endgroup]
+2026-12-02T00:36:20.8526279Z ##[group]Runner Image
+2026-12-02T00:36:20.8526622Z Image: ubuntu-26.04
+2026-12-02T00:36:20.8527027Z Version: 20261122.9.1
+2026-12-02T00:36:20.8527738Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T00:36:20.8528663Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T00:36:20.8529383Z ##[endgroup]
+2026-12-02T00:36:20.8530310Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T00:36:20.8532045Z Contents: read
+2026-12-02T00:36:20.8532521Z Metadata: read
+2026-12-02T00:36:20.8533005Z ##[endgroup]
+2026-12-02T00:36:20.8534874Z Secret source: Actions
+2026-12-02T00:36:20.8535593Z Cache mode: write
+2026-12-02T00:36:20.8536271Z Prepare workflow directory
+2026-12-02T00:36:20.8794305Z Prepare all required actions
+2026-12-02T00:36:20.8838960Z Getting action download info
+2026-12-02T00:36:21.2524420Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T00:36:21.3147181Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T00:36:21.4842835Z Complete job name: source (6, field_plow_world_test, r32_10_state_signs_test, r32_15_settings_navigation_test, r32_2...
+2026-12-02T00:36:21.5433027Z ##[group]Run actions/checkout@v4
+2026-12-02T00:36:21.5433475Z with:
+2026-12-02T00:36:21.5433738Z   repository: MajorDragonfly/voxelverse
+2026-12-02T00:36:21.5435998Z   token: ***
+2026-12-02T00:36:21.5436246Z   ssh-strict: true
+2026-12-02T00:36:21.5436500Z   ssh-user: git
+2026-12-02T00:36:21.5436761Z   persist-credentials: true
+2026-12-02T00:36:21.5437043Z   clean: true
+2026-12-02T00:36:21.5437300Z   sparse-checkout-cone-mode: true
+2026-12-02T00:36:21.5437597Z   fetch-depth: 1
+2026-12-02T00:36:21.5437840Z   fetch-tags: false
+2026-12-02T00:36:21.5438091Z   show-progress: true
+2026-12-02T00:36:21.5438346Z   lfs: false
+2026-12-02T00:36:21.5438582Z   submodules: false
+2026-12-02T00:36:21.5438843Z   set-safe-directory: true
+2026-12-02T00:36:21.5439260Z   allow-unsafe-pr-checkout: false
+2026-12-02T00:36:21.5439628Z ##[endgroup]
+2026-12-02T00:36:21.7276846Z Syncing repository: MajorDragonfly/voxelverse
+2026-12-02T00:36:21.7278522Z ##[group]Getting Git version info
+2026-12-02T00:36:21.7279469Z Working directory is '/home/runner/work/voxelverse/voxelverse'
+2026-12-02T00:36:21.7280368Z [command]/usr/bin/git version
+2026-12-02T00:36:21.7290745Z git version 2.56.1
+2026-12-02T00:36:21.7303979Z ##[endgroup]
+2026-12-02T00:36:21.7315808Z Temporarily overriding HOME='/home/runner/work/_temp/1fe5b3a6-babd-430b-b951-cf7f4be0fff2' before making global git config changes
+2026-12-02T00:36:21.7317067Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T00:36:21.7320438Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/voxelverse/voxelverse
+2026-12-02T00:36:21.7446918Z Deleting the contents of '/home/runner/work/voxelverse/voxelverse'
+2026-12-02T00:36:21.7451154Z ##[group]Initializing the repository
+2026-12-02T00:36:21.7455330Z [command]/usr/bin/git init /home/runner/work/voxelverse/voxelverse
+2026-12-02T00:36:21.7546012Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T00:36:21.7547455Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T00:36:21.7548310Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T00:36:21.7548974Z hint: call:
+2026-12-02T00:36:21.7549421Z hint:
+2026-12-02T00:36:21.7549885Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T00:36:21.7550409Z hint:
+2026-12-02T00:36:21.7550900Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T00:36:21.7551703Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T00:36:21.7552365Z hint:
+2026-12-02T00:36:21.7552774Z hint: 	git branch -m <name>
+2026-12-02T00:36:21.7553193Z hint:
+2026-12-02T00:36:21.7553757Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T00:36:21.7554686Z Initialized empty Git repository in /home/runner/work/voxelverse/voxelverse/.git/
+2026-12-02T00:36:21.7566262Z [command]/usr/bin/git remote add origin https://github.com/MajorDragonfly/voxelverse
+2026-12-02T00:36:21.7659854Z ##[endgroup]
+2026-12-02T00:36:21.7660554Z ##[group]Disabling automatic garbage collection
+2026-12-02T00:36:21.7675935Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T00:36:21.7708963Z ##[endgroup]
+2026-12-02T00:36:21.7709696Z ##[group]Setting up auth
+2026-12-02T00:36:21.7714885Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T00:36:21.7752146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T00:36:21.8116175Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T00:36:21.8143981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T00:36:21.8372241Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T00:36:21.8402108Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T00:36:21.8621323Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T00:36:21.8654509Z ##[endgroup]
+2026-12-02T00:36:21.8660596Z ##[group]Fetching the repository
+2026-12-02T00:36:21.8661428Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0aeef463b2bac550a61fc61bf02c36dc7b1ad6e7:refs/remotes/pull/301/merge
+2026-12-02T00:36:31.7058368Z From https://github.com/MajorDragonfly/voxelverse
+2026-12-02T00:36:31.7059491Z  * [new ref]         0aeef463b2bac550a61fc61bf02c36dc7b1ad6e7 -> pull/301/merge
+2026-12-02T00:36:31.7061308Z ##[endgroup]
+2026-12-02T00:36:31.7061990Z ##[group]Determining the checkout info
+2026-12-02T00:36:31.7062794Z ##[endgroup]
+2026-12-02T00:36:31.7063219Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T00:36:31.7112115Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T00:36:31.7149667Z ##[group]Checking out the ref
+2026-12-02T00:36:31.7151316Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/301/merge
+2026-12-02T00:36:32.7454617Z Updating files:  56% (5643/10065)
+2026-12-02T00:36:32.7894297Z Updating files:  57% (5738/10065)
+2026-12-02T00:36:32.8083649Z Updating files:  58% (5838/10065)
+2026-12-02T00:36:32.8227840Z Updating files:  59% (5939/10065)
+2026-12-02T00:36:32.8275786Z Updating files:  60% (6039/10065)
+2026-12-02T00:36:32.8319561Z Updating files:  61% (6140/10065)
+2026-12-02T00:36:32.8362820Z Updating files:  62% (6241/10065)
+2026-12-02T00:36:32.8767195Z Updating files:  63% (6341/10065)
+2026-12-02T00:36:32.8920981Z Updating files:  64% (6442/10065)
+2026-12-02T00:36:32.8967297Z Updating files:  65% (6543/10065)
+2026-12-02T00:36:32.9156970Z Updating files:  66% (6643/10065)
+2026-12-02T00:36:32.9298119Z Updating files:  67% (6744/10065)
+2026-12-02T00:36:32.9452696Z Updating files:  68% (6845/10065)
+2026-12-02T00:36:32.9736825Z Updating files:  69% (6945/10065)
+2026-12-02T00:36:33.0526624Z Updating files:  70% (7046/10065)
+2026-12-02T00:36:33.1011271Z Updating files:  71% (7147/10065)
+2026-12-02T00:36:33.1357323Z Updating files:  72% (7247/10065)
+2026-12-02T00:36:33.1520624Z Updating files:  73% (7348/10065)
+2026-12-02T00:36:33.1759914Z Updating files:  74% (7449/10065)
+2026-12-02T00:36:33.1903641Z Updating files:  75% (7549/10065)
+2026-12-02T00:36:33.2107359Z Updating files:  76% (7650/10065)
+2026-12-02T00:36:33.2171024Z Updating files:  77% (7751/10065)
+2026-12-02T00:36:33.2385002Z Updating files:  78% (7851/10065)
+2026-12-02T00:36:33.3464594Z Updating files:  79% (7952/10065)
+2026-12-02T00:36:33.3547738Z Updating files:  80% (8052/10065)
+2026-12-02T00:36:33.3586111Z Updating files:  81% (8153/10065)
+2026-12-02T00:36:33.3628483Z Updating files:  82% (8254/10065)
+2026-12-02T00:36:33.3790193Z Updating files:  83% (8354/10065)
+2026-12-02T00:36:33.3828686Z Updating files:  84% (8455/10065)
+2026-12-02T00:36:33.3868018Z Updating files:  85% (8556/10065)
+2026-12-02T00:36:33.3909322Z Updating files:  86% (8656/10065)
+2026-12-02T00:36:33.3951593Z Updating files:  87% (8757/10065)
+2026-12-02T00:36:33.3986766Z Updating files:  88% (8858/10065)
+2026-12-02T00:36:33.4025849Z Updating files:  89% (8958/10065)
+2026-12-02T00:36:33.4063700Z Updating files:  90% (9059/10065)
+2026-12-02T00:36:33.4104162Z Updating files:  91% (9160/10065)
+2026-12-02T00:36:33.4144090Z Updating files:  92% (9260/10065)
+2026-12-02T00:36:33.4177486Z Updating files:  93% (9361/10065)
+2026-12-02T00:36:33.4216354Z Updating files:  94% (9462/10065)
+2026-12-02T00:36:33.4251110Z Updating files:  95% (9562/10065)
+2026-12-02T00:36:33.4285843Z Updating files:  96% (9663/10065)
+2026-12-02T00:36:33.4316296Z Updating files:  97% (9764/10065)
+2026-12-02T00:36:33.4353150Z Updating files:  98% (9864/10065)
+2026-12-02T00:36:33.4385145Z Updating files:  99% (9965/10065)
+2026-12-02T00:36:33.4385534Z Updating files: 100% (10065/10065)
+2026-12-02T00:36:33.4400288Z Updating files: 100% (10065/10065), done.
+2026-12-02T00:36:33.4455303Z Note: switching to 'refs/remotes/pull/301/merge'.
+2026-12-02T00:36:33.4455631Z 
+2026-12-02T00:36:33.4455815Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T00:36:33.4456264Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T00:36:33.4456731Z state without impacting any branches by switching back to a branch.
+2026-12-02T00:36:33.4457014Z 
+2026-12-02T00:36:33.4457193Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T00:36:33.4457641Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T00:36:33.4457969Z 
+2026-12-02T00:36:33.4458083Z   git switch -c <new-branch-name>
+2026-12-02T00:36:33.4458249Z 
+2026-12-02T00:36:33.4458429Z Or undo this operation with:
+2026-12-02T00:36:33.4458600Z 
+2026-12-02T00:36:33.4458686Z   git switch -
+2026-12-02T00:36:33.4458805Z 
+2026-12-02T00:36:33.4458997Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T00:36:33.4459458Z 
+2026-12-02T00:36:33.4459778Z HEAD is now at 0aeef46 Merge 56fbf9999eff6cbc66dfda2f5fdaa95d7b07f9b1 into fecb830042b8dec237b54d4b449d0fd00c1c76d7
+2026-12-02T00:36:33.4615640Z ##[endgroup]
+2026-12-02T00:36:33.4661267Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T00:36:33.4684443Z 0aeef463b2bac550a61fc61bf02c36dc7b1ad6e7
+2026-12-02T00:36:33.4967868Z Prepare all required actions
+2026-12-02T00:36:33.4968282Z Getting action download info
+2026-12-02T00:36:33.7040701Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-02T00:36:33.7775931Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-02T00:36:33.8890961Z ##[group]Run ./.github/actions/setup-godot-editor
+2026-12-02T00:36:33.8891311Z ##[endgroup]
+2026-12-02T00:36:33.8927814Z ##[start-action display=Run actions/setup-python@v5;id=engine.__actions_setup-python]
+2026-12-02T00:36:33.8986627Z ##[group]Run actions/setup-python@v5
+2026-12-02T00:36:33.8986782Z with:
+2026-12-02T00:36:33.8986902Z   python-version: 3.12
+2026-12-02T00:36:33.8987032Z   check-latest: false
+2026-12-02T00:36:33.8988355Z   token: ***
+2026-12-02T00:36:33.8988480Z   update-environment: true
+2026-12-02T00:36:33.8988625Z   allow-prereleases: false
+2026-12-02T00:36:33.8988756Z   freethreaded: false
+2026-12-02T00:36:33.8988916Z ##[endgroup]
+2026-12-02T00:36:33.9886068Z ##[group]Installed versions
+2026-12-02T00:36:33.9960057Z (node:2190) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T00:36:33.9960685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T00:36:33.9961064Z Successfully set up CPython (3.12.16)
+2026-12-02T00:36:33.9961656Z ##[endgroup]
+2026-12-02T00:36:34.0066184Z ##[end-action id=engine.__actions_setup-python;outcome=success;conclusion=success;duration_ms=113]
+2026-12-02T00:36:34.0068251Z ##[start-action display=Run actions/cache@v4;id=engine.__actions_cache]
+2026-12-02T00:36:34.0545893Z ##[group]Run actions/cache@v4
+2026-12-02T00:36:34.0546056Z with:
+2026-12-02T00:36:34.0546222Z   path: /home/runner/work/_temp/godot-editor-toolchain/*.zip
+2026-12-02T00:36:34.0546544Z   key: godot-editor-Linux-X64-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-02T00:36:34.0546849Z   enableCrossOsArchive: false
+2026-12-02T00:36:34.0546998Z   fail-on-cache-miss: false
+2026-12-02T00:36:34.0547141Z   lookup-only: false
+2026-12-02T00:36:34.0547266Z   save-always: false
+2026-12-02T00:36:34.0547386Z env:
+2026-12-02T00:36:34.0547540Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:34.0547811Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T00:36:34.0548058Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:34.0548269Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:34.0548483Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:34.0548699Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T00:36:34.0548884Z ##[endgroup]
+2026-12-02T00:36:34.1234265Z (node:2211) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T00:36:34.1234907Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T00:36:34.2833967Z Cache hit for: godot-editor-Linux-X64-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-02T00:36:34.2893368Z (node:2211) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T00:36:35.4639688Z Received 67583429 of 71777733 (94.2%), 64.5 MBs/sec
+2026-12-02T00:36:35.4848165Z Received 71777733 of 71777733 (100.0%), 67.0 MBs/sec
+2026-12-02T00:36:35.4848937Z Cache Size: ~68 MB (71777733 B)
+2026-12-02T00:36:35.4919938Z [command]/usr/bin/tar -xf /home/runner/work/_temp/68565c5f-e4c2-4c84-a2d5-186feac3f892/cache.tzst -P -C /home/runner/work/voxelverse/voxelverse --use-compress-program unzstd
+2026-12-02T00:36:35.5717749Z Cache restored successfully
+2026-12-02T00:36:35.5866731Z Cache restored from key: godot-editor-Linux-X64-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-02T00:36:35.6027590Z ##[end-action id=engine.__actions_cache;outcome=success;conclusion=success;duration_ms=1595]
+2026-12-02T00:36:35.6030656Z ##[start-action display=Verify and install editor only;id=engine.install]
+2026-12-02T00:36:35.6062309Z ##[group]Run python tools/install_godot.py --directory "$RUNNER_TEMP/godot-editor-toolchain" --platform linux --editor-only
+2026-12-02T00:36:35.6063043Z [36;1mpython tools/install_godot.py --directory "$RUNNER_TEMP/godot-editor-toolchain" --platform linux --editor-only[0m
+2026-12-02T00:36:35.6063362Z [36;1mpython - <<'PY'[0m
+2026-12-02T00:36:35.6063506Z [36;1mimport json, os[0m
+2026-12-02T00:36:35.6063652Z [36;1mfrom pathlib import Path[0m
+2026-12-02T00:36:35.6063964Z [36;1mmetadata = json.loads((Path(os.environ['RUNNER_TEMP']) / 'godot-editor-toolchain/editor-toolchain.json').read_text())[0m
+2026-12-02T00:36:35.6064341Z [36;1mwith open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:[0m
+2026-12-02T00:36:35.6064614Z [36;1m    output.write('godot=' + metadata['editor'] + '\n')[0m
+2026-12-02T00:36:35.6064805Z [36;1mPY[0m
+2026-12-02T00:36:35.6100770Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T00:36:35.6100972Z env:
+2026-12-02T00:36:35.6101141Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:35.6101385Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T00:36:35.6101639Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:35.6101859Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:35.6102090Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:35.6102314Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T00:36:35.6102506Z ##[endgroup]
+2026-12-02T00:36:36.1643335Z {"version": "4.6.3", "editor": "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64", "templates": null}
+2026-12-02T00:36:36.1933739Z ##[end-action id=engine.install;outcome=success;conclusion=success;duration_ms=590]
+2026-12-02T00:36:36.2020226Z ##[group]Run python3 - <<'PY'
+2026-12-02T00:36:36.2020449Z [36;1mpython3 - <<'PY'[0m
+2026-12-02T00:36:36.2020587Z [36;1mimport os[0m
+2026-12-02T00:36:36.2020713Z [36;1mimport json[0m
+2026-12-02T00:36:36.2020840Z [36;1mimport sys[0m
+2026-12-02T00:36:36.2020990Z [36;1mfrom tools.validate_godot import main[0m
+2026-12-02T00:36:36.2021166Z [36;1m[0m
+2026-12-02T00:36:36.2021306Z [36;1mshard = int(os.environ["VALIDATION_SHARD"])[0m
+2026-12-02T00:36:36.2021528Z [36;1mselected = json.loads(os.environ["VALIDATION_TESTS"])[0m
+2026-12-02T00:36:36.2021775Z [36;1massert selected, "Source shard unexpectedly contains no tests"[0m
+2026-12-02T00:36:36.2022056Z [36;1mprint(f"Source shard {shard}: {len(selected)} planned tests", flush=True)[0m
+2026-12-02T00:36:36.2022343Z [36;1msys.argv = ["validate_godot", "--godot", os.environ["GODOT_BINARY"],[0m
+2026-12-02T00:36:36.2022605Z [36;1m            "--skip-main", "--output", "/tmp/validation-validate",[0m
+2026-12-02T00:36:36.2022844Z [36;1m            "--tests", *selected][0m
+2026-12-02T00:36:36.2023004Z [36;1mraise SystemExit(main())[0m
+2026-12-02T00:36:36.2023152Z [36;1mPY[0m
+2026-12-02T00:36:36.2051030Z shell: /usr/bin/bash -e {0}
+2026-12-02T00:36:36.2051177Z env:
+2026-12-02T00:36:36.2051337Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:36.2051586Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T00:36:36.2051828Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:36.2052047Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:36.2052267Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:36:36.2052485Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T00:36:36.2052792Z   GODOT_BINARY: /home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64
+2026-12-02T00:36:36.2053060Z   VALIDATION_SHARD: 6
+2026-12-02T00:36:36.2055085Z   VALIDATION_TESTS: [
+  "field_plow_world_test",
+  "r32_10_state_signs_test",
+  "r32_15_settings_navigation_test",
+  "r32_21_resource_area_test",
+  "terrain_frontier_test",
+  "tribal_age_growth_test",
+  "tribal_age_husbandry_test",
+  "egg_species_campaign_test",
+  "tribal_playtest_test",
+  "tribal_progression_world_test",
+  "spherical_creature_test",
+  "large_planet_runtime_test",
+  "domestication_world_test",
+  "editor_localization_test",
+  "tribal_age_world_test",
+  "audio/audio_expansion_test",
+  "creature_ear_family_test",
+  "domestication_lab_test",
+  "skills_localization_test",
+  "adaptive_planet_test",
+  "surface_distance_test",
+  "journal_paging_test",
+  "planet_streaming_test",
+  "int30_community_gallery_test",
+  "community_blueprint_package_test",
+  "creature_part_articulation_test",
+  "egg_species_contract_test",
+  "site_transport_test",
+  "resource_visuals_test",
+  "wildlife_colony_test",
+  "creature_v5_smoke_test",
+  "settlement_save_test",
+  "blueprint_contract_test",
+  "coordinate_persistence_test",
+  "environment_cluster_test",
+  "creature_eye_expression_test",
+  "village_work_observation_test",
+  "surface_population_budget_test",
+  "planet_diversity_v9_test",
+  "int30_tribal_guidance_test",
+  "world_motion_visual_test"
+]
+2026-12-02T00:36:36.2057344Z ##[endgroup]
+2026-12-02T00:36:36.2466734Z Source shard 6: 41 planned tests
+2026-12-02T00:36:38.2924131Z Validation output: /tmp/validation-validate
+2026-12-02T00:36:40.3332522Z {"name": "source_contracts", "kind": "source_contract", "passed": true, "exit_code": 0, "seconds": 1.017, "command": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3", "/home/runner/work/voxelverse/voxelverse/tools/check_validation_contracts.py", "--project", "/home/runner/work/voxelverse/voxelverse", "--output", "/tmp/validation-validate/contracts.json"], "log_sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:36:51.4268085Z {"name": "import", "kind": "editor_import", "passed": true, "exit_code": 0, "seconds": 10.593, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--import"], "log_sha256": "8f04cdf12552b7df44b04d449fdbbfdd3d0fcc7659d15bf6eaca65d00a2db77f", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "import_preparation"}
+2026-12-02T00:36:57.0183049Z {"name": "art_sources", "kind": "source_contract", "passed": true, "exit_code": 0, "seconds": 5.126, "command": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3", "/home/runner/work/voxelverse/voxelverse/tools/art/export_benchmark_source.py", "--check"], "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:42:48.4155047Z {"name": "field_plow_world_test", "kind": "headless_godot", "passed": false, "exit_code": 1, "seconds": 350.943, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/field_plow_world_test.gd"], "log_sha256": "2f30c5fc12b7f57dc803ff7176cc170311b9dd88ca9593cffba8c212210df462", "contract": "village", "process_passed": false, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:42:48.4157014Z v1/environment/benchmark_v2/dense_bush_v2_mid.glb
+2026-12-02T00:42:48.4157476Z Loading resource: res://.godot/imported/dense_bush_v2_mid.glb-e797495db23ce803ccd33da775b6396a.scn
+2026-12-02T00:42:48.4158099Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/dense_bush_v2_far.glb
+2026-12-02T00:42:48.4158709Z Loading resource: res://.godot/imported/dense_bush_v2_far.glb-5b094c383636fa122104551ca99d7cc7.scn
+2026-12-02T00:42:48.4159456Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/layered_rock_v2_near.glb
+2026-12-02T00:42:48.4160062Z Loading resource: res://.godot/imported/layered_rock_v2_near.glb-75a41fa74587ecac8fc12aeaeea3d751.scn
+2026-12-02T00:42:48.4160995Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/layered_rock_v2_mid.glb
+2026-12-02T00:42:48.4161564Z Loading resource: res://.godot/imported/layered_rock_v2_mid.glb-c38b1cb9c659d90d872ac6c7b51f4f65.scn
+2026-12-02T00:42:48.4162120Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/layered_rock_v2_far.glb
+2026-12-02T00:42:48.4162685Z Loading resource: res://.godot/imported/layered_rock_v2_far.glb-c8eba3c47bdfa0fab33b20f45094a6f5.scn
+2026-12-02T00:42:48.4163246Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/tall_pine_v2_near.glb
+2026-12-02T00:42:48.4163837Z Loading resource: res://.godot/imported/tall_pine_v2_near.glb-40192c9a8d63fceae0369cbe5fc7d766.scn
+2026-12-02T00:42:48.4164356Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/tall_pine_v2_mid.glb
+2026-12-02T00:42:48.4164720Z Loading resource: res://.godot/imported/tall_pine_v2_mid.glb-860ab788e7e17a1a66e4c5f91a66e081.scn
+2026-12-02T00:42:48.4165086Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/tall_pine_v2_far.glb
+2026-12-02T00:42:48.4165441Z Loading resource: res://.godot/imported/tall_pine_v2_far.glb-483ad2a56577958a36ef23f4d750e5c6.scn
+2026-12-02T00:42:48.4165800Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/grass_tuft_v2_near.glb
+2026-12-02T00:42:48.4166167Z Loading resource: res://.godot/imported/grass_tuft_v2_near.glb-42f44a16957bf711f70fd937d9bd99cf.scn
+2026-12-02T00:42:48.4166539Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/grass_tuft_v2_mid.glb
+2026-12-02T00:42:48.4167071Z Loading resource: res://.godot/imported/grass_tuft_v2_mid.glb-d99cf16b7969fd4038b329bf8a874802.scn
+2026-12-02T00:42:48.4167432Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/grass_tuft_v2_far.glb
+2026-12-02T00:42:48.4167795Z Loading resource: res://.godot/imported/grass_tuft_v2_far.glb-55eb6d4f75d7e4619eeb637d52f3e6d3.scn
+2026-12-02T00:42:48.4168177Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/flower_cluster_v2_near.glb
+2026-12-02T00:42:48.4168559Z Loading resource: res://.godot/imported/flower_cluster_v2_near.glb-c59391b250de0cdda204bc90af251d3d.scn
+2026-12-02T00:42:48.4168939Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/flower_cluster_v2_mid.glb
+2026-12-02T00:42:48.4169622Z Loading resource: res://.godot/imported/flower_cluster_v2_mid.glb-323c3fce0da8e2d426b5e5b2db3c82c3.scn
+2026-12-02T00:42:48.4170239Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/flower_cluster_v2_far.glb
+2026-12-02T00:42:48.4170846Z Loading resource: res://.godot/imported/flower_cluster_v2_far.glb-8a5f7de03769e886215bfb6c4d14788f.scn
+2026-12-02T00:42:48.4171456Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/fern_cluster_v2_near.glb
+2026-12-02T00:42:48.4172068Z Loading resource: res://.godot/imported/fern_cluster_v2_near.glb-a69a1cd0abe10af0ca1cf7372a3d70d4.scn
+2026-12-02T00:42:48.4172675Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/fern_cluster_v2_mid.glb
+2026-12-02T00:42:48.4173279Z Loading resource: res://.godot/imported/fern_cluster_v2_mid.glb-430d6da0488b9d40cbd76244e4f02d5a.scn
+2026-12-02T00:42:48.4173664Z Loading resource: res://assets/packs/temperate_forest_v1/environment/benchmark_v2/fern_cluster_v2_far.glb
+2026-12-02T00:42:48.4174029Z Loading resource: res://.godot/imported/fern_cluster_v2_far.glb-ffaa1f777bb6125721b86afc09af6bce.scn
+2026-12-02T00:42:48.4174473Z FIELD_PLOW_WOOD_PICKUP {"produced_after":0.0,"produced_before":0.0,"remaining_after":24.0,"remaining_before":27,"stock_after":6.0,"stock_before":5}
+2026-12-02T00:42:48.4174915Z WARNING: Could not commit save: user://plow-blocker/save.json (Can't open file)
+2026-12-02T00:42:48.4175192Z      at: push_warning (core/variant/variant_utility.cpp:1034)
+2026-12-02T00:42:48.4175404Z      GDScript backtrace (most recent call first):
+2026-12-02T00:42:48.4175754Z          [0] _report_failure (res://autoload/save_game_service.gd:1166)
+2026-12-02T00:42:48.4175991Z          [1] _save_snapshot (res://autoload/save_game_service.gd:199)
+2026-12-02T00:42:48.4176214Z          [2] save_now (res://autoload/save_game_service.gd:128)
+2026-12-02T00:42:48.4176438Z          [3] _save_economy (res://world/tribe/tribe_controller.gd:1144)
+2026-12-02T00:42:48.4176672Z          [4] command (res://world/tribe/field_plow_runtime.gd:66)
+2026-12-02T00:42:48.4176887Z          [5] _run (res://tests/field_plow_world_test.gd:138)
+2026-12-02T00:42:48.4177184Z          [6] _plow_home (res://tests/field_plow_world_test.gd:244)
+2026-12-02T00:42:48.4177411Z          [7] _work_until (res://tests/tribal_guidance_world_test.gd:274)
+2026-12-02T00:42:48.4177636Z          [8] _until (res://tests/tribal_playtest_test.gd:149)
+2026-12-02T00:42:48.4177888Z WARNING: Could not commit save: user://plow-blocker/save.json (Can't open file)
+2026-12-02T00:42:48.4178155Z      at: push_warning (core/variant/variant_utility.cpp:1034)
+2026-12-02T00:42:48.4178367Z      GDScript backtrace (most recent call first):
+2026-12-02T00:42:48.4178584Z          [0] _report_failure (res://autoload/save_game_service.gd:1166)
+2026-12-02T00:42:48.4178816Z          [1] _save_snapshot (res://autoload/save_game_service.gd:199)
+2026-12-02T00:42:48.4179039Z          [2] save_now (res://autoload/save_game_service.gd:128)
+2026-12-02T00:42:48.4179495Z          [3] _persist (res://world/domestication/campaign_domestication.gd:321)
+2026-12-02T00:42:48.4179864Z          [4] _replace (res://world/domestication/domestication_controller.gd:168)
+2026-12-02T00:42:48.4180136Z          [5] command (res://world/domestication/domestication_controller.gd:110)
+2026-12-02T00:42:48.4180415Z          [6] issue_command (res://world/domestication/campaign_domestication.gd:224)
+2026-12-02T00:42:48.4180669Z          [7] _run (res://tests/field_plow_world_test.gd:188)
+2026-12-02T00:42:48.4180893Z          [8] _frames (res://tests/tribal_guidance_world_test.gd:440)
+2026-12-02T00:42:48.4181100Z TRIBAL_TUTORIAL_STAGE: plow-partial-de
+2026-12-02T00:42:48.4181273Z TRIBAL_TUTORIAL_STAGE: plow-partial-en
+2026-12-02T00:42:48.4181457Z Loading resource: res://ui/frontend/main_menu.tscn
+2026-12-02T00:42:48.4193482Z ["Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\nFIELD_PLOW_PHYSICAL_DIAGNOSTIC {\"cell\":1,\"feedback\":\"Das Gespann zieht den Pflug durch die Erde.\",\"label\":\"cold actual plow completion\",\"phase\":3,\"proof\":{\"animal\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"cargo\":{},\"claim_faction_id\":\"\",\"design_ref\":{\"id\":\"design_159ae55923580e05353cd4311d8c0a49\",\"revision\":0.0},\"equipment\":{},\"handler_id\":\"object_520d3ce637375f97aab3779900e5ce86\",\"health\":55.0,\"home\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0.0,\"height\":25.3285922287032,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":0.00000000000000000000002321275366,\"v\":-0.879999999999995},\"hunger\":0.0,\"object_id\":\"object_d8386338a65cb1564d728d2b8b8d7452\",\"order\":\"follow\",\"owner_faction_id\":\"faction_617c353860d2657a574c61006ec2a0d8\",\"pending\":{},\"position\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.5159252481535,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000840217861588666,\"v\":-0.879998576583099},\"species_id\":\"species_963dcd62053ad2bd8adea0997fd41623\",\"status\":\"tamed\",\"surface_mode\":\"cube_sphere_m1_v1\",\"thirst\":0.0,\"trust\":100.0,\"wait_position\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0.0,\"height\":25.5159238353372,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000816118697003216,\"v\":-0.87999850766688}},\"animal_from\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.5159253384918,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000839029262542615,\"v\":-0.879998576218565},\"animal_id\":\"object_d8386338a65cb1564d728d2b8b8d7452\",\"animal_to\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.5159252481535,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000840217861588666,\"v\":-0.879998576583099},\"blade_from\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.499998386018,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000721013754259281,\"v\":-0.879998541505411},\"blade_to\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.4999981727451,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000722209082863078,\"v\":-0.879998541829198},\"blocked\":false,\"cell\":1,\"grounded\":true,\"handler_from\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.4959288714454,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.00000117230819155074,\"v\":-0.879998597951017},\"handler_id\":\"object_520d3ce637375f97aab3779900e5ce86\",\"handler_to\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.4959285175428,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.00000117352699897517,\"v\":-0.879998598013021},\"harness_ready\":true,\"owner\":\"near\",\"schema\":1,\"stroke_ground_from\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.4999999748543,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000684742698936191,\"v\":-0.879998551744367},\"stroke_ground_to\":{\"body_id\":\"body_fb6240fc41657c31bd91eb4907010648\",\"face\":0,\"height\":25.5000014044344,\"mode\":\"cube_sphere_m1_v1\",\"radius\":6371000.0,\"u\":-0.000000831099878215554,\"v\":-0.879998551744291},\"traits\":{\"anatomy\":{\"attachment_requirements\":[\"saddle\",\"harness\"],\"back_clear\":true,\"lactation\":false,\"locomotion\":\"ground\",\"min_support_legs\":4.0},\"bonding\":0.6,\"carry_capacity\":120.0,\"diet\":[\"plant\"],\"milk_interval\":0.0,\"milk_yield\":0.0,\"movement_speed\":2.8,\"perception_range\":12.0,\"roles\":[\"draught\",\"riding\"],\"schema\":1.0,\"sociality\":0.85,\"stamina\":180.0,\"strength\":1800.0,\"tameable\":true,\"temperament\":\"calm\",\"trainability\":0.7,\"water_need\":8.0}},\"work\":[4.0,2.61866577182497,0.0,0.0,4.0,0.0,0.0,0.0]}\nTRIBAL_TUTORIAL_CHECK_FAILED: Cold physical plow did not finish bounded eight cells\nTRIBAL_TUTORIAL_STAGE: plow-complete-de\nTRIBAL_TUTORIAL_STAGE: plow-complete-en\nWARNING: Unsupported save, campaign, progression or generator version.\n     at: push_warning (core/variant/variant_utility.cpp:1034)\n     GDScript backtrace (most recent call first):\n         [0] _report_failure (res://autoload/save_game_service.gd:1166)\n         [1] load_now (res://autoload/save_game_service.gd:232)\n         [2] _cold_plow_world (res://tests/field_plow_world_test.gd:283)\n         [3] _plow_views (res://tests/field_plow_world_test.gd:312)\n         [4] _frames (res://tests/tribal_guidance_world_test.gd:440)\nWARNING: Saving is blocked after an unreadable or newer save. Load a compatible save first.\n     at: push_warning (core/variant/variant_utility.cpp:1034)\n     GDScript backtrace (most recent call first):\n         [0] _report_failure (res://autoload/save_game_service.gd:1166)\n         [1] _save_snapshot (res://autoload/save_game_service.gd:145)\n         [2] save_now (res://autoload/save_game_service.gd:128)\n         [3] _cold_plow_world (res://tests/field_plow_world_test.gd:283)\n         [4] _plow_views (res://tests/field_plow_world_test.gd:312)\n         [5] _frames (res://tests/tribal_guidance_world_test.gd:440)\nERROR: Cold physical plow did not finish bounded eight cells\n   at: push_error (core/variant/variant_utility.cpp:1024)\n   GDScript backtrace (most recent call first):\n       [0] _finish (res://tests/tribal_playtest_test.gd:158)\n       [1] _finish (res://tests/equipment_workbench_world_test.gd:265)\n       [2] _run (res://tests/field_plow_world_test.gd:31)\n       [3] _cold_plow_world (res://tests/field_plow_world_test.gd:295)\n       [4] _until (res://tests/tribal_playtest_test.gd:149)\n{\"failures\":[\"Cold physical plow did not finish bounded eight cells\"],\"passed\":false,\"test\":\"tribal_playtest\"}\n"]
+2026-12-02T00:42:48.4203124Z TRIBAL_TUTORIAL_CHECK_FAILED: Actual plow cold continuation failed
+2026-12-02T00:42:48.4203384Z ERROR: Actual plow cold continuation failed
+2026-12-02T00:42:48.4203678Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-02T00:42:48.4203885Z    GDScript backtrace (most recent call first):
+2026-12-02T00:42:48.4204092Z        [0] _finish (res://tests/tribal_playtest_test.gd:158)
+2026-12-02T00:42:48.4204322Z        [1] _finish (res://tests/equipment_workbench_world_test.gd:265)
+2026-12-02T00:42:48.4204551Z        [2] _run (res://tests/field_plow_world_test.gd:213)
+2026-12-02T00:42:48.4204824Z {"failures":["Actual plow cold continuation failed"],"passed":false,"test":"tribal_playtest"}
+2026-12-02T00:42:48.4205086Z XR: Clearing primary interface
+2026-12-02T00:42:48.4205247Z XR: Removed interface "Native mobile"
+2026-12-02T00:42:48.4205419Z XR: Removed interface "OpenXR"
+2026-12-02T00:42:48.4205514Z 
+2026-12-02T00:42:50.8335345Z {"name": "r32_10_state_signs_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 1.97, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/r32_10_state_signs_test.gd"], "log_sha256": "a91c2581594f0bb014de66c1381912f3231be5b65da2b2bb5fe3cd69da45ed35", "contract": "wildlife", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:42:54.9023860Z {"name": "r32_15_settings_navigation_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.623, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/r32_15_settings_navigation_test.gd"], "log_sha256": "c8176678f1684b0227f77083407751623d484331b01345c6ff08ad9482220bf8", "contract": "frontend_locale", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:42:58.5447583Z {"name": "r32_21_resource_area_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.172, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/r32_21_resource_area_test.gd"], "log_sha256": "24751043e5a3b525b5f5af092f8161ae675104de1910231eda588714d3b00b76", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:43:29.0442983Z {"name": "terrain_frontier_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 30.034, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/terrain_frontier_test.gd"], "log_sha256": "eaef4df516c164b5cd0438b8a3c2d23f356f896fec6af575726444e1375f4a13", "contract": "surface", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:46:24.4405609Z {"name": "tribal_age_growth_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 174.932, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/tribal_age_growth_test.gd"], "log_sha256": "b0f8fd7876fd9eb4b312458d954b36501b01d5ce5d725ca66e09ccf3149e2d4f", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:48:39.8446276Z {"name": "tribal_age_husbandry_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 134.932, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/tribal_age_husbandry_test.gd"], "log_sha256": "acb2f15ce2a8950886772c44162127b1b133b6b6dcab388e1d208f6b6a45949e", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:50:03.3932092Z {"name": "egg_species_campaign_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 83.086, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/egg_species_campaign_test.gd"], "log_sha256": "70a2dcc3f043852fb13ecedf8e4b2e8666e608e96b841da3e58abb2ee4a33826", "contract": "domestic_fauna", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:51:37.6286777Z {"name": "tribal_playtest_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 93.763, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/tribal_playtest_test.gd"], "log_sha256": "2c4fd6d5d443c40ccf5fb4161aeb9b76a4f265406276e0e3343c965fedd53057", "contract": "frontend_locale", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:52:50.8019371Z {"name": "tribal_progression_world_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 72.697, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/tribal_progression_world_test.gd"], "log_sha256": "46059f93b08dc7c9b158511e1b2307eb5487bda290549ca3babb05a07c0cc70a", "contract": "home_progression", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:53:51.2190078Z {"name": "spherical_creature_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 59.956, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/spherical_creature_test.gd"], "log_sha256": "6af95bc29a4daecdc3a479867bae97bdfc3be340690537ce965fca714ce77405", "contract": "spherical_gameplay", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:54:35.3031717Z {"name": "large_planet_runtime_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 43.614, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/large_planet_runtime_test.gd"], "log_sha256": "9d66ab85a645065fc3269c4d989b500b353593447a5c328c09be21995f17d930", "contract": "surface", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:55:27.4019502Z {"name": "domestication_world_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 51.635, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/domestication_world_test.gd"], "log_sha256": "a9ecb9c9e10f9369b9a4da47a98be0c150c90e7d96167f265db6d1476892ccf6", "contract": "domestication", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:55:47.3872030Z {"name": "editor_localization_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 19.512, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/editor_localization_test.gd"], "log_sha256": "2d46a01c9b92de5a47b68082662dd0302a410f53fb3df0f917b4066e9f77dea0", "contract": "frontend_locale", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:56:16.1003305Z {"name": "tribal_age_world_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 28.233, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/tribal_age_world_test.gd"], "log_sha256": "604038d6c98bc9d4c6ee7abc027cefd53a7f45898ca805eda6a8a9b176a7ad2e", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:56:49.5696167Z {"name": "audio/audio_expansion_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 32.988, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/audio/audio_expansion_test.gd"], "log_sha256": "5c876900132b833da3c7c62d32f5e73f53c9c6554855814ec287b6fe45309321", "contract": "audio", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:57:05.9040567Z {"name": "creature_ear_family_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 15.855, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/creature_ear_family_test.gd"], "log_sha256": "dbfdeafdc1bd69fbc3af6780b7e6e13b331e69eac2769a82ad717a0d78f77e87", "contract": "creature_body", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:57:28.6742702Z {"name": "domestication_lab_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 22.313, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/domestication_lab_test.gd"], "log_sha256": "cb30b6ac3172ef3f869694f868e1873e53164110d9b9d7003cd4d7d87f55a221", "contract": "domestication", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:57:47.4971485Z {"name": "skills_localization_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 18.36, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/skills_localization_test.gd"], "log_sha256": "28e720bd7c8d2faa3d5e5c590f77a6bda75b6cf9e71b92bc8312318be2b09195", "contract": "home_progression", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:58:04.4129289Z {"name": "adaptive_planet_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 16.449, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/adaptive_planet_test.gd"], "log_sha256": "0934ae551f0ad0f0ad653bad75f32f4870115c1cad9587977551d9d2d4836c58", "contract": "surface", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:58:15.6674004Z {"name": "surface_distance_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 10.789, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/surface_distance_test.gd"], "log_sha256": "30054719470be007b732eb3a8315959b358560465db226af0e4a5c9d8077397c", "contract": "surface", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:58:40.7547487Z {"name": "journal_paging_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 24.617, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/journal_paging_test.gd"], "log_sha256": "ee4510ad8fa707daeeba2716c83c9d5a975ec405471d86a9b18c660bce7c27e2", "contract": "discovery_map", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:58:47.9997521Z {"name": "planet_streaming_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 6.776, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/planet_streaming_test.gd"], "log_sha256": "d72a40582206a1937d9fcaba2dc37477a758ba89c28149ce9c409e88de59104d", "contract": "surface", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:58:53.3602517Z {"name": "int30_community_gallery_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 4.825, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/int30_community_gallery_test.gd"], "log_sha256": "aaeff2ce3649a4b73d1ae9a51f10ecebd85201d663a9532f0970a8b4a9c51dd1", "contract": "blueprints", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:00.7052556Z {"name": "community_blueprint_package_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 6.88, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/community_blueprint_package_test.gd"], "log_sha256": "44ec56ea3641f85b230144417ede324ca6d516ee1cb8997dd67d874bcaeaf604", "contract": "blueprints", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:05.6531711Z {"name": "creature_part_articulation_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 4.474, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/creature_part_articulation_test.gd"], "log_sha256": "d9a37a6e42ccc84cbb3c9e224f818a8b714445a4fc30d2f84f6f0afa76a208f6", "contract": "creature_body", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:08.5290489Z {"name": "egg_species_contract_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 2.42, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/egg_species_contract_test.gd"], "log_sha256": "d103535cbd3083b14f84e24fc3b362895679eb17058eb41d8d05898a3fe720ca", "contract": "domestic_fauna", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:13.6274576Z {"name": "site_transport_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 4.624, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/site_transport_test.gd"], "log_sha256": "a1c0f618442938251fa44d6387aff85e3e71889e7d1537744324f7eb3e30f9d5", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:18.0717164Z {"name": "resource_visuals_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.974, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/resource_visuals_test.gd"], "log_sha256": "39d1914351c5ed153111ac3e069500ca45d8b89006394fe5e4194a54c2c1d2e5", "contract": "terrain_art", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:21.8575033Z {"name": "wildlife_colony_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.322, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/wildlife_colony_test.gd"], "log_sha256": "b18d03959611f420e4e004d889cee6c105aefeaa9b0f3094ec86a9c7d07dcf91", "contract": "wildlife", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:25.0874926Z {"name": "creature_v5_smoke_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 2.77, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/creature_v5_smoke_test.gd"], "log_sha256": "06625f7b59366ed800c6706a0b06d8e176ef360b7f24b62a8df6144c1e769e52", "contract": "creature_body", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:28.7258007Z {"name": "settlement_save_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.172, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/settlement_save_test.gd"], "log_sha256": "2cb13a127c014b43d71865f199c990ae30e9090df13fd6ea4d6d8a9a6864ae65", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:32.4095909Z {"name": "blueprint_contract_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.174, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/blueprint_contract_test.gd"], "log_sha256": "65a2891777f9b486598b87968076a128c22ea63d7725e5f1cdf17acbd0e20377", "contract": "blueprints", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:36.1603284Z {"name": "coordinate_persistence_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.282, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/coordinate_persistence_test.gd"], "log_sha256": "23a0a8fd17c72fadc4c94f7c63f36ed5e1ce633cb4c9fe59fbf1a715222d8ab1", "contract": "campaign", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:39.6978455Z {"name": "environment_cluster_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 3.071, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/environment_cluster_test.gd"], "log_sha256": "ee1f31879a1b242658ffc296cfc4c3f589d6b1694feff3b0ae46ccfdcce8db83", "contract": "terrain_art", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:42.1892876Z {"name": "creature_eye_expression_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 2.02, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/creature_eye_expression_test.gd"], "log_sha256": "769ba01a3452b6bdf3968eb1700247fcb6b38ce6eb9844cac0814699cf89cf2c", "contract": "creature_body", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:44.5102363Z {"name": "village_work_observation_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 1.869, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/village_work_observation_test.gd"], "log_sha256": "c7ae351c28230fbb2fdedb7bd26418eb61322ce05d8cad6eb5afa5c64c73392f", "contract": "village", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:46.9946999Z {"name": "surface_population_budget_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 2.019, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/surface_population_budget_test.gd"], "log_sha256": "73e82027ddcf18de683c789647eabf7cad1f2d7fe8a64a7b7df9016d98ef7175", "contract": "surface", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:49.0234589Z {"name": "planet_diversity_v9_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 1.568, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/planet_diversity_v9_test.gd"], "log_sha256": "97ae4e6e0d8a00c7d7204450f8eee7ba2d854c8f160e6b3aee882150f2ce6b26", "contract": "terrain_art", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:50.9446142Z {"name": "int30_tribal_guidance_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 1.468, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/int30_tribal_guidance_test.gd"], "log_sha256": "bf556aa72b54ffd40220f2bdd33af7ba1f9e0dd1e59ab3c938e8454df7c13493", "contract": "frontend_locale", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:52.9733023Z {"name": "world_motion_visual_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 1.568, "command": ["/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/world_motion_visual_test.gd"], "log_sha256": "b82a464626fe93db3ae8e71d94d727ca785ccab2c55cae7d16c86b10d304e817", "contract": "terrain_art", "process_passed": true, "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1", "source_status": "unchanged"}
+2026-12-02T00:59:54.1586782Z {"name": "source_integrity", "kind": "source_provenance", "passed": true, "status": "prepared", "reusable_source": false}
+2026-12-02T00:59:54.1885485Z ##[error]Process completed with exit code 1.
+2026-12-02T00:59:54.1942966Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T00:59:54.1943139Z with:
+2026-12-02T00:59:54.1943294Z   name: voxelverse-validate-source-6-pull_request
+2026-12-02T00:59:54.1943482Z   path: /tmp/validation-validate
+2026-12-02T00:59:54.1943631Z   retention-days: 7
+2026-12-02T00:59:54.1943760Z   if-no-files-found: warn
+2026-12-02T00:59:54.1943906Z   compression-level: 6
+2026-12-02T00:59:54.1944038Z   overwrite: false
+2026-12-02T00:59:54.1944172Z   include-hidden-files: false
+2026-12-02T00:59:54.1944315Z env:
+2026-12-02T00:59:54.1944481Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:59:54.1944727Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T00:59:54.1944969Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:59:54.1945188Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:59:54.1945414Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T00:59:54.1945660Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T00:59:54.1945843Z ##[endgroup]
+2026-12-02T00:59:54.2997541Z (node:3709) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T00:59:54.2998197Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T00:59:54.3087862Z With the provided path, there will be 50 files uploaded
+2026-12-02T00:59:54.3091742Z Artifact name is valid!
+2026-12-02T00:59:54.3092166Z Root directory input is valid!
+2026-12-02T00:59:54.6112757Z Beginning upload of artifact content to blob storage
+2026-12-02T00:59:54.7136271Z (node:3709) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T00:59:55.0337656Z Uploaded bytes 1171152
+2026-12-02T00:59:55.0725327Z Finished uploading artifact content to blob storage!
+2026-12-02T00:59:55.0725857Z SHA256 digest of uploaded artifact zip is d7d318f1d507864d7d86c93c4a23178a5befe3a1ca1a163e2a4e814a9b4ea46c
+2026-12-02T00:59:55.0726663Z Finalizing artifact upload
+2026-12-02T00:59:55.4627946Z Artifact voxelverse-validate-source-6-pull_request.zip successfully finalized. Artifact ID 15558665289
+2026-12-02T00:59:55.4630111Z Artifact voxelverse-validate-source-6-pull_request has been successfully uploaded! Final size is 1171152 bytes. Artifact ID is 15558665289
+2026-12-02T00:59:55.4633194Z Artifact download URL: https://github.com/MajorDragonfly/voxelverse/actions/runs/46779593827/artifacts/15558665289
+2026-12-02T00:59:55.4824540Z Post job cleanup.
+2026-12-02T00:59:55.4827306Z ##[start-action display=Run actions/cache@v4;id=__5f7c70c9-7bba-40fa-9dd0-54171ce8f1e5.__actions_cache]
+2026-12-02T00:59:55.4829562Z ##[end-action id=__5f7c70c9-7bba-40fa-9dd0-54171ce8f1e5.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T00:59:55.4830896Z ##[start-action display=Run actions/setup-python@v5;id=__5f7c70c9-7bba-40fa-9dd0-54171ce8f1e5.__actions_setup-python]
+2026-12-02T00:59:55.4832060Z ##[end-action id=__5f7c70c9-7bba-40fa-9dd0-54171ce8f1e5.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T00:59:55.4872393Z Post job cleanup.
+2026-12-02T00:59:55.5438904Z [command]/usr/bin/git version
+2026-12-02T00:59:55.5466578Z git version 2.56.1
+2026-12-02T00:59:55.5492315Z Temporarily overriding HOME='/home/runner/work/_temp/640ebe77-5cc0-4fc2-aad9-f4e037d15d42' before making global git config changes
+2026-12-02T00:59:55.5493049Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T00:59:55.5495445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/voxelverse/voxelverse
+2026-12-02T00:59:55.5533227Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T00:59:55.5562410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T00:59:55.5840459Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T00:59:55.5870585Z http.https://github.com/.extraheader
+2026-12-02T00:59:55.5879667Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T00:59:55.5902678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T00:59:55.6167087Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T00:59:55.6196482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T00:59:55.6543633Z Cleaning up orphan processes
+2026-12-02T00:59:55.6828546Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

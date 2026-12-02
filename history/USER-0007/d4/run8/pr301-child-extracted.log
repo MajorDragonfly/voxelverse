@@ -1,0 +1,32 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FIELD_PLOW_PHYSICAL_DIAGNOSTIC {"cell":1,"feedback":"Das Gespann zieht den Pflug durch die Erde.","label":"cold actual plow completion","phase":3,"proof":{"animal":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","cargo":{},"claim_faction_id":"","design_ref":{"id":"design_159ae55923580e05353cd4311d8c0a49","revision":0.0},"equipment":{},"handler_id":"object_520d3ce637375f97aab3779900e5ce86","health":55.0,"home":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0.0,"height":25.3285922287032,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":0.00000000000000000000002321275366,"v":-0.879999999999995},"hunger":0.0,"object_id":"object_d8386338a65cb1564d728d2b8b8d7452","order":"follow","owner_faction_id":"faction_617c353860d2657a574c61006ec2a0d8","pending":{},"position":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.5159252481535,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000840217861588666,"v":-0.879998576583099},"species_id":"species_963dcd62053ad2bd8adea0997fd41623","status":"tamed","surface_mode":"cube_sphere_m1_v1","thirst":0.0,"trust":100.0,"wait_position":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0.0,"height":25.5159238353372,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000816118697003216,"v":-0.87999850766688}},"animal_from":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.5159253384918,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000839029262542615,"v":-0.879998576218565},"animal_id":"object_d8386338a65cb1564d728d2b8b8d7452","animal_to":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.5159252481535,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000840217861588666,"v":-0.879998576583099},"blade_from":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.499998386018,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000721013754259281,"v":-0.879998541505411},"blade_to":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.4999981727451,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000722209082863078,"v":-0.879998541829198},"blocked":false,"cell":1,"grounded":true,"handler_from":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.4959288714454,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.00000117230819155074,"v":-0.879998597951017},"handler_id":"object_520d3ce637375f97aab3779900e5ce86","handler_to":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.4959285175428,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.00000117352699897517,"v":-0.879998598013021},"harness_ready":true,"owner":"near","schema":1,"stroke_ground_from":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.4999999748543,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000684742698936191,"v":-0.879998551744367},"stroke_ground_to":{"body_id":"body_fb6240fc41657c31bd91eb4907010648","face":0,"height":25.5000014044344,"mode":"cube_sphere_m1_v1","radius":6371000.0,"u":-0.000000831099878215554,"v":-0.879998551744291},"traits":{"anatomy":{"attachment_requirements":["saddle","harness"],"back_clear":true,"lactation":false,"locomotion":"ground","min_support_legs":4.0},"bonding":0.6,"carry_capacity":120.0,"diet":["plant"],"milk_interval":0.0,"milk_yield":0.0,"movement_speed":2.8,"perception_range":12.0,"roles":["draught","riding"],"schema":1.0,"sociality":0.85,"stamina":180.0,"strength":1800.0,"tameable":true,"temperament":"calm","trainability":0.7,"water_need":8.0}},"work":[4.0,2.61866577182497,0.0,0.0,4.0,0.0,0.0,0.0]}
+TRIBAL_TUTORIAL_CHECK_FAILED: Cold physical plow did not finish bounded eight cells
+TRIBAL_TUTORIAL_STAGE: plow-complete-de
+TRIBAL_TUTORIAL_STAGE: plow-complete-en
+WARNING: Unsupported save, campaign, progression or generator version.
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _report_failure (res://autoload/save_game_service.gd:1166)
+         [1] load_now (res://autoload/save_game_service.gd:232)
+         [2] _cold_plow_world (res://tests/field_plow_world_test.gd:283)
+         [3] _plow_views (res://tests/field_plow_world_test.gd:312)
+         [4] _frames (res://tests/tribal_guidance_world_test.gd:440)
+WARNING: Saving is blocked after an unreadable or newer save. Load a compatible save first.
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _report_failure (res://autoload/save_game_service.gd:1166)
+         [1] _save_snapshot (res://autoload/save_game_service.gd:145)
+         [2] save_now (res://autoload/save_game_service.gd:128)
+         [3] _cold_plow_world (res://tests/field_plow_world_test.gd:283)
+         [4] _plow_views (res://tests/field_plow_world_test.gd:312)
+         [5] _frames (res://tests/tribal_guidance_world_test.gd:440)
+ERROR: Cold physical plow did not finish bounded eight cells
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/tribal_playtest_test.gd:158)
+       [1] _finish (res://tests/equipment_workbench_world_test.gd:265)
+       [2] _run (res://tests/field_plow_world_test.gd:31)
+       [3] _cold_plow_world (res://tests/field_plow_world_test.gd:295)
+       [4] _until (res://tests/tribal_playtest_test.gd:149)
+{"failures":["Cold physical plow did not finish bounded eight cells"],"passed":false,"test":"tribal_playtest"}
