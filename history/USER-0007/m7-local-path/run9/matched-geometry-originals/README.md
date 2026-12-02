@@ -1,0 +1,9 @@
+# RUN9actual matched cold geometry originals
+
+CurrentmatchedcoldgeometryPASS25.485/120exit0/observedtrue ONLY; exactsame genuineNative1paidquarry/fulluserdata counterexample. Certificate4parts actualcanonicalmetres[.999998898768533,.999997638570541,.999999761586402,.0159057378774439],total3.01590203680292,financial_geometry_problemempty,certificationreadonlytrue. No paidPathcommand/work/state mutation/nativegameplayacceptance.
+
+RawSHA25603aabbaeb06b3f42db7d593be9493778628c07c5810457e9c1cee6f20bbf63cf. Actual4canonicalparts/total3.01590203680292 and allfreshcapsuleedges are recorded in originalgeometry-observation.json. financial_geometry_problemempty and certification_read_onlytrue; noPath/state mutation. Source0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c/tree946d48f81fbd017ca8f988d993758a98afb0ee3f/sourceSHA256c26c1dbaa19c378c8ae6cda5de08325723b9870c851641fe1b76edc36d41ef81 unchanged/stable/reusable. Native1original1582profilefiles immutable; actualcopiedafterprofile1583files allincluded.
+
+Entire run9-geometry originalprofile/result/probe.log/sourceboundarymanifests/geometryobservation+host preserved. Exact externalrun9-geometry-runner.py/probe.gd and newrun9-native-path.py included as provenance. No NativePathacceptance inferred from geometrypass or wrapperpresence. Sourceworktrees/assets/.godot excluded.
+
+Concatenate part-01.bin through part-12.bin numerically; verify gzip tar 8010909bytes/SHA256 8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 before extraction. Archive1594members. Per-part SHA256/GitSHA in parts-manifest.json; all original member checksums in originals-manifest.json.

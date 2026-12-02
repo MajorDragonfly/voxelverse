@@ -1,0 +1,94 @@
+{
+  "archive": "run9-matched-geometry-originals.tar.gz",
+  "bytes": 8010909,
+  "sha256": "8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6",
+  "files_count": 1594,
+  "profile_files": 1583,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-matched-geometry-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "65454e5cff82d270315f870eed283a1c5d1da62a43076d6cf898f937daf76d33",
+      "git_blob_sha": "c76aed550d629b19d2321d2b20f8a626317b65e0"
+    },
+    {
+      "index": 2,
+      "path": "run9-matched-geometry-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "7e791683080b54f03beac9de8440b25a23f2268efdd317b0405086f6a0f472ae",
+      "git_blob_sha": "3f80b6ac00e2adb3bf9920834edcff62d66f15bb"
+    },
+    {
+      "index": 3,
+      "path": "run9-matched-geometry-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "b847259481d9726f1b6047e7d34443f69bbffa2fd7668aabcac52490f045e883",
+      "git_blob_sha": "d145f8cfd8ca801d2a89981cce3cb0b52f97a7c2"
+    },
+    {
+      "index": 4,
+      "path": "run9-matched-geometry-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "e789b1e8570afb0669ea9272098da381129107beb89845676b070d2416bb9ac4",
+      "git_blob_sha": "59ec5b08bfa9e7f427601c2f70ae24f8605bdd57"
+    },
+    {
+      "index": 5,
+      "path": "run9-matched-geometry-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "38a5895218d9122aea9be65d5d3e0a685b9886753dc052011c7df4ee8cad91c9",
+      "git_blob_sha": "ce8d3e744eb703b20f99aad61e5088e09545111c"
+    },
+    {
+      "index": 6,
+      "path": "run9-matched-geometry-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "bfc31aab15b1b4ef64499882261562c2324ea5960febe9c2d4a160f961eaa074",
+      "git_blob_sha": "0b374df316f5a5d427528556b50756bb3f1ce3b7"
+    },
+    {
+      "index": 7,
+      "path": "run9-matched-geometry-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "2fcaf6c3b41577d554da1ac429a88acf6053bebcf1bf1b64f8f5b656ceb1452d",
+      "git_blob_sha": "248cd9a1ed323643e57c1adf8de07777e2c63c80"
+    },
+    {
+      "index": 8,
+      "path": "run9-matched-geometry-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "2e0b5e3a4fa78973db61a5e150b2c60c88eccb530acf81db75419c2d9734fbc0",
+      "git_blob_sha": "d9ccf03c84bad2a2a5d6481f9ab2ed247694b8c6"
+    },
+    {
+      "index": 9,
+      "path": "run9-matched-geometry-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "f5fafc01c2383a3921f5b1acc764fe37a51bfa137ae936326fcabad02fc3d916",
+      "git_blob_sha": "1049d1279b7e4edb147727f1bc18e4db773f0928"
+    },
+    {
+      "index": 10,
+      "path": "run9-matched-geometry-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "3a660cb42acb13ad364fafd1ef8323540d8411beee1fbf2b6e725746ac98f4b3",
+      "git_blob_sha": "d3384b2a904bfb451f8c94e371f2f78e70f8b767"
+    },
+    {
+      "index": 11,
+      "path": "run9-matched-geometry-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "e8f844b8c70ffe26d22a6b49c23debc900edf969c0fa9517ddd0ce8561b0f6cf",
+      "git_blob_sha": "e1784885afd6fb869a0ccc8f420ccf36f3b45ce8"
+    },
+    {
+      "index": 12,
+      "path": "run9-matched-geometry-originals-parts/part-12.bin",
+      "bytes": 310909,
+      "sha256": "3b9fe09f645c7732a168af3ae3ab207d13ff79fe74fb4dda48e41c938ea6a17a",
+      "git_blob_sha": "4b2e43f6e25f35b2249a30586f499546e32966d3"
+    }
+  ],
+  "scope": "CurrentmatchedcoldgeometryPASS25.485/120exit0/observedtrue ONLY; exactsame genuineNative1paidquarry/fulluserdata counterexample. Certificate4parts actualcanonicalmetres[.999998898768533,.999997638570541,.999999761586402,.0159057378774439],total3.01590203680292,financial_geometry_problemempty,certificationreadonlytrue. No paidPathcommand/work/state mutation/nativegameplayacceptance."
+}
