@@ -1,0 +1,40 @@
+{
+  "observed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 43.636,
+  "timeout_seconds": 120,
+  "original_profile_unchanged": true,
+  "original_profile_files": 1640,
+  "images": {
+    "path-ui-probe-held-de": {
+      "bytes": 1021619,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "0f5dd1c73c39b8f2e2d9426015022114b4100151825e52b5fd30f5ed5de41ad6"
+    },
+    "path-ui-probe-held-en": {
+      "bytes": 1018559,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "14374207e556e580d3d92b041900c5354426f0f7a1e1002124758dd267139c6a"
+    }
+  },
+  "native_views": {
+    "path-ui-probe-held-de": {
+      "body_fingerprint": "0856fdda4b2211377e668d9508c9239857dd4e3e51ae7596f2b154555d9e1fca",
+      "actual_native_draws": 6
+    },
+    "path-ui-probe-held-en": {
+      "body_fingerprint": "0856fdda4b2211377e668d9508c9239857dd4e3e51ae7596f2b154555d9e1fca",
+      "actual_native_draws": 6
+    }
+  },
+  "log_sha256": "b2dad1ec28b2943085c0ae1644ba8104747f9725bcd9121fd9c95f1f0e53c451",
+  "probe_sha256": "9ce55a9cf85ca7ded85c31b20b2655ab72e275d6a3cb7ebb368b19c463eaac74",
+  "scope": "Actual native cold copy of genuine Native2 ONE-paid-section/fullprofile; publicnextsection/physicalpartial/realpause/cancel/recovery/commonSave/twoDEENviews. Originalpaidreceipt/stone3 preserved; notfullfreshNative420 acceptance."
+}
