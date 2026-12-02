@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 342,
+  "revision": 343,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:11:58Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-housing-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "a7c24259d2bb0f6581005142845a277a84f8c247",
+      "head_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
       "pr": 304,
       "checkpoint": "M7 PR303 Phasenüberleitung ist auf main f958bb3 integriert. PR304 Wohntechnik steht auf a7c2425/tree78a3be1. Drei Review-/CI-Ursachen sind behoben: endliche Quellen und aktive Feuerstein-Werkzeugprojekte akzeptieren Economy7, Godot4.6 erhält typisierte Entitlements, und neuere verschachtelte Wohnbelege werden vor Backup-Fallback als nicht unterstützte Zukunftsdaten blockiert. Der reguläre Spielerweg (Phase2: Holz6/Stein3 einmal zahlen, dauerhaften Wohnbeleg erhalten, eigene Residenzvorlage speichern; Phase1 gesperrt) bleibt erhalten. Wohnbau/Mehrsiedlung/Rollback/Kaltstart lokal 63 Prüfungen erfolgreich; Teilnehmer-Zukunftsschutz erreichte den PASS-Marker, lokaler Prozessstatus blieb nur wegen bekannter 4.7.2-Audioimports rot. Frisches offizielles 4.6.3-CI und aktuelles Review laufen.",
       "blocker": null,
-      "updated_at": "2026-12-02T16:39:13.985Z",
+      "updated_at": "2026-12-02T16:42:17.133Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -83,7 +83,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927355277",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927355982",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927354991",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927355273"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927355273",
+        "https://github.com/MajorDragonfly/voxelverse/commit/3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697605",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697459",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697568"
       ],
       "stages": [
         {
@@ -1667,15 +1672,15 @@
           "goal": "In a real phase-2 village, spend the existing hut material contract once to unlock the residence template through the shared economy, enter the editor from normal tribe UI, save a residence copy, and preserve unlock/stock across rollback and cold restart.",
           "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
           "branch": "feature/m7-medtech-housing-20261202",
-          "head_sha": "a7c24259d2bb0f6581005142845a277a84f8c247",
-          "tree_sha": "78a3be164d96401f6a850321b904b0d08334628f",
+          "head_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
+          "tree_sha": "1288a48c88afcdd9f237c451475d0019ee19b18a",
           "pr": 304,
           "validation": "Housing/UI/rollback/multi-settlement/cold restart 63 checks passed; future nested receipt backup guard reached SAVE_PARTICIPANTS_PASSED locally, with local 4.7.2 audio-import host noise. Three prior review findings addressed on current head; official 4.6.3 CI/re-review pending.",
-          "next_step": "Resume exact-head a7c2425 runs Godot46927355277/Desktop46927355982/Environment46927354991/Dashboard46927355273; do not duplicate. Merge only after all four succeed and reviews remain clear.",
-          "updated_at": "2026-12-02T16:39:13.985Z"
+          "next_step": "Resume exact-head 3775a2b runs Godot46927697519/Desktop46927697605/Environment46927697459/Dashboard46927697568; no duplicate. Merge only after four successes and clear current review.",
+          "updated_at": "2026-12-02T16:42:17.133Z"
         }
       ],
-      "next_step": "Resume exact-head a7c2425 runs Godot46927355277/Desktop46927355982/Environment46927354991/Dashboard46927355273; do not duplicate. Merge only after all four succeed and reviews remain clear.",
+      "next_step": "Resume exact-head 3775a2b runs Godot46927697519/Desktop46927697605/Environment46927697459/Dashboard46927697568; no duplicate. Merge only after four successes and clear current review.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5244,8 +5249,8 @@
         },
         "pr304": {
           "pr": 304,
-          "head": "a7c24259d2bb0f6581005142845a277a84f8c247",
-          "tree": "78a3be164d96401f6a850321b904b0d08334628f",
+          "head": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
+          "tree": "1288a48c88afcdd9f237c451475d0019ee19b18a",
           "base_branch": "main",
           "status": "waiting_exact_head_official_gates",
           "draft": false,
@@ -5265,25 +5270,25 @@
           ],
           "official_runs": [
             {
-              "id": 46927355277,
+              "id": 46927697519,
               "name": "Godot validation",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 46927697605,
+              "name": "Desktop export validation",
               "status": "pending",
               "conclusion": null
             },
             {
-              "id": 46927355982,
-              "name": "Desktop export validation",
-              "status": "queued",
-              "conclusion": null
-            },
-            {
-              "id": 46927354991,
+              "id": 46927697459,
               "name": "Environment render validation",
               "status": "queued",
               "conclusion": null
             },
             {
-              "id": 46927355273,
+              "id": 46927697568,
               "name": "Project dashboard",
               "status": "completed",
               "conclusion": "success"
@@ -5351,7 +5356,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202161300-hskljbz4",
     "last_handoff_at": "2026-12-02T15:14:39.595Z",
-    "updated_at": "2026-12-02T16:39:13.985Z",
+    "updated_at": "2026-12-02T16:42:17.133Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5362,8 +5367,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T16:39:13.985Z",
-      "next_step": "Resume exact-head a7c2425 runs Godot46927355277/Desktop46927355982/Environment46927354991/Dashboard46927355273; do not duplicate. Merge only after all four succeed and reviews remain clear."
+      "at": "2026-12-02T16:42:17.133Z",
+      "next_step": "Resume exact-head 3775a2b runs Godot46927697519/Desktop46927697605/Environment46927697459/Dashboard46927697568; no duplicate. Merge only after four successes and clear current review."
     }
   }
 }
