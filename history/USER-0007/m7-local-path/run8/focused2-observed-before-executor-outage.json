@@ -1,0 +1,60 @@
+{
+  "scope": "Observed partial new-source focused run before executor transport failure; NOT complete batch or source-reuse acceptance",
+  "local_commit": "dac13ac674137f5b574fa42f0bdd3feb30165839",
+  "public_commit": "ef4f6ffa2699f3a9d88eee97f7c31d480ae8de05",
+  "tree": "a9312cd5ea8817dcdb7e460852dde1b3037c942a",
+  "source_sha256": "a99e47dec552e8f7789f8dbaf6a190a330acaa8cb3f091c08b4e44925f93709a",
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "observed_checks": [
+    {
+      "name": "import",
+      "passed": true,
+      "seconds": 9.695,
+      "log_sha256": "8a744e62ca35bf60b4bfaad73d313cd057a8f6eec8dbd00a74ed2f43e16b6b2f"
+    },
+    {
+      "name": "art_sources",
+      "passed": true,
+      "seconds": 5.081
+    },
+    {
+      "name": "local_path_geometry_test",
+      "passed": true,
+      "checks": 95,
+      "seconds": 2.071,
+      "log_sha256": "4b9fbc44e3228eca445c7b900fe132bfb87f3be1d7071b072220402a724b49e0"
+    },
+    {
+      "name": "local_path_model_test",
+      "passed": true,
+      "seconds": 5.031,
+      "log_sha256": "9e476a66cbe8e095c57ce3dc3ee158b7410f00a12378a5b0fe5f00a21272585e"
+    },
+    {
+      "name": "field_plow_test",
+      "passed": true,
+      "seconds": 4.58
+    },
+    {
+      "name": "cultivated_field_test",
+      "passed": true,
+      "seconds": 4.475
+    },
+    {
+      "name": "save_participants_test",
+      "passed": true,
+      "seconds": 4.676
+    }
+  ],
+  "unconfirmed": [
+    "village_work_snapshot_test",
+    "source_integrity final/reusable",
+    "complete focused2 result"
+  ],
+  "not_started": [
+    "matched actual Native1 cold geometry counterexample2",
+    "NativePath2/420",
+    "actual olderVillage7 reader/120"
+  ],
+  "executor_error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+}
