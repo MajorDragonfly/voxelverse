@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 172,
+  "revision": 173,
   "paused": false,
-  "intake_since_utc": "2026-12-02T00:30:45Z",
+  "intake_since_utc": "2026-12-02T01:06:35Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -1916,11 +1916,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "idle",
+    "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "queue-20261202-0107-c2e0-imr21y6",
     "last_handoff_at": "2026-12-02T00:34:25Z",
-    "updated_at": "2026-12-02T00:34:25Z",
+    "updated_at": "2026-12-02T01:06:48Z",
     "last_projection_revision": 171
   }
 }
