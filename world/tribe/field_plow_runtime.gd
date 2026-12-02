@@ -101,6 +101,14 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	_proof = {}
 	var draught: Dictionary = binding()
 	var animal: CharacterBody3D = controller.domestication.actor_for(str(draught.get("animal_id", ""))) as CharacterBody3D
+	# Held D2 actors skip their ordinary movement loop. On a cold load neither
+	# actor has a floor contact yet, so settle physically before requiring it.
+	# This applies to paused jobs only while the game itself is unpaused.
+	if controller.is_active() and _settle_pair(member, actor, animal, delta):
+		_visual.hide()
+		_feedback_code = "PLOW_GROUND"
+		_reset_route()
+		return
 	if draught.get("state") != "working" or not is_instance_valid(animal):
 		_hold(actor, animal, "PLOW_PAUSED" if draught.get("state") == "paused" else "PLOW_ACTORS")
 		return
@@ -217,3 +225,18 @@ func _same_physical_context(previous: Dictionary, member: Dictionary, handler: C
 	# Re-read both live actors and ground contact. Saved paths or a previous
 	# harness pose alone cannot preserve a cutting phase across a discontinuity.
 	return Home.distance(previous.handler_to, Space.encode(self, handler.global_position)) <= 0.05 and Home.distance(previous.animal_to, Space.encode(self, animal.global_position)) <= 0.05 and Home.distance(previous.blade_to, Space.encode(self, blade.position)) <= 0.05
+
+func _settle_pair(member: Dictionary, handler: CharacterBody3D, animal: CharacterBody3D, delta: float) -> bool:
+	var settling: bool = false
+	if not handler.is_on_floor() and not bool(handler.get("is_dead")):
+		settling = true
+		# _walk uses loaded-ground checks, real gravity and move_and_slide even
+		# at its current horizontal target. It does not manufacture floor contact.
+		controller._walk(handler, str(member.id), handler.global_position, delta, minf(float(member.hunger), float(member.hydration)), member)
+		member.position = Space.encode(self, handler.global_position)
+	if is_instance_valid(animal) and owns_animal(str(binding().get("animal_id", ""))) and not animal.is_dead and not animal.is_on_floor():
+		settling = true
+		# The animal's existing drive preserves vertical velocity, checks live
+		# ground, moves physically, and records its actual canonical D2 position.
+		animal.plow_drive(animal.global_position, delta, 0.0, -animal.plow_rear_direction())
+	return settling
