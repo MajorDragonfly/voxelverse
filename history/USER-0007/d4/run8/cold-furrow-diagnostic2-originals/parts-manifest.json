@@ -1,0 +1,108 @@
+{
+  "archive": "run8-cold-furrow-diagnostic2-originals.tar.gz",
+  "bytes": 9732733,
+  "sha256": "5cd64358ced8d0e11ea350136252dcaf259a8f1cf2147e22f5c312d4ca78a7d2",
+  "files_count": 2499,
+  "profile_files": 2486,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "489ea80f6b8949acff32e3d1d5ec141385ca09383b5e1de14a68eb5298ff9791",
+      "git_blob_sha": "114482c768123bddea6827c33fa0cf8a61d9826a"
+    },
+    {
+      "index": 2,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "fffee0d27f94a5684c0173c2bf6e1542cb7fdb5207b87696c8de3078c0385d52",
+      "git_blob_sha": "4c866cf9d1449b2c846453dd58745e293f84e481"
+    },
+    {
+      "index": 3,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "27d1015c2e5e8197e7531c5a8e759556e7202b899188ef6476ed27cb83662575",
+      "git_blob_sha": "48d39b7edf057b7b4a8f1c01127da0ba9559d0c8"
+    },
+    {
+      "index": 4,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "d98b2c7349d434e0cb5506eece09e118ee42fc345cf1138ab9312a440f69994d",
+      "git_blob_sha": "3a05658cb4e2e0465dda150cfe30452197f400e0"
+    },
+    {
+      "index": 5,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "63aac3742f12ca0b908ebdc5cf1df61424105e0367b7b135c55c465f580e0d96",
+      "git_blob_sha": "70c8861c3e20528378d93ca4298da8393a869d0f"
+    },
+    {
+      "index": 6,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "f839c67345ac1dd44d1e86b7be6a6057dbb7498ec99b3fd0e0b5fa83d1fd65e9",
+      "git_blob_sha": "b028161dab4cd327b21e8bd187808c573a3a968d"
+    },
+    {
+      "index": 7,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "9ff17c67bb3c3fb3e1ddffa4e04122678b45269efaf1f4c3b624f74bbb6878f4",
+      "git_blob_sha": "69b9590ac71b7e4e57ec5b60065f0492dd8d4257"
+    },
+    {
+      "index": 8,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "7bbd0528a50e641958165e74676d904f61ed81dcd09ca398a7f52d8272ac9a42",
+      "git_blob_sha": "c01e75ffb43a166383c1b1843862ca737ab236e9"
+    },
+    {
+      "index": 9,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "7137cb2d4da86986964204f00cd93e8e8c7a8146dfe8b81a78b260703f9f752b",
+      "git_blob_sha": "a422e614040512928cc7ea7227f5e0644c5d336c"
+    },
+    {
+      "index": 10,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "c45a2f868014e56b44243baf72f030100069d4ff5d4386f901c0a1156b7e046e",
+      "git_blob_sha": "de56af14fca032610bf693b33ac5cc254c2f0df6"
+    },
+    {
+      "index": 11,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "468fd7145003f10ff21bebff99af35c03a9f9adcf7e1eda22ca3d66be63ceac6",
+      "git_blob_sha": "34c1a4ed7d63ff5e7477d7c0dee51c1aaf0b15a7"
+    },
+    {
+      "index": 12,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "a89ebe371a21cad625162cffd845b0c0633b2fb97c9121d38d3ee68e53dadaf6",
+      "git_blob_sha": "1026c880c8513449a267f7fddd2b0abe6d349b93"
+    },
+    {
+      "index": 13,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "68fb594ae394ee5cbc4f4b169900e37dc3cfa6e91824414c8b8b61ffce4b8e22",
+      "git_blob_sha": "6541e118dccf3a9b2f228420549442d8046715d0"
+    },
+    {
+      "index": 14,
+      "path": "run8-cold-furrow-diagnostic2-originals-parts/part-14.bin",
+      "bytes": 632733,
+      "sha256": "9773bf28bd748739655575e6488a64baf89a1769d7a280a9b9c988df64b30562",
+      "git_blob_sha": "90c08ef6d044d15bca996b45accf11661f54ae06"
+    }
+  ],
+  "scope": "DIAG2 observedtrue73.625/120exit0 diagnostic ONLY.30phys endwork[4,4,4,3.70069409097944,4,4,4,0],sixcompletecells+onepartial; finalpublicpause/commonSAVE passed. NOTall8/Native/fullrelease acceptance."
+}
