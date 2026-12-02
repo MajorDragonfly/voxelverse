@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 201,
+  "revision": 202,
   "paused": false,
-  "intake_since_utc": "2026-12-02T02:04:45Z",
+  "intake_since_utc": "2026-12-02T02:33:09Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -45,7 +45,7 @@
         "message": "Execution environment unavailable after exec-server transport disconnect. Source and full counterexample originals are durable; no full new-source native/function acceptance.",
         "required_action": "Automatic continuation after environment recovery; no user permission/target-PC bypass."
       },
-      "updated_at": "2026-12-02T02:32:31Z",
+      "updated_at": "2026-12-02T02:34:38Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1571,9 +1571,32 @@
             "probe_sha256": "c5daebe2f879402b8f4f7c0e165b4e757d0a905c8a7863580479117b0bc08342"
           },
           "pr": 301,
-          "next_step": "Adopt final official four gates at0e9751f6db61b45ba6e3bcf98c061453a2759739; require currentmain basefecb830/dependencies/reviewthreads resolved; exactexpectedhead merge, then verify actualmain tree+parents. Native7 and realolderField1 reader alreadypassed; do not repeat identical full localtests.",
-          "updated_at": "2026-12-02T01:57:37Z",
-          "integration_basis_sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7"
+          "next_step": "Validate and fix three concrete new PR301 review findings on fixed0e975 (meal progression, extremeweatherhold, automaticfreeworkerchoice), regressiontests/currentfourgates/nativeproof; NOmerge with unresolvedthreads. Executor unavailable: prepare exact cloudGit source fixes, preserveunverifiedscope, then resume actualengine checks afterrecovery.",
+          "updated_at": "2026-12-02T02:34:38Z",
+          "integration_basis_sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+          "review_threads": [
+            {
+              "id": "PRRT_kwDOS4-9cs6-ZGRf",
+              "path": "world/tribe/field_plow_runtime.gd",
+              "line": 128,
+              "issue": "real plow handler meals bypass ordinary TribalProgression before/after fed observation; adapt wait exclusion narrowly for bound handlers",
+              "status": "open"
+            },
+            {
+              "id": "PRRT_kwDOS4-9cs6-ZGRm",
+              "path": "world/tribe/tribe_controller.gd",
+              "line": 891,
+              "issue": "active plow order wait bypasses existing extreme-weather work hold",
+              "status": "open"
+            },
+            {
+              "id": "PRRT_kwDOS4-9cs6-ZGRq",
+              "path": "world/tribe/tribe_controller.gd",
+              "line": 742,
+              "issue": "automatic + resource worker selection chooses plow-bound waiting handler instead of next free worker",
+              "status": "open"
+            }
+          ]
         },
         {
           "id": "M7-LOCAL-PATH-01",
@@ -1610,7 +1633,7 @@
           "next_step": "Observe exact realground-projected lengths/collision facts onfrozenolda28, fix actualgeometry subdivision atsame1m limit, meaningfulnonflat regressions, affectedimport/tests then NEWsource realpublicNativePath420."
         }
       ],
-      "next_step": "Recover executor once available; first read current operational lease/queue. Verify remoteef4/a931 plus actual localfocused2 result or markmissing and recover scopedchecks. Onsameunchangednewsource run matchedreadonlyactualNative1 fullprofilecoldgeometrycert120, then actualwholecorridorNativePath420 andolderVillage7reader120. Adopt runningPR301 final official CI andPR302 currentCI instead of identical reruns.",
+      "next_step": "Validate and fix three concrete new PR301 review findings on fixed0e975 (meal progression, extremeweatherhold, automaticfreeworkerchoice), regressiontests/currentfourgates/nativeproof; NOmerge with unresolvedthreads. Executor unavailable: prepare exact cloudGit source fixes, preserveunverifiedscope, then resume actualengine checks afterrecovery. InparallelM7matchedcoldcert2/fullNativePath2/olderreaderremainNOTSTARTED; ef4 source/durablecounterexamplespreserved.",
       "stage_test_case": "Echte genuine schema6/full RegionStore prerequisite→normal gathering+paidquarry→1stone/4work per1m section→failedwriter rollback→publicpause/cancel/physicalreturn→partialsave/nativecold/nooffline→threepaidsections+actualsingle1.20walking onlyfullfreshpaidinterval→futureVillage9beforevalid8backup→DE/ENviews; frozenoldVillage7reader separately. Existing420world and120reader bounds.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1964,7 +1987,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-0107-c2e0-imr21y6",
     "last_handoff_at": "2026-12-02T00:34:25Z",
-    "updated_at": "2026-12-02T02:32:31Z",
+    "updated_at": "2026-12-02T02:34:38Z",
     "last_projection_revision": 171
   }
 }
