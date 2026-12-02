@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 227,
+  "revision": 228,
   "paused": false,
   "intake_since_utc": "2026-12-02T03:37:06Z",
   "next_task_number": 8,
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "feature/m7-paid-quarry-footpath-20261202",
-      "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
-      "head_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-      "pr": 302,
-      "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved.",
+      "branch": "feature/m7-epoch-entry-20261202",
+      "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
+      "head_sha": "6dddc72e84cc0f5734a14c897c74b18be76bda3a",
+      "pr": null,
+      "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved. ActualM7epochimplementationpublishedUNVERIFIED6dddc72e84cc0f5734a14c897c74b18be76bda3a/local330af0bc/Tree dd633f0170ccdfa708c5bd7d6fdfdec51c55ffbf parentae2436, 18files. Visiblefresh-tokenUI+phase2Tribeports+strictreceiptguard+SaveSchema10/historicalbodyID9; M6requirementsunchanged/M8locked. Beginactualparser/import+focusedchecks; nofakeacceptance.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:58:20Z",
+      "updated_at": "2026-12-02T04:07:01Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M7 / D4-PLOW-01 + M7-LOCAL-PATH-01",
-      "stage_goal": "Aktuelle D4-Reviewkorrekturen und den bezahlten Lager–Steinbruch-Weg am tatsächlichen Quellstand prüfen; echten gespeicherten Gegenfall fortsetzen und anschließend den ganzen Weg im regulären Spiel bauen.",
+      "milestone": "M7 / M7-EPOCH-ENTRY",
+      "stage_goal": "Earned M6 prerequisites → explicit fresh visible medieval confirmation → same-species phase2 with real village/path/plow/trade/freight runtime and protected save10/restart; phase3 locked.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -1633,8 +1633,8 @@
         }
       ],
       "next_step": "BindcompleteD4originals; reusecurrentCI302 thenretryONLYfailed301CIwhenneeded, merge301and302onlyaftercurrent4gates/up-to-date/dependencies/reviews. InparallelimplementconfirmedM7epochentry withrealphase2runtime and version-protected save/restart, no automaticM8unlock.",
-      "stage_test_case": "Current heads8410424/0e7c1bb; freshphysicalsource+pinned4.6.3 actualFach; fullNative1quarryprofileCOPY→readonlycoldcert120 all<=1m unchangedEPS; ordinarywholepathbuild/cancel/save/nativecold/allsections/physicalwalking/futureguard/4DEENviews420; oldVillage7reader120. D4actualweather/meal/freeworkerregressions +native420; currentofficialCI adopted, no duplicatefullsuite.",
-      "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
+      "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
+      "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -2326,9 +2326,26 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "Targeted source implementation preparation permitted on isolated candidate; shared integration and proof after current native D4 phase.",
-        "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved."
-      }
+        "status": "UNVERIFIED real production implementation published; no parser/Fach/world/CI acceptance yet",
+        "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
+        "branch": "feature/m7-epoch-entry-20261202",
+        "head": "6dddc72e84cc0f5734a14c897c74b18be76bda3a",
+        "local_head": "330af0bcac4011ac2970bad8429a85d9c239db4e",
+        "tree": "dd633f0170ccdfa708c5bd7d6fdfdec51c55ffbf",
+        "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79"
+      },
+      "integration_candidates": [
+        {
+          "pr": 301,
+          "head": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+          "status": "locallyverified/native344.875+oldreader3.915;3officialgatesSUCCESS;failedsource6+GodotgateONLYretry1pending;3reviewthreadsresolved"
+        },
+        {
+          "pr": 302,
+          "head": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
+          "status": "actualnative190.387+oldreader3.622PASS;source6SUCCESS,source4/5CIpending;depends301;draft"
+        }
+      ]
     }
   ],
   "last_reported_revision": 206,
@@ -2383,7 +2400,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:58:20Z",
+    "updated_at": "2026-12-02T04:07:01Z",
     "last_projection_revision": 205
   }
 }
