@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 343,
+  "revision": 344,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:11:58Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
       "head_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
       "pr": 304,
-      "checkpoint": "M7 PR303 Phasenüberleitung ist auf main f958bb3 integriert. PR304 Wohntechnik steht auf a7c2425/tree78a3be1. Drei Review-/CI-Ursachen sind behoben: endliche Quellen und aktive Feuerstein-Werkzeugprojekte akzeptieren Economy7, Godot4.6 erhält typisierte Entitlements, und neuere verschachtelte Wohnbelege werden vor Backup-Fallback als nicht unterstützte Zukunftsdaten blockiert. Der reguläre Spielerweg (Phase2: Holz6/Stein3 einmal zahlen, dauerhaften Wohnbeleg erhalten, eigene Residenzvorlage speichern; Phase1 gesperrt) bleibt erhalten. Wohnbau/Mehrsiedlung/Rollback/Kaltstart lokal 63 Prüfungen erfolgreich; Teilnehmer-Zukunftsschutz erreichte den PASS-Marker, lokaler Prozessstatus blieb nur wegen bekannter 4.7.2-Audioimports rot. Frisches offizielles 4.6.3-CI und aktuelles Review laufen.",
+      "checkpoint": "M7 PR303 Phasenüberleitung ist auf main f958bb3 integriert. PR304 Wohntechnik steht unverändert auf 3775a2b/tree1288a48. Drei Review-Ursachen sind behoben und alle drei Fäden auf diesem Head erledigt. Der reguläre Spielerweg (Phase 2: einmal 6 Holz/3 Stein zahlen, dauerhaften Wohnbeleg erhalten, eigene Residenzvorlage speichern; Phase 1 gesperrt) besteht lokal 63 Prüfungen einschließlich Rollback/Kaltstart. Späte PR-Ereignisse brachen Pflichtläufe ohne Produktfehler ab; die letzten abgebrochenen Godot-, Desktop- und Environment-Läufe werden gezielt am exakten Head fortgesetzt, das aktuelle Dashboard läuft.",
       "blocker": null,
-      "updated_at": "2026-12-02T16:42:17.133Z",
+      "updated_at": "2026-12-02T16:47:23.673Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -88,7 +88,10 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697605",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697459",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697568"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697568",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140696",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140685",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928266135"
       ],
       "stages": [
         {
@@ -5272,26 +5275,34 @@
             {
               "id": 46927697519,
               "name": "Godot validation",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "queued",
+              "conclusion": null,
+              "attempt": 1,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519"
             },
             {
-              "id": 46927697605,
+              "id": 46928140696,
               "name": "Desktop export validation",
-              "status": "pending",
-              "conclusion": null
+              "status": "queued",
+              "conclusion": null,
+              "attempt": 1,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140696"
             },
             {
-              "id": 46927697459,
+              "id": 46928140685,
               "name": "Environment render validation",
               "status": "queued",
-              "conclusion": null
+              "conclusion": null,
+              "attempt": 1,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140685"
             },
             {
-              "id": 46927697568,
+              "id": 46928266135,
               "name": "Project dashboard",
-              "status": "completed",
-              "conclusion": "success"
+              "status": "queued",
+              "conclusion": null,
+              "attempt": 1,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928266135"
             }
           ],
           "review_threads_resolved": 3
@@ -5356,7 +5367,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202161300-hskljbz4",
     "last_handoff_at": "2026-12-02T15:14:39.595Z",
-    "updated_at": "2026-12-02T16:42:17.133Z",
+    "updated_at": "2026-12-02T16:47:23.673Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5367,8 +5378,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T16:42:17.133Z",
-      "next_step": "Resume exact-head 3775a2b runs Godot46927697519/Desktop46927697605/Environment46927697459/Dashboard46927697568; no duplicate. Merge only after four successes and clear current review."
+      "at": "2026-12-02T16:47:23.673Z",
+      "next_step": "Resume exact-head PR304 retries Godot46927697519/Desktop46928140696/Environment46928140685 plus Dashboard46928266135; merge only after four successes and clear current review."
     }
   }
 }
