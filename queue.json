@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 199,
+  "revision": 200,
   "paused": false,
   "intake_since_utc": "2026-12-02T02:04:45Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-paid-quarry-footpath-20261202",
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
-      "head_sha": "77b7ae3cde456eb7b65953854f19cc20b1e91977",
+      "head_sha": "ef4f6ffa2699f3a9d88eee97f7c31d480ae8de05",
       "pr": 302,
       "checkpoint": "M7 D4: final PR301 head0e9751f6db61b45ba6e3bcf98c061453a2759739, Tree764472c76cf9599efe0eca3241c588ca43414738 is ready for review. Runtime CodeTreea8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e verified: native7 full419.42/420, 4 DE/EN1920 fresh views, all8/save/cold48.15physics/52.081wall<90, actual older Field1 reader4.854/120 with future-primary before validbackup and immutable bytes. Native6 negative retained. Full original proofs in history/USER-0007/d4/run8. Current final official CI in progress, no merge/done yet. Independent M7 local path model2a4/geometry0dd/runtimeleafd86 source only; Root regular-game integration next. Campaign/M10/target-PC acceptance remain open. Actual older-reader full originals archived: history/USER-0007/d4/run8/actual-field1-reader-originals, SHA256d696fbdb728c59593bab47879ba61b7d1286ed11d9d344d4b76a0a6a52fa8764;11,172,447B/2396members/full2367profile. Runtime integration Model and UI split serial owners, no native/paidpath acceptance yet. M7regularRootports now frozen with sharedVillage8/Field2 cold regressions, normalconstruction/UI, realcapsule+intermediatefloor/dry/normal preflight; import and realtests next, source UNVERIFIED.",
       "blocker": null,
-      "updated_at": "2026-12-02T02:27:00Z",
+      "updated_at": "2026-12-02T02:29:59Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1579,9 +1579,9 @@
             "agent/run8-local-path-model-20261202-imr21y6",
             "agent/run8-local-path-geometry-20261202-imr21y6"
           ],
-          "checkpoint": "ACTUALpinnedGodotfreshimport8.806/art7.613 +12affectedchecks ALLPASS, source stable/reusable10081physical922343000B/source753c7a. Newmodel141+jointcold33; geometry45, D4models/field/build/save/workbench/barter/freight/far+realD2campaign48.388 allPASS. Nativepublicpath420/defaultfullcold+4views NEXT; no function/merge acceptance yet. DraftPR302 stackedonPR301 unmergeddependency. Fullfocused+UID+hosts+olderreaderprepared+nativewrapper originals archived SHAe495e1b07c82c369fe8ced8639562c55418c6bee3ef0e0b6f0b4840814f6b8ec (1,033,413B/32members), no nativePath acceptance yet. ACTUALNativePath1 NEGATIVE105.703/420exit1, sourcea28/9dc/753c stable/all10081physical: trueordinarywood/stone+paidquarry passed; firstactualpathcertification PATH_SECTION_LENGTH beforewriterfailurecase, NOpath/gameplay/viewacceptance. Fullnegativeoriginals retained8,008,980B/1593members/full1582profile SHA5b3435fb23801c7a20974c8e22ee619b503c435bed7580ad51df105127682d6d. Fixedolda28 realcold read-only geometrydiagnostic120 running onfullprofileCOPY; rootintegrationgeometryowner handles actual-ground subdivision withoutrelaxing≤1m. ActualfrozensourcecoldDIAG1 observedtrue40.508/120/sourceunchanged/originalNative1immutable: 5realNavvertices, firstnominal1m boundary floorprojection+0.0298500880599022m→actual1.00411513199939m; allcapsuleedgesTRUE; read-onlycertPATH_SECTION_LENGTH reproduced. Completeprofile/log625ecc/source/probe originals archiveSHA28cca68587f03ae13f531d756b51c62c2b4c394616f88bc7197ecf2204d6292b8,020,042B. Geometryowner fixingactualgroundarclength; Rootstrengthensnativecase toALLactualcorridorsections inclshortlast (no resource/budget grants) and completionreasonbeforeemptystone.",
+          "checkpoint": "ACTUALpinnedGodotfreshimport8.806/art7.613 +12affectedchecks ALLPASS, source stable/reusable10081physical922343000B/source753c7a. Newmodel141+jointcold33; geometry45, D4models/field/build/save/workbench/barter/freight/far+realD2campaign48.388 allPASS. Nativepublicpath420/defaultfullcold+4views NEXT; no function/merge acceptance yet. DraftPR302 stackedonPR301 unmergeddependency. Fullfocused+UID+hosts+olderreaderprepared+nativewrapper originals archived SHAe495e1b07c82c369fe8ced8639562c55418c6bee3ef0e0b6f0b4840814f6b8ec (1,033,413B/32members), no nativePath acceptance yet. ACTUALNativePath1 NEGATIVE105.703/420exit1, sourcea28/9dc/753c stable/all10081physical: trueordinarywood/stone+paidquarry passed; firstactualpathcertification PATH_SECTION_LENGTH beforewriterfailurecase, NOpath/gameplay/viewacceptance. Fullnegativeoriginals retained8,008,980B/1593members/full1582profile SHA5b3435fb23801c7a20974c8e22ee619b503c435bed7580ad51df105127682d6d. Fixedolda28 realcold read-only geometrydiagnostic120 running onfullprofileCOPY; rootintegrationgeometryowner handles actual-ground subdivision withoutrelaxing≤1m. ActualfrozensourcecoldDIAG1 observedtrue40.508/120/sourceunchanged/originalNative1immutable: 5realNavvertices, firstnominal1m boundary floorprojection+0.0298500880599022m→actual1.00411513199939m; allcapsuleedgesTRUE; read-onlycertPATH_SECTION_LENGTH reproduced. Completeprofile/log625ecc/source/probe originals archiveSHA28cca68587f03ae13f531d756b51c62c2b4c394616f88bc7197ecf2204d6292b8,020,042B. Geometryowner fixingactualgroundarclength; Rootstrengthensnativecase toALLactualcorridorsections inclshortlast (no resource/budget grants) and completionreasonbeforeemptystone. Actualground-splitfix nowpublished ef4f6ffa2699f3a9d88eee97f7c31d480ae8de05/Treea9312cd5ea8817dcdb7e460852dde1b3037c942a/localdac13ac674137f5b574fa42f0bdd3feb30165839; densegroundpreservesallNavturns and actualfloorboundarybisection≤40convergesatUNCHANGED1e-5 orrejects; no1mwaiver. Capturednonflatcounterexample+unfillablejumpregressions; completeall4sectionsnativecase+correctcomplete-before-materialreason. NewsourceUNVERIFIED: freshimport/affectedtests, SAMEactualcoldquarrycertification120 thenfullNEWNative420 next.",
           "test_case": "BezahlteTeilbaustelle, echteMateriallieferung/Arbeit, Abbruchrückgabe genau1x, identischeTeilfläche nachSpeichern/Neustart0Offlinearbeit, sichtbarerfertigerAbschnittundtatsächlicherphysischerTransportnutzen aufihm; daneben/luft/unvollständig/überlappt/geblockt0Zusatzvorteil; Zukunftsschutz/Altleser undallebestehendenErhaltungs-/Bewegungsgrenzen.",
-          "updated_at": "2026-12-02T02:27:00Z",
+          "updated_at": "2026-12-02T02:29:59Z",
           "coordination_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7331740392",
           "source_checkpoints": {
             "model": {
@@ -1598,9 +1598,9 @@
             }
           },
           "branch": "feature/m7-paid-quarry-footpath-20261202",
-          "head_sha": "77b7ae3cde456eb7b65953854f19cc20b1e91977",
-          "tree_sha": "9dcdf4b2c967cbe662cf4da8dcb92773e082ec22",
-          "local_commit": "a28a2612af01a0f632b128bac4a7c3154129f779",
+          "head_sha": "ef4f6ffa2699f3a9d88eee97f7c31d480ae8de05",
+          "tree_sha": "a9312cd5ea8817dcdb7e460852dde1b3037c942a",
+          "local_commit": "dac13ac674137f5b574fa42f0bdd3feb30165839",
           "pr": 302,
           "next_step": "Observe exact realground-projected lengths/collision facts onfrozenolda28, fix actualgeometry subdivision atsame1m limit, meaningfulnonflat regressions, affectedimport/tests then NEWsource realpublicNativePath420."
         }
@@ -1959,7 +1959,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-0107-c2e0-imr21y6",
     "last_handoff_at": "2026-12-02T00:34:25Z",
-    "updated_at": "2026-12-02T02:27:00Z",
+    "updated_at": "2026-12-02T02:29:59Z",
     "last_projection_revision": 171
   }
 }
