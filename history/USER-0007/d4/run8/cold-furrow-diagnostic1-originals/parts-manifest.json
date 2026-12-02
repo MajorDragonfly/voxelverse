@@ -1,0 +1,108 @@
+{
+  "archive": "run8-cold-furrow-diagnostic1-originals.tar.gz",
+  "bytes": 9745227,
+  "sha256": "c68e586c63cc8f6448936e5bd3477e28ebfa3beda0e7eca4cb7a2f312f0d9eac",
+  "files_count": 2509,
+  "profile_files": 2496,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "5708dbfe7909ca1438bd94af920a910a508553274f84c32517166f4643a0d382",
+      "git_blob_sha": "146e24e314cb4acb439328aa34a2f10aed41f758"
+    },
+    {
+      "index": 2,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "eb8ac89ef5c504e57085cfff34cbf20526a2ddec93df74509df34d2a7478818f",
+      "git_blob_sha": "8ed30f3667313a7a8bad446aa4c7d0ab02a8f7f3"
+    },
+    {
+      "index": 3,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "01dc8e1633cba45c61cf8afda17fd4b4b06580be72b776483869216f38242fde",
+      "git_blob_sha": "a70adcfbf180d4786fda676792c5cdbc67b9dda9"
+    },
+    {
+      "index": 4,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "6e72ec26e4975f638891aec1fe74247d7f482a3205b946806b8c6d48defc1269",
+      "git_blob_sha": "60a6df2b6811081b1bf9cd3e1080f9d7548286c3"
+    },
+    {
+      "index": 5,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "5e7de8138c04046c45a0581668d9f21e9fac6d970c55a354eebd660edea4eba9",
+      "git_blob_sha": "98080cf4fab476befc794f1e5852f2dc0f640f30"
+    },
+    {
+      "index": 6,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "d3f7f40c4ca000eb255fadf96fec85c470562d462e0aa6137e68487fb5588db5",
+      "git_blob_sha": "3185e8aba9e10c67e5b155f389b5a7ae9167c370"
+    },
+    {
+      "index": 7,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "79ce3a15212315b11cd68e066c7fbd698c55664035e8575806419fd064595d4f",
+      "git_blob_sha": "0a572454a6970f2cfa20740fed60b8eea29d58a1"
+    },
+    {
+      "index": 8,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "37d8431ccb98cb1aaff14d71bf566a032062309a3a9ef8c3b209e52fbec0acdd",
+      "git_blob_sha": "9741251085c288d9dd6ee21015a56117ec35101e"
+    },
+    {
+      "index": 9,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "4ea03c8ded2cb9b8b17af35cea17947a648424cc8b9610005b934d274a5d0ee7",
+      "git_blob_sha": "c82c61e8607b1c8442a335209adb06067e2c7ba4"
+    },
+    {
+      "index": 10,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "fc393287c06b27883fc7eb8bf3b50936543d482b3ba67795f741c07b2223ffcc",
+      "git_blob_sha": "192b3fdbccdeac73823919bed9835a211093ff7b"
+    },
+    {
+      "index": 11,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "bf29889994acc0a084d10a0b950650a4f5233eae8e29628366778bbc437134df",
+      "git_blob_sha": "36b4b014d34c26bb3eed2a2b8b3c2e0f68c13521"
+    },
+    {
+      "index": 12,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "8378a019b4407a0e1eb3e3fd42715fd441663c3e3a0028bb0ce46e2dc0e0a92c",
+      "git_blob_sha": "2f2a3b62b3d3dec1a18cc83c600161017ba1904c"
+    },
+    {
+      "index": 13,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "9c92a3d3d8a54f93200609b52dbd62e6ec6bb40ef06668d35eeb1de78bd99fe8",
+      "git_blob_sha": "4a7d82bcb54d297910a21a7543a5419b3a72650b"
+    },
+    {
+      "index": 14,
+      "path": "run8-cold-furrow-diagnostic1-originals-parts/part-14.bin",
+      "bytes": 645227,
+      "sha256": "5944d1f4cb62c9a0821cf207ab319745d0cd9f2782bdf21b7303a71985f19fe2",
+      "git_blob_sha": "bffb55504b159451dfe072313bf4515218c84654"
+    }
+  ],
+  "scope": "DIAG1 observedtrue75.187/120 exit0 diagnostics completed ONLY. Actual30physics work[4,2.61801182372229,0,0,4,0,0,0] reproduces current CI stall; game still FAILS eight-cell completion. No Native/full-end-to-end/release acceptance."
+}
