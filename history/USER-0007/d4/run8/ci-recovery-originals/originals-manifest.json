@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "scope": "Original CI301 artifact/logs and fresh recovery/import evidence. CI field_plow_world_test FAILED350.943total: cold90s bounded eight-cell physical completion failed,work[4,2.61866577182497,0,0,4,0,0,0]. Not accepted D4. Current initial import9.849/art5.279PASS on exact56fb/2d65/a5eff full10065 source entries.",
+  "ci_source": {
+    "available": true,
+    "commit": "0aeef463b2bac550a61fc61bf02c36dc7b1ad6e7",
+    "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+    "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+    "complete": true,
+    "file_count": 10065,
+    "bytes": 922227848,
+    "bytes_hashed": 922227848,
+    "seconds": 2.0439
+  },
+  "ci_failed_check": {
+    "name": "field_plow_world_test",
+    "kind": "headless_godot",
+    "passed": false,
+    "exit_code": 1,
+    "seconds": 350.943,
+    "command": [
+      "/tmp/voxelverse-validation-editor-ekh_pdhe/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--verbose",
+      "--path",
+      "/home/runner/work/voxelverse/voxelverse",
+      "--script",
+      "res://tests/field_plow_world_test.gd"
+    ],
+    "log_sha256": "2f30c5fc12b7f57dc803ff7176cc170311b9dd88ca9593cffba8c212210df462",
+    "contract": "village",
+    "process_passed": false,
+    "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+    "source_status": "unchanged"
+  },
+  "ci_child_actual_diagnostic": {
+    "cell": 1,
+    "feedback": "Das Gespann zieht den Pflug durch die Erde.",
+    "label": "cold actual plow completion",
+    "phase": 3,
+    "proof": {
+      "animal": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "cargo": {},
+        "claim_faction_id": "",
+        "design_ref": {
+          "id": "design_159ae55923580e05353cd4311d8c0a49",
+          "revision": 0.0
+        },
+        "equipment": {},
+        "handler_id": "object_520d3ce637375f97aab3779900e5ce86",
+        "health": 55.0,
+        "home": {
+          "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+          "face": 0.0,
+          "height": 25.3285922287032,
+          "mode": "cube_sphere_m1_v1",
+          "radius": 6371000.0,
+          "u": 2.321275366e-23,
+          "v": -0.879999999999995
+        },
+        "hunger": 0.0,
+        "object_id": "object_d8386338a65cb1564d728d2b8b8d7452",
+        "order": "follow",
+        "owner_faction_id": "faction_617c353860d2657a574c61006ec2a0d8",
+        "pending": {},
+        "position": {
+          "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+          "face": 0,
+          "height": 25.5159252481535,
+          "mode": "cube_sphere_m1_v1",
+          "radius": 6371000.0,
+          "u": -8.40217861588666e-07,
+          "v": -0.879998576583099
+        },
+        "species_id": "species_963dcd62053ad2bd8adea0997fd41623",
+        "status": "tamed",
+        "surface_mode": "cube_sphere_m1_v1",
+        "thirst": 0.0,
+        "trust": 100.0,
+        "wait_position": {
+          "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+          "face": 0.0,
+          "height": 25.5159238353372,
+          "mode": "cube_sphere_m1_v1",
+          "radius": 6371000.0,
+          "u": -8.16118697003216e-07,
+          "v": -0.87999850766688
+        }
+      },
+      "animal_from": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5159253384918,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -8.39029262542615e-07,
+        "v": -0.879998576218565
+      },
+      "animal_id": "object_d8386338a65cb1564d728d2b8b8d7452",
+      "animal_to": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5159252481535,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -8.40217861588666e-07,
+        "v": -0.879998576583099
+      },
+      "blade_from": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.499998386018,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -7.21013754259281e-07,
+        "v": -0.879998541505411
+      },
+      "blade_to": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4999981727451,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -7.22209082863078e-07,
+        "v": -0.879998541829198
+      },
+      "blocked": false,
+      "cell": 1,
+      "grounded": true,
+      "handler_from": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4959288714454,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.17230819155074e-06,
+        "v": -0.879998597951017
+      },
+      "handler_id": "object_520d3ce637375f97aab3779900e5ce86",
+      "handler_to": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4959285175428,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.17352699897517e-06,
+        "v": -0.879998598013021
+      },
+      "harness_ready": true,
+      "owner": "near",
+      "schema": 1,
+      "stroke_ground_from": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4999999748543,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -6.84742698936191e-07,
+        "v": -0.879998551744367
+      },
+      "stroke_ground_to": {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5000014044344,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -8.31099878215554e-07,
+        "v": -0.879998551744291
+      },
+      "traits": {
+        "anatomy": {
+          "attachment_requirements": [
+            "saddle",
+            "harness"
+          ],
+          "back_clear": true,
+          "lactation": false,
+          "locomotion": "ground",
+          "min_support_legs": 4.0
+        },
+        "bonding": 0.6,
+        "carry_capacity": 120.0,
+        "diet": [
+          "plant"
+        ],
+        "milk_interval": 0.0,
+        "milk_yield": 0.0,
+        "movement_speed": 2.8,
+        "perception_range": 12.0,
+        "roles": [
+          "draught",
+          "riding"
+        ],
+        "schema": 1.0,
+        "sociality": 0.85,
+        "stamina": 180.0,
+        "strength": 1800.0,
+        "tameable": true,
+        "temperament": "calm",
+        "trainability": 0.7,
+        "water_need": 8.0
+      }
+    },
+    "work": [
+      4.0,
+      2.61866577182497,
+      0.0,
+      0.0,
+      4.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "initial_import_source": {
+    "available": true,
+    "commit": "56fbf9999eff6cbc66dfda2f5fdaa95d7b07f9b1",
+    "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+    "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+    "complete": true,
+    "file_count": 10065,
+    "bytes": 922227848,
+    "bytes_hashed": 922227848,
+    "seconds": 6.177
+  },
+  "initial_import_checks": [
+    {
+      "name": "source_contracts",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.476,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run8-d4/tools/check_validation_contracts.py",
+        "--project",
+        "/workspace/scratch/c2e0ac7bb64f/run8-d4",
+        "--output",
+        "/workspace/scratch/c2e0ac7bb64f/run8-initial-import/contracts.json"
+      ],
+      "log_sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3",
+      "process_passed": true,
+      "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "import",
+      "kind": "editor_import",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 9.849,
+      "command": [
+        "/tmp/voxelverse-validation-editor-qxasxh67/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run8-d4",
+        "--import"
+      ],
+      "log_sha256": "85445cf94591d7938df970db7683492d03cff888a4e5185497a839f71c8d6235",
+      "process_passed": true,
+      "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+      "source_status": "import_preparation"
+    },
+    {
+      "name": "art_sources",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.279,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/c2e0ac7bb64f/run8-d4/tools/art/export_benchmark_source.py",
+        "--check"
+      ],
+      "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+      "process_passed": true,
+      "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "source_integrity",
+      "kind": "source_provenance",
+      "passed": true,
+      "status": "prepared",
+      "reusable_source": true
+    }
+  ],
+  "original_zip_sha256": "d7d318f1d507864d7d86c93c4a23178a5befe3a1ca1a163e2a4e814a9b4ea46c",
+  "zip_extracted_members_byte_verified": 50,
+  "recovery_scope": "Recovery verification only; already-durable9.5MB Probe4/profile not duplicated. Source bulk/cache/userdata excluded. All prior negative evidence retains exact original bytes.",
+  "files": [
+    {
+      "path": "run8-ci-child-original.log",
+      "bytes": 5593,
+      "sha256": "9d93104e24919ab9342e042acbef57de515fdaae2c16659e3a7446478c39316f"
+    },
+    {
+      "path": "run8-ci-job-original.log",
+      "bytes": 68408,
+      "sha256": "bf8bbe9bc902cccc3ccd573d3f7f138dc3b64d21f2f144f90059d5404809d037"
+    },
+    {
+      "path": "run8-ci-original/adaptive_planet_test.log",
+      "bytes": 18737,
+      "sha256": "0934ae551f0ad0f0ad653bad75f32f4870115c1cad9587977551d9d2d4836c58"
+    },
+    {
+      "path": "run8-ci-original/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run8-ci-original/audio_audio_expansion_test.log",
+      "bytes": 18040,
+      "sha256": "5c876900132b833da3c7c62d32f5e73f53c9c6554855814ec287b6fe45309321"
+    },
+    {
+      "path": "run8-ci-original/blueprint_contract_test.log",
+      "bytes": 19214,
+      "sha256": "65a2891777f9b486598b87968076a128c22ea63d7725e5f1cdf17acbd0e20377"
+    },
+    {
+      "path": "run8-ci-original/community_blueprint_package_test.log",
+      "bytes": 18151,
+      "sha256": "44ec56ea3641f85b230144417ede324ca6d516ee1cb8997dd67d874bcaeaf604"
+    },
+    {
+      "path": "run8-ci-original/contracts.json",
+      "bytes": 3869,
+      "sha256": "f65552dce63061a79d90b1602b5c66a0fd3d222080b98754465b1f45fa3a99a4"
+    },
+    {
+      "path": "run8-ci-original/coordinate_persistence_test.log",
+      "bytes": 18210,
+      "sha256": "23a0a8fd17c72fadc4c94f7c63f36ed5e1ce633cb4c9fe59fbf1a715222d8ab1"
+    },
+    {
+      "path": "run8-ci-original/creature_ear_family_test.log",
+      "bytes": 18279,
+      "sha256": "dbfdeafdc1bd69fbc3af6780b7e6e13b331e69eac2769a82ad717a0d78f77e87"
+    },
+    {
+      "path": "run8-ci-original/creature_eye_expression_test.log",
+      "bytes": 18135,
+      "sha256": "769ba01a3452b6bdf3968eb1700247fcb6b38ce6eb9844cac0814699cf89cf2c"
+    },
+    {
+      "path": "run8-ci-original/creature_part_articulation_test.log",
+      "bytes": 18820,
+      "sha256": "d9a37a6e42ccc84cbb3c9e224f818a8b714445a4fc30d2f84f6f0afa76a208f6"
+    },
+    {
+      "path": "run8-ci-original/creature_v5_smoke_test.log",
+      "bytes": 21868,
+      "sha256": "06625f7b59366ed800c6706a0b06d8e176ef360b7f24b62a8df6144c1e769e52"
+    },
+    {
+      "path": "run8-ci-original/domestication_lab_test.log",
+      "bytes": 18341,
+      "sha256": "cb30b6ac3172ef3f869694f868e1873e53164110d9b9d7003cd4d7d87f55a221"
+    },
+    {
+      "path": "run8-ci-original/domestication_world_test.log",
+      "bytes": 36308,
+      "sha256": "a9ecb9c9e10f9369b9a4da47a98be0c150c90e7d96167f265db6d1476892ccf6"
+    },
+    {
+      "path": "run8-ci-original/editor_localization_test.log",
+      "bytes": 18327,
+      "sha256": "2d46a01c9b92de5a47b68082662dd0302a410f53fb3df0f917b4066e9f77dea0"
+    },
+    {
+      "path": "run8-ci-original/egg_species_campaign_test.log",
+      "bytes": 26900,
+      "sha256": "70a2dcc3f043852fb13ecedf8e4b2e8666e608e96b841da3e58abb2ee4a33826"
+    },
+    {
+      "path": "run8-ci-original/egg_species_contract_test.log",
+      "bytes": 19038,
+      "sha256": "d103535cbd3083b14f84e24fc3b362895679eb17058eb41d8d05898a3fe720ca"
+    },
+    {
+      "path": "run8-ci-original/environment_cluster_test.log",
+      "bytes": 29123,
+      "sha256": "ee1f31879a1b242658ffc296cfc4c3f589d6b1694feff3b0ae46ccfdcce8db83"
+    },
+    {
+      "path": "run8-ci-original/field_plow_world_test.log",
+      "bytes": 32917,
+      "sha256": "2f30c5fc12b7f57dc803ff7176cc170311b9dd88ca9593cffba8c212210df462"
+    },
+    {
+      "path": "run8-ci-original/import.log",
+      "bytes": 238265,
+      "sha256": "8f04cdf12552b7df44b04d449fdbbfdd3d0fcc7659d15bf6eaca65d00a2db77f"
+    },
+    {
+      "path": "run8-ci-original/int30_community_gallery_test.log",
+      "bytes": 18246,
+      "sha256": "aaeff2ce3649a4b73d1ae9a51f10ecebd85201d663a9532f0970a8b4a9c51dd1"
+    },
+    {
+      "path": "run8-ci-original/int30_tribal_guidance_test.log",
+      "bytes": 18061,
+      "sha256": "bf556aa72b54ffd40220f2bdd33af7ba1f9e0dd1e59ab3c938e8454df7c13493"
+    },
+    {
+      "path": "run8-ci-original/journal_paging_test.log",
+      "bytes": 18092,
+      "sha256": "ee4510ad8fa707daeeba2716c83c9d5a975ec405471d86a9b18c660bce7c27e2"
+    },
+    {
+      "path": "run8-ci-original/large_planet_runtime_test.log",
+      "bytes": 21172,
+      "sha256": "9d66ab85a645065fc3269c4d989b500b353593447a5c328c09be21995f17d930"
+    },
+    {
+      "path": "run8-ci-original/planet_diversity_v9_test.log",
+      "bytes": 17945,
+      "sha256": "97ae4e6e0d8a00c7d7204450f8eee7ba2d854c8f160e6b3aee882150f2ce6b26"
+    },
+    {
+      "path": "run8-ci-original/planet_streaming_test.log",
+      "bytes": 18287,
+      "sha256": "d72a40582206a1937d9fcaba2dc37477a758ba89c28149ce9c409e88de59104d"
+    },
+    {
+      "path": "run8-ci-original/r32_10_state_signs_test.log",
+      "bytes": 18187,
+      "sha256": "a91c2581594f0bb014de66c1381912f3231be5b65da2b2bb5fe3cd69da45ed35"
+    },
+    {
+      "path": "run8-ci-original/r32_15_settings_navigation_test.log",
+      "bytes": 19386,
+      "sha256": "c8176678f1684b0227f77083407751623d484331b01345c6ff08ad9482220bf8"
+    },
+    {
+      "path": "run8-ci-original/r32_21_resource_area_test.log",
+      "bytes": 19840,
+      "sha256": "24751043e5a3b525b5f5af092f8161ae675104de1910231eda588714d3b00b76"
+    },
+    {
+      "path": "run8-ci-original/resource_visuals_test.log",
+      "bytes": 18589,
+      "sha256": "39d1914351c5ed153111ac3e069500ca45d8b89006394fe5e4194a54c2c1d2e5"
+    },
+    {
+      "path": "run8-ci-original/results.json",
+      "bytes": 110849,
+      "sha256": "c09089eebc1749c042d81192693ea3184ff2cb44f1b1480200d4ef6e7b0401ef"
+    },
+    {
+      "path": "run8-ci-original/run-owner.json",
+      "bytes": 49,
+      "sha256": "064de47eb6f22cc02c398d3f3ede260dcfda0318e1bd630a0de4562ac6991556"
+    },
+    {
+      "path": "run8-ci-original/run-start.json",
+      "bytes": 681,
+      "sha256": "56b21487d48c4adc8c02116a7654171080defc6cc21eb33111fa36fb50fec753"
+    },
+    {
+      "path": "run8-ci-original/settlement_save_test.log",
+      "bytes": 18787,
+      "sha256": "2cb13a127c014b43d71865f199c990ae30e9090df13fd6ea4d6d8a9a6864ae65"
+    },
+    {
+      "path": "run8-ci-original/site_transport_test.log",
+      "bytes": 19690,
+      "sha256": "a1c0f618442938251fa44d6387aff85e3e71889e7d1537744324f7eb3e30f9d5"
+    },
+    {
+      "path": "run8-ci-original/skills_localization_test.log",
+      "bytes": 19401,
+      "sha256": "28e720bd7c8d2faa3d5e5c590f77a6bda75b6cf9e71b92bc8312318be2b09195"
+    },
+    {
+      "path": "run8-ci-original/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run8-ci-original/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run8-ci-original/source_contracts.log",
+      "bytes": 168,
+      "sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "path": "run8-ci-original/spherical_creature_test.log",
+      "bytes": 25997,
+      "sha256": "6af95bc29a4daecdc3a479867bae97bdfc3be340690537ce965fca714ce77405"
+    },
+    {
+      "path": "run8-ci-original/surface_distance_test.log",
+      "bytes": 18184,
+      "sha256": "30054719470be007b732eb3a8315959b358560465db226af0e4a5c9d8077397c"
+    },
+    {
+      "path": "run8-ci-original/surface_population_budget_test.log",
+      "bytes": 20842,
+      "sha256": "73e82027ddcf18de683c789647eabf7cad1f2d7fe8a64a7b7df9016d98ef7175"
+    },
+    {
+      "path": "run8-ci-original/terrain_frontier_test.log",
+      "bytes": 19206,
+      "sha256": "eaef4df516c164b5cd0438b8a3c2d23f356f896fec6af575726444e1375f4a13"
+    },
+    {
+      "path": "run8-ci-original/tribal_age_growth_test.log",
+      "bytes": 20276,
+      "sha256": "b0f8fd7876fd9eb4b312458d954b36501b01d5ce5d725ca66e09ccf3149e2d4f"
+    },
+    {
+      "path": "run8-ci-original/tribal_age_husbandry_test.log",
+      "bytes": 20894,
+      "sha256": "acb2f15ce2a8950886772c44162127b1b133b6b6dcab388e1d208f6b6a45949e"
+    },
+    {
+      "path": "run8-ci-original/tribal_age_world_test.log",
+      "bytes": 35922,
+      "sha256": "604038d6c98bc9d4c6ee7abc027cefd53a7f45898ca805eda6a8a9b176a7ad2e"
+    },
+    {
+      "path": "run8-ci-original/tribal_playtest_test.log",
+      "bytes": 24906,
+      "sha256": "2c4fd6d5d443c40ccf5fb4161aeb9b76a4f265406276e0e3343c965fedd53057"
+    },
+    {
+      "path": "run8-ci-original/tribal_progression_world_test.log",
+      "bytes": 24800,
+      "sha256": "46059f93b08dc7c9b158511e1b2307eb5487bda290549ca3babb05a07c0cc70a"
+    },
+    {
+      "path": "run8-ci-original/village_work_observation_test.log",
+      "bytes": 18142,
+      "sha256": "c7ae351c28230fbb2fdedb7bd26418eb61322ce05d8cad6eb5afa5c64c73392f"
+    },
+    {
+      "path": "run8-ci-original/wildlife_colony_test.log",
+      "bytes": 18369,
+      "sha256": "b18d03959611f420e4e004d889cee6c105aefeaa9b0f3094ec86a9c7d07dcf91"
+    },
+    {
+      "path": "run8-ci-original/world_motion_visual_test.log",
+      "bytes": 18830,
+      "sha256": "b82a464626fe93db3ae8e71d94d727ca785ccab2c55cae7d16c86b10d304e817"
+    },
+    {
+      "path": "run8-ci-original.zip",
+      "bytes": 1171152,
+      "sha256": "d7d318f1d507864d7d86c93c4a23178a5befe3a1ca1a163e2a4e814a9b4ea46c"
+    },
+    {
+      "path": "run8-initial-import/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run8-initial-import/contracts.json",
+      "bytes": 3869,
+      "sha256": "ede43d21ed98f547126fcad132234dc6576845e769260a560355a34b5b2382aa"
+    },
+    {
+      "path": "run8-initial-import/import.log",
+      "bytes": 237872,
+      "sha256": "85445cf94591d7938df970db7683492d03cff888a4e5185497a839f71c8d6235"
+    },
+    {
+      "path": "run8-initial-import/results.json",
+      "bytes": 50749,
+      "sha256": "b8cee1760b81a9a23606de7cad80e8350f4f6189077b8a8c79e83533dee7401c"
+    },
+    {
+      "path": "run8-initial-import/run-owner.json",
+      "bytes": 45,
+      "sha256": "fc9a2163df3e57334c12117811cd8ceb0736e83a1dc27de11ad966da8c5639cf"
+    },
+    {
+      "path": "run8-initial-import/run-start.json",
+      "bytes": 680,
+      "sha256": "7d7efca14fbc2453e763fdda4e0299e524f03f2d7359dab5408cb15d1179f9b9"
+    },
+    {
+      "path": "run8-initial-import/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run8-initial-import/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run8-initial-import/source_contracts.log",
+      "bytes": 168,
+      "sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "path": "run8-initial-import-host.jsonl",
+      "bytes": 34978,
+      "sha256": "a7753986726ad611a6e7c73b252aaebc62eb96124ebf7fcfabdcffac9f027339"
+    },
+    {
+      "path": "run8-initial-source-proof/run-start.json",
+      "bytes": 681,
+      "sha256": "d1543de13fd1c9827987f7e48c7ff51422dd997fcbd930531eb48751d98bacfe"
+    },
+    {
+      "path": "run8-initial-source-proof/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run8-initial-source-proof/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run8-recovered-probe4/recovery-verification.json",
+      "bytes": 1195,
+      "sha256": "2e7a45fae0241e6445132dd0a720444a02f81314cf2a4780edac3163d6605311"
+    }
+  ]
+}

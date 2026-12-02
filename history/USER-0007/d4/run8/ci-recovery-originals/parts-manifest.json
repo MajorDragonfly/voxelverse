@@ -1,0 +1,58 @@
+{
+  "archive": "run8-ci-recovery-originals.tar.gz",
+  "bytes": 4215354,
+  "sha256": "873570d0c4d67e9594b44fddaf9c58fc190a88464ddb694217654a8970983355",
+  "files_count": 68,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-ci-recovery-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "01aab7e4175efa4150dd2df999c83b382644fae2d6c887de06562a35491d52e0",
+      "git_blob_sha": "e2d1b9bb4c64c42741718c225321720315b145b4"
+    },
+    {
+      "index": 2,
+      "path": "run8-ci-recovery-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "59b778f1b069a09e5674ca7e771f8c10f02c11178a2fb7ad15ab4d309a87540a",
+      "git_blob_sha": "55fa629ecddea3ddc754e8142624b5702d75e051"
+    },
+    {
+      "index": 3,
+      "path": "run8-ci-recovery-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "639a0556297fc8a32b809a2e6a78fcb8e638686befa41678d7c0cfebef7434e2",
+      "git_blob_sha": "eaca6d25c05b0a01cdf46c69a83fc8d17b6dab14"
+    },
+    {
+      "index": 4,
+      "path": "run8-ci-recovery-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "eb4f68520160f67e649ef0b979d5525d9bd6f36aee45bdcb8eb84d37aa7aade9",
+      "git_blob_sha": "ff33310b01d839e5a93b7fa8673279debac1cc9c"
+    },
+    {
+      "index": 5,
+      "path": "run8-ci-recovery-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "8b1dec68a18c78bedc5b651850a066d24d3a76813431a753b1bb3088f89d347f",
+      "git_blob_sha": "fae51f90343d783d87107cd44e75d39ac3d08c4e"
+    },
+    {
+      "index": 6,
+      "path": "run8-ci-recovery-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "29ae0757764c4040b6808a5477abe62bda9875da0b23900c5e0efc60440d601d",
+      "git_blob_sha": "a17e8c8b85ea6be23420ca8b15815a25067f3a8b"
+    },
+    {
+      "index": 7,
+      "path": "run8-ci-recovery-originals-parts/part-07.bin",
+      "bytes": 15354,
+      "sha256": "71aabd1fcc8e648beb120c2edb6d954f47683d292c7ff3a8cc8222c9ca5f07e3",
+      "git_blob_sha": "a14c0dfc6029409ffa174027f0858ad05fc39de4"
+    }
+  ],
+  "scope": "Original CI301 artifact/logs and fresh recovery/import evidence. CI field_plow_world_test FAILED350.943total: cold90s bounded eight-cell physical completion failed,work[4,2.61866577182497,0,0,4,0,0,0]. Not accepted D4. Current initial import9.849/art5.279PASS on exact56fb/2d65/a5eff full10065 source entries."
+}
