@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 284,
+  "revision": 285,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete/62success2skips/noerrors; actualbackup22testsPASS. All6transitionfacts genuinelyearned andsavedphase1. Native6ACTUALPASS111.725/420 (warm60.447+cold50.915), 8realDEENPNGsRootviewed, realFSwriterrollback+freshconfirm exactlyonephase2receipt, commonSave10andseparatenativerestart/livecontroller/phase3lock. Productivephase2wood+D2/save/restart and oldSave9reader protections NEXT, plus nonemptyPath/freight/sitechange stillOPEN. No mainmerge; D4PR301 current5b controlledCIattempt2running, Path302depends301. M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:58:24Z",
+      "updated_at": "2026-12-02T07:01:21Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "ActualM7next quarry-materials: FOUR realforesterdeliveries wood1→5/D2waitfollow/commonSave+cold while preserving quarry/pathABSENCE (notPathwaiver). Thenactualquarry paywood4stone2→wood1stone1 andpaidpathcost1. Allcurrent247/b5/f2; materialshelperreadACTUALc66first. D4localb687/Treebc70 readonlydiagnosticparser10 beforepublication toobtain precise coldCIprogress; currentremote5b remainsunmerged.",
+      "next_step": "Actualquarry-materials frozena24922/b6e17 ready: Rootparser11now thenactualNativefullc66profile→FOURwooddeliveries1to5 +actualD2waitfollow/commonSave/cold, preservingstone3/noquarry/path. Costpathneedactualquarrypaidnext. D4public496diagnostics: reuseitsnewcurrentCI; native3exactTreepreparednext, previous5bproofhistoricalruntimeidenticalnotnewTreeacceptance.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4647,9 +4647,10 @@
         "d4_pending_diagnostic": {
           "local_head": "b68789b51fd42d3c108bab6d1024149bfa6e68e0",
           "tree": "bc70b9eb7c63dabec7320b32cf2f4f871b77ba03",
-          "remote_still": "5b0aba31c0db52963f87b64181328272d0bf1694",
-          "status": "unpublished; actualGDScriptparser10running; PythoncompilePASS",
-          "scope": "Only tests/field_plow_world_test.gd stagePID/uptime/scene diagnostics and validate_godot.py setting existingartifactdir. Child --log-file retains exact coldprogress despite blockingOS.execute or outer420kill. No production/gameplay/assertion/cost/time guards changed. Originalattempt2doesnotrevealcoldstage; no thirdblindretry."
+          "status": "Published current4966504/localb687/Treebc70. ActualpinnedGDScriptparser10PASS/reusable; PythoncompilePASS;16existingvalidationcontract/failure-pathunittestsPASS1.176s. FullcurrentofficialCI+actualNative3notyetaccepted.",
+          "scope": "Only tests/field_plow_world_test.gd stagePID/uptime/scene diagnostics and validate_godot.py setting existingartifactdir. Child --log-file retains exact coldprogress despite blockingOS.execute or outer420kill. No production/gameplay/assertion/cost/time guards changed. Originalattempt2doesnotrevealcoldstage; no thirdblindretry.",
+          "remote_head": "4966504c7b25e68351ad30f49bd48d8aec695fe8",
+          "source_sha256": "720ab1fb4c5bc247be7318af8cbfc1c4d434bd7c73b64c4a8c093d0113e7de14"
         }
       },
       "native_counterexample": {
@@ -4702,7 +4703,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "ActualM7next quarry-materials: FOUR realforesterdeliveries wood1→5/D2waitfollow/commonSave+cold while preserving quarry/pathABSENCE (notPathwaiver). Thenactualquarry paywood4stone2→wood1stone1 andpaidpathcost1. Allcurrent247/b5/f2; materialshelperreadACTUALc66first. D4localb687/Treebc70 readonlydiagnosticparser10 beforepublication toobtain precise coldCIprogress; currentremote5b remainsunmerged.",
+        "next_step": "Actualquarry-materials frozena24922/b6e17 ready: Rootparser11now thenactualNativefullc66profile→FOURwooddeliveries1to5 +actualD2waitfollow/commonSave/cold, preservingstone3/noquarry/path. Costpathneedactualquarrypaidnext. D4public496diagnostics: reuseitsnewcurrentCI; native3exactTreepreparednext, previous5bproofhistoricalruntimeidenticalnotnewTreeacceptance.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4804,7 +4805,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:58:24Z",
+    "updated_at": "2026-12-02T07:01:21Z",
     "last_projection_revision": 205
   }
 }
