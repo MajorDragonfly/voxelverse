@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 249,
+  "revision": 250,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3469,7 +3469,14 @@
             "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
             "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca"
           },
-          "source_reusable": true
+          "source_reusable": true,
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/supply1-originals",
+            "sha256": "92c6eb8e4213ecc7d6ad98734f6e8cec6aaf19f16af4168aeaabc9bce5d4c954",
+            "bytes": 11079703,
+            "members": 3282,
+            "full_profile": 3259
+          }
         }
       },
       "native_counterexample": {
@@ -3531,7 +3538,7 @@
           "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
           "local_head": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
           "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
-          "status": "Actualcurrentnative355.357/420+frozenField1reader4.443/120PASS, exact5b/b852/9d9c/source967. Current4officialgates/CIpending; nomerge."
+          "status": "Current5bactualnative355.357/420+oldreader4.443/120PASS; actualcurrentCI source6job143220666177FAILworkflow46810721071 observed05:11:41, originalretrieval/investigationpending; environment/dashboardgreen, remainingCIpending. NOmerge/no assumptionfailurecause/noretryyet."
         },
         {
           "pr": 302,
@@ -3593,7 +3600,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:11:18Z",
+    "updated_at": "2026-12-02T05:12:08Z",
     "last_projection_revision": 205
   }
 }
