@@ -1,0 +1,9 @@
+# RUN9actual nativecoldUI original evidence
+
+ActualnativecoldUIprobePASS43.636/120exit0ONLY. Same genuineNative2paid-one-section/fullprofile; truepublicnextsection/physicalpartial/pause/doubleCancel/physicalstone-return/commonSAVE retained1paidreceipt/exact3stone. No fullfreshNative3/420acceptance or fullM7/releaseclaim.
+
+RawSHA256b2dad1ec28b2943085c0ae1644ba8104747f9725bcd9121fd9c95f1f0e53c451. Publicnextpartial/pause/doubleCancel/physicalreturn/commonSave stage traces preserve exact1paidreceipt/3stone/projectempty at finish. OriginalNative2full1640profile immutable; all1743actualcopiedafterprofilefiles retained. Actualsource90a78a7ebddf57f4da49ea2a895aca532693bd63/treec025f7f378785ce7040c34740d50f197e5c42e23/sourceSHA47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db unchanged/stable/reusable.
+
+Both1920DEENimages inspected: adjacentResume/Cancelconstruction and buildnextpath readable,1stone/4swork,73percent,1/4complete. Each6freshdraws/body0856fdda4b2211377e668d9508c9239857dd4e3e51ae7596f2b154555d9e1fca. EnglishfootercontainsGermanruntimestatus; no allEnglishtranslationclaim. Originalimagebytes/hash retained. Fullrawlog/result/sourceboundaryproof/host/runner/probe/allGodotlogs andcopiedprofile included. No sourceworktree/.godot/authcookies. This proves targetedcoldUIcounterexample only, not fullfreshNative420/fullM7/release.
+
+Concatenate part-01.bin through part-16.bin numerically; verify gzip tar 10505961bytes/SHA256 bbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 before extraction. Archive1754members. Per-part SHA256/GitSHA in parts-manifest.json; all original member checksums in originals-manifest.json.
