@@ -1,0 +1,30 @@
+{
+  "archive": "run8-direct-cut-prerequisites-originals.tar.gz",
+  "bytes": 1976160,
+  "sha256": "70b8cf3c7228468c063d07caaab932ec951ebc183e18f0f2888b6147140f5c36",
+  "files_count": 19,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-direct-cut-prerequisites-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "3d772766088d2bd82a0efffd2f35c7e6ea8280cb00c874ff8dabb5b62b7b04c9",
+      "git_blob_sha": "35eb161a2b11a89d4922b4147808dec179e34bef"
+    },
+    {
+      "index": 2,
+      "path": "run8-direct-cut-prerequisites-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "988828c0f855abf20d0ad40a3465415d766681978c9dbccc3eff5ee386a1f242",
+      "git_blob_sha": "51f7f278a7013a678ae79250ba46eccf97847d28"
+    },
+    {
+      "index": 3,
+      "path": "run8-direct-cut-prerequisites-originals-parts/part-03.bin",
+      "bytes": 576160,
+      "sha256": "497c71fe44403f6161e900f8b9ec9b368ba1c1ad33779cdf6e730f7aa03abbb6",
+      "git_blob_sha": "74913df83d66b93771898f084cb6035750dad5b7"
+    }
+  ],
+  "scope": "Actual direct-cut prerequisite fresh import8.252/art5.293 and five affected consumers PASS only. field_plow188+nestedcold4,cultivated_field,domestication_campaign45.209,save_participants5.034,village_work_snapshot5.480. Not DIAG2/Native/full-release acceptance."
+}
