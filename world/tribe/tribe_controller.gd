@@ -17,6 +17,7 @@ const Housing = preload("res://world/tribe/village_housing.gd")
 const Shelters = preload("res://world/tribe/village_shelters.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
+const Medieval = preload("res://world/tribe/medieval_phase_handoff.gd")
 const LocalPath = preload("res://world/tribe/local_path_model.gd")
 const Work = preload("res://world/tribe/village_work.gd")
 const Navigation = preload("res://world/tribe/village_navigation.gd")
@@ -51,6 +52,8 @@ var _body_id: String = ""
 var _prepared: Dictionary = {}
 var _token: String = ""
 var _signature: String = ""
+var _medieval_token: String = ""
+var _medieval_signature: String = ""
 var _routes: Dictionary = {}
 var _goals: Dictionary = {}
 var _visuals: Node3D
@@ -122,9 +125,9 @@ func _process(delta: float) -> void:
 	var manager: Node = get_tree().current_scene.get_node_or_null("WorldManager") if get_tree().current_scene else null
 	if manager == null or not bool(manager.get("world_initialized")):
 		return
-	if _active and (_campaign_id != str(_state.campaign.data["id"]) or _body_id != _state.active_body_id or int(_state.current_phase) != 1):
+	if _active and (_campaign_id != str(_state.campaign.data["id"]) or _body_id != _state.active_body_id or int(_state.current_phase) not in [1, 2]):
 		_deactivate()
-	if not _active and int(_state.current_phase) == 1 and not village().is_empty():
+	if not _active and int(_state.current_phase) in [1, 2] and not village().is_empty():
 		_activate()
 	if is_active():
 		camera_rig.advance(delta)
@@ -138,6 +141,8 @@ func _invalidate(_value: Variant) -> void:
 	navigation.cancel()
 	_prepared.clear()
 	_token = ""
+	_medieval_token = ""
+	_medieval_signature = ""
 	panel.cancel_confirmation()
 	if panel._owns_pause:
 		get_tree().paused = false
@@ -171,7 +176,53 @@ func has_loaded_village() -> bool:
 	# Read-only maps/save observers still need the loaded residents at pause and
 	# at 0x speed. This does not authorize simulation or village commands.
 	var flow := get_node_or_null("/root/SessionFlow")
-	return _active and (flow == null or not flow.loading) and int(_state.current_phase) == 1 and _campaign_id == str(_state.campaign.data["id"])
+	return _active and (flow == null or not flow.loading) and int(_state.current_phase) in [1, 2] and _campaign_id == str(_state.campaign.data["id"])
+
+func medieval_runtime_available() -> bool:
+	# A paused chapter/confirmation reads readiness without authorizing work.
+	if not has_loaded_village() or _transaction or _body_id != _state.active_body_id or not navigation.is_ready(): return false
+	var origin: Dictionary = Settlements.village(body(), Settlements.origin_id(body()))
+	if origin.is_empty() or origin.get("species_id") != _state.campaign.data.player_species_id or origin.get("faction_id") != _state.campaign.data.player_faction_id: return false
+	var problem: String = Settlements.validate(body(), _state.campaign.data) if body().has("settlements") else Model.validate(origin, body(), _state.campaign.data)
+	if not problem.is_empty(): return false
+	for runtime: Variant in [panel, neighbors, field_plow, local_path, site_transport, settlements, resource_areas, domestication]:
+		if not is_instance_valid(runtime): return false
+	for member: Dictionary in village().members:
+		if not is_instance_valid(actors.get(str(member.id))): return false
+	return true
+
+func medieval_blockers() -> Array[String]:
+	if int(_state.current_phase) != 1: return ["Der Wechsel ins Mittelalter folgt auf die Stammesphase."]
+	if not _state.campaign.data.pending_transition.is_empty() or _saves.is_phase_transition_active(): return ["Ein anderer Übergang wird noch abgeschlossen."]
+	if not medieval_runtime_available(): return ["Kehre zu deiner vollständig geladenen eigenen Siedlung mit sicheren Arbeitswegen zurück."]
+	return []
+
+func _medieval_context_signature() -> String:
+	return JSON.stringify([_state.campaign.export_state(), _state.current_phase, _state.active_body_id, village().get("id", ""), get_node("/root/ProgressionService").export_state()]).sha256_text()
+
+func prepare_medieval_confirmation() -> Dictionary:
+	_medieval_token = ""
+	_medieval_signature = ""
+	if not get_tree().paused: return {"ok": false, "token": "", "problem": "Öffne zuerst die angehaltene Epochenbestätigung."}
+	var reasons: Array[String] = Medieval.blockers(_state)
+	if not reasons.is_empty(): return {"ok": false, "token": "", "problem": reasons[0]}
+	_medieval_signature = _medieval_context_signature()
+	_medieval_token = "%s:%s" % [_medieval_signature, Time.get_ticks_usec()]
+	return {"ok": true, "token": _medieval_token, "problem": ""}
+
+func cancel_medieval_confirmation(token: String) -> void:
+	if token != _medieval_token: return
+	_medieval_token = ""
+	_medieval_signature = ""
+
+func confirmed_medieval_handoff(token: String) -> Dictionary:
+	if token.is_empty() or token != _medieval_token or not get_tree().paused or _medieval_context_signature() != _medieval_signature or not Medieval.blockers(_state).is_empty(): return {}
+	var visible_confirmation: bool = false
+	for view: Node in get_tree().get_nodes_in_group(&"medieval_phase_confirmation"):
+		if view.has_method("epoch_confirmation_matches") and bool(view.epoch_confirmation_matches(token)): visible_confirmation = true
+	if not visible_confirmation: return {}
+	var origin: Dictionary = Settlements.village(body(), Settlements.origin_id(body()))
+	return {"body_id": body().id, "tribe_id": origin.id, "species_id": origin.species_id, "faction_id": origin.faction_id}
 
 func blockers() -> Array[String]:
 	if int(_state.current_phase) != 0:

@@ -36,10 +36,16 @@ var _heading: Label
 var _future_heading: Label
 var _selected: String = "creature"
 var _initialized_selection: bool = false
+var _epoch_dialog: ConfirmationDialog
+var _epoch_controller: Node
+var _epoch_token: String = ""
+var _epoch_dialog_open: bool = false
+var _epoch_was_paused: bool = false
 
 
 func _ready() -> void:
 	name = "DevelopmentPath"
+	add_to_group(&"medieval_phase_confirmation")
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 8)
 	_heading = Style.label("", 19)
@@ -129,12 +135,18 @@ func _ready() -> void:
 			detail.add_child(goals)
 			var action := Style.button("")
 			action.disabled = true
+			if stage_id == "medieval": action.pressed.connect(_open_epoch_confirmation)
 			action.custom_minimum_size.y = 38
 			action.add_theme_font_size_override("font_size", 13)
 			detail.add_child(action)
 			_epochs[2 if stage_id == "medieval" else 3] = {
 				"title": title, "goals": goals, "action": action}
 	get_viewport().size_changed.connect(_layout)
+	var epoch_state: Node = get_node("/root/GameState")
+	epoch_state.phase_changed.connect(func(_phase: int) -> void: _close_epoch_confirmation())
+	epoch_state.world_seed_changed.connect(func(_seed: int) -> void: _close_epoch_confirmation())
+	epoch_state.planet_changed.connect(func(_system: int, _index: int, _seed: int) -> void: _close_epoch_confirmation())
+	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: _close_epoch_confirmation())
 	_layout()
 	refresh()
 
@@ -161,6 +173,7 @@ func refresh() -> void:
 		return
 	var data: Dictionary = get_node("/root/ProgressionService").get_development_path()
 	var phase: int = int(data["current_phase"])
+	if _epoch_dialog_open and phase != 1: _close_epoch_confirmation()
 	var current_stage: String = str(data["current_stage"])
 	if not _initialized_selection:
 		_selected = current_stage
@@ -178,7 +191,7 @@ func refresh() -> void:
 			status_key = "SKILLS_LOCKED"
 		var title := Text.text(title_key)
 		var status := Text.text(status_key)
-		var future: bool = stage_id in ["medieval", "modern", "space"]
+		var future: bool = stage_id in ["medieval", "modern", "space"] and not (stage_id == "medieval" and phase >= 2)
 		# Keep the chapter name and state readable in separate compact lines.
 		# A preview remains browsable, but none of the unfinished eras is playable.
 		_chapter_buttons[stage_id].text = title + "\n" + (Text.text("SKILLS_LOCKED") if future else status)
@@ -230,9 +243,10 @@ func refresh() -> void:
 		for requirement: Dictionary in epoch["requirements"]:
 			var key := "PATH_REQUIREMENT_" + chapter_id.to_upper() + "_" + str(requirement["id"]).to_upper()
 			controls["goals"].text += "\n%s %s" % ["✓" if requirement["met"] else "○", Text.text(key)]
-		controls["action"].text = Text.text("PATH_LOCKED_ACTION")
-		controls["action"].tooltip_text = Text.text("PATH_FUTURE_BLOCKED")
-		controls["action"].disabled = true
+		var playable: bool = target == 2 and bool(epoch.get("implemented", false))
+		controls["action"].text = Text.text("EPOCH_MEDIEVAL_ACTIVE" if phase >= 2 else "EPOCH_MEDIEVAL_ENTER") if playable else Text.text("PATH_LOCKED_ACTION")
+		controls["action"].tooltip_text = "\n".join(epoch.get("blockers", [])) if playable and not epoch.get("available", false) else Text.text("EPOCH_MEDIEVAL_CONFIRM_DETAIL") if playable else Text.text("PATH_FUTURE_BLOCKED")
+		controls["action"].disabled = not playable or not bool(epoch.get("available", false)) or phase != 1
 	_update_selection()
 	_layout()
 
@@ -295,5 +309,75 @@ func _set_minimum_height(control: Control, value: float) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and is_inside_tree() and not is_visible_in_tree():
+		_close_epoch_confirmation()
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and is_inside_tree() and not is_queued_for_deletion():
 		call_deferred("refresh")
+
+
+func _open_epoch_confirmation() -> void:
+	if _epoch_dialog_open: return
+	var state: Node = get_node("/root/GameState")
+	if int(state.current_phase) != 1: return
+	_epoch_controller = get_tree().get_first_node_in_group(&"tribe_controller")
+	if _epoch_controller == null or not _epoch_controller.has_method("prepare_medieval_confirmation"): return
+	_epoch_was_paused = get_tree().paused
+	get_tree().paused = true
+	_epoch_dialog_open = true
+	var prepared: Dictionary = _epoch_controller.prepare_medieval_confirmation()
+	_epoch_token = str(prepared.get("token", "")) if prepared.get("ok", false) else ""
+	if _epoch_dialog == null:
+		_epoch_dialog = ConfirmationDialog.new()
+		_epoch_dialog.name = "ConfirmMedievalAge"
+		_epoch_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+		_epoch_dialog.exclusive = true
+		_epoch_dialog.dialog_hide_on_ok = false
+		add_child(_epoch_dialog)
+		_epoch_dialog.confirmed.connect(_confirm_epoch)
+		_epoch_dialog.canceled.connect(_close_epoch_confirmation)
+	_epoch_dialog.title = Text.text("EPOCH_MEDIEVAL_CONFIRM_TITLE")
+	_epoch_dialog.dialog_text = Text.text("EPOCH_MEDIEVAL_CONFIRM_DETAIL")
+	if not prepared.get("ok", false):
+		_epoch_dialog.dialog_text += "\n\n" + str(prepared.get("problem", ""))
+	_epoch_dialog.get_ok_button().text = Text.text("EPOCH_MEDIEVAL_CONFIRM")
+	_epoch_dialog.get_cancel_button().text = Text.text("EPOCH_MEDIEVAL_CANCEL")
+	_epoch_dialog.get_ok_button().disabled = _epoch_token.is_empty()
+	_epoch_dialog.popup_centered(Vector2i(600, 260))
+
+
+func _confirm_epoch() -> void:
+	if not _epoch_dialog_open or _epoch_token.is_empty(): return
+	_epoch_dialog.get_ok_button().disabled = true
+	var saves: Node = get_node("/root/SaveGameService")
+	if saves.request_phase_transition(2, _epoch_token):
+		_close_epoch_confirmation()
+		refresh()
+	else:
+		# No auto-retry or second token from a failed commit. Closing and opening
+		# this window prepares a new explicit confirmation against fresh state.
+		if is_instance_valid(_epoch_controller): _epoch_controller.cancel_medieval_confirmation(_epoch_token)
+		_epoch_token = ""
+		_epoch_dialog.dialog_text = Text.text("EPOCH_MEDIEVAL_RETRY") + "\n\n" + saves.last_error
+		_epoch_dialog.get_cancel_button().grab_focus()
+
+
+func _close_epoch_confirmation() -> void:
+	if not _epoch_dialog_open: return
+	if is_instance_valid(_epoch_controller) and not _epoch_token.is_empty():
+		_epoch_controller.cancel_medieval_confirmation(_epoch_token)
+	_epoch_token = ""
+	_epoch_dialog_open = false
+	if is_instance_valid(_epoch_dialog): _epoch_dialog.hide()
+	get_tree().paused = _epoch_was_paused
+
+
+func _exit_tree() -> void:
+	_close_epoch_confirmation()
+
+
+func epoch_confirmation_open() -> bool:
+	return _epoch_dialog_open
+
+
+func epoch_confirmation_matches(token: String) -> bool:
+	return not token.is_empty() and _epoch_dialog_open and is_instance_valid(_epoch_dialog) and _epoch_dialog.visible and _epoch_token == token

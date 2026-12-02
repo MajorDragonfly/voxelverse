@@ -14436,6 +14436,41 @@
       "key": "PATH_MISSING",
       "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
       "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_ENTER",
+      "de": "Mittelalter …",
+      "en": "Medieval age …"
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_ACTIVE",
+      "de": "Mittelalter aktiv",
+      "en": "Medieval age active"
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_CONFIRM_TITLE",
+      "de": "Ins Mittelalter fortschreiten?",
+      "en": "Enter the medieval age?"
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_CONFIRM_DETAIL",
+      "de": "Deine Spezies, Bewohner, Siedlungen, Vorräte, Aufträge und Tiere bleiben erhalten. Der Wechsel wird gemeinsam gespeichert. Die Neuzeit bleibt gesperrt.",
+      "en": "Your species, residents, settlements, stock, orders and animals are retained. The transition is saved together. The modern age remains locked."
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_CONFIRM",
+      "de": "Mittelalter beginnen",
+      "en": "Enter medieval age"
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_CANCEL",
+      "de": "Zurück",
+      "en": "Back"
+    },
+    {
+      "key": "EPOCH_MEDIEVAL_RETRY",
+      "de": "Der Wechsel wurde nicht gespeichert. Schließe dieses Fenster und bestätige den Wechsel erneut.",
+      "en": "The transition was not saved. Close this window and confirm the transition again."
     }
   ]
 }

@@ -40,7 +40,7 @@ static func blockers(source: Dictionary) -> Array[String]:
 		if not record is Dictionary or (not record.is_empty() and (record.get("schema") != 1 or not record.get("regions") is Dictionary)):
 			result.append("Regionen von Welt " + str(key) + ": unbekannter regionaler Vertrag.")
 		elif not record.is_empty():
-			var seed_value: int = int(Registry.by_id(campaign, str(key)).get("seed", 0)) if int(source.schema) >= Registry.SAVE_SCHEMA else int(key)
+			var seed_value: int = int(Registry.by_id(campaign, str(key)).get("seed", 0)) if int(source.schema) >= Registry.BODY_ID_SAVE_SCHEMA else int(key)
 			var problem: String = preload("res://world/surface/campaign_ecology_state.gd").legacy_problem(record, seed_value)
 			if not problem.is_empty(): result.append(str(key) + ": " + problem)
 	if source.player.has("position") and not Surface.vector(source.player.position, 1.0e7):

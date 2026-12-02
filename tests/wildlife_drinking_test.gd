@@ -68,6 +68,7 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(captures)
 	_build_fixture()
 	await _frames(5)
+	await _medieval_phase_continuity()
 	# JSON persistence normalizes integer metadata to floats; compare the same
 	# representation on both sides while still checking every progression field.
 	var progression: Dictionary = JSON.parse_string(JSON.stringify(root.get_node("ProgressionService").export_state()))
@@ -121,6 +122,32 @@ func _drink_and_save(args: PackedStringArray) -> void:
 	_expect(animal.get_campaign_identity()["object_id"] == identity and is_equal_approx(animal.hydration, saved), "Reinstantiating the same individual reset hydration.")
 	animal.queue_free()
 	await _frames(4)
+
+func _medieval_phase_continuity() -> void:
+	state.current_phase = state.Phase.ANCIENT_MEDIEVAL
+	# Reuse the save/restart fixture identity below so this preflight does not
+	# create a second durable needs record.
+	var animal: CharacterBody3D = _animal(Vector3(0, 100.55, -6), 710)
+	animal.satiety = 90.0
+	animal._needs["satiety"] = 90.0
+	animal._needs["seeking"] = false
+	animal.hydration = 90.0
+	animal._drinking["hydration"] = 90.0
+	animal._drinking["seeking"] = false
+	animal._ambient_heading = Vector3.RIGHT
+	animal._intent = "wander"
+	animal._sense_remaining = 100.0
+	animal._steer_remaining = 0.0
+	var before_position: Vector3 = animal.position
+	var before_satiety: float = animal.satiety
+	var before_hydration: float = animal.hydration
+	await _frames(45)
+	_expect(animal.position.distance_to(before_position) > 0.1, "Medieval wildlife stopped moving.")
+	_expect(animal.satiety < before_satiety and animal.hydration < before_hydration, "Medieval wildlife needs stopped advancing.")
+	_expect(bool(animal.get_expression_context().get("active", false)), "Medieval wildlife expression became inactive.")
+	animal.queue_free()
+	await _frames(4)
+	state.current_phase = state.Phase.CREATURE
 
 func _shore_safety() -> void:
 	var animal: CharacterBody3D = _animal(Vector3(4.5, 100.55, 0), 711)

@@ -134,6 +134,9 @@ func _input(event: InputEvent) -> void:
 	if _closing:
 		get_viewport().set_input_as_handled()
 		return
+	# The exclusive epoch dialog owns its own Escape/cancel input. Do not
+	# close this underlying pause owner or restore player focus behind it.
+	if _development != null and _development.epoch_confirmation_open(): return
 	if not event is InputEventKey:
 		return
 	var key: int = event.keycode if event.keycode != 0 else event.physical_keycode

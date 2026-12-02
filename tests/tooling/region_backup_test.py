@@ -379,6 +379,22 @@ class RegionBackupTest(unittest.TestCase):
         with self.assertRaisesRegex(backup.BackupError, "Duplicate slot"):
             backup.export_bundle([self.slot, self.slot], self.regions, self.root / "duplicate")
 
+    def test_save10_retains_body_id_region_closure_and_exact_slot(self):
+        root, entries = self.tree(count=3)
+        for schema in (9, 10):
+            data = self.snapshot(root)
+            data["schema"] = schema
+            self.save(data)
+            captured = self.slot.read_bytes()
+            output = self.output.with_name(f"save-schema-{schema}")
+            exported = backup.export_bundle([self.slot], self.regions, output)
+            self.assertEqual(exported["roots"], 1)
+            self.assertEqual(backup.verify_bundle(output)["roots"], 1)
+            self.assertEqual((output / "saves" / self.slot.name).read_bytes(), captured)
+            for digest in entries.values():
+                self.assertEqual(backup._blob_path(self.regions, digest).read_bytes(),
+                                 backup._blob_path(output / "regions/blobs", digest).read_bytes())
+
     def test_depth_future_save_and_old_loose_design_versions_fail_explicitly(self):
         root, _ = self.tree(count=1)
         for _ in range(65):
@@ -386,7 +402,7 @@ class RegionBackupTest(unittest.TestCase):
         self.save(self.snapshot(root))
         with self.assertRaisesRegex(backup.BackupError, "SHA-256 depth"):
             backup.export_bundle([self.slot], self.regions, self.output)
-        for schema in [2, 10]:
+        for schema in [2, 11]:
             data = self.snapshot("")
             data["schema"] = schema
             self.save(data)

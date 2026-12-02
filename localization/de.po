@@ -8660,3 +8660,24 @@ msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
 
 msgid "PATH_MISSING"
 msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "EPOCH_MEDIEVAL_ENTER"
+msgstr "Mittelalter …"
+
+msgid "EPOCH_MEDIEVAL_ACTIVE"
+msgstr "Mittelalter aktiv"
+
+msgid "EPOCH_MEDIEVAL_CONFIRM_TITLE"
+msgstr "Ins Mittelalter fortschreiten?"
+
+msgid "EPOCH_MEDIEVAL_CONFIRM_DETAIL"
+msgstr "Deine Spezies, Bewohner, Siedlungen, Vorräte, Aufträge und Tiere bleiben erhalten. Der Wechsel wird gemeinsam gespeichert. Die Neuzeit bleibt gesperrt."
+
+msgid "EPOCH_MEDIEVAL_CONFIRM"
+msgstr "Mittelalter beginnen"
+
+msgid "EPOCH_MEDIEVAL_CANCEL"
+msgstr "Zurück"
+
+msgid "EPOCH_MEDIEVAL_RETRY"
+msgstr "Der Wechsel wurde nicht gespeichert. Schließe dieses Fenster und bestätige den Wechsel erneut."
