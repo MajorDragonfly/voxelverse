@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 270,
+  "revision": 271,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -4401,7 +4401,14 @@
               "world_manager_valid": true
             }
           ],
-          "diagnosis": "SECONDunchangedfull3DNative45sreadinessfailure. ActualblockerOBSERVEDNavunfinished(gen1phase1cursor1553/graph0/pendingtrue at81.227s); all8nodesvalid/Modelproblemempty/IDs/ground/home/worldready/treeunpaused, controllerinactiveactorsnotinstantiatedpendingNav. Noinput/state/ownershipcorruption. STOPunchangedreadinessretries. Headlesscounterready44.499/5036pointsseparate; rendererthroughputcauseisinferenceuntilrender-onlycapturemodecountercase, original45/120/420unchanged."
+          "diagnosis": "SECONDunchangedfull3DNative45sreadinessfailure. ActualblockerOBSERVEDNavunfinished(gen1phase1cursor1553/graph0/pendingtrue at81.227s); all8nodesvalid/Modelproblemempty/IDs/ground/home/worldready/treeunpaused, controllerinactiveactorsnotinstantiatedpendingNav. Noinput/state/ownershipcorruption. STOPunchangedreadinessretries. Headlesscounterready44.499/5036pointsseparate; rendererthroughputcauseisinferenceuntilrender-onlycapturemodecountercase, original45/120/420unchanged.",
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/visible3-negative-originals",
+            "sha256": "7bffdc36d40352c340da8ba7ab46a316e22589384b65a4f3a75ab49983c62dbe",
+            "bytes": 11652670,
+            "members": 3901,
+            "full_profile": 3880
+          }
         }
       },
       "native_counterexample": {
@@ -4454,7 +4461,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "PrepareandactuallyparseV7countercase usingexistingprojectnative-benchrendering-onlysuppressionofUNOBSERVED3Dframes, fullfresh3D+syncforworldready/everycapture, 2DUI/physics/time/nav/stateguardsunchanged. No timeoutchange/productfix/performanceclaim. MustobserveactualNavcompletion+visiblecancel/FSrollback/freshconfirm/coldthenproductivephase2+old9reader; M10targetPC/full3Dperformanceremainsopen.",
+        "next_step": "START Native4V7render-onlycapturecountercase, actualparserPASSboth/sourceREUSABLE. Sameexactgenuineall6input/current62/247/b5/f2, unchanged120load45ready420shared; existingprojectnative-bench suppressesUNOBSERVED3D only, fullfreshforce-draw+sync/worldsize+stateinvariance atworldready/EVERYcapture, actual2DUI/physics/Nav/timeunaltered, display299. No currentproductfix/fullcontinuous3D/targetPCperformanceclaim. MustrecordNavthroughput/UI/rollback/cold actualoutcome.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4556,7 +4563,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:04:35Z",
+    "updated_at": "2026-12-02T06:09:08Z",
     "last_projection_revision": 205
   }
 }
