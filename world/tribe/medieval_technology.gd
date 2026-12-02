@@ -13,6 +13,9 @@ static func install(economy: Dictionary) -> void:
 static func unsupported(value: Variant) -> bool:
 	return not value is Dictionary or value.get("schema") != SCHEMA
 
+static func empty(value: Variant) -> bool:
+	return not unsupported(value) and value.size() == 2 and value.get("receipts") is Dictionary and value.receipts.is_empty()
+
 static func validate(village: Dictionary) -> String:
 	var state: Variant = village.get("economy", {}).get("technology")
 	if not state is Dictionary or state.get("schema") != SCHEMA or not state.get("receipts") is Dictionary:
@@ -36,7 +39,9 @@ static func unlocked(village: Dictionary, technology_id: String = HOUSING) -> bo
 	return technology_id == HOUSING and validate(village).is_empty() and village.economy.technology.receipts.has(technology_id)
 
 static func entitlements(village: Dictionary) -> Array[String]:
-	return [RESIDENCE] if unlocked(village) else []
+	var result: Array[String] = []
+	if unlocked(village): result.append(RESIDENCE)
+	return result
 
 static func status(village: Dictionary, phase: int) -> Dictionary:
 	var problem: String = validate(village)

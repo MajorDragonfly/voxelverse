@@ -58,6 +58,16 @@ func _run() -> void:
 	malformed_migration.economy.technology.schema = 99
 	var malformed_before: Dictionary = malformed_migration.duplicate(true)
 	_expect(not Tribe.Economy.upgrade(malformed_migration) and malformed_migration == malformed_before, "Schema migration replaced an unsupported technology contract")
+	var paid_legacy: Dictionary = migration.duplicate(true)
+	paid_legacy.economy.schema = 6
+	paid_legacy.economy.technology.receipts[Technology.HOUSING] = {"schema": 1}
+	var paid_legacy_before: Dictionary = paid_legacy.duplicate(true)
+	_expect(not Tribe.Economy.upgrade(paid_legacy) and paid_legacy == paid_legacy_before, "Legacy economy accepted a paid housing receipt without the current schema")
+	var extended_legacy: Dictionary = migration.duplicate(true)
+	extended_legacy.economy.schema = 6
+	extended_legacy.economy.technology["unknown"] = true
+	var extended_legacy_before: Dictionary = extended_legacy.duplicate(true)
+	_expect(not Tribe.Economy.upgrade(extended_legacy) and extended_legacy == extended_legacy_before, "Legacy economy accepted a non-canonical empty technology contract")
 	var future: Dictionary = migration.duplicate(true)
 	future.economy.schema = Tribe.Economy.SCHEMA + 1
 	_expect(Tribe.Economy.has_unsupported_contract(future.economy) and not Tribe.Economy.upgrade(future), "Future technology economy was downgraded")

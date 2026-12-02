@@ -42,7 +42,7 @@ static func install(data: Dictionary) -> void:
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))
 	if version not in [1, 2, 3, 4, 5, 6]: return false
-	if data.economy.has("technology"): return false
+	if data.economy.has("technology") and not MedievalTechnology.empty(data.economy.technology): return false
 	# No source is admitted/refilled on migration; old cargo and IDs stay intact.
 	if version < 6: data.stock["flint"] = 0
 	if version == 1:
@@ -53,7 +53,7 @@ static func upgrade(data: Dictionary) -> bool:
 	# Migration changes only the version; areas are installed on explicit create.
 	# The first workplace keeps its original ID, source and clock. Paid legacy
 	# projects remain paid; migration never refills or moves a resource.
-	MedievalTechnology.install(data.economy)
+	if not data.economy.has("technology"): MedievalTechnology.install(data.economy)
 	data.economy.schema = SCHEMA
 	return true
 
@@ -270,7 +270,7 @@ static func has_unsupported_contract(value: Variant) -> bool:
 		for key: Variant in value.stations:
 			if key not in STATIONS: return true
 	if value.get("freight") is Dictionary and value.freight.get("schema") != 1 and value.freight.get("schema") != 2: return true
-	if value.has("technology") and MedievalTechnology.unsupported(value.technology): return true
+	if value.has("technology") and (MedievalTechnology.unsupported(value.technology) or (int(value.get("schema", 0)) < 7 and not MedievalTechnology.empty(value.technology))): return true
 	if value.get("receipts") is Dictionary:
 		for receipt: Variant in value.receipts.values():
 			if Batch.unsupported(receipt): return true
@@ -288,7 +288,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	var local_problem: String = LocalSources.validate(data)
 	if not local_problem.is_empty(): return local_problem
 	if e.schema < 6 and (data.stock.has("flint") or e.has(LocalSources.FIELD)): return "Örtliche Quellen benötigen Wirtschaftsformat 6."
-	if e.schema < 7 and e.has("technology"): return "Mittelalterliche Technik benötigt Wirtschaftsformat 7."
+	if e.schema < 7 and e.has("technology") and not MedievalTechnology.empty(e.technology): return "Mittelalterliche Technik benötigt Wirtschaftsformat 7."
 	if e.schema >= 7:
 		var technology_problem: String = MedievalTechnology.validate(data)
 		if not technology_problem.is_empty(): return technology_problem
