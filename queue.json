@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 281,
+  "revision": 282,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete/62success2skips/noerrors; actualbackup22testsPASS. All6transitionfacts genuinelyearned andsavedphase1. Native6ACTUALPASS111.725/420 (warm60.447+cold50.915), 8realDEENPNGsRootviewed, realFSwriterrollback+freshconfirm exactlyonephase2receipt, commonSave10andseparatenativerestart/livecontroller/phase3lock. Productivephase2wood+D2/save/restart and oldSave9reader protections NEXT, plus nonemptyPath/freight/sitechange stillOPEN. No mainmerge; D4PR301 current5b controlledCIattempt2running, Path302depends301. M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:42:59Z",
+      "updated_at": "2026-12-02T06:45:31Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -4597,6 +4597,33 @@
           "original_profile_source_helpers_unchanged": true,
           "foreign_godot_guard": true,
           "foreign_scope": "Strict monitor recorded PID65 sameproject besides owned43 at one startup sample; outer independently saw transient59. PPID/exe not captured, cause unproven. Keepnegative; enrich readonlymetadata in next monitor, no reclassification/waiver."
+        },
+        "epoch_save9_reader1": {
+          "passed": true,
+          "seconds": 6.066,
+          "timeout_seconds": 120,
+          "reader_head": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+          "reader_tree": "c025f7f378785ce7040c34740d50f197e5c42e23",
+          "reader_source_sha256": "47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db",
+          "actual_future_phase2_sha256": "c66ed295a29afd23758abd7bdc577c13774dcec8da9620fbad6d067bf4a69b82",
+          "actual_compatible_save9_sha256": "b23bc98787efc401161b47fd625a6215bee2126e7ff8049d6f7006f5f8a162a1",
+          "scope": "Actual originalSave9reader loaded genuine9backupFIRST, then refused confirmedphase2Save10primary despitecompatible9.bak; no protectedload/save/started/phase/eventsignals, no state/progression/primary/backup changes; source/copiedsource/cache/helpers/originalprofiles immutable.",
+          "protected_bytes_unchanged": true,
+          "original_profiles_cache_unchanged": true,
+          "foreign_godot": false,
+          "log_sha256": "02d716a0fb2ec487f8fc1b9e841538624b9e5857379dcded93bda8fdaa89e126",
+          "archive_pending": true
+        },
+        "d4_ci_attempt2": {
+          "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
+          "run": 46810721071,
+          "attempt": 2,
+          "source6_job": 143253947029,
+          "gate_job": 143269419572,
+          "status": "completed",
+          "conclusion": "failure",
+          "failure": "Actual field_plow_world_test outer420.265s/124. Different fromattempt1: actualweather continuation0.500356→1.029497PASS; DE/ENpartialstages thenmain_menu reload precedes timeout, no coldendmarker. Exactawaitunderanalysis, no unsupportedweather/groundinference.",
+          "next": "No blindthirdretry. Preservecompleteoriginals and localizeactualrestartawait; keep45/420guard."
         }
       },
       "native_counterexample": {
@@ -4751,7 +4778,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:42:59Z",
+    "updated_at": "2026-12-02T06:45:31Z",
     "last_projection_revision": 205
   }
 }
