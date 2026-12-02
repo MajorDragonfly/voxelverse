@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 190.387,
+  "timeout_seconds": 420,
+  "command": [
+    "/tmp/voxelverse-validation-editor-a2_614y4/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run9-m7",
+    "--rendering-method",
+    "gl_compatibility",
+    "--resolution",
+    "1280x720",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/local_path_world_test.gd",
+    "--",
+    "--capture",
+    "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/captures"
+  ],
+  "errors": false,
+  "log_sha256": "41b8b53acdf9d8902073879230b11a6f65663684ddb0c9f7284413dbfba2efdb",
+  "all_tracked_physical_after": true,
+  "tracked_count": 10081,
+  "images": {
+    "path-partial-de": {
+      "bytes": 1010379,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "a1becfceb1506e43f56c96fc4169ca2eab990a7393a4727c783e4ae1a8420872"
+    },
+    "path-partial-en": {
+      "bytes": 1005739,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d61ebd5f7b84d1f44a09ad8b5c3877c272ace3882ff8ece51495748f069abb77"
+    },
+    "path-paid-de": {
+      "bytes": 695374,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1b688bda7231dc259cb24e66ce2dbd20634f8b7816d186962bea1dfe1c3ef3b1"
+    },
+    "path-paid-en": {
+      "bytes": 692089,
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9d8883ea700babfe96bd6394ed33424d51594965cb2a83fe08f61681a4af0b85"
+    }
+  },
+  "native_views": {
+    "path-partial-de": {
+      "body_fingerprint": "8a7b01f22820d57cb9d8a580fad1d1863754b5ba35d3e97bac9bb07bd32bc4a1",
+      "actual_native_draws": 4
+    },
+    "path-partial-en": {
+      "body_fingerprint": "8a7b01f22820d57cb9d8a580fad1d1863754b5ba35d3e97bac9bb07bd32bc4a1",
+      "actual_native_draws": 5
+    },
+    "path-paid-de": {
+      "body_fingerprint": "c962c488602ae2032cf4de16fd59d1fd301a45abe91dc16353f34e0fea636126",
+      "actual_native_draws": 4
+    },
+    "path-paid-en": {
+      "body_fingerprint": "c962c488602ae2032cf4de16fd59d1fd301a45abe91dc16353f34e0fea636126",
+      "actual_native_draws": 6
+    }
+  },
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/isolated-user",
+  "reuse_import": {
+    "manifest": "/workspace/scratch/c2e0ac7bb64f/run9-m7-ui-focused/results.json",
+    "sha256": "893cdc954f7653eff1d264568433b21e574bb1db300226fa7ac99bb353a70be7",
+    "source_manifest_sha256": "e8e0ad1349d907156681e2170ba56b69178fee4604db57a5fdf5af8366e14033"
+  },
+  "wrapper_sha256": "48bf5c8bbfca7097a78cfbeb642fe280bfd709b86bf507d850bd42cb0f8a33a1",
+  "scope": "Actual unchanged genuine schema6 fixture/full userdata, ordinary gathering and paid quarry, paid one-stone/four-second sections via public construction, exclusive owner, failed-writer rollback, physical cancellation recovery, partial save/native cold/no offline work, all actual paid corridor sections including the short final section and measured actual normal walking only on fresh paid intervals, future Village9 before valid8backup, completed reload and four fresh1920DEEN views. Existing420total world class; old Village7 reader, official current CI, merge, targetPC/fullM7/M10 separate.",
+  "source_identity": {
+    "start": {
+      "commit": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+      "tree": "c025f7f378785ce7040c34740d50f197e5c42e23",
+      "source_sha256": "47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db"
+    },
+    "end": {
+      "commit": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+      "tree": "c025f7f378785ce7040c34740d50f197e5c42e23",
+      "source_sha256": "47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db"
+    },
+    "reusable": true
+  }
+}

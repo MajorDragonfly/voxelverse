@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 219,
+  "revision": 220,
   "paused": false,
   "intake_since_utc": "2026-12-02T02:56:36Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "pr": 302,
-      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred. Run9 actual cold UI proof43.636s PASS/publicBuildNext/pause/doublecancel/physicalreturn/commonSAVE retains1paidreceipt3stone; fullarchivebbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 bound. CurrentfullNativePath3/420 active ae2436 public/local90a78 treec025 source47f281; outcomeUNVERIFIED. PR301exact841 source6 CI failedactualfield_plow_world_test420.251timeout/raw8d4c87844e269221f485748cfb856ab2af3f63e1e61f7e6d62d3b48252c6a5c6; weatherholdandresumemarkersPASS, exactlaterwaitunderdiagnosis/noassumption. No merges.",
+      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred. Run9 actual cold UI proof43.636s PASS/publicBuildNext/pause/doublecancel/physicalreturn/commonSAVE retains1paidreceipt3stone; fullarchivebbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 bound. CurrentfullNativePath3/420 active ae2436 public/local90a78 treec025 source47f281; outcomeUNVERIFIED. PR301exact841 source6 CI failedactualfield_plow_world_test420.251timeout/raw8d4c87844e269221f485748cfb856ab2af3f63e1e61f7e6d62d3b48252c6a5c6; weatherholdandresumemarkersPASS, exactlaterwaitunderdiagnosis/noassumption. No merges. ACTUAL NativePath3 PASS190.387/420 originalsource90a78/c025/47f stable/all10081physical/raw41b8b53acdf9d8902073879230b11a6f65663684ddb0c9f7284413dbfba2efdb/fouractual1920DEENdrawviews. Genuinefullcorridor4paidsections/cancelrecovery/partialcold/completedreload/future9guard/actualwholeintervalwalking1.20 tested. Notyetmerged/olderVillage7readerpending/PCandfullM10open.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:32:52Z",
+      "updated_at": "2026-12-02T03:35:33Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1908,7 +1908,109 @@
           "raw_foreign_host_flag": true,
           "host_caveat": "119canonicalslashchild325samples;135transient1unproven(noPPIDargv),preserved,noFPS/targetPCclaim."
         },
-        "current_bench_functional_originals": "history/USER-0007/run4/bench-functional-originals/manifest.json"
+        "current_bench_functional_originals": "history/USER-0007/run4/bench-functional-originals/manifest.json",
+        "native_path": {
+          "passed": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_seconds": 190.387,
+          "timeout_seconds": 420,
+          "command": [
+            "/tmp/voxelverse-validation-editor-a2_614y4/Godot_v4.6.3-stable_linux.x86_64",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-m7",
+            "--rendering-method",
+            "gl_compatibility",
+            "--resolution",
+            "1280x720",
+            "--audio-driver",
+            "Dummy",
+            "--script",
+            "res://tests/local_path_world_test.gd",
+            "--",
+            "--capture",
+            "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/captures"
+          ],
+          "errors": false,
+          "log_sha256": "41b8b53acdf9d8902073879230b11a6f65663684ddb0c9f7284413dbfba2efdb",
+          "all_tracked_physical_after": true,
+          "tracked_count": 10081,
+          "images": {
+            "path-partial-de": {
+              "bytes": 1010379,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "a1becfceb1506e43f56c96fc4169ca2eab990a7393a4727c783e4ae1a8420872"
+            },
+            "path-partial-en": {
+              "bytes": 1005739,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "d61ebd5f7b84d1f44a09ad8b5c3877c272ace3882ff8ece51495748f069abb77"
+            },
+            "path-paid-de": {
+              "bytes": 695374,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "1b688bda7231dc259cb24e66ce2dbd20634f8b7816d186962bea1dfe1c3ef3b1"
+            },
+            "path-paid-en": {
+              "bytes": 692089,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "9d8883ea700babfe96bd6394ed33424d51594965cb2a83fe08f61681a4af0b85"
+            }
+          },
+          "native_views": {
+            "path-partial-de": {
+              "body_fingerprint": "8a7b01f22820d57cb9d8a580fad1d1863754b5ba35d3e97bac9bb07bd32bc4a1",
+              "actual_native_draws": 4
+            },
+            "path-partial-en": {
+              "body_fingerprint": "8a7b01f22820d57cb9d8a580fad1d1863754b5ba35d3e97bac9bb07bd32bc4a1",
+              "actual_native_draws": 5
+            },
+            "path-paid-de": {
+              "body_fingerprint": "c962c488602ae2032cf4de16fd59d1fd301a45abe91dc16353f34e0fea636126",
+              "actual_native_draws": 4
+            },
+            "path-paid-en": {
+              "body_fingerprint": "c962c488602ae2032cf4de16fd59d1fd301a45abe91dc16353f34e0fea636126",
+              "actual_native_draws": 6
+            }
+          },
+          "profile": "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/isolated-user",
+          "reuse_import": {
+            "manifest": "/workspace/scratch/c2e0ac7bb64f/run9-m7-ui-focused/results.json",
+            "sha256": "893cdc954f7653eff1d264568433b21e574bb1db300226fa7ac99bb353a70be7",
+            "source_manifest_sha256": "e8e0ad1349d907156681e2170ba56b69178fee4604db57a5fdf5af8366e14033"
+          },
+          "wrapper_sha256": "48bf5c8bbfca7097a78cfbeb642fe280bfd709b86bf507d850bd42cb0f8a33a1",
+          "scope": "Actual unchanged genuine schema6 fixture/full userdata, ordinary gathering and paid quarry, paid one-stone/four-second sections via public construction, exclusive owner, failed-writer rollback, physical cancellation recovery, partial save/native cold/no offline work, all actual paid corridor sections including the short final section and measured actual normal walking only on fresh paid intervals, future Village9 before valid8backup, completed reload and four fresh1920DEEN views. Existing420total world class; old Village7 reader, official current CI, merge, targetPC/fullM7/M10 separate.",
+          "source_identity": {
+            "start": {
+              "commit": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+              "tree": "c025f7f378785ce7040c34740d50f197e5c42e23",
+              "source_sha256": "47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db"
+            },
+            "end": {
+              "commit": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+              "tree": "c025f7f378785ce7040c34740d50f197e5c42e23",
+              "source_sha256": "47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db"
+            },
+            "reusable": true
+          },
+          "originals": "Native3 positive complete archive uploading; do not substitute a targeted probe.",
+          "older_reader": "pending"
+        }
       },
       "native_counterexample": {
         "source_tree": "a8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e",
@@ -1991,7 +2093,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:32:52Z",
+    "updated_at": "2026-12-02T03:35:33Z",
     "last_projection_revision": 205
   }
 }
