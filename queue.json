@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 352,
+  "revision": 353,
   "paused": false,
   "intake_since_utc": "2026-12-02T17:38:15.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "8a2a914af5ae4922344234e6c4a1407d6b910e59",
+      "head_sha": "1023fc47804137ead1aabf974b9be709d6e39c75",
       "pr": 305,
-      "checkpoint": "M7: Die zweite PR304-Godot-Ausführung belegte drei Housing-Abnahmefehler: veraltete Economy-Schema-Erwartungen in Feuerstein- und Quellenmigration sowie einen TribePanel-UI-Test außerhalb des SceneTree. Commit ed03ee3 richtet die beiden Migrationstests am aktuellen Schema aus und prüft den echten Housing-Button in einem SceneTree-Harness ohne Neben-Refresh. Lokale 4.7.2-Läufe erreichen FLINT_TOOL_PASSED, R33_05_LOCAL_SOURCES_PASSED und MEDIEVAL_HOUSING_TECHNOLOGY_PASSED; nur die bekannte fehlende Audio-Importablage bleibt lokale Host-Störung. Der Spielerstand bleibt: Wohntechnik ist im regulären Bauen-Reiter erreichbar; Integration wartet auf neue exakte Pflichtgates. Die unabhängige PR305-Review fand zusätzlich, dass der Versorgungsmeilenstein nach Phase 2 und für eine zweite Siedlung derzeit nicht erwerbbar ist; außerdem fehlt die ausgehende Holzbuchung beim bestehenden Nachbarhandel.",
+      "checkpoint": "M7: PR305 behebt am Head 1023fc4 die drei Review-Blocker der Lagertechnik. Eine Siedlung kann den echten Versorgungsnachweis nach dem bestätigten Wechsel in Phase 2 fertigstellen; jede versorgte Siedlung erhält einen eigenen Freischaltbeleg, während die Kampagne weiterhin nur einmal Punkte vergibt. Der bestehende Nachbarhandel bucht die ausgehende Holzfracht jetzt vor dem atomaren Save in das Lagerbuch; ein Save-Fehler stellt Bestand und Buchung gemeinsam zurück. Lokale Godot-4.7.2-Fachläufe für Versorgungsfortschritt, aktuelle Schemas und Lagertechnik einschließlich Kaltstart sind erfolgreich. PR304/Housing Head 46eaf85 wurde mit unverändertem repariertem Tree erneut für exakte Pflichtgates ausgelöst; Integration bleibt davon abhängig.",
       "blocker": null,
-      "updated_at": "2026-12-02T17:44:13.080Z",
+      "updated_at": "2026-12-02T17:52:58.563Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -101,7 +101,9 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456658",
         "https://github.com/MajorDragonfly/voxelverse/commit/ed03ee3777726b489a21f581b15f1cbaf8dd21af",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15637071444",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15636805379"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15636805379",
+        "https://github.com/MajorDragonfly/voxelverse/commit/46eaf85733a28e344549804eeb95f4733b9c15a9",
+        "https://github.com/MajorDragonfly/voxelverse/commit/1023fc47804137ead1aabf974b9be709d6e39c75"
       ],
       "stages": [
         {
@@ -1693,7 +1695,7 @@
           "updated_at": "2026-12-02T16:42:17.133Z"
         }
       ],
-      "next_step": "Neue exakte Pflichtgates und Review für PR304 Head ed03ee3 übernehmen und bei vier Erfolgen integrieren. Danach PR305 auf aktualisiertem main neu aufbauen und vor Integration die siedlungsbezogene Versorgungsfreischaltung sowie die ausgehende Nachbarhandelsbuchung mit Save/Neustart/Mehrsiedlungsfällen reparieren.",
+      "next_step": "Exakte Pflichtgates für PR304 Head 46eaf85 übernehmen. Bei vier Erfolgen und erledigtem Review PR304 auf erwarteten Head integrieren, main verifizieren, PR305 Head 1023fc4 auf dieses main neu aufbauen und die vier Pflichtgates am resultierenden exakten Head prüfen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5262,7 +5264,7 @@
         },
         "pr304": {
           "pr": 304,
-          "head": "ed03ee3777726b489a21f581b15f1cbaf8dd21af",
+          "head": "46eaf85733a28e344549804eeb95f4733b9c15a9",
           "tree": "5c3ba1e683906867434f52205af280ab9214a6d4",
           "base_branch": "main",
           "status": "waiting_exact_head_official_gates",
@@ -5310,12 +5312,12 @@
         },
         "pr305": {
           "pr": 305,
-          "head": "8a2a914af5ae4922344234e6c4a1407d6b910e59",
+          "head": "1023fc47804137ead1aabf974b9be709d6e39c75",
           "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
-          "tree": "578f6d7478b3436266dfcda9899cc342e3d71359",
+          "tree": "ef897df4f0ec73ad2f053a6c1f34e38149d18375",
           "base_branch": "main",
           "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "blocked_by_pr304_and_review_fixes",
+          "status": "review_fixes_published_blocked_by_pr304",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5325,7 +5327,11 @@
             "housing_contract": "success",
             "economy_schema_contract": "success",
             "freight_and_local_source_markers": "success",
-            "host_noise": "audio import cache"
+            "host_noise": "audio import cache",
+            "phase2_supply": "success",
+            "multi_settlement_receipts": "success",
+            "trade_withdrawal_rollback": "success",
+            "current_schema": "success"
           },
           "official_gates": {
             "godot": {
@@ -5352,23 +5358,26 @@
           "next_playable_step": {
             "id": "M7-MEDTECH-NEXT",
             "goal": "Nach Integration von Housing und Storage die nächste erreichbare mittelalterliche Kampagnenlücke aus ROADMAP und main wählen.",
-            "blocked_by": "PR304 und PR305 benötigen aktuelle offizielle Pflichtgates, Review-Abschluss und Integration in dieser Reihenfolge."
+            "blocked_by": "PR304 benötigt vier aktuelle erfolgreiche Pflichtgates, Review-Abschluss und Integration; danach PR305 auf dem neuen main neu aufbauen und seine vier exakten Gates prüfen."
           },
           "review_findings": [
             {
               "severity": "P1",
               "scope": "sustained_supply after phase 2",
-              "problem": "award observation stops outside phase 1, so legal medieval transition can permanently block Storage"
+              "problem": "award observation stops outside phase 1, so legal medieval transition can permanently block Storage",
+              "status": "resolved_in_1023fc4"
             },
             {
               "severity": "P1",
               "scope": "multi-settlement sustained_supply",
-              "problem": "single campaign award stores only one village_id, so a second supplied village cannot unlock Storage"
+              "problem": "single campaign award stores only one village_id, so a second supplied village cannot unlock Storage",
+              "status": "resolved_in_1023fc4"
             },
             {
               "severity": "P1",
               "scope": "neighbor barter withdrawal ledger",
-              "problem": "start_trade_result removes wood without StorageLedger.observe; arrivals/returns are recorded later"
+              "problem": "start_trade_result removes wood without StorageLedger.observe; arrivals/returns are recorded later",
+              "status": "resolved_in_1023fc4"
             }
           ]
         }
@@ -5432,7 +5441,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202173815-m7storage-ci",
     "last_handoff_at": "2026-12-02T17:18:38.743Z",
-    "updated_at": "2026-12-02T17:44:13.080Z",
+    "updated_at": "2026-12-02T17:52:58.563Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5443,8 +5452,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T17:44:13.080Z",
-      "next_step": "Neue exakte Pflichtgates und Review für PR304 Head ed03ee3 übernehmen und bei vier Erfolgen integrieren. Danach PR305 auf aktualisiertem main neu aufbauen und vor Integration die siedlungsbezogene Versorgungsfreischaltung sowie die ausgehende Nachbarhandelsbuchung mit Save/Neustart/Mehrsiedlungsfällen reparieren."
+      "at": "2026-12-02T17:52:58.563Z",
+      "next_step": "Exakte Pflichtgates für PR304 Head 46eaf85 übernehmen. Bei vier Erfolgen und erledigtem Review PR304 auf erwarteten Head integrieren, main verifizieren, PR305 Head 1023fc4 auf dieses main neu aufbauen und die vier Pflichtgates am resultierenden exakten Head prüfen."
     }
   }
 }
