@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "task_id": "USER-0007",
+  "milestone": "M7 / D4-PLOW-01",
+  "recorded_at": "2026-12-02T08:59:33Z",
+  "source_head": "62dccb0204183edb046a624f32525d3b8bf773c3",
+  "tested_merge": "ff1b68e4df2c4c12314bb83ea3a16609f0225bfa",
+  "workflow": 46839940638,
+  "job": 143318143740,
+  "artifact": 15587480659,
+  "artifact_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46839940638/artifacts/15587480659",
+  "zip_sha256": "d018abc49ddec632da8e3c50576c1fd2ca84a680918bcd43136c3f6728d91ec5",
+  "field_log_sha256": "1368a04249dbee8965268ece1be8475f2ed46d8d16c5fcc67a002700d6bb2889",
+  "result": {
+    "seconds": 420.23,
+    "exit_code": 124,
+    "first_failure": "outer validation timeout",
+    "guard_snapshot_emitted": false
+  },
+  "phase_evidence": {
+    "warm_child_begin_ms": 288920,
+    "cold_load_return_ms": 43667,
+    "cold_navigation_ready_ms": 50154,
+    "cold_work_return_ms": 108833,
+    "cold_second_reload_begin_ms": 111348,
+    "remaining_outer_seconds": 19.962,
+    "first_cold_world_load_ms": 41289
+  },
+  "conclusion": "No product or ground-guard failure observed. Genuine partial save restart, navigation, eight-cell completion, views and future-save protection completed. The redundant second spherical scene construction began with less than half the measured first-load time remaining.",
+  "next": "Verify test-only direct imported completed-record comparison under unchanged 420 seconds; no unchanged retry."
+}
