@@ -1,0 +1,129 @@
+{
+  "archive": "run8-plow-native-counter6-originals.tar.gz",
+  "bytes": 11556953,
+  "sha256": "c3830c669e1a3c949527cd3d0d878b55faf0b06ecb1abc2986905c8996767165",
+  "files_count": 2254,
+  "profile_files": 2241,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-plow-native-counter6-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "1cb0200591bcfb0cc9ac997d22c41c45c0bb76ee244a5b80ffe07fc76ff3f6a2",
+      "git_blob_sha": "1a178076128f4cf85acb989c9aa12a88594d72dc"
+    },
+    {
+      "index": 2,
+      "path": "run8-plow-native-counter6-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "5f5d6bc6b3a9a1d50525f8b5191e0414a75a435d4a5442b8a54f6ec5243d900c",
+      "git_blob_sha": "1de344dfcd3fcca40871b6d4cf314a4a2ff8b4dd"
+    },
+    {
+      "index": 3,
+      "path": "run8-plow-native-counter6-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "ef7aad47dd1f6d902fb2542a0f451d64676c59e70390db9c9f133671e95f19d0",
+      "git_blob_sha": "725b30b1345d55c4099f16e4730c3bddde19115c"
+    },
+    {
+      "index": 4,
+      "path": "run8-plow-native-counter6-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "62b85070ec9b599e577d6662818fa31158942f07cee5bdd88466555472b071a1",
+      "git_blob_sha": "97ea1269174d0ef9eb658dd8265f77d4312bae8b"
+    },
+    {
+      "index": 5,
+      "path": "run8-plow-native-counter6-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "60cf3413e910417263d049e24c47000b26232700c05d90031c98f088e1963a7a",
+      "git_blob_sha": "f921650c9840f77708b267d40211836184f02dad"
+    },
+    {
+      "index": 6,
+      "path": "run8-plow-native-counter6-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "22e0a1c65ff95fbbbd36fcd71e29bb3fd130622e46b9bc6986bcb54dfe89b516",
+      "git_blob_sha": "1f33f096d5a2ab824164d1cd05180a5ffa51a413"
+    },
+    {
+      "index": 7,
+      "path": "run8-plow-native-counter6-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "0381f3fd41068fe202ec8ce5fe8f2af884eae6f0b9e18c9241f16b477b28bdfe",
+      "git_blob_sha": "4f620f8612ed6e70ccf8b229b0fac81cac355c49"
+    },
+    {
+      "index": 8,
+      "path": "run8-plow-native-counter6-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "e2bea7550467a618a0238d9a7e2453288abcfd977ceb73cde21fa3d94f79e4a6",
+      "git_blob_sha": "17fbfbf859dc905859bc1f206882faed76d368cc"
+    },
+    {
+      "index": 9,
+      "path": "run8-plow-native-counter6-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "175b72be1402a3adb42ddb09f0cdae96e39c427746d0aea43aae6e62f4d192ec",
+      "git_blob_sha": "dcad706bab9f3ee69ff320d61fb52e2da6c4664f"
+    },
+    {
+      "index": 10,
+      "path": "run8-plow-native-counter6-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "1c46db136834aa7e2662cd103de0c03e3db1a0ee31eba16e6ed1c5b78002f551",
+      "git_blob_sha": "f93f3bfe97a5b03c2fd34b445ab243089360220f"
+    },
+    {
+      "index": 11,
+      "path": "run8-plow-native-counter6-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "f88bab081404411de1f660401e2899b84b57d076f21a6306ec066eb492532e4d",
+      "git_blob_sha": "3945c24d1e31eb68ed5eb3506447cd39d2c707ad"
+    },
+    {
+      "index": 12,
+      "path": "run8-plow-native-counter6-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "9159b95848638477f89c0c41767a4683c28735843f2a797fda653dbd66ca24b2",
+      "git_blob_sha": "2912750328e8fb03e4cf12c17781aa1a1e5eaf59"
+    },
+    {
+      "index": 13,
+      "path": "run8-plow-native-counter6-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "8b5a7a9a4270d864c0a9be25c21cb5c6bc1388b127e1b7d8037840e299663cce",
+      "git_blob_sha": "fe0c2d45ccebaf63708afec30cbbd810c609af45"
+    },
+    {
+      "index": 14,
+      "path": "run8-plow-native-counter6-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "40c4e34f00c70d7be77cf157831ff1e57b561484b693d5a3c9c3d45598a1975b",
+      "git_blob_sha": "df7d838ad52bc9fd86705af81f41337486a04cf8"
+    },
+    {
+      "index": 15,
+      "path": "run8-plow-native-counter6-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "76e40bfd4c7d9634244aec9605df25be1b0c7359ef30bac969af86b718f580da",
+      "git_blob_sha": "0a965a7cd439be046eba09b912744e9540d09c87"
+    },
+    {
+      "index": 16,
+      "path": "run8-plow-native-counter6-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "87e141941779e8199700879eade1c6dde34bfc5b802aa05d13719452945973f8",
+      "git_blob_sha": "1d1f6f9f09006c5016d291ac7d635898f4951171"
+    },
+    {
+      "index": 17,
+      "path": "run8-plow-native-counter6-originals-parts/part-17.bin",
+      "bytes": 356953,
+      "sha256": "a73299c10cd72f6ffd82c5d334c690688eeea0d152f96201f73272226a9d5ec9",
+      "git_blob_sha": "bf253b378a4b504bf1706b303d9717bb48d979e4"
+    }
+  ],
+  "scope": "Native6 OVERALL NEGATIVE420.616/420exit124TIMEDOUT; rawerrorsfalse is not acceptance. Positive child functional evidence exists independently: cold actual eightcells complete49.8166667physics/52.093wall seconds under90s, fullfutureguard+finalreload COLD_PASSED and failures[]true childlog. Parent did not exit within unchanged420budget; no hang cause proved. No full Native/release acceptance."
+}
