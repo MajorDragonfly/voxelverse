@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 306,
+  "revision": 307,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:55:24Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
       "pr": 303,
-      "checkpoint": "M7 path actual read-only native diagnostic PASS47.554: warehouse→quarry direct3.911975m, navigation raw20.529/projected20.523740m/25points, exact failure raw_projected_total_over_cap; source/profile/durable village unchanged. Concrete fix: retain nav path normally, but when it alone exceeds12m allow [anchor,quarry] only if existing live full-edge ground+resident-shape certification succeeds; cap/materials/guards unchanged. PR301 public677e2e targeted PASS, CI pending.",
+      "checkpoint": "M7 exact detour diagnosed. Local fix dc1c28e/tree5f858 (unpublished/unverified) preserves normal graph routes and 12m cap; only over-cap graph detour may use bounded direct endpoints after existing live whole-edge resident-shape+ground certification, then all standard geometry checks repeat. Focused model test and actual paid path/save/cold next. PR301 head677e2e CI pending.",
       "blocker": null,
-      "updated_at": "2026-12-02T09:13:20Z",
+      "updated_at": "2026-12-02T09:14:25Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -4872,8 +4872,8 @@
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
-        "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
-        "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+        "local_head": "dc1c28e1e038e80a1e9acfcaa784f622a3f2979f",
+        "tree": "5f858ca14d1e9cc302cd1d5105ad0d2050f19661",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
         "next_step": "Implement minimal PR303 runtime route fallback only for nav detour>12m AND direct<=12m AND existing live _safe_edge direct certification; add focused model/runtime coverage, parser then actual paid path/save/cold. Do not relax cap/materials/ground/collision.",
         "pr": 303,
@@ -4955,6 +4955,13 @@
             "source_unchanged": true,
             "original_profile_unchanged": true
           }
+        },
+        "unpublished_path_fix": {
+          "local_commit": "dc1c28e1e038e80a1e9acfcaa784f622a3f2979f",
+          "tree": "5f858ca14d1e9cc302cd1d5105ad0d2050f19661",
+          "status": "unverified_targeted_tests_next",
+          "change": "Keep every normal within-cap navigation route. Only when its measured canonical length exceeds12m, substitute direct endpoints if direct is<=12m and the existing live resident-shape/full-ground edge certificate accepts it. Geometry.certify then repeats projection, ground polyline, section splitting and safe-edge checks. Materials/work/save unchanged.",
+          "tests": "Focused local_path_geometry_test then actual genuine quarry paid path/save/cold; publish only after pass."
         }
       },
       "integration_candidates": [
@@ -5105,7 +5112,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run10-85h04rrf",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T09:13:20Z",
+    "updated_at": "2026-12-02T09:14:25Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
@@ -5116,8 +5123,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T09:13:20Z",
-      "next_step": "Implement minimal PR303 runtime route fallback only for nav detour>12m AND direct<=12m AND existing live _safe_edge direct certification; add focused model/runtime coverage, parser then actual paid path/save/cold. Do not relax cap/materials/ground/collision."
+      "at": "2026-12-02T09:14:25Z",
+      "next_step": "Run focused local_path_geometry_test on fixed dc1c28e, then actual genuine quarry paid path/save/cold under existing locks. Publish only after validated."
     }
   }
 }
