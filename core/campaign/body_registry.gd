@@ -5,7 +5,9 @@ const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Climate = preload("res://world/weather/planet_climate.gd")
 const CAMPAIGN_SCHEMA: int = 3
 const STATE_SCHEMA: int = 4
-const SAVE_SCHEMA: int = 9
+## Version 9 introduced body-ID storage; this layout boundary never advances.
+const BODY_ID_SAVE_SCHEMA: int = 9
+const SAVE_SCHEMA: int = 10
 
 static func context_key(system_id: String, seed_value: int) -> String:
 	return JSON.stringify([system_id, seed_value])
@@ -97,7 +99,7 @@ static func upgrade_campaign(source: Dictionary) -> Dictionary:
 	return {"ok": true, "data": result, "error": ""}
 
 static func regions_field(save: Dictionary) -> String:
-	return "regions_by_body" if int(save.get("schema", 0)) >= SAVE_SCHEMA else "regions_by_world"
+	return "regions_by_body" if int(save.get("schema", 0)) >= BODY_ID_SAVE_SCHEMA else "regions_by_world"
 
 static func upgrade_save(source: Dictionary) -> Dictionary:
 	# The caller validates all module contracts and archives the source before
@@ -113,14 +115,14 @@ static func upgrade_save(source: Dictionary) -> Dictionary:
 	for key in records:
 		var record: Variant = records[key]
 		if not record is Dictionary: return {"ok": false, "error": "Ungültiger regionaler Datensatz."}
-		var owner: Dictionary = by_id(converted.data, str(key)) if int(source.schema) >= SAVE_SCHEMA else by_id(converted.data, str(record.get("body_id", "")))
-		if owner.is_empty() and int(source.schema) < SAVE_SCHEMA:
+		var owner: Dictionary = by_id(converted.data, str(key)) if int(source.schema) >= BODY_ID_SAVE_SCHEMA else by_id(converted.data, str(record.get("body_id", "")))
+		if owner.is_empty() and int(source.schema) < BODY_ID_SAVE_SCHEMA:
 			for candidate: Dictionary in converted.data.bodies.values():
 				if str(int(candidate.seed)) != str(key): continue
 				if not owner.is_empty(): return {"ok": false, "error": "Alte Regionen mit gleichem Weltseed sind keinem eindeutigen Körper zugeordnet."}
 				owner = candidate
 		if owner.is_empty() or regions.has(owner.id) or (record.has("body_id") and record.body_id != owner.id) or (record.has("world_seed") and record.world_seed != owner.seed): return {"ok": false, "error": "Regionen besitzen eine widersprüchliche Körperzuordnung."}
-		if int(source.schema) < SAVE_SCHEMA and str(int(owner.seed)) != str(key): return {"ok": false, "error": "Alter Regionsschlüssel widerspricht seinem Körper."}
+		if int(source.schema) < BODY_ID_SAVE_SCHEMA and str(int(owner.seed)) != str(key): return {"ok": false, "error": "Alter Regionsschlüssel widerspricht seinem Körper."}
 		regions[owner.id] = record.duplicate(true)
 	var result: Dictionary = source.duplicate(true)
 	result.schema = SAVE_SCHEMA

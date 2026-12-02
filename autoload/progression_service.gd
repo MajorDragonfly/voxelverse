@@ -432,7 +432,8 @@ func get_development_path() -> Dictionary:
 	result["tribal_wallet"] = _tribal.wallet()
 	result["epochs"] = []
 	for target: int in [2, 3]:
-		result["epochs"].append(Civilization.describe(state.campaign.data, str(state.active_body_id), int(state.current_phase), target, get_tribal_economy_progress()))
+		var medieval_runtime: bool = tribe != null and tribe.has_method("medieval_runtime_available") and bool(tribe.medieval_runtime_available())
+		result["epochs"].append(Civilization.describe(state.campaign.data, str(state.active_body_id), int(state.current_phase), target, get_tribal_economy_progress(), medieval_runtime))
 	result["factions"] = "Unter Dorf → Nachbarn findest du eine Fraktion deiner Spezies mit eigenem Lager. Gemeinsame Hilfslieferungen verbessern eure Beziehung. Fremde Wildarten bleiben Tiere; Zähmung macht sie nicht zu Bürgern."
 	return result
 

@@ -8660,3 +8660,24 @@ msgstr "This path task does not match the current village state."
 
 msgid "PATH_MISSING"
 msgstr "This path task does not match the current village state."
+
+msgid "EPOCH_MEDIEVAL_ENTER"
+msgstr "Medieval age …"
+
+msgid "EPOCH_MEDIEVAL_ACTIVE"
+msgstr "Medieval age active"
+
+msgid "EPOCH_MEDIEVAL_CONFIRM_TITLE"
+msgstr "Enter the medieval age?"
+
+msgid "EPOCH_MEDIEVAL_CONFIRM_DETAIL"
+msgstr "Your species, residents, settlements, stock, orders and animals are retained. The transition is saved together. The modern age remains locked."
+
+msgid "EPOCH_MEDIEVAL_CONFIRM"
+msgstr "Enter medieval age"
+
+msgid "EPOCH_MEDIEVAL_CANCEL"
+msgstr "Back"
+
+msgid "EPOCH_MEDIEVAL_RETRY"
+msgstr "The transition was not saved. Close this window and confirm the transition again."

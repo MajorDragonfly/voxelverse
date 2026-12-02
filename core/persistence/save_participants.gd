@@ -128,7 +128,7 @@ static func _validate_section(id: String, data: Dictionary) -> String:
 				if not problem.is_empty(): return problem
 		"regions":
 			if not data.get(Registry.regions_field(data), {}) is Dictionary: return "Invalid region state."
-			if schema >= Registry.SAVE_SCHEMA and (not data.has("regions_by_body") or data.has("regions_by_world")): return "Invalid body-scoped region storage."
+			if schema >= Registry.BODY_ID_SAVE_SCHEMA and (not data.has("regions_by_body") or data.has("regions_by_world")): return "Invalid body-scoped region storage."
 		"designs":
 			if schema < 3: return ""
 			if not data.get("design_files") is Dictionary: return "Missing design snapshot."

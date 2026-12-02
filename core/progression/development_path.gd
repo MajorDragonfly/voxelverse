@@ -12,7 +12,7 @@ static func describe(campaign: Dictionary, body_key: String, phase: int, runtime
 	home["runtime_available"] = runtime_available
 	var own_group: bool = home["status"] == "saved"
 	var result: Dictionary = {
-		"current_phase": phase, "current_stage": "creature" if phase == 0 else "tribe" if phase == 1 else "later",
+		"current_phase": phase, "current_stage": "creature" if phase == 0 else "tribe" if phase == 1 else "medieval" if phase == 2 else "modern" if phase == 3 else "space",
 		"home": home,
 		"transition": {"implemented": false, "available": false,
 			"message": "Der Wechsel zum Stamm ist noch nicht verfügbar. Gruppenaufgaben, Werkzeuge und Dorfaufbau folgen gemeinsam mit der spielbaren Stammesphase."},

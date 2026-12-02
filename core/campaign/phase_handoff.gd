@@ -7,6 +7,8 @@ const GameEvent = preload("res://core/campaign/game_event.gd")
 const Civilization = preload("res://core/progression/civilization_contract.gd")
 const ADAPTERS: Dictionary = {
 	1: preload("res://world/tribe/tribal_phase_handoff.gd"),
+	2: preload("res://world/tribe/medieval_phase_handoff.gd"),
+	2: preload("res://world/tribe/medieval_phase_handoff.gd"),
 }
 
 

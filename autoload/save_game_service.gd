@@ -685,8 +685,8 @@ func _validate_save(data: Dictionary) -> String:
 		return "Invalid campaign identity or version."
 	var identity_problem: String = Registry.validate(campaign)
 	if not identity_problem.is_empty(): return identity_problem
-	if campaign.schema == Campaign.SCHEMA and schema < SAVE_SCHEMA: return "Body-ID index requires save 9."
-	if schema >= SAVE_SCHEMA and (campaign.schema != Campaign.SCHEMA or state.get("schema") != GameModel.STATE_SCHEMA or not state.get("system_id") is String or not state.get("body_id") is String): return "Save 9 requires an explicit body and system identity."
+	if campaign.schema == Campaign.SCHEMA and schema < Registry.BODY_ID_SAVE_SCHEMA: return "Body-ID index requires save 9."
+	if schema >= Registry.BODY_ID_SAVE_SCHEMA and (campaign.schema != Campaign.SCHEMA or state.get("schema") != GameModel.STATE_SCHEMA or not state.get("system_id") is String or not state.get("body_id") is String): return "Save 9 requires an explicit body and system identity."
 	if campaign.has("surface_migration") and not campaign.surface_migration is Dictionary: return "Invalid migration section."
 	if campaign.get("schema") >= 2:
 		if campaign.get("surface_policy") not in [Surface.LEGACY, Surface.Cube.MODE] or not campaign.get("surface_migration") is Dictionary:
@@ -712,7 +712,7 @@ func _validate_save(data: Dictionary) -> String:
 		if not surface_problem.is_empty(): return surface_problem
 		if body.surface_mode == Surface.Cube.MODE and (schema < 8 or campaign.schema < 2): return "Sphere requires save 8 and campaign 2."
 		if body.surface_mode == Surface.Cube.MODE:
-			var regions: Variant = data.get(Registry.regions_field(data), {}).get(body.id if schema >= SAVE_SCHEMA else str(int(body.seed)), {})
+			var regions: Variant = data.get(Registry.regions_field(data), {}).get(body.id if schema >= Registry.BODY_ID_SAVE_SCHEMA else str(int(body.seed)), {})
 			if not regions is Dictionary or not regions.is_empty(): return "Planar regional state requires an explicit regional migration adapter."
 		var body_problem: String = Participants.validate_body(body, campaign, tribal)
 		if not body_problem.is_empty(): return body_problem
@@ -720,13 +720,13 @@ func _validate_save(data: Dictionary) -> String:
 	if active.is_empty(): return "Active body/system reference is missing or ambiguous."
 	for section in ["discovered_species", "discovered_regions"]:
 		for discovery: Dictionary in data.progression.get(section, {}).values():
-			if not discovery.has("body_id") and schema < SAVE_SCHEMA: continue
+			if not discovery.has("body_id") and schema < Registry.BODY_ID_SAVE_SCHEMA: continue
 			var owner: Dictionary = Registry.by_id(campaign, str(discovery.get("body_id", "")))
 			if owner.is_empty() or discovery.get("world_seed") != owner.seed: return "Discovery refers to an unknown or different body."
 	for discovery: Dictionary in data.progression.get("discovered_nests", {}).values():
 		var owner: Dictionary = Registry.by_id(campaign, str(discovery.get("body_id", "")))
 		if owner.is_empty() or discovery.get("world_seed") != owner.seed: return "Nest discovery refers to an unknown or different body."
-	if schema >= SAVE_SCHEMA:
+	if schema >= Registry.BODY_ID_SAVE_SCHEMA:
 		for id in data.regions_by_body:
 			var region_body: Dictionary = Registry.by_id(campaign, str(id))
 			var record: Variant = data.regions_by_body[id]
@@ -738,7 +738,10 @@ func _validate_save(data: Dictionary) -> String:
 				matched = Migration.fingerprint(body.get("surface_context", {})) == mapping.target_context_sha256
 		if not matched: return "Migrated body differs from its verified surface mapping."
 	if active.get("surface_mode") == Surface.Cube.MODE:
-		if int(state.phase) not in [0, 1]: return "Für dieses radiale Zeitalter fehlt die Laufzeit."
+		if int(state.phase) not in [0, 1, 2]: return "Für dieses radiale Zeitalter fehlt die Laufzeit."
+		# Radial phase 2 first shipped in envelope 10; layout 9 stays historical.
+		if int(state.phase) == 2 and schema < 10: return "Das radiale Mittelalter benötigt Spielstandversion 10."
+		if int(state.phase) == 2 and not preload("res://world/tribe/medieval_phase_handoff.gd").has_committed_handoff(campaign): return "Dem radialen Mittelalter fehlt seine bestätigte Bestandsübernahme."
 		var player_problem: String = Surface.player_problem(data.player, active)
 		if not player_problem.is_empty(): return player_problem
 		for field in ["object_id", "species_id", "faction_id"]:

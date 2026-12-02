@@ -21,7 +21,9 @@
         "startup_trace_test",
         "spherical_developed_migration_test",
         "frozen_body_serialization_test",
-        "int30_galaxy_browser_test"
+        "int30_galaxy_browser_test",
+        "medieval_phase_handoff_test",
+        "save_schema10_layout_test"
       ]
     },
     {

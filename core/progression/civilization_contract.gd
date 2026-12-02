@@ -25,7 +25,7 @@ const PHASES: Dictionary = {
 		]},
 }
 
-static func describe(campaign: Dictionary, body_key: String, current_phase: int, target: int, economy_progress: Dictionary = {}) -> Dictionary:
+static func describe(campaign: Dictionary, body_key: String, current_phase: int, target: int, economy_progress: Dictionary = {}, runtime_available: bool = false) -> Dictionary:
 	var rules: Dictionary = PHASES.get(target, {})
 	if rules.is_empty():
 		return {}
@@ -40,14 +40,18 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 		facts[goal] = owned and bool(economy_progress.get(goal, {}).get("met", false))
 	var neighbor: Dictionary = campaign.get("bodies", {}).get(body_key, {}).get("tribal_neighbor", {})
 	facts["neighbors"] = owned and not neighbor.is_empty() and Neighbor.validate(neighbor, village, campaign).is_empty() and Neighbor.progress(neighbor)["met"]
+	facts["runtime"] = target == 2 and owned and runtime_available
+	var implemented: bool = target == 2 and runtime_available
+	var blockers: Array[String] = []
 	var requirements: Array[Dictionary] = []
 	for requirement: Array in rules["requirements"]:
-		requirements.append({"id": requirement[0], "text": str(requirement[1]) + ("\n" + str(economy_progress[requirement[0]]["text"]) if economy_progress.has(requirement[0]) else ""), "supported": requirement[2],
-			"met": bool(requirement[2]) and bool(facts.get(requirement[0], false))})
+		requirements.append({"id": requirement[0], "text": str(requirement[1]) + ("\n" + str(economy_progress[requirement[0]]["text"]) if economy_progress.has(requirement[0]) else ""), "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
+			"met": (bool(requirement[2]) or (requirement[0] == "runtime" and implemented)) and bool(facts.get(requirement[0], false))})
+		if not requirements[-1].met: blockers.append(str(requirements[-1].text))
 	return {"version": VERSION, "target": target, "name": rules["name"], "action": rules["action"],
-		"implemented": false, "available": false, "requires_confirmation": true,
+		"implemented": implemented, "available": implemented and target == current_phase + 1 and blockers.is_empty(), "requires_confirmation": true,
 		"sequential": target == current_phase + 1, "requirements": requirements,
-		"blockers": ["%s bleibt gesperrt: Spielablauf und sichere Epochenübergabe fehlen noch." % rules["name"]],
+		"blockers": blockers,
 		"retention": "Deine Spezies, Bewohner, Heimat, Gebäude, Vorräte, Aufträge, Entdeckungen und individuellen Tiere mit Besitz und Bindung bleiben erhalten. Der Wechsel benötigt eine ausdrückliche Bestätigung und einen vollständigen gemeinsamen Speicherstand."}
 
 ## Only a plan: calling this never spawns a settlement or promotes wildlife.
