@@ -8,10 +8,15 @@ func _run() -> void:
 	var fixture: Dictionary = _plow_fixture()
 	var data: Dictionary = fixture.body.tribe
 	var resident: Dictionary = data.members[1]
-	var animal: String = _owned_pair(fixture)
 	var context: Dictionary = {"body": fixture.body, "near": true, "harness_ready": true}
-	_expect(Plow.command(data, _plow_request(data, resident, "build"), context).ok, "Real paid plow preparation failed")
+	# A following animal already reserves its handler. Build the implement
+	# before attaching that pair, exactly as in the existing plow contract.
+	var stock_before: Dictionary = data.stock.duplicate(true)
+	var build: Dictionary = Plow.command(data, _plow_request(data, resident, "build"), context)
+	_expect(build.ok, "Paid plow preparation failed: " + str(build.code))
 	_arrived_build(data, resident)
+	_expect(data.stock.wood == stock_before.wood - 4 and data.stock.fiber == stock_before.fiber - 2 and not data[Field.FIELD].plow_receipt.is_empty(), "Implement did not consume its actual inputs and complete work")
+	var animal: String = _owned_pair(fixture)
 	_expect(Plow.command(data, _plow_request(data, resident, "assign", {"animal_id": animal}), context).ok, "Real existing animal binding failed")
 	fixture.campaign.bodies[fixture.body.id] = fixture.body
 	var handoff: Dictionary = {"body_id": fixture.body.id, "tribe_id": data.id, "species_id": data.species_id, "faction_id": data.faction_id}
