@@ -38,8 +38,10 @@ func _run() -> void:
 		_bench_previous_disable_3d = root.disable_3d
 		RenderingServer.frame_post_draw.connect(func() -> void: _bench_draws += 1)
 		root.disable_3d = true
+	_plow_trace("bootstrap_title_begin")
 	change_scene_to_file(flow.TITLE_SCENE)
 	await scene_changed
+	_plow_trace("bootstrap_title_ready")
 	if "--plow-world-cold" in args:
 		await _cold_plow_world()
 		await _finish()
@@ -214,15 +216,22 @@ func _run() -> void:
 	_expect(_copy_actual_slot(path, "user://plow-old-field-reader-primary.json"), "Could not preserve genuine Field2 old-reader primary")
 	_expect(_copy_actual_slot(source, "user://plow-old-field-reader-compatible.json"), "Could not preserve genuine old-reader compatible backup")
 	_expect(Atomic.write(PLOW_CHECKPOINT, {"path": path, "worker": identity, "animal": animal_id, "village": tribe.village().duplicate(true)}, false) == OK, "Plow partial expectation could not save")
+	_plow_trace("warm_title_begin")
 	flow.return_to_title()
 	await scene_changed
+	_plow_trace("warm_title_ready")
 	var arguments: PackedStringArray = ["--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path]
 	if DisplayServer.get_name() == "headless": arguments.append("--headless")
 	else: arguments.append_array(["--rendering-method", "gl_compatibility", "--audio-driver", "Dummy", "--resolution", "1280x720"])
+	var diagnostic_dir: String = OS.get_environment("VOXELVERSE_VALIDATION_DIAGNOSTIC_DIR")
+	if not diagnostic_dir.is_empty():
+		arguments.append_array(["--log-file", diagnostic_dir.path_join("field_plow_world_cold.log")])
 	arguments.append_array(["--", "--plow-world-cold"])
 	if not capture_dir.is_empty(): arguments.append_array(["--capture", capture_dir])
 	var output: Array = []
+	_plow_trace("warm_cold_process_begin")
 	var code: int = OS.execute(OS.get_executable_path(), arguments, output, true)
+	_plow_trace("warm_cold_process_return")
 	print(output)
 	_expect(code == 0 and str(output).contains("FIELD_PLOW_WORLD_COLD_PASSED") and not str(output).contains("SCRIPT ERROR") and not str(output).contains("ERROR:"), "Actual plow cold continuation failed")
 	if failures.is_empty(): print("FIELD_PLOW_WORLD_PASSED")
@@ -309,27 +318,35 @@ func _plow_wait(label: String, predicate: Callable, milliseconds: int) -> void:
 	print("FIELD_PLOW_PHYSICAL_DIAGNOSTIC ", JSON.stringify({"label": label, "feedback": runtime.feedback, "cell": runtime._cell, "phase": runtime._phase, "proof": runtime._proof, "work": Field.work(tribe.village())}))
 
 func _cold_plow_world() -> void:
+	_plow_trace("cold_entry")
 	var expected: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(PLOW_CHECKPOINT))
 	flow.world_started.connect(flow.toggle_pause, CONNECT_ONE_SHOT)
+	_plow_trace("cold_load_begin")
 	flow.load_game(expected.path)
 	await _until(func() -> bool: return not flow.loading and current_scene.scene_file_path == flow.SPHERE_SCENE, 150000)
+	_plow_trace("cold_load_return")
 	tribe = current_scene.get_node_or_null("Nest/Tribe")
 	if tribe == null:
 		_expect(false, "Cold plow sphere did not load")
 		return
 	_expect(paused and BenchMigration.fingerprint(tribe.village()) == BenchMigration.fingerprint(expected.village), "Cold/offline load changed partial soil, stock or receipt")
 	flow.resume()
+	_plow_trace("cold_navigation_begin")
 	if not await _wait_for_tribe("cold plow activation"): return
+	_plow_trace("cold_navigation_ready")
 	tribe.select_member(expected.worker)
 	var runtime: Node = tribe.field_plow
 	var partial: Array = Field.work(tribe.village()).duplicate()
 	await _frames(12)
 	_expect(Field.work(tribe.village()) == partial, "Cold paused binding worked without fresh proof")
 	_expect(runtime.command("resume", expected.animal).ok, "Cannot resume paid partial plow after cold load")
+	_plow_trace("cold_work_begin")
 	await _plow_wait("cold actual plow completion", func() -> bool: return Field.completed(tribe.village()) == 8, 90000)
+	_plow_trace("cold_work_return")
 	_expect(Field.completed(tribe.village()) == 8 and Field.growth_rate(tribe.village()) == 1.25, "Cold physical plow did not finish bounded eight cells")
 	tribe.panel.toggle_game_pause()
 	await _plow_views("plow-complete")
+	_plow_trace("cold_views_return")
 	_expect(saves.save_now(), "Completed plow did not save")
 	var finished: Dictionary = tribe.village().duplicate(true)
 	var accepted: Dictionary = saves._read_save(expected.path)
@@ -344,13 +361,18 @@ func _cold_plow_world() -> void:
 	var compatible: bool = saves.load_now()
 	_expect(compatible, "Compatible plow slot did not recover after protected future primary")
 	if not compatible: return
+	_plow_trace("cold_completed_title_begin")
 	flow.return_to_title()
 	await scene_changed
+	_plow_trace("cold_completed_title_ready")
 	flow.world_started.connect(flow.toggle_pause, CONNECT_ONE_SHOT)
+	_plow_trace("cold_completed_reload_begin")
 	flow.load_game(expected.path)
 	await _until(func() -> bool: return not flow.loading and current_scene.scene_file_path == flow.SPHERE_SCENE, 150000)
+	_plow_trace("cold_completed_reload_return")
 	tribe = current_scene.get_node_or_null("Nest/Tribe")
 	_expect(tribe != null and Field.work(tribe.village()) == Field.work(finished) and tribe.village().get(Field.FIELD, {}).get("plow_receipt") == finished[Field.FIELD].plow_receipt and tribe.village().stock == finished.stock, "Completed reload duplicated receipt, material or closed soil work")
+	_plow_trace("cold_final_assertions_return")
 	if failures.is_empty(): print("FIELD_PLOW_WORLD_COLD_PASSED")
 
 func _plow_views(prefix: String) -> void:
@@ -537,3 +559,6 @@ func _plow_resource_selector_probe(handler: String) -> void:
 	_expect(tribe.issue_order("wait"), "Could not restore chosen resident after resource selector probe")
 	tribe.select_member(handler)
 	_expect(tribe.village()[Field.FIELD].draught == pair and Field.work(tribe.village()) == soil, "Selector cleanup changed the paused pair or soil")
+
+func _plow_trace(label: String) -> void:
+	print("FIELD_PLOW_PHASE_TRACE ", JSON.stringify({"label": label, "pid": OS.get_process_id(), "wall_ms": Time.get_ticks_msec(), "physics_frames": Engine.get_physics_frames(), "paused": paused, "loading": flow.loading, "scene": current_scene.scene_file_path if current_scene != null else ""}))

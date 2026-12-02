@@ -199,6 +199,8 @@ def validate(args):
         log_path = args.output / f"{name.replace(chr(47), chr(95))}.log"
         with tempfile.TemporaryDirectory(prefix="voxelverse-test-") as userdata:
             env = isolated_env(Path(userdata))
+            if name == "field_plow_world_test":
+                env["VOXELVERSE_VALIDATION_DIAGNOSTIC_DIR"] = str(args.output.resolve())
             try:
                 if name == "source_contracts":
                     argv = [sys.executable, str(args.project / "tools/check_validation_contracts.py"),
