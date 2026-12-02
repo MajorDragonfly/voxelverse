@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 233,
+  "revision": 234,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:16:41Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved. ActualM7epochimplementationpublishedUNVERIFIED6dddc72e84cc0f5734a14c897c74b18be76bda3a/local330af0bc/Tree dd633f0170ccdfa708c5bd7d6fdfdec51c55ffbf parentae2436, 18files. Visiblefresh-tokenUI+phase2Tribeports+strictreceiptguard+SaveSchema10/historicalbodyID9; M6requirementsunchanged/M8locked. Beginactualparser/import+focusedchecks; nofakeacceptance. M7importnegativefoundduplicatetarget2adapterkey(originalc92fea9f5aefdcd8390638164f753d5952829dd9e5301cbcf7b79524a7e8cc6b). CorrectedandgeneratedUIDsretained atpublic234e143723c444f78a8be1892337acfb8cdbc12b/local3e2aef1cd1ca0bd351b339e53cb8c02ce50e0ff3/Tree6cc403814b7f2c2d49725396be396e2ad6a787c4. No testsclaimedbeforeactualcurrentimport/Fach. CurrentM7Epochpublicdb7114163a2570d1bdf9d317385711cbcb67fee3/localbd1d4d3d/Tree6a3b1928/source7d75e409 actualcleanimport7.184/art4.129+ALL12FachPASS (newmedievalpaidworkretention, save10layout/legacy9/8,bodyidentity,participants,slots,phasehandoff,developmentpath,tribalprogress,worksnapshot,plow,path,geometry), samefullsourceunchanged/reusable. No actualpublicM6earned→phase2/coldproofyet.",
       "blocker": null,
-      "updated_at": "2026-12-02T04:19:00Z",
+      "updated_at": "2026-12-02T04:28:39Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2623,6 +2623,87 @@
             "members": 82,
             "scope": "All4originalfocusedruns/negativesandcurrent12FachPASS, no actualphase2worldclaim"
           }
+        },
+        "genuine_save9_to10": {
+          "passed": true,
+          "checks": [
+            {
+              "name": "warm",
+              "passed": true,
+              "exit_code": 0,
+              "timed_out": false,
+              "foreign_godot_observed": false,
+              "owned_engine_pid": 38,
+              "log_sha256": "6e04b2583c3156cc675e92c2f7081f01d2d90e0d6115e3f1b142a3ca7b03b33c",
+              "command": [
+                "/tmp/voxelverse-validation-editor-4kwxi9ge/Godot_v4.6.3-stable_linux.x86_64",
+                "--headless",
+                "--path",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+                "--script",
+                "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified-probe.gd",
+                "--",
+                "--slot",
+                "user://saves/slot_d4_plow_checkpoint.json",
+                "--expectation",
+                "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/actual-save10-expectation.json"
+              ]
+            },
+            {
+              "name": "cold",
+              "passed": true,
+              "exit_code": 0,
+              "timed_out": false,
+              "foreign_godot_observed": false,
+              "owned_engine_pid": 52,
+              "log_sha256": "568a281a4731379ffeef8c98ca9b1a3abccccc259730788291e81deea5559b21",
+              "command": [
+                "/tmp/voxelverse-validation-editor-4kwxi9ge/Godot_v4.6.3-stable_linux.x86_64",
+                "--headless",
+                "--path",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+                "--script",
+                "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified-probe.gd",
+                "--",
+                "--slot",
+                "user://saves/slot_d4_plow_checkpoint.json",
+                "--expectation",
+                "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/actual-save10-expectation.json",
+                "--cold-format10"
+              ]
+            }
+          ],
+          "timeout_seconds": 120,
+          "wall_seconds": 7.205,
+          "original_profile_unchanged": true,
+          "imported_cache_unchanged": true,
+          "input_profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user",
+          "profile": "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/isolated-user",
+          "slot": "user://saves/slot_d4_plow_checkpoint.json",
+          "original_save9_sha256": "2cd82f33e87db820af273fe155c152a4e4df3c91c3c39bc9e6dc3f9882d5dd27",
+          "copied_whole_profile_before_engine": true,
+          "harness_sha256": "5db665d758793f05d1d2369a2352aa540ff8c9b1d8f247b3ae5383a429b8b553",
+          "probe_sha256": "276cb940a77ad7b59b3bd624c099abe46ddac6807b01e101a8923ecb05e077e3",
+          "reuse_import": {
+            "path": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-focused4/results.json",
+            "sha256": "3df27a6fc0aadb4531cc4fae1f1fdcff785f16f8fe96554aff580fb5bf6ba0f9"
+          },
+          "host_classification": "Known current child PID is owned even when process cmdline is temporarily absent; all raw foreign observations retained and every other PID remains rejected.",
+          "live_export_comparison_codec": "Exact existing Atomic.stringify then Atomic.parse_dictionary; no tolerance or field omission; prior diagnostic showed seven type-only changes",
+          "scope": "Actual genuine NativeD4 Save9 primary, complete2386-file userdata+RegionStore; current common Save10 explicit migration and separate real cold load/export with no offline changes. Format-migration prerequisite ONLY; no phase2 or public-playability/targetPC acceptance.",
+          "source_identity": {
+            "start": {
+              "commit": "bd1d4d3d2babaf247da58d42b69e280d46678228",
+              "tree": "6a3b1928846b62423a6aab1399da721c6e2887c6",
+              "source_sha256": "7d75e409003ab804e2bf9d7d44ed703e734a503817335a54eb2f1e8fddf1303c"
+            },
+            "end": {
+              "commit": "bd1d4d3d2babaf247da58d42b69e280d46678228",
+              "tree": "6a3b1928846b62423a6aab1399da721c6e2887c6",
+              "source_sha256": "7d75e409003ab804e2bf9d7d44ed703e734a503817335a54eb2f1e8fddf1303c"
+            },
+            "reusable": true
+          }
         }
       },
       "native_counterexample": {
@@ -2668,7 +2749,7 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "Currentrealimport7.184/art4.129+12actualFachPASS/reusable/cleansource7d75e409. Actualgenuine9→10migration/coldandM6-earned→visibleconfirm/phase2gameplay/cold/oldreader remainpending.",
+        "status": "Actualimport+12FachPASS; genuine2386-fileSave9primary→common10+separatecoldPASS7.205/120, exactdiskcodecvaluespreserved(original7numericruntimeint/JSONfloatrepresentationsdiagnosed), realcurrentchildPIDidentifiedevennullcmdline/rawhostretained. ActualM6economicSchema7/8compatibilityrepair nowbeforeD4mergeandgenuineworldearning; no phase2abnahme.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "db7114163a2570d1bdf9d317385711cbcb67fee3",
@@ -2681,7 +2762,7 @@
         {
           "pr": 301,
           "head": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
-          "status": "locallyverified/native344.875+oldreader3.915;3officialgatesSUCCESS;failedsource6+GodotgateONLYretry1pending;3reviewthreadsresolved"
+          "status": "All4currentofficialgatesSUCCESS(app15368)/3resolvedreviews/native344.875andoldreader3.915PASS at841; MERGEHELD fornewactualM6economyknownschema7supportbug (old3..6 gate) pendingnarrowfix+meaningfulregression/currentproof. No gatewaiver."
         },
         {
           "pr": 302,
@@ -2743,7 +2824,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:19:00Z",
+    "updated_at": "2026-12-02T04:28:39Z",
     "last_projection_revision": 205
   }
 }

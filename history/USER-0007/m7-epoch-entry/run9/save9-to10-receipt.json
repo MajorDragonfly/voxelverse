@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "warm",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "foreign_godot_observed": false,
+      "owned_engine_pid": 38,
+      "log_sha256": "6e04b2583c3156cc675e92c2f7081f01d2d90e0d6115e3f1b142a3ca7b03b33c",
+      "command": [
+        "/tmp/voxelverse-validation-editor-4kwxi9ge/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+        "--script",
+        "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified-probe.gd",
+        "--",
+        "--slot",
+        "user://saves/slot_d4_plow_checkpoint.json",
+        "--expectation",
+        "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/actual-save10-expectation.json"
+      ]
+    },
+    {
+      "name": "cold",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "foreign_godot_observed": false,
+      "owned_engine_pid": 52,
+      "log_sha256": "568a281a4731379ffeef8c98ca9b1a3abccccc259730788291e81deea5559b21",
+      "command": [
+        "/tmp/voxelverse-validation-editor-4kwxi9ge/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+        "--script",
+        "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified-probe.gd",
+        "--",
+        "--slot",
+        "user://saves/slot_d4_plow_checkpoint.json",
+        "--expectation",
+        "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/actual-save10-expectation.json",
+        "--cold-format10"
+      ]
+    }
+  ],
+  "timeout_seconds": 120,
+  "wall_seconds": 7.205,
+  "original_profile_unchanged": true,
+  "imported_cache_unchanged": true,
+  "input_profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user",
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/isolated-user",
+  "slot": "user://saves/slot_d4_plow_checkpoint.json",
+  "original_save9_sha256": "2cd82f33e87db820af273fe155c152a4e4df3c91c3c39bc9e6dc3f9882d5dd27",
+  "copied_whole_profile_before_engine": true,
+  "harness_sha256": "5db665d758793f05d1d2369a2352aa540ff8c9b1d8f247b3ae5383a429b8b553",
+  "probe_sha256": "276cb940a77ad7b59b3bd624c099abe46ddac6807b01e101a8923ecb05e077e3",
+  "reuse_import": {
+    "path": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-focused4/results.json",
+    "sha256": "3df27a6fc0aadb4531cc4fae1f1fdcff785f16f8fe96554aff580fb5bf6ba0f9"
+  },
+  "host_classification": "Known current child PID is owned even when process cmdline is temporarily absent; all raw foreign observations retained and every other PID remains rejected.",
+  "live_export_comparison_codec": "Exact existing Atomic.stringify then Atomic.parse_dictionary; no tolerance or field omission; prior diagnostic showed seven type-only changes",
+  "scope": "Actual genuine NativeD4 Save9 primary, complete2386-file userdata+RegionStore; current common Save10 explicit migration and separate real cold load/export with no offline changes. Format-migration prerequisite ONLY; no phase2 or public-playability/targetPC acceptance.",
+  "source_identity": {
+    "start": {
+      "commit": "bd1d4d3d2babaf247da58d42b69e280d46678228",
+      "tree": "6a3b1928846b62423a6aab1399da721c6e2887c6",
+      "source_sha256": "7d75e409003ab804e2bf9d7d44ed703e734a503817335a54eb2f1e8fddf1303c"
+    },
+    "end": {
+      "commit": "bd1d4d3d2babaf247da58d42b69e280d46678228",
+      "tree": "6a3b1928846b62423a6aab1399da721c6e2887c6",
+      "source_sha256": "7d75e409003ab804e2bf9d7d44ed703e734a503817335a54eb2f1e8fddf1303c"
+    },
+    "reusable": true
+  }
+}
