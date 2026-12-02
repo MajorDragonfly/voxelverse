@@ -18,6 +18,7 @@ const Economy = preload("res://world/tribe/village_economy.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
 const InventoryView = preload("res://world/tribe/village_inventory_view.gd")
 const Neighbors = preload("res://ui/tribe/neighbor_panel.gd")
+var _plow_controls: VBoxContainer
 var _neighbors: VBoxContainer
 
 var controller: Node
@@ -534,6 +535,7 @@ func refresh() -> void:
 	var data: Dictionary = controller.village()
 	if data.is_empty():
 		return
+	if is_instance_valid(_plow_controls): _plow_controls.refresh()
 	_construction.refresh(data)
 	_resource_area.refresh(data)
 	_refresh_speed_controls()
@@ -1081,3 +1083,8 @@ func _camera_action(id: int) -> void:
 			var settings: Node = get_node("/root/DisplaySettings")
 			settings.open_menu()
 			settings._tabs.current_tab = settings._control_settings.get_parent().get_index()
+
+func add_plow_extension(control: VBoxContainer) -> void:
+	_plow_controls = control
+	control.name = "FieldPlow"
+	_work_page.add_child(control)

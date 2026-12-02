@@ -8453,3 +8453,102 @@ msgstr "All eight garden cells have been cultivated."
 
 msgid "FIELD_UNREACHABLE"
 msgstr "The paths to the garden must be clear and checked."
+
+msgid "PLOW_TITLE"
+msgstr "Wooden plow"
+
+msgid "PLOW_BUILD"
+msgstr "Build plow · 4 wood, 2 fiber"
+
+msgid "PLOW_ASSIGN"
+msgstr "Attach draught animal"
+
+msgid "PLOW_PAUSE"
+msgstr "Pause plowing"
+
+msgid "PLOW_RESUME"
+msgstr "Resume plowing"
+
+msgid "PLOW_DETACH"
+msgstr "Detach team"
+
+msgid "PLOW_HINT"
+msgstr "Choose one resident. Build the plow at the workbench. Have an owned draught animal follow this handler and attach it. Plowing requires clear, dry ground."
+
+msgid "PLOW_SELECT_ONE"
+msgstr "Choose exactly one resident as handler."
+
+msgid "PLOW_SAVE_FAILED"
+msgstr "Saving failed. The previous task is preserved."
+
+msgid "PLOW_PAUSED"
+msgstr "The team is waiting. Field progress is preserved."
+
+msgid "PLOW_ACTORS"
+msgstr "The handler or draught animal is unavailable."
+
+msgid "PLOW_GROUND"
+msgstr "The team is waiting for safe, dry ground."
+
+msgid "PLOW_BLOCKED"
+msgstr "The route is blocked. Clear room for the whole team."
+
+msgid "PLOW_WORKING"
+msgstr "The team is pulling the plow through the soil."
+
+msgid "PLOW_APPROACH"
+msgstr "The team is approaching the next furrow."
+
+msgid "PLOW_NEEDS"
+msgstr "The handler is getting food or water; the team waits."
+
+msgid "PLOW_UNAVAILABLE"
+msgstr "The team is not ready yet. Check the garden, materials, handler and owned draught animal."
+
+msgid "PLOW_BUILT"
+msgstr "The paid wooden plow is ready."
+
+msgid "PLOW_BUILD_STARTED"
+msgstr "The resident is crafting the wooden plow at the workbench using wood and fiber."
+
+msgid "PLOW_ASSIGNED"
+msgstr "The draught animal and handler are attached."
+
+msgid "PLOW_RESUMED"
+msgstr "The team is resuming its field work."
+
+msgid "PLOW_DETACHED"
+msgstr "The team is detached. The plow and field progress are preserved."
+
+msgid "PLOW_INACTIVE"
+msgstr "Return to your active village and resume the game."
+
+msgid "PLOW_STALE"
+msgstr "Select the handler in the current village again."
+
+msgid "PLOW_INVALID"
+msgstr "This plow task is currently unavailable."
+
+msgid "PLOW_NEEDS_GARDEN"
+msgstr "Build a garden first."
+
+msgid "PLOW_NEEDS_TOOLS"
+msgstr "Make the shared stone tool first."
+
+msgid "PLOW_COMPLETE"
+msgstr "All eight field cells are already cultivated."
+
+msgid "PLOW_BUSY"
+msgstr "The handler, animal or building site is busy. Finish the current task first."
+
+msgid "PLOW_MATERIALS"
+msgstr "Store four wood and two fiber in the village first."
+
+msgid "PLOW_NEEDS_IMPLEMENT"
+msgstr "Build the wooden plow at the workbench first."
+
+msgid "PLOW_ANIMAL"
+msgstr "Choose a living, owned draught animal of another species. Have it follow this handler."
+
+msgid "PLOW_HARNESS"
+msgstr "This animal has no available harness mounts right now."

@@ -101,6 +101,7 @@ static func _finish(data: Dictionary) -> void:
 static func unsupported(value: Variant) -> bool:
 	if not value is Dictionary or not value.get("project") is Dictionary: return false
 	if value.project.has("tool_recipe") and value.project.tool_recipe != 1: return true
+	if value.project.get("kind") == Housing.Plow.KIND and Housing.Plow.unsupported(value): return true
 	var economy: Variant = value.get("economy")
 	if value.project.has("control") or value.project.has("attempt_id"):
 		if not economy is Dictionary or not Economy.integer(economy.get("schema"), 4, Economy.SCHEMA): return true

@@ -16,7 +16,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	# completion can also reset other workers and invalidate all far routes.
 	var order: String = effective_order(data, member)
 	var building: bool = not data.project.is_empty() and data.project.kind == order \
-		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS)
+		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS or order == Model.Field.Plow.KIND)
 	var recovering: bool = Model.Construction.state(data.project) == "recovering" and member.construction_id != ""
 	var before: Dictionary = data.duplicate()
 	before.members = data.members.duplicate()
@@ -25,7 +25,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 			before.members[index] = data.members[index].duplicate(true)
 	if Model.Equipment.bound(data, str(member.id)):
 		before[Model.Equipment.FIELD] = data[Model.Equipment.FIELD].duplicate(true)
-	if order == "cultivate" and data.has(Model.Field.FIELD):
+	if (order == "cultivate" or order == Model.Field.Plow.KIND or Model.Field.PlowBinding.bound(data, str(member.id))) and data.has(Model.Field.FIELD):
 		before[Model.Field.FIELD] = data[Model.Field.FIELD].duplicate(true)
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
@@ -69,7 +69,7 @@ static func prepare(data: Dictionary, member: Dictionary, delta: float) -> void:
 	member.hunger = maxf(0.0, float(member.hunger) - delta * 0.08)
 	member.hydration = maxf(0.0, float(member.hydration) - delta * 0.06)
 	var order: String = effective_order(data, member)
-	if member.cargo != "" or order in ["wait", "feed", "drink"]: return
+	if member.cargo != "" or order in ["feed", "drink"] or (order == "wait" and not Model.Field.PlowBinding.active(data, str(member.id))): return
 	if member.stage not in ["meal", "drink"]:
 		if member.hydration < Economy.CARE_THRESHOLD and int(data.stock.water) > 0: member.stage = "drink"
 		elif member.hunger < Economy.CARE_THRESHOLD and Economy.has_food(data): member.stage = "meal"
@@ -99,8 +99,20 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 	if order == "move": return member.destination
 	return data.anchor
 
-static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array) -> void:
+static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array, joint: Dictionary = {}) -> void:
 	var order: String = effective_order(data, member)
+	if Model.Field.PlowBinding.bound(data, str(member.id)):
+		if Model.Field.PlowBinding.active(data, str(member.id)) and member.stage in ["meal", "drink"]:
+			# The runtime physically brings only the handler to the warehouse.
+			# A needs interval never also credits a soil sweep.
+			if Home.distance(member.position, data.anchor) > 3.0: return
+			if member.stage == "meal": eat(data, member, effects)
+			else: drink(data, member, effects)
+			member.stage = "outbound"
+			effects.append({"kind": "changed"})
+			return
+		Model.Field.Plow.advance(data, member, delta, rate, effects, joint)
+		return
 	if Model.Equipment.bound(data, str(member.id)):
 		Model.Equipment.advance(data, member, delta, rate, effects)
 		return
@@ -170,7 +182,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		if eat(data, member, effects) if order == "feed" else drink(data, member, effects):
 			effects.append({"kind": "changed"})
 		member["order"] = "wait"
-	elif order in Model.COSTS or order in Economy.STATIONS:
+	elif order in Model.COSTS or order in Economy.STATIONS or order == Model.Field.Plow.KIND:
 		var project: Dictionary = data["project"]
 		if project.is_empty() or project["kind"] != order:
 			if member["order"] != "build":
@@ -196,6 +208,9 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 				return
 		project["progress"] = minf(20.0, float(project["progress"]) + delta * rate)
 		if float(project["progress"]) >= float(Model.WORK.get(order, 15.0)):
+			if order == Model.Field.Plow.KIND:
+				Model.Field.Plow.complete(data, effects)
+				return
 			if order in Housing.KINDS:
 				data["housing"]["homes"].append(Housing.site(data, order, project["position"], data["housing"]["homes"].size()))
 				if order == "hut":

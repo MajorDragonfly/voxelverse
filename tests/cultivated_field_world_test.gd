@@ -166,7 +166,7 @@ func _cold_field_world() -> void:
 	var finished: Dictionary = tribe.village().duplicate(true)
 	var accepted: Dictionary = saves._read_save(expected.path)
 	var future: Dictionary = accepted.duplicate(true)
-	future.game_state.campaign.bodies[state.active_body_id].tribe[Field.FIELD].schema = 2
+	future.game_state.campaign.bodies[state.active_body_id].tribe[Field.FIELD].schema = Field.SCHEMA + 1
 	var future_path: String = "user://future-field.json"
 	_expect(Atomic.write(future_path, future, false) == OK and Atomic.write(future_path + ".bak", accepted, false) == OK, "Field future primary/backup fixture failed")
 	saves.save_path = future_path

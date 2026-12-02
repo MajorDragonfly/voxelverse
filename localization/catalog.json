@@ -14091,6 +14091,171 @@
       "key": "FIELD_UNREACHABLE",
       "de": "Die Gartenwege müssen frei und geprüft sein.",
       "en": "The paths to the garden must be clear and checked."
+    },
+    {
+      "key": "PLOW_TITLE",
+      "de": "Holzpflug",
+      "en": "Wooden plow"
+    },
+    {
+      "key": "PLOW_BUILD",
+      "de": "Pflug bauen · 4 Holz, 2 Fasern",
+      "en": "Build plow · 4 wood, 2 fiber"
+    },
+    {
+      "key": "PLOW_ASSIGN",
+      "de": "Zugtier anspannen",
+      "en": "Attach draught animal"
+    },
+    {
+      "key": "PLOW_PAUSE",
+      "de": "Pflügen pausieren",
+      "en": "Pause plowing"
+    },
+    {
+      "key": "PLOW_RESUME",
+      "de": "Pflügen fortsetzen",
+      "en": "Resume plowing"
+    },
+    {
+      "key": "PLOW_DETACH",
+      "de": "Gespann lösen",
+      "en": "Detach team"
+    },
+    {
+      "key": "PLOW_HINT",
+      "de": "Wähle einen Bewohner. Baue den Pflug an der Werkbank. Lass ein eigenes Zugtier diesem Betreuer folgen und spanne es an. Pflügen braucht freien, trockenen Boden.",
+      "en": "Choose one resident. Build the plow at the workbench. Have an owned draught animal follow this handler and attach it. Plowing requires clear, dry ground."
+    },
+    {
+      "key": "PLOW_SELECT_ONE",
+      "de": "Wähle genau einen Bewohner als Betreuer.",
+      "en": "Choose exactly one resident as handler."
+    },
+    {
+      "key": "PLOW_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen. Der bisherige Auftrag bleibt erhalten.",
+      "en": "Saving failed. The previous task is preserved."
+    },
+    {
+      "key": "PLOW_PAUSED",
+      "de": "Das Gespann wartet. Der Feldfortschritt bleibt erhalten.",
+      "en": "The team is waiting. Field progress is preserved."
+    },
+    {
+      "key": "PLOW_ACTORS",
+      "de": "Betreuer oder Zugtier ist nicht verfügbar.",
+      "en": "The handler or draught animal is unavailable."
+    },
+    {
+      "key": "PLOW_GROUND",
+      "de": "Das Gespann wartet auf sicheren, trockenen Boden.",
+      "en": "The team is waiting for safe, dry ground."
+    },
+    {
+      "key": "PLOW_BLOCKED",
+      "de": "Der Weg ist blockiert. Räume Platz für das ganze Gespann frei.",
+      "en": "The route is blocked. Clear room for the whole team."
+    },
+    {
+      "key": "PLOW_WORKING",
+      "de": "Das Gespann zieht den Pflug durch die Erde.",
+      "en": "The team is pulling the plow through the soil."
+    },
+    {
+      "key": "PLOW_APPROACH",
+      "de": "Das Gespann fährt die nächste Furche an.",
+      "en": "The team is approaching the next furrow."
+    },
+    {
+      "key": "PLOW_NEEDS",
+      "de": "Der Betreuer holt Nahrung oder Wasser; das Gespann wartet.",
+      "en": "The handler is getting food or water; the team waits."
+    },
+    {
+      "key": "PLOW_UNAVAILABLE",
+      "de": "Das Gespann ist noch nicht bereit. Prüfe Garten, Materialien, Betreuer und eigenes Zugtier.",
+      "en": "The team is not ready yet. Check the garden, materials, handler and owned draught animal."
+    },
+    {
+      "key": "PLOW_BUILT",
+      "de": "Der bezahlte Holzpflug ist fertig.",
+      "en": "The paid wooden plow is ready."
+    },
+    {
+      "key": "PLOW_BUILD_STARTED",
+      "de": "Der Bewohner fertigt den Holzpflug an der Werkbank aus Holz und Fasern.",
+      "en": "The resident is crafting the wooden plow at the workbench using wood and fiber."
+    },
+    {
+      "key": "PLOW_ASSIGNED",
+      "de": "Zugtier und Betreuer sind angespannt.",
+      "en": "The draught animal and handler are attached."
+    },
+    {
+      "key": "PLOW_RESUMED",
+      "de": "Das Gespann setzt seine Feldarbeit fort.",
+      "en": "The team is resuming its field work."
+    },
+    {
+      "key": "PLOW_DETACHED",
+      "de": "Das Gespann ist gelöst. Pflug und Feldfortschritt bleiben erhalten.",
+      "en": "The team is detached. The plow and field progress are preserved."
+    },
+    {
+      "key": "PLOW_INACTIVE",
+      "de": "Kehre in dein aktives Dorf zurück und setze das Spiel fort.",
+      "en": "Return to your active village and resume the game."
+    },
+    {
+      "key": "PLOW_STALE",
+      "de": "Wähle den Betreuer im aktuellen Dorf erneut aus.",
+      "en": "Select the handler in the current village again."
+    },
+    {
+      "key": "PLOW_INVALID",
+      "de": "Dieser Pflugauftrag ist derzeit nicht verfügbar.",
+      "en": "This plow task is currently unavailable."
+    },
+    {
+      "key": "PLOW_NEEDS_GARDEN",
+      "de": "Baue zuerst einen Garten.",
+      "en": "Build a garden first."
+    },
+    {
+      "key": "PLOW_NEEDS_TOOLS",
+      "de": "Stelle zuerst das gemeinsame Steinwerkzeug her.",
+      "en": "Make the shared stone tool first."
+    },
+    {
+      "key": "PLOW_COMPLETE",
+      "de": "Alle acht Feldzellen sind bereits bearbeitet.",
+      "en": "All eight field cells are already cultivated."
+    },
+    {
+      "key": "PLOW_BUSY",
+      "de": "Betreuer, Zugtier oder Bauplatz ist belegt. Beende zuerst den laufenden Auftrag.",
+      "en": "The handler, animal or building site is busy. Finish the current task first."
+    },
+    {
+      "key": "PLOW_MATERIALS",
+      "de": "Lagere zuerst vier Holz und zwei Fasern im Dorf ein.",
+      "en": "Store four wood and two fiber in the village first."
+    },
+    {
+      "key": "PLOW_NEEDS_IMPLEMENT",
+      "de": "Baue zuerst den Holzpflug an der Werkbank.",
+      "en": "Build the wooden plow at the workbench first."
+    },
+    {
+      "key": "PLOW_ANIMAL",
+      "de": "Wähle ein eigenes, lebendes Zugtier einer fremden Art. Lass es diesem Betreuer folgen.",
+      "en": "Choose a living, owned draught animal of another species. Have it follow this handler."
+    },
+    {
+      "key": "PLOW_HARNESS",
+      "de": "Dieses Tier hat derzeit keine verfügbaren Geschirrhalterungen.",
+      "en": "This animal has no available harness mounts right now."
     }
   ]
 }

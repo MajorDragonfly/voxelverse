@@ -1,5 +1,6 @@
 extends RefCounted
 ## Fixed tribal shelters and own-species residents; no editor or wildlife rules.
+const Plow = preload("res://world/tribe/field_plow_model.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
@@ -63,9 +64,10 @@ static func supplied(project: Dictionary) -> bool:
 	return true
 
 static func material_project(project: Dictionary) -> bool:
-	return (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
+	return project.get("kind") == Plow.KIND or (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
 
 static func construction_costs(project: Dictionary) -> Dictionary:
+	if project.get("kind") == Plow.KIND: return Plow.recipe().inputs
 	if project.get("kind") == "tool" and project.has("tool_recipe"): return TOOL_COSTS
 	return COSTS.get(project.get("kind"), Economy.COSTS.get(project.get("kind"), {}))
 
@@ -165,7 +167,7 @@ static func validate(data: Dictionary) -> String:
 			# remaining includes finite local sources; use their canonical initial
 			# quantity on the same budget side, without a second source ledger.
 			var budget: int = (48 if kind in ["wood", "stone"] else 0) + int(data["economy"]["produced"].get(kind, 0)) + Economy.LocalSources.initial(data, kind)
-			if Economy.remaining(data, kind) + Economy.goods(data, kind) + int(costs[kind]) - refunded > budget + Economy.Freight.net(data, kind):
+			if Economy.remaining(data, kind) + Economy.goods(data, kind) + Economy.personal_spent(data, kind) + int(costs[kind]) - refunded > budget + Economy.Freight.net(data, kind):
 				return "Reserviertes Baumaterial wurde zusätzlich ins Lager gebucht."
 		if float(project["progress"]) > 0 and project.get("control", {}).get("state") != "recovering" and not supplied(project):
 			return "Baufortschritt ohne angelieferte Materialien."

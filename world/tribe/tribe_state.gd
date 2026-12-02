@@ -13,7 +13,7 @@ const SCHEMA: int = 7
 const RADIAL_BASE_SCHEMA: int = 6
 const LEGACY_SCHEMA: int = 5
 const KINDS: Array[String] = ["wood", "stone", "food"]
-const ORDERS: Array[String] = ["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate"]
+const ORDERS: Array[String] = ["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate", "field_plow"]
 # Legacy prepaid costs remain the reader contract for unmarked saved projects.
 const COSTS: Dictionary = {"tool": {"wood": 3, "stone": 2}, "hut": {"wood": 6, "stone": 3}, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}, "garden": {"wood": 4, "stone": 1}}
 const WORK: Dictionary = {"tool": 10.0, "hut": 20.0, "tent": 15.0, "pen": 15.0, "laying_site": 15.0, "garden": 15.0}
@@ -152,9 +152,9 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 			return "Zelte benötigen Stammesformat 4."
 		if int(value["schema"]) < 5 and (member["order"] in ["pen", "tend"] or member.get("paused_order", "") in ["pen", "tend"] or member.get("profession", "") == "keeper"):
 			return "Tierpflege benötigt Stammesformat 5."
-		if not renewable and (member["order"] in ["garden", "supply", "cultivate"] or member["stage"] == "meal"):
+		if not renewable and (member["order"] in ["garden", "supply", "cultivate", "field_plow"] or member["stage"] == "meal"):
 			return "Versorgungsauftrag benötigt Stammesformat 2."
-		if member["stage"] in ["meal", "drink"] and (member["cargo"] != "" or member["order"] in ["wait", "feed"]):
+		if member["stage"] in ["meal", "drink"] and (member["cargo"] != "" or member["order"] == "feed" or (member["order"] == "wait" and not Field.PlowBinding.bound(value, str(member.id)))):
 			return "Ungültige Essenspause."
 	if not value.get("deposits") is Dictionary or not value.get("stock") is Dictionary:
 		return "Ungültige Dorfvorräte."
@@ -189,7 +189,7 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 	if not project is Dictionary:
 		return "Ungültige Baustelle."
 	if not project.is_empty():
-		if project.get("kind") not in (["tool", "hut", "garden", "tent", "pen", "laying_site"] + Economy.STATIONS.keys() if int(value["schema"]) >= 5 else ["tool", "hut", "garden", "tent"] + Economy.STATIONS.keys() if growing else ["tool", "hut", "garden"] + Economy.STATIONS.keys() if expanded else ["tool", "hut", "garden"]) or not number(project.get("progress"), 0, 20):
+		if project.get("kind") not in (["tool", "hut", "garden", "tent", "pen", "laying_site", "field_plow"] + Economy.STATIONS.keys() if int(value["schema"]) >= 5 else ["tool", "hut", "garden", "tent"] + Economy.STATIONS.keys() if growing else ["tool", "hut", "garden"] + Economy.STATIONS.keys() if expanded else ["tool", "hut", "garden"]) or not number(project.get("progress"), 0, 20):
 			return "Ungültiger Baufortschritt."
 		if (project["kind"] == "tool" and int(value["tools"]) != 0) or (project["kind"] == "hut" and (int(value["tools"]) != 1 or (not growing and int(value["huts"]) >= 2))):
 			return "Baustelle ist bereits abgeschlossen oder ohne Werkzeug."
@@ -213,6 +213,8 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 			if animal.get("handler_id") == worker.id or animal.get("pending", {}).get("actor_id") == worker.id: return "Feldbewohner ist zugleich Tierbetreuer."
 		var neighbor: Dictionary = body.get("tribal_neighbor", {})
 		if neighbor.get("aid", {}).get("shipments", {}).has(worker.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood"] and neighbor.barter.get("carrier") == worker.id): return "Feldbewohner trägt zugleich Nachbarfracht."
+	var plow_problem: String = Field.Plow.validate(value, body)
+	if not plow_problem.is_empty(): return plow_problem
 	var equipment_problem: String = Equipment.validate(value)
 	if not equipment_problem.is_empty(): return equipment_problem
 	var pending_equipment: Dictionary = Equipment.job(value)

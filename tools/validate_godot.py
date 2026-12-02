@@ -51,6 +51,7 @@ LONG_TESTS.add("r32_21_resource_area_world_test")  # real public entry, physical
 
 LONG_TESTS.add("equipment_workbench_world_test")  # actual sphere gathering, bench work and cold continuation
 LONG_TESTS.add("cultivated_field_world_test")  # actual garden work and native cold continuation; same bounded world-test class
+LONG_TESTS.add("field_plow_world_test")  # genuine stage checkpoint, paid implement, actual joint work and cold continuation; existing420s class
 LONG_TESTS.add("r33_06_equipment_ui_test")  # paid tool/fiberbed, three physical material routes, rollback and cold restart
 
 LONG_TESTS.update({'int30_world_map_campaign_test'})  # INT30-11 cold campaign/map restart
@@ -198,6 +199,8 @@ def validate(args):
         log_path = args.output / f"{name.replace(chr(47), chr(95))}.log"
         with tempfile.TemporaryDirectory(prefix="voxelverse-test-") as userdata:
             env = isolated_env(Path(userdata))
+            if name == "field_plow_world_test":
+                env["VOXELVERSE_VALIDATION_DIAGNOSTIC_DIR"] = str(args.output.resolve())
             try:
                 if name == "source_contracts":
                     argv = [sys.executable, str(args.project / "tools/check_validation_contracts.py"),

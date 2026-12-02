@@ -77,6 +77,8 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 	var delta: float = minf(STEP, clock - float(simulation.cursor))
 	if delta < 0.000001: return false
 	var data: Dictionary = body.tribe
+	# Resident-only roads never certify an animal, harness and moving blade.
+	Model.Field.Plow.suspend_far(data)
 	var neighbor: Dictionary = body.get("tribal_neighbor", {})
 	Model.grow(data, delta)
 	Economy.tick(data, delta)
@@ -85,6 +87,7 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 		if member.id == simulation.traveler and not include_player: continue
 		if SiteTransport.bound(body, member.id): continue
 		Work.prepare(data, member, delta)
+		if Model.Field.PlowBinding.bound(data, str(member.id)): continue
 		Economy.Areas.dispatch(data, member, func(_worker: Dictionary, source: Dictionary) -> bool:
 			return not road_to(simulation, source.position).is_empty(),
 			not Economy.at_target(data, member, str(member.order)) if member.order in Economy.Areas.KINDS else true)

@@ -97,6 +97,8 @@ func _physics_process(delta: float) -> void:
 	var record: Dictionary = runtime.controller.record(object_id)
 	if record.is_empty(): return
 	apply_record(record)
+	if is_instance_valid(runtime.tribe.field_plow) and runtime.tribe.field_plow.owns_animal(object_id):
+		return
 	if is_dead:
 		status = "Verstorben"
 		return
@@ -190,3 +192,48 @@ func _disable_collisions(node: Node) -> void:
 
 func surface_origin_shifted(shift: Vector3) -> void:
 	_fear_origin += shift
+
+## Read-only M2B provider. Consumers cannot edit the frozen body or socket nodes.
+func plow_sockets() -> Dictionary:
+	if not is_instance_valid(_preview): return {}
+	return {"left": _preview.body_socket("harness.left"), "right": _preview.body_socket("harness.right")}
+
+func plow_rear_direction() -> Vector3:
+	return _preview.global_basis.z.slide(up_direction).normalized()
+
+func plow_drive(target: Vector3, delta: float, speed: float, facing: Vector3, direct_cut: bool = false) -> bool:
+	if is_dead or not runtime.is_active() or not runtime.animal_is_near(object_id): return false
+	Space.orient(self)
+	if Steering.ground(self, global_position).is_empty():
+		velocity = Vector3.ZERO
+		return false
+	var offset: Vector3 = (target - global_position).slide(up_direction)
+	var arrived: bool = offset.length() < 0.06
+	var desired: Vector3 = Vector3.ZERO
+	if not arrived: desired = offset.normalized() if direct_cut else runtime.heading(self, target)
+	# The graph provides the safe approach. Its nearest node is followed by a
+	# bounded checked segment to the exact canonical field route waypoint.
+	if not arrived and desired.is_zero_approx() and offset.length() < 1.8: desired = offset.normalized()
+	var direction: Vector3 = Vector3.ZERO
+	if direct_cut:
+		# Cutting may hold for an obstacle; it must not steer the drawbar off
+		# the entered furrow or turn through an intermediate graph sample.
+		if not desired.is_zero_approx() and Steering.safe_direction(self, desired, STEP, minf(0.5, offset.length())):
+			direction = desired
+	else:
+		direction = Steering.choose(self, desired, STEP, _side, minf(0.5, offset.length()))
+	var pace: float = minf(speed * runtime._state.simulation_delta(1.0), offset.length() / maxf(delta, 0.000001))
+	velocity = direction * pace + up_direction * (-0.5 if is_on_floor() else maxf(-15, velocity.dot(up_direction) - 20 * delta))
+	if is_on_floor(): Space.step(self, direction * pace * delta, STEP, 0.15)
+	move_and_slide()
+	if is_on_floor(): apply_floor_snap()
+	var look: Vector3 = direction if not direction.is_zero_approx() else facing
+	if not look.is_zero_approx():
+		var local: Vector3 = global_basis.inverse() * look
+		_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, atan2(-local.x, -local.z), 1.0 - exp(-7.0 * delta))
+	_preview.set_motion("walk" if not direction.is_zero_approx() else "idle")
+	_preview.set_locomotion_speed(velocity.slide(up_direction).length(), maxf(speed, 0.01))
+	status = "Weg blockiert" if not arrived and direction.is_zero_approx() else "Pflügt"
+	runtime.controller.record_position(object_id, Space.encode(self, global_position))
+	runtime.sources[object_id]["heading"] = _visual_root.rotation.y
+	return arrived

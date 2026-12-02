@@ -5,6 +5,7 @@ const CARE_SECONDS: float = 300.0
 const MILK: String = "husbandry.milk"
 const EGGS: String = "husbandry.eggs"
 const RECIPES: Dictionary = {
+	"field.wooden_plow": {"revision": 1, "inputs": {"wood": 4, "fiber": 2}},
 	# Explicit hand crafting at village storage. Inputs use the live resource
 	# stock; the legacy shared stone-tool unlock keeps its original work/effects.
 	"equipment.stone_tool": {"revision": 1, "inputs": {"wood": 3, "stone": 2}},

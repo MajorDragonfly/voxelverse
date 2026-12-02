@@ -302,7 +302,10 @@
         "equipment_workbench_test",
         "equipment_workbench_world_test",
         "cultivated_field_test",
-        "cultivated_field_world_test"
+        "cultivated_field_world_test",
+        "field_plow_test",
+        "field_plow_world_test",
+        "tribal_economy_current_schema_test"
       ]
     },
     {

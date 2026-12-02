@@ -7,6 +7,7 @@ const Controller = preload("res://world/domestication/domestication_controller.g
 const Policy = preload("res://world/domestication/d1_taming_policy.gd")
 const Animal = preload("res://world/domestication/campaign_animal.gd")
 const AnimalControls = preload("res://world/domestication/domestication_controls.gd")
+const Plow = preload("res://world/tribe/field_plow_model.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 var tribe: Node
 var controller = Controller.new()
@@ -298,10 +299,16 @@ func _persist(registry: Dictionary, cost: Dictionary) -> bool:
 	var had: bool = body.has(Saved.FIELD)
 	var previous: Dictionary = body.get(Saved.FIELD, {}).duplicate(true)
 	var before_stock: Dictionary = tribe.village()["stock"].duplicate()
+	var before_villages: Dictionary = {}
+	for site_id: String in tribe.Settlements.ids(body):
+		before_villages[site_id] = tribe.Settlements.village(body, site_id).duplicate(true)
 	for food: String in cost:
 		if food != "food" or not State.integer(cost[food], 0, 1000) or int(before_stock.get(food, 0)) < int(cost[food]): return false
 	body[Saved.FIELD] = {"schema": Saved.SCHEMA, "registry": registry.duplicate(true), "sources": sources.duplicate(true)}
 	for food: String in cost: tribe.village()["stock"][food] -= int(cost[food])
+	# Reconcile in this same D2 transaction: a failed save restores BOTH owners.
+	for site_id: String in tribe.Settlements.ids(body):
+		Plow.reconcile(tribe.Settlements.village(body, site_id), registry)
 	var progression: Node = get_node("/root/ProgressionService")
 	var previous_health: Dictionary = {}
 	for id: String in registry["animals"]:
@@ -317,6 +324,9 @@ func _persist(registry: Dictionary, cost: Dictionary) -> bool:
 		for id: String in previous_health: progression._restore_encounter_entry(id, previous_health[id])
 		if had: body[Saved.FIELD] = previous
 		else: body.erase(Saved.FIELD)
+		for site_id: String in before_villages:
+			if body.has("settlements"): body.settlements.entries[site_id].village = before_villages[site_id]
+			else: body.tribe = before_villages[site_id]
 		tribe.village()["stock"] = before_stock
 	return ok
 
