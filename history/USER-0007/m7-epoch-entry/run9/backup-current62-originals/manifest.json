@@ -1,0 +1,13 @@
+{
+  "files": {
+    "backup-job-143240547841-original-decoded.log": {
+      "bytes": 52660,
+      "sha256": "994631de698904a200a772d90d3f82eee58d5f1c5a830838656ca91a2abfcbdd"
+    },
+    "compact-receipt.json": {
+      "bytes": 4851,
+      "sha256": "18463db201b7dda5e940af3e6574ba6cb3088fff1b09090d3cba6b8d5943293c"
+    }
+  },
+  "status": "CURRENT_CI_SUCCESS_PRESERVED_NO_LOCAL_RERUN"
+}

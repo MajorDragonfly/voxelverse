@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 256,
+  "revision": 257,
   "paused": false,
-  "intake_since_utc": "2026-12-02T04:55:34Z",
+  "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -3838,6 +3838,31 @@
             }
           },
           "reusable": true
+        },
+        "epoch_backup_current62": {
+          "passed": true,
+          "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+          "tested_merge": "e07021d62554606c1f466bfe950712ee8ec168fd",
+          "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+          "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+          "workflow": 46816861427,
+          "job": 143240547841,
+          "tests": 22,
+          "seconds": 19.864,
+          "skipped": 0,
+          "real_Godot_checks": 3,
+          "atlas_reference": "57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+          "native_reciprocal_places": 9316,
+          "all_following_steps_success": true,
+          "original_log_sha256": "994631de698904a200a772d90d3f82eee58d5f1c5a830838656ca91a2abfcbdd",
+          "originals": "history/USER-0007/m7-epoch-entry/run9/backup-current62-originals",
+          "scope": "ActualcurrentCIbackup22 inclrealcurrentGodotexport/restartandpublishedAtlasreference+nativeplaceindex. ReusedCI; noidenticallocal22duplicated. NotcompleteM7/mainmerge/targetPCacceptance."
+        },
+        "atlas_reference_local_import": {
+          "passed": false,
+          "engine_exit_code": 0,
+          "source_reusable": false,
+          "reason": "Historic57a330 importgenerated144untrackedUIDs; original1995→2139entries. No currentCIbackupinferencefromthislocalattempt. Preservelog/sourceinventories; doNOTrepeatunnecessarily; successfulactualcurrentCIbackupacceptedindependently."
         }
       },
       "native_counterexample": {
@@ -3976,7 +4001,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:26:47Z",
+    "updated_at": "2026-12-02T05:30:37Z",
     "last_projection_revision": 205
   }
 }

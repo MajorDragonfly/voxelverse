@@ -1,0 +1,153 @@
+{
+  "status": "CURRENT_CI_SUCCESS_REUSED_NO_LOCAL_DUPLICATE",
+  "pr": 303,
+  "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+  "base": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
+  "checked_merge": {
+    "sha": "e07021d62554606c1f466bfe950712ee8ec168fd",
+    "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+    "parents": [
+      "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
+      "62c106e17de68e604e922395b39aa6fbf0ccaefe"
+    ]
+  },
+  "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+  "run_id": 46816861427,
+  "run_attempt": 1,
+  "job_id": 143240547841,
+  "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46816861427/job/143240547841",
+  "conclusion": "success",
+  "command": "python -m unittest discover -s tests/tooling -p 'region_backup_test.py' -v",
+  "region_backup": {
+    "tests": 22,
+    "seconds": 19.864,
+    "status": "OK",
+    "new_save10_exact_slot_closure": "passed",
+    "godot_tests": [
+      {
+        "test": "GodotAtlasBackupTest.test_real_atlas_export_restores_sphere_history_legacy_and_pending_changes",
+        "status": "ok",
+        "old_published_reference": "57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+        "reference_tree": "5b57ee5c9905e236d035610bb6ae430fcfa4c2e5",
+        "actual_restart": {
+          "passed": true,
+          "checked_sphere_tiles": 3600,
+          "checked_legacy_tiles": 390,
+          "atlas_snapshots": 3
+        }
+      },
+      {
+        "test": "GodotRegionBackupTest.test_encounter_archive_restores_in_fresh_user_directory",
+        "status": "ok"
+      },
+      {
+        "test": "GodotRegionBackupTest.test_real_store_1200_regions_and_save_service_in_fresh_user_directory",
+        "status": "ok",
+        "actual_restart": {
+          "passed": true,
+          "checked_regions": 3600,
+          "peak_cache": 96
+        }
+      }
+    ],
+    "skipped": 0
+  },
+  "step7": {
+    "name": "Verify reciprocal place indexes and native page restoration",
+    "conclusion": "success",
+    "native_test": "GodotPlaceBackupTest.test_native_place_pages_and_identites_restore_from_exported_files_only",
+    "checked_places": 9316,
+    "checked_legacy_places": 390,
+    "passed": true
+  },
+  "all_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run ./.github/actions/setup-godot-editor",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Import existing game sources",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Prepare the published Atlas contract for cross-package acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Verify backup failure paths and real Godot restart",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Verify reciprocal place indexes and native page restoration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Verify complete user-data archives and native laboratory restart",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Verify writer admission, crash recovery and native archive exclusion",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Verify generation manifest and retain-only failure paths",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Restore paged laboratory fauna without its original user directory",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Post Run ./.github/actions/setup-godot-editor",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23
+    }
+  ],
+  "artifacts": [],
+  "engine": "Godot4.6.3 stable linux; setup pinned verified editor",
+  "local_negative_preserved": "Local Atlas reference import exit0 generated144 untracked UIDs; SourceRun reusable=false. It is NOT counted as passed, not repaired/retried/continued. Current authoritative CI succeeds independently.",
+  "scope": "No local test execution, engine, source/ref/queue modification or CI rerun. Preserves original decoded GitHub job log, not a downloaded ZIP."
+}
