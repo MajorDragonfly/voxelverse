@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "reusable": true,
+  "source": {
+    "available": true,
+    "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+    "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "1399ee2eb4acc85cd33f8e278e5089253b10367779c1e71533c8f79f2e66b68b",
+    "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc",
+    "complete": true,
+    "file_count": 10065,
+    "bytes": 922241743,
+    "bytes_hashed": 922241743,
+    "seconds": 9.0887
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 3.724,
+      "log_sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "seconds": 8.198,
+      "log_sha256": "e7522182e830362dd51e9b725c8fab3c4dfc1bdd79e861a4140e87fe871a6c1c"
+    },
+    {
+      "name": "art_sources",
+      "passed": true,
+      "seconds": 3.976,
+      "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "name": "field_plow_test",
+      "passed": true,
+      "seconds": 3.627,
+      "log_sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33"
+    },
+    {
+      "name": "cultivated_field_test",
+      "passed": true,
+      "seconds": 3.377,
+      "log_sha256": "c666804ed58cb6d9c3f43efd92a16ecda0038a25069d9e9e0da954dd2376e0ab"
+    },
+    {
+      "name": "tribal_progression_test",
+      "passed": true,
+      "seconds": 1.874,
+      "log_sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d"
+    },
+    {
+      "name": "save_participants_test",
+      "passed": true,
+      "seconds": 3.633,
+      "log_sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05"
+    },
+    {
+      "name": "village_work_snapshot_test",
+      "passed": true,
+      "seconds": 4.184,
+      "log_sha256": "920b9b59fc7c9ab0314f51f8c36f8229e4e9a973383deecafdca54d3c9472b79"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "log_sha256": null
+    }
+  ],
+  "results_sha256": "22b2ffc00d55cdf766a6f1e6204137c0ec6cbf0ffcf16ce0f139e8b128584aae"
+}
