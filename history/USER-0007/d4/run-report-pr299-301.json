@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "task_id": "USER-0007",
+  "integrated": [
+    {
+      "pr": 299,
+      "merge_sha": "5651aa0db99063a3397be8ef1e751a8c3737a13b",
+      "checks": 69,
+      "official_gates": 4,
+      "scope": "personal workbench/equipment, finite flint/tool freight and conservation"
+    },
+    {
+      "pr": 300,
+      "merge_sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+      "checks": 67,
+      "official_gates": 4,
+      "scope": "eight real garden cells with actual crafted stone tool, saved partial/cold continuation, bounded25% growth"
+    }
+  ],
+  "partial": {
+    "pr": 301,
+    "draft": true,
+    "source_head": "56fbf9999eff6cbc66dfda2f5fdaa95d7b07f9b1",
+    "scope": "actual paired plow work on two cells persisted through public pause,65.505/120s; whole native5 result unconfirmed after transient host outage; remote CI started, not merge accepted"
+  },
+  "next": "Recover/rebuild whole native and actual old Field1 reader, adopt remote CI, refresh project status, current four official gates/reviews/expected head integration; independent M7 footpath planned/no code committed",
+  "overall_complete": false,
+  "target_pc_accepted": false,
+  "automation_should_remain_enabled": true
+}
