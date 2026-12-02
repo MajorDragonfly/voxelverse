@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 299,
+  "revision": 300,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:14:51Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7 current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete62success2skips. Genuineall6earnedM6→actualvisibleDEcancel/ENfailedwriter+freshconfirmedphase2/coldPASS111.725; realoldSave9readerbackupFIRST/refuse10PASS6.066. NOWactualregularphase2FOURwooddeliveries1to5+D2waitfollow/save/cold+correctDEENPASS112.271, full3971profile/slot68ba16 archived. Nextactualquarry4wood2stone→wood1stone1 thenpaidpathstone1. D4current496/localb687Treebc70 native3engine355.603allfunction/cold108.776PASSbutoverallFALSErawprojecttrailingSlash; originalsbound, freshNative4canonicalpathwrapper7RootunitsPASSprepared. Current496officialCIstillrunningSource6started07:10:54. No mainmerge; M7broadernonemptyfreight/sites and M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T08:28:34Z",
+      "updated_at": "2026-12-02T08:31:45Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "START PATH3actualnative display311 from actualquarry9a99 profile, unchangedGD/parser15/materials/45swork/shared420. Genuine one-stone section andcold. Adopt newD4CI46839940638 while parallel secondsite/freightharnessprepares.",
+      "next_step": "PATH4newexternalfailure-onlyreadonlygeometrysnapshot to distinguish actualinitialprojectedtotal>12 / sectioncount>12 / finalactualtotal-ceil mismatch. Runcontrolleddiagnostic thenrepair concreteproductionissue andfullnewproof; nounchangedblindretry. CurrentD4diagnosticCI46839940638stillrunning; adoptit. Secondsite/freightindependenthelperprepares, no fakePathPASSinput.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4874,7 +4874,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "START PATH3actualnative display311 from actualquarry9a99 profile, unchangedGD/parser15/materials/45swork/shared420. Genuine one-stone section andcold. Adopt newD4CI46839940638 while parallel secondsite/freightharnessprepares.",
+        "next_step": "PATH4newexternalfailure-onlyreadonlygeometrysnapshot to distinguish actualinitialprojectedtotal>12 / sectioncount>12 / finalactualtotal-ceil mismatch. Runcontrolleddiagnostic thenrepair concreteproductionissue andfullnewproof; nounchangedblindretry. CurrentD4diagnosticCI46839940638stillrunning; adoptit. Secondsite/freightindependenthelperprepares, no fakePathPASSinput.",
         "pr": 303,
         "field1_reader4": {
           "passed": true,
@@ -4907,12 +4907,29 @@
           }
         },
         "path3": {
-          "status": "Rootreviewed_ready_actualnative_pending",
+          "status": "actual_negative_public_command_PATH_LENGTH",
           "wrapper_sha256": "d2c8113c3fb13e356eafe090fda63f50eab638a79c0998e609ee6a08047fc325",
           "prepared_sha256": "437c7ed5a59e808178aabbae5e0727941817078f2376f6bea5da8652503b8513",
           "gd": "All4byteidentical actualparser15PASS; warm e9b614; V10b3fafe",
           "owner_gate": "ac0f3c3c59d7b26f2f3f9e9e3e6b3588430bcf3012d8f02d37e9da16c6d67344",
-          "scope": "OnlyverifiedsameownerCoreemptyargvretry<=1s insideoriginal420. Single095fmonitor BEFOREfirstownerread, EVERYacquisitionsnapshotclassifiesbeforeenrichment/noreset; actualfullownerrequired; finishbeforecleanup. Root9ownerunitsPASS0.001/18monitorunitsseparate. Unexecutedv1held admission-snapshotgap, neverrun/neveraccept."
+          "scope": "OnlyverifiedsameownerCoreemptyargvretry<=1s insideoriginal420. Single095fmonitor BEFOREfirstownerread, EVERYacquisitionsnapshotclassifiesbeforeenrichment/noreset; actualfullownerrequired; finishbeforecleanup. Root9ownerunitsPASS0.001/18monitorunitsseparate. Unexecutedv1held admission-snapshotgap, neverrun/neveraccept.",
+          "result": {
+            "passed": false,
+            "seconds": 49.544,
+            "warm_seconds": 48.681,
+            "exit_code": 1,
+            "log_sha256": "9942cc56523c6e846a9ab0f32c2c37b921772f0a96df21e2fc6ae172532c4d2c",
+            "owner_identity_valid": true,
+            "foreign": false,
+            "classified_foreign": false,
+            "source_reusable": true,
+            "original_profile_unchanged": true,
+            "helpers_unchanged": true,
+            "images": 0,
+            "cold": false,
+            "work": false,
+            "reason": "Actual public local_path.command(build)→PATH_LENGTH after genuine phase2load/nav/ownedD2/freegroundedworker. No paidsection/materialconsumption. Initialrawroute/precisefailurebranch UNKNOWN; no max12/timelimit waiver."
+          }
         }
       },
       "integration_candidates": [
@@ -5049,7 +5066,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T08:28:34Z",
+    "updated_at": "2026-12-02T08:31:45Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
