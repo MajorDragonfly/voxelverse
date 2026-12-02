@@ -3,7 +3,6 @@ const Technology = preload("res://world/tribe/medieval_technology.gd")
 const Templates = preload("res://civilization/buildings/templates/building_templates.gd")
 const Blueprint = preload("res://civilization/buildings/building_blueprint.gd")
 const Picker = preload("res://civilization/buildings/templates/building_template_picker.gd")
-const TribePanel = preload("res://ui/tribe/tribe_panel.gd")
 const SaveParticipants = preload("res://core/persistence/save_participants.gd")
 const COLD_FILE: String = "user://medieval-housing-cold.json"
 const COLLECTION_FILE: String = "user://medieval-housing-collection-v6.json"
@@ -35,6 +34,10 @@ class HousingHost extends "res://world/tribe/tribe_controller.gd":
 	func replace_village(data: Dictionary) -> void:
 		snapshot.clear()
 		snapshot.merge(data.duplicate(true), true)
+
+class TribePanelHarness extends "res://ui/tribe/tribe_panel.gd":
+	func _ready() -> void:
+		pass
 
 func _run() -> void:
 	root.get_node("GameState").set_process(false)
@@ -113,8 +116,9 @@ func _run() -> void:
 	var successful_writer := SaveStub.new(true)
 	ui_host._saves = successful_writer
 	ui_host._visuals = VisualStub.new()
-	var tribe_panel := TribePanel.new()
+	var tribe_panel := TribePanelHarness.new()
 	tribe_panel.controller = ui_host
+	root.add_child(tribe_panel)
 	tribe_panel.call("_build")
 	# The production button is wired by TribePanel; the controller's refresh
 	# target stays minimal because this contract test does not render a world.

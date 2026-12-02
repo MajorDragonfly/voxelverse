@@ -106,8 +106,9 @@ func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	var expected: Dictionary = old.duplicate(true)
 	_expect(Tribe.validate(old, body, campaign).is_empty(), "Old schema 5 with paused cargo rejected.")
 	_expect(Tribe.upgrade(old), "Schema 5 did not upgrade.")
-	expected.economy.schema = 6
+	expected.economy.schema = Tribe.Economy.SCHEMA
 	expected.stock.flint = 0
+	Tribe.Economy.MedievalTechnology.install(expected.economy)
 	_expect(old == expected and not Tribe.upgrade(old) and not old.economy.has(Sources.FIELD), "Migration changed old sources/amounts or admitted decoration.")
 
 func _overlap_local(data: Dictionary, source: Dictionary) -> void:
