@@ -1,0 +1,157 @@
+extends SceneTree
+## Pure geometry/callback contracts. This is not live navigation/play evidence.
+const Geometry = preload("res://world/tribe/local_path_geometry.gd")
+const Home = preload("res://world/home_group/home_group_state.gd")
+const Cube = preload("res://world/space/cube_sphere.gd")
+var failures: Array[String] = []
+var checks: int = 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var anchor: Dictionary = _anchor()
+	var bend: Dictionary = Home.offset_place(anchor, Vector3(0.7, 0, 0))
+	var finish: Dictionary = Home.offset_place(bend, Vector3(0, 0, 1.6))
+	var data: Dictionary = _data(anchor, finish)
+	var before: String = JSON.stringify(data)
+	var certificate: Dictionary = Geometry.certify(data, _route([anchor, bend, finish]), _ground, _safe)
+	_expect(certificate.ok, "Existing canonical bent corridor was rejected: " + certificate.code)
+	if certificate.ok:
+		_expect(certificate.quarry_id == data.economy.stations.quarry.id and certificate.sections.size() == 3, "Short final paid section was free or quarry identity changed")
+		_expect(certificate.sections[0].points.size() == 3, "Metre subdivision cut the corner instead of retaining its turn")
+		_expect(absf(float(certificate.sections.back().length) - 0.3) < 0.001, "Final section did not retain its actual shorter arc")
+		var sum: float = 0.0
+		for section: Dictionary in certificate.sections:
+			sum += float(section.length)
+			_expect(section.length > 0.0 and section.length <= 1.00001, "A paid section exceeded one metre")
+		_expect(absf(sum - 2.3) < 0.001, "Subdividing changed the corridor arc length")
+	_expect(JSON.stringify(data) == before, "Certification mutated the village or source")
+	_expect(not Geometry.certify(data, _route([anchor, finish]), _ground, func(_a: Dictionary, _b: Dictionary) -> bool: return false).ok, "Unsafe live capsule edge was certified")
+	_expect(not Geometry.certify(data, _route([anchor, finish]), _wet_ground, _safe).ok, "Wet ground was certified")
+	_expect(not Geometry.certify(data, _route([anchor, finish]), _unloaded_ground, _safe).ok, "Unloaded ground was certified")
+	_expect(not Geometry.certify(data, _route([anchor, finish]), _steep_ground, _safe).ok, "Unsafe ground normal was certified")
+	_expect(not Geometry.certify(data, Callable(), _ground, _safe).ok, "Missing live navigation callback was inferred")
+	var missing_end: Dictionary = Home.offset_place(finish, Vector3(0, 0, -0.3))
+	_expect(not Geometry.certify(data, _route([anchor, missing_end]), _ground, _safe).ok, "Nearest navigation sample invented an uncertified quarry connector")
+	var mismatch: Dictionary = data.duplicate(true)
+	mismatch.deposits.stone.position = Home.offset_place(finish, Vector3(0.5, 0, 0))
+	_expect(not Geometry.certify(mismatch, _route([anchor, finish]), _ground, _safe).ok, "Station wrapper substituted another stone source")
+	var distant: Dictionary = Home.offset_place(anchor, Vector3(0, 0, 12.1))
+	_expect(not Geometry.certify(_data(anchor, distant), _route([anchor, distant]), _ground, _safe).ok, "Overlong corridor was clipped or accepted")
+	var foreign: Dictionary = finish.duplicate(true)
+	foreign.body_id = "body_foreign"
+	_expect(not Geometry.certify(data, _route([anchor, foreign]), _ground, _safe).ok, "Foreign canonical body entered the corridor")
+	var seam: Dictionary = Cube.address("body_path_geometry", 0, 0.9999999, 0.1, 25.0)
+	seam.radius = 6371000.0
+	var across: Dictionary = Home.offset_place(seam, Vector3(0, 0, -2.25))
+	var seam_certificate: Dictionary = Geometry.certify(_data(seam, across), _route([seam, across]), _ground, _safe)
+	_expect(seam.face != across.face and seam_certificate.ok and seam_certificate.sections.size() == 3, "Canonical face seam broke short spherical subdivision")
+	_contact(anchor)
+	_speed()
+	print(JSON.stringify({"checks": checks, "failures": failures, "scope": "Pure canonical/callback geometry; no live-world acceptance"}))
+	print("LOCAL_PATH_GEOMETRY_PASSED" if failures.is_empty() else "LOCAL_PATH_GEOMETRY_FAILED")
+	quit(0 if failures.is_empty() else 1)
+
+func _contact(anchor: Dictionary) -> void:
+	var end: Dictionary = Home.offset_place(anchor, Vector3(0, 0, 2.3))
+	var result: Dictionary = Geometry.certify(_data(anchor, end), _route([anchor, end]), _ground, _safe)
+	_expect(result.ok, "Contact fixture corridor was rejected")
+	if not result.ok: return
+	var path: Dictionary = {"schema": 1, "sections": result.sections, "receipts": ["section_paid_0"]}
+	var context: Dictionary = {"near": true, "explicitly_paced": false, "fresh_ground": _ground, "fresh_edge": _safe}
+	var first: Dictionary = Home.offset_place(anchor, Vector3(0, 0.02, 0.2))
+	var last: Dictionary = Home.offset_place(anchor, Vector3(0, 0.02, 0.8))
+	_expect(Geometry.factor(path, first, last, true, context) == 1.2, "Actual grounded interval inside one paid footprint lost its bounded factor")
+	_expect(Geometry.factor(path, first, Home.offset_place(anchor, Vector3(0, 0.02, 1.2)), true, context) == 1.0, "An interval crossing an unbuilt section gained a whole fast frame")
+	path.receipts.append("section_paid_1")
+	_expect(Geometry.factor(path, first, Home.offset_place(anchor, Vector3(0, 0.02, 1.8)), true, context) == 1.2, "Union of adjacent paid footprints was treated as a gap")
+	_expect(Geometry.factor(path, first, last, false, context) == 1.0, "Airborne actor gained a road factor")
+	for side: float in [-0.251, 0.251]:
+		_expect(Geometry.factor(path, Home.offset_place(first, Vector3(side, 0, 0)), Home.offset_place(last, Vector3(side, 0, 0)), true, context) == 1.0, "Beside-path actor gained a factor")
+	for height: float in [-0.16, 0.16]:
+		_expect(Geometry.factor(path, Home.offset_place(anchor, Vector3(0, height, 0.2)), Home.offset_place(anchor, Vector3(0, height, 0.8)), true, context) == 1.0, "Above/below certified ground gained a factor")
+	_expect(Geometry.factor(path, first, first, true, context) == 1.0, "Standing without a movement interval gained a factor")
+	var far: Dictionary = context.duplicate()
+	far.near = false
+	_expect(Geometry.factor(path, first, last, true, far) == 1.0, "Far travel gained a near contact bonus")
+	var paced: Dictionary = context.duplicate()
+	paced.explicitly_paced = true
+	_expect(Geometry.factor(path, first, last, true, paced) == 1.0, "Explicit pace gained a bonus")
+	paced.explicitly_paced = false
+	paced.direct_cut = true
+	_expect(Geometry.factor(path, first, last, true, paced) == 1.0, "Physical plow cut gained a walking bonus")
+	var stale: Dictionary = context.duplicate()
+	stale.fresh_ground = _wet_ground
+	_expect(Geometry.factor(path, first, last, true, stale) == 1.0, "Saved ground proof survived new water")
+	stale.fresh_ground = _ground
+	stale.fresh_edge = func(_a: Dictionary, _b: Dictionary) -> bool: return false
+	_expect(Geometry.factor(path, first, last, true, stale) == 1.0, "Built path bypassed a new actual obstruction")
+	stale.erase("fresh_edge")
+	_expect(Geometry.factor(path, first, last, true, stale) == 1.0, "Missing fresh collision proof was treated as permission")
+	var foreign: Dictionary = last.duplicate(true)
+	foreign.body_id = "body_foreign"
+	_expect(Geometry.factor(path, first, foreign, true, context) == 1.0, "Movement on a different body gained a factor")
+	var overlap: Dictionary = path.duplicate(true)
+	overlap.sections = [result.sections[0], result.sections[0]]
+	_expect(Geometry.factor(overlap, first, last, true, context) == 1.2, "Overlapping paid geometry stacked the factor")
+	var unpaid: Dictionary = path.duplicate(true)
+	unpaid.receipts = []
+	_expect(Geometry.factor(unpaid, first, last, true, context) == 1.0, "Certified but unpaid corridor gained a factor")
+	# Both endpoints are paid; the real interval between them crosses a hole.
+	var gap: Dictionary = {"schema": 1, "sections": [_section(anchor, 0.0, 0.4), _section(anchor, 0.6, 1.0)], "receipts": ["paid_a", "paid_b"]}
+	_expect(Geometry.factor(gap, first, last, true, context) == 1.0, "Endpoint-only contact jumped an unbuilt middle gap")
+
+func _speed() -> void:
+	_expect(absf(Geometry.walking_speed(3.8, 1.0, 1.2) - 4.56) < 0.00001, "Healthy near road speed exceeded/lost its20percent bound")
+	_expect(absf(Geometry.walking_speed(3.8, 0.6, 1.2) - 2.736) < 0.00001, "Road erased the original needs slowdown")
+	_expect(Geometry.walking_speed(3.8, 1.0, 1.2, 0.35) == 0.35, "Explicit slow pace was increased")
+	_expect(Geometry.walking_speed(3.8, 1.0, 1.2, -1.0, 0.08) == 0.08, "Exact-arrival/displacement cap was increased")
+	_expect(Geometry.walking_speed(3.8, 1.0, 10.0) <= 4.56001, "Malformed input stacked or exceeded1.20")
+	_expect(absf(Geometry.walking_speed(3.8, 0.6, 1.2, -1.0, INF, true) - 2.28) < 0.00001, "Explicit paced move gained the road bonus without a speed_limit")
+
+func _anchor() -> Dictionary:
+	var value: Dictionary = Cube.address("body_path_geometry", 0, 0.0, -0.88, 25.0)
+	value.radius = 6371000.0
+	return value
+
+func _data(anchor: Dictionary, target: Dictionary) -> Dictionary:
+	return {"anchor": anchor.duplicate(true), "economy": {"stations": {"quarry": {"id": "workplace_actual_quarry", "position": target.duplicate(true)}}},
+		"deposits": {"stone": {"id": "resource_actual_stone", "position": target.duplicate(true)}}}
+
+func _route(points: Array) -> Callable:
+	return func(_from: Dictionary, _to: Dictionary) -> Array: return points.duplicate(true)
+
+func _ground(point: Dictionary) -> Dictionary:
+	var position: Dictionary = point.duplicate(true)
+	position.height = 25.0
+	return {"position": position, "loaded": true, "dry": true, "normal_dot": 1.0}
+
+func _wet_ground(point: Dictionary) -> Dictionary:
+	var result: Dictionary = _ground(point)
+	result.dry = false
+	return result
+
+func _unloaded_ground(point: Dictionary) -> Dictionary:
+	var result: Dictionary = _ground(point)
+	result.loaded = false
+	return result
+
+func _steep_ground(point: Dictionary) -> Dictionary:
+	var result: Dictionary = _ground(point)
+	result.normal_dot = 0.89
+	return result
+
+func _safe(_from: Dictionary, _to: Dictionary) -> bool:
+	return true
+
+func _section(anchor: Dictionary, start: float, finish: float) -> Dictionary:
+	var from: Dictionary = Home.offset_place(anchor, Vector3(0, 0, start))
+	var to: Dictionary = Home.offset_place(anchor, Vector3(0, 0, finish))
+	from.height = 25.0
+	to.height = 25.0
+	return {"from": from, "to": to, "length": finish - start, "points": [from, to]}
+
+func _expect(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok: failures.append(label)
