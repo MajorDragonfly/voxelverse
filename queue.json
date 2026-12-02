@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 345,
+  "revision": 346,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:11:58Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 304,
       "checkpoint": "M7: PR303 Phasenüberleitung ist auf main f958bb3 integriert. PR304 Wohntechnik steht unverändert auf 3775a2b/tree1288a48; alle drei Review-Fäden sind erledigt. Im regulären Phase-2-Weg zahlt der Spieler einmal 6 Holz/3 Stein, erhält den dauerhaften Wohnbeleg, öffnet den Gebäudeeditor und speichert eine eigene Residenzvorlage; Phase 1 bleibt gesperrt. 63 lokale Housing-/Mehrsiedlungs-/Rollback-/Kaltstartprüfungen bestanden. Dashboard46928266135 ist erfolgreich. Nach ereignisbedingten Abbrüchen wurden Godot46927697519, Desktop46928140696 und Environment46928140685 am exakten Head gezielt fortgesetzt und stehen ohne Produktfehler in der Runner-Warteschlange.",
       "blocker": null,
-      "updated_at": "2026-12-02T16:53:11.738Z",
+      "updated_at": "2026-12-02T16:55:05.433Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5367,9 +5367,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261202165505-m7storage",
     "last_handoff_at": "2026-12-02T16:53:11.738Z",
-    "updated_at": "2026-12-02T16:53:11.738Z",
+    "updated_at": "2026-12-02T16:55:05.433Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5380,8 +5380,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T16:53:11.738Z",
-      "next_step": "Resume queued exact-head PR304 runs Godot46927697519/Desktop46928140696/Environment46928140685; Dashboard46928266135 is green. Merge only after four successes and clear review, verify main, then start M7-MEDTECH-STORAGE."
+      "at": "2026-12-02T16:55:05.433Z",
+      "next_step": "Resume exact-head PR304 official gates; while runners remain queued, prepare the next executable M7 storage stage only within USER-0007 and preserve PR304."
     }
   }
 }
