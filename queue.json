@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 274,
+  "revision": 275,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY PR303 current62c106/local247cfb/Treeb5a0/sourcef2d21:13 focused Fach checks+import PASS. Current actual CI backup22tests PASS incl old reference and3600-region closure. Genuine public M6 earning chain now ALL SIX transition facts true in phase1 Supply4 checkpoint8cd70d (136.407s). Native4 render-only countercase achieved live readiness42.959s/45 and actual synchronized1920x1080worlddraw44.597s; then external test wrong hidden HUD entry fails, so phase2 acceptance OPEN. Correcting external harness to real bound development-book key; no gameplay deadlines/criteria changed. D4PR301 current5b native355.357 and frozenField1reader4.443PASS; controlled failed-job CI retry attempt2 running. Path302ae native190.387/oldreader3.622PASS; depends301/main integration. No source merge this run; M10/Lars-PC167 open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:19:04Z",
+      "updated_at": "2026-12-02T06:20:03Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Parse frozen V8 keyboard-book harness, actual native public DE cancel / EN failed-filesystem writer rollback / fresh confirm / separate cold phase2 within unchanged120/45/420 guards. After positive, actual frozen Save9 reader refusal and ordinary phase2 production+save/restart. Reuse PR301 attempt2CI; integrate dependencies only current four official gates/reviews/up-to-date.",
+      "next_step": "Native5 now: frozen V8 real bound open_development key input; actual pinned parser6 warm+cold PASS (parse only). Current247cfb/b5a/f2, immutable genuine Supply4 all6 phase1 input8cd70d. Private display3001920x1080; unchanged120load/45readiness/shared420warm+cold. Actual DEcancel, ENfilesystemfailure+freshconfirm, one receipt and separatecoldphase2. Do not assume success until manifest and captures checked.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4596,7 +4596,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:19:04Z",
+    "updated_at": "2026-12-02T06:20:03Z",
     "last_projection_revision": 205
   }
 }
