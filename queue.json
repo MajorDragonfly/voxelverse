@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 307,
+  "revision": 308,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:55:24Z",
   "next_task_number": 8,
@@ -36,17 +36,17 @@
       "status": "in_progress",
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-      "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+      "head_sha": "2fd49afd359f60d45f766191978daeac54be1a6e",
       "pr": 303,
-      "checkpoint": "M7 exact detour diagnosed. Local fix dc1c28e/tree5f858 (unpublished/unverified) preserves normal graph routes and 12m cap; only over-cap graph detour may use bounded direct endpoints after existing live whole-edge resident-shape+ground certification, then all standard geometry checks repeat. Focused model test and actual paid path/save/cold next. PR301 head677e2e CI pending.",
+      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress.",
       "blocker": null,
-      "updated_at": "2026-12-02T09:14:25Z",
+      "updated_at": "2026-12-02T09:20:43.747Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7 / M7-EPOCH-ENTRY",
-      "stage_goal": "M7 regular saved phase2 economy: keep certified 12m path cap, accept the 3.912m direct warehouse→quarry corridor only when the real resident-shape/ground edge is freshly safe despite the sampled navigation graph's 20.524m detour; then build the paid section, save/restart and continue.",
+      "stage_goal": "M7 integrate the verified paid local-path/save/cold feature after current PR303 official gates and review; then continue the next playable epoch-transition acceptance on the same campaign.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -59,7 +59,9 @@
         "https://github.com/MajorDragonfly/voxelverse/pull/301",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46779593975",
         "https://github.com/MajorDragonfly/voxelverse/pull/303",
-        "https://github.com/MajorDragonfly/voxelverse/commit/677e2e5553284c30ab867aca7491ff78e6009183"
+        "https://github.com/MajorDragonfly/voxelverse/commit/677e2e5553284c30ab867aca7491ff78e6009183",
+        "https://github.com/MajorDragonfly/voxelverse/commit/2fd49afd359f60d45f766191978daeac54be1a6e",
+        "https://github.com/MajorDragonfly/voxelverse/pull/303/checks"
       ],
       "stages": [
         {
@@ -5057,7 +5059,44 @@
           "head": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
           "status": "Actualnative190.387+oldreader3.622PASS; prioraeallsourcejobsSUCCESS, onlydashboardofficialgateonfeaturebase. DependsNEW301; draft."
         }
-      ]
+      ],
+      "m7_path_fix": {
+        "status": "published_waiting_ci",
+        "public_commit": "2fd49afd359f60d45f766191978daeac54be1a6e",
+        "local_commit": "dc1c28e1e038e80a1e9acfcaa784f622a3f2979f",
+        "tree": "5f858ca14d1e9cc302cd1d5105ad0d2050f19661",
+        "source_sha256": "c71db71c11ba4d625f793a969daba56f3d0de558bcb2bb0d69682b04969c43fb",
+        "focused": {
+          "passed": true,
+          "seconds": 2.224,
+          "log_sha256": "4c7c4de3eb1947d082742fcf6928d6c095b969ee35eda3723f7df2c76e4db6bc"
+        },
+        "import": {
+          "passed": true,
+          "seconds": 7.14,
+          "log_sha256": "0e41c6d62766c3d3f3ae8a820b758e7b0e64db64b754f8ead29155377413b684",
+          "source_reusable": true
+        },
+        "actual": {
+          "passed": true,
+          "seconds": 106.569,
+          "warm_seconds": 56.648,
+          "cold_seconds": 48.66,
+          "manifest_sha256": "183e074c3b66e868cecfe98d58948b2b427cdcecc189923bdb5f57cccb8c5b75",
+          "warm_log_sha256": "5a6f9b4b964788db9e75ad19ed19d20181017ebb9ce1ac4ea9787b9bfa380e39",
+          "cold_log_sha256": "859dd8f663db978dbbee9f0528f94a79fac03644ba9fab2ac65d93992db0c47a",
+          "sections": 4,
+          "direct_metres": 3.91197523829377,
+          "stone_before": 1,
+          "stone_after": 0,
+          "wood_after": 1,
+          "save_restart": true,
+          "images": 3,
+          "original_profile_unchanged": true,
+          "source_reusable": true
+        },
+        "next_step": "Reuse PR303 CI; require four current official gates and resolved review threads before merge. In parallel continue only independent USER-0007 work allowed by the single active queue task."
+      }
     }
   ],
   "last_reported_revision": 206,
@@ -5112,7 +5151,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run10-85h04rrf",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T09:14:25Z",
+    "updated_at": "2026-12-02T09:20:43.747Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
@@ -5123,8 +5162,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T09:14:25Z",
-      "next_step": "Run focused local_path_geometry_test on fixed dc1c28e, then actual genuine quarry paid path/save/cold under existing locks. Publish only after validated."
+      "at": "2026-12-02T09:20:43.747Z",
+      "next_step": "Reuse PR303 CI; require four current official gates and resolved review threads before merge. In parallel continue only independent USER-0007 work allowed by the single active queue task."
     }
   }
 }
