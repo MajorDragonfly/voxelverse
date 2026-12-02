@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "reusable": true,
+  "source": {
+    "available": true,
+    "commit": "a28a2612af01a0f632b128bac4a7c3154129f779",
+    "tree": "9dcdf4b2c967cbe662cf4da8dcb92773e082ec22",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "dafcb782a1c93490ad6f2dbc1e60ec58a2c4b6cb1b044a7efdf2ac1b0419043d",
+    "source_sha256": "753c7af341c77fd33de9c68fc3977a7067a7558afee2e7c68da619917a608961",
+    "complete": true,
+    "file_count": 10081,
+    "bytes": 922343000,
+    "bytes_hashed": 922343000,
+    "seconds": 3.3591
+  },
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.165,
+      "log_sha256": "dc8d4e5e74ae238b54e9c7dabd86f766c48ead915ba9bbd3b6a37b9fba859c4c"
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "seconds": 8.806,
+      "log_sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f"
+    },
+    {
+      "name": "art_sources",
+      "passed": true,
+      "seconds": 7.613,
+      "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "name": "local_path_model_test",
+      "passed": true,
+      "seconds": 5.913,
+      "log_sha256": "9e476a66cbe8e095c57ce3dc3ee158b7410f00a12378a5b0fe5f00a21272585e"
+    },
+    {
+      "name": "local_path_geometry_test",
+      "passed": true,
+      "seconds": 3.04,
+      "log_sha256": "73fc4046027f3fab6fda60d52d5c9a120a9c58ac63635675b7df6203c9041706"
+    },
+    {
+      "name": "field_plow_test",
+      "passed": true,
+      "seconds": 6.106,
+      "log_sha256": "1e53b9433967246a0104367659c6bd55b65c257f6ce41d0f50683e99c3d79a68"
+    },
+    {
+      "name": "cultivated_field_test",
+      "passed": true,
+      "seconds": 5.438,
+      "log_sha256": "c666804ed58cb6d9c3f43efd92a16ecda0038a25069d9e9e0da954dd2376e0ab"
+    },
+    {
+      "name": "construction_control_test",
+      "passed": true,
+      "seconds": 5.352,
+      "log_sha256": "33cf26070c8626baf71238db0047a8dac714a4580eef804d9cbd97ade75b84ff"
+    },
+    {
+      "name": "save_participants_test",
+      "passed": true,
+      "seconds": 6.299,
+      "log_sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05"
+    },
+    {
+      "name": "village_work_snapshot_test",
+      "passed": true,
+      "seconds": 6.992,
+      "log_sha256": "6f1a421d57fb9bf4326a29c18291059bb3e9a043e2b45a9e7c503b8d4c2f8735"
+    },
+    {
+      "name": "equipment_workbench_test",
+      "passed": true,
+      "seconds": 5.484,
+      "log_sha256": "be609dea4af081f03dba40397c08fdc20ad3f120180abcc273444455e0edb63a"
+    },
+    {
+      "name": "neighbor_barter_contract_test",
+      "passed": true,
+      "seconds": 5.442,
+      "log_sha256": "cd148339fa6f64c67e144ca764fd2e8570263c908f9cc90dd898dfe2d124a314"
+    },
+    {
+      "name": "site_transport_test",
+      "passed": true,
+      "seconds": 8.968,
+      "log_sha256": "a57658d33b6c6029dd9621d8abeb01d6ecf54123d549519b3dddeb470efa84e8"
+    },
+    {
+      "name": "far_simulation_test",
+      "passed": true,
+      "seconds": 5.883,
+      "log_sha256": "6979efdeaea418c5fc9faf06a47e2bd0b639d79da20f50da568f250862291015"
+    },
+    {
+      "name": "domestication_campaign_test",
+      "passed": true,
+      "seconds": 48.388,
+      "log_sha256": "9534e951b9de38080b2720cf11e62e38ce74c940b3bad15235ad1d00ac66534a"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "log_sha256": null
+    }
+  ],
+  "results_sha256": "80cd73911d4392bbb174082ef8a95a16a934d29a96bd84f9b8cffa25a9fde44f"
+}
