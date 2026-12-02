@@ -99,6 +99,8 @@ var _change_site: Button
 var _housing_technology_status: Label
 var _housing_technology_acquire: Button
 var _housing_editor_open: Button
+var _storage_technology_status: Label
+var _storage_technology_acquire: Button
 var _font_scale: float = -1.0
 
 func _ready() -> void:
@@ -251,6 +253,15 @@ func _build() -> void:
 	_housing_editor_open.pressed.connect(controller.open_medieval_building_editor)
 	Symbols.apply(_housing_editor_open, "build", 18)
 	housing_actions.add_child(_housing_editor_open)
+	_storage_technology_status = Style.label("", 15, Style.MUTED)
+	_storage_technology_status.name = "MedievalStorageStatus"
+	_storage_technology_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_build_page.add_child(_storage_technology_status)
+	_storage_technology_acquire = Style.button("")
+	_storage_technology_acquire.name = "AcquireMedievalStorage"
+	_storage_technology_acquire.pressed.connect(controller.acquire_medieval_storage)
+	Symbols.apply(_storage_technology_acquire, "storage", 18)
+	_build_page.add_child(_storage_technology_acquire)
 	_work_page = VBoxContainer.new()
 	_work_page.name = "Arbeitsgebiete & Berufe"
 	_tabs.add_child(_work_page)
@@ -566,6 +577,16 @@ func refresh() -> void:
 	_housing_technology_acquire.disabled = get_tree().paused or not housing_technology.available
 	_housing_editor_open.visible = housing_technology.unlocked
 	_housing_editor_open.disabled = get_tree().paused
+	var storage_technology: Dictionary = controller.medieval_storage_status()
+	if storage_technology.unlocked:
+		_storage_technology_status.text = Text.format_text("MEDIEVAL_STORAGE_OWNED", storage_technology.ledger)
+	elif storage_technology.available:
+		_storage_technology_status.text = Text.text("MEDIEVAL_STORAGE_AVAILABLE")
+	else:
+		_storage_technology_status.text = Text.text("MEDIEVAL_STORAGE_LOCKED")
+	_storage_technology_acquire.text = Text.text("MEDIEVAL_STORAGE_ACQUIRE")
+	_storage_technology_acquire.visible = not storage_technology.unlocked
+	_storage_technology_acquire.disabled = get_tree().paused or not storage_technology.available
 	_resource_area.refresh(data)
 	_refresh_speed_controls()
 	_guidance_row.visible = not _guidance_text.is_empty() and not _collapsed

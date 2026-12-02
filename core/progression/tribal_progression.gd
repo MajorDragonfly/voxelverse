@@ -208,6 +208,10 @@ func economy_progress(village: Dictionary) -> Dictionary:
 	var entry: Dictionary = data["villages"].get(village.get("id", ""), {})
 	return EconomyProgress.progress(entry.get("economy", {}), village)
 
+func has_milestone(id: String, village_id: String) -> bool:
+	var receipt: Variant = data.get("awards", {}).get(id)
+	return receipt is Dictionary and receipt.get("village_id") == village_id
+
 func observe_neighbor(before: Dictionary, after: Dictionary, village: Dictionary, campaign: Dictionary, phase: int) -> Dictionary:
 	var result: Dictionary = {"changed": false, "rewards": []}
 	if phase != 1 or not matches_campaign(campaign) or data["awards"].has("neighbor_help") or not data["villages"].has(village.get("id")):

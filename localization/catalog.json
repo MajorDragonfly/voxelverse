@@ -14491,6 +14491,26 @@
       "key": "MEDIEVAL_HOUSING_EDITOR",
       "de": "Wohnhaus entwerfen",
       "en": "Design residence"
+    },
+    {
+      "key": "MEDIEVAL_STORAGE_OWNED",
+      "de": "Lagerbuch aktiv · {deliveries} Lieferungen und {withdrawals} Entnahmen verbucht.",
+      "en": "Storage ledger active · {deliveries} deliveries and {withdrawals} withdrawals recorded."
+    },
+    {
+      "key": "MEDIEVAL_STORAGE_AVAILABLE",
+      "de": "Lagertechnik verfügbar · Wohnbau und dauerhafte Versorgung sind belegt.",
+      "en": "Storage technology available · housing and sustained supply are confirmed."
+    },
+    {
+      "key": "MEDIEVAL_STORAGE_LOCKED",
+      "de": "Lagertechnik benötigt Wohnbau und dauerhaft belegte Versorgung in dieser Siedlung.",
+      "en": "Storage technology requires housing and confirmed sustained supply in this settlement."
+    },
+    {
+      "key": "MEDIEVAL_STORAGE_ACQUIRE",
+      "de": "Lagerbuch einrichten",
+      "en": "Set up storage ledger"
     }
   ]
 }

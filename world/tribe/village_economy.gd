@@ -11,7 +11,7 @@ const Batch = preload("res://world/tribe/resource_batch.gd")
 const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const RESOURCES: Array[String] = Resources.IDS
 const Areas = preload("res://world/tribe/resource_area_model.gd")
-const SCHEMA: int = 7
+const SCHEMA: int = 8
 const LocalSources = Areas.LocalSources
 const MAX_PER_KIND: int = 2
 const EXTRA: Array[String] = ["water", "fiber", "milk", "eggs", "flint"]
@@ -41,8 +41,9 @@ static func install(data: Dictionary) -> void:
 
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))
-	if version not in [1, 2, 3, 4, 5, 6]: return false
-	if data.economy.has("technology") and not MedievalTechnology.empty(data.economy.technology): return false
+	if version not in [1, 2, 3, 4, 5, 6, 7]: return false
+	if version < 7 and data.economy.has("technology") and not MedievalTechnology.empty(data.economy.technology): return false
+	if version == 7 and (not data.economy.has("technology") or not MedievalTechnology.upgrade(data)): return false
 	# No source is admitted/refilled on migration; old cargo and IDs stay intact.
 	if version < 6: data.stock["flint"] = 0
 	if version == 1:
@@ -264,7 +265,7 @@ static func receive_batch(data: Dictionary, value: Dictionary) -> String:
 
 static func has_unsupported_contract(value: Variant) -> bool:
 	if not value is Dictionary: return false
-	if int(value.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, SCHEMA]: return true
+	if int(value.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, SCHEMA]: return true
 	if Areas.unsupported(value) or LocalSources.unsupported(value): return true
 	if int(value.get("schema", 0)) < 3 and value.get("stations") is Dictionary:
 		for key: Variant in value.stations:

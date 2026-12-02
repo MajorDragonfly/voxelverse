@@ -24,6 +24,7 @@
         "int30_galaxy_browser_test",
         "medieval_phase_handoff_test",
         "medieval_housing_technology_test",
+        "medieval_storage_technology_test",
         "save_schema10_layout_test"
       ]
     },

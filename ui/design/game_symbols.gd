@@ -29,6 +29,7 @@ const SHAPES := {
 	"stamina": '<path d="m26 3-18 24h14l-2 18 20-26H26z"/>',
 	"tools": '<path d="m8 39 23-23m-9-8 4-4 17 11-5 7-16-10zM5 36l6 6" fill="none"/><path d="m10 8 6 6 18 23-5 5-18-24-6-6z" fill="none"/>',
 	"house": '<path d="m3 22 21-17 21 17M8 19v23h32V19M20 42V29h9v13" fill="none"/><path d="M11 10V5h6v2m-3 20h2m17 0h2" fill="none"/>',
+	"storage": '<path d="M5 18 24 7l19 11v25H5zM5 18h38M13 43V27h22v16M18 33h12m-12 6h12" fill="none"/>',
 	"workers": '<circle cx="24" cy="13" r="6" fill="none"/><circle cx="8" cy="19" r="4" fill="none"/><circle cx="40" cy="19" r="4" fill="none"/><path d="M14 41V31c0-11 20-11 20 0v10M2 39v-9c0-6 8-6 10-3m34 12v-9c0-6-8-6-10-3" fill="none"/>',
 	"search": '<circle cx="20" cy="20" r="13" fill="none"/><path d="m30 30 13 13" fill="none"/>',
 	"filter": '<path d="M4 8h40L29 25v15l-10 4V25z" fill="none"/>',
