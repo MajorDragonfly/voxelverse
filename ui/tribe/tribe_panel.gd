@@ -96,6 +96,9 @@ var _care_status: Label
 var _bind_animal: Button
 var _release_animal: Button
 var _change_site: Button
+var _housing_technology_status: Label
+var _housing_technology_acquire: Button
+var _housing_editor_open: Button
 var _font_scale: float = -1.0
 
 func _ready() -> void:
@@ -232,6 +235,22 @@ func _build() -> void:
 	_build_page = VBoxContainer.new()
 	_build_page.name = "Bauen"
 	_build_page.add_child(_construction)
+	_housing_technology_status = Style.label("", 15, Style.MUTED)
+	_housing_technology_status.name = "MedievalHousingStatus"
+	_housing_technology_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_build_page.add_child(_housing_technology_status)
+	var housing_actions := HFlowContainer.new()
+	_build_page.add_child(housing_actions)
+	_housing_technology_acquire = Style.button("")
+	_housing_technology_acquire.name = "AcquireMedievalHousing"
+	_housing_technology_acquire.pressed.connect(controller.acquire_medieval_housing)
+	Symbols.apply(_housing_technology_acquire, "house", 18)
+	housing_actions.add_child(_housing_technology_acquire)
+	_housing_editor_open = Style.button("")
+	_housing_editor_open.name = "OpenMedievalBuildingEditor"
+	_housing_editor_open.pressed.connect(controller.open_medieval_building_editor)
+	Symbols.apply(_housing_editor_open, "build", 18)
+	housing_actions.add_child(_housing_editor_open)
 	_work_page = VBoxContainer.new()
 	_work_page.name = "Arbeitsgebiete & Berufe"
 	_tabs.add_child(_work_page)
@@ -539,6 +558,14 @@ func refresh() -> void:
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)
 	if is_instance_valid(_plow_controls): _plow_controls.refresh()
 	_construction.refresh(data)
+	var housing_technology: Dictionary = controller.medieval_housing_status()
+	_housing_technology_status.text = Text.text("MEDIEVAL_HOUSING_OWNED") if housing_technology.unlocked else Text.text("MEDIEVAL_HOUSING_COST")
+	_housing_technology_acquire.text = Text.text("MEDIEVAL_HOUSING_ACQUIRE")
+	_housing_editor_open.text = Text.text("MEDIEVAL_HOUSING_EDITOR")
+	_housing_technology_acquire.visible = not housing_technology.unlocked
+	_housing_technology_acquire.disabled = get_tree().paused or not housing_technology.available
+	_housing_editor_open.visible = housing_technology.unlocked
+	_housing_editor_open.disabled = get_tree().paused
 	_resource_area.refresh(data)
 	_refresh_speed_controls()
 	_guidance_row.visible = not _guidance_text.is_empty() and not _collapsed

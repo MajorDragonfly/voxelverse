@@ -8,9 +8,10 @@ const Home = preload("res://world/home_group/home_group_state.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Resources = preload("res://world/tribe/resource_catalog.gd")
 const Batch = preload("res://world/tribe/resource_batch.gd")
+const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const RESOURCES: Array[String] = Resources.IDS
 const Areas = preload("res://world/tribe/resource_area_model.gd")
-const SCHEMA: int = 6
+const SCHEMA: int = 7
 const LocalSources = Areas.LocalSources
 const MAX_PER_KIND: int = 2
 const EXTRA: Array[String] = ["water", "fiber", "milk", "eggs", "flint"]
@@ -27,6 +28,7 @@ const CARE_THRESHOLD: float = 55.0
 
 static func install(data: Dictionary) -> void:
 	data["economy"] = {"schema": SCHEMA, "eggs_received": 0, "eggs_meals": 0, "stations": {}, "clocks": {}, "produced": {}, "incoming": [], "receipts": {}, "drinks": 0, "milk_meals": 0, "milk_received": 0}
+	MedievalTechnology.install(data["economy"])
 	for kind: String in EXTRA:
 		data["stock"][kind] = 0
 	for kind: String in INTERVALS:
@@ -39,9 +41,10 @@ static func install(data: Dictionary) -> void:
 
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))
-	if version not in [1, 2, 3, 4, 5]: return false
+	if version not in [1, 2, 3, 4, 5, 6]: return false
+	if data.economy.has("technology"): return false
 	# No source is admitted/refilled on migration; old cargo and IDs stay intact.
-	data.stock["flint"] = 0
+	if version < 6: data.stock["flint"] = 0
 	if version == 1:
 		data.economy["eggs_received"] = 0
 		data.economy["eggs_meals"] = 0
@@ -50,6 +53,7 @@ static func upgrade(data: Dictionary) -> bool:
 	# Migration changes only the version; areas are installed on explicit create.
 	# The first workplace keeps its original ID, source and clock. Paid legacy
 	# projects remain paid; migration never refills or moves a resource.
+	MedievalTechnology.install(data.economy)
 	data.economy.schema = SCHEMA
 	return true
 
@@ -152,7 +156,7 @@ static func recovery_reserved(data: Dictionary, kind: String) -> int:
 
 static func personal_spent(data: Dictionary, kind: String) -> int:
 	# One resource budget for personal recipes and the garden-owned implement.
-	var total: int = EquipmentBinding.reserved(data, kind) + PlowBinding.spent(data, kind) + (Path.paid_stone(data) if kind == "stone" else 0)
+	var total: int = EquipmentBinding.reserved(data, kind) + PlowBinding.spent(data, kind) + MedievalTechnology.spent(data, kind) + (Path.paid_stone(data) if kind == "stone" else 0)
 	for item: Dictionary in data.get("resident_equipment", {}).get("items", {}).values():
 		total += int(EquipmentBinding.Recipes.definition(str(item.get("recipe_id", ""))).get("inputs", {}).get(kind, 0))
 	return total
@@ -260,12 +264,13 @@ static func receive_batch(data: Dictionary, value: Dictionary) -> String:
 
 static func has_unsupported_contract(value: Variant) -> bool:
 	if not value is Dictionary: return false
-	if value.get("schema") != 1 and value.get("schema") != 2 and value.get("schema") != 3 and value.get("schema") != 4 and value.get("schema") != 5 and value.get("schema") != SCHEMA: return true
+	if int(value.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, SCHEMA]: return true
 	if Areas.unsupported(value) or LocalSources.unsupported(value): return true
 	if int(value.get("schema", 0)) < 3 and value.get("stations") is Dictionary:
 		for key: Variant in value.stations:
 			if key not in STATIONS: return true
 	if value.get("freight") is Dictionary and value.freight.get("schema") != 1 and value.freight.get("schema") != 2: return true
+	if value.has("technology") and MedievalTechnology.unsupported(value.technology): return true
 	if value.get("receipts") is Dictionary:
 		for receipt: Variant in value.receipts.values():
 			if Batch.unsupported(receipt): return true
@@ -278,11 +283,15 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	if resource_owner.is_empty(): resource_owner = str(data.get("home_group_id", ""))
 	var e: Variant = data.get("economy")
 	if e is Dictionary and e.has("freight") and not Freight.valid(e.freight): return "Ungültige Lagertransportbilanz."
-	if not e is Dictionary or (e.get("schema") != 1 and e.get("schema") != 2 and e.get("schema") != 3 and e.get("schema") != 4 and e.get("schema") != 5 and e.get("schema") != SCHEMA):
+	if not e is Dictionary or int(e.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, SCHEMA]:
 		return "Ungültige Dorfwirtschaft."
 	var local_problem: String = LocalSources.validate(data)
 	if not local_problem.is_empty(): return local_problem
 	if e.schema < 6 and (data.stock.has("flint") or e.has(LocalSources.FIELD)): return "Örtliche Quellen benötigen Wirtschaftsformat 6."
+	if e.schema < 7 and e.has("technology"): return "Mittelalterliche Technik benötigt Wirtschaftsformat 7."
+	if e.schema >= 7:
+		var technology_problem: String = MedievalTechnology.validate(data)
+		if not technology_problem.is_empty(): return technology_problem
 	for field in ["stations", "clocks", "produced", "receipts"]:
 		if not e.get(field) is Dictionary:
 			return "Ungültiger Wirtschaftsvertrag."

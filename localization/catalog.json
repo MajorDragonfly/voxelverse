@@ -14471,6 +14471,26 @@
       "key": "EPOCH_MEDIEVAL_RETRY",
       "de": "Der Wechsel wurde nicht gespeichert. Schließe dieses Fenster und bestätige den Wechsel erneut.",
       "en": "The transition was not saved. Close this window and confirm the transition again."
+    },
+    {
+      "key": "MEDIEVAL_HOUSING_COST",
+      "de": "Wohnbau · kostet einmalig 6 Holz und 3 Stein. Schaltet die Wohnhausvorlage im Gebäudeeditor frei.",
+      "en": "Housing · costs 6 wood and 3 stone once. Unlocks the residence template in the building editor."
+    },
+    {
+      "key": "MEDIEVAL_HOUSING_OWNED",
+      "de": "Wohnbau entwickelt · die Wohnhausvorlage ist im Gebäudeeditor verfügbar.",
+      "en": "Housing developed · the residence template is available in the building editor."
+    },
+    {
+      "key": "MEDIEVAL_HOUSING_ACQUIRE",
+      "de": "Wohnbau entwickeln",
+      "en": "Develop housing"
+    },
+    {
+      "key": "MEDIEVAL_HOUSING_EDITOR",
+      "de": "Wohnhaus entwerfen",
+      "en": "Design residence"
     }
   ]
 }

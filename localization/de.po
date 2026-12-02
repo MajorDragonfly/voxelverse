@@ -8681,3 +8681,15 @@ msgstr "Zurück"
 
 msgid "EPOCH_MEDIEVAL_RETRY"
 msgstr "Der Wechsel wurde nicht gespeichert. Schließe dieses Fenster und bestätige den Wechsel erneut."
+
+msgid "MEDIEVAL_HOUSING_COST"
+msgstr "Wohnbau · kostet einmalig 6 Holz und 3 Stein. Schaltet die Wohnhausvorlage im Gebäudeeditor frei."
+
+msgid "MEDIEVAL_HOUSING_OWNED"
+msgstr "Wohnbau entwickelt · die Wohnhausvorlage ist im Gebäudeeditor verfügbar."
+
+msgid "MEDIEVAL_HOUSING_ACQUIRE"
+msgstr "Wohnbau entwickeln"
+
+msgid "MEDIEVAL_HOUSING_EDITOR"
+msgstr "Wohnhaus entwerfen"

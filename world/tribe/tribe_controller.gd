@@ -18,6 +18,7 @@ const Shelters = preload("res://world/tribe/village_shelters.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
 const Medieval = preload("res://world/tribe/medieval_phase_handoff.gd")
+const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const LocalPath = preload("res://world/tribe/local_path_model.gd")
 const Work = preload("res://world/tribe/village_work.gd")
 const Navigation = preload("res://world/tribe/village_navigation.gd")
@@ -1198,6 +1199,36 @@ func receive_milk(batch: Dictionary) -> bool:
 	if not is_active(): return false
 	var adapted: Dictionary = Economy.Batch.canonical(village(), batch)
 	return receive_resource_batch(adapted) if not adapted.is_empty() and adapted.resource_id == "milk" else false
+
+func medieval_housing_status() -> Dictionary:
+	return MedievalTechnology.status(village(), int(_state.current_phase)) if has_loaded_village() else {"implemented": true, "unlocked": false, "available": false, "cost": MedievalTechnology.Costs.HUT}
+
+func acquire_medieval_housing() -> bool:
+	if not is_active(): return false
+	var before: Dictionary = village().duplicate(true)
+	var result: Dictionary = MedievalTechnology.acquire(village(), int(_state.current_phase))
+	if not result.ok:
+		status = {"wrong_phase": "Wohnbau wird erst im Mittelalter entwickelt.", "already_unlocked": "Wohnbau ist bereits entwickelt.", "insufficient_materials": "Für Wohnbau fehlen 6 Holz und 3 Stein."}.get(str(result.code), "Der Technikstand ist ungültig.")
+		panel.refresh()
+		return false
+	return _save_economy(before)
+
+func open_medieval_building_editor() -> bool:
+	if not is_active() or not MedievalTechnology.unlocked(village()): return false
+	_transaction = true
+	var saved: bool = _saves.save_now()
+	_transaction = false
+	if not saved:
+		status = "Speichern fehlgeschlagen. Der Gebäudeeditor bleibt geschlossen."
+		panel.refresh()
+		return false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var error: Error = get_tree().change_scene_to_file("res://civilization/buildings/building_builder.tscn")
+	if error != OK:
+		status = "Der Gebäudeeditor konnte nicht geöffnet werden."
+		panel.refresh()
+		return false
+	return true
 
 func receive_resource_batch(batch: Dictionary) -> bool:
 	if not is_active():

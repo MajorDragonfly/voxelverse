@@ -32,6 +32,24 @@ static func prepare_legacy(body: Dictionary, campaign: Dictionary) -> Dictionary
 	if not problem.is_empty(): return _failure(problem)
 	return {"ok": true, "code": "", "changed": true, "body": result}
 
+## Detached all-settlement upgrade. A save either installs the validated copy
+## containing every upgraded village or retains the original collection.
+static func prepare_upgrade(body: Dictionary, campaign: Dictionary) -> Dictionary:
+	if not body.has("settlements"): return _failure("settlements.missing_collection")
+	if unsupported(body): return _failure("settlements.unsupported_upgrade")
+	var result: Dictionary = body.duplicate(true)
+	var changed: bool = false
+	for id: String in ids(result):
+		var data: Dictionary = village(result, id)
+		var before: String = JSON.stringify(data)
+		Tribe.upgrade(data)
+		if int(data.get("economy", {}).get("schema", 0)) != Economy.SCHEMA:
+			return _failure("settlements.village_upgrade_failed", id)
+		changed = changed or JSON.stringify(data) != before
+	var problem: String = validate(result, campaign)
+	if not problem.is_empty(): return _failure(problem)
+	return {"ok": true, "code": "", "changed": changed, "body": result}
+
 static func _failure(code: String, detail: String = "") -> Dictionary:
 	return {"ok": false, "code": code, "detail": detail}
 

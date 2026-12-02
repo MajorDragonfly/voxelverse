@@ -259,10 +259,19 @@ static func _unsupported_body_section(id: String, body: Dictionary) -> bool:
 		_: return true
 	return false
 
-static func migrate_bodies(campaign: Dictionary, report: Array[String]) -> void:
+static func migrate_bodies(campaign: Dictionary, report: Array[String]) -> String:
 	# Other participants use their existing import/read adapters, or retain their
 	# supported old representation. Never normalize during inspection/validation.
 	for body: Dictionary in campaign.get("bodies", {}).values():
 		for section: Dictionary in BODY_SECTIONS:
 			if section.id == "tribe" and body.has("tribe") and Tribe.upgrade(body.tribe):
 				report.append("Tribe -> %d; residents, orders, cargo, stock and economy retained. Existing huts and paid construction keep their sites; new shelters, residents and husbandry develop in play." % int(body.tribe.schema))
+			if section.id == "settlements" and body.has("settlements"):
+				var prepared: Dictionary = Settlements.prepare_upgrade(body, campaign)
+				if not prepared.get("ok", false):
+					return "Settlement migration failed: " + str(prepared.get("code", "unknown")) + " · " + str(prepared.get("detail", ""))
+				if prepared.get("changed", false):
+					body.clear()
+					body.merge(prepared.body, true)
+					report.append("Settlements -> village economy %d; every settlement retained identities, resources and work state." % Tribe.Economy.SCHEMA)
+	return ""
