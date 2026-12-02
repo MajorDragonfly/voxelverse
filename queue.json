@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 276,
+  "revision": 277,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY PR303 current62c106/local247cfb/Treeb5a0/sourcef2d21:13 focused Fach checks+import PASS. Current actual CI backup22tests PASS incl old reference and3600-region closure. Genuine public M6 earning chain now ALL SIX transition facts true in phase1 Supply4 checkpoint8cd70d (136.407s). Native4 render-only countercase achieved live readiness42.959s/45 and actual synchronized1920x1080worlddraw44.597s; then external test wrong hidden HUD entry fails, so phase2 acceptance OPEN. Correcting external harness to real bound development-book key; no gameplay deadlines/criteria changed. D4PR301 current5b native355.357 and frozenField1reader4.443PASS; controlled failed-job CI retry attempt2 running. Path302ae native190.387/oldreader3.622PASS; depends301/main integration. No source merge this run; M10/Lars-PC167 open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:22:12Z",
+      "updated_at": "2026-12-02T06:29:13Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Isolate native embedded ConfirmationDialog hover/coordinate/event routing with standalone real input probe before any further full game retry. V8 actualK opens book and DEdialog, but cancel not pressed. Then frozen corrected mouse routing+parser, native actualconfirm/cold; productive-v4+frozenSave9reader after successfulphase2profile. D4CIattempt2running, no duplicate.",
+      "next_step": "START Native6 frozenV9 actualparser7warm+coldPASS/sourceREUSABLE. Same247/b5/f2+immutablegenuineSupply4all6input8cd, unchanged120load45ready420shared, private1920x1080display302. OnlyexternalembeddedWindowmousecoordinates/parentroutingfixed using actualstandaloneproof; hover/clipping/disabled/visibilityactualinputs remain. Need actualDEcancel/ENfailedFSwriterrollback/freshconfirm/phase2+cold.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4469,6 +4469,18 @@
           ],
           "source_cache_input_helpers_unchanged": true,
           "archive_pending": true
+        },
+        "epoch_modal_routing": {
+          "passed": true,
+          "scope": "Standalone actual pinned native Window input routing only; no campaign acceptance.",
+          "proof": "run9-modal-probe-root/result/manifest.json",
+          "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+          "source_reusable": true,
+          "child_direct_hover": "null",
+          "parent_routed_hover": "actual cancel button",
+          "actual_observed_cancellations": 1,
+          "actual_dialog_hidden": true,
+          "raw_log_sha256": "c1a17d9bb74310a89c1a92f89432d318e004e6af36419a3c6aec7da3ecd6c228"
         }
       },
       "native_counterexample": {
@@ -4521,7 +4533,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "START Native4V7render-onlycapturecountercase, actualparserPASSboth/sourceREUSABLE. Sameexactgenuineall6input/current62/247/b5/f2, unchanged120load45ready420shared; existingprojectnative-bench suppressesUNOBSERVED3D only, fullfreshforce-draw+sync/worldsize+stateinvariance atworldready/EVERYcapture, actual2DUI/physics/Nav/timeunaltered, display299. No currentproductfix/fullcontinuous3D/targetPCperformanceclaim. MustrecordNavthroughput/UI/rollback/cold actualoutcome.",
+        "next_step": "START Native6 frozenV9 actualparser7warm+coldPASS/sourceREUSABLE. Same247/b5/f2+immutablegenuineSupply4all6input8cd, unchanged120load45ready420shared, private1920x1080display302. OnlyexternalembeddedWindowmousecoordinates/parentroutingfixed using actualstandaloneproof; hover/clipping/disabled/visibilityactualinputs remain. Need actualDEcancel/ENfailedFSwriterrollback/freshconfirm/phase2+cold.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4623,7 +4635,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:22:12Z",
+    "updated_at": "2026-12-02T06:29:13Z",
     "last_projection_revision": 205
   }
 }
