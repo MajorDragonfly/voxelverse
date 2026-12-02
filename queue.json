@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 258,
+  "revision": 259,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -3947,7 +3947,14 @@
             "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
             "file_count": 10089
           },
-          "source_reusable": true
+          "source_reusable": true,
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/supply4-originals",
+            "sha256": "69e0f6e17290b3fd57ac93919bbb5b75af9dd90b13f63273d20f4adbf7deb550",
+            "bytes": 14652962,
+            "members": 3930,
+            "full_profile": 3866
+          }
         }
       },
       "native_counterexample": {
@@ -4000,7 +4007,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "ActualnativevisibleDEcancel/ENfailedwriter(realFSblocker)/freshreopenconfirmphase2, retainedprimary+backup/IDs/state, separatecold+M8locked; thenactualordinaryphase2two-wooddelivery+coldandactualoldSave9reader. D4CIphysicalgroundwarmdiagnosticneededbeforedependencymerge. CurrentCIbackup22+13FachPASS; wholeCIpending.",
+        "next_step": "STARTactualnativevisiblev4/current62/247/b5a/f2 fromgenuineALL6Supply4slotSHA8cd70d9d. ActualpublicDEcancel, realFSfailedwriter/unchangedoriginals/tokeninvalid, explicitCancel/reopenfreshENtoken/OK, phase2atomicretention, separatecold+M8locked; 420sharedbound/display296. ParseractuallyPASS2scripts; outcomeUNVERIFIED. Productivephase2+old9readerthenD4diagnosis/integrationstillrequired.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4086,7 +4093,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:35:09Z",
+    "updated_at": "2026-12-02T05:37:32Z",
     "last_projection_revision": 205
   }
 }
