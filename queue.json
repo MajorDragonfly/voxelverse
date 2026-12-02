@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 234,
+  "revision": 235,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:16:41Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-      "head_sha": "db7114163a2570d1bdf9d317385711cbcb67fee3",
+      "head_sha": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
       "pr": null,
-      "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved. ActualM7epochimplementationpublishedUNVERIFIED6dddc72e84cc0f5734a14c897c74b18be76bda3a/local330af0bc/Tree dd633f0170ccdfa708c5bd7d6fdfdec51c55ffbf parentae2436, 18files. Visiblefresh-tokenUI+phase2Tribeports+strictreceiptguard+SaveSchema10/historicalbodyID9; M6requirementsunchanged/M8locked. Beginactualparser/import+focusedchecks; nofakeacceptance. M7importnegativefoundduplicatetarget2adapterkey(originalc92fea9f5aefdcd8390638164f753d5952829dd9e5301cbcf7b79524a7e8cc6b). CorrectedandgeneratedUIDsretained atpublic234e143723c444f78a8be1892337acfb8cdbc12b/local3e2aef1cd1ca0bd351b339e53cb8c02ce50e0ff3/Tree6cc403814b7f2c2d49725396be396e2ad6a787c4. No testsclaimedbeforeactualcurrentimport/Fach. CurrentM7Epochpublicdb7114163a2570d1bdf9d317385711cbcb67fee3/localbd1d4d3d/Tree6a3b1928/source7d75e409 actualcleanimport7.184/art4.129+ALL12FachPASS (newmedievalpaidworkretention, save10layout/legacy9/8,bodyidentity,participants,slots,phasehandoff,developmentpath,tribalprogress,worksnapshot,plow,path,geometry), samefullsourceunchanged/reusable. No actualpublicM6earned→phase2/coldproofyet.",
+      "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved. ActualM7epochimplementationpublishedUNVERIFIED6dddc72e84cc0f5734a14c897c74b18be76bda3a/local330af0bc/Tree dd633f0170ccdfa708c5bd7d6fdfdec51c55ffbf parentae2436, 18files. Visiblefresh-tokenUI+phase2Tribeports+strictreceiptguard+SaveSchema10/historicalbodyID9; M6requirementsunchanged/M8locked. Beginactualparser/import+focusedchecks; nofakeacceptance. M7importnegativefoundduplicatetarget2adapterkey(originalc92fea9f5aefdcd8390638164f753d5952829dd9e5301cbcf7b79524a7e8cc6b). CorrectedandgeneratedUIDsretained atpublic234e143723c444f78a8be1892337acfb8cdbc12b/local3e2aef1cd1ca0bd351b339e53cb8c02ce50e0ff3/Tree6cc403814b7f2c2d49725396be396e2ad6a787c4. No testsclaimedbeforeactualcurrentimport/Fach. CurrentM7Epochpublicdb7114163a2570d1bdf9d317385711cbcb67fee3/localbd1d4d3d/Tree6a3b1928/source7d75e409 actualcleanimport7.184/art4.129+ALL12FachPASS (newmedievalpaidworkretention, save10layout/legacy9/8,bodyidentity,participants,slots,phasehandoff,developmentpath,tribalprogress,worksnapshot,plow,path,geometry), samefullsourceunchanged/reusable. No actualpublicM6earned→phase2/coldproofyet. NarrowknownM6economicblockerREPRODUCEDold841/ee8 negative75d1d84eb3308af68d15a2aba8130a5cbcdadf151478966dc4154f8bc9b2ac79; productionTribalEconomy3..Tribe.SCHEMA fixesvalid7/8withoutchanging180s/costs/conditions/futureguard. ActualD4new5b0aba31c0db52963f87b64181328272d0bf1694/localb85206a5/Tree9d9c1520/source9670380b currentimport+regressionPASS and fiveactualFach atsamecompletefilemanifest, currentfullnative/new4gatespending. Epochnew9e90393c42b82128e42a753cbaa7a19c5115d85e/local7d8c885e/Tree57d63d01 now13Fach pending. Completeformatoriginals0b66361339,665,349B bound.",
       "blocker": null,
-      "updated_at": "2026-12-02T04:28:39Z",
+      "updated_at": "2026-12-02T04:37:29Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2703,6 +2703,13 @@
               "source_sha256": "7d75e409003ab804e2bf9d7d44ed703e734a503817335a54eb2f1e8fddf1303c"
             },
             "reusable": true
+          },
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/save9-to10-originals",
+            "sha256": "0b663613c5451edd25729091777e38e5953cb4f3defd3dd843005be4d68dd435",
+            "bytes": 39665349,
+            "members": 9629,
+            "scope": "All4formatruns inclnegatives/typedifferences/ownedPIDrace and fullprofiles; genuineexactcodec warm+coldPASS7.205 only."
           }
         }
       },
@@ -2749,20 +2756,22 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "Actualimport+12FachPASS; genuine2386-fileSave9primary→common10+separatecoldPASS7.205/120, exactdiskcodecvaluespreserved(original7numericruntimeint/JSONfloatrepresentationsdiagnosed), realcurrentchildPIDidentifiedevennullcmdline/rawhostretained. ActualM6economicSchema7/8compatibilityrepair nowbeforeD4mergeandgenuineworldearning; no phase2abnahme.",
+        "status": "Schema7/8economicprerequisiteguardfixedwithauthoritativeTribe.SCHEMA; current13Fach/importfocused5running on9e9039/local7d8c/Tree57d63. GenuineSave9→10cold7.205PASSpreviousbd1d retained; no publicphase2acceptanceyet.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
-        "head": "db7114163a2570d1bdf9d317385711cbcb67fee3",
-        "local_head": "bd1d4d3d2babaf247da58d42b69e280d46678228",
-        "tree": "6a3b1928846b62423a6aab1399da721c6e2887c6",
+        "head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+        "local_head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+        "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
         "next_step": "Actualgenuine2386-fileNativeD4 Save9primary→newcommonSave10 and separatecoldprocess export within120; sourcecurrentdb711/localbd1d/6a3b/7d75, inputoriginal9SHA2cd82f33e87db820af273fe155c152a4e4df3c91c3c39bc9e6dc3f9882d5dd27. Then genuineM6earningpublicplaythrough, no fakeprerequisitecounters."
       },
       "integration_candidates": [
         {
           "pr": 301,
-          "head": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
-          "status": "All4currentofficialgatesSUCCESS(app15368)/3resolvedreviews/native344.875andoldreader3.915PASS at841; MERGEHELD fornewactualM6economyknownschema7supportbug (old3..6 gate) pendingnarrowfix+meaningfulregression/currentproof. No gatewaiver."
+          "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
+          "local_head": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+          "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+          "status": "Newactualsource5b0aba/b852/9d9c/source9670380b fixes2-lineSchema7M6blocker. Unchanged841 negative2.453/120 raw75d1d84e3expectedlostprofessions/supply; repairedactual5FachPASS and newexactSourceReadyimport7.084/paid-economy1.926PASS. Fullnative and current4gates nowpendingatNEWhead; old841fourgreenssuperseded, no merge."
         },
         {
           "pr": 302,
@@ -2824,7 +2833,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:28:39Z",
+    "updated_at": "2026-12-02T04:37:29Z",
     "last_projection_revision": 205
   }
 }
