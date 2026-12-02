@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "command": [
+    "/tmp/voxelverse-validation-editor-1m8xdx3k/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run9-village7-reader-acceptance/actual-old-project-copy",
+    "--script",
+    "/workspace/scratch/c2e0ac7bb64f/run9-old-village7-prepared/village7-reader-probe.gd",
+    "--",
+    "--protected-primary",
+    "/workspace/scratch/c2e0ac7bb64f/run9-village7-reader-acceptance/isolated-user/actual-village8-primary.json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 120,
+  "wall_seconds": 3.622,
+  "log_sha256": "ee4b0bac76c4b23e5f7a613093abcb891dface99d2f6b2f05a2b2eb7349e43a5",
+  "actual_primary_source": "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/saves/slot_local_path_checkpoint.json",
+  "actual_compatible_backup_source": "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/d4-checkpoint/actual-schema6-garden-tool.json",
+  "original_slot_sha256": {
+    "primary": "153b3dc3dfde29c62c137b735ff952ff5598e55729cfb88465286c2e606f84e3",
+    "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+  },
+  "after_slot_sha256": {
+    "primary": "153b3dc3dfde29c62c137b735ff952ff5598e55729cfb88465286c2e606f84e3",
+    "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+  },
+  "old_project_copy": "/workspace/scratch/c2e0ac7bb64f/run9-village7-reader-acceptance/actual-old-project-copy",
+  "original_cache_unchanged": true,
+  "copied_source_unchanged": true,
+  "native_manifest_unchanged": true,
+  "foreign_godot_observed": false,
+  "native_manifest_sha256": "9f5c45350d039f3e793d133a96b0eb84aa53996af8d89655402e74d7c7cc6982",
+  "harness_sha256": "1c426ac861e29e7492835a7b99d4281c187fd584ae403bd0b46cacfe2452c24d",
+  "probe_sha256": "c2cdd03b85e9b2505196db0403f79a0be4f1d3b79f40ba5796d1c4400bae3686",
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run9-village7-reader-acceptance/isolated-user",
+  "native_userdata": {
+    "source_profile": "/workspace/scratch/c2e0ac7bb64f/run9-path-native3/isolated-user",
+    "files": 1867,
+    "bytes": 30023717,
+    "manifest_before": "native-userdata-before.json",
+    "manifest_after": "native-userdata-after.json",
+    "manifest_sha256": "16a074b82f9613c410afbf941111839fa3026ff85a3d699fb886f52b1987e38f",
+    "copy_exact_before_slot_override": true,
+    "original_profile_unchanged": true
+  },
+  "scope": "Actual frozen0e975/764472 Village7 Field2 source/cache copied unchanged. Successful NativePath full genuine userdata, actual completed paid Village8 primary and exact actual schema6 fixture backup. Backup is validated AND loaded first through actual old SaveGameService; newer primary must refuse load/fallback/write, emit zero game_loaded signals and preserve both streams. Frozen source/cache/native originals immutable. Scoped older-reader proof only.",
+  "source_identity": {
+    "start": {
+      "commit": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
+      "tree": "764472c76cf9599efe0eca3241c588ca43414738",
+      "source_sha256": "4a8a26db8d526110aef2584c3958dea0cee5147e29abca5e4f4b1536c2db2bda"
+    },
+    "end": {
+      "commit": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
+      "tree": "764472c76cf9599efe0eca3241c588ca43414738",
+      "source_sha256": "4a8a26db8d526110aef2584c3958dea0cee5147e29abca5e4f4b1536c2db2bda"
+    },
+    "reusable": true
+  }
+}
