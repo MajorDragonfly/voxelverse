@@ -48,6 +48,7 @@ func _run() -> void:
 	var seam_certificate: Dictionary = Geometry.certify(_data(seam, across), _route([seam, across]), _ground, _safe)
 	_expect(seam.face != across.face and seam_certificate.ok and seam_certificate.sections.size() == 3, "Canonical face seam broke short spherical subdivision")
 	_nonflat_ground()
+	_detour_fallback(anchor)
 	_contact(anchor)
 	_speed()
 	print(JSON.stringify({"checks": checks, "failures": failures, "scope": "Pure canonical/callback geometry; no live-world acceptance"}))
@@ -145,6 +146,23 @@ func _steep_ground(point: Dictionary) -> Dictionary:
 
 func _safe(_from: Dictionary, _to: Dictionary) -> bool:
 	return true
+
+func _detour_fallback(anchor: Dictionary) -> void:
+	var finish: Dictionary = Home.offset_place(anchor, Vector3(0, 0, 3.9))
+	var bend: Dictionary = Home.offset_place(anchor, Vector3(10.0, 0, 0))
+	var detour: Array = [anchor, bend, finish]
+	var direct: Array = Geometry.bounded_route(detour, anchor, finish, _safe)
+	_expect(direct.size() == 2 and Home.distance(direct.front(), anchor) <= Geometry.EPSILON and Home.distance(direct.back(), finish) <= Geometry.EPSILON, "A live-safe bounded direct corridor retained an over-cap navigation detour")
+	var accepted: Dictionary = Geometry.certify(_data(anchor, finish), _route(direct), _ground, _safe)
+	_expect(accepted.ok and accepted.sections.size() == 4, "Direct detour fallback bypassed ordinary paid geometry certification: " + accepted.code)
+	var blocked: Array = Geometry.bounded_route(detour, anchor, finish, func(_a: Dictionary, _b: Dictionary) -> bool: return false)
+	_expect(blocked == detour and Geometry.certify(_data(anchor, finish), _route(blocked), _ground, _safe).code == "PATH_LENGTH", "Unsafe direct span replaced or shortened the navigation detour")
+	var normal_bend: Dictionary = Home.offset_place(anchor, Vector3(0.7, 0, 0))
+	var normal: Array = [anchor, normal_bend, finish]
+	_expect(Geometry.bounded_route(normal, anchor, finish, _safe) == normal, "A normal within-cap graph route was replaced")
+	var distant: Dictionary = Home.offset_place(anchor, Vector3(0, 0, 12.1))
+	var distant_detour: Array = [anchor, bend, distant]
+	_expect(Geometry.bounded_route(distant_detour, anchor, distant, _safe) == distant_detour, "A direct corridor above the 12m cap was shortened")
 
 func _section(anchor: Dictionary, start: float, finish: float) -> Dictionary:
 	var from: Dictionary = Home.offset_place(anchor, Vector3(0, 0, start))

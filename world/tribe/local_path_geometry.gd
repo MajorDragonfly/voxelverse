@@ -77,6 +77,23 @@ static func certify(data: Dictionary, route: Callable, ground: Callable, safe_ed
 	if actual_total > MAX_LENGTH + EPSILON or sections.size() != ceili(actual_total - EPSILON): return _failure("PATH_LENGTH")
 	return {"ok": true, "code": "", "quarry_id": str(quarry.id), "points": actual_points, "sections": sections}
 
+## Navigation graphs can legitimately route residents around scenery that the
+## selected resident's current capsule can cross directly.  Keep every normal
+## graph route; only replace an over-cap detour when the canonical direct span
+## itself is bounded and the existing live full-edge certificate accepts it.
+## The returned direct pair still passes certify()'s ground projection, section
+## splitting and every repeated safe-edge check before it can become paid work.
+static func bounded_route(raw: Variant, from: Dictionary, to: Dictionary, safe_edge: Callable) -> Array:
+	if not raw is Array or raw.size() < 2 or raw.size() > MAX_POINTS or not _place(from, from) or not _place(to, from) or not safe_edge.is_valid(): return raw.duplicate(true) if raw is Array else []
+	var total: float = 0.0
+	for index in range(raw.size()):
+		if not _place(raw[index], from): return raw.duplicate(true)
+		if index > 0: total += _arc_length(raw[index - 1], raw[index])
+	if not is_finite(total) or total <= MAX_LENGTH + EPSILON: return raw.duplicate(true)
+	var direct: float = _arc_length(from, to)
+	if not is_finite(direct) or direct <= EPSILON or direct > MAX_LENGTH + EPSILON or safe_edge.call(from, to) != true: return raw.duplicate(true)
+	return [from.duplicate(true), to.duplicate(true)]
+
 ## The entire intended movement interval must be covered by the UNION of paid
 ## footprints. One multiplier only; neither endpoint tests nor overlaps stack it.
 static func factor(path: Dictionary, from: Variant, to: Variant, grounded: bool, context: Dictionary) -> float:

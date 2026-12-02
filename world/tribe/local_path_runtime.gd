@@ -138,7 +138,7 @@ func _route(from: Dictionary, to: Dictionary) -> Array:
 	if Model.Home.distance(last.position, quarry.position) > 0.05:
 		if Model.Home.distance(last.position, quarry.position) > 1.8 or not _safe_edge(result.back(), to, actor): return []
 		result.append(to.duplicate(true))
-	return result
+	return Geometry.bounded_route(result, from, to, _safe_edge.bind(actor))
 
 func _excluded_residents() -> Array[RID]:
 	var result: Array[RID] = []
