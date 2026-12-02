@@ -8,6 +8,20 @@ const PLOW_CHECKPOINT: String = "user://field-plow-world.json"
 const SOURCE_SIZE: int = 121713
 const SOURCE_SHA: String = "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
 
+const PlowExposure = preload("res://world/weather/r33_exposure_runtime.gd")
+
+class PlowWeatherPort:
+	extends Node
+	var handler: Node3D
+	var calls: int = 0
+	var last_order: String = ""
+	var normal: Dictionary = {"extreme_storm_schema": 1, "preview": false, "hazard_intensity": 1.0, "wind_velocity": [1.0, 0.0, 0.0]}
+	func suspends_resident_work(actor: Node3D, order: String) -> bool:
+		if actor == handler:
+			calls += 1
+			last_order = order
+		return PlowExposure.suspends_work(normal, PlowExposure.protection(actor, normal), order)
+
 func _run() -> void:
 	flow = root.get_node("SessionFlow")
 	saves = root.get_node("SaveGameService")
@@ -167,7 +181,9 @@ func _run() -> void:
 	_expect(runtime.command("assign", animal_id).ok, "Actual two-actor harness assignment rejected: " + runtime.feedback)
 	await _plow_wait("plow actual physical partial stroke", func() -> bool: return Field.total_work(tribe.village()) >= 0.4, 45000)
 	_expect(Field.total_work(tribe.village()) > 0 and Field.completed(tribe.village()) < 8, "No actual partial plow work")
+	await _plow_weather_hold(identity)
 	_expect(runtime.command("pause", animal_id).ok, "Public pause failed")
+	_plow_resource_selector_probe(identity)
 	var partial: Array = Field.work(tribe.village()).duplicate()
 	await _frames(20)
 	_expect(Field.work(tribe.village()) == partial, "Paused plow advanced")
@@ -211,6 +227,49 @@ func _run() -> void:
 	_expect(code == 0 and str(output).contains("FIELD_PLOW_WORLD_COLD_PASSED") and not str(output).contains("SCRIPT ERROR") and not str(output).contains("ERROR:"), "Actual plow cold continuation failed")
 	if failures.is_empty(): print("FIELD_PLOW_WORLD_PASSED")
 	await _finish()
+
+func _plow_weather_hold(identity: String) -> void:
+	# The team, paid implement and partial soil come from the real game above.
+	# Only the normal-storm input port is synthetic; cover uses actual physics.
+	var actor: CharacterBody3D = tribe.actors[identity]
+	var runtime: Node = tribe.field_plow
+	var port := PlowWeatherPort.new()
+	port.handler = actor
+	var cover: Dictionary = PlowExposure.protection(actor, port.normal)
+	_expect(not bool(cover.get("protected", true)), "Actual partial plow handler is not exposed for weather hold")
+	_expect(runtime.binding().get("state") == "working" and runtime.binding().get("handler_id") == identity and tribe.member_record(identity).order == "wait", "Weather regression needs genuine working wait-order plow binding")
+	if bool(cover.get("protected", true)) or runtime.binding().get("state") != "working":
+		port.free()
+		return
+	var previous_weather: Array[Node] = []
+	for weather: Node in get_nodes_in_group(&"campaign_weather"):
+		previous_weather.append(weather)
+		weather.remove_from_group(&"campaign_weather")
+	current_scene.add_child(port)
+	port.add_to_group(&"campaign_weather")
+	_expect(get_first_node_in_group(&"campaign_weather") == port, "Controlled weather port did not own the temporary group")
+	var held_member: Dictionary = tribe.member_record(identity).duplicate(true)
+	var held_soil: Array = Field.work(tribe.village()).duplicate()
+	for tick in range(2):
+		await physics_frame
+		await process_frame
+	var held_unchanged: bool = tribe.member_record(identity) == held_member and Field.work(tribe.village()) == held_soil
+	var zero_velocity: bool = actor.velocity == Vector3.ZERO
+	_expect(port.calls >= 2 and port.last_order == "tool", "Controller did not classify active plow as productive weather work")
+	_expect(held_unchanged and zero_velocity, "Exposed storm changed actual plow member/soil or kept handler moving")
+	# Always restore the real weather owners before any continuation assertion.
+	port.remove_from_group(&"campaign_weather")
+	for weather: Node in previous_weather:
+		if is_instance_valid(weather): weather.add_to_group(&"campaign_weather")
+	port.queue_free()
+	for weather: Node in previous_weather:
+		_expect(is_instance_valid(weather) and weather.is_in_group(&"campaign_weather"), "Weather regression did not restore original weather owner")
+	var before_resume: float = Field.total_work(tribe.village())
+	for tick in range(2):
+		await physics_frame
+		await process_frame
+	_expect(runtime.binding().get("state") == "working" and Field.total_work(tribe.village()) > before_resume, "Restored actual weather did not allow fresh physical plow continuation")
+	print("FIELD_PLOW_WEATHER_HOLD ", JSON.stringify({"handler": identity, "held_member": held_unchanged, "handler_zero_velocity": zero_velocity, "restored_weather_nodes": previous_weather.size(), "work_before_resume": before_resume, "work_after_resume": Field.total_work(tribe.village())}))
 
 func _tame_actual_draught(handler: String) -> String:
 	var host: Node = tribe.domestication
@@ -452,3 +511,29 @@ func _plow_material_diagnostic(resource: String, target: int) -> void:
 		"anchor": data.anchor, "stock": data.stock, "deposit": data.deposits.get(resource, {}),
 		"produced": data.economy.produced, "clocks": data.economy.clocks, "stations": data.economy.stations,
 		"project": data.project, "residents": residents, "navigation_ready": tribe.navigation.is_ready(), "status": tribe.status}))
+
+func _plow_resource_selector_probe(handler: String) -> void:
+	var members: Array = tribe.village().members
+	if members.size() < 3 or members[1].id != handler:
+		_expect(false, "Actual selector regression needs its original second-member handler")
+		return
+	var earlier: String = str(members[0].id)
+	var available: String = str(members[2].id)
+	var source: String = str(tribe.village().economy.stations.get("forester", {}).get("id", ""))
+	var site: Dictionary = tribe.resource_details(source)
+	var ready: bool = not site.is_empty() and not site.get("local", false) and site.get("station", false) and site.kind == "wood" and tribe.member_record(earlier).order == "wait" and tribe.member_record(available).order == "wait" and tribe.member_record(handler).order == "wait"
+	_expect(ready, "Actual selector fixture lost its original idle residents or paid forester")
+	if not ready: return
+	var pair: Dictionary = tribe.village()[Field.FIELD].draught.duplicate(true)
+	var soil: Array = Field.work(tribe.village()).duplicate()
+	tribe.select_member(earlier)
+	_expect(tribe.issue_workplace(source), "Earlier resident could not take ordinary existing forester work")
+	_expect(tribe._works_at_resource(tribe.member_record(earlier), site), "Earlier resident was not assigned to the exact existing forester")
+	_expect(tribe.adjust_resource_workers(source, 1), "Automatic resource assignment stopped at the paused plow handler instead of choosing a free resident")
+	_expect(tribe._works_at_resource(tribe.member_record(earlier), site) and tribe._works_at_resource(tribe.member_record(available), site) and tribe.member_record(handler).order == "wait" and tribe.village()[Field.FIELD].draught == pair and Field.work(tribe.village()) == soil, "Resource assignment stole the bound handler or changed paid pair/soil")
+	tribe.select_member(earlier)
+	_expect(tribe.issue_order("wait"), "Could not restore earlier resident after resource selector probe")
+	tribe.select_member(available)
+	_expect(tribe.issue_order("wait"), "Could not restore chosen resident after resource selector probe")
+	tribe.select_member(handler)
+	_expect(tribe.village()[Field.FIELD].draught == pair and Field.work(tribe.village()) == soil, "Selector cleanup changed the paused pair or soil")

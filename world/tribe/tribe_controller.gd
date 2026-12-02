@@ -523,7 +523,7 @@ func adjust_resource_workers(identity: String, change: int) -> bool:
 		# Fill a free resident first; never steal a constructor or freight carrier.
 		for preferred: bool in [true, false]:
 			for member: Dictionary in village().members:
-				if SiteTransport.bound(body(), member.id) or Model.Equipment.bound(village(), str(member.id)) or member.construction_id != "" or member.cargo != "": continue
+				if SiteTransport.bound(body(), member.id) or Model.Equipment.bound(village(), str(member.id)) or Model.Field.PlowBinding.bound(village(), str(member.id)) or Model.Path.bound(village(), str(member.id)) or member.construction_id != "" or member.cargo != "": continue
 				if _works_at_resource(member, site): continue
 				if (member.order in ["wait", "move"]) == preferred:
 					chosen = member.id
@@ -890,7 +890,7 @@ func _physics_process(delta: float) -> void:
 		if not navigation.is_ready(): break
 		var actor: CharacterBody3D = actors[member["id"]]
 		var weather: Node = get_tree().get_first_node_in_group(&"campaign_weather")
-		var weather_order: String = "tool" if Model.Equipment.bound(village(), str(member.id)) else str(member.order)
+		var weather_order: String = "tool" if Model.Equipment.bound(village(), str(member.id)) or Model.Field.PlowBinding.active(village(), str(member.id)) else str(member.order)
 		if weather != null and weather.has_method("suspends_resident_work") and weather.suspends_resident_work(actor, weather_order):
 			# Reversible hold: do not dispatch, prepare, deliver or rewrite the order.
 			actor.velocity = Vector3.ZERO

@@ -123,9 +123,11 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 		var arrived: bool = controller._walk(actor, str(member.id), controller.anchor(), delta, minf(float(member.hunger), float(member.hydration)), member)
 		member.position = Space.encode(self, actor.global_position)
 		if arrived:
+			var before: Dictionary = controller.Work.snapshot(controller.village(), member)
 			var needs_effects: Array = []
 			controller.Work.step(controller.village(), member, simulation_delta, controller._work_rate(member), needs_effects)
 			controller._apply_work_effects(member, needs_effects)
+			controller.get_node("/root/ProgressionService").record_tribal_work(before, str(member.id), controller)
 		return
 	var index: int = Model.next_cell(controller.village())
 	if index < 0:
