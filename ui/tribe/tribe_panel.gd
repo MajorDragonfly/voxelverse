@@ -1094,4 +1094,7 @@ func add_plow_extension(control: VBoxContainer) -> void:
 func add_path_extension(control: VBoxContainer) -> void:
 	_path_controls = control
 	control.name = "LocalFootpath"
-	_work_page.add_child(control)
+	# A four-second section must share a page with its actual pause/cancel
+	# controls. Keep one construction owner and put the next action beside it.
+	_build_page.add_child(control)
+	_build_page.move_child(control, _construction.get_index() + 1)

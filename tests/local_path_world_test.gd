@@ -249,8 +249,8 @@ func _path_views(prefix: String) -> void:
 		root.get_node("LocaleManager")._apply(locale)
 		tribe.panel.refresh()
 		tribe.local_path.controls.refresh()
-		tribe.panel._tabs.current_tab = tribe.panel._tabs.get_tab_idx_from_control(tribe.panel._work_page)
 		var controls: Node = tribe.local_path.controls
+		tribe.panel._tabs.current_tab = tribe.panel._tabs.get_tab_idx_from_control(controls.get_parent() as Control)
 		await tribe.panel._scroll_to_detail(controls.status_label)
 		await _frames(4)
 		_expect(not controls.status_label.text.contains("PATH_") and not controls.build_button.text.contains("PATH_"), "Public path work controls are untranslated")
