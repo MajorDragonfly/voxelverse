@@ -1,0 +1,144 @@
+{
+  "archive": "run9-save9-reader1-originals.tar.gz",
+  "bytes": 12988172,
+  "sha256": "9d0fa1adf86c124384df182754e369c1cb8ae4495396d72761222acb78d2ad25",
+  "files_count": 4895,
+  "profile_files": 4878,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-save9-reader1-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "ba2b063490353e085e57d8c8baa2fe21f529db17dad8c5b1f0ced714167ff720",
+      "git_blob_sha": "2089d7036b64a3e99c8634f7ab8c62e373dfeb99"
+    },
+    {
+      "index": 2,
+      "path": "run9-save9-reader1-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "55e221493afc35d7d33f49d1aff24f6e061ca9e6875809b07f14151bb8f85737",
+      "git_blob_sha": "3e721e016703f6d3d916ba005f4d04e4ebe6bde0"
+    },
+    {
+      "index": 3,
+      "path": "run9-save9-reader1-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "9d7d10ba73531e73597843d8b79b04cf56eb62267ef0b24f56449a77d08c1821",
+      "git_blob_sha": "0f610fe96b9ca92d160d350ebee6e6cdeddfc14b"
+    },
+    {
+      "index": 4,
+      "path": "run9-save9-reader1-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "caa81feaba6836948d9206da3a61c26ca1d937357c8d2d70b5682193ab68c25b",
+      "git_blob_sha": "820fae318e9772f504b38297ea881f94f445cac8"
+    },
+    {
+      "index": 5,
+      "path": "run9-save9-reader1-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "8bf29e2f60dce3e6921bb8665d6773eec4b1211cd9282bc38384b64c46197a01",
+      "git_blob_sha": "903ab37bdbf8aa618d7de06ae895c300b80c9943"
+    },
+    {
+      "index": 6,
+      "path": "run9-save9-reader1-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "32b864994f8c3db3b3f418497a0f131898bc760ca261ce3124ccae7b00685839",
+      "git_blob_sha": "3cd90b822781fd8d90b3e84631034e1d98e55ba0"
+    },
+    {
+      "index": 7,
+      "path": "run9-save9-reader1-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "6a8e3c7ea4e7e930d22d0c286f64fe1b9d3ce8fc3759e786c4b1713f1adb38f9",
+      "git_blob_sha": "2d3c1636e980d3be1e5f8f34cd2b97ed65fc53e8"
+    },
+    {
+      "index": 8,
+      "path": "run9-save9-reader1-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "1e75f6a259e4bf0699118b1552fe8282e85dc6db6bdefe0bc063a9d99454cd25",
+      "git_blob_sha": "68d3e83dff801f1164a5145a765b2080608a017d"
+    },
+    {
+      "index": 9,
+      "path": "run9-save9-reader1-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "3c250d38fb9946ebbcfedda0552f330e110bc41bc7072a27bf273fca1c689d3e",
+      "git_blob_sha": "b1c01aee7f0da4a863b982473612c4dee2ea813b"
+    },
+    {
+      "index": 10,
+      "path": "run9-save9-reader1-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "026c3817fd03b1700d0f193a9c4a876144e609208a338d8fa76fd07d3b473a77",
+      "git_blob_sha": "ebc308f25049d6caae644f57d8959af66eb771bb"
+    },
+    {
+      "index": 11,
+      "path": "run9-save9-reader1-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "418ebe9f2cacf6eae7f9012182a686a02e5963c5d16dcdf0821f68173fc812b9",
+      "git_blob_sha": "7a14f7c4030b72fbb5306dd339727b8636d3c8e6"
+    },
+    {
+      "index": 12,
+      "path": "run9-save9-reader1-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "2724f117cfd4b044e9d95f66271c92eb7df8d26698152f218b4e49751af1050c",
+      "git_blob_sha": "6d1b5f81ff5f2d8412dd6dbcd1e074e9930b3ac7"
+    },
+    {
+      "index": 13,
+      "path": "run9-save9-reader1-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "32d4bf81ad000bf58faf16316a8dfddd21488ee1015cf957993031d1da5afa22",
+      "git_blob_sha": "5be9a450cf0d0b50e56c46b2c0e6e2900ddb3117"
+    },
+    {
+      "index": 14,
+      "path": "run9-save9-reader1-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "95f2792d1b19342fdc858538443b4b9d5619d6ff207a49b169750ad6890c0f8c",
+      "git_blob_sha": "c74bffe69ddbeba7d2b93855cd0a8cffe113465f"
+    },
+    {
+      "index": 15,
+      "path": "run9-save9-reader1-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "8772a1dbec2736cddf1337506cfe1dc82856bdb034bba0db4ee8773ec88f9ea9",
+      "git_blob_sha": "af4e593a1087dbed539b92e33513c159c21af8e9"
+    },
+    {
+      "index": 16,
+      "path": "run9-save9-reader1-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "b5a914f2e7d8b9b10b6436744c3423044ab9f029d315a10e7c6cf079765524bb",
+      "git_blob_sha": "93b76cd1a1d7ffd237cca15178d0dc9be34c5cd9"
+    },
+    {
+      "index": 17,
+      "path": "run9-save9-reader1-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "f95b12f51d44f3057f43322485ae4b8d7d9d9255f3235c95068d96f043cd8d3f",
+      "git_blob_sha": "20a80e4c7349dcf6cabecb34b265dd95b336c005"
+    },
+    {
+      "index": 18,
+      "path": "run9-save9-reader1-originals-parts/part-18.bin",
+      "bytes": 700000,
+      "sha256": "bc0aeff637d5e54d67545dfbcd4783440599fc202b115c873c37e88da47e6b2b",
+      "git_blob_sha": "9a74bd963b985cddc28a74095ec8fd751a06385b"
+    },
+    {
+      "index": 19,
+      "path": "run9-save9-reader1-originals-parts/part-19.bin",
+      "bytes": 388172,
+      "sha256": "9669e8c6100560c96fc2633939776dca34bc4f05e5cb3f99c615f919757249cc",
+      "git_blob_sha": "7925b51c296e55642db07cd31202c62cc87d1e29"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-epoch-entry/run9/save9-reader1-originals/",
+  "scope": "Actual frozen Save9 reader PASS6.066/120: genuine Save9 backupFIRST, then refuse actual Native6 c66 Save10phase2 without load/write/signals/changes. All protected bytes/source/cache/helpers/originalprofiles unchanged, foreignfalse. Frozen90a78/c025/source47. Full actual isolated profile and source/cache inventories retained; old source checkout/.godot bulk excluded."
+}

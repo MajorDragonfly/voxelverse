@@ -1,0 +1,137 @@
+{
+  "archive": "run9-epoch-productive1-negative-originals.tar.gz",
+  "bytes": 12048597,
+  "sha256": "24b47efd2480480dd41f4c85fe4589a84f73188db6531cfce261bfbd258cb7c9",
+  "files_count": 3942,
+  "profile_files": 3910,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "b5064156d639b8d093bca0ef20818d8e0d18072be38b0c7c69ab9766280655de",
+      "git_blob_sha": "f9a5cd579b467055c9b56f0f4065f91a1a215493"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "add55382d727a59ce4577212da19933e8a11281c8038ab437a109781268e92c3",
+      "git_blob_sha": "9c61be8aaba44f1303dcdf313fe9f2331a013ebb"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "2fa9bcc4cf2746d1e9756536ab26deee4d92e03f8ba5589519e06b8a00e6e203",
+      "git_blob_sha": "a70c3c1111ba655d17cb71e678f80d10b2de3386"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "b8da6a659669f8d81b6415fc687f393a8070bcaf118fd68942786fd98bbd092c",
+      "git_blob_sha": "3f55cf8b14e96cc35aa6e402c6ab930aff199476"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "5bf5947637d437a1521784d8a274e7fddab7d77e54b2a627fc0f7455abdbb99f",
+      "git_blob_sha": "bb20d777494da267048858d5e454ef98489c7eba"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "28f1068e9d1e1bfc7cc7d2bd7f79396000424e26e1e7a9fd1fcdd9e8ec1db5a0",
+      "git_blob_sha": "63134db20c43b822027aa89705e2dd71ed108914"
+    },
+    {
+      "index": 7,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "00b39b186e9b78c11d1c235c86bcb1c5f014f0122863841b497e9710da95251a",
+      "git_blob_sha": "9d5e91f58a3f6058f91c1bf5df4b022dd2da946c"
+    },
+    {
+      "index": 8,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "83ff266b07d2e10a98a3a48f242c47e4e63f20dc7a89cc763711dd82e9c04174",
+      "git_blob_sha": "2e0e6a22112fac1ac603ddf6bcbd29c6de25c93b"
+    },
+    {
+      "index": 9,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "9ee5f513c2a3e4e4b18d6ec4b61de4c09cd24a687b6c9f89115f1a5c4fc8a3db",
+      "git_blob_sha": "9912cea79b24f5ff89eed2939c16c2984395e7b0"
+    },
+    {
+      "index": 10,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "dd2f22d635c4696e9146c9cd9790a3a30916d41d055e68a4b9460c5a6ccabfe3",
+      "git_blob_sha": "21320cf2f59ab1553b20aa64a01beb00ae75e3f5"
+    },
+    {
+      "index": 11,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "077c2e54120ee1169359d66b9c380ece7705d5388cbe907f322a580e77fa66f4",
+      "git_blob_sha": "b81c8d45487f1f6e73345d9e2452a009b7b18742"
+    },
+    {
+      "index": 12,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "b02951363ae3a56aff8bba2c7cee1aaf7544e858b32b8646b6031ef060b35f8b",
+      "git_blob_sha": "32821ce27935c6751402e1f55e84796ff0d7e8f5"
+    },
+    {
+      "index": 13,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "3c3689ce1e5317b69b88b49be5b2ecd78e8b6cd247eea0042f43e61501d72e4e",
+      "git_blob_sha": "bc6cb1b072ca42497dc810ca1e7eb4123931695e"
+    },
+    {
+      "index": 14,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "373c9b4864a0a3093f207cf47d11059bc39ee6c0742b56c500a86a2e055eb886",
+      "git_blob_sha": "13f16dd703f986a927d1d3ed03daa1dd581dde5c"
+    },
+    {
+      "index": 15,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "d59d4b410ac5fae8061373f1291f5ea5fde2c162dc5ed1b6018864a58e1004f2",
+      "git_blob_sha": "d12dd23b3be49bb28f6b3f77262d2ae172a8a02f"
+    },
+    {
+      "index": 16,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "e4ad883cdfef8692f59e2de17f671fdce2f31da9453f3945f4c2b408e0fa4db8",
+      "git_blob_sha": "da08056fb6c7e56f05f5f92a646b06f048b32bb2"
+    },
+    {
+      "index": 17,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "c0d62b333ba8ce048cf82cf489e46bd457922423f3324d947635ceb1a32ecc7c",
+      "git_blob_sha": "5bdbe55d850dd39721e528f7af839d5d7e8d8771"
+    },
+    {
+      "index": 18,
+      "path": "run9-epoch-productive1-negative-originals-parts/part-18.bin",
+      "bytes": 148597,
+      "sha256": "7c8d86a816129ebf17213540803c78309d22a660ef5ed07396aa38d23030f8e8",
+      "git_blob_sha": "998ca39214a15619f527b5ac21cf511ca19d02ec"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-epoch-entry/run9/productive1-negative-originals/",
+  "scope": "Productive1 NEGATIVE25.628/420 warm25.391exit1: genuine phase2 input has NO local_path; wrong external precondition. No work/captures/cold acceptance. Raw strict foreignflagtrue retained: startup samplePID65 besides owned43, outer transient59, no PPID/exe cause proven. Never waived/sanitized. V5/parser8 prerequisite only; aspirational raw manifest scope/source observation is not actual completed acceptance."
+}

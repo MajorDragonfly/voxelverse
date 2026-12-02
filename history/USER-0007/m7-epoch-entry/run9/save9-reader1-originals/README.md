@@ -1,0 +1,7 @@
+# Frozen Save9 reader positive originals
+
+Actual frozen Save9 reader PASS6.066/120: genuine Save9 backupFIRST, then refuse actual Native6 c66 Save10phase2 without load/write/signals/changes. All protected bytes/source/cache/helpers/originalprofiles unchanged, foreignfalse. Frozen90a78/c025/source47. Full actual isolated profile and source/cache inventories retained; old source checkout/.godot bulk excluded.
+
+Actual old frozen source90a78a7ebddf57f4da49ea2a895aca532693bd63/treec025f7f378785ce7040c34740d50f197e5c42e23/source47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db stable/reusable. Genuine Save9 backupfirst, then actual Native6 Save10phase2 c66ed295a29afd23758abd7bdc577c13774dcec8da9620fbad6d067bf4a69b82 refused without load/write/signals. All protected bytes/source/cache/helpers and originalprofiles unchanged, foreignfalse. Actual source-copy inventories retained outside excluded actual-old-project-copy. Frozen prepared helpers and full actual outputprofile retained. This proves old-reader refusal, not productive runtime, freight or target-PC acceptance.
+
+Full actual isolatedprofile 4878 files. Reassemble 19 numbered binary parts and verify SHA256 9d0fa1adf86c124384df182754e369c1cb8ae4495396d72761222acb78d2ad25, 12988172 bytes before safe extraction. 4895 members; per-file SHA records in originals-manifest.json. All part and manifest Git blob SHAs verified. No auth, source checkout, generated cache bulk, current project scan or engine/source/ref/queue mutation.
