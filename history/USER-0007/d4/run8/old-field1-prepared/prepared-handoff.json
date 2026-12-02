@@ -1,0 +1,61 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "caller_requires": "Root checkpoint; passed Native6/current native source identity; all three heavy locks; frozen Field1 imported first",
+  "old_source": {
+    "commit": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+    "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+    "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8",
+    "complete": true,
+    "tracked_worktree_dirty": false,
+    "count": 10049,
+    "bytes": 916343587,
+    "missing": [],
+    "mode_mismatch": []
+  },
+  "recovered_positive_archive": {
+    "path": "/workspace/scratch/c2e0ac7bb64f/run8-old-field1-recovered-positive/originals.tar.gz",
+    "sha256": "a11fe68ce58c8551cd50825c221a5f3b7e9a4faa144f08879001ddba7df3bdba",
+    "verified_members": 18
+  },
+  "import_command": [
+    "python",
+    "/workspace/scratch/c2e0ac7bb64f/run8-old-field1-reader/tools/validate_godot.py",
+    "--project",
+    "/workspace/scratch/c2e0ac7bb64f/run8-old-field1-reader",
+    "--godot",
+    "/usr/local/bin/godot",
+    "--output",
+    "/workspace/scratch/c2e0ac7bb64f/run8-old-field1-import",
+    "--tests",
+    "--skip-main"
+  ],
+  "reader_command": [
+    "python",
+    "/workspace/scratch/c2e0ac7bb64f/run8-old-field1-prepared/field1-reader-harness.py",
+    "--old-project",
+    "/workspace/scratch/c2e0ac7bb64f/run8-old-field1-reader",
+    "--native-output",
+    "/workspace/scratch/c2e0ac7bb64f/run8-plow-native6",
+    "--godot",
+    "/usr/local/bin/godot",
+    "--output",
+    "/workspace/scratch/c2e0ac7bb64f/run8-field1-reader-acceptance",
+    "--native-head",
+    "667b403dd791f93c53c96d557bcd2182c15e0e83",
+    "--native-tree",
+    "a8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e",
+    "--native-source-sha256",
+    "7e963f66f318e94cd9cda93c58edf3eda6b31803f825204f04aa48a09febac00"
+  ],
+  "timeout_seconds": 120,
+  "artifacts": {
+    "field1-reader-harness.py": {
+      "sha256": "15d69ab977c4cb209eddcd624d98be77593f595e1734bdbfecb83aebd58b5836",
+      "bytes": 10715
+    },
+    "field1-reader-probe.gd": {
+      "sha256": "b87a44dd001472a544e121d8dff1119da757ad39b1fc7947547cc0ba444fe930",
+      "bytes": 3995
+    }
+  }
+}

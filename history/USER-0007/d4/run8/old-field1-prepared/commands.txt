@@ -1,0 +1,4 @@
+# Root only: checkpoint and hold all three heavy locks; first import frozenreader; then wait for successful exact Native6.
+python /workspace/scratch/c2e0ac7bb64f/run8-old-field1-reader/tools/validate_godot.py --project /workspace/scratch/c2e0ac7bb64f/run8-old-field1-reader --godot /usr/local/bin/godot --output /workspace/scratch/c2e0ac7bb64f/run8-old-field1-import --tests --skip-main
+
+python /workspace/scratch/c2e0ac7bb64f/run8-old-field1-prepared/field1-reader-harness.py --old-project /workspace/scratch/c2e0ac7bb64f/run8-old-field1-reader --native-output /workspace/scratch/c2e0ac7bb64f/run8-plow-native6 --godot /usr/local/bin/godot --output /workspace/scratch/c2e0ac7bb64f/run8-field1-reader-acceptance --native-head 667b403dd791f93c53c96d557bcd2182c15e0e83 --native-tree a8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e --native-source-sha256 7e963f66f318e94cd9cda93c58edf3eda6b31803f825204f04aa48a09febac00
