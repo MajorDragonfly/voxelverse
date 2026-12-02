@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 278,
+  "revision": 279,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
       "pr": 303,
-      "checkpoint": "M7-EPOCH-ENTRY PR303 current62c106/local247cfb/Treeb5a0/sourcef2d21:13 focused Fach checks+import PASS. Current actual CI backup22tests PASS incl old reference and3600-region closure. Genuine public M6 earning chain now ALL SIX transition facts true in phase1 Supply4 checkpoint8cd70d (136.407s). Native4 render-only countercase achieved live readiness42.959s/45 and actual synchronized1920x1080worlddraw44.597s; then external test wrong hidden HUD entry fails, so phase2 acceptance OPEN. Correcting external harness to real bound development-book key; no gameplay deadlines/criteria changed. D4PR301 current5b native355.357 and frozenField1reader4.443PASS; controlled failed-job CI retry attempt2 running. Path302ae native190.387/oldreader3.622PASS; depends301/main integration. No source merge this run; M10/Lars-PC167 open.",
+      "checkpoint": "M7-EPOCH-ENTRY current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete/62success2skips/noerrors; actualbackup22testsPASS. All6transitionfacts genuinelyearned andsavedphase1. Native6ACTUALPASS111.725/420 (warm60.447+cold50.915), 8realDEENPNGsRootviewed, realFSwriterrollback+freshconfirm exactlyonephase2receipt, commonSave10andseparatenativerestart/livecontroller/phase3lock. Productivephase2wood+D2/save/restart and oldSave9reader protections NEXT, plus nonemptyPath/freight/sitechange stillOPEN. No mainmerge; D4PR301 current5b controlledCIattempt2running, Path302depends301. M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:29:25Z",
+      "updated_at": "2026-12-02T06:32:25Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "START Native6 frozenV9 actualparser7warm+coldPASS/sourceREUSABLE. Same247/b5/f2+immutablegenuineSupply4all6input8cd, unchanged120load45ready420shared, private1920x1080display302. OnlyexternalembeddedWindowmousecoordinates/parentroutingfixed using actualstandaloneproof; hover/clipping/disabled/visibilityactualinputs remain. Need actualDEcancel/ENfailedFSwriterrollback/freshconfirm/phase2+cold.",
+      "next_step": "Archive Native6 full outputprofile+source/helpers/raw and freeze exactphase2inputinventory/slotSHA. Then Rootparser8productive-v5 (adds explicitownedD2actor) and actualsameprofile ordinarytwoforesterwooddeliveries/publicD2wait-follow/commonSave+separatecold; actualfrozenSave9reader backupFIRST/refuse10 without mutation. PreserveM7remaining nonemptyPath/freight/sitechange scope. Reuse D4runningCIattempt2.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4486,6 +4486,98 @@
           "actual_observed_cancellations": 1,
           "actual_dialog_hidden": true,
           "raw_log_sha256": "c1a17d9bb74310a89c1a92f89432d318e004e6af36419a3c6aec7da3ecd6c228"
+        },
+        "epoch_visible_native6": {
+          "passed": true,
+          "seconds": 111.725,
+          "checks": [
+            {
+              "phase": "warm",
+              "passed": true,
+              "seconds": 60.447,
+              "log_sha256": "af37608f7cbed73295ae81d81b9834abd40ef68dca3128b647a5b35a1f550f85"
+            },
+            {
+              "phase": "cold",
+              "passed": true,
+              "seconds": 50.915,
+              "log_sha256": "78d1f5226ee85c561df810400f1ebc8de57c45d57ea3ba18563578e68536ca28"
+            }
+          ],
+          "source_head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+          "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+          "source_reusable": true,
+          "full_input_profile_unchanged": true,
+          "helpers_unchanged": true,
+          "images": {
+            "phase2-confirm-de-world": {
+              "bytes": 198931,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "0cb985297dcae49ec4b92d7a5b56f1c5dec03f88c41828207a02cccaf400209a"
+            },
+            "phase2-confirm-de-dialog": {
+              "bytes": 19892,
+              "size": [
+                1371,
+                260
+              ],
+              "sha256": "73098a9252dfca9c6de96f6141cc79967618001e951c61f7961c2c8718aaeb98"
+            },
+            "phase2-confirm-en-world": {
+              "bytes": 192636,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "475ba3c13c4b1b25b16794ecb8342a94c55ccb3b624fb8c8d4cd4bcd8286ebbf"
+            },
+            "phase2-confirm-en-dialog": {
+              "bytes": 16891,
+              "size": [
+                1267,
+                260
+              ],
+              "sha256": "2d15b41ecfcba498a675989c9a7c11671432b1e87829c486f323c3e2383df59d"
+            },
+            "phase2-active-en-world": {
+              "bytes": 250868,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "eaa7426144093ed78deffc5e1226bc8f495a63d2197ec303e85166c78761aa13"
+            },
+            "phase2-cold-en-world": {
+              "bytes": 209964,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "92acd5fb8a76438264de93c848ad1ecbcb1138e28dd0949a2213aa0c990af001"
+            },
+            "phase2-writer-failed-en-world": {
+              "bytes": 199671,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "507941349c848b4533f27c3775231cf39eda66dde71e50f87e5ee511a38b9032"
+            },
+            "phase2-writer-failed-en-dialog": {
+              "bytes": 23671,
+              "size": [
+                1267,
+                260
+              ],
+              "sha256": "f224524f874ee2ffb7ea389f2baddd5445ea4cbdae185cbac439cef127267975"
+            }
+          },
+          "root_visual_review": "All8 actualPNGs viewed. DE/EN explanation and cancel/confirm readable; failedwriter shows human-readableerror, disabledconfirm, visibleBack. Activephase2/currentmedieval and coldmodernlocked readable. Darknightworld/oldGermanhutlabelinEN remainM10qualitygaps. Continuous3D/FPS/LarsPC notaccepted.",
+          "scope": "Actual earnedM6 publicbookkey/mouse DEcancel/nochange, ENrealFSwriterfailure/rollback+invalidtoken, freshretrycommits exactlyonephase/event/receipt Save10phase2+phase1backup; separate actualnativecold retainsIDs/state/livecontroller andphase3locked. DoesNOTprove ordinaryproductivephase2 chain or nonemptyPath/freight/sitechange.",
+          "archive_pending": true
         }
       },
       "native_counterexample": {
@@ -4531,14 +4623,14 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "Current62c106/247cfb/b5a/f2 realgenuineSupply4PASS136.407/420/allSIXtransitionprerequisitesearned+commonSave10phase1. Original4residentsallfed/drank4/4,180s,food18water15,2huts/tool/grownfood/twojobs/realneighbor2carrier6food4wood+hut. ThisisNOTcompleteM6sixpopulation/D4riding/M7/M10acceptance; phase2notyetcommitted.",
+        "status": "Actual Native6 visible earned transition and separate native cold PASS111.725; same-species receipt/IDs retained. Ordinary phase2 gameplay and broader M7 criteria remain open.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "START Native6 frozenV9 actualparser7warm+coldPASS/sourceREUSABLE. Same247/b5/f2+immutablegenuineSupply4all6input8cd, unchanged120load45ready420shared, private1920x1080display302. OnlyexternalembeddedWindowmousecoordinates/parentroutingfixed using actualstandaloneproof; hover/clipping/disabled/visibilityactualinputs remain. Need actualDEcancel/ENfailedFSwriterrollback/freshconfirm/phase2+cold.",
+        "next_step": "Archive Native6 full outputprofile+source/helpers/raw and freeze exactphase2inputinventory/slotSHA. Then Rootparser8productive-v5 (adds explicitownedD2actor) and actualsameprofile ordinarytwoforesterwooddeliveries/publicD2wait-follow/commonSave+separatecold; actualfrozenSave9reader backupFIRST/refuse10 without mutation. PreserveM7remaining nonemptyPath/freight/sitechange scope. Reuse D4runningCIattempt2.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4640,7 +4732,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:29:25Z",
+    "updated_at": "2026-12-02T06:32:25Z",
     "last_projection_revision": 205
   }
 }
