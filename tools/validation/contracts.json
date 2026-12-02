@@ -309,7 +309,8 @@
         "field_plow_world_test",
         "local_path_model_test",
         "local_path_geometry_test",
-        "local_path_world_test"
+        "local_path_world_test",
+        "tribal_economy_current_schema_test"
       ]
     },
     {
