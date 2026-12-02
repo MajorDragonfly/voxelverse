@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 159,
+  "revision": 160,
   "paused": false,
   "intake_since_utc": "2026-12-02T00:07:04Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
       "head_sha": "cbe8375b10ea550464ab21bbd23129066edbb99b",
       "pr": null,
-      "checkpoint": "M6/M7workbench/tools/freight PR299+M7FIELDPR300ACTUALLYmain. PR300full67/fourofficialgates accepted exactf688, mergedfecb830 withTreeb255 andbothparentsexactverified. CurrentD4fe89/efd stillUNACCEPTED Native4paidcraft+tamePASS/soil0phase0approachfail; targetedsavedcontinuationnext. USER7overall/M10/targetPCopen. D4coldloadactual15physicssec diagnosed animalfloorfalse/velocityzero: ground gate prevented owned animal gravity. Runtime+23fix cbe8375/Tree6f76b24, localafcdece/full10065files0missing/source895a49. Real gravity settling before anysoil credit; UNVERIFIEDnewruntime. Native4warmapproach failure remains separate. LIVE1+geometry authenticdiagnostic originals archivedfull10,438,693B/2413members SHAe985716904176220b61ebe48f6d959a6708592424f63bfc44f96d6edf1666c6f; nativefloorfalse58/58, soil0. Newruntime import8.283s andfield/plowmodelsPASS sofar; 5consumer batchrunning. Coldsettle currentafcdece/cbe8375/6f76b24/895a49: actualGodot4.6.3 import8.283/art5.180 +5affectedconsumersPASS(sourceunchanged). Next realnative15physicssec coldresume probe2;120s unchanged; diagnostic notfullD4acceptance. Actualprobe2 native60.291/120 diagnosticPASS unchangedsource/Native4originals; samegenuinecheckpoint. ColdfloorFIXPROVEN realanimalground+goals/routes, phases0→1→2→3; soilSTILL0/8 after15physicssec, nofullD4acceptance. logSHA9bb9729e913eb71a18709b6889d70b82f412670c23f798a33e1a9ff79df7caad. Investigate exactjointproof rejection withoutrelaxation. Probe2actualcause: physicalrig animal-bladeforwardlead .576m butruntimeclamped1m; firstphase3bladealreadyz=-.1023 pastwork0frontier-.35+allowed.15=-.20. Correctsactualentrygeometry; WIDTH/frontier/time/dualactorproof remain unchanged.",
+      "checkpoint": "M6/M7workbench/tools/freight PR299+M7FIELDPR300ACTUALLYmain. PR300full67/fourofficialgates accepted exactf688, mergedfecb830 withTreeb255 andbothparentsexactverified. CurrentD4fe89/efd stillUNACCEPTED Native4paidcraft+tamePASS/soil0phase0approachfail; targetedsavedcontinuationnext. USER7overall/M10/targetPCopen. D4coldloadactual15physicssec diagnosed animalfloorfalse/velocityzero: ground gate prevented owned animal gravity. Runtime+23fix cbe8375/Tree6f76b24, localafcdece/full10065files0missing/source895a49. Real gravity settling before anysoil credit; UNVERIFIEDnewruntime. Native4warmapproach failure remains separate. LIVE1+geometry authenticdiagnostic originals archivedfull10,438,693B/2413members SHAe985716904176220b61ebe48f6d959a6708592424f63bfc44f96d6edf1666c6f; nativefloorfalse58/58, soil0. Newruntime import8.283s andfield/plowmodelsPASS sofar; 5consumer batchrunning. Coldsettle currentafcdece/cbe8375/6f76b24/895a49: actualGodot4.6.3 import8.283/art5.180 +5affectedconsumersPASS(sourceunchanged). Next realnative15physicssec coldresume probe2;120s unchanged; diagnostic notfullD4acceptance. Actualprobe2 native60.291/120 diagnosticPASS unchangedsource/Native4originals; samegenuinecheckpoint. ColdfloorFIXPROVEN realanimalground+goals/routes, phases0→1→2→3; soilSTILL0/8 after15physicssec, nofullD4acceptance. logSHA9bb9729e913eb71a18709b6889d70b82f412670c23f798a33e1a9ff79df7caad. Investigate exactjointproof rejection withoutrelaxation. Probe2actualcause: physicalrig animal-bladeforwardlead .576m butruntimeclamped1m; firstphase3bladealreadyz=-.1023 pastwork0frontier-.35+allowed.15=-.20. Correctsactualentrygeometry; WIDTH/frontier/time/dualactorproof remain unchanged. Preparing actualoldField1 reader f688/b255 immutablefull10049/source9c9f forrequiredunknownField2beforefallback protection, oldsourcefreshimport only underall3locks while runtimegeometryfixonagentbranch; noD4acceptance.",
       "blocker": null,
-      "updated_at": "2026-12-02T00:07:14Z",
+      "updated_at": "2026-12-02T00:07:50Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1896,7 +1896,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-02T00:07:14Z",
+    "updated_at": "2026-12-02T00:07:50Z",
     "last_projection_revision": 153
   }
 }
