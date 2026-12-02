@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 238,
+  "revision": 239,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:16:41Z",
   "next_task_number": 8,
@@ -3074,6 +3074,105 @@
           "bytes": 4000648,
           "members": 72,
           "scope": "Originalunchanged841Schema7negative plusfixedD4model/importcurrentready and Epochcurrent13Fach withactualpaidField7/Path8evidence, no native2/phase2claim"
+        },
+        "d4_native2": {
+          "passed": true,
+          "wall_seconds": 355.357,
+          "timeout_seconds": 420,
+          "log_sha256": "dc096a35dcbd3be384d35c6893aceb57dc7475fe0881bc561f6358a85aa8509b",
+          "scope": "Actual current D4 native whole-playthrough from genuine unchanged schema6 profile; ordinary paid implement, actual draught taming and pair physical partial, weather hold/resume, paused owner free-worker selection, actual blocked animal and failed-D2 rollback, real cold save/restart/completion, four fresh1920DEEN views within unchanged420s. Official CI/olderField1reader/merge/targetPC remain separate.",
+          "source": {
+            "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+            "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+            "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b"
+          },
+          "source_reusable": true,
+          "wrapper_sha256": "f29f8a05025b156d06ad6909ac2f76aa65033871be91d1d17c9f498bef5ce151",
+          "images": {
+            "plow-partial-de": {
+              "bytes": 615840,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "27f5a77d0cea98b158f3518d994ad5788d470442fc1797e70d28a024a72ffb51"
+            },
+            "plow-partial-en": {
+              "bytes": 628341,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "2f8b11eba766caf6b0680621e6f8ad7c04205fbc457ca62b216ec9ab2da758f0"
+            },
+            "plow-complete-de": {
+              "bytes": 607395,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "b1211666f543e055cad26afd176d318c1fb16e6f211b290a51ce3f78ed6e63d0"
+            },
+            "plow-complete-en": {
+              "bytes": 619872,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "138347bb15181fe267c1a212f665316f4078a8d02a2291089d9a08815a594be7"
+            }
+          },
+          "native_views": {
+            "plow-partial-de": {
+              "body_fingerprint": "63a4b08f3112aa73563326e18ac57a791cf235e28cb4e46c7dbedee0fee90324",
+              "actual_native_draws": 6
+            },
+            "plow-partial-en": {
+              "body_fingerprint": "63a4b08f3112aa73563326e18ac57a791cf235e28cb4e46c7dbedee0fee90324",
+              "actual_native_draws": 4
+            },
+            "plow-complete-de": {
+              "body_fingerprint": "1f23cc4eb9f48e92535a0331e2b5599d81170ae08e8cd3f053b60b8a9dd51481",
+              "actual_native_draws": 4
+            },
+            "plow-complete-en": {
+              "body_fingerprint": "1f23cc4eb9f48e92535a0331e2b5599d81170ae08e8cd3f053b60b8a9dd51481",
+              "actual_native_draws": 6
+            }
+          }
+        },
+        "d4_field1_reader2": {
+          "passed": true,
+          "wall_seconds": 4.443,
+          "timeout_seconds": 120,
+          "log_sha256": "9aca5ef3ee1d60f8a4e1c9cab2c08d6dc6b6cc6f33ee9ace980453baaf0f0f9e",
+          "scope": "Actual unchangedf688/b255 Field1 source/cache copied from frozen reader; complete authentic CURRENT successful native420 userdata and RegionStore, real Field2 primary and actual compatible pre-plow backup bytes. Actual old SaveGameService must first load the compatible backup, then refuse newer primary load/fallback/write, import no protected-attempt state, emit zero protected-attempt game_loaded signals and preserve both byte streams. Frozen checkout/cache, copied source, successful native originals and actually recovered prepared helper dependencies stay immutable. No local historical positive-archive verification claim.",
+          "source": {
+            "commit": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+            "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+            "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8"
+          },
+          "source_reusable": true,
+          "harness_sha256": "d27c26744bba2328162c6fcca5f0ef9e1c9481ad9cff57081ceb05593432cbc9",
+          "probe_sha256": "88668835f581d797ad2d344a7b336889ce42f31caae10f3490be637ad63884af",
+          "original_slot_sha256": {
+            "primary": "690c05a54e87f2f4a86b3bfdb53e502848d987cc91dcf444d14d786fcc6b7837",
+            "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+          },
+          "after_slot_sha256": {
+            "primary": "690c05a54e87f2f4a86b3bfdb53e502848d987cc91dcf444d14d786fcc6b7837",
+            "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+          },
+          "native_userdata": {
+            "source_profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native2/isolated-user",
+            "files": 2375,
+            "bytes": 34178600,
+            "manifest_before": "native-userdata-before.json",
+            "manifest_after": "native-userdata-after.json",
+            "manifest_sha256": "9e18b614379bc0ca494607f14e3509e7e515d5543915848e11b2e3bd8db9395c",
+            "copy_exact_before_slot_override": true,
+            "original_profile_unchanged": true
+          }
         }
       },
       "native_counterexample": {
@@ -3196,7 +3295,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:54:53Z",
+    "updated_at": "2026-12-02T04:55:20Z",
     "last_projection_revision": 205
   }
 }
