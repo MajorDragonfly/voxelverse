@@ -247,7 +247,7 @@ def _roots(snapshot: dict, depth: int = 0) -> Iterator[tuple[str, dict | PlaceRe
     _require(depth <= MAX_ARCHIVE_DEPTH, "Migration archive nesting exceeds the backup budget")
     # Versions 1/2 refer to loose editor files; claiming a self-contained export
     # for them would silently omit those designs. Use the existing migration.
-    _version(snapshot.get("schema"), range(3, 10), "save (requires a self-contained save 3–9)")
+    _version(snapshot.get("schema"), range(3, 11), "save (requires a self-contained save 3–10)")
     state = snapshot.get("game_state")
     _require(isinstance(state, dict), "Missing game_state")
     _version(state.get("schema", 1), range(1, 5), "game state")
