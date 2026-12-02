@@ -183,7 +183,14 @@ func _run() -> void:
 	_expect(runtime.command("assign", animal_id).ok, "Actual two-actor harness assignment rejected: " + runtime.feedback)
 	await _plow_wait("plow actual physical partial stroke", func() -> bool: return Field.total_work(tribe.village()) >= 0.4, 45000)
 	_expect(Field.total_work(tribe.village()) > 0 and Field.completed(tribe.village()) < 8, "No actual partial plow work")
+	# Preserve the failed prerequisite; weather/cold cases require real partial work.
+	if not failures.is_empty():
+		await _finish()
+		return
 	await _plow_weather_hold(identity)
+	if not failures.is_empty():
+		await _finish()
+		return
 	_expect(runtime.command("pause", animal_id).ok, "Public pause failed")
 	_plow_resource_selector_probe(identity)
 	var partial: Array = Field.work(tribe.village()).duplicate()
@@ -316,6 +323,8 @@ func _plow_wait(label: String, predicate: Callable, milliseconds: int) -> void:
 	if predicate.call(): return
 	var runtime: Node = tribe.field_plow
 	print("FIELD_PLOW_PHYSICAL_DIAGNOSTIC ", JSON.stringify({"label": label, "feedback": runtime.feedback, "cell": runtime._cell, "phase": runtime._phase, "proof": runtime._proof, "work": Field.work(tribe.village())}))
+
+	print("FIELD_PLOW_FAILED_GUARD_INPUTS ", JSON.stringify(_plow_failed_guard_snapshot()))
 
 func _cold_plow_world() -> void:
 	_plow_trace("cold_entry")
@@ -562,3 +571,98 @@ func _plow_resource_selector_probe(handler: String) -> void:
 
 func _plow_trace(label: String) -> void:
 	print("FIELD_PLOW_PHASE_TRACE ", JSON.stringify({"label": label, "pid": OS.get_process_id(), "wall_ms": Time.get_ticks_msec(), "physics_frames": Engine.get_physics_frames(), "paused": paused, "loading": flow.loading, "scene": current_scene.scene_file_path if current_scene != null else ""}))
+
+func _plow_failed_guard_snapshot() -> Dictionary:
+	# Failure-time inputs, not a historical production-guard trace.
+	var binding: Dictionary = tribe.field_plow.binding()
+	var handler_id: String = str(binding.get("handler_id", ""))
+	var animal_id: String = str(binding.get("animal_id", ""))
+	var actor: CharacterBody3D = tribe.actors.get(handler_id) as CharacterBody3D
+	var animal: CharacterBody3D = tribe.domestication.actor_for(animal_id) as CharacterBody3D
+	if not is_instance_valid(actor) or not is_instance_valid(animal): return {"available": false, "binding": binding}
+	var before: String = Atomic.stringify(tribe.body(), "")
+	var member: Dictionary = tribe.member_record(handler_id)
+	var runtime: Node3D = tribe.field_plow
+	var row: Dictionary = {"physics_interval": Engine.get_physics_frames(), "wall_ms": Time.get_ticks_msec(), "simulation_clock": state.campaign.data.elapsed_seconds,
+		"controller_active": tribe.is_active(), "navigation_ready": tribe.navigation.is_ready(), "navigation_pending": tribe.navigation.pending,
+		"binding": runtime.binding().duplicate(true), "member_stage": member.get("stage", ""),
+		"runtime_before_tick": {"phase": runtime._phase, "cell": runtime._cell, "feedback": runtime.feedback, "proof": runtime._proof.duplicate(true)},
+		"handler": {"position": Space.encode(tribe, actor.global_position), "on_floor": actor.is_on_floor(), "velocity": _plow_diag_vector(actor.velocity), "dead": actor.is_dead},
+		"animal": {"position": Space.encode(tribe, animal.global_position), "on_floor": animal.is_on_floor(), "velocity": _plow_diag_vector(animal.velocity), "dead": animal.is_dead}, "work": Field.work(tribe.village()).duplicate()}
+	var weather: Node = get_first_node_in_group(&"campaign_weather")
+	var weather_hold: bool = false
+	if weather != null:
+		weather_hold = weather.has_method("suspends_resident_work") and weather.suspends_resident_work(actor, "tool")
+		row.weather = {"path": str(weather.get_path()), "suspends_productive_tool": weather_hold, "snapshot": weather.snapshot() if weather.has_method("snapshot") else {}}
+	var sockets: Dictionary = runtime.sockets(animal)
+	var problems: Array[String] = []
+	if sockets.is_empty(): problems.append("BLADE_SOCKETS_INVALID_OR_MISSING")
+	else:
+		var left: Vector3 = sockets.left.world_transform.origin
+		var right: Vector3 = sockets.right.world_transform.origin
+		var blade_point: Vector3 = (left + right) * 0.5 + animal.plow_rear_direction() * 1.0
+		var floor: Dictionary = _plow_diag_floor(animal, blade_point, 0.85, 6.0)
+		row.blade = {"left_socket": Space.encode(tribe, left), "right_socket": Space.encode(tribe, right), "probe_point": Space.encode(tribe, blade_point), "floor": floor}
+		if not floor.ready: problems.append("BLADE_GROUND_NOT_LOADED")
+		if not floor.hit: problems.append("BLADE_FLOOR_RAY_EMPTY")
+		elif not floor.dry: problems.append("BLADE_WATER_CLEARANCE_FAIL")
+		else:
+			var blade: Vector3 = Space.resolve(tribe, floor.position)
+			var up: Vector3 = animal.up_direction
+			var side: Vector3 = (right - left).normalized()
+			var excluded: Array[RID] = [animal.get_rid(), actor.get_rid()]
+			var rays: Array[Dictionary] = []
+			for endpoints: Array in [[left, blade + up * 0.25], [right, blade + up * 0.25], [blade - side * 0.16 + up * 0.12, blade + side * 0.16 + up * 0.12]]:
+				var query := PhysicsRayQueryParameters3D.create(endpoints[0], endpoints[1], 1 | 2)
+				query.exclude = excluded
+				var hit: Dictionary = animal.get_world_3d().direct_space_state.intersect_ray(query)
+				rays.append({"from": Space.encode(tribe, endpoints[0]), "to": Space.encode(tribe, endpoints[1]), "hit": _plow_diag_hit(hit)})
+				if not hit.is_empty(): problems.append("DRAWBAR_RAY_" + str(rays.size()) + "_COLLISION")
+			row.blade.drawbar_rays = rays
+	var raw_mounts: Dictionary = animal.plow_sockets()
+	var mount_descriptions: Dictionary = {}
+	for key: String in ["left", "right"]:
+		var mount: Dictionary = raw_mounts.get(key, {})
+		var description: Dictionary = {"id": mount.get("id"), "schema": mount.get("schema"), "world_transform_present": mount.get("world_transform") is Transform3D, "body_transform_present": mount.get("body_transform") is Transform3D}
+		if mount.get("world_transform") is Transform3D:
+			var world_pose: Transform3D = mount.world_transform
+			description.merge({"world_finite": world_pose.is_finite(), "world_determinant": world_pose.basis.determinant(), "world_origin": Space.encode(tribe, world_pose.origin) if world_pose.is_finite() else {"unavailable": "nonfinite_transform", "raw_origin": str(world_pose.origin)}})
+		if mount.get("body_transform") is Transform3D:
+			var body_pose: Transform3D = mount.body_transform
+			description.body_finite = body_pose.is_finite()
+		mount_descriptions[key] = description
+	row.sockets = {"raw_keys": raw_mounts.keys(), "validated_keys": runtime.sockets(animal).keys(), "mounts": mount_descriptions}
+	var index: int = Field.Plow.next_cell(tribe.village())
+	row.model_next_cell = index
+	if index >= 0:
+		var center: Vector3 = Space.resolve(tribe, Field.cell_position(tribe.village(), index))
+		var start: Dictionary = _plow_diag_floor(animal, Space.offset(tribe, center, Vector3(0, 0, -0.35)), 3.5, 7.0)
+		var finish: Dictionary = _plow_diag_floor(animal, Space.offset(tribe, center, Vector3(0, 0, 0.35)), 3.5, 7.0)
+		row.plot = {"start": start, "finish": finish}
+		for key: String in ["start", "finish"]:
+			var ground: Dictionary = row.plot[key]
+			if not ground.hit: problems.append("PLOT_" + key.to_upper() + "_FLOOR_EMPTY")
+			elif ground.normal_dot < 0.70: problems.append("PLOT_" + key.to_upper() + "_NORMAL_BELOW_070")
+			elif not ground.dry: problems.append("PLOT_" + key.to_upper() + "_WATER_CLEARANCE_FAIL")
+	row.failed_inputs = problems
+	row.precheck = "CONTROLLER_INACTIVE" if not tribe.is_active() else "CONTROLLER_NAVIGATION_NOT_READY" if not tribe.navigation.is_ready() else "CONTROLLER_WEATHER_HOLD" if weather_hold else "SETTLE_PAIR_HANDLER_FLOOR" if not actor.is_on_floor() else "SETTLE_PAIR_ANIMAL_FLOOR" if not animal.is_on_floor() else "PLOW_NEEDS" if member.get("stage", "") in ["meal", "drink"] else "PLOW_GROUND_INPUT_FAILURE" if not problems.is_empty() else "NO_INITIAL_GROUND_INPUT_FAILURE_OBSERVED"
+	var readonly: bool = Atomic.stringify(tribe.body(), "") == before
+	row.body_readonly = readonly
+	return row
+
+func _plow_diag_floor(animal: CharacterBody3D, point: Vector3, rise: float, drop: float) -> Dictionary:
+	var ready: bool = Space.ground_ready(animal, point)
+	var hit: Dictionary = Space.floor_hit(animal, point, rise, drop)
+	var row: Dictionary = {"ready": ready, "hit": not hit.is_empty(), "probe": Space.encode(tribe, point), "rise": rise, "drop": drop}
+	if not hit.is_empty():
+		var sample: Dictionary = Space.sample(animal, hit.position)
+		row.merge({"position": Space.encode(tribe, hit.position), "normal": _plow_diag_vector(hit.normal), "normal_dot": hit.normal.dot(animal.up_direction), "water_level": sample.water_level, "altitude": sample.altitude, "dry": float(sample.water_level) < float(sample.altitude) - 0.18, "collider": _plow_diag_hit(hit)})
+	return row
+
+func _plow_diag_hit(hit: Dictionary) -> Dictionary:
+	if hit.is_empty(): return {}
+	var collider: Object = hit.get("collider")
+	return {"collider_id": hit.get("collider_id"), "collider_class": collider.get_class() if is_instance_valid(collider) else "", "collider_path": str(collider.get_path()) if is_instance_valid(collider) and collider is Node else "", "rid": hit.rid.get_id() if hit.get("rid") is RID else -1, "shape": hit.get("shape")}
+
+func _plow_diag_vector(value: Vector3) -> Array:
+	return [value.x, value.y, value.z]
