@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 214,
+  "revision": 215,
   "paused": false,
   "intake_since_utc": "2026-12-02T02:56:36Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "pr": 302,
-      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed.",
+      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:21:13Z",
+      "updated_at": "2026-12-02T03:23:37Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1986,7 +1986,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:21:13Z",
+    "updated_at": "2026-12-02T03:23:37Z",
     "last_projection_revision": 205
   }
 }

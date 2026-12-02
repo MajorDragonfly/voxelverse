@@ -1,0 +1,23 @@
+{
+  "archive": "run9-ui-focused-originals.tar.gz",
+  "bytes": 1025387,
+  "sha256": "9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6",
+  "files_count": 19,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-ui-focused-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "922cd2cdc2a08219acec0e88b9be2e204296cee2d027db62520ae3b90c69ff18",
+      "git_blob_sha": "89c499ed103f3eb97fa6aaad5f0e8c959aa12a06"
+    },
+    {
+      "index": 2,
+      "path": "run9-ui-focused-originals-parts/part-02.bin",
+      "bytes": 325387,
+      "sha256": "536e7ba82ffb773c950336cd87218b5e93605df5fa888e403f58009f80f89144",
+      "git_blob_sha": "5816666bcee34a46c71024d166014b7216949dad"
+    }
+  ],
+  "scope": "FreshUIPath focused7tests/import7.032/art3.929 ALLPASS stable/reusable10081physical922360133B. PathbuildcontrolonConstructionadjacentpause/cancel/sameowner and original4swork retained. Prerequisiteproof ONLY; currentnativecoldUIprobe/fullNative3/D4Fach are separate and no acceptance inferred."
+}

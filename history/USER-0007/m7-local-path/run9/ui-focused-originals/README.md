@@ -1,0 +1,9 @@
+# RUN9UIPathfocused actual originals
+
+FreshUIPath focused7tests/import7.032/art3.929 ALLPASS stable/reusable10081physical922360133B. PathbuildcontrolonConstructionadjacentpause/cancel/sameowner and original4swork retained. Prerequisiteproof ONLY; currentnativecoldUIprobe/fullNative3/D4Fach are separate and no acceptance inferred.
+
+Exactlocal90a78a7ebddf57f4da49ea2a895aca532693bd63/publicae2436b/Treec025f7f378785ce7040c34740d50f197e5c42e23/sourceSHA47f2812e2ba38e7aa1a0856d8f15976fc3062282762dc3e5d7e0d90323cf61db. All7actualselectedtests local_path_geometry,local_path_model,field_plow,cultivated_field,tribal_progression,save_participants,village_work_snapshot passed. Actualfreshimport7.032/art3.929 and reusablecomplete10081physical922360133B recorded. Fullchecklogs/hashes/results/sourceboundaries/host/UIpayload retained byteexact. Sourcepatchmetadata is not nativeacceptance.
+
+No sourceworktrees/assets/.godot copied. Focusedoutputcontains no retainedisolatedprofilefiles. NativecoldUIprobe/fullNative3/currentD4Fach outcomes outside this archive.
+
+Concatenate part-01.bin and part-02.bin numerically; verify gzip tar 1025387bytes/SHA256 9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 before extraction. Archive19members. Per-part SHA256/GitSHA in parts-manifest.json; all original member checksums in originals-manifest.json.
