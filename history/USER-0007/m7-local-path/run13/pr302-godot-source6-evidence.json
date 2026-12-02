@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "task_id": "USER-0007",
+  "milestone": "M7 / M7-EPOCH-ENTRY",
+  "pr": 302,
+  "head_sha": "c37386b6921bd2af7a0c1cad192ad1a1817e49ea",
+  "run_id": 46862632140,
+  "job_id": 143405871321,
+  "failed_scope": "source shard 6",
+  "fingerprint": "tempfile_cleanup_directory_not_empty_regions_blobs_after_420s",
+  "contracts": "success",
+  "other_source_shards": "success",
+  "runtime": "success",
+  "artifact": {
+    "id": 15596891905,
+    "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46862632140/artifacts/15596891905",
+    "zip_sha256": "147d7e8e3cd59f5b599821ff4e5ecc626a9cce34693e9d94081b24fa7c7e4cc3"
+  },
+  "retry": {
+    "targeted_job_only": true,
+    "count": 1,
+    "requested_at": "2026-12-02T12:31:52Z"
+  },
+  "observed_at": "2026-12-02T12:31:52Z"
+}
