@@ -157,15 +157,17 @@ func _cold_path_world() -> void:
 	await _path_wait("path cold actual first completion", func() -> bool: return PathModel.completed(tribe.village()) == 1 and tribe.village().project.is_empty(), 25000)
 	_expect(PathModel.completed(tribe.village()) == 1 and tribe.village().project.is_empty() and tribe.village().stock.stone == expected.paid_stock.stone - 1, "Cold path completion duplicated its receipt or failed its paid work")
 	if not failures.is_empty(): return
-	# Several genuinely paid sections give the real ordinary walking command a
-	# useful interval. No actor transform/velocity/order completion is injected.
-	var target: int = mini(3, PathModel.sections(tribe.village()).size())
+	# Finish the entire actual certified corridor, including its short final
+	# section. Each section still pays one stone; the genuine procurement above
+	# supplies four after quarry costs. No transform/velocity/completion is injected.
+	var target: int = PathModel.sections(tribe.village()).size()
 	for completed_count in range(2, target + 1):
 		if not await _start_actual_path_section(expected.worker): return
 		await _path_wait("path real next completed section " + str(completed_count), func() -> bool: return PathModel.completed(tribe.village()) == completed_count and tribe.village().project.is_empty(), 25000)
 		_expect(PathModel.completed(tribe.village()) == completed_count and tribe.village().project.is_empty(), "Next actual paid path section did not complete")
 		if not failures.is_empty(): return
-	_expect(tribe.village().stock.stone == expected.paid_stock.stone - target, "Completed path receipts do not conserve one actual stone per section")
+	_expect(PathModel.completed(tribe.village()) == target and tribe.village().project.is_empty() and tribe.village().stock.stone == expected.paid_stock.stone - target, "Entire completed path, including the short final section, did not conserve one actual stone per section")
+	_expect(tribe.local_path.presentation().reason == "PATH_COMPLETE", "Completed paid path did not show its completion after spending the final stone")
 	await _measure_actual_path_walk(expected.worker)
 	tribe.panel.toggle_game_pause()
 	_expect(paused, "Completed path capture did not pause the live game")

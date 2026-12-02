@@ -64,8 +64,8 @@ func _problem() -> String:
 	if not is_instance_valid(actor) or bool(actor.get("is_dead")) or not actor.is_on_floor(): return "PATH_GROUND"
 	var worker: Dictionary = controller.member_record(str(controller.selected[0]))
 	if not data.project.is_empty() or worker.is_empty() or not Model._free(data, worker, _body_view()): return "PATH_BUSY"
-	if data.get("tools") != 1 or int(data.stock.get("stone", 0)) < 1: return "PATH_MATERIAL"
 	if data.has(Model.FIELD) and Model.completed(data) >= Model.sections(data).size(): return "PATH_COMPLETE"
+	if data.get("tools") != 1 or int(data.stock.get("stone", 0)) < 1: return "PATH_MATERIAL"
 	return ""
 
 func presentation() -> Dictionary:

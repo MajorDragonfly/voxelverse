@@ -19,7 +19,7 @@ func _run() -> void:
 	_expect(certificate.ok, "Existing canonical bent corridor was rejected: " + certificate.code)
 	if certificate.ok:
 		_expect(certificate.quarry_id == data.economy.stations.quarry.id and certificate.sections.size() == 3, "Short final paid section was free or quarry identity changed")
-		_expect(certificate.sections[0].points.size() == 3, "Metre subdivision cut the corner instead of retaining its turn")
+		_expect(certificate.sections[0].points.any(func(point: Dictionary) -> bool: return Home.distance(point, _ground(bend).position) <= Geometry.EPSILON), "Ground subdivision cut the original navigation turn")
 		_expect(absf(float(certificate.sections.back().length) - 0.3) < 0.001, "Final section did not retain its actual shorter arc")
 		var sum: float = 0.0
 		for section: Dictionary in certificate.sections:
@@ -47,6 +47,7 @@ func _run() -> void:
 	var across: Dictionary = Home.offset_place(seam, Vector3(0, 0, -2.25))
 	var seam_certificate: Dictionary = Geometry.certify(_data(seam, across), _route([seam, across]), _ground, _safe)
 	_expect(seam.face != across.face and seam_certificate.ok and seam_certificate.sections.size() == 3, "Canonical face seam broke short spherical subdivision")
+	_nonflat_ground()
 	_contact(anchor)
 	_speed()
 	print(JSON.stringify({"checks": checks, "failures": failures, "scope": "Pure canonical/callback geometry; no live-world acceptance"}))
@@ -155,3 +156,62 @@ func _section(anchor: Dictionary, start: float, finish: float) -> Dictionary:
 func _expect(ok: bool, label: String) -> void:
 	checks += 1
 	if not ok: failures.append(label)
+
+func _nonflat_ground() -> void:
+	# NativePath1's actual frozen route and measured ground control points.
+	# Interpolating the observed floor between them is a pure regression fixture,
+	# not a claim that this callback replaces a live terrain/capsule certificate.
+	var warehouse: Dictionary = _native_point(0.0, 25.328592190519)
+	var quarry: Dictionary = _native_point(-0.000000627245644653918, 25.5600002044812)
+	var raw: Array = [_native_point(0.0, 25.368592643179),
+		_native_point(-0.000000104540946715231, 25.4511864921078),
+		_native_point(-0.000000313622834789228, 25.5599994938821),
+		_native_point(-0.000000522704724648688, 25.5600001439452),
+		_native_point(-0.000000627245669578426, 25.5600003600121)]
+	var old_boundary: Dictionary = _native_point(-0.000000207060043762796, 25.4445407055318)
+	var first: Dictionary = _native_ground(raw[0]).position
+	var turn: Dictionary = _native_ground(raw[1]).position
+	var projected_old: Dictionary = _native_ground(old_boundary).position
+	_expect(Home.distance(first, turn) + Home.distance(turn, projected_old) > 1.0 + Geometry.EPSILON, "Native counterexample no longer reproduces projection enlarging an analytic metre")
+	var result: Dictionary = Geometry.certify(_data(warehouse, quarry), _route(raw), _native_ground, _safe)
+	_expect(result.ok, "Measured uneven floor could not find certified actual metre boundaries: " + result.code)
+	if result.ok:
+		_expect(result.sections.size() == 4, "Uneven actual corridor lost its paid nonempty final section")
+		for index in range(result.sections.size()):
+			var section: Dictionary = result.sections[index]
+			_expect(section.length > 0.0 and section.length <= 1.0 + Geometry.EPSILON, "Ground projection enlarged a computed paid section")
+			if index < result.sections.size() - 1:
+				_expect(absf(float(section.length) - 1.0) <= Geometry.EPSILON, "A non-final paid section was left underfilled")
+			for point: Dictionary in section.points:
+				_expect(Home.distance(point, _native_ground(point).position) <= Geometry.EPSILON, "Boundary was computed in the air instead of on the actual fixture floor")
+	# A real height discontinuity need not contain a one-metre boundary. Reject
+	# after bounded bisection instead of loosening the section/tolerance rules.
+	var anchor: Dictionary = _anchor()
+	var end: Dictionary = Home.offset_place(anchor, Vector3(0, 0, 1.2))
+	end.height = 25.1
+	_expect(not Geometry.certify(_data(anchor, end), _route([anchor, end]), _jump_ground, _safe).ok, "An unfillable floor jump bypassed metre-boundary convergence")
+
+func _native_point(u: float, height: float) -> Dictionary:
+	var result: Dictionary = Cube.address("body_native_path_regression", 0, u, -0.88, height)
+	result.radius = 6371000.0
+	return result
+
+func _native_ground(point: Dictionary) -> Dictionary:
+	var controls: Array = [[0.0, 25.3085924210027], [0.000000104540947699759, 25.3911865223199],
+		[0.000000207060041838470, 25.4743907935917], [0.000000313622837742822, 25.4999993564561],
+		[0.000000522704729571357, 25.4999998379499], [0.000000627245650561101, 25.5000003064051]]
+	var coordinate: float = -float(point.u)
+	var height: float = float(controls.back()[1])
+	for index in range(controls.size() - 1):
+		if coordinate <= float(controls[index + 1][0]):
+			var fraction: float = clampf((coordinate - float(controls[index][0])) / (float(controls[index + 1][0]) - float(controls[index][0])), 0, 1)
+			height = lerpf(float(controls[index][1]), float(controls[index + 1][1]), fraction)
+			break
+	var position: Dictionary = point.duplicate(true)
+	position.height = height
+	return {"position": position, "loaded": true, "dry": true, "normal_dot": 0.98}
+
+func _jump_ground(point: Dictionary) -> Dictionary:
+	var position: Dictionary = point.duplicate(true)
+	position.height = 25.1 if Home.local_offset(_anchor(), point).z >= 0.999 else 25.0
+	return {"position": position, "loaded": true, "dry": true, "normal_dot": 1.0}

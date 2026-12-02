@@ -10,6 +10,9 @@ const HEIGHT: float = 0.15
 const MAX_FACTOR: float = 1.20
 const MAX_POINTS: int = 64
 const EPSILON: float = 0.00001
+const GROUND_SPACING: float = 0.1
+const MAX_GROUND_POINTS: int = 184
+const BOUNDARY_STEPS: int = 40
 
 ## All callbacks take canonical places. route returns the EXISTING navigation
 ## polyline; ground returns {position,loaded,dry,normal_dot}; safe_edge performs
@@ -41,21 +44,28 @@ static func certify(data: Dictionary, route: Callable, ground: Callable, safe_ed
 		if safe_edge.call(points[index], points[index + 1]) != true: return _failure("PATH_UNSAFE")
 		total += _arc_length(points[index], points[index + 1])
 	if not is_finite(total) or total <= EPSILON or total > MAX_LENGTH + EPSILON: return _failure("PATH_LENGTH")
-	var sections: Array = _split(points)
-	if sections.is_empty() or sections.size() > int(MAX_LENGTH): return _failure("PATH_LENGTH")
+	# Measure the actual floor polyline BEFORE choosing metre boundaries.
+	# Projecting an analytic boundary afterward can lengthen its paid section.
+	points = _ground_polyline(points, anchor, ground, safe_edge)
+	if points.is_empty(): return _failure("PATH_UNSAFE")
+	var sections: Array = _split_ground(points, anchor, ground, safe_edge)
+	if sections.is_empty(): return _failure("PATH_SECTION_LENGTH")
+	if sections.size() > int(MAX_LENGTH): return _failure("PATH_LENGTH")
 	var actual_points: Array = []
 	var actual_total: float = 0.0
-	for section: Dictionary in sections:
-		var projected: Array = []
-		for point: Variant in section.points:
+	for section_index in range(sections.size()):
+		var section: Dictionary = sections[section_index]
+		var projected: Array = section.points
+		if projected.size() > MAX_POINTS: return _failure("PATH_UNSAFE")
+		for point: Variant in projected:
 			var hit: Dictionary = _project(point, anchor, ground)
-			if hit.is_empty(): return _failure("PATH_UNSAFE")
-			projected.append(hit.position.duplicate(true))
+			if hit.is_empty() or Home.distance(point, hit.position) > EPSILON: return _failure("PATH_UNSAFE")
 		var length: float = 0.0
 		for index in range(projected.size() - 1):
 			if safe_edge.call(projected[index], projected[index + 1]) != true: return _failure("PATH_UNSAFE")
 			length += _arc_length(projected[index], projected[index + 1])
 		if length <= EPSILON or length > SECTION_LENGTH + EPSILON: return _failure("PATH_SECTION_LENGTH")
+		if section_index < sections.size() - 1 and absf(length - SECTION_LENGTH) > EPSILON: return _failure("PATH_SECTION_LENGTH")
 		if not actual_points.is_empty() and Home.distance(actual_points.back(), projected.front()) > EPSILON: return _failure("PATH_UNSAFE")
 		section.points = projected
 		section.from = projected.front().duplicate(true)
@@ -141,31 +151,82 @@ static func _number(value: Variant) -> bool:
 static func _failure(code: String) -> Dictionary:
 	return {"ok": false, "code": code, "quarry_id": "", "points": [], "sections": []}
 
-static func _split(points: Array) -> Array:
-	var sections: Array = []
-	var section_points: Array = [points.front().duplicate(true)]
-	var remaining: float = SECTION_LENGTH
+static func _ground_polyline(points: Array, anchor: Dictionary, ground: Callable, safe_edge: Callable) -> Array:
+	var result: Array = [points.front().duplicate(true)]
+	var total: float = 0.0
 	for index in range(points.size() - 1):
-		var start: Dictionary = points[index]
-		var finish: Dictionary = points[index + 1]
+		var length: float = _arc_length(points[index], points[index + 1])
+		var count: int = maxi(1, ceili((length - EPSILON) / GROUND_SPACING))
+		if count > 120: return []
+		for sample in range(1, count + 1):
+			var point: Dictionary = _interpolate(points[index], points[index + 1], float(sample) / count)
+			var hit: Dictionary = _project(point, anchor, ground)
+			if hit.is_empty(): return []
+			var distance: float = _arc_length(result.back(), hit.position)
+			if distance <= EPSILON: continue
+			if safe_edge.call(result.back(), hit.position) != true: return []
+			total += distance
+			if total > MAX_LENGTH + EPSILON or result.size() >= MAX_GROUND_POINTS: return []
+			result.append(hit.position.duplicate(true))
+	return result
+
+static func _split_ground(points: Array, anchor: Dictionary, ground: Callable, safe_edge: Callable) -> Array:
+	var sections: Array = []
+	var part: Array = [points.front().duplicate(true)]
+	var used: float = 0.0
+	for index in range(1, points.size()):
+		var finish: Dictionary = points[index]
+		var start: Dictionary = part.back()
 		var length: float = _arc_length(start, finish)
-		while length > remaining + EPSILON:
-			var boundary: Dictionary = _interpolate(start, finish, remaining / length)
-			section_points.append(boundary)
-			sections.append({"from": section_points.front(), "to": boundary, "length": SECTION_LENGTH, "points": section_points})
-			section_points = [boundary.duplicate(true)]
-			start = boundary
+		while length > EPSILON:
+			if sections.size() >= int(MAX_LENGTH): return []
+			var remaining: float = SECTION_LENGTH - used
+			if length <= remaining + EPSILON:
+				part.append(finish.duplicate(true))
+				used += length
+				if used >= SECTION_LENGTH - EPSILON:
+					sections.append(_section(part, used))
+					part = [finish.duplicate(true)]
+					used = 0.0
+				break
+			var boundary: Dictionary = _ground_boundary(start, finish, remaining, anchor, ground, safe_edge)
+			if boundary.is_empty(): return []
+			part.append(boundary.point)
+			used += float(boundary.length)
+			if absf(used - SECTION_LENGTH) > EPSILON: return []
+			sections.append(_section(part, used))
+			part = [boundary.point.duplicate(true)]
+			used = 0.0
+			start = boundary.point
 			length = _arc_length(start, finish)
-			remaining = SECTION_LENGTH
-		section_points.append(finish.duplicate(true))
-		remaining -= length
-		if remaining <= EPSILON:
-			sections.append({"from": section_points.front(), "to": section_points.back(), "length": SECTION_LENGTH - remaining, "points": section_points})
-			section_points = [finish.duplicate(true)]
-			remaining = SECTION_LENGTH
-	if section_points.size() > 1:
-		sections.append({"from": section_points.front(), "to": section_points.back(), "length": SECTION_LENGTH - remaining, "points": section_points})
+	if used > EPSILON:
+		sections.append(_section(part, used))
 	return sections
+
+static func _section(points: Array, length: float) -> Dictionary:
+	return {"from": points.front().duplicate(true), "to": points.back().duplicate(true), "length": length, "points": points}
+
+static func _ground_boundary(start: Dictionary, finish: Dictionary, distance: float, anchor: Dictionary, ground: Callable, safe_edge: Callable) -> Dictionary:
+	var low: float = 0.0
+	var high: float = 1.0
+	var best: Dictionary = {}
+	var best_length: float = 0.0
+	# Every candidate is an actual ground hit. Retain the lower side so a
+	# section cannot exceed its metre; a floor jump must converge or reject.
+	for _iteration in range(BOUNDARY_STEPS):
+		var fraction: float = (low + high) * 0.5
+		var hit: Dictionary = _project(_interpolate(start, finish, fraction), anchor, ground)
+		if hit.is_empty(): return {}
+		var length: float = _arc_length(start, hit.position)
+		if length > distance:
+			high = fraction
+		else:
+			low = fraction
+			best = hit.position.duplicate(true)
+			best_length = length
+			if distance - length <= EPSILON * 0.25: break
+	if best.is_empty() or best_length <= EPSILON or distance - best_length > EPSILON * 0.5 or safe_edge.call(start, best) != true: return {}
+	return {"point": best, "length": best_length}
 
 ## Double-precision canonical spherical arc with radial height change, including
 ## face seams; no large global Vector3 is used for a small local distance.
