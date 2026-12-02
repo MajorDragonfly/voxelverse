@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "command": [
+    "/tmp/voxelverse-validation-editor-t4n2yauj/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/actual-old-project-copy",
+    "--script",
+    "/workspace/scratch/c2e0ac7bb64f/run9-old-field1-prepared/field1-reader-probe.gd",
+    "--",
+    "--protected-primary",
+    "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/isolated-user/actual-field2-primary.json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 120,
+  "wall_seconds": 3.915,
+  "log_sha256": "f07a95f588a1a60dc11b1a85b3477af77493e7e8da02b2bd0dd5243b88ba1b07",
+  "actual_primary_source": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/plow-old-field-reader-primary.json",
+  "actual_compatible_backup_source": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/plow-old-field-reader-compatible.json",
+  "original_slot_sha256": {
+    "primary": "8f27bb1eaec8ae7ecb016825c1fc764870ed1d105ce62847c91147e6c9070e15",
+    "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+  },
+  "after_slot_sha256": {
+    "primary": "8f27bb1eaec8ae7ecb016825c1fc764870ed1d105ce62847c91147e6c9070e15",
+    "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+  },
+  "old_project_copy": "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/actual-old-project-copy",
+  "original_cache_unchanged": true,
+  "copied_source_unchanged": true,
+  "recovered_helper_inputs_unchanged": true,
+  "recovered_helper_inputs": {
+    "path": "/workspace/scratch/c2e0ac7bb64f/run9-recovered/old-field1-prepared",
+    "files": 4,
+    "manifest_sha256": "7c708b89be036b781b475cae50912fae97f66c5b9e73c98a0a83e2d769ecad52",
+    "scope": "Actually recovered prepared helper dependencies only; no local historical positive-archive verification claim."
+  },
+  "native_manifest_unchanged": true,
+  "foreign_godot_observed": false,
+  "native_manifest_sha256": "247607e4c54b588a9463936af31a6c30bbaf8af2a37833c28fca87ac54f902f1",
+  "harness_sha256": "03a79f4a3ad62ea130fdc78d0effd90abff2ba04d61b6af98b706613e5b06906",
+  "probe_sha256": "88668835f581d797ad2d344a7b336889ce42f31caae10f3490be637ad63884af",
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/isolated-user",
+  "native_userdata": {
+    "source_profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user",
+    "files": 2386,
+    "bytes": 34493933,
+    "manifest_before": "native-userdata-before.json",
+    "manifest_after": "native-userdata-after.json",
+    "manifest_sha256": "e2faf45b02a3a22175f9de54160f1c33fedbd994086ca5c912bf494834702720",
+    "copy_exact_before_slot_override": true,
+    "original_profile_unchanged": true
+  },
+  "scope": "Actual unchangedf688/b255 Field1 source/cache copied from frozen reader; complete authentic CURRENT successful native420 userdata and RegionStore, real Field2 primary and actual compatible pre-plow backup bytes. Actual old SaveGameService must first load the compatible backup, then refuse newer primary load/fallback/write, import no protected-attempt state, emit zero protected-attempt game_loaded signals and preserve both byte streams. Frozen checkout/cache, copied source, successful native originals and actually recovered prepared helper dependencies stay immutable. No local historical positive-archive verification claim.",
+  "source_identity": {
+    "start": {
+      "commit": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+      "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+      "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8"
+    },
+    "end": {
+      "commit": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+      "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+      "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8"
+    },
+    "reusable": true
+  }
+}

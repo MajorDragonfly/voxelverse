@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 225,
+  "revision": 226,
   "paused": false,
   "intake_since_utc": "2026-12-02T03:37:06Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "pr": 302,
-      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred. Run9 actual cold UI proof43.636s PASS/publicBuildNext/pause/doublecancel/physicalreturn/commonSAVE retains1paidreceipt3stone; fullarchivebbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 bound. CurrentfullNativePath3/420 active ae2436 public/local90a78 treec025 source47f281; outcomeUNVERIFIED. PR301exact841 source6 CI failedactualfield_plow_world_test420.251timeout/raw8d4c87844e269221f485748cfb856ab2af3f63e1e61f7e6d62d3b48252c6a5c6; weatherholdandresumemarkersPASS, exactlaterwaitunderdiagnosis/noassumption. No merges. ACTUAL NativePath3 PASS190.387/420 originalsource90a78/c025/47f stable/all10081physical/raw41b8b53acdf9d8902073879230b11a6f65663684ddb0c9f7284413dbfba2efdb/fouractual1920DEENdrawviews. Genuinefullcorridor4paidsections/cancelrecovery/partialcold/completedreload/future9guard/actualwholeintervalwalking1.20 tested. Notyetmerged/olderVillage7readerpending/PCandfullM10open. ActualolderVillage7reader PASS3.622/120 atpublic0e975/764472/4a8a, genuineNative3fullprofile1867files30023717B exactcopy/originalunchanged, actualcompatiblebackupFIRSTload thenVillage8primaryrefusesload/save0signals/bothbytesunchanged/raw ee4b0bac76c4b23e5f7a613093abcb891dface99d2f6b2f05a2b2eb7349e43a5. D4headless1 exact841/34c/ee8 currentfailedCIcounter/420 nowactive withfullauthenticchildlogs retained; outcomeUNVERIFIED. ACTUALD4exactheadlesscounterPASS293.392/420 current841/34c/ee8/reusable/all10065physical; raw0436e4b77e1f5d9bbedae02122e6d890047106e93ce93d92e723c80949a056f2 actual8cells/cold/reload/noerrors; unchangedCInegative420remainsseparatelydocumented, causeNOTproven/noenginebudgetorproductionchanges. NativeD4fourfreshviewsnext; current301officialfailedgateNOTwaived. CompleteNative3positiveoriginals05d00d23/12329646B1882members andactualolderVillage7readeroriginalsc601edcb/10196657B1893members durablybound. RootvisuallyinspectedALL4fresh1920DEENPNGs; currentpathUIreadable, ENcommonGermanstatusfootergapM10open. CurrentexactD4native1/420 underalllocks/display294 active, scopeUNVERIFIEDuntilresult, head841/34c/ee8. Nochanges/gatewaivers/merges.",
+      "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:51:36Z",
+      "updated_at": "2026-12-02T03:55:14Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1632,7 +1632,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "ActualD4headless420 diagnosis with retained authentic cold childlogs; true olderVillage7reader/nativeD4/Field1reader then currentofficialgates+reviews+orderedintegration. NativePath190.387PASS exactae2436/c025/47f.",
+      "next_step": "BindcompleteD4originals; reusecurrentCI302 thenretryONLYfailed301CIwhenneeded, merge301and302onlyaftercurrent4gates/up-to-date/dependencies/reviews. InparallelimplementconfirmedM7epochentry withrealphase2runtime and version-protected save/restart, no automaticM8unlock.",
       "stage_test_case": "Current heads8410424/0e7c1bb; freshphysicalsource+pinned4.6.3 actualFach; fullNative1quarryprofileCOPY→readonlycoldcert120 all<=1m unchangedEPS; ordinarywholepathbuild/cancel/save/nativecold/allsections/physicalwalking/futureguard/4DEENviews420; oldVillage7reader120. D4actualweather/meal/freeworkerregressions +native420; currentofficialCI adopted, no duplicatefullsuite.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -2089,6 +2089,175 @@
           ],
           "source": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
           "proof": "195modelcases/sharedmeals plus actualheadless293.392 strictweather/freeworker/coldfullPASS; officialCIstillnotwaived"
+        },
+        "d4_native": {
+          "passed": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_seconds": 344.875,
+          "timeout_seconds": 420,
+          "command": [
+            "/tmp/voxelverse-validation-editor-0jsjouw4/Godot_v4.6.3-stable_linux.x86_64",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+            "--rendering-method",
+            "gl_compatibility",
+            "--resolution",
+            "1280x720",
+            "--audio-driver",
+            "Dummy",
+            "--script",
+            "res://tests/field_plow_world_test.gd",
+            "--",
+            "--capture",
+            "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/captures"
+          ],
+          "errors": false,
+          "log_sha256": "b7e50909f04dac5c358eb1b7c5190c19e0531f827921dabf3917342e66226782",
+          "all_tracked_physical_after": true,
+          "tracked_count": 10065,
+          "images": {
+            "plow-partial-de": {
+              "bytes": 614727,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "eabeb7a4c8adfdd2d2b6f55b3dd1cde886cd0cedd29d2ce48f7d843e5cda6e55"
+            },
+            "plow-partial-en": {
+              "bytes": 626958,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "2014cafe9e27d71309398af04f9ddd6c4aabe6b4323e6c1be7a8b1332ce9489b"
+            },
+            "plow-complete-de": {
+              "bytes": 617025,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "8821f7bf84a2f6121ae104e439c3cfb07e1b814705eb96ddacf5a16837993793"
+            },
+            "plow-complete-en": {
+              "bytes": 629498,
+              "size": [
+                1920,
+                1080
+              ],
+              "sha256": "68535d12e932c06955d1237ce605861d1f8572ac4bea6b2dfca1bfe6fe1adf36"
+            }
+          },
+          "native_views": {
+            "plow-partial-de": {
+              "body_fingerprint": "d53eb0f62c804f6620bb3cf30faa01f4ed0327c6f564204bd1e8ff767b14af69",
+              "actual_native_draws": 4
+            },
+            "plow-partial-en": {
+              "body_fingerprint": "d53eb0f62c804f6620bb3cf30faa01f4ed0327c6f564204bd1e8ff767b14af69",
+              "actual_native_draws": 4
+            },
+            "plow-complete-de": {
+              "body_fingerprint": "0d3df7c171940cbbe8c075e2d55a092ce5116dae63e629d94e9840b6d6583ad2",
+              "actual_native_draws": 4
+            },
+            "plow-complete-en": {
+              "body_fingerprint": "0d3df7c171940cbbe8c075e2d55a092ce5116dae63e629d94e9840b6d6583ad2",
+              "actual_native_draws": 5
+            }
+          },
+          "profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user",
+          "reuse_import": {
+            "manifest": "/workspace/scratch/c2e0ac7bb64f/run9-d4-focused/results.json",
+            "sha256": "22b2ffc00d55cdf766a6f1e6204137c0ec6cbf0ffcf16ce0f139e8b128584aae",
+            "source_manifest_sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+          },
+          "wrapper_sha256": "f29f8a05025b156d06ad6909ac2f76aa65033871be91d1d17c9f498bef5ce151",
+          "scope": "Actual current D4 native whole-playthrough from genuine unchanged schema6 profile; ordinary paid implement, actual draught taming and pair physical partial, weather hold/resume, paused owner free-worker selection, actual blocked animal and failed-D2 rollback, real cold save/restart/completion, four fresh1920DEEN views within unchanged420s. Official CI/olderField1reader/merge/targetPC remain separate.",
+          "source_identity": {
+            "start": {
+              "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+              "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+              "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc"
+            },
+            "end": {
+              "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+              "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+              "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc"
+            },
+            "reusable": true
+          }
+        },
+        "d4_older_field1_reader": {
+          "passed": true,
+          "command": [
+            "/tmp/voxelverse-validation-editor-t4n2yauj/Godot_v4.6.3-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/actual-old-project-copy",
+            "--script",
+            "/workspace/scratch/c2e0ac7bb64f/run9-old-field1-prepared/field1-reader-probe.gd",
+            "--",
+            "--protected-primary",
+            "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/isolated-user/actual-field2-primary.json"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "timeout_seconds": 120,
+          "wall_seconds": 3.915,
+          "log_sha256": "f07a95f588a1a60dc11b1a85b3477af77493e7e8da02b2bd0dd5243b88ba1b07",
+          "actual_primary_source": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/plow-old-field-reader-primary.json",
+          "actual_compatible_backup_source": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/plow-old-field-reader-compatible.json",
+          "original_slot_sha256": {
+            "primary": "8f27bb1eaec8ae7ecb016825c1fc764870ed1d105ce62847c91147e6c9070e15",
+            "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+          },
+          "after_slot_sha256": {
+            "primary": "8f27bb1eaec8ae7ecb016825c1fc764870ed1d105ce62847c91147e6c9070e15",
+            "backup": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e"
+          },
+          "old_project_copy": "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/actual-old-project-copy",
+          "original_cache_unchanged": true,
+          "copied_source_unchanged": true,
+          "recovered_helper_inputs_unchanged": true,
+          "recovered_helper_inputs": {
+            "path": "/workspace/scratch/c2e0ac7bb64f/run9-recovered/old-field1-prepared",
+            "files": 4,
+            "manifest_sha256": "7c708b89be036b781b475cae50912fae97f66c5b9e73c98a0a83e2d769ecad52",
+            "scope": "Actually recovered prepared helper dependencies only; no local historical positive-archive verification claim."
+          },
+          "native_manifest_unchanged": true,
+          "foreign_godot_observed": false,
+          "native_manifest_sha256": "247607e4c54b588a9463936af31a6c30bbaf8af2a37833c28fca87ac54f902f1",
+          "harness_sha256": "03a79f4a3ad62ea130fdc78d0effd90abff2ba04d61b6af98b706613e5b06906",
+          "probe_sha256": "88668835f581d797ad2d344a7b336889ce42f31caae10f3490be637ad63884af",
+          "profile": "/workspace/scratch/c2e0ac7bb64f/run9-field1-reader-acceptance/isolated-user",
+          "native_userdata": {
+            "source_profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-native1/isolated-user",
+            "files": 2386,
+            "bytes": 34493933,
+            "manifest_before": "native-userdata-before.json",
+            "manifest_after": "native-userdata-after.json",
+            "manifest_sha256": "e2faf45b02a3a22175f9de54160f1c33fedbd994086ca5c912bf494834702720",
+            "copy_exact_before_slot_override": true,
+            "original_profile_unchanged": true
+          },
+          "scope": "Actual unchangedf688/b255 Field1 source/cache copied from frozen reader; complete authentic CURRENT successful native420 userdata and RegionStore, real Field2 primary and actual compatible pre-plow backup bytes. Actual old SaveGameService must first load the compatible backup, then refuse newer primary load/fallback/write, import no protected-attempt state, emit zero protected-attempt game_loaded signals and preserve both byte streams. Frozen checkout/cache, copied source, successful native originals and actually recovered prepared helper dependencies stay immutable. No local historical positive-archive verification claim.",
+          "source_identity": {
+            "start": {
+              "commit": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+              "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+              "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8"
+            },
+            "end": {
+              "commit": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+              "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+              "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8"
+            },
+            "reusable": true
+          }
         }
       },
       "native_counterexample": {
@@ -2190,7 +2359,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:51:36Z",
+    "updated_at": "2026-12-02T03:55:14Z",
     "last_projection_revision": 205
   }
 }
