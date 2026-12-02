@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 273,
+  "revision": 274,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY PR303 current62c106/local247cfb/Treeb5a0/sourcef2d21:13 focused Fach checks+import PASS. Current actual CI backup22tests PASS incl old reference and3600-region closure. Genuine public M6 earning chain now ALL SIX transition facts true in phase1 Supply4 checkpoint8cd70d (136.407s). Native4 render-only countercase achieved live readiness42.959s/45 and actual synchronized1920x1080worlddraw44.597s; then external test wrong hidden HUD entry fails, so phase2 acceptance OPEN. Correcting external harness to real bound development-book key; no gameplay deadlines/criteria changed. D4PR301 current5b native355.357 and frozenField1reader4.443PASS; controlled failed-job CI retry attempt2 running. Path302ae native190.387/oldreader3.622PASS; depends301/main integration. No source merge this run; M10/Lars-PC167 open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:18:51Z",
+      "updated_at": "2026-12-02T06:19:04Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -4421,7 +4421,12 @@
           "failure": "External harness clicked the intentionally hidden creature-HUD OpenPlayerProgression button in tribe phase. Correct normal entry is actual open_development key binding. No dialog, no phase2, no screenshot acceptance.",
           "render_scope": "Existing native-bench convention: unobserved3D disabled; synchronized full3D for readiness and all captures. Continuous rendering / Lars-PC performance not accepted.",
           "source_cache_profile_unchanged": true,
-          "archive_pending": true
+          "archive_pending": false,
+          "archive_prefix": "history/USER-0007/m7-epoch-entry/run9/visible4-negative-originals/",
+          "archive_sha256": "324aa11776381d54aa375442a259e09592f7cbfdffe18eb224c6743bb9664fc3",
+          "archive_bytes": 12093875,
+          "archive_members": 3912,
+          "profile_files": 3880
         },
         "epoch_current62_ci": {
           "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
@@ -4591,7 +4596,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:18:51Z",
+    "updated_at": "2026-12-02T06:19:04Z",
     "last_projection_revision": 205
   }
 }
