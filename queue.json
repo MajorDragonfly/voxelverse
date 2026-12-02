@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 243,
+  "revision": 244,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3204,7 +3204,105 @@
           "actual_progress": "Publiccollectedstone→paidphysicallybuiltwell; actualwater6food4wood1stone1huts0 commonSave10saved. Protectedpaid8field/D2checked. FirstGDset_game_speed4wasunsupportednoop, actualnormalspeedused.",
           "original_failure": "RunnerpostprocessKeyError: provenance['end']['files']; SourceRun summary omits files into externalJSONL. Rawengine/profile/cache/sourceinventories/host retained; nonengine evidence reconstructionpending. NOoverallwrapperPASSclaim.",
           "source_head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
-          "next": "Correctexternalpostprocessorfromactualoriginals; coldcontinuegenuinewellprofileusingvalidpublic3speedandunchanged420guard; earnfoodwater/twohuts. No fakecounter/stock/pose."
+          "next": "ActualEarn2inprogresscoldloadingfullsavedEarn1profile; supportedpublic3speedandremainingwaterfood/twohuts, unchanged420. Originalwrappernegativepreserved; noengine rerunjustforpostprocessing.",
+          "recovery": {
+            "passed": true,
+            "status": "partial_checkpoint",
+            "wrapper_original_status": "failed_postprocess",
+            "recovered_postprocess": true,
+            "engine_exit_code": 0,
+            "engine_result": {
+              "failures": [],
+              "passed": true,
+              "test": "tribal_playtest"
+            },
+            "wall_seconds_from_original_host_boundaries": 105.86381125450134,
+            "timeout_seconds": 420,
+            "phase2_or_all_six_acceptance": false,
+            "source_recovery_assessment": {
+              "status": "actual_nonengine_recovery_check",
+              "historical_start": {
+                "schema": 1,
+                "status": "in_progress",
+                "source": {
+                  "available": true,
+                  "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+                  "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+                  "tracked_worktree_dirty": false,
+                  "index_sha256": "e0fe89edf232b6403b1bf3585319f6cfc6cca61ab0bde41852929a4da78a6968",
+                  "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+                  "complete": true,
+                  "file_count": 10089,
+                  "bytes": 922388434,
+                  "bytes_hashed": 922388434,
+                  "seconds": 4.6868
+                },
+                "manifest": {
+                  "path": "source-files-start.jsonl",
+                  "sha256": "67f2d486d0b87e24254ec75c2213e76da8a17d226ae022f647bd04250fb8abf9"
+                }
+              },
+              "historical_source_end_file_manifest_sha256": "67f2d486d0b87e24254ec75c2213e76da8a17d226ae022f647bd04250fb8abf9",
+              "historical_start_end_inventory_identical": true,
+              "current_fixed_git_readback": {
+                "head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+                "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+                "tracked_status": ""
+              },
+              "actual_physical_files_sha256_checked": 10089,
+              "actual_current_source_content_matches_historical_end": true,
+              "historical_original_SourceRun_returned_observations_summary_available": false,
+              "scope": "Original engine source content start/end manifests are exact and match current physical files and fixed clean Git. Does not invent the unsaved historical SourceRun return/mtime observations summary."
+            },
+            "source_recovery_assessment_sha256": "0dbf16519249628fa6362d7203dc4f703cee970639040688264b14e60448d090",
+            "original_source_observation_return_not_persisted": true,
+            "original_profile_unchanged": true,
+            "cache_unchanged": true,
+            "retained_profile_exact": true,
+            "profile": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-earn1/isolated-user",
+            "input_profile": "/workspace/scratch/c2e0ac7bb64f/run9-save9-10-verified2/isolated-user",
+            "partial": [
+              {
+                "all_six_proved": false,
+                "path": "user://saves/slot_d4_plow_checkpoint.json",
+                "reason": "real food/water buffer still in progress"
+              }
+            ],
+            "actual_saved_state": {
+              "slot": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-earn1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/saves/slot_d4_plow_checkpoint.json",
+              "sha256": "b6f260b47e2756b4f072490a539c838c940aadb4e5557ffa5d66c4842ed398bb",
+              "schema": 10,
+              "phase": 1,
+              "well_built": true,
+              "huts": 0,
+              "stock": {
+                "eggs": 0,
+                "fiber": 0,
+                "flint": 0,
+                "food": 4,
+                "milk": 0,
+                "stone": 1,
+                "water": 6,
+                "wood": 1
+              },
+              "project": {},
+              "protected_paid_field_and_d2": true
+            },
+            "log_sha256": "e52154a9d25a4a8dd11356557b3ac2c1074c05f61bf8af8bfb6fc6b0f4137c1b",
+            "original_runner_sha256": "6698d55127e66f0a6aca286d308b5f97f8f5caf42cdf7c999f703c17b371b6ed",
+            "executed_helper_sha256": "b2742abc6c92b0de299c554e4a7e546c5173c2fb75ed421d6afd8dea4b2233d1",
+            "recovery_script_sha256": "4a591a351a4649dd6ddb5065988e2110afa924fb6add716d64ca978e6259c38b",
+            "original_wrapper_failure": {
+              "wrapper_original_status": "failed_postprocess",
+              "reported_original_exception_excerpt": "KeyError: 'files'",
+              "reported_failing_expression": "physical=all((project/f['path']).is_file() for f in provenance['end']['files'])",
+              "reported_original_line": 94,
+              "source": "Root observed original exec result; this is an exact supplied exception excerpt, not a fabricated complete traceback.",
+              "full_original_traceback_preserved": true,
+              "traceback_sha256": "8eac50fb75fa4c6daa759d06c416b12ec8be5197c86f0e9bfb4dfbec49454a8e"
+            },
+            "scope": "Recovery from actual original raw engine success, saved partial primary, complete retained profile, immutable inputs/cache, exact historical start/end source contents and fresh physical/Git checks. Original wrapper DID fail after engine completion. No rerun, no invented historical SourceRun observation summary, no complete M6/phase2/fullM7 acceptance."
+          }
         }
       },
       "native_counterexample": {
@@ -3327,7 +3425,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:58:24Z",
+    "updated_at": "2026-12-02T05:02:36Z",
     "last_projection_revision": 205
   }
 }
