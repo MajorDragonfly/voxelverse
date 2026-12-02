@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "scope": "Actual cold-settle focused import/art and five affected consumer test originals PASS; not Native D4 acceptance, no full308-test/main plan acceptance.",
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+      "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+      "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+      "complete": true,
+      "file_count": 10065,
+      "bytes": 922222706,
+      "bytes_hashed": 922222706,
+      "seconds": 5.8023
+    },
+    "end": {
+      "available": true,
+      "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+      "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+      "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+      "complete": true,
+      "file_count": 10065,
+      "bytes": 922222706,
+      "bytes_hashed": 922222706,
+      "seconds": 1.3067
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+      }
+    },
+    "observations": [
+      {
+        "after": "import",
+        "source": {
+          "available": true,
+          "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+          "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+          "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+          "complete": true,
+          "file_count": 10065,
+          "bytes": 922222706,
+          "bytes_hashed": 922222706,
+          "seconds": 1.3257
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "focused",
+        "source": {
+          "available": true,
+          "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+          "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+          "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+          "complete": true,
+          "file_count": 10065,
+          "bytes": 922222706,
+          "bytes_hashed": 922222706,
+          "seconds": 1.3548
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "focused field acceptance finished",
+        "source": {
+          "available": true,
+          "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+          "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+          "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+          "complete": true,
+          "file_count": 10065,
+          "bytes": 922222706,
+          "bytes_hashed": 922222706,
+          "seconds": 1.3067
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "run_manifest": {
+    "passed": true,
+    "source": {
+      "schema": 1,
+      "start": {
+        "available": true,
+        "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+        "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+        "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+        "complete": true,
+        "file_count": 10065,
+        "bytes": 922222706,
+        "bytes_hashed": 922222706,
+        "seconds": 5.8023
+      },
+      "end": {
+        "available": true,
+        "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+        "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+        "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+        "complete": true,
+        "file_count": 10065,
+        "bytes": 922222706,
+        "bytes_hashed": 922222706,
+        "seconds": 1.3067
+      },
+      "status": "stable",
+      "reusable": true,
+      "manifests": {
+        "start": {
+          "path": "source-files-start.jsonl",
+          "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+        },
+        "end": {
+          "path": "source-files-end.jsonl",
+          "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+        }
+      },
+      "observations": [
+        {
+          "after": "import",
+          "source": {
+            "available": true,
+            "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+            "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+            "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+            "complete": true,
+            "file_count": 10065,
+            "bytes": 922222706,
+            "bytes_hashed": 922222706,
+            "seconds": 1.3257
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        },
+        {
+          "after": "focused",
+          "source": {
+            "available": true,
+            "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+            "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+            "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+            "complete": true,
+            "file_count": 10065,
+            "bytes": 922222706,
+            "bytes_hashed": 922222706,
+            "seconds": 1.3548
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        },
+        {
+          "after": "focused field acceptance finished",
+          "source": {
+            "available": true,
+            "commit": "afcdece69e85a53c127b02db052ef81b40514a9d",
+            "tree": "6f76b24a7afdf63f274c49741506d4210b1e43ac",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "524b2646ea0dacff5891fb3d1b3440d74755679553a5ed866410eec4c82a23f3",
+            "source_sha256": "895a49c8b14c20e8c4892118729458906aeaeb6f216c50e5eea44c1e21ebe61b",
+            "complete": true,
+            "file_count": 10065,
+            "bytes": 922222706,
+            "bytes_hashed": 922222706,
+            "seconds": 1.3067
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        }
+      ],
+      "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+    },
+    "phases": [
+      {
+        "phase": "import",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common/tools/validate_godot.py",
+          "--godot",
+          "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+          "--project",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common",
+          "--skip-main",
+          "--tests",
+          "--output",
+          "/workspace/scratch/c2e0ac7bb64f/run6-plow-cold-settle-focused/import"
+        ],
+        "started_unix": 1796169791.5898802,
+        "owned_process_group": 58,
+        "exit_code": 0,
+        "ended_unix": 1796169810.8307207,
+        "inner_passed": true,
+        "inner_source_reusable": true,
+        "passed": true
+      },
+      {
+        "phase": "focused",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common/tools/validate_godot.py",
+          "--godot",
+          "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+          "--project",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common",
+          "--skip-main",
+          "--skip-import",
+          "--tests",
+          "field_plow_test",
+          "cultivated_field_test",
+          "domestication_campaign_test",
+          "save_participants_test",
+          "village_work_snapshot_test",
+          "--output",
+          "/workspace/scratch/c2e0ac7bb64f/run6-plow-cold-settle-focused/focused"
+        ],
+        "started_unix": 1796169812.170407,
+        "owned_process_group": 923,
+        "exit_code": 0,
+        "ended_unix": 1796169883.3441064,
+        "inner_passed": true,
+        "inner_source_reusable": true,
+        "passed": true
+      }
+    ],
+    "tests": [
+      "field_plow_test",
+      "cultivated_field_test",
+      "domestication_campaign_test",
+      "save_participants_test",
+      "village_work_snapshot_test"
+    ],
+    "wrapper_sha256": "49db4e4caa5af2aac5ab5f0777384543d2ef0dd5dbddf1493148d55fb7d300fc",
+    "scope": "Original180s fresh import/art120s once, then explicit registered shared-work/save/migration/collection/equipment consumers with original runner deadlines. Full conservative308-test/main plan remains integration work."
+  },
+  "files": [
+    {
+      "path": "run6-cold-settle-source-proof/physical-restoration.json",
+      "bytes": 1464208,
+      "sha256": "ca28352cd04255c4f682c6d70c88a4405d9c46cdf3cfa5662f7878b6ae055727"
+    },
+    {
+      "path": "run6-cold-settle-source-proof/run-start.json",
+      "bytes": 681,
+      "sha256": "3c35f7471e0a6499d60975c2e571856e84ca753281d5dea3b3313af5f0fd5941"
+    },
+    {
+      "path": "run6-cold-settle-source-proof/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-cold-settle-source-proof/source-physical-summary.json",
+      "bytes": 582,
+      "sha256": "7b3edc974c5b31039924600f8494eaf0439ce3c64dddc9171582e2a26922955a"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/contracts.json",
+      "bytes": 3869,
+      "sha256": "b9938c8620aaef5a8a10fbf39a48e11fd8c07c75dfbd86b2528f31d8025359da"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/cultivated_field_test.log",
+      "bytes": 20536,
+      "sha256": "c666804ed58cb6d9c3f43efd92a16ecda0038a25069d9e9e0da954dd2376e0ab"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/domestication_campaign_test.log",
+      "bytes": 23985,
+      "sha256": "4a21623c3ecc65c3c14ce1fb44277b4eafb9497323f1173e1892c7d50ee030ff"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/field_plow_test.log",
+      "bytes": 18325,
+      "sha256": "fd38e7331c4557888fcc5be62d372b55b5288a342e33c140f0263b262e4b83a9"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/results.json",
+      "bytes": 12936,
+      "sha256": "d429e6f171c7bb15d19d88c98ea4108acc4c930facd885f6dc403ed7d099b625"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/run-owner.json",
+      "bytes": 48,
+      "sha256": "1c94afc7a7b066a8e61655b4a2eeff3a5a357b21c9ad7d63b1206fa7e5efb3e2"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/run-start.json",
+      "bytes": 681,
+      "sha256": "56d9c184a3367b66dca42f15608bdbaa5cddf76d2f81b8353d9c949e68cc4ffd"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/save_participants_test.log",
+      "bytes": 36220,
+      "sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/source_contracts.log",
+      "bytes": 168,
+      "sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused/village_work_snapshot_test.log",
+      "bytes": 18419,
+      "sha256": "ef92045b124a6a9e4970ebc82c300aa9a9786602caf702f87e3c28fc329d22e6"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/focused-helper.log",
+      "bytes": 3868,
+      "sha256": "b41752712f7e956da1015650e231e2deb701e87e6e631089f0a98c30c5c8bcab"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/contracts.json",
+      "bytes": 3869,
+      "sha256": "b9938c8620aaef5a8a10fbf39a48e11fd8c07c75dfbd86b2528f31d8025359da"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/import.log",
+      "bytes": 27273,
+      "sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/results.json",
+      "bytes": 8217,
+      "sha256": "069c3809512179e5ebc787ce9d6581317c46cdf13287d6b328adb8ece14ebb1e"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/run-owner.json",
+      "bytes": 47,
+      "sha256": "086ede84d97d71db822a9e098def123d3a92976253274579fa74067eb2696547"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/run-start.json",
+      "bytes": 681,
+      "sha256": "ce7fa3d23604b9757da6241bfe7e3a8e6da8225f3d76d044b0eda22bdfeb431b"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import/source_contracts.log",
+      "bytes": 168,
+      "sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/import-helper.log",
+      "bytes": 1915,
+      "sha256": "3acab03b2c1c453064563407e3f7c35dd223c5ab9bd6bf1031bec3a0af641f06"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/manifest.json",
+      "bytes": 6120,
+      "sha256": "4b155cb44a543cc30a9b4adbc4c60002669104919a524cb8503a06464fa77b84"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/run-start.json",
+      "bytes": 681,
+      "sha256": "1e2fefc68b87d6aa1e9c587d7794d18dda11b3ac6c7aeeadc8942503967c213e"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "25e5ee4a33af7b731e48014107b137f4f1c9f08799aa7f4e36745f7b3bbbb1af"
+    },
+    {
+      "path": "run6-plow-cold-settle-focused2-host.jsonl",
+      "bytes": 151184,
+      "sha256": "8d09ccc81ec2bd41150f81c27a7fe2e6d007f1d4fbb003de3c67ad05bb8929fb"
+    },
+    {
+      "path": "run6-plow-focused.py",
+      "bytes": 4344,
+      "sha256": "49db4e4caa5af2aac5ab5f0777384543d2ef0dd5dbddf1493148d55fb7d300fc"
+    }
+  ]
+}

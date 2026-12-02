@@ -1,0 +1,51 @@
+{
+  "archive": "run6-plow-cold-settle-focused-originals.tar.gz",
+  "bytes": 3684726,
+  "sha256": "87f9719853149b3e7549ba62cdae5024508aff3eeddfc4e3b32307ead23c1fff",
+  "files_count": 34,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-cold-settle-focused-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "a3a1c9209cc703e5434afc1fee6b93d291dfa811e6acf0a71a36d70094ab1a55",
+      "git_blob_sha": "c7cecf5d22e31b0ea47f6417805ae4970a060ead"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-cold-settle-focused-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "f0a9a439066494a49d6722aac3d1be3ea5072128a2a825928108d5223bcb1c60",
+      "git_blob_sha": "305b0ca23f27032c42c4e58a8e9f0ba5571ad8c2"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-cold-settle-focused-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "6a5b8e3c1ba12fcbcbbd25b1d742b0f6c972ceccb7cec9d6dadbbac261ac5e33",
+      "git_blob_sha": "1d3f08a66fac46c55709314121ce41253d4689c8"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-cold-settle-focused-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "6e0c0dce311f42bc4bf8e874a4ba1f2de2e2b16f918fabeb967ec273737242c4",
+      "git_blob_sha": "fe3117b8bd64424ce40e3d5c9ec97e6a0c9584cd"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-cold-settle-focused-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "4bd77d299e6edae210911f420d64308be562164238778dffcfa3687121f1ec7c",
+      "git_blob_sha": "1fe11de6a8a34ab4d87af1e1ae3ff9c4a60c84f0"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-cold-settle-focused-originals-parts/part-06.bin",
+      "bytes": 184726,
+      "sha256": "08a84efd2a9078e198a5d7323236687faf71cd632c374250da64e19eab2f0f86",
+      "git_blob_sha": "0537373ee14601ca6211ed6d844d636e6bb4fd6d"
+    }
+  ],
+  "scope": "Actual cold-settle focused import/art and five affected consumer test originals PASS; not Native D4 acceptance, no full308-test/main plan acceptance."
+}
