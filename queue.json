@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 218,
+  "revision": 219,
   "paused": false,
   "intake_since_utc": "2026-12-02T02:56:36Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "pr": 302,
-      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred.",
+      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine. Run9matchedactualgeometryfulloriginalsarchiveSHA8f74fe7c2d28c95ef6efafefb609fe64c33fa9c8a3d14fd9f5ab10549aa2d4b6 8,010,909B/1594members source0e7/946/c26, originalNative1immutable. StartingfirstcurrentfullNativePath2/420 underall3locks/privateauthdisplay291; allarchiveCPU/largeIOidle; nativeproofnotyetassumed. RepairedUIFachfulloriginalsarchivedSHA9e97eda21ed6b90a4c84ba8766c1abf76ef2fd2cb5f4f4e573e55d82f4ee96e6 1,025,387B. CurrentnativeUIcounterexample120next usesgenuineNative2fullprofileCOPY/1paidsection/3stone, samepageactualpublicclicks+physicalcancelreturn/publicsave/twofreshDEENviews, no fullNative3acceptanceinferred. Run9 actual cold UI proof43.636s PASS/publicBuildNext/pause/doublecancel/physicalreturn/commonSAVE retains1paidreceipt3stone; fullarchivebbaa212d81c8f2cc668be450442448cddbb2b9690e02ed17d1ddc1b1c88f89d3 bound. CurrentfullNativePath3/420 active ae2436 public/local90a78 treec025 source47f281; outcomeUNVERIFIED. PR301exact841 source6 CI failedactualfield_plow_world_test420.251timeout/raw8d4c87844e269221f485748cfb856ab2af3f63e1e61f7e6d62d3b48252c6a5c6; weatherholdandresumemarkersPASS, exactlaterwaitunderdiagnosis/noassumption. No merges.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:31:46Z",
+      "updated_at": "2026-12-02T03:32:52Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1632,7 +1632,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof.",
+      "next_step": "Finish actual NativePath3 and true older Village7 reader; isolate PR301 actual420s timeout from full artifact; fix concretecause, actual D4 native/oldField1reader, resolve reviews/currentofficial4gates then orderedintegration.",
       "stage_test_case": "Current heads8410424/0e7c1bb; freshphysicalsource+pinned4.6.3 actualFach; fullNative1quarryprofileCOPY→readonlycoldcert120 all<=1m unchangedEPS; ordinarywholepathbuild/cancel/save/nativecold/allsections/physicalwalking/futureguard/4DEENviews420; oldVillage7reader120. D4actualweather/meal/freeworkerregressions +native420; currentofficialCI adopted, no duplicatefullsuite.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1991,7 +1991,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:31:46Z",
+    "updated_at": "2026-12-02T03:32:52Z",
     "last_projection_revision": 205
   }
 }
