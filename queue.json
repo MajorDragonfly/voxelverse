@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 271,
+  "revision": 272,
   "paused": false,
-  "intake_since_utc": "2026-12-02T05:30:34Z",
+  "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
       "pr": 303,
-      "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13FachPASS; actualgenuineSave9→10+separatecold7.205PASS. NewD4PR3015b0aba exactnative355.357/420andfrozenField1reader4.443/120PASS, fulloriginalarchivesbound; currentofficial2gatesgreen/remainingCIpending, nomerge. Path302aeactualnative190.387+reader3.622PASS, depends301/retarget/newgates. GenuineM6Earn1publicwell+water6saved/enginePASS butoriginalwrapperKeyErrorpreservedandrecoveredwithoutengine. Earn2coldcontinuedfullprofileactual258.891/420EXIT0/partial: well+TWOpaidphysicallybuilthuts, food12water12, source/cache/originalprofileunchanged, protectedpaid8field/D2retained. Pythonwrapperversionuncertaintyexplicit, actualGDstable/3speed/engineproof separate. Nextgenuineprofessions/gardenregrowth/neighbor/allresident180ssupply; sixfacts/visibleconfirmedphase2+coldstillOPEN. USER5PC167/M10unchanged.",
+      "checkpoint": "M7-EPOCH-ENTRY PR303 current62c106/local247cfb/Treeb5a0/sourcef2d21:13 focused Fach checks+import PASS. Current actual CI backup22tests PASS incl old reference and3600-region closure. Genuine public M6 earning chain now ALL SIX transition facts true in phase1 Supply4 checkpoint8cd70d (136.407s). Native4 render-only countercase achieved live readiness42.959s/45 and actual synchronized1920x1080worlddraw44.597s; then external test wrong hidden HUD entry fails, so phase2 acceptance OPEN. Correcting external harness to real bound development-book key; no gameplay deadlines/criteria changed. D4PR301 current5b native355.357 and frozenField1reader4.443PASS; controlled failed-job CI retry attempt2 running. Path302ae native190.387/oldreader3.622PASS; depends301/main integration. No source merge this run; M10/Lars-PC167 open.",
       "blocker": null,
-      "updated_at": "2026-12-02T05:47:32Z",
+      "updated_at": "2026-12-02T06:18:14Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "BindcompleteD4originals; reusecurrentCI302 thenretryONLYfailed301CIwhenneeded, merge301and302onlyaftercurrent4gates/up-to-date/dependencies/reviews. InparallelimplementconfirmedM7epochentry withrealphase2runtime and version-protected save/restart, no automaticM8unlock.",
+      "next_step": "Parse frozen V8 keyboard-book harness, actual native public DE cancel / EN failed-filesystem writer rollback / fresh confirm / separate cold phase2 within unchanged120/45/420 guards. After positive, actual frozen Save9 reader refusal and ordinary phase2 production+save/restart. Reuse PR301 attempt2CI; integrate dependencies only current four official gates/reviews/up-to-date.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4409,6 +4409,19 @@
             "members": 3901,
             "full_profile": 3880
           }
+        },
+        "epoch_visible_native4": {
+          "passed": false,
+          "output": "run9-epoch-native4",
+          "source_head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+          "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+          "seconds": 48.3,
+          "readiness_seconds": 42.959,
+          "synchronized_full3d_seconds": 44.597,
+          "failure": "External harness clicked the intentionally hidden creature-HUD OpenPlayerProgression button in tribe phase. Correct normal entry is actual open_development key binding. No dialog, no phase2, no screenshot acceptance.",
+          "render_scope": "Existing native-bench convention: unobserved3D disabled; synchronized full3D for readiness and all captures. Continuous rendering / Lars-PC performance not accepted.",
+          "source_cache_profile_unchanged": true,
+          "archive_pending": true
         }
       },
       "native_counterexample": {
@@ -4563,7 +4576,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:09:08Z",
+    "updated_at": "2026-12-02T06:18:14Z",
     "last_projection_revision": 205
   }
 }
