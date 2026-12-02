@@ -3,6 +3,7 @@ const Technology = preload("res://world/tribe/medieval_technology.gd")
 const StorageLedger = preload("res://world/tribe/medieval_storage_ledger.gd")
 const TribalProgression = preload("res://core/progression/tribal_progression.gd")
 const TribePanel = preload("res://ui/tribe/tribe_panel.gd")
+const NeighborRuntime = preload("res://world/tribe/neighbors/neighbor_runtime.gd")
 const COLD_FILE: String = "user://medieval-storage-cold.json"
 
 class StateStub extends Node:
@@ -98,6 +99,14 @@ func _run() -> void:
 	_expect(Work.eat(migration, worker, []), "Regular meal path did not consume stocked food")
 	StorageLedger.observe(migration, before_meal.stock)
 	_expect(StorageLedger.totals(migration) == {"deliveries": 1, "withdrawals": 1}, "Real delivery and withdrawal were not each recorded once")
+	var trade_before: Dictionary = migration.duplicate(true)
+	var trade_stock: Dictionary = migration.stock.duplicate(true)
+	migration.stock.wood -= 1
+	NeighborRuntime.record_trade_withdrawal(migration, trade_stock)
+	_expect(migration.economy.technology.storage.withdrawals.wood == 1 and StorageLedger.totals(migration) == {"deliveries": 1, "withdrawals": 2}, "Neighbor trade pickup did not record its real wood withdrawal")
+	migration.clear()
+	migration.merge(trade_before, true)
+	_expect(StorageLedger.totals(migration) == {"deliveries": 1, "withdrawals": 1}, "Failed trade rollback retained a Storage ledger withdrawal")
 	var progress := TribalProgression.new()
 	progress.data.awards["sustained_supply"] = {"village_id": migration.id}
 	_expect(progress.has_milestone("sustained_supply", migration.id) and not progress.has_milestone("sustained_supply", "different-settlement"), "Durable supply prerequisite was not settlement-bound")

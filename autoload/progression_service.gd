@@ -443,7 +443,7 @@ func get_development_path() -> Dictionary:
 func record_tribal_work(before: Dictionary, actor_id: String, producer: Node) -> void:
 	var state := get_node("/root/GameState")
 	var controller := get_tree().get_first_node_in_group(&"tribe_controller")
-	if controller == null or producer != controller or int(state.current_phase) != 1 or not controller.is_active() or is_behavior_transaction_active():
+	if controller == null or producer != controller or int(state.current_phase) not in [1, 2] or not controller.is_active() or is_behavior_transaction_active():
 		return
 	var result: Dictionary = _tribal.observe(before, controller.village(), actor_id, controller.village_body(), state.campaign.data, int(state.current_phase))
 	_publish_tribal_result(result)

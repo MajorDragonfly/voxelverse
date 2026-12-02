@@ -82,6 +82,7 @@ func _run() -> void:
 	_expect(not model.economy_progress(village)["supply"]["met"], "Previous-window consumption counted after a shortage")
 	var description: Dictionary = Epoch.describe(campaign, "15838", 1, 2, {"supply": {"met": true, "text": ""}, "professions": {"met": true, "text": ""}})
 	_expect(not description["available"] and not description["implemented"], "All economy goals bypassed the missing medieval runtime")
+	_phase_two_supply_receipts()
 	# Future nested schemas must reach the save service's overwrite protection.
 	var future: Dictionary = model.export_state()
 	future["villages"][village["id"]]["economy"]["schema"] = Evidence.SCHEMA + 1
@@ -96,6 +97,57 @@ func _run() -> void:
 	_expect(model.export_state()["schema"] == Tribal.SCHEMA and _evidence().is_empty() and model.export_state()["awards"] == legacy["awards"], "Migration lost points or invented economic work")
 	print(JSON.stringify({"test": "tribal_economy_progress", "passed": failures.is_empty(), "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _phase_two_supply_receipts() -> void:
+	var late := Tribal.new()
+	var first: Dictionary = village.duplicate(true)
+	first.stock.water += 3
+	first.economy.produced.water += 3
+	var first_body: Dictionary = body.duplicate(true)
+	first_body.tribe = first
+	late.observe_supply(first, first_body, campaign, 2, 0.1)
+	_supply_everyone(late, first, first_body)
+	var first_result: Dictionary = late.observe_supply(first, first_body, campaign, 2, 180.0)
+	_expect(first_result.rewards.size() == 1 and late.has_milestone("sustained_supply", first.id), "Phase-two settlement could not finish its real sustained-supply prerequisite: %s" % str(late.export_state()))
+	var second: Dictionary = first.duplicate(true)
+	second.id = str(first.id) + ":second"
+	second.stock.food += 3
+	second.economy.produced.food += 3
+	second.stock.water += 3
+	second.economy.produced.water += 3
+	var second_body: Dictionary = body.duplicate(true)
+	second_body.tribe = second
+	second_body["_settlement_id"] = second.id
+	late.observe_supply(second, second_body, campaign, 2, 0.1)
+	_supply_everyone(late, second, second_body)
+	var second_result: Dictionary = late.observe_supply(second, second_body, campaign, 2, 180.0)
+	_expect(second_result.rewards.is_empty() and late.has_milestone("sustained_supply", second.id) and late.wallet().earned.social == 3, "Second supplied settlement lacked its own prerequisite or repaid campaign points: %s" % str(late.export_state()))
+	_expect(Tribal.validate(late.export_state()).is_empty(), "Multiple settlement supply receipts produced an invalid save")
+	if not late.export_state().awards.has("sustained_supply"):
+		return
+	var legacy: Dictionary = late.export_state()
+	legacy.schema = 3
+	legacy.awards.sustained_supply.erase("village_ids")
+	var restored := Tribal.new()
+	_expect(restored.import_state(legacy) and restored.has_milestone("sustained_supply", first.id) and not restored.has_milestone("sustained_supply", second.id), "Legacy supply receipt did not migrate without inventing a second settlement")
+
+func _supply_everyone(progress: Variant, target: Dictionary, target_body: Dictionary) -> void:
+	for index: int in range(target.members.size()):
+		target.members[index].profession = "provider"
+		target.members[index].order = Economy.JOB_ORDER.provider
+		target.members[index].paused_order = ""
+		target.members[index].hunger = 39.0
+		var before: Dictionary = target.duplicate(true)
+		target.members[index].hunger = 70.0
+		target.stock.food -= 1
+		target.meals += 1
+		progress.observe(before, target, target.members[index].id, target_body, campaign, 2)
+		target.members[index].hydration = 39.0
+		before = target.duplicate(true)
+		target.members[index].hydration = 70.0
+		target.stock.water -= 1
+		target.economy.drinks += 1
+		progress.observe(before, target, target.members[index].id, target_body, campaign, 2)
 
 func _evidence() -> Dictionary:
 	return model.export_state()["villages"][village["id"]]["economy"]

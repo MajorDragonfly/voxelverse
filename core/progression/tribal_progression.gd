@@ -5,7 +5,7 @@ const Rules = preload("res://core/progression/behavior_catalog.gd")
 const Tribe = preload("res://world/tribe/tribe_state.gd")
 const EconomyProgress = preload("res://core/progression/tribal_economy_progress.gd")
 const Neighbor = preload("res://world/tribe/neighbors/neighbor_state.gd")
-const SCHEMA: int = 3
+const SCHEMA: int = 4
 const COUNTERS: Array[String] = ["delivered", "meals", "tools", "huts", "garden"]
 const MILESTONES: Dictionary = {
 	"neighbor_help": {"name": "Gute Nachbarn", "description": "Mindestens zwei Bewohner liefern gemeinsam 6 Nahrung und 4 Holz an eine Nachbarfraktion deiner Spezies. Deren Bewohner stellen die Unterkunft fertig.", "points": 3},
@@ -38,6 +38,9 @@ func import_state(value: Dictionary) -> bool:
 	if not validate(value).is_empty():
 		return false
 	data = value.duplicate(true)
+	if int(data["schema"]) < 4 and data["awards"].has("sustained_supply"):
+		var legacy: Dictionary = data["awards"]["sustained_supply"]
+		legacy["village_ids"] = [legacy["village_id"]]
 	data["schema"] = SCHEMA
 	for entry: Dictionary in data["villages"].values():
 		if not entry.has("economy"):
@@ -100,7 +103,7 @@ func goals() -> Array[Dictionary]:
 ## before/after must enclose ONE resident's arrived work step. A UI action is not evidence.
 func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dictionary, campaign: Dictionary, phase: int) -> Dictionary:
 	var rejected: Dictionary = {"changed": false, "rewards": []}
-	if phase != 1 or before.get("id") != after.get("id") or not _village_problem(before, body, campaign).is_empty() or not _village_problem(after, body, campaign).is_empty():
+	if phase not in [1, 2] or before.get("id") != after.get("id") or not _village_problem(before, body, campaign).is_empty() or not _village_problem(after, body, campaign).is_empty():
 		return rejected
 	if not data["campaign_id"].is_empty() and not matches_campaign(campaign):
 		return rejected
@@ -141,6 +144,14 @@ func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dict
 		EconomyProgress.observe_work(entry["economy"], before, after, previous, member)
 		if EconomyProgress.progress(entry["economy"], after)["professions"]["met"]:
 			completed.append("working_professions")
+	if phase == 2:
+		if original == entry:
+			return rejected
+		data["campaign_id"] = campaign["id"]
+		data["species_id"] = campaign["player_species_id"]
+		data["faction_id"] = campaign["player_faction_id"]
+		data["villages"][id] = entry
+		return {"changed": true, "rewards": []}
 	var cargo: String = previous["cargo"]
 	if not cargo.is_empty() and member["cargo"].is_empty() and int(after["delivered"]) == int(before["delivered"]) + 1 and int(after["delivered"]) > int(entry["cursors"]["delivered"]) and int(after["stock"].get(cargo, 0)) == int(before["stock"].get(cargo, 0)) + 1:
 		entry["cursors"]["delivered"] = int(after["delivered"])
@@ -191,17 +202,30 @@ func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dict
 ## Called once per active simulation step, after the village has updated.
 func observe_supply(village: Dictionary, body: Dictionary, campaign: Dictionary, phase: int, delta: float) -> Dictionary:
 	var result: Dictionary = {"changed": false, "rewards": []}
-	if phase != 1 or not is_finite(delta) or delta <= 0.0 or not EconomyProgress.supported(village) or not _village_problem(village, body, campaign).is_empty() or not matches_campaign(campaign):
+	if phase not in [1, 2] or not is_finite(delta) or delta <= 0.0 or not EconomyProgress.supported(village) or not _village_problem(village, body, campaign).is_empty() or not matches_campaign(campaign):
 		return result
-	# Work observations own the resident identities and initialize from real counters.
 	var entry: Dictionary = data["villages"].get(village["id"], {})
-	if entry.is_empty() or entry.get("economy", {}).is_empty():
-		return result
-	result["changed"] = EconomyProgress.tick(entry["economy"], village, delta)
-	if EconomyProgress.progress(entry["economy"], village)["supply"]["met"] and not data["awards"].has("sustained_supply"):
-		data["awards"]["sustained_supply"] = {"village_id": village["id"]}
+	if entry.is_empty():
+		entry = _supply_entry(village)
+		data["campaign_id"] = campaign["id"]
+		data["species_id"] = campaign["player_species_id"]
+		data["faction_id"] = campaign["player_faction_id"]
+		data["villages"][village["id"]] = entry
 		result["changed"] = true
-		result["rewards"].append({"ok": true, "phase": 1, "track": "social", "amount": 3, "outcome": "sustained_supply", "available": wallet()["available"]["social"]})
+	elif entry.get("economy", {}).is_empty():
+		return result
+	result["changed"] = EconomyProgress.tick(entry["economy"], village, delta) or result["changed"]
+	if EconomyProgress.progress(entry["economy"], village)["supply"]["met"] and not has_milestone("sustained_supply", village["id"]):
+		var first: bool = not data["awards"].has("sustained_supply")
+		if first:
+			data["awards"]["sustained_supply"] = {"village_id": village["id"], "village_ids": [village["id"]]}
+		else:
+			if not data["awards"]["sustained_supply"].has("village_ids"):
+				data["awards"]["sustained_supply"]["village_ids"] = [data["awards"]["sustained_supply"]["village_id"]]
+			data["awards"]["sustained_supply"]["village_ids"].append(village["id"])
+		result["changed"] = true
+		if first:
+			result["rewards"].append({"ok": true, "phase": 1, "track": "social", "amount": 3, "outcome": "sustained_supply", "available": wallet()["available"]["social"]})
 	return result
 
 func economy_progress(village: Dictionary) -> Dictionary:
@@ -210,7 +234,17 @@ func economy_progress(village: Dictionary) -> Dictionary:
 
 func has_milestone(id: String, village_id: String) -> bool:
 	var receipt: Variant = data.get("awards", {}).get(id)
-	return receipt is Dictionary and receipt.get("village_id") == village_id
+	if not receipt is Dictionary:
+		return false
+	return village_id in receipt.get("village_ids", [receipt.get("village_id", "")])
+
+static func _supply_entry(village: Dictionary) -> Dictionary:
+	var entry: Dictionary = {"body_id": village["body_id"], "members": [], "cursors": {}, "deliveries": {}, "food": {}, "fed": {}, "project": {}, "economy": EconomyProgress.create(village)}
+	for resident: Dictionary in village["members"]:
+		entry["members"].append(resident["id"])
+	for counter: String in COUNTERS:
+		entry["cursors"][counter] = int(village.get(counter, 0))
+	return entry
 
 func observe_neighbor(before: Dictionary, after: Dictionary, village: Dictionary, campaign: Dictionary, phase: int) -> Dictionary:
 	var result: Dictionary = {"changed": false, "rewards": []}
@@ -311,6 +345,15 @@ static func validate(value: Variant) -> String:
 		var award: Variant = value["awards"][id]
 		if not MILESTONES.has(id) or not award is Dictionary or not value["villages"].has(award.get("village_id", "")):
 			return "Ungültiger Stammesverdienst."
+		if id == "sustained_supply" and int(value["schema"]) >= 4:
+			var villages: Variant = award.get("village_ids")
+			if not villages is Array or villages.is_empty() or villages.size() > 128 or villages[0] != award["village_id"]:
+				return "Ungültiger Versorgungsnachweis."
+			var unique_villages: Dictionary = {}
+			for village_id: Variant in villages:
+				if not village_id is String or not value["villages"].has(village_id) or unique_villages.has(village_id) or value["villages"][village_id].get("economy", {}).is_empty():
+					return "Ungültiger Versorgungsnachweis."
+				unique_villages[village_id] = true
 		if id in ["sustained_supply", "working_professions"]:
 			if int(value["schema"]) < 2 or value["villages"][award["village_id"]].get("economy", {}).is_empty():
 				return "Wirtschaftserfolg ohne Nachweis."

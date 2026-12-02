@@ -6,6 +6,7 @@ const Home = preload("res://world/home_group/home_group_state.gd")
 const Companion = preload("res://world/home_group/home_companion.gd")
 const Assembly = preload("res://creatures/editor/creature_assembly_blueprint_v7.gd")
 const Props = preload("res://world/tribe/village_visuals.gd")
+const StorageLedger = preload("res://world/tribe/medieval_storage_ledger.gd")
 var controller: Node
 var actors: Dictionary = {}
 var props: Node3D
@@ -163,6 +164,9 @@ func start_aid_result() -> Dictionary:
 func start_trade() -> bool:
 	return start_trade_result().ok
 
+static func record_trade_withdrawal(village: Dictionary, before_stock: Dictionary) -> void:
+	StorageLedger.observe(village, before_stock)
+
 func start_trade_result() -> Dictionary:
 	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
 		return _publish(Model.result(false, "neighbor.unavailable"))
@@ -176,6 +180,7 @@ func start_trade_result() -> Dictionary:
 	var village_before: Dictionary = controller.village().duplicate(true)
 	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected)
 	if not outcome.ok: return _publish(outcome)
+	record_trade_withdrawal(controller.village(), village_before.stock)
 	controller._transaction = true
 	var saved: bool = controller._saves.save_now()
 	controller._transaction = false
