@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 154,
+  "revision": 155,
   "paused": false,
   "intake_since_utc": "2026-12-01T23:46:14Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/d4-plow-recovered-20261201",
       "basis_sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
-      "head_sha": "fe89e04aff9b44c2611778db7e3b8ea3369e4b3c",
+      "head_sha": "cbe8375b10ea550464ab21bbd23129066edbb99b",
       "pr": null,
-      "checkpoint": "M6/M7workbench/tools/freight PR299+M7FIELDPR300ACTUALLYmain. PR300full67/fourofficialgates accepted exactf688, mergedfecb830 withTreeb255 andbothparentsexactverified. CurrentD4fe89/efd stillUNACCEPTED Native4paidcraft+tamePASS/soil0phase0approachfail; targetedsavedcontinuationnext. USER7overall/M10/targetPCopen.",
+      "checkpoint": "M6/M7workbench/tools/freight PR299+M7FIELDPR300ACTUALLYmain. PR300full67/fourofficialgates accepted exactf688, mergedfecb830 withTreeb255 andbothparentsexactverified. CurrentD4fe89/efd stillUNACCEPTED Native4paidcraft+tamePASS/soil0phase0approachfail; targetedsavedcontinuationnext. USER7overall/M10/targetPCopen. D4coldloadactual15physicssec diagnosed animalfloorfalse/velocityzero: ground gate prevented owned animal gravity. Runtime+23fix cbe8375/Tree6f76b24, localafcdece/full10065files0missing/source895a49. Real gravity settling before anysoil credit; UNVERIFIEDnewruntime. Native4warmapproach failure remains separate.",
       "blocker": null,
-      "updated_at": "2026-12-01T23:54:33Z",
+      "updated_at": "2026-12-02T00:02:31Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1564,7 +1564,7 @@
           }
         }
       ],
-      "next_step": "Targetedgeometry/route/arrivaldiagnosis onTRUEsavedNative4checkpoint withcompletedpaidplow+tamedpausedbinding (0soil); retainFULLsupport+exactpartialprimary/PLOW_CHECKPOINT. No fabricatedpositions/stock/time. Root_walkalreadyboundedfinalsegment; Campaign.headingalreadyreturnsfinalheading. Requireevidencebeforemovementfix. Continueactualfutureversion/oldreader independentlyasappropriate. All45/90/420guardsretained; noNative/gameplaymergeacceptance.",
+      "next_step": "Actual pinnedGodot current import/affected consumers, then same genuine Native4 c8a696 primary +ff647 checkpoint in pristine probe2 profile; observe actual gravity/floor/route/soil, preserve 120s limit. No D4 acceptance until real complete/cold/save/future/priorReader and official gates.",
       "stage_test_case": "ÖffentlicherWerkzeugbau→Gartenbau→Werkbank/Equip→cultivateGUI→echteBewegung/Teilfläche→Pause/Save/echterNeustart→Fortsetzen/8Zellen→keinOffline-/Doppelbonus;ModellFar/Stock/Exklusivität/FehlschreibRollback;echteralter6Readerverweigertreal7Primaryvorreal6Backup.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
@@ -1896,7 +1896,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261201-1944-c2e0-2p7dg8c",
     "last_handoff_at": "2026-12-01T19:28:41Z",
-    "updated_at": "2026-12-01T23:54:33Z",
+    "updated_at": "2026-12-02T00:02:31Z",
     "last_projection_revision": 153
   }
 }
