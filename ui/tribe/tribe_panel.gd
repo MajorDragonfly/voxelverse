@@ -18,6 +18,7 @@ const Economy = preload("res://world/tribe/village_economy.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
 const InventoryView = preload("res://world/tribe/village_inventory_view.gd")
 const Neighbors = preload("res://ui/tribe/neighbor_panel.gd")
+var _path_controls: VBoxContainer
 var _plow_controls: VBoxContainer
 var _neighbors: VBoxContainer
 
@@ -535,6 +536,7 @@ func refresh() -> void:
 	var data: Dictionary = controller.village()
 	if data.is_empty():
 		return
+	if is_instance_valid(_path_controls): _path_controls.refresh(data)
 	if is_instance_valid(_plow_controls): _plow_controls.refresh()
 	_construction.refresh(data)
 	_resource_area.refresh(data)
@@ -1088,3 +1090,11 @@ func add_plow_extension(control: VBoxContainer) -> void:
 	_plow_controls = control
 	control.name = "FieldPlow"
 	_work_page.add_child(control)
+
+func add_path_extension(control: VBoxContainer) -> void:
+	_path_controls = control
+	control.name = "LocalFootpath"
+	# A four-second section must share a page with its actual pause/cancel
+	# controls. Keep one construction owner and put the next action beside it.
+	_build_page.add_child(control)
+	_build_page.move_child(control, _construction.get_index() + 1)

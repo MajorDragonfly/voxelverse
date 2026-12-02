@@ -8552,3 +8552,111 @@ msgstr "Wähle ein eigenes, lebendes Zugtier einer fremden Art. Lass es diesem B
 
 msgid "PLOW_HARNESS"
 msgstr "Dieses Tier hat derzeit keine verfügbaren Geschirrhalterungen."
+
+msgid "LOCAL_PATH_TITLE"
+msgstr "Weg zum Steinbruch"
+
+msgid "PATH_BUILD_NEXT"
+msgstr "Nächsten Wegabschnitt bauen"
+
+msgid "PATH_HINT"
+msgstr "Wähle einen freien Bewohner. Der Weg folgt der sicheren Verbindung vom Lager zum vorhandenen Steinbruch."
+
+msgid "PATH_SECTION_COST"
+msgstr "{stone} Stein · {seconds} s Arbeit pro Abschnitt"
+
+msgid "PATH_PROGRESS"
+msgstr "{completed}/{total} Abschnitte fertig"
+
+msgid "PATH_NOT_STARTED"
+msgstr "Die Verbindung wird beim ersten Bauauftrag geprüft."
+
+msgid "PATH_CONSTRUCTION_HINT"
+msgstr "Pausiere oder beende den laufenden Abschnitt über die Baustellensteuerung."
+
+msgid "PATH_UNAVAILABLE"
+msgstr "Dieser Wegauftrag ist derzeit nicht verfügbar."
+
+msgid "PATH_INACTIVE"
+msgstr "Kehre ins aktive Dorf zurück und setze das Spiel fort."
+
+msgid "PATH_SELECT_ONE"
+msgstr "Wähle genau einen Bewohner."
+
+msgid "PATH_GROUND"
+msgstr "Der Bewohner braucht sicheren, geladenen Boden."
+
+msgid "PATH_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen. Der vorige Stand bleibt erhalten."
+
+msgid "PATH_NEEDS_QUARRY"
+msgstr "Baue zuerst einen erreichbaren Steinbruch."
+
+msgid "PATH_QUARRY"
+msgstr "Baue zuerst einen erreichbaren Steinbruch."
+
+msgid "PATH_BUSY"
+msgstr "Bewohner oder Baustelle ist belegt. Beende zuerst den laufenden Auftrag."
+
+msgid "PATH_MATERIAL"
+msgstr "Ein gemeinsames Steinwerkzeug und ein eingelagerter Stein sind nötig."
+
+msgid "PATH_COMPLETE"
+msgstr "Alle Wegabschnitte sind fertig."
+
+msgid "PATH_STARTED"
+msgstr "Der Bewohner bringt einen Stein zum nächsten Abschnitt und baut ihn aus."
+
+msgid "PATH_CHANGED"
+msgstr "Die sichere Verbindung hat sich geändert. Der bezahlte Weg bleibt erhalten."
+
+msgid "PATH_UNCERTIFIED"
+msgstr "Zwischen Lager und Steinbruch fehlt eine durchgehende sichere Verbindung."
+
+msgid "PATH_NO_ROUTE"
+msgstr "Zwischen Lager und Steinbruch fehlt eine durchgehende sichere Verbindung."
+
+msgid "PATH_ENDPOINTS"
+msgstr "Zwischen Lager und Steinbruch fehlt eine durchgehende sichere Verbindung."
+
+msgid "PATH_UNSAFE"
+msgstr "Die Verbindung braucht freien, trockenen und geladenen Boden."
+
+msgid "PATH_LENGTH"
+msgstr "Die sichere Verbindung darf höchstens zwölf Meter lang sein."
+
+msgid "PATH_SECTION_LENGTH"
+msgstr "Dieser Abschnitt lässt sich hier nicht sicher anlegen."
+
+msgid "PATH_USE_CONTROLS"
+msgstr "Nutze den Wegbau für neue Abschnitte und die Baustellensteuerung zum Pausieren, Fortsetzen oder Abbrechen."
+
+msgid "PATH_SECTION_FINISHED"
+msgstr "Wegabschnitt fertig. Der nächste Abschnitt braucht einen neuen Bauauftrag."
+
+msgid "PATH_ACTIVITY"
+msgstr "Baut einen Wegabschnitt"
+
+msgid "PATH_COMMAND"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_GEOMETRY"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_DISCONNECTED"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_CONTRACT"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_PROJECT"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_WORKER"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_RECEIPTS"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
+
+msgid "PATH_MISSING"
+msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."

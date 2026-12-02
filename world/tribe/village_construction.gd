@@ -34,7 +34,13 @@ static func command(data: Dictionary, action: String) -> Dictionary:
 	if current == "recovering": return {"ok": false, "code": "CONSTRUCTION_RECOVERING"}
 	if action == "pause" or action == "resume":
 		var wanted: String = "paused" if action == "pause" else "active"
-		if current == wanted: return {"ok": false, "code": "CONSTRUCTION_UNCHANGED"}
+		var resumed_owner: bool = false
+		if action == "resume" and project.kind == Housing.Path.KIND:
+			for worker: Dictionary in data.members:
+				if worker.id == project.get("resident_id") and worker.order == "wait":
+					worker.order = Housing.Path.KIND
+					resumed_owner = true
+		if current == wanted and not resumed_owner: return {"ok": false, "code": "CONSTRUCTION_UNCHANGED"}
 		project.control = {"schema": SCHEMA, "state": wanted}
 		return {"ok": true, "code": "CONSTRUCTION_PAUSED" if wanted == "paused" else "CONSTRUCTION_RESUMED"}
 	var problem: String = cancellation_problem(data)
@@ -48,6 +54,11 @@ static func command(data: Dictionary, action: String) -> Dictionary:
 		data.stock[kind] += refunded[kind]
 		project.materials[kind] = 0
 	project.control = {"schema": SCHEMA, "state": "recovering", "refunded": refunded}
+	if project.kind == Housing.Path.KIND:
+		# A suspended owner must physically return its paid material on cancel.
+		# Keeping order=wait would bypass both recovery targeting and steps.
+		for worker: Dictionary in data.members:
+			if worker.id == project.get("resident_id") and worker.order == "wait": worker.order = Housing.Path.KIND
 	if _all_returned(project):
 		_finish(data)
 		return {"ok": true, "code": "CONSTRUCTION_RECOVERED"}
@@ -91,9 +102,10 @@ static func _all_returned(project: Dictionary) -> bool:
 
 static func _finish(data: Dictionary) -> void:
 	var kind: String = data.project.kind
+	var path_owner: String = str(data.project.get("resident_id", "")) if kind == Housing.Path.KIND else ""
 	for member: Dictionary in data.members:
-		if member.order == kind:
-			member.order = Economy.JOB_ORDER[member.profession]
+		if member.order == kind or member.id == path_owner:
+			member.order = "wait" if kind == Housing.Path.KIND else Economy.JOB_ORDER[member.profession]
 			member.stage = "return" if member.cargo != "" else "outbound"
 		if member.get("paused_order", "") == kind: member.paused_order = ""
 	data.project = {}

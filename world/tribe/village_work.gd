@@ -16,7 +16,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	# completion can also reset other workers and invalidate all far routes.
 	var order: String = effective_order(data, member)
 	var building: bool = not data.project.is_empty() and data.project.kind == order \
-		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS or order == Model.Field.Plow.KIND)
+		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS or order == Model.Field.Plow.KIND or order == Model.Path.KIND)
 	var recovering: bool = Model.Construction.state(data.project) == "recovering" and member.construction_id != ""
 	var before: Dictionary = data.duplicate()
 	before.members = data.members.duplicate()
@@ -27,6 +27,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 		before[Model.Equipment.FIELD] = data[Model.Equipment.FIELD].duplicate(true)
 	if (order == "cultivate" or order == Model.Field.Plow.KIND or Model.Field.PlowBinding.bound(data, str(member.id))) and data.has(Model.Field.FIELD):
 		before[Model.Field.FIELD] = data[Model.Field.FIELD].duplicate(true)
+	if Model.Path.active(data): before[Model.Path.FIELD] = data[Model.Path.FIELD].duplicate(true)
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
 	if data.economy.has(Economy.LocalSources.FIELD):
@@ -78,6 +79,7 @@ static func prepare(data: Dictionary, member: Dictionary, delta: float) -> void:
 
 static func target(data: Dictionary, member: Dictionary) -> Variant:
 	var order: String = effective_order(data, member)
+	if order == Model.Path.KIND and Model.Path.active(data) and not Model.Path.bound(data, str(member.id)): return
 	if Model.Equipment.bound(data, str(member.id)): return data.anchor
 	if order == "wait": return member.position
 	if member.construction_id != "": return data.anchor if Model.Construction.state(data.project) == "recovering" else data.project.entrance
@@ -101,6 +103,7 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 
 static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array, joint: Dictionary = {}) -> void:
 	var order: String = effective_order(data, member)
+	if order == Model.Path.KIND and Model.Path.active(data) and not Model.Path.bound(data, str(member.id)): return
 	if Model.Field.PlowBinding.bound(data, str(member.id)):
 		if Model.Field.PlowBinding.active(data, str(member.id)) and member.stage in ["meal", "drink"]:
 			# The runtime physically brings only the handler to the warehouse.
@@ -182,7 +185,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		if eat(data, member, effects) if order == "feed" else drink(data, member, effects):
 			effects.append({"kind": "changed"})
 		member["order"] = "wait"
-	elif order in Model.COSTS or order in Economy.STATIONS or order == Model.Field.Plow.KIND:
+	elif order in Model.COSTS or order in Economy.STATIONS or order == Model.Field.Plow.KIND or order == Model.Path.KIND:
 		var project: Dictionary = data["project"]
 		if project.is_empty() or project["kind"] != order:
 			if member["order"] != "build":
@@ -206,6 +209,9 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 				return
 			if not Housing.supplied(project) or Home.distance(member["position"], project["entrance"]) > 3.0:
 				return
+		if order == Model.Path.KIND:
+			Model.Path.advance(data, member, delta, rate, effects, joint)
+			return
 		project["progress"] = minf(20.0, float(project["progress"]) + delta * rate)
 		if float(project["progress"]) >= float(Model.WORK.get(order, 15.0)):
 			if order == Model.Field.Plow.KIND:

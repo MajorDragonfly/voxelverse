@@ -1,5 +1,6 @@
 extends VBoxContainer
 ## Stable project controls; every mutation delegates to the village writer.
+const LocalPath = preload("res://world/tribe/local_path_model.gd")
 const Construction = preload("res://world/tribe/village_construction.gd")
 const Details = preload("res://ui/tribe/construction_details_view.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
@@ -75,7 +76,8 @@ func refresh(data: Dictionary) -> void:
 	var recovering: bool = view.state == "recovering"
 	var status: String = Text.text("CONSTRUCTION_STATE_" + str(view.state).to_upper())
 	_title.text = Text.format_text("CONSTRUCTION_TITLE", {"name": Text.text(Presentation.PROJECTS.get(view.kind, "TRIBE_COMMAND")), "state": status})
-	_progress.value = float(_project.progress) / float(Model.WORK.get(view.kind, 15.0)) * 100.0
+	var work_seconds: float = LocalPath.WORK_SECONDS if view.kind == LocalPath.KIND else float(Model.WORK.get(view.kind, 15.0))
+	_progress.value = float(_project.progress) / work_seconds * 100.0
 	var returned: int = 0
 	var required: int = 0
 	var lines: PackedStringArray = [Text.format_text("CONSTRUCTION_WORKERS", {"count": view.workers, "blocked": view.blocked})]
@@ -94,6 +96,7 @@ func refresh(data: Dictionary) -> void:
 	var unavailable: bool = not controller.is_active()
 	_pause.text = Text.text("CONSTRUCTION_RESUME" if view.state == "paused" else "CONSTRUCTION_PAUSE")
 	_pause.disabled = unavailable or recovering
+	_assign.visible = view.kind != LocalPath.KIND
 	_assign.text = Text.text("CONSTRUCTION_ASSIGN")
 	_assign.disabled = unavailable or controller.selected.is_empty()
 	_cancel.text = Text.text("CONSTRUCTION_CONFIRM_CANCEL" if _confirming else "CONSTRUCTION_CANCEL")

@@ -1,5 +1,6 @@
 extends RefCounted
 const PlowBinding = preload("res://world/tribe/field_plow_binding.gd")
+const Path = preload("res://world/tribe/local_path_model.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Freight = preload("res://world/tribe/transport/freight_ledger.gd")
 ## Village-only economy. No species, ownership, taming or animal production here.
@@ -151,7 +152,7 @@ static func recovery_reserved(data: Dictionary, kind: String) -> int:
 
 static func personal_spent(data: Dictionary, kind: String) -> int:
 	# One resource budget for personal recipes and the garden-owned implement.
-	var total: int = EquipmentBinding.reserved(data, kind) + PlowBinding.spent(data, kind)
+	var total: int = EquipmentBinding.reserved(data, kind) + PlowBinding.spent(data, kind) + (Path.paid_stone(data) if kind == "stone" else 0)
 	for item: Dictionary in data.get("resident_equipment", {}).get("items", {}).values():
 		total += int(EquipmentBinding.Recipes.definition(str(item.get("recipe_id", ""))).get("inputs", {}).get(kind, 0))
 	return total

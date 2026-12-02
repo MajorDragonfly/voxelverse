@@ -2,6 +2,7 @@ extends RefCounted
 ## Soil work belongs to the existing garden, never to a second food inventory.
 ## Cell addresses and IDs derive from its unchanged deposit; only work is saved.
 const Home = preload("res://world/home_group/home_group_state.gd")
+const Path = preload("res://world/tribe/local_path_model.gd")
 const Binding = preload("res://world/tribe/resident_equipment_binding.gd")
 const FIELD: String = "cultivated_field"
 const Plow = preload("res://world/tribe/field_plow_model.gd")
@@ -57,7 +58,7 @@ static func preflight(data: Dictionary, member: Dictionary, allow_blocked: bool 
 	if not data.get("anchor") is Dictionary or int(data.get("garden", 0)) != 1: return "FIELD_NEEDS_GARDEN"
 	if not equipped(data, str(member.get("id", ""))): return "FIELD_NEEDS_TOOL"
 	if data.get("project", {}).get("kind") == Plow.KIND or not PlowBinding.draught(data).is_empty(): return "FIELD_BUSY"
-	if Binding.bound(data, str(member.get("id", ""))) or member.get("cargo", "") != "" or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or (member.get("blocked", false) and not allow_blocked): return "FIELD_BUSY"
+	if Path.bound(data, str(member.get("id", ""))) or Binding.bound(data, str(member.get("id", ""))) or member.get("cargo", "") != "" or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or (member.get("blocked", false) and not allow_blocked): return "FIELD_BUSY"
 	for other: Dictionary in data.members:
 		if other.order == "cultivate" and other.id != member.id: return "FIELD_BUSY"
 	if data.has(FIELD) and next_cell(data) < 0: return "FIELD_COMPLETE"
@@ -67,7 +68,7 @@ static func install(data: Dictionary) -> void:
 	if data.has(FIELD): return
 	data[FIELD] = {"schema": LEGACY_SCHEMA, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
 	# Older binaries must refuse this save before considering an older backup.
-	data.schema = VILLAGE_SCHEMA
+	data.schema = maxi(int(data.get("schema", 0)), VILLAGE_SCHEMA)
 
 static func target(data: Dictionary, member: Dictionary) -> Variant:
 	var index: int = next_cell(data)
@@ -128,7 +129,7 @@ static func validate(data: Dictionary) -> String:
 			if member.order == "cultivate" or member.get("paused_order", "") == "cultivate": return "Feldauftrag ohne Feldvertrag."
 		return "Fehlender Feldvertrag." if data.get("schema") == VILLAGE_SCHEMA else ""
 	var value: Variant = data[FIELD]
-	if data.get("schema") != VILLAGE_SCHEMA or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != (4 if value.get("schema") == SCHEMA else 2) or (value.get("schema") != LEGACY_SCHEMA and value.get("schema") != SCHEMA) or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
+	if (data.get("schema") != VILLAGE_SCHEMA and data.get("schema") != 8) or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != (4 if value.get("schema") == SCHEMA else 2) or (value.get("schema") != LEGACY_SCHEMA and value.get("schema") != SCHEMA) or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
 	var plow_problem: String = Plow.validate(data)
 	if not plow_problem.is_empty(): return plow_problem
 	for seconds: Variant in value.work:

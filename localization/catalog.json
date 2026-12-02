@@ -14256,6 +14256,186 @@
       "key": "PLOW_HARNESS",
       "de": "Dieses Tier hat derzeit keine verfügbaren Geschirrhalterungen.",
       "en": "This animal has no available harness mounts right now."
+    },
+    {
+      "key": "LOCAL_PATH_TITLE",
+      "de": "Weg zum Steinbruch",
+      "en": "Quarry footpath"
+    },
+    {
+      "key": "PATH_BUILD_NEXT",
+      "de": "Nächsten Wegabschnitt bauen",
+      "en": "Build next path section"
+    },
+    {
+      "key": "PATH_HINT",
+      "de": "Wähle einen freien Bewohner. Der Weg folgt der sicheren Verbindung vom Lager zum vorhandenen Steinbruch.",
+      "en": "Select an idle resident. The path follows the safe connection from storage to the existing quarry."
+    },
+    {
+      "key": "PATH_SECTION_COST",
+      "de": "{stone} Stein · {seconds} s Arbeit pro Abschnitt",
+      "en": "{stone} stone · {seconds} s work per section"
+    },
+    {
+      "key": "PATH_PROGRESS",
+      "de": "{completed}/{total} Abschnitte fertig",
+      "en": "{completed}/{total} sections completed"
+    },
+    {
+      "key": "PATH_NOT_STARTED",
+      "de": "Die Verbindung wird beim ersten Bauauftrag geprüft.",
+      "en": "The connection is checked when you build the first section."
+    },
+    {
+      "key": "PATH_CONSTRUCTION_HINT",
+      "de": "Pausiere oder beende den laufenden Abschnitt über die Baustellensteuerung.",
+      "en": "Pause or cancel the current section through the construction controls."
+    },
+    {
+      "key": "PATH_UNAVAILABLE",
+      "de": "Dieser Wegauftrag ist derzeit nicht verfügbar.",
+      "en": "This path task is currently unavailable."
+    },
+    {
+      "key": "PATH_INACTIVE",
+      "de": "Kehre ins aktive Dorf zurück und setze das Spiel fort.",
+      "en": "Return to the active village and resume the game."
+    },
+    {
+      "key": "PATH_SELECT_ONE",
+      "de": "Wähle genau einen Bewohner.",
+      "en": "Select exactly one resident."
+    },
+    {
+      "key": "PATH_GROUND",
+      "de": "Der Bewohner braucht sicheren, geladenen Boden.",
+      "en": "The resident needs safe, loaded ground."
+    },
+    {
+      "key": "PATH_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen. Der vorige Stand bleibt erhalten.",
+      "en": "Saving failed. The previous state is preserved."
+    },
+    {
+      "key": "PATH_NEEDS_QUARRY",
+      "de": "Baue zuerst einen erreichbaren Steinbruch.",
+      "en": "Build a reachable quarry first."
+    },
+    {
+      "key": "PATH_QUARRY",
+      "de": "Baue zuerst einen erreichbaren Steinbruch.",
+      "en": "Build a reachable quarry first."
+    },
+    {
+      "key": "PATH_BUSY",
+      "de": "Bewohner oder Baustelle ist belegt. Beende zuerst den laufenden Auftrag.",
+      "en": "The resident or building site is busy. Finish the current task first."
+    },
+    {
+      "key": "PATH_MATERIAL",
+      "de": "Ein gemeinsames Steinwerkzeug und ein eingelagerter Stein sind nötig.",
+      "en": "A shared stone tool and one stored stone are required."
+    },
+    {
+      "key": "PATH_COMPLETE",
+      "de": "Alle Wegabschnitte sind fertig.",
+      "en": "All path sections are complete."
+    },
+    {
+      "key": "PATH_STARTED",
+      "de": "Der Bewohner bringt einen Stein zum nächsten Abschnitt und baut ihn aus.",
+      "en": "The resident is carrying one stone to build the next section."
+    },
+    {
+      "key": "PATH_CHANGED",
+      "de": "Die sichere Verbindung hat sich geändert. Der bezahlte Weg bleibt erhalten.",
+      "en": "The safe connection has changed. The paid path is preserved."
+    },
+    {
+      "key": "PATH_UNCERTIFIED",
+      "de": "Zwischen Lager und Steinbruch fehlt eine durchgehende sichere Verbindung.",
+      "en": "There is no continuous safe connection between storage and the quarry."
+    },
+    {
+      "key": "PATH_NO_ROUTE",
+      "de": "Zwischen Lager und Steinbruch fehlt eine durchgehende sichere Verbindung.",
+      "en": "There is no continuous safe connection between storage and the quarry."
+    },
+    {
+      "key": "PATH_ENDPOINTS",
+      "de": "Zwischen Lager und Steinbruch fehlt eine durchgehende sichere Verbindung.",
+      "en": "There is no continuous safe connection between storage and the quarry."
+    },
+    {
+      "key": "PATH_UNSAFE",
+      "de": "Die Verbindung braucht freien, trockenen und geladenen Boden.",
+      "en": "The connection needs clear, dry, loaded ground."
+    },
+    {
+      "key": "PATH_LENGTH",
+      "de": "Die sichere Verbindung darf höchstens zwölf Meter lang sein.",
+      "en": "The safe connection must be no longer than twelve metres."
+    },
+    {
+      "key": "PATH_SECTION_LENGTH",
+      "de": "Dieser Abschnitt lässt sich hier nicht sicher anlegen.",
+      "en": "This section cannot be built safely here."
+    },
+    {
+      "key": "PATH_USE_CONTROLS",
+      "de": "Nutze den Wegbau für neue Abschnitte und die Baustellensteuerung zum Pausieren, Fortsetzen oder Abbrechen.",
+      "en": "Use the path controls for new sections and the construction controls to pause, resume or cancel."
+    },
+    {
+      "key": "PATH_SECTION_FINISHED",
+      "de": "Wegabschnitt fertig. Der nächste Abschnitt braucht einen neuen Bauauftrag.",
+      "en": "Path section complete. Start another build task for the next section."
+    },
+    {
+      "key": "PATH_ACTIVITY",
+      "de": "Baut einen Wegabschnitt",
+      "en": "Building a path section"
+    },
+    {
+      "key": "PATH_COMMAND",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_GEOMETRY",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_DISCONNECTED",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_CONTRACT",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_PROJECT",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_WORKER",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_RECEIPTS",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
+    },
+    {
+      "key": "PATH_MISSING",
+      "de": "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand.",
+      "en": "This path task does not match the current village state."
     }
   ]
 }
