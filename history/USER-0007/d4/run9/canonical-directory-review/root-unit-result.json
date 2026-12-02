@@ -1,0 +1,7 @@
+{
+  "chunk_id": "5726d1",
+  "wall_time_seconds": 0.000037628,
+  "exit_code": 0,
+  "original_token_count": 282,
+  "output": "test_actual_cold_trailing_slash_alias_is_same_directory (test_canonical_project.CanonicalProjectTest.test_actual_cold_trailing_slash_alias_is_same_directory) ... ok\ntest_file_is_not_a_project_directory (test_canonical_project.CanonicalProjectTest.test_file_is_not_a_project_directory) ... ok\ntest_parent_dotdot_different_target_is_foreign (test_canonical_project.CanonicalProjectTest.test_parent_dotdot_different_target_is_foreign) ... ok\ntest_raw_rows_and_unknowns_are_preserved (test_canonical_project.CanonicalProjectTest.test_raw_rows_and_unknowns_are_preserved) ... ok\ntest_symlink_alias_must_resolve_to_actual_project (test_canonical_project.CanonicalProjectTest.test_symlink_alias_must_resolve_to_actual_project) ... ok\ntest_unknown_empty_nonstring_or_malformed_is_foreign (test_canonical_project.CanonicalProjectTest.test_unknown_empty_nonstring_or_malformed_is_foreign) ... ok\ntest_unrelated_existing_directory_is_foreign (test_canonical_project.CanonicalProjectTest.test_unrelated_existing_directory_is_foreign) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n"
+}

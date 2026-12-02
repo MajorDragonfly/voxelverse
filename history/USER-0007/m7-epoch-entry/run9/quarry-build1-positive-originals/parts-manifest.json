@@ -1,0 +1,144 @@
+{
+  "archive": "run9-epoch-quarry-build1-positive-originals.tar.gz",
+  "bytes": 13112617,
+  "sha256": "e9ff92ca2e1ac3606c68fa13b4bd9d22735ace4eeb8fc07ba95244a242aa2fce",
+  "files_count": 4088,
+  "profile_files": 4035,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "7e1380f55ab68f3a66f486d569438608a45fbc57217739bce89431d629d7b13a",
+      "git_blob_sha": "ffe3c61ad3452e068d4aa56236ff04191a331050"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "cf85127d0aa74679720e73bc6501097f1ed1bdcb13200b47e061ec088641f010",
+      "git_blob_sha": "a4f5ca1a44de57a0f301b9c087194614f465234a"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "228e72f71a0f8acbdbb5b5592dc9249f968b6b97a46e67087f882c1b6e1e753b",
+      "git_blob_sha": "3256fe12667c3639a6b35a1108cced36cdb5414d"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "81ec24f5d4a365991972b2d8059b9e1c92d7ce68f289d8c5498c26ebfdfc03f0",
+      "git_blob_sha": "4cadb22e12f82e2dbd76dad425d8cbbb19d28ffa"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "6510e1dc9a90f8164e21574e8f8779f82b8993cd5e7365f440f7cc0121646514",
+      "git_blob_sha": "984711e86ff9cd2666100001a69384cb95db1d53"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "6d83b5f50c66ca5ee17aa9008efba4f7ce40ced93a3ac77905773536dc097ed4",
+      "git_blob_sha": "03d0e38b0aece617aec838fa6b409993c8fcc800"
+    },
+    {
+      "index": 7,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "9daea384f2af18afc268f62e8cc9d777d7c0a68282a647c2b993cb1b570fbcb3",
+      "git_blob_sha": "b0dd130e14a4c987d0800e49fc22857b337d32dc"
+    },
+    {
+      "index": 8,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "c9006f357eec1c9b697b5d2093bfaae6c4e0b8b57a20d00d714de8a9f280664b",
+      "git_blob_sha": "d3b9dde89ad74a415364885b73ef0b76ad0430cc"
+    },
+    {
+      "index": 9,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "dfa5a79592a253febfbba7957d8224e5cad2d3aaf26ff6171b987008fd18d12c",
+      "git_blob_sha": "4fce4eb463be5fadf19b06d8d4668a6e4da33575"
+    },
+    {
+      "index": 10,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "797c90a3f84884f1bfacb7e092fe2fc463f8006e442290ea61fbfc51b1ac4c5e",
+      "git_blob_sha": "0843274e49f902ccf956878405c824f901533d2c"
+    },
+    {
+      "index": 11,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "d6d8e7bee0a578b0723b021684a62749532df7744c0e3e3985cf6bff2118f138",
+      "git_blob_sha": "5794628ec71a07b9ccab0447854a2e48ec312f13"
+    },
+    {
+      "index": 12,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "1765906e4fc3ad4106b866f3784d33d1ac6ae273895f1b414d3d6b9466419e43",
+      "git_blob_sha": "b2587bac6952f9e27f4a726ff23faee93eccc6a4"
+    },
+    {
+      "index": 13,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "cdf4ed789949f85e364ee80f3dc2b99b7bb975ffa5ea12c1b89afb560e2a5a1a",
+      "git_blob_sha": "a22785b2aab6485648f80162e66827bbfd052cea"
+    },
+    {
+      "index": 14,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "b06d6ad2a325466c41798064bdb80c1c9d36dd9b37e2fb5d0d03a2e13e98fc36",
+      "git_blob_sha": "1119cfd269a62d8d2e6f457e5ddec92170f6b36d"
+    },
+    {
+      "index": 15,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "9e9197558b5da4fc95b4a6d26a4a3b13e665fb12c75bd40c63fae337815914a3",
+      "git_blob_sha": "4ad798902135e3904d5b8ed274aa62d6faac8aac"
+    },
+    {
+      "index": 16,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "cec9b438f2f3f248b4482b189ef780976ddbe6fb4993f6d8b929b404892b7c08",
+      "git_blob_sha": "0ab4b43e63b6650f310114e00118d2c70931ec34"
+    },
+    {
+      "index": 17,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "bc0bf01be78170d6b869c4b09d0798a016f7fd07310efff44931d0ea5e420cb5",
+      "git_blob_sha": "fad379c270130491d6ecf45f7bdc444c940a4308"
+    },
+    {
+      "index": 18,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-18.bin",
+      "bytes": 700000,
+      "sha256": "7f0e527066ea434c361a2185932011c62299adeb26e57dd17dbd5320f34d3aa2",
+      "git_blob_sha": "672a80772dc2e1cc33049d44d239e584be5aeb41"
+    },
+    {
+      "index": 19,
+      "path": "run9-epoch-quarry-build1-positive-originals-parts/part-19.bin",
+      "bytes": 512617,
+      "sha256": "9fd0ed2211c8c572bc2acbdc6f70d5de1aa5982344344209033d950762c8eb43",
+      "git_blob_sha": "9d26e6e0ba32906738640b3b3d53390bb610e190"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-epoch-entry/run9/quarry-build1-positive-originals/",
+  "scope": "QuarryBuild1 actualPASS121.894/420 warm67.689+cold52.929. Publicquarrypreview+realgreen-groundworldrightclick/sixactual4wood2stonecarriages+15simwork/oneconstructionevent/canonicalstationworkplace_ae628879e89acf8528467f9f0aa9352e. Stockwood5stone3 towood1stone1; field8/D2follow/owner/design/IDs/pathABSENCE. CommonSave/nativeDEEN/separatecoldexactliveactor. Bothmonitorownersverified/noextras, NO realtransientforkresolution exercised. Source247/b5/f2, genuineMaterials2slot68ba16/full3971original unchanged. Frozen13helpers/parser14parseonly/titleguardlangmarkers retained. No paidPath/freight/continuous3D/targetPC acceptance."
+}
