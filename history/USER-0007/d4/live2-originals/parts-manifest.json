@@ -1,0 +1,108 @@
+{
+  "archive": "run6-plow-live2-originals.tar.gz",
+  "bytes": 9498907,
+  "sha256": "1c4a749a0beb243b3a88cf442d9492fcbf3e587fca32d577cdd9ad4a045e0962",
+  "files_count": 2408,
+  "profile_files": 2395,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-live2-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "f29c4bb5573922f34e00668039ced5d92bf2e87f31f173c55e97945497a66c6a",
+      "git_blob_sha": "0109be5f6b6c222e01daf9e4a1ce9c6cf9ccaec9"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-live2-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "9e3f62c729be25cd0e8bf9fd6c721ba2d185ba1aab430478a50f4abaf06fbc5e",
+      "git_blob_sha": "baef45a94a7e5491ee72e0e4d473e281085a88a0"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-live2-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "978ab124ab246a86e983d4f87cc522513bbe0753a7f7ffceadda43e4d2f1a205",
+      "git_blob_sha": "356754b5ca03b804e38452b2715a27c379381946"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-live2-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "238c49ef846e74925f5c344290cf2e9471a37adb9428265ae4e50fab5e841ba8",
+      "git_blob_sha": "8f1c7480f9f7a2d588e2641cc06b35282d2385d2"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-live2-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "e9aea58e0f980206189b4e5caa0ee36d262d7a3124d9b3007fab4fd0e05ca01f",
+      "git_blob_sha": "4f10d938c77a8c3825f35412579013702bbcf761"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-live2-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "906de5f555277827c03c1ed86ba25bc34266159c629bdca2b9566ed58c57a4bf",
+      "git_blob_sha": "0ba7fa982b40d33bd464ba63e6e0bf5691cedeb5"
+    },
+    {
+      "index": 7,
+      "path": "run6-plow-live2-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "34a00b8572507d0195c1352d176b15365ef74df26457b6ef26740029fb769d9f",
+      "git_blob_sha": "bdbb613aa3f9f64de80119b2cc9f6294b91da0a4"
+    },
+    {
+      "index": 8,
+      "path": "run6-plow-live2-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "7d550cfed9d20759b6d7b55dc1a9b6b2d370881dbd6adb75ae3f0646b83a2fc9",
+      "git_blob_sha": "ddd82c74cd15cd298674b8e4aea1b26b1c963c68"
+    },
+    {
+      "index": 9,
+      "path": "run6-plow-live2-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "2e9434f65cf5efc43ecae64e1367efd8d8695c9c7405a091d7f9c77ffd59bac2",
+      "git_blob_sha": "15e601e6448975c272560e49ec708bffab8ee954"
+    },
+    {
+      "index": 10,
+      "path": "run6-plow-live2-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "bcf1348b345dd4c1354c1c5f9a0e6cfbcba67f27f19ea1bf6c31af5bf65d5665",
+      "git_blob_sha": "9eb0d4a264160a5e8335cf58b3cecc24908b851d"
+    },
+    {
+      "index": 11,
+      "path": "run6-plow-live2-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "5e817df6b77beb334c54a86fc2e361fc6b848913ef568a4a34ed0a67a4efc050",
+      "git_blob_sha": "20494f870d6a37c6767500b4fbeef1d14c9dcdc0"
+    },
+    {
+      "index": 12,
+      "path": "run6-plow-live2-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "28c389ea96b9f2a8b468792085e56b78bb92572fc9c75de6dae3c24f6c2592d3",
+      "git_blob_sha": "d31dd977e4f46600cd206c4e606afb8347feed91"
+    },
+    {
+      "index": 13,
+      "path": "run6-plow-live2-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "316e42a546a3d10141a7c126bd8d036012ba88eb3290a0d081b939a1cbe677c4",
+      "git_blob_sha": "b1840c9ad603d614e1f36177e4e4c317216037d6"
+    },
+    {
+      "index": 14,
+      "path": "run6-plow-live2-originals-parts/part-14.bin",
+      "bytes": 398907,
+      "sha256": "878a37b3167f06fb1f4b571dee77cfab5d7ec46783c438973a622368a0cb1346",
+      "git_blob_sha": "3ade5a4463a262dd34f55122fc61c0e7a0a8e82b"
+    }
+  ],
+  "scope": "LIVE2 actual diagnostic originals ONLY. observed=true/exit0 60.291/120s, phases0/1/2/3 observed, animal floor true in telemetry, all8soil0. No Native D4 acceptance or completed/partial furrow claim."
+}
