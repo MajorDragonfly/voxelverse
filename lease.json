@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 21,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": "2026-12-02T16:55:05.433Z",
-  "updated_at": "2026-12-02T17:18:38.743Z",
-  "expires_at": null,
-  "renewed_at": null,
-  "base_tree_sha": "c7c7e4d4e7358422ea034efb2135e6112a6e3cb2"
+  "epoch": 22,
+  "owner": "codex-20261202173815-m7storage-ci",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-02T17:40:00.096Z",
+  "updated_at": "2026-12-02T17:40:00.096Z",
+  "expires_at": "2026-12-02T19:30:00.096Z",
+  "renewed_at": "2026-12-02T17:40:00.096Z",
+  "base_tree_sha": "7dd1a0ba52b1fb22f2166ccd62b83f33cdde85c0"
 }

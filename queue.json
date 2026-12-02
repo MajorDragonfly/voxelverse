@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 350,
+  "revision": 351,
   "paused": false,
-  "intake_since_utc": "2026-12-02T16:55:22.747Z",
+  "intake_since_utc": "2026-12-02T17:38:15.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5419,16 +5419,16 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261202173815-m7storage-ci",
     "last_handoff_at": "2026-12-02T17:18:38.743Z",
-    "updated_at": "2026-12-02T17:18:38.743Z",
+    "updated_at": "2026-12-02T17:40:00.096Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
     "last_intake": {
-      "started": "2026-12-02T16:55:22.747Z",
+      "started": "2026-12-02T17:38:15.000Z",
       "pages": 1,
       "changed": 2,
       "eligible": 0
