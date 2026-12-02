@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 310,
+  "revision": 311,
   "paused": false,
   "intake_since_utc": "2026-12-02T10:28:42Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "2fd49afd359f60d45f766191978daeac54be1a6e",
       "pr": 303,
-      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence.",
+      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence. PR303 source6 exact evidence: only field_plow_world_test timed out at 420.266s/exit124 after warm partial/weather/tutorial and title return; source unchanged. Root cause in stack: PR303/PR302 retain old test blob c7ec6d2 while green PR301 has repaired f41e834, so the lower dependency must be integrated/propagated before retry.",
       "blocker": null,
-      "updated_at": "2026-12-02T10:28:42Z",
+      "updated_at": "2026-12-02T10:32:00Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1636,7 +1636,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Resume existing PR301diagnostic62dccb CI46839940638, no duplicatefullsuite; obtainactualfailedguardinputs ifnegative. M7Path3actualPATH_LENGTH49.544 fullyarchived: prepare readonlyroute/projectedlength/sections telemetry thenrepair concreteissue keeping12m/materials/guards. Independent secondfounding+nonemptyfreight/cold can use actualpassedquarry9a99 withoutpaidPath. Local unfinishedhelpersUNVERIFIED/reprepare; environmentreconnected/childagentslost. Integration301→302→303 per durableplan onlyafter4currentofficialgates/reviews. FullM6sixpeople/M7/M8-M10/realPCopen.",
+      "next_step": "Verify PR301 current reviews and four official gates, integrate its exact head into main, then propagate the integrated dependency into PR302 and PR303 before accepting any new CI result.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5096,6 +5096,22 @@
           "source_reusable": true
         },
         "next_step": "Reuse PR303 CI; require four current official gates and resolved review threads before merge. In parallel continue only independent USER-0007 work allowed by the single active queue task."
+      },
+      "ci_failure_current": {
+        "schema": 1,
+        "observed_at": "2026-12-02T10:32:00Z",
+        "pr": 303,
+        "head": "2fd49afd359f60d45f766191978daeac54be1a6e",
+        "workflow_run": 46849954007,
+        "job": 143355200097,
+        "artifact": 15591383199,
+        "artifact_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46849954007/artifacts/15591383199",
+        "artifact_zip_sha256": "909953c4f29cd96ae219d892ea7b2541a42112365d2f09560ceb0191e0fe7509",
+        "field_plow_log_sha256": "b007b852fe562725b5cd15f6961f24f913d3bdacaddc8ef747a91b4fb5d7a682",
+        "exit_code": 124,
+        "seconds": 420.266,
+        "source_unchanged": true,
+        "fingerprint": "Warm path reached FIELD_PLOW_WEATHER_HOLD and tutorial captures, then returned toward title; outer validation timed out before a successful cold child result. PR303/PR302 head still carries old test blob c7ec6d2, while green PR301 head carries repaired blob f41e834 with trace markers and the bounded cold-reader repair. The lower stacked dependency has not propagated into PR302/PR303."
       }
     }
   ],
@@ -5151,7 +5167,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run11-k4m8q2s9",
     "last_handoff_at": "2026-12-02T09:21:49.353Z",
-    "updated_at": "2026-12-02T10:28:42Z",
+    "updated_at": "2026-12-02T10:32:00Z",
     "last_projection_revision": 308,
     "last_projection_head": "bc3a7eaa94591f33ff35abd4af7e5e54e5586c51",
     "last_projection_at": "2026-12-02T09:21:49.353Z",
@@ -5162,8 +5178,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T10:28:42Z",
-      "next_step": "Inspect current PR301/302/303 CI and fix the first concrete PR303 failure while preserving the verified M7 path acceptance."
+      "at": "2026-12-02T10:32:00Z",
+      "next_step": "Verify PR301 current reviews and four official gates, integrate its exact head into main, then propagate the integrated dependency into PR302 and PR303 before accepting any new CI result."
     }
   }
 }

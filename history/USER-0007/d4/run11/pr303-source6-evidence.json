@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T10:32:00Z",
+  "pr": 303,
+  "head": "2fd49afd359f60d45f766191978daeac54be1a6e",
+  "workflow_run": 46849954007,
+  "job": 143355200097,
+  "artifact": 15591383199,
+  "artifact_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46849954007/artifacts/15591383199",
+  "artifact_zip_sha256": "909953c4f29cd96ae219d892ea7b2541a42112365d2f09560ceb0191e0fe7509",
+  "field_plow_log_sha256": "b007b852fe562725b5cd15f6961f24f913d3bdacaddc8ef747a91b4fb5d7a682",
+  "exit_code": 124,
+  "seconds": 420.266,
+  "source_unchanged": true,
+  "fingerprint": "Warm path reached FIELD_PLOW_WEATHER_HOLD and tutorial captures, then returned toward title; outer validation timed out before a successful cold child result. PR303/PR302 head still carries old test blob c7ec6d2, while green PR301 head carries repaired blob f41e834 with trace markers and the bounded cold-reader repair. The lower stacked dependency has not propagated into PR302/PR303."
+}
