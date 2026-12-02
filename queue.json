@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 231,
+  "revision": 232,
   "paused": false,
-  "intake_since_utc": "2026-12-02T03:37:06Z",
+  "intake_since_utc": "2026-12-02T04:16:41Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved. ActualM7epochimplementationpublishedUNVERIFIED6dddc72e84cc0f5734a14c897c74b18be76bda3a/local330af0bc/Tree dd633f0170ccdfa708c5bd7d6fdfdec51c55ffbf parentae2436, 18files. Visiblefresh-tokenUI+phase2Tribeports+strictreceiptguard+SaveSchema10/historicalbodyID9; M6requirementsunchanged/M8locked. Beginactualparser/import+focusedchecks; nofakeacceptance. M7importnegativefoundduplicatetarget2adapterkey(originalc92fea9f5aefdcd8390638164f753d5952829dd9e5301cbcf7b79524a7e8cc6b). CorrectedandgeneratedUIDsretained atpublic234e143723c444f78a8be1892337acfb8cdbc12b/local3e2aef1cd1ca0bd351b339e53cb8c02ce50e0ff3/Tree6cc403814b7f2c2d49725396be396e2ad6a787c4. No testsclaimedbeforeactualcurrentimport/Fach. CurrentM7Epochpublicdb7114163a2570d1bdf9d317385711cbcb67fee3/localbd1d4d3d/Tree6a3b1928/source7d75e409 actualcleanimport7.184/art4.129+ALL12FachPASS (newmedievalpaidworkretention, save10layout/legacy9/8,bodyidentity,participants,slots,phasehandoff,developmentpath,tribalprogress,worksnapshot,plow,path,geometry), samefullsourceunchanged/reusable. No actualpublicM6earned→phase2/coldproofyet.",
       "blocker": null,
-      "updated_at": "2026-12-02T04:15:28Z",
+      "updated_at": "2026-12-02T04:16:43Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2667,7 +2667,8 @@
         "head": "db7114163a2570d1bdf9d317385711cbcb67fee3",
         "local_head": "bd1d4d3d2babaf247da58d42b69e280d46678228",
         "tree": "6a3b1928846b62423a6aab1399da721c6e2887c6",
-        "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79"
+        "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
+        "next_step": "ActualgenuinefullNative1 Save9primary→newSave10+restart with completeRegionStore andimmutableoriginal, then genuineearnedM6→actualvisibleepochconfirmation/failedwriter/cancel/coldproductivephase2; official301retry/302 CI adopted."
       },
       "integration_candidates": [
         {
@@ -2735,7 +2736,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:15:28Z",
+    "updated_at": "2026-12-02T04:16:43Z",
     "last_projection_revision": 205
   }
 }
