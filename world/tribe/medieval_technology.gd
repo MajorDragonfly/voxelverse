@@ -11,7 +11,12 @@ static func install(economy: Dictionary) -> void:
 	economy["technology"] = {"schema": SCHEMA, "receipts": {}}
 
 static func unsupported(value: Variant) -> bool:
-	return not value is Dictionary or value.get("schema") != SCHEMA
+	if not value is Dictionary or value.get("schema") != SCHEMA: return true
+	var receipts: Variant = value.get("receipts")
+	if receipts is Dictionary:
+		for receipt: Variant in receipts.values():
+			if receipt is Dictionary and receipt.has("schema") and int(receipt.schema) > 1: return true
+	return false
 
 static func empty(value: Variant) -> bool:
 	return not unsupported(value) and value.size() == 2 and value.get("receipts") is Dictionary and value.receipts.is_empty()
