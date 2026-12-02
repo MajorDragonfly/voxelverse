@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 315,
+  "revision": 316,
   "paused": false,
   "intake_since_utc": "2026-12-02T10:50:19Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-      "head_sha": "2fd49afd359f60d45f766191978daeac54be1a6e",
+      "head_sha": "de6e3c2573e1e20b86b71df22c7e3bd8398e7533",
       "pr": 303,
-      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence. PR303 source6 exact evidence: only field_plow_world_test timed out at 420.266s/exit124 after warm partial/weather/tutorial and title return; source unchanged. Root cause in stack: PR303/PR302 retain old test blob c7ec6d2 while green PR301 has repaired f41e834, so the lower dependency must be integrated/propagated before retry. PR301 exact head677e2 merged to main as e8db6d1 after required gates Godot46848491191/Desktop46848491175/Environment46848491061/Dashboard46848491171 all success and 3/3 review threads resolved. PR302 retargeted to main, conflict-free merge commit c37386b/tree064c602 created with both field-plow repair and local-path contracts, and marked ready; fresh CI/review pending. PR302 Codex review completed at current c37386b with no findings/unresolved threads. Fresh required runs are Godot46862632140, Desktop46862632426, Environment46862632206 and Dashboard46862632371; all still pending/queued with no failure at handoff. New intake none; resuming current PR302 CI/review at c37386b. Starting independent M7 stack propagation while PR302 runners are queued: PR303 old head2fd49af is based on ae2436 and its only red gate is stale Godot46849954007 using old field-plow test. Dependency delta c37386b adds exactly six D4 test/progression/validation files.",
+      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence. PR303 source6 exact evidence: only field_plow_world_test timed out at 420.266s/exit124 after warm partial/weather/tutorial and title return; source unchanged. Root cause in stack: PR303/PR302 retain old test blob c7ec6d2 while green PR301 has repaired f41e834, so the lower dependency must be integrated/propagated before retry. PR301 exact head677e2 merged to main as e8db6d1 after required gates Godot46848491191/Desktop46848491175/Environment46848491061/Dashboard46848491171 all success and 3/3 review threads resolved. PR302 retargeted to main, conflict-free merge commit c37386b/tree064c602 created with both field-plow repair and local-path contracts, and marked ready; fresh CI/review pending. PR302 Codex review completed at current c37386b with no findings/unresolved threads. Fresh required runs are Godot46862632140, Desktop46862632426, Environment46862632206 and Dashboard46862632371; all still pending/queued with no failure at handoff. New intake none; resuming current PR302 CI/review at c37386b. Starting independent M7 stack propagation while PR302 runners are queued: PR303 old head2fd49af is based on ae2436 and its only red gate is stale Godot46849954007 using old field-plow test. Dependency delta c37386b adds exactly six D4 test/progression/validation files. PR303 dependency merge published as de6e3c2/treef9a4dcf with parents2fd49af+c37386b. Verified paid path implementation tree retained; six D4 validation/progression files updated. New PR303 CI trigger observed: 46865399066:Desktop export validation:in_progress, 46865399226:Public campaign regression review:queued, 46865398982:Discovery journal validation:queued, 46865399008:Godot validation:queued, 46865398985:Environment render validation:queued, 46865398953:Performance route diagnostics:queued, 46865399009:Domestication D2:queued, 46865398834:Settlement gameplay render:queued, 46865398762:Planet diversity V9:queued, 46865399037:Region backup validation:queued, 46865398835:Tribal tutorial:queued, 46865398809:Domestic fauna D1:queued, 46865398878:Domestic fauna D1.1:queued, 46865399041:Tribal camera:queued, 46865399055:Tribal stockpile visuals:queued, 46865399254:Modular assembly validation:queued, 46865399129:World motion review:queued, 46865399107:INT30 feature review:queued, 46865399322:Player progression UI:queued, 46865399093:Project dashboard:queued, 46865399017:Building editor review:queued, 46865399101:Tribal building preview:queued.",
       "blocker": null,
-      "updated_at": "2026-12-02T10:51:04Z",
+      "updated_at": "2026-12-02T10:51:44Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1636,7 +1636,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Merge PR302 current dependency c37386b into PR303 head without altering the verified path implementation, trigger current PR303 CI/review, and preserve waiting evidence while PR302 gates continue.",
+      "next_step": "Reuse current CI for PR302 c37386b and PR303 de6e3c2. Merge PR302 exact head only after four green gates/current review; retarget PR303 to resulting main, mark ready, require its current four gates/review, then merge before implementing the next playable M7 transition.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5167,9 +5167,146 @@
           }
         },
         "pr303": {
-          "head": "2fd49afd359f60d45f766191978daeac54be1a6e",
-          "status": "blocked_by_pr302_integration",
-          "pr": 303
+          "head": "de6e3c2573e1e20b86b71df22c7e3bd8398e7533",
+          "tree": "f9a4dcf22cfce86cd66ab583bc631a3ac3c24d52",
+          "base_branch": "feature/m7-paid-quarry-footpath-20261202",
+          "dependency": "c37386b6921bd2af7a0c1cad192ad1a1817e49ea",
+          "status": "waiting_current_ci_then_dependency_merge",
+          "pr": 303,
+          "ci_runs": [
+            {
+              "id": 46865399066,
+              "name": "Desktop export validation",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 46865399226,
+              "name": "Public campaign regression review",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398982,
+              "name": "Discovery journal validation",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399008,
+              "name": "Godot validation",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398985,
+              "name": "Environment render validation",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398953,
+              "name": "Performance route diagnostics",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399009,
+              "name": "Domestication D2",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398834,
+              "name": "Settlement gameplay render",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398762,
+              "name": "Planet diversity V9",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399037,
+              "name": "Region backup validation",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398835,
+              "name": "Tribal tutorial",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398809,
+              "name": "Domestic fauna D1",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865398878,
+              "name": "Domestic fauna D1.1",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399041,
+              "name": "Tribal camera",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399055,
+              "name": "Tribal stockpile visuals",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399254,
+              "name": "Modular assembly validation",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399129,
+              "name": "World motion review",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399107,
+              "name": "INT30 feature review",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399322,
+              "name": "Player progression UI",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399093,
+              "name": "Project dashboard",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399017,
+              "name": "Building editor review",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 46865399101,
+              "name": "Tribal building preview",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
         }
       },
       "current_milestone": {
@@ -5231,7 +5368,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run12-v7p3n6c1",
     "last_handoff_at": "2026-12-02T10:38:47Z",
-    "updated_at": "2026-12-02T10:51:04Z",
+    "updated_at": "2026-12-02T10:51:44Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5242,8 +5379,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T10:51:04Z",
-      "next_step": "Merge PR302 current dependency c37386b into PR303 head without altering the verified path implementation, trigger current PR303 CI/review, and preserve waiting evidence while PR302 gates continue."
+      "at": "2026-12-02T10:51:44Z",
+      "next_step": "Reuse current CI for PR302 c37386b and PR303 de6e3c2. Merge PR302 exact head only after four green gates/current review; retarget PR303 to resulting main, mark ready, require its current four gates/review, then merge before implementing the next playable M7 transition."
     }
   }
 }
