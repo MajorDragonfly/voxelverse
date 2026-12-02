@@ -1,0 +1,94 @@
+{
+  "archive": "run8-path-geometry-diagnostic1-originals.tar.gz",
+  "bytes": 8020042,
+  "sha256": "28cca68587f03ae13f531d756b51c62c2b4c394616f88bc7197ecf2204d6292b",
+  "files_count": 1609,
+  "profile_files": 1599,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "53cbc526d79e6d501ee067297ae039cc25bea57d2c3e5087d792eaf1b9894fc0",
+      "git_blob_sha": "fa5df8212533a58e83d9366f9d55b53f8d93f6d7"
+    },
+    {
+      "index": 2,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8fd2d14db250e5b850f428cf58f912c67ad217bf6170421248a6a6b83c1c7da4",
+      "git_blob_sha": "2b6bdf1d5742cd9b32278b211aa41b22dc64eb79"
+    },
+    {
+      "index": 3,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "2310115893a78cbf55cdf1599b9a098a2a32c7e262cd454403444b2404ce04f5",
+      "git_blob_sha": "0624654a1444308f6f3e501f665670b66ce00f14"
+    },
+    {
+      "index": 4,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "bc52ef6942986c91dc9b27d58d20d60b3215d988be04c85e213a85c83b496e9a",
+      "git_blob_sha": "38c5d02b681e605b7d887ce54b6f925f7d96f287"
+    },
+    {
+      "index": 5,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "e09a8647b1b6e90de3a3713f8af49ea8949c93142c46f5df2c7f910dbed4be3d",
+      "git_blob_sha": "3ca278fce28a839e3bfebee09b3bc528e9325575"
+    },
+    {
+      "index": 6,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "8d5bb73ce526cab099213c09e7fdba1dfea48b37c0c469fdfe692defc1dd366d",
+      "git_blob_sha": "d67d54666ea0374e0a41bf18161e5955cab15756"
+    },
+    {
+      "index": 7,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "69fdaf27d521776c6ed15f797331d72b687f1c5e4886cc172e89cf5a7f40fca3",
+      "git_blob_sha": "8ecfb5c5a08e05bb0ce1ddeb7810eae66390146e"
+    },
+    {
+      "index": 8,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "816003f200cfc6ba2a69bd261ad70f1d88d329185d3fbab8543ac4e0b4a79c41",
+      "git_blob_sha": "d2922c641d2b5bf4011eaf65ec8c9db69b6a4339"
+    },
+    {
+      "index": 9,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "3e8da96ce78bdfb6e7912975c03cd5abc4aa9a808eb44e35c6ff2eddcdeee47c",
+      "git_blob_sha": "fe2646c7b661ebd63271c96e7157f6aae9dacf19"
+    },
+    {
+      "index": 10,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "16804fc2cecc4654469a68b858f3fd8725592cd9ffb50426da8c05abf4a359f6",
+      "git_blob_sha": "2399d5ab6f138b89dcbb9af7a4b03acade8164ab"
+    },
+    {
+      "index": 11,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "957dffe4bb60a419944747d9d29dea197240bef5ee17b6c98d4e2f6d3bc0f84d",
+      "git_blob_sha": "5a805eb6a45c8e15e7054ce388ca47a97df40dc4"
+    },
+    {
+      "index": 12,
+      "path": "run8-path-geometry-diagnostic1-originals-parts/part-12.bin",
+      "bytes": 320042,
+      "sha256": "7cb165be43d004d5ee71cfefd45d70980fc277cb254367c102cfb64400e01d91",
+      "git_blob_sha": "5070d0733465120a0b852988a9e030992f8f7475"
+    }
+  ],
+  "scope": "Read-only coldgeometryDIAG1 observedtrue40.508/120exit0 ONLY. ExactNativePath1PATH_SECTION_LENGTH reproduced. First nominal1msection floorboundaryprojects+0.0298500880599022m yieldingactual1.00411513199939m; allobservedactualedgesTRUE. No pathcommand/work/save/nativeacceptance."
+}

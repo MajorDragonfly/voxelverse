@@ -1,0 +1,9 @@
+# Actual cold path geometry DIAG1 originals
+
+Read-only coldgeometryDIAG1 observedtrue40.508/120exit0 ONLY. ExactNativePath1PATH_SECTION_LENGTH reproduced. First nominal1msection floorboundaryprojects+0.0298500880599022m yieldingactual1.00411513199939m; allobservedactualedgesTRUE. No pathcommand/work/save/nativeacceptance.
+
+RawprobeSHA256625ecc1f7c2076b75e252a150e7417cafd4b0b38f1dde6f96c274591b5974462. geometry-observation.json retains all actual sections/projection-deltas/capsuleedges; first nominal1msection reprojects boundary+0.0298500880599022m to actual1.00411513199939m while allobservedactualedgesTRUE. This reproduces originalPATH_SECTION_LENGTH, not a pathcommand/gameplaypass. Certificationreadonlytrue; originalNative1profile unchanged.
+
+Full1599actualisolatedprofilefiles and result.json/rawprobe/observation/SourceRunboundaries/host/externalrun8-path-geometry-probe.gd/envelope archived byteexact. Sourcea28a2612af01a0f632b128bac4a7c3154129f779/tree9dcdf4b2c967cbe662cf4da8dcb92773e082ec22/SHA753c7af341c77fd33de9c68fc3977a7067a7558afee2e7c68da619917a608961 stable/reusable. No1GBsourceworktree/.godot duplicated. Native1negativeoriginals separatelydurableSHA5b3435fb23801c7a20974c8e22ee619b503c435bed7580ad51df105127682d6d. Preservearchiveprofiles unchanged; futurediagnostics use fresh copies.
+
+Concatenate part-01.bin through part-12.bin numerically; verify gzip tar 8020042bytes/SHA256 28cca68587f03ae13f531d756b51c62c2b4c394616f88bc7197ecf2204d6292b before extraction. Archive1609members. Per-part SHA256/GitSHA in parts-manifest.json; all original member checksums in originals-manifest.json.
