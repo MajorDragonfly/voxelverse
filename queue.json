@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 292,
+  "revision": 293,
   "paused": false,
   "intake_since_utc": "2026-12-02T07:03:09Z",
   "next_task_number": 8,
@@ -40,13 +40,13 @@
       "pr": 303,
       "checkpoint": "M7 current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete62success2skips. Genuineall6earnedM6→actualvisibleDEcancel/ENfailedwriter+freshconfirmedphase2/coldPASS111.725; realoldSave9readerbackupFIRST/refuse10PASS6.066. NOWactualregularphase2FOURwooddeliveries1to5+D2waitfollow/save/cold+correctDEENPASS112.271, full3971profile/slot68ba16 archived. Nextactualquarry4wood2stone→wood1stone1 thenpaidpathstone1. D4current496/localb687Treebc70 native3engine355.603allfunction/cold108.776PASSbutoverallFALSErawprojecttrailingSlash; originalsbound, freshNative4canonicalpathwrapper7RootunitsPASSprepared. Current496officialCIstillrunningSource6started07:10:54. No mainmerge; M7broadernonemptyfreight/sites and M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T08:08:02Z",
+      "updated_at": "2026-12-02T08:13:36Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7 / M7-EPOCH-ENTRY",
-      "stage_goal": "M7: regular saved medieval economy → four real wood deliveries and owned-animal continuation → paid quarry and first paid path section, each with save/restart; originalspecies/field/ownership protected.",
+      "stage_goal": "M7 regular saved phase2 economy: genuine paid quarry complete; construct first stone-paid footpath section, save/restart and continue with same species/field/animal/settlement IDs.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -1633,8 +1633,8 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "START actualD4Native4 display308: exactpublic4966504/localb687/Treebc70/source720+freshimport7.137/art4.027/parser10/16Pythonunits, frozenf027/canonical7RootunitsPASS. SAME420 genuinefullpaid8-field/weather/D2failure/collision/partial+separatecold/tworeloads/four1920DEEN. Native3functional355.603andcold108.776historicaloverallFALSEtrailingSlash preserved. Native4freshcanonicalforeigncomparison/rawflags required, thenactualField1Native4reader. IndependentM7 nowpaidquarryPASS121.894full4035slot9a99fed; next actualfirstPathsection stone1to0(wood1), newpreparedPath2source readgenuineprofile; don'tuseoldpath1wrongstone3/quarryassumptions.",
-      "stage_test_case": "ActualNative6all6-earnedpublicconfirmedphase2 input; canonicalphysicalwood1to5/publicD2waitfollow/commonSave/cold; thenquarry4wood2stone→wood1stone1; thenpaidpath1stone. Nonemptyfreight/site/remainingroadmapconditions requireownproof; 4officialgates+dependencymerges required.",
+      "next_step": "Run PATH2 actual native display310 after parser15PASS and archive CPU-free. Then real second founding+physical in-flight freight/cold. D4 officialCI496 remainsblocked: preserve failure and apply reviewed failure-only telemetry/failfast newdiagnostic, no runtime/guard change.",
+      "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
         "pr": 299,
@@ -4871,8 +4871,25 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "START actualD4Native4 display308: exactpublic4966504/localb687/Treebc70/source720+freshimport7.137/art4.027/parser10/16Pythonunits, frozenf027/canonical7RootunitsPASS. SAME420 genuinefullpaid8-field/weather/D2failure/collision/partial+separatecold/tworeloads/four1920DEEN. Native3functional355.603andcold108.776historicaloverallFALSEtrailingSlash preserved. Native4freshcanonicalforeigncomparison/rawflags required, thenactualField1Native4reader. IndependentM7 nowpaidquarryPASS121.894full4035slot9a99fed; next actualfirstPathsection stone1to0(wood1), newpreparedPath2source readgenuineprofile; don'tuseoldpath1wrongstone3/quarryassumptions.",
-        "pr": 303
+        "next_step": "Run PATH2 actual native display310 after parser15PASS and archive CPU-free. Then real second founding+physical in-flight freight/cold. D4 officialCI496 remainsblocked: preserve failure and apply reviewed failure-only telemetry/failfast newdiagnostic, no runtime/guard change.",
+        "pr": 303,
+        "field1_reader4": {
+          "passed": true,
+          "seconds": 3.811,
+          "exit_code": 0,
+          "profile_unchanged": true,
+          "old_source": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+          "native_head": "4966504c7b25e68351ad30f49bd48d8aec695fe8",
+          "log_sha256": "229a2af951f03184c8c5bda5c62a96910f05d3da79310c28ea58cc8b9363edfc",
+          "scope": "Actual compatiblebackup loaded first; newField2load/fallback/write refused with zero protected signals/import/bothbytechanges; exactoldsource/cache/nativeprofile preserved. Full archive pending."
+        },
+        "path2": {
+          "status": "actual_parser15_pass_native_pending",
+          "prepared_sha256": "18b327ef5b0dcda015f51b93ee813351866363b2affe9956cb332d0a0128a2bc",
+          "warm_sha256": "e9b614430137bf3352de12f8d87833059f491e9d499cb2d16037449cf496d212",
+          "wrapper_sha256": "0399f574677fe030e3610c4c119e78750507d4e8e2ff85eb61ab018909ff5097",
+          "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae"
+        }
       },
       "integration_candidates": [
         {
@@ -4880,7 +4897,7 @@
           "head": "4966504c7b25e68351ad30f49bd48d8aec695fe8",
           "local_head": "b68789b51fd42d3c108bab6d1024149bfa6e68e0",
           "tree": "bc70b9eb7c63dabec7320b32cf2f4f871b77ba03",
-          "status": "BLOCKED current496 officialGodotgateFAIL/repeatedwarmPLOW_GROUND. Actualexact-treeNative4PASS368.455 (canonicalprojectaliascorrect) awaitingoldField1reader; 3oldreviewthreadsresolved. No merge/no blindCIretry.",
+          "status": "BLOCKED repeated officialGodotCI496warmPLOW_GROUND; exact-treeNative4PASS368.455 +actualField1reader4PASS3.811; all4PNGsRootviewed correctDEEN/partial0/8complete8/8. Nightdarkness/staleGermanPAUSEDsuffix remainM10qualitygaps. No merge.",
           "ci_failure": {
             "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
             "tested_merge": "e825c1bff5ba32fd3566ea9460028db40826c8e4",
@@ -4974,7 +4991,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T08:08:02Z",
+    "updated_at": "2026-12-02T08:13:36Z",
     "last_projection_revision": 289,
     "last_projection_head": "7a9060cfd7c2256566b7a2ed98114cec191273f3",
     "last_projection_at": "2026-12-02T07:43:30Z"
