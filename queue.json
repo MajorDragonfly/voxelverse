@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 282,
+  "revision": 283,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete/62success2skips/noerrors; actualbackup22testsPASS. All6transitionfacts genuinelyearned andsavedphase1. Native6ACTUALPASS111.725/420 (warm60.447+cold50.915), 8realDEENPNGsRootviewed, realFSwriterrollback+freshconfirm exactlyonephase2receipt, commonSave10andseparatenativerestart/livecontroller/phase3lock. Productivephase2wood+D2/save/restart and oldSave9reader protections NEXT, plus nonemptyPath/freight/sitechange stillOPEN. No mainmerge; D4PR301 current5b controlledCIattempt2running, Path302depends301. M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:45:31Z",
+      "updated_at": "2026-12-02T06:54:10Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Actual oldSave9reader now against genuineNative6c66phase2 (compatible9backupFIRST, thenrefuse10/load-write+zerosignals+bytesunchanged). Parallelprepare actualpublicphase2paidPath1 stone3→2 (wood1) withrealmovement/work/receipt+save/cold. Thenproductive-v6 actualworkersselectedAFTERactivation, retainsnonemptyPathrequirement/twoforesterdeliveries+D2waitfollow+save/cold. Source247/b5/f2 unchanged.",
+      "next_step": "START actual phase2-path1 native: Rootparser9 allfour(pathwarm/cold+productivev7warm/cold)PASS/sourceREUSABLE. GenuineNative6c66full3910/inventory9b931; current247/b5/f2; display3041920x1080; unchanged120load45stage/shared420. Publicresume+readyNav/allactors/ownedD2/groundedworker→publicprofessionnone→local_path.commandbuild→actualstonecargo/travel/partial4swork/ONEpaidreceipt stone3→2wood1→commonSave+DEEN/coldretention. EnrichedPIDmetadata readonly, strictforeignpredicateunchanged. Productivev7retainsnonemptyPathguardandselectsworkerAFTERactivation, followsactualpathcheckpoint.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4676,7 +4676,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Actual oldSave9reader now against genuineNative6c66phase2 (compatible9backupFIRST, thenrefuse10/load-write+zerosignals+bytesunchanged). Parallelprepare actualpublicphase2paidPath1 stone3→2 (wood1) withrealmovement/work/receipt+save/cold. Thenproductive-v6 actualworkersselectedAFTERactivation, retainsnonemptyPathrequirement/twoforesterdeliveries+D2waitfollow+save/cold. Source247/b5/f2 unchanged.",
+        "next_step": "START actual phase2-path1 native: Rootparser9 allfour(pathwarm/cold+productivev7warm/cold)PASS/sourceREUSABLE. GenuineNative6c66full3910/inventory9b931; current247/b5/f2; display3041920x1080; unchanged120load45stage/shared420. Publicresume+readyNav/allactors/ownedD2/groundedworker→publicprofessionnone→local_path.commandbuild→actualstonecargo/travel/partial4swork/ONEpaidreceipt stone3→2wood1→commonSave+DEEN/coldretention. EnrichedPIDmetadata readonly, strictforeignpredicateunchanged. Productivev7retainsnonemptyPathguardandselectsworkerAFTERactivation, followsactualpathcheckpoint.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4778,7 +4778,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:45:31Z",
+    "updated_at": "2026-12-02T06:54:10Z",
     "last_projection_revision": 205
   }
 }
