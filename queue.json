@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 305,
+  "revision": 306,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:55:24Z",
   "next_task_number": 8,
@@ -38,15 +38,15 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
       "pr": 303,
-      "checkpoint": "M7/D4 PR301: exact CI timeout artifact proved real warm+cold plow passed before redundant second world load. Test-only public677e2e/treeedc230 clean targeted field_plow_world PASS317.346/420, stable reusable source; product runtime/guards/materials unchanged. PR CI pending. M7 path endpoints3.912m but public build returns PATH_LENGTH; read-only raw/projected/ground route diagnostic prepared next.",
+      "checkpoint": "M7 path actual read-only native diagnostic PASS47.554: warehouse→quarry direct3.911975m, navigation raw20.529/projected20.523740m/25points, exact failure raw_projected_total_over_cap; source/profile/durable village unchanged. Concrete fix: retain nav path normally, but when it alone exceeds12m allow [anchor,quarry] only if existing live full-edge ground+resident-shape certification succeeds; cap/materials/guards unchanged. PR301 public677e2e targeted PASS, CI pending.",
       "blocker": null,
-      "updated_at": "2026-12-02T09:11:23Z",
+      "updated_at": "2026-12-02T09:13:20Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7 / M7-EPOCH-ENTRY",
-      "stage_goal": "M7 regular saved phase2 economy: genuine paid quarry complete; construct first stone-paid footpath section, save/restart and continue with same species/field/animal/settlement IDs.",
+      "stage_goal": "M7 regular saved phase2 economy: keep certified 12m path cap, accept the 3.912m direct warehouse→quarry corridor only when the real resident-shape/ground edge is freshly safe despite the sampled navigation graph's 20.524m detour; then build the paid section, save/restart and continue.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -4875,7 +4875,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Run exact read-only M7 PATH_LENGTH geometry diagnostic against verified quarry profile9a99 and PR303 local247/treeb5a0. Use measured branch for concrete fix retaining12m/materials/guards; then actual paid section/save/cold. Reuse PR301 CI head677e2e; integrate only after four current gates/reviews.",
+        "next_step": "Implement minimal PR303 runtime route fallback only for nav detour>12m AND direct<=12m AND existing live _safe_edge direct certification; add focused model/runtime coverage, parser then actual paid path/save/cold. Do not relax cap/materials/ground/collision.",
         "pr": 303,
         "field1_reader4": {
           "passed": true,
@@ -4936,6 +4936,24 @@
             "sha256": "12492541e8031850db8e8081f80413f7444e753a4cd100492fe0d7934ed4b3ee",
             "bytes": 12470239,
             "profile_files": 4059
+          },
+          "geometry_diagnostic": {
+            "status": "passed_readonly_actual",
+            "seconds": 47.554,
+            "source_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+            "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+            "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae",
+            "helper_sha256": "22ad31024bda7ec3ac1c188545b3870a22c7ad359db48288079fe0c3b2177bb9",
+            "log_sha256": "23041b4490ccee829753be0eddf74449a7da4d6828beb7339caf7a1607080ab6",
+            "direct_length": 3.91197523829377,
+            "raw_total": 20.5293211518189,
+            "projected_total": 20.5237397815308,
+            "raw_points": 25,
+            "failure_branch": "raw_projected_total_over_cap",
+            "max_length": 12,
+            "durable_unchanged": true,
+            "source_unchanged": true,
+            "original_profile_unchanged": true
           }
         }
       },
@@ -5087,7 +5105,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run10-85h04rrf",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T09:11:23Z",
+    "updated_at": "2026-12-02T09:13:20Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
@@ -5098,8 +5116,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T09:11:23Z",
-      "next_step": "Run exact read-only M7 PATH_LENGTH geometry diagnostic against verified quarry profile9a99 and PR303 local247/treeb5a0. Use measured branch for concrete fix retaining12m/materials/guards; then actual paid section/save/cold. Reuse PR301 CI head677e2e; integrate only after four current gates/reviews."
+      "at": "2026-12-02T09:13:20Z",
+      "next_step": "Implement minimal PR303 runtime route fallback only for nav detour>12m AND direct<=12m AND existing live _safe_edge direct certification; add focused model/runtime coverage, parser then actual paid path/save/cold. Do not relax cap/materials/ground/collision."
     }
   }
 }

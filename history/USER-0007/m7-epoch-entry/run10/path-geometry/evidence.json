@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "source_commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+  "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+  "tracked_dirty": false,
+  "source_manifest_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+  "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae",
+  "negative_log_sha256": "9942cc56523c6e846a9ab0f32c2c37b921772f0a96df21e2fc6ae172532c4d2c",
+  "expected_negative_log_sha256": "9942cc56523c6e846a9ab0f32c2c37b921772f0a96df21e2fc6ae172532c4d2c",
+  "canonical_endpoint_distance_m": 3.911975238293774,
+  "observed_result": {
+    "ok": false,
+    "code": "PATH_LENGTH",
+    "quarry_id": "",
+    "points": [],
+    "sections": []
+  },
+  "static_inference": "line46 raw/projected navigation route total >12m is the only ordinary reachable PATH_LENGTH branch and is most likely despite 3.91m endpoints; line53 is guarded by split empty and line77 requires a floating/rounding mismatch. One actual diagnostic run is required to distinguish conclusively.",
+  "files": {
+    "README.md": {
+      "sha256": "df1ca268ecbbe01dd745639e72ec97fcf6d60e0fbb01b1bd62d9dc7c8ffb9282",
+      "bytes": 1420
+    },
+    "epoch_path_geometry_diagnostic.gd": {
+      "sha256": "22ad31024bda7ec3ac1c188545b3870a22c7ad359db48288079fe0c3b2177bb9",
+      "bytes": 8708
+    },
+    "epoch_quarry_materials_warm.gd": {
+      "sha256": "b6e17bfa483014007c0586ab7ef620c19e959848b54ed6865fc1e71e5c550748",
+      "bytes": 18345
+    },
+    "epoch_visible_warm.gd": {
+      "sha256": "b3fafe673ed35b57dcfef84e2ceab23fb45994d0e8817633f810e8d9d6600eb9",
+      "bytes": 27477
+    }
+  },
+  "input_slot_path": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-quarry-build1/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/saves/slot_d4_plow_checkpoint.json"
+}

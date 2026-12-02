@@ -1,0 +1,501 @@
+{
+  "passed": true,
+  "seconds": 47.554,
+  "exit_code": 0,
+  "command": [
+    "/tmp/voxelverse-validation-editor-yh_t3l37/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+    "--rendering-method",
+    "gl_compatibility",
+    "--resolution",
+    "1920x1080",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "/workspace/scratch/474d0ddc1c16/path-diagnostic-design/epoch_path_geometry_diagnostic.gd",
+    "--",
+    "--source-slot",
+    "user://saves/slot_d4_plow_checkpoint.json"
+  ],
+  "project_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+  "project_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+  "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae",
+  "helper_sha256": "22ad31024bda7ec3ac1c188545b3870a22c7ad359db48288079fe0c3b2177bb9",
+  "log_sha256": "23041b4490ccee829753be0eddf74449a7da4d6828beb7339caf7a1607080ab6",
+  "original_profile_unchanged": true,
+  "source_unchanged": true,
+  "helpers_unchanged": true,
+  "telemetry": {
+    "actual_total": 0.0,
+    "certificate": {
+      "code": "PATH_LENGTH",
+      "ok": false,
+      "points": [],
+      "quarry_id": "",
+      "sections": []
+    },
+    "direct_length": 3.91197523829377,
+    "durable_after": {
+      "field": {
+        "draught": {},
+        "plow_receipt": {
+          "id": "implement_09a13d0f3eb11f446b823f3282c2be64",
+          "recipe_id": "field.wooden_plow",
+          "recipe_revision": 1.0
+        },
+        "schema": 2.0,
+        "work": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "path": {},
+      "project": {},
+      "schema": 7.0,
+      "stations": {
+        "fiberbed": {
+          "id": "workplace_a0cfcaa66e9d05b782490f18664dd149",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.3913578661159,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": 2.321276305e-23,
+            "v": -0.880000835533091
+          }
+        },
+        "forester": {
+          "id": "workplace_9f8d94d0f708c291fded64d85448c413",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.5600002044812,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": -6.27245644653918e-07,
+            "v": -0.879999999999956
+          }
+        },
+        "quarry": {
+          "id": "workplace_ae628879e89acf8528467f9f0aa9352e",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.5600021230057,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": 6.27245850540409e-07,
+            "v": -0.88000069627752
+          }
+        },
+        "well": {
+          "id": "workplace_12dc9e8b255cfc3576e54542cf79b66a",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.3456969363615,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": 4.642548795e-23,
+            "v": -0.879999164467556
+          }
+        }
+      },
+      "stock": {
+        "eggs": 0.0,
+        "fiber": 4.0,
+        "flint": 0.0,
+        "food": 18.0,
+        "milk": 0.0,
+        "stone": 1.0,
+        "water": 16.0,
+        "wood": 1.0
+      }
+    },
+    "durable_before": {
+      "field": {
+        "draught": {},
+        "plow_receipt": {
+          "id": "implement_09a13d0f3eb11f446b823f3282c2be64",
+          "recipe_id": "field.wooden_plow",
+          "recipe_revision": 1.0
+        },
+        "schema": 2.0,
+        "work": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "path": {},
+      "project": {},
+      "schema": 7.0,
+      "stations": {
+        "fiberbed": {
+          "id": "workplace_a0cfcaa66e9d05b782490f18664dd149",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.3913578661159,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": 2.321276305e-23,
+            "v": -0.880000835533091
+          }
+        },
+        "forester": {
+          "id": "workplace_9f8d94d0f708c291fded64d85448c413",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.5600002044812,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": -6.27245644653918e-07,
+            "v": -0.879999999999956
+          }
+        },
+        "quarry": {
+          "id": "workplace_ae628879e89acf8528467f9f0aa9352e",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.5600021230057,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": 6.27245850540409e-07,
+            "v": -0.88000069627752
+          }
+        },
+        "well": {
+          "id": "workplace_12dc9e8b255cfc3576e54542cf79b66a",
+          "position": {
+            "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+            "face": 0.0,
+            "height": 25.3456969363615,
+            "mode": "cube_sphere_m1_v1",
+            "radius": 6371000.0,
+            "u": 4.642548795e-23,
+            "v": -0.879999164467556
+          }
+        }
+      },
+      "stock": {
+        "eggs": 0.0,
+        "fiber": 4.0,
+        "flint": 0.0,
+        "food": 18.0,
+        "milk": 0.0,
+        "stone": 1.0,
+        "water": 16.0,
+        "wood": 1.0
+      }
+    },
+    "durable_unchanged": true,
+    "expected_section_count": 0,
+    "failure_branch": "raw_projected_total_over_cap",
+    "ground_count": 0,
+    "ground_segment_lengths": [],
+    "ground_total": 0.0,
+    "max_length": 12.0,
+    "projected_count": 25,
+    "projected_segment_lengths": [
+      1.51216284729879,
+      0.499999750520578,
+      0.500000000000709,
+      0.499999887742107,
+      0.99999988079128,
+      1.00000023841918,
+      1.00000000000142,
+      1.00000055389651,
+      0.499999697471817,
+      1.0024946616938,
+      1.00084635598586,
+      0.500869934247869,
+      1.0,
+      1.00000023841881,
+      0.999999880790712,
+      1.00018289217964,
+      0.500289878701849,
+      0.50276266920695,
+      1.00059838758085,
+      1.00030551657617,
+      0.500000040619844,
+      1.00301069783153,
+      1.00021577155451,
+      1.00000000000003
+    ],
+    "projected_total": 20.5237397815308,
+    "raw_count": 25,
+    "raw_points": [
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0.0,
+        "height": 25.328592190519,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 0.0,
+        "v": -0.879999999999983
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599990254268,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -3.13622848614569e-07,
+        "v": -0.880000000000056
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599991884083,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -3.13622870274182e-07,
+        "v": -0.880000139255444
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599999986589,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -4.18163825539327e-07,
+        "v": -0.880000139255456
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599992703646,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -4.18163854418879e-07,
+        "v": -0.880000278510871
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600008508191,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -6.27245766926628e-07,
+        "v": -0.880000278510845
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600007269531,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -8.36327710590179e-07,
+        "v": -0.880000278510833
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599999083206,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.04540962932942e-06,
+        "v": -0.880000278510853
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600003656,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.04540977372705e-06,
+        "v": -0.880000557022007
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600000135601,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.0454098459259e-06,
+        "v": -0.88000069627746
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4893254451454,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.04541000192054e-06,
+        "v": -0.880000974788675
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5305038746446,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.04541013956129e-06,
+        "v": -0.880001253299583
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600006328896,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.04541020692018e-06,
+        "v": -0.880001392555283
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599995683879,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -8.36328172663079e-07,
+        "v": -0.88000139255537
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599997350946,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -6.27246113481232e-07,
+        "v": -0.880001392555195
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5599993430078,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -4.18164085455203e-07,
+        "v": -0.880001392555195
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5408724276349,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -2.09082045594622e-07,
+        "v": -0.880001392555343
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5238596200943,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -2.09082031713155e-07,
+        "v": -0.880001253299688
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4712252356112,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": -1.04541022075118e-07,
+        "v": -0.880001253299619
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4366221772507,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 1.04540976298889e-07,
+        "v": -0.88000125329969
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4613692304119,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 1.04540961453054e-07,
+        "v": -0.880000974788659
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.4615713264793,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 2.09081958533749e-07,
+        "v": -0.880000974788675
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5392266009003,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 2.0908192710574e-07,
+        "v": -0.880000696277488
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600015716627,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 4.18163888482185e-07,
+        "v": -0.88000069627747
+      },
+      {
+        "body_id": "body_fb6240fc41657c31bd91eb4907010648",
+        "face": 0,
+        "height": 25.5600021230057,
+        "mode": "cube_sphere_m1_v1",
+        "radius": 6371000.0,
+        "u": 6.27245850540409e-07,
+        "v": -0.88000069627752
+      }
+    ],
+    "raw_segment_lengths": [
+      1.5177447874692,
+      0.499999761949015,
+      0.500000014901615,
+      0.499999786705978,
+      0.999999970198389,
+      1.00000011920952,
+      1.00000000000117,
+      1.00000053325262,
+      0.499999718448793,
+      1.00249466528759,
+      1.00084642737544,
+      0.50086955818187,
+      1.00000000000011,
+      1.00000011920975,
+      0.999999970197678,
+      1.00018292801375,
+      0.500289444419526,
+      0.502762739504268,
+      1.00059838758085,
+      1.00030554327371,
+      0.500000040819035,
+      1.00301086428383,
+      1.00021577153517,
+      1.00000000000003
+    ],
+    "raw_total": 20.5293211518189,
+    "section_count": 0,
+    "section_lengths": [],
+    "worker_id": "object_520d3ce637375f97aab3779900e5ce86"
+  }
+}
