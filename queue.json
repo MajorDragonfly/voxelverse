@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 184,
+  "revision": 185,
   "paused": false,
   "intake_since_utc": "2026-12-02T01:06:35Z",
   "next_task_number": 8,
@@ -1578,16 +1578,16 @@
             "agent/run8-local-path-model-20261202-imr21y6",
             "agent/run8-local-path-geometry-20261202-imr21y6"
           ],
-          "checkpoint": "IMMUTABLEUNVERIFIEDsourcecheckpoints published+refverified: model08087cc0/tree9c5b(local968f,11files), geometrybaf2e1a5/tree870ba(local0dd2,2files). Noengine/regularUI/game/save/coldacceptance; latermodeltests dirtyworkremainoutsidecheckpoint. Fixedmainfecb. RootmustcombineafterD4andapplysharedportsserially.",
+          "checkpoint": "IMMUTABLEUNVERIFIEDsourcecheckpoints published+refverified: model08087cc0/tree9c5b(local968f,11files), geometrybaf2e1a5/tree870ba(local0dd2,2files). Noengine/regularUI/game/save/coldacceptance; latermodeltests dirtyworkremainoutsidecheckpoint. Fixedmainfecb. RootmustcombineafterD4andapplysharedportsserially. Model/save/testfinalsource2a4f→86fc26cada4c60e1d3efcddf203ce676640f1a1a Treec0791b6refverified (owner/cancel/conservation/cold/futureguardcases), UNVERIFIEDnoengines/registry/UI/controllerintegration/functionalproof. Onlysmalltext+GitopsduringNative7; noheavywork.",
           "test_case": "BezahlteTeilbaustelle, echteMateriallieferung/Arbeit, Abbruchrückgabe genau1x, identischeTeilfläche nachSpeichern/Neustart0Offlinearbeit, sichtbarerfertigerAbschnittundtatsächlicherphysischerTransportnutzen aufihm; daneben/luft/unvollständig/überlappt/geblockt0Zusatzvorteil; Zukunftsschutz/Altleser undallebestehendenErhaltungs-/Bewegungsgrenzen.",
-          "updated_at": "2026-12-02T01:37:18Z",
+          "updated_at": "2026-12-02T01:41:39Z",
           "coordination_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7331740392",
           "source_checkpoints": {
             "model": {
               "branch": "agent/run8-local-path-model-20261202-imr21y6",
-              "head": "08087cc0e76c22f43697589c50889b77e6154964",
-              "tree": "9c5b7de0f9cdbb5be2e112f1f78e15acfe5d9fe5",
-              "local_commit": "968fb7bcdf83d86b0791eb8b97e036ac9d235528"
+              "head": "86fc26cada4c60e1d3efcddf203ce676640f1a1a",
+              "tree": "c0791b6e8a21fd578adc978576ea373e1b4d825d",
+              "local_commit": "2a4f7636f70386fdf5d29d6279445128db4206dc"
             },
             "geometry": {
               "branch": "agent/run8-local-path-geometry-20261202-imr21y6",
@@ -1950,7 +1950,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-0107-c2e0-imr21y6",
     "last_handoff_at": "2026-12-02T00:34:25Z",
-    "updated_at": "2026-12-02T01:38:05Z",
+    "updated_at": "2026-12-02T01:41:39Z",
     "last_projection_revision": 171
   }
 }
