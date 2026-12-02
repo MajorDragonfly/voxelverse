@@ -1,0 +1,144 @@
+{
+  "archive": "run9-epoch-quarry-materials2-positive-originals.tar.gz",
+  "bytes": 13101833,
+  "sha256": "f888da52c6b075424f00b4b2851ba5d34c7ba5912d60d91f51b50589263a27ca",
+  "files_count": 4025,
+  "profile_files": 3971,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "81605f32b78d72e3aa2e85caab4640205e26cf661bc45d8d86bba585aabebc79",
+      "git_blob_sha": "0057e4a64783f3867c6ee280ae98c13336c51e13"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8be1e56bf97b86e9e196a10c618f601716d882df08c441ac3ffd717005250f83",
+      "git_blob_sha": "7e7395b6be875698f242d6034daa76de366f5c66"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "d1df6b52803c9bebe89805fa10f39f96d716b3d5006e987dc564f8f522cf28b6",
+      "git_blob_sha": "6810b332cb16527b1d877c6983055d6a769812f0"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "34924d96976f5aa0d5408113b4aaf2f97dede49434dde5afb9f6e3b002fd8ef3",
+      "git_blob_sha": "4b4404fead0a371ae26e4e05891804a534104268"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "87a07ace0f3f0677826a5457dc8996840b73304078aee31e8ad7fd744233eab7",
+      "git_blob_sha": "a20877eaa6364ba105a2f765bd0bf8d423eeb69b"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "91e06ce3f3a401a002160bb0f971327d75e5648189ddd3e014157997d50bd7e4",
+      "git_blob_sha": "8ba3cac23f7fb8aa65e06eb6be50f6b8cb23c584"
+    },
+    {
+      "index": 7,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "f8e1b68cfc5ff88ea19be03d8ef1f4f503c569b681f134608baf0ad744eef42a",
+      "git_blob_sha": "456bad475e34085727dad9772d2e0093c69618e6"
+    },
+    {
+      "index": 8,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "87d24825012f4c4be4a63ecdf1c63d846bbfd46fed41d9b75d432f6b9fbd5cea",
+      "git_blob_sha": "f8ab6ab74bb4b29191da00e8abdf937f73f07f04"
+    },
+    {
+      "index": 9,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "e91e5e6f4cd736f20622751f58b1028bb50dd359ed312614ea8b01b5cf0666a0",
+      "git_blob_sha": "221b055e7270f93d624e2015d6bee672783c4336"
+    },
+    {
+      "index": 10,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "fbc68d28a3cef7660ad5a47c717c73bc5320946b62f45af56ae7603c4b41c33f",
+      "git_blob_sha": "fac700c49f90054306867530bebac76d9ff6b8aa"
+    },
+    {
+      "index": 11,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "ace9796257d8e5257a27063757a1f094ac2facbf59d5d04fdfb075e5051ac58b",
+      "git_blob_sha": "d3848cdc451f9b45865202cb0cb59416d8f95e49"
+    },
+    {
+      "index": 12,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "a0abc114475afc71d2c0163c2221c0bdf0a17953ec12449297937f74a9b86309",
+      "git_blob_sha": "1318425133fd939f30025f87ddba2e93e37539ca"
+    },
+    {
+      "index": 13,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "6fca5e5566d5844f42e47e15581e3bbac2aba8f56c6e4cd7a0021ff6a68005fd",
+      "git_blob_sha": "a0e587ff134185d001bb174d4ff61b587e8a97b6"
+    },
+    {
+      "index": 14,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "b44505a98472a21eab317cc3309140e0a72eaf1009a8968b6eae3086cc5d09f5",
+      "git_blob_sha": "90e97907d513a01384ddd026de609d58e13c26da"
+    },
+    {
+      "index": 15,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "d6748a0fd10ebf77fcecaac64163791b4eafccad305dbd2fc0305e757dad1772",
+      "git_blob_sha": "d622486aa517cedf9c4d4ee43da4905a0b00f2cf"
+    },
+    {
+      "index": 16,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "de3d6809ffbf0ea1e3bff2a1bcce6bd6d393c2ad350131315bf19aa78d606a1d",
+      "git_blob_sha": "2e9eb05fe475dad87226db284586f102acf4041d"
+    },
+    {
+      "index": 17,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "dd24eeeafef8a998f456a8c066dda80704dad31ef5a15f8379d2f38d67d37fe0",
+      "git_blob_sha": "9a7125107f5f1c66d29b86911c7b0702d79ee096"
+    },
+    {
+      "index": 18,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-18.bin",
+      "bytes": 700000,
+      "sha256": "5ad9824122acd5b6827a7c172facf861179cdf00129321d5972a8de73e25c941",
+      "git_blob_sha": "cede4a1538f8ab322b4c2690a92fb3086b20e347"
+    },
+    {
+      "index": 19,
+      "path": "run9-epoch-quarry-materials2-positive-originals-parts/part-19.bin",
+      "bytes": 501833,
+      "sha256": "fcd9149dfb8449daca00df846ec1bada394f6912cec461c777d19acfe7883486",
+      "git_blob_sha": "b0b8fd9440baa0207dd7fda7ff32e949ea2d21d4"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-epoch-entry/run9/quarry-materials2-positive-originals/",
+  "scope": "Materials2 overallPASS112.271/420 warm61.352+cold50.155 exit0. Fouractualwoodpickups/deliveries1to5/publicD2waitfollow/ownedrespawn/commonSave+coldexactIDs/field/stone3/noquarryandpath retained. DistinctDEENPNGs+actualbooktitlelangmarkers/V10titleguard/enbookcold true. Exact095monitoractual owneridentityvalidboth/raw_nonparentfalse/foreignfalse/noextras: NO realtransientforkresolution exercised. Pure18monitorunits and canonical7unitlog separate; parser14parseonly. Priornegative immutable; continuous3D/targetPCopen."
+}
