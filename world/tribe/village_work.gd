@@ -79,6 +79,7 @@ static func prepare(data: Dictionary, member: Dictionary, delta: float) -> void:
 
 static func target(data: Dictionary, member: Dictionary) -> Variant:
 	var order: String = effective_order(data, member)
+	if order == Model.Path.KIND and Model.Path.active(data) and not Model.Path.bound(data, str(member.id)): return
 	if Model.Equipment.bound(data, str(member.id)): return data.anchor
 	if order == "wait": return member.position
 	if member.construction_id != "": return data.anchor if Model.Construction.state(data.project) == "recovering" else data.project.entrance
@@ -102,6 +103,7 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 
 static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array, context: Dictionary = {}) -> void:
 	var order: String = effective_order(data, member)
+	if order == Model.Path.KIND and Model.Path.active(data) and not Model.Path.bound(data, str(member.id)): return
 	if Model.Equipment.bound(data, str(member.id)):
 		Model.Equipment.advance(data, member, delta, rate, effects)
 		return

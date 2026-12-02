@@ -2,6 +2,7 @@ extends RefCounted
 ## Soil work belongs to the existing garden, never to a second food inventory.
 ## Cell addresses and IDs derive from its unchanged deposit; only work is saved.
 const Home = preload("res://world/home_group/home_group_state.gd")
+const Path = preload("res://world/tribe/local_path_model.gd")
 const Binding = preload("res://world/tribe/resident_equipment_binding.gd")
 const FIELD: String = "cultivated_field"
 const SCHEMA: int = 1
@@ -53,7 +54,7 @@ static func equipped(data: Dictionary, identity: String) -> bool:
 static func preflight(data: Dictionary, member: Dictionary, allow_blocked: bool = false) -> String:
 	if not data.get("anchor") is Dictionary or int(data.get("garden", 0)) != 1: return "FIELD_NEEDS_GARDEN"
 	if not equipped(data, str(member.get("id", ""))): return "FIELD_NEEDS_TOOL"
-	if Binding.bound(data, str(member.get("id", ""))) or member.get("cargo", "") != "" or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or (member.get("blocked", false) and not allow_blocked): return "FIELD_BUSY"
+	if Path.bound(data, str(member.get("id", ""))) or Binding.bound(data, str(member.get("id", ""))) or member.get("cargo", "") != "" or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or (member.get("blocked", false) and not allow_blocked): return "FIELD_BUSY"
 	for other: Dictionary in data.members:
 		if other.order == "cultivate" and other.id != member.id: return "FIELD_BUSY"
 	if data.has(FIELD) and next_cell(data) < 0: return "FIELD_COMPLETE"

@@ -311,7 +311,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 		elif site.has("remaining") or site.has("clock"):
 			return "Ursprünglicher Arbeitsplatz besitzt bereits eine Rohstoffquelle."
 	for kind: String in INTERVALS:
-		if remaining(data, kind) + goods(data, kind) + (Path.paid_stone(data) if kind == "stone" else 0) > (48 if kind in ["wood", "stone"] else 0) + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
+		if remaining(data, kind) + goods(data, kind) + (Path.paid_stone(data) if kind == "stone" else 0) + EquipmentBinding.spent(data, kind) > (48 if kind in ["wood", "stone"] else 0) + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
 		var built: bool = e["stations"].has(STATIONS.find_key(kind))
 		if not built and (float(e["clocks"][kind]) != 0 or int(e["produced"][kind]) != 0):
 			return "Rohstoffe entstehen erst nach dem Arbeitsplatzbau."

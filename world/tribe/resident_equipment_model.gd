@@ -88,7 +88,7 @@ static func preflight(data: Dictionary, request: Dictionary) -> String:
 		if action == "pause_craft" and pending.state != "working": return "EQUIPMENT_BUSY"
 		if action == "resume_craft" and pending.state != "paused": return "EQUIPMENT_BUSY"
 		return ""
-	if bound(data, str(resident.id)) or resident.get("order") == "cultivate": return "EQUIPMENT_BUSY"
+	if bound(data, str(resident.id)) or Path.bound(data, str(resident.id)) or resident.get("order") == "cultivate": return "EQUIPMENT_BUSY"
 	# Equipment changes and hand work remain local to the existing warehouse.
 	# No teleporting freight, interrupted building delivery or off-body actor copy.
 	if resident.get("cargo", "") != "" or resident.get("construction_id", "") != "" or resident.get("care_pen_id", "") != "" or Economy.Home.distance(resident.position, data.anchor) > 3.0: return "EQUIPMENT_AT_WAREHOUSE"

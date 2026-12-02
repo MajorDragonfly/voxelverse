@@ -67,7 +67,7 @@ static func material_project(project: Dictionary) -> bool:
 	return project.get("kind") == Path.KIND or (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
 
 static func construction_costs(project: Dictionary) -> Dictionary:
-	if project.get("kind") == Path.KIND: return {"stone": 1}
+	if project.get("kind") == Path.KIND: return Path.recipe().inputs
 	if project.get("kind") == "tool" and project.has("tool_recipe"): return TOOL_COSTS
 	return COSTS.get(project.get("kind"), Economy.COSTS.get(project.get("kind"), {}))
 
@@ -167,7 +167,7 @@ static func validate(data: Dictionary) -> String:
 			# remaining includes finite local sources; use their canonical initial
 			# quantity on the same budget side, without a second source ledger.
 			var budget: int = (48 if kind in ["wood", "stone"] else 0) + int(data["economy"]["produced"].get(kind, 0)) + Economy.LocalSources.initial(data, kind)
-			if Economy.remaining(data, kind) + Economy.goods(data, kind) + int(costs[kind]) - refunded + Path.paid_stone(data) * (1 if kind == "stone" else 0) > budget + Economy.Freight.net(data, kind):
+			if Economy.remaining(data, kind) + Economy.goods(data, kind) + int(costs[kind]) - refunded + Path.paid_stone(data) * (1 if kind == "stone" else 0) + Economy.EquipmentBinding.spent(data, kind) > budget + Economy.Freight.net(data, kind):
 				return "Reserviertes Baumaterial wurde zusätzlich ins Lager gebucht."
 		if float(project["progress"]) > 0 and project.get("control", {}).get("state") != "recovering" and not supplied(project):
 			return "Baufortschritt ohne angelieferte Materialien."
