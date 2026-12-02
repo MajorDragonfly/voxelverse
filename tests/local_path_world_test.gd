@@ -206,11 +206,18 @@ func _measure_actual_path_walk(identity: String) -> void:
 	var boosted: int = 0
 	var previous_disable: bool = root.disable_3d
 	if not capture_dir.is_empty(): root.disable_3d = true
+	# physics_frame is emitted BEFORE node physics callbacks. Align once, then
+	# sample from that boundary to the next: exactly one controller movement.
+	# A process_frame can follow several physics ticks; its last velocity would
+	# not describe the whole aggregated before/after interval at a road boundary.
+	await physics_frame
 	while Time.get_ticks_msec() < deadline and tribe.member_record(identity).order == "move":
+		var before_tick: int = Engine.get_physics_frames()
 		var before: Dictionary = Space.encode(tribe, actor.global_position)
 		var needs: float = minf(float(tribe.member_record(identity).hunger), float(tribe.member_record(identity).hydration))
 		var baseline: float = 3.8 * tribe._state.simulation_delta(1.0) * (0.6 if needs < 20.0 else 1.0)
-		await _frames(1)
+		await physics_frame
+		_expect(Engine.get_physics_frames() == before_tick + 1, "Actual path walking sample did not cover exactly one physics tick")
 		var after: Dictionary = Space.encode(tribe, actor.global_position)
 		var speed: float = actor.velocity.slide(actor.up_direction).length()
 		if baseline <= 0 or PathModel.Home.distance(before, after) <= 0.00001 or speed <= 0.01: continue
@@ -219,7 +226,7 @@ func _measure_actual_path_walk(identity: String) -> void:
 		if speed > baseline * 1.10:
 			boosted += 1
 			_expect(factor == 1.20, "Actual walking received road speed outside a fully paid fresh physical interval")
-		if samples.size() < 120: samples.append({"from": before, "to": after, "baseline": baseline, "actual_velocity": speed, "fresh_interval_factor": factor})
+		if samples.size() < 120: samples.append({"physics_from": before_tick, "physics_to": Engine.get_physics_frames(), "from": before, "to": after, "baseline": baseline, "actual_velocity": speed, "fresh_interval_factor": factor})
 	root.disable_3d = previous_disable
 	print("LOCAL_PATH_ACTUAL_WALK ", JSON.stringify({"worker": identity, "boosted_samples": boosted, "samples": samples}))
 	_expect(tribe.member_record(identity).order == "wait" and boosted > 0, "Actual ordinary walking did not finish with a measured paid-path benefit")
