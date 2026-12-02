@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 293.392,
+  "timeout_seconds": 420,
+  "command": [
+    "/tmp/voxelverse-validation-editor-u6g4oj2_/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--verbose",
+    "--path",
+    "/workspace/scratch/c2e0ac7bb64f/run9-d4",
+    "--script",
+    "res://tests/field_plow_world_test.gd"
+  ],
+  "errors": false,
+  "log_sha256": "0436e4b77e1f5d9bbedae02122e6d890047106e93ce93d92e723c80949a056f2",
+  "all_tracked_physical_after": true,
+  "tracked_count": 10065,
+  "images": {},
+  "native_views": {},
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run9-d4-headless1/isolated-user",
+  "reuse_import": {
+    "manifest": "/workspace/scratch/c2e0ac7bb64f/run9-d4-focused/results.json",
+    "sha256": "22b2ffc00d55cdf766a6f1e6204137c0ec6cbf0ffcf16ce0f139e8b128584aae",
+    "source_manifest_sha256": "19015b9c1e348346ee5631f56750c9229fe7ca2e8e11e7226bd4511bc51691c4"
+  },
+  "wrapper_sha256": "f9c6488ac4a5c85e25794123e880a9aa7d0b6f23f8d4b35acb773804a2a19167",
+  "scope": "HEADLESS diagnostic replay of exact D4 CI test command with unchanged420second limit; retained genuine full isolated userdata and default child Godot logs for concrete timeout diagnosis. Source/import reuse verified. No native visual acceptance, no oldField1reader, no merge or targetPC acceptance.",
+  "source_identity": {
+    "start": {
+      "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+      "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+      "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc"
+    },
+    "end": {
+      "commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+      "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+      "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc"
+    },
+    "reusable": true
+  }
+}
