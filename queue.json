@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 279,
+  "revision": 280,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete/62success2skips/noerrors; actualbackup22testsPASS. All6transitionfacts genuinelyearned andsavedphase1. Native6ACTUALPASS111.725/420 (warm60.447+cold50.915), 8realDEENPNGsRootviewed, realFSwriterrollback+freshconfirm exactlyonephase2receipt, commonSave10andseparatenativerestart/livecontroller/phase3lock. Productivephase2wood+D2/save/restart and oldSave9reader protections NEXT, plus nonemptyPath/freight/sitechange stillOPEN. No mainmerge; D4PR301 current5b controlledCIattempt2running, Path302depends301. M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:32:25Z",
+      "updated_at": "2026-12-02T06:33:33Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Archive Native6 full outputprofile+source/helpers/raw and freeze exactphase2inputinventory/slotSHA. Then Rootparser8productive-v5 (adds explicitownedD2actor) and actualsameprofile ordinarytwoforesterwooddeliveries/publicD2wait-follow/commonSave+separatecold; actualfrozenSave9reader backupFIRST/refuse10 without mutation. PreserveM7remaining nonemptyPath/freight/sitechange scope. Reuse D4runningCIattempt2.",
+      "next_step": "START actualproductive1 native: Rootparser8warm+coldPASS, immutableproductive-v5/baserefV9 and explicitownedD2actor check. GenuineNative6PASS111.725 full3910profile phase2slotc66ed/inventory9b931; exact247/b5/f2, private1920x1080display303, unchanged120load45stage/shared420. Actualtwoforesterwooddeliveries and publicD2wait/follow, commonSave/coldownactor+stock+identity retention; actualoldSave9reader next. No nonemptyPath/freight/sitechange acceptance inferred.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4577,7 +4577,12 @@
           },
           "root_visual_review": "All8 actualPNGs viewed. DE/EN explanation and cancel/confirm readable; failedwriter shows human-readableerror, disabledconfirm, visibleBack. Activephase2/currentmedieval and coldmodernlocked readable. Darknightworld/oldGermanhutlabelinEN remainM10qualitygaps. Continuous3D/FPS/LarsPC notaccepted.",
           "scope": "Actual earnedM6 publicbookkey/mouse DEcancel/nochange, ENrealFSwriterfailure/rollback+invalidtoken, freshretrycommits exactlyonephase/event/receipt Save10phase2+phase1backup; separate actualnativecold retainsIDs/state/livecontroller andphase3locked. DoesNOTprove ordinaryproductivephase2 chain or nonemptyPath/freight/sitechange.",
-          "archive_pending": true
+          "archive_pending": true,
+          "output_slot": "user://saves/slot_d4_plow_checkpoint.json",
+          "output_slot_sha256": "c66ed295a29afd23758abd7bdc577c13774dcec8da9620fbad6d067bf4a69b82",
+          "output_profile_files": 3910,
+          "output_inventory_sha256": "9b931049fc07a185c79f01831d62b90117f497494d8ea576e9ee31dfedbd8171",
+          "backup_temporal_scope": "Warm explicit confirmation retained validatedphase1.bak at that moment; real cold/shutdown later rotated final.bak tophase2 SHA55868b3e13b98018365f29682be38d9afc5f7dda09fc1d4f95ffb9a08fc8bdf5. Phase1 immutable historicalsnapshot000239 retained SHA2e7e2f7ebd1ef371ff0cd0d9e8a7bd90df189290344bbad175d1190add4559d8."
         }
       },
       "native_counterexample": {
@@ -4630,7 +4635,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Archive Native6 full outputprofile+source/helpers/raw and freeze exactphase2inputinventory/slotSHA. Then Rootparser8productive-v5 (adds explicitownedD2actor) and actualsameprofile ordinarytwoforesterwooddeliveries/publicD2wait-follow/commonSave+separatecold; actualfrozenSave9reader backupFIRST/refuse10 without mutation. PreserveM7remaining nonemptyPath/freight/sitechange scope. Reuse D4runningCIattempt2.",
+        "next_step": "START actualproductive1 native: Rootparser8warm+coldPASS, immutableproductive-v5/baserefV9 and explicitownedD2actor check. GenuineNative6PASS111.725 full3910profile phase2slotc66ed/inventory9b931; exact247/b5/f2, private1920x1080display303, unchanged120load45stage/shared420. Actualtwoforesterwooddeliveries and publicD2wait/follow, commonSave/coldownactor+stock+identity retention; actualoldSave9reader next. No nonemptyPath/freight/sitechange acceptance inferred.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4732,7 +4737,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:32:25Z",
+    "updated_at": "2026-12-02T06:33:33Z",
     "last_projection_revision": 205
   }
 }
