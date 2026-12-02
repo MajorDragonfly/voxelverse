@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 251,
+  "revision": 252,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3582,7 +3582,14 @@
             "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
             "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca"
           },
-          "source_reusable": true
+          "source_reusable": true,
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/supply2-originals",
+            "sha256": "eb4214ff0865518501bfbeee0424d67e5a26aa324653336316f5b3f0da25c2e3",
+            "bytes": 11390493,
+            "members": 3510,
+            "full_profile": 3488
+          }
         }
       },
       "native_counterexample": {
@@ -3635,7 +3642,7 @@
         "local_head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
         "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Continueactual4-residentSave10/fullprofile onlinepublic3speed/providers untilnewbornnormalmeal/drink. Same390/420bounds, 45scheckpointintervals, preserveall5facts/paid8/ownedanimal/currentIDs. ThenvisiblefreshconfirmedEpoch2/cold/oldSave9reader. Current301CIactualweatherassertions+420.446 timeoutbeingdiagnosed, no retry/merge.",
+        "next_step": "GenuineSupply3normalonlinecareatpublic3speed, unchanged390/420boundsand45scheckpointintervals fromsameactualSupply2profile; newborn4regularmeals/drinksremaining. Concurrentstaticdiagnosis301CIactualPLOW_GROUNDfirstwarmfailure (weatherassertsecondary; no provedwet/weathercause), PR303CIbackupfailureoriginaltoread.",
         "pr": 303
       },
       "integration_candidates": [
@@ -3706,7 +3713,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:14:46Z",
+    "updated_at": "2026-12-02T05:16:06Z",
     "last_projection_revision": 205
   }
 }
