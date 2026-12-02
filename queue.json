@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 349,
+  "revision": 350,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:55:22.747Z",
   "next_task_number": 8,
@@ -5419,14 +5419,14 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "running",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261202165505-m7storage",
-    "last_handoff_at": "2026-12-02T16:53:11.738Z",
-    "updated_at": "2026-12-02T17:17:47.639Z",
-    "last_projection_revision": 312,
-    "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
-    "last_projection_at": "2026-12-02T10:38:47Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-02T17:18:38.743Z",
+    "updated_at": "2026-12-02T17:18:38.743Z",
+    "last_projection_revision": 349,
+    "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
+    "last_projection_at": "2026-12-02T17:18:38.743Z",
     "last_intake": {
       "started": "2026-12-02T16:55:22.747Z",
       "pages": 1,
@@ -5434,8 +5434,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T17:17:47.639Z",
-      "next_step": "Laufende PR304-Gates Godot46927697519/Desktop46928140696/Environment46928140685/Dashboard46928266135 übernehmen. Nach vier Erfolgen und klarem Review PR304 auf erwarteten Head 3775a2b integrieren; danach PR305 auf aktualisiertem main prüfen, erforderlichenfalls exakten Head neu auslösen, vier Pflichtgates und Review abschließen und integrieren."
+      "at": "2026-12-02T17:18:38.743Z",
+      "next_step": "PR304-Gates ohne Doppelprüfung übernehmen und nach vier Erfolgen sowie klarem Review auf Head 3775a2b integrieren. Danach PR305 auf aktualisiertem main prüfen; seine Gate-Läufe 46932456577/46932457232/46932456689/46932456658 gehören zum Spieltree 578f6d7. Vor Integration aktuellen PR-Head, vier Pflichtgates und Review-Threads erneut abgleichen."
     }
   }
 }
