@@ -1,0 +1,151 @@
+{
+  "archive": "run9-d4-native4-positive-originals.tar.gz",
+  "bytes": 13712839,
+  "sha256": "e096f469763acb08e079a067b6135c18537984ea21bebe3953bc5085c022db1e",
+  "files_count": 2462,
+  "profile_files": 2408,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-d4-native4-positive-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "548c3b43028b0a51cce50df175196d794311c390ea27e11390086395976e2b84",
+      "git_blob_sha": "f55b6ebc9efbf0b7682a528a4187fe8d59730435"
+    },
+    {
+      "index": 2,
+      "path": "run9-d4-native4-positive-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "9a4c4955e8b534528e30dd616d10d809e2a1304d23dee8294922fcf8809e6f37",
+      "git_blob_sha": "2b76d364a5b0995d9470c73dfedff50390b91c10"
+    },
+    {
+      "index": 3,
+      "path": "run9-d4-native4-positive-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "d66e50b53eb6be110736677deac2d1358291acfaa7c2ac443e1242414a522698",
+      "git_blob_sha": "64c7bdb8b68695fb34fef2dd327e1ea36e80e8a6"
+    },
+    {
+      "index": 4,
+      "path": "run9-d4-native4-positive-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "2b4ab7046aa055e03a42b1dfd2d6ee3f714b59fd4bcbc689cd3ee8e8c7b074e6",
+      "git_blob_sha": "9bb324ac937553549fd7f5b18085f1bcff650136"
+    },
+    {
+      "index": 5,
+      "path": "run9-d4-native4-positive-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "cfb70222c72d6f30eb5bd2e91274f31772a1b80690639954040dc622d441fdc7",
+      "git_blob_sha": "95b0d6a32045173df2e1f123d9afa0ffca78ab97"
+    },
+    {
+      "index": 6,
+      "path": "run9-d4-native4-positive-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "8be05e6ba5a7c915a2a178d2249745915d63ad9c9a69687458669f29f7bb4c29",
+      "git_blob_sha": "cbb08c8dd9be98523a84f11e1fd84f863d793e52"
+    },
+    {
+      "index": 7,
+      "path": "run9-d4-native4-positive-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "1348c5044347cb61fc5f8cfc2a0ff36680af99dd5bbfeb48d5d33eb16363f158",
+      "git_blob_sha": "9a9fb2bb7af20b97bda6d033c0d3bc43a090e5ca"
+    },
+    {
+      "index": 8,
+      "path": "run9-d4-native4-positive-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "316072bdd11a65f2960a1d46b006b65ac867ee9d922d77b37b11c7e611974d93",
+      "git_blob_sha": "517ac6910c48f119e65b37a5fefe2f5fe09058a0"
+    },
+    {
+      "index": 9,
+      "path": "run9-d4-native4-positive-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "53c78d7719af40bde3b6126288b3fc4c9553c5a39d6ffd30d71d5a94ea15b66b",
+      "git_blob_sha": "5de50a607cec3e1a4dd6dc210bd99426b2a7510d"
+    },
+    {
+      "index": 10,
+      "path": "run9-d4-native4-positive-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "969532bfbb2d5381d0c5e9518a85c8cc29790e8f241233ef0680342104d60472",
+      "git_blob_sha": "2ba32a43ec42c2189bcaedb4a69f28f41960677e"
+    },
+    {
+      "index": 11,
+      "path": "run9-d4-native4-positive-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "a5d650320ead36410ce9ea70d7d99351c333a609d715ffa2dfcf326091e1efbc",
+      "git_blob_sha": "3194fde0da74f83ad01bc3869ccbfe61d0d0159f"
+    },
+    {
+      "index": 12,
+      "path": "run9-d4-native4-positive-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "eeffff9c5244b2ec10bc727e1746d5983bc1d9203bc2408314bbba2f6bb35287",
+      "git_blob_sha": "a1f124950ca8950f0e2b32c3521d289146936a25"
+    },
+    {
+      "index": 13,
+      "path": "run9-d4-native4-positive-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "09d8bada890f932caebe0674d0fee39b60c253dd9b0210817db74700ec225ac5",
+      "git_blob_sha": "125a4252cb1ebe466cf0c5b80a4eed8c1020733c"
+    },
+    {
+      "index": 14,
+      "path": "run9-d4-native4-positive-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "5a5e91a6af14a315e739aba1d4046c426b046088b613c06288720c66fd020a12",
+      "git_blob_sha": "de307b4b407dd054cc3e5ac4379fe0f82c128539"
+    },
+    {
+      "index": 15,
+      "path": "run9-d4-native4-positive-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "95b4efecf9cd89813a916b29b94e94f634b9c1486fb37d5ae441f2aa2bed4b85",
+      "git_blob_sha": "2b699a996dc2d56ac6c06f0044c0c9e7a19008c9"
+    },
+    {
+      "index": 16,
+      "path": "run9-d4-native4-positive-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "62d1a56e96f2fcc5c1441f9aa78bef768685de8ae38d5321d56d32ecaed1cd09",
+      "git_blob_sha": "24a9e7652ae85bbca6aa85c6617d98147c9ec009"
+    },
+    {
+      "index": 17,
+      "path": "run9-d4-native4-positive-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "0ec3583ebe3cdc95f31faa6e292655dc5e49fb049c0ac850dc7ed221cea55ae4",
+      "git_blob_sha": "15538349e838342f6b0472a9d79721c7e831302d"
+    },
+    {
+      "index": 18,
+      "path": "run9-d4-native4-positive-originals-parts/part-18.bin",
+      "bytes": 700000,
+      "sha256": "e3a537f15c492710b74612597f460acfd39e1b7f2286aced522efc1409d888dc",
+      "git_blob_sha": "d13341218a859f293dbe9d3c7fd4348667d5bfbc"
+    },
+    {
+      "index": 19,
+      "path": "run9-d4-native4-positive-originals-parts/part-19.bin",
+      "bytes": 700000,
+      "sha256": "f3ffeb6f5c874036e76e35c3d317e2ab64b53995621a7035d006e3282d4b4dd5",
+      "git_blob_sha": "432d6053887c405c5559f895c4f61c24a934be11"
+    },
+    {
+      "index": 20,
+      "path": "run9-d4-native4-positive-originals-parts/part-20.bin",
+      "bytes": 412839,
+      "sha256": "f0873bdfa19cb7823125758428c0f71f6dfd0087351b91eec55a9037bc237142",
+      "git_blob_sha": "f957682ff1a6da875b0c869553183b8711a21a9a"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/native4-positive-originals/",
+  "scope": "D4Native4 actualPASS368.455/420 exit0/errorsfalse/all10067physical paid8/weather/cold/reloads/fourDEEN1920PNG. Canonicaldirguardfalseforeign preservesrawlexicaltrue/PIDmetadata, no unprovenownershipinference; priorNative3negative untouched. Rootviewed all4realDEENpartial0of8/complete8of8+25percent; nightdarkness/staleGermanPAUSEDfeedbacksuffix EN remain M10qualitygaps, no fulllocalization/visual/hardwareacceptance. Frozenhelpers/parser10/import evidence retained separate."
+}

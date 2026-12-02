@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "scope": "Current496 CI NEGATIVE420.144: realwarmground assertions, ColdLoad/Nav succeeded and coldwork onlyjustbegun. Raw originalZIP+51extractedlogs/results/inventories/job/receipt/metadata retained. No cause inferred/no newengine or retry. Separate from localNative4 positive.",
+  "actual_result": {
+    "schema": 1,
+    "run_id": 46829179870,
+    "job_id": 143282381793,
+    "artifact_id": 15581507218,
+    "source_start": {
+      "available": true,
+      "commit": "1a36cedebf9c74f1686b36a4d25e3100ab3a7728",
+      "tree": "bc70b9eb7c63dabec7320b32cf2f4f871b77ba03",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "fa824076b6d810cf23a16b2665bd211911efeb106a7d78dbddc374cb902b3fd1",
+      "source_sha256": "720ab1fb4c5bc247be7318af8cbfc1c4d434bd7c73b64c4a8c093d0113e7de14",
+      "complete": true,
+      "file_count": 10067,
+      "bytes": 922248631,
+      "bytes_hashed": 922248631,
+      "seconds": 3.1215
+    },
+    "source_end": {
+      "available": true,
+      "commit": "1a36cedebf9c74f1686b36a4d25e3100ab3a7728",
+      "tree": "bc70b9eb7c63dabec7320b32cf2f4f871b77ba03",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "fa824076b6d810cf23a16b2665bd211911efeb106a7d78dbddc374cb902b3fd1",
+      "source_sha256": "720ab1fb4c5bc247be7318af8cbfc1c4d434bd7c73b64c4a8c093d0113e7de14",
+      "complete": true,
+      "file_count": 10067,
+      "bytes": 922248631,
+      "bytes_hashed": 922248631,
+      "seconds": 1.7166
+    },
+    "failed_checks": [
+      {
+        "name": "field_plow_world_test",
+        "kind": "headless_godot",
+        "passed": false,
+        "exit_code": 124,
+        "seconds": 420.144,
+        "command": [
+          "/tmp/voxelverse-validation-editor-v4bnldp1/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--verbose",
+          "--path",
+          "/home/runner/work/voxelverse/voxelverse",
+          "--script",
+          "res://tests/field_plow_world_test.gd"
+        ],
+        "log_sha256": "2b7a9287a7cfdbab3463af3b4be7333a5b89e3d576b68c6d034d89d679289227",
+        "contract": "village",
+        "process_passed": false,
+        "source_sha256": "720ab1fb4c5bc247be7318af8cbfc1c4d434bd7c73b64c4a8c093d0113e7de14",
+        "source_status": "unchanged"
+      }
+    ],
+    "warm_traces": [
+      {
+        "label": "bootstrap_title_begin",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 1,
+        "pid": 2759,
+        "scene": "",
+        "wall_ms": 2070
+      },
+      {
+        "label": "bootstrap_title_ready",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 8,
+        "pid": 2759,
+        "scene": "res://ui/frontend/main_menu.tscn",
+        "wall_ms": 2293
+      },
+      {
+        "label": "warm_title_begin",
+        "loading": false,
+        "paused": true,
+        "physics_frames": 10936,
+        "pid": 2759,
+        "scene": "res://main/spherical_campaign.tscn",
+        "wall_ms": 363258
+      },
+      {
+        "label": "warm_title_ready",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 10936,
+        "pid": 2759,
+        "scene": "res://ui/frontend/main_menu.tscn",
+        "wall_ms": 364368
+      },
+      {
+        "label": "warm_cold_process_begin",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 10936,
+        "pid": 2759,
+        "scene": "res://ui/frontend/main_menu.tscn",
+        "wall_ms": 364368
+      }
+    ],
+    "cold_traces": [
+      {
+        "label": "bootstrap_title_begin",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 1,
+        "pid": 2848,
+        "scene": "",
+        "wall_ms": 2090
+      },
+      {
+        "label": "bootstrap_title_ready",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 8,
+        "pid": 2848,
+        "scene": "res://ui/frontend/main_menu.tscn",
+        "wall_ms": 2499
+      },
+      {
+        "label": "cold_entry",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 8,
+        "pid": 2848,
+        "scene": "res://ui/frontend/main_menu.tscn",
+        "wall_ms": 2499
+      },
+      {
+        "label": "cold_load_begin",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 8,
+        "pid": 2848,
+        "scene": "res://ui/frontend/main_menu.tscn",
+        "wall_ms": 2518
+      },
+      {
+        "label": "cold_load_return",
+        "loading": false,
+        "paused": true,
+        "physics_frames": 201,
+        "pid": 2848,
+        "scene": "res://main/spherical_campaign.tscn",
+        "wall_ms": 45490
+      },
+      {
+        "label": "cold_navigation_begin",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 201,
+        "pid": 2848,
+        "scene": "res://main/spherical_campaign.tscn",
+        "wall_ms": 45498
+      },
+      {
+        "label": "cold_navigation_ready",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 337,
+        "pid": 2848,
+        "scene": "res://main/spherical_campaign.tscn",
+        "wall_ms": 52583
+      },
+      {
+        "label": "cold_work_begin",
+        "loading": false,
+        "paused": false,
+        "physics_frames": 369,
+        "pid": 2848,
+        "scene": "res://main/spherical_campaign.tscn",
+        "wall_ms": 53760
+      }
+    ],
+    "assertions": [
+      "TRIBAL_TUTORIAL_CHECK_FAILED: No actual partial plow work",
+      "TRIBAL_TUTORIAL_CHECK_FAILED: Restored actual weather did not allow fresh physical plow continuation"
+    ],
+    "physics_diagnostic": [
+      "FIELD_PLOW_PHYSICAL_DIAGNOSTIC {\"cell\":-1,\"feedback\":\"Das Gespann wartet auf sicheren, trockenen Boden.\",\"label\":\"plow actual physical partial stroke\",\"phase\":0,\"proof\":{},\"work\":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}"
+    ],
+    "facts": {
+      "warm_title_begin_ms": 363258,
+      "warm_title_ready_ms": 364368,
+      "child_launch_ms": 364368,
+      "cold_initial_load_ms": 42972,
+      "cold_navigation_ms": 7085,
+      "cold_work_begin_ms": 53760,
+      "outer_seconds": 420.144,
+      "warm_title_completed": true,
+      "cold_load_completed": true,
+      "cold_nav_completed": true,
+      "cold_work_completed": false
+    },
+    "interpretation": "No dead title/load/navigation await. Outer deadline arrives about1-2 seconds after actual child work begins, after warm phase already363s and unsuccessful initial45s actualpartial check. Actual runtime physical subcause still unknown; PLOW_GROUND feedback and cleared proof do not distinguish floor/sockets/drawbar/plot guards. No cause inferred from native pass. No engine/retry/ref/source changes.",
+    "native3_comparator": {
+      "scope": "Parent-reported exact same tree/source functional counterexample; overall false canonical-path-wrapper guard remains false",
+      "functional_seconds": 355.603,
+      "cold_seconds": 108.776,
+      "warm_title_seconds_approx": 243
+    },
+    "original_files": {
+      "job-decoded-original.log": {
+        "bytes": 71049,
+        "sha256": "3f0a9a5319c37494a2804c35aec1e741ae5818034fddb063522f48dddeceb939"
+      },
+      "artifacts-metadata.json": {
+        "bytes": 7765,
+        "sha256": "c415a51b75a581087630b152c2ec516f581469c9ac542a369f1b5debcb1ad581"
+      },
+      "artifact-original.zip": {
+        "bytes": 1172524,
+        "sha256": "3c9e885b45ae9137c3db958086f80f2e0e5b2efdbc30bc7da93d87df6158c04e"
+      },
+      "artifact-originals/field_plow_world_test.log": {
+        "bytes": 27761,
+        "sha256": "2b7a9287a7cfdbab3463af3b4be7333a5b89e3d576b68c6d034d89d679289227"
+      },
+      "artifact-originals/field_plow_world_cold.log": {
+        "bytes": 1440,
+        "sha256": "b685b71fe23a44c4c5a9ed7cc72bcaa632d1b24dbd4887596fe878a9f3168b0e"
+      },
+      "artifact-originals/results.json": {
+        "bytes": 110736,
+        "sha256": "2b44dd12bc055e94c5dc42629886cea6339b7fb0f89181b4f683c8f823186f47"
+      }
+    }
+  },
+  "profile_files": 0,
+  "excluded": "actual-old-project-copy/.godot/.git/sourceworktrees/auth; safe display whitelist only",
+  "files": [
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-original.zip",
+      "bytes": 1172524,
+      "sha256": "3c9e885b45ae9137c3db958086f80f2e0e5b2efdbc30bc7da93d87df6158c04e"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/audio_interface_audio_test.log",
+      "bytes": 18191,
+      "sha256": "685d809ab1cf7e098362b4ec9d888af677cbc6bf0e6f2dc915be9f77526b942d"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/behavior_progression_test.log",
+      "bytes": 22191,
+      "sha256": "550c99fc2d1fe032b1ea7d7e96dd8111d2f9f68d20065a1413abb291c24500e4"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/blueprint_contract_test.log",
+      "bytes": 19214,
+      "sha256": "65a2891777f9b486598b87968076a128c22ea63d7725e5f1cdf17acbd0e20377"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/building_design_exchange_test.log",
+      "bytes": 18153,
+      "sha256": "72dd406aaac1028464ced5a9af00a11bca97362d57da5a09efc60e20580e83cd"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/community_catalog_client_test.log",
+      "bytes": 18084,
+      "sha256": "d34be1b4c542e4377dd23f6c5075b6d9b07620e9c3bcbd235b29f427fe7df130"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/contracts.json",
+      "bytes": 3869,
+      "sha256": "652bfb737727e4192bcd3b81531df1d9bafe5c5434b8fd26a8b0e72b0ab4aa24"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_animal_feet_test.log",
+      "bytes": 18360,
+      "sha256": "9fb5af47b79521f2bd2dee241a9fbda28192e569bf8dcf739fdd64362231c580"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_body_contract_test.log",
+      "bytes": 18774,
+      "sha256": "a4c2ff143c30b1b6a6bd28e40e38e588cebc593dedd662aaeced4a022ffb76b9"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_builder_v7_test.log",
+      "bytes": 18350,
+      "sha256": "c508adb44feba6d962a96a8b176372021a60a83448100158375442cef2b28e43"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_library_ui_test.log",
+      "bytes": 22873,
+      "sha256": "6e77b01cad9f68ad949552eb826f786287f6cb845077914da7642a529d580760"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_parts_studio_test.log",
+      "bytes": 18667,
+      "sha256": "646faa3e0bdac3abe24e1ae96ad05135e799875494811b814ec1c68a26067432"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_scan_test.log",
+      "bytes": 19052,
+      "sha256": "d6c153071cd560b54cac7f2bfbfcd906d8cf4987ce79fd7039c4b6f5f567839d"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_seat_fit_test.log",
+      "bytes": 32513,
+      "sha256": "cee21f74af6a82cc9c0179b072706f8620fc9de36395fcc937786396e94bd12a"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/creature_snout_family_test.log",
+      "bytes": 18287,
+      "sha256": "8157b535f645cc5490f6e00b9d51fc33d4a5394f2e6803d9174f63e30b7252e9"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/domestic_fauna_catalog_test.log",
+      "bytes": 26009,
+      "sha256": "a41ba3b1440bf4bfa0e30804ea8733e6cdd9b2d23950a34eac32693804742425"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/field_plow_world_cold.log",
+      "bytes": 1440,
+      "sha256": "b685b71fe23a44c4c5a9ed7cc72bcaa632d1b24dbd4887596fe878a9f3168b0e"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/field_plow_world_test.log",
+      "bytes": 27761,
+      "sha256": "2b7a9287a7cfdbab3463af3b4be7333a5b89e3d576b68c6d034d89d679289227"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/graphics_settings_test.log",
+      "bytes": 23208,
+      "sha256": "48ab4954bad55552069b6857c2f2924e50b064b69375b38706e7ed8071b86aba"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/home_group_localization_test.log",
+      "bytes": 21122,
+      "sha256": "dc6174001161eb3e7b94d8ee285883eae86fe41f15fbb0e59a71b721246c067c"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/hud_layout_test.log",
+      "bytes": 24578,
+      "sha256": "aa147d72baa3cbfe91809dd207ad2ff3c7e54374eea1089e33e741e25c39e3e3"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/import.log",
+      "bytes": 238201,
+      "sha256": "395c273fa623a6895fa393431c30c95532e06b397992883ca693a129f48633a7"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/int30_tribal_guidance_world_test.log",
+      "bytes": 26621,
+      "sha256": "062a15c37c4774363e819771a9685ed71cf74f553b3730512cc03ab7dd45c89e"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/interface_task7_test.log",
+      "bytes": 20046,
+      "sha256": "b9f0b43cc11020fe4d07ac8142f1508ea31067671577b3fcfd9e64510877d638"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/large_planet_lab_test.log",
+      "bytes": 18272,
+      "sha256": "af4d26274f33431c1ee460172d7cafe0f4c9bbe69d750b03b9003b6fc7f2b68f"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/localization_test.log",
+      "bytes": 18112,
+      "sha256": "e1cc30e25e7b10e6dd0ae5102a034ff15a0e7228b618d1699f6fb9755d1c4054"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/menu_input_test.log",
+      "bytes": 23424,
+      "sha256": "4109e3a469d73c22dbf2484a1767fc3b25047e62acffbd705a35ff4f17aedb9f"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/menu_rebinding_test.log",
+      "bytes": 18661,
+      "sha256": "de3babe8e0f07e3bce7d1644e438b938242d4697d86c38514830ba049a720208"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/r32_10_state_signs_test.log",
+      "bytes": 18187,
+      "sha256": "a91c2581594f0bb014de66c1381912f3231be5b65da2b2bb5fe3cd69da45ed35"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/r32_15_settings_navigation_test.log",
+      "bytes": 19386,
+      "sha256": "3635c534c54a1b012f19d9fdf3e560efff0a09986c5c3c007a80b00061ddc984"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/r32_21_resource_area_test.log",
+      "bytes": 19840,
+      "sha256": "24751043e5a3b525b5f5af092f8161ae675104de1910231eda588714d3b00b76"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/regional_transport_test.log",
+      "bytes": 18055,
+      "sha256": "d315aaeb98582a0ac5045efa9a0db6d9032c4ac6e4eb40794d9740c50ab487d4"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/results.json",
+      "bytes": 110736,
+      "sha256": "2b44dd12bc055e94c5dc42629886cea6339b7fb0f89181b4f683c8f823186f47"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/run-owner.json",
+      "bytes": 49,
+      "sha256": "c1b56a72bdb72563e10ed8fe29e63c7689aceccbb6711305847c7a85a50575a6"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/run-start.json",
+      "bytes": 681,
+      "sha256": "4815479c1f2731ea490014277cf42624fd84dd877fc600a28e36a90c01d0cafe"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/save_slots_test.log",
+      "bytes": 21054,
+      "sha256": "4f7bc30e89f4b6b3bd93c54fd369c590785e8f7e5032883e05a3c7fdda3f7d0f"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/settlement_runtime_test.log",
+      "bytes": 28911,
+      "sha256": "ed4a1c1d532d18bb4f29d4a7e193a4546c80d73f56c2b822a5d0b0ce3d27f73a"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/shipyard_test.log",
+      "bytes": 18442,
+      "sha256": "deb191a7f920b77fe590d34c097904c48a1eff5e4423a6d0fa36df9d0e94f572"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/site_transport_runtime_test.log",
+      "bytes": 29889,
+      "sha256": "239b1b6767a207c9b9966326a257d5cebdca3fd4e02d50c1803acc0e172a0830"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/slot_scan_test.log",
+      "bytes": 18495,
+      "sha256": "8779e825a59019700e894ecafd13e8c039277a095085703add72796f99c2f0e9"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/source-files-end.jsonl",
+      "bytes": 2125829,
+      "sha256": "7e7e6e80a92d76be64d273283980339357246e9d61abd5d97c8f2f61e49d1140"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/source-files-start.jsonl",
+      "bytes": 2125829,
+      "sha256": "7e7e6e80a92d76be64d273283980339357246e9d61abd5d97c8f2f61e49d1140"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/source_contracts.log",
+      "bytes": 168,
+      "sha256": "5a5e08ff811065166f49f70a546c614c5843d78d9ee4a034b37543adb9072b76"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/terrain_frontier_test.log",
+      "bytes": 19207,
+      "sha256": "d6028c9f228966d67b9749889b1267d6a1ecf60898fcd1dac051948b54f85a2b"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/tribal_age_test.log",
+      "bytes": 23037,
+      "sha256": "d1a8d667f607217a83942c186b18e8725e3b9344e1c972e36c0a2616d406a9cb"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/tribal_economy_progress_world_test.log",
+      "bytes": 22379,
+      "sha256": "022dae27e4a75ff056a3bf7ad8a19f8c97ef94f31a8e2682e1c4761d45695fba"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/tribal_stockpile_grounding_test.log",
+      "bytes": 18058,
+      "sha256": "68f072d8c6058cba875fc0618e44f17bc675d47ad13a11fb9d0d532b9f96761c"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/weather_forecast_ui_test.log",
+      "bytes": 18383,
+      "sha256": "094ad6821775a5fc756433878cca6d6ba77d1d3eb3ce7e451ef9f3d8a6e53525"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/weather_runtime_test.log",
+      "bytes": 24968,
+      "sha256": "e5cde045af05719cdec8520a06e6006286df0c431a256a7ecbff9a17d8f89b89"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/workplace_instances_test.log",
+      "bytes": 19795,
+      "sha256": "468c36d07d5865157785e2437d39029ef7cc7c766067860abdf7d835f97c427a"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifact-originals/world_evolution_v2_ci_test.log",
+      "bytes": 22417,
+      "sha256": "8c267d2ce6e09626f2b094c755cec9a9ec461e518b341dc5054f286652a1aa41"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/artifacts-metadata.json",
+      "bytes": 7765,
+      "sha256": "c415a51b75a581087630b152c2ec516f581469c9ac542a369f1b5debcb1ad581"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/ci-current496-receipt.json",
+      "bytes": 7161,
+      "sha256": "a236fd87de7701dac0bc4d8188a90ce4f504b058124da96b350cf3266b0a7160"
+    },
+    {
+      "path": "run9-current496-ci-source6-originals/job-decoded-original.log",
+      "bytes": 71049,
+      "sha256": "3f0a9a5319c37494a2804c35aec1e741ae5818034fddb063522f48dddeceb939"
+    }
+  ]
+}

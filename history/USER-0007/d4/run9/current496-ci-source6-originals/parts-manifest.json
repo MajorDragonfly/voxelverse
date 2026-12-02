@@ -1,0 +1,39 @@
+{
+  "archive": "run9-current496-ci-source6-originals-archive.tar.gz",
+  "bytes": 2242344,
+  "sha256": "dfc66cc157504955f0a214bbbd4c31aed994e04562005b7ecb10249353715719",
+  "files_count": 56,
+  "profile_files": 0,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-current496-ci-source6-originals-archive-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "1cc66ffdaeb6d087d15188fa8714d5f7141d0f37203827f19ddc6180cf1c5faf",
+      "git_blob_sha": "29e376700fcd47dde9c0d40286743667463aa887"
+    },
+    {
+      "index": 2,
+      "path": "run9-current496-ci-source6-originals-archive-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "9f53075fd1ff507286d5e7cef229abc6cbaa840dc0d0ee70b8f9e4760fa19971",
+      "git_blob_sha": "27daf9e953380658437d458177d6fe596cc341fc"
+    },
+    {
+      "index": 3,
+      "path": "run9-current496-ci-source6-originals-archive-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "2312480406ede65ae46a22c3b8e1122e50c700957172c8e4cc497031d9ddcfd4",
+      "git_blob_sha": "23a31e37ae33a1842aeaa795f2fbf0b1b4bd799d"
+    },
+    {
+      "index": 4,
+      "path": "run9-current496-ci-source6-originals-archive-parts/part-04.bin",
+      "bytes": 142344,
+      "sha256": "834849455c799ea7173c1fc143567544668b38c68e44e806607a7619c8a4f0d9",
+      "git_blob_sha": "a2c0ccb81d0c7c921a0f9b5db3e12fc91ccd17e6"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/current496-ci-source6-originals/",
+  "scope": "Current496 CI NEGATIVE420.144: realwarmground assertions, ColdLoad/Nav succeeded and coldwork onlyjustbegun. Raw originalZIP+51extractedlogs/results/inventories/job/receipt/metadata retained. No cause inferred/no newengine or retry. Separate from localNative4 positive."
+}

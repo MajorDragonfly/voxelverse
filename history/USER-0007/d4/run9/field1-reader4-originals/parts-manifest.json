@@ -1,0 +1,123 @@
+{
+  "archive": "run9-field1-reader4-originals.tar.gz",
+  "bytes": 10736412,
+  "sha256": "174839fe212c887d1284f59239e1f403331ad961afab9c35f25be18c73702ee7",
+  "files_count": 2439,
+  "profile_files": 2411,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-field1-reader4-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "d7c50e62b9152dded7d5077ca09cad7112c87df174fc5db28490747a0e5c629f",
+      "git_blob_sha": "2ec1cee712e655ce8fc6546e793fc211f8844a3a"
+    },
+    {
+      "index": 2,
+      "path": "run9-field1-reader4-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "ad37ddfe9b327dfa13a4649adb38f918f7774fecc29b100e6ebbb86acbdb928a",
+      "git_blob_sha": "089e2bc4b3819ec26f8f484bb183ccea93f5854f"
+    },
+    {
+      "index": 3,
+      "path": "run9-field1-reader4-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "28d28888fb07458b07612a6c5d423e89238bbd0647ed2dfdb2a5e256561e319c",
+      "git_blob_sha": "fa739477c040f4d2b64753604b9022790bcace23"
+    },
+    {
+      "index": 4,
+      "path": "run9-field1-reader4-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "adeb77e3992d4d3fd5fa488d2c5f9cadd096f3b6f1e3a5704754a51fe1189d5f",
+      "git_blob_sha": "25760a7dc2d3c5893278a4dbea885664f4b4868a"
+    },
+    {
+      "index": 5,
+      "path": "run9-field1-reader4-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "db57cb030b0b85640a96f626c7da6fa37e593dda4f28ccf992ca9c756e5f7a80",
+      "git_blob_sha": "c117a2ca58b281eec101d3ca2100f59b1e75c6e8"
+    },
+    {
+      "index": 6,
+      "path": "run9-field1-reader4-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "118208b62ca2b8b48bd46cbc3216a548e864575192c60056e8eb8dacb2eb7925",
+      "git_blob_sha": "95e6e0655b99eb58adfa7e5e7e13abd1e7c914f6"
+    },
+    {
+      "index": 7,
+      "path": "run9-field1-reader4-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "eea49aeaf2c8465e549b4aab11014fa54e5913d2c8c041b882efa079923086a3",
+      "git_blob_sha": "1727f3d51f39ae7aeee6e2fd8269024bf0e68f95"
+    },
+    {
+      "index": 8,
+      "path": "run9-field1-reader4-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "0478512dd7c2aabfdab9c5cbba6df652d5c5e9f0dbd678c3e9503e0347a7b6dd",
+      "git_blob_sha": "fd2fe2feaa4b444cbf3c3b18f6e70435abf91b15"
+    },
+    {
+      "index": 9,
+      "path": "run9-field1-reader4-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "701480586e8ac1bbe8003b2574275748a8463c6ed2ba9eda32579e18618432c3",
+      "git_blob_sha": "c595cbc0a93eb65bacb06df02a0c2ed6c163f79b"
+    },
+    {
+      "index": 10,
+      "path": "run9-field1-reader4-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "d8c7eb9dd19544c5e4123bb76949a51e91c9a9a10b26e29ab6bec7d93ddcb06a",
+      "git_blob_sha": "34cd4d0e27fdd9fca4227ad47aa8123a982054ea"
+    },
+    {
+      "index": 11,
+      "path": "run9-field1-reader4-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "a7ef7346570ce5b27a693d3b1aba611301d0c3623d636edbb48aaaead3d1ef43",
+      "git_blob_sha": "a0f9e1410f96f2a27d2f2aaabcb5705d9bd6579d"
+    },
+    {
+      "index": 12,
+      "path": "run9-field1-reader4-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "84028bcd81fcabe5fcc26680fdd765a1bc9f5d4da619c63802a62da04e506301",
+      "git_blob_sha": "a129caae6e9a99812863adc53ea5bcea50e0b590"
+    },
+    {
+      "index": 13,
+      "path": "run9-field1-reader4-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "167eaee9dfcf5837c027bb809b1bfc4d3f31ca0d8854686376dbbbfa9d8b68a1",
+      "git_blob_sha": "f3017f80b4da15d533054b54a31a72051c40155c"
+    },
+    {
+      "index": 14,
+      "path": "run9-field1-reader4-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "a8f39b86f753a535ffc46c29011e9d2484b265eeb0dded873b16d302025024e9",
+      "git_blob_sha": "bace122c83eb0f1d54943549055c4e90271ccca5"
+    },
+    {
+      "index": 15,
+      "path": "run9-field1-reader4-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "35639524b3ade655d1ca8e40bd1ce5ed68c7b5b11debafd01ac714cae32fd035",
+      "git_blob_sha": "de724acaf4b0f9b059e76025ba4c2e41083bc43a"
+    },
+    {
+      "index": 16,
+      "path": "run9-field1-reader4-originals-parts/part-16.bin",
+      "bytes": 236412,
+      "sha256": "a4859cf488587421be042e0c1bdaa9374dd21caeeb31490484129587f2fd76b1",
+      "git_blob_sha": "d3e24120e2c6e51124293e335e55851442b23252"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/field1-reader4-originals/",
+  "scope": "Field1reader4 actualPASS3.811/120 genuinecompatiblebackupFIRST then Field2primary refuse load/write/import/signals, allprotectedbytes unchanged. Frozenf688/b255source/cache and actualNative4fulloriginals unchanged. Fulloldprofile/inventories retained, 1GBactual-old-project-copy excluded."
+}
