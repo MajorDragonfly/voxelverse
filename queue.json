@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 275,
+  "revision": 276,
   "paused": false,
   "intake_since_utc": "2026-12-02T06:17:54Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY PR303 current62c106/local247cfb/Treeb5a0/sourcef2d21:13 focused Fach checks+import PASS. Current actual CI backup22tests PASS incl old reference and3600-region closure. Genuine public M6 earning chain now ALL SIX transition facts true in phase1 Supply4 checkpoint8cd70d (136.407s). Native4 render-only countercase achieved live readiness42.959s/45 and actual synchronized1920x1080worlddraw44.597s; then external test wrong hidden HUD entry fails, so phase2 acceptance OPEN. Correcting external harness to real bound development-book key; no gameplay deadlines/criteria changed. D4PR301 current5b native355.357 and frozenField1reader4.443PASS; controlled failed-job CI retry attempt2 running. Path302ae native190.387/oldreader3.622PASS; depends301/main integration. No source merge this run; M10/Lars-PC167 open.",
       "blocker": null,
-      "updated_at": "2026-12-02T06:20:03Z",
+      "updated_at": "2026-12-02T06:22:12Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "Native5 now: frozen V8 real bound open_development key input; actual pinned parser6 warm+cold PASS (parse only). Current247cfb/b5a/f2, immutable genuine Supply4 all6 phase1 input8cd70d. Private display3001920x1080; unchanged120load/45readiness/shared420warm+cold. Actual DEcancel, ENfilesystemfailure+freshconfirm, one receipt and separatecoldphase2. Do not assume success until manifest and captures checked.",
+      "next_step": "Isolate native embedded ConfirmationDialog hover/coordinate/event routing with standalone real input probe before any further full game retry. V8 actualK opens book and DEdialog, but cancel not pressed. Then frozen corrected mouse routing+parser, native actualconfirm/cold; productive-v4+frozenSave9reader after successfulphase2profile. D4CIattempt2running, no duplicate.",
       "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4436,12 +4436,39 @@
           "skipped": 2,
           "pending": 0,
           "failure": 0,
-          "feature_base": "feature/m7-path-20261201",
+          "feature_base": "feature/m7-paid-quarry-footpath-20261202",
           "dashboard_gate": "success",
           "official_four_gate_merge_acceptance": false,
           "reason": "Draft feature-base PR303; main-dependency integration and all four current official gates still required.",
           "source6": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46816861474/job/143242572527",
           "backup": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46816861427/job/143240547841"
+        },
+        "epoch_visible_native5": {
+          "passed": false,
+          "seconds": 51.91,
+          "warm_seconds": 51.597,
+          "source_head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+          "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+          "readiness_seconds": 44.757,
+          "synchronized_full3d_seconds": 46.427,
+          "normal_keyboard_entry_passed": true,
+          "de_confirmation_open_readable": true,
+          "actual_images": [
+            "phase2-confirm-de-world.png",
+            "phase2-confirm-de-dialog.png"
+          ],
+          "root_visual_review": "Actual1920x1080 world overlay and1371x260 DEdialog inspected; explanation/Zurück/Mittelalterbeginnen readable. Underlying darkworld nighttime remains no visual-quality/performance acceptance.",
+          "failure": "External click hover guard rejects cancel before mouse press; embedded dialog coordinate/input routing requires isolated diagnosis.",
+          "not_tested": [
+            "DEcancellation",
+            "ENconfirmation",
+            "actualfailedwriter",
+            "phase2commit",
+            "coldphase2",
+            "productivephase2"
+          ],
+          "source_cache_input_helpers_unchanged": true,
+          "archive_pending": true
         }
       },
       "native_counterexample": {
@@ -4596,7 +4623,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T06:20:03Z",
+    "updated_at": "2026-12-02T06:22:12Z",
     "last_projection_revision": 205
   }
 }
