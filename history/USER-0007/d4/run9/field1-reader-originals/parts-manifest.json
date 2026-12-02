@@ -1,0 +1,122 @@
+{
+  "archive": "run9-d4-field1-reader-originals.tar.gz",
+  "sha256": "47f610e0db30c6b5b139c060b26bbe40e8ae8c55b2b00e224cd99295ff4271c9",
+  "bytes": 10719230,
+  "files_count": 2414,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-d4-field1-reader-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "d7c50e62b9152dded7d5077ca09cad7112c87df174fc5db28490747a0e5c629f",
+      "git_blob_sha": "2ec1cee712e655ce8fc6546e793fc211f8844a3a"
+    },
+    {
+      "index": 2,
+      "path": "run9-d4-field1-reader-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "46c9a30a55e920a488e2c33378c156e65fabb9603fa12844afe201c75c75f72d",
+      "git_blob_sha": "2c5232d41ba00e75a88f2ee4c64fa8d4c3c1cb6a"
+    },
+    {
+      "index": 3,
+      "path": "run9-d4-field1-reader-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "4a8b7cd48e282b551dfb8f8cca624c82544b6b5068f62e17c0be89a98573bcfc",
+      "git_blob_sha": "b94ded17fda9d7f3d89d1a018db40345d7fc98d8"
+    },
+    {
+      "index": 4,
+      "path": "run9-d4-field1-reader-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "da31af9b1e190882fdd3985bf0ce6126ed60af6b86440da8a77500a4a09cc3dc",
+      "git_blob_sha": "cd74cdc5b5032aea3bbc508e0ae30d0a7b93df7b"
+    },
+    {
+      "index": 5,
+      "path": "run9-d4-field1-reader-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "8fbecf75c8e488414943a439ef5ccb48bba50cf40b67713486f534b26bc60bd6",
+      "git_blob_sha": "65619302e2e6f9fd3bbae338c066b73029f102b6"
+    },
+    {
+      "index": 6,
+      "path": "run9-d4-field1-reader-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "a196217a2ae79c9ed906c56772f98838e2edeebe7fc408552a9e7a5801b2ac8f",
+      "git_blob_sha": "d02cde8a686a7dae3301d53b95725d6fb277615f"
+    },
+    {
+      "index": 7,
+      "path": "run9-d4-field1-reader-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "d889e90c9a9367886085d914dd8da09b472b7657c8c796e81b99ae1de40d93dc",
+      "git_blob_sha": "fcd0d452fe9bf103f11583538c95d369f4e7fa09"
+    },
+    {
+      "index": 8,
+      "path": "run9-d4-field1-reader-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "bc5cfb7f7fea9259953e11ba260d809c75c17184797b06baa0ed8cf505adf7d1",
+      "git_blob_sha": "cc0ac6acec661b77fa2a54343dd1c662f7c6345b"
+    },
+    {
+      "index": 9,
+      "path": "run9-d4-field1-reader-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "dc3ba1ac85cf3a184f0623adce9b3a440ad2ea011fcd37f3927f3a5696f42880",
+      "git_blob_sha": "4911584fc7658979075b72ff5ef8f587774cfa2c"
+    },
+    {
+      "index": 10,
+      "path": "run9-d4-field1-reader-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "50717dc961aeae7e9205522066aed670f8d61f79d8e6768861c2d88bd8cd0727",
+      "git_blob_sha": "eeeef18ce6b6fa2dccf6a6fc4415a25611c47db2"
+    },
+    {
+      "index": 11,
+      "path": "run9-d4-field1-reader-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "cb88ad78fd9e63313888fa68202d83f7d00c16d547cd5c3e9c334c846bfa983e",
+      "git_blob_sha": "a43c4c1260ebcee6ce7496aae8def1f59d679ac7"
+    },
+    {
+      "index": 12,
+      "path": "run9-d4-field1-reader-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "2bf7003772e950cbff9c490b4268557c221125a12f502649e703bb31cd0cffcd",
+      "git_blob_sha": "338716a362fdf39647891d1b2519d326d91d20ec"
+    },
+    {
+      "index": 13,
+      "path": "run9-d4-field1-reader-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "dee403c289c50b841e4340c1e774963eec6ab31c097be17aad7d37df707ea868",
+      "git_blob_sha": "68328d2877da77d02fde1f34a7d5ce11ac4abb96"
+    },
+    {
+      "index": 14,
+      "path": "run9-d4-field1-reader-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "f2a9c8f8e51342eca54a627914ffacb06d296c9abdef9dc2b729621e4a814592",
+      "git_blob_sha": "1cb50558672084fe324e15158b06297ebe0c12e4"
+    },
+    {
+      "index": 15,
+      "path": "run9-d4-field1-reader-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "c0c27e82ffa4ee28f4f57c62f5fd123adead32e85acd9366aec69314d318fe08",
+      "git_blob_sha": "8d1f7432e6c4ad3f7b13eba3faf69cf1a45f6717"
+    },
+    {
+      "index": 16,
+      "path": "run9-d4-field1-reader-originals-parts/part-16.bin",
+      "bytes": 219230,
+      "sha256": "e01ddade4cb8d1b4ef5cc95d9b01505c0201d109b037440bda83fcca161e1134",
+      "git_blob_sha": "4d7b1d24eb0e6982bfdb6c3e20f90c969c61bb0c"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/field1-reader-originals/",
+  "scope": "ActualoldField1readerPASS3.915/120 on frozenf688/b255/9c9f; authenticD4native1Field2primary with realfixturebackup loadedFIRST, newerload/write refused0signals/noimport/bothbytesunchanged. Fullactualoldreaderuserdata; native original2386files34493933B unchanged. Recovered-helper-input inventories prove actual4helpers only, no historicalpositivearchiveclaim."
+}

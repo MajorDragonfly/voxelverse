@@ -1,0 +1,8 @@
+# RUN9 run9-d4-native1-positive-originals
+
+ActualD4native1 PASS344.875/420exit0 on841/34c/ee8; fullfieldplowcold/all8/futureguard/reload/4freshDEENviews. No targetPC/hardware/fullD4/Reiten/Far/M10 acceptance; CInegative separate.
+
+Actual344.875/420s exit0; rawSHA256b7e50909f04dac5c358eb1b7c5190c19e0531f827921dabf3917342e66226782. Exactreader/sourcecommit84104240fb6b5ad7d182280fbe83d5f2271910f5/tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceSHA256ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc stable/reusable. Fullactualisolatedprofile2386files and alloriginalraw/sourceboundaries/manifests/hosts/helpers preserved. No sourceworktrees/.godot/.git/authcookies included. Nativeoriginals and frozenolderoriginals remain unchanged as recorded by actualmanifests and packagingverification.
+Nativeactualfull10065physicalafter/4fresh1920DEENviewimages verified by actualnativewrapper+packager checksums. Fullpaidplow/partial/collision0credit/D2rollback/publicsave/nativecoldall8/futurecontractguard/finalreloadtestpassed. display294launcher/xvfbstdout included; actualauthority credentialfile excluded. CInegative separate/nooverwrite; no hardware/fullD4/Reiten/Far/M10/releasegeneralization.
+
+Concatenate numberedparts in numericorder; verify gzip tar 11893523bytes/SHA25609c83fccda203f95410f14701ba01c5eccf87aa1c248ffb9fa23069dc91dc03a before extraction. 2401members. Per-partSHA256/GitSHA in parts-manifest.json; allmemberchecksums in originals-manifest.json. Localcompression/largeIO completed beforeclouduploads; all17create_blob returnSHAs matched preparedGitSHAs. No engines/ref/queue/sourcechanges by archivework.

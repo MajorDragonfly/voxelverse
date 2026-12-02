@@ -1,0 +1,87 @@
+{
+  "archive": "run9-d4-headless1-counter-originals.tar.gz",
+  "sha256": "8b7c4f64b739d691fba274cb33f0f30a730b0e4a6b7bd33a61a06bf0aae30dcf",
+  "bytes": 7401820,
+  "files_count": 2193,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-d4-headless1-counter-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "3ce61e9c46e745994ec05d217dfaf05ca9e83dcf6174e02579987c3c294b1195",
+      "git_blob_sha": "7349bb958450beaacbb0915de887842746717bec"
+    },
+    {
+      "index": 2,
+      "path": "run9-d4-headless1-counter-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8c786215f12cabf80a016cd9a7c51cf787ef10411b3dd965f09da88ea107eeb9",
+      "git_blob_sha": "ab9f5435042c7979e55ee7536d28835fd5a98685"
+    },
+    {
+      "index": 3,
+      "path": "run9-d4-headless1-counter-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "53d4ede049cb22646c314b912e9e95613151c0cd2daa411f7f514463ffe197a2",
+      "git_blob_sha": "50c1bd8fd85eb55f6f82726208fb58007d2eb82b"
+    },
+    {
+      "index": 4,
+      "path": "run9-d4-headless1-counter-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "99be6c50ef651b719538e6d74b696e6a507d93b3e56b9232e9069b608367a2c8",
+      "git_blob_sha": "1169169a42025dbcb97bdb8dc76a3f7e9489e1c5"
+    },
+    {
+      "index": 5,
+      "path": "run9-d4-headless1-counter-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "14abf80c3eb259b618d9b0aa84c0d157e2e1cd191b1d46da826747917c3a00db",
+      "git_blob_sha": "d3f5460387aa02ef10df0308292fba9c461f0137"
+    },
+    {
+      "index": 6,
+      "path": "run9-d4-headless1-counter-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "fbf6166e8e4387feed7f1b7d09dded89fcbea6a6e206d2056b92f4e16da51456",
+      "git_blob_sha": "ace2f1855111e80a0ac21d9db9254baa0bad8424"
+    },
+    {
+      "index": 7,
+      "path": "run9-d4-headless1-counter-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "475cf1012041e29b5a6736aae4b9130a01b13730bf22fce99df4c1c25e44480c",
+      "git_blob_sha": "0144267f5c4e53f8ca0be0f20bfd8a9a1db10363"
+    },
+    {
+      "index": 8,
+      "path": "run9-d4-headless1-counter-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "f916962438809f663c29cbee72995cb8b8a093c3ff4aa07fa3b908e395135046",
+      "git_blob_sha": "3c778f14a6e307a22b80a3e6ebbf5a2c00448da9"
+    },
+    {
+      "index": 9,
+      "path": "run9-d4-headless1-counter-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "ce07b98b77adc49180c89f0b2adf9e2f16078da330728cc092258b4c8475d705",
+      "git_blob_sha": "e1628b4e226207561903306f141c7e125d9931f4"
+    },
+    {
+      "index": 10,
+      "path": "run9-d4-headless1-counter-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "15e0214714a8cce509cbd42235665d1b3bb111458e9950c83465ac5598e0aef3",
+      "git_blob_sha": "17951941b6474dd1e3ab227b228007dadd4e6a3c"
+    },
+    {
+      "index": 11,
+      "path": "run9-d4-headless1-counter-originals-parts/part-11.bin",
+      "bytes": 401820,
+      "sha256": "806180c51018f45c337ba70d69fc1f8dc5d569a952f51e2467c043e8efa78be7",
+      "git_blob_sha": "b7cb2f0ee83b6e9017bdc33e90f885413bd4a7bf"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/headless1-counter-originals/",
+  "scope": "ActualD4headless1counter PASS293.392/420exit0 same841/34c/ee8 cold/all8/reload. Headlesscounter only; nativevisualproof and oldreader separate. CInegative remains independently preserved, no productioncause inference."
+}

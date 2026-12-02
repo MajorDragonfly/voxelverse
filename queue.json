@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 226,
+  "revision": 227,
   "paused": false,
   "intake_since_utc": "2026-12-02T03:37:06Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 302,
       "checkpoint": "M7 prerequisites completed locally at exact published sources; not yet merged. D4 PR301 head84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48/sourceee8dc72:195plowmodel+otherFachPASS, exactheadless293.392/420 and actualnative344.875/420 PASS all8cells/weatherhold/freeworker/rollback/cold/reload/fourfresh1920DEEN; strongeractualfrozenField1reader3.915/120 PASSbackupFIRST/newField2refusal0signals/bothstreamsunchanged/full2386profileimmutable. ThreeD4reviewthreadsresolved; CI420negativepreserved/currentofficialgate stillfailure, notwaived. M7pathPR302 publicae2436/local90a78 Treec025/source47f281: sevenfocusedFachPASS, genuinefirstnegativegroundcounterexample repaired; actualfullNativePath190.387/420 PASSreal4paidsections/physicalcancelrecovery/save+cold+walking1.20/future9guard/reload/fourfreshDEEN, frozenVillage7reader3.622/120 PASSactualbackupfirst+newerrefusal andfull1867profileimmutable. CompleteM7native3/readeroriginalarchives05d00d23 andc601edcb bound; D4fulloriginalsarchiving. Actualcode/tests/negativeoriginals remainunderhistory/USER-0007/.../run9; nofalseM7/M10/targetPCacceptance. PreparingnextactualM7-EPOCH-ENTRYfromfixedae2436 candidate whileexternalCI/dependenciespending; core/UIexternalpatchesUNVERIFIED, no regularphase2releaseyet. ExistingUSER5targetPCblocker167 unchanged; protectedGFX-REF02/290 preserved.",
       "blocker": null,
-      "updated_at": "2026-12-02T03:55:14Z",
+      "updated_at": "2026-12-02T03:58:20Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2079,6 +2079,11 @@
               "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc"
             },
             "reusable": true
+          },
+          "originals": {
+            "prefix": "history/USER-0007/d4/run9/headless1-counter-originals",
+            "sha256": "8b7c4f64b739d691fba274cb33f0f30a730b0e4a6b7bd33a61a06bf0aae30dcf",
+            "bytes": 7401820
           }
         },
         "d4_review_threads": {
@@ -2188,7 +2193,13 @@
               "source_sha256": "ee8dc72ad42d5e7915b8bf769d3b607edd499431f70b3a85f894871b901781dc"
             },
             "reusable": true
-          }
+          },
+          "originals": {
+            "prefix": "history/USER-0007/d4/run9/native1-positive-originals",
+            "sha256": "09c83fccda203f95410f14701ba01c5eccf87aa1c248ffb9fa23069dc91dc03a",
+            "bytes": 11893523
+          },
+          "visual_review": "Rootinspectedall4actual1920DEENsoil0/8partial→8/8growth25%views; readableownPLOWtexts, staleGermancommonfooterinENremainsM10gap; nothardwareacceptance."
         },
         "d4_older_field1_reader": {
           "passed": true,
@@ -2257,7 +2268,19 @@
               "source_sha256": "9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8"
             },
             "reusable": true
+          },
+          "originals": {
+            "prefix": "history/USER-0007/d4/run9/field1-reader-originals",
+            "sha256": "47f610e0db30c6b5b139c060b26bbe40e8ae8c55b2b00e224cd99295ff4271c9",
+            "bytes": 10719230
           }
+        },
+        "ci_retry": {
+          "pr301_source": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+          "workflow": 46797181621,
+          "attempt": "Retry1 ONLYfailedjobs requested after exactlocalheadlessPASS293.392/nativePASS344.875 and current302source6SUCCESS; nofullsuccessfulmatrixduplication, original420negativepreserved.",
+          "current301_other_gates": "Desktop/Environment/DashboardSUCCESS atsamehead",
+          "outcome": "pending"
         }
       },
       "native_counterexample": {
@@ -2303,7 +2326,8 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "Targeted source implementation preparation permitted on isolated candidate; shared integration and proof after current native D4 phase."
+        "status": "Targeted source implementation preparation permitted on isolated candidate; shared integration and proof after current native D4 phase.",
+        "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved."
       }
     }
   ],
@@ -2359,7 +2383,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T03:55:14Z",
+    "updated_at": "2026-12-02T03:58:20Z",
     "last_projection_revision": 205
   }
 }
