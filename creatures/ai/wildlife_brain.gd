@@ -68,7 +68,7 @@ func _choose_wander_state() -> void:
 func get_expression_context() -> Dictionary:
 	var context: Dictionary = super.get_expression_context()
 	context["intent"] = _intent if ai_state == "blocked" else ai_state
-	context["active"] = ai_state != "unloaded" and get_node("/root/GameState").current_phase in [0, 1]
+	context["active"] = ai_state != "unloaded" and get_node("/root/GameState").current_phase in [0, 1, 2]
 	if not context.get("attention", false) and _intent in ["alert", "chase", "search", "herd"]:
 		var point: Vector3 = _goal if _intent == "herd" else _last_seen
 		var local: Vector3 = _visual_root.global_basis.inverse() * (point - global_position)
@@ -110,7 +110,7 @@ func _physics_process(delta: float) -> void:
 	_refresh_label(delta)
 
 func _update_role_direction() -> void:
-	if int(get_node("/root/GameState").current_phase) not in [0, 1]:
+	if int(get_node("/root/GameState").current_phase) not in [0, 1, 2]:
 		_wander_direction = Vector3.ZERO
 		return
 	if not is_instance_valid(_player):

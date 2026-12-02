@@ -3,6 +3,7 @@ extends SceneTree
 const Atomic = preload("res://core/persistence/atomic_json.gd")
 const History = preload("res://core/persistence/slot_history.gd")
 const GameEvent = preload("res://core/campaign/game_event.gd")
+const Ids = preload("res://core/campaign/campaign_ids.gd")
 var failures: Array[String] = []
 var saves: Node
 var state: Node
@@ -24,6 +25,9 @@ func _run() -> void:
 	_expect(state.record_campaign_event(event), "Fixture event was rejected.")
 	saves.record_design("user://building_designs/original.json", '{"name":"Original house","design_id":"design_retained"}')
 	state.campaign.data.elapsed_seconds = 12.0
+	var medieval_transition: String = Ids.scoped("transition", state.campaign.data.id, "1:2")
+	state.campaign.data.completed_transitions[medieval_transition] = {
+		"id": medieval_transition, "from": 1, "to": 2, "confirmed": true}
 	_expect(saves.save_now(), "Could not save the starting point.")
 	var original_bytes: String = FileAccess.get_file_as_string(original)
 	var before: Dictionary = Atomic.parse_dictionary(original_bytes)
@@ -35,6 +39,7 @@ func _run() -> void:
 	_expect(FileAccess.get_file_as_string(original) == original_bytes, "Copy modified original bytes.")
 	var copy_data: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(copied))
 	_expect(copy_data.game_state.campaign.id != campaign_id, "Copy retained the campaign identity.")
+	_expect_rebased_transition(copy_data, campaign_id, "Copy")
 	_expect(copy_data.design_files == before.design_files and copy_data.progression == before.progression and copy_data.regions_by_body == before.regions_by_body, "Copy lost embedded designs/progression/ecology.")
 	_expect(state.campaign.data.id == campaign_id and saves.save_path == original, "Copy loaded its state into the live services.")
 	_expect(saves.select_slot(copied), "Could not load the copied slot.")
@@ -65,6 +70,7 @@ func _run() -> void:
 	_expect(not restored.is_empty() and restored != original and restored != copied, "Recovery did not create an independent adventure.")
 	_expect(FileAccess.get_file_as_string(original) == last_original and FileAccess.get_file_as_string(recovery_source) == source_bytes, "Recovery changed its source/current slot.")
 	var restored_data: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(restored))
+	_expect_rebased_transition(restored_data, campaign_id, "Recovery")
 	_expect(float(restored_data.game_state.campaign.elapsed_seconds) == float(Atomic.parse_dictionary(source_bytes).game_state.campaign.elapsed_seconds), "Recovery used current progress instead of the selected snapshot.")
 	_expect(saves.restore_slot_copy(original, copied).is_empty(), "Recovery accepted an unrelated source path.")
 	var original_time: int = int(saves.inspect_slot(original).saved_time)
@@ -105,3 +111,12 @@ func _run() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
+
+func _expect_rebased_transition(data: Dictionary, source_campaign_id: String, label: String) -> void:
+	var campaign: Dictionary = data.game_state.campaign
+	var old_key: String = Ids.scoped("transition", source_campaign_id, "1:2")
+	var new_key: String = Ids.scoped("transition", campaign.id, "1:2")
+	var receipt: Dictionary = campaign.completed_transitions.get(new_key, {})
+	_expect(not campaign.completed_transitions.has(old_key) and receipt.get("id") == new_key \
+		and receipt.get("from") == 1 and receipt.get("to") == 2 and receipt.get("confirmed") == true,
+		label + " did not rebase the medieval transition receipt.")

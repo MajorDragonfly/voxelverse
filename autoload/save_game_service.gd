@@ -518,6 +518,22 @@ func _write_slot_copy(source: Dictionary, title: String, kind: String) -> String
 	var campaign: Dictionary = data["game_state"]["campaign"]
 	var old_identity: String = campaign["id"]
 	campaign["id"] = Ids.create("campaign")
+	# A slot copy is an independent campaign. Rebase only canonical transition
+	# receipts; opaque extension rows retain their original key and payload.
+	var transitions: Dictionary = {}
+	for key: Variant in campaign["completed_transitions"]:
+		var row: Variant = campaign["completed_transitions"][key]
+		if row is Dictionary:
+			var route: String = "%d:%d" % [int(row.get("from", -1)), int(row.get("to", -1))]
+			var inherited: String = Ids.scoped("transition", old_identity, route)
+			if key == inherited and row.get("id") == inherited:
+				var rebased: String = Ids.scoped("transition", campaign["id"], route)
+				var receipt: Dictionary = row.duplicate(true)
+				receipt["id"] = rebased
+				transitions[rebased] = receipt
+				continue
+		transitions[key] = row
+	campaign["completed_transitions"] = transitions
 	if campaign.has(Participants.Fleet.FIELD):
 		campaign[Participants.Fleet.FIELD].snapshot.campaign_id = campaign.id
 	# Preserve opaque object/design/body IDs and paid-target ledgers: the copy
