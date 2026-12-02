@@ -1,0 +1,45 @@
+--- a/tools/region_backup.py
++++ b/tools/region_backup.py
+@@ -247,7 +247,7 @@
+     _require(depth <= MAX_ARCHIVE_DEPTH, "Migration archive nesting exceeds the backup budget")
+     # Versions 1/2 refer to loose editor files; claiming a self-contained export
+     # for them would silently omit those designs. Use the existing migration.
+-    _version(snapshot.get("schema"), range(3, 10), "save (requires a self-contained save 3–9)")
++    _version(snapshot.get("schema"), range(3, 11), "save (requires a self-contained save 3–10)")
+     state = snapshot.get("game_state")
+     _require(isinstance(state, dict), "Missing game_state")
+     _version(state.get("schema", 1), range(1, 5), "game state")
+--- a/tests/tooling/region_backup_test.py
++++ b/tests/tooling/region_backup_test.py
+@@ -379,6 +379,22 @@
+         with self.assertRaisesRegex(backup.BackupError, "Duplicate slot"):
+             backup.export_bundle([self.slot, self.slot], self.regions, self.root / "duplicate")
+ 
++    def test_save10_retains_body_id_region_closure_and_exact_slot(self):
++        root, entries = self.tree(count=3)
++        for schema in (9, 10):
++            data = self.snapshot(root)
++            data["schema"] = schema
++            self.save(data)
++            captured = self.slot.read_bytes()
++            output = self.output.with_name(f"save-schema-{schema}")
++            exported = backup.export_bundle([self.slot], self.regions, output)
++            self.assertEqual(exported["roots"], 1)
++            self.assertEqual(backup.verify_bundle(output)["roots"], 1)
++            self.assertEqual((output / "saves" / self.slot.name).read_bytes(), captured)
++            for digest in entries.values():
++                self.assertEqual(backup._blob_path(self.regions, digest).read_bytes(),
++                                 backup._blob_path(output / "regions/blobs", digest).read_bytes())
++
+     def test_depth_future_save_and_old_loose_design_versions_fail_explicitly(self):
+         root, _ = self.tree(count=1)
+         for _ in range(65):
+@@ -386,7 +402,7 @@
+         self.save(self.snapshot(root))
+         with self.assertRaisesRegex(backup.BackupError, "SHA-256 depth"):
+             backup.export_bundle([self.slot], self.regions, self.output)
+-        for schema in [2, 10]:
++        for schema in [2, 11]:
+             data = self.snapshot("")
+             data["schema"] = schema
+             self.save(data)

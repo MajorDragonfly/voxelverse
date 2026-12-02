@@ -1,0 +1,33 @@
+{
+  "workflow_path": ".github/workflows/region-backup-validate.yml",
+  "workflow_basis": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+  "ci_command": "python -m unittest discover -s tests/tooling -p 'region_backup_test.py' -v",
+  "ci_environment": {
+    "GODOT_BINARY": "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+    "ATLAS_BACKUP_PROJECT": "/home/runner/work/_temp/atlas-backup-reference"
+  },
+  "engine": {
+    "version": "4.6.3",
+    "linux_archive_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+    "local_editor": "Use Root's already verified pinned f64 editor; /opt/godot only contains4.7.2 and is NOT suitable."
+  },
+  "atlas_reference": {
+    "commit": "57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+    "tree": "5b57ee5c9905e236d035610bb6ae430fcfa4c2e5",
+    "contract": "Published Atlas Schema2 writer/reader; preserve alongside current integrated Atlas Schema3",
+    "local_object_cached": true,
+    "local_object_repository": "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+    "materialized_worktree": "No matching cached worktree found in the shared git worktree list; no checkout/fetch/copy performed.",
+    "ci_preparation": [
+      "git fetch --depth=1 origin 57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+      "git worktree add --detach \"$RUNNER_TEMP/atlas-backup-reference\" 57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+      "cd \"$RUNNER_TEMP/atlas-backup-reference\"",
+      "python tools/validate_godot.py --godot \"$GODOT_BINARY\" --skip-main --tests --output \"$RUNNER_TEMP/atlas-backup-import\""
+    ]
+  },
+  "upcoming_count": {
+    "original": 21,
+    "with_proposed_regression": 22
+  },
+  "requirement": "Set BOTH actual env vars when Root runs after Supply3; missing GODOT_BINARY or missing exact published ATLAS_BACKUP_PROJECT skips genuine native tests. Do not replace Atlas reference with new candidate, schema edits or fake fixture."
+}

@@ -1,0 +1,25 @@
+{
+  "pr": 303,
+  "pr_head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+  "base": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
+  "run_id": 46815232859,
+  "job_id": 143235088644,
+  "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46815232859/job/143235088644",
+  "run_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46815232859",
+  "checked_commit": "4244cff4cf69e6ff15b236a56943900a59458e0d",
+  "checked_tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+  "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+  "engine": "Godot 4.6.3-stable_linux.x86_64",
+  "failure_step": "Verify backup failure paths and real Godot restart",
+  "test_command": "python -m unittest discover -s tests/tooling -p 'region_backup_test.py' -v",
+  "tests": 21,
+  "failures": 1,
+  "errors": 1,
+  "seconds": 15.67,
+  "artifact_listing": {
+    "artifacts": []
+  },
+  "assessment": "Real backup consumer compatibility regression: new legitimate writer emits Save10 but production tools/region_backup.py _roots still rejects it. Existing future-version test also needs future case moved10->11 paired with real9/10 closure regression. Not solely outdated test expectation.",
+  "log_provenance": "Original GitHub job log decoded by fetch_workflow_job_logs; preserved exact returned UTF-8 text, not a downloaded raw ZIP",
+  "no_execution": "No engine, test run, CI rerun, source/ref/queue changes or ZIP download/extraction"
+}

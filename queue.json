@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 254,
+  "revision": 255,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3600,7 +3600,120 @@
           "job": 143235088644,
           "original_log_sha256": "e9b2be192476165ffc5fe01d624849a92f01b38d896755b6c6efcb934314c42a",
           "actual_failure": "Productiontools/region_backup.py:_roots250 allows3..9 and rejectsactualcurrentGodotSave10. region_backup_test21cases1ERROR1FAIL. Realomittedarchiveconsumerport, notstaleexpectedassertonly.",
-          "next": "AftercurrentSupply3engineends applynarrowproductionSave10support+future11guard+actual9/10archiveclosuretest; runtargetedactualtests thenpublishcurrentPR303head. No waiver."
+          "next": "AftercurrentSupply3engineends applynarrowproductionSave10support+future11guard+actual9/10archiveclosuretest; runtargetedactualtests thenpublishcurrentPR303head. No waiver.",
+          "originals": "history/USER-0007/m7-epoch-entry/run9/backup-ci-originals"
+        },
+        "m6_supply3": {
+          "passed": true,
+          "status": "partial_checkpoint",
+          "wall_seconds": 398.349,
+          "timeout_seconds": 420,
+          "exit_code": 0,
+          "all_six_proved": false,
+          "errors": false,
+          "foreign_godot_observed": false,
+          "actual_saved_state": {
+            "slot": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-supply3/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/saves/slot_d4_plow_checkpoint.json",
+            "sha256": "933805a55077d21abfc7497c30816af363c78c930beca6f4e03cbc71203e6343",
+            "schema": 10,
+            "phase": 1,
+            "well_built": true,
+            "huts": 2,
+            "project": {},
+            "protected_paid_field_and_d2": true
+          },
+          "input_manifest_sha256": "79ff12fbd786b7edd4706fa00a6d42e6adaa73b395ee129bfb0e4d0d31c0ff7b",
+          "wrapper_sha256": "dea0f0dbedbb28b100d5469e0fc57ce4b19ff032421cee6041e4c64b2a029f7b",
+          "probe_sha256": "ee82db861b5169d0a773761a8d46d4249d97b0133a304e3e24223521c76f8a49",
+          "input_freeze_sha256": "36c7ffa2ee20941ca974468fea6a83e71a13d4a4f5ce20eeabf1ea64096b56f0",
+          "frozen_files_unchanged": true,
+          "original_profile_unchanged": true,
+          "imported_cache_unchanged": true,
+          "log_sha256": "1b1c158009574bf08832d755b9d0101991d990dc9217c21f7e1dc4af01148341",
+          "last_actual_checkpoint": {
+            "stage": "real all-resident meals/drinks/180s supply still accruing within unchanged run boundary",
+            "stock": {
+              "eggs": 0,
+              "fiber": 4,
+              "flint": 0,
+              "food": 18,
+              "milk": 0,
+              "stone": 3,
+              "water": 16,
+              "wood": 1
+            },
+            "huts": 2,
+            "grown": 5,
+            "economy": {
+              "professions": {
+                "completed": 2,
+                "met": true,
+                "text": "Versorger 3/3, Holzarbeiter 0/3, Steinmetz 0/3, Fasersammler 3/3"
+              },
+              "supply": {
+                "met": false,
+                "seconds": 180,
+                "text": "180/180 Spielsekunden · gegessen 4/4 · getrunken 3/4 · Nahrung 18/12 · Wasser 16/6"
+              }
+            },
+            "requirements": [
+              {
+                "id": "housing",
+                "met": true,
+                "supported": true,
+                "text": "Zwei fertige Hütten für die ursprünglichen drei Bewohner"
+              },
+              {
+                "id": "craft",
+                "met": true,
+                "supported": true,
+                "text": "Ein fertig hergestelltes Steinwerkzeug"
+              },
+              {
+                "id": "farming",
+                "met": true,
+                "supported": true,
+                "text": "Ein angelegter Wurzelgarten mit tatsächlich nachgewachsener Nahrung"
+              },
+              {
+                "id": "supply",
+                "met": false,
+                "supported": true,
+                "text": "Alle Bewohner 180 Spielsekunden mit erneuerbarer Nahrung und Wasser versorgen; jeder hat gegessen und getrunken; am Ende mindestens 12 Nahrung und 6 Wasser im Lager\n180/180 Spielsekunden · gegessen 4/4 · getrunken 3/4 · Nahrung 18/12 · Wasser 16/6"
+              },
+              {
+                "id": "professions",
+                "met": true,
+                "supported": true,
+                "text": "Mindestens zwei Bewohner erledigen in zwei Berufen jeweils drei erneuerbare Arbeits- und Lieferzyklen\nVersorger 3/3, Holzarbeiter 0/3, Steinmetz 0/3, Fasersammler 3/3"
+              },
+              {
+                "id": "neighbors",
+                "met": true,
+                "supported": true,
+                "text": "Mit mindestens zwei Bewohnern 6 Nahrung und 4 Holz an eine Nachbarfraktion deiner Spezies liefern und deren Unterkunft fertigstellen lassen; später alternativ das Dorf in einem abgeschlossenen Gruppenkonflikt verteidigen"
+              },
+              {
+                "id": "runtime",
+                "met": false,
+                "supported": false,
+                "text": "Spielbares Mittelalter mit Siedlungsverwaltung, Handwerk, Wegen und Handel sowie geprüftem Speichern/Laden"
+              }
+            ]
+          },
+          "source_identity": {
+            "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+            "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+            "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca"
+          },
+          "source_reusable": true,
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/supply3-originals",
+            "sha256": "e5ee79c5a8329abc244f7da73d08e2f04eef44dd40d6c3af926dc4c8f326acb2",
+            "bytes": 11748655,
+            "members": 3774,
+            "full_profile": 3750
+          }
         }
       },
       "native_counterexample": {
@@ -3739,7 +3852,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:24:15Z",
+    "updated_at": "2026-12-02T05:25:56Z",
     "last_projection_revision": 205
   }
 }
