@@ -89,6 +89,39 @@ static func advance(data: Dictionary, member: Dictionary, delta: float, rate: fl
 		member.paused_order = ""
 	effects.append({"kind": "changed"})
 
+static func _linear_work(seconds: Array) -> bool:
+	var partial: bool = false
+	for amount: float in seconds:
+		if partial and amount != 0.0: return false
+		if amount < WORK_SECONDS: partial = true
+	return true
+
+static func _same_work(left: Array, right: Array) -> bool:
+	for index in range(CELLS):
+		if left[index] != right[index]: return false
+	return true
+
+static func _reachable_paid_work(seconds: Array) -> bool:
+	# A paid plow can inherit any manual prefix, including its partial cell.
+	# Reconstruct that baseline plus one real furrow prefix; never accept holes.
+	for completed_prefix in range(CELLS + 1):
+		var partials: Array = [0.0]
+		if completed_prefix < CELLS and seconds[completed_prefix] > 0.0 and seconds[completed_prefix] < WORK_SECONDS:
+			partials.append(seconds[completed_prefix])
+		for inherited_partial: float in partials:
+			var candidate: Array = []
+			for index in range(CELLS):
+				candidate.append(WORK_SECONDS if index < completed_prefix else inherited_partial if index == completed_prefix else 0.0)
+			var possible: bool = true
+			for index: int in Plow.CELL_ORDER:
+				if seconds[index] < candidate[index]:
+					possible = false
+					break
+				candidate[index] = seconds[index]
+				if candidate[index] < WORK_SECONDS: break
+			if possible and _same_work(candidate, seconds): return true
+	return false
+
 static func validate(data: Dictionary) -> String:
 	if not data.has(FIELD):
 		for member: Dictionary in data.members:
@@ -98,11 +131,10 @@ static func validate(data: Dictionary) -> String:
 	if data.get("schema") != VILLAGE_SCHEMA or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != (4 if value.get("schema") == SCHEMA else 2) or (value.get("schema") != LEGACY_SCHEMA and value.get("schema") != SCHEMA) or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
 	var plow_problem: String = Plow.validate(data)
 	if not plow_problem.is_empty(): return plow_problem
-	var partial: bool = false
 	for seconds: Variant in value.work:
 		if not (seconds is int or seconds is float) or not is_finite(float(seconds)) or seconds < 0 or seconds > WORK_SECONDS: return "Ungültiger Feldfortschritt."
-		if partial and seconds != 0: return "Feldzellen wurden ohne Wegarbeit übersprungen."
-		if seconds < WORK_SECONDS: partial = true
+	var paid: bool = value.schema == SCHEMA and not value.plow_receipt.is_empty()
+	if not (_reachable_paid_work(value.work) if paid else _linear_work(value.work)): return "Feldzellen wurden ohne Wegarbeit übersprungen."
 	var workers: int = 0
 	for member: Dictionary in data.members:
 		if member.order != "cultivate": continue

@@ -118,6 +118,28 @@ func _run() -> void:
 	_expect(not Equipment.command(bound_copy, _request(bound_copy, bound_copy.members[1], "return", {"slot": "tool"})).ok, "Bound plow handler changed owned equipment at warehouse")
 	bound_copy[Field.FIELD].draught = {}
 	_expect(Equipment.command(bound_copy, _request(bound_copy, bound_copy.members[1], "return", {"slot": "tool"})).ok, "Unbound control could not return actual equipped tool")
+	# The common field/save validator must accept measured furrow order and
+	# retained manual partials without accepting arbitrary skipped soil.
+	var serial_fixture: Dictionary = fixture.duplicate(true)
+	var serial: Dictionary = serial_fixture.body.tribe
+	serial[Field.FIELD].work = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+	for index: int in [0, 4]:
+		Work.step(serial, serial.members[1], 2.0, 1.0, [], _joint(serial_fixture, index, -0.49, 0.49))
+	_expect(Plow.command(serial, _plow_request(serial, serial.members[1], "pause"), {"near": true, "harness_ready": true, "body": serial_fixture.body}).ok and Field.validate(serial).is_empty() and Tribe.validate(serial, serial_fixture.body, serial_fixture.campaign).is_empty(), "Measured first straight furrow could not pause in common save validator")
+	var serial_restored: Dictionary = Atomic.parse_dictionary(Atomic.stringify(serial_fixture, ""))
+	_expect(Field.validate(serial_restored.body.tribe).is_empty() and float(serial_restored.body.tribe[Field.FIELD].work[0]) == 4.0 and float(serial_restored.body.tribe[Field.FIELD].work[4]) == 4.0, "Saved straight furrow did not restore through actual numeric reader")
+	for reachable: Array in [[4.0, 4.0, 2.0, 0.0, 4.0, 0.0, 0.0, 0.0], [4.0, 4.0, 2.0, 0.0, 1.0, 0.0, 0.0, 0.0], [4.0, 4.0, 2.0, 0.0, 4.0, 1.0, 0.0, 0.0]]:
+		serial[Field.FIELD].work = reachable.duplicate()
+		_expect(Field.validate(serial).is_empty(), "Promoted manual prefix/partial and measured plow prefix were rejected")
+	for skipped: Array in [[4.0, 0.0, 1.0, 0.0, 4.0, 0.0, 0.0, 0.0], [4.0, 0.0, 0.0, 0.0, 4.0, 1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0]]:
+		serial[Field.FIELD].work = skipped.duplicate()
+		_expect(not Field.validate(serial).is_empty(), "Paid plow accepted unreachable skipped cells")
+	serial[Field.FIELD].work = [4.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0]
+	serial[Field.FIELD].draught = {}
+	serial[Field.FIELD].plow_receipt = {}
+	_expect(not Field.validate(serial).is_empty(), "Unpaid schema2 field accepted plow-only work order")
+	serial[Field.FIELD] = {"schema": 1, "work": serial[Field.FIELD].work.duplicate()}
+	_expect(not Field.validate(serial).is_empty(), "Legacy field lost its strict manual-prefix skip guard")
 	var ordered: Dictionary = data.duplicate(true)
 	for index: int in Plow.CELL_ORDER:
 		_expect(Plow.next_cell(ordered) == index, "Partial saved cells lost straight-furrow order")
