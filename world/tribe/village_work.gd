@@ -16,7 +16,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	# completion can also reset other workers and invalidate all far routes.
 	var order: String = effective_order(data, member)
 	var building: bool = not data.project.is_empty() and data.project.kind == order \
-		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS)
+		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS or order == Model.Path.KIND)
 	var recovering: bool = Model.Construction.state(data.project) == "recovering" and member.construction_id != ""
 	var before: Dictionary = data.duplicate()
 	before.members = data.members.duplicate()
@@ -27,6 +27,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 		before[Model.Equipment.FIELD] = data[Model.Equipment.FIELD].duplicate(true)
 	if order == "cultivate" and data.has(Model.Field.FIELD):
 		before[Model.Field.FIELD] = data[Model.Field.FIELD].duplicate(true)
+	if Model.Path.active(data): before[Model.Path.FIELD] = data[Model.Path.FIELD].duplicate(true)
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
 	if data.economy.has(Economy.LocalSources.FIELD):
@@ -99,7 +100,7 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 	if order == "move": return member.destination
 	return data.anchor
 
-static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array) -> void:
+static func step(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array, context: Dictionary = {}) -> void:
 	var order: String = effective_order(data, member)
 	if Model.Equipment.bound(data, str(member.id)):
 		Model.Equipment.advance(data, member, delta, rate, effects)
@@ -170,7 +171,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		if eat(data, member, effects) if order == "feed" else drink(data, member, effects):
 			effects.append({"kind": "changed"})
 		member["order"] = "wait"
-	elif order in Model.COSTS or order in Economy.STATIONS:
+	elif order in Model.COSTS or order in Economy.STATIONS or order == Model.Path.KIND:
 		var project: Dictionary = data["project"]
 		if project.is_empty() or project["kind"] != order:
 			if member["order"] != "build":
@@ -194,6 +195,9 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 				return
 			if not Housing.supplied(project) or Home.distance(member["position"], project["entrance"]) > 3.0:
 				return
+		if order == Model.Path.KIND:
+			Model.Path.advance(data, member, delta, rate, effects, context)
+			return
 		project["progress"] = minf(20.0, float(project["progress"]) + delta * rate)
 		if float(project["progress"]) >= float(Model.WORK.get(order, 15.0)):
 			if order in Housing.KINDS:

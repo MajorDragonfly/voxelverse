@@ -213,7 +213,7 @@ static func unsupported(body: Dictionary) -> bool:
 		if not entry is Dictionary: continue
 		if entry.get("schema") != SCHEMA: return true
 		var data: Variant = entry.get("village")
-		if data is Dictionary and (Tribe.Field.unsupported(data) or Tribe.Equipment.unsupported(data) or Tribe.Construction.unsupported(data) or not Tribe.radial_schema(data.get("schema")) or Economy.has_unsupported_contract(data.get("economy")) or Tribe.Husbandry.has_unsupported_contract(data.get("husbandry"))): return true
+		if data is Dictionary and (Tribe.Path.unsupported(data) or Tribe.Field.unsupported(data) or Tribe.Equipment.unsupported(data) or Tribe.Construction.unsupported(data) or not Tribe.radial_schema(data.get("schema")) or Economy.has_unsupported_contract(data.get("economy")) or Tribe.Husbandry.has_unsupported_contract(data.get("husbandry"))): return true
 		var simulation: Variant = entry.get("simulation")
 		if simulation is Dictionary and not simulation.is_empty() and simulation.get("schema") != 1: return true
 	return false

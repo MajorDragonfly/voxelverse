@@ -4,6 +4,7 @@ extends RefCounted
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Recipes = preload("res://world/tribe/production_catalog.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
+const Path = preload("res://world/tribe/local_path_model.gd")
 const FIELD: String = "resident_equipment"
 const SCHEMA: int = 2
 const LEGACY_SCHEMA: int = 1
@@ -234,7 +235,7 @@ static func validate(data: Dictionary) -> String:
 	# Paid receipts consume the same original/produced resource budget. Copies
 	# with new IDs cannot manufacture equipment while retaining those materials.
 	for resource: String in ["wood", "stone", "fiber"]:
-		var paid: int = spent(data, resource)
+		var paid: int = spent(data, resource) + (Path.paid_stone(data) if resource == "stone" else 0)
 		if paid == 0: continue
 		var produced: int = int(data.get("economy", {}).get("produced", {}).get(resource, 0))
 		var original: int = 48 if resource in ["wood", "stone"] else 0

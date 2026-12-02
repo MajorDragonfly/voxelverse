@@ -63,7 +63,7 @@ static func install(data: Dictionary) -> void:
 	if data.has(FIELD): return
 	data[FIELD] = {"schema": SCHEMA, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
 	# Older binaries must refuse this save before considering an older backup.
-	data.schema = VILLAGE_SCHEMA
+	data.schema = maxi(int(data.get("schema", 0)), VILLAGE_SCHEMA)
 
 static func target(data: Dictionary, member: Dictionary) -> Variant:
 	var index: int = next_cell(data)
@@ -91,7 +91,7 @@ static func validate(data: Dictionary) -> String:
 			if member.order == "cultivate" or member.get("paused_order", "") == "cultivate": return "Feldauftrag ohne Feldvertrag."
 		return "Fehlender Feldvertrag." if data.get("schema") == VILLAGE_SCHEMA else ""
 	var value: Variant = data[FIELD]
-	if data.get("schema") != VILLAGE_SCHEMA or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != 2 or value.get("schema") != SCHEMA or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
+	if (data.get("schema") != VILLAGE_SCHEMA and data.get("schema") != 8) or not data.get("anchor") is Dictionary or data.get("garden") != 1 or not value is Dictionary or value.size() != 2 or value.get("schema") != SCHEMA or not value.get("work") is Array or value.work.size() != CELLS: return "Ungültiger Feldvertrag."
 	var partial: bool = false
 	for seconds: Variant in value.work:
 		if not (seconds is int or seconds is float) or not is_finite(float(seconds)) or seconds < 0 or seconds > WORK_SECONDS: return "Ungültiger Feldfortschritt."
