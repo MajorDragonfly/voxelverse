@@ -86,6 +86,8 @@ func _run() -> void:
 	future_progression.progression.schema = 999
 	_protect(future_progression, expected, "future progression")
 	var future_housing: Dictionary = expected.duplicate(true)
+	# A newer nested receipt is authoritative future data, even when an older
+	# otherwise valid campaign backup is available.
 	BodyRegistry.active(future_housing.game_state).tribe.economy.technology.receipts["medieval.housing"] = {"schema": 2}
 	_protect(future_housing, expected, "future housing receipt")
 	for field in ["unregistered_module", ""]:
