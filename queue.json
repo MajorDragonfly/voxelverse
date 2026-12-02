@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 268,
+  "revision": 269,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -4118,6 +4118,38 @@
             "members": 2123,
             "full_profile": 2104
           }
+        },
+        "epoch_readiness1": {
+          "passed": true,
+          "scope": "HEADLESSdiagnosticonly/NOnative/transition/saveacceptance",
+          "seconds": 45.312,
+          "source": "247cfb592bb98d92a69d215fe773a5ea4e39a235/b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef/f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+          "actual_after_load": {
+            "ticks_msec": 24678,
+            "active": false,
+            "navigation_pending": true,
+            "cursor": 81,
+            "graph_points": 0
+          },
+          "actual_ready": {
+            "ticks_msec": 44499,
+            "active": true,
+            "loaded": true,
+            "all_runtime_nodes": true,
+            "actors": 4,
+            "navigation_pending": false,
+            "navigation_generation": 2,
+            "graph_points": 5036,
+            "validation_problem": ""
+          },
+          "log_sha256": "280e2dabab2fd378e287a288ec79b859a359d4cdd2c3d1909d39b6c6d0716d69",
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/readiness1-originals",
+            "sha256": "bdb9f9203283782eda12c04f61e41ea14848a031ded4239c720d2cc046fccb44",
+            "bytes": 12938946,
+            "members": 3950,
+            "full_profile": 3880
+          }
         }
       },
       "native_counterexample": {
@@ -4170,7 +4202,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Read-onlyheadlessEpochreadiness1inprogressatcurrent62/247/b5/f2 fromexactall6Supply4/fullprofile; v6before/afterload+45sfailure snapshotsidentifyactualfalseguard beforeanyproduct/harnessbehaviorchanges. BothdiagnosticGDsactualparserPASSandproductivev3GDsparserPASS; no phase2 yet. D4warmactualPASS209.738/94clearinputrecords fullyarchived, originalCInegative retained.",
+        "next_step": "ActualNative3v6read-onlysnapshotswithunchangedfull3D/45ready/420guardcurrentlyrunning; identifyfalseNative2predicatewithoutassumingrenderer/productcause. HeadlessallreadinessactualPASS isseparatescope. IfNative3repeatsfailurepreserveexactconditionsandstopunchangedretries; concretecountercase/fixneeded. Controlledfailed-jobCI5bfirstretryaccepted, waitactualCI; no merge.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4272,7 +4304,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:57:00Z",
+    "updated_at": "2026-12-02T06:02:23Z",
     "last_projection_revision": 205
   }
 }
