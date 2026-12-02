@@ -1,0 +1,94 @@
+{
+  "archive": "run8-path-native1-negative-originals.tar.gz",
+  "bytes": 8008980,
+  "sha256": "5b3435fb23801c7a20974c8e22ee619b503c435bed7580ad51df105127682d6d",
+  "files_count": 1593,
+  "profile_files": 1582,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run8-path-native1-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "e9009747bd826578614819fa3137967e1257bce1980bacb564d4ea2d0fff3ebd",
+      "git_blob_sha": "c90cfd26c6f3331e188c5df3b67e6dd5c799efb2"
+    },
+    {
+      "index": 2,
+      "path": "run8-path-native1-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8d3d38c3666071a3a966d7c4912b68cb12a7f85287c2fd5ce24b6a023990feb7",
+      "git_blob_sha": "bc8df847fbd5b0beacdd7c39120433603335fa8a"
+    },
+    {
+      "index": 3,
+      "path": "run8-path-native1-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "40d02d1a9507e4dfa86f37cea28157d590927ff2d658fb7c4d9a0ab56c71be3d",
+      "git_blob_sha": "c48a97494997f97e317089a2fe099846be55a1ba"
+    },
+    {
+      "index": 4,
+      "path": "run8-path-native1-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "cd6c36a034b717295d43545315558c53dc861640475b67db880291b01f14f79c",
+      "git_blob_sha": "a3de9849256abe93598851f4ead71b8223ebcf01"
+    },
+    {
+      "index": 5,
+      "path": "run8-path-native1-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "6e073e941433c70b1371dced8b9322c5d9a86f95cfa2b22e94a13cd4f12b232e",
+      "git_blob_sha": "73f02ba29147c01a1cce8dfa1cf8274ec869b719"
+    },
+    {
+      "index": 6,
+      "path": "run8-path-native1-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "705fc636785ed8d838892fb7d1f248f1bf1f72d7a5d79067aef8dd9614bd342b",
+      "git_blob_sha": "7778b516d8c7dcec2943ebef9c50ea76ffb58dbf"
+    },
+    {
+      "index": 7,
+      "path": "run8-path-native1-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "30da437b0ba8be1fde2867bb84b966c9bbabcf5f175499a213155a47ea88f1e6",
+      "git_blob_sha": "092f57e5cedf50ae13c676906348390a7e57ec3a"
+    },
+    {
+      "index": 8,
+      "path": "run8-path-native1-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "4a3c5b3a6e1594b31ff7a26c2ebc48253ea07cc77542d41edc4949e3962eb675",
+      "git_blob_sha": "b000777a2f0a3d0da8a19cd2b1a65efc2d841423"
+    },
+    {
+      "index": 9,
+      "path": "run8-path-native1-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "4cb7e9c8ab535db3aca124d2abb5ffed7eff03cda7582644181d6169f34884a2",
+      "git_blob_sha": "07e3ec43851336e2a1a1ef959f2f1733cdf97417"
+    },
+    {
+      "index": 10,
+      "path": "run8-path-native1-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "c6a0085e469f601e752106998e3df77e58614fc88c7be527e5a53b8e10ae4f2c",
+      "git_blob_sha": "69b7be4808e81b36a131d2d6dd8031c466033cc2"
+    },
+    {
+      "index": 11,
+      "path": "run8-path-native1-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "12a9f6e425ee29245714a1d9a4c91ae8f76d0c5f306225269f70730d5ed00f16",
+      "git_blob_sha": "5bbb56e900652c73698fcb455c6f49444c975cdf"
+    },
+    {
+      "index": 12,
+      "path": "run8-path-native1-negative-originals-parts/part-12.bin",
+      "bytes": 308980,
+      "sha256": "19401e80f6f02b64ef92e44e3c3fc6e206e3345bebc22ca628643f8823dd67cf",
+      "git_blob_sha": "1943bb1d16d394a76eed9dee9b25402c5221a446"
+    }
+  ],
+  "scope": "NativePath1 actualNEGATIVE105.703/420exit1/errorstrue,not timedout. Realwood/stonegather+paidquarry succeeded; first publicpathcommand PATH_SECTION_LENGTH before expectedfailedwriter path. No pathcreated/nativepictures/coldwalkingproofs; never NativePathpass. Full original failure preserved."
+}
