@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 252,
+  "revision": 253,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3590,6 +3590,17 @@
             "members": 3510,
             "full_profile": 3488
           }
+        },
+        "epoch_backup_ci_failure": {
+          "pr": 303,
+          "head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+          "merge": "4244cff4cf69e6ff15b236a56943900a59458e0d",
+          "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+          "workflow": 46815232859,
+          "job": 143235088644,
+          "original_log_sha256": "e9b2be192476165ffc5fe01d624849a92f01b38d896755b6c6efcb934314c42a",
+          "actual_failure": "Productiontools/region_backup.py:_roots250 allows3..9 and rejectsactualcurrentGodotSave10. region_backup_test21cases1ERROR1FAIL. Realomittedarchiveconsumerport, notstaleexpectedassertonly.",
+          "next": "AftercurrentSupply3engineends applynarrowproductionSave10support+future11guard+actual9/10archiveclosuretest; runtargetedactualtests thenpublishcurrentPR303head. No waiver."
         }
       },
       "native_counterexample": {
@@ -3651,7 +3662,22 @@
           "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
           "local_head": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
           "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
-          "status": "Current5bactualnative355.357/420+oldreader4.443/120PASS; actualcurrentCI source6job143220666177FAILworkflow46810721071 observed05:11:41, originalretrieval/investigationpending; environment/dashboardgreen, remainingCIpending. NOmerge/no assumptionfailurecause/noretryyet."
+          "status": "Current5bactualnative355.357/420+oldreader4.443/120PASS; actualcurrentCI source6job143220666177FAILworkflow46810721071 observed05:11:41, originalretrieval/investigationpending; environment/dashboardgreen, remainingCIpending. NOmerge/no assumptionfailurecause/noretryyet.",
+          "ci_failure": {
+            "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
+            "tested_merge": "e825c1bff5ba32fd3566ea9460028db40826c8e4",
+            "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+            "source": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+            "job": 143220666177,
+            "workflow": 46810721071,
+            "artifact": 15573605549,
+            "zip_sha256": "866a3c9e0cdf196b32c14a28d737d29f7b7e8132e9cafc583e42ccbf943071b7",
+            "log_sha256": "4c344f7927e6164fd48f09f6a5f6d2d3bd0f1e04e67180f810617731c1b21578",
+            "seconds": 420.446,
+            "exit_code": 124,
+            "fingerprint": "No actual partial plow work BEFORE weatherprobe; PLOW_GROUND; then secondary restoredweather0→0 assertion. PLOW_GROUND conflatesfloor/settle/blade/drawbar/targetdry; NOTevidenceofwetweather. Needread-onlytelemetrysubcausebeforeholdresetscell. No unchangedCIretry/timeoutwaiver.",
+            "originals": "history/USER-0007/d4/run9/current5b-ci-source6-originals"
+          }
         },
         {
           "pr": 302,
@@ -3713,7 +3739,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:16:06Z",
+    "updated_at": "2026-12-02T05:19:46Z",
     "last_projection_revision": 205
   }
 }

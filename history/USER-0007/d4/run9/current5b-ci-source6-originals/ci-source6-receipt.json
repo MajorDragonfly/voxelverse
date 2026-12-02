@@ -1,0 +1,122 @@
+{
+  "repository": "MajorDragonfly/voxelverse",
+  "pr": 301,
+  "pr_head": "5b0aba31c0db52963f87b64181328272d0bf1694",
+  "workflow_run": 46810721071,
+  "job_id": 143220666177,
+  "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46810721071/job/143220666177",
+  "artifact_id": 15573605549,
+  "artifact_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46810721071/artifacts/15573605549",
+  "artifact_bytes": 1172058,
+  "artifact_sha256": "866a3c9e0cdf196b32c14a28d737d29f7b7e8132e9cafc583e42ccbf943071b7",
+  "artifact_github_reported_digest": "866a3c9e0cdf196b32c14a28d737d29f7b7e8132e9cafc583e42ccbf943071b7",
+  "archive_parts": [
+    {
+      "index": 0,
+      "bytes": 400000,
+      "sha256": "1e99420d1696e50b0af5cc18108fa7c37baf70f55bb127f35b534832ef4c19b2"
+    },
+    {
+      "index": 1,
+      "bytes": 400000,
+      "sha256": "49f780024bcea0b9d74751b50ceb3619b20ef6cc6fedcf71cd21e2e706ea219b"
+    },
+    {
+      "index": 2,
+      "bytes": 372058,
+      "sha256": "a5d0882cd610a324e059bfadb213997d82f1b51bb6031a1e82072c092047a993"
+    }
+  ],
+  "archive_members": 50,
+  "job_decoded_log_sha256": "744e104c076da4384b80a30ee21342de68bfa3849b03877624deb313a5333018",
+  "field_log_sha256": "4c344f7927e6164fd48f09f6a5f6d2d3bd0f1e04e67180f810617731c1b21578",
+  "failed_check": {
+    "name": "field_plow_world_test",
+    "kind": "headless_godot",
+    "passed": false,
+    "exit_code": 124,
+    "seconds": 420.446,
+    "command": [
+      "/tmp/voxelverse-validation-editor-cdabjve0/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--verbose",
+      "--path",
+      "/home/runner/work/voxelverse/voxelverse",
+      "--script",
+      "res://tests/field_plow_world_test.gd"
+    ],
+    "log_sha256": "4c344f7927e6164fd48f09f6a5f6d2d3bd0f1e04e67180f810617731c1b21578",
+    "contract": "village",
+    "process_passed": false,
+    "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+    "source_status": "unchanged"
+  },
+  "actual_checked_source": {
+    "commit": "e825c1bff5ba32fd3566ea9460028db40826c8e4",
+    "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+    "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+    "complete": true,
+    "tracked_worktree_dirty": false
+  },
+  "actual_assertions": [
+    "No actual partial plow work",
+    "Restored actual weather did not allow fresh physical plow continuation"
+  ],
+  "actual_physical_diag": {
+    "cell": -1,
+    "phase": 0,
+    "proof": {},
+    "work": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "feedback": "Das Gespann wartet auf sicheren, trockenen Boden."
+  },
+  "actual_weather_hold": {
+    "handler_zero_velocity": true,
+    "held_member": true,
+    "restored_weather_nodes": 1,
+    "work_before_resume": 0.0,
+    "work_after_resume": 0.0
+  },
+  "evidenced_order": "Warm45s physical partial failed BEFORE weather-hold regression; _expect records failure and continues, so restored-weather continuation failure is downstream of a missing genuine partial precondition. Then420.446 timeout.",
+  "static_findings": [
+    "PLOW_GROUND conflates real settling/no-floor, blade sockets/floor/drawbar clearance and plot endpoint ground/normal/dry checks. _hold resets phase0/cell-1.",
+    "Space.dry checks only water level against altitude minus0.18; it does not inspect weather wetness/precipitation.",
+    "Weather group restoration was observed1node; no evidence restoration itself failed."
+  ],
+  "unproven": [
+    "Which physical subpredicate failed",
+    "Whether actual weather suspended controller work",
+    "Any headless/native performance or wetness explanation"
+  ],
+  "next_diagnostic": "One bounded genuine headless warm-stage run, external read-only prephysics telemetry of exact floor/blade/sockets/drawbar/plot ground/dry/weather inputs; same420 overall/45partial, no product edits or waived guard.",
+  "source_reference_checks": [
+    {
+      "path": "world/tribe/field_plow_runtime.gd",
+      "sha256": "1c90e021fd91c8123bf3543e2fb6c48a3a07ac8c6e045b19c0b2ecdd8a78de45",
+      "matches_actual_ci_manifest": true
+    },
+    {
+      "path": "tests/field_plow_world_test.gd",
+      "sha256": "34a60eeaefe5d14a078bf00328c77308679ecc20074a4dc3d1469b3efbe5b1e5",
+      "matches_actual_ci_manifest": true
+    },
+    {
+      "path": "world/surface/gameplay_space.gd",
+      "sha256": "c88de1f487d5216cb6852029cd50229746a8b7493e8a615a20817bb6b4f81399",
+      "matches_actual_ci_manifest": true
+    },
+    {
+      "path": "world/weather/campaign_weather.gd",
+      "sha256": "894acbcdbb5fddd80175cee0631a9ffeb153db27cad6234c596fe8d131382d82",
+      "matches_actual_ci_manifest": true
+    }
+  ]
+}
