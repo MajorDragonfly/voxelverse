@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-02T00:33:26Z",
+  "task_id": "USER-0007",
+  "scope": "D4 playable plow candidate; whole campaign/M10/target-PC still open",
+  "source": {
+    "branch": "feature/d4-plow-recovered-20261201",
+    "head": "56fbf9999eff6cbc66dfda2f5fdaa95d7b07f9b1",
+    "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+    "local_alias": "58882e9cfddbf59cdf4b71f10318b967e91ab46c",
+    "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+    "full_source_tracked": 10065,
+    "physically_missing_before_run": 0,
+    "integrated_main": "fecb830042b8dec237b54d4b449d0fd00c1c76d7"
+  },
+  "pr": {
+    "number": 301,
+    "url": "https://github.com/MajorDragonfly/voxelverse/pull/301",
+    "draft": true,
+    "ready_for_merge": false
+  },
+  "proven": {
+    "actual_models": 188,
+    "actual_cold_model_checks": 4,
+    "current_affected_consumers": 5,
+    "actual_native_saved_continuation": {
+      "seconds": 65.505,
+      "limit": 120,
+      "physics_seconds": 15.0333333333333,
+      "work": [
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "public_pause_and_common_save": true,
+      "primary_sha256": "b616c5620dab00b8ac9515f8be3f3fc99540f23e2f2522215aa7666def5a3db8",
+      "log_sha256": "45f49a277add615375200bf53a4e6ce776f05412afdb0a18d47ab88344699a11",
+      "scope": "Only genuine saved-world two-cell physical work + public persistence, NOT complete native/game/release acceptance"
+    }
+  },
+  "environment": {
+    "state": "temporarily unavailable",
+    "native5_result": "UNCONFIRMED: no final manifest/log/profile retrieval; no pass/fail inference",
+    "native5_output_if_recoverable": "/workspace/scratch/c2e0ac7bb64f/run6-plow-native5",
+    "native5_session_if_recoverable": 79343,
+    "original_engine_limit_seconds": 420,
+    "process_group_cleanup": "bounded wrapper; do not assume still running/stopped, obey all host/heavy locks before recovery/new engine",
+    "no_full_test_duplication": "Adopt existing PR301 CI at exact head; rerun native only if original bounded result unavailable or actual new code/failure requires it"
+  },
+  "next_steps": [
+    "Read operative ref/lease/queue pinned and acquire atomically; intake fully paginated; respect paused and protected owners.",
+    "Read PR301 exact head/current CI first; adopt running CI. It is draft, not accepted. All four official gates and final reviews/main verification remain required.",
+    "If old workspace returns, inspect/recover Native5 original outputs and full profiles/checksums/source identity; do not assume checkout/process/cache survives. Otherwise reconstruct exact current Git source, physically verify all tracked files exist, pin Godot4.6.3, fresh actual import, then original full native420 public game path including cold90/four DEEN views, with all three heavy locks.",
+    "Run actual frozen older Field1 reader f6886d19eb5f24d77b62bd206bc1f80bdb10f311/treeb2559cb7d7bdc5eac37224ca39e87a1a13747fc8/source9c9f25e40eeb54f209a9b9ff38c3e610e44823d90b932a35d3ab6c399087afe8 with COMPLETE authentic profile/RegionStore copied before overriding primary/backup; valid backup first, unknownField2 primary before fallback, no imports/writes, both bytes unchanged; original120s. Prepared local harness not presumed durable: reconstruct from earlier archived positive old-reader originals if absent.",
+    "Refresh tools/workflow/project.json and rendered dashboard: PR299 accepted main5651aa0; PR300 accepted mainfecb830,67successful checks/four official gates; preserve exact scoped native evidence and pending D4/M10/targetPC. Scratch draft is not presumed available.",
+    "For independent M7 local-footpath work, confirm package ownership in137 before source writes, reconstruct agreed ports, implement in own fixed-base branch with real regular UI/game path, actual save/cold/play proof; no isolated model/prototype completion claim.",
+    "Before final D4 merge: current four official successful gates, updated branch, integrated dependencies, completed reviews, expected exact PR head only; verify main merge/tree/parents after. USER7 stays open until full campaign/M10/physical acceptance."
+  ],
+  "older_reader_prepared_hashes_if_recovered": {
+    "harness": "48c1d303482acd23fdf3d1d2e63d9a80adea18080bd32204ae6b331131e7a093",
+    "probe": "69099497fcb411b38f73641a8c639b1ed6e425ff414dc8f8d0ed09aa64d039c7"
+  }
+}

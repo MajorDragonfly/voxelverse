@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "M7-LOCAL-PATH-01",
+  "task": "USER-0007",
+  "status": "planned, no source edits/commits or engine tests completed",
+  "basis_sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+  "local_branches_only": [
+    "agent/m7-local-path-model-20261202",
+    "agent/m7-local-path-geometry-20261202"
+  ],
+  "outage": "Model write failed BEFORE process creation; geometry never edited. Empty worktrees may not survive. No implementation proof.",
+  "player_goal": "Build paid one-metre sections on existing certified warehouse→existing quarry route; normal actual near material carriers use completed sections.",
+  "design": {
+    "max_corridor_m": 12,
+    "section_length_m": 1,
+    "cost_per_section": {
+      "stone": 1
+    },
+    "work_seconds_per_section": 4,
+    "one_active_existing_construction_project": true,
+    "permanent_paid_receipts": true,
+    "completed_refund": 0,
+    "near_walk_factor_max": 1.2,
+    "footprint_half_width_m": 0.25,
+    "ground_height_tolerance_m": 0.15,
+    "exclusions": [
+      "airborne",
+      "unloaded/wet/unsafe terrain",
+      "unbuilt/beside/above/below path",
+      "unbuilt gaps inside interval",
+      "stacked overlap bonuses",
+      "Far speed",
+      "explicit speed limits/plow pace",
+      "animal/riding/work/growth rates"
+    ]
+  },
+  "ports": {
+    "geometry": "certify(data, routeCallable, groundCallable, safe_edgeCallable) -> {ok,code,quarry_id,points,sections}; section{from,to,length,points}, actual spherical polyline arcs<=1m preserving turns,total<=12m",
+    "ground": "ground(point)->{position,loaded,dry,normal_dot>=.9}; safe_edge(from,to)->bool from actual existing navigation+read-only collision geometry; never teleport actors",
+    "factor": "factor(path{sections,receipts}, actual_from, actual_to, grounded,{near,explicitly_paced,fresh_ground,fresh_edge})->1..1.2 only if entire actual intended interval lies in union of completed ground footprints",
+    "speed": "apply after existing0.6 needs factor and before existing explicit speed/displacement caps; explicit-paced factor1; healthy3.8->4.56, needy2.28->2.736",
+    "model": "sections/completed/paid_stone/section_id helpers; proposed local_path1 in lazy Village8 with safe older-primary-before-backup behavior; D4/Field installers must never downgrade8 to7 at integration"
+  },
+  "preserve": [
+    "actual material delivery/work and escrow",
+    "physical cancellation recovery exactly once",
+    "one worker / project / D4 ownership",
+    "original movement and collision caps",
+    "save atomic rollback and no closed production",
+    "future primary protected before compatible fallback",
+    "no artificial cost/time/proof expansion"
+  ],
+  "next": "Read actual current contracts/main/ownership; model/save and geometry source work on separate branches, Root handles regular controller/UI, registry and integration. No new queue task and no accepted function yet."
+}
