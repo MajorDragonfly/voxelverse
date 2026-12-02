@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 261,
+  "revision": 262,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -3999,7 +3999,14 @@
           "harness_sha256": "a870dcde862874a76f6225fc12583e5091accebe5023fd9d3a93de7963bb27c4",
           "helper_originals_and_copies_unchanged": true,
           "images": {},
-          "diagnosis": "Externalv4SceneTreeomittedrealTitlebootstrap, current_scene=null. ActualSessionFlow.load_game line87 returnsunless_at_title line474, so120sloadassert/122.592warmfailure; NOworld/phase2started, no images. Originalgenuineall6profileunchanged. Preservefulloriginals; v5addsactualpublicTitleScene+awaitscene_changed only, unchanged120/45/420/no privatewriterflag."
+          "diagnosis": "Externalv4SceneTreeomittedrealTitlebootstrap, current_scene=null. ActualSessionFlow.load_game line87 returnsunless_at_title line474, so120sloadassert/122.592warmfailure; NOworld/phase2started, no images. Originalgenuineall6profileunchanged. Preservefulloriginals; v5addsactualpublicTitleScene+awaitscene_changed only, unchanged120/45/420/no privatewriterflag.",
+          "originals": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/visible1-negative-originals",
+            "sha256": "ada6cf2d66bc26d67ab74db5446a29ed97f21995bb975324da05759eaf03a450",
+            "bytes": 11619371,
+            "members": 3886,
+            "full_profile": 3866
+          }
         }
       },
       "native_counterexample": {
@@ -4138,7 +4145,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:42:39Z",
+    "updated_at": "2026-12-02T05:43:26Z",
     "last_projection_revision": 205
   }
 }

@@ -1,0 +1,9 @@
+# ActualEpochNative1 negative originals
+
+ActualEpochNative1NEGATIVE warm122.592s/exit1/nottimedout (wrappertotal122.822/420). SavedALL6earnedinputvalidated but no managedworldload/no pictures/no phase2 or visiblepublicconfirmation/coldacceptance. Originalinputfull3866profile immutable.
+
+ActualwarmrawSHAab79dbcb4864473c2198dcaab1cf04c2c75ac9b5a51b1384cacb22e5571d39df. ALL6savedprerequisites true from earnedSave10SHA8cd70d9da50554fa8202edf2910f856ca9556a8c69493449b3bdbb64d0293547, but externalmanagedslotload didnotstart/succeed. Rootdiagnosis: v4warmhelper omitted title-scenereadiness beforeload; SessionFlowcurrent-scene guard prevents startup,120swait expires. This is negativeexternalhelperexecution, NOTproductionphase2failure or gameplayacceptance. LaterTitlefixedv5 is not included/proven.
+
+Full3866actualprofilefiles/raw/sourceboundaryinventories/hosts/5immutablecopiedhelpers/sourceoriginbefore-afterSHA/preparedscripts retained; original3866earnedprofileimmutable. Display296launcher/xvfbstdout kept; no actualXauthority/Authcookiefile. Historicalsource247cfb592bb98d92a69d215fe773a5ea4e39a235/Treeb5a0ccd7b05aa58422e0605e0452ce886f3ce9ef/sourceSHAf2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f unchanged. No projectsource/.godot bulk/currentprojectscan. Originalmanifest scope is intendedtestscope, notcompletedassertions.
+
+Concatenate part-01.bin through part-17.bin numerically; verify gzip tar 11619371bytes/SHA256ada6cf2d66bc26d67ab74db5446a29ed97f21995bb975324da05759eaf03a450 before extraction. 3886members. PerpartSHA256/GitSHA in parts-manifest.json; all3885memberchecksums in originals-manifest.json. All17cloudreturnGitSHAs matchedpreparedSHAs. Compression/fullmemberverification/originalbytecomparison completed beforeRootCPUfree notification. Noengine/ref/queue/sourcechanges.

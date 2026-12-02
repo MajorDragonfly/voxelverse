@@ -1,0 +1,129 @@
+{
+  "archive": "run9-epoch-native1-negative-originals.tar.gz",
+  "bytes": 11619371,
+  "sha256": "ada6cf2d66bc26d67ab74db5446a29ed97f21995bb975324da05759eaf03a450",
+  "files_count": 3886,
+  "profile_files": 3866,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-native1-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "66c4de510cdc137a6a9ad5d3548a8fb3192ece0b8e3b840f0c81692745a61f3d",
+      "git_blob_sha": "964a87aa4b6b9d1feac90f63ed87cfcf5f1662c5"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-native1-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "1626171c6a237c79f10bf7fe3c5ea8373a5b358a2efe13629068061bd6c57f2a",
+      "git_blob_sha": "4322b8562041de61c3f0c999e198d2a2542adc81"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-native1-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "12257bdabb8567ea41fb4689ce0ffbf53231555902954483b2bac8d5edbdc949",
+      "git_blob_sha": "4b173cde775c0a79b6d9f4da316629212e761c0d"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-native1-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "1e5baa1cd22dbd9cc47198c9bd85b82a4cb70f22e986a00d23e52bde444eb020",
+      "git_blob_sha": "9afd1d6566165614772c282cb6f8d72aedd2833f"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-native1-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "37cd04d4769b29f2bce9055a12108ce79fe0caabe0767fed2dd05bc63ed4d7cb",
+      "git_blob_sha": "c159580c44122f54e5a0e8220753109d9765200e"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-native1-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "833d89cd9cfff17cd0acf2b73040553e5ab3823bd1b3203ab6afa7f61b29b994",
+      "git_blob_sha": "0d0ddf14d1ee0dfdb5a297f001ea5b90ecf1bceb"
+    },
+    {
+      "index": 7,
+      "path": "run9-epoch-native1-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "0d027ff447743169680525c1c6beab30f1485e400c34d54d43fe5ad2a546d467",
+      "git_blob_sha": "198c717563f5a0fcc1e6a4942f0d558db84c6810"
+    },
+    {
+      "index": 8,
+      "path": "run9-epoch-native1-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "d58310fe7c0af549db918385335b5a52fe37ba3b27a75b3efecf2142e2e79017",
+      "git_blob_sha": "fbb701f5a6cf63dc9f196bb291417e10bb455463"
+    },
+    {
+      "index": 9,
+      "path": "run9-epoch-native1-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "49ffd2a1a3e9cab8062473a207aa88bfdc3837799f0c45f9613fc498f8c0bae6",
+      "git_blob_sha": "80fed504a13f2ac3afa3a228600a72d8a9296d3e"
+    },
+    {
+      "index": 10,
+      "path": "run9-epoch-native1-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "4fbd767a375acaa6302d29da51c722fa351879d19dae6858397aba6867c8ebf0",
+      "git_blob_sha": "4d7028074e53ff9f64212032cab2f2faa17df5a0"
+    },
+    {
+      "index": 11,
+      "path": "run9-epoch-native1-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "59226a4dd274471c37e609a6c965a70d680b417dfedf5f45dfa29a670d6a457e",
+      "git_blob_sha": "d36518406ac556e76fe16c62e3ad0f7bebc5288f"
+    },
+    {
+      "index": 12,
+      "path": "run9-epoch-native1-negative-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "00e107b8beb091e432be4a8fecfdcc859fc40352f546bbb999c1b569f53c130b",
+      "git_blob_sha": "94c29ad8afe98b07da09e5a9dfdb3a0b14ec9d30"
+    },
+    {
+      "index": 13,
+      "path": "run9-epoch-native1-negative-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "f724b45b074f79087154eaf87c6a191cce1b1be574497c1be82b88deda929ce8",
+      "git_blob_sha": "0215f5f384d71a4b40944c5ace56b06bd1fac6aa"
+    },
+    {
+      "index": 14,
+      "path": "run9-epoch-native1-negative-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "526a8a40716ecd33873aa2acd529f6a5667bf0f2afd610198fa6f71a0b247f5a",
+      "git_blob_sha": "3d2825c8f99e48887539930a4b4dfa4102034029"
+    },
+    {
+      "index": 15,
+      "path": "run9-epoch-native1-negative-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "ff619d4e70efdef7658387402bab522391899e21286ab4b5beb5bd139d1164c9",
+      "git_blob_sha": "eb577122490b64104881c7391ef45d87dbc0c77e"
+    },
+    {
+      "index": 16,
+      "path": "run9-epoch-native1-negative-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "d0200db14c4f22c6268a15142ba95bd329bf4bc697576d74691db55703d2d1b6",
+      "git_blob_sha": "fb257ec1abca2cc07ba5f7a7ead6ff7fabc5c401"
+    },
+    {
+      "index": 17,
+      "path": "run9-epoch-native1-negative-originals-parts/part-17.bin",
+      "bytes": 419371,
+      "sha256": "3c6cf4c63284c259f09f411d7b5ad729a9e0b0d140fb04807eff48d4d0f62f6a",
+      "git_blob_sha": "1d548355154a728a08e0e6d328cf6d7fda9451a3"
+    }
+  ],
+  "scope": "ActualEpochNative1NEGATIVE warm122.592s/exit1/nottimedout (wrappertotal122.822/420). SavedALL6earnedinputvalidated but no managedworldload/no pictures/no phase2 or visiblepublicconfirmation/coldacceptance. Originalinputfull3866profile immutable."
+}
