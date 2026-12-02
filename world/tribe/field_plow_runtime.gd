@@ -7,6 +7,7 @@ const Home = preload("res://world/home_group/home_group_state.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const BodyContract = preload("res://creatures/runtime/creature_body_contract.gd")
+const ENTRY_MARGIN: float = 0.15
 const Visual = preload("res://world/tribe/field_plow_visual.gd")
 var controller: Node
 var _feedback_code: String = ""
@@ -19,6 +20,8 @@ var _visual: Node3D
 var _identity: String = ""
 var _cell: int = -1
 var _phase: int = 0
+var _rig_lead: float = 0.0
+var _rig_side: float = 0.0
 var _proof: Dictionary = {}
 var _last_tick: int = -1
 
@@ -138,7 +141,11 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 		# cutting. Cold loads, rebindings, gaps, blockage and moved actors take
 		# the original wide return lane and obtain fresh physical proof.
 		var straight: bool = _identity == identity and _phase == 3 and previous_interval == interval - 1 and Model.can_continue_stroke(_cell, index) and _same_physical_context(previous_proof, member, actor, animal, blade_before)
-		if not straight: _reset_route()
+		if not straight:
+			_reset_route()
+			if not _calibrate_rig(animal, blade_before):
+				_hold(actor, animal, "PLOW_HARNESS")
+				return
 		_identity = identity
 		_cell = index
 	var center: Vector3 = Space.resolve(self, Field.cell_position(controller.village(), index))
@@ -151,13 +158,13 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	var side: Vector3 = forward.cross(animal.up_direction).normalized()
 	# Wide lead-in and return lane keep the combined animal/drawbar footprint
 	# outside the plot while changing direction. Only phase 3 cuts the soil.
-	var animal_lead: float = maxf(1.0, (animal.global_position - blade_before.position).dot(forward))
-	var handler_lead: float = animal_lead + 1.8
-	var start: Vector3 = center - forward * 0.50
-	var end: Vector3 = center + forward * 0.50
+	# Keep measured body-relative offsets fixed through the approach. A stale
+	# heading must not move route goals or impose a fictional one-metre rig.
+	var start: Vector3 = center - forward * (Model.STROKE_LENGTH / 2.0 + ENTRY_MARGIN / 2.0)
+	var end: Vector3 = center + forward * (Model.STROKE_LENGTH / 2.0 + ENTRY_MARGIN)
 	var blade_target: Vector3 = start - side * 3.0 - forward * 3.0 if _phase == 0 else start - forward * 3.0 if _phase == 1 else start if _phase == 2 else end
-	var handler_target: Vector3 = blade_target + forward * handler_lead
-	var animal_target: Vector3 = blade_target + forward * animal_lead
+	var animal_target: Vector3 = blade_target + forward * _rig_lead + side * _rig_side
+	var handler_target: Vector3 = animal_target + forward * 1.8
 	var handler_before: Vector3 = actor.global_position
 	var animal_before: Vector3 = animal.global_position
 	var cutting: bool = _phase == 3
@@ -171,7 +178,19 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 		_hold(actor, animal, "PLOW_GROUND")
 		return
 	var blocked: bool = bool(member.get("blocked", false)) or animal.status == "Weg blockiert"
-	if handler_arrived and animal_arrived and _phase < 3: _phase += 1
+	if handler_arrived and animal_arrived and _phase < 3:
+		if _phase < 2:
+			_phase += 1
+		elif (-animal.plow_rear_direction()).dot(forward) >= 0.995:
+			var contact: Vector3 = Home.local_offset(Field.cell_position(controller.village(), index), Space.encode(self, blade_after.position))
+			# Both bodies arriving is insufficient: the real grounded blade must
+			# still be in the lead-in, before the productive soil frontier.
+			if absf(contact.x) <= Model.WIDTH and contact.z >= -Model.STROKE_LENGTH / 2.0 - ENTRY_MARGIN and contact.z <= -Model.STROKE_LENGTH / 2.0:
+				_phase = 3
+			elif _calibrate_rig(animal, blade_after):
+				# Calibrate again only from this aligned physical pose, then make
+				# another real approach; never credit a skipped entry or idle pose.
+				_phase = 1
 	var registry: Dictionary = controller.domestication.current_registry()
 	_proof = {"schema": 1, "owner": "near", "animal_id": draught.animal_id, "handler_id": member.id, "cell": index,
 		"animal": registry.get("animals", {}).get(draught.animal_id, {}).duplicate(true),
@@ -199,6 +218,8 @@ func _hold(handler: CharacterBody3D, animal: CharacterBody3D, reason: String) ->
 
 func _reset_route() -> void:
 	_phase = 0
+	_rig_lead = 0.0
+	_rig_side = 0.0
 	_cell = -1
 	_identity = ""
 	_proof.clear()
@@ -240,3 +261,14 @@ func _settle_pair(member: Dictionary, handler: CharacterBody3D, animal: Characte
 		# ground, moves physically, and records its actual canonical D2 position.
 		animal.plow_drive(animal.global_position, delta, 0.0, -animal.plow_rear_direction())
 	return settling
+
+func _calibrate_rig(animal: CharacterBody3D, blade: Dictionary) -> bool:
+	var forward: Vector3 = -animal.plow_rear_direction()
+	var side: Vector3 = forward.cross(animal.up_direction).normalized()
+	var offset: Vector3 = (animal.global_position - Vector3(blade.position)).slide(animal.up_direction)
+	var lead: float = offset.dot(forward)
+	var lateral: float = offset.dot(side)
+	if not is_finite(lead) or not is_finite(lateral) or lead <= 0.0: return false
+	_rig_lead = lead
+	_rig_side = lateral
+	return true
