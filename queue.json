@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 326,
+  "revision": 327,
   "paused": false,
   "intake_since_utc": "2026-12-02T13:52:21Z",
   "next_task_number": 8,
@@ -36,17 +36,17 @@
       "status": "waiting_ci",
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-      "head_sha": "9dfc3b1bea0a1abf2fcece0b6639de1c137a37fa",
+      "head_sha": "2674b1edbafa3d85dab6feee55005ef985702e8f",
       "pr": 303,
-      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence. PR303 source6 exact evidence: only field_plow_world_test timed out at 420.266s/exit124 after warm partial/weather/tutorial and title return; source unchanged. Root cause in stack: PR303/PR302 retain old test blob c7ec6d2 while green PR301 has repaired f41e834, so the lower dependency must be integrated/propagated before retry. PR301 exact head677e2 merged to main as e8db6d1 after required gates Godot46848491191/Desktop46848491175/Environment46848491061/Dashboard46848491171 all success and 3/3 review threads resolved. PR302 retargeted to main, conflict-free merge commit c37386b/tree064c602 created with both field-plow repair and local-path contracts, and marked ready; fresh CI/review pending. PR302 Codex review completed at current c37386b with no findings/unresolved threads. Fresh required runs are Godot46862632140, Desktop46862632426, Environment46862632206 and Dashboard46862632371; all still pending/queued with no failure at handoff. New intake none; resuming current PR302 CI/review at c37386b. Starting independent M7 stack propagation while PR302 runners are queued: PR303 old head2fd49af is based on ae2436 and its only red gate is stale Godot46849954007 using old field-plow test. Dependency delta c37386b adds exactly six D4 test/progression/validation files. PR303 dependency merge published as de6e3c2/treef9a4dcf with parents2fd49af+c37386b. Verified paid path implementation tree retained; six D4 validation/progression files updated. New PR303 CI trigger observed: 46865399066:Desktop export validation:in_progress, 46865399226:Public campaign regression review:queued, 46865398982:Discovery journal validation:queued, 46865399008:Godot validation:queued, 46865398985:Environment render validation:queued, 46865398953:Performance route diagnostics:queued, 46865399009:Domestication D2:queued, 46865398834:Settlement gameplay render:queued, 46865398762:Planet diversity V9:queued, 46865399037:Region backup validation:queued, 46865398835:Tribal tutorial:queued, 46865398809:Domestic fauna D1:queued, 46865398878:Domestic fauna D1.1:queued, 46865399041:Tribal camera:queued, 46865399055:Tribal stockpile visuals:queued, 46865399254:Modular assembly validation:queued, 46865399129:World motion review:queued, 46865399107:INT30 feature review:queued, 46865399322:Player progression UI:queued, 46865399093:Project dashboard:queued, 46865399017:Building editor review:queued, 46865399101:Tribal building preview:queued. PR303 de6e3c2 current CI exposed one shared source-contract failure across dashboard/D1/diversity: medieval_phase_handoff_test and save_schema10_layout_test unregistered. Source unchanged. Exact logs archived; fix is a bounded three-way merge of contracts+runner metadata, not a retry. Contract-merge repair published as 9dfc3b1/tree7ac9767: M7 medieval/save tests and M6 field/path registrations preserved together; Python syntax + JSON parse passed. Fresh PR303 CI triggered (required Godot46866171023, Desktop46866171085, Environment46866170982, Dashboard46866170840), all initially queued/pending. PR302 required Godot46862632140 and Environment46862632206 queued, Desktop46862632426 in progress, Dashboard46862632371 success; no current failure. Fresh PR303 Project dashboard gate 46866170840 succeeded on 9dfc3b1, confirming the source-contract repair; Environment46866170982 and other feature gates now running/queued. No identical retry launched. PR302 still awaits current Godot46862632140, Desktop46862632426 and Environment46862632206 before merge. PR302 current four gates: Desktop46862632426/Environment46862632206/Dashboard46862632371 success; Godot46862632140 failed only source shard6 job143405871321. All other source shards, contracts and runtime passed. Failure after exact 420s was tempfile cleanup OSError Directory not empty at regions/blobs, artifact15596891905 zipSHA256 147d7e8e3cd59f5b599821ff4e5ecc626a9cce34693e9d94081b24fa7c7e4cc3; same source field-plow coverage passed downstream PR303 Godot46866171023. Original archived; one targeted failed-job retry authorized, no full duplicate run. Targeted PR302 source6 retry job143463513305 remains in_progress with no conclusion at handoff; do not launch another retry. PR303 head9dfc3b1 now has all four official gates success (Godot46866171023, Desktop46866171085, Environment46866170982, Dashboard46866170840) and no review threads, but remains stacked/draft until PR302 integrates. Next bounded playable stage after PR302+303 integration: M7-MEDTECH-HOUSING — acquire medieval.housing once from an actual phase2 save through shared village economy, unlock/use the existing residence template, verify failed-save rollback and cold-restart persistence; phase1 stays locked. Targeted PR302 source6 retry job143463513305 completed success; the unchanged current head now has all four official gates success. Preparing exact-head merge after final base/review/pause verification. PR302 exact head c37386b merged after four successful official gates and clear review as main 5b1eea58. PR303 retargeted to main at unchanged head9dfc3b1, marked ready and mergeable; fresh post-retarget official gates now running: Godot46896386340 queued, Desktop46896386065 in_progress, Environment46896386388 in_progress, Dashboard46896386496 queued. No review threads or submitted reviews. Fresh post-retarget PR303 Godot46896386340 contracts job143513810107 and Environment46896386388 plan job143513810305 failed before tests with identical planner evidence: checkout merge ref a809845 has old first parent c37386b while event base is main5b1eea58, so shallow checkout cannot resolve base (`fatal: Not a valid commit name 5b1eea58`). No product test ran. Bounded repair: publish an in-content identical child commit of head9dfc3b1 to refresh GitHub's merge ref against current main, then use only its new CI. PR303 close/reopen refreshed GitHub merge ref without changing source: new merge2ac5d5b has current main5b1eea58 as first parent and unchanged head9dfc3b1 as second. Fresh valid runs: Godot46896917356 queued, Desktop46896917120 pending, Environment46896917376 in_progress, Dashboard46896917082 queued, INT30 review46896917454 pending.",
+      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence. PR303 source6 exact evidence: only field_plow_world_test timed out at 420.266s/exit124 after warm partial/weather/tutorial and title return; source unchanged. Root cause in stack: PR303/PR302 retain old test blob c7ec6d2 while green PR301 has repaired f41e834, so the lower dependency must be integrated/propagated before retry. PR301 exact head677e2 merged to main as e8db6d1 after required gates Godot46848491191/Desktop46848491175/Environment46848491061/Dashboard46848491171 all success and 3/3 review threads resolved. PR302 retargeted to main, conflict-free merge commit c37386b/tree064c602 created with both field-plow repair and local-path contracts, and marked ready; fresh CI/review pending. PR302 Codex review completed at current c37386b with no findings/unresolved threads. Fresh required runs are Godot46862632140, Desktop46862632426, Environment46862632206 and Dashboard46862632371; all still pending/queued with no failure at handoff. New intake none; resuming current PR302 CI/review at c37386b. Starting independent M7 stack propagation while PR302 runners are queued: PR303 old head2fd49af is based on ae2436 and its only red gate is stale Godot46849954007 using old field-plow test. Dependency delta c37386b adds exactly six D4 test/progression/validation files. PR303 dependency merge published as de6e3c2/treef9a4dcf with parents2fd49af+c37386b. Verified paid path implementation tree retained; six D4 validation/progression files updated. New PR303 CI trigger observed: 46865399066:Desktop export validation:in_progress, 46865399226:Public campaign regression review:queued, 46865398982:Discovery journal validation:queued, 46865399008:Godot validation:queued, 46865398985:Environment render validation:queued, 46865398953:Performance route diagnostics:queued, 46865399009:Domestication D2:queued, 46865398834:Settlement gameplay render:queued, 46865398762:Planet diversity V9:queued, 46865399037:Region backup validation:queued, 46865398835:Tribal tutorial:queued, 46865398809:Domestic fauna D1:queued, 46865398878:Domestic fauna D1.1:queued, 46865399041:Tribal camera:queued, 46865399055:Tribal stockpile visuals:queued, 46865399254:Modular assembly validation:queued, 46865399129:World motion review:queued, 46865399107:INT30 feature review:queued, 46865399322:Player progression UI:queued, 46865399093:Project dashboard:queued, 46865399017:Building editor review:queued, 46865399101:Tribal building preview:queued. PR303 de6e3c2 current CI exposed one shared source-contract failure across dashboard/D1/diversity: medieval_phase_handoff_test and save_schema10_layout_test unregistered. Source unchanged. Exact logs archived; fix is a bounded three-way merge of contracts+runner metadata, not a retry. Contract-merge repair published as 9dfc3b1/tree7ac9767: M7 medieval/save tests and M6 field/path registrations preserved together; Python syntax + JSON parse passed. Fresh PR303 CI triggered (required Godot46866171023, Desktop46866171085, Environment46866170982, Dashboard46866170840), all initially queued/pending. PR302 required Godot46862632140 and Environment46862632206 queued, Desktop46862632426 in progress, Dashboard46862632371 success; no current failure. Fresh PR303 Project dashboard gate 46866170840 succeeded on 9dfc3b1, confirming the source-contract repair; Environment46866170982 and other feature gates now running/queued. No identical retry launched. PR302 still awaits current Godot46862632140, Desktop46862632426 and Environment46862632206 before merge. PR302 current four gates: Desktop46862632426/Environment46862632206/Dashboard46862632371 success; Godot46862632140 failed only source shard6 job143405871321. All other source shards, contracts and runtime passed. Failure after exact 420s was tempfile cleanup OSError Directory not empty at regions/blobs, artifact15596891905 zipSHA256 147d7e8e3cd59f5b599821ff4e5ecc626a9cce34693e9d94081b24fa7c7e4cc3; same source field-plow coverage passed downstream PR303 Godot46866171023. Original archived; one targeted failed-job retry authorized, no full duplicate run. Targeted PR302 source6 retry job143463513305 remains in_progress with no conclusion at handoff; do not launch another retry. PR303 head9dfc3b1 now has all four official gates success (Godot46866171023, Desktop46866171085, Environment46866170982, Dashboard46866170840) and no review threads, but remains stacked/draft until PR302 integrates. Next bounded playable stage after PR302+303 integration: M7-MEDTECH-HOUSING — acquire medieval.housing once from an actual phase2 save through shared village economy, unlock/use the existing residence template, verify failed-save rollback and cold-restart persistence; phase1 stays locked. Targeted PR302 source6 retry job143463513305 completed success; the unchanged current head now has all four official gates success. Preparing exact-head merge after final base/review/pause verification. PR302 exact head c37386b merged after four successful official gates and clear review as main 5b1eea58. PR303 retargeted to main at unchanged head9dfc3b1, marked ready and mergeable; fresh post-retarget official gates now running: Godot46896386340 queued, Desktop46896386065 in_progress, Environment46896386388 in_progress, Dashboard46896386496 queued. No review threads or submitted reviews. Fresh post-retarget PR303 Godot46896386340 contracts job143513810107 and Environment46896386388 plan job143513810305 failed before tests with identical planner evidence: checkout merge ref a809845 has old first parent c37386b while event base is main5b1eea58, so shallow checkout cannot resolve base (`fatal: Not a valid commit name 5b1eea58`). No product test ran. Bounded repair: publish an in-content identical child commit of head9dfc3b1 to refresh GitHub's merge ref against current main, then use only its new CI. PR303 close/reopen refreshed GitHub merge ref without changing source: new merge2ac5d5b has current main5b1eea58 as first parent and unchanged head9dfc3b1 as second. Fresh valid runs: Godot46896917356 queued, Desktop46896917120 pending, Environment46896917376 in_progress, Dashboard46896917082 queued, INT30 review46896917454 pending. PR303 review found and fixed two M7 regressions at new head2674b1e/treed1942f5: phase2 wild fauna now retains movement, hunger, thirst and active expression; copied/recovered saves rebase canonical transition receipt keys+ids to the new campaign while preserving opaque rows. Fresh clean Godot import passed; targeted save_slots_test passed; wildlife_drinking_test first exposed a duplicate fixture identity, corrected to reuse the durable restart identity, then passed. Local engine 4.7.2 is preliminary; official 4.6.3 CI remains authoritative. New CI/review triggered on the repaired head.",
       "blocker": null,
-      "updated_at": "2026-12-02T13:57:23Z",
+      "updated_at": "2026-12-02T14:08:34Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7 / M7-EPOCH-ENTRY",
-      "stage_goal": "Integrate PR303 epoch handoff only after the fresh four official gates on main merge tree a809845 and clear review; then start M7-MEDTECH-HOUSING.",
+      "stage_goal": "Integrate repaired PR303 after fresh four official gates and resolved review threads; then start M7-MEDTECH-HOUSING.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -5162,68 +5162,40 @@
         },
         "pr303": {
           "pr": 303,
-          "head": "9dfc3b1bea0a1abf2fcece0b6639de1c137a37fa",
+          "head": "2674b1edbafa3d85dab6feee55005ef985702e8f",
+          "tree": "d1942f502c3792958a08b53e5cd6048c4917afad",
           "base_branch": "main",
-          "base_sha": "5b1eea58f09212d8212adc5764d5791fb732ac24",
-          "merge_tree_commit": "2ac5d5bfc8e1bc60d0dc31eaaa375387965c8bc3",
-          "status": "waiting_refreshed_ci_review",
+          "status": "waiting_repair_ci_review",
           "draft": false,
           "mergeable": true,
-          "official_runs": [
+          "review_fixes": [
             {
-              "id": 46896917356,
-              "name": "Godot validation",
-              "status": "queued",
-              "conclusion": null
+              "thread": "PRRT_kwDOS4-9cs6-pNsT",
+              "scope": "phase2 wildlife movement/foraging/drinking/expression",
+              "status": "published"
             },
             {
-              "id": 46896917120,
-              "name": "Desktop export validation",
-              "status": "pending",
-              "conclusion": null
-            },
-            {
-              "id": 46896917376,
-              "name": "Environment render validation",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 46896917082,
-              "name": "Project dashboard",
-              "status": "queued",
-              "conclusion": null
+              "thread": "PRRT_kwDOS4-9cs6-pNsY",
+              "scope": "slot copy/recovery transition receipt rebasing",
+              "status": "published"
             }
           ],
-          "review": {
-            "unresolved_threads": 0,
-            "submissions": 0
-          },
-          "plan_failure": {
-            "observed_at": "2026-12-02T13:55:41Z",
-            "old_head": "9dfc3b1bea0a1abf2fcece0b6639de1c137a37fa",
-            "stale_merge_ref": "a809845897749d26f9b45f4630c4c150e5412012",
-            "current_main": "5b1eea58f09212d8212adc5764d5791fb732ac24",
-            "runs": [
-              {
-                "run": 46896386340,
-                "job": 143513810107
-              },
-              {
-                "run": 46896386388,
-                "job": 143513810305
-              }
-            ],
-            "fingerprint": "ci_plan base commit absent: stale PR merge ref first parent c37386b, event base 5b1eea58; fatal Not a valid commit name",
-            "product_tests_started": false,
-            "repair": "in-content identical child commit to refresh PR merge ref"
+          "local_validation": {
+            "engine": "Godot 4.7.2",
+            "import": "success",
+            "save_slots_test": "success",
+            "wildlife_drinking_test": {
+              "first": "fixture_failed_extra_identity",
+              "repair": "reuse identity 710",
+              "second": "success"
+            }
           }
         }
       },
       "current_milestone": {
         "id": "M7",
-        "goal": "Integrate the confirmed medieval transition on the current main tree, preserving the same species, village, economy and save state.",
-        "test": "Fresh PR303 official gates 46896917356/46896917120/46896917376/46896917082 must all succeed on unchanged head9dfc3b1 and corrected merge ref2ac5d5b; review threads remain clear before exact-head merge."
+        "goal": "Preserve the same species, village, fauna and save-management flows through the confirmed medieval transition.",
+        "test": "On PR303 head2674b1e, save copy/recovery must retain a valid rebased 1:2 receipt; real wildlife must still move and advance hunger/thirst in phase2; all four fresh official gates and reviews must pass before exact-head merge."
       }
     }
   ],
@@ -5279,7 +5251,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run14-r6v9p3x2",
     "last_handoff_at": "2026-12-02T10:38:47Z",
-    "updated_at": "2026-12-02T13:57:23Z",
+    "updated_at": "2026-12-02T14:08:34Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5290,8 +5262,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T13:57:23Z",
-      "next_step": "Resume corrected PR303 CI/review on merge ref2ac5d5b; merge exact unchanged head9dfc3b1 only after four official successes and clear reviews."
+      "at": "2026-12-02T14:08:34Z",
+      "next_step": "Resolve the two addressed PR303 review threads, then reuse only fresh CI/review for head2674b1e; merge exact head after four official successes."
     }
   }
 }
