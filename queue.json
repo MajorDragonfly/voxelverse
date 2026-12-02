@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 244,
+  "revision": 245,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3303,6 +3303,14 @@
             },
             "scope": "Recovery from actual original raw engine success, saved partial primary, complete retained profile, immutable inputs/cache, exact historical start/end source contents and fresh physical/Git checks. Original wrapper DID fail after engine completion. No rerun, no invented historical SourceRun observation summary, no complete M6/phase2/fullM7 acceptance."
           }
+        },
+        "m6_earning2_in_progress": {
+          "source_head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+          "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+          "status": "Actualengineinprogress; coldloadedgenuineEarn1profile; publicspeed3/Engine1marker, actualfood12water12, firsthutbuilt/saved; secondpaidmaterialsready. OutcomeUNVERIFIEDuntilend.",
+          "helper_sha256": "fc55245eef4fe0e33c8f7c53bd3b12edde47604acc8bb393b42f874ab81e9850",
+          "wrapper_provenance_limitation": "Pythonrunnerfinalwrite05:01:43.423857Z afterouterhoststart05:01:34.352067Z/runstart05:01:36.643327Z. ActualexecutedPYversionuncertain; endhashc0649doesNOTproveexecutedversion. GDstable04:59:29.891057Z beforestart; source/helper/engineevidenceindependent. Preservealloriginals.",
+          "next": "Finishreal2ndhut; thenactualM6professions/gardenregrowth/neighbor/supply throughpubliccommandsandcoldcheckpoints."
         }
       },
       "native_counterexample": {
@@ -3425,7 +3433,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:02:36Z",
+    "updated_at": "2026-12-02T05:05:02Z",
     "last_projection_revision": 205
   }
 }
