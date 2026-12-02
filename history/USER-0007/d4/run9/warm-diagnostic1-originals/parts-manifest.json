@@ -1,0 +1,87 @@
+{
+  "archive": "run9-d4-warm-diagnostic1-originals.tar.gz",
+  "bytes": 7565177,
+  "sha256": "3c95d461477322e7a91fcc42e7866753b36d1754e648d33dbfff9a0ae40274f0",
+  "files_count": 2123,
+  "profile_files": 2104,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "82c9df927b7475897ca6b3964c45ff906b784a2a35d956b9d8b521c10046212c",
+      "git_blob_sha": "7594eaa1c8c2841ef4449391ee31affce27f6e7b"
+    },
+    {
+      "index": 2,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "63f8fdf99522f8466bc1297f63147c3dc67dd66f9a75771474423478a87c45fc",
+      "git_blob_sha": "efba0a32c9542b0582d9ded97e83d43d23c27c38"
+    },
+    {
+      "index": 3,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "631d4bd98e3cd8823fdd74a69c9599e2d37d22665d2afb7c379158e2bb01efec",
+      "git_blob_sha": "1f48f0290c04846c1ef149c2d8516bfb3521a3fd"
+    },
+    {
+      "index": 4,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "3e77517c1764416a5d178ad8fd48db615d97026b708aec03ca0c74fe602454cb",
+      "git_blob_sha": "e17ec54b38ab6cec5bd3831dcd1ab64640e6244b"
+    },
+    {
+      "index": 5,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "ce3cb5cdbb6f5378a32c5c27728dac2f0dae85a2227325fc2abdb867b9f746a8",
+      "git_blob_sha": "d03af3e737bb869c2d312a06d2293462a2f0b37f"
+    },
+    {
+      "index": 6,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "016e13a1c2ca2fede7be33d06612e68d165e2d10f0d44b82435f15571d68e6ad",
+      "git_blob_sha": "31b8ba24a9cc647dd75c775e19f4c919ac9be340"
+    },
+    {
+      "index": 7,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "c8c0899a40cc7dc7a8e2286b92529c55fe5319a5b7ad47ef1bbd5aad32ce7324",
+      "git_blob_sha": "efd62d3ffa3739248ca7c5a37b4d58f30dfa2405"
+    },
+    {
+      "index": 8,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "adbea3e3b929a394627dfd5dcb7f094522a7e4924d870efa1b1f90e272e79956",
+      "git_blob_sha": "a522d3a3ecda13a5eb789104b375fbadc25af8ae"
+    },
+    {
+      "index": 9,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "a03746045cfb7361973d6e4f672d2d3aac21a0b382ef92be666aafcc7892f23e",
+      "git_blob_sha": "3182ee354b2a2b3c5b674c77671d58fe832a45f7"
+    },
+    {
+      "index": 10,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "85062e10fb0f81dc8556cbeb003ae5ba5f8408e281e069cbc39d6ed3bcedaad2",
+      "git_blob_sha": "a27349209c151e1c6e88eed4d665a54eb65db13d"
+    },
+    {
+      "index": 11,
+      "path": "run9-d4-warm-diagnostic1-originals-parts/part-11.bin",
+      "bytes": 565177,
+      "sha256": "414ee66a65b15027fef8aea4f5cf23fa7993394427d534e19245512c6713595a",
+      "git_blob_sha": "e729e4a1d267b29d865c99baba598c833b4faa9f"
+    }
+  ],
+  "scope": "CurrentD4warmdiagnostic1positivePASS209.738/420 actualoriginal45spartialtargetreached. 94pre-controllerreadonlyguardinputs ALL NO_INITIAL_GROUND_INPUT_FAILURE_OBSERVED. OriginalCIgroundfailureNOTreproduced, NOproductfix/productioncause inferred. Warm-only stopsbeforeweather/cold; existing355nativeproof separate."
+}
