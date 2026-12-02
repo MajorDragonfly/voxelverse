@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 207,
+  "revision": 208,
   "paused": false,
   "intake_since_utc": "2026-12-02T02:56:36Z",
   "next_task_number": 8,
@@ -38,20 +38,15 @@
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c",
       "pr": 302,
-      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen.",
-      "blocker": {
-        "kind": "transient_executor_unavailable_and_running_ci",
-        "at": "2026-12-02T02:49:47Z",
-        "message": "Source/receipts/fullcounterexamples durable; actual environment unavailable, latest fullFach/native checks needrecovery. CurrentPR301/302CI running; latest dashboardgatesonly currentlysuccess.",
-        "required_action": "Automatic continuation when executor/CI is available; no user approval, no weakened checks or target-PC substitution."
-      },
-      "updated_at": "2026-12-02T02:49:47Z",
+      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen. Run9currentGitheadsverified; freshhostrolledback19:44, no run8source/process/cache assumed. Newownleaseepoch13. CurrentCI301/302 running/nofailures atread, onlydashboardgatescomplete. FullNative1negative andfocused1helpersrecovered FROMGit exact8,008,980B/1,033,413B SHAverified/full1582actualprofile; no substitute data. Restoringallphysicalsourcebeforeengine.",
+      "blocker": null,
+      "updated_at": "2026-12-02T02:59:49Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M7 Landwirtschaft / D4 produktive Zugtierarbeit",
-      "stage_goal": "M7-LOCAL-PATH-01: tatsächlicher bezahlter Lager-Steinbruch-Fußweg, zuerst öffentliche Herstellung/Pause/Materialrückgabe und Spielstandfortsetzung, anschließend messbarer Gehbonus auf geprüften bezahlten Abschnitten.",
+      "milestone": "M7 / D4-PLOW-01 + M7-LOCAL-PATH-01",
+      "stage_goal": "Aktuelle D4-Reviewkorrekturen und den bezahlten Lager–Steinbruch-Weg am tatsächlichen Quellstand prüfen; echten gespeicherten Gegenfall fortsetzen und anschließend den ganzen Weg im regulären Spiel bauen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -1638,7 +1633,7 @@
         }
       ],
       "next_step": "Restore executor, read operational fixedhead+ownlease; obtain exactremote0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c /Tree946d48f81fbd017ca8f988d993758a98afb0ee3f pluscurrentD484104240fb6b5ad7d182280fbe83d5f2271910f5. Validate currentreviewregressions/affectedconsumers andactualsameNative1coldgeometrycert120; actualwholecorridorNativePath420/olderVillage7reader120, adopt currentCI. No acceptance from historicalsourcechecks.",
-      "stage_test_case": "Echte genuine schema6/full RegionStore prerequisite→normal gathering+paidquarry→1stone/4work per1m section→failedwriter rollback→publicpause/cancel/physicalreturn→partialsave/nativecold/nooffline→threepaidsections+actualsingle1.20walking onlyfullfreshpaidinterval→futureVillage9beforevalid8backup→DE/ENviews; frozenoldVillage7reader separately. Existing420world and120reader bounds.",
+      "stage_test_case": "Current heads8410424/0e7c1bb; freshphysicalsource+pinned4.6.3 actualFach; fullNative1quarryprofileCOPY→readonlycoldcert120 all<=1m unchangedEPS; ordinarywholepathbuild/cancel/save/nativecold/allsections/physicalwalking/futureguard/4DEENviews420; oldVillage7reader120. D4actualweather/meal/freeworkerregressions +native420; currentofficialCI adopted, no duplicatefullsuite.",
       "stage_testcase": "ReguläreKugel: Bewohner liefern3Holz und2endlicheFeuersteine zum erstenWerkzeug. GehaltenenAuftrag speichern, frischstarten, genau1Werkzeug fertigstellen, weiterenHolzauftrag ausführen undspeichern. Legacy-bezahlteProjekte/Zukunftsschutz bleiben erhalten. BelegteTeilprüfungen siehejeweiligeQuellidentität; aktuelleGesamtübernahmeoffen.",
       "common_integration": {
         "pr": 299,
@@ -1991,7 +1986,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T02:56:51Z",
+    "updated_at": "2026-12-02T02:59:49Z",
     "last_projection_revision": 205
   }
 }
