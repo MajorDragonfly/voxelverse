@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 202,
+  "revision": 203,
   "paused": false,
   "intake_since_utc": "2026-12-02T02:33:09Z",
   "next_task_number": 8,
@@ -45,7 +45,7 @@
         "message": "Execution environment unavailable after exec-server transport disconnect. Source and full counterexample originals are durable; no full new-source native/function acceptance.",
         "required_action": "Automatic continuation after environment recovery; no user permission/target-PC bypass."
       },
-      "updated_at": "2026-12-02T02:34:38Z",
+      "updated_at": "2026-12-02T02:43:15Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -987,7 +987,7 @@
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
           "next": "Targetedgeometry/route/arrivaldiagnosis onTRUEsavedNative4checkpoint withcompletedpaidplow+tamedpausedbinding (0soil); retainFULLsupport+exactpartialprimary/PLOW_CHECKPOINT. No fabricatedpositions/stock/time. Root_walkalreadyboundedfinalsegment; Campaign.headingalreadyreturnsfinalheading. Requireevidencebeforemovementfix. Continueactualfutureversion/oldreader independentlyasappropriate. All45/90/420guardsretained; noNative/gameplaymergeacceptance.",
           "branch": "feature/d4-plow-recovered-20261201",
-          "head_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
+          "head_sha": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
           "branches": {
             "model": "agent/d4-plow-model-20261201",
@@ -1005,7 +1005,7 @@
           },
           "schema": "Fieldschema2ONLYfirstsuccessfullysavedpaidplowstart; preserve8workvalues/legacy1read-only; village7unchanged;receipt+singlebinding; unknownfutureprotectedbeforebackup.",
           "far_policy": "FirstplayableNearincrement: suspendboundplowFar/zero-work+savedbinding/nearresume untilrealjointanimal+plowroutecertificateexists; no fake resident-onlyFarcredit/D4overallclaim.",
-          "checkpoint": "Native7complete419.42/420 +actualoldField1reader4.854/120PASS exactCodeTreea8ae/local667. Final6docs/statusfilesONLY updatepublished 0e9751f6db61b45ba6e3bcf98c061453a2759739 Tree764472c7/local6c147; source/rendercheck+18dashboard+10handofftooltestsPASS, noRuntime/test/recipechangesafter native. Requirecurrent4officialgates/reviews/integratedbase thenexpectedheadmerge; nohardware/fullD4/M7/M10claim.",
+          "checkpoint": "Native7complete419.42/420 +actualoldField1reader4.854/120PASS exactCodeTreea8ae/local667. Final6docs/statusfilesONLY updatepublished 0e9751f6db61b45ba6e3bcf98c061453a2759739 Tree764472c7/local6c147; source/rendercheck+18dashboard+10handofftooltestsPASS, noRuntime/test/recipechangesafter native. Requirecurrent4officialgates/reviews/integratedbase thenexpectedheadmerge; nohardware/fullD4/M7/M10claim. Threeverified-in-source reviewfindings fixed inclrealmealtransitionobservation/narrowprogressionexception, activeplowextremeweathertoolclassification, pausedboundhandlerautomaticselector exclusion. Newpuremeal/replay/soilregression+actualD4worldweatherhold/restoration/sameframefreeselection regressions included. NEWHEAD84104240fb6b5ad7d182280fbe83d5f2271910f5 Tree34c36794f0f13996ef04cc14909acd97cd5dbe48 createdcloud-only duringexecutoroutage, UNVERIFIED byengine. AlloldNative7/readerproofsremainhistoricalCodea8ae; noNativeacceptanceinferredforthisruntimechange.",
           "checkpoint_sha256": "4dc9c5b0cf4cbe505ba779b456515bc0714587fafd4145013963c47b1f0bda3e",
           "checkpoint_support": "MUSTcopycompleteauthenticpositiveNativeuserdata/regions/designs fromfield-native-positivearchive; JSONaloneinvalidRegionStore. Exactpriorstage6garden/sharedtool/personaltool realbytes121713B, no worldfabrication.",
           "source_checkpoints": {
@@ -1571,8 +1571,8 @@
             "probe_sha256": "c5daebe2f879402b8f4f7c0e165b4e757d0a905c8a7863580479117b0bc08342"
           },
           "pr": 301,
-          "next_step": "Validate and fix three concrete new PR301 review findings on fixed0e975 (meal progression, extremeweatherhold, automaticfreeworkerchoice), regressiontests/currentfourgates/nativeproof; NOmerge with unresolvedthreads. Executor unavailable: prepare exact cloudGit source fixes, preserveunverifiedscope, then resume actualengine checks afterrecovery.",
-          "updated_at": "2026-12-02T02:34:38Z",
+          "next_step": "Adopt CI at newD4head84104240fb6b5ad7d182280fbe83d5f2271910f5; execute actual targeted meal/physical weather+selection cases and fullNative420/currentoldReader120 after executor recovers. Resolve threads only with checks; fourcurrentgates/currentmain/deps then exactheadmerge+mainverify. Do not reuse stale0e975CI as acceptance.",
+          "updated_at": "2026-12-02T02:43:15Z",
           "integration_basis_sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
           "review_threads": [
             {
@@ -1580,23 +1580,27 @@
               "path": "world/tribe/field_plow_runtime.gd",
               "line": 128,
               "issue": "real plow handler meals bypass ordinary TribalProgression before/after fed observation; adapt wait exclusion narrowly for bound handlers",
-              "status": "open"
+              "status": "code_fixed_unverified",
+              "fix_commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5"
             },
             {
               "id": "PRRT_kwDOS4-9cs6-ZGRm",
               "path": "world/tribe/tribe_controller.gd",
               "line": 891,
               "issue": "active plow order wait bypasses existing extreme-weather work hold",
-              "status": "open"
+              "status": "code_fixed_unverified",
+              "fix_commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5"
             },
             {
               "id": "PRRT_kwDOS4-9cs6-ZGRq",
               "path": "world/tribe/tribe_controller.gd",
               "line": 742,
               "issue": "automatic + resource worker selection chooses plow-bound waiting handler instead of next free worker",
-              "status": "open"
+              "status": "code_fixed_unverified",
+              "fix_commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5"
             }
-          ]
+          ],
+          "tree_sha": "34c36794f0f13996ef04cc14909acd97cd5dbe48"
         },
         {
           "id": "M7-LOCAL-PATH-01",
@@ -1987,7 +1991,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-0107-c2e0-imr21y6",
     "last_handoff_at": "2026-12-02T00:34:25Z",
-    "updated_at": "2026-12-02T02:34:38Z",
+    "updated_at": "2026-12-02T02:43:15Z",
     "last_projection_revision": 171
   }
 }
