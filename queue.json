@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 239,
+  "revision": 240,
   "paused": false,
-  "intake_since_utc": "2026-12-02T04:16:41Z",
+  "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -3295,7 +3295,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:55:20Z",
+    "updated_at": "2026-12-02T04:55:36Z",
     "last_projection_revision": 205
   }
 }
