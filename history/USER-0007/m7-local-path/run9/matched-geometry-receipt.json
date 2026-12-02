@@ -1,0 +1,12 @@
+{
+  "observed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 25.485,
+  "timeout_seconds": 120,
+  "original_profile_unchanged": true,
+  "original_profile_files": 1582,
+  "log_sha256": "03aabbaeb06b3f42db7d593be9493778628c07c5810457e9c1cee6f20bbf63cf",
+  "probe_sha256": "ace8a32527f0a3cd77edc7afa71f8c91b7d0e196ecbb2c29e0ab5bac924640e5",
+  "scope": "Read-only same genuine failed Native1 paid-quarry FULLprofile; actual current ground/capsule/canonical metre certification only, NOT full paid path gameplay/native acceptance"
+}

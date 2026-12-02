@@ -1,0 +1,23 @@
+{
+  "archive": "run9-m7-focused-current-originals.tar.gz",
+  "bytes": 1039104,
+  "sha256": "e1b2518d1b1db6706effbecb86182eaad9c99be5284db9b2b568965dcd5ad2a7",
+  "files_count": 22,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-m7-focused-current-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "05373a6b6e38e5fd13720e2d13275bb06a220f063abae6cb55001face19ddff5",
+      "git_blob_sha": "3bb005bf787888ad7aea5ea1ce416b302fff937f"
+    },
+    {
+      "index": 2,
+      "path": "run9-m7-focused-current-originals-parts/part-02.bin",
+      "bytes": 339104,
+      "sha256": "bd743b9f1b245435d843e94c6da11169b2c634ab5093ddf892f5309e3de3bf0b",
+      "git_blob_sha": "e901ec6203de7e20d07c7995592ddcee76d81a07"
+    }
+  ],
+  "scope": "Current RUN9M7seven focusedtests/import10.232/art4.380 ALLPASS stable/reusable;10081completephysicalsourceentries922359910B. No currentNativeM7acceptance. Matchedcoldgeometryrunner/probe archived as external scripts only; its concurrent execution/result NOTaccepted or archived by this batch."
+}
