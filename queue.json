@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 257,
+  "revision": 258,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13FachPASS; actualgenuineSave9→10+separatecold7.205PASS. NewD4PR3015b0aba exactnative355.357/420andfrozenField1reader4.443/120PASS, fulloriginalarchivesbound; currentofficial2gatesgreen/remainingCIpending, nomerge. Path302aeactualnative190.387+reader3.622PASS, depends301/retarget/newgates. GenuineM6Earn1publicwell+water6saved/enginePASS butoriginalwrapperKeyErrorpreservedandrecoveredwithoutengine. Earn2coldcontinuedfullprofileactual258.891/420EXIT0/partial: well+TWOpaidphysicallybuilthuts, food12water12, source/cache/originalprofileunchanged, protectedpaid8field/D2retained. Pythonwrapperversionuncertaintyexplicit, actualGDstable/3speed/engineproof separate. Nextgenuineprofessions/gardenregrowth/neighbor/allresident180ssupply; sixfacts/visibleconfirmedphase2+coldstillOPEN. USER5PC167/M10unchanged.",
       "blocker": null,
-      "updated_at": "2026-12-02T05:24:15Z",
+      "updated_at": "2026-12-02T05:35:09Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -3863,6 +3863,91 @@
           "engine_exit_code": 0,
           "source_reusable": false,
           "reason": "Historic57a330 importgenerated144untrackedUIDs; original1995→2139entries. No currentCIbackupinferencefromthislocalattempt. Preservelog/sourceinventories; doNOTrepeatunnecessarily; successfulactualcurrentCIbackupacceptedindependently."
+        },
+        "m6_supply4": {
+          "passed": true,
+          "status": "earned_m6_checkpoint",
+          "wall_seconds": 136.407,
+          "timeout_seconds": 420,
+          "exit_code": 0,
+          "all_six_proved": true,
+          "supply_results": [
+            {
+              "all_six_proved": true,
+              "path": "user://saves/slot_d4_plow_checkpoint.json",
+              "requirements": [
+                {
+                  "id": "housing",
+                  "met": true,
+                  "supported": true,
+                  "text": "Zwei fertige Hütten für die ursprünglichen drei Bewohner"
+                },
+                {
+                  "id": "craft",
+                  "met": true,
+                  "supported": true,
+                  "text": "Ein fertig hergestelltes Steinwerkzeug"
+                },
+                {
+                  "id": "farming",
+                  "met": true,
+                  "supported": true,
+                  "text": "Ein angelegter Wurzelgarten mit tatsächlich nachgewachsener Nahrung"
+                },
+                {
+                  "id": "supply",
+                  "met": true,
+                  "supported": true,
+                  "text": "Alle Bewohner 180 Spielsekunden mit erneuerbarer Nahrung und Wasser versorgen; jeder hat gegessen und getrunken; am Ende mindestens 12 Nahrung und 6 Wasser im Lager\n180/180 Spielsekunden · gegessen 4/4 · getrunken 4/4 · Nahrung 18/12 · Wasser 15/6"
+                },
+                {
+                  "id": "professions",
+                  "met": true,
+                  "supported": true,
+                  "text": "Mindestens zwei Bewohner erledigen in zwei Berufen jeweils drei erneuerbare Arbeits- und Lieferzyklen\nVersorger 3/3, Holzarbeiter 0/3, Steinmetz 0/3, Fasersammler 3/3"
+                },
+                {
+                  "id": "neighbors",
+                  "met": true,
+                  "supported": true,
+                  "text": "Mit mindestens zwei Bewohnern 6 Nahrung und 4 Holz an eine Nachbarfraktion deiner Spezies liefern und deren Unterkunft fertigstellen lassen; später alternativ das Dorf in einem abgeschlossenen Gruppenkonflikt verteidigen"
+                },
+                {
+                  "id": "runtime",
+                  "met": false,
+                  "supported": false,
+                  "text": "Spielbares Mittelalter mit Siedlungsverwaltung, Handwerk, Wegen und Handel sowie geprüftem Speichern/Laden"
+                }
+              ]
+            }
+          ],
+          "errors": false,
+          "foreign_godot_observed": false,
+          "actual_saved_state": {
+            "slot": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-supply4/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/saves/slot_d4_plow_checkpoint.json",
+            "sha256": "8cd70d9da50554fa8202edf2910f856ca9556a8c69493449b3bdbb64d0293547",
+            "schema": 10,
+            "phase": 1,
+            "well_built": true,
+            "huts": 2,
+            "project": {},
+            "protected_paid_field_and_d2": true
+          },
+          "input_manifest_sha256": "d1f6bc0c199781131068cbf93102a0057db668d4e7fd14fc9cfea783c08aed4e",
+          "wrapper_sha256": "5247938c4fe2b483363b768058fd4fc0be73570bd79f4a559a1bd6f13fce1b96",
+          "probe_sha256": "ee82db861b5169d0a773761a8d46d4249d97b0133a304e3e24223521c76f8a49",
+          "input_freeze_sha256": "20edb0c90f924d4e238eb221fdc44bbf886eb415e2286223b84b779287e3f0e5",
+          "frozen_files_unchanged": true,
+          "original_profile_unchanged": true,
+          "imported_cache_unchanged": true,
+          "log_sha256": "7a16737b8a07b1e1810d638017337e0ec7df0db398487cf80028365cd2194e4c",
+          "source_identity": {
+            "commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+            "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+            "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+            "file_count": 10089
+          },
+          "source_reusable": true
         }
       },
       "native_counterexample": {
@@ -3908,14 +3993,14 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "Currentpublic62c106/local247cfb/Treeb5a/sourcef2d21 all10089physical actualfreshimport7.086/art3.825+ALL13FachPASS/reusable. PythonSave10backupport actual22-case+3realengineexport/restart/publishedAtlasreference acceptancepending, nooverallbackupclaim.",
+        "status": "Current62c106/247cfb/b5a/f2 realgenuineSupply4PASS136.407/420/allSIXtransitionprerequisitesearned+commonSave10phase1. Original4residentsallfed/drank4/4,180s,food18water15,2huts/tool/grownfood/twojobs/realneighbor2carrier6food4wood+hut. ThisisNOTcompleteM6sixpopulation/D4riding/M7/M10acceptance; phase2notyetcommitted.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Freshcurrentimport+13Fachandactualregion_backup22tests inclrealGodotexports/restart+publishedAtlasreference. ThenfreezeactualnewtuplehelpersandcontinuegenuineSupply3profile(newbornhydration61.1; 4/4ate3/4drank), old5goals+180sretained. CurrentD4CIwarmphysicalgroundsubcause telemetrypending.",
+        "next_step": "ActualnativevisibleDEcancel/ENfailedwriter(realFSblocker)/freshreopenconfirmphase2, retainedprimary+backup/IDs/state, separatecold+M8locked; thenactualordinaryphase2two-wooddelivery+coldandactualoldSave9reader. D4CIphysicalgroundwarmdiagnosticneededbeforedependencymerge. CurrentCIbackup22+13FachPASS; wholeCIpending.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4001,7 +4086,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:30:37Z",
+    "updated_at": "2026-12-02T05:35:09Z",
     "last_projection_revision": 205
   }
 }
