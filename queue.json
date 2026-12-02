@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 253,
+  "revision": 254,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-      "head_sha": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
+      "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13FachPASS; actualgenuineSave9→10+separatecold7.205PASS. NewD4PR3015b0aba exactnative355.357/420andfrozenField1reader4.443/120PASS, fulloriginalarchivesbound; currentofficial2gatesgreen/remainingCIpending, nomerge. Path302aeactualnative190.387+reader3.622PASS, depends301/retarget/newgates. GenuineM6Earn1publicwell+water6saved/enginePASS butoriginalwrapperKeyErrorpreservedandrecoveredwithoutengine. Earn2coldcontinuedfullprofileactual258.891/420EXIT0/partial: well+TWOpaidphysicallybuilthuts, food12water12, source/cache/originalprofileunchanged, protectedpaid8field/D2retained. Pythonwrapperversionuncertaintyexplicit, actualGDstable/3speed/engineproof separate. Nextgenuineprofessions/gardenregrowth/neighbor/allresident180ssupply; sixfacts/visibleconfirmedphase2+coldstillOPEN. USER5PC167/M10unchanged.",
       "blocker": null,
-      "updated_at": "2026-12-02T05:14:46Z",
+      "updated_at": "2026-12-02T05:24:15Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -3646,14 +3646,14 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "GenuineM6fivefactsconfirmedinclrealneighbor6food4wood/2carriers+hut. Supply2actual116.505/420EXIT0partial current9e/7d8/57/8e5. Actualsupply180/180 butonlymeals3/4drinks3/4 becauseactualnewborn4needsnormalcare; no fakeall6.",
+        "status": "CurrentEpochPythonarchiveconsumerfixcommitted+publishedUNVERIFIEDlocal247cfb/Treeb5a, twofiles; actualSave10support/future11guard/9and10exactclosuretest. Previous13Fach/genuine5factscopedold7d8/57/8e5; newtargetedchecksrequired. Draft303oldbackupCIoriginalpreserved; nomerge.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
-        "head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
-        "local_head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
-        "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+        "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
+        "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+        "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "GenuineSupply3normalonlinecareatpublic3speed, unchanged390/420boundsand45scheckpointintervals fromsameactualSupply2profile; newborn4regularmeals/drinksremaining. Concurrentstaticdiagnosis301CIactualPLOW_GROUNDfirstwarmfailure (weatherassertsecondary; no provedwet/weathercause), PR303CIbackupfailureoriginaltoread.",
+        "next_step": "Freshcurrentimport+13Fachandactualregion_backup22tests inclrealGodotexports/restart+publishedAtlasreference. ThenfreezeactualnewtuplehelpersandcontinuegenuineSupply3profile(newbornhydration61.1; 4/4ate3/4drank), old5goals+180sretained. CurrentD4CIwarmphysicalgroundsubcause telemetrypending.",
         "pr": 303
       },
       "integration_candidates": [
@@ -3739,7 +3739,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:19:46Z",
+    "updated_at": "2026-12-02T05:24:15Z",
     "last_projection_revision": 205
   }
 }
