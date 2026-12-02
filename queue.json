@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 301,
+  "revision": 302,
   "paused": false,
-  "intake_since_utc": "2026-12-02T08:14:51Z",
+  "intake_since_utc": "2026-12-02T08:55:24Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5072,12 +5072,12 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T08:35:14Z",
+    "updated_at": "2026-12-02T08:55:24Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
     "last_intake": {
-      "started": "2026-12-02T08:14:51Z",
+      "started": "2026-12-02T08:55:24Z",
       "pages": 1,
       "changed": 2,
       "eligible": 0
