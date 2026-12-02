@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 240,
+  "revision": 241,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3139,6 +3139,12 @@
               "body_fingerprint": "1f23cc4eb9f48e92535a0331e2b5599d81170ae08e8cd3f053b60b8a9dd51481",
               "actual_native_draws": 6
             }
+          },
+          "originals": {
+            "prefix": "history/USER-0007/d4/run9/native2-positive-originals",
+            "sha256": "d3f9fb5c527f94a5009728ffa3b2ce4bc58ae9726a38544dc1f360259dc393a8",
+            "bytes": 11833791,
+            "members": 2390
           }
         },
         "d4_field1_reader2": {
@@ -3172,6 +3178,12 @@
             "manifest_sha256": "9e18b614379bc0ca494607f14e3509e7e515d5543915848e11b2e3bd8db9395c",
             "copy_exact_before_slot_override": true,
             "original_profile_unchanged": true
+          },
+          "originals": {
+            "prefix": "history/USER-0007/d4/run9/field1-reader2-originals",
+            "sha256": "def3f5970ea080545cf5f4ba8d2230016225f63507006a72b120a17fb77df472",
+            "bytes": 9674010,
+            "members": 2393
           }
         }
       },
@@ -3295,7 +3307,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T04:55:36Z",
+    "updated_at": "2026-12-02T04:56:31Z",
     "last_projection_revision": 205
   }
 }

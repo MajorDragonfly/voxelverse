@@ -1,0 +1,108 @@
+{
+  "archive": "run9-d4-field1-reader2-originals.tar.gz",
+  "sha256": "def3f5970ea080545cf5f4ba8d2230016225f63507006a72b120a17fb77df472",
+  "bytes": 9674010,
+  "files_count": 2393,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-d4-field1-reader2-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "2b09ba447b49789a7ea7d5ffdb7e87e67667abe51db0b7324e9e0b693ce5d7d4",
+      "git_blob_sha": "0d0a91572244004eb4465f1ae14e1c21464689c8"
+    },
+    {
+      "index": 2,
+      "path": "run9-d4-field1-reader2-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "a1e4cb0ad8a9a8a9d555077ef2d7007fb3eb5dbce9edfc91dc9bfbcc2a9f8656",
+      "git_blob_sha": "49668ea62994f0e87f635b5e47c78b5bf98c5aa1"
+    },
+    {
+      "index": 3,
+      "path": "run9-d4-field1-reader2-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "c9decf7e0c6a3b7abbbf7fd7f5d1b04edf7515c7632a8415cdc4c2a67b8ad451",
+      "git_blob_sha": "07ca09a84b45fa28beab00bffcd374098733cd6d"
+    },
+    {
+      "index": 4,
+      "path": "run9-d4-field1-reader2-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "641a57e007ce42b76a751489bfb16fb30d4fb501bb66c25dba41f09ff2f9c7e6",
+      "git_blob_sha": "3bf4c9b3039a9f95d6c1c31f347cfc4652baff6a"
+    },
+    {
+      "index": 5,
+      "path": "run9-d4-field1-reader2-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "df42dadf5db253318f65b62ed18d5be5d500501f2b9f0f44a33eca31a9430260",
+      "git_blob_sha": "1c4edfbeadd3d252d90e183a39b957fe5c7d54ec"
+    },
+    {
+      "index": 6,
+      "path": "run9-d4-field1-reader2-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "a6114cce5fa52da6859d821e9def7e3d743ddc8e6e906c0d53e6083704e8d5ab",
+      "git_blob_sha": "93aeb492523b5685ec2c1cd322c1c63f66f4f72e"
+    },
+    {
+      "index": 7,
+      "path": "run9-d4-field1-reader2-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "53675e068b88709120e2c75c74a0fe0968afdcb6a852b1038b2dbb502f99b312",
+      "git_blob_sha": "c6543bf5e58c013455c8481142bd3c5aabad2e1c"
+    },
+    {
+      "index": 8,
+      "path": "run9-d4-field1-reader2-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "b555738f314c188e23c9a50e1e2a986e4a62389e22cc3b220815790170bd14a8",
+      "git_blob_sha": "c91029a9deaff2af589490ae79e090c0f8f80809"
+    },
+    {
+      "index": 9,
+      "path": "run9-d4-field1-reader2-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "6d2507902ff2e7d9fdcfa938f080b95f77c7b161713a6280457bc249e9cbe62d",
+      "git_blob_sha": "c114b17b3a707e262bcd4a04e2a581e615da43dd"
+    },
+    {
+      "index": 10,
+      "path": "run9-d4-field1-reader2-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "d2a12078db396de767a8308cacf257cd28ab758f0eabe7e9460c43cb224a7f6a",
+      "git_blob_sha": "e81db2a3701ea1f0498e07397c93e95f4ce79708"
+    },
+    {
+      "index": 11,
+      "path": "run9-d4-field1-reader2-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "bfc2706b7417578a7146baac5299b411fec2fc4c4dc6e0a4013a9553ecd64b5c",
+      "git_blob_sha": "5efecfd2889e1d5a433ed609315d292ad630215d"
+    },
+    {
+      "index": 12,
+      "path": "run9-d4-field1-reader2-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "0eb110020fe3dcabf97bbf08a6feb3b283f08fdcda7400cda4c2d5a96f44cc8d",
+      "git_blob_sha": "361e2629e1cf7194d2aa8aa58beed6218a7d3db4"
+    },
+    {
+      "index": 13,
+      "path": "run9-d4-field1-reader2-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "3f19989d8a2b2cd0b76e857e33e7a6c60ed8e7674a5249f4051911e50d74a3c6",
+      "git_blob_sha": "06bf2f16b322ed9590b1c8cdcfc8bf3a039725bd"
+    },
+    {
+      "index": 14,
+      "path": "run9-d4-field1-reader2-originals-parts/part-14.bin",
+      "bytes": 574010,
+      "sha256": "dd06f4b04c8535562edfcb62a92b87a448c2890a9c0774522c13331843b21f4b",
+      "git_blob_sha": "ad15ac00da5c4cb21583e829a2d7fee082df6bc0"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/field1-reader2-originals/",
+  "scope": "ActualCURRENToldField1reader2PASS4.443/120 on frozenf688/b255/9c9f vsD4native2Field2save. Realcompatiblebackupfirst thennewerload/save refused0signals/noimport/bothbytesunchanged. Fullactualoldprofile/sourcecacheinventories retained; Native2original2375profilefilesunchanged. No broadworld/hardwareacceptance."
+}
