@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 297,
+  "revision": 298,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:14:51Z",
   "next_task_number": 8,
@@ -1686,7 +1686,7 @@
             "reason": "Archive assembled and all12 actual screenshots reviewed before host outage; full archive upload not yet completed. Durable compactmanifest/hostassessment exists q87, fullsource inventories also commonflintarchive. Recover archive/logs/screens on host return; don't relabel missing originalbytes as Gitarchived."
           }
         },
-        "status": "merged_verified_main",
+        "status": "READONLY_PLAN_NOT_EXECUTED; actualcurrentremote/eventual301merge mustberechecked. Preserve301diagnostics+validatorenv and302420sregistration; unioncontracts;303fullSave10Epochdelta+schemaeconomysuperset.",
         "head_sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
         "ci": {
           "head": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
@@ -1729,7 +1729,10 @@
           ],
           "pr": 299,
           "verified_at": "2026-12-01T22:17:39.613Z"
-        }
+        },
+        "current_plan": "history/USER-0007/integration/run9/pr301-302-303-plan.json",
+        "plan_sha256": "e8b3996f337ee4443f383ddc6ea359ddfa3975c19dc722b6ec6ea319f3a21f32",
+        "main_anchor": "fecb830042b8dec237b54d4b449d0fd00c1c76d7"
       },
       "combined_craft_candidate": {
         "head": "11a8ff68e63c3cbd79b77c8eb7d203e313f2f72c",
@@ -5038,7 +5041,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T08:19:58Z",
+    "updated_at": "2026-12-02T08:22:12Z",
     "last_projection_revision": 289,
     "last_projection_head": "7a9060cfd7c2256566b7a2ed98114cec191273f3",
     "last_projection_at": "2026-12-02T07:43:30Z",

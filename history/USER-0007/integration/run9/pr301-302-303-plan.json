@@ -1,0 +1,365 @@
+{
+  "scope": "Read-only plan; no merge or branch/source/engine mutation. Re-evaluate if any head changes.",
+  "heads": {
+    "main": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+    "301": "e4369af8b67d7e15698b1ae6a3b0e43e488823b8",
+    "302": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+    "303": "247cfb592bb98d92a69d215fe773a5ea4e39a235"
+  },
+  "bases": {
+    "main-301": {
+      "base": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+      "overlap": [],
+      "scope": "STALE LOCALmain comparison only; superseded by remote anchor, never execution basis"
+    },
+    "301-302": {
+      "base": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+      "overlap": [
+        {
+          "path": "tools/validate_godot.py",
+          "identical": false
+        },
+        {
+          "path": "tools/validation/contracts.json",
+          "identical": false
+        }
+      ]
+    },
+    "302-303": {
+      "base": "90a78a7ebddf57f4da49ea2a895aca532693bd63",
+      "overlap": []
+    },
+    "301-303": {
+      "base": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+      "overlap": [
+        {
+          "path": "core/progression/tribal_economy_progress.gd",
+          "identical": true
+        },
+        {
+          "path": "tests/tribal_economy_current_schema_test.gd",
+          "identical": false
+        },
+        {
+          "path": "tests/tribal_economy_current_schema_test.gd.uid",
+          "identical": true
+        },
+        {
+          "path": "tools/validate_godot.py",
+          "identical": false
+        },
+        {
+          "path": "tools/validation/contracts.json",
+          "identical": false
+        }
+      ]
+    },
+    "actual_remote_main-301": {
+      "base": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+      "main_is_ancestor": true
+    }
+  },
+  "file_changes": {
+    "301-302": [
+      "M\tcore/persistence/save_participants.gd",
+      "M\tlocalization/catalog.json",
+      "M\tlocalization/de.po",
+      "M\tlocalization/en.po",
+      "A\ttests/local_path_geometry_test.gd",
+      "A\ttests/local_path_geometry_test.gd.uid",
+      "A\ttests/local_path_model_test.gd",
+      "A\ttests/local_path_model_test.gd.uid",
+      "A\ttests/local_path_world_test.gd",
+      "A\ttests/local_path_world_test.gd.uid",
+      "M\ttools/validate_godot.py",
+      "M\ttools/validation/contracts.json",
+      "M\tui/tribe/construction_panel.gd",
+      "A\tui/tribe/local_path_controls.gd",
+      "A\tui/tribe/local_path_controls.gd.uid",
+      "M\tui/tribe/tribe_panel.gd",
+      "M\tui/tribe/tribe_presentation.gd",
+      "M\tworld/tribe/cultivated_field.gd",
+      "M\tworld/tribe/field_plow_model.gd",
+      "A\tworld/tribe/local_path_geometry.gd",
+      "A\tworld/tribe/local_path_geometry.gd.uid",
+      "A\tworld/tribe/local_path_model.gd",
+      "A\tworld/tribe/local_path_model.gd.uid",
+      "A\tworld/tribe/local_path_runtime.gd",
+      "A\tworld/tribe/local_path_runtime.gd.uid",
+      "A\tworld/tribe/local_path_visual.gd",
+      "A\tworld/tribe/local_path_visual.gd.uid",
+      "M\tworld/tribe/neighbors/neighbor_barter.gd",
+      "M\tworld/tribe/neighbors/neighbor_state.gd",
+      "M\tworld/tribe/production_catalog.gd",
+      "M\tworld/tribe/resident_equipment_binding.gd",
+      "M\tworld/tribe/resident_equipment_model.gd",
+      "M\tworld/tribe/resource_area_model.gd",
+      "M\tworld/tribe/settlement_collection.gd",
+      "M\tworld/tribe/transport/site_transport_state.gd",
+      "M\tworld/tribe/tribe_controller.gd",
+      "M\tworld/tribe/tribe_state.gd",
+      "M\tworld/tribe/village_construction.gd",
+      "M\tworld/tribe/village_economy.gd",
+      "M\tworld/tribe/village_housing.gd",
+      "M\tworld/tribe/village_simulation.gd",
+      "M\tworld/tribe/village_work.gd"
+    ],
+    "302-303": [
+      "M\tautoload/progression_service.gd",
+      "M\tautoload/save_game_service.gd",
+      "M\tcore/campaign/body_registry.gd",
+      "M\tcore/campaign/phase_handoff.gd",
+      "M\tcore/campaign/spherical_migration.gd",
+      "M\tcore/persistence/save_participants.gd",
+      "M\tcore/progression/civilization_contract.gd",
+      "M\tcore/progression/development_path.gd",
+      "M\tcore/progression/tribal_economy_progress.gd",
+      "M\tlocalization/catalog.json",
+      "M\tlocalization/de.po",
+      "M\tlocalization/en.po",
+      "A\ttests/medieval_phase_handoff_test.gd",
+      "A\ttests/medieval_phase_handoff_test.gd.uid",
+      "A\ttests/save_schema10_layout_test.gd",
+      "A\ttests/save_schema10_layout_test.gd.uid",
+      "M\ttests/tooling/region_backup_test.py",
+      "A\ttests/tribal_economy_current_schema_test.gd",
+      "A\ttests/tribal_economy_current_schema_test.gd.uid",
+      "M\ttools/region_backup.py",
+      "M\ttools/validation/contracts.json",
+      "M\tui/behavior_skill_tree.gd",
+      "M\tui/development_path_panel.gd",
+      "A\tworld/tribe/medieval_phase_handoff.gd",
+      "A\tworld/tribe/medieval_phase_handoff.gd.uid",
+      "M\tworld/tribe/tribe_controller.gd"
+    ],
+    "main-301_stale_local_only": [
+      "M\tREADME.md",
+      "M\tcore/campaign/spherical_place_migration.gd",
+      "M\tcore/diagnostics/pause_menu_probe.gd",
+      "M\tcore/diagnostics/site_transport_probe.gd",
+      "M\tcore/diagnostics/spherical_gameplay_probe.gd",
+      "M\tcore/persistence/save_participants.gd",
+      "M\tcore/progression/tribal_economy_progress.gd",
+      "M\tcore/progression/tribal_progression.gd",
+      "M\tdocs/MODULE_CONTRACTS.md",
+      "M\tdocs/NEXT_PARALLEL_WORK.md",
+      "M\tdocs/PROJECT_DASHBOARD.md",
+      "M\tdocs/PROJECT_STATUS.md",
+      "A\tdocs/WORK_M7_FIELD_01.md",
+      "M\tdocs/dashboard/progress.svg",
+      "M\tlocalization/catalog.json",
+      "M\tlocalization/de.po",
+      "M\tlocalization/en.po",
+      "M\ttests/behavior_skill_tree_test.gd",
+      "A\ttests/cultivated_field_test.gd",
+      "A\ttests/cultivated_field_test.gd.uid",
+      "A\ttests/cultivated_field_world_test.gd",
+      "A\ttests/cultivated_field_world_test.gd.uid",
+      "A\ttests/equipment_workbench_test.gd",
+      "A\ttests/equipment_workbench_test.gd.uid",
+      "A\ttests/equipment_workbench_world_test.gd",
+      "A\ttests/equipment_workbench_world_test.gd.uid",
+      "A\ttests/field_plow_test.gd",
+      "A\ttests/field_plow_test.gd.uid",
+      "A\ttests/field_plow_world_test.gd",
+      "A\ttests/field_plow_world_test.gd.uid",
+      "A\ttests/fixtures/d4/plow-prerequisite.provenance.json",
+      "A\ttests/fixtures/d4/plow-prerequisite.zip",
+      "A\ttests/flint_tool_test.gd",
+      "A\ttests/flint_tool_test.gd.uid",
+      "M\ttests/home_group_test.gd",
+      "M\ttests/int30_tribal_guidance_test.gd",
+      "M\ttests/int30_tribal_guidance_ui_test.gd",
+      "M\ttests/int30_tribal_guidance_world_test.gd",
+      "M\ttests/int30_village_resume_probe.gd",
+      "M\ttests/r32_20_construction_world_test.gd",
+      "M\ttests/r33_06_equipment_lifecycle_test.gd",
+      "M\ttests/r33_06_equipment_model_test.gd",
+      "M\ttests/r33_06_equipment_ui_test.gd",
+      "M\ttests/site_transport_test.gd",
+      "A\ttests/tribal_economy_current_schema_test.gd",
+      "A\ttests/tribal_economy_current_schema_test.gd.uid",
+      "M\ttests/tribal_guidance_world_test.gd",
+      "M\ttests/tribe_localization_test.gd",
+      "M\ttests/world_map_test.gd",
+      "M\ttools/review_int30_tribal_guidance.py",
+      "M\ttools/review_r33_05_sources_world.gd",
+      "M\ttools/validate_godot.py",
+      "M\ttools/validation/contracts.json",
+      "M\ttools/workflow/project.json",
+      "M\tui/behavior_skill_tree.gd",
+      "M\tui/development_path_panel.gd",
+      "M\tui/home_group/home_group_panel.gd",
+      "A\tui/tribe/field_plow_controls.gd",
+      "A\tui/tribe/field_plow_controls.gd.uid",
+      "M\tui/tribe/resident_details_panel.gd",
+      "M\tui/tribe/site_transport_panel.gd",
+      "M\tui/tribe/tribe_panel.gd",
+      "M\tui/tribe/tribe_presentation.gd",
+      "M\tui/tutorial/tribal_context_guidance.gd",
+      "M\tui/tutorial/tribal_guidance_card.gd",
+      "M\tui/world_map/world_map_panel.gd",
+      "M\tworld/domestication/campaign_animal.gd",
+      "M\tworld/domestication/campaign_domestication.gd",
+      "A\tworld/tribe/cultivated_field.gd",
+      "A\tworld/tribe/cultivated_field.gd.uid",
+      "A\tworld/tribe/field_plow_binding.gd",
+      "A\tworld/tribe/field_plow_binding.gd.uid",
+      "A\tworld/tribe/field_plow_model.gd",
+      "A\tworld/tribe/field_plow_model.gd.uid",
+      "A\tworld/tribe/field_plow_runtime.gd",
+      "A\tworld/tribe/field_plow_runtime.gd.uid",
+      "A\tworld/tribe/field_plow_visual.gd",
+      "A\tworld/tribe/field_plow_visual.gd.uid",
+      "M\tworld/tribe/neighbors/neighbor_barter.gd",
+      "M\tworld/tribe/neighbors/neighbor_state.gd",
+      "M\tworld/tribe/production_catalog.gd",
+      "A\tworld/tribe/resident_equipment_binding.gd",
+      "A\tworld/tribe/resident_equipment_binding.gd.uid",
+      "M\tworld/tribe/resident_equipment_model.gd",
+      "M\tworld/tribe/resident_equipment_runtime.gd",
+      "M\tworld/tribe/resource_area_model.gd",
+      "M\tworld/tribe/resource_area_runtime.gd",
+      "M\tworld/tribe/settlement_collection.gd",
+      "M\tworld/tribe/transport/freight_ledger.gd",
+      "M\tworld/tribe/transport/site_transport_state.gd",
+      "M\tworld/tribe/tribe_controller.gd",
+      "M\tworld/tribe/tribe_state.gd",
+      "M\tworld/tribe/village_construction.gd",
+      "M\tworld/tribe/village_economy.gd",
+      "M\tworld/tribe/village_housing.gd",
+      "M\tworld/tribe/village_simulation.gd",
+      "M\tworld/tribe/village_visuals.gd",
+      "M\tworld/tribe/village_work.gd",
+      "M\tworld/tribe/village_work_motion.gd"
+    ],
+    "actual_remote_main-301": [
+      "M\tREADME.md",
+      "M\tcore/progression/tribal_economy_progress.gd",
+      "M\tcore/progression/tribal_progression.gd",
+      "M\tdocs/NEXT_PARALLEL_WORK.md",
+      "M\tdocs/PROJECT_DASHBOARD.md",
+      "M\tdocs/PROJECT_STATUS.md",
+      "M\tdocs/dashboard/progress.svg",
+      "M\tlocalization/catalog.json",
+      "M\tlocalization/de.po",
+      "M\tlocalization/en.po",
+      "M\ttests/cultivated_field_test.gd",
+      "M\ttests/cultivated_field_world_test.gd",
+      "A\ttests/field_plow_test.gd",
+      "A\ttests/field_plow_test.gd.uid",
+      "A\ttests/field_plow_world_test.gd",
+      "A\ttests/field_plow_world_test.gd.uid",
+      "A\ttests/fixtures/d4/plow-prerequisite.provenance.json",
+      "A\ttests/fixtures/d4/plow-prerequisite.zip",
+      "A\ttests/tribal_economy_current_schema_test.gd",
+      "A\ttests/tribal_economy_current_schema_test.gd.uid",
+      "M\ttools/validate_godot.py",
+      "M\ttools/validation/contracts.json",
+      "M\ttools/workflow/project.json",
+      "A\tui/tribe/field_plow_controls.gd",
+      "A\tui/tribe/field_plow_controls.gd.uid",
+      "M\tui/tribe/tribe_panel.gd",
+      "M\tui/tribe/tribe_presentation.gd",
+      "M\tworld/domestication/campaign_animal.gd",
+      "M\tworld/domestication/campaign_domestication.gd",
+      "M\tworld/tribe/cultivated_field.gd",
+      "A\tworld/tribe/field_plow_binding.gd",
+      "A\tworld/tribe/field_plow_binding.gd.uid",
+      "A\tworld/tribe/field_plow_model.gd",
+      "A\tworld/tribe/field_plow_model.gd.uid",
+      "A\tworld/tribe/field_plow_runtime.gd",
+      "A\tworld/tribe/field_plow_runtime.gd.uid",
+      "A\tworld/tribe/field_plow_visual.gd",
+      "A\tworld/tribe/field_plow_visual.gd.uid",
+      "M\tworld/tribe/neighbors/neighbor_barter.gd",
+      "M\tworld/tribe/neighbors/neighbor_state.gd",
+      "M\tworld/tribe/production_catalog.gd",
+      "M\tworld/tribe/resident_equipment_model.gd",
+      "M\tworld/tribe/resource_area_model.gd",
+      "M\tworld/tribe/settlement_collection.gd",
+      "M\tworld/tribe/transport/site_transport_state.gd",
+      "M\tworld/tribe/tribe_controller.gd",
+      "M\tworld/tribe/tribe_state.gd",
+      "M\tworld/tribe/village_construction.gd",
+      "M\tworld/tribe/village_economy.gd",
+      "M\tworld/tribe/village_housing.gd",
+      "M\tworld/tribe/village_simulation.gd",
+      "M\tworld/tribe/village_work.gd"
+    ]
+  },
+  "preservation": {
+    "tests/field_plow_world_test.gd": {
+      "source": "301",
+      "sha256": "a049c88a4f1606f0a38d8ca9763c47928b69ab7aeaf96e1f417c56435a44f0a5",
+      "bytes": 40780
+    },
+    "tools/validate_godot.py": {
+      "source": "301",
+      "sha256": "2573539913e8ee227f97a11f4f02d10c352d6620821291d2d1ff083312dc4d27",
+      "bytes": 17909
+    },
+    "core/progression/tribal_economy_progress.gd": {
+      "source": "301",
+      "sha256": "70710c676ad9325b8e926d9f5d986339c13cd1a2ed565cf088fc26820e0d49fe",
+      "bytes": 8594
+    },
+    "tests/tribal_economy_current_schema_test.gd": {
+      "source": "303",
+      "sha256": "2c68ea3c773da2bc65bd9e0eed66c31b0e2cc4f8d7a4c614b2969b7ab12ec59e",
+      "bytes": 5847
+    },
+    "tests/tribal_economy_current_schema_test.gd.uid": {
+      "source": "303",
+      "sha256": "b2ad7b4c7d49fb2020860c85ec1ee11e707a4f5c29bf87f8e61c5a0ae1af90e1",
+      "bytes": 20
+    },
+    "tools/validation/contracts.json": {
+      "source": "303",
+      "sha256": "fbecb01a516f8f7660eae3075515a0e2de75fdd593531cdf7f2758cc8b14900f",
+      "bytes": 17880
+    },
+    "tools/region_backup.py": {
+      "source": "303",
+      "sha256": "f8f430a9a64fc9dcff3a51e64fc4d19dfa3cd152838f6b4a659732ee6c156d81",
+      "bytes": 32944
+    },
+    "tests/tooling/region_backup_test.py": {
+      "source": "303",
+      "sha256": "ac713c6b25a4409ab49677c2c1321e9afedec486760688cbab2cca1912d59c48",
+      "bytes": 33788
+    }
+  },
+  "registration_union": {
+    "all_301_302_retained_in_303": true,
+    "counts": [
+      309,
+      311,
+      314
+    ],
+    "303_unique_per_contract": true
+  },
+  "resolution_plan": {
+    "301_to_main": "Integrate reviewed301 only onto freshly confirmed remote main fecb830042b8dec237b54d4b449d0fd00c1c76d7 (or re-read actual current head). Recompute actual merge ancestry. Local origin/main2cac is stale; never use it for integration. Preserve complete301 changes, diagnostics/failfast/robustness/economy/registrations, not a two-file cherry-pick.",
+    "302_after_301": {
+      "tools/validate_godot.py": "Combine 301 diagnostic-env hunk and 302 local_path_world_test LONG_TESTS420 registration; nonoverlapping textual hunks.",
+      "tools/validation/contracts.json": "Resolve common append point by union: field_plow_world_test, tribal_economy_current_schema_test, local_path_model_test, local_path_geometry_test, local_path_world_test each once. Preserve all prior contracts/scenarios.",
+      "tests/field_plow_world_test.gd": "Keep latest301 exactly; 302 has no independent delta since841 base."
+    },
+    "303_after_updated302": {
+      "tests/tribal_economy_current_schema_test.gd": "True add/add differing test. Use303 superset extending local_path_model_test; retain paid Field2 and Path8 actual-model evidence cases; no fixed schema7 regression.",
+      "tests/tribal_economy_current_schema_test.gd.uid": "Identical both; preserve existing UID.",
+      "core/progression/tribal_economy_progress.gd": "Identical301/303; retain dynamic Tribe.SCHEMA upper limit.",
+      "tools/validation/contracts.json": "303 complete registry already contains union plus medieval_phase_handoff_test/save_schema10_layout_test. Keep every prior registration once.",
+      "tools/validate_godot.py": "303 inherits302 old validator; retain already combined301 diagnostic env +302 LONG420 registration.",
+      "tests/field_plow_world_test.gd": "303 inherits prediagnostic file; carry current301 forward, never copy303 whole file over it."
+    },
+    "linear_303_dependencies": "Preserve ALL26 delta paths303 over302: Save10 migration/future-primary handling, BodyID threshold, phase2 handoff/controller/token-confirmation UI, localization, tests and Save10 backup closure. No wholesale older controller/participant/UI replacements."
+  },
+  "observed_stale_local_main": "2cac11e917aa2b7e6076f902c9ec9e9564239e01",
+  "remote_main_anchor": {
+    "sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+    "source": "Root fresh GitHub read at2026-12-02T08:19Z; local origin/main2cac is stale and MUST NOT be integration target",
+    "instruction": "Re-evaluate file overlaps against actual eventual301 merge commit on remote main before302/303 updates; do not use localmain2cac as integration target."
+  }
+}
