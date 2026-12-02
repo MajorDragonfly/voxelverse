@@ -1,0 +1,391 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "phase": "warm",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 48.681,
+      "command": [
+        "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+        "--rendering-method",
+        "gl_compatibility",
+        "--resolution",
+        "1920x1080",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/helpers/epoch_path_stage_warm.gd",
+        "--",
+        "--capture",
+        "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/captures",
+        "--source-slot",
+        "user://saves/slot_d4_plow_checkpoint.json"
+      ],
+      "process_classification": {
+        "phase": "warm",
+        "owned_engine_pid": 43,
+        "owner_identity": {
+          "kind": "alive",
+          "pid": 43,
+          "stat_before": {
+            "state": "R",
+            "ppid": 12,
+            "pgid": 43,
+            "session": 43,
+            "start_ticks": 2008579
+          },
+          "stat_after": {
+            "state": "R",
+            "ppid": 12,
+            "pgid": 43,
+            "session": 43,
+            "start_ticks": 2008579
+          },
+          "status": {
+            "Pid": "43",
+            "PPid": "12",
+            "NSpid": "43",
+            "Name": "Godot_v4.6.3-st"
+          },
+          "exe": "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+          "cmdline": [
+            "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+            "--path",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+            "--rendering-method",
+            "gl_compatibility",
+            "--resolution",
+            "1920x1080",
+            "--audio-driver",
+            "Dummy",
+            "--script",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/helpers/epoch_path_stage_warm.gd",
+            "--",
+            "--capture",
+            "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/captures",
+            "--source-slot",
+            "user://saves/slot_d4_plow_checkpoint.json"
+          ],
+          "verified_non_godot": false
+        },
+        "owner_identity_valid": true,
+        "owner_identity_acquisition": {
+          "state": "accepted",
+          "accepted": true,
+          "reason": "",
+          "deadline": 20086.795753642,
+          "baseline": [
+            43,
+            2008579,
+            12,
+            43,
+            43,
+            [
+              43
+            ],
+            "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64"
+          ],
+          "samples": [
+            {
+              "at": 20085.796551765,
+              "identity": {
+                "kind": "alive",
+                "pid": 43,
+                "stat_before": {
+                  "state": "R",
+                  "ppid": 12,
+                  "pgid": 43,
+                  "session": 43,
+                  "start_ticks": 2008579
+                },
+                "stat_after": {
+                  "state": "R",
+                  "ppid": 12,
+                  "pgid": 43,
+                  "session": 43,
+                  "start_ticks": 2008579
+                },
+                "status": {
+                  "Pid": "43",
+                  "PPid": "12",
+                  "NSpid": "43",
+                  "Name": "Godot_v4.6.3-st"
+                },
+                "exe": "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+                "cmdline": [
+                  "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+                  "--path",
+                  "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+                  "--rendering-method",
+                  "gl_compatibility",
+                  "--resolution",
+                  "1920x1080",
+                  "--audio-driver",
+                  "Dummy",
+                  "--script",
+                  "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/helpers/epoch_path_stage_warm.gd",
+                  "--",
+                  "--capture",
+                  "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/captures",
+                  "--source-slot",
+                  "user://saves/slot_d4_plow_checkpoint.json"
+                ],
+                "verified_non_godot": false
+              }
+            }
+          ]
+        },
+        "receipt": {
+          "raw_nonparent_observed": false,
+          "foreign_observed": false,
+          "classification_complete": true,
+          "pending_pids": [],
+          "resolved": {},
+          "events": []
+        },
+        "finish_before_cleanup": true,
+        "process_elapsed": 48.68037851199915
+      },
+      "log_sha256": "9942cc56523c6e846a9ab0f32c2c37b921772f0a96df21e2fc6ae172532c4d2c"
+    }
+  ],
+  "wall_seconds": 49.544,
+  "timeout_seconds": 420,
+  "source": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+      "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "82c795465cf2e5a3497abb598371da990f8198e4e671e3d01d0416f6145435f4",
+      "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+      "complete": true,
+      "file_count": 10089,
+      "bytes": 922389320,
+      "bytes_hashed": 922389320,
+      "seconds": 4.3768
+    },
+    "end": {
+      "available": true,
+      "commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+      "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "82c795465cf2e5a3497abb598371da990f8198e4e671e3d01d0416f6145435f4",
+      "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+      "complete": true,
+      "file_count": 10089,
+      "bytes": 922389320,
+      "bytes_hashed": 922389320,
+      "seconds": 0.9741
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "649d7afa0bfc30cdbc003e586e61e2377f6ec7102ffe50edbc16a28044133493"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "649d7afa0bfc30cdbc003e586e61e2377f6ec7102ffe50edbc16a28044133493"
+      }
+    },
+    "observations": [
+      {
+        "after": "Actual first paid phase2 path section after real quarry build plus separate native cold acceptance ended",
+        "source": {
+          "available": true,
+          "commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+          "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "82c795465cf2e5a3497abb598371da990f8198e4e671e3d01d0416f6145435f4",
+          "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+          "complete": true,
+          "file_count": 10089,
+          "bytes": 922389320,
+          "bytes_hashed": 922389320,
+          "seconds": 0.9741
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "input_slot": "user://saves/slot_d4_plow_checkpoint.json",
+  "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae",
+  "earned_manifest_sha256": "562b25f69ffd3d853450d8aba965f5d69f9d8390431ece60f0f59ef278d87591",
+  "input_inventory_sha256": "08eed1f10f5db64607c71ce1e1888ca62402e7e9a153e8ab76de487dcb726d26",
+  "original_profile_unchanged": true,
+  "full_profile_copied_before_engine": true,
+  "foreign_godot_observed": false,
+  "raw_nonparent_observed": false,
+  "raw_flag_semantics": "Original raw pid!=owned flag retained; not retroactively relabeled",
+  "classified_foreign_godot_observed": false,
+  "startup_fork_classifications": [
+    {
+      "phase": "warm",
+      "owned_engine_pid": 43,
+      "owner_identity": {
+        "kind": "alive",
+        "pid": 43,
+        "stat_before": {
+          "state": "R",
+          "ppid": 12,
+          "pgid": 43,
+          "session": 43,
+          "start_ticks": 2008579
+        },
+        "stat_after": {
+          "state": "R",
+          "ppid": 12,
+          "pgid": 43,
+          "session": 43,
+          "start_ticks": 2008579
+        },
+        "status": {
+          "Pid": "43",
+          "PPid": "12",
+          "NSpid": "43",
+          "Name": "Godot_v4.6.3-st"
+        },
+        "exe": "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+        "cmdline": [
+          "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+          "--path",
+          "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+          "--rendering-method",
+          "gl_compatibility",
+          "--resolution",
+          "1920x1080",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/helpers/epoch_path_stage_warm.gd",
+          "--",
+          "--capture",
+          "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/captures",
+          "--source-slot",
+          "user://saves/slot_d4_plow_checkpoint.json"
+        ],
+        "verified_non_godot": false
+      },
+      "owner_identity_valid": true,
+      "owner_identity_acquisition": {
+        "state": "accepted",
+        "accepted": true,
+        "reason": "",
+        "deadline": 20086.795753642,
+        "baseline": [
+          43,
+          2008579,
+          12,
+          43,
+          43,
+          [
+            43
+          ],
+          "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64"
+        ],
+        "samples": [
+          {
+            "at": 20085.796551765,
+            "identity": {
+              "kind": "alive",
+              "pid": 43,
+              "stat_before": {
+                "state": "R",
+                "ppid": 12,
+                "pgid": 43,
+                "session": 43,
+                "start_ticks": 2008579
+              },
+              "stat_after": {
+                "state": "R",
+                "ppid": 12,
+                "pgid": 43,
+                "session": 43,
+                "start_ticks": 2008579
+              },
+              "status": {
+                "Pid": "43",
+                "PPid": "12",
+                "NSpid": "43",
+                "Name": "Godot_v4.6.3-st"
+              },
+              "exe": "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+              "cmdline": [
+                "/tmp/voxelverse-validation-editor-rlrtswb2/Godot_v4.6.3-stable_linux.x86_64",
+                "--path",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch",
+                "--rendering-method",
+                "gl_compatibility",
+                "--resolution",
+                "1920x1080",
+                "--audio-driver",
+                "Dummy",
+                "--script",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/helpers/epoch_path_stage_warm.gd",
+                "--",
+                "--capture",
+                "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/captures",
+                "--source-slot",
+                "user://saves/slot_d4_plow_checkpoint.json"
+              ],
+              "verified_non_godot": false
+            }
+          }
+        ]
+      },
+      "receipt": {
+        "raw_nonparent_observed": false,
+        "foreign_observed": false,
+        "classification_complete": true,
+        "pending_pids": [],
+        "resolved": {},
+        "events": []
+      },
+      "finish_before_cleanup": true,
+      "process_elapsed": 48.68037851199915
+    }
+  ],
+  "classification_scope": "FUTURE ONLY exact095f monitor; actual verified parent identity; only stable verified-core empty argv retried<=1s inside original420; singleexpected095f active BEFOREfirstownerread; EVERY acquisition snapshot sampled immediately/fullraw retained; no history reset; actualowneradmissionstillmandatory; default disappearance-only; finish BEFORE cleanup; prior negatives preserved",
+  "external_scripts_unchanged": true,
+  "scripts": {
+    "epoch_visible_warm.gd": "b3fafe673ed35b57dcfef84e2ceab23fb45994d0e8817633f810e8d9d6600eb9",
+    "epoch_quarry_materials_warm.gd": "b6e17bfa483014007c0586ab7ef620c19e959848b54ed6865fc1e71e5c550748",
+    "epoch_path_stage_warm.gd": "e9b614430137bf3352de12f8d87833059f491e9d499cb2d16037449cf496d212",
+    "epoch_path_stage_cold.gd": "cab625ea0dbe4bcde84ff3d470939f26ccb22312663d5ed5dfa561553d8f2f01"
+  },
+  "harness_sha256": "d2c8113c3fb13e356eafe090fda63f50eab638a79c0998e609ee6a08047fc325",
+  "helper_originals_and_copies_unchanged": true,
+  "helper_snapshot": {
+    "epoch_visible_warm.gd": "b3fafe673ed35b57dcfef84e2ceab23fb45994d0e8817633f810e8d9d6600eb9",
+    "epoch_quarry_materials_warm.gd": "b6e17bfa483014007c0586ab7ef620c19e959848b54ed6865fc1e71e5c550748",
+    "epoch_path_stage_warm.gd": "e9b614430137bf3352de12f8d87833059f491e9d499cb2d16037449cf496d212",
+    "epoch_path_stage_cold.gd": "cab625ea0dbe4bcde84ff3d470939f26ccb22312663d5ed5dfa561553d8f2f01",
+    "run_epoch_path_stage.py": "d2c8113c3fb13e356eafe090fda63f50eab638a79c0998e609ee6a08047fc325",
+    "enrich_future_snapshot.py": "00172e2293070f097abe242d7f620a581971cb1322892ee5ffa164a3795806de",
+    "startup_fork_monitor.py": "095f15ab74d4b34a8af20f6fe1d6a558a03a1d199dcbeb4a7046db96932da608",
+    "test_startup_fork_monitor.py": "990e7213b8ee64e3ab87f4f91490f900c8ab50fe94cffed86484fbcf49553f77",
+    "startup_fork_unit.log": "5673c95687d66ac08b06714f21cedb58eebd00715eaa4ea79d49bfb7718d9821",
+    "startup_fork_README.txt": "a07b995591b28c7483d1f498f6c97d9874f223600f614ee829b2479ea2150d81",
+    "wrapper_owner_identity_unit.json": "89440ebbf37369950186fff31bfdc25722c426c499358cdb53e10e1f28f93ac3",
+    "owner_identity_gate.py": "ac0f3c3c59d7b26f2f3f9e9e3e6b3588430bcf3012d8f02d37e9da16c6d67344",
+    "test_owner_identity_gate.py": "caf691e45cbfaeebbfd5c297107b954676cf3727cda0d0befc92221483f65bad",
+    "owner_identity_unit.log": "c2259507bfadca4a2220fd6d978f3fea1156d9de7746f764947b3b9648ebf2a9",
+    "PATH3_OWNER_README.txt": "7792735e297f9c210e1579746673993973aec72ea1d264d6c21e52530252c231",
+    "README.md": "692a902b81233f26d32b860f87568b1d44d98a76083985c69a98cd0a3f7e9d20",
+    "prepared-manifest.json": "437c7ed5a59e808178aabbae5e0727941817078f2376f6bea5da8652503b8513"
+  },
+  "images": {},
+  "profile": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-phase2-path3/isolated-user",
+  "rendering_mode": "EXACT V10 localized actual keyboard/modal routing + unobserved3D suppression/full synchronized readiness and every capture; continuous3D performance OPEN",
+  "scope": "Actual quarry-build1PASS phase2 schema7/wood1stone1/noPath \u2192 publiccertifiedlocal_pathbuild/onephysicalstonecarry/travel/4simsecwork \u2192 schema8/receipt1/projectempty/stone0wood1; existingquarryID-position/field8/D2followhandler-design/IDs preserved, commonSave10/localizedDEEN/exactcoldownedrespawn/lockedphase3. No walkingboost/fullM7/freight/site/continuous3D claim."
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 300,
+  "revision": 301,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:14:51Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 303,
       "checkpoint": "M7 current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete62success2skips. Genuineall6earnedM6→actualvisibleDEcancel/ENfailedwriter+freshconfirmedphase2/coldPASS111.725; realoldSave9readerbackupFIRST/refuse10PASS6.066. NOWactualregularphase2FOURwooddeliveries1to5+D2waitfollow/save/cold+correctDEENPASS112.271, full3971profile/slot68ba16 archived. Nextactualquarry4wood2stone→wood1stone1 thenpaidpathstone1. D4current496/localb687Treebc70 native3engine355.603allfunction/cold108.776PASSbutoverallFALSErawprojecttrailingSlash; originalsbound, freshNative4canonicalpathwrapper7RootunitsPASSprepared. Current496officialCIstillrunningSource6started07:10:54. No mainmerge; M7broadernonemptyfreight/sites and M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T08:31:45Z",
+      "updated_at": "2026-12-02T08:35:14Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1633,7 +1633,7 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "PATH4newexternalfailure-onlyreadonlygeometrysnapshot to distinguish actualinitialprojectedtotal>12 / sectioncount>12 / finalactualtotal-ceil mismatch. Runcontrolleddiagnostic thenrepair concreteproductionissue andfullnewproof; nounchangedblindretry. CurrentD4diagnosticCI46839940638stillrunning; adoptit. Secondsite/freightindependenthelperprepares, no fakePathPASSinput.",
+      "next_step": "Resume existing PR301diagnostic62dccb CI46839940638, no duplicatefullsuite; obtainactualfailedguardinputs ifnegative. M7Path3actualPATH_LENGTH49.544 fullyarchived: prepare readonlyroute/projectedlength/sections telemetry thenrepair concreteissue keeping12m/materials/guards. Independent secondfounding+nonemptyfreight/cold can use actualpassedquarry9a99 withoutpaidPath. Local unfinishedhelpersUNVERIFIED/reprepare; environmentreconnected/childagentslost. Integration301→302→303 per durableplan onlyafter4currentofficialgates/reviews. FullM6sixpeople/M7/M8-M10/realPCopen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -4874,7 +4874,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "PATH4newexternalfailure-onlyreadonlygeometrysnapshot to distinguish actualinitialprojectedtotal>12 / sectioncount>12 / finalactualtotal-ceil mismatch. Runcontrolleddiagnostic thenrepair concreteproductionissue andfullnewproof; nounchangedblindretry. CurrentD4diagnosticCI46839940638stillrunning; adoptit. Secondsite/freightindependenthelperprepares, no fakePathPASSinput.",
+        "next_step": "Resume existing PR301diagnostic62dccb CI46839940638, no duplicatefullsuite; obtainactualfailedguardinputs ifnegative. M7Path3actualPATH_LENGTH49.544 fullyarchived: prepare readonlyroute/projectedlength/sections telemetry thenrepair concreteissue keeping12m/materials/guards. Independent secondfounding+nonemptyfreight/cold can use actualpassedquarry9a99 withoutpaidPath. Local unfinishedhelpersUNVERIFIED/reprepare; environmentreconnected/childagentslost. Integration301→302→303 per durableplan onlyafter4currentofficialgates/reviews. FullM6sixpeople/M7/M8-M10/realPCopen.",
         "pr": 303,
         "field1_reader4": {
           "passed": true,
@@ -4929,6 +4929,12 @@
             "cold": false,
             "work": false,
             "reason": "Actual public local_path.command(build)→PATH_LENGTH after genuine phase2load/nav/ownedD2/freegroundedworker. No paidsection/materialconsumption. Initialrawroute/precisefailurebranch UNKNOWN; no max12/timelimit waiver."
+          },
+          "archive": {
+            "prefix": "history/USER-0007/m7-epoch-entry/run9/phase2-path3-negative-originals/",
+            "sha256": "12492541e8031850db8e8081f80413f7444e753a4cd100492fe0d7934ed4b3ee",
+            "bytes": 12470239,
+            "profile_files": 4059
           }
         }
       },
@@ -5066,7 +5072,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T08:31:45Z",
+    "updated_at": "2026-12-02T08:35:14Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
@@ -5075,6 +5081,10 @@
       "pages": 1,
       "changed": 2,
       "eligible": 0
+    },
+    "handoff": {
+      "at": "2026-12-02T08:35:14Z",
+      "next_step": "Resume existing PR301diagnostic62dccb CI46839940638, no duplicatefullsuite; obtainactualfailedguardinputs ifnegative. M7Path3actualPATH_LENGTH49.544 fullyarchived: prepare readonlyroute/projectedlength/sections telemetry thenrepair concreteissue keeping12m/materials/guards. Independent secondfounding+nonemptyfreight/cold can use actualpassedquarry9a99 withoutpaidPath. Local unfinishedhelpersUNVERIFIED/reprepare; environmentreconnected/childagentslost. Integration301→302→303 per durableplan onlyafter4currentofficialgates/reviews. FullM6sixpeople/M7/M8-M10/realPCopen."
     }
   }
 }

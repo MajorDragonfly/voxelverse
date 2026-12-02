@@ -1,0 +1,137 @@
+{
+  "archive": "run9-epoch-phase2-path3-negative-originals.tar.gz",
+  "bytes": 12470239,
+  "sha256": "12492541e8031850db8e8081f80413f7444e753a4cd100492fe0d7934ed4b3ee",
+  "files_count": 4133,
+  "profile_files": 4059,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "9c4bb2dd86f9018848742c5dcacf8a334171b08e36190c555ef060bded0a5c0e",
+      "git_blob_sha": "56602a3950572dceb1015e9812085e30fe69db74"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "94a46f087be17e039a7e27ad1d9c7ddf16ccc15cffd613ea9e1420d8dcc78c8d",
+      "git_blob_sha": "4bf869b5527d117c386cfa899167da7ba8ddfc5c"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "3621e1cfd487fb197864bfd1650ba0db8539a4b0389bd83846d81ef4298b463c",
+      "git_blob_sha": "a35b1cc6f47cba9f4b85f89a061dee79260b9bb1"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "b691bd70c56eee82989befb639497bab491a47fea79816f93e451f6823fd612b",
+      "git_blob_sha": "c032d57a9dad0273b604765ca3b45d0d4dc6b039"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "7bc471d14598632c61831d56d159d8463fab4bab73dc2796ef8e2a7bd598f71a",
+      "git_blob_sha": "db2311564935b1ef5a6fe6c3b483a2ed54cd42c9"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "415dc2c4f3a605b08bffaf12363caffe0977e364fbd941207926c6fe213b0f1f",
+      "git_blob_sha": "1ac2c1cf859b09f503babf6c4b554e6bfc886efd"
+    },
+    {
+      "index": 7,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "648e7e75c8b5c4a960b60e0d0c96c237483582ff847ebfb19172eb5b81c3d348",
+      "git_blob_sha": "71842021cf3171ddb60f713c6c4205851442f08b"
+    },
+    {
+      "index": 8,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "e04a7424ff7ad5aa2f15f016d16020fa3b8574ba0192e7134db35979aa2ab17f",
+      "git_blob_sha": "4b47b907eb4cba08c19b1c245c373aa49a925362"
+    },
+    {
+      "index": 9,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "aff8ba0253d040339fd214cd30eac7e5cfebb10ee55df935e6eec5212afac14c",
+      "git_blob_sha": "91501a26bf31588851761926c435dc931d09e635"
+    },
+    {
+      "index": 10,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "0be4f2ad4416e04455b1faca33201e177ee910ebc1ff3ba470bc82acc0b2dd40",
+      "git_blob_sha": "79f28fbc03dbb2d06c9dd3ba51b190f46fc497d5"
+    },
+    {
+      "index": 11,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "694adf1c1a9dca616efdb051508cb83067fb77c856cd92fe98ae8b935e255045",
+      "git_blob_sha": "704e980a0aa00cb0aefcfec369e092ef4a0444e3"
+    },
+    {
+      "index": 12,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "edde7092dc95f1715bc7515276991dee055f28d056c724885818796b37e5bc19",
+      "git_blob_sha": "69164b832cb39d113d69174af0bb3a0e8c7f8b6c"
+    },
+    {
+      "index": 13,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "1471a29e4c94a251dfc4cf1506be6d238945a718e69e1c63f1bc21c175d685c0",
+      "git_blob_sha": "1bf67551844295fb36eed29a74cd149625b0050e"
+    },
+    {
+      "index": 14,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "cc4dfeb01b94221e5cf592b5e8eda0f8a4177cc473f900bb47d2533605d46d0d",
+      "git_blob_sha": "ee949dcd941e9ed744ff1e443aea9696ff896f51"
+    },
+    {
+      "index": 15,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "cec33bcbdafdf7e3486d7838dbcf259e4f5427be956ef4e77b0a070f4c7be97a",
+      "git_blob_sha": "7d754b261c7f7507d772f52d857e4239e84cf089"
+    },
+    {
+      "index": 16,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "f9154924c029511a3a18ffde169b87b3050dc9fb68bdad97f75abd00eb33b1a7",
+      "git_blob_sha": "3066126bb087cfe22596f80f9c3fd4cc54414ea9"
+    },
+    {
+      "index": 17,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "83bd3e7f8c136765d42b7b714b019eddb3b973808274e76f2ef9d0e6a9593ee2",
+      "git_blob_sha": "247c88df8f8f3344a68e3ec08bbf6a152ec2d79d"
+    },
+    {
+      "index": 18,
+      "path": "run9-epoch-phase2-path3-negative-originals-parts/part-18.bin",
+      "bytes": 570239,
+      "sha256": "462f6605934319cd1ab6bda27d70068d61fbda3de3fe8fc23513873c39ed31fc",
+      "git_blob_sha": "c74efc4aed587175727ef06f4affbb4356b59084"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-epoch-entry/run9/phase2-path3-negative-originals/",
+  "scope": "PATH3 overallNEGATIVE49.544/420 warm48.681exit1: actualpubliccommand PATH_LENGTH rejection, NOwork/cold/images. Owneridentityvalid/noextraPIDs/sourceprofilehelpersstable. ExecutedV2wrapperd2c811 and ownergateac0f actualidentityacceptedfirstsample; no emptycmdlinewait or transientforkresolution exercised. HeldV1prepared UNEXECUTED, Root9unitlog separate; priorPATH2negativebindingcontext preserved, neverrelabel0399. Parser15parse-only/display311safe retained. Source247/b5/f2/genuineQuarryBuild1input9a99 unchanged."
+}
