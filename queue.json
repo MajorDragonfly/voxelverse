@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 309,
+  "revision": 310,
   "paused": false,
-  "intake_since_utc": "2026-12-02T08:55:24Z",
+  "intake_since_utc": "2026-12-02T10:28:42Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m7-epoch-entry-20261202",
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "2fd49afd359f60d45f766191978daeac54be1a6e",
       "pr": 303,
-      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress.",
+      "checkpoint": "M7 paid local path accepted and published at 2fd49af/tree5f858: actual frozen phase2 save built the 3.912m warehouse-to-quarry corridor as four paid sections, stone1→0/wood1, receipt/project state correct; separate cold restart and traversable continuation passed. Normal graph routes, live capsule/ground/water/slope checks, 12m cap and material rules remain. Focused geometry, clean import and actual native warm+cold passed; PR303 CI pending. PR301 head677e2 CI in progress. CI runs: PR303 workflow set 46849953665..46849954651 queued/in progress; PR301 required Godot gate 46848491191 queued while other checks progress. New intake none. PR301/302 reported green; PR303 source failures require exact job evidence.",
       "blocker": null,
-      "updated_at": "2026-12-02T09:21:49.353Z",
+      "updated_at": "2026-12-02T10:28:42Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5149,21 +5149,21 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "queue-20261202-run11-k4m8q2s9",
     "last_handoff_at": "2026-12-02T09:21:49.353Z",
-    "updated_at": "2026-12-02T09:21:49.353Z",
+    "updated_at": "2026-12-02T10:28:42Z",
     "last_projection_revision": 308,
     "last_projection_head": "bc3a7eaa94591f33ff35abd4af7e5e54e5586c51",
     "last_projection_at": "2026-12-02T09:21:49.353Z",
     "last_intake": {
-      "started": "2026-12-02T08:55:24Z",
+      "started": "2026-12-02T10:28:42Z",
       "pages": 1,
       "changed": 2,
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T09:21:49.353Z",
-      "next_step": "Resume PR301/PR303 current CI without duplicating full checks. If all required gates and reviews pass, integrate dependencies in order and revalidate the resulting M7 head/main; otherwise preserve the first concrete failure and fix it. Then continue the next playable M7 campaign step."
+      "at": "2026-12-02T10:28:42Z",
+      "next_step": "Inspect current PR301/302/303 CI and fix the first concrete PR303 failure while preserving the verified M7 path acceptance."
     }
   }
 }
