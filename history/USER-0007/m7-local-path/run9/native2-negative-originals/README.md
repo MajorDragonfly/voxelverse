@@ -1,0 +1,9 @@
+# CurrentNativePath2 actual NEGATIVE originals
+
+CurrentNativePath2 actualNEGATIVE88.296/420exit1/errors/sourceunchanged. Realgatherwood/stone+paidquarry and commonfailedwriterrollback succeeded; actualtransportedpaidpartialwork reached. Required PauseConstruction/CancelConstruction control unavailable, existingpause/cancelrecovery assertionsfailed. No NativePathpass/coldwalking/allcorridor/nativepictures acceptance.
+
+RawSHA256f0333afc886114a53589ba1ab83463fce23e0e5ecd7657bb1e619b19d12e2e83. Actualmaterialgathering/paidquarry/commonfailedwriterrollback/transportedpartialwork positive stages retained; failures PauseConstruction/CancelConstruction unavailable and associated pause/cancellation-recovery assertions remain actualFAIL. Root diagnosis concerns publicPathcontrols on Work tab versus genericrealclick helper switching Construction tab/windowconsumption; no nativepass inferred.
+
+Source0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c/tree946d48f81fbd017ca8f988d993758a98afb0ee3f/sourceSHA256c26c1dbaa19c378c8ae6cda5de08325723b9870c851641fe1b76edc36d41ef81 stable/reusable,all10081physicalafter. Full1640actualprofilefiles/allGodotlogs/rawfilteredlogs/sourceboundaries/manifest/host/exactwrapper48bf5c8bbfca7097a78cfbeb642fe280bfd709b86bf507d850bd42cb0f8a33a1 included. Captures0files/no views. No sourceworktrees/assets/.godot included; immutableoriginals retained for future freshcopydiagnosis.
+
+Concatenate part-01.bin through part-12.bin numerically; verify gzip tar 8109624bytes/SHA256 86c6212ad8f7a0d7055cbf5317da7507c36cef734624e3360207c29d2e84272e before extraction. Archive1649members. Per-part SHA256/GitSHA in parts-manifest.json; all original member checksums in originals-manifest.json.

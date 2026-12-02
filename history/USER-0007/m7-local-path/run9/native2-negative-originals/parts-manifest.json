@@ -1,0 +1,94 @@
+{
+  "archive": "run9-path-native2-negative-originals.tar.gz",
+  "bytes": 8109624,
+  "sha256": "86c6212ad8f7a0d7055cbf5317da7507c36cef734624e3360207c29d2e84272e",
+  "files_count": 1649,
+  "profile_files": 1640,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-path-native2-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "cb42f77d9e307d181df3c4a2b240f47375c330a9a3afeb6d9ebe8683879e9e5b",
+      "git_blob_sha": "204579defffa6cebc194d363857ab706da643d6e"
+    },
+    {
+      "index": 2,
+      "path": "run9-path-native2-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8a27b85a1fbe4bc4bfdc76314930dd4adffe5c5101c918e506a4d92189959e64",
+      "git_blob_sha": "88ef912410f101f358a0a2a5759fc005ae0e44d6"
+    },
+    {
+      "index": 3,
+      "path": "run9-path-native2-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "5e81e8aac66481fc9e704b99dd7a62a0fa7a4be52e5e6784fe88b475ecb93fce",
+      "git_blob_sha": "d46897f3802a0119fbab266d78c6b49f29d2a284"
+    },
+    {
+      "index": 4,
+      "path": "run9-path-native2-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "705f090c482df26a8e01bbe38fb6d30da5659e5bc3e8bce08d9c4d32f84a7d9b",
+      "git_blob_sha": "db30f9847b05f8737d6e1ef45857ef506f047387"
+    },
+    {
+      "index": 5,
+      "path": "run9-path-native2-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "727fd714a967d69e7f689d435bd54d95293e468330c70241c66a4f9e71767a53",
+      "git_blob_sha": "73fc5e42de6f6d9e82f7835cc32a1a13893995e6"
+    },
+    {
+      "index": 6,
+      "path": "run9-path-native2-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "2ae6fc70d18265009fb502459de896eaf4ecaa0e26bb0a98d7f88a2a8645d336",
+      "git_blob_sha": "bf6a7f02511ebaed00caa20fa0f185545eb72756"
+    },
+    {
+      "index": 7,
+      "path": "run9-path-native2-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "24f9fa65e371121aedc005e82b3eea21a433d0528192e162760d2ad94873d2b0",
+      "git_blob_sha": "53527cb6a5435a90fce293ff9a2dc3f88d4ba168"
+    },
+    {
+      "index": 8,
+      "path": "run9-path-native2-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "21389ea68735c0ae04cf7573652d8793fc27ab556a8507a78f16721049f1bb12",
+      "git_blob_sha": "0e48d4021d313d56779a7a9b76707318309313c5"
+    },
+    {
+      "index": 9,
+      "path": "run9-path-native2-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "ca41833ad02b8f4e8616263551d35b48fac990e040dc89c35cca7b2d895dbbb3",
+      "git_blob_sha": "b202c0901aee2bf9e14c4650ea2452520e233915"
+    },
+    {
+      "index": 10,
+      "path": "run9-path-native2-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "4b246dc9da27d85bd7356fa530239220e4e47a628ae904c1c697ac4d6b0bee9b",
+      "git_blob_sha": "d0258998ec4d6900f633487ed1c5f5c2ae575f8c"
+    },
+    {
+      "index": 11,
+      "path": "run9-path-native2-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "10d4bcc42eec70c8ac55dc593f5bde7ff73cbc4c137a684c479759ca4b5e3c90",
+      "git_blob_sha": "0f7aa4eb34c415a9f95932b5daeedd503ff6b5f4"
+    },
+    {
+      "index": 12,
+      "path": "run9-path-native2-negative-originals-parts/part-12.bin",
+      "bytes": 409624,
+      "sha256": "531fe39f7c6605ce7b7bb36c98f9f373ff1ac02c162e8ac417136c03d2565c09",
+      "git_blob_sha": "6e7f46270a6e9a1d3c26a73325d3fbdf8a8d7a58"
+    }
+  ],
+  "scope": "CurrentNativePath2 actualNEGATIVE88.296/420exit1/errors/sourceunchanged. Realgatherwood/stone+paidquarry and commonfailedwriterrollback succeeded; actualtransportedpaidpartialwork reached. Required PauseConstruction/CancelConstruction control unavailable, existingpause/cancelrecovery assertionsfailed. No NativePathpass/coldwalking/allcorridor/nativepictures acceptance."
+}
