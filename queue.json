@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 264,
+  "revision": 265,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -4056,6 +4056,61 @@
             "members": 3900,
             "full_profile": 3880
           }
+        },
+        "d4_warm_diagnostic1": {
+          "passed": true,
+          "diagnostic_observation_complete": true,
+          "original_warm_partial_target_reached": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "original_partial_wait_ms": 45000,
+          "wall_seconds": 209.738,
+          "errors": false,
+          "foreign_godot_observed": false,
+          "all_tracked_physical_after": true,
+          "cache_unchanged": true,
+          "frozen_helpers_unchanged": true,
+          "genuine_original_fixture_preserved": true,
+          "sample_count": 94,
+          "guard_input_counts": {
+            "NO_INITIAL_GROUND_INPUT_FAILURE_OBSERVED": 94
+          },
+          "stage_result": [
+            {
+              "actual_pause": {
+                "code": "PLOW_PAUSED",
+                "ok": true
+              },
+              "all_samples_body_readonly": true,
+              "checkpoint_path": "user://saves/slot_d4_plow_checkpoint.json",
+              "failures": [],
+              "original_partial_target_reached": true,
+              "sample_count": 94,
+              "sampling": "pre-controller physics signal; first interval then every6 physics ticks; guard input observations, not a production hook",
+              "scope": "Warm stage only; no weather injection, cold completion or full D4 acceptance",
+              "work": [
+                0.430682080132621,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "log_sha256": "e61c93f0a9eebf5fcbd2b33a44af798af4c40ddd62d402c44a97d30a9ab3143d",
+          "wrapper_sha256": "c2e8c1237e1cb8a0b2d61d71eea517ed306e88546331cbfa27238af5cc348e08",
+          "probe_sha256": "a7cea3a5070cf18cf36551eb45ba1b12efb0bf18b7475cda9e31ed59b6117d7c",
+          "scope": "Original genuine public warm playthrough through paid implement and actual D1/D2 assignment, unchanged45s partial target, external pre-controller read-only guard-input observations. Stops before weather injection/cold stage; actual saved observed checkpoint retained. A reproduced failing warm test remains passed=false; observation_complete is diagnostic evidence only. No product/source instrumentation, pose edits, guard waiver, full-suite/CI retry or full native/D4 acceptance.",
+          "source_identity": {
+            "commit": "b85206a5b3221a9ab0644dcfbe5e5172ab251dc1",
+            "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+            "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b"
+          },
+          "source_reusable": true
         }
       },
       "native_counterexample": {
@@ -4133,7 +4188,7 @@
             "fingerprint": "No actual partial plow work BEFORE weatherprobe; PLOW_GROUND; then secondary restoredweather0→0 assertion. PLOW_GROUND conflatesfloor/settle/blade/drawbar/targetdry; NOTevidenceofwetweather. Needread-onlytelemetrysubcausebeforeholdresetscell. No unchangedCIretry/timeoutwaiver.",
             "originals": "history/USER-0007/d4/run9/current5b-ci-source6-originals"
           },
-          "next_step": "Actualcurrentb852/9d9/967warmdiagnostic1inprogress, exactoriginalpublicsetup/45ssoilpartial/420outer, pre-controllerreadonlyfloor/blade/socket/ray/target/water/weather telemetry. Firstdiagnostic run, notfullsuite/CIretry; outcomeUNVERIFIED."
+          "next_step": "CurrentexactunchangedwarmdiagnosticPASS209.738/420/94readonlysamples/allinputguardsobservedclear. CIassertionNOTreproduced, no causalproductfixinferred. Checkcurrentpipelinecompleted/retrybudget; ifappropriatefirstcontrolledfailed-jobCIretryONLY, retainoriginals, stopifsecondunchangedfailure. No full suite localduplicate."
         },
         {
           "pr": 302,
@@ -4195,7 +4250,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:49:37Z",
+    "updated_at": "2026-12-02T05:54:08Z",
     "last_projection_revision": 205
   }
 }
