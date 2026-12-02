@@ -8552,3 +8552,111 @@ msgstr "Choose a living, owned draught animal of another species. Have it follow
 
 msgid "PLOW_HARNESS"
 msgstr "This animal has no available harness mounts right now."
+
+msgid "LOCAL_PATH_TITLE"
+msgstr "Quarry footpath"
+
+msgid "PATH_BUILD_NEXT"
+msgstr "Build next path section"
+
+msgid "PATH_HINT"
+msgstr "Select an idle resident. The path follows the safe connection from storage to the existing quarry."
+
+msgid "PATH_SECTION_COST"
+msgstr "{stone} stone · {seconds} s work per section"
+
+msgid "PATH_PROGRESS"
+msgstr "{completed}/{total} sections completed"
+
+msgid "PATH_NOT_STARTED"
+msgstr "The connection is checked when you build the first section."
+
+msgid "PATH_CONSTRUCTION_HINT"
+msgstr "Pause or cancel the current section through the construction controls."
+
+msgid "PATH_UNAVAILABLE"
+msgstr "This path task is currently unavailable."
+
+msgid "PATH_INACTIVE"
+msgstr "Return to the active village and resume the game."
+
+msgid "PATH_SELECT_ONE"
+msgstr "Select exactly one resident."
+
+msgid "PATH_GROUND"
+msgstr "The resident needs safe, loaded ground."
+
+msgid "PATH_SAVE_FAILED"
+msgstr "Saving failed. The previous state is preserved."
+
+msgid "PATH_NEEDS_QUARRY"
+msgstr "Build a reachable quarry first."
+
+msgid "PATH_QUARRY"
+msgstr "Build a reachable quarry first."
+
+msgid "PATH_BUSY"
+msgstr "The resident or building site is busy. Finish the current task first."
+
+msgid "PATH_MATERIAL"
+msgstr "A shared stone tool and one stored stone are required."
+
+msgid "PATH_COMPLETE"
+msgstr "All path sections are complete."
+
+msgid "PATH_STARTED"
+msgstr "The resident is carrying one stone to build the next section."
+
+msgid "PATH_CHANGED"
+msgstr "The safe connection has changed. The paid path is preserved."
+
+msgid "PATH_UNCERTIFIED"
+msgstr "There is no continuous safe connection between storage and the quarry."
+
+msgid "PATH_NO_ROUTE"
+msgstr "There is no continuous safe connection between storage and the quarry."
+
+msgid "PATH_ENDPOINTS"
+msgstr "There is no continuous safe connection between storage and the quarry."
+
+msgid "PATH_UNSAFE"
+msgstr "The connection needs clear, dry, loaded ground."
+
+msgid "PATH_LENGTH"
+msgstr "The safe connection must be no longer than twelve metres."
+
+msgid "PATH_SECTION_LENGTH"
+msgstr "This section cannot be built safely here."
+
+msgid "PATH_USE_CONTROLS"
+msgstr "Use the path controls for new sections and the construction controls to pause, resume or cancel."
+
+msgid "PATH_SECTION_FINISHED"
+msgstr "Path section complete. Start another build task for the next section."
+
+msgid "PATH_ACTIVITY"
+msgstr "Building a path section"
+
+msgid "PATH_COMMAND"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_GEOMETRY"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_DISCONNECTED"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_CONTRACT"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_PROJECT"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_WORKER"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_RECEIPTS"
+msgstr "This path task does not match the current village state."
+
+msgid "PATH_MISSING"
+msgstr "This path task does not match the current village state."

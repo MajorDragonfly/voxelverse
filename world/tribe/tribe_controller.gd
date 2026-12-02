@@ -17,6 +17,7 @@ const Housing = preload("res://world/tribe/village_housing.gd")
 const Shelters = preload("res://world/tribe/village_shelters.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
+const LocalPath = preload("res://world/tribe/local_path_model.gd")
 const Work = preload("res://world/tribe/village_work.gd")
 const Navigation = preload("res://world/tribe/village_navigation.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
@@ -39,6 +40,7 @@ var selected: Array[String] = []
 var navigation := Navigation.new()
 var domestication: Node
 var field_plow: Node3D
+var local_path: Node3D
 var husbandry := HusbandryRuntime.new()
 var status: String = ""
 var _state: Node
@@ -106,6 +108,9 @@ func _ready() -> void:
 	resource_areas = preload("res://world/tribe/resource_area_runtime.gd").new()
 	resource_areas.controller = self
 	add_child(resource_areas)
+	local_path = preload("res://world/tribe/local_path_runtime.gd").new()
+	local_path.controller = self
+	add_child(local_path)
 
 func _process(delta: float) -> void:
 	var flow := get_node_or_null("/root/SessionFlow")
@@ -321,6 +326,7 @@ func _hide_creature_ui(node: Node) -> void:
 		_hide_creature_ui(child)
 
 func _deactivate() -> void:
+	if is_instance_valid(local_path): local_path.clear_runtime()
 	if not _active:
 		return
 	_active = false
@@ -733,10 +739,16 @@ func _construction_problem(order: String, data: Dictionary) -> String:
 
 func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_limit: float = 18.0, workplace_id: String = "") -> bool:
 	var started: int = Time.get_ticks_usec()
+	if order == LocalPath.KIND:
+		status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
+		return false
 	if order == "field_plow":
 		status = preload("res://core/localization/ui_text.gd").text("PLOW_NEEDS_IMPLEMENT")
 		return false
 	for id: String in selected:
+		if LocalPath.bound(village(), id):
+			status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
+			return false
 		if is_instance_valid(field_plow) and field_plow.owns_handler(id):
 			status = preload("res://core/localization/ui_text.gd").text("PLOW_BUSY")
 			return false
@@ -892,6 +904,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		resource_areas.dispatch(member)
 		var order: String = _effective_order(member)
+		var path_worker: bool = LocalPath.bound(village(), str(member.id))
 		var target: Vector3 = actor.global_position
 		var construction: bool = false
 		if member["construction_id"] != "" and order != "wait":
@@ -932,10 +945,11 @@ func _physics_process(delta: float) -> void:
 		var neighbor_target: Vector3 = neighbors.target(member)
 		if neighbor_target.is_finite():
 			target = neighbor_target
-		if order != "cultivate" and not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
+		if not path_worker and order != "cultivate" and not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
 			var index: int = village()["members"].find(member)
 			target = _construction_workplace(target, index) if construction else _workplace(target, index)
-		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])))
+		# Fixed section endpoints and actual storage trips do not use a formation.
+		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])), member, -1.0, 0.40 if path_worker else -1.0)
 		member["position"] = Space.encode(self, actor.global_position)
 		if arrived:
 			_work(member, simulation_delta)
@@ -973,6 +987,7 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 	Space.orient(actor)
 	var offset: Vector3 = (target - actor.global_position).slide(actor.up_direction)
 	var field_work: bool = record.get("order") == "cultivate" and record.get("stage") == "outbound" and record.get("cargo") == ""
+	var path_work: bool = LocalPath.bound(village(), identity)
 	var arrival_radius: float = exact_arrival if exact_arrival > 0.0 else Model.Field.ARRIVAL * 0.9 if field_work else MOVEMENT_ARRIVAL_RADIUS
 	var arrived: bool = offset.length() < arrival_radius
 	var direction := Vector3.ZERO
@@ -986,9 +1001,9 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 		else:
 			if not _goals.has(identity) or _goals[identity].distance_to(target) > 0.2:
 				_routes[identity] = navigation.route(actor.global_position, target)
-				if (field_work or speed_limit > 0.0) and not _routes[identity].is_empty():
+				if (field_work or path_work or speed_limit > 0.0) and not _routes[identity].is_empty():
 					# The existing sampled graph ends at its nearest node. Only the
-					# fixed garden cells get a bounded final physical segment; safe_step
+					# fixed garden cells/paid path sections get a checked final segment; safe_step
 					# and move_and_slide still check every movement and collision.
 					if _routes[identity][-1].distance_to(target) <= 1.8:
 						_routes[identity].append(target)
@@ -998,7 +1013,7 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 			while not route.is_empty():
 				var next_offset: Vector3 = route[0] - actor.global_position
 				next_offset = next_offset.slide(actor.up_direction)
-				if next_offset.length() > (arrival_radius * 0.75 if field_work or speed_limit > 0.0 else 0.25):
+				if next_offset.length() > (arrival_radius * 0.75 if field_work or path_work or speed_limit > 0.0 else 0.25):
 					direction = next_offset.normalized()
 					# Stop the probe at the next waypoint; looking past a turn can
 					# incorrectly test a tree or water outside the planned path.
@@ -1013,8 +1028,11 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 			status = "Die Bewohner setzen ihre Aufträge fort."
 	record["blocked"] = not arrived and direction == Vector3.ZERO
 	var speed: float = 3.8 * _state.simulation_delta(1.0) * (0.6 if hunger < 20.0 else 1.0)
+	if is_instance_valid(local_path):
+		var displacement_speed_cap: float = lookahead / maxf(delta, 0.000001) if field_work or path_work or speed_limit > 0.0 or direct_cut else INF
+		speed *= local_path.walking_factor(actor, direction, delta, speed, speed_limit, displacement_speed_cap, direct_cut)
 	if speed_limit > 0.0: speed = minf(speed, speed_limit * _state.simulation_delta(1.0))
-	if field_work or speed_limit > 0.0 or direct_cut: speed = minf(speed, lookahead / maxf(delta, 0.000001))
+	if field_work or path_work or speed_limit > 0.0 or direct_cut: speed = minf(speed, lookahead / maxf(delta, 0.000001))
 	actor.velocity = direction * speed + actor.up_direction * (-0.5 if actor.is_on_floor() else maxf(-12.0, actor.velocity.dot(actor.up_direction) - 20.0 * delta))
 	if actor.is_on_floor(): Space.step(actor, direction * speed * delta, 0.55, 0.15)
 	var before_motion: Vector3 = actor.global_position
@@ -1055,7 +1073,7 @@ func _work(member: Dictionary, delta: float) -> void:
 
 func _perform_work(member: Dictionary, delta: float) -> void:
 	var effects: Array = []
-	Work.step(village(), member, delta, _work_rate(member), effects)
+	Work.step(village(), member, delta, _work_rate(member), effects, {"owner": "near"})
 	_apply_work_effects(member, effects)
 
 func _apply_work_effects(member: Dictionary, effects: Array) -> void:
@@ -1068,6 +1086,8 @@ func _apply_work_effects(member: Dictionary, effects: Array) -> void:
 			_routes.clear()
 			_goals.clear()
 			status = preload("res://core/localization/ui_text.gd").text("CONSTRUCTION_RECOVERED")
+		elif effect.kind == "path_completed":
+			status = preload("res://core/localization/ui_text.gd").text("PATH_SECTION_FINISHED")
 		elif effect.kind == "care_delivery": husbandry.deliver(member)
 		elif effect.kind == "care_pickup": husbandry.pickup(member)
 		elif effect.kind == "changed": changed = true
@@ -1099,6 +1119,9 @@ func _drink(member: Dictionary) -> bool:
 
 func assign_profession(profession: String) -> bool:
 	for id: String in selected:
+		if LocalPath.bound(village(), id):
+			status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
+			return false
 		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id): return false
 	if not is_active() or selected.is_empty() or profession not in Economy.JOBS:
 		return false
@@ -1333,3 +1356,4 @@ func surface_origin_shifted(shift: Vector3) -> void:
 		_routes[id] = route
 	if is_instance_valid(camera): camera.global_position += shift
 	if is_instance_valid(domestication): domestication.surface_origin_shifted(shift)
+	if is_instance_valid(local_path): local_path.surface_origin_shifted(shift)

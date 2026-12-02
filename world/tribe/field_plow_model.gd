@@ -58,7 +58,7 @@ static func _project_site_valid(data: Dictionary) -> bool:
 static func _install(data: Dictionary) -> void:
 	if not data.has(FIELD): data[FIELD] = {"schema": 1, "work": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
 	if data[FIELD].schema == 1: data[FIELD].merge({"schema": SCHEMA, "plow_receipt": {}, "draught": {}}, true)
-	data.schema = 7
+	data.schema = maxi(int(data.get("schema", 0)), 7)
 
 static func project(data: Dictionary) -> Dictionary:
 	var inputs: Dictionary = recipe().inputs

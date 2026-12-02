@@ -31,7 +31,7 @@ static func member(body: Dictionary) -> Dictionary:
 	return {}
 
 static func available(body: Dictionary, source: String, carrier: String, player: String) -> bool:
-	if active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
+	if Economy.Path.bound(village(body, source), carrier) or active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
 	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == carrier or animal.get("pending", {}).get("actor_id") == carrier: return false
 	if carrier in body.get("tribal_neighbor", {}).get("aid", {}).get("carriers", []): return false

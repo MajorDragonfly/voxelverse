@@ -304,7 +304,10 @@
         "cultivated_field_test",
         "cultivated_field_world_test",
         "field_plow_test",
-        "field_plow_world_test"
+        "field_plow_world_test",
+        "local_path_model_test",
+        "local_path_geometry_test",
+        "local_path_world_test"
       ]
     },
     {

@@ -6,6 +6,7 @@ const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const KINDS: Array[String] = ["hut", "tent"]
 const ANIMAL_SITES: Array[String] = ["pen", "laying_site"]
+const Path = preload("res://world/tribe/local_path_model.gd")
 const BUILDS: Array[String] = ["hut", "tent", "pen", "laying_site"]
 const COSTS: Dictionary = {"hut": {"wood": 6, "stone": 3}, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}}
 const TOOL_COSTS: Dictionary = {"wood": 3, "flint": 2}
@@ -64,9 +65,10 @@ static func supplied(project: Dictionary) -> bool:
 	return true
 
 static func material_project(project: Dictionary) -> bool:
-	return project.get("kind") == Plow.KIND or (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
+	return project.get("kind") == Path.KIND or project.get("kind") == Plow.KIND or (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
 
 static func construction_costs(project: Dictionary) -> Dictionary:
+	if project.get("kind") == Path.KIND: return Path.recipe().inputs
 	if project.get("kind") == Plow.KIND: return Plow.recipe().inputs
 	if project.get("kind") == "tool" and project.has("tool_recipe"): return TOOL_COSTS
 	return COSTS.get(project.get("kind"), Economy.COSTS.get(project.get("kind"), {}))

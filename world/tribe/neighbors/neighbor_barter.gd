@@ -28,7 +28,7 @@ static func begin(data: Dictionary, village: Dictionary, selected: Array) -> Dic
 	if selected.size() != 1: return result(false, "neighbor.trade_select_one")
 	var member := resident(village, str(selected[0]))
 	if data.aid.shipments.has(str(selected[0])): return result(false, "neighbor.carriers_busy")
-	if Economy.PlowBinding.bound(village, str(selected[0])) or Economy.EquipmentBinding.bound(village, str(selected[0])) or member.is_empty() or member.get("cargo", "") != "" or member.get("order") != "wait" or member.get("paused_order", "") not in ["", "move", "wait"] or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or member.get("workplace_id", "") != "" or member.get("blocked", false): return result(false, "neighbor.carriers_busy")
+	if Economy.Path.bound(village, str(selected[0])) or Economy.PlowBinding.bound(village, str(selected[0])) or Economy.EquipmentBinding.bound(village, str(selected[0])) or member.is_empty() or member.get("cargo", "") != "" or member.get("order") != "wait" or member.get("paused_order", "") not in ["", "move", "wait"] or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or member.get("workplace_id", "") != "" or member.get("blocked", false): return result(false, "neighbor.carriers_busy")
 	if Home.distance(member.position, village.anchor) > 2.9: return result(false, "neighbor.trade_at_home")
 	if int(village.stock.get("wood", 0)) < 1 or int(data.stock.get("food", 0)) < 1: return result(false, "neighbor.trade_no_stock")
 	if Economy.reserve(village, "food") >= 48: return result(false, "neighbor.trade_no_capacity")
