@@ -1,0 +1,51 @@
+{
+  "archive": "run9-epoch-focused1-originals.tar.gz",
+  "bytes": 4065714,
+  "sha256": "7e09a05ad6e622a0f1a1207f2ab03e4de44b2efa48385ac66e80a2593c70da9c",
+  "files_count": 82,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-focused1-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "d0025c87355d53faed76957aa48f18a4e241113586e6c861e401bccf1c5ec54a",
+      "git_blob_sha": "b0419dcf42aabcb4a4aacfda64460d6b1ebb5e53"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-focused1-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "8313685119d984a8d118ffe628ce4e3d4603910834931004d7b305eb70e43050",
+      "git_blob_sha": "e3a42f39dac4d04ab0ec11aca4652eeb2713e81a"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-focused1-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "a7f97f04d541c373928882e1f6388eb703dbff16b2cde3ce1ae1f365e1e76b59",
+      "git_blob_sha": "6784c76cc2d3965e688e16e92c4941f18cb19cd1"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-focused1-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "385d6d068790f8541e5528466b9e3dac70a290e683c503b2abb0dd2bf587812c",
+      "git_blob_sha": "2d00b08e6783e3124c4dc245538186cdefd7cfc8"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-focused1-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "b11edbd7353ea822312967b1e383b93a42f74c67634b134f1a028c2826c4e20a",
+      "git_blob_sha": "5e349553c3e2c4e9b274c15a73e575de66b1aea3"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-focused1-originals-parts/part-06.bin",
+      "bytes": 565714,
+      "sha256": "5074c7dc0fecfbc92c13d4a2330af5e6d598c539c7e066076e031d12ed2022ca",
+      "git_blob_sha": "fd848b64ee5ba2eb537d5bd90c18aea893be2ef1"
+    }
+  ],
+  "scope": "M7-EPOCH-ENTRY UNITS+save/formatscope ONLY. Focused1selectionnegativeunknownnames/noengine;focused2importduplicateadapternegative rawc92fea9f;focused3import7.092/art4.127+11of12testsPASS, newhandofftestfixtureboundhandler-before-paidbuildFAIL;focused4ALL12FachPASS/import7.184/art4.129 stable/reusable10087physical. No actualphase2world/Native/hardwareclaim."
+}

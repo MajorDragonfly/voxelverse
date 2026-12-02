@@ -1,0 +1,11 @@
+# M7-EPOCH-ENTRY RUN9 focused original evidence
+
+M7-EPOCH-ENTRY UNITS+save/formatscope ONLY. Focused1selectionnegativeunknownnames/noengine;focused2importduplicateadapternegative rawc92fea9f;focused3import7.092/art4.127+11of12testsPASS, newhandofftestfixtureboundhandler-before-paidbuildFAIL;focused4ALL12FachPASS/import7.184/art4.129 stable/reusable10087physical. No actualphase2world/Native/hardwareclaim.
+
+Focused1:330af0/dd633/e6ba selectionunknown civilization_contract_test,local_path_test,work_snapshot_test; no engine checks launched. Focused2:same source importFAIL rawSHA c92fea9f5aefdcd8390638164f753d5952829dd9e5301cbcf7b79524a7e8cc6b duplicateadapter error. Focused3:3e2aef/6cc403/3cfd import7.092/art4.127+11of12PASS, newmedievalhandofffixtureboundhandler-before-paidbuildFAIL; raw8caf0530506e9d0e25cd0055225267a0bda76c9ccb60a6e559e9bd6362690203. Originalnegatives retained distinct and unmodified.
+
+Focused4actualALL12PASS/import7.184/art4.129 localbd1d4d3d2babaf247da58d42b69e280d46678228/publicdb711alias/sourceSHA7d75e409003ab804e2bf9d7d44ed703e734a503817335a54eb2f1e8fddf1303c. Tree6a3b1928846b62423a6aab1399da721c6e2887c6;10087physical. This is unit+formatproof, not actualphase2world/hardwareacceptance. Fixturecorrectiondoesnotweakenproductionguards.
+
+Fullresults/logs/sourceboundaryinventories/4hosts and preparedcore/UI/save smalldirs retained. Preparedhandoffs are not independenttestexecution. No epochworktree/sourceassets/.godot duplicate. AllactualrecordedcheckSHA/permemberSHA verified, originalbytesunchanged atpackaging.
+
+Concatenate part-01.bin through part-06.bin numerically; verify gzip tar 4065714bytes/SHA2567e09a05ad6e622a0f1a1207f2ab03e4de44b2efa48385ac66e80a2593c70da9c before extraction. 82members. PerpartSHA256/GitSHA in parts-manifest.json; fullmemberchecksums in originals-manifest.json. All6cloudreturnGitSHAs matchedpreparedSHAs. Noengine/ref/queue/sourcechanges.
