@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "task_id": "USER-0007",
+  "recorded_at": "2026-12-02T09:11:23Z",
+  "local_commit": "7602a8d185ace92a7f11e8d771f0086330da862c",
+  "public_commit": "677e2e5553284c30ab867aca7491ff78e6009183",
+  "tree": "edc230cb9ce97eca8fc01710849629a1d735dca4",
+  "passed": true,
+  "seconds": 317.346,
+  "timeout_seconds": 420,
+  "exit_code": 0,
+  "log_sha256": "4e7a44972b5d3f909d0c8a7ba0591d366b32a64b0433c9eb0a31ab7662eb090f",
+  "source_sha256": "06020ae4c4a3d5bdb85b1fbb31d979fd534af566e482947573df8aa13ecfd5c4",
+  "source_stable": true,
+  "reusable": true,
+  "scope": "Genuine partial-save fresh-process restart, navigation, eight physical plow cells, DE/EN views, completed save, future-primary refusal, compatible completed read and exact work/receipt/material comparison. Only redundant second spherical scene construction removed."
+}

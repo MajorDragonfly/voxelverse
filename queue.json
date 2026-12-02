@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 304,
+  "revision": 305,
   "paused": false,
   "intake_since_utc": "2026-12-02T08:55:24Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
       "pr": 303,
-      "checkpoint": "M7/D4: current62dccb CI artifact proves successful physical warm+cold work then redundant reload timeout. Test-only candidate7602a8d process now PASS315.235, but source provenance intentionally rejects because commit/tree changed during run although exact file manifest remained identical. Original log archived; one clean fixed-commit targeted run next. Product code/guards/materials/deadlines unchanged. Path-length read-only diagnostic prepared independently.",
+      "checkpoint": "M7/D4 PR301: exact CI timeout artifact proved real warm+cold plow passed before redundant second world load. Test-only public677e2e/treeedc230 clean targeted field_plow_world PASS317.346/420, stable reusable source; product runtime/guards/materials unchanged. PR CI pending. M7 path endpoints3.912m but public build returns PATH_LENGTH; read-only raw/projected/ground route diagnostic prepared next.",
       "blocker": null,
-      "updated_at": "2026-12-02T09:06:30Z",
+      "updated_at": "2026-12-02T09:11:23Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -58,7 +58,8 @@
         "https://github.com/MajorDragonfly/voxelverse/pull/300",
         "https://github.com/MajorDragonfly/voxelverse/pull/301",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46779593975",
-        "https://github.com/MajorDragonfly/voxelverse/pull/303"
+        "https://github.com/MajorDragonfly/voxelverse/pull/303",
+        "https://github.com/MajorDragonfly/voxelverse/commit/677e2e5553284c30ab867aca7491ff78e6009183"
       ],
       "stages": [
         {
@@ -4874,7 +4875,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Finish PR301 test-only candidate7602a8d targeted fixed420 run, publish only if passing and reuse CI. In parallel finish read-only M7 path raw-route/projected-length/sections diagnosis; keep12m/materials/guards. Then concrete path fix/actual paid section/save-cold. Full M7/M8-M10/realPC remain open.",
+        "next_step": "Run exact read-only M7 PATH_LENGTH geometry diagnostic against verified quarry profile9a99 and PR303 local247/treeb5a0. Use measured branch for concrete fix retaining12m/materials/guards; then actual paid section/save/cold. Reuse PR301 CI head677e2e; integrate only after four current gates/reviews.",
         "pr": 303,
         "field1_reader4": {
           "passed": true,
@@ -4941,10 +4942,10 @@
       "integration_candidates": [
         {
           "pr": 301,
-          "head": "62dccb0204183edb046a624f32525d3b8bf773c3",
-          "local_head": "e4369af8b67d7e15698b1ae6a3b0e43e488823b8",
-          "tree": "1db049e57f7995ce10bec9833b8122554817fe98",
-          "status": "Current62dccb Source6 failed only outer420 timeout after successful physical warm+cold work; exact artifact secured. Test-only candidate7602a8d running targeted fixed420 check; no product fix or retry claim.",
+          "head": "677e2e5553284c30ab867aca7491ff78e6009183",
+          "local_head": "7602a8d185ace92a7f11e8d771f0086330da862c",
+          "tree": "edc230cb9ce97eca8fc01710849629a1d735dca4",
+          "status": "Published test-only head677e2e/treeedc230 after clean targeted field_plow_world PASS317.346/420, source stable/reusable. Physical/product runtime unchanged; new PR CI pending.",
           "ci_failure": {
             "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
             "tested_merge": "e825c1bff5ba32fd3566ea9460028db40826c8e4",
@@ -4960,7 +4961,7 @@
             "fingerprint": "No actual partial plow work BEFORE weatherprobe; PLOW_GROUND; then secondary restoredweather0→0 assertion. PLOW_GROUND conflatesfloor/settle/blade/drawbar/targetdry; NOTevidenceofwetweather. Needread-onlytelemetrysubcausebeforeholdresetscell. No unchangedCIretry/timeoutwaiver.",
             "originals": "history/USER-0007/d4/run9/current5b-ci-source6-originals"
           },
-          "next_step": "Run one clean targeted field_plow_world_test on fixed candidate7602a8d/treeedc230; no source mutation during boundary. Publish only on reusable PASS.",
+          "next_step": "Reuse PR301 CI for public head677e2e; require all four current official gates and resolved reviews. Run independent read-only M7 PATH_LENGTH geometry diagnostic now.",
           "controlled_retry": {
             "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
             "workflow": 46810721071,
@@ -5005,34 +5006,23 @@
             "fingerprint": "warmNoPartial/PLOW_GROUND beforeweather; outer420.144/124; coldload42.972/nav7.085/actualwork53.760 afterlatewarmtitle363.258. No deadawait/60-90-150deadlineproof; no unchangedretry."
           },
           "ci": {
-            "head": "62dccb0204183edb046a624f32525d3b8bf773c3",
-            "workflow": 46839940638,
-            "source6_job": 143318143740,
-            "status": "failed_timeout_after_successful_physical_cold_continuation",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46839940638",
-            "artifact": 15587480659,
-            "artifact_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46839940638/artifacts/15587480659",
-            "artifact_zip_sha256": "d018abc49ddec632da8e3c50576c1fd2ca84a680918bcd43136c3f6728d91ec5",
-            "tested_merge": "ff1b68e4df2c4c12314bb83ea3a16609f0225bfa",
-            "seconds": 420.23,
-            "exit_code": 124,
-            "diagnosis": "Warm reached child at288.920s; cold genuine partial-load/navigation/eight physical cells/views/future protection reached completed second-load begin111.348s. Only19.96s remained; first cold world load needed41.306s. No failed ground guard and no product/runtime failure observed.",
+            "head": "677e2e5553284c30ab867aca7491ff78e6009183",
+            "status": "triggered_or_pending",
+            "url": "https://github.com/MajorDragonfly/voxelverse/pull/301/checks",
             "test_repair_candidate": {
               "local_commit": "7602a8d185ace92a7f11e8d771f0086330da862c",
+              "public_commit": "677e2e5553284c30ab867aca7491ff78e6009183",
               "tree": "edc230cb9ce97eca8fc01710849629a1d735dca4",
-              "status": "process_passed_315.235_but_provenance_invalid_due_commit_boundary_change",
-              "scope": "Keep fresh-process partial load/physical continuation/eight cells/save/future protection/material+receipt comparison; replace redundant second sphere construction with direct completed imported campaign-record comparison. Production/runtime/guards/materials/deadlines unchanged.",
-              "first_targeted": {
-                "process_passed": true,
-                "seconds": 315.235,
+              "scope": "Fresh-process partial load/physical continuation/eight cells/save/future protection/material+receipt comparison retained; redundant second sphere construction replaced by direct completed imported campaign-record comparison. Production/runtime/guards/materials/deadlines unchanged.",
+              "targeted": {
+                "passed": true,
+                "seconds": 317.346,
+                "timeout_seconds": 420,
                 "exit_code": 0,
-                "log_sha256": "f23c3572d0a2b4fb004ec774cfa034c78193b8e9415f50d2817bf1cc31c8bc6c",
-                "source_bytes_sha256": "06020ae4c4a3d5bdb85b1fbb31d979fd534af566e482947573df8aa13ecfd5c4",
-                "start_commit": "62dccb0204183edb046a624f32525d3b8bf773c3",
-                "end_commit": "7602a8d185ace92a7f11e8d771f0086330da862c",
-                "source_files_identical": true,
-                "reusable": false,
-                "reason": "Commit/tree/index changed while the already-running source boundary was active; exact file manifest hash identical. Preserve as invalid proof; one clean fixed-commit targeted run required."
+                "log_sha256": "4e7a44972b5d3f909d0c8a7ba0591d366b32a64b0433c9eb0a31ab7662eb090f",
+                "source_sha256": "06020ae4c4a3d5bdb85b1fbb31d979fd534af566e482947573df8aa13ecfd5c4",
+                "source_stable": true,
+                "reusable": true
               }
             }
           }
@@ -5097,7 +5087,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run10-85h04rrf",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T09:06:30Z",
+    "updated_at": "2026-12-02T09:11:23Z",
     "last_projection_revision": 298,
     "last_projection_head": "0c6b11406bfd96e604598722df38fa354d2141b8",
     "last_projection_at": "2026-12-02T07:43:30Z",
@@ -5108,8 +5098,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T09:06:30Z",
-      "next_step": "Run one clean targeted field_plow_world_test on fixed candidate7602a8d/treeedc230; no source mutation during boundary. Publish only on reusable PASS. Then run prepared read-only M7 PATH_LENGTH geometry diagnostic under heavy locks."
+      "at": "2026-12-02T09:11:23Z",
+      "next_step": "Run exact read-only M7 PATH_LENGTH geometry diagnostic against verified quarry profile9a99 and PR303 local247/treeb5a0. Use measured branch for concrete fix retaining12m/materials/guards; then actual paid section/save/cold. Reuse PR301 CI head677e2e; integrate only after four current gates/reviews."
     }
   }
 }
