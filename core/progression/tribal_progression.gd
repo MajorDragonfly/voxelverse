@@ -112,7 +112,9 @@ func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dict
 	for candidate: Dictionary in after["members"]:
 		if candidate["id"] == actor_id:
 			member = candidate
-	if previous.is_empty() or member.is_empty() or previous["order"] == "wait":
+	if previous.is_empty() or member.is_empty():
+		return rejected
+	if previous["order"] == "wait" and not _plow_meal(before, after, previous, member, actor_id):
 		return rejected
 	var id: String = after["id"]
 	var entry: Dictionary = data["villages"].get(id, {})
@@ -216,6 +218,20 @@ func observe_neighbor(before: Dictionary, after: Dictionary, village: Dictionary
 	result["changed"] = true
 	result["rewards"].append({"ok": true, "phase": 1, "track": "social", "amount": 3, "outcome": "neighbor_help", "available": wallet()["available"]["social"]})
 	return result
+
+## Waiting is still ineligible work. Only an active, unchanged plow pair's
+## completed warehouse meal may use the ordinary meal evidence below.
+static func _plow_meal(before: Dictionary, after: Dictionary, previous: Dictionary, member: Dictionary, actor_id: String) -> bool:
+	if not Tribe.Field.PlowBinding.active(before, actor_id) or not Tribe.Field.PlowBinding.active(after, actor_id):
+		return false
+	var old_pair: Dictionary = Tribe.Field.PlowBinding.draught(before)
+	var pair: Dictionary = Tribe.Field.PlowBinding.draught(after)
+	return old_pair.animal_id == pair.animal_id and old_pair.handler_id == pair.handler_id \
+		and member.order == "wait" and previous.stage == "meal" and member.stage == "outbound" \
+		and previous.cargo == "" and member.cargo == "" \
+		and Tribe.Home.distance(previous.position, before.anchor) <= 3.0 and Tribe.Home.distance(member.position, after.anchor) <= 3.0 \
+		and int(after.meals) == int(before.meals) + 1 and _food(after) == _food(before) - 1 \
+		and float(member.hunger) > float(previous.hunger)
 
 static func _food(village: Dictionary) -> int:
 	return int(village["stock"].get("food", 0)) + int(village["stock"].get("milk", 0)) + int(village["stock"].get("eggs", 0))

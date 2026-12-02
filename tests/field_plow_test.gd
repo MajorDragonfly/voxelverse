@@ -183,6 +183,8 @@ func _run() -> void:
 	var snapshot: Dictionary = Work.snapshot(data, resident)
 	Work.step(data, resident, 1.0, 1.0, [], proof)
 	_expect(Field.total_work(data) > before and Field.total_work(snapshot) == before, "Real dual-actor sweep did not advance or mutated before-image")
+	var soil_reward: Dictionary = Progress.new().observe(snapshot, data, resident.id, fixture.body, fixture.campaign, 1)
+	_expect(not soil_reward.changed and soil_reward.rewards.is_empty(), "Waiting-order plow soil earned tribal progression")
 	# Resume rechecks the saved pair without pretending an old blockage vanished.
 	_expect(Plow.command(data, _plow_request(data, resident, "pause"), context).ok, "Cannot pause existing joint work")
 	resident.blocked = true
@@ -219,7 +221,28 @@ func _run() -> void:
 	_expect(data.stock.water == water - 1 and data.economy.drinks == drinks + 1 and resident.hydration > 10.0 and resident.stage == "outbound" and Field.total_work(data) == needs_work, "Arrived handler did not drink exactly once without soil credit")
 	Work.step(data, resident, 1.0, 1.0, [])
 	_expect(data.stock.water == water - 1 and data.economy.drinks == drinks + 1, "Completed drink was consumed twice")
-	_harvest(data, data.members[2], "food", 1)
+	# Observe real shared deliveries, then ordinary meals for the other residents.
+	var meal_progress := Progress.new()
+	for worker_index: int in [0, 0, 2]:
+		var worker: Dictionary = data.members[worker_index]
+		worker.order = "food"
+		worker.position = data.deposits.food.position.duplicate(true)
+		Work.step(data, worker, 3.0, 1.0, [])
+		_expect(worker.cargo == "food", "Meal evidence fixture did not pick up real food")
+		worker.position = data.anchor.duplicate(true)
+		var delivery_before: Dictionary = Work.snapshot(data, worker)
+		Work.step(data, worker, 0.1, 1.0, [])
+		meal_progress.observe(delivery_before, data, worker.id, fixture.body, fixture.campaign, 1)
+	for worker_index: int in [0, 2]:
+		var worker: Dictionary = data.members[worker_index]
+		worker.hunger = 10.0
+		worker.hydration = 100.0
+		Work.prepare(data, worker, 0.25)
+		var ordinary_before: Dictionary = Work.snapshot(data, worker)
+		Work.step(data, worker, 1.0, 1.0, [])
+		meal_progress.observe(ordinary_before, data, worker.id, fixture.body, fixture.campaign, 1)
+		worker.order = "wait"
+	_expect(meal_progress.data.villages[data.id].fed.size() == 2 and not meal_progress.data.awards.has("shared_meals"), "Ordinary meal observations lost shared-delivery evidence")
 	resident.hunger = 10.0
 	resident.hydration = 100.0
 	var food: int = int(data.stock.food)
@@ -229,10 +252,19 @@ func _run() -> void:
 	Work.step(data, resident, 1.0, 1.0, [])
 	_expect(resident.stage == "meal" and data.stock.food == food and data.meals == meals, "Meal was missing or consumed away from storage")
 	resident.position = data.anchor.duplicate(true)
+	var meal_before: Dictionary = Work.snapshot(data, resident)
 	Work.step(data, resident, 1.0, 1.0, [])
 	_expect(data.stock.food == food - 1 and data.meals == meals + 1 and resident.hunger > 10.0 and resident.stage == "outbound" and Field.total_work(data) == needs_work, "Arrived handler did not eat exactly once without soil credit")
+	var meal_reward: Dictionary = meal_progress.observe(meal_before, data, resident.id, fixture.body, fixture.campaign, 1)
+	_expect(meal_reward.changed and meal_reward.rewards.size() == 1 and meal_reward.rewards[0].outcome == "shared_meals" and meal_progress.data.villages[data.id].fed.has(resident.id), "Active waiting-order handler's real meal did not complete normal shared meals")
+	var replay: Dictionary = meal_progress.observe(meal_before, data, resident.id, fixture.body, fixture.campaign, 1)
+	_expect(not replay.changed and replay.rewards.is_empty(), "Replayed plow meal earned progression twice")
 	Work.step(data, resident, 1.0, 1.0, [])
 	_expect(data.stock.food == food - 1 and data.meals == meals + 1, "Completed meal was consumed twice")
+	var idle_before: Dictionary = Work.snapshot(data, data.members[0])
+	Work.step(data, data.members[0], 1.0, 1.0, [])
+	var idle_reward: Dictionary = meal_progress.observe(idle_before, data, data.members[0].id, fixture.body, fixture.campaign, 1)
+	_expect(not idle_reward.changed and idle_reward.rewards.is_empty(), "Ordinary waiting earned meal progression")
 	fixture.plow_food_baseline = {"remaining": data.deposits.food.remaining, "grown": data.grown, "stock": data.stock.food}
 	var invalid: Dictionary = data.duplicate(true)
 	invalid[Field.FIELD].plow_receipt.recipe_revision = 2
