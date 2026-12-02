@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 245,
+  "revision": 246,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
       "head_sha": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
       "pr": null,
-      "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13focusedFachPASS; genuineSave9→10+separatecold7.205PASS. NEW D4current5b0aba/localb852/Tree9d9c/source9670380b actualfullnative355.357/420PASS all8paidcells/weather/freeworker/rollback/cold/reload/fourfreshDEEN. ActualfrozenField1reader4.443/120PASScompatiblebackupFIRST/newerprimaryrefusal0protectedimport/bytepreservation/full2375profileimmutable. Fullneworiginalarchivesbeingbound; current5bCIstillrunning, no merge. Path302aeactualnative190.387+Village7reader3.622PASS; integrationdepends301. NextgenuineM6publicwell/foodwater/twohuts frompreservedSave10profile; partialonly untilsixearnedfacts+phase2confirmed/coldproof. USER5actualPC167 andM10remainopen.",
+      "checkpoint": "M7-EPOCH-ENTRY current9e9039/local7d8c/Tree57d63/source8e5:13FachPASS; actualgenuineSave9→10+separatecold7.205PASS. NewD4PR3015b0aba exactnative355.357/420andfrozenField1reader4.443/120PASS, fulloriginalarchivesbound; currentofficial2gatesgreen/remainingCIpending, nomerge. Path302aeactualnative190.387+reader3.622PASS, depends301/retarget/newgates. GenuineM6Earn1publicwell+water6saved/enginePASS butoriginalwrapperKeyErrorpreservedandrecoveredwithoutengine. Earn2coldcontinuedfullprofileactual258.891/420EXIT0/partial: well+TWOpaidphysicallybuilthuts, food12water12, source/cache/originalprofileunchanged, protectedpaid8field/D2retained. Pythonwrapperversionuncertaintyexplicit, actualGDstable/3speed/engineproof separate. Nextgenuineprofessions/gardenregrowth/neighbor/allresident180ssupply; sixfacts/visibleconfirmedphase2+coldstillOPEN. USER5PC167/M10unchanged.",
       "blocker": null,
-      "updated_at": "2026-12-02T04:58:24Z",
+      "updated_at": "2026-12-02T05:06:20Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -3304,13 +3304,54 @@
             "scope": "Recovery from actual original raw engine success, saved partial primary, complete retained profile, immutable inputs/cache, exact historical start/end source contents and fresh physical/Git checks. Original wrapper DID fail after engine completion. No rerun, no invented historical SourceRun observation summary, no complete M6/phase2/fullM7 acceptance."
           }
         },
-        "m6_earning2_in_progress": {
-          "source_head": "9e90393c42b82128e42a753cbaa7a19c5115d85e",
-          "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
-          "status": "Actualengineinprogress; coldloadedgenuineEarn1profile; publicspeed3/Engine1marker, actualfood12water12, firsthutbuilt/saved; secondpaidmaterialsready. OutcomeUNVERIFIEDuntilend.",
-          "helper_sha256": "fc55245eef4fe0e33c8f7c53bd3b12edde47604acc8bb393b42f874ab81e9850",
-          "wrapper_provenance_limitation": "Pythonrunnerfinalwrite05:01:43.423857Z afterouterhoststart05:01:34.352067Z/runstart05:01:36.643327Z. ActualexecutedPYversionuncertain; endhashc0649doesNOTproveexecutedversion. GDstable04:59:29.891057Z beforestart; source/helper/engineevidenceindependent. Preservealloriginals.",
-          "next": "Finishreal2ndhut; thenactualM6professions/gardenregrowth/neighbor/supply throughpubliccommandsandcoldcheckpoints."
+        "m6_earning2": {
+          "passed": true,
+          "status": "partial_checkpoint",
+          "exit_code": 0,
+          "wall_seconds": 258.891,
+          "timeout_seconds": 420,
+          "native": false,
+          "log_sha256": "9dd4eaec96bd305e24daa6917010fe9f20866f443dd596b4581d39c56734018c",
+          "errors": false,
+          "foreign_godot_observed": false,
+          "actual_saved_state": {
+            "slot": "/workspace/scratch/c2e0ac7bb64f/run9-epoch-earn2/isolated-user/xdg_data_home/godot/app_userdata/Voxelverse/saves/slot_d4_plow_checkpoint.json",
+            "sha256": "715479a73a5f1c98e42b6af2b033d8d3692c98bcb73291bc075e410a60c2f545",
+            "schema": 10,
+            "phase": 1,
+            "well_built": true,
+            "huts": 2,
+            "project": {},
+            "protected_paid_field_and_d2": true
+          },
+          "actual_public_speed": [
+            {
+              "campaign_time_scale": 3,
+              "engine_time_scale": 1
+            }
+          ],
+          "input_manifest_sha256": "25deab3402ac06e310f68350bab82d64fcd307292d3a84254c73c05ed929cba2",
+          "probe_sha256": "fc55245eef4fe0e33c8f7c53bd3b12edde47604acc8bb393b42f874ab81e9850",
+          "all_tracked_physical_after": true,
+          "original_profile_unchanged": true,
+          "imported_cache_unchanged": true,
+          "source_identity": {
+            "start": {
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "file_count": 10089
+            },
+            "end": {
+              "commit": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
+              "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
+              "source_sha256": "8e5aae96ef11b33ef66f178efd25dbbb0eb52c999789dea964324cedf53341ca",
+              "file_count": 10089
+            }
+          },
+          "source_reusable": true,
+          "wrapper_provenance_limitation": "Final on-disk SHA c0649d2ff9fec664c9193adbc13cce3badb0b99d082c1ca20a8892a5ffe857fc is NOT exactexecutedversionproof: runnerwritten05:01:43.423857Z afterhoststart05:01:34.352067Z. ActualGD unchangedbeforestart fc55245e; engine/helper/sourceproof separate. Originalssaved.",
+          "scope": "Genuinepartialwell+twohuts/food12water12afterrealcoldload/public3speed/materialtrips/paidconstruction/commonSave10, retainedpaid8field/D2. Noall-six/phase2/M7complete/native/targetPCacceptance."
         }
       },
       "native_counterexample": {
@@ -3363,7 +3404,7 @@
         "local_head": "7d8c885e1197d6b2d613f5289d0617e29227d2e5",
         "tree": "57d63d018b3a1a884802dfd97621c9279871a8d0",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Genuinewellbuilt/water6saved; preservefirstwrapperKeyErrorand reconstructexactnonengine receipt; nextcoldcontinueactualSaved10atvalidpublic3speedtofoodwater/twohuts. Sixfacts/phase2stillopen."
+        "next_step": "ColdloadgenuineEarn2fullSaved10 withactualwell+2huts/food12water12; legitimatecompletedplowdetachforhandlercare, realrenewableprofessions/gardenregrowth/neighboraid/180ssupply; sharedcheckpointandonlyactualall6facts. Thenvisiblefreshconfirmationandphase2coldproductiveplay."
       },
       "integration_candidates": [
         {
@@ -3433,7 +3474,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:05:02Z",
+    "updated_at": "2026-12-02T05:06:20Z",
     "last_projection_revision": 205
   }
 }
