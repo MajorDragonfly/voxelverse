@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "scope": "Actual furrow-save prerequisite checks ONLY. Fresh import7.466/art5.752 and five affected consumers PASS. field_plow_test log records188checks plus nested4coldchecks, not195. No Native/probe4/full308-main acceptance.",
+  "actual_run": {
+    "passed": true,
+    "source": {
+      "schema": 1,
+      "start": {
+        "available": true,
+        "commit": "58882e9cfddbf59cdf4b71f10318b967e91ab46c",
+        "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+        "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+        "complete": true,
+        "file_count": 10065,
+        "bytes": 922227848,
+        "bytes_hashed": 922227848,
+        "seconds": 9.1816
+      },
+      "end": {
+        "available": true,
+        "commit": "58882e9cfddbf59cdf4b71f10318b967e91ab46c",
+        "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+        "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+        "complete": true,
+        "file_count": 10065,
+        "bytes": 922227848,
+        "bytes_hashed": 922227848,
+        "seconds": 1.2559
+      },
+      "status": "stable",
+      "reusable": true,
+      "manifests": {
+        "start": {
+          "path": "source-files-start.jsonl",
+          "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+        },
+        "end": {
+          "path": "source-files-end.jsonl",
+          "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+        }
+      },
+      "observations": [
+        {
+          "after": "import",
+          "source": {
+            "available": true,
+            "commit": "58882e9cfddbf59cdf4b71f10318b967e91ab46c",
+            "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+            "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+            "complete": true,
+            "file_count": 10065,
+            "bytes": 922227848,
+            "bytes_hashed": 922227848,
+            "seconds": 1.3068
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        },
+        {
+          "after": "focused",
+          "source": {
+            "available": true,
+            "commit": "58882e9cfddbf59cdf4b71f10318b967e91ab46c",
+            "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+            "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+            "complete": true,
+            "file_count": 10065,
+            "bytes": 922227848,
+            "bytes_hashed": 922227848,
+            "seconds": 1.3365
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        },
+        {
+          "after": "focused field acceptance finished",
+          "source": {
+            "available": true,
+            "commit": "58882e9cfddbf59cdf4b71f10318b967e91ab46c",
+            "tree": "2d65b56de711ed83b30c8d2650e40799bdbdd190",
+            "tracked_worktree_dirty": false,
+            "index_sha256": "132df1f86387d606880697fdaedcde89e9317174d896114aae91204c7bdd8eab",
+            "source_sha256": "a5effcf47c9fa4bf06ba749dc913e1ca35395df33f3f8c07e5d0a45a0cd7c8d1",
+            "complete": true,
+            "file_count": 10065,
+            "bytes": 922227848,
+            "bytes_hashed": 922227848,
+            "seconds": 1.2559
+          },
+          "changes": [],
+          "git_changes": [],
+          "status": "unchanged"
+        }
+      ],
+      "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+    },
+    "phases": [
+      {
+        "phase": "import",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common/tools/validate_godot.py",
+          "--godot",
+          "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+          "--project",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common",
+          "--skip-main",
+          "--tests",
+          "--output",
+          "/workspace/scratch/c2e0ac7bb64f/run6-plow-furrow-save-focused/import"
+        ],
+        "started_unix": 1796170885.131287,
+        "owned_process_group": 58,
+        "exit_code": 0,
+        "ended_unix": 1796170904.524779,
+        "inner_passed": true,
+        "inner_source_reusable": true,
+        "passed": true
+      },
+      {
+        "phase": "focused",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common/tools/validate_godot.py",
+          "--godot",
+          "/workspace/scratch/c2e0ac7bb64f/run3-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64",
+          "--project",
+          "/workspace/scratch/c2e0ac7bb64f/run6-recovered-common",
+          "--skip-main",
+          "--skip-import",
+          "--tests",
+          "field_plow_test",
+          "cultivated_field_test",
+          "save_participants_test",
+          "village_work_snapshot_test",
+          "save_slots_test",
+          "--output",
+          "/workspace/scratch/c2e0ac7bb64f/run6-plow-furrow-save-focused/focused"
+        ],
+        "started_unix": 1796170905.8404303,
+        "owned_process_group": 923,
+        "exit_code": 0,
+        "ended_unix": 1796170942.1122677,
+        "inner_passed": true,
+        "inner_source_reusable": true,
+        "passed": true
+      }
+    ],
+    "tests": [
+      "field_plow_test",
+      "cultivated_field_test",
+      "save_participants_test",
+      "village_work_snapshot_test",
+      "save_slots_test"
+    ],
+    "wrapper_sha256": "49db4e4caa5af2aac5ab5f0777384543d2ef0dd5dbddf1493148d55fb7d300fc",
+    "scope": "Original180s fresh import/art120s once, then explicit registered shared-work/save/migration/collection/equipment consumers with original runner deadlines. Full conservative308-test/main plan remains integration work."
+  },
+  "field_plow_test_reported_counts": [
+    "4",
+    "188"
+  ],
+  "source_copy_scope": "All actual outputs/logs/host/source-proof/restoration/wrapper retained; bulk source/.godot excluded. Probe4 excluded and untouched.",
+  "files": [
+    {
+      "path": "run6-furrow-save-source-proof/physical-restoration.json",
+      "bytes": 1464208,
+      "sha256": "9603c99293f8ef4db9bc6ec4dc7945f0f8e69d1cb72a73ad5e493a4db720a462"
+    },
+    {
+      "path": "run6-furrow-save-source-proof/run-start.json",
+      "bytes": 681,
+      "sha256": "0e49e9fed192d4737675a4d2fb46dbfce4e819ccfad66df096e6c04aa9f135ee"
+    },
+    {
+      "path": "run6-furrow-save-source-proof/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-furrow-save-source-proof/source-physical-summary.json",
+      "bytes": 582,
+      "sha256": "c8e896afd902f6fe0efb06542742e65f92771d9f38a40641d95fb99e52aa3233"
+    },
+    {
+      "path": "run6-plow-focused.py",
+      "bytes": 4344,
+      "sha256": "49db4e4caa5af2aac5ab5f0777384543d2ef0dd5dbddf1493148d55fb7d300fc"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/contracts.json",
+      "bytes": 3869,
+      "sha256": "448c742828b85fba7aacc1b9acc7c56ac25c11b5d115324476191f5deb829a0f"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/cultivated_field_test.log",
+      "bytes": 20536,
+      "sha256": "c666804ed58cb6d9c3f43efd92a16ecda0038a25069d9e9e0da954dd2376e0ab"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/field_plow_test.log",
+      "bytes": 18325,
+      "sha256": "1e53b9433967246a0104367659c6bd55b65c257f6ce41d0f50683e99c3d79a68"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/results.json",
+      "bytes": 12883,
+      "sha256": "754861f4fca690febb94345f3c2065e33da8c54fafb0e9e084bcafd5106a4e6c"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/run-owner.json",
+      "bytes": 47,
+      "sha256": "58eb5039e1a27e8f350fbc5b9a019b8801bda7883292ee4fc5d2ab64eb4430f4"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/run-start.json",
+      "bytes": 681,
+      "sha256": "cae5d24caae88775842e0ad2f314f741a4882376614c95e0d449c35c6f1fc510"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/save_participants_test.log",
+      "bytes": 36220,
+      "sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/save_slots_test.log",
+      "bytes": 21054,
+      "sha256": "b2efcb72d493a3a66d16ada79387722f1549c5e70104622705c3b3f507bedc39"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/source_contracts.log",
+      "bytes": 168,
+      "sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused/village_work_snapshot_test.log",
+      "bytes": 18421,
+      "sha256": "6e9d287d42118f48925b2ac636a8478f73b4c9a12fbefbfc69646c2b05cd0249"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/focused-helper.log",
+      "bytes": 3838,
+      "sha256": "4acd79d6ca9426da694509a4df7cf414c0af2f4d27540ceb24c138894ae3169f"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/contracts.json",
+      "bytes": 3869,
+      "sha256": "448c742828b85fba7aacc1b9acc7c56ac25c11b5d115324476191f5deb829a0f"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/import.log",
+      "bytes": 27550,
+      "sha256": "bfb8266d79403e5ea40181a99fb0fd4601a4e6b51b7b86df39cd376867c911b1"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/results.json",
+      "bytes": 8213,
+      "sha256": "26da8bb1775594eaeee7a836a87ff703a21d88daec544a47dbf22366eaa5d163"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/run-owner.json",
+      "bytes": 47,
+      "sha256": "e1dbd78cb30e7f6ddee9a7942f898cc0d77d59c2496279b309c25945a20dfca6"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/run-start.json",
+      "bytes": 680,
+      "sha256": "a5585d8c4b47a2f0c7aab9c2390bf7b8aacc896cda2d40fd6e7e8c470d143fb3"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import/source_contracts.log",
+      "bytes": 168,
+      "sha256": "806061d93f46f28ed1f75ab5ab77e9b32503149c0dfec540033790dc00b1d9f3"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/import-helper.log",
+      "bytes": 1916,
+      "sha256": "da1155abf54c4224e579b4b82503adcb50673ba7318b1e5f63962377627861af"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/manifest.json",
+      "bytes": 6095,
+      "sha256": "40ce77254396a6c708a294639ad1d22a752f580e14200061ce544b22b03c3b4f"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/run-start.json",
+      "bytes": 681,
+      "sha256": "db77471d56441e44d961bbe975923e0160b719a269612c2dab1a4a5c444e902e"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/source-files-end.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused/source-files-start.jsonl",
+      "bytes": 2125425,
+      "sha256": "a234d057685fff2a3112e7f1f49d58100b414fbb93c15e734333413607167338"
+    },
+    {
+      "path": "run6-plow-furrow-save-focused-host.jsonl",
+      "bytes": 97888,
+      "sha256": "24c69720983de289c1238a4cf703475215768ddc64dfffd548192bf84cbc8493"
+    }
+  ]
+}

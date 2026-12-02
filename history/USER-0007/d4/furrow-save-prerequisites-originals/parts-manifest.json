@@ -1,0 +1,51 @@
+{
+  "archive": "run6-plow-furrow-save-prerequisites-originals.tar.gz",
+  "bytes": 3685801,
+  "sha256": "9fe92cde18be6e7f785b14dcaf84e8c42540f7e4e90ea0f94db85580d28c3dd4",
+  "files_count": 34,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-furrow-save-prerequisites-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "a0c26c0d0c3683b1e7fa205f4752948d8689f98a10283c69b1354ef10b936bb5",
+      "git_blob_sha": "589ad5954b8ec521d963ed88e54adf33af21e606"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-furrow-save-prerequisites-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "485f3e78bc96da803fc4d8d093212ec28b2eb22521176fb8d6a418fa555556e7",
+      "git_blob_sha": "36702b760d719b135122dba25245905fee0f1952"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-furrow-save-prerequisites-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "efe05e999f42cbb8b3e382a090b4b28ce68f4b083c19852d20ca252e9381c6e5",
+      "git_blob_sha": "9a54ae63129efbfb7a6e04d5aaf24cb545040258"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-furrow-save-prerequisites-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "c9fb471908c3072a350b442d4abe582600bef2cc377675ffa2c86e966812428e",
+      "git_blob_sha": "f59560cfd219b486162ecb6cc5ed271671efb833"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-furrow-save-prerequisites-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "243183b1caa748b3e0e46887be7121257088db9dc338b4c8b4c5623ac7d100a7",
+      "git_blob_sha": "128e627d7581dec1ef6ad64bb32737aac977abf8"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-furrow-save-prerequisites-originals-parts/part-06.bin",
+      "bytes": 185801,
+      "sha256": "518ef69186ec6fe39a92c6462ff3ff4d062d1d7c7e7914a6634ebf7708d994ee",
+      "git_blob_sha": "d1a3941a65af17e1987abc7cb227f4316223d55e"
+    }
+  ],
+  "scope": "Actual furrow-save prerequisite checks ONLY. Fresh import7.466/art5.752 and five affected consumers PASS. field_plow_test log records188checks plus nested4coldchecks, not195. No Native/probe4/full308-main acceptance."
+}
