@@ -1,0 +1,108 @@
+{
+  "archive": "run6-plow-live4-two-cell-save-originals.tar.gz",
+  "bytes": 9527845,
+  "sha256": "42300b0260b4fded059324c7eab00faa03cdd0b7a9c7419a2d23c7f1bfbf5cab",
+  "files_count": 2419,
+  "profile_files": 2406,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "fe80a74af2a3f63c774f33dbc9f30d223e5fdc95984b6ddf031475d4d3418c15",
+      "git_blob_sha": "eb8c2eee57bbaf4dea74b5ef452819f392eb9c17"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "07cc44a1f9093c5ef7a467343d2d4367ce3de1f809ceda03f41a229b4a93ece7",
+      "git_blob_sha": "71d365e3f65b67fdbda9865225affb300d1d45c6"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "39295595afb37009953160ef32b0365a9bfc61cbf37dfa7248bc6143d86753d6",
+      "git_blob_sha": "b0e770b5633b7ebd65125946eec7cae65352317f"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "8ea524965292a31c755fdafaa4ab5eee128e1fb7bef154f598c7575bf85372bf",
+      "git_blob_sha": "e58a20817d4c72755b14714995d0ea34fa7757c7"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "67efb0aee1bfc180b6de7b5bd48309ec0e0f4350fa9156678994e2276b7122cd",
+      "git_blob_sha": "3d349775666d1c57628416e4fc14946ba2039637"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "717a3c840ff4f473c4a2645486160da59fb3e08c5754e818603a33d00041c104",
+      "git_blob_sha": "066d1b07ac389e694419669b7cd35756fc9b8c65"
+    },
+    {
+      "index": 7,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "c7e63f303fb50df4e63b59cc7d8b747066ac13384032ac67924e9734f9a46c51",
+      "git_blob_sha": "656c77a36a62425705511d5f690a74039bdbad7c"
+    },
+    {
+      "index": 8,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "e4b47580393a3a9b6fff6dacb5ca9fdbbfdbb18450150ef266bd1e8d463150b5",
+      "git_blob_sha": "64c1b32e7394108da3232c25c89e83ee1444272a"
+    },
+    {
+      "index": 9,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "87d22f277523700193d377525c397e6d0043708f83bb11cf2b5ca454f1654519",
+      "git_blob_sha": "cf54141cfa098bcd5ff1581ea01000157c0d7d3b"
+    },
+    {
+      "index": 10,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "4a38e63f32a4ff0855583e1263d56b3913105a8442943105eb40923b44f58667",
+      "git_blob_sha": "ccdf132039e17e1ba16cbd9b23bdce6e1cf56614"
+    },
+    {
+      "index": 11,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "b4db909ffebc7877afd2124083c42d1e7c784b8a7ee40ba8f6e19857f8415359",
+      "git_blob_sha": "62ca074ea62f59b2c75c11183895b34769cb2351"
+    },
+    {
+      "index": 12,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "9b3fd6a7e19cb216f62878ecb02b9c135ca1de75bd871f27ac9a34770edb767c",
+      "git_blob_sha": "b8b7e932b33222a6edeeb16405acaa146b31bc29"
+    },
+    {
+      "index": 13,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "cc89570e988c28e89f1df9e033cd28eebc32b10cddf5ae430d15b6c92ce856b5",
+      "git_blob_sha": "289995a239f1b3bd0b21b2dd2ff05adad7827902"
+    },
+    {
+      "index": 14,
+      "path": "run6-plow-live4-two-cell-save-originals-parts/part-14.bin",
+      "bytes": 427845,
+      "sha256": "1e986c6094786349f227972b052bb4cc14f4e5141f3411309831c3fde9d5562e",
+      "git_blob_sha": "0e5a9c34934295dd425605f936d9e298c6df41b4"
+    }
+  ],
+  "scope": "LIVE4 diagnostic physical two-cells + public pause/common SAVE proof ONLY. observedtrue65.505/120exit0;15.033333physics;work[4,0,0,0,4,0,0,0]. No full end-to-end/release/complete Native acceptance."
+}
