@@ -1,0 +1,151 @@
+{
+  "archive": "run9-d4-native3-negative-originals.tar.gz",
+  "bytes": 13726369,
+  "sha256": "8930d9f66f374ed83e1cdd518b3c69a79adc36895b7b107fa33b8617248eb92d",
+  "files_count": 2434,
+  "profile_files": 2381,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-d4-native3-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "03378761eebbeb611be33bda4d4c025b30dd82226054bb67a343deeba92295d4",
+      "git_blob_sha": "4ba8878abbd7a8b2f6f688cb529aa53bcfedeb90"
+    },
+    {
+      "index": 2,
+      "path": "run9-d4-native3-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "65f0ca347699c708fe12866dc6b4c33186468ed9140a7f7fa1d071a3236787f5",
+      "git_blob_sha": "eb323b660b8a5d60d92d2453743411c44976a90d"
+    },
+    {
+      "index": 3,
+      "path": "run9-d4-native3-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "8c2ff4f0441aad1e66d78d9af02ab696c7eb901b1d3b43db31059b659d4764b2",
+      "git_blob_sha": "9dc1aa54f7f8e57e3d0b40f80d53368d4319e318"
+    },
+    {
+      "index": 4,
+      "path": "run9-d4-native3-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "05bb881817e8dccf6256913f0fd49c4618ce4900ab9e0c76cdc797fa0591f48e",
+      "git_blob_sha": "013c7c274424122aea0bc9c485badb568981c1b2"
+    },
+    {
+      "index": 5,
+      "path": "run9-d4-native3-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "cd9a0389f75870b8835f9bcca141af262424d38681a0168c3808907067b1879d",
+      "git_blob_sha": "a53061f6f65ef1d0947be9e8a96f3b0f26658eae"
+    },
+    {
+      "index": 6,
+      "path": "run9-d4-native3-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "74f7a15aea4a0eedd3987d376b24d681225aa706b3763a354394ecaadb570ae5",
+      "git_blob_sha": "49ba2dd6382449949918791be8bc63e9585a1b98"
+    },
+    {
+      "index": 7,
+      "path": "run9-d4-native3-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "0f7909f2888fceb09bfea15b8e5fc6e9b45d1a904b2432c0cec170c943bb8dbb",
+      "git_blob_sha": "44c69d91da71c63e537733ce6f90ee0874ada05d"
+    },
+    {
+      "index": 8,
+      "path": "run9-d4-native3-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "ac361394f6a6df21261a0f11518469e2b5c410a674e8e3219e7bfe55131777e6",
+      "git_blob_sha": "b58711b71f619faecae78a98f12577fe50070b96"
+    },
+    {
+      "index": 9,
+      "path": "run9-d4-native3-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "15875d11b2b57e06674755800d97e00f095212623e3da39c680fa36e22f669a4",
+      "git_blob_sha": "bcc836679bbd194c5c96eb71c4be0727213e0aaf"
+    },
+    {
+      "index": 10,
+      "path": "run9-d4-native3-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "e3f0143c4f5933600da1247cae7225ce50334de7a3f69a9b002181e7adfbca1e",
+      "git_blob_sha": "d6edec330391b22d74436a100fb490ab30870a68"
+    },
+    {
+      "index": 11,
+      "path": "run9-d4-native3-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "de2cef3c0d10877837aab96e55cd88761d6fa11b00d0e50f18915f6fd439c4f8",
+      "git_blob_sha": "7f0897c0fed4a153e61ff149a9e15aae5c5cd07f"
+    },
+    {
+      "index": 12,
+      "path": "run9-d4-native3-negative-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "aadeb1e10cbdce352b2ca52dc4a9f3e43040252341318275e246fbb9b1f6f650",
+      "git_blob_sha": "c4e0dccba485c8f15c82757b7af37822021ba24d"
+    },
+    {
+      "index": 13,
+      "path": "run9-d4-native3-negative-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "2578727adb9db1256c29a8e9249ce87b267caf3a862e536457f9a4dacecf9cdd",
+      "git_blob_sha": "8a2c35a63ec60f543cdad99b5f5aa37a267aa652"
+    },
+    {
+      "index": 14,
+      "path": "run9-d4-native3-negative-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "cb6805d097fddd0da6e183d13d8a322b8cdc4fcad48691313956fd9c31929fc2",
+      "git_blob_sha": "f4db33d202f8b9113e5043dfabe096c8155b9e29"
+    },
+    {
+      "index": 15,
+      "path": "run9-d4-native3-negative-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "d5b6ce69984b2154c2ea236910f15caa87d923da1624d23a6ccb4b6d6a073901",
+      "git_blob_sha": "4d475b7f6183d9385da3dbab15b392d58638f35d"
+    },
+    {
+      "index": 16,
+      "path": "run9-d4-native3-negative-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "11fa8cd2b9d3c7d2b440c84504849fc5c64936324d50fa5458b5ada68aeb594c",
+      "git_blob_sha": "5161c452b9d7fd3ef8dee5e4a8dc9e68a2d5fef7"
+    },
+    {
+      "index": 17,
+      "path": "run9-d4-native3-negative-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "020d5ef7d46a332883973dba1a8dc356966b965fcfa236f7e17655bfc1f98320",
+      "git_blob_sha": "466c04b9fce56de726d241a8e7dde1524a6af611"
+    },
+    {
+      "index": 18,
+      "path": "run9-d4-native3-negative-originals-parts/part-18.bin",
+      "bytes": 700000,
+      "sha256": "893ab2867ba45d049cbec063e08c78e1a94fee7bb98d64a35a45ef7f9d6dce7b",
+      "git_blob_sha": "eb05ae83608f9ca77b49dbf01a23ae9b0fe0320d"
+    },
+    {
+      "index": 19,
+      "path": "run9-d4-native3-negative-originals-parts/part-19.bin",
+      "bytes": 700000,
+      "sha256": "c4fb932638fd44b9712c699296b1bbf9e000bf456003e10fd40b5f41b935b748",
+      "git_blob_sha": "38ba02e6cf709aba18b54d7a27e3e0f97a23017b"
+    },
+    {
+      "index": 20,
+      "path": "run9-d4-native3-negative-originals-parts/part-20.bin",
+      "bytes": 426369,
+      "sha256": "f394fd195a61041143a41035f889d50c0c90b3f55dd2ccdb869624ddc9c5dd93",
+      "git_blob_sha": "800a2f65fc904efdc440d236c609e027b6a3ecc2"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/native3-negative-originals/",
+  "scope": "D4Native3 OVERALLNEGATIVE passedfalse solely raw445foreign_PROJECTsamples trailingSlash /run9-d4/ vs /run9-d4. Actualengine functionalPASS355.603/420exit0/errorsfalse/all4DEEN1920PNG/paid8weatherphysicalwork/coldtwoReload. ChilddiagnosticCOMPLETE108.776s/warm243s, exacttags retained. ExpectedcoldPID98 actualPPid97PGID43session43/exepinned/argvexpected metadata retained; no afterfact pass/guard waiver. V1setup localhostDISPLAY parserrejected BEFOREengine/profileSourceRun; v2actualwrapperb223. Fullprofile/inventories/slot metadataONLY untilfuturepassingproof. Frozenv1/v2/import/parser10 retained; no16Pythonunitreceipt file supplied, no such claim."
+}

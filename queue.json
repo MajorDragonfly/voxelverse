@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 287,
+  "revision": 288,
   "paused": false,
   "intake_since_utc": "2026-12-02T07:03:09Z",
   "next_task_number": 8,
@@ -40,13 +40,13 @@
       "pr": 303,
       "checkpoint": "M7-EPOCH-ENTRY current62c106/247cfb/Treeb5a/sourcef2:13Fach+importPASS; featureCI64complete/62success2skips/noerrors; actualbackup22testsPASS. All6transitionfacts genuinelyearned andsavedphase1. Native6ACTUALPASS111.725/420 (warm60.447+cold50.915), 8realDEENPNGsRootviewed, realFSwriterrollback+freshconfirm exactlyonephase2receipt, commonSave10andseparatenativerestart/livecontroller/phase3lock. Productivephase2wood+D2/save/restart and oldSave9reader protections NEXT, plus nonemptyPath/freight/sitechange stillOPEN. No mainmerge; D4PR301 current5b controlledCIattempt2running, Path302depends301. M10/LarsPC167open.",
       "blocker": null,
-      "updated_at": "2026-12-02T07:15:17Z",
+      "updated_at": "2026-12-02T07:33:23Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7 / M7-EPOCH-ENTRY",
-      "stage_goal": "Earned M6 prerequisites → explicit fresh visible medieval confirmation → same-species phase2 with real village/path/plow/trade/freight runtime and protected save10/restart; phase3 locked.",
+      "stage_goal": "M7: regular saved medieval economy → four real wood deliveries and owned-animal continuation → paid quarry and first paid path section, each with save/restart; originalspecies/field/ownership protected.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -1633,8 +1633,8 @@
           "next_step": "FullfreshcurrentUI Native3/420(all4sections,cancel/save/nativecold/freshphysicalwalking/futureguard/fourDEENviews), thenactualolderVillage7reader120; currentD4native841/420 andoldField1reader120; currentCI/fourgates/reviews+dependencymerge onlyafteractualproof."
         }
       ],
-      "next_step": "START currentD4Native3 prerequisite proof: public4966504/localb687/Treebc70/source720 all10067physical; freshactualimport7.137/art4.027+parser10+16PythonunitPASS. FrozenNative3 ed12a96/display306native1920x1080; SAME420realpaidphysical8cells/weatherhold/collision/cold/tworeloads/fourDEENPNGs. Separatechildlog+stagePIDs retained tolocalizeCIcounter; originalforeignPROJECTguardunchanged, same-projectcoldchildexplicit originaltest. ThenfrozenField1reader3(actualnewNative3input). Reusecurrent496CI no identicalfullheadlesssuite. IndependentM7materials2futurecorrectboundedownedforkclassifier+V10UIwaitingauthoring, actualM7quarrybuildawaitspassedmaterials.",
-      "stage_test_case": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
+      "next_step": "START actualMaterials2 display307: Rootparser14allfour(materialswarm/cold+quarrywarm/cold)PASS/reusable. Exact247/b5/f2+genuineNative6c66full3910/inventory9b931. Frozenmaterials2 wrapper91a8a92+V10/UIactualtitleguard+explicitEN; futureboundedownedstartupforkmonitor095Root18units+ownerchecks. Same120/45/shared420, FOURphysicalwood1to5/publicD2/save/cold. OriginalMaterials1overallFALSEpreserved. FuturequarrybuildrequiresactualMaterials2PASSfullprofile. D4Native4preparedcanonicalcompare7RootunitsPASS, actualrunpending; current496CIstillrunningSource6started07:10:54.",
+      "stage_test_case": "ActualNative6all6-earnedpublicconfirmedphase2 input; canonicalphysicalwood1to5/publicD2waitfollow/commonSave/cold; thenquarry4wood2stone→wood1stone1; thenpaidpath1stone. Nonemptyfreight/site/remainingroadmapconditions requireownproof; 4officialgates+dependencymerges required.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
         "pr": 299,
@@ -4690,6 +4690,34 @@
           "archive_bytes": 13080984,
           "archive_members": 4012,
           "profile_files": 3971
+        },
+        "d4_native3": {
+          "passed": false,
+          "engine_exit_code": 0,
+          "engine_errors": false,
+          "engine_seconds": 355.603,
+          "timeout_seconds": 420,
+          "all4native_views_passed": true,
+          "root_viewed_all4": true,
+          "source_tree": "bc70b9eb7c63dabec7320b32cf2f4f871b77ba03",
+          "source_sha256": "720ab1fb4c5bc247be7318af8cbfc1c4d434bd7c73b64c4a8c093d0113e7de14",
+          "source_cache_originals_unchanged": true,
+          "cold_log_complete": true,
+          "cold_seconds": 108.776,
+          "failure": "OverallFALSE only445rawforeignPROJECTsamples from legitimatecold --path '/run9-d4/' vscanonical '/run9-d4'. Actualsamephysicaldir/exe/coldargv recorded. Originalnegativeunchanged. SourceHostNative2alsohadthisrawflag; historicalfunctionalproofkeptscope, requirefreshNative4withcorrectcanonicaldirectorycomparison.",
+          "visual_scope": "Actual4PNGs targetplowcontrols/readableDEEN+soil8/8 growth25. Partial0/8imagesdoNOTaloneprovepartialsoil; actualphysicslogsdo. Darknight/crowdedlabels/legacyGermanstatusinEN remainM10gaps.",
+          "archive_prefix": "history/USER-0007/d4/run9/native3-negative-originals/",
+          "archive_sha256": "8930d9f66f374ed83e1cdd518b3c69a79adc36895b7b107fa33b8617248eb92d",
+          "archive_bytes": 13726369,
+          "archive_members": 2434,
+          "profile_files": 2381
+        },
+        "startup_fork_future_review": {
+          "module_sha256": "095f15ab74d4b34a8af20f6fe1d6a558a03a1d199dcbeb4a7046db96932da608",
+          "root_python_units_passed": 18,
+          "root_seconds": 0.003,
+          "source_prefix": "history/USER-0007/m7-epoch-entry/run9/owned-startup-fork-review/",
+          "scope": "Futureonly: exactfreshdirectparent/PGID/session/pinnedexe/fullargv+stablePIDstart startupcandidate; defaultdoubleENOENTclosure<=1s; unknown/unresolved/unrelated remainforeign. Rawflags retained; no originalnegative reclassified. Actualnativefuturecountercase pending."
         }
       },
       "native_counterexample": {
@@ -4742,7 +4770,7 @@
         "local_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
         "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
         "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "START currentD4Native3 prerequisite proof: public4966504/localb687/Treebc70/source720 all10067physical; freshactualimport7.137/art4.027+parser10+16PythonunitPASS. FrozenNative3 ed12a96/display306native1920x1080; SAME420realpaidphysical8cells/weatherhold/collision/cold/tworeloads/fourDEENPNGs. Separatechildlog+stagePIDs retained tolocalizeCIcounter; originalforeignPROJECTguardunchanged, same-projectcoldchildexplicit originaltest. ThenfrozenField1reader3(actualnewNative3input). Reusecurrent496CI no identicalfullheadlesssuite. IndependentM7materials2futurecorrectboundedownedforkclassifier+V10UIwaitingauthoring, actualM7quarrybuildawaitspassedmaterials.",
+        "next_step": "START actualMaterials2 display307: Rootparser14allfour(materialswarm/cold+quarrywarm/cold)PASS/reusable. Exact247/b5/f2+genuineNative6c66full3910/inventory9b931. Frozenmaterials2 wrapper91a8a92+V10/UIactualtitleguard+explicitEN; futureboundedownedstartupforkmonitor095Root18units+ownerchecks. Same120/45/shared420, FOURphysicalwood1to5/publicD2/save/cold. OriginalMaterials1overallFALSEpreserved. FuturequarrybuildrequiresactualMaterials2PASSfullprofile. D4Native4preparedcanonicalcompare7RootunitsPASS, actualrunpending; current496CIstillrunningSource6started07:10:54.",
         "pr": 303
       },
       "integration_candidates": [
@@ -4845,7 +4873,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T07:15:17Z",
+    "updated_at": "2026-12-02T07:33:23Z",
     "last_projection_revision": 205
   }
 }

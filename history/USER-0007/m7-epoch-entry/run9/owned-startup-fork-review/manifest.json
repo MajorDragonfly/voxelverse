@@ -1,0 +1,23 @@
+{
+  "files": {
+    "startup_fork_monitor.py": {
+      "bytes": 9417,
+      "sha256": "095f15ab74d4b34a8af20f6fe1d6a558a03a1d199dcbeb4a7046db96932da608"
+    },
+    "unit.log": {
+      "bytes": 2835,
+      "sha256": "5673c95687d66ac08b06714f21cedb58eebd00715eaa4ea79d49bfb7718d9821"
+    },
+    "README.txt": {
+      "bytes": 3981,
+      "sha256": "a07b995591b28c7483d1f498f6c97d9874f223600f614ee829b2479ea2150d81"
+    },
+    "test_startup_fork_monitor.py": {
+      "bytes": 7136,
+      "sha256": "990e7213b8ee64e3ab87f4f91490f900c8ab50fe94cffed86484fbcf49553f77"
+    }
+  },
+  "status": "PREPARED_FUTURE_ONLY_18_PYTHON_TESTS_PASS_NO_ENGINE",
+  "old_materials1_result": "FALSE_UNCHANGED",
+  "old_productive1_result": "FALSE_UNCHANGED"
+}
