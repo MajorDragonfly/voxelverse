@@ -1,0 +1,115 @@
+{
+  "archive": "run6-plow-live1-geometry-originals.tar.gz",
+  "bytes": 10438693,
+  "sha256": "e985716904176220b61ebe48f6d959a6708592424f63bfc44f96d6edf1666c6f",
+  "files_count": 2413,
+  "profile_files": 2391,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run6-plow-live1-geometry-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "902fe6c90b26ab3e32a71b972e90204580496f5b6846d3b69840e4eff38295ed",
+      "git_blob_sha": "84cca989774539476b935ae869483a3cba59968a"
+    },
+    {
+      "index": 2,
+      "path": "run6-plow-live1-geometry-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "f37c6f171d66f359d94583f5ba8abd193c164b4be1692aec89a21802bf9bc9de",
+      "git_blob_sha": "431f45be4ef9dcd832fd16f56ca9c0eb2d5b95b1"
+    },
+    {
+      "index": 3,
+      "path": "run6-plow-live1-geometry-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "b2197bc4d69e9e6b964f97a37724828208d5c3533cac07ece9871adaeab99e0f",
+      "git_blob_sha": "0c0ce3bf7a0d550ec18401a5740c292931941e09"
+    },
+    {
+      "index": 4,
+      "path": "run6-plow-live1-geometry-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "759632a4779c209b98b42135f25298100f67b31b3984216099e68dabf6256c22",
+      "git_blob_sha": "a9ca5ae80b62e73d39e12656f9b57540845cbe7a"
+    },
+    {
+      "index": 5,
+      "path": "run6-plow-live1-geometry-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "06337a5ebb44cc69d06842ff88f9c1df18eb3d14f7827c7ac66322f7338f4b03",
+      "git_blob_sha": "813f2b4e2c7bf3b7ec0c70e43f3d824aae99c668"
+    },
+    {
+      "index": 6,
+      "path": "run6-plow-live1-geometry-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "c66fb4a16380c18c53167a25a9889733bf1783dd07e49ed46b1924fad9de7612",
+      "git_blob_sha": "c1b828bbd838ed67c17f71fbcc16923e8020bb34"
+    },
+    {
+      "index": 7,
+      "path": "run6-plow-live1-geometry-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "f47b534d77b98bc0ace330360ee00d7a9eb8f12c71ee0a5e40b856d8afc10a1e",
+      "git_blob_sha": "15dcdbf6ac36082d0636ee473fd06de5a1933e72"
+    },
+    {
+      "index": 8,
+      "path": "run6-plow-live1-geometry-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "3b7483fc193b1d3cacbd190cc6fe403a8425bf2a420a29b219246a5c53a667ae",
+      "git_blob_sha": "e885167f0a63e4f3d24ee96b633d945e6ad57ef5"
+    },
+    {
+      "index": 9,
+      "path": "run6-plow-live1-geometry-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "98035ebf1837c5015b4877e6efb6da5c5158fa5082c9e79f17c7f67f5ea455b2",
+      "git_blob_sha": "25f6b718e784cab463f3de1e6d90183e61988be4"
+    },
+    {
+      "index": 10,
+      "path": "run6-plow-live1-geometry-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "f0c3183a685310481cb8194302ace2b28b7a8ee75869f39427f7e658a202110f",
+      "git_blob_sha": "2dd7e013131dcb4ecb8056bcfe11382bf8f208f9"
+    },
+    {
+      "index": 11,
+      "path": "run6-plow-live1-geometry-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "cd165c2421c4ffadc787d96678ce0fa48a510c4009b0b9709b5325747bba900b",
+      "git_blob_sha": "e0fab7f90fabf5a4e3c4fe55aecf0cc67069def3"
+    },
+    {
+      "index": 12,
+      "path": "run6-plow-live1-geometry-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "18a058af6d013e994d2963e0f20950622fcdf96e6bf57cb416ceee266a439dde",
+      "git_blob_sha": "d969abfadc2d622c80d23417ca265a28b790625c"
+    },
+    {
+      "index": 13,
+      "path": "run6-plow-live1-geometry-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "6251a987d0dad3ab285a020b1a4971a0d9c2aef9f6453107871360679fafaef3",
+      "git_blob_sha": "91900bbbd43a35506ca9da9cefdb1fe389752552"
+    },
+    {
+      "index": 14,
+      "path": "run6-plow-live1-geometry-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "5a1e336716bffb5a9cdd7adc08987d9513eba31bcd366c1e2e59276178ed3685",
+      "git_blob_sha": "8e4e9a6ad49276072d04311523db6f24b3c4f18a"
+    },
+    {
+      "index": 15,
+      "path": "run6-plow-live1-geometry-originals-parts/part-15.bin",
+      "bytes": 638693,
+      "sha256": "89218849082dc3ecf86e8e6e4a3b0945ae4afe2df5d8e22f29070aa7ad1c87ae",
+      "git_blob_sha": "f60f1f552d8ab79a21c9812158d00518915ea3c4"
+    }
+  ],
+  "scope": "LIVE1 and actual Home coordinate geometry diagnostic originals ONLY. No native D4 acceptance. LIVE1 exit0 observed60.958/120s,15.0167physics seconds,allsoil0/8,animal on_floor false. Geometry exit0 4.252/120s coordinate-only. Probe observed/passed markers mean diagnostics ran, not plowing passed."
+}
