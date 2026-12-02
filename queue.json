@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 351,
+  "revision": 352,
   "paused": false,
   "intake_since_utc": "2026-12-02T17:38:15.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
       "head_sha": "8a2a914af5ae4922344234e6c4a1407d6b910e59",
       "pr": 305,
-      "checkpoint": "M7: PR305 Lagertechnik steht am Head 8a2a914 mit unverändertem Spieltree 578f6d7 auf main; PR304/Housing ist als Voraussetzung im Branch enthalten und muss zuerst integriert werden. Der Spieler kann nach Wohnbau und dem siedlungsgebundenen Versorgungsmeilenstein im regulären Bauen-Reiter das Lagerbuch aktivieren und echte Lieferungen, Entnahmen, Frachtreserven, Rückgaben und Ankünfte verfolgen; Freischaltung erzeugt weder Vorrat noch Kapazität. 72 fokussierte Lager-/Mehrsiedlungs-/Rollback-/Kaltstartprüfungen, Housing und aktuelles Economy-Schema bestanden. Vier offizielle PR305-Gates laufen am identischen Implementierungs-Tree; Dashboard ist bereits erfolgreich. PR304 hat Dashboard erfolgreich, Godot/Desktop laufen und Environment wartet.",
+      "checkpoint": "M7: Die zweite PR304-Godot-Ausführung belegte drei Housing-Abnahmefehler: veraltete Economy-Schema-Erwartungen in Feuerstein- und Quellenmigration sowie einen TribePanel-UI-Test außerhalb des SceneTree. Commit ed03ee3 richtet die beiden Migrationstests am aktuellen Schema aus und prüft den echten Housing-Button in einem SceneTree-Harness ohne Neben-Refresh. Lokale 4.7.2-Läufe erreichen FLINT_TOOL_PASSED, R33_05_LOCAL_SOURCES_PASSED und MEDIEVAL_HOUSING_TECHNOLOGY_PASSED; nur die bekannte fehlende Audio-Importablage bleibt lokale Host-Störung. Der Spielerstand bleibt: Wohntechnik ist im regulären Bauen-Reiter erreichbar; Integration wartet auf neue exakte Pflichtgates. Die unabhängige PR305-Review fand zusätzlich, dass der Versorgungsmeilenstein nach Phase 2 und für eine zweite Siedlung derzeit nicht erwerbbar ist; außerdem fehlt die ausgehende Holzbuchung beim bestehenden Nachbarhandel.",
       "blocker": null,
-      "updated_at": "2026-12-02T17:17:47.639Z",
+      "updated_at": "2026-12-02T17:44:13.080Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -98,7 +98,10 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456577",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932457232",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456689",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456658"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46932456658",
+        "https://github.com/MajorDragonfly/voxelverse/commit/ed03ee3777726b489a21f581b15f1cbaf8dd21af",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15637071444",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15636805379"
       ],
       "stages": [
         {
@@ -1690,7 +1693,7 @@
           "updated_at": "2026-12-02T16:42:17.133Z"
         }
       ],
-      "next_step": "Laufende PR304-Gates Godot46927697519/Desktop46928140696/Environment46928140685/Dashboard46928266135 übernehmen. Nach vier Erfolgen und klarem Review PR304 auf erwarteten Head 3775a2b integrieren; danach PR305 auf aktualisiertem main prüfen, erforderlichenfalls exakten Head neu auslösen, vier Pflichtgates und Review abschließen und integrieren.",
+      "next_step": "Neue exakte Pflichtgates und Review für PR304 Head ed03ee3 übernehmen und bei vier Erfolgen integrieren. Danach PR305 auf aktualisiertem main neu aufbauen und vor Integration die siedlungsbezogene Versorgungsfreischaltung sowie die ausgehende Nachbarhandelsbuchung mit Save/Neustart/Mehrsiedlungsfällen reparieren.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5259,8 +5262,8 @@
         },
         "pr304": {
           "pr": 304,
-          "head": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
-          "tree": "1288a48c88afcdd9f237c451475d0019ee19b18a",
+          "head": "ed03ee3777726b489a21f581b15f1cbaf8dd21af",
+          "tree": "5c3ba1e683906867434f52205af280ab9214a6d4",
           "base_branch": "main",
           "status": "waiting_exact_head_official_gates",
           "draft": false,
@@ -5271,49 +5274,38 @@
             "checks": 63,
             "cold_restart": "success",
             "save_participants_marker": "success",
-            "host_noise": "audio import cache"
+            "host_noise": "Godot 4.7.2 missing audio import cache",
+            "gate_repairs": [
+              "FLINT_TOOL_PASSED marker",
+              "R33_05_LOCAL_SOURCES_PASSED marker",
+              "MEDIEVAL_HOUSING_TECHNOLOGY_PASSED exit 0"
+            ]
           },
           "review_fixes": [
             "economy7 local sources",
             "economy7 active flint tool project",
             "future nested housing receipt backup guard"
           ],
-          "official_runs": [
-            {
-              "id": 46927697519,
-              "name": "Godot validation",
-              "status": "queued",
-              "conclusion": null,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519"
-            },
-            {
-              "id": 46928140696,
-              "name": "Desktop export validation",
-              "status": "queued",
-              "conclusion": null,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140696"
-            },
-            {
-              "id": 46928140685,
-              "name": "Environment render validation",
-              "status": "queued",
-              "conclusion": null,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140685"
-            },
-            {
-              "id": 46928266135,
-              "name": "Project dashboard",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928266135"
-            }
-          ],
+          "official_runs": [],
           "review_threads_resolved": 3,
           "next_playable_step": {
             "id": "M7-MEDTECH-STORAGE",
             "goal": "Persistentes siedlungsbezogenes Lagerbuch für echte Lieferungen und Entnahmen, ohne kostenlose Vorräte oder zusätzliche Kapazität.",
             "blocked_by": "PR304 muss mit vier erfolgreichen Pflichtgates auf main integriert sein; Storage nutzt dessen Technik-, Economy-7-, UI- und Rollback-Verträge.",
             "test": "Phase 2 und Housing/Supply voraussetzen; einmaliger atomarer Erwerb; je eine echte Lieferung und Entnahme exakt buchen; andere Siedlung unverändert; Save, separater Neustart und Weiteraktion; keine Bestands- oder Kapazitätserzeugung."
+          },
+          "last_failed_run": {
+            "id": 46927697519,
+            "attempt": 2,
+            "failures": [
+              "flint_tool_test outdated unsupported schema expectation",
+              "medieval_housing_technology_test TribePanel outside SceneTree",
+              "r33_05_local_sources_test outdated schema-6 migration expectation"
+            ],
+            "artifacts": [
+              15637071444,
+              15636805379
+            ]
           }
         },
         "pr305": {
@@ -5323,7 +5315,7 @@
           "tree": "578f6d7478b3436266dfcda9899cc342e3d71359",
           "base_branch": "main",
           "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "waiting_official_gates",
+          "status": "blocked_by_pr304_and_review_fixes",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5361,7 +5353,24 @@
             "id": "M7-MEDTECH-NEXT",
             "goal": "Nach Integration von Housing und Storage die nächste erreichbare mittelalterliche Kampagnenlücke aus ROADMAP und main wählen.",
             "blocked_by": "PR304 und PR305 benötigen aktuelle offizielle Pflichtgates, Review-Abschluss und Integration in dieser Reihenfolge."
-          }
+          },
+          "review_findings": [
+            {
+              "severity": "P1",
+              "scope": "sustained_supply after phase 2",
+              "problem": "award observation stops outside phase 1, so legal medieval transition can permanently block Storage"
+            },
+            {
+              "severity": "P1",
+              "scope": "multi-settlement sustained_supply",
+              "problem": "single campaign award stores only one village_id, so a second supplied village cannot unlock Storage"
+            },
+            {
+              "severity": "P1",
+              "scope": "neighbor barter withdrawal ledger",
+              "problem": "start_trade_result removes wood without StorageLedger.observe; arrivals/returns are recorded later"
+            }
+          ]
         }
       },
       "current_milestone": {
@@ -5423,7 +5432,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202173815-m7storage-ci",
     "last_handoff_at": "2026-12-02T17:18:38.743Z",
-    "updated_at": "2026-12-02T17:40:00.096Z",
+    "updated_at": "2026-12-02T17:44:13.080Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5434,8 +5443,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T17:18:38.743Z",
-      "next_step": "PR304-Gates ohne Doppelprüfung übernehmen und nach vier Erfolgen sowie klarem Review auf Head 3775a2b integrieren. Danach PR305 auf aktualisiertem main prüfen; seine Gate-Läufe 46932456577/46932457232/46932456689/46932456658 gehören zum Spieltree 578f6d7. Vor Integration aktuellen PR-Head, vier Pflichtgates und Review-Threads erneut abgleichen."
+      "at": "2026-12-02T17:44:13.080Z",
+      "next_step": "Neue exakte Pflichtgates und Review für PR304 Head ed03ee3 übernehmen und bei vier Erfolgen integrieren. Danach PR305 auf aktualisiertem main neu aufbauen und vor Integration die siedlungsbezogene Versorgungsfreischaltung sowie die ausgehende Nachbarhandelsbuchung mit Save/Neustart/Mehrsiedlungsfällen reparieren."
     }
   }
 }
