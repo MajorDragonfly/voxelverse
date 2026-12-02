@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 347,
+  "revision": 348,
   "paused": false,
   "intake_since_utc": "2026-12-02T16:55:22.747Z",
   "next_task_number": 8,
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "waiting_ci",
-      "branch": "feature/m7-medtech-housing-20261202",
-      "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
-      "pr": 304,
-      "checkpoint": "M7: PR303 Phasenüberleitung ist auf main f958bb3 integriert. PR304 Wohntechnik steht unverändert auf 3775a2b/tree1288a48; alle drei Review-Fäden sind erledigt. Im regulären Phase-2-Weg zahlt der Spieler einmal 6 Holz/3 Stein, erhält den dauerhaften Wohnbeleg, öffnet den Gebäudeeditor und speichert eine eigene Residenzvorlage; Phase 1 bleibt gesperrt. 63 lokale Housing-/Mehrsiedlungs-/Rollback-/Kaltstartprüfungen bestanden. Dashboard46928266135 ist erfolgreich. Nach ereignisbedingten Abbrüchen wurden Godot46927697519, Desktop46928140696 und Environment46928140685 am exakten Head gezielt fortgesetzt und stehen ohne Produktfehler in der Runner-Warteschlange.",
+      "branch": "feature/m7-medtech-storage-20261202",
+      "basis_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
+      "head_sha": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
+      "pr": 305,
+      "checkpoint": "M7: PR305 Lagertechnik steht gestapelt auf PR304 am Head 384f325/tree578f6d7. Der Spieler kann nach Wohnbau und dem siedlungsgebundenen Versorgungsmeilenstein im regulären Bauen-Reiter das Lagerbuch aktivieren und danach echte Lieferungen und Entnahmen verfolgen; Freischaltung erzeugt weder Vorrat noch Kapazität. 72 fokussierte Lager-/Mehrsiedlungs-/Rollback-/Kaltstartprüfungen, Housing und aktuelles Economy-Schema bestanden. Endliche Quellen und Siedlungsfracht erreichen einschließlich Reserve, Rückgabe, Ankunft und Neustart ihre PASS-Marker; nur die bekannte fehlende lokale Audio-Importablage lässt deren äußere 4.7.2-Harness-Auswertung rot. Offizielle 4.6.3-Gates für PR305 stehen aus; PR304 bleibt davor integrationspflichtig.",
       "blocker": null,
-      "updated_at": "2026-12-02T16:55:05.433Z",
+      "updated_at": "2026-12-02T17:11:48.320Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M7 / M7-MEDTECH-HOUSING",
-      "stage_goal": "In a real phase-2 village, spend the existing hut material contract once to unlock the residence template through the shared economy, enter the editor from normal tribe UI, save a residence copy, and preserve unlock/stock across rollback and cold restart.",
+      "milestone": "M7 / M7-MEDTECH-STORAGE",
+      "stage_goal": "In a phase-2 settlement with Housing and its durable sustained-supply award, activate the storage ledger through the normal Build tab; record real deliveries, withdrawals, freight return/arrival and continued post-restart movement without creating stock or capacity.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -91,7 +91,9 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697568",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140696",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928140685",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928266135"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46928266135",
+        "https://github.com/MajorDragonfly/voxelverse/pull/305",
+        "https://github.com/MajorDragonfly/voxelverse/commit/384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
       ],
       "stages": [
         {
@@ -5308,12 +5310,35 @@
             "blocked_by": "PR304 muss mit vier erfolgreichen Pflichtgates auf main integriert sein; Storage nutzt dessen Technik-, Economy-7-, UI- und Rollback-Verträge.",
             "test": "Phase 2 und Housing/Supply voraussetzen; einmaliger atomarer Erwerb; je eine echte Lieferung und Entnahme exakt buchen; andere Siedlung unverändert; Save, separater Neustart und Weiteraktion; keine Bestands- oder Kapazitätserzeugung."
           }
+        },
+        "pr305": {
+          "pr": 305,
+          "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
+          "tree": "578f6d7478b3436266dfcda9899cc342e3d71359",
+          "base_branch": "feature/m7-medtech-housing-20261202",
+          "status": "waiting_official_gates",
+          "draft": true,
+          "local_validation": {
+            "engine": "Godot 4.7.2 preliminary",
+            "storage_contract": "success",
+            "checks": 72,
+            "cold_restart": "success",
+            "housing_contract": "success",
+            "economy_schema_contract": "success",
+            "freight_and_local_source_markers": "success",
+            "host_noise": "audio import cache"
+          },
+          "next_playable_step": {
+            "id": "M7-MEDTECH-NEXT",
+            "goal": "Nach Integration von Housing und Storage die nächste erreichbare mittelalterliche Kampagnenlücke aus ROADMAP und main wählen.",
+            "blocked_by": "PR304 und PR305 benötigen aktuelle offizielle Pflichtgates, Review-Abschluss und Integration in dieser Reihenfolge."
+          }
         }
       },
       "current_milestone": {
         "id": "M7",
-        "goal": "Make the first medieval housing technology playable through the existing village economy and regular UI.",
-        "test": "Phase 1 remains locked. Phase 2 spends Housing.COSTS.hut exactly once, records a durable canonical receipt, exposes and saves a residence-template copy through the normal tribe panel, restores all state if save fails, and survives a separate cold restart without duplicate charge."
+        "goal": "Make medieval storage accounting playable after Housing and sustained supply.",
+        "test": "Phase 2 and same-settlement Housing/supply are required. Unlock creates no goods or capacity; one real delivery, withdrawal, freight return and arrival are each recorded exactly once; another settlement stays unchanged; save, separate restart and continued movement preserve the ledger."
       }
     }
   ],
@@ -5369,7 +5394,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261202165505-m7storage",
     "last_handoff_at": "2026-12-02T16:53:11.738Z",
-    "updated_at": "2026-12-02T16:55:24.357Z",
+    "updated_at": "2026-12-02T17:11:48.320Z",
     "last_projection_revision": 312,
     "last_projection_head": "4c19ad0127a90f5b275a7632a598d2c46df31a3d",
     "last_projection_at": "2026-12-02T10:38:47Z",
@@ -5380,8 +5405,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T16:55:05.433Z",
-      "next_step": "Resume exact-head PR304 official gates; while runners remain queued, prepare the next executable M7 storage stage only within USER-0007 and preserve PR304."
+      "at": "2026-12-02T17:11:48.320Z",
+      "next_step": "Adopt PR305 CI without duplicating its full checks; finish PR304 gates/integration first, then rebase PR305 on main, resolve review findings, require four official gates and integrate. Continue with the next executable M7 gameplay gap afterward."
     }
   }
 }
