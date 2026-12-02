@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 255,
+  "revision": 256,
   "paused": false,
   "intake_since_utc": "2026-12-02T04:55:34Z",
   "next_task_number": 8,
@@ -3714,6 +3714,130 @@
             "members": 3774,
             "full_profile": 3750
           }
+        },
+        "epoch_focused6": {
+          "passed": true,
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.165,
+              "log_sha256": "7835658a97607c1b923d963daac89bd2f26cc590af5eaa019239ee32b72418fe"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 7.086,
+              "log_sha256": "c1fb846a86dab324613bf7d4b544c0a71adca12e517bf7c1a41e3b4d8334993f"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 3.825,
+              "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+            },
+            {
+              "name": "tribal_economy_current_schema_test",
+              "passed": true,
+              "seconds": 1.869,
+              "log_sha256": "1854913ab05c983441507b551360fd09fb4c84ffb8ec3b4547211045ac118df8"
+            },
+            {
+              "name": "medieval_phase_handoff_test",
+              "passed": true,
+              "seconds": 1.77,
+              "log_sha256": "001141899d7deb46015c5ddd892330d923c394caeee2f4e4dcc082b7f82adfa3"
+            },
+            {
+              "name": "save_schema10_layout_test",
+              "passed": true,
+              "seconds": 1.871,
+              "log_sha256": "797880bb39efb4a82de37e3d6e128fc0e6a9cd8a9760a1fc6135824ab82ffa1d"
+            },
+            {
+              "name": "body_identity_test",
+              "passed": true,
+              "seconds": 3.836,
+              "log_sha256": "f91db79f85df1d545c8dd7b798bf227b2bf757deefe99fdd3095402b9e6ec08b"
+            },
+            {
+              "name": "save_participants_test",
+              "passed": true,
+              "seconds": 3.729,
+              "log_sha256": "5fb16a74fc2f0aeab90b49c8d9e5b69be6fde731b0c4398e8ed5e7baf5eff8bb"
+            },
+            {
+              "name": "save_slots_test",
+              "passed": true,
+              "seconds": 1.971,
+              "log_sha256": "fdc1905d42ac5e849f0060f11960c8f536ae7954df04abdc8bcaa1983d1eb6c6"
+            },
+            {
+              "name": "phase_handoff_test",
+              "passed": true,
+              "seconds": 9.693,
+              "log_sha256": "20c4e888571f44ef78febfcb1abdaada32af2821b6819ae647533a9e8925faf5"
+            },
+            {
+              "name": "development_path_test",
+              "passed": true,
+              "seconds": 5.479,
+              "log_sha256": "b3290a894fd7eee9e223f6256615ccba80ebd63ce90a6cbdcb5608753c58de60"
+            },
+            {
+              "name": "tribal_progression_test",
+              "passed": true,
+              "seconds": 1.874,
+              "log_sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d"
+            },
+            {
+              "name": "village_work_snapshot_test",
+              "passed": true,
+              "seconds": 4.182,
+              "log_sha256": "cc270d88682d642e89b626cd390a0f5fc669e4ced776cde6aef34828991471dd"
+            },
+            {
+              "name": "field_plow_test",
+              "passed": true,
+              "seconds": 3.875,
+              "log_sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33"
+            },
+            {
+              "name": "local_path_model_test",
+              "passed": true,
+              "seconds": 3.98,
+              "log_sha256": "074dc84ca5a5f447a6e3e565a6c4846054d9275862bff8fab8b5448df6760e64"
+            },
+            {
+              "name": "local_path_geometry_test",
+              "passed": true,
+              "seconds": 1.672,
+              "log_sha256": "4b9fbc44e3228eca445c7b900fe132bfb87f3be1d7071b072220402a724b49e0"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null
+            }
+          ],
+          "source": {
+            "start": {
+              "commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+              "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+              "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+              "file_count": 10089,
+              "bytes": 922389320
+            },
+            "end": {
+              "commit": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
+              "tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
+              "source_sha256": "f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f",
+              "file_count": 10089,
+              "bytes": 922389320
+            }
+          },
+          "reusable": true
         }
       },
       "native_counterexample": {
@@ -3759,7 +3883,7 @@
           "at": "2026-12-02T03:51:36Z",
           "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
         },
-        "status": "CurrentEpochPythonarchiveconsumerfixcommitted+publishedUNVERIFIEDlocal247cfb/Treeb5a, twofiles; actualSave10support/future11guard/9and10exactclosuretest. Previous13Fach/genuine5factscopedold7d8/57/8e5; newtargetedchecksrequired. Draft303oldbackupCIoriginalpreserved; nomerge.",
+        "status": "Currentpublic62c106/local247cfb/Treeb5a/sourcef2d21 all10089physical actualfreshimport7.086/art3.825+ALL13FachPASS/reusable. PythonSave10backupport actual22-case+3realengineexport/restart/publishedAtlasreference acceptancepending, nooverallbackupclaim.",
         "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
         "branch": "feature/m7-epoch-entry-20261202",
         "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
@@ -3852,7 +3976,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:25:56Z",
+    "updated_at": "2026-12-02T05:26:47Z",
     "last_projection_revision": 205
   }
 }
