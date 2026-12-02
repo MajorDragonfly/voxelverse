@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 204,
+  "revision": 205,
   "paused": false,
-  "intake_since_utc": "2026-12-02T02:33:09Z",
+  "intake_since_utc": "2026-12-02T02:49:45Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,19 +33,19 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-paid-quarry-footpath-20261202",
       "basis_sha": "0e9751f6db61b45ba6e3bcf98c061453a2759739",
       "head_sha": "0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c",
       "pr": 302,
-      "checkpoint": "M7 D4: final PR301 head0e9751f6db61b45ba6e3bcf98c061453a2759739, Tree764472c76cf9599efe0eca3241c588ca43414738 is ready for review. Runtime CodeTreea8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e verified: native7 full419.42/420, 4 DE/EN1920 fresh views, all8/save/cold48.15physics/52.081wall<90, actual older Field1 reader4.854/120 with future-primary before validbackup and immutable bytes. Native6 negative retained. Full original proofs in history/USER-0007/d4/run8. Current final official CI in progress, no merge/done yet. Independent M7 local path model2a4/geometry0dd/runtimeleafd86 source only; Root regular-game integration next. Campaign/M10/target-PC acceptance remain open. Actual older-reader full originals archived: history/USER-0007/d4/run8/actual-field1-reader-originals, SHA256d696fbdb728c59593bab47879ba61b7d1286ed11d9d344d4b76a0a6a52fa8764;11,172,447B/2396members/full2367profile. Runtime integration Model and UI split serial owners, no native/paidpath acceptance yet. M7regularRootports now frozen with sharedVillage8/Field2 cold regressions, normalconstruction/UI, realcapsule+intermediatefloor/dry/normal preflight; import and realtests next, source UNVERIFIED.",
+      "checkpoint": "M7 regular paidpath and ground-arclength repair plus D4meal/weather/freeworker fixes are concretely published in PR301head8410424 and PR302head0e7c1bb. Historical twelveFachtests and95newgeometrychecks recorded at exactoldtrees; CURRENTcombinedcode stillUNVERIFIED afterexecutoroutage. No nativePath2/olderVillage7reader/newD4native ormerge inferred. Complete exacthandoff history/USER-0007/run8-handoff-20261202.json; continue currentCI/restorehost then sameactualcoldcert+wholecorridorNative420+olderreader120. USER7fullcampaign/M10/targetPCremainopen.",
       "blocker": {
-        "kind": "transient_executor_unavailable",
-        "at": "2026-12-02T02:32:31Z",
-        "message": "Execution environment unavailable after exec-server transport disconnect. Source and full counterexample originals are durable; no full new-source native/function acceptance.",
-        "required_action": "Automatic continuation after environment recovery; no user permission/target-PC bypass."
+        "kind": "transient_executor_unavailable_and_running_ci",
+        "at": "2026-12-02T02:49:47Z",
+        "message": "Source/receipts/fullcounterexamples durable; actual environment unavailable, latest fullFach/native checks needrecovery. CurrentPR301/302CI running; latest dashboardgatesonly currentlysuccess.",
+        "required_action": "Automatic continuation when executor/CI is available; no user approval, no weakened checks or target-PC substitution."
       },
-      "updated_at": "2026-12-02T02:44:08Z",
+      "updated_at": "2026-12-02T02:49:47Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1987,11 +1987,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "running",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "queue-20261202-0107-c2e0-imr21y6",
-    "last_handoff_at": "2026-12-02T00:34:25Z",
-    "updated_at": "2026-12-02T02:44:08Z",
+    "last_handoff_at": "2026-12-02T02:49:47Z",
+    "updated_at": "2026-12-02T02:49:47Z",
     "last_projection_revision": 171
   }
 }

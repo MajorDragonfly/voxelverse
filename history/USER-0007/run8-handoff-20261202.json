@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "task_id": "USER-0007",
+  "at": "2026-12-02T02:49:45Z",
+  "state": "waiting_for_executor_and_current_ci",
+  "main": {
+    "sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
+    "tree": "b2559cb7d7bdc5eac37224ca39e87a1a13747fc8",
+    "merged_in_this_stage": false
+  },
+  "sources": {
+    "d4": {
+      "pr": 301,
+      "branch": "feature/d4-plow-recovered-20261201",
+      "head": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+      "tree": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+      "parents": [
+        "0e9751f6db61b45ba6e3bcf98c061453a2759739"
+      ],
+      "status": "Three code-reviewed fixes/regressions published cloud-only; engine unverified, review threads NOT resolved, no merge."
+    },
+    "m7": {
+      "pr": 302,
+      "draft": true,
+      "branch": "feature/m7-paid-quarry-footpath-20261202",
+      "head": "0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c",
+      "tree": "946d48f81fbd017ca8f988d993758a98afb0ee3f",
+      "parents": [
+        "ef4f6ffa2699f3a9d88eee97f7c31d480ae8de05",
+        "84104240fb6b5ad7d182280fbe83d5f2271910f5"
+      ],
+      "status": "Regular paid path/controller/UI/save source plus actual-ground1m fix and currentD4fixes integrated in graph, but current combined source UNVERIFIED."
+    }
+  },
+  "published_graph_verified": true,
+  "execution": {
+    "error": "Executor unavailable after transport disconnected and recovery timed out45s. No assumption about checkout/process/results surviving.",
+    "last_actual_local_m7_commit": "dac13ac674137f5b574fa42f0bdd3feb30165839",
+    "last_actual_local_m7_tree": "a9312cd5ea8817dcdb7e460852dde1b3037c942a",
+    "last_actual_local_m7_source_sha256": "a99e47dec552e8f7789f8dbaf6a190a330acaa8cb3f091c08b4e44925f93709a",
+    "last_actual_local_note": "Older than CURRENT remote sources. Five affected new-source tests plus import/art observed PASS; last workSnapshot/finalsourceintegrity/full batch UNCONFIRMED. Session13820 may have ended bounded; never infer outcome.",
+    "not_started": [
+      "matched new-source cold geometry diagnostic2",
+      "full NativePath2/420",
+      "current source Village7 older-reader/120",
+      "current D4 native after review fixes"
+    ]
+  },
+  "proven_results": [
+    {
+      "scope": "D4 historicalCodea8ae/native7",
+      "result": "419.42/420 exit0, all8 actual cells, actualcold48.15physics/52.081wall<90, fourDEEN1920 fresh4draw views; olderField1reader4.854/120 futureprimary beforevalidbackup, immutablebytes",
+      "archive": "history/USER-0007/d4/run8"
+    },
+    {
+      "scope": "M7 historical77b7/Tree9dcdf/source753c",
+      "result": "Freshimport8.806/art7.613 and12 actual affected checks PASS stable/reusable; includes realD2campaign48.388",
+      "archive": "history/USER-0007/m7-local-path/run8/focused1-originals",
+      "archive_sha256": "e495e1b07c82c369fe8ced8639562c55418c6bee3ef0e0b6f0b4840814f6b8ec"
+    },
+    {
+      "scope": "M7 actualNative1 negative unchangedsourcea28/9dcdf",
+      "result": "105.703/420 exit1: trueordinarygathering/paidquarrypassed; firstpathcertification rejectsactual1.004115m section. No paidpath/nativefunctionacceptance",
+      "archive": "history/USER-0007/m7-local-path/run8/native1-negative-originals",
+      "archive_sha256": "5b3435fb23801c7a20974c8e22ee619b503c435bed7580ad51df105127682d6d"
+    },
+    {
+      "scope": "M7 actualsameprofile cold read-only geometryDIAG1",
+      "result": "40.508/120 observedtrue, firstboundary+0.029850088m→1.00411513199939m, allactualedgesTRUE, readonlyPATH_SECTION_LENGTH reproduced; originalsimmutable",
+      "archive": "history/USER-0007/m7-local-path/run8/geometry-diagnostic1-originals",
+      "archive_sha256": "28cca68587f03ae13f531d756b51c62c2b4c394616f88bc7197ecf2204d6292b"
+    },
+    {
+      "scope": "Historicalnewgeometryef4/dac13/a931/a99 observedpartial",
+      "result": "Import9.695/art5.081,95geometry/model/fieldplow/cultivatedfield/saveparticipants PASS observed only. No finalbatch/native acceptance.",
+      "receipt": "history/USER-0007/m7-local-path/run8/focused2-observed-before-executor-outage.json"
+    }
+  ],
+  "next_steps": [
+    "First fixed operational ref/lease/queue plus current intake/paused. Acquire only allowed fresh atomic lease; inspect actual host/heavy locks and existing CI/processes before any source/engine work.",
+    "Recover exact CURRENT source commits above from GitHub; read current main roadmap and active milestone. A former local checkout/commit, Engine cache, or a historical SourceRun reusable flag is not current evidence. Materialize every tracked physical file; SourceRun.complete alone may use Git fallback. Fixed old source had10081files but verify anew.",
+    "Pinned Godot4.6.3 Linux binary SHA256f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3. All three locks: /tmp/voxelverse-heavy.lock, /tmp/voxelverse-r32-db514e109ac6-heavy.lock and unchanged tools/review_r32_02_host_slot.py dynamic hostslot. Private authenticated native X display; no public display/Xauth credentials in evidence.",
+    "Adopt current301/302CI. D4 old0e975 checks are stale. Review threads PRRT_kwDOS4-9cs6-ZGRf/ZGRm/ZGRq are code-fixed only; verify actual meal/replay/soil regression, exposed bound-handler hold/real weather restoration and ordinary '+' selection skipping pausedboundhandler. The storm regression currently requires actual fresh soil within2 resumedphysics frames—if actual evidence disproves that timing, fix the specific test/production issue within original total budgets, never waive a test.",
+    "After recovered current import/affectedtests, restore EXACT FULL immutableNative1profile from durable negative archive to a new isolated directory. Read-only new Geometry.certify on sameactualpaidquarry; assertactualeachsection<=1m, nonfinal1±unchanged1e-5, fresh ground/dry/normal/capsule and Model._geometry_problem empty, no unpaidPath/state mutation. Original negative profile immutable; guard120s. DIAG1 originalscript/envelope archived as reconstruction reference; second prepared probe/envelope were never executed.",
+    "Only after sameactualgeometrycounterexample passes, new native fullpublicPath world test under unchanged420s. Source tests/local_path_world_test.gd nowbuilds ALLactualcorridorsections (default4 including shortlast) with actualstonepay, failurewriterrollback, realcancelrecovery, pause/partialsave/nativecold/nooffline, measuredsingle-physics-step realwalking onlyfullyfreshpaidinterval, completionreasonafterlaststone, futureVillage9 beforevalid8backup, completedreload and4freshDEEN1920nativeviews. Preserve negative originals; no unchangedfailureloop.",
+    "Run actual frozen olderVillage7 reader120 against full successfully completed currentNativePath profile, valid genuine schema6backupFIRST and newVillage8primary beforefallback; load/save false, loaded0, noimport, bothbytesunchanged. Preparedhelpers in focused1-originals archive. Old local6c147 maps to public0e975 SAMEtree764472; if absent use actual public source/fresh source/cache pins, never assert phantomlocalcommit. D4 current native/olderField1 checks similarly require actual current-source evidence.",
+    "Resolve genuine reviews only with proofs; ensure four official current gates, up-to-datemain, dependencies and pause; exactexpectedPRhead merge301, verify main actualtree/parents; update302base/main graph only after D4integration. No mainmerge performed this run. Continue sameUSER7 toward M7 and laterroadmap; no separate task/backlog inventions."
+  ],
+  "protected": {
+    "pr290": "GFX-REF-02 retains priorowner; no takeover/merge",
+    "target_pc": "Lars actual target-PC acceptance remains outstanding",
+    "whole_goal": "Continuous same-species spherical campaign throughM10 NOTdone; no archive/automationpause"
+  },
+  "current_ci": [
+    {
+      "pr": 301,
+      "head": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+      "checked_at": "2026-12-02T02:49:45Z",
+      "total": 61,
+      "active": 51,
+      "gates": [
+        {
+          "name": "Project dashboard gate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46797181653/job/143174077168"
+        }
+      ]
+    },
+    {
+      "pr": 302,
+      "head": "0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c",
+      "checked_at": "2026-12-02T02:49:45Z",
+      "total": 46,
+      "active": 39,
+      "gates": [
+        {
+          "name": "Project dashboard gate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46797293142/job/143174444538"
+        }
+      ]
+    }
+  ]
+}
