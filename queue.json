@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 266,
+  "revision": 267,
   "paused": false,
   "intake_since_utc": "2026-12-02T05:30:34Z",
   "next_task_number": 8,
@@ -4195,7 +4195,22 @@
             "fingerprint": "No actual partial plow work BEFORE weatherprobe; PLOW_GROUND; then secondary restoredweather0→0 assertion. PLOW_GROUND conflatesfloor/settle/blade/drawbar/targetdry; NOTevidenceofwetweather. Needread-onlytelemetrysubcausebeforeholdresetscell. No unchangedCIretry/timeoutwaiver.",
             "originals": "history/USER-0007/d4/run9/current5b-ci-source6-originals"
           },
-          "next_step": "CurrentexactunchangedwarmdiagnosticPASS209.738/420/94readonlysamples/allinputguardsobservedclear. CIassertionNOTreproduced, no causalproductfixinferred. Checkcurrentpipelinecompleted/retrybudget; ifappropriatefirstcontrolledfailed-jobCIretryONLY, retainoriginals, stopifsecondunchangedfailure. No full suite localduplicate."
+          "next_step": "CurrentexactunchangedwarmdiagnosticPASS209.738/420/94readonlysamples/allinputguardsobservedclear. CIassertionNOTreproduced, no causalproductfixinferred. Checkcurrentpipelinecompleted/retrybudget; ifappropriatefirstcontrolledfailed-jobCIretryONLY, retainoriginals, stopifsecondunchangedfailure. No full suite localduplicate.",
+          "controlled_retry": {
+            "head": "5b0aba31c0db52963f87b64181328272d0bf1694",
+            "workflow": 46810721071,
+            "previous_attempt": 1,
+            "failed_jobs": [
+              143220666177,
+              143236587179
+            ],
+            "previous_failed_jobs": 2,
+            "completed_successful_jobs": 9,
+            "targeted_retry_count": 1,
+            "requested_at": "2026-12-02T05:56:52Z",
+            "status": "requesting_failed_jobs_only",
+            "reason": "Exactsourceactualnative355.357+oldreader4.443 and neworiginalwarmdiagnostic209.738/94clearreadonlyinputs allPASS; firstCIwarmgroundassertionnotreproduced. ExistingCIfullycompleted67checks65success,3officialgreens; onecontrolledcounterrun, NOcodefixclaimed/NOwaiver/fullrerun. Ifsameunchangedfingerprintfailsagainpreserveandblock/reviewboundedtesttelemetry, donotblindloop."
+          }
         },
         {
           "pr": 302,
@@ -4257,7 +4272,7 @@
     "resume_on_new_request": true,
     "owner": "queue-20261202-run9-mx5jblaw",
     "last_handoff_at": "2026-12-02T02:51:26Z",
-    "updated_at": "2026-12-02T05:55:14Z",
+    "updated_at": "2026-12-02T05:56:52Z",
     "last_projection_revision": 205
   }
 }
