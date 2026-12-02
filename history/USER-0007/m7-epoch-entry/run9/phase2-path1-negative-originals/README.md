@@ -1,0 +1,7 @@
+# Phase2 path1 negative originals
+
+Phase2path1 NEGATIVE26.426/420 warm26.046exit1: exactNative6c66input has forester/fiberbed/well, no quarry; wrong external already-quarry precondition. NO orders/work/paidpath/cold tested, source/input/helpers unchanged, foreignfalse. Prepared8files/parser9/PIDenrichment evidence retained as prerequisite only, no acceptance from aspirational originalscope.
+
+Exact genuineNative6 inputc66ed295a29afd23758abd7bdc577c13774dcec8da9620fbad6d067bf4a69b82; existing forester/fiberbed/well, no quarry. Wrong external already-quarry precondition stops warm26.046/total26.426exit1; no orders/work/paidpath/cold/captures tested. Profile/input/helpers unchanged, foreignfalse. Historical247cfb592bb98d92a69d215fe773a5ea4e39a235/b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef/f2d21fc5f7ce7ad28123cae3ed3a2118c157e43b4143402620705ee478bfa97f stable/reusable. Full3910profile, prepared8files/parser9/PIDenrichment/safe display304 retained. Raw aspirational scope and source observation label preserved but not actual acceptance.
+
+Reassemble18 numbered binary parts and verify SHA256 7cadc9e23c363975cc9b30fa3f6fefd105e0a37b0730af8e9773e172adcab89e, 12056205 bytes before safe extraction. 3948members, 3910 actualprofilefiles. All per-file SHArecords retained in originals-manifest.json and all chunk/manifest GitSHAs verified. No auth, current project scan, engine/source/ref/queue mutation.

@@ -1,0 +1,137 @@
+{
+  "archive": "run9-epoch-phase2-path1-negative-originals.tar.gz",
+  "bytes": 12056205,
+  "sha256": "7cadc9e23c363975cc9b30fa3f6fefd105e0a37b0730af8e9773e172adcab89e",
+  "files_count": 3948,
+  "profile_files": 3910,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "843e8a3218f9007ef9f8b6f1a9d793fd3d75df3df4abe8fd813882bdebd2f7ef",
+      "git_blob_sha": "488feb243812c6217a204ba5cb2da7caf0f88796"
+    },
+    {
+      "index": 2,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "7bd0475b4cb01249171bec8207587532ae28bfb777a1d364e511f27e06a3b7ee",
+      "git_blob_sha": "be6fa0b5dcfad9bd453c4855276c5e1706b52df9"
+    },
+    {
+      "index": 3,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "9d5e2ee64d872bc1c4645f740810599a9500602674bcfc03683f874fc4933234",
+      "git_blob_sha": "f1303d5d9494e7a99c3d6625ce750f318f83353d"
+    },
+    {
+      "index": 4,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-04.bin",
+      "bytes": 700000,
+      "sha256": "94efe1437c573f32a44ac1839f37eb99a4bb9b7b02d258e3e6cfe0c172ee464a",
+      "git_blob_sha": "7c33db69b1331375aa6a4be4c4419adf402f47f9"
+    },
+    {
+      "index": 5,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-05.bin",
+      "bytes": 700000,
+      "sha256": "a499d20a420c4c8100191830bcbc5d468fced939ce1d7f8ed99789b8678ebc6e",
+      "git_blob_sha": "259e7b1229860cbaa98ab44d9d55c08e42de7150"
+    },
+    {
+      "index": 6,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-06.bin",
+      "bytes": 700000,
+      "sha256": "18d298726c54eba79b491f11a5a39d152a433a96f675c57e6e0303931382ff6a",
+      "git_blob_sha": "51efe72479d2a570f9feecde5009d111971a899d"
+    },
+    {
+      "index": 7,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-07.bin",
+      "bytes": 700000,
+      "sha256": "1a88356d8c894e1cac2f9d6fedf92adf4fe2f25aba42e92f7286b91355d18ea3",
+      "git_blob_sha": "555ead0149fee64b5ea32e93d1b06408b5fa16d1"
+    },
+    {
+      "index": 8,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-08.bin",
+      "bytes": 700000,
+      "sha256": "6b7929726055d56fe1bab8fea61505a2ad4bfa80abcd55d10928eb8e1fc75ee1",
+      "git_blob_sha": "aa602aa6dfac401033aae08b85d7b1f24ded6627"
+    },
+    {
+      "index": 9,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-09.bin",
+      "bytes": 700000,
+      "sha256": "a7b38350e9750247f38efa9a943db3d5917fa4b7f03fa68b8bc6a7726299543b",
+      "git_blob_sha": "88fd9b298c3b7d00e93d2cae610461de5c8980f9"
+    },
+    {
+      "index": 10,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-10.bin",
+      "bytes": 700000,
+      "sha256": "0015844725a0a469f9578d7ad457a56c5d47721135b2d73a790a59963765b31e",
+      "git_blob_sha": "d79a68eb1ae5026cd4e4e73ba9e9555bdc503287"
+    },
+    {
+      "index": 11,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-11.bin",
+      "bytes": 700000,
+      "sha256": "0f0f3309610bd6d5228a87427c9f723dec88b8bb739c48603a8c09627f05d08d",
+      "git_blob_sha": "dde03cc209de3fdbd9978cafd9208a8bd832e1e4"
+    },
+    {
+      "index": 12,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-12.bin",
+      "bytes": 700000,
+      "sha256": "5b8d66b749c9f771e1cb05e905e29c7fe1bc0e67ca8bb92c60b88b04c8ba2217",
+      "git_blob_sha": "1e526ef31dac459c0d21d7e014d53bf754d4dce8"
+    },
+    {
+      "index": 13,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-13.bin",
+      "bytes": 700000,
+      "sha256": "c4500037f8377ebec4ba865b216f2e0634b47fe7e530448c5b39b735b03ae313",
+      "git_blob_sha": "b1d06d236ceef3914652863741ce130678ec4f58"
+    },
+    {
+      "index": 14,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-14.bin",
+      "bytes": 700000,
+      "sha256": "31f7f7ca48c6f4f6db371ae4078f572d28925305c8c5dcea5c2b1d205f98d20e",
+      "git_blob_sha": "f5460bf198c7af2f116328fa93f7c9e83e7ed284"
+    },
+    {
+      "index": 15,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-15.bin",
+      "bytes": 700000,
+      "sha256": "e7d7025ad372702fc799a8e136c7b4d173940cab2bb6aa6394eb03a16756685b",
+      "git_blob_sha": "24b1651cffc33bb4a2c35047dac5084d18bd1550"
+    },
+    {
+      "index": 16,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-16.bin",
+      "bytes": 700000,
+      "sha256": "d7faf93dc721f04b080b28e6f8bcc4ad661472099e3c837daa2652d9884e6783",
+      "git_blob_sha": "84bfe958b73549689baa260fd2b0960bb0139bc0"
+    },
+    {
+      "index": 17,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-17.bin",
+      "bytes": 700000,
+      "sha256": "f3bc38cc6afab70c2c2cd97992b45d3beb3b6a81689a76f0397d4578c1a2ad2f",
+      "git_blob_sha": "00a45570ab8503135d4c24903e736d50cf26c4da"
+    },
+    {
+      "index": 18,
+      "path": "run9-epoch-phase2-path1-negative-originals-parts/part-18.bin",
+      "bytes": 156205,
+      "sha256": "ce8a174757acb03edec82225bf36d155724e04c53787547601eeb265f7b00330",
+      "git_blob_sha": "5fadd63629735ba0343d0df30f8e2220ee1a3cf6"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/m7-epoch-entry/run9/phase2-path1-negative-originals/",
+  "scope": "Phase2path1 NEGATIVE26.426/420 warm26.046exit1: exactNative6c66input has forester/fiberbed/well, no quarry; wrong external already-quarry precondition. NO orders/work/paidpath/cold tested, source/input/helpers unchanged, foreignfalse. Prepared8files/parser9/PIDenrichment evidence retained as prerequisite only, no acceptance from aspirational originalscope."
+}

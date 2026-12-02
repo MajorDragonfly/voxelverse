@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "scope": "Actual D4 CIattempt2 NEGATIVE outer420.265/124, weather actual0.500356163297381 to1.02949716250102 succeeded/noassertions; partialDE/EN+Title then timeout. Cold OS.execute buffering/start/phase unknown; cause unproven. Different countercase from attempt1; no blind thirdretry. FulloriginalZIP/rawjob/rawfield/results/sourceinventories/descriptor retained. External phase-diagnostic patch/prepared source/helper are PREPAREDONLY, not executed against attempt2.",
+  "actual_result": {
+    "schema": 1,
+    "scope": "Actual CI attempt2 negative evidence; no rerun, source/ref/queue or engine changes",
+    "run_id": 46810721071,
+    "attempt": 2,
+    "job_id": 143253947029,
+    "aggregate_job_id": 143269419572,
+    "artifact_id": 15576873742,
+    "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/46810721071/job/143253947029",
+    "failed_checks": [
+      {
+        "name": "field_plow_world_test",
+        "kind": "headless_godot",
+        "passed": false,
+        "exit_code": 124,
+        "seconds": 420.265,
+        "command": [
+          "/tmp/voxelverse-validation-editor-vgh_c7r1/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--verbose",
+          "--path",
+          "/home/runner/work/voxelverse/voxelverse",
+          "--script",
+          "res://tests/field_plow_world_test.gd"
+        ],
+        "log_sha256": "b3e977fba3e259a8f83b22608adf15f87c78911432595f6f9795e3234ed9eff5",
+        "contract": "village",
+        "process_passed": false,
+        "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+        "source_status": "unchanged"
+      }
+    ],
+    "source_start": {
+      "available": true,
+      "commit": "e825c1bff5ba32fd3566ea9460028db40826c8e4",
+      "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+      "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+      "complete": true,
+      "file_count": 10067,
+      "bytes": 922247229,
+      "bytes_hashed": 922247229,
+      "seconds": 2.6123
+    },
+    "source_end": {
+      "available": true,
+      "commit": "e825c1bff5ba32fd3566ea9460028db40826c8e4",
+      "tree": "9d9c15202149373ac91ee4eb9cd4751dbb7f8492",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "5a02cde876195b7e239a329a810bdcbbe69cf3f3c9d78510f215b8b93e1fbd8c",
+      "source_sha256": "9670380b0d7411e606d433d07bcf23c0df7838278d588f7072ad60d691c47e9b",
+      "complete": true,
+      "file_count": 10067,
+      "bytes": 922247229,
+      "bytes_hashed": 922247229,
+      "seconds": 1.8301
+    },
+    "all_source_manifest_bytes_equal_attempt1": true,
+    "failed_assertions": [],
+    "markers": [
+      "FIELD_PLOW_WOOD_PICKUP {\"produced_after\":0.0,\"produced_before\":0.0,\"remaining_after\":24.0,\"remaining_before\":27,\"stock_after\":6.0,\"stock_before\":5}",
+      "FIELD_PLOW_WEATHER_HOLD {\"handler\":\"object_520d3ce637375f97aab3779900e5ce86\",\"handler_zero_velocity\":true,\"held_member\":true,\"restored_weather_nodes\":1,\"work_after_resume\":1.02949716250102,\"work_before_resume\":0.500356163297381}",
+      "TRIBAL_TUTORIAL_STAGE: plow-partial-de",
+      "TRIBAL_TUTORIAL_STAGE: plow-partial-en"
+    ],
+    "attempt1": {
+      "log_sha256": "4c344f7927e6164fd48f09f6a5f6d2d3bd0f1e04e67180f810617731c1b21578",
+      "seconds": 420.446,
+      "assertions": [
+        "No actual partial plow work",
+        "Restored actual weather did not allow fresh physical plow continuation"
+      ],
+      "work_before_resume": 0,
+      "work_after_resume": 0
+    },
+    "comparison": "Attempt2 warm partial + actual weather hold/restoration succeeded (0.500356163297381 -> 1.02949716250102), no assertions. Timeout after partial DE/EN + title resource load. Different countercase, not reproduced unchanged warm ground failure.",
+    "missing": "No phase timestamps. Last title load cannot distinguish warm scene_changed wait from blocking OS.execute capturing all child output until childexit. No proof of cold child start/phase/work or elapsed warm/cold split. Cannot infer floor, weather, scheduling or bootstrap cause.",
+    "headless_capture_exclusion": "No --capture argument; inherited _capture returns immediately before frame_post_draw when capture_dir empty.",
+    "current_epoch_field_test_sha256": "34a60eeaefe5d14a078bf00328c77308679ecc20074a4dc3d1469b3efbe5b1e5",
+    "warm_diagnostic": {
+      "passed": true,
+      "seconds": 209.738,
+      "samples": 94,
+      "work": 0.430682080132621,
+      "scope": "Warm only, not cold/full D4 acceptance"
+    },
+    "original_files": {
+      "artifact-original.zip": {
+        "bytes": 1171765,
+        "sha256": "6307a1d7a7b90758c1cd6ad035a54cb5116c460926527ddd7f4e80fc12c26829"
+      },
+      "job-decoded-original.log": {
+        "bytes": 71265,
+        "sha256": "b675644c0c14482411055677576b9e12fbd09865b64dd4d3e0de74d6234b522f"
+      },
+      "artifacts-metadata.json": {
+        "bytes": 8471,
+        "sha256": "5d8bd1bd5bf850d8f76a515e2f62d4434e03a72d7969738e4ea316f7b745765f"
+      },
+      "attempt-metadata.json": {
+        "bytes": 13618,
+        "sha256": "28c669431c876b3b48f224d13ec0a5f1810123480171338e6ad3f29734042958"
+      },
+      "artifact-originals/field_plow_world_test.log": {
+        "bytes": 26556,
+        "sha256": "b3e977fba3e259a8f83b22608adf15f87c78911432595f6f9795e3234ed9eff5"
+      },
+      "artifact-originals/results.json": {
+        "bytes": 110744,
+        "sha256": "1ef2394d608b372c5b0b7ad65ce09098b1054bdb0e0236792c455c21a03d0bb8"
+      }
+    }
+  },
+  "profile_files": 0,
+  "excluded": "actual-old-project-copy/.godot/.git/sourceworktrees/auth; safe display whitelist only",
+  "files": [
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-original.zip",
+      "bytes": 1171765,
+      "sha256": "6307a1d7a7b90758c1cd6ad035a54cb5116c460926527ddd7f4e80fc12c26829"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/art_sources.log",
+      "bytes": 142,
+      "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/audio_interface_audio_test.log",
+      "bytes": 18191,
+      "sha256": "26d9308cc462f7c5340c77710b1fd48db072d2bf0671baa65ec7472d4d9ff360"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/behavior_progression_test.log",
+      "bytes": 22191,
+      "sha256": "550c99fc2d1fe032b1ea7d7e96dd8111d2f9f68d20065a1413abb291c24500e4"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/blueprint_contract_test.log",
+      "bytes": 19214,
+      "sha256": "65a2891777f9b486598b87968076a128c22ea63d7725e5f1cdf17acbd0e20377"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/building_design_exchange_test.log",
+      "bytes": 18153,
+      "sha256": "72dd406aaac1028464ced5a9af00a11bca97362d57da5a09efc60e20580e83cd"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/community_catalog_client_test.log",
+      "bytes": 18084,
+      "sha256": "d34be1b4c542e4377dd23f6c5075b6d9b07620e9c3bcbd235b29f427fe7df130"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/contracts.json",
+      "bytes": 3869,
+      "sha256": "b1ac40ad72ce2f865e3425d2ed6c4312e1be481eb869cc56d8bf48d90acbb0a0"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_animal_feet_test.log",
+      "bytes": 18360,
+      "sha256": "9fb5af47b79521f2bd2dee241a9fbda28192e569bf8dcf739fdd64362231c580"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_body_contract_test.log",
+      "bytes": 18774,
+      "sha256": "a4c2ff143c30b1b6a6bd28e40e38e588cebc593dedd662aaeced4a022ffb76b9"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_builder_v7_test.log",
+      "bytes": 18350,
+      "sha256": "c508adb44feba6d962a96a8b176372021a60a83448100158375442cef2b28e43"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_library_ui_test.log",
+      "bytes": 22873,
+      "sha256": "6e77b01cad9f68ad949552eb826f786287f6cb845077914da7642a529d580760"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_parts_studio_test.log",
+      "bytes": 18667,
+      "sha256": "646faa3e0bdac3abe24e1ae96ad05135e799875494811b814ec1c68a26067432"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_scan_test.log",
+      "bytes": 19052,
+      "sha256": "d6c153071cd560b54cac7f2bfbfcd906d8cf4987ce79fd7039c4b6f5f567839d"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_seat_fit_test.log",
+      "bytes": 32513,
+      "sha256": "be20deb1748064b573b8e90a8f5706ee14efe99880a9009b8398abfe61950357"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/creature_snout_family_test.log",
+      "bytes": 18287,
+      "sha256": "8157b535f645cc5490f6e00b9d51fc33d4a5394f2e6803d9174f63e30b7252e9"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/domestic_fauna_catalog_test.log",
+      "bytes": 26009,
+      "sha256": "a41ba3b1440bf4bfa0e30804ea8733e6cdd9b2d23950a34eac32693804742425"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/field_plow_world_test.log",
+      "bytes": 26556,
+      "sha256": "b3e977fba3e259a8f83b22608adf15f87c78911432595f6f9795e3234ed9eff5"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/graphics_settings_test.log",
+      "bytes": 23208,
+      "sha256": "48ab4954bad55552069b6857c2f2924e50b064b69375b38706e7ed8071b86aba"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/home_group_localization_test.log",
+      "bytes": 21122,
+      "sha256": "dc6174001161eb3e7b94d8ee285883eae86fe41f15fbb0e59a71b721246c067c"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/hud_layout_test.log",
+      "bytes": 24578,
+      "sha256": "aa147d72baa3cbfe91809dd207ad2ff3c7e54374eea1089e33e741e25c39e3e3"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/import.log",
+      "bytes": 238203,
+      "sha256": "3bbe9a4d6842a164c96d571fc57af70d034b5f1b9351375f9d2fc4c94bf9cae3"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/int30_tribal_guidance_world_test.log",
+      "bytes": 26621,
+      "sha256": "a44883938f699e3fffba1a28c6cf9405515cfd879d3e2ed604311c227d9153db"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/interface_task7_test.log",
+      "bytes": 20046,
+      "sha256": "b9f0b43cc11020fe4d07ac8142f1508ea31067671577b3fcfd9e64510877d638"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/large_planet_lab_test.log",
+      "bytes": 18272,
+      "sha256": "af4d26274f33431c1ee460172d7cafe0f4c9bbe69d750b03b9003b6fc7f2b68f"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/localization_test.log",
+      "bytes": 18112,
+      "sha256": "e1cc30e25e7b10e6dd0ae5102a034ff15a0e7228b618d1699f6fb9755d1c4054"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/menu_input_test.log",
+      "bytes": 23424,
+      "sha256": "4109e3a469d73c22dbf2484a1767fc3b25047e62acffbd705a35ff4f17aedb9f"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/menu_rebinding_test.log",
+      "bytes": 18661,
+      "sha256": "de3babe8e0f07e3bce7d1644e438b938242d4697d86c38514830ba049a720208"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/r32_10_state_signs_test.log",
+      "bytes": 18187,
+      "sha256": "a91c2581594f0bb014de66c1381912f3231be5b65da2b2bb5fe3cd69da45ed35"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/r32_15_settings_navigation_test.log",
+      "bytes": 19386,
+      "sha256": "3635c534c54a1b012f19d9fdf3e560efff0a09986c5c3c007a80b00061ddc984"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/r32_21_resource_area_test.log",
+      "bytes": 19840,
+      "sha256": "24751043e5a3b525b5f5af092f8161ae675104de1910231eda588714d3b00b76"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/regional_transport_test.log",
+      "bytes": 18055,
+      "sha256": "d315aaeb98582a0ac5045efa9a0db6d9032c4ac6e4eb40794d9740c50ab487d4"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/results.json",
+      "bytes": 110744,
+      "sha256": "1ef2394d608b372c5b0b7ad65ce09098b1054bdb0e0236792c455c21a03d0bb8"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/run-owner.json",
+      "bytes": 49,
+      "sha256": "4be44eec0b018d922cdaf5cffc9ca46f176788ffb6396fa570a5ff47cddbdb49"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/run-start.json",
+      "bytes": 681,
+      "sha256": "874db99cc42f40eea8de7c5b24776e14b7f88279baa1b33524cb06b92bc96955"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/save_slots_test.log",
+      "bytes": 21054,
+      "sha256": "4f7bc30e89f4b6b3bd93c54fd369c590785e8f7e5032883e05a3c7fdda3f7d0f"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/settlement_runtime_test.log",
+      "bytes": 28923,
+      "sha256": "08a2c3ed9d07d260cdb57e8c51fb0e993a008900db7ce32fa6f1aa8f6d4922d4"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/shipyard_test.log",
+      "bytes": 18442,
+      "sha256": "0b71b6e78f42003c6ac30c77de7efa9f4aa95ef738408381591acc27ed1e0789"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/site_transport_runtime_test.log",
+      "bytes": 29904,
+      "sha256": "681e63586dc148795b51d8b470a55c3c81273bc7914d320bf5a0a467cc14884a"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/slot_scan_test.log",
+      "bytes": 18495,
+      "sha256": "8779e825a59019700e894ecafd13e8c039277a095085703add72796f99c2f0e9"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/source-files-end.jsonl",
+      "bytes": 2125829,
+      "sha256": "a08c851e2f1b2de7fc2cf693ca3f4513a0cbc2d41c05ae02d802ce3cd4e8c4c6"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/source-files-start.jsonl",
+      "bytes": 2125829,
+      "sha256": "a08c851e2f1b2de7fc2cf693ca3f4513a0cbc2d41c05ae02d802ce3cd4e8c4c6"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/source_contracts.log",
+      "bytes": 168,
+      "sha256": "5a5e08ff811065166f49f70a546c614c5843d78d9ee4a034b37543adb9072b76"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/terrain_frontier_test.log",
+      "bytes": 19207,
+      "sha256": "c8f9169cdc34a4830708a2bef1c3388cf5eccd4171499e089916f96192f65ea6"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/tribal_age_test.log",
+      "bytes": 23037,
+      "sha256": "d1a8d667f607217a83942c186b18e8725e3b9344e1c972e36c0a2616d406a9cb"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/tribal_economy_progress_world_test.log",
+      "bytes": 22379,
+      "sha256": "58df164a4e56d126ec8dc8a9c7306e5ba7357291b2676784d3def1064f46cd9f"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/tribal_stockpile_grounding_test.log",
+      "bytes": 18058,
+      "sha256": "68f072d8c6058cba875fc0618e44f17bc675d47ad13a11fb9d0d532b9f96761c"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/weather_forecast_ui_test.log",
+      "bytes": 18383,
+      "sha256": "094ad6821775a5fc756433878cca6d6ba77d1d3eb3ce7e451ef9f3d8a6e53525"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/weather_runtime_test.log",
+      "bytes": 24968,
+      "sha256": "e5cde045af05719cdec8520a06e6006286df0c431a256a7ecbff9a17d8f89b89"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/workplace_instances_test.log",
+      "bytes": 19795,
+      "sha256": "468c36d07d5865157785e2437d39029ef7cc7c766067860abdf7d835f97c427a"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifact-originals/world_evolution_v2_ci_test.log",
+      "bytes": 22417,
+      "sha256": "8c267d2ce6e09626f2b094c755cec9a9ec461e518b341dc5054f286652a1aa41"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/artifacts-metadata.json",
+      "bytes": 8471,
+      "sha256": "5d8bd1bd5bf850d8f76a515e2f62d4434e03a72d7969738e4ea316f7b745765f"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/attempt-metadata.json",
+      "bytes": 13618,
+      "sha256": "28c669431c876b3b48f224d13ec0a5f1810123480171338e6ad3f29734042958"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/ci-attempt2-receipt.json",
+      "bytes": 4939,
+      "sha256": "281d649e38de10dc2ea4889855284d1b49cb76b6d6610c55b26a816c8c262947"
+    },
+    {
+      "path": "run9-ci-new5b-source6-attempt2/job-decoded-original.log",
+      "bytes": 71265,
+      "sha256": "b675644c0c14482411055677576b9e12fbd09865b64dd4d3e0de74d6234b522f"
+    },
+    {
+      "path": "run9-d4-phase-diagnostic-prepared/README.txt",
+      "bytes": 600,
+      "sha256": "52d95629737ca275b88fbef7debc49e402e8d5628ff28ea24b8e35ce9c790b41"
+    },
+    {
+      "path": "run9-d4-phase-diagnostic-prepared/field_plow_world_test.gd",
+      "bytes": 32789,
+      "sha256": "e69f22897b5f3525442ff71601d5d15851de574cc96d2c803c09a759fc57e90f"
+    },
+    {
+      "path": "run9-d4-phase-diagnostic-prepared/manifest.json",
+      "bytes": 529,
+      "sha256": "c62cb3ce4c4db256eb566a8106aed6c97adc50f122d56af4a1c6b8ab1104f9f3"
+    },
+    {
+      "path": "run9-d4-phase-diagnostic-prepared/phase-diagnostic.patch",
+      "bytes": 6484,
+      "sha256": "874499dfee504749ad80a4662c1a64a726819b21c1e51b5499da6e589a644a19"
+    },
+    {
+      "path": "run9-d4-phase-diagnostic-prepared/validate_godot.py",
+      "bytes": 17909,
+      "sha256": "2573539913e8ee227f97a11f4f02d10c352d6620821291d2d1ff083312dc4d27"
+    }
+  ]
+}

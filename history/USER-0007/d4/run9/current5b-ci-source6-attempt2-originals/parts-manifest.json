@@ -1,0 +1,39 @@
+{
+  "archive": "run9-current5b-ci-source6-attempt2-originals.tar.gz",
+  "bytes": 2260805,
+  "sha256": "ad6ab14b659bbdf5d2462035375183dcb3bd707d89674e361507e5dc13ac23ae",
+  "files_count": 61,
+  "profile_files": 0,
+  "parts": [
+    {
+      "index": 1,
+      "path": "run9-current5b-ci-source6-attempt2-originals-parts/part-01.bin",
+      "bytes": 700000,
+      "sha256": "0a6111bb9aa80e84c8ae7b07ed178167c3bfd99c7f22c93ddd22b7383dd79133",
+      "git_blob_sha": "7cb32c39d2f4289db4a6cd967618af091929f930"
+    },
+    {
+      "index": 2,
+      "path": "run9-current5b-ci-source6-attempt2-originals-parts/part-02.bin",
+      "bytes": 700000,
+      "sha256": "f3bb4ac4d7912e04db13dbd7c8c9a9974682d64ab0c430856fc90d85d605080d",
+      "git_blob_sha": "9003de556557fdb0b090321f8f35581be922ed25"
+    },
+    {
+      "index": 3,
+      "path": "run9-current5b-ci-source6-attempt2-originals-parts/part-03.bin",
+      "bytes": 700000,
+      "sha256": "dd19907cd3566fa90afded63f10720879ff00470585340b3beb4531e80c9e22e",
+      "git_blob_sha": "186fabf9808fd1e9957b9ff49e319139880737e7"
+    },
+    {
+      "index": 4,
+      "path": "run9-current5b-ci-source6-attempt2-originals-parts/part-04.bin",
+      "bytes": 160805,
+      "sha256": "892eec77a104e884a5b18fcc81ade4f7910d5cbd25465dcda5ea4d37026d5afc",
+      "git_blob_sha": "1cb01a83b12e7e636d5c97f9e1ad0a87bf582c7a"
+    }
+  ],
+  "binding_prefix": "history/USER-0007/d4/run9/current5b-ci-source6-attempt2-originals/",
+  "scope": "Actual D4 CIattempt2 NEGATIVE outer420.265/124, weather actual0.500356163297381 to1.02949716250102 succeeded/noassertions; partialDE/EN+Title then timeout. Cold OS.execute buffering/start/phase unknown; cause unproven. Different countercase from attempt1; no blind thirdretry. FulloriginalZIP/rawjob/rawfield/results/sourceinventories/descriptor retained. External phase-diagnostic patch/prepared source/helper are PREPAREDONLY, not executed against attempt2."
+}
