@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "reusable": true,
+  "source": {
+    "available": true,
+    "commit": "0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c",
+    "tree": "946d48f81fbd017ca8f988d993758a98afb0ee3f",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "2e59a6b6a3b2d0b9fe7f9c7b77046cf089d4b64167b1a09b1c2442283b0e9bb4",
+    "source_sha256": "c26c1dbaa19c378c8ae6cda5de08325723b9870c851641fe1b76edc36d41ef81",
+    "complete": true,
+    "file_count": 10081,
+    "bytes": 922359910,
+    "bytes_hashed": 922359910,
+    "seconds": 4.7535
+  },
+  "end_source": {
+    "available": true,
+    "commit": "0e7c1bbdaaba2d3181b3d43545fc2ba75d78a70c",
+    "tree": "946d48f81fbd017ca8f988d993758a98afb0ee3f",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "2e59a6b6a3b2d0b9fe7f9c7b77046cf089d4b64167b1a09b1c2442283b0e9bb4",
+    "source_sha256": "c26c1dbaa19c378c8ae6cda5de08325723b9870c851641fe1b76edc36d41ef81",
+    "complete": true,
+    "file_count": 10081,
+    "bytes": 922359910,
+    "bytes_hashed": 922359910,
+    "seconds": 0.9153
+  },
+  "results_sha256": "857a3c08889da26a672ffd193d629d5c262939671a29a5ffa00698ab18a40695",
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 3.324,
+      "log_sha256": "dc8d4e5e74ae238b54e9c7dabd86f766c48ead915ba9bbd3b6a37b9fba859c4c"
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "seconds": 10.232,
+      "log_sha256": "a5002883e2f59d5d4685d4c7738df92f96ae75233c4b41d27de3c409a77ce816"
+    },
+    {
+      "name": "art_sources",
+      "passed": true,
+      "seconds": 4.38,
+      "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+    },
+    {
+      "name": "local_path_geometry_test",
+      "passed": true,
+      "seconds": 1.57,
+      "log_sha256": "4b9fbc44e3228eca445c7b900fe132bfb87f3be1d7071b072220402a724b49e0"
+    },
+    {
+      "name": "local_path_model_test",
+      "passed": true,
+      "seconds": 3.624,
+      "log_sha256": "9e476a66cbe8e095c57ce3dc3ee158b7410f00a12378a5b0fe5f00a21272585e"
+    },
+    {
+      "name": "field_plow_test",
+      "passed": true,
+      "seconds": 3.624,
+      "log_sha256": "84f4050f18651b47349da8aeb081ba630306bcf081b95b3749e687a4c0a4de33"
+    },
+    {
+      "name": "cultivated_field_test",
+      "passed": true,
+      "seconds": 3.827,
+      "log_sha256": "c666804ed58cb6d9c3f43efd92a16ecda0038a25069d9e9e0da954dd2376e0ab"
+    },
+    {
+      "name": "tribal_progression_test",
+      "passed": true,
+      "seconds": 1.971,
+      "log_sha256": "87648763847d17a40cbbe97be9104ded6563abc902bc79e3e26bbbc1b6f2669d"
+    },
+    {
+      "name": "save_participants_test",
+      "passed": true,
+      "seconds": 3.826,
+      "log_sha256": "2e9c8c670dee5d4f0d987f62b4a3238cb132f4ae08c846a1a304a49d80e37c05"
+    },
+    {
+      "name": "village_work_snapshot_test",
+      "passed": true,
+      "seconds": 4.175,
+      "log_sha256": "bc30449b7a744896a6bc62a1879471efab63769b9db927307ade958782fd1128"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "log_sha256": null
+    }
+  ]
+}
