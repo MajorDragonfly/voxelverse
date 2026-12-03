@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 356,
+  "revision": 357,
   "paused": false,
   "intake_since_utc": "2026-12-03T14:52:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "1023fc47804137ead1aabf974b9be709d6e39c75",
+      "head_sha": "ebe8c0a2087dbafb2063e19eeb841b3574780e88",
       "pr": 305,
-      "checkpoint": "M7: PR304 Head 46eaf85 hat Desktop-, Environment- und Dashboard-Gate erfolgreich; der Godot-Lauf 46938458867 wurde beim Checkout abgebrochen, ohne Quell-/Runtimeprüfung, und wird einmal gezielt wiederholt. PR305 Head 1023fc4 hat zwei neue offene Review-Funde: Bau-/Abbruchbewegungen fehlen im Lagerbuch und Housing-Schema-7-Stände erreichen die Economy-8-Migration nicht. Diese konkreten Integrationsfehler werden jetzt auf dem bestehenden Storage-Branch behoben.",
+      "checkpoint": "M7: PR305 Head ebe8c0a (Tree c2c2bbf) behebt die beiden neuen Review-Funde. Reale Bauzahlungen und Abbruchrückgaben werden vor dem atomaren Save im Lagerbuch erfasst; Save-Fehler stellen Bestand, Projekt und Buchung gemeinsam zurück. Unterstützte Housing-Stände Economy 7/Technologie 1 passieren jetzt strikt und nicht mutierend die Vorvalidierung, erreichen Economy 8 und erhalten Wohntechnik, Bestände, Sammelgebiete sowie aktive Werkzeugprojekte ohne erfundenes Storage. Godot-4.7.2-Läufe medieval_storage_technology (mit Kaltstart), save_participants (echter Loader mit gültigem älteren Backup) und tribal_economy_current_schema sind erfolgreich; beide Review-Threads sind beantwortet und aufgelöst. PR304 hat drei erfolgreiche Gates; der gezielte Godot-Retry 46938458867 läuft.",
       "blocker": null,
-      "updated_at": "2026-12-03T14:58:30.000Z",
+      "updated_at": "2026-12-03T15:02:48.042Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -103,7 +103,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15637071444",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46927697519/artifacts/15636805379",
         "https://github.com/MajorDragonfly/voxelverse/commit/46eaf85733a28e344549804eeb95f4733b9c15a9",
-        "https://github.com/MajorDragonfly/voxelverse/commit/1023fc47804137ead1aabf974b9be709d6e39c75"
+        "https://github.com/MajorDragonfly/voxelverse/commit/1023fc47804137ead1aabf974b9be709d6e39c75",
+        "https://github.com/MajorDragonfly/voxelverse/commit/ebe8c0a2087dbafb2063e19eeb841b3574780e88",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707349",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707253",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707529"
       ],
       "stages": [
         {
@@ -5267,7 +5272,7 @@
           "head": "46eaf85733a28e344549804eeb95f4733b9c15a9",
           "tree": "5c3ba1e683906867434f52205af280ab9214a6d4",
           "base_branch": "main",
-          "status": "godot_cancelled_at_checkout_targeted_retry_requested",
+          "status": "godot_retry_in_progress_three_other_gates_success",
           "draft": false,
           "mergeable": true,
           "local_validation": {
@@ -5292,8 +5297,8 @@
             {
               "id": 46938458867,
               "name": "Godot validation",
-              "status": "rerun_requested",
-              "conclusion": "cancelled_at_checkout_attempt1"
+              "status": "in_progress",
+              "conclusion": null
             },
             {
               "id": 46938458470,
@@ -5342,12 +5347,12 @@
         },
         "pr305": {
           "pr": 305,
-          "head": "1023fc47804137ead1aabf974b9be709d6e39c75",
+          "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88",
           "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
-          "tree": "ef897df4f0ec73ad2f053a6c1f34e38149d18375",
+          "tree": "c2c2bbffd712ff30488243fb3e6367a0df7da306",
           "base_branch": "main",
           "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "review_fixes_in_progress_blocked_by_pr304",
+          "status": "review_fixes_published_waiting_ci_blocked_by_pr304",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5361,28 +5366,32 @@
             "phase2_supply": "success",
             "multi_settlement_receipts": "success",
             "trade_withdrawal_rollback": "success",
-            "current_schema": "success"
+            "current_schema": "success",
+            "construction_ledger_transactions": "success",
+            "construction_save_rollback": "success",
+            "housing_schema7_loader_migration": "success",
+            "save_participants": "success",
+            "review_threads_resolved": 2
           },
           "official_gates": {
             "godot": {
-              "run": 46932456577,
-              "status": "queued",
-              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+              "run": 47133707349,
+              "status": "in_progress",
+              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
             },
             "desktop": {
-              "run": 46932457232,
-              "status": "queued",
-              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+              "run": 47133707253,
+              "status": "in_progress",
+              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
             },
             "environment": {
-              "run": 46932456689,
+              "run": 47133707529,
               "status": "queued",
-              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
             },
             "dashboard": {
-              "run": 46932456658,
-              "status": "success",
-              "head": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d"
+              "status": "queued_or_pending",
+              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
             }
           },
           "next_playable_step": {
@@ -5395,13 +5404,13 @@
               "severity": "P2",
               "scope": "construction ledger transactions",
               "problem": "construction start and cancellation move stock without ledger withdrawal/delivery",
-              "status": "open_in_1023fc4"
+              "status": "resolved_in_ebe8c0a"
             },
             {
               "severity": "P1",
               "scope": "Housing schema-7 migration",
               "problem": "pre-migration validation rejects supported Housing economy/technology/resource-area payloads before Economy-8 migration",
-              "status": "open_in_1023fc4"
+              "status": "resolved_in_ebe8c0a"
             }
           ]
         }
@@ -5465,7 +5474,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261203T1452Z-7c41b8",
     "last_handoff_at": "2026-12-02T17:54:35.074Z",
-    "updated_at": "2026-12-03T14:58:30.000Z",
+    "updated_at": "2026-12-03T15:02:48.042Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5476,8 +5485,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-03T14:58:30.000Z",
-      "next_step": "PR305 auf bestehendem Branch: Bau-/Abbruchtransaktionen atomar im Lagerbuch erfassen und einen nicht mutierenden Legacy-Validierungspfad für Housing-Schema 7 bis zur Economy-8-Migration ergänzen; fokussierte Save/Restart-/Rollback-Verträge prüfen. Parallel gezielten Godot-Retry 46938458867 für PR304 übernehmen."
+      "at": "2026-12-03T15:02:48.042Z",
+      "next_step": "Laufende exakte CI übernehmen: zuerst PR304 Godot-Retry 46938458867. Bei Erfolg vier Gates/Threads prüfen und exakt Head 46eaf85 integrieren, main verifizieren. Danach PR305 ebe8c0a auf den neuen main neu aufbauen; seine bereits laufenden Vorabhängigkeits-Gates sind kein Ersatz für die vier Gates des rebasierten Heads."
     }
   }
 }
