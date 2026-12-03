@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 354,
+  "revision": 355,
   "paused": false,
-  "intake_since_utc": "2026-12-02T17:38:15.000Z",
+  "intake_since_utc": "2026-12-03T14:52:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5444,15 +5444,15 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "running",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-hourly-20261203T1452Z-7c41b8",
     "last_handoff_at": "2026-12-02T17:54:35.074Z",
-    "updated_at": "2026-12-02T17:54:35.074Z",
+    "updated_at": "2026-12-03T14:56:07.649Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
     "last_intake": {
-      "started": "2026-12-02T17:38:15.000Z",
-      "pages": 1,
+      "started": "2026-12-03T14:52:00.000Z",
+      "pages": 6,
       "changed": 2,
       "eligible": 0
     },
