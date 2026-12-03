@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 355,
+  "revision": 356,
   "paused": false,
   "intake_since_utc": "2026-12-03T14:52:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
       "head_sha": "1023fc47804137ead1aabf974b9be709d6e39c75",
       "pr": 305,
-      "checkpoint": "M7: PR305 behebt am Head 1023fc4 die drei Review-Blocker der Lagertechnik. Eine Siedlung kann den echten Versorgungsnachweis nach dem bestätigten Wechsel in Phase 2 fertigstellen; jede versorgte Siedlung erhält einen eigenen Freischaltbeleg, während die Kampagne weiterhin nur einmal Punkte vergibt. Der bestehende Nachbarhandel bucht die ausgehende Holzfracht jetzt vor dem atomaren Save in das Lagerbuch; ein Save-Fehler stellt Bestand und Buchung gemeinsam zurück. Lokale Godot-4.7.2-Fachläufe für Versorgungsfortschritt, aktuelle Schemas und Lagertechnik einschließlich Kaltstart sind erfolgreich. PR304/Housing Head 46eaf85 wurde mit unverändertem repariertem Tree erneut für exakte Pflichtgates ausgelöst; Integration bleibt davon abhängig. Der PR304-Head wurde zusätzlich über Draft/Ready und Close/Reopen erneut als Pull Request ausgelöst; unmittelbar danach waren noch keine Workflow-Runs am Head sichtbar. Es gibt keinen neuen Produktfehlerbeleg.",
+      "checkpoint": "M7: PR304 Head 46eaf85 hat Desktop-, Environment- und Dashboard-Gate erfolgreich; der Godot-Lauf 46938458867 wurde beim Checkout abgebrochen, ohne Quell-/Runtimeprüfung, und wird einmal gezielt wiederholt. PR305 Head 1023fc4 hat zwei neue offene Review-Funde: Bau-/Abbruchbewegungen fehlen im Lagerbuch und Housing-Schema-7-Stände erreichen die Economy-8-Migration nicht. Diese konkreten Integrationsfehler werden jetzt auf dem bestehenden Storage-Branch behoben.",
       "blocker": null,
-      "updated_at": "2026-12-02T17:54:35.074Z",
+      "updated_at": "2026-12-03T14:58:30.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5267,7 +5267,7 @@
           "head": "46eaf85733a28e344549804eeb95f4733b9c15a9",
           "tree": "5c3ba1e683906867434f52205af280ab9214a6d4",
           "base_branch": "main",
-          "status": "ci_triggered_no_runs_visible_yet",
+          "status": "godot_cancelled_at_checkout_targeted_retry_requested",
           "draft": false,
           "mergeable": true,
           "local_validation": {
@@ -5288,7 +5288,32 @@
             "economy7 active flint tool project",
             "future nested housing receipt backup guard"
           ],
-          "official_runs": [],
+          "official_runs": [
+            {
+              "id": 46938458867,
+              "name": "Godot validation",
+              "status": "rerun_requested",
+              "conclusion": "cancelled_at_checkout_attempt1"
+            },
+            {
+              "id": 46938458470,
+              "name": "Desktop export validation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 46938458563,
+              "name": "Environment render validation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 46938459164,
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
           "review_threads_resolved": 3,
           "next_playable_step": {
             "id": "M7-MEDTECH-STORAGE",
@@ -5322,7 +5347,7 @@
           "tree": "ef897df4f0ec73ad2f053a6c1f34e38149d18375",
           "base_branch": "main",
           "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "review_fixes_published_blocked_by_pr304",
+          "status": "review_fixes_in_progress_blocked_by_pr304",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5367,22 +5392,16 @@
           },
           "review_findings": [
             {
-              "severity": "P1",
-              "scope": "sustained_supply after phase 2",
-              "problem": "award observation stops outside phase 1, so legal medieval transition can permanently block Storage",
-              "status": "resolved_in_1023fc4"
+              "severity": "P2",
+              "scope": "construction ledger transactions",
+              "problem": "construction start and cancellation move stock without ledger withdrawal/delivery",
+              "status": "open_in_1023fc4"
             },
             {
               "severity": "P1",
-              "scope": "multi-settlement sustained_supply",
-              "problem": "single campaign award stores only one village_id, so a second supplied village cannot unlock Storage",
-              "status": "resolved_in_1023fc4"
-            },
-            {
-              "severity": "P1",
-              "scope": "neighbor barter withdrawal ledger",
-              "problem": "start_trade_result removes wood without StorageLedger.observe; arrivals/returns are recorded later",
-              "status": "resolved_in_1023fc4"
+              "scope": "Housing schema-7 migration",
+              "problem": "pre-migration validation rejects supported Housing economy/technology/resource-area payloads before Economy-8 migration",
+              "status": "open_in_1023fc4"
             }
           ]
         }
@@ -5446,7 +5465,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261203T1452Z-7c41b8",
     "last_handoff_at": "2026-12-02T17:54:35.074Z",
-    "updated_at": "2026-12-03T14:56:07.649Z",
+    "updated_at": "2026-12-03T14:58:30.000Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5457,8 +5476,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-02T17:54:35.074Z",
-      "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten."
+      "at": "2026-12-03T14:58:30.000Z",
+      "next_step": "PR305 auf bestehendem Branch: Bau-/Abbruchtransaktionen atomar im Lagerbuch erfassen und einen nicht mutierenden Legacy-Validierungspfad für Housing-Schema 7 bis zur Economy-8-Migration ergänzen; fokussierte Save/Restart-/Rollback-Verträge prüfen. Parallel gezielten Godot-Retry 46938458867 für PR304 übernehmen."
     }
   }
 }
