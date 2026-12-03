@@ -37,6 +37,15 @@ static func upgrade(village: Dictionary) -> bool:
 	state["storage"] = {}
 	return validate(village).is_empty()
 
+## Read-only admission for the Housing format that immediately precedes the
+## Storage migration. SaveGameService validates before migration, so this must
+## stay strict while allowing the supported schema-1 receipt book through.
+static func validate_legacy(village: Dictionary) -> String:
+	var state: Variant = village.get("economy", {}).get("technology")
+	if not state is Dictionary or state.size() != 2 or state.get("schema") != 1:
+		return "Ungültiger mittelalterlicher Altstand."
+	return _validate_receipts(village, state.get("receipts"), true)
+
 static func validate(village: Dictionary) -> String:
 	var state: Variant = village.get("economy", {}).get("technology")
 	if not state is Dictionary or state.size() != 3 or state.get("schema") != SCHEMA or not state.get("receipts") is Dictionary or not state.get("storage") is Dictionary:

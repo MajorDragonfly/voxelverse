@@ -200,7 +200,7 @@ static func validate(data: Dictionary) -> String:
 		for member: Dictionary in data.members:
 			if member.get("resource_area_id", "") != "" or not direct_valid(data, member): return "Sammelauftrag ohne Gebietsvertrag."
 		return ""
-	if int(data.economy.schema) not in [5, 6, ECONOMY_SCHEMA] or not value is Dictionary or value.get("schema") != SCHEMA or not integer(value.get("next_id"), 1, 1000000000) or not value.get("entries") is Dictionary or value.entries.size() > MAX_AREAS: return "Ungültiger Sammelgebietsvertrag."
+	if int(data.economy.schema) not in [5, 6, 7, ECONOMY_SCHEMA] or not value is Dictionary or value.get("schema") != SCHEMA or not integer(value.get("next_id"), 1, 1000000000) or not value.get("entries") is Dictionary or value.entries.size() > MAX_AREAS: return "Ungültiger Sammelgebietsvertrag."
 	for identity: Variant in value.entries:
 		var area: Variant = value.entries[identity]
 		if not area is Dictionary or not integer(area.get("sequence"), 1, int(value.next_id) - 1) or identity != area.get("id") or identity != Ids.scoped("resource_area", data.id, str(int(area.sequence))) or area.get("body_id") != data.body_id or not bounds_valid(data, area.get("center"), area.get("radius")) or area.get("kind") not in KINDS or not integer(area.get("target"), 0, 48) or not integer(area.get("workers"), 0, data.members.size()): return "Ungültige Sammelgebietsgrenzen oder Kennung."

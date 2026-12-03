@@ -715,6 +715,7 @@ func control_construction(action: String) -> Dictionary:
 		status = text.text(result.code)
 		panel.refresh()
 		return result
+	MedievalTechnology.StorageLedger.observe(village(), before.stock)
 	_transaction = true
 	var success: bool = _saves.save_now()
 	if not success:
@@ -885,6 +886,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 		if order == "move":
 			member["destination"] = Space.encode(self, _workplace(destination, selected.find(identity)) if selected.size() > 1 else destination)
 	last_order_metrics["prepare_ms"] = (Time.get_ticks_usec() - started) / 1000.0
+	MedievalTechnology.StorageLedger.observe(village(), before.stock)
 	_transaction = true
 	started = Time.get_ticks_usec()
 	var success: bool = _saves.save_now()

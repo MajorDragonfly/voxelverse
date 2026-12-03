@@ -28,6 +28,7 @@ class StorageHost extends "res://world/tribe/tribe_controller.gd":
 	var snapshot: Dictionary = {}
 	func is_active() -> bool: return true
 	func has_loaded_village() -> bool: return true
+	func body() -> Dictionary: return {}
 	func village() -> Dictionary: return snapshot
 	func medieval_storage_supply_ready() -> bool: return true
 	func replace_village(data: Dictionary) -> void:
@@ -62,6 +63,9 @@ func _run() -> void:
 	extended.economy.technology["unknown"] = true
 	var extended_before: String = Atomic.stringify(extended, "")
 	_expect(not Tribe.Economy.upgrade(extended) and Atomic.stringify(extended, "") == extended_before, "Schema-7 migration replaced unknown technology data")
+	var legacy_before: String = Atomic.stringify(migration, "")
+	_expect(Tribe.validate(migration, fixture.body, fixture.campaign).is_empty(), "Supported Housing snapshot was rejected before migration: " + Tribe.validate(migration, fixture.body, fixture.campaign))
+	_expect(Atomic.stringify(migration, "") == legacy_before, "Pre-migration validation changed the Housing snapshot")
 	_expect(Tribe.Economy.upgrade(migration), "Housing economy schema 7 did not migrate")
 	_expect(migration.economy.schema == 8 and Technology.unlocked(migration) and not Technology.unlocked(migration, Technology.STORAGE), "Housing migration granted or lost a technology")
 	_expect(migration.stock == migration_stock and migration.economy.technology.storage.is_empty(), "Housing migration changed stock or invented ledger history")
@@ -84,6 +88,37 @@ func _run() -> void:
 	migration.merge(overflow_before)
 	var acquired: String = Atomic.stringify(migration, "")
 	_expect(not Technology.acquire_storage(migration, 2, true).ok and Atomic.stringify(migration, "") == acquired, "Repeated storage acquisition changed the ledger")
+
+	# Starting and cancelling ordinary construction are real warehouse
+	# boundaries. Both ledger changes share the controller's save rollback.
+	var transaction: Dictionary = migration.duplicate(true)
+	transaction.tools = 0
+	transaction.garden = 0
+	transaction.project = {}
+	transaction.erase(Tribe.Field.FIELD)
+	transaction.stock.wood = maxi(int(transaction.stock.wood), int(Tribe.Housing.TOOL_COSTS.wood))
+	transaction.stock.flint = maxi(int(transaction.stock.flint), int(Tribe.Housing.TOOL_COSTS.flint))
+	var host := StorageHost.new()
+	host.snapshot = transaction
+	host.selected = [str(transaction.members[1].id)]
+	host._saves = SaveStub.new(true)
+	host.panel = PanelStub.new()
+	host._visuals = VisualStub.new()
+	var ledger_before: Dictionary = StorageLedger.totals(transaction)
+	_expect(host.call("_commit_order", "tool"), "Controller could not start the paid tool construction")
+	var paid: int = 0
+	for amount: int in Tribe.Housing.TOOL_COSTS.values(): paid += amount
+	_expect(StorageLedger.totals(transaction).withdrawals == int(ledger_before.withdrawals) + paid, "Construction payment was omitted from the storage ledger")
+	var paid_checkpoint: String = Atomic.stringify(transaction, "")
+	host._saves = SaveStub.new(false)
+	_expect(not host.control_construction("cancel").ok and Atomic.stringify(transaction, "") == paid_checkpoint, "Failed cancellation save did not restore stock, project and ledger")
+	host._saves = SaveStub.new(true)
+	_expect(host.control_construction("cancel").ok and transaction.project.is_empty(), "Controller could not cancel the paid construction")
+	_expect(StorageLedger.totals(transaction).deliveries == int(ledger_before.deliveries) + paid, "Construction refund was omitted from the storage ledger")
+	var recovered: String = Atomic.stringify(transaction, "")
+	host._saves = SaveStub.new(false)
+	_expect(not host.call("_commit_order", "tool") and Atomic.stringify(transaction, "") == recovered, "Failed construction save did not restore stock, project and ledger")
+	host.free()
 
 	# Exercise one real arrived cargo delivery and one regular meal withdrawal.
 	worker = migration.members[1]
