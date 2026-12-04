@@ -2,7 +2,6 @@ extends "res://tests/field_plow_test.gd"
 const Technology = preload("res://world/tribe/medieval_technology.gd")
 const StorageLedger = preload("res://world/tribe/medieval_storage_ledger.gd")
 const TribalProgression = preload("res://core/progression/tribal_progression.gd")
-const TribePanel = preload("res://ui/tribe/tribe_panel.gd")
 const NeighborRuntime = preload("res://world/tribe/neighbors/neighbor_runtime.gd")
 const COLD_FILE: String = "user://medieval-storage-cold.json"
 
@@ -34,6 +33,10 @@ class StorageHost extends "res://world/tribe/tribe_controller.gd":
 	func replace_village(data: Dictionary) -> void:
 		snapshot.clear()
 		snapshot.merge(data.duplicate(true), true)
+
+class TribePanelHarness extends "res://ui/tribe/tribe_panel.gd":
+	func _ready() -> void:
+		pass
 
 func _run() -> void:
 	root.get_node("GameState").set_process(false)
@@ -110,15 +113,18 @@ func _run() -> void:
 	for amount: int in Tribe.Housing.TOOL_COSTS.values(): paid += amount
 	_expect(StorageLedger.totals(transaction).withdrawals == int(ledger_before.withdrawals) + paid, "Construction payment was omitted from the storage ledger")
 	var paid_checkpoint: String = Atomic.stringify(transaction, "")
+	host._saves.free()
 	host._saves = SaveStub.new(false)
 	_expect(not host.control_construction("cancel").ok and Atomic.stringify(transaction, "") == paid_checkpoint, "Failed cancellation save did not restore stock, project and ledger")
+	host._saves.free()
 	host._saves = SaveStub.new(true)
 	_expect(host.control_construction("cancel").ok and transaction.project.is_empty(), "Controller could not cancel the paid construction")
 	_expect(StorageLedger.totals(transaction).deliveries == int(ledger_before.deliveries) + paid, "Construction refund was omitted from the storage ledger")
 	var recovered: String = Atomic.stringify(transaction, "")
+	host._saves.free()
 	host._saves = SaveStub.new(false)
 	_expect(not host.call("_commit_order", "tool") and Atomic.stringify(transaction, "") == recovered, "Failed construction save did not restore stock, project and ledger")
-	host.free()
+	_free_storage_host(host)
 
 	# Exercise one real arrived cargo delivery and one regular meal withdrawal.
 	worker = migration.members[1]
@@ -157,7 +163,7 @@ func _run() -> void:
 	var failed_before: String = Atomic.stringify(failed_host.snapshot, "")
 	_expect(not failed_host.acquire_medieval_storage(), "Controller accepted a forced storage save failure")
 	_expect(failed_writer.calls == 1 and Atomic.stringify(failed_host.snapshot, "") == failed_before, "Failed storage save did not restore the exact village")
-	failed_host.free()
+	_free_storage_host(failed_host)
 
 	# Exercise the regular Bauen button signal.
 	var ui_host := StorageHost.new()
@@ -166,8 +172,9 @@ func _run() -> void:
 	var successful_writer := SaveStub.new(true)
 	ui_host._saves = successful_writer
 	ui_host._visuals = VisualStub.new()
-	var panel := TribePanel.new()
+	var panel := TribePanelHarness.new()
 	panel.controller = ui_host
+	root.add_child(panel)
 	panel.call("_build")
 	ui_host.panel = PanelStub.new()
 	var button: Button = panel.get("_storage_technology_acquire")
@@ -175,7 +182,7 @@ func _run() -> void:
 	button.pressed.emit()
 	_expect(successful_writer.calls == 1 and Technology.unlocked(ui_host.snapshot, Technology.STORAGE), "Regular Tribe storage button did not execute the transaction")
 	panel.free()
-	ui_host.free()
+	_free_storage_host(ui_host)
 
 	# Future nested ledger versions must be rejected, never downgraded.
 	var future: Dictionary = migration.duplicate(true)
@@ -191,6 +198,15 @@ func _run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(COLD_FILE))
 	if failures.is_empty(): print("MEDIEVAL_STORAGE_TECHNOLOGY_PASSED")
 	await _finish()
+
+func _free_storage_host(host: StorageHost) -> void:
+	# These collaborators are assigned directly because this contract exercises
+	# the controller without instantiating its production scene. The controller
+	# therefore does not own them as children and cannot release them itself.
+	for collaborator: Node in [host.panel, host._visuals, host._saves, host._state]:
+		if is_instance_valid(collaborator):
+			collaborator.free()
+	host.free()
 
 func _cold_restart() -> void:
 	var checkpoint: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(COLD_FILE))

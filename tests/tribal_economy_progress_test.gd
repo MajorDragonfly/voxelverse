@@ -111,10 +111,14 @@ func _phase_two_supply_receipts() -> void:
 	_expect(first_result.rewards.size() == 1 and late.has_milestone("sustained_supply", first.id), "Phase-two settlement could not finish its real sustained-supply prerequisite: %s" % str(late.export_state()))
 	var second: Dictionary = first.duplicate(true)
 	second.id = str(first.id) + ":second"
-	second.stock.food += 3
-	second.economy.produced.food += 3
-	second.stock.water += 3
-	second.economy.produced.water += 3
+	for kind: String in second.deposits:
+		second.deposits[kind].id = Ids.scoped("resource", second.id, kind)
+	for station: String in second.economy.stations:
+		second.economy.stations[station].id = Ids.scoped("workplace", second.id, station)
+	second.stock["food"] = int(second.stock.get("food", 0)) + 3
+	second.economy.produced["food"] = int(second.economy.produced.get("food", 0)) + 3
+	second.stock["water"] = int(second.stock.get("water", 0)) + 3
+	second.economy.produced["water"] = int(second.economy.produced.get("water", 0)) + 3
 	var second_body: Dictionary = body.duplicate(true)
 	second_body.tribe = second
 	second_body["_settlement_id"] = second.id

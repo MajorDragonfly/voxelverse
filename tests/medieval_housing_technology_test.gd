@@ -3,7 +3,6 @@ const Technology = preload("res://world/tribe/medieval_technology.gd")
 const Templates = preload("res://civilization/buildings/templates/building_templates.gd")
 const Blueprint = preload("res://civilization/buildings/building_blueprint.gd")
 const Picker = preload("res://civilization/buildings/templates/building_template_picker.gd")
-const TribePanel = preload("res://ui/tribe/tribe_panel.gd")
 const SaveParticipants = preload("res://core/persistence/save_participants.gd")
 const COLD_FILE: String = "user://medieval-housing-cold.json"
 const COLLECTION_FILE: String = "user://medieval-housing-collection-v6.json"
@@ -35,6 +34,10 @@ class HousingHost extends "res://world/tribe/tribe_controller.gd":
 	func replace_village(data: Dictionary) -> void:
 		snapshot.clear()
 		snapshot.merge(data.duplicate(true), true)
+
+class TribePanelHarness extends "res://ui/tribe/tribe_panel.gd":
+	func _ready() -> void:
+		pass
 
 func _run() -> void:
 	root.get_node("GameState").set_process(false)
@@ -105,7 +108,7 @@ func _run() -> void:
 	var failed_before: String = Atomic.stringify(failed_host.snapshot, "")
 	_expect(not failed_host.acquire_medieval_housing(), "Controller accepted a forced housing save failure")
 	_expect(failed_writer.calls == 1 and Atomic.stringify(failed_host.snapshot, "") == failed_before and not Technology.unlocked(failed_host.snapshot), "Forced controller save failure did not restore exact stock and receipt ledger")
-	failed_host.free()
+	_free_housing_host(failed_host)
 	# Exercise the regular Tribe button signal, not a direct model command.
 	var ui_host := HousingHost.new()
 	ui_host.snapshot = before.duplicate(true)
@@ -113,8 +116,9 @@ func _run() -> void:
 	var successful_writer := SaveStub.new(true)
 	ui_host._saves = successful_writer
 	ui_host._visuals = VisualStub.new()
-	var tribe_panel := TribePanel.new()
+	var tribe_panel := TribePanelHarness.new()
 	tribe_panel.controller = ui_host
+	root.add_child(tribe_panel)
 	tribe_panel.call("_build")
 	# The production button is wired by TribePanel; the controller's refresh
 	# target stays minimal because this contract test does not render a world.
@@ -132,9 +136,18 @@ func _run() -> void:
 	_expect(cold_code == 0 and str(cold_output).contains("MEDIEVAL_HOUSING_COLD_PASSED"), "Separate-process housing restart failed: " + str(cold_output))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(COLD_FILE))
 	tribe_panel.free()
-	ui_host.free()
+	_free_housing_host(ui_host)
 	if failures.is_empty(): print("MEDIEVAL_HOUSING_TECHNOLOGY_PASSED")
 	await _finish()
+
+func _free_housing_host(host: HousingHost) -> void:
+	# These collaborators are assigned directly because this contract exercises
+	# the controller without instantiating its production scene. The controller
+	# therefore does not own them as children and cannot release them itself.
+	for collaborator: Node in [host.panel, host._visuals, host._saves, host._state]:
+		if is_instance_valid(collaborator):
+			collaborator.free()
+	host.free()
 
 func _multi_settlement_migration() -> void:
 	var fixture: Dictionary = _legacy()

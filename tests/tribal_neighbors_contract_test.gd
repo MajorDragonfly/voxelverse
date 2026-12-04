@@ -86,7 +86,7 @@ func _run() -> void:
 	var old: Dictionary = Tribal.defaults()
 	old["schema"] = 2
 	var progression = Tribal.new()
-	_expect(progression.import_state(old) and progression.export_state()["schema"] == 3 and progression.wallet()["earned"]["social"] == 0, "Previous tribal format did not migrate without invented aid")
+	_expect(progression.import_state(old) and progression.export_state()["schema"] == Tribal.SCHEMA and progression.wallet()["earned"]["social"] == 0, "Previous tribal format did not migrate without invented aid")
 	print(JSON.stringify({"test": "tribal_neighbors_contract", "passed": failures.is_empty(), "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
 

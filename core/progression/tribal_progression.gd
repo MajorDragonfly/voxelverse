@@ -206,6 +206,8 @@ func observe_supply(village: Dictionary, body: Dictionary, campaign: Dictionary,
 		return result
 	var entry: Dictionary = data["villages"].get(village["id"], {})
 	if entry.is_empty():
+		if phase != 2:
+			return result
 		entry = _supply_entry(village)
 		data["campaign_id"] = campaign["id"]
 		data["species_id"] = campaign["player_species_id"]
