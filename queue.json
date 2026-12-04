@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 362,
+  "revision": 363,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "ecfd4109bad635af5d9f7520b35467ad17b06f83",
+      "head_sha": "9add10a2c4e255820f6ddb5edc84c23535b94097",
       "pr": 305,
-      "checkpoint": "M7: PR304 Head 6cd73c9 (Tree 5205c57) repariert den Housing-Test-Lebenszyklus; fokussiert unter Godot 4.6.3 grün, neue Pflichtgates laufen. PR305 Head ecfd410 (Tree f7ff49d) behebt die fachliche Phase-1-Regressionsursache: ein leerer Versorgungsbeleg wird ohne echte Arbeit erst in Phase 2 angelegt. Zusätzlich aktuelle Schema-Erwartung, robuste zweite Siedlungsfixture und fehlerfreie Housing-/Storage-SceneTree-Lebenszyklen. Godot 4.6.3: tribal_neighbors_contract, tribal_economy_progress, medieval_housing_technology und medieval_storage_technology grün; tribal_age fachlich grün, sein gemeinsamer Lauf war wegen paralleler Quelländerung nicht wiederverwendbar. Neue vollständige CI wird übernommen; nichts integriert behauptet.",
+      "checkpoint": "M7: PR304 Head 6cd73c9 wartet auf neue Pflichtgates. PR305 Head 9add10a (Tree 4a00d50) enthält die Phase-1-Fortschrittsreparatur, Schema-/Fixture- und SceneTree-Fixes sowie den letzten echten Legacy-Abnahmefix. Vier Übergabevarianten: tribal_age, phase_handoff und tribal_progression_world grün; egg_species_campaign zeigte nur die erwartete Tribal-Schemahülle 3→4 als semantische Differenz. Der Probevertrag akzeptiert ausschließlich diesen bekannten Schemabump und vergleicht Wallet, Awards, Käufe, Entdeckungen und Unlocks weiter exakt. Egg-Fokustest Godot 4.6.3 PASS 55.294s, Log SHA 304b857a, Quelle stabil/wiederverwendbar. Neue vollständige CI läuft; nichts integriert behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-04T15:16:45.436Z",
+      "updated_at": "2026-12-04T15:27:07.012Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -114,7 +114,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707203",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897573",
         "https://github.com/MajorDragonfly/voxelverse/commit/6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
-        "https://github.com/MajorDragonfly/voxelverse/commit/ecfd4109bad635af5d9f7520b35467ad17b06f83"
+        "https://github.com/MajorDragonfly/voxelverse/commit/ecfd4109bad635af5d9f7520b35467ad17b06f83",
+        "https://github.com/MajorDragonfly/voxelverse/commit/9add10a2c4e255820f6ddb5edc84c23535b94097"
       ],
       "stages": [
         {
@@ -5365,12 +5366,12 @@
         },
         "pr305": {
           "pr": 305,
-          "head": "ecfd4109bad635af5d9f7520b35467ad17b06f83",
+          "head": "9add10a2c4e255820f6ddb5edc84c23535b94097",
           "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
-          "tree": "f7ff49d661efaed0163889ad2ee228369abe6f05",
+          "tree": "4a00d5037458931f2bbd29a714ef9c76aac46ed9",
           "base_branch": "main",
           "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "ci_fixes_published_waiting_new_gates_blocked_by_pr304",
+          "status": "all_known_ci_failures_fixed_waiting_new_gates_blocked_by_pr304",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5394,7 +5395,10 @@
             "tribal_economy_progress": "success log 01b053ad0cc0db63e48fbb032c5a16886fc49cb4f4acaa76488822bd301c78f1",
             "housing_lifecycle": "success log c93635af7e285d359a81820c7fef43452dcd0ad658131fffbbd773c1c664c496",
             "storage_lifecycle": "success log b926c5b3ad9575658464c90c0e0c25429b99d4eb5f9e95863a08f2a68263eae6",
-            "tribal_age": "process_passed true; combined run source changed concurrently, not reusable"
+            "tribal_age": "success log 11a344e016ef2c18875f5ea0f0761b5800850d41a39531ff7b32f5ee14237812",
+            "phase_handoff": "success log 64a2b48839a146ed2c6355aae2a9f9f765796ec24dc035bce345baf16c52543e",
+            "tribal_progression_world": "success log eac9d8e110679fb9a36fd31e6c99b1f1a8de30636ecc860021993900ae1f0428",
+            "egg_species_campaign": "success 55.294s log 304b857a5044b106e987cbf3796cb9a46c04a95fe48a32078b2ae4c744e2bf5b"
           },
           "official_gates": {
             "godot": {
@@ -5499,7 +5503,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:16:45.436Z",
+    "updated_at": "2026-12-04T15:27:07.012Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5510,8 +5514,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-04T15:16:45.436Z",
-      "next_step": "PR304 Head 6cd73c9 und PR305 Head ecfd410 jeweils an ihren neuen exakten vier Gates übernehmen. PR304 bei vier Erfolgen/gelösten Threads integrieren und main verifizieren. Danach PR305 mit dem neuen main integrieren, neuen Head veröffentlichen und dessen vier Gates erneut prüfen."
+      "at": "2026-12-04T15:27:07.012Z",
+      "next_step": "PR304 Head 6cd73c9 und PR305 Head 9add10a an den jeweils neuen exakten vier Gates übernehmen. PR304 bei vier Erfolgen/gelösten Threads integrieren und main verifizieren. Danach PR305 mit dem neuen main integrieren, neuen Head veröffentlichen und dessen vier Gates erneut prüfen."
     }
   }
 }
