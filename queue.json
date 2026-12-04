@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 363,
+  "revision": 364,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
       "head_sha": "9add10a2c4e255820f6ddb5edc84c23535b94097",
       "pr": 305,
-      "checkpoint": "M7: PR304 Head 6cd73c9 wartet auf neue Pflichtgates. PR305 Head 9add10a (Tree 4a00d50) enthält die Phase-1-Fortschrittsreparatur, Schema-/Fixture- und SceneTree-Fixes sowie den letzten echten Legacy-Abnahmefix. Vier Übergabevarianten: tribal_age, phase_handoff und tribal_progression_world grün; egg_species_campaign zeigte nur die erwartete Tribal-Schemahülle 3→4 als semantische Differenz. Der Probevertrag akzeptiert ausschließlich diesen bekannten Schemabump und vergleicht Wallet, Awards, Käufe, Entdeckungen und Unlocks weiter exakt. Egg-Fokustest Godot 4.6.3 PASS 55.294s, Log SHA 304b857a, Quelle stabil/wiederverwendbar. Neue vollständige CI läuft; nichts integriert behauptet.",
+      "checkpoint": "M7: PR304 Head 6cd73c9 wartet auf seine drei noch laufenden Pflichtgates. PR305 Head 9add10a ist fachlich repariert. Die spätere Abhängigkeitsintegration wurde lokal als echter Merge mit Housing vorgeprüft: einzig r33_05_local_sources_test kollidierte durch dieselbe Installationszeile; auf einmalige Installation aufgelöst. Preview-Commit 4526970 (Tree 9f3d52b) mit Eltern b356093/6cd73c9. Flint, Local Sources, Housing, Storage, Phase-Handoff und Egg-Kampagne laufen unter Godot 4.7.2 mit Exit 0. Der Preview-Ref wurde nicht veröffentlicht; Integration erst nach tatsächlichem PR304-Merge und main-Verifikation.",
       "blocker": null,
-      "updated_at": "2026-12-04T15:27:07.012Z",
+      "updated_at": "2026-12-04T15:34:06.276Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5441,7 +5441,26 @@
               "problem": "pre-migration validation rejects supported Housing economy/technology/resource-area payloads before Economy-8 migration",
               "status": "resolved_in_ebe8c0a"
             }
-          ]
+          ],
+          "dependency_preview": {
+            "status": "local_only_targeted_pass_not_published",
+            "commit": "4526970bd3b5fe4aae188e3dfbe2401256bcf1d2",
+            "tree": "9f3d52b96a7445204ead4801f5067cfe9b8e81cf",
+            "parents": [
+              "b356093e08680f19ac5d78d85c42d205f77b3fd7",
+              "6cd73c9a8f3e8e4232da99f0de7ff91b8d579792"
+            ],
+            "conflict": "tests/r33_05_local_sources_test.gd duplicate MedievalTechnology.install; resolved to one call after stock expectation",
+            "validation": {
+              "flint_tool": "success log 6a8a9052f845110163da054e7591be0be0b1b224ba6780aada4807d5fc2a8c9f",
+              "local_sources": "success log 271ae99e7b38a6fc90121d9b8e16fd5c2a907d2776c0166ebd41d79273033be7",
+              "housing": "success log 03989e61cd1443aeba14aa1ce1fef5573bb428956b37a97e9b6d98203bddff47",
+              "storage": "success log 9831c1b29254c1306d14e34e1d6124a02d4359c284031a97502ae1202538a5a5",
+              "phase_handoff": "success log e92b94a198883022065aab7f4f16c714178c17e4b74f4ce4994ae61cef5e8746",
+              "egg_species_campaign": "success log 3b0f62016b72ea602c85e5dfa5fe4b23383d58f78b0fd6d02742aa45358993d6"
+            },
+            "next": "Wait for exact four PR304 gates, merge exact head, verify main, then reproduce merge against actual main and publish with expected PR305 head."
+          }
         }
       },
       "current_milestone": {
@@ -5503,7 +5522,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:27:07.012Z",
+    "updated_at": "2026-12-04T15:34:06.276Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5514,8 +5533,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-04T15:27:07.012Z",
-      "next_step": "PR304 Head 6cd73c9 und PR305 Head 9add10a an den jeweils neuen exakten vier Gates übernehmen. PR304 bei vier Erfolgen/gelösten Threads integrieren und main verifizieren. Danach PR305 mit dem neuen main integrieren, neuen Head veröffentlichen und dessen vier Gates erneut prüfen."
+      "at": "2026-12-04T15:34:06.276Z",
+      "next_step": "PR304 Gates übernehmen. Bei vier Erfolgen Head 6cd73c9 exakt mergen und main verifizieren. Danach den vorgeprüften Housing-Merge gegen tatsächliches main auf PR305 reproduzieren, veröffentlichen und dessen vier Gates erneut prüfen."
     }
   }
 }
