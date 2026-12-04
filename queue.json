@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 361,
+  "revision": 362,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "ebe8c0a2087dbafb2063e19eeb841b3574780e88",
+      "head_sha": "ecfd4109bad635af5d9f7520b35467ad17b06f83",
       "pr": 305,
-      "checkpoint": "M7: PR304 Housing-CI-Fehler behoben und als Head 6cd73c9 (Tree 5205c57) veröffentlicht. Ursache waren vier verwaiste Test-Kollaboratoren; Godot rief beim Leakdump acht get_path-Fehler auf, obwohl der Housing-PASS-Marker erreicht war. Explizites Freigeben der Test-Stubs beseitigt die Fehler. Exakter fokussierter Godot-4.6.3-Lauf medieval_housing_technology ist erfolgreich (Exit 0, Log SHA c93635a, Quelle stabil). Neue vollständige Pflichtgates laufen. Der gezielte Source-6-Cleanup-Retry des alten Heads läuft separat; keine Integration behauptet.",
+      "checkpoint": "M7: PR304 Head 6cd73c9 (Tree 5205c57) repariert den Housing-Test-Lebenszyklus; fokussiert unter Godot 4.6.3 grün, neue Pflichtgates laufen. PR305 Head ecfd410 (Tree f7ff49d) behebt die fachliche Phase-1-Regressionsursache: ein leerer Versorgungsbeleg wird ohne echte Arbeit erst in Phase 2 angelegt. Zusätzlich aktuelle Schema-Erwartung, robuste zweite Siedlungsfixture und fehlerfreie Housing-/Storage-SceneTree-Lebenszyklen. Godot 4.6.3: tribal_neighbors_contract, tribal_economy_progress, medieval_housing_technology und medieval_storage_technology grün; tribal_age fachlich grün, sein gemeinsamer Lauf war wegen paralleler Quelländerung nicht wiederverwendbar. Neue vollständige CI wird übernommen; nichts integriert behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-04T15:08:29.858Z",
+      "updated_at": "2026-12-04T15:16:45.436Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -113,7 +113,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/artifacts/15738041984",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707203",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897573",
-        "https://github.com/MajorDragonfly/voxelverse/commit/6cd73c9a8f3e8e4232da99f0de7ff91b8d579792"
+        "https://github.com/MajorDragonfly/voxelverse/commit/6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
+        "https://github.com/MajorDragonfly/voxelverse/commit/ecfd4109bad635af5d9f7520b35467ad17b06f83"
       ],
       "stages": [
         {
@@ -5364,12 +5365,12 @@
         },
         "pr305": {
           "pr": 305,
-          "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88",
+          "head": "ecfd4109bad635af5d9f7520b35467ad17b06f83",
           "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
-          "tree": "c2c2bbffd712ff30488243fb3e6367a0df7da306",
+          "tree": "f7ff49d661efaed0163889ad2ee228369abe6f05",
           "base_branch": "main",
           "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "review_fixes_published_waiting_ci_blocked_by_pr304",
+          "status": "ci_fixes_published_waiting_new_gates_blocked_by_pr304",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5388,7 +5389,12 @@
             "construction_save_rollback": "success",
             "housing_schema7_loader_migration": "success",
             "save_participants": "success",
-            "review_threads_resolved": 2
+            "review_threads_resolved": 2,
+            "tribal_neighbors_contract": "success",
+            "tribal_economy_progress": "success log 01b053ad0cc0db63e48fbb032c5a16886fc49cb4f4acaa76488822bd301c78f1",
+            "housing_lifecycle": "success log c93635af7e285d359a81820c7fef43452dcd0ad658131fffbbd773c1c664c496",
+            "storage_lifecycle": "success log b926c5b3ad9575658464c90c0e0c25429b99d4eb5f9e95863a08f2a68263eae6",
+            "tribal_age": "process_passed true; combined run source changed concurrently, not reusable"
           },
           "official_gates": {
             "godot": {
@@ -5493,7 +5499,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:08:29.858Z",
+    "updated_at": "2026-12-04T15:16:45.436Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5504,8 +5510,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-04T15:08:29.858Z",
-      "next_step": "PR304 neuer Head 6cd73c9/Tree 5205c57 veröffentlicht. Neue exakte vier Pflichtgates übernehmen; parallel Cleanup-Retry-Job 145136724562 aus altem Run nur als Diagnose beobachten. Bei vier Erfolgen/gelösten Threads exakt 6cd73c9 integrieren und main verifizieren; danach PR305 auf neuen main aktualisieren und fachliche Migrationsfehler beheben."
+      "at": "2026-12-04T15:16:45.436Z",
+      "next_step": "PR304 Head 6cd73c9 und PR305 Head ecfd410 jeweils an ihren neuen exakten vier Gates übernehmen. PR304 bei vier Erfolgen/gelösten Threads integrieren und main verifizieren. Danach PR305 mit dem neuen main integrieren, neuen Head veröffentlichen und dessen vier Gates erneut prüfen."
     }
   }
 }
