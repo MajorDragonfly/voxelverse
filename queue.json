@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 360,
+  "revision": 361,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
       "head_sha": "ebe8c0a2087dbafb2063e19eeb841b3574780e88",
       "pr": 305,
-      "checkpoint": "M7: PR304 Head 46eaf85 hat drei grüne Pflichtgates. Godot 46938458867: Verträge, Runtime und sechs Source-Shards grün; Source-6 scheiterte erst beim tempfile-Abbau regions/blobs und wurde nach Laufende gezielt als Job 144346897473 neu gestartet. Source-5 erreicht den Housing-PASS-Marker, erzeugt aber SceneTree-get_path-Fehler und braucht einen echten Testfix. PR305 Head ebe8c0a bleibt ungeprüft/integrationsabhängig; seine CI zeigt mehrere fachliche Folgefehler, die vor Übernahme behoben werden müssen.",
+      "checkpoint": "M7: PR304 Housing-CI-Fehler behoben und als Head 6cd73c9 (Tree 5205c57) veröffentlicht. Ursache waren vier verwaiste Test-Kollaboratoren; Godot rief beim Leakdump acht get_path-Fehler auf, obwohl der Housing-PASS-Marker erreicht war. Explizites Freigeben der Test-Stubs beseitigt die Fehler. Exakter fokussierter Godot-4.6.3-Lauf medieval_housing_technology ist erfolgreich (Exit 0, Log SHA c93635a, Quelle stabil). Neue vollständige Pflichtgates laufen. Der gezielte Source-6-Cleanup-Retry des alten Heads läuft separat; keine Integration behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-04T15:03:46.053Z",
+      "updated_at": "2026-12-04T15:08:29.858Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -112,7 +112,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897473",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/artifacts/15738041984",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707203",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897573"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897573",
+        "https://github.com/MajorDragonfly/voxelverse/commit/6cd73c9a8f3e8e4232da99f0de7ff91b8d579792"
       ],
       "stages": [
         {
@@ -5273,10 +5274,10 @@
         },
         "pr304": {
           "pr": 304,
-          "head": "46eaf85733a28e344549804eeb95f4733b9c15a9",
-          "tree": "5c3ba1e683906867434f52205af280ab9214a6d4",
+          "head": "6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
+          "tree": "5205c575e03818e68736d844f3fabc67322a83c7",
           "base_branch": "main",
-          "status": "cleanup_retry_running_housing_test_fix_in_progress_three_other_gates_success",
+          "status": "new_head_published_waiting_four_gates",
           "draft": false,
           "mergeable": true,
           "local_validation": {
@@ -5290,7 +5291,8 @@
               "FLINT_TOOL_PASSED marker",
               "R33_05_LOCAL_SOURCES_PASSED marker",
               "MEDIEVAL_HOUSING_TECHNOLOGY_PASSED exit 0"
-            ]
+            ],
+            "housing_test_lifecycle_fix": "Godot 4.6.3 PASS exit0 log c93635af7e285d359a81820c7fef43452dcd0ad658131fffbbd773c1c664c496"
           },
           "review_fixes": [
             "economy7 local sources",
@@ -5491,7 +5493,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:03:46.053Z",
+    "updated_at": "2026-12-04T15:08:29.858Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5502,8 +5504,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-04T15:03:46.053Z",
-      "next_step": "PR304 Cleanup-Job 144346897473 (Workflow 46938458867) gezielt übernommen; Retry läuft. Parallel echten Housing-Testfehler aus Job 144346897573 beheben, fokussiert prüfen und auf PR304 veröffentlichen. Danach vier neue Pflichtgates des neuen Heads prüfen; PR305 erst nach PR304-Integration auf main aktualisieren."
+      "at": "2026-12-04T15:08:29.858Z",
+      "next_step": "PR304 neuer Head 6cd73c9/Tree 5205c57 veröffentlicht. Neue exakte vier Pflichtgates übernehmen; parallel Cleanup-Retry-Job 145136724562 aus altem Run nur als Diagnose beobachten. Bei vier Erfolgen/gelösten Threads exakt 6cd73c9 integrieren und main verifizieren; danach PR305 auf neuen main aktualisieren und fachliche Migrationsfehler beheben."
     }
   }
 }
