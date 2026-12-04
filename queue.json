@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 365,
+  "revision": 366,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
       "head_sha": "a6660abc1685f16d820de5970693223ae4383d74",
       "pr": 305,
-      "checkpoint": "M7: Housing ist nach vier exakten erfolgreichen Pflichtgates und drei gelösten Threads integriert: PR304 Head 6cd73c9 -> main Merge 3fdcb28, Tree 5205c57 und beide Eltern verifiziert. Storage wurde gegen dieses tatsächliche main reproduziert und als PR305 Head a6660ab (Tree 9f3d52b; Eltern 9add10a/3fdcb28) veröffentlicht. Der Tree ist bytegleich zum fokussiert grün geprüften Dependency-Preview (Flint, Local Sources, Housing, Storage, Phase-Handoff, Egg-Kampagne). Neue vier exakte Pflichtgates für a6660ab laufen; noch nicht integriert.",
+      "checkpoint": "M7: Housing ist integriert und auf main 3fdcb28 verifiziert. Storage Head a6660ab enthält Housing als tatsächlichen zweiten Elternstand; Tree 9f3d52b entspricht dem grün geprüften Preview. Dashboard 47370593627 ist erfolgreich; Desktop 47370593590, Rendering 47370593533 und Godot 47370593985 warten auf freie Runner. Beide Review-Threads sind gelöst. PR305 bleibt ungemerged und fortsetzbar; keine Integration behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-04T15:57:53.323Z",
+      "updated_at": "2026-12-04T16:06:18.106Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -121,7 +121,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47361404401",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47361404292",
         "https://github.com/MajorDragonfly/voxelverse/commit/3fdcb283dd8128313c6c111864d696771744f78e",
-        "https://github.com/MajorDragonfly/voxelverse/commit/a6660abc1685f16d820de5970693223ae4383d74"
+        "https://github.com/MajorDragonfly/voxelverse/commit/a6660abc1685f16d820de5970693223ae4383d74",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593627",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593590",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593533",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985"
       ],
       "stages": [
         {
@@ -5378,7 +5382,7 @@
           "tree": "9f3d52b96a7445204ead4801f5067cfe9b8e81cf",
           "base_branch": "main",
           "base_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
-          "status": "housing_integrated_new_four_gates_running",
+          "status": "waiting_exact_four_gates_on_integrated_head",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5408,26 +5412,29 @@
             "egg_species_campaign": "success 55.294s log 304b857a5044b106e987cbf3796cb9a46c04a95fe48a32078b2ae4c744e2bf5b"
           },
           "official_gates": {
-            "godot": {
-              "run": 47133707349,
-              "status": "queued",
-              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
-            },
-            "desktop": {
-              "run": 47133707253,
-              "status": "queued",
-              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
-            },
-            "environment": {
-              "run": 47133707529,
-              "status": "queued",
-              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
-            },
             "dashboard": {
-              "run": 47133707203,
+              "run": 47370593627,
               "status": "completed",
               "conclusion": "success",
-              "head": "ebe8c0a2087dbafb2063e19eeb841b3574780e88"
+              "head": "a6660abc1685f16d820de5970693223ae4383d74"
+            },
+            "desktop": {
+              "run": 47370593590,
+              "status": "queued",
+              "conclusion": null,
+              "head": "a6660abc1685f16d820de5970693223ae4383d74"
+            },
+            "environment": {
+              "run": 47370593533,
+              "status": "queued",
+              "conclusion": null,
+              "head": "a6660abc1685f16d820de5970693223ae4383d74"
+            },
+            "godot": {
+              "run": 47370593985,
+              "status": "pending",
+              "conclusion": null,
+              "head": "a6660abc1685f16d820de5970693223ae4383d74"
             }
           },
           "next_playable_step": {
@@ -5535,11 +5542,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "running",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:57:53.323Z",
+    "updated_at": "2026-12-04T16:06:18.106Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5550,8 +5557,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-04T15:57:53.323Z",
-      "next_step": "Die neuen exakten vier Gates von PR305 Head a6660ab übernehmen. Bei vier Erfolgen, aktuellem Branch und weiterhin gelösten Threads exakt mergen, main verifizieren und danach die nächste erreichbare M7-Lücke wählen."
+      "at": "2026-12-04T16:06:18.106Z",
+      "next_step": "PR305 Head a6660ab weiter an Runs 47370593627/590/533/985 übernehmen. Nur bei vier Erfolgen, aktuellem Head und gelösten Threads exakt mergen und main verifizieren; sonst konkreten Fehler beheben."
     }
   }
 }
