@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 364,
+  "revision": 365,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -35,12 +35,12 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
-      "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-      "head_sha": "9add10a2c4e255820f6ddb5edc84c23535b94097",
+      "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
+      "head_sha": "a6660abc1685f16d820de5970693223ae4383d74",
       "pr": 305,
-      "checkpoint": "M7: PR304 Head 6cd73c9 wartet auf seine drei noch laufenden Pflichtgates. PR305 Head 9add10a ist fachlich repariert. Die spätere Abhängigkeitsintegration wurde lokal als echter Merge mit Housing vorgeprüft: einzig r33_05_local_sources_test kollidierte durch dieselbe Installationszeile; auf einmalige Installation aufgelöst. Preview-Commit 4526970 (Tree 9f3d52b) mit Eltern b356093/6cd73c9. Flint, Local Sources, Housing, Storage, Phase-Handoff und Egg-Kampagne laufen unter Godot 4.7.2 mit Exit 0. Der Preview-Ref wurde nicht veröffentlicht; Integration erst nach tatsächlichem PR304-Merge und main-Verifikation.",
+      "checkpoint": "M7: Housing ist nach vier exakten erfolgreichen Pflichtgates und drei gelösten Threads integriert: PR304 Head 6cd73c9 -> main Merge 3fdcb28, Tree 5205c57 und beide Eltern verifiziert. Storage wurde gegen dieses tatsächliche main reproduziert und als PR305 Head a6660ab (Tree 9f3d52b; Eltern 9add10a/3fdcb28) veröffentlicht. Der Tree ist bytegleich zum fokussiert grün geprüften Dependency-Preview (Flint, Local Sources, Housing, Storage, Phase-Handoff, Egg-Kampagne). Neue vier exakte Pflichtgates für a6660ab laufen; noch nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-04T15:34:06.276Z",
+      "updated_at": "2026-12-04T15:57:53.323Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -115,7 +115,13 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897573",
         "https://github.com/MajorDragonfly/voxelverse/commit/6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
         "https://github.com/MajorDragonfly/voxelverse/commit/ecfd4109bad635af5d9f7520b35467ad17b06f83",
-        "https://github.com/MajorDragonfly/voxelverse/commit/9add10a2c4e255820f6ddb5edc84c23535b94097"
+        "https://github.com/MajorDragonfly/voxelverse/commit/9add10a2c4e255820f6ddb5edc84c23535b94097",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47361404631",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47361404792",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47361404401",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47361404292",
+        "https://github.com/MajorDragonfly/voxelverse/commit/3fdcb283dd8128313c6c111864d696771744f78e",
+        "https://github.com/MajorDragonfly/voxelverse/commit/a6660abc1685f16d820de5970693223ae4383d74"
       ],
       "stages": [
         {
@@ -5279,7 +5285,7 @@
           "head": "6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
           "tree": "5205c575e03818e68736d844f3fabc67322a83c7",
           "base_branch": "main",
-          "status": "new_head_published_waiting_four_gates",
+          "status": "merged_verified_main",
           "draft": false,
           "mergeable": true,
           "local_validation": {
@@ -5303,26 +5309,26 @@
           ],
           "official_runs": [
             {
-              "id": 46938458867,
-              "name": "Godot validation",
-              "status": "in_progress",
-              "conclusion": null
+              "id": 47361404631,
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success"
             },
             {
-              "id": 46938458470,
+              "id": 47361404792,
               "name": "Desktop export validation",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 46938458563,
+              "id": 47361404401,
               "name": "Environment render validation",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 46938459164,
-              "name": "Project dashboard",
+              "id": 47361404292,
+              "name": "Godot validation",
               "status": "completed",
               "conclusion": "success"
             }
@@ -5362,16 +5368,17 @@
             "retry_status": "targeted_job_retry_requested",
             "retry_request_during_run": "GitHub 403 workflow run already running",
             "retry_requested_at": "2026-12-04T15:03:46.053Z"
-          }
+          },
+          "merge": "3fdcb283dd8128313c6c111864d696771744f78e"
         },
         "pr305": {
           "pr": 305,
-          "head": "9add10a2c4e255820f6ddb5edc84c23535b94097",
+          "head": "a6660abc1685f16d820de5970693223ae4383d74",
           "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
-          "tree": "4a00d5037458931f2bbd29a714ef9c76aac46ed9",
+          "tree": "9f3d52b96a7445204ead4801f5067cfe9b8e81cf",
           "base_branch": "main",
-          "base_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
-          "status": "all_known_ci_failures_fixed_waiting_new_gates_blocked_by_pr304",
+          "base_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
+          "status": "housing_integrated_new_four_gates_running",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5460,6 +5467,16 @@
               "egg_species_campaign": "success log 3b0f62016b72ea602c85e5dfa5fe4b23383d58f78b0fd6d02742aa45358993d6"
             },
             "next": "Wait for exact four PR304 gates, merge exact head, verify main, then reproduce merge against actual main and publish with expected PR305 head."
+          },
+          "dependency_merge": {
+            "commit": "a6660abc1685f16d820de5970693223ae4383d74",
+            "tree": "9f3d52b96a7445204ead4801f5067cfe9b8e81cf",
+            "parents": [
+              "9add10a2c4e255820f6ddb5edc84c23535b94097",
+              "3fdcb283dd8128313c6c111864d696771744f78e"
+            ],
+            "preview_tree_match": true,
+            "focused_validation_reused": true
           }
         }
       },
@@ -5522,7 +5539,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:34:06.276Z",
+    "updated_at": "2026-12-04T15:57:53.323Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5533,8 +5550,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-04T15:34:06.276Z",
-      "next_step": "PR304 Gates übernehmen. Bei vier Erfolgen Head 6cd73c9 exakt mergen und main verifizieren. Danach den vorgeprüften Housing-Merge gegen tatsächliches main auf PR305 reproduzieren, veröffentlichen und dessen vier Gates erneut prüfen."
+      "at": "2026-12-04T15:57:53.323Z",
+      "next_step": "Die neuen exakten vier Gates von PR305 Head a6660ab übernehmen. Bei vier Erfolgen, aktuellem Branch und weiterhin gelösten Threads exakt mergen, main verifizieren und danach die nächste erreichbare M7-Lücke wählen."
     }
   }
 }
