@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 359,
+  "revision": 360,
   "paused": false,
   "intake_since_utc": "2026-12-04T14:56:29.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
       "head_sha": "ebe8c0a2087dbafb2063e19eeb841b3574780e88",
       "pr": 305,
-      "checkpoint": "M7: PR305 Head ebe8c0a (Tree c2c2bbf) enthält die Review-Korrekturen für atomare Lagerbuch-Bauzahlungen/-Rückgaben und die strikt vorvalidierte Economy-7/Housing-Migration. Fokussierte Godot-4.7.2-Läufe medieval_storage_technology (mit Kaltstart), save_participants (echter Loader/Backup) und tribal_economy_current_schema sind erfolgreich; beide Threads gelöst. PR304 Head 46eaf85 besitzt drei grüne Pflichtgates. Sein Godot-Retry 46938458867 hat Verträge und Runtime erfolgreich abgeschlossen; Source-6 scheiterte erst nach den Tests beim Python-tempfile-Abbau an einem belegten regions/blobs-Aufräumrennen, während sieben weitere Segmente weiterlaufen. Gezielter Job-Retry ist erst nach Laufende zulässig (GitHub 403 während laufendem Run). Keine Integration behauptet.",
+      "checkpoint": "M7: PR304 Head 46eaf85 hat drei grüne Pflichtgates. Godot 46938458867: Verträge, Runtime und sechs Source-Shards grün; Source-6 scheiterte erst beim tempfile-Abbau regions/blobs und wurde nach Laufende gezielt als Job 144346897473 neu gestartet. Source-5 erreicht den Housing-PASS-Marker, erzeugt aber SceneTree-get_path-Fehler und braucht einen echten Testfix. PR305 Head ebe8c0a bleibt ungeprüft/integrationsabhängig; seine CI zeigt mehrere fachliche Folgefehler, die vor Übernahme behoben werden müssen.",
       "blocker": null,
-      "updated_at": "2026-12-03T15:09:14.231Z",
+      "updated_at": "2026-12-04T15:03:46.053Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -111,7 +111,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707529",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897473",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/artifacts/15738041984",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707203"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47133707203",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/46938458867/job/144346897573"
       ],
       "stages": [
         {
@@ -5275,7 +5276,7 @@
           "head": "46eaf85733a28e344549804eeb95f4733b9c15a9",
           "tree": "5c3ba1e683906867434f52205af280ab9214a6d4",
           "base_branch": "main",
-          "status": "godot_retry_source6_cleanup_failure_other_shards_running_three_other_gates_success",
+          "status": "cleanup_retry_running_housing_test_fix_in_progress_three_other_gates_success",
           "draft": false,
           "mergeable": true,
           "local_validation": {
@@ -5353,9 +5354,10 @@
             "job": 144346897473,
             "artifact": 15738041984,
             "fingerprint": "Python tempfile cleanup OSError Directory not empty at regions/blobs after source tests; contracts/runtime successful and no product test failure shown.",
-            "retry_count": 0,
-            "retry_status": "blocked_until_workflow_finishes",
-            "retry_request_during_run": "GitHub 403 workflow run already running"
+            "retry_count": 1,
+            "retry_status": "targeted_job_retry_requested",
+            "retry_request_during_run": "GitHub 403 workflow run already running",
+            "retry_requested_at": "2026-12-04T15:03:46.053Z"
           }
         },
         "pr305": {
@@ -5489,7 +5491,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261204T1456Z-40b7df88",
     "last_handoff_at": "2026-12-03T15:09:14.231Z",
-    "updated_at": "2026-12-04T15:00:46.529Z",
+    "updated_at": "2026-12-04T15:03:46.053Z",
     "last_projection_revision": 349,
     "last_projection_head": "1517478846a6834f1a69c7f2fc50aadb62a9ec41",
     "last_projection_at": "2026-12-02T17:18:38.743Z",
@@ -5500,8 +5502,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-03T15:09:14.231Z",
-      "next_step": "PR304 Godot-Lauf 46938458867 zu Ende übernehmen. Danach den ausschließlich beim tempfile-Abbau fehlgeschlagenen Source-6-Job 144346897473 einmal gezielt neu starten; bei Erfolg vier aktuelle Pflichtgates und drei gelöste Threads prüfen, exakt Head 46eaf85 integrieren und main verifizieren. Anschließend PR305 Head ebe8c0a mit dem neuen main integrieren und dessen vier exakten Gates abwarten."
+      "at": "2026-12-04T15:03:46.053Z",
+      "next_step": "PR304 Cleanup-Job 144346897473 (Workflow 46938458867) gezielt übernommen; Retry läuft. Parallel echten Housing-Testfehler aus Job 144346897573 beheben, fokussiert prüfen und auf PR304 veröffentlichen. Danach vier neue Pflichtgates des neuen Heads prüfen; PR305 erst nach PR304-Integration auf main aktualisieren."
     }
   }
 }
