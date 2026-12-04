@@ -124,6 +124,11 @@ func _check_legacy_progression(before: Dictionary) -> void:
 	# Preserve the exact comparison for every pre-existing progression field.
 	_expect(not old_progression.has("discovered_nests") and new_progression.get("discovered_nests") == {}, "Legacy upgrade changed nest discoveries")
 	old_progression["discovered_nests"] = {}
+	# ARCH-21 advances the tribal snapshot envelope without changing its
+	# progression payload. Keep every award, purchase and wallet field under
+	# the exact comparison below while accepting that schema-only migration.
+	_expect(old_progression.get("tribal", {}).get("schema") == 3 and new_progression.get("tribal", {}).get("schema") == 4, "Legacy tribal schema migration changed")
+	old_progression["tribal"]["schema"] = 4
 	var old_unlocks: Dictionary = old_progression.unlocked_parts
 	_expect(old_unlocks.has("tail_balance") and not old_unlocks.has("tail_fin"), "Legacy fixture tail unlocks changed")
 	for id: String in ["tail_stump", "tail_reptile"]:
