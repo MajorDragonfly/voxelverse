@@ -14,6 +14,8 @@ const Blueprint = preload("res://civilization/buildings/building_blueprint.gd")
 const BuildingVisual = preload("res://civilization/buildings/building_runtime_visual.gd")
 const Exchange = preload("res://assembly/exchange/building_design_exchange.gd")
 const ExchangePackage = preload("res://assembly/exchange/building_blueprint_package.gd")
+const Settlements = preload("res://world/tribe/settlement_collection.gd")
+const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 
 const MOVE_STEP_MULTIPLIER: float = 1.0
 const ROTATION_STEP: float = 15.0
@@ -329,6 +331,12 @@ func _build_ui() -> void:
 	_add_action(file_actions, "BEDITOR_EXCHANGE_EXPORT", func(): _show_exchange_dialog(true))
 	var templates := preload("res://civilization/buildings/templates/building_template_picker.gd").new()
 	templates.name = "TemplatePicker"
+	var state := get_node_or_null("/root/GameState")
+	var saves := get_node_or_null("/root/SaveGameService")
+	if state != null and saves != null and bool(saves.get("session_active")):
+		templates.entitlement_filter_enabled = true
+		var village: Dictionary = Settlements.village(state.get_current_body_record())
+		templates.allowed_template_ids = MedievalTechnology.entitlements(village) if int(state.current_phase) == 2 else []
 	templates.template_chosen.connect(func(copy: Dictionary):
 		preload("res://civilization/buildings/templates/building_template_selection.gd").apply_to_editor(self, copy)
 	)

@@ -8681,3 +8681,15 @@ msgstr "Back"
 
 msgid "EPOCH_MEDIEVAL_RETRY"
 msgstr "The transition was not saved. Close this window and confirm the transition again."
+
+msgid "MEDIEVAL_HOUSING_COST"
+msgstr "Housing · costs 6 wood and 3 stone once. Unlocks the residence template in the building editor."
+
+msgid "MEDIEVAL_HOUSING_OWNED"
+msgstr "Housing developed · the residence template is available in the building editor."
+
+msgid "MEDIEVAL_HOUSING_ACQUIRE"
+msgstr "Develop housing"
+
+msgid "MEDIEVAL_HOUSING_EDITOR"
+msgstr "Design residence"

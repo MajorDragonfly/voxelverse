@@ -50,7 +50,7 @@ func _run() -> void:
 	worker.erase("resource_source_id")
 	_expect(admitted == 2 and data.stock.wood == 3 and data.stock.flint == 2, "Arrived finite materials missing.")
 	_expect(Tribe.order_costs(data).tool == {"wood": 3, "flint": 2}, "New radial command did not request flint.")
-	for version: int in [5, 7]:
+	for version: int in [5, Tribe.Economy.SCHEMA + 1]:
 		var unsupported: Dictionary = data.duplicate(true)
 		unsupported.economy.schema = version
 		_expect(Tribe.order_costs(unsupported).tool.is_empty(), "Unsupported radial format fell back to stone.")

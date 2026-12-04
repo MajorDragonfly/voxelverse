@@ -283,7 +283,11 @@ func load_now(custom_path: String = "") -> bool:
 		last_migration_report.append("Körperregister -> 3; IDs und Bestände erhalten, Regionen nach Körper-ID zugeordnet.")
 	if source_path != target_path:
 		last_migration_report.append("Recovered the previous complete snapshot from .bak.")
-	Participants.migrate_bodies(data.game_state.campaign, last_migration_report)
+	var body_migration_problem: String = Participants.migrate_bodies(data.game_state.campaign, last_migration_report)
+	if not body_migration_problem.is_empty():
+		_write_blocked = true
+		_report_failure(body_migration_problem)
+		return false
 	_design_snapshot_active = true
 	_write_blocked = false
 	Participants.restore(self, data)

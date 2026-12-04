@@ -15,6 +15,8 @@ var use_button: Button
 var _entries: Array[Dictionary] = []
 var _title: Label
 var _preview: Preview
+var entitlement_filter_enabled: bool = false
+var allowed_template_ids: Array[String] = []
 
 
 func _ready() -> void:
@@ -48,8 +50,13 @@ func _ready() -> void:
 	Symbols.apply(use_button, "check", 20)
 	use_button.pressed.connect(_use_selected)
 	add_child(use_button)
-	_entries = Templates.list_templates()
+	_entries = filter_entries(Templates.list_templates(), entitlement_filter_enabled, allowed_template_ids)
 	_refresh_language()
+
+
+static func filter_entries(entries: Array[Dictionary], enabled: bool, allowed: Array) -> Array[Dictionary]:
+	if not enabled: return entries.duplicate(true)
+	return entries.filter(func(entry: Dictionary) -> bool: return str(entry.id) in allowed)
 
 
 func _notification(what: int) -> void:
