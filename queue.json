@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 368,
+  "revision": 369,
   "paused": false,
   "intake_since_utc": "2026-12-05T15:06:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
       "head_sha": "a6660abc1685f16d820de5970693223ae4383d74",
       "pr": 305,
-      "checkpoint": "M7 / M7-MEDTECH-STORAGE: PR #305 Head a6660ab hat Dashboard, Desktop und Environment erfolgreich; Godot-Validation 47370593985 scheitert ausschließlich im Source-Shard 6 am 420-s-Timeout von field_plow_world_test (Job 145181442229, Exit 124). Alle übrigen sieben Source-Shards und Runtime sind erfolgreich, beide Review-Threads gelöst. Exakten Fehler reproduzieren und konkrete Ursache beheben; keine Integration behauptet.",
+      "checkpoint": "M7 / M7-MEDTECH-STORAGE: CI-Timeout auf dem exakten PR305-Head als Storage-Hotpath-Regressionskosten eingegrenzt. Lokaler, noch nicht veröffentlichter Kandidat 1fd3db5 ersetzt die vollständige Dorfvalidierung pro Fernsimulations-Mitglied/Tick durch eine billige Prüfung auf ein tatsächlich vorhandenes Lagerbuch und überspringt den leeren Naharbeits-Observer; aktive/ungültige Bücher behalten die vollständige Validierung. Storage-Vertrag unter Godot 4.7.2 grün (82 Prüfungen). Der unveränderte 420-s-Feldtest läuft als Gegenprobe; danach derselbe Test am Kandidaten. Keine Integration behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-05T15:09:49.848Z",
+      "updated_at": "2026-12-05T15:17:59.761Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5488,7 +5488,15 @@
             "preview_tree_match": true,
             "focused_validation_reused": true
           },
-          "next": "Reproduce field_plow_world_test at exact PR head with the existing 420-second contract, identify the concrete delay or hang, repair without weakening assertions or budgets, then publish and require four fresh official gates."
+          "next": "Finish unchanged-head baseline, run the same field_plow_world_test with its unchanged 420-second contract on 1fd3db5, publish only after success, then require four fresh official gates.",
+          "repair_candidate": {
+            "commit": "1fd3db567472eee34151f7f59d6e74aca5f893a8",
+            "tree": "d0bf93f75560a8dd90864a6a0b5da3080fedb6ba",
+            "published": false,
+            "tested": false,
+            "storage_contract": "success (82 checks, Godot 4.7.2)",
+            "scope": "skip full village validation per inactive far-simulation member/tick and inactive near-work ledger observation; active and invalid nonempty ledgers still validate"
+          }
         }
       },
       "current_milestone": {
