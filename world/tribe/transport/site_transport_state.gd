@@ -76,7 +76,9 @@ static func reserve(body: Dictionary, campaign: Dictionary, source: String, dest
 		else: Ledger.upgrade(data.economy.freight)
 	# Escrow removes spendable stock; source capacity is held for a possible
 	# return, destination capacity for arrival. Neither is a second goods copy.
+	var source_stock: Dictionary = a.stock.duplicate()
 	a.stock[kind] -= amount
+	Economy.MedievalTechnology.StorageLedger.observe(a, source_stock)
 	a.economy.freight.exports[kind] += amount
 	a.economy.freight.held[kind] += amount
 	b.economy.freight.held[kind] += amount
@@ -119,7 +121,9 @@ static func _finish(body: Dictionary, action: String) -> bool:
 	if not _apply(body, proposal): return false
 	a.economy.freight.held[kind] -= amount
 	b.economy.freight.held[kind] -= amount
+	var target_stock: Dictionary = target.stock.duplicate()
 	target.stock[kind] += amount
+	Economy.MedievalTechnology.StorageLedger.observe(target, target_stock)
 	if returning: a.economy.freight.exports[kind] -= amount
 	else: b.economy.freight.imports[kind] += amount
 	member(body).blocked = false

@@ -715,6 +715,7 @@ func control_construction(action: String) -> Dictionary:
 		status = text.text(result.code)
 		panel.refresh()
 		return result
+	MedievalTechnology.StorageLedger.observe(village(), before.stock)
 	_transaction = true
 	var success: bool = _saves.save_now()
 	if not success:
@@ -885,6 +886,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 		if order == "move":
 			member["destination"] = Space.encode(self, _workplace(destination, selected.find(identity)) if selected.size() > 1 else destination)
 	last_order_metrics["prepare_ms"] = (Time.get_ticks_usec() - started) / 1000.0
+	MedievalTechnology.StorageLedger.observe(village(), before.stock)
 	_transaction = true
 	started = Time.get_ticks_usec()
 	var success: bool = _saves.save_now()
@@ -1118,6 +1120,8 @@ func _work(member: Dictionary, delta: float) -> void:
 	var work_kind: String = Work.effective_order(village(), member)
 	if not neighbors.work(member):
 		_perform_work(member, delta)
+	if MedievalTechnology.StorageLedger.active(village()):
+		MedievalTechnology.StorageLedger.observe(village(), before.stock)
 	if float(member["work"]) > before_work or float(village()["project"].get("progress", 0.0)) > before_progress or float(Model.Equipment.job(village()).get("progress", 0.0)) > before_craft or Model.Field.total_work(village()) > before_field:
 		if is_instance_valid(_visuals) and actors.has(str(member["id"])):
 			_visuals.show_work(actors[member["id"]], "tool" if Model.Equipment.bound(village(), str(member.id)) else work_kind)
@@ -1213,6 +1217,23 @@ func acquire_medieval_housing() -> bool:
 		return false
 	return _save_economy(before)
 
+func medieval_storage_supply_ready() -> bool:
+	var progression: Node = get_node_or_null("/root/ProgressionService")
+	return progression != null and progression.has_tribal_milestone("sustained_supply", str(village().get("id", "")))
+
+func medieval_storage_status() -> Dictionary:
+	return MedievalTechnology.storage_status(village(), int(_state.current_phase), medieval_storage_supply_ready()) if has_loaded_village() else {"implemented": true, "unlocked": false, "available": false, "housing": false, "supply": false, "ledger": {"deliveries": 0, "withdrawals": 0}}
+
+func acquire_medieval_storage() -> bool:
+	if not is_active(): return false
+	var before: Dictionary = village().duplicate(true)
+	var result: Dictionary = MedievalTechnology.acquire_storage(village(), int(_state.current_phase), medieval_storage_supply_ready())
+	if not result.ok:
+		status = {"wrong_phase": "Das Lagerbuch wird erst im Mittelalter entwickelt.", "already_unlocked": "Das Lagerbuch ist bereits aktiv.", "housing_required": "Entwickle zuerst den Wohnbau.", "supply_required": "Die dauerhafte Versorgung dieser Siedlung ist noch nicht belegt."}.get(str(result.code), "Der Technikstand ist ungültig.")
+		panel.refresh()
+		return false
+	return _save_economy(before)
+
 func open_medieval_building_editor() -> bool:
 	if not is_active() or not MedievalTechnology.unlocked(village()): return false
 	_transaction = true
@@ -1251,6 +1272,7 @@ func resident_equipment_command(request: Dictionary) -> Dictionary:
 	return preload("res://world/tribe/resident_equipment_runtime.gd").command(self, request)
 
 func _save_economy(before: Dictionary) -> bool:
+	MedievalTechnology.StorageLedger.observe(village(), before.get("stock", {}))
 	_transaction = true
 	var success: bool = _saves.save_now()
 	if not success:

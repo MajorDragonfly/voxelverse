@@ -215,7 +215,7 @@ func _admit_sources() -> void:
 	# frames during a frozen handoff/read probe may still refresh loose props.
 	if not controller.is_physics_processing(): return
 	var data: Dictionary = controller.village()
-	if not data.anchor is Dictionary or int(data.economy.schema) not in [6, 7]: return
+	if not data.anchor is Dictionary or int(data.economy.schema) not in [6, 7, Economy.SCHEMA]: return
 	# A pending graph is not evidence of an unreachable source. Defer admission
 	# without advancing the finite candidate cursor until certification is ready.
 	if controller.navigation.pending or not controller.navigation.is_ready(): return
