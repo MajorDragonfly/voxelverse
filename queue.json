@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 369,
+  "revision": 370,
   "paused": false,
   "intake_since_utc": "2026-12-05T15:06:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
-      "head_sha": "a6660abc1685f16d820de5970693223ae4383d74",
+      "head_sha": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
       "pr": 305,
-      "checkpoint": "M7 / M7-MEDTECH-STORAGE: CI-Timeout auf dem exakten PR305-Head als Storage-Hotpath-Regressionskosten eingegrenzt. Lokaler, noch nicht veröffentlichter Kandidat 1fd3db5 ersetzt die vollständige Dorfvalidierung pro Fernsimulations-Mitglied/Tick durch eine billige Prüfung auf ein tatsächlich vorhandenes Lagerbuch und überspringt den leeren Naharbeits-Observer; aktive/ungültige Bücher behalten die vollständige Validierung. Storage-Vertrag unter Godot 4.7.2 grün (82 Prüfungen). Der unveränderte 420-s-Feldtest läuft als Gegenprobe; danach derselbe Test am Kandidaten. Keine Integration behauptet.",
+      "checkpoint": "M7 / M7-MEDTECH-STORAGE: PR #305 Head f4b559e veröffentlicht einen eng begrenzten Hotpath-Fix für den belegten Godot-Gate-Timeout: inaktive Lagerbücher lösen weder vollständige mittelalterliche Dorfvalidierung pro Fernsimulations-Mitglied/Tick noch leere Naharbeitsbeobachtung aus; aktive und ungültige nichtleere Lagerbücher behalten ihre vollständige Prüfung. Godot 4.6.3 Storage-Vertrag besteht 82 Prüfungen. Der unveränderte Head reproduzierte lokal den 430-s-Abbruch (Warmteil 346.214s). Der Reparaturstand scheiterte zweimal identisch früher an einer hostabhängigen Holzwarte bei 9/10, während zwei Bewohner Holz zurücktrugen; Originalprotokolle gesichert, keine dritte unveränderte Wiederholung. Frische offizielle CI für f4b559e ist ausgelöst/noch nicht sichtbar. Keine Integration behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-05T15:17:59.761Z",
+      "updated_at": "2026-12-05T15:33:38.678Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -126,7 +126,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593590",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593533",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985/job/145181442229"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985/job/145181442229",
+        "https://github.com/MajorDragonfly/voxelverse/commit/f4b559e6b834ea4b35f8b1b7eed4a09516314047"
       ],
       "stages": [
         {
@@ -5378,12 +5379,12 @@
         },
         "pr305": {
           "pr": 305,
-          "head": "a6660abc1685f16d820de5970693223ae4383d74",
+          "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
           "implementation_commit": "384f3257c4c9f572f3cd4e5d9d8a3aaf023d0b9d",
-          "tree": "9f3d52b96a7445204ead4801f5067cfe9b8e81cf",
+          "tree": "0f44e182229cfc7142c4409927529572d23cd74c",
           "base_branch": "main",
           "base_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
-          "status": "ci_failure_diagnosis_in_progress",
+          "status": "waiting_fresh_ci_after_timeout_repair",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5413,32 +5414,8 @@
             "egg_species_campaign": "success 55.294s log 304b857a5044b106e987cbf3796cb9a46c04a95fe48a32078b2ae4c744e2bf5b"
           },
           "official_gates": {
-            "dashboard": {
-              "run": 47370593627,
-              "status": "completed",
-              "conclusion": "success",
-              "head": "a6660abc1685f16d820de5970693223ae4383d74"
-            },
-            "desktop": {
-              "run": 47370593590,
-              "status": "completed",
-              "conclusion": "success",
-              "head": "a6660abc1685f16d820de5970693223ae4383d74"
-            },
-            "environment": {
-              "run": 47370593533,
-              "status": "completed",
-              "conclusion": "success",
-              "head": "a6660abc1685f16d820de5970693223ae4383d74"
-            },
-            "godot": {
-              "run": 47370593985,
-              "status": "completed",
-              "conclusion": "failure",
-              "head": "a6660abc1685f16d820de5970693223ae4383d74",
-              "failed_job": 145181442229,
-              "fingerprint": "field_plow_world_test timeout after 420.276s; exit 124; remaining shard tests passed"
-            }
+            "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
+            "status": "triggered_not_yet_visible"
           },
           "next_playable_step": {
             "id": "M7-MEDTECH-NEXT",
@@ -5488,14 +5465,29 @@
             "preview_tree_match": true,
             "focused_validation_reused": true
           },
-          "next": "Finish unchanged-head baseline, run the same field_plow_world_test with its unchanged 420-second contract on 1fd3db5, publish only after success, then require four fresh official gates.",
+          "next": "Adopt fresh official CI for f4b559e; diagnose any concrete failure. Merge only if all four exact gates succeed and review threads remain resolved, then verify main before selecting the next M7 playable gap.",
           "repair_candidate": {
-            "commit": "1fd3db567472eee34151f7f59d6e74aca5f893a8",
-            "tree": "d0bf93f75560a8dd90864a6a0b5da3080fedb6ba",
-            "published": false,
-            "tested": false,
-            "storage_contract": "success (82 checks, Godot 4.7.2)",
-            "scope": "skip full village validation per inactive far-simulation member/tick and inactive near-work ledger observation; active and invalid nonempty ledgers still validate"
+            "commit": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
+            "tree": "0f44e182229cfc7142c4409927529572d23cd74c",
+            "published": true,
+            "storage_contract": "success (82 checks, Godot 4.6.3 and 4.7.2)",
+            "unchanged_baseline": "timeout 430s; warm_cold_process_begin 346.214s under Godot 4.7.2",
+            "exact_engine_attempts": [
+              {
+                "engine": "4.6.3",
+                "result": "failed distinct material wait",
+                "seconds": 95,
+                "fingerprint": "wood 9/10 with two residents returning cargo"
+              },
+              {
+                "engine": "4.6.3",
+                "result": "failed same unchanged material wait",
+                "seconds": 96,
+                "fingerprint": "wood 9/10 with two residents returning cargo"
+              }
+            ],
+            "microbench": "200000 inactive Housing-state checks: unlocked/validate 1,599,805us vs active 193,557us on Godot 4.6.3",
+            "scope": "cache inactive storage state once per far-simulation advance and skip inactive near-work ledger observation; active and invalid nonempty ledgers still validate"
           }
         }
       },
