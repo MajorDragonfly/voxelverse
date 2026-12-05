@@ -82,6 +82,7 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 	var neighbor: Dictionary = body.get("tribal_neighbor", {})
 	Model.grow(data, delta)
 	Economy.tick(data, delta)
+	var tracking_storage: bool = Economy.MedievalTechnology.StorageLedger.active(data)
 	for member: Dictionary in data.members:
 		# The traveling player cannot simultaneously work on another planet.
 		if member.id == simulation.traveler and not include_player: continue
@@ -102,7 +103,6 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 			var delivery_target: Variant = Neighbor.target(neighbor, data, member)
 			if delivery_target is Dictionary or (delivery_target is Vector3 and delivery_target.is_finite()): target = Home.place(delivery_target)
 		if not move_member(data, simulation, member, target, delta * 3.8 * (0.6 if minf(member.hunger, member.hydration) < 20.0 else 1.0)): continue
-		var tracking_storage: bool = Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
 		var before: Dictionary = Work.snapshot(data, member) if observer.is_valid() or tracking_storage else {}
 		var effects: Array = []
 		var aid_work: bool = not neighbor.is_empty() and Neighbor.work(neighbor, data, member)

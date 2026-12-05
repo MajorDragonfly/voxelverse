@@ -22,6 +22,10 @@ static func valid(value: Variant) -> bool:
 			if not (amount is int or amount is float) or not is_finite(float(amount)) or float(amount) != floorf(float(amount)) or float(amount) < 0.0 or float(amount) > 1000000000.0: return false
 	return true
 
+static func active(village: Dictionary) -> bool:
+	var state: Variant = village.get("economy", {}).get("technology", {}).get("storage")
+	return state is Dictionary and not state.is_empty()
+
 static func observe(village: Dictionary, before_stock: Variant) -> bool:
 	if not before_stock is Dictionary or not village.get("stock") is Dictionary: return false
 	var state: Variant = village.get("economy", {}).get("technology", {}).get("storage")

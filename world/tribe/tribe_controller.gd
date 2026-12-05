@@ -1120,7 +1120,8 @@ func _work(member: Dictionary, delta: float) -> void:
 	var work_kind: String = Work.effective_order(village(), member)
 	if not neighbors.work(member):
 		_perform_work(member, delta)
-	MedievalTechnology.StorageLedger.observe(village(), before.stock)
+	if MedievalTechnology.StorageLedger.active(village()):
+		MedievalTechnology.StorageLedger.observe(village(), before.stock)
 	if float(member["work"]) > before_work or float(village()["project"].get("progress", 0.0)) > before_progress or float(Model.Equipment.job(village()).get("progress", 0.0)) > before_craft or Model.Field.total_work(village()) > before_field:
 		if is_instance_valid(_visuals) and actors.has(str(member["id"])):
 			_visuals.show_work(actors[member["id"]], "tool" if Model.Equipment.bound(village(), str(member.id)) else work_kind)
