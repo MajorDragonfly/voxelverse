@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 367,
+  "revision": 368,
   "paused": false,
-  "intake_since_utc": "2026-12-04T14:56:29.000Z",
+  "intake_since_utc": "2026-12-05T15:06:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m7-medtech-storage-20261202",
       "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
       "head_sha": "a6660abc1685f16d820de5970693223ae4383d74",
       "pr": 305,
-      "checkpoint": "M7: Housing ist integriert und auf main 3fdcb28 verifiziert. Storage Head a6660ab enthält Housing als tatsächlichen zweiten Elternstand; Tree 9f3d52b entspricht dem grün geprüften Preview. Dashboard 47370593627 ist erfolgreich; Desktop 47370593590, Rendering 47370593533 und Godot 47370593985 warten auf freie Runner. Beide Review-Threads sind gelöst. PR305 bleibt ungemerged und fortsetzbar; keine Integration behauptet.",
+      "checkpoint": "M7 / M7-MEDTECH-STORAGE: PR #305 Head a6660ab hat Dashboard, Desktop und Environment erfolgreich; Godot-Validation 47370593985 scheitert ausschließlich im Source-Shard 6 am 420-s-Timeout von field_plow_world_test (Job 145181442229, Exit 124). Alle übrigen sieben Source-Shards und Runtime sind erfolgreich, beide Review-Threads gelöst. Exakten Fehler reproduzieren und konkrete Ursache beheben; keine Integration behauptet.",
       "blocker": null,
-      "updated_at": "2026-12-04T16:06:18.106Z",
+      "updated_at": "2026-12-05T15:09:49.848Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -125,7 +125,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593627",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593590",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593533",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985/job/145181442229"
       ],
       "stages": [
         {
@@ -5382,7 +5383,7 @@
           "tree": "9f3d52b96a7445204ead4801f5067cfe9b8e81cf",
           "base_branch": "main",
           "base_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
-          "status": "waiting_exact_four_gates_on_integrated_head",
+          "status": "ci_failure_diagnosis_in_progress",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5420,21 +5421,23 @@
             },
             "desktop": {
               "run": 47370593590,
-              "status": "queued",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "a6660abc1685f16d820de5970693223ae4383d74"
             },
             "environment": {
               "run": 47370593533,
-              "status": "queued",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "a6660abc1685f16d820de5970693223ae4383d74"
             },
             "godot": {
               "run": 47370593985,
-              "status": "pending",
-              "conclusion": null,
-              "head": "a6660abc1685f16d820de5970693223ae4383d74"
+              "status": "completed",
+              "conclusion": "failure",
+              "head": "a6660abc1685f16d820de5970693223ae4383d74",
+              "failed_job": 145181442229,
+              "fingerprint": "field_plow_world_test timeout after 420.276s; exit 124; remaining shard tests passed"
             }
           },
           "next_playable_step": {
@@ -5484,7 +5487,8 @@
             ],
             "preview_tree_match": true,
             "focused_validation_reused": true
-          }
+          },
+          "next": "Reproduce field_plow_world_test at exact PR head with the existing 420-second contract, identify the concrete delay or hang, repair without weakening assertions or budgets, then publish and require four fresh official gates."
         }
       },
       "current_milestone": {
