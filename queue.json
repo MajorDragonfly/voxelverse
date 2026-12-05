@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 370,
+  "revision": 371,
   "paused": false,
   "intake_since_utc": "2026-12-05T15:06:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
       "head_sha": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
       "pr": 305,
-      "checkpoint": "M7 / M7-MEDTECH-STORAGE: PR #305 Head f4b559e veröffentlicht einen eng begrenzten Hotpath-Fix für den belegten Godot-Gate-Timeout: inaktive Lagerbücher lösen weder vollständige mittelalterliche Dorfvalidierung pro Fernsimulations-Mitglied/Tick noch leere Naharbeitsbeobachtung aus; aktive und ungültige nichtleere Lagerbücher behalten ihre vollständige Prüfung. Godot 4.6.3 Storage-Vertrag besteht 82 Prüfungen. Der unveränderte Head reproduzierte lokal den 430-s-Abbruch (Warmteil 346.214s). Der Reparaturstand scheiterte zweimal identisch früher an einer hostabhängigen Holzwarte bei 9/10, während zwei Bewohner Holz zurücktrugen; Originalprotokolle gesichert, keine dritte unveränderte Wiederholung. Frische offizielle CI für f4b559e ist ausgelöst/noch nicht sichtbar. Keine Integration behauptet.",
+      "checkpoint": "M7 / M7-MEDTECH-STORAGE: PR #305 Head f4b559e behebt den belegten Storage-Hotpath im Feld-/Pflugpfad, ohne Daten-, Bilanz- oder Prüfverträge abzuschwächen. Godot 4.6.3 Storage-Vertrag: 82 Prüfungen erfolgreich. Frühere exakte Pflichtgates am Vorgänger: 3/4 grün, Godot scheiterte nur am 420-s-Feldtimeout. Vier frische Gates am Reparaturhead sind gestartet: Dashboard 47536882569 queued, Desktop 47536882584 in progress, Environment 47536882448 in progress, Godot 47536882477 queued. Beide Review-Threads bleiben gelöst. PR ist offen und nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-05T15:33:38.678Z",
+      "updated_at": "2026-12-05T15:34:58.788Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -127,7 +127,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593533",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47370593985/job/145181442229",
-        "https://github.com/MajorDragonfly/voxelverse/commit/f4b559e6b834ea4b35f8b1b7eed4a09516314047"
+        "https://github.com/MajorDragonfly/voxelverse/commit/f4b559e6b834ea4b35f8b1b7eed4a09516314047",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47536882569",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47536882584",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47536882448",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47536882477"
       ],
       "stages": [
         {
@@ -5384,7 +5388,7 @@
           "tree": "0f44e182229cfc7142c4409927529572d23cd74c",
           "base_branch": "main",
           "base_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
-          "status": "waiting_fresh_ci_after_timeout_repair",
+          "status": "waiting_exact_four_gates_after_timeout_repair",
           "draft": false,
           "local_validation": {
             "engine": "Godot 4.7.2 preliminary",
@@ -5414,8 +5418,30 @@
             "egg_species_campaign": "success 55.294s log 304b857a5044b106e987cbf3796cb9a46c04a95fe48a32078b2ae4c744e2bf5b"
           },
           "official_gates": {
-            "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
-            "status": "triggered_not_yet_visible"
+            "dashboard": {
+              "run": 47536882569,
+              "status": "queued",
+              "conclusion": null,
+              "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047"
+            },
+            "desktop": {
+              "run": 47536882584,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047"
+            },
+            "environment": {
+              "run": 47536882448,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047"
+            },
+            "godot": {
+              "run": 47536882477,
+              "status": "queued",
+              "conclusion": null,
+              "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047"
+            }
           },
           "next_playable_step": {
             "id": "M7-MEDTECH-NEXT",
@@ -5465,7 +5491,7 @@
             "preview_tree_match": true,
             "focused_validation_reused": true
           },
-          "next": "Adopt fresh official CI for f4b559e; diagnose any concrete failure. Merge only if all four exact gates succeed and review threads remain resolved, then verify main before selecting the next M7 playable gap.",
+          "next": "Beim nächsten Lauf die vier exakten Runs übernehmen. Bei konkretem Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head/Review/Abhängigkeit erneut prüfen, exakt f4b559e mergen und main verifizieren. Danach nächste spielbare M7-Lücke wählen.",
           "repair_candidate": {
             "commit": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
             "tree": "0f44e182229cfc7142c4409927529572d23cd74c",
