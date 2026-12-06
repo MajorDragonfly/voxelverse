@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 374,
+  "revision": 375,
   "paused": false,
   "intake_since_utc": "2026-12-06T14:45:00.000Z",
   "next_task_number": 8,
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "feature/m7-medtech-storage-20261202",
-      "basis_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
-      "head_sha": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
-      "pr": 305,
-      "checkpoint": "M7 / M7-MEDTECH-STORAGE ist integriert: PR #305 Head f4b559e bestand die vier aktuellen Pflichtgates (Dashboard 47536882569, Desktop 47536882584, Environment 47536882448, Godot 47536882477), beide Review-Threads sind gelöst. GitHub-Merge 2c0b4ab ist tatsächlicher main-Head; Tree 0f44e182 mit Eltern 3fdcb28 und f4b559e wurde verifiziert. Spieler können die Lagertechnik im regulären Phase-2-Bauweg nach Housing und „Dauerhaft versorgt“ freischalten; reale Lieferungen, Entnahmen, Fracht und Neustartbewegung bleiben bilanziert.",
+      "branch": "feature/m7-m8-gateway-20261206",
+      "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
+      "head_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
+      "pr": null,
+      "checkpoint": "M7/M8-GATEWAY-01 gestartet auf fester main-Basis 2c0b4ab: Die integrierte Antike/Mittelalter-Phase wird in der Fortschrittsansicht als spielbar geführt. Zwei eigene Siedlungen müssen je Housing und ihren eigenen 180-s-Versorgungsbeleg besitzen; ausschließlich echte Ziellagerimporte bis insgesamt 30 zählen für Handel. Prüffall: unter 30 blockiert, Rückgabe/Abbruch zählt nicht, 30 erfüllt einmalig; Speichern/Neustart erhält beide Anzeigen.",
       "blocker": null,
-      "updated_at": "2026-12-06T14:56:32.571Z",
+      "updated_at": "2026-12-06T14:59:41.229Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M7 / M7-MEDTECH-STORAGE",
-      "stage_goal": "In a phase-2 settlement with Housing and its durable sustained-supply award, activate the storage ledger through the normal Build tab; record real deliveries, withdrawals, freight return/arrival and continued post-restart movement without creating stock or capacity.",
+      "milestone": "M7 / M7-M8-GATEWAY-01",
+      "stage_goal": "After the confirmed phase-2 handoff, found and sustainably supply two owned settlements, deliver 30 real goods through the existing walkable inter-settlement freight route, and show both durable prerequisites in the Development Book; returned or cancelled freight must not count.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -1035,7 +1035,7 @@
         },
         {
           "id": "D4-PLOW-01",
-          "status": "waiting_ci",
+          "status": "done",
           "milestone": "D4/M6: produktive Zugtierarbeit am bestehenden Feld",
           "goal": "Ein bezahlter Holzpflug, ein tatsächlich geeignetes gehaltenes Zugtier und ein Bewohner bearbeiten dieselben bestehenden Gartenzellen physisch; speichern/Kaltstart/fortsetzen. ErsteEtappeNear;Fararbeit explizitsicheranhaltenbisgemeinsameTier/Pflugroutenwirklichzertifiziertsind. Reiten/Epochen/D4-Gesamtabschlussbleibenoffen.",
           "basis_sha": "74df5e6df673886c3e65963884dcb614d5c28529",
@@ -1055,9 +1055,9 @@
             "result": "No D4/plow owner in currentbody/last7days; only ownFieldcommentstatesD4open; actualcodehasno plowcommand. ProtectedGFX-REF-02/290untouched."
           },
           "acceptance": "Actualpriorstage6garden/toolslotbytes/provenance→realeligibleanimal/tame→real4wood2fiber/15simsec materialproject→visibleharness/plow+physicaljointarrival→partial→pause/blocked/savefail/coldresume→finishonce/noextrafood; Field1oldreaderrefusesrealField2primarybeforebackup; Farzero-work/nearresumeuntilcertifieddualpath accepted.",
-          "next": "Targetedgeometry/route/arrivaldiagnosis onTRUEsavedNative4checkpoint withcompletedpaidplow+tamedpausedbinding (0soil); retainFULLsupport+exactpartialprimary/PLOW_CHECKPOINT. No fabricatedpositions/stock/time. Root_walkalreadyboundedfinalsegment; Campaign.headingalreadyreturnsfinalheading. Requireevidencebeforemovementfix. Continueactualfutureversion/oldreader independentlyasappropriate. All45/90/420guardsretained; noNative/gameplaymergeacceptance.",
+          "next": "Integrierte Pflugfunktion bleibt M7-Grundlage.",
           "branch": "feature/d4-plow-recovered-20261201",
-          "head_sha": "84104240fb6b5ad7d182280fbe83d5f2271910f5",
+          "head_sha": "677e2e5553284c30ab867aca7491ff78e6009183",
           "head_note": "Current published UID-completecandidate;14focused PASS scopedpreUIDTree421. Native not executed yet.",
           "branches": {
             "model": "agent/d4-plow-model-20261201",
@@ -1117,36 +1117,7 @@
             "acceptance": "NO D4 engine/compile/native/merge proof. Restore, verify, integrate Field, register two tests once/world420, materialize full source, checkpoint, then actual checks."
           },
           "local_head_sha": "759bd07bb0e8729e9f8488704bd918fcc265f37d",
-          "validation": {
-            "status": "14 focused PASS on be7/tree421; current f308 differs only4actualengineUIDs; NO native/wholeCI/merge proof",
-            "planned_tests": [
-              "field_plow_test",
-              "cultivated_field_test",
-              "construction_control_test",
-              "equipment_workbench_test",
-              "r33_06_equipment_model_test",
-              "r32_21_resource_area_test",
-              "neighbor_barter_contract_test",
-              "site_transport_test",
-              "settlement_collection_test",
-              "far_simulation_test",
-              "domestication_campaign_test",
-              "save_participants_test",
-              "save_slots_test",
-              "village_work_snapshot_test"
-            ],
-            "native": "field_plow_world_test registered once, existing420s class; authentic immutable schema6+alluserdata fixture ZIP bb6bab847ed4ae3d8cc7415278aa21ab11ef265ef148c993ce7bb67aa1fc0f44; actualmovement/paidbuild/cold/future/blocked assertions still required",
-            "source": {
-              "tracked": 10061,
-              "missing": 0,
-              "bytes": 922211125,
-              "sha256": "95753d9f73aea44bd39684b1e3d38486733ce362a1d8a0582a6a39183333ba85",
-              "clean": true,
-              "host": "538455ec50f8"
-            },
-            "static": "308tests/18contracts/2848DEENmessages; plan only, no engine",
-            "next_import": "FreshcurrentTreef308 import/art only thennative reuse exactcurrentmanifest (earlierimport waspriorUIDTree421; no duplicatefullsuite)."
-          },
+          "validation": "PR #301 integriert; vier exakte Gates erfolgreich und drei Review-Threads gelöst.",
           "focused": {
             "passed": true,
             "source": {
@@ -1670,7 +1641,10 @@
               "fix_commit": "84104240fb6b5ad7d182280fbe83d5f2271910f5"
             }
           ],
-          "tree_sha": "34c36794f0f13996ef04cc14909acd97cd5dbe48"
+          "tree_sha": "34c36794f0f13996ef04cc14909acd97cd5dbe48",
+          "merge_sha": "e8db6d1c9cd598edc8546483f4b1f6c6cf3116fd",
+          "tested_tree": "edc230cb9ce97eca8fc01710849629a1d735dca4",
+          "completed_at": "2026-12-02T10:32:36Z"
         },
         {
           "id": "M7-LOCAL-PATH-01",
@@ -1711,17 +1685,21 @@
         },
         {
           "id": "M7-MEDTECH-HOUSING",
-          "status": "waiting_ci",
+          "status": "done",
           "milestone": "M7",
           "goal": "In a real phase-2 village, spend the existing hut material contract once to unlock the residence template through the shared economy, enter the editor from normal tribe UI, save a residence copy, and preserve unlock/stock across rollback and cold restart.",
           "basis_sha": "f958bb3ee227062e91043a6800f35c3d2e9c6711",
           "branch": "feature/m7-medtech-housing-20261202",
-          "head_sha": "3775a2b74c5c46172a6afc902b5bfbcd34713f7e",
+          "head_sha": "6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
           "tree_sha": "1288a48c88afcdd9f237c451475d0019ee19b18a",
           "pr": 304,
-          "validation": "Housing/UI/rollback/multi-settlement/cold restart 63 checks passed; future nested receipt backup guard reached SAVE_PARTICIPANTS_PASSED locally, with local 4.7.2 audio-import host noise. Three prior review findings addressed on current head; official 4.6.3 CI/re-review pending.",
+          "validation": "PR #304 integriert; vier exakte Gates erfolgreich und drei Review-Threads gelöst.",
           "next_step": "Resume exact-head 3775a2b runs Godot46927697519/Desktop46927697605/Environment46927697459/Dashboard46927697568; no duplicate. Merge only after four successes and clear current review.",
-          "updated_at": "2026-12-02T16:42:17.133Z"
+          "updated_at": "2026-12-02T16:42:17.133Z",
+          "merge_sha": "3fdcb283dd8128313c6c111864d696771744f78e",
+          "tested_tree": "5205c575e03818e68736d844f3fabc67322a83c7",
+          "completed_at": "2026-12-04T15:55:48Z",
+          "next": "Housing ist Voraussetzung der integrierten Lagertechnik."
         },
         {
           "id": "M7-MEDTECH-STORAGE",
@@ -1735,6 +1713,18 @@
           "validation": "82 fokussierte Storage-Prüfungen; vier aktuelle offizielle Gates erfolgreich; tatsächlicher main-Tree und Merge-Eltern verifiziert.",
           "completed_at": "2026-12-06T14:56:32.571Z",
           "next": "Nächste ausführbare M7-Lücke anhand Roadmap, bestehender Etappen und aktueller Zuständigkeit festlegen; D4-PLOW-01/PR #301 nur bei ausdrücklicher Übergabe übernehmen."
+        },
+        {
+          "id": "M7-M8-GATEWAY-01",
+          "status": "in_progress",
+          "goal": "After the confirmed phase-2 handoff, found and sustainably supply two owned settlements, deliver 30 real goods through the existing walkable inter-settlement freight route, and show both durable prerequisites in the Development Book; returned or cancelled freight must not count.",
+          "branch": "feature/m7-m8-gateway-20261206",
+          "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
+          "head_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
+          "pr": null,
+          "tested_tree": null,
+          "validation": "Noch ungeprüfter Startstand; gezielte Modell-, UI-, Fracht- und Neustartprüfungen folgen.",
+          "next": "Vorhandene Versorgungsbelege und Frachtimporte read-only in Civilization.describe(target=3) anbinden; Phase-2-Vorschau korrigieren; fokussierte Prüfungen ausführen."
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
