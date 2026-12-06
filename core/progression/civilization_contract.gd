@@ -16,8 +16,8 @@ const PHASES: Dictionary = {
 		]},
 	3: {"name": "Neuzeit / Weltmacht", "action": "Jetzt in die Neuzeit fortschreiten", "implemented": false,
 		"requirements": [
-			["settlements", "Zwei eigene Siedlungen mit Wohnraum und 180 Spielsekunden gesicherter Nahrung und Wasserversorgung", false],
-			["trade", "Eine begehbare Verbindung zwischen den Siedlungen transportiert insgesamt 30 Waren bis zum Ziellager", false],
+			["settlements", "Zwei eigene Siedlungen mit Wohnraum und 180 Spielsekunden gesicherter Nahrung und Wasserversorgung", true],
+			["trade", "Eine begehbare Verbindung zwischen den Siedlungen transportiert insgesamt 30 Waren bis zum Ziellager", true],
 			["industry", "Eine vollständige Rohstoffkette verarbeitet 12 Erz zu 6 Metall und daraus 3 nutzbare Werkzeuge", false],
 			["energy", "Eine Energiequelle betreibt einen Arbeitsplatz für 30 Spielsekunden; Verbrauch und Erzeugung werden bilanziert", false],
 			["institutions", "Ein regionales Abkommen erfüllen ODER ein begrenztes Verteidigungsziel mit Versorgung der eigenen Truppen abschließen", false],
@@ -38,6 +38,8 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 		"farming": owned and int(village.get("garden", 0)) >= 1 and int(village.get("grown", 0)) >= 1}
 	for goal: String in ["supply", "professions"]:
 		facts[goal] = owned and bool(economy_progress.get(goal, {}).get("met", false))
+	for goal: String in ["settlements", "trade"]:
+		facts[goal] = bool(economy_progress.get(goal, {}).get("met", false))
 	var neighbor: Dictionary = campaign.get("bodies", {}).get(body_key, {}).get("tribal_neighbor", {})
 	facts["neighbors"] = owned and not neighbor.is_empty() and Neighbor.validate(neighbor, village, campaign).is_empty() and Neighbor.progress(neighbor)["met"]
 	facts["runtime"] = target == 2 and owned and runtime_available

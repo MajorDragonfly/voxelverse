@@ -479,7 +479,9 @@ func get_tribal_economy_progress() -> Dictionary:
 	var Settlements = preload("res://world/tribe/settlement_collection.gd")
 	var body: Dictionary = state.get_current_body_record()
 	var village: Dictionary = Settlements.village(body, Settlements.origin_id(body))
-	return _tribal.economy_progress(village)
+	var result: Dictionary = _tribal.economy_progress(village)
+	result.merge(_tribal.civilization_progress(body, state.campaign.data), true)
+	return result
 
 func has_tribal_milestone(id: String, village_id: String) -> bool:
 	return _tribal.has_milestone(id, village_id)
