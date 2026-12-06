@@ -443,7 +443,7 @@ func get_development_path() -> Dictionary:
 func record_tribal_work(before: Dictionary, actor_id: String, producer: Node) -> void:
 	var state := get_node("/root/GameState")
 	var controller := get_tree().get_first_node_in_group(&"tribe_controller")
-	if controller == null or producer != controller or int(state.current_phase) != 1 or not controller.is_active() or is_behavior_transaction_active():
+	if controller == null or producer != controller or int(state.current_phase) not in [1, 2] or not controller.is_active() or is_behavior_transaction_active():
 		return
 	var result: Dictionary = _tribal.observe(before, controller.village(), actor_id, controller.village_body(), state.campaign.data, int(state.current_phase))
 	_publish_tribal_result(result)
@@ -480,6 +480,9 @@ func get_tribal_economy_progress() -> Dictionary:
 	var body: Dictionary = state.get_current_body_record()
 	var village: Dictionary = Settlements.village(body, Settlements.origin_id(body))
 	return _tribal.economy_progress(village)
+
+func has_tribal_milestone(id: String, village_id: String) -> bool:
+	return _tribal.has_milestone(id, village_id)
 
 func record_neighbor_help(before: Dictionary, producer: Node) -> void:
 	var state := get_node("/root/GameState")

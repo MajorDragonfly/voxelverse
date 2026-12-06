@@ -4,6 +4,8 @@ const Atomic = preload("res://core/persistence/atomic_json.gd")
 const BodyRegistry = preload("res://core/campaign/body_registry.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Tribe = preload("res://world/tribe/tribe_state.gd")
+const Technology = preload("res://world/tribe/medieval_technology.gd")
+const Costs = preload("res://world/tribe/village_costs.gd")
 const Animals = preload("res://world/domestication/campaign_animal_state.gd")
 const Atlas = preload("res://core/map/exploration_atlas.gd")
 const SAVE: String = "user://participant_roundtrip.json"
@@ -76,6 +78,27 @@ func _run() -> void:
 	var code: int = OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"),
 		"--script", get_script().resource_path, "--", "--participant-restart"], output, true)
 	_expect(code == 0 and str(output).contains("SAVE_PARTICIPANTS_PASSED") and not str(output).contains("SCRIPT ERROR"), "Fresh process lost participants: " + str(output))
+	# Housing shipped as economy schema 7 / technology schema 1. Validation is
+	# deliberately read-only and runs before Participants.migrate_bodies(), so a
+	# supported checkpoint must reach that migration instead of its older backup.
+	var housing_legacy: Dictionary = expected.duplicate(true)
+	var legacy_village: Dictionary = BodyRegistry.active(housing_legacy.game_state).tribe
+	legacy_village.economy.schema = 7
+	legacy_village.economy.technology = {"schema": 1, "receipts": {Technology.HOUSING: {
+		"schema": 1, "id": Tribe.Ids.scoped("technology", legacy_village.id, Technology.HOUSING),
+		"technology_id": Technology.HOUSING, "template_id": Technology.RESIDENCE,
+		"phase": 2, "cost": Costs.HUT.duplicate(true)}}}
+	var legacy_stock: Dictionary = legacy_village.stock.duplicate(true)
+	var legacy_bytes: String = JSON.stringify(housing_legacy)
+	_expect(saves._validate_save(housing_legacy).is_empty(), "Supported Housing snapshot was rejected before migration: " + saves._validate_save(housing_legacy))
+	_expect(JSON.stringify(housing_legacy) == legacy_bytes, "Housing pre-migration validation changed serialized data")
+	_expect(Atomic.write(SAVE + ".bak", expected, false) == OK and Atomic.write(SAVE, housing_legacy, false) == OK, "Could not prepare Housing migration checkpoint")
+	_expect(saves.load_now(), "Housing checkpoint fell back or failed before migration: " + saves.last_error)
+	var migrated_village: Dictionary = state.get_current_body_record().tribe
+	_expect(migrated_village.economy.schema == Tribe.Economy.SCHEMA and migrated_village.economy.technology.schema == Technology.SCHEMA, "Housing checkpoint did not reach the Storage migration")
+	_expect(Technology.unlocked(migrated_village) and not Technology.unlocked(migrated_village, Technology.STORAGE), "Housing migration lost its receipt or invented Storage")
+	_expect(migrated_village.stock == legacy_stock and migrated_village.economy.technology.storage.is_empty(), "Housing migration changed stock or invented ledger history")
+	_expect(Atomic.write(SAVE, expected, false) == OK and saves.load_now(), "Could not restore the current participant checkpoint")
 	# Independent list: removing a registration must make this check fail.
 	for field in ["village_simulation", "visit", "home_group", "legacy_population", "wildlife_foraging", "wildlife_drinking",
 		"surface_ecology", "fauna_catalog", "surface_population", "domesticated_animals", "exploration_atlas", "legacy_exploration_atlas", "tribe", "tribal_neighbor"]:

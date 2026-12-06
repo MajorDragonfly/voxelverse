@@ -29,6 +29,12 @@ func _run() -> void:
 	state.campaign.data.elapsed_seconds = 100.0
 	var body: Dictionary = state.get_current_body_record()
 	_setup(body, state.campaign.data)
+	for endpoint_id: String in Settlements.ids(body):
+		var endpoint: Dictionary = Freight.village(body, endpoint_id)
+		_seed(endpoint, "wood", 6)
+		_seed(endpoint, "stone", 3)
+		_expect(Freight.Economy.MedievalTechnology.acquire(endpoint, 2).ok, "Freight endpoint could not acquire Housing")
+		_expect(Freight.Economy.MedievalTechnology.acquire_storage(endpoint, 2, true).ok, "Freight endpoint could not acquire Storage")
 	var pristine: Dictionary = body.duplicate(true)
 	# Seven-resource ledgers in existing slots remain readable without granting flint.
 	var legacy: Dictionary = Freight.Ledger.create()
@@ -64,15 +70,18 @@ func _run() -> void:
 		if not result.ok: continue
 		_expect(a.economy.freight.schema == 2 and b.economy.freight.schema == 2, "Successful shipment did not upgrade endpoint ledgers.")
 		_expect(a.stock[kind] == 1 and b.stock[kind] == 0 and Freight.Economy.reserve(a, kind) == 4 and Freight.Economy.reserve(b, kind) == 3, "Stock/capacity reservation failed for " + kind)
+		_expect(Freight.Economy.MedievalTechnology.StorageLedger.totals(a).withdrawals == 3, "Shipment withdrawal was not recorded for " + kind)
 		_expect(saves.save_now(), "Reserved native save failed for " + kind + ": " + saves.last_error)
 		var reserved: Dictionary = body.duplicate(true)
 		_expect(Freight.cancel(body) and a.stock[kind] == 4 and b.stock[kind] == 0, "Reserved cancellation lost goods: " + kind)
+		_expect(Freight.Economy.MedievalTechnology.StorageLedger.totals(a) == {"deliveries": 3, "withdrawals": 3}, "Shipment cancellation did not balance the source ledger: " + kind)
 		_expect(not Freight.cancel(body), "Cancellation replay accepted.")
 		_expect(saves.save_now(), "Cancelled native save failed: " + saves.last_error)
 		body.clear(); body.merge(reserved)
 		_finish_far(body)
 		a = Freight.village(body, ids[0]); b = Freight.village(body, ids[1])
 		_expect(a.stock[kind] == 1 and b.stock[kind] == 3, "Arrival did not credit correct village: " + kind)
+		_expect(Freight.Economy.MedievalTechnology.StorageLedger.totals(a).withdrawals == 3 and Freight.Economy.MedievalTechnology.StorageLedger.totals(b).deliveries == 3, "Shipment arrival was not recorded at both endpoints: " + kind)
 		_expect(not Freight.settle(body), "Arrival replay accepted.")
 		_expect(saves.save_now(), "Delivered native save failed for " + kind + ": " + saves.last_error)
 	# Shared ARCH-26/27 acceptance: two producing wells at both endpoints.

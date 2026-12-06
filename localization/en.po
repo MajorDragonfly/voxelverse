@@ -8693,3 +8693,15 @@ msgstr "Develop housing"
 
 msgid "MEDIEVAL_HOUSING_EDITOR"
 msgstr "Design residence"
+
+msgid "MEDIEVAL_STORAGE_OWNED"
+msgstr "Storage ledger active · {deliveries} deliveries and {withdrawals} withdrawals recorded."
+
+msgid "MEDIEVAL_STORAGE_AVAILABLE"
+msgstr "Storage technology available · housing and sustained supply are confirmed."
+
+msgid "MEDIEVAL_STORAGE_LOCKED"
+msgstr "Storage technology requires housing and confirmed sustained supply in this settlement."
+
+msgid "MEDIEVAL_STORAGE_ACQUIRE"
+msgstr "Set up storage ledger"

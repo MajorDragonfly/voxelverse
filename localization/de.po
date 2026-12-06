@@ -8693,3 +8693,15 @@ msgstr "Wohnbau entwickeln"
 
 msgid "MEDIEVAL_HOUSING_EDITOR"
 msgstr "Wohnhaus entwerfen"
+
+msgid "MEDIEVAL_STORAGE_OWNED"
+msgstr "Lagerbuch aktiv · {deliveries} Lieferungen und {withdrawals} Entnahmen verbucht."
+
+msgid "MEDIEVAL_STORAGE_AVAILABLE"
+msgstr "Lagertechnik verfügbar · Wohnbau und dauerhafte Versorgung sind belegt."
+
+msgid "MEDIEVAL_STORAGE_LOCKED"
+msgstr "Lagertechnik benötigt Wohnbau und dauerhaft belegte Versorgung in dieser Siedlung."
+
+msgid "MEDIEVAL_STORAGE_ACQUIRE"
+msgstr "Lagerbuch einrichten"
