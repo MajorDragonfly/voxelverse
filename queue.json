@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 377,
+  "revision": 378,
   "paused": false,
   "intake_since_utc": "2026-12-06T14:45:00.000Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 306,
       "checkpoint": "M7 / M7-M8-GATEWAY-01 ist als PR #306 auf exaktem Head 1733501 veröffentlicht. Lokal grün: 192 Transport-/Save-/Neustartchecks sowie Fortschrittsvertrag und Weltlauf. Vier offizielle Pflichtgates laufen am exakten Head; die Integration erfolgt erst nach vier Erfolgen, aktuellem Branch und erledigten Review-Threads.",
       "blocker": null,
-      "updated_at": "2026-12-06T15:10:37.116Z",
+      "updated_at": "2026-12-06T15:17:19.808Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1734,8 +1734,8 @@
           "official_gates": {
             "dashboard": {
               "run": 47665256168,
-              "status": "in_progress",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
             },
             "desktop": {
@@ -1752,7 +1752,7 @@
             },
             "godot": {
               "run": 47665256239,
-              "status": "in_progress",
+              "status": "queued",
               "conclusion": null,
               "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
             }
@@ -5561,7 +5561,7 @@
       "merge_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0"
     }
   ],
-  "last_reported_revision": 366,
+  "last_reported_revision": 377,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -5611,12 +5611,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-hourly-20261206T1455Z-474d0ddc",
-    "last_handoff_at": "2026-12-04T16:07:36.472Z",
-    "updated_at": "2026-12-06T15:10:37.116Z",
-    "last_projection_revision": 366,
-    "last_projection_head": "4043a42094241372b1a5607b569f6e30bf21bcb4",
-    "last_projection_at": "2026-12-04T16:07:36.472Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-06T15:17:19.808Z",
+    "updated_at": "2026-12-06T15:17:19.808Z",
+    "last_projection_revision": 377,
+    "last_projection_head": "a4763cf169ba75055709307abc71ce04dc7d4562",
+    "last_projection_at": "2026-12-06T15:17:19.808Z",
     "last_intake": {
       "started": "2026-12-04T14:56:29.000Z",
       "pages": 6,
@@ -5624,8 +5624,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-06T15:10:37.116Z",
-      "next_step": "PR #306 auf exaktem Head 1733501 an den vier offiziellen Gates und Review-Threads übernehmen; konkrete Fehler beheben, bei vier Erfolgen exakt mergen und main verifizieren."
+      "at": "2026-12-06T15:17:19.808Z",
+      "next_step": "PR #306 auf exaktem Head 1733501 weiter an den vier offiziellen Gates und Review-Threads übernehmen. Bei konkretem Fehler Originalbeleg sichern und beheben; bei vier Erfolgen exakt mergen, main verifizieren und M7-M8-GATEWAY-01 abschließen."
     }
   }
 }
