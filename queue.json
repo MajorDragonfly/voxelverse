@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 376,
+  "revision": 377,
   "paused": false,
   "intake_since_utc": "2026-12-06T14:45:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-m8-gateway-20261206",
       "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
       "head_sha": "1733501f19620e8683a55826d8cc3db88a7bc7f4",
-      "pr": null,
-      "checkpoint": "M7 / M7-M8-GATEWAY-01 auf Head 1733501 umgesetzt und lokal abgenommen: Die spielbare Antike/Mittelalter-Phase zeigt im Entwicklungsbuch zwei dauerhafte M8-Voraussetzungen. Zwei eigene Siedlungen zählen erst mit je Housing und eigenem 180-s-Versorgungsbeleg; Handel zählt ausschließlich gültige Ziellagerimporte und bleibt bei 29 offen, ist bei 30 erfüllt. Die unfertige M8-Laufzeit bleibt gesperrt. Transport einschließlich Rückgabe/Abbruch, gemeinsamer Save, separater Neustart und Weiterlauf sind grün.",
+      "pr": 306,
+      "checkpoint": "M7 / M7-M8-GATEWAY-01 ist als PR #306 auf exaktem Head 1733501 veröffentlicht. Lokal grün: 192 Transport-/Save-/Neustartchecks sowie Fortschrittsvertrag und Weltlauf. Vier offizielle Pflichtgates laufen am exakten Head; die Integration erfolgt erst nach vier Erfolgen, aktuellem Branch und erledigten Review-Threads.",
       "blocker": null,
-      "updated_at": "2026-12-06T15:09:55.841Z",
+      "updated_at": "2026-12-06T15:10:37.116Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -133,7 +133,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47536882448",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47536882477",
         "https://github.com/MajorDragonfly/voxelverse/commit/2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
-        "https://github.com/MajorDragonfly/voxelverse/commit/1733501f19620e8683a55826d8cc3db88a7bc7f4"
+        "https://github.com/MajorDragonfly/voxelverse/commit/1733501f19620e8683a55826d8cc3db88a7bc7f4",
+        "https://github.com/MajorDragonfly/voxelverse/pull/306",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256168",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256189",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256204",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256239"
       ],
       "stages": [
         {
@@ -1717,15 +1722,41 @@
         },
         {
           "id": "M7-M8-GATEWAY-01",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "goal": "After the confirmed phase-2 handoff, found and sustainably supply two owned settlements, deliver 30 real goods through the existing walkable inter-settlement freight route, and show both durable prerequisites in the Development Book; returned or cancelled freight must not count.",
           "branch": "feature/m7-m8-gateway-20261206",
           "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
           "head_sha": "1733501f19620e8683a55826d8cc3db88a7bc7f4",
-          "pr": null,
+          "pr": 306,
           "tested_tree": "7a9fab593ddd5ef7126848e04e1582db70e23e2f",
           "validation": "Godot 4.6.3: site_transport_test 192 checks PASS mit gemeinsamem Save, separatem Neustart und Weitertransport; tribal_economy_progress_test PASS; tribal_economy_progress_world_test PASS einschließlich Save/Restart/Weltlauf; git diff --check PASS.",
-          "next": "PR gegen main öffnen; vier offizielle Gates und Review-Threads am exakten Head übernehmen. Nur bei aktuellem Head, integrierten Abhängigkeiten, vier Erfolgen und gelösten Threads mergen und main verifizieren."
+          "next": "PR gegen main öffnen; vier offizielle Gates und Review-Threads am exakten Head übernehmen. Nur bei aktuellem Head, integrierten Abhängigkeiten, vier Erfolgen und gelösten Threads mergen und main verifizieren.",
+          "official_gates": {
+            "dashboard": {
+              "run": 47665256168,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
+            },
+            "desktop": {
+              "run": 47665256189,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
+            },
+            "environment": {
+              "run": 47665256204,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
+            },
+            "godot": {
+              "run": 47665256239,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
+            }
+          }
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
@@ -5578,11 +5609,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261206T1455Z-474d0ddc",
     "last_handoff_at": "2026-12-04T16:07:36.472Z",
-    "updated_at": "2026-12-06T15:09:55.841Z",
+    "updated_at": "2026-12-06T15:10:37.116Z",
     "last_projection_revision": 366,
     "last_projection_head": "4043a42094241372b1a5607b569f6e30bf21bcb4",
     "last_projection_at": "2026-12-04T16:07:36.472Z",
@@ -5593,8 +5624,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-06T15:09:55.841Z",
-      "next_step": "PR gegen main öffnen; vier offizielle Gates und Review-Threads am exakten Head übernehmen. Nur bei aktuellem Head, integrierten Abhängigkeiten, vier Erfolgen und gelösten Threads mergen und main verifizieren."
+      "at": "2026-12-06T15:10:37.116Z",
+      "next_step": "PR #306 auf exaktem Head 1733501 an den vier offiziellen Gates und Review-Threads übernehmen; konkrete Fehler beheben, bei vier Erfolgen exakt mergen und main verifizieren."
     }
   }
 }
