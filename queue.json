@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 380,
+  "revision": 381,
   "paused": false,
   "intake_since_utc": "2026-12-07T15:00:41.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
       "head_sha": "2202d7efde8d68f927787508068f09d26356aec8",
       "pr": 306,
-      "checkpoint": "M7 / M7-M8-GATEWAY-01: Reparaturstand 2202d7e ist auf PR #306 veröffentlicht. Der Spieler sieht im Entwicklungsbuch jetzt die dauerhaften Zähler für zwei versorgte eigene Siedlungen und 30 tatsächlich angekommene Waren; schema-1-Spielstände ohne Feuersteinzähler bleiben lesbar. Vier gezielte Godot-4.6.3-Prüfungen sind lokal erfolgreich; aktuelle offizielle Gates laufen an.",
+      "checkpoint": "M7 / M7-M8-GATEWAY-01: Head 2202d7e ist veröffentlicht, vier gezielte Godot-4.6.3-Prüfungen sind erfolgreich und beide Review-Funde sind geschlossen. Dashboard ist offiziell erfolgreich; Desktop, Environment, Godot und die zusätzliche Player-Progression-UI laufen auf dem exakten Head.",
       "blocker": null,
-      "updated_at": "2026-12-07T15:10:08.388Z",
+      "updated_at": "2026-12-07T15:10:50.558Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -139,7 +139,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256189",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256204",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47665256239",
-        "https://github.com/MajorDragonfly/voxelverse/commit/2202d7efde8d68f927787508068f09d26356aec8"
+        "https://github.com/MajorDragonfly/voxelverse/commit/2202d7efde8d68f927787508068f09d26356aec8",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603371",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603200",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603081",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603149",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603163"
       ],
       "stages": [
         {
@@ -1731,26 +1736,50 @@
           "pr": 306,
           "tested_tree": "c2ddd40bf1fc9e5c45bc2b65013dee2887b73b06",
           "validation": "Godot 4.6.3: site_transport_test, creature_behavior_gameplay_test, skills_localization_test und development_path_test PASS; schema-1-Fracht ohne Flint, 29/30-Grenze, Save/Restart, M7-Vorschau sowie deutsche/englische 0/2- und 0/30-Anzeige geprüft. Localization catalog --check und git diff --check PASS.",
-          "next": "Die vier offiziellen Gates und die Player-progression-UI am exakten Head 2202d7e übernehmen; konkrete Fehler beheben, beide Review-Threads nach Bestätigung schließen und erst bei vier Erfolgen sowie aktuellem main exakt mergen.",
+          "next": "Laufende CI übernehmen. Bei vier erfolgreichen Pflichtgates, erfolgreicher Player-Progression-UI, aktuellem main und weiterhin geschlossenen Threads exakt Head 2202d7e integrieren; sonst konkrete neue Fehler beheben.",
           "official_gates": {
-            "status": "awaiting_discovery",
-            "head": "2202d7efde8d68f927787508068f09d26356aec8"
+            "dashboard": {
+              "run": 47850603371,
+              "status": "completed",
+              "conclusion": "success",
+              "head": "2202d7efde8d68f927787508068f09d26356aec8"
+            },
+            "desktop": {
+              "run": 47850603200,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "2202d7efde8d68f927787508068f09d26356aec8"
+            },
+            "environment": {
+              "run": 47850603081,
+              "status": "queued",
+              "conclusion": null,
+              "head": "2202d7efde8d68f927787508068f09d26356aec8"
+            },
+            "godot": {
+              "run": 47850603149,
+              "status": "in_progress",
+              "conclusion": null,
+              "head": "2202d7efde8d68f927787508068f09d26356aec8"
+            }
           },
           "review_findings": [
             {
               "thread": "PRRT_kwDOS4-9cs7AVK1V",
               "scope": "schema-1 freight imports missing flint key",
-              "status": "fixed_in_2202d7e_pending_resolution"
+              "status": "resolved_on_2202d7e"
             },
             {
               "thread": "PRRT_kwDOS4-9cs7AVK1Z",
               "scope": "gateway counters not rendered in Development Book",
-              "status": "fixed_in_2202d7e_pending_resolution"
+              "status": "resolved_on_2202d7e"
             }
           ],
           "auxiliary_checks": {
             "player_progression_ui": {
-              "status": "awaiting_discovery",
+              "run": 47850603163,
+              "status": "in_progress",
+              "conclusion": null,
               "head": "2202d7efde8d68f927787508068f09d26356aec8"
             }
           },
@@ -1779,7 +1808,8 @@
               "conclusion": "failure",
               "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
             }
-          }
+          },
+          "review_threads_resolved": 2
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
@@ -5636,7 +5666,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261207T1500Z-474d0ddc",
     "last_handoff_at": "2026-12-06T15:17:19.808Z",
-    "updated_at": "2026-12-07T15:10:08.388Z",
+    "updated_at": "2026-12-07T15:10:50.558Z",
     "last_projection_revision": 377,
     "last_projection_head": "a4763cf169ba75055709307abc71ce04dc7d4562",
     "last_projection_at": "2026-12-06T15:17:19.808Z",
@@ -5647,8 +5677,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-07T15:10:08.388Z",
-      "next_step": "Die vier offiziellen Gates und die Player-progression-UI am exakten Head 2202d7e übernehmen; konkrete Fehler beheben, beide Review-Threads nach Bestätigung schließen und erst bei vier Erfolgen sowie aktuellem main exakt mergen."
+      "at": "2026-12-07T15:10:50.558Z",
+      "next_step": "Laufende CI übernehmen. Bei vier erfolgreichen Pflichtgates, erfolgreicher Player-Progression-UI, aktuellem main und weiterhin geschlossenen Threads exakt Head 2202d7e integrieren; sonst konkrete neue Fehler beheben."
     }
   }
 }
