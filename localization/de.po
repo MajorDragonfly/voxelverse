@@ -1503,6 +1503,12 @@ msgstr "Zwei versorgte Siedlungen"
 msgid "PATH_REQUIREMENT_MODERN_TRADE"
 msgstr "Warenverkehr zwischen Siedlungen"
 
+msgid "PATH_PROGRESS_SETTLEMENTS"
+msgstr "{ready}/{required} Siedlungen sind mit Wohnbau und eigenem Versorgungsbeleg bereit."
+
+msgid "PATH_PROGRESS_TRADE"
+msgstr "{delivered}/{required} Waren wurden in ein anderes Siedlungslager geliefert."
+
 msgid "PATH_REQUIREMENT_MODERN_INDUSTRY"
 msgstr "Rohstoffkette bis zu Werkzeugen"
 
@@ -1807,7 +1813,7 @@ msgid "SKILLS_PHASE_2_AGGRESSION"
 msgstr "Belagerungen abwehren und Feldzüge mit festem Ziel abschließen."
 
 msgid "SKILLS_PHASE_2_NEXT"
-msgstr "Diplomatie, Versorgung und Verteidigung; bewährte Institutionen als Vermächtnis."
+msgstr "Versorge zwei eigene Siedlungen und liefere 30 Waren über ihre begehbare Verbindung. Danach folgen Industrie, Energie und Institutionen für die Neuzeit."
 
 msgid "SKILLS_PHASE_3_NAME"
 msgstr "Neuzeit / Weltmacht"

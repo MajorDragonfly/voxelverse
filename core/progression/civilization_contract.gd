@@ -47,9 +47,11 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 	var blockers: Array[String] = []
 	var requirements: Array[Dictionary] = []
 	for requirement: Array in rules["requirements"]:
-		requirements.append({"id": requirement[0], "text": str(requirement[1]) + ("\n" + str(economy_progress[requirement[0]]["text"]) if economy_progress.has(requirement[0]) else ""), "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
+		var progress: Dictionary = economy_progress.get(requirement[0], {}).duplicate(true)
+		requirements.append({"id": requirement[0], "text": str(requirement[1]), "progress": progress, "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
 			"met": (bool(requirement[2]) or (requirement[0] == "runtime" and implemented)) and bool(facts.get(requirement[0], false))})
-		if not requirements[-1].met: blockers.append(str(requirements[-1].text))
+		if not requirements[-1].met:
+			blockers.append(str(requirements[-1].text) + ("\n" + str(progress.get("text", "")) if not progress.is_empty() else ""))
 	return {"version": VERSION, "target": target, "name": rules["name"], "action": rules["action"],
 		"implemented": implemented, "available": implemented and target == current_phase + 1 and blockers.is_empty(), "requires_confirmation": true,
 		"sequential": target == current_phase + 1, "requirements": requirements,

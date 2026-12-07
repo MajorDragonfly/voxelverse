@@ -254,7 +254,7 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 		if not FreightLedger.valid(ledger):
 			continue
 		for kind: String in FreightLedger.KINDS:
-			delivered += int(ledger.imports[kind])
+			delivered += FreightLedger.amount(village, "imports", kind)
 	return {
 		"settlements": {"met": ready >= 2, "owned": owned, "ready": ready, "required": 2,
 			"text": "%d/2 eigene Siedlungen besitzen Wohnbau und ihren eigenen Versorgungsbeleg." % mini(ready, 2)},

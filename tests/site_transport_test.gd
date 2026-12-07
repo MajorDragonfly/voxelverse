@@ -267,9 +267,13 @@ func _gateway_progress(body: Dictionary) -> void:
 	_expect(summary.settlements.met and summary.settlements.ready == 2 and not summary.trade.met, "Two supplied Housing settlements were not recognized independently")
 	var destination: Dictionary = Freight.village(body, ids[1])
 	destination.economy.freight = Freight.Ledger.create()
+	destination.economy.freight.schema = 1
+	for field: String in ["imports", "exports", "held"]:
+		destination.economy.freight[field].erase("flint")
+	_expect(Freight.Ledger.valid(destination.economy.freight), "Legacy freight fixture is invalid")
 	destination.economy.freight.imports.wood = 29
 	summary = progress.civilization_progress(body, state.campaign.data)
-	_expect(not summary.trade.met and summary.trade.delivered == 29, "Trade gateway rounded or completed before thirty delivered goods")
+	_expect(not summary.trade.met and summary.trade.delivered == 29, "Trade gateway rounded, completed early, or rejected a schema-1 ledger without flint")
 	destination.economy.freight.imports.wood = 30
 	var restored := TribalProgress.new()
 	_expect(restored.import_state(progress.export_state()), "Gateway supply receipts did not survive progression reload")

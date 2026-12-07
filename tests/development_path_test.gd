@@ -178,6 +178,7 @@ func _compact_checks() -> void:
 				ui._development._chapter_buttons["medieval"].grab_focus()
 				await _key(KEY_ENTER)
 				_expect(ui._development._epochs[2]["action"].disabled and ("Playable medieval" if language == "en" else "Spielbares Mittelalter") in ui._development._epochs[2]["goals"].text, "Future transition is exposed or untranslated.")
+				_expect("0/2" in ui._development._epochs[3]["goals"].text and "0/30" in ui._development._epochs[3]["goals"].text, "Modern gateway counters are missing from the Development Book.")
 				_expect(_snapshot() == starting, "Browsing translated chapters changed saved progress.")
 	root.get_node("LocaleManager")._apply("de")
 	root.get_node("DisplaySettings").ui_scale = 1.0

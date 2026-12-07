@@ -352,7 +352,7 @@ func _phase_preview_and_migration() -> void:
 	_expect(progression.purchase_behavior_node("creature.aggression.legacy")["ok"], "Could not buy aggression legacy with earned points.")
 	for phase in range(1, 6):
 		var preview: Dictionary = progression.get_phase_progression_preview(phase)
-		_expect(bool(preview["implemented"]) == (phase == 1) and preview["wallet"]["available"] == {"social": 0, "aggression": 0}, "Preview must expose only the tribal village and preserve separate empty future wallets.")
+		_expect(bool(preview["implemented"]) == (phase <= 2) and preview["wallet"]["available"] == {"social": 0, "aggression": 0}, "Preview must expose the playable tribe and medieval stages and preserve separate empty future wallets.")
 		_expect(is_equal_approx(preview["legacy"]["group_cooperation"]["value"], 1.1) and is_equal_approx(preview["legacy"]["group_defense"]["value"], 1.1), "Legacy preview lost actual purchased effects.")
 		state.current_phase = phase
 		_expect(not wildlife.get_node("SocialBehavior").befriend(player, 0.1)["ok"], "Creature action leaked into a later phase.")
