@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 382,
+  "revision": 383,
   "paused": false,
-  "intake_since_utc": "2026-12-07T15:00:41.000Z",
+  "intake_since_utc": "2026-12-08T15:12:34.057Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m7-m8-gateway-20261206",
       "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
       "head_sha": "2202d7efde8d68f927787508068f09d26356aec8",
       "pr": 306,
-      "checkpoint": "M7 / M7-M8-GATEWAY-01: Head 2202d7e auf PR #306 behebt die drei konkreten CI-Regressionen und beide Review-Funde. Der Spieler sieht 0/2 bzw. 0/30 bis zum erfüllten M8-Gateway; alte schema-1-Frachtstände laden ohne Absturz. Vier gezielte lokale Prüfungen sind erfolgreich, beide Threads geschlossen und Dashboard erfolgreich. Desktop, Environment, Godot sowie Player-Progression-UI warten/laufen auf demselben Head.",
+      "checkpoint": "M7 / M7-M8-GATEWAY-01: Auf dem exakten PR-Head 2202d7e sind Dashboard, Desktop, Environment, Godot und Player-Progression-UI erfolgreich. Beide Review-Threads waren bereits geschlossen. Vor exakter Integration werden main, PR-Head, Mergefähigkeit und Threads erneut bestätigt.",
       "blocker": null,
-      "updated_at": "2026-12-07T15:12:38.319Z",
+      "updated_at": "2026-12-08T15:12:34.057Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1728,7 +1728,7 @@
         },
         {
           "id": "M7-M8-GATEWAY-01",
-          "status": "waiting_ci",
+          "status": "in_progress",
           "goal": "After the confirmed phase-2 handoff, found and sustainably supply two owned settlements, deliver 30 real goods through the existing walkable inter-settlement freight route, and show both durable prerequisites in the Development Book; returned or cancelled freight must not count.",
           "branch": "feature/m7-m8-gateway-20261206",
           "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
@@ -1736,7 +1736,7 @@
           "pr": 306,
           "tested_tree": "c2ddd40bf1fc9e5c45bc2b65013dee2887b73b06",
           "validation": "Godot 4.6.3: site_transport_test, creature_behavior_gameplay_test, skills_localization_test und development_path_test PASS; schema-1-Fracht ohne Flint, 29/30-Grenze, Save/Restart, M7-Vorschau sowie deutsche/englische 0/2- und 0/30-Anzeige geprüft. Localization catalog --check und git diff --check PASS.",
-          "next": "Im nächsten Lauf die exakten Runs 47850603200, 47850603081, 47850603149 und 47850603163 übernehmen. Bei Erfolg main/Head/Threads erneut prüfen und PR #306 exakt integrieren; bei konkretem Fehler Originalbeleg sichern und beheben.",
+          "next": "PR #306 gegen unverändertes main und exakten Head 2202d7e prüfen, exakt mergen, main danach verifizieren und anschließend das nächste ausführbare Roadmap-Ziel wählen.",
           "official_gates": {
             "dashboard": {
               "run": 47850603371,
@@ -1746,20 +1746,20 @@
             },
             "desktop": {
               "run": 47850603200,
-              "status": "queued",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "2202d7efde8d68f927787508068f09d26356aec8"
             },
             "environment": {
               "run": 47850603081,
-              "status": "queued",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "2202d7efde8d68f927787508068f09d26356aec8"
             },
             "godot": {
               "run": 47850603149,
-              "status": "queued",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "2202d7efde8d68f927787508068f09d26356aec8"
             }
           },
@@ -1778,8 +1778,8 @@
           "auxiliary_checks": {
             "player_progression_ui": {
               "run": 47850603163,
-              "status": "in_progress",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "head": "2202d7efde8d68f927787508068f09d26356aec8"
             }
           },
@@ -5662,23 +5662,23 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-hourly-20261208T1511Z-474d0ddc",
     "last_handoff_at": "2026-12-07T15:12:38.319Z",
-    "updated_at": "2026-12-07T15:12:38.319Z",
+    "updated_at": "2026-12-08T15:12:34.057Z",
     "last_projection_revision": 381,
     "last_projection_head": "3caea8a96ea670ffcda72e01e4220c243146d726",
     "last_projection_at": "2026-12-07T15:12:38.319Z",
     "last_intake": {
-      "started": "2026-12-07T15:00:41.000Z",
-      "pages": 6,
+      "started": "2026-12-08T15:12:34.057Z",
+      "pages": 1,
       "changed": 2,
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-07T15:12:38.319Z",
-      "next_step": "Im nächsten Lauf die exakten Runs 47850603200, 47850603081, 47850603149 und 47850603163 übernehmen. Bei Erfolg main/Head/Threads erneut prüfen und PR #306 exakt integrieren; bei konkretem Fehler Originalbeleg sichern und beheben."
+      "at": "2026-12-08T15:12:34.057Z",
+      "next_step": "PR #306 gegen unverändertes main und exakten Head 2202d7e prüfen, exakt mergen, main danach verifizieren und anschließend das nächste ausführbare Roadmap-Ziel wählen."
     }
   }
 }
