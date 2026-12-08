@@ -16,8 +16,8 @@ const PHASES: Dictionary = {
 		]},
 	3: {"name": "Neuzeit / Weltmacht", "action": "Jetzt in die Neuzeit fortschreiten", "implemented": false,
 		"requirements": [
-			["settlements", "Zwei eigene Siedlungen mit Wohnraum und 180 Spielsekunden gesicherter Nahrung und Wasserversorgung", false],
-			["trade", "Eine begehbare Verbindung zwischen den Siedlungen transportiert insgesamt 30 Waren bis zum Ziellager", false],
+			["settlements", "Zwei eigene Siedlungen mit Wohnraum und 180 Spielsekunden gesicherter Nahrung und Wasserversorgung", true],
+			["trade", "Eine begehbare Verbindung zwischen den Siedlungen transportiert insgesamt 30 Waren bis zum Ziellager", true],
 			["industry", "Eine vollständige Rohstoffkette verarbeitet 12 Erz zu 6 Metall und daraus 3 nutzbare Werkzeuge", false],
 			["energy", "Eine Energiequelle betreibt einen Arbeitsplatz für 30 Spielsekunden; Verbrauch und Erzeugung werden bilanziert", false],
 			["institutions", "Ein regionales Abkommen erfüllen ODER ein begrenztes Verteidigungsziel mit Versorgung der eigenen Truppen abschließen", false],
@@ -38,6 +38,8 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 		"farming": owned and int(village.get("garden", 0)) >= 1 and int(village.get("grown", 0)) >= 1}
 	for goal: String in ["supply", "professions"]:
 		facts[goal] = owned and bool(economy_progress.get(goal, {}).get("met", false))
+	for goal: String in ["settlements", "trade"]:
+		facts[goal] = bool(economy_progress.get(goal, {}).get("met", false))
 	var neighbor: Dictionary = campaign.get("bodies", {}).get(body_key, {}).get("tribal_neighbor", {})
 	facts["neighbors"] = owned and not neighbor.is_empty() and Neighbor.validate(neighbor, village, campaign).is_empty() and Neighbor.progress(neighbor)["met"]
 	facts["runtime"] = target == 2 and owned and runtime_available
@@ -45,9 +47,11 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 	var blockers: Array[String] = []
 	var requirements: Array[Dictionary] = []
 	for requirement: Array in rules["requirements"]:
-		requirements.append({"id": requirement[0], "text": str(requirement[1]) + ("\n" + str(economy_progress[requirement[0]]["text"]) if economy_progress.has(requirement[0]) else ""), "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
+		var progress: Dictionary = economy_progress.get(requirement[0], {}).duplicate(true)
+		requirements.append({"id": requirement[0], "text": str(requirement[1]), "progress": progress, "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
 			"met": (bool(requirement[2]) or (requirement[0] == "runtime" and implemented)) and bool(facts.get(requirement[0], false))})
-		if not requirements[-1].met: blockers.append(str(requirements[-1].text))
+		if not requirements[-1].met:
+			blockers.append(str(requirements[-1].text) + ("\n" + str(progress.get("text", "")) if not progress.is_empty() else ""))
 	return {"version": VERSION, "target": target, "name": rules["name"], "action": rules["action"],
 		"implemented": implemented, "available": implemented and target == current_phase + 1 and blockers.is_empty(), "requires_confirmation": true,
 		"sequential": target == current_phase + 1, "requirements": requirements,

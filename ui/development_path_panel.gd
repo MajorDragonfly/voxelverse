@@ -243,6 +243,11 @@ func refresh() -> void:
 		for requirement: Dictionary in epoch["requirements"]:
 			var key := "PATH_REQUIREMENT_" + chapter_id.to_upper() + "_" + str(requirement["id"]).to_upper()
 			controls["goals"].text += "\n%s %s" % ["✓" if requirement["met"] else "○", Text.text(key)]
+			var progress: Dictionary = requirement.get("progress", {})
+			if requirement["id"] == "settlements" and not progress.is_empty():
+				controls["goals"].text += "\n   " + Text.format_text("PATH_PROGRESS_SETTLEMENTS", {"ready": int(progress.get("ready", 0)), "required": int(progress.get("required", 2))})
+			elif requirement["id"] == "trade" and not progress.is_empty():
+				controls["goals"].text += "\n   " + Text.format_text("PATH_PROGRESS_TRADE", {"delivered": int(progress.get("delivered", 0)), "required": int(progress.get("required", 30))})
 		var playable: bool = target == 2 and bool(epoch.get("implemented", false))
 		controls["action"].text = Text.text("EPOCH_MEDIEVAL_ACTIVE" if phase >= 2 else "EPOCH_MEDIEVAL_ENTER") if playable else Text.text("PATH_LOCKED_ACTION")
 		controls["action"].tooltip_text = "\n".join(epoch.get("blockers", [])) if playable and not epoch.get("available", false) else Text.text("EPOCH_MEDIEVAL_CONFIRM_DETAIL") if playable else Text.text("PATH_FUTURE_BLOCKED")

@@ -5,6 +5,9 @@ const Rules = preload("res://core/progression/behavior_catalog.gd")
 const Tribe = preload("res://world/tribe/tribe_state.gd")
 const EconomyProgress = preload("res://core/progression/tribal_economy_progress.gd")
 const Neighbor = preload("res://world/tribe/neighbors/neighbor_state.gd")
+const Settlements = preload("res://world/tribe/settlement_collection.gd")
+const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
+const FreightLedger = preload("res://world/tribe/transport/freight_ledger.gd")
 const SCHEMA: int = 4
 const COUNTERS: Array[String] = ["delivered", "meals", "tools", "huts", "garden"]
 const MILESTONES: Dictionary = {
@@ -233,6 +236,31 @@ func observe_supply(village: Dictionary, body: Dictionary, campaign: Dictionary,
 func economy_progress(village: Dictionary) -> Dictionary:
 	var entry: Dictionary = data["villages"].get(village.get("id", ""), {})
 	return EconomyProgress.progress(entry.get("economy", {}), village)
+
+## Read-only M7 summary. Existing per-village receipts and delivered freight
+## remain the authorities; opening the Development Book never writes progress.
+func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary:
+	var owned: int = 0
+	var ready: int = 0
+	var delivered: int = 0
+	for settlement_id: String in Settlements.ids(body):
+		var village: Dictionary = Settlements.village(body, settlement_id)
+		if village.is_empty() or village.get("species_id") != campaign.get("player_species_id") or village.get("faction_id") != campaign.get("player_faction_id"):
+			continue
+		owned += 1
+		if MedievalTechnology.unlocked(village) and has_milestone("sustained_supply", str(village.get("id", ""))):
+			ready += 1
+		var ledger: Variant = village.get("economy", {}).get("freight")
+		if not FreightLedger.valid(ledger):
+			continue
+		for kind: String in FreightLedger.KINDS:
+			delivered += FreightLedger.amount(village, "imports", kind)
+	return {
+		"settlements": {"met": ready >= 2, "owned": owned, "ready": ready, "required": 2,
+			"text": "%d/2 eigene Siedlungen besitzen Wohnbau und ihren eigenen Versorgungsbeleg." % mini(ready, 2)},
+		"trade": {"met": delivered >= 30, "delivered": delivered, "required": 30,
+			"text": "%d/30 Waren wurden tatsächlich in ein anderes Siedlungslager geliefert." % mini(delivered, 30)},
+	}
 
 func has_milestone(id: String, village_id: String) -> bool:
 	var receipt: Variant = data.get("awards", {}).get(id)

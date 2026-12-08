@@ -1503,6 +1503,12 @@ msgstr "Two supplied settlements"
 msgid "PATH_REQUIREMENT_MODERN_TRADE"
 msgstr "Goods move between settlements"
 
+msgid "PATH_PROGRESS_SETTLEMENTS"
+msgstr "{ready}/{required} settlements have housing and their own supply record."
+
+msgid "PATH_PROGRESS_TRADE"
+msgstr "{delivered}/{required} goods were delivered to another settlement store."
+
 msgid "PATH_REQUIREMENT_MODERN_INDUSTRY"
 msgstr "Resource chain leading to tools"
 
@@ -1807,7 +1813,7 @@ msgid "SKILLS_PHASE_2_AGGRESSION"
 msgstr "Defend against sieges and complete campaigns with a defined objective."
 
 msgid "SKILLS_PHASE_2_NEXT"
-msgstr "Diplomacy, supply and defence; established institutions as a legacy."
+msgstr "Supply two of your own settlements and deliver 30 goods along their walkable connection. Industry, energy and institutions for the modern age come next."
 
 msgid "SKILLS_PHASE_3_NAME"
 msgstr "Modern age / World power"

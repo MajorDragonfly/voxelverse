@@ -5,6 +5,7 @@ const Tribe = preload("res://world/tribe/tribe_state.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Epoch = preload("res://core/progression/civilization_contract.gd")
+const PhasePlan = preload("res://core/progression/phase_progression_plan.gd")
 var failures: Array[String] = []
 var campaign: Dictionary
 var body: Dictionary
@@ -82,6 +83,13 @@ func _run() -> void:
 	_expect(not model.economy_progress(village)["supply"]["met"], "Previous-window consumption counted after a shortage")
 	var description: Dictionary = Epoch.describe(campaign, "15838", 1, 2, {"supply": {"met": true, "text": ""}, "professions": {"met": true, "text": ""}})
 	_expect(not description["available"] and not description["implemented"], "All economy goals bypassed the missing medieval runtime")
+	_expect(PhasePlan.phase(2).implemented and not PhasePlan.phase(3).implemented, "Playable medieval phase or planned modern phase is mislabeled")
+	var gateway: Dictionary = {"settlements": {"met": true, "text": "2/2"}, "trade": {"met": false, "text": "29/30"}}
+	var modern: Dictionary = Epoch.describe(campaign, "15838", 2, 3, gateway, false)
+	_expect(not modern.available and not modern.implemented and modern.requirements[0].supported and modern.requirements[0].met and modern.requirements[1].supported and not modern.requirements[1].met, "M8 gateway did not expose the two supported M7 prerequisites")
+	gateway.trade.met = true
+	modern = Epoch.describe(campaign, "15838", 2, 3, gateway, false)
+	_expect(modern.requirements[1].met and not modern.available, "Thirty delivered goods unlocked the unfinished M8 runtime")
 	_phase_two_supply_receipts()
 	# Future nested schemas must reach the save service's overwrite protection.
 	var future: Dictionary = model.export_state()

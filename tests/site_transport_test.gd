@@ -2,6 +2,7 @@ extends "res://tests/settlement_collection_test.gd"
 const Freight = preload("res://world/tribe/transport/site_transport_state.gd")
 const SAVE: String = "user://site-freight-save.json"
 const EXPECTED: String = "user://site-freight-expected.json"
+const TribalProgress = preload("res://core/progression/tribal_progression.gd")
 var state: Node
 var saves: Node
 
@@ -35,6 +36,7 @@ func _run() -> void:
 		_seed(endpoint, "stone", 3)
 		_expect(Freight.Economy.MedievalTechnology.acquire(endpoint, 2).ok, "Freight endpoint could not acquire Housing")
 		_expect(Freight.Economy.MedievalTechnology.acquire_storage(endpoint, 2, true).ok, "Freight endpoint could not acquire Storage")
+	_gateway_progress(body)
 	var pristine: Dictionary = body.duplicate(true)
 	# Seven-resource ledgers in existing slots remain readable without granting flint.
 	var legacy: Dictionary = Freight.Ledger.create()
@@ -250,6 +252,33 @@ func _setup(body: Dictionary, campaign: Dictionary) -> void:
 	origin.members[1].position = origin.anchor.duplicate(true)
 	origin.members[1].destination = origin.anchor.duplicate(true)
 	for id: String in Settlements.ids(body): _certify(Settlements.view(body, id), campaign)
+
+func _gateway_progress(body: Dictionary) -> void:
+	body = body.duplicate(true)
+	var progress := TribalProgress.new()
+	var ids: Array = Settlements.ids(body)
+	progress.data.campaign_id = state.campaign.data.id
+	progress.data.species_id = state.campaign.data.player_species_id
+	progress.data.faction_id = state.campaign.data.player_faction_id
+	for id: String in ids:
+		progress.data.villages[id] = TribalProgress._supply_entry(Freight.village(body, id))
+	progress.data.awards.sustained_supply = {"village_id": ids[0], "village_ids": ids.duplicate()}
+	var summary: Dictionary = progress.civilization_progress(body, state.campaign.data)
+	_expect(summary.settlements.met and summary.settlements.ready == 2 and not summary.trade.met, "Two supplied Housing settlements were not recognized independently")
+	var destination: Dictionary = Freight.village(body, ids[1])
+	destination.economy.freight = Freight.Ledger.create()
+	destination.economy.freight.schema = 1
+	for field: String in ["imports", "exports", "held"]:
+		destination.economy.freight[field].erase("flint")
+	_expect(Freight.Ledger.valid(destination.economy.freight), "Legacy freight fixture is invalid")
+	destination.economy.freight.imports.wood = 29
+	summary = progress.civilization_progress(body, state.campaign.data)
+	_expect(not summary.trade.met and summary.trade.delivered == 29, "Trade gateway rounded, completed early, or rejected a schema-1 ledger without flint")
+	destination.economy.freight.imports.wood = 30
+	var restored := TribalProgress.new()
+	_expect(restored.import_state(progress.export_state()), "Gateway supply receipts did not survive progression reload")
+	summary = restored.civilization_progress(body, state.campaign.data)
+	_expect(summary.trade.met and summary.trade.delivered == 30 and summary.settlements.met, "Gateway progress did not survive the saved receipt/counter boundary")
 
 func _seed(data: Dictionary, kind: String, amount: int) -> void:
 	if kind == "flint":

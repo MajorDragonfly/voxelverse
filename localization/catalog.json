@@ -2508,6 +2508,16 @@
       "en": "Goods move between settlements"
     },
     {
+      "key": "PATH_PROGRESS_SETTLEMENTS",
+      "de": "{ready}/{required} Siedlungen sind mit Wohnbau und eigenem Versorgungsbeleg bereit.",
+      "en": "{ready}/{required} settlements have housing and their own supply record."
+    },
+    {
+      "key": "PATH_PROGRESS_TRADE",
+      "de": "{delivered}/{required} Waren wurden in ein anderes Siedlungslager geliefert.",
+      "en": "{delivered}/{required} goods were delivered to another settlement store."
+    },
+    {
       "key": "PATH_REQUIREMENT_MODERN_INDUSTRY",
       "de": "Rohstoffkette bis zu Werkzeugen",
       "en": "Resource chain leading to tools"
@@ -3014,8 +3024,8 @@
     },
     {
       "key": "SKILLS_PHASE_2_NEXT",
-      "de": "Diplomatie, Versorgung und Verteidigung; bewährte Institutionen als Vermächtnis.",
-      "en": "Diplomacy, supply and defence; established institutions as a legacy."
+      "de": "Versorge zwei eigene Siedlungen und liefere 30 Waren über ihre begehbare Verbindung. Danach folgen Industrie, Energie und Institutionen für die Neuzeit.",
+      "en": "Supply two of your own settlements and deliver 30 goods along their walkable connection. Industry, energy and institutions for the modern age come next."
     },
     {
       "key": "SKILLS_PHASE_3_NAME",
