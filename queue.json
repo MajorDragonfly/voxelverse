@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 383,
+  "revision": 384,
   "paused": false,
   "intake_since_utc": "2026-12-08T15:12:34.057Z",
   "next_task_number": 8,
@@ -38,15 +38,15 @@
       "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
       "head_sha": "2202d7efde8d68f927787508068f09d26356aec8",
       "pr": 306,
-      "checkpoint": "M7 / M7-M8-GATEWAY-01: Auf dem exakten PR-Head 2202d7e sind Dashboard, Desktop, Environment, Godot und Player-Progression-UI erfolgreich. Beide Review-Threads waren bereits geschlossen. Vor exakter Integration werden main, PR-Head, Mergefähigkeit und Threads erneut bestätigt.",
+      "checkpoint": "M7 / M7-M8-GATEWAY-01 ist auf dem exakten geprüften PR-Head 2202d7e als main-Commit 1e96e86 integriert. Main-Tree c2ddd40 entspricht dem geprüften Feature-Tree; beide erwarteten Eltern wurden verifiziert. Spieler sehen und behalten die 2-Siedlungs-/30-Waren-Voraussetzungen. Nächste Roadmap-Lücke wird jetzt auf dem integrierten main bestimmt.",
       "blocker": null,
-      "updated_at": "2026-12-08T15:12:34.057Z",
+      "updated_at": "2026-12-08T15:13:34.721Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M7 / M7-M8-GATEWAY-01",
-      "stage_goal": "After the confirmed phase-2 handoff, found and sustainably supply two owned settlements, deliver 30 real goods through the existing walkable inter-settlement freight route, and show both durable prerequisites in the Development Book; returned or cancelled freight must not count.",
+      "milestone": "M8 / nächste ausführbare Etappe",
+      "stage_goal": "Auf integriertem main die nächste erreichbare M8-Lücke bestimmen und als regulären Spielweg mit Save/Restart/Weiteraktion umsetzen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/294",
         "https://github.com/MajorDragonfly/voxelverse/pull/295",
@@ -144,7 +144,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603200",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603081",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603149",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603163"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/47850603163",
+        "https://github.com/MajorDragonfly/voxelverse/commit/1e96e86e7e960d3b4e7428ac211fa812b04b4bb8"
       ],
       "stages": [
         {
@@ -1728,15 +1729,15 @@
         },
         {
           "id": "M7-M8-GATEWAY-01",
-          "status": "in_progress",
+          "status": "done",
           "goal": "After the confirmed phase-2 handoff, found and sustainably supply two owned settlements, deliver 30 real goods through the existing walkable inter-settlement freight route, and show both durable prerequisites in the Development Book; returned or cancelled freight must not count.",
           "branch": "feature/m7-m8-gateway-20261206",
           "basis_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0",
           "head_sha": "2202d7efde8d68f927787508068f09d26356aec8",
           "pr": 306,
           "tested_tree": "c2ddd40bf1fc9e5c45bc2b65013dee2887b73b06",
-          "validation": "Godot 4.6.3: site_transport_test, creature_behavior_gameplay_test, skills_localization_test und development_path_test PASS; schema-1-Fracht ohne Flint, 29/30-Grenze, Save/Restart, M7-Vorschau sowie deutsche/englische 0/2- und 0/30-Anzeige geprüft. Localization catalog --check und git diff --check PASS.",
-          "next": "PR #306 gegen unverändertes main und exakten Head 2202d7e prüfen, exakt mergen, main danach verifizieren und anschließend das nächste ausführbare Roadmap-Ziel wählen.",
+          "validation": "Godot 4.6.3: site_transport_test, creature_behavior_gameplay_test, skills_localization_test und development_path_test PASS; schema-1-Fracht ohne Flint, 29/30-Grenze, Save/Restart, M7-Vorschau sowie deutsche/englische 0/2- und 0/30-Anzeige geprüft. Localization catalog --check und git diff --check PASS. Vier offizielle Gates sowie Player-Progression-UI am Head 2202d7e erfolgreich; direkte Integration als 1e96e86, main und beide Eltern verifiziert.",
+          "next": "Aktuellen M8-Abschnitt und main-Code abgleichen; nächste erreichbare spielbare Industrie-/Energie-/Institutionenlücke mit regulärem Prüffall festlegen.",
           "official_gates": {
             "dashboard": {
               "run": 47850603371,
@@ -1809,7 +1810,9 @@
               "head": "1733501f19620e8683a55826d8cc3db88a7bc7f4"
             }
           },
-          "review_threads_resolved": 2
+          "review_threads_resolved": 2,
+          "merge_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
+          "integrated_tree": "c2ddd40bf1fc9e5c45bc2b65013dee2887b73b06"
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
@@ -5611,7 +5614,7 @@
         "goal": "Make medieval storage accounting playable after Housing and sustained supply.",
         "test": "Phase 2 and same-settlement Housing/supply are required. Unlock creates no goods or capacity; one real delivery, withdrawal, freight return and arrival are each recorded exactly once; another settlement stays unchanged; save, separate restart and continued movement preserve the ledger."
       },
-      "merge_sha": "2c0b4ab4c2c49efdf479b2c50a128da88ca75cf0"
+      "merge_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8"
     }
   ],
   "last_reported_revision": 381,
@@ -5666,7 +5669,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261208T1511Z-474d0ddc",
     "last_handoff_at": "2026-12-07T15:12:38.319Z",
-    "updated_at": "2026-12-08T15:12:34.057Z",
+    "updated_at": "2026-12-08T15:13:34.721Z",
     "last_projection_revision": 381,
     "last_projection_head": "3caea8a96ea670ffcda72e01e4220c243146d726",
     "last_projection_at": "2026-12-07T15:12:38.319Z",
@@ -5677,8 +5680,8 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-08T15:12:34.057Z",
-      "next_step": "PR #306 gegen unverändertes main und exakten Head 2202d7e prüfen, exakt mergen, main danach verifizieren und anschließend das nächste ausführbare Roadmap-Ziel wählen."
+      "at": "2026-12-08T15:13:34.721Z",
+      "next_step": "Aktuellen M8-Abschnitt und main-Code abgleichen; nächste erreichbare spielbare Industrie-/Energie-/Institutionenlücke mit regulärem Prüffall festlegen."
     }
   }
 }
