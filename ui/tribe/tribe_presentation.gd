@@ -6,6 +6,8 @@ const ORDERS := {
 	"local_footpath": "PATH_BUILD_NEXT",
 	"field_plow": "PLOW_TITLE",
 	"flint": "TRIBE_ORDER_FLINT",
+	"ore": "TRIBE_ORDER_ORE",
+	"mine": "TRIBE_ORDER_MINE",
 	"wood": "TRIBE_ORDER_WOOD",
 	"stone": "TRIBE_ORDER_STONE",
 	"food": "TRIBE_ORDER_FOOD",
@@ -43,10 +45,12 @@ const JOBS := {
 	"builder": "TRIBE_JOB_BUILDER",
 	"milk_carrier": "TRIBE_JOB_MILK_CARRIER",
 	"keeper": "TRIBE_JOB_KEEPER",
-	"egg_carrier": "TRIBE_JOB_EGG_CARRIER"
+	"egg_carrier": "TRIBE_JOB_EGG_CARRIER",
+	"miner": "TRIBE_JOB_MINER"
 }
 const RESOURCES := {
 	"flint": "TRIBE_RESOURCE_FLINT",
+	"ore": "TRIBE_RESOURCE_ORE",
 	"wood": "TRIBE_RESOURCE_WOOD",
 	"stone": "TRIBE_RESOURCE_STONE",
 	"food": "TRIBE_RESOURCE_FOOD",
@@ -61,6 +65,8 @@ const ACTIVITIES := {
 	"wait": "TRIBE_ACTIVITY_WAIT",
 	"move": "TRIBE_ACTIVITY_MOVE",
 	"wood": "TRIBE_ACTIVITY_WOOD",
+	"ore": "TRIBE_ACTIVITY_ORE",
+	"mine": "TRIBE_ACTIVITY_MINE",
 	"stone": "TRIBE_ACTIVITY_STONE",
 	"food": "TRIBE_ACTIVITY_FOOD",
 	"tool": "TRIBE_ACTIVITY_TOOL",
@@ -97,7 +103,8 @@ const PROJECTS := {
 	"well": "TRIBE_PROJECT_WELL",
 	"forester": "TRIBE_PROJECT_FORESTER",
 	"quarry": "TRIBE_PROJECT_QUARRY",
-	"fiberbed": "TRIBE_PROJECT_FIBERBED"
+	"fiberbed": "TRIBE_PROJECT_FIBERBED",
+	"mine": "TRIBE_PROJECT_MINE"
 }
 const LEGACY := {
 	"Führe ein passendes gezähmtes Tier hierher und ordne es zu.": "HUSBANDRY_NEED_ANIMAL",
@@ -162,7 +169,8 @@ const LEGACY_RESOURCES := {
 	"Wasser": "water",
 	"Fasern": "fiber",
 	"Milch": "milk",
-	"Eier": "eggs"
+	"Eier": "eggs",
+	"Erz": "ore"
 }
 
 static func order_title(identity: String) -> String:
@@ -187,7 +195,7 @@ static func legacy_status(value: String) -> String:
 	var growth := _match("^Dorfwachstum: Halte je ([0-9]+) Nahrung und Wasser im Lager bereit\\.$", value)
 	if growth != null:
 		return Text.format_text("TRIBE_GROWTH_RESERVE", {"count": growth.get_string(1)})
-	var materials := _match("^Es fehlen eingelagerte Materialien: ([0-9]+) (Holz|Stein|Nahrung|Wasser|Fasern|Milch|Eier)\\.$", value)
+	var materials := _match("^Es fehlen eingelagerte Materialien: ([0-9]+) (Holz|Stein|Nahrung|Wasser|Fasern|Milch|Eier|Erz)\\.$", value)
 	if materials != null:
 		return Text.format_text("TRIBE_STATUS_MATERIAL", {"count": materials.get_string(1), "resource": resource_title(LEGACY_RESOURCES[materials.get_string(2)])})
 	var suffix := " gehört jetzt zu deinem Stamm. Wähle einen Beruf oder Auftrag."

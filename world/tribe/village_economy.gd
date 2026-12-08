@@ -11,18 +11,18 @@ const Batch = preload("res://world/tribe/resource_batch.gd")
 const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const RESOURCES: Array[String] = Resources.IDS
 const Areas = preload("res://world/tribe/resource_area_model.gd")
-const SCHEMA: int = 8
+const SCHEMA: int = 9
 const LocalSources = Areas.LocalSources
 const MAX_PER_KIND: int = 2
-const EXTRA: Array[String] = ["water", "fiber", "milk", "eggs", "flint"]
-const STATIONS: Dictionary = {"well": "water", "forester": "wood", "quarry": "stone", "fiberbed": "fiber"}
-const COSTS: Dictionary = {"well": {"wood": 3, "stone": 2}, "forester": {"wood": 4, "stone": 1}, "quarry": {"wood": 4, "stone": 2}, "fiberbed": {"wood": 2, "stone": 1}}
-const INTERVALS: Dictionary = {"water": 5.0, "wood": 12.0, "stone": 15.0, "fiber": 12.0}
+const EXTRA: Array[String] = ["water", "fiber", "milk", "eggs", "flint", "ore"]
+const STATIONS: Dictionary = {"well": "water", "forester": "wood", "quarry": "stone", "fiberbed": "fiber", "mine": "ore"}
+const COSTS: Dictionary = {"well": {"wood": 3, "stone": 2}, "forester": {"wood": 4, "stone": 1}, "quarry": {"wood": 4, "stone": 2}, "fiberbed": {"wood": 2, "stone": 1}, "mine": {"wood": 6, "stone": 4}}
+const INTERVALS: Dictionary = {"water": 5.0, "wood": 12.0, "stone": 15.0, "fiber": 12.0, "ore": 18.0}
 const TITLES: Dictionary = Resources.TITLES
-const JOBS: Dictionary = {"none": "Ohne Beruf", "provider": "Versorger", "forester": "Holzarbeiter", "mason": "Steinmetz", "weaver": "Fasersammler", "builder": "Baumeister", "milk_carrier": "Milchträger", "keeper": "Tierpfleger", "egg_carrier": "Eierträger"}
-const JOB_ORDER: Dictionary = {"none": "wait", "provider": "provision", "forester": "wood", "mason": "stone", "weaver": "fiber", "builder": "build", "milk_carrier": "milk", "keeper": "tend", "egg_carrier": "eggs"}
-const ORDERS: Array[String] = ["flint", "water", "fiber", "milk", "eggs", "laying_site", "drink", "provision", "build", "well", "forester", "quarry", "fiberbed", "tend"]
-const TARGETS: Dictionary = {"flint": 16, "food": 12, "water": 12, "wood": 16, "stone": 16, "fiber": 12, "milk": 12, "eggs": 12}
+const JOBS: Dictionary = {"none": "Ohne Beruf", "provider": "Versorger", "forester": "Holzarbeiter", "mason": "Steinmetz", "weaver": "Fasersammler", "builder": "Baumeister", "milk_carrier": "Milchträger", "keeper": "Tierpfleger", "egg_carrier": "Eierträger", "miner": "Bergarbeiter"}
+const JOB_ORDER: Dictionary = {"none": "wait", "provider": "provision", "forester": "wood", "mason": "stone", "weaver": "fiber", "builder": "build", "milk_carrier": "milk", "keeper": "tend", "egg_carrier": "eggs", "miner": "ore"}
+const ORDERS: Array[String] = ["flint", "water", "fiber", "milk", "eggs", "ore", "laying_site", "drink", "provision", "build", "well", "forester", "quarry", "fiberbed", "mine", "tend"]
+const TARGETS: Dictionary = {"flint": 16, "food": 12, "water": 12, "wood": 16, "stone": 16, "fiber": 12, "milk": 12, "eggs": 12, "ore": 12}
 const CAPACITY: int = 8
 const CARE_THRESHOLD: float = 55.0
 
@@ -34,14 +34,14 @@ static func install(data: Dictionary) -> void:
 	for kind: String in INTERVALS:
 		data["economy"]["clocks"][kind] = 0.0
 		data["economy"]["produced"][kind] = 0
-	for kind: String in ["water", "fiber"]:
+	for kind: String in ["water", "fiber", "ore"]:
 		data["deposits"][kind] = {"id": Ids.scoped("resource", data["home_group_id"], kind), "position": data["anchor"].duplicate(), "remaining": 0}
 	for member: Dictionary in data["members"]:
 		member.merge({"hydration": 100.0, "profession": "none", "paused_order": "", "task": "", "blocked": false}, true)
 
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))
-	if version not in [1, 2, 3, 4, 5, 6, 7]: return false
+	if version not in [1, 2, 3, 4, 5, 6, 7, 8]: return false
 	if version < 7 and data.economy.has("technology") and not MedievalTechnology.empty(data.economy.technology): return false
 	if version == 7 and (not data.economy.has("technology") or not MedievalTechnology.upgrade(data)): return false
 	# No source is admitted/refilled on migration; old cargo and IDs stay intact.
@@ -55,6 +55,13 @@ static func upgrade(data: Dictionary) -> bool:
 	# The first workplace keeps its original ID, source and clock. Paid legacy
 	# projects remain paid; migration never refills or moves a resource.
 	if not data.economy.has("technology"): MedievalTechnology.install(data.economy)
+	if version <= 8:
+		# M8 migration admits the new identity with empty, inert state only.
+		# The player must build the mine before any ore can be produced.
+		data.stock["ore"] = 0
+		data.deposits["ore"] = {"id": Ids.scoped("resource", data["home_group_id"], "ore"), "position": data["anchor"].duplicate(), "remaining": 0}
+		data.economy.clocks["ore"] = 0.0
+		data.economy.produced["ore"] = 0
 	data.economy.schema = SCHEMA
 	return true
 
@@ -265,7 +272,7 @@ static func receive_batch(data: Dictionary, value: Dictionary) -> String:
 
 static func has_unsupported_contract(value: Variant) -> bool:
 	if not value is Dictionary: return false
-	if int(value.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, SCHEMA]: return true
+	if int(value.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, 8, SCHEMA]: return true
 	if Areas.unsupported(value) or LocalSources.unsupported(value): return true
 	if int(value.get("schema", 0)) < 3 and value.get("stations") is Dictionary:
 		for key: Variant in value.stations:
@@ -284,11 +291,13 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	if resource_owner.is_empty(): resource_owner = str(data.get("home_group_id", ""))
 	var e: Variant = data.get("economy")
 	if e is Dictionary and e.has("freight") and not Freight.valid(e.freight): return "Ungültige Lagertransportbilanz."
-	if not e is Dictionary or int(e.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, SCHEMA]:
+	if not e is Dictionary or int(e.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, 8, SCHEMA]:
 		return "Ungültige Dorfwirtschaft."
 	var local_problem: String = LocalSources.validate(data)
 	if not local_problem.is_empty(): return local_problem
 	if e.schema < 6 and (data.stock.has("flint") or e.has(LocalSources.FIELD)): return "Örtliche Quellen benötigen Wirtschaftsformat 6."
+	if e.schema < 9 and (data.stock.has("ore") or data.deposits.has("ore") or e.clocks.has("ore") or e.produced.has("ore") or e.stations.keys().any(func(key: String) -> bool: return station_kind(key) == "mine")):
+		return "Erzgewinnung benötigt Wirtschaftsformat 9."
 	if e.schema < 7 and e.has("technology") and not MedievalTechnology.empty(e.technology): return "Mittelalterliche Technik benötigt Wirtschaftsformat 7."
 	if e.schema >= 7:
 		var technology_problem: String = MedievalTechnology.validate_legacy(data) if e.schema == 7 else MedievalTechnology.validate(data)
@@ -306,9 +315,11 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	for kind: String in EXTRA:
 		if kind == "eggs" and e.schema == 1: continue
 		if kind == "flint" and e.schema < 6: continue
+		if kind == "ore" and e.schema < 9: continue
 		if not integer(data["stock"].get(kind), 0, 48) or reserve(data, kind) > 48:
 			return "Ungültiger Zusatzvorrat."
 	for kind: String in INTERVALS:
+		if kind == "ore" and e.schema < 9: continue
 		if not number(e["clocks"].get(kind), 0, INTERVALS[kind]) or not integer(e["produced"].get(kind), 0, 1000000000):
 			return "Ungültiger Rohstofftakt."
 		var deposit: Variant = data["deposits"].get(kind)
@@ -329,6 +340,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 		elif site.has("remaining") or site.has("clock"):
 			return "Ursprünglicher Arbeitsplatz besitzt bereits eine Rohstoffquelle."
 	for kind: String in INTERVALS:
+		if kind == "ore" and e.schema < 9: continue
 		if remaining(data, kind) + goods(data, kind) + personal_spent(data, kind) > (48 if kind in ["wood", "stone"] else 0) + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
 		var built: bool = e["stations"].has(STATIONS.find_key(kind))
 		if not built and (float(e["clocks"][kind]) != 0 or int(e["produced"][kind]) != 0):

@@ -8711,3 +8711,30 @@ msgstr "Storage technology requires housing and confirmed sustained supply in th
 
 msgid "MEDIEVAL_STORAGE_ACQUIRE"
 msgstr "Set up storage ledger"
+
+msgid "TRIBE_RESOURCE_ORE"
+msgstr "Ore"
+
+msgid "TRIBE_ORDER_ORE"
+msgstr "Mine ore"
+
+msgid "TRIBE_ORDER_MINE"
+msgstr "Build mine"
+
+msgid "TRIBE_JOB_MINER"
+msgstr "Miner"
+
+msgid "TRIBE_ACTIVITY_ORE"
+msgstr "mines ore"
+
+msgid "TRIBE_ACTIVITY_MINE"
+msgstr "builds the mine"
+
+msgid "TRIBE_PROJECT_MINE"
+msgstr "Mine"
+
+msgid "VILLAGE_WORLD_ORE"
+msgstr "Ore deposit"
+
+msgid "M8_MINE_LOCKED"
+msgstr "The mine requires the Medieval phase and an active storage ledger."

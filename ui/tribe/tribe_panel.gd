@@ -12,6 +12,7 @@ const ORDER_SYMBOLS := {
 	"feed": "food", "wait": "pause", "resume": "play", "water": "water",
 	"provision": "food", "drink": "water", "well": "water", "forester": "wood",
 	"quarry": "stone", "fiberbed": "leaf", "fiber": "fiber", "milk": "milk",
+	"ore": "stone", "mine": "stone",
 	"pen": "house", "laying_site": "nest", "tend": "creature", "eggs": "egg",
 }
 const Economy = preload("res://world/tribe/village_economy.gd")
@@ -302,7 +303,7 @@ func _build() -> void:
 	_buttons["cultivate"].tooltip_text = Text.text("FIELD_HINT")
 	var workplaces := HFlowContainer.new()
 	_work_page.add_child(workplaces)
-	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "fiber", "milk"]
+	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "mine", "fiber", "milk", "ore"]
 	for order: String in station_titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
@@ -695,6 +696,17 @@ func refresh() -> void:
 	for order: String in _buttons:
 		_buttons[order].disabled = controller.selected.is_empty() or get_tree().paused
 		if order in Economy.STATIONS and Economy.next_station(data, order).is_empty(): _buttons[order].disabled = true
+	var ore_available: bool = int(get_node("/root/GameState").current_phase) == 2 and Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
+	_buttons["mine"].visible = int(get_node("/root/GameState").current_phase) == 2
+	_buttons["ore"].visible = int(get_node("/root/GameState").current_phase) == 2
+	if not ore_available:
+		_buttons["mine"].disabled = true
+		_buttons["ore"].disabled = true
+		_buttons["mine"].tooltip_text = Text.text("M8_MINE_LOCKED")
+		_buttons["ore"].tooltip_text = Text.text("M8_MINE_LOCKED")
+	else:
+		_buttons["mine"].tooltip_text = Text.text("TRIBE_STATION_HINT")
+		_buttons["ore"].tooltip_text = Text.text("TRIBE_TRANSPORT_HINT")
 	_workplaces.refresh(data)
 	_buttons["milk"].visible = not data["economy"]["receipts"].is_empty()
 	# Hidden detail pages do not need to scan/validate the animal registry five

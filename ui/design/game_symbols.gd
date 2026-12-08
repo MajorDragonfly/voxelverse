@@ -91,7 +91,7 @@ const ALIASES := {
 	"continue": "play", "create": "new_game", "new": "new_game", "world": "globe",
 	"forward": "right", "development": "book", "thirst": "water", "attack": "aggression",
 	"defense": "shield", "diet_plant": "food", "diet_meat": "meat", "nest_group": "nest",
-	"population": "workers", "equipment": "tools", "flint": "stone", "residents": "workers",
+	"population": "workers", "equipment": "tools", "flint": "stone", "ore": "stone", "residents": "workers",
 	"favorite": "star", "next": "right", "building": "house", "resume": "play",
 	"eggs": "egg", "tool": "tools",
 }

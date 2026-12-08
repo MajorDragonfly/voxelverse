@@ -58,6 +58,10 @@ func _run() -> void:
 	# The exact schema-7 Housing payload migrates without granting Storage or
 	# fabricating historical movements.
 	var migration: Dictionary = housing_only.duplicate(true)
+	migration.stock.erase("ore")
+	migration.deposits.erase("ore")
+	migration.economy.clocks.erase("ore")
+	migration.economy.produced.erase("ore")
 	var migration_stock: Dictionary = migration.stock.duplicate(true)
 	migration.economy.schema = 7
 	migration.economy.technology.schema = 1
@@ -70,8 +74,8 @@ func _run() -> void:
 	_expect(Tribe.validate(migration, fixture.body, fixture.campaign).is_empty(), "Supported Housing snapshot was rejected before migration: " + Tribe.validate(migration, fixture.body, fixture.campaign))
 	_expect(Atomic.stringify(migration, "") == legacy_before, "Pre-migration validation changed the Housing snapshot")
 	_expect(Tribe.Economy.upgrade(migration), "Housing economy schema 7 did not migrate")
-	_expect(migration.economy.schema == 8 and Technology.unlocked(migration) and not Technology.unlocked(migration, Technology.STORAGE), "Housing migration granted or lost a technology")
-	_expect(migration.stock == migration_stock and migration.economy.technology.storage.is_empty(), "Housing migration changed stock or invented ledger history")
+	_expect(migration.economy.schema == Tribe.Economy.SCHEMA and Technology.unlocked(migration) and not Technology.unlocked(migration, Technology.STORAGE), "Housing migration granted or lost a technology")
+	_expect(migration.stock == migration_stock.merged({"ore": 0}) and migration.economy.technology.storage.is_empty(), "Housing migration changed stock or invented ledger history")
 	var second: Dictionary = _plow_fixture().body.tribe
 	_expect(Technology.validate(second).is_empty(), "Secondary settlement fixture is invalid")
 	worker = migration.members[1]
