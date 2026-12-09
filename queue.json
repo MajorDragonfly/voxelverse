@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 392,
+  "revision": 393,
   "paused": false,
   "intake_since_utc": "2026-12-09T15:18:06.977Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
       "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
       "pr": 307,
-      "checkpoint": "M8 / M8-INDUSTRY-01 Reparaturstand 7809ce0 auf PR #307: vier belegte Reviewfehler behoben und alle vier Threads aufgelöst. Dashboard-Gate 48335501440 ist erfolgreich; Godot 48335501346, Environment 48335501541 und Desktop 48335501471 warten auf Runner. Der neue Spielstand ist deshalb noch nicht integriert. Nächstes Spielziel: 12 Erz zu 6 Metall schmelzen.",
+      "checkpoint": "M8 / M8-INDUSTRY-01 auf PR #307, Head 7809ce0: Spielerpfad Mine → Bergarbeiter → 12 Erz bleibt der Lieferumfang. Vier Reviewfehler an Erzauftrag, Economy-8-Lagerbuch, sekundärer Siedlungsmigration und laufendem Feuersteinprojekt sowie die 800×600-Rohstoffleiste sind im aktuellen Head behoben; alle vier Review-Threads sind aufgelöst. Dashboard 48335501440 ist erfolgreich. Godot 48335501346, Environment 48335501541 und Desktop 48335501471 sind auf genau diesem Head eingereiht. Noch keine Integration. Nächstes Spielziel: 12 Erz zu 6 Metall schmelzen.",
       "blocker": null,
-      "updated_at": "2026-12-09T15:25:33.794Z",
+      "updated_at": "2026-12-09T15:28:06.068Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1833,7 +1833,7 @@
           "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
           "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
           "validation": "Reparaturcommit 7809ce0 veröffentlicht, lokal wegen nicht verfügbarem vollständigem Checkout ungeprüft; Regressionstest erweitert. Alte CI-Belege gelten nur für abbdb140. Neue vier Pflichtgates müssen den aktuellen Head prüfen.",
-          "next": "Neue CI auf Head 7809ce0 übernehmen. Bei Fehlern Originalbeleg diagnostizieren; bei vier Erfolgen Review-Threads auf gelöste Sachlage prüfen, auflösen, exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen.",
+          "next": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen.",
           "blocker": null,
           "tree": "b97bac6edd7e6e51bd24af21f1582b42c162f1d6",
           "pr": 307,
@@ -5740,9 +5740,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "codex-hourly-20261208T1511Z-474d0ddc",
-    "last_handoff_at": "2026-12-07T15:12:38.319Z",
-    "updated_at": "2026-12-08T15:13:34.721Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-09T15:28:06.068Z",
+    "updated_at": "2026-12-09T15:28:06.068Z",
     "last_projection_revision": 381,
     "last_projection_head": "3caea8a96ea670ffcda72e01e4220c243146d726",
     "last_projection_at": "2026-12-07T15:12:38.319Z",
@@ -5753,9 +5753,9 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-08T15:13:34.721Z",
-      "next_step": "Aktuellen M8-Abschnitt und main-Code abgleichen; nächste erreichbare spielbare Industrie-/Energie-/Institutionenlücke mit regulärem Prüffall festlegen."
+      "at": "2026-12-09T15:28:06.068Z",
+      "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
     }
   },
-  "updated_at": "2026-12-09T15:25:33.794Z"
+  "updated_at": "2026-12-09T15:28:06.068Z"
 }
