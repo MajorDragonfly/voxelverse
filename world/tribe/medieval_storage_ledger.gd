@@ -13,11 +13,22 @@ static func create() -> Dictionary:
 	return {"schema": SCHEMA, "deliveries": deliveries, "withdrawals": withdrawals}
 
 static func valid(value: Variant) -> bool:
+	return _valid(value, false)
+
+## Read-only admission for the economy format immediately before ore existed.
+## Migration adds the missing counters at zero; it never rewrites history.
+static func valid_legacy(value: Variant) -> bool:
+	return _valid(value, true)
+
+static func _valid(value: Variant, legacy_without_ore: bool) -> bool:
 	if not value is Dictionary or value.size() != 3 or value.get("schema") != SCHEMA: return false
+	var expected_size: int = Resources.IDS.size() - (1 if legacy_without_ore else 0)
 	for field: String in ["deliveries", "withdrawals"]:
 		var counters: Variant = value.get(field)
-		if not counters is Dictionary or counters.size() != Resources.IDS.size(): return false
+		if not counters is Dictionary or counters.size() != expected_size: return false
+		if legacy_without_ore and counters.has("ore"): return false
 		for kind: String in Resources.IDS:
+			if legacy_without_ore and kind == "ore": continue
 			var amount: Variant = counters.get(kind)
 			if not (amount is int or amount is float) or not is_finite(float(amount)) or float(amount) != floorf(float(amount)) or float(amount) < 0.0 or float(amount) > 1000000000.0: return false
 	return true

@@ -59,9 +59,15 @@ static func upgrade(data: Dictionary) -> bool:
 		# M8 migration admits the new identity with empty, inert state only.
 		# The player must build the mine before any ore can be produced.
 		data.stock["ore"] = 0
-		data.deposits["ore"] = {"id": Ids.scoped("resource", data["home_group_id"], "ore"), "position": data["anchor"].duplicate(), "remaining": 0}
+		var origin_id: String = Ids.scoped("tribe", str(data["home_group_id"]), "settled")
+		var resource_owner: String = str(data["home_group_id"]) if str(data["id"]) == origin_id else str(data["id"])
+		data.deposits["ore"] = {"id": Ids.scoped("resource", resource_owner, "ore"), "position": data["anchor"].duplicate(), "remaining": 0}
 		data.economy.clocks["ore"] = 0.0
 		data.economy.produced["ore"] = 0
+		var storage: Variant = data.economy.get("technology", {}).get("storage")
+		if storage is Dictionary and not storage.is_empty():
+			storage.deliveries["ore"] = 0
+			storage.withdrawals["ore"] = 0
 	data.economy.schema = SCHEMA
 	return true
 

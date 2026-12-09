@@ -406,7 +406,7 @@ func _layout() -> void:
 	var resident_width: float = maxf(180.0, (hud_width - 56.0) / columns)
 	for button: Button in _residents.get_children():
 		button.custom_minimum_size.x = resident_width
-	_stock_items.columns = 5 if viewport_size.x >= 1400 else 4 if viewport_size.x >= 900 else 2
+	_stock_items.columns = 5 if viewport_size.x >= 1400 else 4 if viewport_size.x >= 700 else 2
 	# Large text in a short window needs the selection/result to scroll with the
 	# orders. Keep the same Controls; placement feedback stays outside the scroll.
 	var compact_feedback: bool = _hud_content.visible and float(get_node("/root/DisplaySettings").ui_scale) > 1.0 and (viewport_size.x < 1100 or viewport_size.y < 750)

@@ -771,8 +771,13 @@ func placement_check(kind: String, target: Vector3) -> Dictionary:
 	result.ok = true
 	return result
 
+func _industry_problem(order: String, data: Dictionary) -> String:
+	if order == "ore":
+		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED") if int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE) else ""
+	return _construction_problem(order, data) if order == "mine" else ""
+
 func _construction_problem(order: String, data: Dictionary) -> String:
-	if order in ["mine", "ore"] and (int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
+	if order == "mine" and (int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED")
 	if Model.Construction.state(data.project) == "recovering":
 		return preload("res://core/localization/ui_text.gd").text("CONSTRUCTION_RECOVERING")
@@ -818,7 +823,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 	var before: Dictionary = village().duplicate(true)
 	var data: Dictionary = village()
 	if order in ["mine", "ore"]:
-		var industry_problem: String = _construction_problem(order, data)
+		var industry_problem: String = _industry_problem(order, data)
 		if not industry_problem.is_empty():
 			status = industry_problem
 			return false
