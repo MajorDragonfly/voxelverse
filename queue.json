@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 390,
+  "revision": 391,
   "paused": false,
   "intake_since_utc": "2026-12-09T15:18:06.977Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
       "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
       "pr": 307,
-      "checkpoint": "M8 / M8-INDUSTRY-01 Reparaturstand 7809ce0 auf PR #307 veröffentlicht: Erzauftrag ist von Baukosten getrennt; Economy-8-Lagerbücher, laufende Feuersteinprojekte und sekundäre Siedlungen werden verlustfrei migriert; die Rohstoffleiste nutzt bei 800×600 vier Spalten. Der neue Stand ist noch nicht durch die vier offiziellen Gates bestätigt. Nächstes Spielziel nach Abnahme: 12 Erz zu 6 Metall schmelzen.",
+      "checkpoint": "M8 / M8-INDUSTRY-01 Reparaturstand 7809ce0 auf PR #307 veröffentlicht. Die vier aktuellen Pflichtgates laufen: Dashboard 48335501440, Godot 48335501346, Environment 48335501541, Desktop 48335501471. Behoben sind Altstand-Lagerbuch, Siedlungsbesitz, Erzauftrag/Baukosten, Wirtschaftsformat-8-Werkzeugprojekte und die 800×600-Rohstoffleiste; Integration ist noch nicht bestätigt. Nächstes Spielziel: 12 Erz zu 6 Metall schmelzen.",
       "blocker": null,
-      "updated_at": "2026-12-09T15:22:51.099Z",
+      "updated_at": "2026-12-09T15:23:14.327Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -152,7 +152,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768329",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768309",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768625",
-        "https://github.com/MajorDragonfly/voxelverse/commit/7809ce0a8d82c27ef9a9125c7366b789db6d273e"
+        "https://github.com/MajorDragonfly/voxelverse/commit/7809ce0a8d82c27ef9a9125c7366b789db6d273e",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501440",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501346",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501541",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501471"
       ],
       "stages": [
         {
@@ -1835,21 +1839,25 @@
           "pr": 307,
           "official_gates": {
             "dashboard": {
-              "status": "queued",
+              "run": 48335501440,
+              "status": "in_progress",
               "conclusion": null,
               "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             },
             "godot": {
-              "status": "queued",
+              "run": 48335501346,
+              "status": "in_progress",
               "conclusion": null,
               "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             },
             "environment": {
-              "status": "queued",
+              "run": 48335501541,
+              "status": "in_progress",
               "conclusion": null,
               "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             },
             "desktop": {
+              "run": 48335501471,
               "status": "queued",
               "conclusion": null,
               "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
@@ -5748,5 +5756,5 @@
       "next_step": "Aktuellen M8-Abschnitt und main-Code abgleichen; nächste erreichbare spielbare Industrie-/Energie-/Institutionenlücke mit regulärem Prüffall festlegen."
     }
   },
-  "updated_at": "2026-12-09T15:22:51.099Z"
+  "updated_at": "2026-12-09T15:23:14.327Z"
 }
