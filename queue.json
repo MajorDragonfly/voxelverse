@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 388,
+  "revision": 389,
   "paused": false,
-  "intake_since_utc": "2026-12-08T15:12:34.057Z",
+  "intake_since_utc": "2026-12-09T15:18:06.977Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5725,5 +5725,5 @@
       "next_step": "Aktuellen M8-Abschnitt und main-Code abgleichen; nächste erreichbare spielbare Industrie-/Energie-/Institutionenlücke mit regulärem Prüffall festlegen."
     }
   },
-  "updated_at": "2026-12-08T15:39:20.381Z"
+  "updated_at": "2026-12-09T15:18:06.977Z"
 }
