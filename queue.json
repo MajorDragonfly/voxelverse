@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 389,
+  "revision": 390,
   "paused": false,
   "intake_since_utc": "2026-12-09T15:18:06.977Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-ore-20261208",
       "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
-      "head_sha": "abbdb140e570d23d5edd7e23d595e4c28c7b6cf6",
+      "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
       "pr": 307,
-      "checkpoint": "M8 / M8-INDUSTRY-01 ist als PR #307 auf Head abbdb140 veröffentlicht. Spieler können nach Housing und Storage eine Mine bauen, einen Bergarbeiter einsetzen und 12 Erz physisch fördern/einlagern; lokale Migration-, Lagerbuch-, Save-, Cold-Restart- und Weiterproduktionsprüfungen sind bestanden. Offizielle Gates: Dashboard erfolgreich; Godot, Environment und Desktop eingereiht. Keine offenen Review-Threads. Nächstes Spielziel: 12 Erz zu 6 Metall schmelzen.",
+      "checkpoint": "M8 / M8-INDUSTRY-01 Reparaturstand 7809ce0 auf PR #307 veröffentlicht: Erzauftrag ist von Baukosten getrennt; Economy-8-Lagerbücher, laufende Feuersteinprojekte und sekundäre Siedlungen werden verlustfrei migriert; die Rohstoffleiste nutzt bei 800×600 vier Spalten. Der neue Stand ist noch nicht durch die vier offiziellen Gates bestätigt. Nächstes Spielziel nach Abnahme: 12 Erz zu 6 Metall schmelzen.",
       "blocker": null,
-      "updated_at": "2026-12-08T15:39:20.381Z",
+      "updated_at": "2026-12-09T15:22:51.099Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -151,7 +151,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095767623",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768329",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768309",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768625"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48095768625",
+        "https://github.com/MajorDragonfly/voxelverse/commit/7809ce0a8d82c27ef9a9125c7366b789db6d273e"
       ],
       "stages": [
         {
@@ -1826,34 +1827,56 @@
           "goal": "Baubare Mine, Bewohnertransport und belegter Lagerbestand von mindestens 12 Erz",
           "branch": "feature/m8-industry-ore-20261208",
           "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
-          "head_sha": "abbdb140e570d23d5edd7e23d595e4c28c7b6cf6",
-          "validation": "Godot 4.7.2 lokal: M8-Erzspieltest mit 12 physisch geförderten/eingelagerten Einheiten und separatem Cold-Restart bestanden; Save-Teilnehmer, Transport mit acht Bestandsressourcen, Storage, aktuelles Economy-Schema, Visuals, Baukontrolle, fünf Arbeitsplatzarten und Stockpile bestanden. Projekt-Hygiene, Lokalisierungskatalog und diff-check bestanden. Vollauswahl 317/317 ist für offizielle CI vorgesehen.",
-          "next": "PR #307 fortsetzen: Godot-, Environment- und Desktop-Gate sind auf Head abbdb140 noch eingereiht, Dashboard ist erfolgreich; Review-Threads sind derzeit leer. Nach vier Erfolgen Head/Branch/Reviews erneut prüfen, exakt abbdb140 mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen.",
+          "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
+          "validation": "Reparaturcommit 7809ce0 veröffentlicht, lokal wegen nicht verfügbarem vollständigem Checkout ungeprüft; Regressionstest erweitert. Alte CI-Belege gelten nur für abbdb140. Neue vier Pflichtgates müssen den aktuellen Head prüfen.",
+          "next": "Neue CI auf Head 7809ce0 übernehmen. Bei Fehlern Originalbeleg diagnostizieren; bei vier Erfolgen Review-Threads auf gelöste Sachlage prüfen, auflösen, exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen.",
           "blocker": null,
-          "tree": "4e49307a55ccbfd66e3b35f93ff815410be87ded",
+          "tree": "b97bac6edd7e6e51bd24af21f1582b42c162f1d6",
           "pr": 307,
           "official_gates": {
             "dashboard": {
-              "run": 48095767623,
-              "status": "completed",
-              "conclusion": "success"
+              "status": "queued",
+              "conclusion": null,
+              "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             },
             "godot": {
-              "run": 48095768329,
               "status": "queued",
-              "conclusion": null
+              "conclusion": null,
+              "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             },
             "environment": {
-              "run": 48095768309,
               "status": "queued",
-              "conclusion": null
+              "conclusion": null,
+              "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             },
             "desktop": {
-              "run": 48095768625,
               "status": "queued",
-              "conclusion": null
+              "conclusion": null,
+              "head": "7809ce0a8d82c27ef9a9125c7366b789db6d273e"
             }
-          }
+          },
+          "review_findings": [
+            {
+              "thread": "PRRT_kwDOS4-9cs7BRfZS",
+              "scope": "ore order entered construction costs",
+              "status": "fixed_unresolved"
+            },
+            {
+              "thread": "PRRT_kwDOS4-9cs7BRfZm",
+              "scope": "economy-8 storage ledger migration",
+              "status": "fixed_unresolved"
+            },
+            {
+              "thread": "PRRT_kwDOS4-9cs7BRfZw",
+              "scope": "secondary settlement ore source owner",
+              "status": "fixed_unresolved"
+            },
+            {
+              "thread": "PRRT_kwDOS4-9cs7BRfZ7",
+              "scope": "economy-8 flint tool project admission",
+              "status": "fixed_unresolved"
+            }
+          ]
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
@@ -5725,5 +5748,5 @@
       "next_step": "Aktuellen M8-Abschnitt und main-Code abgleichen; nächste erreichbare spielbare Industrie-/Energie-/Institutionenlücke mit regulärem Prüffall festlegen."
     }
   },
-  "updated_at": "2026-12-09T15:18:06.977Z"
+  "updated_at": "2026-12-09T15:22:51.099Z"
 }
