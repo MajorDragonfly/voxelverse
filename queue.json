@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 393,
+  "revision": 394,
   "paused": false,
-  "intake_since_utc": "2026-12-09T15:18:06.977Z",
+  "intake_since_utc": "2026-12-10T15:10:12.709Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5740,14 +5740,14 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-hourly-20261210T1508Z-474d0ddc",
     "last_handoff_at": "2026-12-09T15:28:06.068Z",
-    "updated_at": "2026-12-09T15:28:06.068Z",
+    "updated_at": "2026-12-10T15:10:12.709Z",
     "last_projection_revision": 381,
     "last_projection_head": "3caea8a96ea670ffcda72e01e4220c243146d726",
     "last_projection_at": "2026-12-07T15:12:38.319Z",
     "last_intake": {
-      "started": "2026-12-08T15:12:34.057Z",
+      "started": "2026-12-10T15:10:12.709Z",
       "pages": 1,
       "changed": 2,
       "eligible": 0
@@ -5757,5 +5757,5 @@
       "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
     }
   },
-  "updated_at": "2026-12-09T15:28:06.068Z"
+  "updated_at": "2026-12-10T15:10:12.709Z"
 }
