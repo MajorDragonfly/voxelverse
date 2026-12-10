@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 395,
+  "revision": 396,
   "paused": false,
   "intake_since_utc": "2026-12-10T15:10:12.709Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-industry-ore-20261208",
       "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
-      "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
+      "head_sha": "9191d2a92a756504d116319981cb3cd2701b4fd5",
       "pr": 307,
-      "checkpoint": "M8 / M8-INDUSTRY-01, PR #307, Head 7809ce0: Mine → Bergarbeiter → 12 Erz besteht modern_industry_ore_test. Dashboard 48335501440, Environment 48335501541 und Desktop 48335501471 sind erfolgreich. Godot 48335501346 scheitert ausschließlich an vier Altformat-Prüfungen: sekundäre Siedlungsmigration (source5 Job 148416093200), Economy-4-Rohstoffgebiet (source5), Economy-5-Ortsquellen (source7 Job 148416093367) und alter Milchbestand (source0 Job 148416093424). Ursache: historische Fixtures enthalten nach der Erz-Erweiterung fälschlich aktuelle Erzfelder oder vergleichen die absichtlich leere Erz-Migration nicht mit. Keine Integration.",
+      "checkpoint": "M8 / M8-INDUSTRY-01, PR #307, Head 9191d2a: Erz-Minenpfad unverändert; Commit 9191d2a korrigiert die vier fehlgeschlagenen Altformat-Fixtures auf echte Economy-1/4/5/6-Daten ohne die damals noch nicht vorhandenen Erzfelder und prüft die Economy-9-Migration gegen explizit leeres Erz. Der neue Head ist veröffentlicht, aber noch ungeprüft. Keine Integration.",
       "blocker": null,
-      "updated_at": "2026-12-10T15:12:59.246Z",
+      "updated_at": "2026-12-10T15:14:17.110Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1827,13 +1827,13 @@
         },
         {
           "id": "M8-INDUSTRY-01",
-          "status": "in_progress_ci_repair",
+          "status": "waiting_ci",
           "goal": "Baubare Mine, Bewohnertransport und belegter Lagerbestand von mindestens 12 Erz",
           "branch": "feature/m8-industry-ore-20261208",
           "basis_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
-          "head_sha": "7809ce0a8d82c27ef9a9125c7366b789db6d273e",
-          "validation": "Reparaturcommit 7809ce0 veröffentlicht, lokal wegen nicht verfügbarem vollständigem Checkout ungeprüft; Regressionstest erweitert. Alte CI-Belege gelten nur für abbdb140. Neue vier Pflichtgates müssen den aktuellen Head prüfen.",
-          "next": "Historische Schemas ohne Erzfelder rekonstruieren, erwartete verlustfreie Economy-9-Migration um leeres Erz ergänzen, gezielte Tests und anschließend vier neue offizielle Gates auf aktualisiertem PR-Head ausführen.",
+          "head_sha": "9191d2a92a756504d116319981cb3cd2701b4fd5",
+          "validation": "Noch ungeprüfter Reparatur-Head 9191d2a; CI wird übernommen.",
+          "next": "Vier aktuelle offizielle Gates übernehmen; konkrete Fehler reparieren. Bei vier Erfolgen Head/Review prüfen, exakt mergen und main verifizieren.",
           "blocker": null,
           "tree": "b97bac6edd7e6e51bd24af21f1582b42c162f1d6",
           "pr": 307,
@@ -1896,7 +1896,8 @@
               "egg_production_contract_test"
             ],
             "retry_count": 0
-          }
+          },
+          "tested_tree": null
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
@@ -5768,5 +5769,5 @@
       "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
     }
   },
-  "updated_at": "2026-12-10T15:12:59.246Z"
+  "updated_at": "2026-12-10T15:14:17.110Z"
 }
