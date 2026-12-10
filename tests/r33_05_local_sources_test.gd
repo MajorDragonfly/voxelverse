@@ -100,6 +100,7 @@ func _run() -> void:
 func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	var old: Dictionary = body.tribe.duplicate(true)
 	old.economy.schema = 5
+	_strip_ore_contract(old)
 	old.stock.erase("flint")
 	old.deposits.wood.remaining -= 1
 	old.members[1].merge({"cargo": "wood", "cargo_source_id": old.deposits.wood.id, "order": "wait", "paused_order": "wood", "stage": "return"}, true)
@@ -108,6 +109,7 @@ func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	_expect(Tribe.upgrade(old), "Schema 5 did not upgrade.")
 	expected.economy.schema = Tribe.Economy.SCHEMA
 	expected.stock.flint = 0
+	_add_empty_ore_contract(expected)
 	Tribe.Economy.MedievalTechnology.install(expected.economy)
 	_expect(old == expected and not Tribe.upgrade(old) and not old.economy.has(Sources.FIELD), "Migration changed old sources/amounts or admitted decoration.")
 

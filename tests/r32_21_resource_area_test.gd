@@ -36,15 +36,18 @@ func _run() -> void:
 	# Schema 4 migration preserves amounts, addresses, identities and cargo;
 	# installing an area does not refill or subdivide any source.
 	data.economy.schema = 4
+	_strip_ore_contract(data)
 	data.stock.erase("flint")
 	var before: Dictionary = data.duplicate(true)
 	_expect(Tribe.validate(data, body, campaign).is_empty(), "Legacy format 4 rejected.")
 	_expect(Tribe.upgrade(data), "Format 4 did not migrate.")
 	before.economy.schema = Tribe.Economy.SCHEMA
 	before.stock.flint = 0
+	_add_empty_ore_contract(before)
 	_expect(data == before and not Tribe.upgrade(data), "Migration changed material or ran twice.")
 	var inflight: Dictionary = data.duplicate(true)
 	inflight.economy.schema = 4
+	_strip_ore_contract(inflight)
 	inflight.stock.erase("flint")
 	inflight.deposits.wood.remaining -= 1
 	inflight.members[1].merge({"order": "wait", "paused_order": "wood", "cargo": "wood", "cargo_source_id": inflight.deposits.wood.id, "stage": "return"}, true)
@@ -53,6 +56,7 @@ func _run() -> void:
 	_expect(Tribe.validate(inflight, Atomic.parse_dictionary(Atomic.stringify(body)), campaign).is_empty() and Tribe.upgrade(inflight), "Legacy in-flight format 4 did not validate/migrate: " + Tribe.validate(inflight, Atomic.parse_dictionary(Atomic.stringify(body)), campaign))
 	held_before.economy.schema = Tribe.Economy.SCHEMA
 	held_before.stock.flint = 0
+	_add_empty_ore_contract(held_before)
 	_expect(inflight == held_before, "Migration lost old paused cargo/source/amount/address.")
 	var a: String = Areas.create(data, data.deposits.wood.position, 2.0, "wood", 2)
 	var b: String = Areas.create(data, data.economy.stations["forester:2"].position, 2.0, "wood", 2)
@@ -99,6 +103,30 @@ func _run() -> void:
 	_expect(OS.execute(OS.get_executable_path(), args, output, true) == 0 and not str(output).contains("SCRIPT ERROR") and not str(output).contains("ERROR:"), "Fresh area process failed: " + str(output))
 	print(str(output))
 	await _finish_areas()
+
+func _strip_ore_contract(data: Dictionary) -> void:
+	data.stock.erase("ore")
+	data.deposits.erase("ore")
+	data.economy.clocks.erase("ore")
+	data.economy.produced.erase("ore")
+	data.economy.stations.erase("mine")
+	data.economy.stations.erase("mine:2")
+	var storage: Variant = data.economy.get("technology", {}).get("storage")
+	if storage is Dictionary and not storage.is_empty():
+		storage.deliveries.erase("ore")
+		storage.withdrawals.erase("ore")
+
+func _add_empty_ore_contract(data: Dictionary) -> void:
+	data.stock.ore = 0
+	var origin_id: String = Tribe.Ids.scoped("tribe", str(data.home_group_id), "settled")
+	var owner: String = str(data.home_group_id) if str(data.id) == origin_id else str(data.id)
+	data.deposits.ore = {"id": Tribe.Ids.scoped("resource", owner, "ore"), "position": data.anchor.duplicate(), "remaining": 0}
+	data.economy.clocks.ore = 0.0
+	data.economy.produced.ore = 0
+	var storage: Variant = data.economy.get("technology", {}).get("storage")
+	if storage is Dictionary and not storage.is_empty():
+		storage.deliveries.ore = 0
+		storage.withdrawals.ore = 0
 
 func _reachable(_worker: Dictionary, _source: Dictionary) -> bool: return true
 

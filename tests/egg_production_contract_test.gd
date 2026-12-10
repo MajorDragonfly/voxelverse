@@ -44,6 +44,7 @@ func _migration() -> void:
 	# Genuine milk-only saves predate finite sources and flint as well as eggs.
 	data.economy.erase(E.LocalSources.FIELD)
 	data.stock.erase("flint")
+	_strip_ore_contract(data)
 	data.stock.erase("eggs")
 	data.economy.erase("eggs_received")
 	data.economy.erase("eggs_meals")
@@ -54,6 +55,7 @@ func _migration() -> void:
 	var stripped: Dictionary = data.duplicate(true)
 	stripped.stock.erase("eggs")
 	stripped.stock.erase("flint")
+	_strip_ore_contract(stripped)
 	stripped.economy.erase(E.LocalSources.FIELD)
 	stripped.economy.erase("eggs_received")
 	stripped.economy.erase("eggs_meals")
@@ -142,6 +144,18 @@ func _restart_eggs() -> void:
 	# Animal disappearance cannot delete previously produced food; this port owns no animal.
 	_expect(H.offer(data, EGG_ID) and H.pending(r) == 51, "Saved output could not resume without another production cycle.")
 	_expect(valid(data) and r.produced == H.pending(r) + E.pending(data, "eggs") + E.reserve(data, "eggs") + data.economy.eggs_meals, "Egg conservation failed across process restart.")
+
+func _strip_ore_contract(data: Dictionary) -> void:
+	data.stock.erase("ore")
+	data.deposits.erase("ore")
+	data.economy.clocks.erase("ore")
+	data.economy.produced.erase("ore")
+	data.economy.stations.erase("mine")
+	data.economy.stations.erase("mine:2")
+	var storage: Variant = data.economy.get("technology", {}).get("storage")
+	if storage is Dictionary and not storage.is_empty():
+		storage.deliveries.erase("ore")
+		storage.withdrawals.erase("ore")
 
 func _far_work() -> void:
 	var data: Dictionary = egg_fixture()

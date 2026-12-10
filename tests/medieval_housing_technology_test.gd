@@ -168,6 +168,7 @@ func _multi_settlement_migration() -> void:
 		var old_village: Dictionary = Settlements.village(body, id)
 		old_village.economy.erase("technology")
 		old_village.economy.schema = 6
+		_strip_ore_contract(old_village)
 	var old_payloads: Dictionary = {}
 	for id: String in Settlements.ids(body): old_payloads[id] = Settlements.village(body, id).duplicate(true)
 	var rejected: Dictionary = body.duplicate(true)
@@ -193,6 +194,7 @@ func _multi_settlement_migration() -> void:
 		var normalized: Dictionary = migrated.duplicate(true)
 		normalized.economy.erase("technology")
 		normalized.economy.schema = old_payloads[id].economy.schema
+		_strip_ore_contract(normalized)
 		_expect(migrated.economy.schema == Tribe.Economy.SCHEMA and not Technology.unlocked(migrated), "Settlement economy did not receive the locked housing contract: " + id)
 		_expect(normalized == old_payloads[id], "Settlement migration changed identities, resources or work state: " + id)
 	secondary_village = Settlements.village(body, secondary)
@@ -200,6 +202,18 @@ func _multi_settlement_migration() -> void:
 	_expect(Technology.acquire(secondary_village, 2).ok, "Housing could not be acquired in the migrated secondary settlement")
 	_expect(secondary_village.stock.wood == int(stock_before.wood) - 6 and secondary_village.stock.stone == int(stock_before.stone) - 3 and Technology.unlocked(secondary_village), "Migrated secondary settlement charged or recorded housing incorrectly")
 	_expect(Settlements.validate(body, campaign).is_empty(), "Housing acquisition invalidated the migrated collection: " + Settlements.validate(body, campaign))
+
+func _strip_ore_contract(data: Dictionary) -> void:
+	data.stock.erase("ore")
+	data.deposits.erase("ore")
+	data.economy.clocks.erase("ore")
+	data.economy.produced.erase("ore")
+	data.economy.stations.erase("mine")
+	data.economy.stations.erase("mine:2")
+	var storage: Variant = data.economy.get("technology", {}).get("storage")
+	if storage is Dictionary and not storage.is_empty():
+		storage.deliveries.erase("ore")
+		storage.withdrawals.erase("ore")
 
 func _cold_restart() -> void:
 	var checkpoint: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(COLD_FILE))
