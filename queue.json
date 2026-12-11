@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 413,
+  "revision": 414,
   "paused": false,
   "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-smelting-20261211",
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
-      "head_sha": "68b4660475d7d08c6889c8ecfe46745bc66e05de",
+      "head_sha": "70027fbe04679c0fc297c0ee9baa4cd5bd2f63e4",
       "pr": 308,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 68b4660, Baum 6a652e2. Schmelzpfad, r33_05 und HUD bestanden auf dem Vorgängerhead; zwei weitere echte Altstand-Fixtures (Schema 4 Sammelgebiete, Schema 2 Arbeitsplätze) wurden nach deren Originalfehlern so korrigiert, dass metal/industry vor Migration fehlen und anschließend leer ergänzt werden. Dashboard des neuen Heads ist grün; Godot-, Desktop- und Render-Gates laufen.",
+      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 70027fb, Baum 7c1f88b. Nach zwei belegten Schema-10-Fixturefehlern wurden zusätzlich alle drei weiteren vor Upgrade tatsächlich validierten Altstände (Eier/Milch Schema 1, Mittelalterlager Schema 7, Save-Participants Schema 7) auf echte Vor-Metallzustände korrigiert. Der spielbare Schmelztest war auf 66095f8 offiziell grün; die vier Vollgates des konsolidierten Heads laufen.",
       "blocker": null,
-      "updated_at": "2026-12-11T17:12:43.928Z",
+      "updated_at": "2026-12-11T17:16:50.395Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -183,7 +183,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48833494601",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48833494598",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48833494585",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48833494565"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48833494565",
+        "https://github.com/MajorDragonfly/voxelverse/commit/70027fbe04679c0fc297c0ee9baa4cd5bd2f63e4",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315036",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315040",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315064",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315442"
       ],
       "stages": [
         {
@@ -1938,32 +1943,32 @@
           "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
           "branch": "feature/m8-industry-smelting-20261211",
           "test": "Phase 2, Housing, Storage, Mine und 12 transportierte Erz voraussetzen; Schmelzhütte bauen; Start bucht einmal 12 Erz Entnahme; Teilfortschritt speichern und in separatem Prozess fortsetzen; Abschluss liefert genau 6 Metall; zweite Siedlung unverändert; Speicherfehler rollt Erz, Batch und Lagerbuch zurück; Schema-9-Migration bleibt leer.",
-          "next": "Die vier offiziellen Gates des exakten Heads 68b4660 übernehmen; bei Erfolg exakten Head mergen und main verifizieren.",
-          "head_sha": "68b4660475d7d08c6889c8ecfe46745bc66e05de",
+          "next": "Die vier offiziellen Gates des exakten Heads 70027fb übernehmen; bei Erfolg exakten Head mergen und main verifizieren.",
+          "head_sha": "70027fbe04679c0fc297c0ee9baa4cd5bd2f63e4",
           "tested_tree": "38e010864bf9013e1ed8165a4a86b8eef2a15d3b",
-          "validation": "Drei Reviewbefunde gelöst. Hütten-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; Schmelztest, korrigierter r33_05, HUD, Dashboard und Render waren auf Head 66095f8 grün. Source-Shard 6 belegte zwei weitere unvollständige Altfixtures; Head 68b4660 korrigiert sie nach demselben Migrationsvertrag. Dieser Zweifile-Stand ist noch ungeprüft; neue Vollgates laufen.",
+          "validation": "Drei Reviewbefunde gelöst. Hütten-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; Schmelztest, korrigierter r33_05, HUD, Dashboard und Render waren auf Head 66095f8 grün. Nach Originalfehlern in zwei weiteren Altfixtures wurden sämtliche vor Migration tatsächlich validierten Economy-Altstände auf das Schema-10-Feldset geprüft und fünf Fixtures korrigiert. Konsolidierter Head 70027fb ist noch ungeprüft; neue Vollgates laufen.",
           "review_threads_resolved": 3,
           "official_runs": [
             {
-              "id": 48833494601,
+              "id": 48834315036,
               "name": "Project dashboard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 48833494598,
-              "name": "Godot validation",
-              "status": "pending",
+              "status": "in_progress",
               "conclusion": null
             },
             {
-              "id": 48833494585,
-              "name": "Environment render validation",
+              "id": 48834315040,
+              "name": "Godot validation",
               "status": "queued",
               "conclusion": null
             },
             {
-              "id": 48833494565,
+              "id": 48834315064,
+              "name": "Environment render validation",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "id": 48834315442,
               "name": "Desktop export validation",
               "status": "pending",
               "conclusion": null
@@ -1996,7 +2001,7 @@
               "resolution": "Fixed legacy fixture to strip and re-add schema-10 metal/industry; local 44-check cold-process test passed on tree 38e0108."
             }
           ],
-          "current_tree": "6a652e2b5f97b2824a132f6ea46a9c9d508cc1e9",
+          "current_tree": "7c1f88b9134cd3d5912f7ce1a8167657ca65c526",
           "current_failure": {
             "run": 48826372273,
             "job": 150133214598,
@@ -2006,7 +2011,7 @@
               "workplace_instances_test"
             ],
             "fingerprint": "Legacy economy fixtures retained schema-10 metal/industry fields",
-            "resolution": "Head 68b4660 strips post-version fields and verifies empty schema-10 migration; awaiting full gates."
+            "resolution": "Heads 68b4660 and 70027fb correct the two failed fixtures plus three further pre-migration validation fixtures; awaiting full gates."
           }
         }
       ],
