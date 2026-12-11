@@ -8711,3 +8711,30 @@ msgstr "Lagertechnik benötigt Wohnbau und dauerhaft belegte Versorgung in diese
 
 msgid "MEDIEVAL_STORAGE_ACQUIRE"
 msgstr "Lagerbuch einrichten"
+
+msgid "TRIBE_RESOURCE_ORE"
+msgstr "Erz"
+
+msgid "TRIBE_ORDER_ORE"
+msgstr "Erz fördern"
+
+msgid "TRIBE_ORDER_MINE"
+msgstr "Mine bauen"
+
+msgid "TRIBE_JOB_MINER"
+msgstr "Bergarbeiter"
+
+msgid "TRIBE_ACTIVITY_ORE"
+msgstr "fördert Erz"
+
+msgid "TRIBE_ACTIVITY_MINE"
+msgstr "baut die Mine"
+
+msgid "TRIBE_PROJECT_MINE"
+msgstr "Mine"
+
+msgid "VILLAGE_WORLD_ORE"
+msgstr "Erzvorkommen"
+
+msgid "M8_MINE_LOCKED"
+msgstr "Die Mine benötigt Mittelalter und ein aktives Lagerbuch."

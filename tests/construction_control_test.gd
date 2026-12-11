@@ -145,6 +145,10 @@ func _legacy_economy(body: Dictionary, campaign: Dictionary) -> void:
 	# Schema 3 predates finite local sources and their flint stock.
 	data.economy.erase(E.LocalSources.FIELD)
 	data.stock.erase("flint")
+	data.stock.erase("ore")
+	data.deposits.erase("ore")
+	data.economy.clocks.erase("ore")
+	data.economy.produced.erase("ore")
 	data.members[1].order = "forester"
 	data.members[1].position = data.anchor.duplicate(true)
 	Work.step(data, data.members[1], 1, 1, [])
@@ -154,6 +158,10 @@ func _legacy_economy(body: Dictionary, campaign: Dictionary) -> void:
 	_expect(Tribe.upgrade(data), "Schema 3 did not upgrade.")
 	before.economy.schema = E.SCHEMA
 	before.stock["flint"] = 0
+	before.stock["ore"] = 0
+	before.deposits["ore"] = {"id": Tribe.Ids.scoped("resource", data.home_group_id, "ore"), "position": data.anchor.duplicate(), "remaining": 0}
+	before.economy.clocks["ore"] = 0.0
+	before.economy.produced["ore"] = 0
 	_expect(data == before and data.stock.flint == 0 and not data.economy.has(E.LocalSources.FIELD) and not Tribe.upgrade(data), "Schema 3 migration lost cargo, time or project identity.")
 
 func _far_recovery(body: Dictionary, campaign: Dictionary) -> void:

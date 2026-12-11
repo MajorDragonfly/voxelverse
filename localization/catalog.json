@@ -14521,6 +14521,51 @@
       "key": "MEDIEVAL_STORAGE_ACQUIRE",
       "de": "Lagerbuch einrichten",
       "en": "Set up storage ledger"
+    },
+    {
+      "key": "TRIBE_RESOURCE_ORE",
+      "de": "Erz",
+      "en": "Ore"
+    },
+    {
+      "key": "TRIBE_ORDER_ORE",
+      "de": "Erz fördern",
+      "en": "Mine ore"
+    },
+    {
+      "key": "TRIBE_ORDER_MINE",
+      "de": "Mine bauen",
+      "en": "Build mine"
+    },
+    {
+      "key": "TRIBE_JOB_MINER",
+      "de": "Bergarbeiter",
+      "en": "Miner"
+    },
+    {
+      "key": "TRIBE_ACTIVITY_ORE",
+      "de": "fördert Erz",
+      "en": "mines ore"
+    },
+    {
+      "key": "TRIBE_ACTIVITY_MINE",
+      "de": "baut die Mine",
+      "en": "builds the mine"
+    },
+    {
+      "key": "TRIBE_PROJECT_MINE",
+      "de": "Mine",
+      "en": "Mine"
+    },
+    {
+      "key": "VILLAGE_WORLD_ORE",
+      "de": "Erzvorkommen",
+      "en": "Ore deposit"
+    },
+    {
+      "key": "M8_MINE_LOCKED",
+      "de": "Die Mine benötigt Mittelalter und ein aktives Lagerbuch.",
+      "en": "The mine requires the Medieval phase and an active storage ledger."
     }
   ]
 }

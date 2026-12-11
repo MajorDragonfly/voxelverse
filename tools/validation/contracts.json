@@ -312,7 +312,8 @@
         "tribal_economy_current_schema_test",
         "local_path_model_test",
         "local_path_geometry_test",
-        "local_path_world_test"
+        "local_path_world_test",
+        "modern_industry_ore_test"
       ]
     },
     {

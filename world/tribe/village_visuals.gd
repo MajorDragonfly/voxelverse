@@ -8,8 +8,8 @@ const Field = preload("res://world/tribe/cultivated_field.gd")
 const WorkMotion = preload("res://world/tribe/village_work_motion.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
-const SOURCE_TITLES := {"wood": "VILLAGE_WORLD_WOOD", "stone": "VILLAGE_WORLD_STONE", "food": "VILLAGE_WORLD_ROOTS", "water": "VILLAGE_WORLD_WELL", "fiber": "TRIBE_PROJECT_FIBERBED"}
-const STATION_TITLES := {"well": "VILLAGE_WORLD_WELL", "forester": "TRIBE_PROJECT_FORESTER", "quarry": "TRIBE_PROJECT_QUARRY", "fiberbed": "TRIBE_PROJECT_FIBERBED"}
+const SOURCE_TITLES := {"wood": "VILLAGE_WORLD_WOOD", "stone": "VILLAGE_WORLD_STONE", "food": "VILLAGE_WORLD_ROOTS", "water": "VILLAGE_WORLD_WELL", "fiber": "TRIBE_PROJECT_FIBERBED", "ore": "VILLAGE_WORLD_ORE"}
+const STATION_TITLES := {"well": "VILLAGE_WORLD_WELL", "forester": "TRIBE_PROJECT_FORESTER", "quarry": "TRIBE_PROJECT_QUARRY", "fiberbed": "TRIBE_PROJECT_FIBERBED", "mine": "TRIBE_PROJECT_MINE"}
 var _drawn_state: Dictionary = {}
 var rebuild_count: int = 0
 var stockpiles: Node3D
@@ -112,7 +112,7 @@ func rebuild(data: Dictionary) -> void:
 			for i in range(5):
 				var offset := Vector3((i % 3 - 1) * 0.35, 0.22 + (i / 3) * 0.22, (i % 2) * 0.4)
 				var size := Vector3(0.26, 0.26, 1.2) if kind == "wood" else Vector3(0.4, 0.4, 0.4)
-				_box(location + offset, size, Color("95643e") if kind == "wood" else Color("8e9fa4") if kind == "stone" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
+				_box(location + offset, size, Color("95643e") if kind == "wood" else Color("8e9fa4") if kind == "stone" else Color("765d4a") if kind == "ore" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
 		var title: Dictionary = {"key": SOURCE_TITLES[kind]}
 		if kind == "food" and int(data["garden"]) == 1:
 			title = {"key": "VILLAGE_WORLD_GARDEN_READY"}

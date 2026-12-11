@@ -41,6 +41,10 @@ func _run() -> void:
 	# A genuine economy-2 save predates finite-source bindings and flint.
 	legacy.economy.erase(E.LocalSources.FIELD)
 	legacy.stock.erase("flint")
+	legacy.stock.erase("ore")
+	legacy.deposits.erase("ore")
+	legacy.economy.clocks.erase("ore")
+	legacy.economy.produced.erase("ore")
 	legacy.economy.clocks.water = 1.125
 	legacy.project = {"kind": "forester", "position": legacy.deposits.wood.position, "progress": 4.5}
 	legacy.members[1].merge({"cargo": "wood", "order": "wait", "paused_order": "wood", "stage": "return"}, true)
@@ -52,6 +56,10 @@ func _run() -> void:
 	_expect(Tribe.upgrade(legacy), "Economy 2 did not migrate.")
 	before.economy.schema = E.SCHEMA
 	before.stock["flint"] = 0
+	before.stock["ore"] = 0
+	before.deposits["ore"] = {"id": Tribe.Ids.scoped("resource", data.home_group_id, "ore"), "position": legacy.anchor.duplicate(), "remaining": 0}
+	before.economy.clocks["ore"] = 0.0
+	before.economy.produced["ore"] = 0
 	_expect(legacy == before and not Tribe.upgrade(legacy), "Migration changed old jobs or ran twice.")
 	_expect(Tribe.validate(legacy, legacy_body, campaign).is_empty(), "Migrated paid project is invalid: " + Tribe.validate(legacy, legacy_body, campaign))
 	_all_kinds(body, campaign)
@@ -147,7 +155,7 @@ func _all_kinds(body: Dictionary, campaign: Dictionary) -> void:
 			_expect(data.economy.stations[key].id == Tribe.Ids.scoped("workplace", data.id, key), "Wrong instance ID for " + key)
 		row += 1
 	E.tick(data, 1000.0)
-	_expect(data.economy.stations.size() == 8, "Four kinds did not reach exactly eight bounded instances.")
+	_expect(data.economy.stations.size() == 10, "Five kinds did not reach exactly ten bounded instances.")
 	for resource: String in E.INTERVALS:
 		_expect(E.remaining(data, resource) == 16, "Independent eight-unit capacities failed: " + resource)
 	_expect(Tribe.validate(data, copy, campaign).is_empty(), "Full workplace budget invalid: " + Tribe.validate(data, copy, campaign))

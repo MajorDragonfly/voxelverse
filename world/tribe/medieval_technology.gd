@@ -53,7 +53,8 @@ static func validate(village: Dictionary) -> String:
 	var problem: String = _validate_receipts(village, state.receipts, false)
 	if not problem.is_empty(): return problem
 	var owns_storage: bool = state.receipts.has(STORAGE)
-	if owns_storage != not state.storage.is_empty() or owns_storage and not StorageLedger.valid(state.storage): return "Ungültiges mittelalterliches Lagerbuch."
+	var storage_valid: bool = StorageLedger.valid_legacy(state.storage) if int(village.get("economy", {}).get("schema", 0)) == 8 else StorageLedger.valid(state.storage)
+	if owns_storage != not state.storage.is_empty() or owns_storage and not storage_valid: return "Ungültiges mittelalterliches Lagerbuch."
 	return ""
 
 static func _validate_receipts(village: Dictionary, receipts: Variant, legacy: bool) -> String:
