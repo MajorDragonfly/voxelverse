@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 410,
+  "revision": 411,
   "paused": false,
   "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
       "head_sha": "8e728e361407d5092ef0c41ec4e113fe9a2f4f5f",
       "pr": 308,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 8e728e3, Baum 65ed20e veröffentlicht. Drei Reviewbefunde sind behoben und aufgelöst. Fokus-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; 318/318 registriert, Kaltstart und Save-Rollback belegt. Der Übersetzungskatalogfehler des ersten Gate-Laufs ist repariert. Auf dem exakten Reparatur-Head ist das Dashboard grün; Godot-, Environment- und Desktop-Gates warten auf Runner.",
+      "checkpoint": "M8 / M8-INDUSTRY-02 bleibt auf PR #308, Head 8e728e3, Baum 65ed20e. Dashboard, Verträge und Runtime sind grün. Godot-Source-Shard 2 meldete einmal fachfremd r32_14_hud_world_test: gewöhnliche Bestätigung nach Layout-Matrix noch durch 'Kehre zuerst mit deiner Kreatur in die geladene Welt zurück' blockiert; nachfolgende Tests bestanden. Originaljob 150110544339 / Run 48821120848 gesichert. Nach Workflow-Abschluss folgt genau ein gezielter Job-Retry; Desktop und Render laufen.",
       "blocker": null,
-      "updated_at": "2026-12-11T16:10:09.508Z",
+      "updated_at": "2026-12-11T16:25:01.593Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -169,7 +169,9 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120935",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120848",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821121026",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120889"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120889",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120848/job/150110544339",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120848/artifacts/16544595668"
       ],
       "stages": [
         {
@@ -1924,7 +1926,7 @@
           "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
           "branch": "feature/m8-industry-smelting-20261211",
           "test": "Phase 2, Housing, Storage, Mine und 12 transportierte Erz voraussetzen; Schmelzhütte bauen; Start bucht einmal 12 Erz Entnahme; Teilfortschritt speichern und in separatem Prozess fortsetzen; Abschluss liefert genau 6 Metall; zweite Siedlung unverändert; Speicherfehler rollt Erz, Batch und Lagerbuch zurück; Schema-9-Migration bleibt leer.",
-          "next": "Vier neue offizielle Gates übernehmen; bei Erfolg exakten Head mergen, main verifizieren und die nächste spielbare M8-Etappe wählen.",
+          "next": "Lauf 48821120848 abschließen lassen, genau Job 150110544339 einmal gezielt wiederholen; parallel Desktop/Render übernehmen. Bei vier Erfolgen exakten Head mergen und main verifizieren.",
           "head_sha": "8e728e361407d5092ef0c41ec4e113fe9a2f4f5f",
           "tested_tree": "65ed20e5b49e74a844d7d9f30f6f6b0ee30747bd",
           "validation": "Drei Reviewbefunde gelöst. Fokus-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; 318/318 registriert, Kaltstart und Save-Rollback belegt. Erster Gatefehler war ausschließlich stale de.po und ist durch deterministische Katalogregeneration repariert.",
@@ -1939,19 +1941,19 @@
             {
               "id": 48821120848,
               "name": "Godot validation",
-              "status": "queued",
+              "status": "in_progress",
               "conclusion": null
             },
             {
               "id": 48821120889,
               "name": "Environment render validation",
-              "status": "queued",
+              "status": "in_progress",
               "conclusion": null
             },
             {
               "id": 48821121026,
               "name": "Desktop export validation",
-              "status": "pending",
+              "status": "in_progress",
               "conclusion": null
             }
           ],
@@ -1960,6 +1962,16 @@
             "job": 150108506398,
             "fingerprint": "Localization catalog check failed: stale resource de.po",
             "repair": "Regenerated de.po and en.po; local validation contracts passed 318 tests, 18 contracts."
+          },
+          "current_failure": {
+            "run": 48821120848,
+            "job": 150110544339,
+            "artifact": 16544595668,
+            "test": "r32_14_hud_world_test",
+            "fingerprint": "Ordinary confirmation is unavailable after the layout matrix: return to loaded world blocker",
+            "first_failure_count": 1,
+            "targeted_retry_count": 0,
+            "retry_status": "waiting_workflow_completion"
           }
         }
       ],
@@ -5832,5 +5844,5 @@
       "next_step": "PR #308 auf exaktem Head 8e728e3 fortsetzen: Godot-, Environment- und Desktop-Pflichtgate übernehmen. Bei konkretem Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head, main-Basis und gelöste Review-Threads erneut prüfen, exakt mergen und main verifizieren. Danach nächste spielbare M8-Etappe wählen."
     }
   },
-  "updated_at": "2026-12-11T16:15:58.841Z"
+  "updated_at": "2026-12-11T16:25:01.593Z"
 }
