@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 405,
+  "revision": 406,
   "paused": false,
   "intake_since_utc": "2026-12-11T15:07:57.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-smelting-20261211",
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
-      "head_sha": "371c603f47f107b4bff60fb2c0aee04049394e5d",
+      "head_sha": "d6316e7a4e5b2c465ef501222fee62cf64128eff",
       "pr": 308,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 371c603, Baum ca2c5c8 veröffentlicht. Der Remote-Baum stimmt exakt mit dem lokal getesteten Baum überein: reguläre Schmelzhütte, einmalige Reservierung 12 Erz, gespeicherter Arbeitsfortschritt und einmalige Ausgabe 6 Metall. Fokusprüfungen einschließlich separatem Prozess und Save-Rollback erfolgreich; vier offizielle Pflichtgates laufen.",
+      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head d6316e7, Baum 8fb2d3e veröffentlicht. Der Remote-Baum stimmt exakt mit dem lokal getesteten Baum überein: reguläre Schmelzhütte, einmalige Reservierung 12 Erz, gespeicherter Arbeitsfortschritt und einmalige Ausgabe 6 Metall. Der Validierer überspringt Prozessoren sicher bei Rohstoffquellen; Fokusprüfung, separater Prozess, Save-Rollback und diff-check erfolgreich. Vier offizielle Pflichtgates laufen neu auf dem exakten Head.",
       "blocker": null,
-      "updated_at": "2026-12-11T15:59:54.351Z",
+      "updated_at": "2026-12-11T16:02:04.801Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -158,7 +158,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501541",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501471",
         "https://github.com/MajorDragonfly/voxelverse/commit/371c603f47f107b4bff60fb2c0aee04049394e5d",
-        "https://github.com/MajorDragonfly/voxelverse/pull/308"
+        "https://github.com/MajorDragonfly/voxelverse/pull/308",
+        "https://github.com/MajorDragonfly/voxelverse/commit/d6316e7a4e5b2c465ef501222fee62cf64128eff"
       ],
       "stages": [
         {
@@ -1908,12 +1909,15 @@
         },
         {
           "id": "M8-INDUSTRY-02",
-          "status": "in_progress",
+          "status": "waiting_ci",
           "goal": "Im regulären Dorfablauf eine Schmelzhütte bauen und 12 tatsächlich eingelagerte Erz nach gespeichertem Arbeitsfortschritt genau einmal in 6 Metall umwandeln.",
           "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
           "branch": "feature/m8-industry-smelting-20261211",
           "test": "Phase 2, Housing, Storage, Mine und 12 transportierte Erz voraussetzen; Schmelzhütte bauen; Start bucht einmal 12 Erz Entnahme; Teilfortschritt speichern und in separatem Prozess fortsetzen; Abschluss liefert genau 6 Metall; zweite Siedlung unverändert; Speicherfehler rollt Erz, Batch und Lagerbuch zurück; Schema-9-Migration bleibt leer.",
-          "next": "Versionierten Schmelzvertrag, normalen Bau-/Arbeitsanschluss, UI, Migration und Neustarttest implementieren."
+          "next": "Vier offizielle Gates und Review-Threads übernehmen; bei Erfolg exakten Head mergen, main verifizieren und nächste spielbare M8-Etappe wählen.",
+          "head_sha": "d6316e7a4e5b2c465ef501222fee62cf64128eff",
+          "tested_tree": "8fb2d3e88a5fea5ee01e9f9ea44a2a2f7bed976d",
+          "validation": "Fokusprüfung einschließlich separatem Prozess, Save-Rollback und Prozessor-Rohstoffquellen-Härtung erfolgreich; vier offizielle Pflichtgates auf exaktem Head laufen."
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
@@ -5785,5 +5789,5 @@
       "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
     }
   },
-  "updated_at": "2026-12-11T15:46:20.040Z"
+  "updated_at": "2026-12-11T16:02:04.801Z"
 }
