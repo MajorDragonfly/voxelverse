@@ -101,6 +101,8 @@ func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	var old: Dictionary = body.tribe.duplicate(true)
 	old.economy.schema = 5
 	_strip_ore_contract(old)
+	old.stock.erase("metal")
+	old.economy.erase("industry")
 	old.stock.erase("flint")
 	old.deposits.wood.remaining -= 1
 	old.members[1].merge({"cargo": "wood", "cargo_source_id": old.deposits.wood.id, "order": "wait", "paused_order": "wood", "stage": "return"}, true)
@@ -111,6 +113,8 @@ func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	expected.stock.flint = 0
 	_add_empty_ore_contract(expected)
 	Tribe.Economy.MedievalTechnology.install(expected.economy)
+	expected.stock.metal = 0
+	Tribe.Economy.Industry.install(expected.economy)
 	_expect(old == expected and not Tribe.upgrade(old) and not old.economy.has(Sources.FIELD), "Migration changed old sources/amounts or admitted decoration.")
 
 func _overlap_local(data: Dictionary, source: Dictionary) -> void:
