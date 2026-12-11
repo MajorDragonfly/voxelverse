@@ -8738,3 +8738,24 @@ msgstr "Ore deposit"
 
 msgid "M8_MINE_LOCKED"
 msgstr "The mine requires the Medieval phase and an active storage ledger."
+
+msgid "TRIBE_RESOURCE_METAL"
+msgstr "Metal"
+
+msgid "TRIBE_ORDER_SMELTER"
+msgstr "Build smelter"
+
+msgid "TRIBE_ORDER_SMELT"
+msgstr "Smelt 12 ore into 6 metal"
+
+msgid "TRIBE_ACTIVITY_SMELTER"
+msgstr "builds the smelter"
+
+msgid "TRIBE_ACTIVITY_SMELT"
+msgstr "smelts ore"
+
+msgid "TRIBE_PROJECT_SMELTER"
+msgstr "Smelter"
+
+msgid "M8_SMELT_HINT"
+msgstr "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."

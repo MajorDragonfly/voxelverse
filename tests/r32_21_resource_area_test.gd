@@ -37,6 +37,8 @@ func _run() -> void:
 	# installing an area does not refill or subdivide any source.
 	data.economy.schema = 4
 	_strip_ore_contract(data)
+	data.stock.erase("metal")
+	data.economy.erase("industry")
 	data.stock.erase("flint")
 	var before: Dictionary = data.duplicate(true)
 	_expect(Tribe.validate(data, body, campaign).is_empty(), "Legacy format 4 rejected.")
@@ -44,10 +46,14 @@ func _run() -> void:
 	before.economy.schema = Tribe.Economy.SCHEMA
 	before.stock.flint = 0
 	_add_empty_ore_contract(before)
+	before.stock.metal = 0
+	Tribe.Economy.Industry.install(before.economy)
 	_expect(data == before and not Tribe.upgrade(data), "Migration changed material or ran twice.")
 	var inflight: Dictionary = data.duplicate(true)
 	inflight.economy.schema = 4
 	_strip_ore_contract(inflight)
+	inflight.stock.erase("metal")
+	inflight.economy.erase("industry")
 	inflight.stock.erase("flint")
 	inflight.deposits.wood.remaining -= 1
 	inflight.members[1].merge({"order": "wait", "paused_order": "wood", "cargo": "wood", "cargo_source_id": inflight.deposits.wood.id, "stage": "return"}, true)
@@ -57,6 +63,8 @@ func _run() -> void:
 	held_before.economy.schema = Tribe.Economy.SCHEMA
 	held_before.stock.flint = 0
 	_add_empty_ore_contract(held_before)
+	held_before.stock.metal = 0
+	Tribe.Economy.Industry.install(held_before.economy)
 	_expect(inflight == held_before, "Migration lost old paused cargo/source/amount/address.")
 	var a: String = Areas.create(data, data.deposits.wood.position, 2.0, "wood", 2)
 	var b: String = Areas.create(data, data.economy.stations["forester:2"].position, 2.0, "wood", 2)

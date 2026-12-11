@@ -42,6 +42,8 @@ func _run() -> void:
 	legacy.economy.erase(E.LocalSources.FIELD)
 	legacy.stock.erase("flint")
 	legacy.stock.erase("ore")
+	legacy.stock.erase("metal")
+	legacy.economy.erase("industry")
 	legacy.deposits.erase("ore")
 	legacy.economy.clocks.erase("ore")
 	legacy.economy.produced.erase("ore")
@@ -60,6 +62,8 @@ func _run() -> void:
 	before.deposits["ore"] = {"id": Tribe.Ids.scoped("resource", data.home_group_id, "ore"), "position": legacy.anchor.duplicate(), "remaining": 0}
 	before.economy.clocks["ore"] = 0.0
 	before.economy.produced["ore"] = 0
+	before.stock["metal"] = 0
+	E.Industry.install(before.economy)
 	_expect(legacy == before and not Tribe.upgrade(legacy), "Migration changed old jobs or ran twice.")
 	_expect(Tribe.validate(legacy, legacy_body, campaign).is_empty(), "Migrated paid project is invalid: " + Tribe.validate(legacy, legacy_body, campaign))
 	_all_kinds(body, campaign)

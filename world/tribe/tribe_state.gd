@@ -18,7 +18,7 @@ const KINDS: Array[String] = ["wood", "stone", "food"]
 const ORDERS: Array[String] = ["wait", "move", "wood", "stone", "food", "tool", "hut", "tent", "pen", "feed", "garden", "supply", "cultivate", "field_plow", Path.KIND]
 # Legacy prepaid costs remain the reader contract for unmarked saved projects.
 const COSTS: Dictionary = {"tool": {"wood": 3, "stone": 2}, "hut": {"wood": 6, "stone": 3}, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}, "garden": {"wood": 4, "stone": 1}}
-const WORK: Dictionary = {"tool": 10.0, "hut": 20.0, "tent": 15.0, "pen": 15.0, "laying_site": 15.0, "garden": 15.0}
+const WORK: Dictionary = {"tool": 10.0, "hut": 20.0, "tent": 15.0, "pen": 15.0, "laying_site": 15.0, "garden": 15.0, "smelter": 15.0}
 const STORAGE: int = 48
 const FOOD_TARGET: int = 12
 const GROW_SECONDS: float = 20.0
@@ -191,13 +191,13 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 	if not project is Dictionary:
 		return "Ungültige Baustelle."
 	if not project.is_empty():
-		if project.get("kind") not in (["tool", "hut", "garden", "tent", "pen", "laying_site", "field_plow", Path.KIND] + Economy.STATIONS.keys() if int(value["schema"]) >= 5 else ["tool", "hut", "garden", "tent"] + Economy.STATIONS.keys() if growing else ["tool", "hut", "garden"] + Economy.STATIONS.keys() if expanded else ["tool", "hut", "garden"]) or not number(project.get("progress"), 0, 20):
+		if project.get("kind") not in (["tool", "hut", "garden", "tent", "pen", "laying_site", "field_plow", Path.KIND] + Economy.BUILDINGS if int(value["schema"]) >= 5 else ["tool", "hut", "garden", "tent"] + Economy.BUILDINGS if growing else ["tool", "hut", "garden"] + Economy.BUILDINGS if expanded else ["tool", "hut", "garden"]) or not number(project.get("progress"), 0, 20):
 			return "Ungültiger Baufortschritt."
 		if (project["kind"] == "tool" and int(value["tools"]) != 0) or (project["kind"] == "hut" and (int(value["tools"]) != 1 or (not growing and int(value["huts"]) >= 2))):
 			return "Baustelle ist bereits abgeschlossen oder ohne Werkzeug."
 		if project["kind"] == "garden" and (not renewable or int(value["tools"]) != 1 or int(value["garden"]) != 0):
 			return "Ungültiger Gartenbau."
-		if expanded and project["kind"] in Economy.STATIONS:
+		if expanded and project["kind"] in Economy.BUILDINGS:
 			var key: String = str(project.get("station_key", project.kind))
 			if int(value["tools"]) != 1 or not local_point(project.get("position"), value["anchor"]) or key != Economy.next_station(value, project.kind):
 				return "Ungültige Arbeitsplatzbaustelle."

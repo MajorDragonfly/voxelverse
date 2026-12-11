@@ -8738,3 +8738,24 @@ msgstr "Erzvorkommen"
 
 msgid "M8_MINE_LOCKED"
 msgstr "Die Mine benötigt Mittelalter und ein aktives Lagerbuch."
+
+msgid "TRIBE_RESOURCE_METAL"
+msgstr "Metall"
+
+msgid "TRIBE_ORDER_SMELTER"
+msgstr "Schmelzhütte bauen"
+
+msgid "TRIBE_ORDER_SMELT"
+msgstr "12 Erz zu 6 Metall schmelzen"
+
+msgid "TRIBE_ACTIVITY_SMELTER"
+msgstr "baut die Schmelzhütte"
+
+msgid "TRIBE_ACTIVITY_SMELT"
+msgstr "schmilzt Erz"
+
+msgid "TRIBE_PROJECT_SMELTER"
+msgstr "Schmelzhütte"
+
+msgid "M8_SMELT_HINT"
+msgstr "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall."

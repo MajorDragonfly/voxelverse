@@ -16,6 +16,7 @@ const HusbandryRuntime = preload("res://world/tribe/husbandry_runtime.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
 const Shelters = preload("res://world/tribe/village_shelters.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
+const Industry = preload("res://world/tribe/modern_industry.gd")
 const Model = preload("res://world/tribe/tribe_state.gd")
 const Medieval = preload("res://world/tribe/medieval_phase_handoff.gd")
 const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
@@ -534,6 +535,7 @@ func _resource_sites() -> Array[Dictionary]:
 		result.append({"id": deposit.id, "kind": kind, "position": deposit.position,
 			"remaining": int(deposit.remaining), "station": false})
 	for key: String in data.economy.stations:
+		if Economy.station_kind(key) in Economy.PROCESSORS: continue
 		var station: Dictionary = data.economy.stations[key]
 		result.append({"id": station.id, "kind": Economy.STATIONS[Economy.station_kind(key)],
 			"position": station.position, "remaining": int(Economy.station_source(data, key).remaining),
@@ -634,7 +636,7 @@ func issue_order(order: String, destination: Vector3 = Vector3.ZERO, movement_li
 		status = "Wähle zuerst mindestens einen Bewohner aus." if selected.is_empty() else "Die Gruppe kann gerade keine Befehle annehmen."
 		_resolve_order(order, false)
 		return _finish_order_timing(started, false)
-	if order in Economy.STATIONS.keys() + Housing.BUILDS and destination == Vector3.ZERO and is_active():
+	if order in Economy.BUILDINGS + Housing.BUILDS and destination == Vector3.ZERO and is_active():
 		if int(village()["tools"]) == 0:
 			status = "Zuerst ein Steinwerkzeug herstellen."
 			_resolve_order(order, false)
@@ -740,7 +742,7 @@ func placement_check(kind: String, target: Vector3) -> Dictionary:
 	if not is_active() or selected.is_empty():
 		result.reason = "Wähle zuerst mindestens einen Bewohner aus." if selected.is_empty() else "Die Gruppe kann gerade keine Befehle annehmen."
 		return result
-	if kind not in Economy.STATIONS.keys() + Housing.BUILDS or not target.is_finite():
+	if kind not in Economy.BUILDINGS + Housing.BUILDS or not target.is_finite():
 		result.reason = "Hier ist kein geladener Boden."
 		return result
 	for identity: String in selected:
@@ -772,16 +774,16 @@ func placement_check(kind: String, target: Vector3) -> Dictionary:
 	return result
 
 func _industry_problem(order: String, data: Dictionary) -> String:
-	if order == "ore":
+	if order in ["ore", "smelt"]:
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED") if int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE) else ""
-	return _construction_problem(order, data) if order == "mine" else ""
+	return _construction_problem(order, data) if order in ["mine", "smelter"] else ""
 
 func _construction_problem(order: String, data: Dictionary) -> String:
-	if order == "mine" and (int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
+	if order in ["mine", "smelter"] and (int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED")
 	if Model.Construction.state(data.project) == "recovering":
 		return preload("res://core/localization/ui_text.gd").text("CONSTRUCTION_RECOVERING")
-	if order in Economy.STATIONS and Economy.next_station(data, order).is_empty():
+	if order in Economy.BUILDINGS and Economy.next_station(data, order).is_empty():
 		return preload("res://core/localization/ui_text.gd").text("WORKPLACE_LIMIT")
 	if (order == "tool" and int(data.tools) == 1) or (order in Housing.KINDS and data.housing.homes.size() >= Housing.MAX_HOMES) or (order == "garden" and int(data.garden) == 1) or (order in Housing.ANIMAL_SITES and data.husbandry.pens.size() >= Husbandry.MAX_PENS):
 		return "Dieser Ausbau ist bereits abgeschlossen."
@@ -815,18 +817,31 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id):
 			status = preload("res://core/localization/ui_text.gd").text("EQUIPMENT_BUSY" if Model.Equipment.bound(village(), id) else "SITE_FREIGHT_BUSY")
 			return false
-	if not navigation.is_ready() and order in ["move"] + Economy.STATIONS.keys() + Housing.BUILDS:
+	if not navigation.is_ready() and order in ["move"] + Economy.BUILDINGS + Housing.BUILDS:
 		status = "Die Dorfwege werden geprüft. Bitte einen Moment warten."
 		return false
 	if not is_active() or selected.is_empty() or order not in Model.ORDERS + Economy.ORDERS + ["resume", "profession"]:
 		return false
 	var before: Dictionary = village().duplicate(true)
 	var data: Dictionary = village()
-	if order in ["mine", "ore"]:
+	var smelting_worker: String = Industry.assigned_worker(data)
+	if order != Industry.ORDER and not smelting_worker.is_empty() and smelting_worker in selected:
+		status = "Schließe zuerst den laufenden Schmelzauftrag ab."
+		return false
+	if order in ["mine", "ore", "smelter", "smelt"]:
 		var industry_problem: String = _industry_problem(order, data)
 		if not industry_problem.is_empty():
 			status = industry_problem
 			return false
+	if order == Industry.ORDER:
+		if selected.size() != 1:
+			status = "Wähle genau einen Bewohner für die Schmelzhütte."
+			return false
+		var smelting_problem: String = Industry.start(data, str(selected[0]))
+		if not smelting_problem.is_empty():
+			status = smelting_problem
+			return false
+		return _save_economy(before)
 	var cultivate: bool = order == "cultivate" or (order == "resume" and selected.any(func(identity: String) -> bool: return member_record(identity).get("paused_order", "") == "cultivate"))
 	if cultivate:
 		var problem: String = _cultivation_problem(order)
@@ -850,7 +865,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 			status = problem
 			return false
 		if data["project"].is_empty():
-			if order in Economy.STATIONS.keys() + Housing.BUILDS:
+			if order in Economy.BUILDINGS + Housing.BUILDS:
 				var checked: Dictionary = placement_check(order, destination)
 				if not checked.ok:
 					status = checked.reason
@@ -868,7 +883,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 				data["project"]["delivered_materials"] = {}
 				for kind: String in costs[order]:
 					data["project"]["delivered_materials"][kind] = 0
-			elif order in Economy.STATIONS:
+			elif order in Economy.BUILDINGS:
 				data["project"] = Economy.station_project(data, order, Space.encode(self, destination))
 			data["project"]["attempt_id"] = Model.Ids.create("construction")
 	for identity: String in selected:
@@ -983,6 +998,8 @@ func _physics_process(delta: float) -> void:
 			target = anchor()
 		elif member["stage"] in ["meal", "drink"]:
 			target = anchor()
+		elif order == Industry.ORDER:
+			target = Space.resolve(self, Industry.target(village()))
 		elif Economy.Resources.uses_batches(order):
 			var batch: Dictionary = Economy.pickup(village(), order)
 			target = Space.resolve(self, batch.position) if not batch.is_empty() and not Economy.at_target(village(), member, order) else anchor()
@@ -1004,7 +1021,7 @@ func _physics_process(delta: float) -> void:
 			target = Space.resolve(self, Model.Field.target(village(), member))
 		elif order == "garden":
 			target = Space.resolve(self, village()["deposits"]["food"]["position"])
-		elif order in Economy.STATIONS and not village()["project"].is_empty():
+		elif order in Economy.BUILDINGS and not village()["project"].is_empty():
 			target = Space.resolve(self, village()["project"]["position"])
 		elif order == "move":
 			target = Space.resolve(self, member["destination"])

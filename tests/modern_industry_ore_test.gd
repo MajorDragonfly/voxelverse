@@ -42,6 +42,8 @@ func _run() -> void:
 	var legacy: Dictionary = village.duplicate(true)
 	legacy.economy.schema = 8
 	legacy.stock.erase("ore")
+	legacy.stock.erase("metal")
+	legacy.economy.erase("industry")
 	legacy.deposits.erase("ore")
 	legacy.economy.clocks.erase("ore")
 	legacy.economy.produced.erase("ore")
@@ -50,6 +52,8 @@ func _run() -> void:
 	_expect(Tribe.Economy.upgrade(legacy), "Economy 8 did not migrate to the ore contract")
 	legacy_before.economy.schema = Tribe.Economy.SCHEMA
 	legacy_before.stock["ore"] = 0
+	legacy_before.stock["metal"] = 0
+	Tribe.Economy.Industry.install(legacy_before.economy)
 	legacy_before.deposits["ore"] = {"id": Tribe.Ids.scoped("resource", legacy.home_group_id, "ore"), "position": legacy.anchor.duplicate(), "remaining": 0}
 	legacy_before.economy.clocks["ore"] = 0.0
 	legacy_before.economy.produced["ore"] = 0
@@ -65,11 +69,15 @@ func _run() -> void:
 	var storage_legacy: Dictionary = village.duplicate(true)
 	storage_legacy.economy.schema = 8
 	storage_legacy.stock.erase("ore")
+	storage_legacy.stock.erase("metal")
+	storage_legacy.economy.erase("industry")
 	storage_legacy.deposits.erase("ore")
 	storage_legacy.economy.clocks.erase("ore")
 	storage_legacy.economy.produced.erase("ore")
 	storage_legacy.economy.technology.storage.deliveries.erase("ore")
 	storage_legacy.economy.technology.storage.withdrawals.erase("ore")
+	storage_legacy.economy.technology.storage.deliveries.erase("metal")
+	storage_legacy.economy.technology.storage.withdrawals.erase("metal")
 	_expect(Tribe.validate(storage_legacy, fixture.body, fixture.campaign).is_empty(), "Economy 8 storage ledger was rejected before migration")
 	_expect(Tribe.Economy.upgrade(storage_legacy), "Economy 8 storage ledger did not migrate")
 	_expect(storage_legacy.economy.technology.storage.deliveries.ore == 0 and storage_legacy.economy.technology.storage.withdrawals.ore == 0, "Storage migration invented ore history")
@@ -77,6 +85,8 @@ func _run() -> void:
 	secondary.id = Tribe.Ids.scoped("settlement", secondary.home_group_id, "secondary")
 	secondary.economy.schema = 8
 	secondary.stock.erase("ore")
+	secondary.stock.erase("metal")
+	secondary.economy.erase("industry")
 	secondary.deposits.erase("ore")
 	secondary.economy.clocks.erase("ore")
 	secondary.economy.produced.erase("ore")
