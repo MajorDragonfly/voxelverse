@@ -824,6 +824,10 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 		return false
 	var before: Dictionary = village().duplicate(true)
 	var data: Dictionary = village()
+	var smelting_worker: String = Industry.assigned_worker(data)
+	if order != Industry.ORDER and not smelting_worker.is_empty() and smelting_worker in selected:
+		status = "Schließe zuerst den laufenden Schmelzauftrag ab."
+		return false
 	if order in ["mine", "ore", "smelter", "smelt"]:
 		var industry_problem: String = _industry_problem(order, data)
 		if not industry_problem.is_empty():

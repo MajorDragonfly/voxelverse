@@ -3,6 +3,7 @@ extends RefCounted
 ## simulation time at the built workplace is the only progress author.
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
+const Areas = preload("res://world/tribe/resource_area_model.gd")
 const SCHEMA: int = 1
 const BUILD_KIND: String = "smelter"
 const ORDER: String = "smelt"
@@ -33,7 +34,9 @@ static func active(data: Dictionary) -> bool:
 
 static func start_problem(data: Dictionary, worker_id: String) -> String:
 	if site(data).is_empty(): return "Baue zuerst eine Schmelzhütte."
-	if active(data): return "Ein Schmelzauftrag läuft bereits."
+	if active(data):
+		if str(data.economy.industry.batch.get("worker_id", "")) != worker_id: return "Ein Schmelzauftrag läuft bereits."
+		return "" if data.get("members", []).any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == worker_id) else "Der Schmelzauftrag gehört keinem Bewohner."
 	if int(data.get("stock", {}).get("ore", 0)) < INPUT_ORE: return "Für den Schmelzauftrag fehlen 12 Erz."
 	if int(data.get("stock", {}).get("metal", 0)) + OUTPUT_METAL > 48: return "Im Lager ist kein Platz für 6 Metall."
 	if not data.get("members", []).any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == worker_id): return "Wähle einen Bewohner für die Schmelzhütte."
@@ -42,6 +45,11 @@ static func start_problem(data: Dictionary, worker_id: String) -> String:
 static func start(data: Dictionary, worker_id: String) -> String:
 	var problem: String = start_problem(data, worker_id)
 	if not problem.is_empty(): return problem
+	if active(data):
+		for member: Dictionary in data.members:
+			if str(member.id) == worker_id:
+				_assign(data, member)
+				return ""
 	var industry: Dictionary = data.economy.industry
 	var sequence: int = int(industry.next_batch)
 	data.stock.ore -= INPUT_ORE
@@ -51,13 +59,21 @@ static func start(data: Dictionary, worker_id: String) -> String:
 		"ore_reserved": INPUT_ORE, "metal_output": OUTPUT_METAL, "progress": 0.0}
 	for member: Dictionary in data.members:
 		if str(member.id) == worker_id:
-			member.order = ORDER
-			member.paused_order = ""
-			member.work = 0.0
-			member.stage = "outbound"
-			member.workplace_id = site(data).id
+			_assign(data, member)
 			break
 	return ""
+
+static func assigned_worker(data: Dictionary) -> String:
+	return str(data.get("economy", {}).get("industry", {}).get("batch", {}).get("worker_id", ""))
+
+static func _assign(data: Dictionary, member: Dictionary) -> void:
+	if member.get("resource_area_id", "") != "": Areas.release(data, member)
+	member.erase("resource_source_id")
+	member.order = ORDER
+	member.paused_order = ""
+	member.work = 0.0
+	member.stage = "return" if member.get("cargo", "") != "" else "outbound"
+	member.workplace_id = site(data).id
 
 static func advance(data: Dictionary, member: Dictionary, delta: float, rate: float, effects: Array) -> void:
 	var industry: Dictionary = data.economy.industry

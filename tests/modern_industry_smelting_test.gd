@@ -3,6 +3,8 @@ extends "res://tests/field_plow_test.gd"
 const Technology = preload("res://world/tribe/medieval_technology.gd")
 const Ledger = preload("res://world/tribe/medieval_storage_ledger.gd")
 const Industry = preload("res://world/tribe/modern_industry.gd")
+const Areas = preload("res://world/tribe/resource_area_model.gd")
+const LocalSources = preload("res://world/tribe/local_resource_source_model.gd")
 const SMELTING_CHECKPOINT: String = "user://modern-industry-smelting.json"
 
 class StateStub extends Node:
@@ -50,6 +52,9 @@ func _run() -> void:
 	legacy.economy.schema = 9
 	legacy.stock.erase("metal")
 	legacy.economy.erase("industry")
+	var loose: Dictionary = LocalSources.candidate(legacy.anchor, 0, 0)
+	_expect(LocalSources.admit(legacy, loose), "Economy 9 could not admit its saved local source")
+	_expect(not Areas.create(legacy, legacy.anchor, 2.0, "wood").is_empty(), "Economy 9 could not create its saved gathering area")
 	var legacy_before: Dictionary = legacy.duplicate(true)
 	_expect(Tribe.validate(legacy, fixture.body, fixture.campaign).is_empty(), "Economy 9 was rejected before migration")
 	_expect(Tribe.Economy.upgrade(legacy), "Economy 9 did not migrate")
@@ -71,6 +76,8 @@ func _run() -> void:
 	_expect(village.economy.stations.has("mine") and village.economy.stations.has("smelter"), "Ordinary construction did not create both M8 workplaces")
 	village.economy.produced.ore = 12
 	village.stock.ore = 12
+	var gathering: String = Areas.create(village, Home.offset_place(village.anchor, Vector3(1, 0, 0)), 2.0, "wood")
+	_expect(not gathering.is_empty() and Areas.assign(village, gathering, [worker]), "Gathering fixture could not assign the future smelter worker")
 	host.selected = [str(worker.id)]
 	host.fail_writes = true
 	var failed_before: Dictionary = village.duplicate(true)
@@ -81,8 +88,14 @@ func _run() -> void:
 	host.fail_writes = false
 	var before_stock: Dictionary = village.stock.duplicate(true)
 	_expect(Industry.start(village, str(worker.id)).is_empty(), "Stored ore could not start a smelting batch")
+	_expect(worker.get("resource_area_id", "") == "" and worker.get("resource_source_id", "") == "" and int(Areas.get_area(village, gathering).workers) == 0, "Smelting assignment retained a gathering binding")
 	Ledger.observe(village, before_stock)
 	_expect(village.stock.ore == 0 and village.stock.metal == 0 and village.economy.technology.storage.withdrawals.ore == 12, "Batch start did not reserve exactly 12 ore once")
+	var reserved: Dictionary = village.economy.industry.batch.duplicate(true)
+	_expect(not host.call("_commit_order", "wait") and village.economy.industry.batch == reserved, "Ordinary reassignment interrupted the reserved smelting batch")
+	worker.order = "wait"
+	worker.erase("workplace_id")
+	_expect(Industry.start(village, str(worker.id)).is_empty() and village.economy.industry.batch == reserved and worker.order == Industry.ORDER, "Interrupted batch could not regain its original worker without a second reservation")
 	before_stock = village.stock.duplicate(true)
 	worker.position = village.economy.stations.smelter.position.duplicate(true)
 	var effects: Array = []
