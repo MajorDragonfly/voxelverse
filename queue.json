@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 418,
+  "revision": 419,
   "paused": false,
   "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 308,
       "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 7707961, Baum 0e0c61a. Auf 53c790a waren Dashboard, Render, Desktop und neun Godot-Jobs grün; nur construction_control_test scheiterte, weil seine Schema-3-Fixture metal/industry enthielt. Der neue Commit hält auch diesen Altstand vorindustriell und normalisiert nach Migration nur diese leeren neuen Felder. Produktcode und spielbarer Schmelzvertrag bleiben unverändert.",
       "blocker": null,
-      "updated_at": "2026-12-11T18:50:40.952Z",
+      "updated_at": "2026-12-11T18:51:33.334Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -198,7 +198,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48840692483",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48840692420/job/150183178980",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48840692420/artifacts/16556604889",
-        "https://github.com/MajorDragonfly/voxelverse/commit/77079619ff464cb4fce52a3f902a102176070ade"
+        "https://github.com/MajorDragonfly/voxelverse/commit/77079619ff464cb4fce52a3f902a102176070ade",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603197",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603147",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603180",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603237"
       ],
       "stages": [
         {
@@ -5819,7 +5823,36 @@
         "test": "Phase 2 and same-settlement Housing/supply are required. Unlock creates no goods or capacity; one real delivery, withdrawal, freight return and arrival are each recorded exactly once; another settlement stays unchanged; save, separate restart and continued movement preserve the ledger."
       },
       "merge_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8",
-      "current_official_runs": [],
+      "current_official_runs": [
+        {
+          "id": 48851603197,
+          "name": "Project dashboard",
+          "status": "queued",
+          "conclusion": null,
+          "head": "77079619ff464cb4fce52a3f902a102176070ade"
+        },
+        {
+          "id": 48851603147,
+          "name": "Godot validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "head": "77079619ff464cb4fce52a3f902a102176070ade"
+        },
+        {
+          "id": 48851603180,
+          "name": "Environment render validation",
+          "status": "queued",
+          "conclusion": null,
+          "head": "77079619ff464cb4fce52a3f902a102176070ade"
+        },
+        {
+          "id": 48851603237,
+          "name": "Desktop export validation",
+          "status": "queued",
+          "conclusion": null,
+          "head": "77079619ff464cb4fce52a3f902a102176070ade"
+        }
+      ],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -5889,7 +5922,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261211T1615Z-474d0ddc",
     "last_handoff_at": "2026-12-11T16:10:09.508Z",
-    "updated_at": "2026-12-11T18:50:40.952Z",
+    "updated_at": "2026-12-11T18:51:33.334Z",
     "last_projection_revision": 408,
     "last_projection_head": "c9cf0be829969e174ae615d3e4ade566b78ff414",
     "last_projection_at": "2026-12-11T16:10:09.508Z",
@@ -5904,5 +5937,5 @@
       "next_step": "PR #308 auf exaktem Head 8e728e3 fortsetzen: Godot-, Environment- und Desktop-Pflichtgate übernehmen. Bei konkretem Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head, main-Basis und gelöste Review-Threads erneut prüfen, exakt mergen und main verifizieren. Danach nächste spielbare M8-Etappe wählen."
     }
   },
-  "updated_at": "2026-12-11T18:50:40.952Z"
+  "updated_at": "2026-12-11T18:51:33.334Z"
 }
