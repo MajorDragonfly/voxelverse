@@ -146,6 +146,8 @@ func _legacy_economy(body: Dictionary, campaign: Dictionary) -> void:
 	data.economy.erase(E.LocalSources.FIELD)
 	data.stock.erase("flint")
 	data.stock.erase("ore")
+	data.stock.erase("metal")
+	data.economy.erase("industry")
 	data.deposits.erase("ore")
 	data.economy.clocks.erase("ore")
 	data.economy.produced.erase("ore")
@@ -162,7 +164,10 @@ func _legacy_economy(body: Dictionary, campaign: Dictionary) -> void:
 	before.deposits["ore"] = {"id": Tribe.Ids.scoped("resource", data.home_group_id, "ore"), "position": data.anchor.duplicate(), "remaining": 0}
 	before.economy.clocks["ore"] = 0.0
 	before.economy.produced["ore"] = 0
-	_expect(data == before and data.stock.flint == 0 and not data.economy.has(E.LocalSources.FIELD) and not Tribe.upgrade(data), "Schema 3 migration lost cargo, time or project identity.")
+	var normalized: Dictionary = data.duplicate(true)
+	normalized.stock.erase("metal")
+	normalized.economy.erase("industry")
+	_expect(normalized == before and data.stock.flint == 0 and data.stock.metal == 0 and not data.economy.has(E.LocalSources.FIELD) and not Tribe.upgrade(data), "Schema 3 migration lost cargo, time or project identity.")
 
 func _far_recovery(body: Dictionary, campaign: Dictionary) -> void:
 	var copy: Dictionary = body.duplicate(true)
