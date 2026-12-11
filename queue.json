@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 420,
+  "revision": 421,
   "paused": false,
   "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
@@ -5883,7 +5883,7 @@
       ]
     }
   ],
-  "last_reported_revision": 408,
+  "last_reported_revision": 420,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -5933,12 +5933,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "codex-hourly-20261211T1615Z-474d0ddc",
-    "last_handoff_at": "2026-12-11T19:45:09.660Z",
-    "updated_at": "2026-12-11T19:45:09.660Z",
-    "last_projection_revision": 408,
-    "last_projection_head": "c9cf0be829969e174ae615d3e4ade566b78ff414",
-    "last_projection_at": "2026-12-11T16:10:09.508Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-11T19:46:19.872Z",
+    "updated_at": "2026-12-11T19:46:19.872Z",
+    "last_projection_revision": 420,
+    "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
+    "last_projection_at": "2026-12-11T19:46:19.872Z",
     "last_intake": {
       "started": "2026-12-11T16:15:17.000Z",
       "pages": 1,
@@ -5950,5 +5950,5 @@
       "next_step": "Ausführungsdienst erneut prüfen. Bei Verfügbarkeit M8-INDUSTRY-03 auf main 101af8d mit fester Basis starten; bei weiterem 502 Blocker belegen und andere unabhängige USER-0007-Arbeit prüfen."
     }
   },
-  "updated_at": "2026-12-11T19:45:09.660Z"
+  "updated_at": "2026-12-11T19:46:19.872Z"
 }
