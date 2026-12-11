@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 400,
+  "revision": 401,
   "paused": false,
   "intake_since_utc": "2026-12-11T15:07:57.000Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 307,
       "checkpoint": "M8 / M8-INDUSTRY-01, PR #307, Head 9191d2a: Spielerpfad Mine → Bergarbeiter → 12 Erz bleibt implementiert. Die vier am Vortag reparierten Altformatprüfungen bestehen nun in Shards 0/5/7. Dashboard 48577702018, Desktop 48577702131 und Environment 48577702204 sind erfolgreich. Godot 48577702149 scheitert ausschließlich in unverändertem field_plow_world_test, Job 149263967604: Kaltstart beginnt nach 313,574 s, bestehendes 420-s-Gesamtlimit endet nach 420,283 s; alle übrigen Godot-Jobs einschließlich Runtime und modern_industry_ore_test sind erfolgreich. Noch keine Integration.",
       "blocker": null,
-      "updated_at": "2026-12-11T15:10:08.945Z",
+      "updated_at": "2026-12-11T15:10:27.567Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1887,7 +1887,9 @@
             "log_sha256": "6dbb7b52cafb4b7de8be5e6e624edc7769d3d082d7ab9e908e893eca516e6646",
             "source_status": "unchanged",
             "first_failure_count": 1,
-            "targeted_retry_count": 0
+            "targeted_retry_count": 1,
+            "retry_requested_at": "2026-12-11T15:10:27.567Z",
+            "retry_status": "requested"
           },
           "tested_tree": null
         }
@@ -5761,5 +5763,5 @@
       "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
     }
   },
-  "updated_at": "2026-12-11T15:10:08.945Z"
+  "updated_at": "2026-12-11T15:10:27.567Z"
 }
