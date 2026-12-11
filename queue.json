@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 411,
+  "revision": 412,
   "paused": false,
   "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-smelting-20261211",
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
-      "head_sha": "8e728e361407d5092ef0c41ec4e113fe9a2f4f5f",
+      "head_sha": "66095f824e81c299d5444228a4949f7f11ed6c07",
       "pr": 308,
-      "checkpoint": "M8 / M8-INDUSTRY-02 bleibt auf PR #308, Head 8e728e3, Baum 65ed20e. Dashboard, Verträge und Runtime sind grün. Godot-Source-Shard 2 meldete einmal fachfremd r32_14_hud_world_test: gewöhnliche Bestätigung nach Layout-Matrix noch durch 'Kehre zuerst mit deiner Kreatur in die geladene Welt zurück' blockiert; nachfolgende Tests bestanden. Originaljob 150110544339 / Run 48821120848 gesichert. Nach Workflow-Abschluss folgt genau ein gezielter Job-Retry; Desktop und Render laufen.",
+      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 66095f8, Baum 38e0108. Der neue Metallvertrag hatte den alten Schema-5-Quellenprüffall unvollständig gemacht; der Test bildet nun einen echten Altstand und prüft Erz-, Mittelalter- und Metallmigration zusammen. r33_05 besteht lokal mit 44 Kontrollen einschließlich Kaltstart. Dashboard ist grün; Godot-, Desktop- und Render-Gates des neuen Heads laufen.",
       "blocker": null,
-      "updated_at": "2026-12-11T16:25:01.593Z",
+      "updated_at": "2026-12-11T16:36:24.306Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -171,7 +171,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821121026",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120889",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120848/job/150110544339",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120848/artifacts/16544595668"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48821120848/artifacts/16544595668",
+        "https://github.com/MajorDragonfly/voxelverse/commit/66095f824e81c299d5444228a4949f7f11ed6c07",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48826372198",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48826372273",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48826372497",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48826372695"
       ],
       "stages": [
         {
@@ -1926,34 +1931,34 @@
           "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
           "branch": "feature/m8-industry-smelting-20261211",
           "test": "Phase 2, Housing, Storage, Mine und 12 transportierte Erz voraussetzen; Schmelzhütte bauen; Start bucht einmal 12 Erz Entnahme; Teilfortschritt speichern und in separatem Prozess fortsetzen; Abschluss liefert genau 6 Metall; zweite Siedlung unverändert; Speicherfehler rollt Erz, Batch und Lagerbuch zurück; Schema-9-Migration bleibt leer.",
-          "next": "Lauf 48821120848 abschließen lassen, genau Job 150110544339 einmal gezielt wiederholen; parallel Desktop/Render übernehmen. Bei vier Erfolgen exakten Head mergen und main verifizieren.",
-          "head_sha": "8e728e361407d5092ef0c41ec4e113fe9a2f4f5f",
-          "tested_tree": "65ed20e5b49e74a844d7d9f30f6f6b0ee30747bd",
-          "validation": "Drei Reviewbefunde gelöst. Fokus-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; 318/318 registriert, Kaltstart und Save-Rollback belegt. Erster Gatefehler war ausschließlich stale de.po und ist durch deterministische Katalogregeneration repariert.",
+          "next": "Die vier offiziellen Gates des exakten Heads 66095f8 übernehmen; bei Erfolg exakten Head mergen und main verifizieren.",
+          "head_sha": "66095f824e81c299d5444228a4949f7f11ed6c07",
+          "tested_tree": "38e010864bf9013e1ed8165a4a86b8eef2a15d3b",
+          "validation": "Drei Reviewbefunde gelöst. Hütten-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; 318/318 registriert, Kaltstart und Save-Rollback belegt. Nach CI-Befund bildet r33_05 den Schema-5-Altstand ohne spätere Metallfelder und vergleicht die vollständige Migration; lokal 44 Kontrollen und separater Prozess erfolgreich. Vollgates des neuen Heads laufen.",
           "review_threads_resolved": 3,
           "official_runs": [
             {
-              "id": 48821120935,
+              "id": 48826372198,
               "name": "Project dashboard",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 48821120848,
+              "id": 48826372273,
               "name": "Godot validation",
-              "status": "in_progress",
+              "status": "pending",
               "conclusion": null
             },
             {
-              "id": 48821120889,
+              "id": 48826372497,
               "name": "Environment render validation",
-              "status": "in_progress",
+              "status": "queued",
               "conclusion": null
             },
             {
-              "id": 48821121026,
+              "id": 48826372695,
               "name": "Desktop export validation",
-              "status": "in_progress",
+              "status": "queued",
               "conclusion": null
             }
           ],
@@ -1963,16 +1968,27 @@
             "fingerprint": "Localization catalog check failed: stale resource de.po",
             "repair": "Regenerated de.po and en.po; local validation contracts passed 318 tests, 18 contracts."
           },
-          "current_failure": {
-            "run": 48821120848,
-            "job": 150110544339,
-            "artifact": 16544595668,
-            "test": "r32_14_hud_world_test",
-            "fingerprint": "Ordinary confirmation is unavailable after the layout matrix: return to loaded world blocker",
-            "first_failure_count": 1,
-            "targeted_retry_count": 0,
-            "retry_status": "waiting_workflow_completion"
-          }
+          "repaired_failures": [
+            {
+              "run": 48821120848,
+              "job": 150110544339,
+              "artifact": 16544595668,
+              "test": "r32_14_hud_world_test",
+              "fingerprint": "Ordinary confirmation is unavailable after the layout matrix: return to loaded world blocker",
+              "first_failure_count": 1,
+              "targeted_retry_count": 0,
+              "retry_status": "waiting_workflow_completion",
+              "resolution": "Superseded by corrected head 66095f8; new full gate run started."
+            },
+            {
+              "run": 48821120848,
+              "job": 150110544257,
+              "artifact": 16543139728,
+              "test": "r33_05_local_sources_test",
+              "fingerprint": "Old schema 5 with paused cargo rejected",
+              "resolution": "Fixed legacy fixture to strip and re-add schema-10 metal/industry; local 44-check cold-process test passed on tree 38e0108."
+            }
+          ]
         }
       ],
       "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
