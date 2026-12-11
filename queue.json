@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 409,
+  "revision": 410,
   "paused": false,
-  "intake_since_utc": "2026-12-11T15:07:57.000Z",
+  "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5815,14 +5815,14 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-hourly-20261211T1615Z-474d0ddc",
     "last_handoff_at": "2026-12-11T16:10:09.508Z",
-    "updated_at": "2026-12-11T16:10:09.508Z",
+    "updated_at": "2026-12-11T16:15:58.841Z",
     "last_projection_revision": 408,
     "last_projection_head": "c9cf0be829969e174ae615d3e4ade566b78ff414",
     "last_projection_at": "2026-12-11T16:10:09.508Z",
     "last_intake": {
-      "started": "2026-12-10T15:10:12.709Z",
+      "started": "2026-12-11T16:15:17.000Z",
       "pages": 1,
       "changed": 2,
       "eligible": 0
@@ -5832,5 +5832,5 @@
       "next_step": "PR #308 auf exaktem Head 8e728e3 fortsetzen: Godot-, Environment- und Desktop-Pflichtgate übernehmen. Bei konkretem Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head, main-Basis und gelöste Review-Threads erneut prüfen, exakt mergen und main verifizieren. Danach nächste spielbare M8-Etappe wählen."
     }
   },
-  "updated_at": "2026-12-11T16:10:09.508Z"
+  "updated_at": "2026-12-11T16:15:58.841Z"
 }
