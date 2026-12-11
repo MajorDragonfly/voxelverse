@@ -84,6 +84,8 @@ func _run() -> void:
 	var housing_legacy: Dictionary = expected.duplicate(true)
 	var legacy_village: Dictionary = BodyRegistry.active(housing_legacy.game_state).tribe
 	legacy_village.stock.erase("ore")
+	legacy_village.stock.erase("metal")
+	legacy_village.economy.erase("industry")
 	legacy_village.deposits.erase("ore")
 	legacy_village.economy.clocks.erase("ore")
 	legacy_village.economy.produced.erase("ore")
@@ -101,7 +103,7 @@ func _run() -> void:
 	var migrated_village: Dictionary = state.get_current_body_record().tribe
 	_expect(migrated_village.economy.schema == Tribe.Economy.SCHEMA and migrated_village.economy.technology.schema == Technology.SCHEMA, "Housing checkpoint did not reach the Storage migration")
 	_expect(Technology.unlocked(migrated_village) and not Technology.unlocked(migrated_village, Technology.STORAGE), "Housing migration lost its receipt or invented Storage")
-	_expect(migrated_village.stock == legacy_stock.merged({"ore": 0}) and migrated_village.economy.technology.storage.is_empty(), "Housing migration changed stock or invented ledger history")
+	_expect(migrated_village.stock == legacy_stock.merged({"ore": 0, "metal": 0}) and migrated_village.economy.technology.storage.is_empty(), "Housing migration changed stock or invented ledger history")
 	_expect(Atomic.write(SAVE, expected, false) == OK and saves.load_now(), "Could not restore the current participant checkpoint")
 	# Independent list: removing a registration must make this check fail.
 	for field in ["village_simulation", "visit", "home_group", "legacy_population", "wildlife_foraging", "wildlife_drinking",
