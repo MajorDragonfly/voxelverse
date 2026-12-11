@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 414,
+  "revision": 415,
   "paused": false,
   "intake_since_utc": "2026-12-11T16:15:17.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-smelting-20261211",
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
-      "head_sha": "70027fbe04679c0fc297c0ee9baa4cd5bd2f63e4",
+      "head_sha": "53c790a924d2660e4111fdc2758efe6a67e6f92b",
       "pr": 308,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 70027fb, Baum 7c1f88b. Nach zwei belegten Schema-10-Fixturefehlern wurden zusätzlich alle drei weiteren vor Upgrade tatsächlich validierten Altstände (Eier/Milch Schema 1, Mittelalterlager Schema 7, Save-Participants Schema 7) auf echte Vor-Metallzustände korrigiert. Der spielbare Schmelztest war auf 66095f8 offiziell grün; die vier Vollgates des konsolidierten Heads laufen.",
+      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 53c790a, Baum 4c275af. Dashboard und Render waren auf 70027fb grün; Godot-Job 150157699956 belegte noch eine unechte Schema-6-Wohnungsfixture. Die Fixture entfernt nun vor der Migration auch metal/industry; Produktcode und spielbarer Schmelzvertrag sind unverändert. Vier aktuelle Vollgates des neuen Heads laufen.",
       "blocker": null,
-      "updated_at": "2026-12-11T17:16:50.395Z",
+      "updated_at": "2026-12-11T17:51:11.827Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -188,7 +188,10 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315036",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315040",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315064",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315442"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315442",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315040/job/150157699956",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/48834315040/artifacts/16552803132",
+        "https://github.com/MajorDragonfly/voxelverse/commit/53c790a924d2660e4111fdc2758efe6a67e6f92b"
       ],
       "stages": [
         {
@@ -1943,10 +1946,10 @@
           "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
           "branch": "feature/m8-industry-smelting-20261211",
           "test": "Phase 2, Housing, Storage, Mine und 12 transportierte Erz voraussetzen; Schmelzhütte bauen; Start bucht einmal 12 Erz Entnahme; Teilfortschritt speichern und in separatem Prozess fortsetzen; Abschluss liefert genau 6 Metall; zweite Siedlung unverändert; Speicherfehler rollt Erz, Batch und Lagerbuch zurück; Schema-9-Migration bleibt leer.",
-          "next": "Die vier offiziellen Gates des exakten Heads 70027fb übernehmen; bei Erfolg exakten Head mergen und main verifizieren.",
-          "head_sha": "70027fbe04679c0fc297c0ee9baa4cd5bd2f63e4",
+          "next": "Vier exakte Gates auf 53c790a übernehmen; bei Erfolg Head, main-Basis und Review-Threads prüfen, exakt mergen und main verifizieren.",
+          "head_sha": "53c790a924d2660e4111fdc2758efe6a67e6f92b",
           "tested_tree": "38e010864bf9013e1ed8165a4a86b8eef2a15d3b",
-          "validation": "Drei Reviewbefunde gelöst. Hütten-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; Schmelztest, korrigierter r33_05, HUD, Dashboard und Render waren auf Head 66095f8 grün. Nach Originalfehlern in zwei weiteren Altfixtures wurden sämtliche vor Migration tatsächlich validierten Economy-Altstände auf das Schema-10-Feldset geprüft und fünf Fixtures korrigiert. Konsolidierter Head 70027fb ist noch ungeprüft; neue Vollgates laufen.",
+          "validation": "Spielbarer Schmelzvertrag zuvor offiziell grün. Aktueller Reparaturhead korrigiert nur die belegte Schema-6-Fixture; neue vier Vollgates laufen.",
           "review_threads_resolved": 3,
           "official_runs": [
             {
@@ -2001,7 +2004,7 @@
               "resolution": "Fixed legacy fixture to strip and re-add schema-10 metal/industry; local 44-check cold-process test passed on tree 38e0108."
             }
           ],
-          "current_tree": "7c1f88b9134cd3d5912f7ce1a8167657ca65c526",
+          "current_tree": "4c275af5396cfacc9de9aaa33733dfb7685feeee",
           "current_failure": {
             "run": 48826372273,
             "job": 150133214598,
@@ -5478,22 +5481,16 @@
       },
       "ci_failure_current": {
         "schema": 1,
-        "observed_at": "2026-12-02T14:45:01Z",
-        "pr": 303,
-        "head": "2674b1edbafa3d85dab6feee55005ef985702e8f",
-        "merge_ref": "1852a0cfd0cb6fd485d6ec79bdbd0112c63a6d83",
-        "workflow": 46899153608,
-        "job": 143524474942,
-        "artifact": 15618045441,
-        "artifact_zip_sha256": "3b39860f0a7855bb954567f06625a44f650b1a4708c095c14be8745eff9cd1bc",
-        "fingerprint": "Python tempfile cleanup OSError Directory not empty at regions/blobs after source shard 6; product test failure not shown; orphan Godot terminated during post-job cleanup.",
-        "original": "history/USER-0007/m7-epoch-entry/ci303-source6-cleanup-original.log",
-        "retry": {
-          "count": 1,
-          "status": "requested",
-          "requested_at": "2026-12-02T14:55:12Z",
-          "job": 143524474942
-        }
+        "observed_at": "2026-12-11T17:51:11.827Z",
+        "pr": 308,
+        "head": "70027fbe04679c0fc297c0ee9baa4cd5bd2f63e4",
+        "workflow": 48834315040,
+        "job": 150157699956,
+        "artifact": 16552803132,
+        "artifact_zip_sha256": "6cc8700cc88866d7a791b2c65d896327b485158e32b482e603b10b25096e1891",
+        "fingerprint": "medieval_housing_technology_test: Schema-6 collection fixture retained post-schema-10 metal/industry fields; migration normalization comparison failed for both settlements.",
+        "repair_commit": "53c790a924d2660e4111fdc2758efe6a67e6f92b",
+        "retry_count": 0
       },
       "integration_progress": {
         "pr301": {
@@ -5869,7 +5866,7 @@
     "resume_on_new_request": true,
     "owner": "codex-hourly-20261211T1615Z-474d0ddc",
     "last_handoff_at": "2026-12-11T16:10:09.508Z",
-    "updated_at": "2026-12-11T16:15:58.841Z",
+    "updated_at": "2026-12-11T17:51:11.827Z",
     "last_projection_revision": 408,
     "last_projection_head": "c9cf0be829969e174ae615d3e4ade566b78ff414",
     "last_projection_at": "2026-12-11T16:10:09.508Z",
@@ -5884,5 +5881,5 @@
       "next_step": "PR #308 auf exaktem Head 8e728e3 fortsetzen: Godot-, Environment- und Desktop-Pflichtgate übernehmen. Bei konkretem Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head, main-Basis und gelöste Review-Threads erneut prüfen, exakt mergen und main verifizieren. Danach nächste spielbare M8-Etappe wählen."
     }
   },
-  "updated_at": "2026-12-11T16:25:01.593Z"
+  "updated_at": "2026-12-11T17:51:11.827Z"
 }
