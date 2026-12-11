@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 408,
+  "revision": 409,
   "paused": false,
   "intake_since_utc": "2026-12-11T15:07:57.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
       "head_sha": "8e728e361407d5092ef0c41ec4e113fe9a2f4f5f",
       "pr": 308,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 8e728e3, Baum 65ed20e veröffentlicht. Drei Reviewbefunde sind behoben und aufgelöst. Der erste exakte Godot-Gate-Lauf 48820726312 belegte ausschließlich einen veralteten de.po-Katalog; beide Kataloge wurden deterministisch regeneriert, der lokale Vertragscheck besteht 318/318 Tests und 18 Verträge. Fokus-, Erz- und Schema-Prüfung, separater Neustart und Save-Rollback bleiben erfolgreich; vier neue Pflichtgates laufen auf dem exakten Reparatur-Head.",
+      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 8e728e3, Baum 65ed20e veröffentlicht. Drei Reviewbefunde sind behoben und aufgelöst. Fokus-, Erz-, Schema- und Vertragsprüfung lokal erfolgreich; 318/318 registriert, Kaltstart und Save-Rollback belegt. Der Übersetzungskatalogfehler des ersten Gate-Laufs ist repariert. Auf dem exakten Reparatur-Head ist das Dashboard grün; Godot-, Environment- und Desktop-Gates warten auf Runner.",
       "blocker": null,
-      "updated_at": "2026-12-11T16:06:47.829Z",
+      "updated_at": "2026-12-11T16:10:09.508Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1933,19 +1933,19 @@
             {
               "id": 48821120935,
               "name": "Project dashboard",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "id": 48821120848,
               "name": "Godot validation",
-              "status": "in_progress",
+              "status": "queued",
               "conclusion": null
             },
             {
               "id": 48821120889,
               "name": "Environment render validation",
-              "status": "pending",
+              "status": "queued",
               "conclusion": null
             },
             {
@@ -5765,7 +5765,7 @@
       "merge_sha": "1e96e86e7e960d3b4e7428ac211fa812b04b4bb8"
     }
   ],
-  "last_reported_revision": 381,
+  "last_reported_revision": 408,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -5815,12 +5815,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "codex-hourly-20261210T1508Z-474d0ddc",
-    "last_handoff_at": "2026-12-09T15:28:06.068Z",
-    "updated_at": "2026-12-10T15:10:12.709Z",
-    "last_projection_revision": 381,
-    "last_projection_head": "3caea8a96ea670ffcda72e01e4220c243146d726",
-    "last_projection_at": "2026-12-07T15:12:38.319Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-11T16:10:09.508Z",
+    "updated_at": "2026-12-11T16:10:09.508Z",
+    "last_projection_revision": 408,
+    "last_projection_head": "c9cf0be829969e174ae615d3e4ade566b78ff414",
+    "last_projection_at": "2026-12-11T16:10:09.508Z",
     "last_intake": {
       "started": "2026-12-10T15:10:12.709Z",
       "pages": 1,
@@ -5828,9 +5828,9 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-09T15:28:06.068Z",
-      "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
+      "at": "2026-12-11T16:10:09.508Z",
+      "next_step": "PR #308 auf exaktem Head 8e728e3 fortsetzen: Godot-, Environment- und Desktop-Pflichtgate übernehmen. Bei konkretem Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head, main-Basis und gelöste Review-Threads erneut prüfen, exakt mergen und main verifizieren. Danach nächste spielbare M8-Etappe wählen."
     }
   },
-  "updated_at": "2026-12-11T16:06:47.829Z"
+  "updated_at": "2026-12-11T16:10:09.508Z"
 }
