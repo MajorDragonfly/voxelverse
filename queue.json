@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 404,
+  "revision": 405,
   "paused": false,
   "intake_since_utc": "2026-12-11T15:07:57.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-industry-smelting-20261211",
       "basis_sha": "58cc996e46576c2ec5a5929a2a67a31aff4683d4",
-      "head_sha": "677a55fd22d8d420ac8336dba184904dfb41bd6f",
-      "pr": null,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist als überprüfbarer Branch-Commit 677a55f veröffentlicht: reguläre Schmelzhütte, einmalige Reservierung 12 Erz, gespeicherter Arbeitsfortschritt und einmalige Ausgabe 6 Metall. Fokusprüfungen modern_industry_smelting_test (inkl. separatem Prozess und Save-Rollback), modern_industry_ore_test und tribal_economy_current_schema_test lokal erfolgreich; vollständige Pflichtgates noch ausstehend.",
+      "head_sha": "371c603f47f107b4bff60fb2c0aee04049394e5d",
+      "pr": 308,
+      "checkpoint": "M8 / M8-INDUSTRY-02 ist auf PR #308, Head 371c603, Baum ca2c5c8 veröffentlicht. Der Remote-Baum stimmt exakt mit dem lokal getesteten Baum überein: reguläre Schmelzhütte, einmalige Reservierung 12 Erz, gespeicherter Arbeitsfortschritt und einmalige Ausgabe 6 Metall. Fokusprüfungen einschließlich separatem Prozess und Save-Rollback erfolgreich; vier offizielle Pflichtgates laufen.",
       "blocker": null,
-      "updated_at": "2026-12-11T15:58:01.549Z",
+      "updated_at": "2026-12-11T15:59:54.351Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -157,7 +157,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501346",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501541",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48335501471",
-        "https://github.com/MajorDragonfly/voxelverse/commit/677a55fd22d8d420ac8336dba184904dfb41bd6f"
+        "https://github.com/MajorDragonfly/voxelverse/commit/371c603f47f107b4bff60fb2c0aee04049394e5d",
+        "https://github.com/MajorDragonfly/voxelverse/pull/308"
       ],
       "stages": [
         {
