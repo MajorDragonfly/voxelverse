@@ -385,6 +385,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 		if member.get("cargo_source_id", "") != "":
 			var resource: String = str(LocalSources.get_source(data, member.cargo_source_id).get("resource_id", ""))
 			for key: String in e.stations:
+				if station_kind(key) in PROCESSORS: continue
 				if station_source(data, key).id == member.cargo_source_id: resource = STATIONS[station_kind(key)]
 			for key: String in data.deposits:
 				if data.deposits[key].id == member.cargo_source_id: resource = key
