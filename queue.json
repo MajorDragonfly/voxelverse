@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 398,
+  "revision": 399,
   "paused": false,
-  "intake_since_utc": "2026-12-10T15:10:12.709Z",
+  "intake_since_utc": "2026-12-11T15:07:57.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5786,5 +5786,5 @@
       "next_step": "Die drei eingereihten Pflichtgates auf Head 7809ce0 übernehmen. Bei Fehler Originalbeleg diagnostizieren und reparieren; bei vier aktuellen Erfolgen Head, Branch und Review-Threads erneut prüfen, PR #307 exakt mergen und main verifizieren. Danach M8-INDUSTRY-02: 12 Erz zu 6 Metall schmelzen."
     }
   },
-  "updated_at": "2026-12-10T15:22:29.132Z"
+  "updated_at": "2026-12-11T15:09:33.786Z"
 }
