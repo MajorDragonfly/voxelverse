@@ -12,7 +12,7 @@ const ORDER_SYMBOLS := {
 	"feed": "food", "wait": "pause", "resume": "play", "water": "water",
 	"provision": "food", "drink": "water", "well": "water", "forester": "wood",
 	"quarry": "stone", "fiberbed": "leaf", "fiber": "fiber", "milk": "milk",
-	"ore": "stone", "mine": "stone",
+	"ore": "stone", "mine": "stone", "smelter": "tools", "smelt": "tools",
 	"pen": "house", "laying_site": "nest", "tend": "creature", "eggs": "egg",
 }
 const Economy = preload("res://world/tribe/village_economy.gd")
@@ -303,12 +303,12 @@ func _build() -> void:
 	_buttons["cultivate"].tooltip_text = Text.text("FIELD_HINT")
 	var workplaces := HFlowContainer.new()
 	_work_page.add_child(workplaces)
-	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "mine", "fiber", "milk", "ore"]
+	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "mine", "smelter", "fiber", "milk", "ore", "smelt"]
 	for order: String in station_titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
 		button.name = "Order_" + order
-		button.tooltip_text = Text.text("TRIBE_STATION_HINT") if order in Economy.STATIONS else Text.text("TRIBE_TRANSPORT_HINT")
+		button.tooltip_text = Text.text("TRIBE_STATION_HINT") if order in Economy.BUILDINGS else Text.text("TRIBE_TRANSPORT_HINT")
 		workplaces.add_child(button)
 		button.pressed.connect(func() -> void: controller.issue_order(order))
 		_buttons[order] = button
@@ -695,18 +695,27 @@ func refresh() -> void:
 			_show_resident_detail(data, member, activity)
 	for order: String in _buttons:
 		_buttons[order].disabled = controller.selected.is_empty() or get_tree().paused
-		if order in Economy.STATIONS and Economy.next_station(data, order).is_empty(): _buttons[order].disabled = true
+		if order in Economy.BUILDINGS and Economy.next_station(data, order).is_empty(): _buttons[order].disabled = true
 	var ore_available: bool = int(get_node("/root/GameState").current_phase) == 2 and Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
 	_buttons["mine"].visible = int(get_node("/root/GameState").current_phase) == 2
 	_buttons["ore"].visible = int(get_node("/root/GameState").current_phase) == 2
+	_buttons["smelter"].visible = int(get_node("/root/GameState").current_phase) == 2
+	_buttons["smelt"].visible = int(get_node("/root/GameState").current_phase) == 2
 	if not ore_available:
 		_buttons["mine"].disabled = true
 		_buttons["ore"].disabled = true
+		_buttons["smelter"].disabled = true
+		_buttons["smelt"].disabled = true
 		_buttons["mine"].tooltip_text = Text.text("M8_MINE_LOCKED")
 		_buttons["ore"].tooltip_text = Text.text("M8_MINE_LOCKED")
+		_buttons["smelter"].tooltip_text = Text.text("M8_MINE_LOCKED")
+		_buttons["smelt"].tooltip_text = Text.text("M8_MINE_LOCKED")
 	else:
 		_buttons["mine"].tooltip_text = Text.text("TRIBE_STATION_HINT")
 		_buttons["ore"].tooltip_text = Text.text("TRIBE_TRANSPORT_HINT")
+		_buttons["smelter"].tooltip_text = Text.text("TRIBE_STATION_HINT")
+		_buttons["smelt"].tooltip_text = Text.text("M8_SMELT_HINT")
+		_buttons["smelt"].disabled = _buttons["smelt"].disabled or data.economy.stations.get("smelter", {}).is_empty() or not data.economy.industry.batch.is_empty() or int(data.stock.ore) < 12 or int(data.stock.metal) > 42 or controller.selected.size() != 1
 	_workplaces.refresh(data)
 	_buttons["milk"].visible = not data["economy"]["receipts"].is_empty()
 	# Hidden detail pages do not need to scan/validate the animal registry five

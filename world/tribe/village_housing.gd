@@ -66,7 +66,7 @@ static func supplied(project: Dictionary) -> bool:
 	return true
 
 static func material_project(project: Dictionary) -> bool:
-	return project.get("kind") == Path.KIND or project.get("kind") == Plow.KIND or (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.STATIONS and project.has("station_key"))
+	return project.get("kind") == Path.KIND or project.get("kind") == Plow.KIND or (project.get("kind") == "tool" and project.has("tool_recipe")) or project.get("kind", "") in BUILDS or (project.get("kind", "") in Economy.BUILDINGS and project.has("station_key"))
 
 static func construction_costs(project: Dictionary) -> Dictionary:
 	if project.get("kind") == Path.KIND: return Path.recipe().inputs

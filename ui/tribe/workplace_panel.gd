@@ -25,6 +25,7 @@ func refresh(data: Dictionary) -> void:
 			_rows[identity].queue_free()
 			_rows.erase(identity)
 	for key: String in stations:
+		if Economy.station_kind(key) in Economy.PROCESSORS: continue
 		var site: Dictionary = stations[key]
 		if not _rows.has(site.id):
 			var button := Style.button("")

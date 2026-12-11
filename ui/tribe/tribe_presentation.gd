@@ -8,6 +8,8 @@ const ORDERS := {
 	"flint": "TRIBE_ORDER_FLINT",
 	"ore": "TRIBE_ORDER_ORE",
 	"mine": "TRIBE_ORDER_MINE",
+	"smelter": "TRIBE_ORDER_SMELTER",
+	"smelt": "TRIBE_ORDER_SMELT",
 	"wood": "TRIBE_ORDER_WOOD",
 	"stone": "TRIBE_ORDER_STONE",
 	"food": "TRIBE_ORDER_FOOD",
@@ -51,6 +53,7 @@ const JOBS := {
 const RESOURCES := {
 	"flint": "TRIBE_RESOURCE_FLINT",
 	"ore": "TRIBE_RESOURCE_ORE",
+	"metal": "TRIBE_RESOURCE_METAL",
 	"wood": "TRIBE_RESOURCE_WOOD",
 	"stone": "TRIBE_RESOURCE_STONE",
 	"food": "TRIBE_RESOURCE_FOOD",
@@ -67,6 +70,8 @@ const ACTIVITIES := {
 	"wood": "TRIBE_ACTIVITY_WOOD",
 	"ore": "TRIBE_ACTIVITY_ORE",
 	"mine": "TRIBE_ACTIVITY_MINE",
+	"smelter": "TRIBE_ACTIVITY_SMELTER",
+	"smelt": "TRIBE_ACTIVITY_SMELT",
 	"stone": "TRIBE_ACTIVITY_STONE",
 	"food": "TRIBE_ACTIVITY_FOOD",
 	"tool": "TRIBE_ACTIVITY_TOOL",
@@ -104,7 +109,8 @@ const PROJECTS := {
 	"forester": "TRIBE_PROJECT_FORESTER",
 	"quarry": "TRIBE_PROJECT_QUARRY",
 	"fiberbed": "TRIBE_PROJECT_FIBERBED",
-	"mine": "TRIBE_PROJECT_MINE"
+	"mine": "TRIBE_PROJECT_MINE",
+	"smelter": "TRIBE_PROJECT_SMELTER"
 }
 const LEGACY := {
 	"Führe ein passendes gezähmtes Tier hierher und ordne es zu.": "HUSBANDRY_NEED_ANIMAL",

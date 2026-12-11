@@ -5,6 +5,7 @@ const Model = preload("res://world/tribe/tribe_state.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
+const Industry = preload("res://world/tribe/modern_industry.gd")
 
 static func effective_order(data: Dictionary, member: Dictionary) -> String:
 	return str(data["project"].get("kind", "build")) if member["order"] == "build" else str(member["order"])
@@ -16,7 +17,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	# completion can also reset other workers and invalidate all far routes.
 	var order: String = effective_order(data, member)
 	var building: bool = not data.project.is_empty() and data.project.kind == order \
-		and (order in Model.COSTS or order in Economy.STATIONS or order in Housing.BUILDS or order == Model.Field.Plow.KIND or order == Model.Path.KIND)
+		and (order in Model.COSTS or order in Economy.BUILDINGS or order in Housing.BUILDS or order == Model.Field.Plow.KIND or order == Model.Path.KIND)
 	var recovering: bool = Model.Construction.state(data.project) == "recovering" and member.construction_id != ""
 	var before: Dictionary = data.duplicate()
 	before.members = data.members.duplicate()
@@ -30,6 +31,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	if Model.Path.active(data): before[Model.Path.FIELD] = data[Model.Path.FIELD].duplicate(true)
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
+	if data.economy.has("industry"): before.economy.industry = data.economy.industry.duplicate(true)
 	if data.economy.has(Economy.LocalSources.FIELD):
 		before.economy[Economy.LocalSources.FIELD] = data.economy[Economy.LocalSources.FIELD].duplicate(true)
 	if member.get("resource_area_id", "") != "":
@@ -84,6 +86,7 @@ static func target(data: Dictionary, member: Dictionary) -> Variant:
 	if order == "wait": return member.position
 	if member.construction_id != "": return data.anchor if Model.Construction.state(data.project) == "recovering" else data.project.entrance
 	if member.cargo != "" or member.stage in ["meal", "drink"]: return data.anchor
+	if order == Industry.ORDER: return Industry.target(data)
 	if Economy.Resources.uses_batches(order):
 		var batch: Dictionary = Economy.pickup(data, order)
 		return batch.position if not batch.is_empty() and not Economy.at_target(data, member, order) else data.anchor
@@ -156,7 +159,9 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		member["stage"] = "outbound"
 		effects.append({"kind": "changed"})
 		return
-	if order == "cultivate":
+	if order == Industry.ORDER:
+		Industry.advance(data, member, delta, rate, effects)
+	elif order == "cultivate":
 		Model.Field.advance(data, member, delta, rate, effects)
 	elif order == "tend":
 		effects.append({"kind": "care_pickup"})
@@ -185,7 +190,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		if eat(data, member, effects) if order == "feed" else drink(data, member, effects):
 			effects.append({"kind": "changed"})
 		member["order"] = "wait"
-	elif order in Model.COSTS or order in Economy.STATIONS or order == Model.Field.Plow.KIND or order == Model.Path.KIND:
+	elif order in Model.COSTS or order in Economy.BUILDINGS or order == Model.Field.Plow.KIND or order == Model.Path.KIND:
 		var project: Dictionary = data["project"]
 		if project.is_empty() or project["kind"] != order:
 			if member["order"] != "build":
@@ -225,7 +230,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 				var p: Dictionary = Housing.site(data, order, project["position"], data["husbandry"]["pens"].size())
 				p.merge({"animal_id": "", "food": 0.0, "water": 0.0})
 				data["husbandry"]["pens"].append(p)
-			elif order in Economy.STATIONS:
+			elif order in Economy.BUILDINGS:
 				Economy.complete_station(data, project)
 			else:
 				data[{"tool": "tools", "hut": "huts", "garden": "garden"}[order]] += 1

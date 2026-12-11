@@ -199,7 +199,8 @@ func refresh_visuals() -> void:
 		var stations: Array = []
 		for key: String in data.economy.stations:
 			var site: Dictionary = data.economy.stations[key]
-			stations.append([site.id, site.position, Collection.Economy.station_source(data, key).remaining])
+			var ready: int = 0 if Collection.Economy.station_kind(key) in Collection.Economy.PROCESSORS else int(Collection.Economy.station_source(data, key).remaining)
+			stations.append([site.id, site.position, ready])
 		# Partial production clocks are not visible geometry. Only publish changes
 		# to location, identity or the actual ready amount for either instance.
 		var signature: String = JSON.stringify([data.stock, data.project, stations, data.housing.homes, data.husbandry.pens])

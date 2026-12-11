@@ -86,7 +86,7 @@ func rebuild(data: Dictionary) -> void:
 	_label(center + Vector3(0, 2.8, 0), {"key": "VILLAGE_WORLD_CENTER"}, Color("ead19a"))
 	var sources: Dictionary = data.deposits.duplicate()
 	for key: String in data.economy.stations:
-		if key not in Economy.STATIONS: sources[key] = data.economy.stations[key]
+		if key not in Economy.STATIONS and Economy.station_kind(key) not in Economy.PROCESSORS: sources[key] = data.economy.stations[key]
 	for source_key: String in sources:
 		var kind: String = source_key if data.deposits.has(source_key) else str(Economy.STATIONS[Economy.station_kind(source_key)])
 		if kind in ["water", "fiber"] and not data["economy"]["stations"].has("well" if kind == "water" else "fiberbed"):
@@ -127,7 +127,12 @@ func rebuild(data: Dictionary) -> void:
 				else:
 					_box(location + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("6b5b45"))
 		_label(location + Vector3(0, 2.3, 0), {"key": "VILLAGE_WORLD_COUNT", "values": {"name": title, "count": amount}}, Color("c6dec7"))
-	if not data["project"].is_empty() and data["project"]["kind"] in Economy.STATIONS:
+	if data.economy.stations.has("smelter"):
+		var smelter: Vector3 = Home.vector(data.economy.stations.smelter.position)
+		_box(smelter + Vector3(0, 0.55, 0), Vector3(2.1, 1.1, 2.1), Color("6f7276"))
+		_box(smelter + Vector3(0.65, 1.55, 0), Vector3(0.45, 2.0, 0.45), Color("4d5155"))
+		_label(smelter + Vector3(0, 2.9, 0), {"key": "TRIBE_PROJECT_SMELTER"}, Color("d7dce0"))
+	if not data["project"].is_empty() and data["project"]["kind"] in Economy.BUILDINGS:
 		var site: Vector3 = Home.vector(data["project"]["position"])
 		_box(site + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("b6a46a"))
 		_label(site + Vector3(0, 2.3, 0), _construction_caption(data.project), Color("edd5a8"))
