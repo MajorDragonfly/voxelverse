@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 433,
+  "revision": 434,
   "paused": false,
-  "intake_since_utc": "2026-12-12T15:07:00.000Z",
+  "intake_since_utc": "2026-12-12T17:33:27.571Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
       "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-12T17:32:30.978Z",
+      "updated_at": "2026-12-12T17:33:51.155Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2058,7 +2058,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
+      "next_step": "PT12-SAVE-HUD · Speicherpausen beheben und Spieloberfläche klarer und kompakter gestalten. #310 und Energie unverändert sichern.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5997,6 +5997,17 @@
             "repair_commit": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a"
           }
         ]
+      },
+      "playtest_dec12": {
+        "id": "PT12-SAVE-HUD",
+        "source_comment_id": 7656405492,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7656405492",
+        "request": "<!-- voxelverse-task-request:v1 -->\n**USER-0007 · Spieltest vom 12.12.2026 · Speicherpausen, Spielfluss und HUD**  \nLars meldet im Windows-Build von main `05b126ddc1d05f50baf935399b31956e6be9205e` bei jedem Speichern einen deutlichen Ruckler. Das Spielen wirkt insgesamt hakelig und die Oberfläche entspricht noch nicht dem gewünschten Niveau. Diese Rückmeldung als konkrete Korrektur des laufenden Gesamtauftrags bei der nächsten freien Etappe vor weiterem Funktionsausbau behandeln. Laufende Arbeit sicher erhalten. Die separate Referenzmessung USER-0005 bleibt erhalten.\n\n1. Zuerst Speicherpausen im regulären Spiel beheben. Automatisches und manuelles Speichern während Bewegung mit derselben Szene und gleichem Spielstand vor und nach der Änderung messen. Längste Frames und Zeitanteile von Zustandsaufnahme, Serialisierung und Schreiben ausweisen. Ziel ist eine flüssig reagierende Kamera und Steuerung auch beim Speichern. Keine Speicheranlässe streichen. Vollständigkeit, Backup, korrekte Rückmeldung, Fehlerbehandlung, Speichern beim Beenden, Neustart, Kompatibilität und Schutz neuerer Spielstände erhalten.\n2. Spielfluss und visuelle Qualität direkt im vorhandenen Voxelverse verbessern. Als Orientierung dienen die leicht erfassbare Bedienung und Proportionen etablierter Evolutionsspiele wie Spore. Eigene Gestaltung, Grafiken und Identität von Voxelverse beibehalten. Im normalen Spiel den Blick auf Kreatur und Welt freihalten, HUD-Elemente nach Wichtigkeit skalieren und gruppieren, situationsabhängige Hilfe gezielt zeigen. Bewegung, Kamera, unmittelbare Rückmeldungen und Menüwechsel auf spürbare Verzögerungen prüfen und verbessern.\n3. Am tatsächlich spielbaren Windows-Build mit vergleichbaren Vorher-/Nachher-Ansichten in Kreatur und Stamm, schmaler und normaler Auflösung, lesbaren Texten und bedienbaren Funktionen prüfen. Ergebnis und noch ausstehende Bestätigung auf dem Ziel-PC getrennt ausweisen.",
+        "branch": "feature/pt12-save-hud-20261212",
+        "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
+        "status": "in_progress",
+        "checkpoint": "Vorhermessung auf 05b126d, Godot 4.6.3 Linux headless, Seed 15838, fünf Auto-Saves während Bewegung 625,854–717,419 ms, 78,4 % Erfassung. Am Original-HUD sind bei 1280×720 vier Dorfpanels mit 58 % Bildfläche sichtbar. #310 und Energie-Zwischenstand erhalten.",
+        "previous_next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten."
       }
     }
   ],
@@ -6048,26 +6059,26 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "playtest-20261212-8d15ab83-ee8a-4a38-a40c-7294af8d0370",
     "last_handoff_at": "2026-12-12T17:32:30.978Z",
-    "updated_at": "2026-12-12T17:32:30.978Z",
+    "updated_at": "2026-12-12T17:33:51.156Z",
     "last_projection_revision": 432,
     "last_projection_head": "29d2a323e27e84a55af4a3389aa4a1df3572ff58",
     "last_projection_at": "2026-12-12T17:32:30.978Z",
     "last_intake": {
-      "started": "2026-12-12T15:07:00.000Z",
+      "started": "2026-12-12T17:33:27.571Z",
       "pages": 1,
-      "changed": 2,
-      "eligible": 0
+      "changed": 3,
+      "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-12T17:32:30.978Z",
-      "next_step": "PR #310 am exakten Head ea9febd übernehmen: Godot- und Desktop-Gate prüfen; bei Erfolg Head/Basis und Review-Threads erneut bestätigen, exakt mergen und main verifizieren. Danach Energiebranch ffc72b2 per Abhängigkeitsmerge auf den tatsächlichen main setzen und PR eröffnen."
+      "at": "2026-12-12T17:33:51.155Z",
+      "next_step": "PT12-SAVE-HUD · Speicherpausen beheben und Spieloberfläche klarer und kompakter gestalten. #310 und Energie unverändert sichern."
     }
   },
-  "updated_at": "2026-12-12T17:32:30.978Z",
+  "updated_at": "2026-12-12T17:33:51.156Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
