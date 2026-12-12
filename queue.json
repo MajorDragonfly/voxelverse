@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 438,
+  "revision": 439,
   "paused": false,
-  "intake_since_utc": "2026-12-12T17:33:27.571Z",
+  "intake_since_utc": "2026-12-12T18:07:59.523Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
       "checkpoint": "PT12-SAVE-HUD · PR #311 d8e504f enthält Hintergrundspeicherung für Timer und Pausenknopf, vier direkt sichtbare Sammelaufträge, eine kompakte Karte, scharfe Schrift, Wetterdetails und feinere Dorfkamera. Godot 4.6.3 unter Linux, gleicher Teststand 15838, fünf automatische Sicherungen in Bewegung. Median der Hauptthreadzeit 677,30 → 26,19 ms. Bei 1280 × 720 belegen die vier großen Dorfanzeigen 30,7 statt 55,7 %. Windows-Entwicklungs-ZIP erstellt, 1503 Ressourcen geprüft. Exportdaten in Godot unter Linux gestartet, Menüeingaben, Pausenmenü, Frontend, Kreatur und Neustart mit intakter Sicherung bestanden. Vollständige CI und Test auf dem Windows-Zielrechner offen.\n\nLetzte Nachprüfung der getrennten PR #310 ergab drei erfolgreiche Gates und einen Fehler im Godot-Gate. Den Originalbeleg des Shards sichern und gezielt prüfen.\n\nVorheriger Stand von M8\nM8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-12T18:05:08.934Z",
+      "updated_at": "2026-12-12T18:08:22.062Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "PT12-SAVE-HUD · Bei PR #311 zuerst die vier Pflichtläufe für d8e504f beobachten, gezielt Fehler beheben, vor Integration Head, Basis, Reviews und Abhängigkeiten bestätigen. Die getrennte #310 auf ea9febd hat einen fehlgeschlagenen Godot-Lauf (Shard 6), vor Übernahme untersuchen. Nach bestätigter Integration die geänderte Basis des jeweils anderen PR beachten. Energie-Zwischenstand ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
+      "next_step": "PT12-WORLD-MOTION · Spielwelt, Bewegungen und Befehlsrückmeldung auf #311 direkt weiterentwickeln und als Windows-Spieltest prüfen. #310 und ffc72b2 erhalten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6121,6 +6121,18 @@
           "failed_job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49001044443/job/150719335158",
           "next": "Letzte Nachprüfung der getrennten PR #310 ergab drei erfolgreiche Gates und einen Fehler im Godot-Gate. Den Originalbeleg des Shards sichern und gezielt prüfen."
         }
+      },
+      "playtest_world": {
+        "id": "PT12-WORLD-MOTION",
+        "source_comment_id": 7657113062,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7657113062",
+        "request": "<!-- voxelverse-task-request:v1 -->\n**USER-0007 · Fortsetzung des Spieltests vom 12. Dezember · Welt, Animation und Spielfluss**\n\nLars hat nach dem ersten Umbau der Speicherfunktion und des HUD ausdrücklich mit „dann mach mal richtig“ die nächste Verbesserung des Spielgefühls beauftragt. Den Spieltest aus #311 als Basis erhalten. Den bestehenden Auftrag zur flüssigeren und optisch ansprechenderen Gestaltung jetzt in der spielbaren Kreaturen- und Dorfansicht weiterführen. Die Gestaltung bleibt eigenständig für Voxelverse.\n\n1. Die offene Prüfung des Speicher- und HUD-Stands beobachten. Laufende Prüfungen und M8-Zwischenstände erhalten.\n2. In der wirklichen Spielwelt die Lesbarkeit der Umgebung, den Eindruck der Bewegung und die direkte Rückmeldung auf Aktionen spürbar verbessern. Keine Vorschaugrafik als fertige Spielmechanik ausgeben.\n3. Das Ergebnis in vergleichbaren Spielszenen, in Bewegung und am exportierten Datenpaket prüfen. Einen direkt startbaren Windows-Spieltest liefern und benennen, was noch auf dem Zielgerät zu beurteilen ist.",
+        "basis_sha": "d8e504f97ae168b049f5819f2a0500bcbb142eaf",
+        "branch": "feature/pt12-world-motion-20261212",
+        "status": "in_progress",
+        "dependency": "PR #311",
+        "checkpoint": "Auftrag aus dem Spieltest fortsetzen. Direkte Verbesserungen an der auftretenden Welt, Bewegung und Rückmeldung mit visueller Gegenprobe. Abnahme im tatsächlichen Spiel.",
+        "previous_next_step": "PT12-SAVE-HUD · Bei PR #311 zuerst die vier Pflichtläufe für d8e504f beobachten, gezielt Fehler beheben, vor Integration Head, Basis, Reviews und Abhängigkeiten bestätigen. Die getrennte #310 auf ea9febd hat einen fehlgeschlagenen Godot-Lauf (Shard 6), vor Übernahme untersuchen. Nach bestätigter Integration die geänderte Basis des jeweils anderen PR beachten. Energie-Zwischenstand ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten."
       }
     }
   ],
@@ -6172,26 +6184,26 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
-    "last_handoff_at": "2026-12-12T18:05:08.934Z",
-    "updated_at": "2026-12-12T18:05:35.758Z",
+    "owner": "playtest-world-9782a7ff-ff39-40aa-975b-a47a75746dac",
+    "last_handoff_at": "2026-12-12T18:08:22.062Z",
+    "updated_at": "2026-12-12T18:08:22.227Z",
     "last_projection_revision": 437,
     "last_projection_head": "fb36e85e86686039171ee8262273ca6f7b7e6623",
     "last_projection_at": "2026-12-12T18:05:29.637Z",
     "last_intake": {
-      "started": "2026-12-12T17:33:27.571Z",
+      "started": "2026-12-12T18:07:59.523Z",
       "pages": 1,
       "changed": 3,
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-12T18:05:08.934Z",
-      "next_step": "PT12-SAVE-HUD · Bei PR #311 zuerst die vier Pflichtläufe für d8e504f beobachten, gezielt Fehler beheben, vor Integration Head, Basis, Reviews und Abhängigkeiten bestätigen. Die getrennte #310 auf ea9febd hat einen fehlgeschlagenen Godot-Lauf (Shard 6), vor Übernahme untersuchen. Nach bestätigter Integration die geänderte Basis des jeweils anderen PR beachten. Energie-Zwischenstand ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten."
+      "at": "2026-12-12T18:08:22.062Z",
+      "next_step": "PT12-WORLD-MOTION · Spielwelt, Bewegungen und Befehlsrückmeldung auf #311 direkt weiterentwickeln und als Windows-Spieltest prüfen. #310 und ffc72b2 erhalten."
     }
   },
-  "updated_at": "2026-12-12T18:05:35.758Z",
+  "updated_at": "2026-12-12T18:08:22.227Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
