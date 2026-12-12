@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 451,
+  "revision": 452,
   "paused": false,
   "intake_since_utc": "2026-12-12T21:02:57.113Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 310,
       "checkpoint": "95adf7e enthält den bestätigten Merge 12fb2d5 von #311 und die getrennte Geometrievorbereitung für Tierkörper und Wildnester. Die Welt prüft am aktuellen Ort erneut Boden und Belegung. Die Darstellung in 32 Körpern und 12 Nestern stimmt mit dem Vorgänger überein. Budget-, Nest-, Editor- und Sicherungstests bestanden. Windows-PCK 7a3edd85 erstellt. #310 und M8-Energie ffc72b2 erhalten.",
       "blocker": null,
-      "updated_at": "2026-12-12T22:21:43.363Z",
+      "updated_at": "2026-12-12T22:28:16.775Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6393,7 +6393,7 @@
         "status": "in_progress",
         "checkpoint": "95adf7e enthält den bestätigten Merge 12fb2d5 von #311 und die getrennte Geometrievorbereitung für Tierkörper und Wildnester. Die Welt prüft am aktuellen Ort erneut Boden und Belegung. Die Darstellung in 32 Körpern und 12 Nestern stimmt mit dem Vorgänger überein. Budget-, Nest-, Editor- und Sicherungstests bestanden. Windows-PCK 7a3edd85 erstellt.",
         "previous_next_step": "PT12 · Zuerst #311 2ea198b und #312 17f9413 im bestehenden Lauf prüfen. Falls beim Neustart der Einführung in #311 noch die Speicherbestätigung vorzeitig geprüft wird, siehe frontend_probe.gd aus 17f9413. Fehler gezielt beheben. Integration nur mit den vier erfolgreichen Pflichtprüfungen, aktuellem Branch und bestätigten Abhängigkeiten. Zuerst #311 integrieren, #312 auf main ausrichten und am aktuellen Merge-Stand prüfen. Alte #310 ea9febd mit fehlgeschlagenem Godot-Lauf (Shard 6) gesondert untersuchen. M8-Energie ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
-        "updated_at": "2026-12-12T22:21:43.363Z",
+        "updated_at": "2026-12-12T22:28:16.775Z",
         "pr": 312,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/312",
         "head_sha": "95adf7e55331d574ee9e7054fea72182f0d7d91d",
@@ -6455,7 +6455,35 @@
           ],
           "reloaded": 400
         },
-        "package_sha256": "7a3edd853580561972b892e68b26a52421733d8d76aa43cf35b53337c4fb12e4"
+        "package_sha256": "7a3edd853580561972b892e68b26a52421733d8d76aa43cf35b53337c4fb12e4",
+        "final_route": {
+          "head": "95adf7e55331d574ee9e7054fea72182f0d7d91d",
+          "previous_head": "95a8117ba1f6b8fc74921aeed2620946895436e1",
+          "engine": "Godot 4.6.3",
+          "environment": "Linux headless release pack, seed 15838, 1800 physics ticks walking, separate runs",
+          "without_auto": {
+            "before": [
+              989,
+              42
+            ],
+            "after": [
+              1370,
+              4
+            ]
+          },
+          "with_auto": {
+            "before": [
+              921,
+              38
+            ],
+            "after": [
+              1490,
+              1
+            ]
+          },
+          "unit": "[process frames, frames > 100 ms]",
+          "limitations": "Separate runs with dynamic wildlife and different numbers of saves. Does not verify target PC."
+        }
       }
     }
   ],
@@ -6511,7 +6539,7 @@
     "resume_on_new_request": true,
     "owner": "playtest-flow-537ed642-f820-42c4-9c59-5df850475cfe",
     "last_handoff_at": "2026-12-12T22:21:43.363Z",
-    "updated_at": "2026-12-12T22:21:45.035Z",
+    "updated_at": "2026-12-12T22:28:16.775Z",
     "last_projection_revision": 444,
     "last_projection_head": "b73813b611e22c250d0b21015b3b7b327df785fe",
     "last_projection_at": "2026-12-12T18:56:45.855Z",
@@ -6526,7 +6554,7 @@
       "next_step": "PT12-FLOW im exportierten Paket auf der 1.800-Physikschritte-Strecke mit und ohne Autosave, Neustart und HUD-Matrix prüfen. Auslieferung dokumentieren und #312 nur mit vollständigen Gates auf dem aktuellen main integrieren."
     }
   },
-  "updated_at": "2026-12-12T22:21:45.035Z",
+  "updated_at": "2026-12-12T22:28:16.775Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
