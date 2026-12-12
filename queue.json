@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 429,
+  "revision": 430,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
-      "head_sha": "03280de0ece56179d746b8b918de56d8f979a1bd",
+      "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head 03280de/Baum a582d5f ist auf Basis 05b126d veröffentlicht. Spieler können 6 Metall einmal reservieren, nach getrenntem Neustart genau drei stabile nutzbare Werkzeug-IDs erhalten und drei Bewohner ausrüsten; erst der vollständige lokale Nachweis 12 Erz → 6 Metall → 3 ausgerüstete Serienwerkzeuge erfüllt das Industrie-Teilkriterium. Legacy-Einzelbelege bleiben lesbar, Materialbilanz und fehlgeschlagene Speicherungen bleiben atomar. Die lange Werkbank-Welt-/Kaltstartprüfung und alle gezielten lokalen Verträge bestehen. PR-Reviews und vier offizielle Gates stehen aus; noch nicht integriert.",
+      "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 ist auf Basis 05b126d veröffentlicht. Spieler können 6 Metall einmal reservieren, nach getrenntem Neustart genau drei stabile nutzbare Werkzeug-IDs erhalten und drei Bewohner ausrüsten; erst 12 Erz → 6 Metall → 3 ausgerüstete Serienwerkzeuge in derselben Siedlung erfüllt das Industrie-Teilkriterium. Der erste Frontendlauf scheiterte ausschließlich an fünf vom Godot-4.6.3-Import erzeugten, nicht versionierten Script-UIDs; seine 383 Pausenmenüprüfungen bestanden. Head ea9febd versioniert diese stabilen UIDs. Ein frischer 4.6.3-Import bleibt sauber, Serienwerkzeugtest und Projekthygiene bestehen. Vier neue Pflichtgates und der erneute Frontendlauf warten; noch nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-12T16:47:45.329Z",
+      "updated_at": "2026-12-12T17:01:15.585Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5867,32 +5867,32 @@
       "merge_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "current_official_runs": [
         {
-          "id": 48992846916,
+          "id": 49001044440,
           "name": "Project dashboard",
-          "status": "completed",
-          "conclusion": "success",
-          "head": "43d6c1230d5e76096d47121d8f264531ca9632ee"
+          "status": "queued",
+          "conclusion": null,
+          "head": "ea9febdbec92eed893a4202c404ec4488a537cb6"
         },
         {
-          "id": 48992846898,
+          "id": 49001044427,
           "name": "Environment render validation",
-          "status": "completed",
-          "conclusion": "success",
-          "head": "43d6c1230d5e76096d47121d8f264531ca9632ee"
+          "status": "pending",
+          "conclusion": null,
+          "head": "ea9febdbec92eed893a4202c404ec4488a537cb6"
         },
         {
-          "id": 48992846927,
+          "id": 49001044443,
           "name": "Godot validation",
-          "status": "completed",
-          "conclusion": "success",
-          "head": "43d6c1230d5e76096d47121d8f264531ca9632ee"
+          "status": "pending",
+          "conclusion": null,
+          "head": "ea9febdbec92eed893a4202c404ec4488a537cb6"
         },
         {
-          "id": 48992846940,
+          "id": 49001044359,
           "name": "Desktop export validation",
-          "status": "completed",
-          "conclusion": "success",
-          "head": "43d6c1230d5e76096d47121d8f264531ca9632ee"
+          "status": "pending",
+          "conclusion": null,
+          "head": "ea9febdbec92eed893a4202c404ec4488a537cb6"
         }
       ],
       "ci_failure_history": [
@@ -5908,13 +5908,26 @@
           "fingerprint": "medieval_housing_technology_test: Schema-6 collection fixture retained post-schema-10 metal/industry fields; migration normalization comparison failed for both settlements.",
           "repair_commit": "53c790a924d2660e4111fdc2758efe6a67e6f92b",
           "retry_count": 0
+        },
+        {
+          "schema": 1,
+          "observed_at": "2026-12-12T17:01:15.585Z",
+          "pr": 310,
+          "head": "03280de0ece56179d746b8b918de56d8f979a1bd",
+          "workflow": 48999700059,
+          "job": 150713218673,
+          "artifact": 16627856368,
+          "fingerprint": "Frontend smoke generated five untracked .gd.uid files; pause-menu product checks passed 383 but source_unchanged failed on dirty checkout.",
+          "repair_commit": "ea9febdbec92eed893a4202c404ec4488a537cb6",
+          "repair_tree": "29ea6285569cd1ecea6daa4375a38fd2855ce6e2",
+          "retry_count": 0
         }
       ],
       "test_case": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler vollständig zurückrollen; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt.",
       "local_validation": {
-        "head": "03280de0ece56179d746b8b918de56d8f979a1bd",
-        "tree": "a582d5f7f035c5eac56d2a2276464ffc3efbd4fd",
-        "engine": "Godot 4.7.2",
+        "head": "ea9febdbec92eed893a4202c404ec4488a537cb6",
+        "tree": "29ea6285569cd1ecea6daa4375a38fd2855ce6e2",
+        "engine": "Godot 4.6.3",
         "metal_tool_series": "success including separate cold process, three stable IDs, three equipped owners, bounded effect, rollback, second settlement, legacy single receipt and future revision rejection",
         "modern_industry_smelting": "success 64 checks",
         "equipment_workbench": "success 86 checks",
@@ -5930,7 +5943,10 @@
         "validation_contracts": "success 319 tests/18 contracts",
         "project_hygiene": "success",
         "work_packets": "success",
-        "equipment_workbench_world": "success including separate cold process"
+        "equipment_workbench_world": "success including separate cold process",
+        "fresh_import_source_clean": "success in detached fresh worktree",
+        "metal_tool_series_recheck": "success after UID repair",
+        "project_hygiene_recheck": "success after UID repair"
       },
       "review_fixes": [
         {
@@ -5948,9 +5964,9 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Vier aktuelle Pflichtgates und Review-Threads für PR #310 übernehmen; konkrete Fehler beheben, sonst exakt Head 03280de integrieren und main verifizieren.",
-        "blocked_by": "PR #310 wartet auf offizielle CI und Review.",
-        "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; aktueller Head/Basis; keine offenen Review-Threads."
+        "goal": "Vier aktuelle Pflichtgates, erneuten Frontendlauf und Review-Threads für PR #310 übernehmen; konkrete Fehler beheben, sonst exakt Head ea9febd integrieren und main verifizieren.",
+        "blocked_by": "PR #310 wartet auf die neu gestartete offizielle CI und Review am reparierten Head.",
+        "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       }
     }
   ],
@@ -6005,8 +6021,8 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
-    "last_handoff_at": "2026-12-12T16:47:45.329Z",
-    "updated_at": "2026-12-12T16:47:45.329Z",
+    "last_handoff_at": "2026-12-12T17:01:15.585Z",
+    "updated_at": "2026-12-12T17:01:15.585Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -6017,14 +6033,14 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T16:47:45.329Z",
-      "next_step": "Vier aktuelle Pflichtgates und Review-Threads für PR #310 übernehmen; konkrete Fehler beheben, sonst exakt Head 03280de integrieren und main verifizieren."
+      "at": "2026-12-12T17:01:15.585Z",
+      "next_step": "Vier aktuelle Pflichtgates, erneuten Frontendlauf und Review-Threads für PR #310 übernehmen; konkrete Fehler beheben, sonst exakt Head ea9febd integrieren und main verifizieren."
     }
   },
-  "updated_at": "2026-12-12T16:47:45.329Z",
+  "updated_at": "2026-12-12T17:01:15.585Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
-    "test": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler-Rollback; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt."
+    "test": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler vollständig zurückrollen; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt."
   }
 }
