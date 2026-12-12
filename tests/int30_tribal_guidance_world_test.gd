@@ -277,7 +277,9 @@ func _layout_cases() -> void:
 			for scaling: float in [1.0, 1.25, 1.5]:
 				root.get_node("DisplaySettings").ui_scale = scaling
 				card.refresh()
-				await _frames(6)
+				await _frames(2)
+				_expect(tribe.panel._font_scale == scaling, "Help text scale missed the next layout frame")
+				await _frames(4)
 				var screen := Rect2(Vector2.ZERO, Vector2(dimensions))
 				_expect(screen.encloses(_physical(tribe.panel._hud)), "Context HUD offscreen: " + str([locale, dimensions, scaling]))
 				for label: Control in [card._reason, card._next, card._toggle]:

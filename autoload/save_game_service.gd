@@ -55,8 +55,17 @@ var _slot_preview: Dictionary = {}
 var _slot_origin: Dictionary = {}
 var _save_reason: String = "manual"
 var last_saved_unix_time: int = 0
-## Last synchronous save only; diagnostic timings are never persisted.
+## Receipts are published only after the actual commit, never persisted.
 var last_save_metrics: Dictionary = {}
+var last_autosave_metrics: Dictionary = {}
+signal background_save_finished(ok: bool)
+var _autosave_thread: Thread
+var _collecting_regions := false
+var _region_batches: Array[Dictionary] = []
+var _region_hosts: Array[Dictionary] = []
+var _design_revision := 0
+var _foreground_us: int = 0
+const RegionStorage = preload("res://world/surface/campaign_region_storage.gd")
 var guidance := preload("res://core/onboarding_progress.gd").new()
 
 
@@ -68,12 +77,15 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_finish_autosave()
 	if _userdata_lease != null:
 		_userdata_lease.release()
 		_userdata_lease = null
 
 
 func _process(delta: float) -> void:
+	if _autosave_thread != null and not _autosave_thread.is_alive():
+		_finish_autosave()
 	if session_managed and not session_active:
 		return
 	_apply_pending_runtime_state()
@@ -86,11 +98,14 @@ func _process(delta: float) -> void:
 		if flow != null and flow.loading:
 			return
 	_autosave_timer -= delta
-	if _autosave_timer > 0.0:
+	if _autosave_timer > 0.0 or _autosave_thread != null or _saving or _transition_busy:
 		return
 	_autosave_timer = autosave_interval
 	_save_reason = "automatic"
-	save_now()
+	if session_managed and session_active:
+		request_background_save()
+	elif not session_managed:
+		save_now()
 	_save_reason = "manual"
 
 
@@ -118,99 +133,193 @@ func _acquire_userdata() -> bool:
 	return true
 
 
+# Transactional commands must still return the actual durable result. A load,
+# manual save, slot change or shutdown joins the previous writer first.
 func save_now(custom_path: String = "") -> bool:
+	if _saving: return false
+	_finish_autosave()
 	if not _acquire_userdata(): return false
-	if _saving:
-		return false
 	_saving = true
-	var started: int = Time.get_ticks_usec()
-	last_save_metrics = {}
-	var result: bool = _save_snapshot(custom_path)
-	last_save_metrics["total_ms"] = (Time.get_ticks_usec() - started) / 1000.0
-	last_save_metrics["ok"] = result
+	var result := _save_snapshot(custom_path)
 	_saving = false
 	return result
 
 
-func _save_stage(name: String, started: int) -> int:
-	var now: int = Time.get_ticks_usec()
-	last_save_metrics[name + "_ms"] = (now - started) / 1000.0
-	return now
+func background_save_pending() -> bool:
+	return _autosave_thread != null
 
 
-func _save_snapshot(custom_path: String = "") -> bool:
-	if session_managed and not session_active:
-		return false
+# Unlike save_now, this only accepts a request. Callers need the completion
+# signal before they can acknowledge it. Synchronous commands stay ordered.
+func request_background_save() -> bool:
+	if _saving or background_save_pending() or _transition_busy or not session_active or not _acquire_userdata(): return false
+	_saving = true
+	var accepted := _save_snapshot("", true)
+	_saving = false
+	return accepted
+
+
+func stage_population_checkpoint(storage: RefCounted, body: Dictionary) -> bool:
+	if not _collecting_regions: return false
+	var batch: Dictionary = storage.detached_checkpoint()
+	if batch.is_empty(): return false # Legacy ownership moves stay synchronous.
+	batch.body_id = body.id
+	_region_batches.append(batch)
+	_region_hosts.append({"storage": storage, "body": body, "root": batch.manifest.root})
+	return true
+
+
+func _save_snapshot(custom_path: String = "", background: bool = false) -> bool:
+	var start := Time.get_ticks_usec()
+	last_save_metrics = {"ok": false}
+	if session_managed and not session_active: return false
 	if _write_blocked:
 		_report_failure("Saving is blocked after an unreadable or newer save. Load a compatible save first.")
 		return false
 	var target_path: String = save_path if custom_path.is_empty() else custom_path
-	var stage: int = Time.get_ticks_usec()
+	_collecting_regions = background
+	_region_batches = []
+	_region_hosts = []
 	save_started.emit(target_path)
+	_collecting_regions = false
 	if _write_blocked:
+		_region_batches.clear()
+		_region_hosts.clear()
 		_report_failure("Die Regionssicherung ist fehlgeschlagen. Der bisherige Spielstand bleibt erhalten.")
 		return false
 	_capture_current_region_state()
-	stage = _save_stage("capture", stage)
+	var captured := Time.get_ticks_usec()
 	var files: Dictionary = Designs.capture()
 	_upgrade_design_ids(files)
 	_update_design_references(files)
 	var snapshot: Dictionary = Participants.snapshot(self, files)
 	if not snapshot.ok:
+		_region_batches.clear()
+		_region_hosts.clear()
 		_report_failure(snapshot.error)
 		return false
 	var save_data: Dictionary = snapshot.data
 	_annotate_world_state(save_data)
-	stage = _save_stage("snapshot", stage)
-	# The serialized round trip is the only representation a loader can see.
-	# Validate it once before any live file moves; checking the source snapshot
-	# as well repeats the full campaign/participant traversal on every order.
+	# No Nodes, live caches or mutable participant references cross this boundary.
+	var job := {"path": target_path, "data": save_data, "batches": _region_batches,
+		"reason": _save_reason, "start": start, "revision": _design_revision,
+		"metrics": {"capture_ms": (captured - start) / 1000.0,
+			"snapshot_ms": (Time.get_ticks_usec() - captured) / 1000.0}}
+	_region_batches = []
+	if background:
+		var worker := Thread.new()
+		if worker.start(_commit_snapshot.bind(job)) == OK:
+			_autosave_thread = worker
+			_foreground_us = Time.get_ticks_usec() - start
+			return true # Scheduled only. No success signal until joined.
+	return _publish_save(_commit_snapshot(job))
+
+
+func _finish_autosave() -> void:
+	if _autosave_thread == null: return
+	_saving = true
+	var started := Time.get_ticks_usec()
+	var receipt: Variant = _autosave_thread.wait_to_finish()
+	_autosave_thread = null
+	if receipt is Dictionary and receipt.has("ok"):
+		_publish_save(receipt)
+		last_save_metrics["main_thread_ms"] = (_foreground_us + Time.get_ticks_usec() - started) / 1000.0
+		last_autosave_metrics = last_save_metrics.duplicate()
+	else:
+		_region_hosts.clear()
+		last_save_metrics = {"ok": false}
+		_report_failure("Automatisches Speichern fehlgeschlagen.")
+	_saving = false
+	background_save_finished.emit(bool(last_save_metrics.get("ok", false)))
+
+
+static func _stage(metrics: Dictionary, key: String, since: int) -> int:
+	var now := Time.get_ticks_usec()
+	metrics[key + "_ms"] = (now - since) / 1000.0
+	return now
+
+
+static func _rejected(job: Dictionary, message: String, blocked: bool = false) -> Dictionary:
+	job.ok = false
+	job.message = message
+	job.blocked = blocked
+	return job
+
+
+# Same immutable payload and validation/rotation path for both save modes.
+# Detached stores publish only content-addressed blobs; the slot is written last.
+static func _commit_snapshot(job: Dictionary) -> Dictionary:
+	var stage := Time.get_ticks_usec()
+	var metrics: Dictionary = job.metrics
+	var save_data: Dictionary = job.data
+	var target_path: String = job.path
+	for batch in job.batches:
+		var region := RegionStorage.new()
+		var result := region.write_detached(batch)
+		var body: Dictionary = Registry.by_id(save_data.game_state.campaign, batch.body_id)
+		if result.is_empty() or body.is_empty() or not body.has("surface_population"):
+			return _rejected(job, "Die Regionssicherung ist fehlgeschlagen. " + region.store.last_error, true)
+		body.surface_population.storage = result
+		batch.result = result
+	stage = _stage(metrics, "regions", stage)
 	var serialized: String = Atomic.stringify(save_data)
 	var readback: Dictionary = Atomic.parse_dictionary(serialized)
-	stage = _save_stage("serialize", stage)
+	stage = _stage(metrics, "serialize", stage)
 	var readback_problem: String = _validate_save(readback)
 	if not readback_problem.is_empty():
-		_report_failure("Serialized save failed validation; previous snapshot retained: " + readback_problem)
-		return false
-	stage = _save_stage("validate_serialized", stage)
+		return _rejected(job, "Serialized save failed validation; previous snapshot retained: " + readback_problem)
+	stage = _stage(metrics, "validate_serialized", stage)
 	var previous: Dictionary = _read_save(target_path)
 	if _has_unsupported_contract(previous):
-		_write_blocked = true
-		_report_failure("Der vorhandene Spielstand benötigt eine neuere Version und bleibt unverändert.")
-		return false
-	# The first migrated backup must also contain the editor bytes. The exact
-	# original schema-1/2 files remain in the immutable migration backup.
+		return _rejected(job, "Der vorhandene Spielstand benötigt eine neuere Version und bleibt unverändert.", true)
 	var keep_previous: bool = _validate_save(previous).is_empty()
-	stage = _save_stage("previous", stage)
+	stage = _stage(metrics, "previous", stage)
 	if keep_previous and is_slot_path(target_path):
-		var history_error: Error = History.capture(target_path, previous, _save_reason)
-		if history_error != OK:
-			_report_failure("Sicherungshistorie konnte nicht geschrieben werden. Der bisherige Spielstand bleibt erhalten.")
-			return false
-	stage = _save_stage("history", stage)
+		if History.capture(target_path, previous, job.reason) != OK:
+			return _rejected(job, "Sicherungshistorie konnte nicht geschrieben werden. Der bisherige Spielstand bleibt erhalten.")
+	stage = _stage(metrics, "history", stage)
 	if keep_previous and int(previous.get("schema", 0)) < SAVE_SCHEMA:
-		var backup_error: Error = Atomic.write_serialized(target_path + ".bak", serialized, false)
-		if backup_error != OK:
-			_report_failure("Could not commit complete migration recovery snapshot.")
-			return false
+		if Atomic.write_serialized(target_path + ".bak", serialized, false) != OK:
+			return _rejected(job, "Could not commit complete migration recovery snapshot.")
 		keep_previous = false
 	var error: Error = Atomic.write_serialized(target_path, serialized, keep_previous)
 	if error != OK:
-		_report_failure("Could not commit save: %s (%s)" % [target_path, error_string(error)])
-		return false
-	stage = _save_stage("write", stage)
-	_design_files = files
-	_design_snapshot_active = true
-	last_error = ""
-	last_saved_unix_time = int(save_data["saved_unix_time"])
-	if is_slot_path(target_path):
-		History.trim(target_path)
-	game_saved.emit(target_path)
-	_save_stage("notify", stage)
-	return true
+		return _rejected(job, "Could not commit save: %s (%s)" % [target_path, error_string(error)])
+	if is_slot_path(target_path): History.trim(target_path)
+	_stage(metrics, "write", stage)
+	job.ok = true
+	return job
+
+
+func _publish_save(job: Dictionary) -> bool:
+	var started := Time.get_ticks_usec()
+	last_save_metrics = job.metrics
+	last_save_metrics.ok = job.ok
+	if job.ok:
+		for i in _region_hosts.size():
+			var host: Dictionary = _region_hosts[i]
+			var manifest: Dictionary = job.batches[i].result
+			# Eviction may have advanced the live tree. Never rewind that root.
+			if host.storage.store.root == host.root and host.body.has("surface_population"):
+				host.storage.store.root = manifest.root
+				host.body.surface_population.storage = manifest.duplicate()
+		if _design_revision == job.revision:
+			_design_files = job.data.design_files
+			_design_snapshot_active = true
+		last_error = ""
+		last_saved_unix_time = int(job.data.saved_unix_time)
+		game_saved.emit(job.path)
+	else:
+		if job.blocked: _write_blocked = true
+		_report_failure(job.message)
+	_region_hosts.clear()
+	_stage(last_save_metrics, "notify", started)
+	_stage(last_save_metrics, "total", job.start)
+	return job.ok
 
 
 func load_now(custom_path: String = "") -> bool:
+	_finish_autosave()
 	if not _acquire_userdata(): return false
 	if _transition_busy or _saving:
 		return false
@@ -363,6 +472,7 @@ func _read_compatible_slot(path: String) -> Dictionary:
 
 
 func _can_manage_slots() -> bool:
+	_finish_autosave()
 	if not _acquire_userdata(): return false
 	if session_active:
 		_report_failure("Bitte zuerst zum Hauptmenü zurückkehren.")
@@ -574,6 +684,7 @@ func cache_slot_preview(png: PackedByteArray, world_seed: int) -> void:
 
 
 func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surface.Cube.MODE, creature_template: Dictionary = {}, expedition: bool = false) -> String:
+	_finish_autosave()
 	if not _acquire_userdata(): return ""
 	if surface_mode not in [Surface.LEGACY, Surface.Cube.MODE]:
 		_report_failure("Unbekannter Oberflächentyp.")
@@ -659,6 +770,7 @@ func prepare_playable_slot(path: String) -> String:
 
 
 func select_slot(path: String) -> bool:
+	_finish_autosave()
 	if not is_slot_path(path) or not bool(inspect_slot(path).valid):
 		last_error = "Dieser Spielstand kann nicht geladen werden."
 		return false
@@ -685,13 +797,13 @@ func _backup_migration(target_path: String, source_path: String, schema: int, fi
 	return true
 
 
-func _read_save(path: String) -> Dictionary:
+static func _read_save(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	return Atomic.parse_dictionary(FileAccess.get_file_as_string(path))
 
 
-func _validate_save(data: Dictionary) -> String:
+static func _validate_save(data: Dictionary) -> String:
 	var schema: int = int(data.get("schema", 0))
 	if schema < 1 or schema > SAVE_SCHEMA or data.get("schema") != schema:
 		return "Unsupported or missing save schema."
@@ -798,6 +910,7 @@ func _capture_disk_designs() -> Dictionary:
 
 
 func record_design(path: String, text: String) -> void:
+	_design_revision += 1
 	if not _design_snapshot_active:
 		_design_files = Designs.capture()
 	_design_files[path] = text
@@ -807,15 +920,18 @@ func record_design(path: String, text: String) -> void:
 
 func _upgrade_design_ids(files: Dictionary) -> void:
 	for path in files.keys():
-		var parsed: Dictionary = Atomic.parse_dictionary(str(files[path]))
-		if parsed.is_empty():
+		# Checking IDs does not consume any floating-point positions. Only a
+		# legacy design that actually needs rewriting needs decimal recovery.
+		var header: Variant = JSON.parse_string(str(files[path]))
+		if not header is Dictionary or header.is_empty():
 			var warning: String = "Unreadable design retained unchanged: " + str(path)
 			if warning not in last_migration_report:
 				last_migration_report.append(warning)
 			continue
-		if Designs.is_blueprint(str(path), parsed) and not Designs.Contract.version_error(parsed).is_empty():
+		if Designs.is_blueprint(str(path), header) and not Designs.Contract.version_error(header).is_empty():
 			continue # Preserve opaque future designs, including missing IDs.
-		if str(parsed.get("design_id", "")).is_empty():
+		if str(header.get("design_id", "")).is_empty():
+			var parsed := Atomic.parse_dictionary(str(files[path]))
 			Ids.ensure_design(parsed, str(path))
 			files[path] = JSON.stringify(parsed, "\t")
 
@@ -826,8 +942,8 @@ func _update_design_references(files: Dictionary) -> void:
 		return
 	var references: Dictionary = {}
 	for path in files.keys():
-		var parsed: Dictionary = Atomic.parse_dictionary(str(files[path]))
-		if not parsed.is_empty() and Designs.Contract.version_error(parsed).is_empty():
+		var parsed: Variant = JSON.parse_string(str(files[path]))
+		if parsed is Dictionary and not parsed.is_empty() and Designs.Contract.version_error(parsed).is_empty():
 			var revision: int = int(parsed.get("assembly", {}).get("revision", parsed.get("revision", 0)))
 			references[path] = {"design_id": str(parsed.get("design_id", "")), "revision": revision}
 	state.get("campaign").data["design_refs"] = references
@@ -864,6 +980,7 @@ func is_phase_transition_active() -> bool:
 
 
 func request_phase_transition(new_phase: int, confirmation_token: String = "") -> bool:
+	_finish_autosave()
 	if _transition_busy or _saving:
 		return false
 	var state: Node = get_node("/root/GameState")
@@ -896,6 +1013,7 @@ func request_phase_transition(new_phase: int, confirmation_token: String = "") -
 
 
 func debug_prepare_phase_transition(new_phase: int, custom_path: String = "") -> bool:
+	_finish_autosave()
 	if _transition_busy or _saving:
 		return false
 	var state := get_node("/root/GameState")
@@ -943,6 +1061,7 @@ func resume_phase_transition(custom_path: String = "") -> bool:
 
 
 func reset_runtime_for_new_game() -> void:
+	_finish_autosave()
 	_last_player_state.clear()
 	_regions_by_body.clear()
 	_pending_player_state.clear()
@@ -958,6 +1077,7 @@ func reset_runtime_for_new_game() -> void:
 
 
 func clear_save() -> bool:
+	_finish_autosave()
 	if not _acquire_userdata(): return false
 	if _transition_busy or _saving:
 		return false
@@ -982,6 +1102,7 @@ func prepare_planet_transition() -> bool:
 ## The source checkpoint is durable before the host is torn down. No destination
 ## becomes authoritative until its collision-ready host commits successfully.
 func prepare_body_departure(controller: Node) -> bool:
+	_finish_autosave()
 	if not _body_transfer.is_empty() or _saving or _transition_busy: return false
 	var state: Node = get_node("/root/GameState")
 	var body: Dictionary = state.get_current_body_record()
@@ -1178,7 +1299,7 @@ func _get_world_seed() -> int:
 	return 1
 
 
-func _dict(value: Variant) -> Dictionary:
+static func _dict(value: Variant) -> Dictionary:
 	if value is Dictionary:
 		return value.duplicate(true)
 	return {}
@@ -1194,7 +1315,7 @@ func _ambiguous_bodies(data: Dictionary) -> bool:
 	var state: Variant = data.get("game_state")
 	return state is Dictionary and state.get("campaign") is Dictionary and Registry.ambiguous(state.campaign)
 
-func _has_unsupported_contract(data: Dictionary) -> bool:
+static func _has_unsupported_contract(data: Dictionary) -> bool:
 	if float(data.get("schema", 0)) > SAVE_SCHEMA:
 		return true
 	if Participants.unsupported_sections(data): return true

@@ -126,8 +126,18 @@ func _run() -> void:
 	_key(KEY_ESCAPE)
 	await _frames(2)
 	saves.record_design("user://building_designs/frontend_sentinel.json", '{"name":"First campaign only"}')
-	_click(flow._overlay.find_child("SaveGame", true, false))
-	await _frames(2)
+	var save_button: Button = flow._overlay.find_child("SaveGame", true, false)
+	_click(save_button)
+	# A fixed two-frame wait can change the target of an unfinished manual
+	# save. Check the in-progress UI and the actual commit before injecting
+	# the next failure. The timeout must also work while the tree is paused.
+	_expect(save_button.disabled and flow._message.text == "Wird gespeichert …", "Manual save skipped its pending state.")
+	var save_deadline := Time.get_ticks_msec() + 15000
+	var save_frames := 0
+	while save_button.disabled and Time.get_ticks_msec() < save_deadline:
+		await tree.process_frame
+		save_frames += 1
+	_expect(save_frames > 0 and not save_button.disabled and not saves.background_save_pending(), "Manual save did not finish in the paused UI.")
 	_expect(flow._message.text == "Spielstand gespeichert.", "Save success was not visible.")
 	_expect(flow.get_node("SaveFeedback")._label.text.contains("Gespeichert"), "Save status did not reflect the committed snapshot.")
 	saves.save_path = "user://missing-frontend-directory/save.json"

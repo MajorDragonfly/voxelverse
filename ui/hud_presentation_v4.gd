@@ -4,9 +4,9 @@ const Style = preload("res://ui/progression_style.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Layout = preload("res://ui/hud_layout.gd")
-const ITEMS := [["HealthBar", "health", "HUD_HEALTH", Design.SOCIAL],
-	["HungerBar", "diet_plant", "HUD_FOOD", Design.ACCENT],
-	["ThirstBar", "thirst", "HUD_THIRST", Design.MUTED]]
+const ITEMS := [["HealthBar", "health", "HUD_HEALTH", Color("ff897e")],
+	["HungerBar", "diet_plant", "HUD_FOOD", Color("ffcb73")],
+	["ThirstBar", "thirst", "HUD_THIRST", Color("71d5ff")]]
 var _vitals: Dictionary = {}
 var _panel: PanelContainer
 var _tick: float = 0.0
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 			row.value.add_theme_color_override("font_color", Design.DANGER if low else Design.TEXT)
 	if _panel != null and critical != _critical:
 		_critical = critical
-		_panel.get_theme_stylebox("panel").border_color = Design.DANGER if critical else Design.EDGE
+		_panel.get_theme_stylebox("panel").border_color = Design.DANGER if critical else Layout.EDGE
 	_layout()
 
 func _install_hud_presentation() -> void:
@@ -61,14 +61,14 @@ func _style_status_panel() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "CompactVitals"
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 12))
+	_panel.add_theme_stylebox_override("panel", Layout.surface())
 	_hud.add_child(_panel)
-	var column := Style.column(_panel, 8)
+	var column := Style.column(_panel, 3)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for item: Array in ITEMS:
 		var row := HBoxContainer.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_theme_constant_override("separation", 8)
+		row.add_theme_constant_override("separation", 5)
 		column.add_child(row)
 		var icon := TextureRect.new()
 		icon.name = "VitalIcon_" + item[1]
@@ -76,25 +76,25 @@ func _style_status_panel() -> void:
 		icon.tooltip_text = tr(item[2])
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(24, 24)
+		icon.custom_minimum_size = Vector2(20, 20)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(icon)
 		var label := Style.label(item[2], 13)
 		label.autowrap_mode = TextServer.AUTOWRAP_OFF
-		label.custom_minimum_size.x = 52
+		label.custom_minimum_size.x = 42
 		row.add_child(label)
 		var bar := ProgressBar.new()
 		bar.show_percentage = false
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		bar.custom_minimum_size = Vector2(38, 7)
+		bar.custom_minimum_size = Vector2(38, 8)
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bar.add_theme_stylebox_override("background", Design.box(Design.INK, Color.TRANSPARENT, 0))
-		bar.add_theme_stylebox_override("fill", Design.box(item[3], Color.TRANSPARENT, 0))
+		bar.add_theme_stylebox_override("background", Layout.pill(Color("081d24")))
+		bar.add_theme_stylebox_override("fill", Layout.pill(item[3]))
 		row.add_child(bar)
 		var value := Style.label("", 12)
 		value.autowrap_mode = TextServer.AUTOWRAP_OFF
-		value.custom_minimum_size.x = 66
+		value.custom_minimum_size.x = 58
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(value)
 		_vitals[item[0]] = {"source": original.get_node(item[0]), "bar": bar, "value": value, "low": false}
@@ -117,7 +117,7 @@ func _layout() -> void:
 	var dock := _hud.get_node_or_null("ProgressionDock") as Control
 	if dock != null:
 		Layout.scale_fonts(dock, font_scale)
-		var dock_width := maxf(292.0 if screen.x >= 1000 else 240.0, dock.get_combined_minimum_size().x)
+		var dock_width := maxf(270.0 if screen.x >= 1000 else 230.0, dock.get_combined_minimum_size().x)
 		Layout.place(dock, Rect2(Vector2.ONE * Layout.MARGIN, Vector2(dock_width, dock.get_combined_minimum_size().y)))
 	var target := _hud.get_node_or_null("CombatTargetPanel") as Control
 	if target != null:

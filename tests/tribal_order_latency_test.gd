@@ -88,6 +88,9 @@ func _run() -> void:
 	var occupied := _physical_rect(tribe.panel._hud).get_area() + _physical_rect(map._panel).get_area() + _physical_rect(vitals).get_area() + _physical_rect(progression).get_area()
 	_expect(occupied <= 1920.0 * 1080.0 * 0.30, "Default HUD leaves less than 70% of the 1080p view unobstructed.")
 	for kind: String in ["wood", "stone", "food", "water"]:
+		var action: Button = tribe.panel._buttons[kind]
+		_expect(action.is_visible_in_tree() and _physical_rect(tribe.panel._scroll).grow(1).encloses(_physical_rect(action)),
+			"Everyday order needs scrolling on first open: " + kind)
 		var label: Label = tribe.panel._stock_labels[kind]
 		_expect(label.visible and label.text.contains(str(int(tribe.village().stock[kind]))) and label.tooltip_text.contains("/"), "Stored resource or available/reserved detail missing: " + kind)
 	_expect(not tribe.panel._construction.is_visible_in_tree(), "Construction details occupy the everyday command view.")

@@ -5,17 +5,15 @@ const LIMB_MASK: int = LIMB_BASE - 1
 const MAX_FINITE: int = 0x7fefffffffffffff
 
 
-static var _token_pattern: RegEx
-
 ## JSON owns syntax, strings and object semantics. Repair only scalar numbers
 ## from their original decimal tokens, in the parser's insertion order.
 static func restore(value: Dictionary, text: String) -> Dictionary:
-	if _token_pattern == null:
-		_token_pattern = RegEx.new()
-		_token_pattern.compile('"(?:[^"\\\\]|\\\\.)*"|(-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)|[{}]')
+	# A loading scene and a detached autosave may decode different files at once.
+	var token_pattern := RegEx.new()
+	token_pattern.compile('"(?:[^"\\\\]|\\\\.)*"|(-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)|[{}]')
 	var tokens: Array[String] = []
 	var objects: Array[Dictionary] = []
-	for found: RegExMatch in _token_pattern.search_all(text):
+	for found: RegExMatch in token_pattern.search_all(text):
 		var token: String = found.get_string()
 		if token == "{": objects.append({})
 		elif token == "}": objects.pop_back()

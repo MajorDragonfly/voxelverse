@@ -69,7 +69,10 @@ static func _write_encoded_owned(path: String, text: String, keep_backup: bool) 
 		return ERR_FILE_CORRUPT
 	if keep_backup and FileAccess.file_exists(path):
 		var old_text: String = FileAccess.get_file_as_string(path)
-		if not parse_dictionary(old_text).is_empty():
+		# Only the shape guards rotation. The backup is a byte-for-byte
+		# copy, never a new encoding of these parsed numeric values.
+		var syntax := JSON.new()
+		if syntax.parse(old_text) == OK and syntax.data is Dictionary and not syntax.data.is_empty():
 			error = _write_text(path + ".bak.tmp", old_text)
 			if error != OK:
 				return error
