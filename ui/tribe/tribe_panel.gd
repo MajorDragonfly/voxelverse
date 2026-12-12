@@ -525,6 +525,9 @@ func _show_resident_detail(data: Dictionary, _member: Dictionary, activity: Stri
 
 
 func open_confirmation() -> bool:
+	# Recovery needs live physics to find safe ground. A founding modal
+	# would pause that search even though a dead creature cannot found a tribe.
+	if is_instance_valid(controller.player) and controller.player.get("is_dead") == true: return false
 	if confirmation_open or get_tree().paused or controller._active:
 		return false
 	_confirmation_problem = ""
@@ -770,6 +773,7 @@ func refresh() -> void:
 	_layout()
 
 func _update_hud_visibility() -> void:
+	entry.disabled = is_instance_valid(controller.player) and controller.player.get("is_dead") == true
 	entry.visible = not confirmation_open and int(get_node("/root/GameState").current_phase) == 0 and Layout.gameplay_entries_visible(self, controller.player)
 	_hud.visible = controller._active and (not get_tree().paused or _owns_pause)
 	# A nearby building can project behind the resource strip. Keep the world

@@ -139,6 +139,15 @@ func _run() -> void:
 	await _done()
 
 func _confirm_after_layouts() -> bool:
+	# A live predator can down the player during the 18 combinations.
+	# Wait for the real recovery and its ground check without pausing or
+	# modifying the health, wildlife, or ordinary confirmation contract.
+	if tribe.player.is_dead:
+		_expect(not tribe.panel.open_confirmation() and not paused, "Recovery was frozen by the age dialog")
+		await _until(func() -> bool: return not tribe.player.is_dead and not tribe.panel.entry.disabled, 25000)
+		if tribe.player.is_dead:
+			_expect(false, "Creature did not recover before founding: " + tribe.player.recovery.stage)
+			return false
 	var home: Node = tribe.home
 	var anchor: Vector3 = home.home_position()
 	# The layout matrix leaves creature physics running. Regroup through the
