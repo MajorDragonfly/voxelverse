@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 456,
+  "revision": 457,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "Karte, Startwelt, Kreaturen und Dorf umgesetzt. Erster Prüfstand. Godot 4.6.3 tribal_order_latency_test und tribal_camera_test erfolgreich, erweiterte UI-, Speicher- und Renderprüfungen offen.",
+      "checkpoint": "Ladebild, Pause, gemeinsames Farbschema, Wahl der Startform, Fell und Zielschilder ergänzt. Erster Prüfstand 421f992 mit 13/13 gezielten Godot-Prüfungen grün. Realer Dorfauftrag und Liefern über Holzschild bei 1600×900, Pausenmenü mit Speichern, Fortsetzen und Sprachwechsel erprobt. Neuer Stand noch in Prüfung.",
       "blocker": null,
-      "updated_at": "2026-12-12T23:28:51.713Z",
+      "updated_at": "2026-12-12T23:41:57.088Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Bildvergleich, Aufträge und HUD prüfen. PR auf #312, nach Integration gegen main prüfen.",
+      "next_step": "Godot 4.6.3, Werkstatt und Start über GUI, HUD-Matrix, Speichern und Körper prüfen. Eigene PR auf #312, nach Integration gegen main prüfen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6502,11 +6502,11 @@
         "branch": "feature/pt12-weltbild-20261212",
         "status": "in_progress",
         "previous_next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
-        "updated_at": "2026-12-12T23:28:51.713Z",
-        "head_sha": "421f9926ccc560e04f06a6a5d2465b9c2f482b41",
-        "tree_sha": "c78c6e1619c108a826771b951be0d3b000e61d82",
-        "checkpoint": "Karte, Startwelt, Kreaturen und Dorf umgesetzt. Erster Prüfstand. Godot 4.6.3 tribal_order_latency_test und tribal_camera_test erfolgreich, erweiterte UI-, Speicher- und Renderprüfungen offen.",
-        "next_step": "Bildvergleich, Aufträge und HUD prüfen. PR auf #312, nach Integration gegen main prüfen."
+        "updated_at": "2026-12-12T23:41:57.088Z",
+        "head_sha": "024a3a1a494af3480302a299c106b279d20fa917",
+        "tree_sha": "e141c617e4fe67eee82fee7175ce725f62099930",
+        "checkpoint": "Ladebild, Pause, gemeinsames Farbschema, Wahl der Startform, Fell und Zielschilder ergänzt. Erster Prüfstand 421f992 mit 13/13 gezielten Godot-Prüfungen grün. Realer Dorfauftrag und Liefern über Holzschild bei 1600×900, Pausenmenü mit Speichern, Fortsetzen und Sprachwechsel erprobt. Neuer Stand noch in Prüfung.",
+        "next_step": "Godot 4.6.3, Werkstatt und Start über GUI, HUD-Matrix, Speichern und Körper prüfen. Eigene PR auf #312, nach Integration gegen main prüfen."
       }
     }
   ],
@@ -6562,7 +6562,7 @@
     "resume_on_new_request": true,
     "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
     "last_handoff_at": "2026-12-12T22:45:06.012Z",
-    "updated_at": "2026-12-12T23:28:52.551Z",
+    "updated_at": "2026-12-12T23:41:57.088Z",
     "last_projection_revision": 453,
     "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
     "last_projection_at": "2026-12-12T22:45:19.073Z",
@@ -6577,7 +6577,7 @@
       "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen."
     }
   },
-  "updated_at": "2026-12-12T23:28:52.551Z",
+  "updated_at": "2026-12-12T23:41:57.088Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
