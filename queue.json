@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 431,
+  "revision": 432,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit 6defcc4/Baum 02b6f62 gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Zwölf fokussierte Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen.",
+      "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-12T17:19:38.404Z",
+      "updated_at": "2026-12-12T17:23:22.140Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -219,7 +219,7 @@
         "https://github.com/MajorDragonfly/voxelverse/commit/03280de0ece56179d746b8b918de56d8f979a1bd",
         "https://github.com/MajorDragonfly/voxelverse/pull/310",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49001044380",
-        "https://github.com/MajorDragonfly/voxelverse/commit/6defcc4447c5778891e90ea0465924496313e459"
+        "https://github.com/MajorDragonfly/voxelverse/commit/ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a"
       ],
       "stages": [
         {
@@ -5878,8 +5878,8 @@
         {
           "id": 49001044427,
           "name": "Environment render validation",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "head": "ea9febdbec92eed893a4202c404ec4488a537cb6"
         },
         {
@@ -5974,19 +5974,29 @@
         "id": "M8-ENERGY-01",
         "branch": "feature/m8-energy-01-20261212",
         "basis_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
-        "head_sha": "6defcc4447c5778891e90ea0465924496313e459",
-        "tree_sha": "02b6f62e73315e5dadbb1493a7118c82646c3a46",
+        "head_sha": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a",
+        "tree_sha": "0b5a79a287aa5241852ecc36d4c26b44fe9292e7",
         "status": "published_stacked_local_validation_only",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
         "local_validation": {
           "engine": "Godot 4.6.3",
           "result": "12/12 focused checks success",
-          "modern_energy_log_sha256": "915a6c7029a6db95229f74ffa933f077502a949e015fe9b093a480d3ccd1c8b1",
+          "modern_energy_log_sha256": "3064bed2e47df44097024e276bc8aab7dfd1109e2d474f0bb02d3ece0806bd7a",
           "source_integrity": "stable",
           "project_hygiene": "success",
-          "localization": "success"
-        }
+          "localization": "success",
+          "modern_energy_rate_1_25": "success; 12 progress seconds require 9.6 actual powered seconds"
+        },
+        "review_fixes": [
+          {
+            "severity": "P1",
+            "scope": "powered work duration",
+            "status": "resolved",
+            "problem": "work-rate bonus accelerated powered_seconds",
+            "repair_commit": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a"
+          }
+        ]
       }
     }
   ],
@@ -6041,8 +6051,8 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
-    "last_handoff_at": "2026-12-12T17:19:38.404Z",
-    "updated_at": "2026-12-12T17:19:38.404Z",
+    "last_handoff_at": "2026-12-12T17:23:22.140Z",
+    "updated_at": "2026-12-12T17:23:22.140Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -6053,11 +6063,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T17:19:38.404Z",
-      "next_step": "PR #310 am exakten Head ea9febd nach vier erfolgreichen Pflichtgates und offenen Review-Threads prüfen, exakt integrieren und main verifizieren; danach den gesicherten Energiebaum auf den tatsächlichen main-Stand setzen."
+      "at": "2026-12-12T17:23:22.140Z",
+      "next_step": "Godot- und Desktop-Gate von PR #310 übernehmen; bei Erfolg exakten Head ea9febd mergen und main verifizieren. Danach Energiebranch ffc72b2 per Abhängigkeitsmerge auf den tatsächlichen main setzen."
     }
   },
-  "updated_at": "2026-12-12T17:19:38.404Z",
+  "updated_at": "2026-12-12T17:23:22.140Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
