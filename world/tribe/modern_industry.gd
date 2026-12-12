@@ -4,6 +4,7 @@ extends RefCounted
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Areas = preload("res://world/tribe/resource_area_model.gd")
+const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const SCHEMA: int = 1
 const BUILD_KIND: String = "smelter"
 const ORDER: String = "smelt"
@@ -38,7 +39,7 @@ static func start_problem(data: Dictionary, worker_id: String) -> String:
 		if str(data.economy.industry.batch.get("worker_id", "")) != worker_id: return "Ein Schmelzauftrag läuft bereits."
 		return "" if data.get("members", []).any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == worker_id) else "Der Schmelzauftrag gehört keinem Bewohner."
 	if int(data.get("stock", {}).get("ore", 0)) < INPUT_ORE: return "Für den Schmelzauftrag fehlen 12 Erz."
-	if int(data.get("stock", {}).get("metal", 0)) + OUTPUT_METAL > 48: return "Im Lager ist kein Platz für 6 Metall."
+	if int(data.get("stock", {}).get("metal", 0)) + EquipmentBinding.reserved(data, "metal") + OUTPUT_METAL > 48: return "Im Lager ist kein Platz für 6 Metall."
 	if not data.get("members", []).any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == worker_id): return "Wähle einen Bewohner für die Schmelzhütte."
 	return ""
 

@@ -10,6 +10,13 @@ class DomesticationStub extends Node:
 class PanelStub extends CanvasLayer:
 	func refresh() -> void: pass
 
+class EquipmentControllerHost extends ControllerHost:
+	func _save_economy(before: Dictionary) -> bool:
+		if fail_writes:
+			snapshot = before
+			return false
+		return Ledger.observe(snapshot, before.stock)
+
 func _equipment_request(data: Dictionary, resident: Dictionary, action: String, extra: Dictionary = {}) -> Dictionary:
 	return {"village_id": data.id, "resident_id": resident.id, "action": action}.merged(extra)
 
@@ -41,10 +48,18 @@ func _run() -> void:
 	_expect(Ledger.observe(village, before_stock) and village.stock.metal == 6 and Industry.metal_produced(village) == 6, "One actual batch did not deliver exactly six tool metal")
 	_expect(Equipment.KINDS.get("metal_tool") == "tool" and Equipment.recipe("metal_tool").inputs == {"metal": 6} and Text.text("EQUIPMENT_KIND_METAL_TOOL") != "EQUIPMENT_KIND_METAL_TOOL", "Regular equipment UI sources omitted the translated metal recipe")
 	worker.position = village.anchor.duplicate(true)
+	var capacity: Dictionary = village.duplicate(true)
+	capacity.economy.industry.completed_batches = 8
+	capacity.economy.industry.next_batch = 9
+	capacity.stock.metal = 48
+	capacity.stock.ore = 12
+	var capacity_worker: Dictionary = capacity.members[1]
+	_expect(Equipment.command(capacity, _equipment_request(capacity, capacity_worker, "craft", {"kind": "metal_tool"})).ok and capacity.stock.metal == 42, "Capacity fixture could not reserve refundable metal")
+	_expect(not Industry.start_problem(capacity, str(capacity.members[2].id)).is_empty(), "Smelting ignored metal reserved by a refundable tool job")
 
 	var second: Dictionary = _ready_fixture().body.tribe
 	var second_before: Dictionary = second.duplicate(true)
-	var host := ControllerHost.new()
+	var host := EquipmentControllerHost.new()
 	host.snapshot = village
 	host.body_snapshot = fixture.body
 	host.selected = [str(worker.id)]

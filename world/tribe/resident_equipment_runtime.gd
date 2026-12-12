@@ -1,7 +1,6 @@
 extends RefCounted
 ## Synchronous owner adapter. Never retain a village/member/actor across a load.
 const Model = preload("res://world/tribe/resident_equipment_model.gd")
-const StorageLedger = preload("res://world/tribe/medieval_storage_ledger.gd")
 
 static func command(controller: Node, request: Dictionary) -> Dictionary:
 	if not controller.is_active(): return {"ok": false, "code": "EQUIPMENT_INACTIVE"}
@@ -17,16 +16,11 @@ static func command(controller: Node, request: Dictionary) -> Dictionary:
 		if neighbor.get("aid", {}).get("shipments", {}).has(identity) or neighbor.get("aid", {}).get("shipments", {}).has(identity): return {"ok": false, "code": "EQUIPMENT_BUSY"}
 	var data: Dictionary = controller.village()
 	var before: Dictionary = data.duplicate(true)
-	var before_stock: Dictionary = data.get("stock", {}).duplicate(true)
 	var result: Dictionary = Model.command(data, request)
 	if result.ok:
-		if data.get("stock", {}) != before_stock and StorageLedger.active(data) and not StorageLedger.observe(data, before_stock):
-			data.clear()
-			data.merge(before, true)
-			result = {"ok": false, "code": "EQUIPMENT_SAVE_FAILED"}
 		# The existing host owns SaveGameService and restores the canonical
 		# village (including stock, IDs and both owners) on an atomic write error.
-		if result.ok and not controller._save_economy(before): result = {"ok": false, "code": "EQUIPMENT_SAVE_FAILED"}
+		if not controller._save_economy(before): result = {"ok": false, "code": "EQUIPMENT_SAVE_FAILED"}
 	controller.status = str(result.code)
 	controller.panel.refresh()
 	return result
