@@ -106,6 +106,30 @@ func _run() -> void:
 		_expect(hud._scale_label.size.x >= hud._scale_label.get_minimum_size().x and
 			hud._scale_label.autowrap_mode == TextServer.AUTOWRAP_OFF, "The map distance broke across rows.")
 		_expect(not hud._scale_label.get_global_rect().intersects(hud._atlas_button.get_global_rect()), "Atlas covers distance text.")
+	var display: Node = root.get_node("DisplaySettings")
+	var original_scale: float = display.ui_scale
+	for factor in [1.25, 1.50]:
+		display.ui_scale = factor
+		hud._layout()
+		await _frames(5)
+		hud._fit_atlas_button()
+		var action: Button = hud._atlas_button
+		var text_width := action.get_theme_font("font").get_string_size(action.text, HORIZONTAL_ALIGNMENT_LEFT, -1, action.get_theme_font_size("font_size")).x
+		var pad := action.get_theme_stylebox("normal").get_minimum_size().x + (20 if action.icon != null else 0)
+		_expect(action.text.begins_with(action.tr("HUD_MAP")) and text_width + pad <= action.size.x + 1 and
+				action.tooltip_text.contains(hud.atlas_window.shortcut_text()), "Atlas title or binding lost on a compact screen.")
+		var marker := preload("res://ui/home_group/companion_markers.gd").new()
+		marker.size = Vector2(800, 900)
+		HUD.Layout.marker_obstacles(hud, marker._used)
+		var map_bounds := HUD.Layout.physical_rect(hud._panel)
+		_expect(map_bounds in marker._used, "Minimap is not reserved for nameplates.")
+		var plate := marker._placement(Vector2(map_bounds.get_center().x, map_bounds.position.y + 21.0), Vector2(121, 32))
+		_expect(plate.has_area() and not plate.intersects(map_bounds), "Minimap covers a companion's name.")
+		_expect(not marker._placement(map_bounds.get_center(), Vector2(121, 32)).has_area(), "Marker detached from an obscured companion.")
+		marker.free()
+	display.ui_scale = original_scale
+	hud._layout()
+	await _frames(3)
 	# Source reload: the map has no parallel save file. Markers come back from
 	# the same body-owned record, while phase and cache are derived afresh.
 	_expect(state.campaign.export_state() == original, "Map wrote to campaign state.")

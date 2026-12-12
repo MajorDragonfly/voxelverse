@@ -46,6 +46,7 @@ func _ready() -> void:
 	get_node("/root/LocaleManager").language_changed.connect(_language_changed)
 	_panel = PanelContainer.new()
 	_panel.name = "FirstStepsCard"
+	_panel.add_to_group(&"hud_world_mask")
 	_panel.theme = Style.theme()
 	_panel.add_theme_stylebox_override("panel", Layout.pennant(Color("ffbe60"), 11))
 	add_child(_panel)

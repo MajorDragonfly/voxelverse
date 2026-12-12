@@ -81,16 +81,7 @@ func order_at(point: Vector2) -> String:
 func _draw() -> void:
 	_hotspots.clear()
 	if not is_instance_valid(_camera) or not controller._active or not is_instance_valid(controller._visuals): return
-	_used.clear()
-	# All marker coordinates are in physical pixels, just like dock bounds.
-	# Reserve the live panels before issuing any order hit targets.
-	for owner: Node in get_tree().get_nodes_in_group(&"hud_top_dock"):
-		_used.append_array(owner.hud_top_rects())
-	for owner: Node in get_tree().get_nodes_in_group(&"hud_bottom_dock"):
-		_used.append_array(owner.hud_bottom_rects())
-	var map := get_tree().get_first_node_in_group(&"minimap_hud")
-	if map != null and is_instance_valid(map._panel) and map._panel.is_visible_in_tree():
-		_used.append(Layout.physical_rect(map._panel))
+	Layout.marker_obstacles(self, _used)
 	if feedback_time > 0.0:
 		for id in route_ids: _route(id)
 	var receipt_y := 0.0
@@ -170,13 +161,15 @@ func _place_tag(wanted: Rect2, interactive: bool) -> Rect2:
 	# Preserve the nearest label first. Flank a deposit if its normal
 	# nameplate would be under a dock. Hidden labels never receive clicks.
 	var side := wanted.size.x * 0.5 + 33.0
-	for i in (5 if interactive else 1):
+	for i in (7 if interactive else 1):
 		var rect := wanted
 		match i:
 			1: rect.position.y += 14.0
 			2: rect.position += Vector2(side, 40.0)
 			3: rect.position += Vector2(-side, 40.0)
-			4: rect.position.y += 96.0
+			4: rect.position += Vector2(side, 72.0)
+			5: rect.position += Vector2(-side, 72.0)
+			6: rect.position.y += 96.0
 		if not screen.encloses(rect): continue
 		var fits := true
 		var reserve := rect.grow(5.0)

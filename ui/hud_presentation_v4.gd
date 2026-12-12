@@ -64,6 +64,12 @@ func _style_status_panel() -> void:
 	original.hide()
 	_panel = PanelContainer.new()
 	_panel.name = "CompactVitals"
+	_panel.add_to_group(&"hud_world_mask")
+	# Translation and larger glyphs can resize a row after the viewport
+	# notification. Keep the two outside edges fixed during that reflow.
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_panel.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_theme_stylebox_override("panel", Layout.surface())
 	_hud.add_child(_panel)

@@ -9,6 +9,22 @@ static func physical_rect(control: Control) -> Rect2:
 	var factor: float = canvas_scale(control)
 	return Rect2(rect.position / factor, rect.size / factor)
 
+# Nameplates, receipt bubbles and clickable world labels are drawn by
+# different CanvasLayers. Reserve their neighbours in physical pixels.
+static func marker_obstacles(context: Node, result: Array[Rect2]) -> void:
+	result.clear()
+	var tree := context.get_tree()
+	for control: Control in tree.get_nodes_in_group(&"hud_world_mask"):
+		if control.is_visible_in_tree() and control.size.x > 0 and control.size.y > 0:
+			result.append(physical_rect(control))
+	for provider: Node in tree.get_nodes_in_group(&"hud_top_dock"):
+		result.append_array(provider.hud_top_rects())
+	for provider: Node in tree.get_nodes_in_group(&"hud_bottom_dock"):
+		result.append_array(provider.hud_bottom_rects())
+	for provider: Node in tree.get_nodes_in_group(&"weather_forecast_hud"):
+		var panel: Rect2 = provider.hud_reserved_rect()
+		if panel.has_area(): result.append(panel)
+
 static func top_dock_y(context: Node, placement: Rect2) -> float:
 	# Owners publish actual painted controls, rather than guessing child names
 	# or reserving a constant height that ignores locale and text scale.
@@ -39,7 +55,9 @@ static func screen_size(control: Node) -> Vector2:
 	return control.get_viewport().get_visible_rect().size / canvas_scale(control)
 
 static func dock_width(control: Node) -> float:
-	var width := 224.0 if screen_size(control).x >= 1000.0 else 202.0
+	# At 150% the translated map action and the scale need the normal
+	# column width even on a small screen. Vitals keep the shared edge.
+	var width := 224.0 if screen_size(control).x >= 1000.0 or text_scale(control) > 1.25 else 202.0
 	var player := control.get_tree().get_first_node_in_group(&"player")
 	var presentation := player.get_node_or_null("HUDPresentation") if player != null else null
 	if presentation != null and presentation.has_method("vitals_reserved_width"):

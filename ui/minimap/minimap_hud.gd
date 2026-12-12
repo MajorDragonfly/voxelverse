@@ -66,6 +66,7 @@ func _ready() -> void:
 func _build() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "MinimapPanel"
+	_panel.add_to_group(&"hud_world_mask")
 	_panel.theme = Design.theme()
 	var clear := StyleBoxEmpty.new()
 	clear.set_content_margin_all(9)
@@ -156,6 +157,24 @@ func _build() -> void:
 	_atlas_button.clip_text = true
 	_atlas_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(_atlas_button)
+	_atlas_button.resized.connect(_fit_atlas_button)
+
+func _fit_atlas_button() -> void:
+	if not is_instance_valid(atlas_window) or not atlas_window.is_inside_tree(): return
+	# Keep the whole action name at larger accessibility scales. The full
+	# binding, including a player's alternate key, remains in the tooltip.
+	var label := tr("HUD_MAP")
+	var full: String = label + " · " + atlas_window.shortcut_text()
+	var font := _atlas_button.get_theme_font("font")
+	var pixels := _atlas_button.get_theme_font_size("font_size")
+	var width := _atlas_button.size.x - _atlas_button.get_theme_stylebox("normal").get_minimum_size().x - 2
+	var room := width - 20
+	var compact := font.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > room
+	var need_icon_space := compact and font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > room
+	var icon: Texture2D = null if need_icon_space else Icons.icon("map", 16)
+	if _atlas_button.icon != icon: _atlas_button.icon = icon
+	_atlas_button.text = label if compact else full
+	_atlas_button.tooltip_text = full + "\n" + _title.text
 
 func _mount_zoom(button: Button, corner: Vector2) -> void:
 	_map.add_child(button)
@@ -237,7 +256,7 @@ func _update_snapshot() -> void:
 		hide()
 		return
 	show()
-	_atlas_button.text = tr("HUD_MAP") + " · " + atlas_window.shortcut_text()
+	_fit_atlas_button()
 	var new_context: String = str(data.get("context_id", "")) + ":" + str(address["body_id"]) + ":" + str(address["mode"])
 	var new_phase: int = int(data.get("phase", 0))
 	var body_radius: float = float(data.get("body_radius", 0.0))
@@ -305,7 +324,6 @@ func _refresh_range() -> void:
 	var profile: Dictionary = Profile.for_phase(phase, zoom_index, float(_snapshot.get("body_radius", 0.0)))
 	range_m = profile["radius_m"]
 	_title.text = tr(profile["name"])
-	_atlas_button.tooltip_text = _title.text
 	_scale_label.text = Profile.distance_text(range_m * 2.0)
 	_scale_label.tooltip_text = "Gesamte Kartenbreite"
 	_minus.disabled = zoom_index >= Profile.ZOOMS.size() - 1

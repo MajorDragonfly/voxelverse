@@ -17,6 +17,7 @@ func _ready() -> void:
 	_saves = get_node("/root/SaveGameService")
 	_flow = get_node("/root/SessionFlow")
 	_panel = PanelContainer.new()
+	_panel.add_to_group(&"hud_world_mask")
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var surface := Layout.surface(6)
 	surface.set_content_margin(SIDE_LEFT, 12.0)
