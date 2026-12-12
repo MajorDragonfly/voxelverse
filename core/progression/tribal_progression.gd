@@ -9,6 +9,7 @@ const Settlements = preload("res://world/tribe/settlement_collection.gd")
 const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const FreightLedger = preload("res://world/tribe/transport/freight_ledger.gd")
 const Industry = preload("res://world/tribe/modern_industry.gd")
+const Energy = preload("res://world/tribe/modern_energy.gd")
 const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
 const SCHEMA: int = 4
 const COUNTERS: Array[String] = ["delivered", "meals", "tools", "huts", "garden"]
@@ -246,6 +247,7 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 	var ready: int = 0
 	var delivered: int = 0
 	var industry: Dictionary = {"met": false, "tools": 0, "required": 3, "ore_spent": 0, "metal_produced": 0, "village_id": ""}
+	var energy: Dictionary = {"met": false, "generated": 0.0, "consumed": 0.0, "powered_seconds": 0.0, "required": 30.0, "village_id": ""}
 	for settlement_id: String in Settlements.ids(body):
 		var village: Dictionary = Settlements.village(body, settlement_id)
 		if village.is_empty() or village.get("species_id") != campaign.get("player_species_id") or village.get("faction_id") != campaign.get("player_faction_id"):
@@ -259,19 +261,31 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 			or (bool(candidate.met) == bool(industry.met) and int(candidate.tools) == int(industry.tools) and int(candidate.ore_spent) > int(industry.ore_spent)) \
 			or (bool(candidate.met) == bool(industry.met) and int(candidate.tools) == int(industry.tools) and int(candidate.ore_spent) == int(industry.ore_spent) and int(candidate.metal_produced) > int(industry.metal_produced)):
 			industry = candidate
+		var energy_candidate: Dictionary = _energy_progress(village)
+		if (bool(energy_candidate.met) and not bool(energy.met)) \
+			or (bool(energy_candidate.met) == bool(energy.met) and float(energy_candidate.powered_seconds) > float(energy.powered_seconds)):
+			energy = energy_candidate
 		var ledger: Variant = village.get("economy", {}).get("freight")
 		if not FreightLedger.valid(ledger):
 			continue
 		for kind: String in FreightLedger.KINDS:
 			delivered += FreightLedger.amount(village, "imports", kind)
 	industry.text = "%d/3 nutzbare Metallwerkzeuge · %d/12 Erz verarbeitet · %d/6 Metall erzeugt." % [mini(int(industry.tools), 3), mini(int(industry.ore_spent), 12), mini(int(industry.metal_produced), 6)]
+	energy.text = "%.1f/30 Sekunden Arbeitsplatzbetrieb · %.1f erzeugt · %.1f verbraucht." % [minf(float(energy.powered_seconds), 30.0), float(energy.generated), float(energy.consumed)]
 	return {
 		"settlements": {"met": ready >= 2, "owned": owned, "ready": ready, "required": 2,
 			"text": "%d/2 eigene Siedlungen besitzen Wohnbau und ihren eigenen Versorgungsbeleg." % mini(ready, 2)},
 		"trade": {"met": delivered >= 30, "delivered": delivered, "required": 30,
 			"text": "%d/30 Waren wurden tatsächlich in ein anderes Siedlungslager geliefert." % mini(delivered, 30)},
 		"industry": industry,
+		"energy": energy,
 	}
+
+static func _energy_progress(village: Dictionary) -> Dictionary:
+	var result: Dictionary = {"met": false, "generated": 0.0, "consumed": 0.0, "powered_seconds": 0.0, "required": 30.0, "village_id": str(village.get("id", ""))}
+	if not village.get("economy", {}).get("stations", {}) is Dictionary or not village.economy.stations.has(Energy.SOURCE): return result
+	result.merge(Energy.progress(village), true)
+	return result
 
 static func _industry_progress(village: Dictionary) -> Dictionary:
 	var result: Dictionary = {"met": false, "tools": 0, "required": 3, "ore_spent": 0, "metal_produced": 0, "village_id": str(village.get("id", ""))}

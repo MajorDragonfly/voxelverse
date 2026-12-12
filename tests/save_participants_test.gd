@@ -86,6 +86,7 @@ func _run() -> void:
 	legacy_village.stock.erase("ore")
 	legacy_village.stock.erase("metal")
 	legacy_village.economy.erase("industry")
+	legacy_village.economy.erase("energy")
 	legacy_village.deposits.erase("ore")
 	legacy_village.economy.clocks.erase("ore")
 	legacy_village.economy.produced.erase("ore")

@@ -44,6 +44,7 @@ func _run() -> void:
 	legacy.stock.erase("ore")
 	legacy.stock.erase("metal")
 	legacy.economy.erase("industry")
+	legacy.economy.erase("energy")
 	legacy.deposits.erase("ore")
 	legacy.economy.clocks.erase("ore")
 	legacy.economy.produced.erase("ore")
@@ -54,6 +55,7 @@ func _run() -> void:
 	legacy_before.stock["ore"] = 0
 	legacy_before.stock["metal"] = 0
 	Tribe.Economy.Industry.install(legacy_before.economy)
+	Tribe.Economy.Energy.install(legacy_before.economy)
 	legacy_before.deposits["ore"] = {"id": Tribe.Ids.scoped("resource", legacy.home_group_id, "ore"), "position": legacy.anchor.duplicate(), "remaining": 0}
 	legacy_before.economy.clocks["ore"] = 0.0
 	legacy_before.economy.produced["ore"] = 0
@@ -71,6 +73,7 @@ func _run() -> void:
 	storage_legacy.stock.erase("ore")
 	storage_legacy.stock.erase("metal")
 	storage_legacy.economy.erase("industry")
+	storage_legacy.economy.erase("energy")
 	storage_legacy.deposits.erase("ore")
 	storage_legacy.economy.clocks.erase("ore")
 	storage_legacy.economy.produced.erase("ore")
@@ -87,6 +90,7 @@ func _run() -> void:
 	secondary.stock.erase("ore")
 	secondary.stock.erase("metal")
 	secondary.economy.erase("industry")
+	secondary.economy.erase("energy")
 	secondary.deposits.erase("ore")
 	secondary.economy.clocks.erase("ore")
 	secondary.economy.produced.erase("ore")

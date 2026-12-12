@@ -8762,3 +8762,15 @@ msgstr "Schmelzhütte"
 
 msgid "M8_SMELT_HINT"
 msgstr "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall."
+
+msgid "TRIBE_ORDER_WIND_GENERATOR"
+msgstr "Windgenerator bauen"
+
+msgid "TRIBE_ACTIVITY_WIND_GENERATOR"
+msgstr "baut den Windgenerator"
+
+msgid "TRIBE_PROJECT_WIND_GENERATOR"
+msgstr "Windgenerator"
+
+msgid "M8_ENERGY_HINT"
+msgstr "Kostet 4 Holz, 4 Stein und 2 Metall. Danach bilanziert echte Arbeit an der Schmelzhütte Erzeugung und Verbrauch."

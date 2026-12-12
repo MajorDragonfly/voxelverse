@@ -315,7 +315,8 @@
         "local_path_world_test",
         "modern_industry_ore_test",
         "modern_industry_smelting_test",
-        "modern_industry_metal_tool_test"
+        "modern_industry_metal_tool_test",
+        "modern_energy_test"
       ]
     },
     {

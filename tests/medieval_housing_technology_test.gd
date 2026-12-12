@@ -207,6 +207,7 @@ func _strip_ore_contract(data: Dictionary) -> void:
 	data.stock.erase("ore")
 	data.stock.erase("metal")
 	data.economy.erase("industry")
+	data.economy.erase("energy")
 	data.deposits.erase("ore")
 	data.economy.clocks.erase("ore")
 	data.economy.produced.erase("ore")

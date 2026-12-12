@@ -776,10 +776,10 @@ func placement_check(kind: String, target: Vector3) -> Dictionary:
 func _industry_problem(order: String, data: Dictionary) -> String:
 	if order in ["ore", "smelt"]:
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED") if int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE) else ""
-	return _construction_problem(order, data) if order in ["mine", "smelter"] else ""
+	return _construction_problem(order, data) if order in ["mine", "smelter", "wind_generator"] else ""
 
 func _construction_problem(order: String, data: Dictionary) -> String:
-	if order in ["mine", "smelter"] and (int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
+	if order in ["mine", "smelter", "wind_generator"] and (int(_state.current_phase) != 2 or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED")
 	if Model.Construction.state(data.project) == "recovering":
 		return preload("res://core/localization/ui_text.gd").text("CONSTRUCTION_RECOVERING")
@@ -828,7 +828,7 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 	if order != Industry.ORDER and not smelting_worker.is_empty() and smelting_worker in selected:
 		status = "Schließe zuerst den laufenden Schmelzauftrag ab."
 		return false
-	if order in ["mine", "ore", "smelter", "smelt"]:
+	if order in ["mine", "ore", "smelter", "smelt", "wind_generator"]:
 		var industry_problem: String = _industry_problem(order, data)
 		if not industry_problem.is_empty():
 			status = industry_problem

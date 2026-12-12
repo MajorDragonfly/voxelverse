@@ -132,6 +132,12 @@ func rebuild(data: Dictionary) -> void:
 		_box(smelter + Vector3(0, 0.55, 0), Vector3(2.1, 1.1, 2.1), Color("6f7276"))
 		_box(smelter + Vector3(0.65, 1.55, 0), Vector3(0.45, 2.0, 0.45), Color("4d5155"))
 		_label(smelter + Vector3(0, 2.9, 0), {"key": "TRIBE_PROJECT_SMELTER"}, Color("d7dce0"))
+	if data.economy.stations.has("wind_generator"):
+		var generator: Vector3 = Home.vector(data.economy.stations.wind_generator.position)
+		_box(generator + Vector3(0, 1.15, 0), Vector3(0.35, 2.3, 0.35), Color("d2d7d9"))
+		_box(generator + Vector3(0, 2.2, 0), Vector3(3.0, 0.18, 0.18), Color("ecf2f4"))
+		_box(generator + Vector3(0, 2.2, 0), Vector3(0.18, 3.0, 0.18), Color("ecf2f4"))
+		_label(generator + Vector3(0, 3.4, 0), {"key": "TRIBE_PROJECT_WIND_GENERATOR"}, Color("dff3f5"))
 	if not data["project"].is_empty() and data["project"]["kind"] in Economy.BUILDINGS:
 		var site: Vector3 = Home.vector(data["project"]["position"])
 		_box(site + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("b6a46a"))

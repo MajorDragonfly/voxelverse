@@ -8762,3 +8762,15 @@ msgstr "Smelter"
 
 msgid "M8_SMELT_HINT"
 msgstr "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+
+msgid "TRIBE_ORDER_WIND_GENERATOR"
+msgstr "Build wind generator"
+
+msgid "TRIBE_ACTIVITY_WIND_GENERATOR"
+msgstr "builds the wind generator"
+
+msgid "TRIBE_PROJECT_WIND_GENERATOR"
+msgstr "Wind generator"
+
+msgid "M8_ENERGY_HINT"
+msgstr "Costs 4 wood, 4 stone, and 2 metal. Actual smelter work then records balanced generation and consumption."

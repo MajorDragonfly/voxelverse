@@ -14606,6 +14606,26 @@
       "key": "M8_SMELT_HINT",
       "de": "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall.",
       "en": "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+    },
+    {
+      "key": "TRIBE_ORDER_WIND_GENERATOR",
+      "de": "Windgenerator bauen",
+      "en": "Build wind generator"
+    },
+    {
+      "key": "TRIBE_ACTIVITY_WIND_GENERATOR",
+      "de": "baut den Windgenerator",
+      "en": "builds the wind generator"
+    },
+    {
+      "key": "TRIBE_PROJECT_WIND_GENERATOR",
+      "de": "Windgenerator",
+      "en": "Wind generator"
+    },
+    {
+      "key": "M8_ENERGY_HINT",
+      "de": "Kostet 4 Holz, 4 Stein und 2 Metall. Danach bilanziert echte Arbeit an der Schmelzhütte Erzeugung und Verbrauch.",
+      "en": "Costs 4 wood, 4 stone, and 2 metal. Actual smelter work then records balanced generation and consumption."
     }
   ]
 }

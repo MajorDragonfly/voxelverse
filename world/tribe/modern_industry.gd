@@ -3,6 +3,7 @@ extends RefCounted
 ## simulation time at the built workplace is the only progress author.
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
+const Energy = preload("res://world/tribe/modern_energy.gd")
 const Areas = preload("res://world/tribe/resource_area_model.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Freight = preload("res://world/tribe/transport/freight_ledger.gd")
@@ -91,7 +92,10 @@ static func advance(data: Dictionary, member: Dictionary, delta: float, rate: fl
 	var batch: Dictionary = industry.batch
 	if batch.is_empty() or str(batch.worker_id) != str(member.id) or delta <= 0.0: return
 	if Home.distance(member.position, target(data)) > 3.0: return
-	batch.progress = minf(WORK_SECONDS, float(batch.progress) + delta * rate)
+	var applied: float = minf(maxf(0.0, delta * rate), WORK_SECONDS - float(batch.progress))
+	if applied <= 0.0: return
+	batch.progress = float(batch.progress) + applied
+	Energy.observe_powered_work(data, Energy.WORKPLACE, applied)
 	effects.append({"kind": "changed"})
 	if float(batch.progress) < WORK_SECONDS: return
 	data.stock.metal += int(batch.metal_output)
