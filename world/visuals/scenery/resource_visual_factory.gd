@@ -89,9 +89,15 @@ static func forage(seed_value: int, span: float, tall: float, count: int, voxel:
 
 static func nest(seed_value: int, radius: float, voxel: float, strands: int, layers: int,
 	gap: float, profile: Dictionary, biome: String) -> ArrayMesh:
+	var palette: Dictionary = species(profile, biome, seed_value).palette
+	return Voxels.materialize(nest_data(seed_value, radius, voxel, strands, layers, gap, palette))
+
+
+# No shared renderer state is touched during seeding or face generation.
+static func nest_data(seed_value: int, radius: float, voxel: float, strands: int, layers: int,
+	gap: float, palette: Dictionary) -> Array:
 	var random := RandomNumberGenerator.new()
 	random.seed = seed_value
-	var palette: Dictionary = species(profile, biome, seed_value).palette
 	var bark: Color = palette.get("bark_base", Color("795740"))
 	var moss: Color = palette.get("foliage_base", Color("58714a"))
 	var straw: Color = Color("b49a64").lerp(bark.lightened(0.28), 0.22)
@@ -135,4 +141,4 @@ static func nest(seed_value: int, radius: float, voxel: float, strands: int, lay
 		for x in range(-1,2):
 			for z in range(-1,2):
 				cells[Vector3i((center/cell).round())+Vector3i(x,0,z)] = moss.lightened(random.randf_range(-0.08,0.12))
-	return Voxels.build(cells,cell)
+	return Voxels.surface_data(cells, cell)
