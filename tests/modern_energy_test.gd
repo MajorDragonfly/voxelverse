@@ -44,6 +44,12 @@ func _run() -> void:
 	worker.order = "wind_generator"
 	_arrived_build(village, worker)
 	_expect(village.economy.stations.has(Energy.SOURCE) and paid_before.metal - village.stock.metal == 2 and Text.text("TRIBE_PROJECT_WIND_GENERATOR") != "TRIBE_PROJECT_WIND_GENERATOR", "Paid visible wind generator was not completed")
+	var accelerated: Dictionary = village.duplicate(true)
+	var accelerated_worker: Dictionary = accelerated.members[1]
+	_expect(Industry.start(accelerated, str(accelerated_worker.id)).is_empty(), "Accelerated powered batch did not start")
+	accelerated_worker.position = accelerated.economy.stations.smelter.position.duplicate(true)
+	Work.step(accelerated, accelerated_worker, Industry.WORK_SECONDS, 1.25, [])
+	_expect(is_equal_approx(Energy.progress(accelerated).powered_seconds, Industry.WORK_SECONDS / 1.25), "Work-rate bonus shortened the batch without preserving actual powered seconds")
 	var second: Dictionary = _ready_fixture().body.tribe
 	var second_before: Dictionary = second.duplicate(true)
 	_expect(Industry.start(village, str(worker.id)).is_empty(), "First powered batch did not start")

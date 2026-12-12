@@ -92,10 +92,11 @@ static func advance(data: Dictionary, member: Dictionary, delta: float, rate: fl
 	var batch: Dictionary = industry.batch
 	if batch.is_empty() or str(batch.worker_id) != str(member.id) or delta <= 0.0: return
 	if Home.distance(member.position, target(data)) > 3.0: return
-	var applied: float = minf(maxf(0.0, delta * rate), WORK_SECONDS - float(batch.progress))
-	if applied <= 0.0: return
-	batch.progress = float(batch.progress) + applied
-	Energy.observe_powered_work(data, Energy.WORKPLACE, applied)
+	if rate <= 0.0: return
+	var active_seconds: float = minf(maxf(0.0, delta), (WORK_SECONDS - float(batch.progress)) / rate)
+	if active_seconds <= 0.0: return
+	batch.progress = float(batch.progress) + active_seconds * rate
+	Energy.observe_powered_work(data, Energy.WORKPLACE, active_seconds)
 	effects.append({"kind": "changed"})
 	if float(batch.progress) < WORK_SECONDS: return
 	data.stock.metal += int(batch.metal_output)
