@@ -56,6 +56,9 @@ func _run() -> void:
 	var capacity_worker: Dictionary = capacity.members[1]
 	_expect(Equipment.command(capacity, _equipment_request(capacity, capacity_worker, "craft", {"kind": "metal_tool"})).ok and capacity.stock.metal == 42, "Capacity fixture could not reserve refundable metal")
 	_expect(not Industry.start_problem(capacity, str(capacity.members[2].id)).is_empty(), "Smelting ignored metal reserved by a refundable tool job")
+	capacity.stock.metal = 36
+	capacity.members[2].cargo = "metal"
+	_expect(not Industry.start_problem(capacity, str(capacity.members[2].id)).is_empty(), "Smelting ignored metal carried outside the warehouse")
 
 	var second: Dictionary = _ready_fixture().body.tribe
 	var second_before: Dictionary = second.duplicate(true)

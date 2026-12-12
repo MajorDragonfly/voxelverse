@@ -5,6 +5,7 @@ const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Areas = preload("res://world/tribe/resource_area_model.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
+const Freight = preload("res://world/tribe/transport/freight_ledger.gd")
 const SCHEMA: int = 1
 const BUILD_KIND: String = "smelter"
 const ORDER: String = "smelt"
@@ -33,13 +34,22 @@ static func target(data: Dictionary) -> Variant:
 static func active(data: Dictionary) -> bool:
 	return not data.get("economy", {}).get("industry", {}).get("batch", {}).is_empty()
 
+static func _metal_capacity_used(data: Dictionary) -> int:
+	var used: int = int(data.get("stock", {}).get("metal", 0)) + Freight.amount(data, "held", "metal") + EquipmentBinding.reserved(data, "metal")
+	var recovering: bool = data.get("project", {}).get("control", {}).get("state") == "recovering"
+	if recovering: used += int(data.project.get("delivered_materials", {}).get("metal", 0))
+	for member: Dictionary in data.get("members", []):
+		if member.get("cargo") != "metal": continue
+		if member.get("construction_id", "") == "" or recovering: used += 1
+	return used
+
 static func start_problem(data: Dictionary, worker_id: String) -> String:
 	if site(data).is_empty(): return "Baue zuerst eine Schmelzhütte."
 	if active(data):
 		if str(data.economy.industry.batch.get("worker_id", "")) != worker_id: return "Ein Schmelzauftrag läuft bereits."
 		return "" if data.get("members", []).any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == worker_id) else "Der Schmelzauftrag gehört keinem Bewohner."
 	if int(data.get("stock", {}).get("ore", 0)) < INPUT_ORE: return "Für den Schmelzauftrag fehlen 12 Erz."
-	if int(data.get("stock", {}).get("metal", 0)) + EquipmentBinding.reserved(data, "metal") + OUTPUT_METAL > 48: return "Im Lager ist kein Platz für 6 Metall."
+	if _metal_capacity_used(data) + OUTPUT_METAL > 48: return "Im Lager ist kein Platz für 6 Metall."
 	if not data.get("members", []).any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == worker_id): return "Wähle einen Bewohner für die Schmelzhütte."
 	return ""
 
