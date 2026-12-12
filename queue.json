@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 423,
+  "revision": 424,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m8-industry-03-metal-tool-20261212",
       "basis_sha": "101af8d4a1192e001547af35c2e9967f0ed6c441",
-      "head_sha": "14ba60ceeb1021c9f6746c35c685141e4bc23046",
-      "pr": null,
-      "checkpoint": "M8 / M8-INDUSTRY-03 Kandidat 14ba60c ist veröffentlicht. Ein real verhütteter 12-Erz-Batch liefert 6 Metall; genau diese 6 Metall starten über die reguläre Bewohner-Werkbank ein persistentes Metallwerkzeug. Halber Fortschritt überlebt einen separaten Prozess, das Werkzeug ist sichtbar ausrüstbar und erhöht ausschließlich reale Holz-/Stein-/Faser-/Feuerstein-/Erzarbeit dieses Bewohners um exakt 25 %. Zweite Siedlung, Save-Fehler-Rollback, Material- und Lagerbuchhaltung sowie zukünftige Rezeptrevision sind geschützt. Lokale Fachtests einschließlich Metallwerkzeug-Kaltstart, Verhüttung, Equipment-Model/Lifecycle/UI, Localization und Work-Snapshot bestanden; der bestehende equipment_workbench_world_test erreichte nur das lokale 180-s-Zeitlimit ohne Assertion und wird mit längerem Budget wiederholt. Noch nicht integriert.",
+      "head_sha": "c279d3bc8a1f04b7e0c5464cc91ba0ecd4ee977f",
+      "pr": 309,
+      "checkpoint": "M8 / M8-INDUSTRY-03 Kandidat c279d3b (inhaltlich geprüfter Baum 5c2728c) ist in PR #309 veröffentlicht. Ein real verhütteter 12-Erz-Batch liefert 6 Metall; genau diese 6 Metall starten über die reguläre Bewohner-Werkbank ein persistentes Metallwerkzeug. Halber Fortschritt überlebt einen separaten Prozess, das Werkzeug ist sichtbar ausrüstbar und erhöht ausschließlich reale Holz-/Stein-/Faser-/Feuerstein-/Erzarbeit dieses Bewohners um exakt 25 %. Zweite Siedlung, Save-Fehler-Rollback, Material- und Lagerbuchhaltung sowie zukünftige Rezeptrevision sind geschützt. Lokale Fachtests einschließlich Metallwerkzeug-Kaltstart, Verhüttung, Equipment-Model/Lifecycle/UI, Localization und Work-Snapshot bestanden; der bestehende equipment_workbench_world_test erreichte nur das lokale 180-s-Zeitlimit ohne Assertion und wird mit längerem Budget wiederholt. Der erste API-Commit 14ba60c hatte gekürzte große Lokalisierungsblobs; c279d3b repariert sie, sein Baum stimmt exakt mit dem lokal getesteten Baum überein. Noch nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-12T15:31:25.583Z",
+      "updated_at": "2026-12-12T15:32:44.902Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -205,7 +205,9 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603237",
         "https://github.com/MajorDragonfly/voxelverse/commit/101af8d4a1192e001547af35c2e9967f0ed6c441",
         "https://github.com/MajorDragonfly/voxelverse/commit/14ba60ceeb1021c9f6746c35c685141e4bc23046",
-        "https://github.com/MajorDragonfly/voxelverse/tree/feature/m8-industry-03-metal-tool-20261212"
+        "https://github.com/MajorDragonfly/voxelverse/tree/feature/m8-industry-03-metal-tool-20261212",
+        "https://github.com/MajorDragonfly/voxelverse/pull/309",
+        "https://github.com/MajorDragonfly/voxelverse/commit/c279d3bc8a1f04b7e0c5464cc91ba0ecd4ee977f"
       ],
       "stages": [
         {
@@ -5885,7 +5887,7 @@
       ],
       "test_case": "Regulär Erz abbauen und 12 Erz verhütten; 6 Metall genau einmal an der Bewohner-Werkbank reservieren; Teilfortschritt speichern und in separatem Prozess fortsetzen; Werkzeug sichtbar ausrüsten; reale Erzarbeit 1,25 gegenüber 1,0 ohne Werkzeug; zweite Siedlung unverändert; Save-Fehler vollständig zurückrollen; zukünftige Rezeptrevision ablehnen.",
       "local_validation": {
-        "head": "14ba60ceeb1021c9f6746c35c685141e4bc23046",
+        "head": "c279d3bc8a1f04b7e0c5464cc91ba0ecd4ee977f",
         "engine": "Godot 4.7.2",
         "metal_tool_cold_restart": "success 67 checks",
         "modern_industry_smelting": "success 64 checks",
@@ -5894,7 +5896,8 @@
         "equipment_ui": "success 583 checks",
         "village_work_snapshot": "success 1370 checks",
         "localization": "success 2918 messages",
-        "equipment_workbench_world": "local timeout 180s after progress, no assertion; retry pending"
+        "equipment_workbench_world": "local timeout 180s after progress, no assertion; retry pending",
+        "tree": "5c2728c5d87f48576860429d587c3f04ce38c326"
       }
     }
   ],
@@ -5950,7 +5953,7 @@
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
     "last_handoff_at": "2026-12-11T19:46:19.872Z",
-    "updated_at": "2026-12-12T15:31:25.583Z",
+    "updated_at": "2026-12-12T15:32:44.902Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -5961,11 +5964,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T15:31:25.583Z",
-      "next_step": "Bestehenden Welt-UI-Test mit längerem Budget abschließen, vollständige Validierung starten, PR für Head 14ba60c öffnen und vier Pflichtgates plus Review-Threads übernehmen; erst dann exakt diesen Head mergen und main verifizieren."
+      "at": "2026-12-12T15:32:44.902Z",
+      "next_step": "PR #309 Head c279d3b/Baum 5c2728c prüfen: langen Welt-UI-Test abschließen, vier aktuelle Pflichtgates und Review-Threads übernehmen; erst dann exakt diesen Head mergen und main verifizieren."
     }
   },
-  "updated_at": "2026-12-12T15:31:25.583Z",
+  "updated_at": "2026-12-12T15:32:44.902Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Metall aus der integrierten Erz- und Schmelzkette als bezahltes, persistentes Werkzeug im regulären Dorfweg nutzbar machen.",
