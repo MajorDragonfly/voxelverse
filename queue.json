@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 454,
+  "revision": 455,
   "paused": false,
-  "intake_since_utc": "2026-12-12T21:02:57.113Z",
+  "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "PT12-FLOW im aktuellen PR #312 (95adf7e) auf main 12fb2d5. Vorgänger #311 nach vier grünen Gates integriert. Windows-Spieltest, Anleitung und sieben Szenen mit Messwerten erstellt. 377 statt 858 neue Regionsdateien, 400 Einträge identisch. 36 HUD-Varianten und 1.105 Prüfungen, Wiederanlauf einschließlich Sicherungskopie, echte Holzlieferung, Editor und Nestpfeil bestanden. Zeitspitzen beim Start nach Warten am Nest bleiben in getrennten Messungen stark unterschiedlich. Zwei Durchgänge mit je fünf Sicherungen beim Laufen ergaben Median 37,0 und 24,1 ms Hauptthreadarbeit. Einzelne lange Physikfolgen auch ohne neuen Schreibstart. Keine Ziel-PC-Abnahme. #310 und M8-Energie ffc72b2 erhalten.",
+      "checkpoint": "PT12-WELTBILD übernimmt 95adf7e aus #312. Spielwelt, Kreaturen und HUD im bestehenden Projekt gestalten und praktisch prüfen. Kein Versionsdownload. #310 und M8-Energie ffc72b2 erhalten.",
       "blocker": null,
-      "updated_at": "2026-12-12T22:45:06.012Z",
+      "updated_at": "2026-12-12T22:55:57.114Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
+      "next_step": "Sichtbare Ist-Szenen vergleichen, zusammenhängende Überarbeitung umsetzen und an echten Spielabläufen prüfen. #312 und seinen aktuellen CI-Stand bewahren.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6523,6 +6523,17 @@
           }
         ],
         "known_issue": "Heterogeneous performance since user-reported stutter. A terrain startup crash in a pre-release build has not recurred in new trials. Exact cause unconfirmed."
+      },
+      "playtest_design": {
+        "id": "PT12-WELTBILD",
+        "source_comment_id": 7661525625,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7661525625",
+        "request": "<!-- voxelverse-task-request:v1 -->\n**USER-0007 · Fortsetzung Gestaltung und Spielqualität · PT12-WELTBILD**\n\nLars hat die direkte Weiterentwicklung in einem möglichst umfangreichen Durchgang beauftragt. Die Gestaltung und der Aufbau sollen sich an bewährten Bedien- und Gestaltungsprinzipien aus anderen Spielen orientieren und als eigenständiges, stimmiges Voxelverse wirken. Keine separaten Versionsdownloads bereitstellen.\n\n1. Bestehende Prüfungen und echte Spielansichten auswerten. Spielwelt, Kreaturen und Bedienoberfläche visuell zusammenführen. Lesbarkeit, Proportionen und Übersicht in beiden Spielphasen priorisieren.\n2. Direkt im Godot-Projekt umsetzen. Steuerung, Spielfluss und bestehende Nutzerstände erhalten. Offene Fehler der zugehörigen Lieferung berücksichtigen.\n3. Vergleichbare gerenderte Spielszenen und tatsächliche Bedienabläufe prüfen, im bestehenden Entwicklungsablauf sichern und die Grenzen kurz nennen. Keine Änderungen an fremden Zuständigkeiten.",
+        "basis_sha": "95adf7e55331d574ee9e7054fea72182f0d7d91d",
+        "branch": "feature/pt12-weltbild-20261212",
+        "status": "in_progress",
+        "previous_next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
+        "updated_at": "2026-12-12T22:55:57.114Z"
       }
     }
   ],
@@ -6574,16 +6585,16 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
     "last_handoff_at": "2026-12-12T22:45:06.012Z",
-    "updated_at": "2026-12-12T22:45:25.125Z",
+    "updated_at": "2026-12-12T22:55:57.115Z",
     "last_projection_revision": 453,
     "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
     "last_projection_at": "2026-12-12T22:45:19.073Z",
     "last_intake": {
-      "started": "2026-12-12T21:02:57.113Z",
+      "started": "2026-12-12T22:55:33.154Z",
       "pages": 1,
       "changed": 3,
       "eligible": 1
@@ -6593,7 +6604,7 @@
       "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen."
     }
   },
-  "updated_at": "2026-12-12T22:45:25.125Z",
+  "updated_at": "2026-12-12T22:55:57.115Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",

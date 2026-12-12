@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 36,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-12T22:45:25.125Z",
-  "expires_at": null,
+  "epoch": 37,
+  "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-12T22:55:57.114Z",
+  "updated_at": "2026-12-12T22:55:57.115Z",
+  "expires_at": "2026-12-13T00:45:57.114Z",
   "renewed_at": null,
-  "base_tree_sha": "fbba5b72af8b74df242c544170f7b89255d38acf"
+  "base_tree_sha": "c7c49177d53296f1191a44b220332ac39feb7202"
 }
