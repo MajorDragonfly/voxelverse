@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 427,
+  "revision": 428,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": null,
+      "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
-      "head_sha": null,
+      "head_sha": "03280de0ece56179d746b8b918de56d8f979a1bd",
       "pr": null,
-      "checkpoint": "M8 / M8-INDUSTRY-03 ist über PR #309 verifiziert auf main integriert. Spieler können aus real verhüttetem Metall an der regulären Bewohner-Werkbank ein persistentes, übersetztes Metallwerkzeug fertigen, einen Teilauftrag nach separatem Neustart fortsetzen, es sichtbar ausrüsten und damit ausschließlich reale Rohstoffarbeit dieses Bewohners um exakt 25 % beschleunigen. Vier aktuelle Pflichtgates für Head 43d6c12 sind erfolgreich; alle drei Review-Threads sind gelöst. Merge 05b126d hat die erwarteten Eltern 101af8d und 43d6c12 sowie den geprüften Baum 3116142.",
+      "checkpoint": "M8 / M8-INDUSTRY-04 Kandidat 03280de/Baum a582d5f ist auf fester Basis 05b126d veröffentlicht, noch nicht integriert. Eine einmalige 6-Metall-Reservierung fertigt nach Kaltstart genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner können sie ausrüsten. Der read-only Fortschrittsnachweis verlangt in derselben eigenen Siedlung 12 verarbeitetes Erz, 6 erzeugtes Metall und drei ausgerüstete Serienwerkzeuge; M8 bleibt wegen Energie, Institutionen und Runtime gesperrt. Lokale Fach-, Economy-, Fortschritts-, UI-, Transport-, Lokalisierungs- und Vertragsprüfungen bestehen. Die lange Werkbank-Weltprüfung sowie PR und vier offizielle Gates stehen noch aus.",
       "blocker": null,
-      "updated_at": "2026-12-12T16:34:16.661Z",
+      "updated_at": "2026-12-12T16:44:01.909Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5909,19 +5909,24 @@
       ],
       "test_case": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler vollständig zurückrollen; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt.",
       "local_validation": {
-        "head": "43d6c1230d5e76096d47121d8f264531ca9632ee",
+        "head": "03280de0ece56179d746b8b918de56d8f979a1bd",
+        "tree": "a582d5f7f035c5eac56d2a2276464ffc3efbd4fd",
         "engine": "Godot 4.7.2",
-        "metal_tool_cold_restart": "success 70 checks",
+        "metal_tool_series": "success including separate cold process, three stable IDs, three equipped owners, bounded effect, rollback, second settlement, legacy single receipt and future revision rejection",
         "modern_industry_smelting": "success 64 checks",
+        "equipment_workbench": "success 86 checks",
         "equipment_model": "success 81 checks",
         "equipment_lifecycle": "success 59 checks",
         "equipment_ui": "success 583 checks",
         "village_work_snapshot": "success 1370 checks",
+        "site_transport": "success 193 checks",
+        "economy_current_schema": "success 85 checks",
+        "development_path": "success",
+        "tribal_economy_progress": "success",
         "localization": "success 2918 messages",
-        "equipment_workbench_world": "success including separate cold process",
-        "tree": "311614246e47a5754d486fc78285b759265e8d26",
-        "equipment_workbench": "success 86 checks",
-        "review_threads_resolved": 3
+        "validation_contracts": "success 319 tests/18 contracts",
+        "project_hygiene": "success",
+        "work_packets": "success"
       },
       "review_fixes": [
         {
@@ -5938,10 +5943,10 @@
         }
       ],
       "next_playable_step": {
-        "id": "M8-INDUSTRY-04",
-        "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
+        "id": "M8-INDUSTRY-04-VERIFY",
+        "goal": "Den veröffentlichten Serienkandidaten im langen Werkbank-Weltpfad prüfen, PR eröffnen und die vier offiziellen Gates übernehmen.",
         "blocked_by": null,
-        "test": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler vollständig zurückrollen; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt."
+        "test": "Werkbank-Welt/Kaltstart vollständig; danach PR-Head und Baum exakt, Review-Threads und vier offizielle Gates."
       }
     }
   ],
@@ -5996,8 +6001,8 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
-    "last_handoff_at": "2026-12-12T16:34:16.661Z",
-    "updated_at": "2026-12-12T16:34:16.661Z",
+    "last_handoff_at": "2026-12-12T16:44:01.909Z",
+    "updated_at": "2026-12-12T16:44:01.909Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -6008,11 +6013,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T16:34:16.661Z",
-      "next_step": "Auf fester Basis 05b126d M8-INDUSTRY-04 beginnen: 6 Metall einmalig in genau drei stabile nutzbare Werkzeuge umsetzen, drei Bewohner ausrüsten und Save/Kaltstart/Rollback/Siedlungsisolation sowie Industrie-Fortschrittsbedingung prüfen."
+      "at": "2026-12-12T16:44:01.909Z",
+      "next_step": "Den veröffentlichten Serienkandidaten im langen Werkbank-Weltpfad prüfen, PR eröffnen und die vier offiziellen Gates übernehmen."
     }
   },
-  "updated_at": "2026-12-12T16:34:16.661Z",
+  "updated_at": "2026-12-12T16:44:01.909Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
