@@ -12,7 +12,9 @@ const WORK_SECONDS: float = 8.0
 const Binding = preload("res://world/tribe/resident_equipment_binding.gd")
 const MAX_ITEMS: int = 48
 const SLOTS: Array[String] = ["tool", "clothing"]
-const KINDS: Dictionary = {"stone_tool": "tool", "wooden_tool": "tool", "fiber_tunic": "clothing"}
+const KINDS: Dictionary = {"stone_tool": "tool", "wooden_tool": "tool", "fiber_tunic": "clothing", "metal_tool": "tool"}
+const METAL_WORK_RATE: float = 1.25
+const METAL_WORK_RESOURCES: Array[String] = ["wood", "stone", "fiber", "flint", "ore"]
 
 static func install(data: Dictionary) -> bool:
 	if data.has(FIELD): return false # Never replace unknown/future state.
@@ -47,6 +49,10 @@ static func owned(data: Dictionary, identity: String, slot: String) -> Dictionar
 	for item: Dictionary in items(data).values():
 		if item.owner_id == identity and KINDS.get(item.kind) == slot: return item
 	return {}
+
+static func work_rate(data: Dictionary, identity: String, resource: String) -> float:
+	var tool: Dictionary = owned(data, identity, "tool")
+	return METAL_WORK_RATE if resource in METAL_WORK_RESOURCES and tool.get("kind") == "metal_tool" else 1.0
 
 static func free_items(data: Dictionary, slot: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -234,10 +240,10 @@ static func validate(data: Dictionary) -> String:
 		slots[key] = true
 	# Paid receipts consume the same original/produced resource budget. Copies
 	# with new IDs cannot manufacture equipment while retaining those materials.
-	for resource: String in ["wood", "stone", "fiber"]:
+	for resource: String in ["wood", "stone", "fiber", "metal"]:
 		var paid: int = spent(data, resource) + Economy.PlowBinding.spent(data, resource) + (Path.paid_stone(data) if resource == "stone" else 0)
 		if paid == 0: continue
-		var produced: int = int(data.get("economy", {}).get("produced", {}).get(resource, 0))
+		var produced: int = Economy.Industry.metal_produced(data) if resource == "metal" else int(data.get("economy", {}).get("produced", {}).get(resource, 0))
 		var original: int = 48 if resource in ["wood", "stone"] else 0
 		if Economy.remaining(data, resource) + Economy.goods(data, resource) + paid > original + produced + Economy.LocalSources.initial(data, resource) + Economy.Freight.net(data, resource): return "Ausrüstung wurde ohne Materialverbrauch vervielfacht."
 	return ""

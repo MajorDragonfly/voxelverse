@@ -376,6 +376,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 			return "Rohstoffe entstehen erst nach dem Arbeitsplatzbau."
 	if e.schema >= 6 and remaining(data, "flint") + goods(data, "flint") > LocalSources.initial(data, "flint") + Freight.net(data, "flint"): return "Feuerstein wurde vervielfacht."
 	if e.schema >= 9 and remaining(data, "ore") + goods(data, "ore") + personal_spent(data, "ore") + Industry.ore_spent(data) > int(e.produced.ore) + LocalSources.initial(data, "ore") + Freight.net(data, "ore"): return "Erz wurde vervielfacht."
+	if e.schema >= 10 and goods(data, "metal") + personal_spent(data, "metal") > Industry.metal_produced(data) + Freight.net(data, "metal"): return "Metall wurde vervielfacht."
 	for member: Dictionary in data["members"]:
 		if e.schema < 6 and (member.order == "flint" or member.paused_order == "flint" or member.cargo == "flint"): return "Feuerstein benötigt Wirtschaftsformat 6."
 		for field: String in ["workplace_id", "cargo_source_id"]:
