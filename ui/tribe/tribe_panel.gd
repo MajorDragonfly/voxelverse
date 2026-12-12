@@ -805,6 +805,10 @@ func _physics_process(_delta: float) -> void:
 	_founding_ground_was_ready = ready
 
 func _process(delta: float) -> void:
+	# UI scale may change without a viewport resize. Reflow before focus
+	# scrolling reads any label, independently of the 200 ms village tick.
+	if _hud.visible and _font_scale != clampf(float(get_node("/root/DisplaySettings").ui_scale), 1.0, 1.5):
+		_layout()
 	if _waiting_for_founding_ground and _owns_pause and get_tree().paused:
 		controller.advance_confirmation_ground(delta)
 	if controller.camera_rig != null and not controller.can_move_camera():
