@@ -73,14 +73,15 @@ func _run() -> void:
 		hud._update_snapshot()
 		_expect(hud.zoom_index == 1 and hud.range_m == Profile.for_phase(phase)["radius_m"], "Phase did not reset to its wider default.")
 	_expect(state.current_phase == 0 and state.campaign.export_state() == future, "Map preview enabled an unimplemented phase.")
+	hud._timer = 0.12
 	paused = true
 	hud._process(1.0)
 	var samples_before: int = hud.terrain.samples_total
 	await _key(KEY_MINUS)
 	_expect(not hud.visible and hud.terrain.samples_total == samples_before, "Paused map remained active.")
 	paused = false
-	hud._process(1.0)
-	_expect(hud.visible, "Map did not return after pause.")
+	hud._process(1.0 / 120.0)
+	_expect(hud.visible and hud._atlas_button.is_visible_in_tree(), "Map did not return on the first live frame after pause.")
 	# Measure the taller tribal controls at compact resolutions as well.
 	hud._camera_controls.show()
 	hud._timer = 1000.0

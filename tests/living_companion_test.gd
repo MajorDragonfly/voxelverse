@@ -99,5 +99,13 @@ func _run() -> void:
 	member.health = NAN
 	_expect(not Model.validate(home.group_state(), home.group_state().body_id, home.group_state().species_id).is_empty(), "Malformed health accepted")
 	member.health = 20.0
+	# RuntimeShutdown releases the audio owner before quitting the tree.
+	# A final late physics frame must not change the stored companion.
+	var old_clock: float = a._clock
+	var old_health: float = a.current_health
+	set_meta(&"runtime_finishing", true)
+	a._physics_process(1.0 / 60.0)
+	remove_meta(&"runtime_finishing")
+	_expect(a._clock == old_clock and a.current_health == old_health, "Companions kept simulating after runtime shutdown began")
 	await _cleanup()
 	_finish()

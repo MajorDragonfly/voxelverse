@@ -377,8 +377,13 @@ func _click(button: Button) -> bool:
 		await _show_in_scroll(button)
 	var point: Vector2 = button.get_global_transform_with_canvas() * (button.size*0.5)
 	await _pointer(point)
+	# A resumed minimap, forecast or translated title can reflow after
+	# pointer delivery. Re-pick the live centre immediately before pressing,
+	# with no intervening simulation or layout frame.
 	point = button.get_global_transform_with_canvas() * (button.size*0.5)
-	await _pointer(point)
+	var aim := InputEventMouseMotion.new()
+	aim.position = point
+	root.push_input(aim, true)
 	var name := String(button.name)
 	var reachable: bool = button.is_visible_in_tree() and root.gui_get_hovered_control() == button and not button.disabled
 	_expect(reachable, "Cannot activate " + name + ": " + str({"disabled":button.disabled, "hovered":root.gui_get_hovered_control()}))
@@ -389,7 +394,7 @@ func _click(button: Button) -> bool:
 	await _world_click(point, MOUSE_BUTTON_LEFT)
 	if is_instance_valid(button) and button.pressed.is_connected(observe): button.pressed.disconnect(observe)
 	await _paint_layout()
-	_expect(pressed[0], "Real pointer click did not activate " + name)
+	_expect(pressed[0], "Real pointer click did not activate " + name + " at " + str(point) + " hovered " + str(root.gui_get_hovered_control()))
 	return pressed[0]
 
 func _show_in_scroll(control: Control) -> void:

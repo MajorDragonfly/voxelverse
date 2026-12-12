@@ -76,6 +76,8 @@ func _run() -> void:
 	tribe.panel._buttons.stone.pressed.emit()
 	_expect(tribe.gathering_pending and saves.background_save_pending() and tribe._order_sequence == sequence, "Click blocked or acknowledged the write early.")
 	_expect(not tribe.is_active() and tribe.can_move_camera(), "Pending write left workers active or blocked camera input.")
+	var live_map: Node = get_first_node_in_group(&"minimap_hud")
+	_expect(live_map != null and live_map._tribe_rig() == tribe.camera_rig, "The camera toolbar disappears during a pending order.")
 	var zoom_before: float = tribe._zoom
 	tribe.zoom(-2.0)
 	_expect(tribe._zoom < zoom_before, "Wheel did not respond during write.")
