@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 448,
+  "revision": 449,
   "paused": false,
   "intake_since_utc": "2026-12-12T21:02:57.113Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "Regionen in Gruppen schreiben, exakte Dezimalarithmetik, TAB und Sprungpuffer, Heimweg, Begleiter, Karte, Schnellleiste, Dauerauftrag und Rechtsklick. Teiltests einschließlich 2.500 IEEE-Vergleichen und 400 Regionswerten bestanden. Der Grafik-Vorlauf zeigte TAB, Auswahl und Holzlieferung. Finale HUD-Weltmatrix, Tests und Export laufen. #310 und M8-Energie ffc72b2 erhalten.",
+      "checkpoint": "Optimierter Regionsindex und exakte Dezimallesung, Sprungfenster, TAB, Heimweg, Begleiterschilder, Karte und Schnellleiste. 858 auf 377 Regionsschreibvorgänge über fünf Sicherungen, 400 Werte und alle Wurzelprüfsummen gleich. 384 Farbproben ohne Abweichung. Begleiter-Audio beim Beenden und erste Kartenbedienung nach dem Schließen kontrolliert. #310 und M8-Energie ffc72b2 erhalten.",
       "blocker": null,
-      "updated_at": "2026-12-12T21:34:58.994Z",
+      "updated_at": "2026-12-12T21:49:40.281Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "PT12-FLOW auf 9ba82e5 prüfen, Windows-Spielpaket und Bildbelege fertigstellen, Folgetests kontrollieren und PR-Übergabe ergänzen.",
+      "next_step": "PT12-FLOW abschließende Weltmatrix und Export prüfen. Windows-Spielpaket mit Bildvergleich übergeben, PR und Prüfstatus aktualisieren.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6017,7 +6017,7 @@
         "previous_next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
         "head_sha": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c",
         "tree_sha": "3ca575b5d2d73fb7a66ef61bfa4ebd5132b4e709",
-        "updated_at": "2026-12-12T21:34:58.994Z",
+        "updated_at": "2026-12-12T21:49:40.281Z",
         "pr": 311,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/311",
         "validation_links": [
@@ -6026,13 +6026,6 @@
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49026337589",
-            "sha": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c"
-          },
-          {
-            "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49026337568",
             "sha": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c"
           },
           {
@@ -6054,6 +6047,13 @@
             "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49026337570",
+            "sha": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49026337568",
             "sha": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c"
           }
         ],
@@ -6131,50 +6131,14 @@
         "branch": "feature/pt12-world-motion-20261212",
         "status": "waiting_ci",
         "dependency": "PR #311",
-        "checkpoint": "PT12-FLOW führt den bereits ausgelieferten Stand 17f9413 im selben PR weiter. Vorige ZIP und Film beziehen sich auf den vorherigen Spielstand. Regionen in Gruppen schreiben, exakte Dezimalarithmetik, TAB und Sprungpuffer, Heimweg, Begleiter, Karte, Schnellleiste, Dauerauftrag und Rechtsklick. Teiltests einschließlich 2.500 IEEE-Vergleichen und 400 Regionswerten bestanden. Der Grafik-Vorlauf zeigte TAB, Auswahl und Holzlieferung. Finale HUD-Weltmatrix, Tests und Export laufen.",
+        "checkpoint": "PT12-FLOW führt den bereits ausgelieferten Stand 17f9413 im selben PR weiter. Vorige ZIP und Film beziehen sich auf den vorherigen Spielstand. Optimierter Regionsindex und exakte Dezimallesung, Sprungfenster, TAB, Heimweg, Begleiterschilder, Karte und Schnellleiste. 858 auf 377 Regionsschreibvorgänge über fünf Sicherungen, 400 Werte und alle Wurzelprüfsummen gleich. 384 Farbproben ohne Abweichung. Begleiter-Audio beim Beenden und erste Kartenbedienung nach dem Schließen kontrolliert.",
         "previous_next_step": "PT12-SAVE-HUD · Bei PR #311 zuerst die vier Pflichtläufe für d8e504f beobachten, gezielt Fehler beheben, vor Integration Head, Basis, Reviews und Abhängigkeiten bestätigen. Die getrennte #310 auf ea9febd hat einen fehlgeschlagenen Godot-Lauf (Shard 6), vor Übernahme untersuchen. Nach bestätigter Integration die geänderte Basis des jeweils anderen PR beachten. Energie-Zwischenstand ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
-        "updated_at": "2026-12-12T21:34:58.994Z",
-        "head_sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7",
-        "tree_sha": "39bee1bb0a793f56805bde38e93b875698b4c493",
+        "updated_at": "2026-12-12T21:49:40.281Z",
+        "head_sha": "95a8117ba1f6b8fc74921aeed2620946895436e1",
+        "tree_sha": "168c742d4298c7a5aa4851afebf89994cdcfac4d",
         "pr": 312,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/312",
-        "validation_links": [
-          {
-            "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147629",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Godot validation",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147832",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Environment render validation",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147800",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Voxelverse frontend review",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147741",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Desktop export validation",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147626",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          }
-        ],
+        "validation_links": [],
         "delivery": {
           "zip": "Voxelverse-Welt-Spieltest-Win64.zip",
           "zip_sha256": "e757d4d4a20633b1713756f1a098d56f2b2272102c54476c55528070c1afa91c",
@@ -6383,50 +6347,14 @@
         "basis_sha": "17f9413557921b5e3879165648636b5a4f1d9eef",
         "branch": "feature/pt12-world-motion-20261212",
         "status": "in_progress",
-        "checkpoint": "Regionen in Gruppen schreiben, exakte Dezimalarithmetik, TAB und Sprungpuffer, Heimweg, Begleiter, Karte, Schnellleiste, Dauerauftrag und Rechtsklick. Teiltests einschließlich 2.500 IEEE-Vergleichen und 400 Regionswerten bestanden. Der Grafik-Vorlauf zeigte TAB, Auswahl und Holzlieferung. Finale HUD-Weltmatrix, Tests und Export laufen.",
+        "checkpoint": "Optimierter Regionsindex und exakte Dezimallesung, Sprungfenster, TAB, Heimweg, Begleiterschilder, Karte und Schnellleiste. 858 auf 377 Regionsschreibvorgänge über fünf Sicherungen, 400 Werte und alle Wurzelprüfsummen gleich. 384 Farbproben ohne Abweichung. Begleiter-Audio beim Beenden und erste Kartenbedienung nach dem Schließen kontrolliert.",
         "previous_next_step": "PT12 · Zuerst #311 2ea198b und #312 17f9413 im bestehenden Lauf prüfen. Falls beim Neustart der Einführung in #311 noch die Speicherbestätigung vorzeitig geprüft wird, siehe frontend_probe.gd aus 17f9413. Fehler gezielt beheben. Integration nur mit den vier erfolgreichen Pflichtprüfungen, aktuellem Branch und bestätigten Abhängigkeiten. Zuerst #311 integrieren, #312 auf main ausrichten und am aktuellen Merge-Stand prüfen. Alte #310 ea9febd mit fehlgeschlagenem Godot-Lauf (Shard 6) gesondert untersuchen. M8-Energie ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
-        "updated_at": "2026-12-12T21:34:58.994Z",
+        "updated_at": "2026-12-12T21:49:40.281Z",
         "pr": 312,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/312",
-        "head_sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7",
-        "tree_sha": "39bee1bb0a793f56805bde38e93b875698b4c493",
-        "validation_links": [
-          {
-            "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147629",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Godot validation",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147832",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Environment render validation",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147800",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Voxelverse frontend review",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147741",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          },
-          {
-            "name": "Desktop export validation",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49029147626",
-            "sha": "9ba82e5d5ac5ecadc14e115e1630647c4f2adfe7"
-          }
-        ]
+        "head_sha": "95a8117ba1f6b8fc74921aeed2620946895436e1",
+        "tree_sha": "168c742d4298c7a5aa4851afebf89994cdcfac4d",
+        "validation_links": []
       }
     }
   ],
@@ -6481,8 +6409,8 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "playtest-flow-537ed642-f820-42c4-9c59-5df850475cfe",
-    "last_handoff_at": "2026-12-12T21:34:58.994Z",
-    "updated_at": "2026-12-12T21:35:00.706Z",
+    "last_handoff_at": "2026-12-12T21:49:40.281Z",
+    "updated_at": "2026-12-12T21:49:41.445Z",
     "last_projection_revision": 444,
     "last_projection_head": "b73813b611e22c250d0b21015b3b7b327df785fe",
     "last_projection_at": "2026-12-12T18:56:45.855Z",
@@ -6493,11 +6421,11 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-12T21:34:58.994Z",
-      "next_step": "PT12-FLOW auf 9ba82e5 prüfen, Windows-Spielpaket und Bildbelege fertigstellen, Folgetests kontrollieren und PR-Übergabe ergänzen."
+      "at": "2026-12-12T21:49:40.281Z",
+      "next_step": "PT12-FLOW abschließende Weltmatrix und Export prüfen. Windows-Spielpaket mit Bildvergleich übergeben, PR und Prüfstatus aktualisieren."
     }
   },
-  "updated_at": "2026-12-12T21:35:00.706Z",
+  "updated_at": "2026-12-12T21:49:41.445Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
