@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 422,
+  "revision": 423,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "blocked",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feature/m8-industry-03-metal-tool-20261212",
       "basis_sha": "101af8d4a1192e001547af35c2e9967f0ed6c441",
-      "head_sha": null,
+      "head_sha": "14ba60ceeb1021c9f6746c35c685141e4bc23046",
       "pr": null,
-      "checkpoint": "M8 / M8-INDUSTRY-02 ist integriert. Spieler können im regulären Dorfablauf eine Schmelzhütte bauen, 12 tatsächlich eingelagerte Erz einmal reservieren, Teilfortschritt speichern/neustarten und genau 6 Metall erhalten. PR #308 Head 7707961 bestand die vier Pflichtgates; drei Review-Threads sind gelöst. Merge 101af8d auf main mit Baum 0e0c61a und Eltern 58cc996/7707961 verifiziert.",
-      "blocker": "Der lokale Ausführungsdienst fiel nach der Integration mit HTTP 502 aus. Für M8-INDUSTRY-03 fehlen deshalb in diesem Lauf eine belastbare Quellbasis, tatsächliche Engine-Prüfung und spielbare Umsetzung. Nächster Lauf prüft den Dienst erneut und startet erst dann die Metallwerkzeug-Etappe.",
-      "updated_at": "2026-12-11T19:45:09.660Z",
+      "checkpoint": "M8 / M8-INDUSTRY-03 Kandidat 14ba60c ist veröffentlicht. Ein real verhütteter 12-Erz-Batch liefert 6 Metall; genau diese 6 Metall starten über die reguläre Bewohner-Werkbank ein persistentes Metallwerkzeug. Halber Fortschritt überlebt einen separaten Prozess, das Werkzeug ist sichtbar ausrüstbar und erhöht ausschließlich reale Holz-/Stein-/Faser-/Feuerstein-/Erzarbeit dieses Bewohners um exakt 25 %. Zweite Siedlung, Save-Fehler-Rollback, Material- und Lagerbuchhaltung sowie zukünftige Rezeptrevision sind geschützt. Lokale Fachtests einschließlich Metallwerkzeug-Kaltstart, Verhüttung, Equipment-Model/Lifecycle/UI, Localization und Work-Snapshot bestanden; der bestehende equipment_workbench_world_test erreichte nur das lokale 180-s-Zeitlimit ohne Assertion und wird mit längerem Budget wiederholt. Noch nicht integriert.",
+      "blocker": null,
+      "updated_at": "2026-12-12T15:31:25.583Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -203,7 +203,9 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603147",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603180",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48851603237",
-        "https://github.com/MajorDragonfly/voxelverse/commit/101af8d4a1192e001547af35c2e9967f0ed6c441"
+        "https://github.com/MajorDragonfly/voxelverse/commit/101af8d4a1192e001547af35c2e9967f0ed6c441",
+        "https://github.com/MajorDragonfly/voxelverse/commit/14ba60ceeb1021c9f6746c35c685141e4bc23046",
+        "https://github.com/MajorDragonfly/voxelverse/tree/feature/m8-industry-03-metal-tool-20261212"
       ],
       "stages": [
         {
@@ -5880,7 +5882,20 @@
           "repair_commit": "53c790a924d2660e4111fdc2758efe6a67e6f92b",
           "retry_count": 0
         }
-      ]
+      ],
+      "test_case": "Regulär Erz abbauen und 12 Erz verhütten; 6 Metall genau einmal an der Bewohner-Werkbank reservieren; Teilfortschritt speichern und in separatem Prozess fortsetzen; Werkzeug sichtbar ausrüsten; reale Erzarbeit 1,25 gegenüber 1,0 ohne Werkzeug; zweite Siedlung unverändert; Save-Fehler vollständig zurückrollen; zukünftige Rezeptrevision ablehnen.",
+      "local_validation": {
+        "head": "14ba60ceeb1021c9f6746c35c685141e4bc23046",
+        "engine": "Godot 4.7.2",
+        "metal_tool_cold_restart": "success 67 checks",
+        "modern_industry_smelting": "success 64 checks",
+        "equipment_model": "success 81 checks",
+        "equipment_lifecycle": "success 59 checks",
+        "equipment_ui": "success 583 checks",
+        "village_work_snapshot": "success 1370 checks",
+        "localization": "success 2918 messages",
+        "equipment_workbench_world": "local timeout 180s after progress, no assertion; retry pending"
+      }
     }
   ],
   "last_reported_revision": 420,
@@ -5935,7 +5950,7 @@
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
     "last_handoff_at": "2026-12-11T19:46:19.872Z",
-    "updated_at": "2026-12-12T15:09:40.686Z",
+    "updated_at": "2026-12-12T15:31:25.583Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -5946,9 +5961,14 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-11T19:45:09.660Z",
-      "next_step": "Ausführungsdienst erneut prüfen. Bei Verfügbarkeit M8-INDUSTRY-03 auf main 101af8d mit fester Basis starten; bei weiterem 502 Blocker belegen und andere unabhängige USER-0007-Arbeit prüfen."
+      "at": "2026-12-12T15:31:25.583Z",
+      "next_step": "Bestehenden Welt-UI-Test mit längerem Budget abschließen, vollständige Validierung starten, PR für Head 14ba60c öffnen und vier Pflichtgates plus Review-Threads übernehmen; erst dann exakt diesen Head mergen und main verifizieren."
     }
   },
-  "updated_at": "2026-12-12T15:09:40.686Z"
+  "updated_at": "2026-12-12T15:31:25.583Z",
+  "current_milestone": {
+    "id": "M8",
+    "goal": "Metall aus der integrierten Erz- und Schmelzkette als bezahltes, persistentes Werkzeug im regulären Dorfweg nutzbar machen.",
+    "test": "6 Metall genau einmal reservieren; Teilfortschritt speichern und kalt fortsetzen; sichtbar ausrüsten; exakt 25 % begrenzte reale Rohstoffarbeit nur für den Besitzer; zweite Siedlung und Rollback unverändert."
+  }
 }
