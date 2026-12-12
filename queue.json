@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 432,
+  "revision": 433,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 310,
       "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-12T17:23:22.140Z",
+      "updated_at": "2026-12-12T17:32:30.978Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6000,7 +6000,7 @@
       }
     }
   ],
-  "last_reported_revision": 420,
+  "last_reported_revision": 432,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -6048,14 +6048,14 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
-    "last_handoff_at": "2026-12-12T17:23:22.140Z",
-    "updated_at": "2026-12-12T17:23:22.140Z",
-    "last_projection_revision": 420,
-    "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
-    "last_projection_at": "2026-12-11T19:46:19.872Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-12T17:32:30.978Z",
+    "updated_at": "2026-12-12T17:32:30.978Z",
+    "last_projection_revision": 432,
+    "last_projection_head": "29d2a323e27e84a55af4a3389aa4a1df3572ff58",
+    "last_projection_at": "2026-12-12T17:32:30.978Z",
     "last_intake": {
       "started": "2026-12-12T15:07:00.000Z",
       "pages": 1,
@@ -6063,11 +6063,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T17:23:22.140Z",
-      "next_step": "Godot- und Desktop-Gate von PR #310 übernehmen; bei Erfolg exakten Head ea9febd mergen und main verifizieren. Danach Energiebranch ffc72b2 per Abhängigkeitsmerge auf den tatsächlichen main setzen."
+      "at": "2026-12-12T17:32:30.978Z",
+      "next_step": "PR #310 am exakten Head ea9febd übernehmen: Godot- und Desktop-Gate prüfen; bei Erfolg Head/Basis und Review-Threads erneut bestätigen, exakt mergen und main verifizieren. Danach Energiebranch ffc72b2 per Abhängigkeitsmerge auf den tatsächlichen main setzen und PR eröffnen."
     }
   },
-  "updated_at": "2026-12-12T17:23:22.140Z",
+  "updated_at": "2026-12-12T17:32:30.978Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
