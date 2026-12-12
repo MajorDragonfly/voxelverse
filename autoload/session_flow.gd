@@ -360,7 +360,7 @@ func _show_pause(focus_name: String = "ResumeGame") -> void:
 	actions.add_theme_constant_override("h_separation", 12)
 	actions.add_theme_constant_override("v_separation", 12)
 	_content.add_child(actions)
-	Style.button(actions, "Spiel speichern", _save, "SaveGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Style.button(actions, "Spiel speichern", _save_from_menu, "SaveGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if get_tree().current_scene.scene_file_path == SPHERE_SCENE:
 		Style.button(actions, "PT17_TRAVEL_CHOOSE", _show_travel, "TravelDestinations").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_TITLE", return_to_title, "ReturnToTitle").size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -416,6 +416,26 @@ func resume() -> void:
 	_layer.hide()
 	get_tree().paused = _previous_pause
 	Input.mouse_mode = _previous_mouse
+
+func _save_from_menu() -> void:
+	var saves := get_node("/root/SaveGameService")
+	var message := _message
+	var button := _content.find_child("SaveGame", true, false) as Button
+	if is_instance_valid(button): button.disabled = true
+	if is_instance_valid(message): message.text = "Wird gespeichert …"
+	# Another save may be finishing when the user opens Pause. Never race
+	# two writers. A transition that closes this overlay saves its own state.
+	if saves.background_save_pending():
+		await saves.background_save_finished
+		await get_tree().process_frame
+		if not pause_open or not is_instance_valid(message) or message != _message: return
+	var saved: bool = saves.request_background_save()
+	if saved and saves.background_save_pending():
+		saved = await saves.background_save_finished
+	if is_instance_valid(button): button.disabled = false
+	if is_instance_valid(message) and message == _message:
+		message.text = "Spielstand gespeichert." if saved else "Speichern fehlgeschlagen. Dein Spiel bleibt geöffnet."
+
 
 func _save() -> bool:
 	var saved: bool = bool(get_node("/root/SaveGameService").save_now())

@@ -72,7 +72,11 @@ func _capture_preview() -> void:
 	_saves.cache_slot_preview(picture.save_png_to_buffer(), int(get_node("/root/GameState").world_seed))
 
 func _started(_path: String) -> void:
-	_capture_preview()
+	# Reuse the current world's latest preview. A second GPU readback and
+	# PNG encode during the save would stall the very frame being protected.
+	if _preview_timer <= 0.0:
+		_capture_preview()
+		_preview_timer = 5.0
 	_show_status("Wird gespeichert …", Style.MUTED, 30.0)
 
 func _saved(_path: String) -> void:

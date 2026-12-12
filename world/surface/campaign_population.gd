@@ -436,6 +436,8 @@ func _capture_one(id: String) -> void:
 
 func capture(_path: String = "") -> void:
 	for id in animals: _capture_one(id)
+	var saves := get_node("/root/SaveGameService")
+	if saves.stage_population_checkpoint(storage, body()): return
 	if not storage.checkpoint(): _storage_failed()
 
 func _remove(collection: Dictionary, id: String) -> void:

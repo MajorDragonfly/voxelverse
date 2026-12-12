@@ -144,6 +144,30 @@ func pin(keys: Array) -> void:
 	store.pinned.clear()
 	for key in keys: store.pinned["r:" + str(key)] = true
 
+# The scene keeps all of its dirty flags until the normal eviction or
+# synchronous checkpoint. A late autosave must never mark newer changes clean.
+func detached_checkpoint() -> Dictionary:
+	if not _legacy_moves.is_empty() or not store.last_error.is_empty(): return {}
+	_touch_active()
+	var values := {}
+	for key in store.dirty:
+		if not store.cache.has(key): return {}
+		values[key] = store.cache[key]
+	return {"manifest": store.manifest(), "directory": store.directory,
+		"descriptor": descriptor.duplicate(true), "payload": var_to_bytes(values)}
+
+# Called on a fresh instance with no owner or scene references.
+func write_detached(batch: Dictionary) -> Dictionary:
+	descriptor = batch.descriptor
+	store.directory = batch.directory
+	store.validate_value = _validate_payload
+	if not store.open(batch.manifest): return {}
+	var values: Variant = bytes_to_var(batch.payload)
+	if not values is Dictionary: return {}
+	for key in values:
+		if not store.put(key, values[key]): return {}
+	return store.checkpoint()
+
 func checkpoint() -> bool:
 	_touch_active()
 	var manifest: Dictionary = store.checkpoint()

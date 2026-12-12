@@ -202,11 +202,19 @@ func _write(value: Dictionary) -> String:
 	var hash_value: String = contents.sha256_text()
 	var path: String = _path(hash_value)
 	if FileAccess.file_exists(path):
-		# Content addresses never authorize overwriting damaged existing data.
-		_read(hash_value)
-		return hash_value if last_error.is_empty() else ""
+		# The candidate was just validated and encoded. Verify the entire
+		# immutable file against those bytes, including length and encoding.
+		# Re-decoding an unchanged region would run decimal recovery again.
+		var file := FileAccess.open(path, FileAccess.READ)
+		var expected := contents.to_utf8_buffer()
+		if file == null or file.get_length() != expected.size() or file.get_buffer(expected.size()) != expected:
+			_fail("Regionsdatei ist beschädigt: " + hash_value)
+			return ""
+		reads += 1
+		max_io_usec = maxi(max_io_usec, Time.get_ticks_usec() - started)
+		return hash_value
 	if DirAccess.make_dir_recursive_absolute(path.get_base_dir()) != OK: _fail("Regionsverzeichnis kann nicht angelegt werden."); return ""
-	var temporary: String = path + "." + str(OS.get_process_id()) + ".tmp"
+	var temporary := "%s.%d.%d.tmp" % [path, OS.get_process_id(), OS.get_thread_caller_id()]
 	if Atomic._write_text(temporary, contents) != OK or FileAccess.get_file_as_string(temporary) != contents or DirAccess.rename_absolute(temporary, path) != OK:
 		_fail("Regionsdatei konnte nicht atomar gesichert werden.")
 		return ""
