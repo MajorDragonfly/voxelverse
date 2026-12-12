@@ -83,7 +83,25 @@ func _stalled_frame_case() -> void:
 	for tick in range(40): player._process(1.0 / 60.0)
 	_check(absf(player.camera_pivot.position.y - 1.7) < 0.03, "Stalled-frame smoothing did not settle.")
 	observations.append({"render_delta": 0.25, "camera_peak": camera_rise, "body_moved": player.global_position != body_before})
+	var wheel := InputEventMouseButton.new()
+	wheel.pressed = true
+	wheel.factor = 12.0
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	var distance: float = player.spring_arm.spring_length
+	_expect_zoom(player, wheel, player.NEAR_VIEW)
+	player._process(0.25)
+	_check(player.spring_arm.spring_length > player.NEAR_VIEW and player.spring_arm.spring_length < distance, "Wheel snapped the camera after a late frame.")
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	player.inspection_mode_enabled = true
+	_check(not player._zoom_view(wheel) and player._view_distance == player.NEAR_VIEW, "Inspection consumed wheel zoom.")
+	player.inspection_mode_enabled = false
+	_expect_zoom(player, wheel, player.FAR_VIEW)
+	for i in 45: player._process(1.0 / 30.0)
+	_check(is_equal_approx(player.spring_arm.spring_length, player.FAR_VIEW) and player.global_position == body_before, "Zoom never settled or moved the player.")
 	player.free()
+
+func _expect_zoom(player: CharacterBody3D, wheel: InputEventMouseButton, target: float) -> void:
+	_check(player._zoom_view(wheel) and is_equal_approx(player._view_distance, target), "Wheel did not respect zoom limits.")
 
 func _check(ok: bool, message: String) -> void:
 	if not ok: failures.append(message)

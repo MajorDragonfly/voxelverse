@@ -160,11 +160,23 @@ func _test_raster() -> void:
 	var raster := Raster.new()
 	raster.request(Vector2.ZERO, 64, _sample_offset)
 	var attempts: int = 0
+	while raster.samples_total < 64 and attempts < 64:
+		raster.step_work()
+		attempts += 1
+	_expect(raster._cache.size() == raster.samples_total and not raster.completed, "Coarse preview polluted the exact cache.")
+	_expect(raster.image.get_pixel(0, 0) == Color("3c8195") and raster.image.get_pixel(47, 47) == Color("6e865e"), "Preview did not cover both edges.")
 	while not raster.completed and attempts < 500:
 		raster.step_work()
 		_expect(raster.last_samples <= Raster.MAX_SAMPLES, "Exceeded per-frame sample budget.")
 		attempts += 1
 	_expect(raster.completed and sample_calls == Raster.GRID * Raster.GRID, "Raster coverage incomplete.")
+	var moving := Raster.new()
+	moving.request(Vector2.ZERO, 64, _sample_offset)
+	for i in 64:
+		if moving.samples_total >= 64: break
+		moving.step_work()
+	moving.request(Vector2(moving.cell * 1.1, 0), 64, _sample_offset)
+	_expect(moving.image.get_pixel(0, 0) == Color("3c8195") and moving.image.get_pixel(47, 0) == Raster.UNKNOWN, "Moving preview lost overlap or revealed new cells.")
 	var count: int = sample_calls
 	raster.request(Vector2(0.01, 0.01), 64, _sample_offset)
 	raster.step_work()

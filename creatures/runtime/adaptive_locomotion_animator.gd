@@ -41,6 +41,11 @@ var _base_camera_fov: float = 66.0
 var _grounding_offset: float = 0.0
 var _gait_profile: Dictionary = {}
 var _terrain_pitch: float = 0.0
+var _turn_lean := 0.0
+var _push := 0.0
+var _compression := 0.0
+var _descent := 0.0
+var _step_trail: MultiMeshInstance3D
 
 
 func _ready() -> void:
@@ -67,7 +72,10 @@ func _physics_process(delta: float) -> void:
 	var horizontal_speed: float = _player.velocity.slide(_player.up_direction).length()
 	var maximum_speed: float = maxf(float(_player.get("move_speed")), 0.1)
 	var target_blend: float = clampf(horizontal_speed / maximum_speed, 0.0, 1.0)
-	_movement_blend = lerpf(_movement_blend, target_blend, 1.0 - exp(-8.0 * delta))
+	# Use the difference between requested and planted pace as a short
+	# takeoff/braking cue. The collision body still responds immediately.
+	_push = lerpf(_push, target_blend - _movement_blend, 1.0 - exp(-20.0 * delta))
+	_movement_blend = lerpf(_movement_blend, target_blend, 1.0 - exp(-10.0 * delta))
 	var cadence: float = minf(maximum_cadence, float(_gait_settings()["cadence"])) * _movement_blend
 	_phase = fmod(_phase + delta * cadence, TAU)
 	_idle_time += delta
@@ -299,27 +307,35 @@ func _store_base_transform(node: Node3D) -> void:
 func _animate_body(delta: float) -> void:
 	if _preview == null or not is_instance_valid(_preview):
 		return
-	var idle_breath: float = sin(_idle_time * 2.0) * 0.012
+	var idle_breath: float = sin(_idle_time * 2.0) * 0.018
+	_compression *= exp(-11.0 * delta)
+	if _player.is_on_floor():
+		_compression = maxf(_compression, smoothstep(2.0, 6.0, _descent))
+		_descent = 0.0
+	else:
+		_descent = maxf(0.0, -_player.velocity.dot(_player.up_direction))
 	var step_bob: float = (0.5 - 0.5 * cos(_phase * 2.0)) * minf(body_bob_strength, float(_gait_profile.get("bob", body_bob_strength))) * _movement_blend
 	var target_position: Vector3 = _base_preview_position
-	target_position.y += idle_breath + step_bob + _grounding_offset
+	target_position.y += idle_breath + step_bob + _grounding_offset - 0.105 * _compression
 	target_position.x += sin(_phase) * float(_gait_profile.get("sway", 0.02)) * _movement_blend
 	_preview.position = _preview.position.lerp(
 		target_position,
-		1.0 - exp(-14.0 * delta)
+		1.0 - exp(-lerpf(14.0, 28.0, _compression) * delta)
 	)
 
 	var horizontal_velocity: Vector3 = _player.velocity.slide(_player.up_direction)
 	var local_velocity: Vector3 = _motion_basis().inverse() * horizontal_velocity
+	var lateral: float = clampf(local_velocity.x / maxf(_player.move_speed, 0.1), -1.0, 1.0)
+	_turn_lean = lerpf(_turn_lean, lateral, 1.0 - exp(-17.0 * delta))
 	var target_rotation := Vector3(
-		deg_to_rad(-local_velocity.z * 0.55) + _terrain_pitch,
+		deg_to_rad(-local_velocity.z * 0.55 - _push * 6.5 - _compression * 3.0) + _terrain_pitch,
 		_preview.rotation.y,
-		deg_to_rad(-local_velocity.x * 0.85)
+		deg_to_rad(-_turn_lean * 12.0 + sin(_phase) * 1.45 * _movement_blend)
 	)
 	if not _player.is_on_floor():
 		target_rotation.x += deg_to_rad(-5.0 if _player.velocity.dot(_player.up_direction) > 0.0 else 6.0)
 	_preview.rotation.x = lerp_angle(_preview.rotation.x, target_rotation.x, 1.0 - exp(-6.0 * delta))
-	_preview.rotation.z = lerp_angle(_preview.rotation.z, target_rotation.z, 1.0 - exp(-6.0 * delta))
+	_preview.rotation.z = lerp_angle(_preview.rotation.z, target_rotation.z, 1.0 - exp(-12.0 * delta))
 
 
 func _animate_spine() -> void:
@@ -363,7 +379,8 @@ func _animate_non_leg_parts() -> void:
 				target_rotation.x -= deg_to_rad(stride_degrees * 0.60) * sin(_phase + (0.0 if side >= 0.0 else PI)) * _movement_blend
 			"tail":
 				target_rotation.y += deg_to_rad(tail_swing_degrees) * (sin(_idle_time * 2.5) * 0.35 + sin(_phase - 0.5) * _movement_blend * 0.65)
-				target_rotation.x += deg_to_rad(3.5) * sin(_idle_time * 1.4)
+				target_rotation.y += deg_to_rad(19.0) * _turn_lean
+				target_rotation.x += deg_to_rad(3.5) * sin(_idle_time * 1.4) - _push * 0.16
 			"mouth", "head", "eyes", "horns":
 				target_rotation.x += deg_to_rad(1.8) * sin(_idle_time * 1.8)
 				target_position.y += sin(_idle_time * 2.0) * 0.010
@@ -395,6 +412,9 @@ func _animate_adaptive_legs() -> void:
 			var step: Dictionary = Gait.sample(settings, gait_phase, _movement_blend)
 			record["lift"] = step["lift"]
 			record["swing"] = step["swing"]
+			# Grounding offsets reset on a ledge. Keep the pending footfall
+			# until this leg actually hits the floor again.
+			if step["swing"]: record["await_contact"] = true
 			record["swing_progress"] = clampf((float(step["u"]) - float(settings["duty"])) / (1.0 - float(settings["duty"])), 0, 1)
 			record["step_height"] = float(settings["lift"]) * _preview.global_basis.y.length()
 			var point: Vector3 = record["rest_contact_preview"] + step["offset"]
@@ -470,6 +490,8 @@ func _solve_ground_contact(delta: float) -> void:
 				var release: float = 1.0 - smoothstep(0, 1, float(record.get("swing_progress", 1.0)))
 				hit_position += Vector3(record.get("swing_offset", Vector3.ZERO)) * release
 			else:
+				if record.erase("await_contact") and _movement_blend > 0.65 and is_instance_valid(_camera) and _camera.is_current():
+					_touchdown(hit_position, frame.basis.orthonormalized())
 				record.erase("swing_offset")
 				var planted: Vector3 = record.get("planted_world", hit_position)
 				var distance: Vector3 = (planted - hit_position).slide(up)
@@ -515,7 +537,16 @@ func _solve_ground_contact(delta: float) -> void:
 		_terrain_pitch = lerpf(_terrain_pitch, clampf(atan2(local_normal_visual.z, local_normal_visual.y), -0.32, 0.32), 1.0 - exp(-6.0 * delta))
 
 
+func _touchdown(point: Vector3, axes: Basis) -> void:
+	if _player.get("is_swimming") or not _player.is_visible_in_tree(): return
+	if not is_instance_valid(_step_trail):
+		_step_trail = preload("res://creatures/runtime/step_trail.gd").new()
+		_player.add_child(_step_trail)
+	_step_trail.touchdown(point, axes)
+
+
 func surface_origin_shifted(shift: Vector3) -> void:
+	if is_instance_valid(_step_trail): _step_trail.shift_origin(shift)
 	for record in _leg_records:
 		if record.has("planted_world"): record.planted_world += shift
 

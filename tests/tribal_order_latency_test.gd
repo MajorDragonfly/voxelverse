@@ -30,12 +30,15 @@ func _run() -> void:
 	tribe.set_process(false)
 	tribe.set_physics_process(false)
 	tribe.select_all()
+	var markers: Control = tribe.panel.get_node("VillageMarkers")
+	_expect(markers.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Order feedback intercepts gameplay clicks.")
 	var nodes: Array = tribe._visuals.get_children()
 	var revision: int = tribe._visuals.rebuild_count
 	for index in range(100):
 		tribe.select_member(str(tribe.village().members[0].id)) if index % 2 == 0 else tribe.select_all()
 		var order: String = ["wood", "stone", "food", "wait", "resume"][index % 5]
 		_expect(tribe.issue_order(order), "Command rejected: " + order)
+		_expect(markers.route_ids == tribe.selected and markers.feedback_time > 0.0, "Order route and selection disagree.")
 		samples.append({"order": tribe.last_order_metrics.duplicate(true), "save": saves.last_save_metrics.duplicate(true)})
 		_expect(tribe.last_order_metrics.ok and saves.last_save_metrics.ok, "Successful command has failed timing receipt.")
 		_expect(tribe.last_order_metrics.total_ms >= tribe.last_order_metrics.save_ms, "Command timing misses save work.")
@@ -60,10 +63,36 @@ func _run() -> void:
 	blocked.store_string("file, not directory")
 	blocked.close()
 	saves.save_path = "user://orders-blocked/save.json"
+	markers.feedback_time = 0.0
 	_expect(not tribe.issue_order("stone"), "Blocked save accepted a command.")
+	_expect(markers.feedback_time == 0.0 and markers.receipts.is_empty(), "Failed order received a route or delivery receipt.")
 	_expect(tribe.village() == before and FileAccess.get_file_as_string(SAVE) == bytes, "Failed command changed state, cargo or saved bytes.")
 	_expect(not tribe.last_order_metrics.ok and not saves.last_save_metrics.ok, "Failed write reported successful timing receipt.")
+	# The real panel uses the worker only in an active game session. Force
+	# an error after dispatch, then click during a prior autosave.
+	var was_active: bool = saves.session_active
+	saves.session_active = true
+	var sequence: int = tribe._order_sequence
+	tribe.panel._buttons.stone.pressed.emit()
+	_expect(tribe.gathering_pending and saves.background_save_pending() and tribe._order_sequence == sequence, "Click blocked or acknowledged the write early.")
+	_expect(not tribe.is_active() and tribe.can_move_camera(), "Pending write left workers active or blocked camera input.")
+	var zoom_before: float = tribe._zoom
+	tribe.zoom(-2.0)
+	_expect(tribe._zoom < zoom_before, "Wheel did not respond during write.")
+	tribe.zoom(2.0)
+	await _until(func() -> bool: return not tribe.gathering_pending, 300)
+	_expect(tribe._order_sequence == sequence + 1 and not tribe.last_order_metrics.ok and tribe.is_active(), "Asynchronous rejection did not finish once.")
+	_expect(tribe.village() == before and FileAccess.get_file_as_string(SAVE) == bytes and markers.feedback_time == 0.0, "Failed write lost cargo, changed disk or displayed success.")
 	saves.save_path = SAVE
+	_expect(saves.request_background_save(), "Could not start earlier save.")
+	tribe.panel._buttons.stone.pressed.emit()
+	_expect(tribe.gathering_pending and tribe.village() == before, "Panel raced the existing writer.")
+	await _until(func() -> bool: return not tribe.gathering_pending, 300)
+	_expect(tribe.last_order_metrics.ok and not saves.background_save_pending() and tribe._order_sequence == sequence + 2, "Queued panel action did not finish exactly once.")
+	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+	var saved: Array = Registry.active(file.game_state).tribe.members
+	_expect(saved.all(func(m: Dictionary) -> bool: return m.order == "stone") and saved[0].cargo == "wood" and markers.feedback_time > 0.0, "Confirmed action not durable or transport cargo lost.")
+	saves.session_active = was_active
 	_expect(saves.load_now(), "Saved command cannot reload.")
 	tribe.set_process(true)
 	tribe.set_physics_process(true)

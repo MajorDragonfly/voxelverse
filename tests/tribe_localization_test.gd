@@ -39,6 +39,7 @@ func _run() -> void:
 	locale._apply("en")
 	await _frames(4)
 	await _click(panel._buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 300)
 	_expect(tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wood"), "English gather button did not issue real order")
 	_expect("Order saved for 3 residents" in panel._message.text, "English receipt missing")
 	await _until(func() -> bool: return _has_cargo(), 650)

@@ -79,6 +79,8 @@ func _run() -> void:
 	await _click(tribe.panel._residents.get_child(0))
 	tribe.set_physics_process(true)
 	await _click(tribe.panel._buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 5000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Gather click did not commit in time")
 	_expect(saves.guidance.tribal_done("tribe_order") and not saves.guidance.tribal_done("tribe_delivery"), "Order counted as delivery")
 	# Controlled obstruction: actual navigation has the same points but no edges.
 	# No resident flags or arrived-work events are forged by the fixture.

@@ -67,6 +67,8 @@ func _run() -> void:
 	state.set_process(true)
 	tribe.set_physics_process(true)
 	await _click(tribe.panel._buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 5000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Gather click did not commit in time")
 	_expect(tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wood"), "World gather click failed")
 	for speed: int in [1, 2, 3]:
 		await _mouse_speed(speed-1)

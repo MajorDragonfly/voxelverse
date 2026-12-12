@@ -325,6 +325,8 @@ func toggle_pause() -> void:
 	if pause_open:
 		back()
 	elif can_open_pause():
+		var feedback := get_node_or_null("SaveFeedback")
+		if feedback != null: feedback.capture_before_pause()
 		_previous_pause = get_tree().paused
 		_previous_mouse = Input.mouse_mode
 		pause_open = true

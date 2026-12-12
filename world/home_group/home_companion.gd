@@ -58,6 +58,8 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	_label.text = str(member["name"])
 	_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_label.position.y = 2.0
+	# The tribe HUD projects names at a constant, readable pixel size.
+	_label.visible = not controller.has_signal(&"order_resolved")
 	_label.font_size = 28
 	_label.pixel_size = 0.007
 	_label.modulate = Color(0.98, 0.87, 0.57)

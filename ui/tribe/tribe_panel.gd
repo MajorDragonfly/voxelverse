@@ -320,7 +320,7 @@ func _build() -> void:
 			care.add_child(button)
 		else:
 			orders.add_child(button)
-		button.pressed.connect(func() -> void: controller.issue_order(order))
+		button.pressed.connect(func() -> void: controller.request_panel_order(order))
 		_buttons[order] = button
 	_buttons["supply"].tooltip_text = Text.text("TRIBE_SUPPLY_HINT")
 	for kind: String in Housing.KINDS:
@@ -736,7 +736,7 @@ func refresh() -> void:
 		if controller.selected.size() == 1 and member["id"] == controller.selected[0]:
 			_show_resident_detail(data, member, activity)
 	for order: String in _buttons:
-		_buttons[order].disabled = controller.selected.is_empty() or get_tree().paused
+		_buttons[order].disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 		if order in Economy.BUILDINGS and Economy.next_station(data, order).is_empty(): _buttons[order].disabled = true
 	var ore_available: bool = int(get_node("/root/GameState").current_phase) == 2 and Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
 	_buttons["mine"].visible = int(get_node("/root/GameState").current_phase) == 2
@@ -807,7 +807,7 @@ func _physics_process(_delta: float) -> void:
 func _process(delta: float) -> void:
 	if _waiting_for_founding_ground and _owns_pause and get_tree().paused:
 		controller.advance_confirmation_ground(delta)
-	if controller.camera_rig != null and not controller.is_active():
+	if controller.camera_rig != null and not controller.can_move_camera():
 		controller.camera_rig.cancel_input()
 		_camera_menu.get_popup().hide()
 	# Other modals own their pause. Never draw/capture input above the shared book.
@@ -867,12 +867,12 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not controller.is_active():
+	if not controller.can_move_camera():
 		return
 	# Wheel events can propagate through buttons even when ordinary clicks stop.
 	if event is InputEventMouseButton and get_viewport().gui_get_hovered_control() != null:
 		return
-	if controller.resource_areas != null and controller.resource_areas.handle_input(event):
+	if controller.is_active() and controller.resource_areas != null and controller.resource_areas.handle_input(event):
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton and event.pressed:
@@ -881,6 +881,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton:
+		if not controller.is_active() and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]: return
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				_drag_start = event.position

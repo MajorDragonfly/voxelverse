@@ -5,9 +5,9 @@ var _saves: Node
 var _flow: Node
 var _label: Label
 var _timer: float = 0.0
-var _preview_timer: float = 0.0
-var _world_frames: int = 0
-var _world_identity: String = ""
+const Layout = preload("res://ui/hud_layout.gd")
+var _ready_frame := -1
+var _panel: PanelContainer
 
 func _ready() -> void:
 	name = "SaveFeedback"
@@ -15,14 +15,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_saves = get_node("/root/SaveGameService")
 	_flow = get_node("/root/SessionFlow")
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	margin.offset_left = -220
-	margin.offset_top = 84
-	margin.offset_right = 220
-	margin.offset_bottom = 106
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(margin)
+	_panel = PanelContainer.new()
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var surface := Layout.surface(6)
+	surface.set_content_margin(SIDE_LEFT, 12.0)
+	surface.set_content_margin(SIDE_RIGHT, 12.0)
+	_panel.add_theme_stylebox_override("panel", surface)
+	add_child(_panel)
 	_label = Label.new()
 	_label.name = "SaveStatus"
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -33,7 +32,9 @@ func _ready() -> void:
 	_label.add_theme_constant_override("shadow_offset_x", 2)
 	_label.add_theme_constant_override("shadow_offset_y", 2)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(_label)
+	_panel.add_child(_label)
+	_flow.world_started.connect(func() -> void: _ready_frame = Engine.get_process_frames())
+	get_viewport().size_changed.connect(_place_status)
 	_saves.save_started.connect(_started)
 	_saves.game_saved.connect(_saved)
 	_saves.save_failed.connect(_failed)
@@ -43,26 +44,23 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_timer = maxf(0.0, _timer - delta)
 	visible = _timer > 0.0 and _flow.can_pause() and not _flow.loading and (not get_tree().paused or _flow.pause_open)
-	if not _can_capture():
-		_world_frames = 0
-		return
-	var identity: String = str(get_node("/root/GameState").campaign.data.id) + ":" + str(get_node("/root/GameState").world_seed)
-	if identity != _world_identity:
-		_world_identity = identity
-		_world_frames = 0
-		_preview_timer = 0.0
-	_world_frames += 1
-	_preview_timer -= delta
-	if _world_frames >= 5 and _preview_timer <= 0.0 and _timer <= 0.0:
-		_capture_preview()
-		_preview_timer = 5.0
 
-func _can_capture() -> bool:
-	return DisplayServer.get_name() != "headless" and _saves.session_active and _flow.can_pause() and not _flow.loading and not get_tree().paused and not get_node("/root/DisplaySettings").is_menu_open()
+func _place_status() -> void:
+	if not is_inside_tree() or not is_instance_valid(_label): return
+	var scale_value: float = Layout.canvas_scale(self)
+	transform = Transform2D(0.0, Vector2.ONE * scale_value, 0.0, Vector2.ZERO)
+	var size := _panel.get_combined_minimum_size()
+	var screen := Layout.screen_size(self)
+	var rect := Rect2(Vector2(roundf((screen.x - size.x) * 0.5), 18), size)
+	if not _flow.pause_open: rect.position.y = Layout.top_dock_y(self, rect)
+	_panel.position = rect.position
+	_panel.size = rect.size
 
-func _capture_preview() -> void:
-	if not _can_capture() or _world_frames < 5:
-		return
+# Only read back the last fully rendered world when entering the pause menu.
+# Taking a screenshot on a timer or on save_started stalls the graphics queue.
+func capture_before_pause() -> void:
+	if DisplayServer.get_name() == "headless" or _ready_frame < 0 or Engine.get_process_frames() <= _ready_frame: return
+	if not _saves.session_active or not _flow.can_pause() or _flow.loading or get_node("/root/DisplaySettings").is_menu_open(): return
 	var picture: Image = get_viewport().get_texture().get_image()
 	if picture == null or picture.is_empty():
 		return
@@ -72,11 +70,6 @@ func _capture_preview() -> void:
 	_saves.cache_slot_preview(picture.save_png_to_buffer(), int(get_node("/root/GameState").world_seed))
 
 func _started(_path: String) -> void:
-	# Reuse the current world's latest preview. A second GPU readback and
-	# PNG encode during the save would stall the very frame being protected.
-	if _preview_timer <= 0.0:
-		_capture_preview()
-		_preview_timer = 5.0
 	_show_status("Wird gespeichert …", Style.MUTED, 30.0)
 
 func _saved(_path: String) -> void:
@@ -93,4 +86,6 @@ func _show_status(message: String, color: Color, seconds: float) -> void:
 	_label.text = message
 	_label.add_theme_color_override("font_color", color)
 	_timer = seconds
+	_place_status()
+	call_deferred("_place_status")
 	visible = _flow.can_pause() and not _flow.loading and (not get_tree().paused or _flow.pause_open)
