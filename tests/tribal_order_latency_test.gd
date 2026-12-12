@@ -92,6 +92,53 @@ func _run() -> void:
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
 	var saved: Array = Registry.active(file.game_state).tribe.members
 	_expect(saved.all(func(m: Dictionary) -> bool: return m.order == "stone") and saved[0].cargo == "wood" and markers.feedback_time > 0.0, "Confirmed action not durable or transport cargo lost.")
+	# Both compact and map controls share the existing durable command path.
+	await _click(tribe.panel._collapse)
+	var quick: Control = tribe.panel._quick
+	await _frames(4)
+	_expect(quick.is_visible_in_tree() and not tribe.panel._hud_content.visible, "Quick orders did not replace the expanded controls.")
+	_expect(quick.residents.size() == saved.size() and quick.buttons.size() == 6, "Quick bar is missing controls.")
+	for key: int in [KEY_1, KEY_2, KEY_0]:
+		var press := InputEventKey.new()
+		press.pressed = true
+		press.keycode = key
+		press.physical_keycode = key
+		press.shift_pressed = key == KEY_2
+		root.push_input(press, true)
+		press = press.duplicate()
+		press.pressed = false
+		root.push_input(press, true)
+		await _frames(3)
+		_expect(tribe.selected.size() == (saved.size() if key == KEY_0 else key - KEY_0), "Number selection failed: " + str(key))
+	await _click(quick.residents[saved[0].id])
+	_expect(tribe.selected == [saved[0].id], "Quick bar selected the wrong resident.")
+	_expect(quick._meters.is_visible_in_tree() and quick._amounts.food.text == "%d%%" % roundi(saved[0].hunger) and tribe.panel._compact_title.text == saved[0].name, "Quick orders lost live needs or the individual name.")
+	await _click(quick.buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 900)
+	file = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+	saved = Registry.active(file.game_state).tribe.members
+	_expect(tribe.last_order_metrics.ok and saved[0].order == "wood" and saved[1].order == "stone", "Quick order changed unselected residents or was lost.")
+	for action: String in ["wait", "resume"]:
+		await _click(quick.buttons[action])
+		await _until(func() -> bool: return not tribe.gathering_pending, 900)
+		file = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+		saved = Registry.active(file.game_state).tribe.members
+		_expect(tribe.last_order_metrics.ok and saved[0].order == ("wait" if action == "wait" else "wood") and saved[0].cargo == "wood", "Wait / resume interrupted the carrier.")
+	var previous := saved.duplicate(true)
+	saves.save_path = "user://orders-blocked/save.json"
+	tribe.request_panel_order("move", tribe.anchor() + Vector3(1, 0, 0))
+	await _until(func() -> bool: return not tribe.gathering_pending, 900)
+	_expect(not tribe.gathering_pending and not tribe.last_order_metrics.ok and tribe.member_record(saved[0].id).order == "wood", "Failed movement was accepted or not restored.")
+	saves.save_path = SAVE
+	tribe.request_panel_order("move", tribe.anchor() + Vector3(1, 0, 0))
+	_expect(tribe.gathering_pending and tribe.can_move_camera(), "Movement blocked input until write completion.")
+	_expect(quick.buttons.wood.disabled, "A second order is possible during a pending move.")
+	await _until(func() -> bool: return not tribe.gathering_pending, 900)
+	file = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+	saved = Registry.active(file.game_state).tribe.members
+	_expect(tribe.last_order_metrics.ok and saved[0].order == "move" and saved[0].cargo == "wood" and saved[1] == previous[1], "Moving a carrier changed cargo or neighbours.")
+	await _click(tribe.panel._collapse)
+	_expect(not quick.visible and tribe.panel._hud_content.visible, "Could not return from compact orders.")
 	saves.session_active = was_active
 	_expect(saves.load_now(), "Saved command cannot reload.")
 	tribe.set_process(true)

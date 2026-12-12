@@ -307,7 +307,7 @@ func _fail_loading(message: String) -> void:
 	menu_error.emit(message)
 
 func can_pause() -> bool:
-	if not managed or loading:
+	if not is_inside_tree() or not managed or loading:
 		return false
 	var scene := get_tree().current_scene
 	return scene != null and scene.scene_file_path in [SPHERE_SCENE, LEGACY_TEST_SCENE]

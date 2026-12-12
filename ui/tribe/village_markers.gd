@@ -3,6 +3,8 @@ extends Control
 ## receipts. Never calculates paths, moves residents or accepts clicks.
 const Layout = preload("res://ui/hud_layout.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
+const Text = preload("res://core/localization/ui_text.gd")
+const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
 const DURATION := 2.4
 const RECEIPT_DURATION := 1.65
 const INK := Color("102f34e8")
@@ -11,8 +13,10 @@ var controller: Node
 var route_ids: Array[String] = []
 var feedback_time: float = 0.0
 var receipts: Dictionary = {}
+var _hotspots := {}
 var _used: Array[Rect2] = []
 var _card := Layout.pill(INK)
+var _highlight := Layout.pill(Color.TRANSPARENT)
 var _camera: Camera3D
 var _scale: float
 var _font_size: int
@@ -21,6 +25,9 @@ func _ready() -> void:
 	name = "VillageMarkers"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_priority = 125
+	_highlight.set_corner_radius_all(9)
+	_highlight.set_border_width_all(2)
+	_highlight.border_color = Layout.MINT
 	_card.set_corner_radius_all(9)
 	_card.set_border_width_all(1)
 	_card.border_color = Color("9cd9b470")
@@ -44,6 +51,7 @@ func _process(delta: float) -> void:
 	if not controller._active or not is_instance_valid(controller.camera) or _camera != controller.camera:
 		feedback_time = 0.0
 		route_ids.clear()
+		_hotspots.clear()
 		receipts.clear()
 		_camera = controller.camera if controller._active else null
 	visible = is_instance_valid(_camera) and _camera.is_current() and panel._hud.visible
@@ -61,7 +69,17 @@ func _process(delta: float) -> void:
 func _at(point: Vector3) -> Vector2:
 	return _camera.unproject_position(point) / _scale
 
+# Retain only labels that survived clipping and overlap resolution. Input stays
+# in the panel's unhandled path so a real GUI control always has precedence.
+func order_at(point: Vector2) -> String:
+	if not is_visible_in_tree() or not is_instance_valid(_camera) or _camera != controller.camera or not _camera.is_current(): return ""
+	if not controller.is_active() or controller.selected.is_empty() or not controller.placement.is_empty(): return ""
+	for kind: String in _hotspots:
+		if _hotspots[kind].has_point(point): return kind
+	return ""
+
 func _draw() -> void:
+	_hotspots.clear()
 	if not is_instance_valid(_camera) or not controller._active or not is_instance_valid(controller._visuals): return
 	_used.clear()
 	if feedback_time > 0.0:
@@ -80,7 +98,15 @@ func _draw() -> void:
 		var location := _at(point)
 		var icon: String = label.get_meta("map_icon", "")
 		var tone: Color = Layout.RESOURCE_COLORS.get(icon, label.modulate)
-		_tag(location - Vector2(0, 19), label.text, icon, tone)
+		_tag(location - Vector2(0, 19), label.text, icon, tone, false, icon in ["wood", "stone", "food"])
+	if not _hotspots.is_empty() and get_viewport().gui_get_hovered_control() == null:
+		var action := order_at(get_viewport().get_mouse_position())
+		if not action.is_empty():
+			var rect: Rect2 = _hotspots[action]
+			rect = Rect2(rect.position / _scale, rect.size / _scale)
+			draw_style_box(_highlight, rect)
+			var hint := Text.format_text("FLOW_CLICK_ORDER", {"action": Presentation.order_title(action)})
+			_tag(rect.get_center() + Vector2(0, rect.size.y + 5), hint, "", Layout.MINT, true)
 	# Keep the existing resident detail in the dock. A selected or hovered
 	# resident may have a short name above it if no other tag is in the way.
 	for id: String in controller.actors:
@@ -93,7 +119,7 @@ func _draw() -> void:
 		if member.is_empty(): continue
 		_tag(_at(actor.global_position + actor.up_direction * 1.9) - Vector2(0, 12), member.name, "", Layout.MINT, true)
 
-func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bool = false) -> void:
+func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bool = false, hotspot: bool = false) -> void:
 	var font: Font = get_theme_default_font()
 	var pixels: int = _font_size - 1 if small else _font_size
 	var extent: int = pixels + 3 if not icon.is_empty() else 0
@@ -105,6 +131,7 @@ func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bo
 	for taken in _used:
 		if taken.intersects(rect.grow(2.0)): return
 	_used.append(rect)
+	if hotspot: _hotspots[icon] = Rect2(rect.position * _scale, rect.size * _scale)
 	draw_style_box(_card, rect)
 	if extent:
 		var sprite := Symbols.texture(icon, tint, extent * 2)

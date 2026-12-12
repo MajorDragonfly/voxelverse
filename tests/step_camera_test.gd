@@ -88,6 +88,10 @@ func _stalled_frame_case() -> void:
 	wheel.factor = 12.0
 	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
 	var distance: float = player.spring_arm.spring_length
+	_check(not player._take_jump(false, false, true, 0.016) and player._take_jump(true, false, false, 0.09), "Buffered jump was lost before landing.")
+	_check(not player._take_jump(false, false, true, 0.016) and not player._take_jump(true, false, false, 0.14), "Expired jump launched after landing.")
+	_check(player._take_jump(false, false, true, 0.05) and not player._take_jump(false, false, true, 0.016), "Ledge grace failed or caused a double jump.")
+	_check(not player._take_jump(false, true, true, 0.01) and not player._take_jump(true, false, false, 0.01), "Swimming left a queued land jump.")
 	_expect_zoom(player, wheel, player.NEAR_VIEW)
 	player._process(0.25)
 	_check(player.spring_arm.spring_length > player.NEAR_VIEW and player.spring_arm.spring_length < distance, "Wheel snapped the camera after a late frame.")

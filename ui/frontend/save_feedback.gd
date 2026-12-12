@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const Text = preload("res://core/localization/ui_text.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 var _saves: Node
 var _flow: Node
@@ -70,16 +71,16 @@ func capture_before_pause() -> void:
 	_saves.cache_slot_preview(picture.save_png_to_buffer(), int(get_node("/root/GameState").world_seed))
 
 func _started(_path: String) -> void:
-	_show_status("Wird gespeichert …", Style.MUTED, 30.0)
+	_show_status(Text.text("FLOW_SAVING"), Style.MUTED, 30.0)
 
 func _saved(_path: String) -> void:
-	_show_status("✓ Gespeichert", Style.ACCENT, 3.0)
+	_show_status("✓ " + Text.text("FLOW_SAVED"), Style.ACCENT, 3.0)
 
 func _failed(_message: String) -> void:
-	_show_status("Speichern fehlgeschlagen", Color("f2b09b"), 8.0)
+	_show_status(Text.text("FLOW_SAVE_FAILED"), Color("f2b09b"), 8.0)
 
 func _show_status(message: String, color: Color, seconds: float) -> void:
-	if not _flow.can_pause() or _flow.loading:
+	if not is_inside_tree() or not is_instance_valid(_flow) or not _flow.can_pause() or _flow.loading:
 		_timer = 0.0
 		hide()
 		return

@@ -89,6 +89,9 @@ var _guidance_hint: Label
 var _guidance_help: LinkButton
 var _guidance_text: String = ""
 var _camera_menu: MenuButton
+var _quick: HFlowContainer
+var _compact_title: Label
+var _select_all: Button
 var _collapse: Button
 var _collapsed: bool = false
 var _husbandry_page: VBoxContainer
@@ -185,8 +188,12 @@ func _build() -> void:
 	var action_title := _local_label("TRIBE_ACTIONS_TITLE", 15, Layout.MINT)
 	action_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	action_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_compact_title = action_title
+	_compact_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_compact_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	header.add_child(action_title)
 	var all := _local_button("TRIBE_SELECT_ALL")
+	_select_all = all
 	all.name = "SelectAll"
 	all.custom_minimum_size.x = 0
 	all.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -209,6 +216,9 @@ func _build() -> void:
 		else:
 			_collapsed = not _collapsed
 		refresh())
+	_quick = preload("res://ui/tribe/quick_orders.gd").new()
+	_quick.controller = controller
+	column.add_child(_quick)
 	_guidance_row = HBoxContainer.new()
 	_guidance_row.name = "TribalGuidance"
 	column.add_child(_guidance_row)
@@ -611,12 +621,34 @@ func refresh() -> void:
 	_update_hud_visibility()
 	_hud_content.visible = not _collapsed and controller.placement.is_empty()
 	_feedback.visible = not _collapsed
-	_collapse.text = Text.text("TRIBE_ORDERS_TAB" if not _hud_content.visible else "TRIBE_COLLAPSE")
+	_quick.visible = controller._active and _collapsed and controller.placement.is_empty()
+	_collapse.text = Text.text("TRIBE_ORDERS_TAB" if not _hud_content.visible else "FLOW_COMPACT")
 	if not controller._active:
 		return
 	var data: Dictionary = controller.village()
 	if data.is_empty():
 		return
+	_refresh_stock(data)
+	_refresh_speed_controls()
+	_guidance_row.visible = not _guidance_text.is_empty() and not _collapsed
+	if _quick.visible:
+		# Selection, cargo, stock and speed stay live. The hidden tabs refresh
+		# synchronously when expanded instead of rebuilding five times a second.
+		_resident_detail.refresh(data, controller.selected, controller.actors)
+		_quick.refresh(data)
+		_select_all.tooltip_text = "0   " + Text.text("TRIBE_SELECT_ALL")
+		_compact_title.text = _resident_name.text if _resident_detail.visible else "%d / %d  ·  %s" % [controller.selected.size(), data.members.size(), Text.text("TRIBE_ACTIONS_TITLE")]
+		_compact_title.tooltip_text = _resident_activity.text if _resident_detail.visible else ""
+		if controller.gathering_pending:
+			_compact_title.text = Text.text("FLOW_SAVING")
+		elif _quick.receipt_visible():
+			_compact_title.text = _quick.receipt_title()
+			_compact_title.tooltip_text = _feedback.result.text
+		_layout()
+		return
+	_select_all.tooltip_text = ""
+	_compact_title.text = Text.text("TRIBE_ACTIONS_TITLE")
+	_compact_title.tooltip_text = ""
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)
 	if is_instance_valid(_plow_controls): _plow_controls.refresh()
 	_construction.refresh(data)
@@ -639,22 +671,9 @@ func refresh() -> void:
 	_storage_technology_acquire.visible = not storage_technology.unlocked
 	_storage_technology_acquire.disabled = get_tree().paused or not storage_technology.available
 	_resource_area.refresh(data)
-	_refresh_speed_controls()
-	_guidance_row.visible = not _guidance_text.is_empty() and not _collapsed
 	_goal.visible = _tabs.get_current_tab_control() == _orders_page and not _guidance_row.visible
 	_supply.visible = true
 	var stock: Dictionary = data["stock"]
-	_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
-	_stock.tooltip_text = Text.format_text("TRIBE_STOCK", stock.merged({"eggs": stock.get("eggs", 0), "residents": data["members"].size(), "capacity": Housing.MAX_RESIDENTS, "beds": Housing.beds(data)}, true)) + "\n" + InventoryView.tooltip(data)
-	var inventory: Dictionary = InventoryView.rows(data)
-	var laying_site: bool = data["husbandry"]["pens"].any(func(pen: Dictionary) -> bool: return pen.get("kind") == "laying_site")
-	for kind: String in _stock_labels:
-		var row: Dictionary = inventory[kind]
-		var amount: Label = _stock_labels[kind]
-		amount.text = "%s %d" % [row.resource, row.stored]
-		amount.tooltip_text = InventoryView.detail(row)
-		amount.visible = kind in ["wood", "stone", "food", "water"] or (kind == "eggs" and laying_site) or row.stored > 0 or row.reserved > 0 or row.carried > 0 or row.pending > 0
-		amount.get_parent().visible = amount.visible
 	_supply.text = Text.text("TRIBE_STORE_HINT")
 	if int(data["garden"]) == 1:
 		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": data["deposits"]["food"]["remaining"], "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data["growth"])) / Model.Field.growth_rate(data))})})
@@ -772,6 +791,20 @@ func refresh() -> void:
 	_feedback.refresh()
 	_layout()
 
+func _refresh_stock(data: Dictionary) -> void:
+	var stock: Dictionary = data["stock"]
+	_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
+	_stock.tooltip_text = Text.format_text("TRIBE_STOCK", stock.merged({"eggs": stock.get("eggs", 0), "residents": data["members"].size(), "capacity": Housing.MAX_RESIDENTS, "beds": Housing.beds(data)}, true)) + "\n" + InventoryView.tooltip(data)
+	var inventory: Dictionary = InventoryView.rows(data)
+	var laying_site: bool = data["husbandry"]["pens"].any(func(pen: Dictionary) -> bool: return pen.get("kind") == "laying_site")
+	for kind: String in _stock_labels:
+		var row: Dictionary = inventory[kind]
+		var amount: Label = _stock_labels[kind]
+		amount.text = "%s %d" % [row.resource, row.stored]
+		amount.tooltip_text = InventoryView.detail(row)
+		amount.visible = kind in ["wood", "stone", "food", "water"] or (kind == "eggs" and laying_site) or row.stored > 0 or row.reserved > 0 or row.carried > 0 or row.pending > 0
+		amount.get_parent().visible = amount.visible
+
 func _update_hud_visibility() -> void:
 	entry.disabled = is_instance_valid(controller.player) and controller.player.get("is_dead") == true
 	entry.visible = not confirmation_open and int(get_node("/root/GameState").current_phase) == 0 and Layout.gameplay_entries_visible(self, controller.player)
@@ -879,6 +912,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# Wheel events can propagate through buttons even when ordinary clicks stop.
 	if event is InputEventMouseButton and get_viewport().gui_get_hovered_control() != null:
+		return
+	if event is InputEventKey and _quick.is_visible_in_tree() and _quick.shortcut(event):
+		get_viewport().set_input_as_handled()
 		return
 	if controller.is_active() and controller.resource_areas != null and controller.resource_areas.handle_input(event):
 		get_viewport().set_input_as_handled()

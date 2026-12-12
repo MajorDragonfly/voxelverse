@@ -88,6 +88,8 @@ func _run() -> void:
 	await _until(func() -> bool: return int(tribe.village().stock.wood) > 0, 25000)
 	_expect(int(tribe.village().stock.wood) > 0, "Resume does not deliver real wood")
 	await _click(tribe.panel._buttons.wait)
+	await _until(func() -> bool: return not tribe.gathering_pending, 25000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Wait order was not saved")
 	await _picture("tribe-delivered-stock")
 	# A conservative preview fixture relocates finite goods; it is separate from the delivery.
 	tribe.set_physics_process(false)
@@ -258,6 +260,12 @@ func _matrix(phase: String) -> void:
 				await _key(KEY_ESCAPE)
 				_expect(flow.pause_open and paused, "Esc pause entry failed: " + name)
 				if show_modal: await _picture(phase+"-escape-menu")
+				# SessionFlow starts the initial autosave after world_started. The
+				# pending receipt may publish the live region root even in a menu.
+				# Settle that earlier work before comparing all campaign bytes.
+				if saves.background_save_pending():
+					await _until(func() -> bool: return not saves.background_save_pending(), 25000)
+					_expect(not saves.background_save_pending() and saves.last_save_metrics.ok and paused and flow.pause_open, "Save did not settle during modal: " + name)
 				var before: Dictionary = state.export_state()
 				await _world_click(Vector2(10, 10), MOUSE_BUTTON_RIGHT)
 				_expect(state.export_state() == before, "Modal pointer leaked into the world: " + name)
@@ -302,11 +310,14 @@ func _free_world_click(context: String) -> void:
 		var hit: Dictionary = tribe.ground_hit(point)
 		if hit.is_empty(): continue
 		await _world_click(point,MOUSE_BUTTON_RIGHT)
-		if member.order == "move":
+		await _until(func() -> bool: return not tribe.gathering_pending, 25000)
+		if member.order == "move" and tribe.last_order_metrics.committed and not tribe.gathering_pending:
 			found = true
 			break
 	_expect(found, "Free world right-click cannot issue a move: " + context)
 	await _click(tribe.panel._buttons.wait)
+	await _until(func() -> bool: return not tribe.gathering_pending, 25000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Wait order was not saved")
 	_expect(member.order == "wait", "Actual order button cannot stop selected resident: " + context)
 
 func _physical(control: Control) -> Rect2:

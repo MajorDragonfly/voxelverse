@@ -64,6 +64,24 @@ func _zoom_view(event: InputEventMouseButton) -> bool:
 	return true
 
 
+func _input(event: InputEvent) -> void:
+	# A plain Tab has a single owner in live third-person play. Menus,
+	# scanner, text input and the village keep their keyboard navigation.
+	if not (event is InputEventKey and event.pressed and not event.echo): return
+	if event.keycode != KEY_TAB and event.physical_keycode != KEY_TAB: return
+	if event.alt_pressed or event.ctrl_pressed or event.meta_pressed or event.shift_pressed: return
+	if is_dead or inspection_mode_enabled or not is_physics_processing() or get_tree().paused: return
+	if not is_instance_valid(_gameplay_camera) or not _gameplay_camera.is_current(): return
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return
+	var flow := get_node_or_null("/root/SessionFlow")
+	if flow != null and (flow.loading or flow.pause_open): return
+	if Input.mouse_mode not in [Input.MOUSE_MODE_VISIBLE, Input.MOUSE_MODE_CAPTURED]: return
+	get_viewport().gui_release_focus()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
+	get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if is_dead: return
 	if event is InputEventMouseButton and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and _zoom_view(event):

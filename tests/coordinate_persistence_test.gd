@@ -65,6 +65,14 @@ func _number_read_checks() -> void:
 	var cases: Array[Dictionary] = [
 		{"text": "-1.1790311871613287e-7", "bits": "-4719871100962206934"},
 		{"text": "1.8143934130161599", "bits": "4610850120671409972"},
+		{"text": "9.99999999999999999e-43", "bits": "3978451973076164153"},
+		{"text": "1000000000000000001e-22", "bits": "4547007122018943789"},
+		{"text": "999999999999999999e11", "bits": "5040708725286295329"},
+		{"text": "5e-324", "bits": "1"},
+		{"text": "-4.9406564584124654e-324", "bits": "-9223372036854775807"},
+		{"text": "1e-250", "bits": "866636436678541900"},
+		{"text": "999999999999999999999999999999999999999999e23", "bits": "5579505586129598578"},
+		{"text": "3.14159265358979323846264338327950", "bits": "4614256656552045848"},
 		{"text": "1e-320", "bits": "2024"},
 		{"text": "0.0000000000000000271", "bits": "4359271692844042500"},
 		{"text": "1.7976931348623157e308", "bits": "9218868437227405311"},
@@ -84,6 +92,9 @@ func _number_read_checks() -> void:
 	var nested: String = '{"a":{"v":1.8143934130161599},"b":{"v":-1.1790311871613287e-7}}'
 	var nested_read: Dictionary = Atomic.parse_dictionary(nested)
 	_expect(_same(nested_read.a.v, _double_bits(4610850120671409972)) and _same(nested_read.b.v, _double_bits(-4719871100962206934)), "Distinct object keys disabled exact numeric reads.")
+	var repeated := '{"n":1.8143934130161599,"a":{"body_evidence":{"schema":1},"blueprint":{"n":1.8143934130161599}},"again":1.8143934130161599}'
+	var values := Atomic.parse_dictionary(repeated)
+	_expect(_same(values.n, values.again) and _same(values.n, _double_bits(4610850120671409972)) and _same(values.a.blueprint, JSON.parse_string(repeated).a.blueprint), "Repeated decimals crossed the frozen evidence boundary.")
 	var frozen: String = '{"body_evidence":{"schema":1},"blueprint":{"v":1.8143934130161599},"position":-1.1790311871613287e-7}'
 	_expect(_same(Atomic.parse_dictionary(frozen).blueprint, JSON.parse_string(frozen).blueprint), "Historical frozen anatomy was reparsed with new number semantics.")
 	_expect(_same(Atomic.parse_dictionary(frozen).position, _double_bits(-4719871100962206934)), "Frozen anatomy gate also froze the global coordinate.")

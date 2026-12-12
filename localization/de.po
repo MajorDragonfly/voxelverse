@@ -8762,3 +8762,30 @@ msgstr "Schmelzhütte"
 
 msgid "M8_SMELT_HINT"
 msgstr "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall."
+
+msgid "FLOW_RELEASE_CURSOR"
+msgstr "Maus freigeben"
+
+msgid "FLOW_LOOK_AROUND"
+msgstr "Umsehen"
+
+msgid "FLOW_HOME_DISTANCE"
+msgstr "Nest · {distance}"
+
+msgid "FLOW_WORKER_SHORTCUT"
+msgstr "{name} auswählen · Doppelklick zum Zentrieren"
+
+msgid "FLOW_CLICK_ORDER"
+msgstr "Rechtsklick · {action}"
+
+msgid "FLOW_COMPACT"
+msgstr "Schnellleiste"
+
+msgid "FLOW_SAVING"
+msgstr "Wird gespeichert …"
+
+msgid "FLOW_SAVED"
+msgstr "Gespeichert"
+
+msgid "FLOW_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen"

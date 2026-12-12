@@ -82,9 +82,20 @@ func put(key: String, value: Dictionary) -> bool:
 	return true
 
 func checkpoint() -> Dictionary:
-	for key in dirty.keys():
-		if not _flush(key): return {}
-	return manifest() if last_error.is_empty() else {}
+	if not last_error.is_empty(): return {}
+	if dirty.is_empty(): return manifest()
+	# Publish one immutable root. Intermediate roots for individual keys
+	# cannot be read from a save and would only add file I/O on every change.
+	var updates: Dictionary = {}
+	for key: String in dirty:
+		var hash_value := _stage_value(key)
+		if hash_value.is_empty(): return {}
+		updates[key] = hash_value
+	var next := _set_entries(root, updates, 0)
+	if next.is_empty(): return {}
+	root = next
+	dirty.clear()
+	return manifest()
 
 func _room() -> bool:
 	if cache.size() < CACHE_LIMIT: return true
@@ -95,14 +106,19 @@ func _room() -> bool:
 		return true
 	return _fail("Alle Regionspuffer sind aktiv; Nachladen wurde angehalten.")
 
-func _flush(key: String) -> bool:
-	if not dirty.has(key): return true
+func _stage_value(key: String) -> String:
 	if validate_value.is_valid():
 		var problem: String = validate_value.call(key, cache[key])
-		if not problem.is_empty(): return _fail(problem)
-	var hash_value: String = _write({"schema": 1, "key": key, "value": cache[key]})
+		if not problem.is_empty():
+			_fail(problem)
+			return ""
+	return _write({"schema": 1, "key": key, "value": cache[key]})
+
+func _flush(key: String) -> bool:
+	if not dirty.has(key): return true
+	var hash_value := _stage_value(key)
 	if hash_value.is_empty(): return false
-	var next: String = _set_entry(root, key, key.sha256_text(), hash_value, 0)
+	var next := _set_entry(root, key, key.sha256_text(), hash_value, 0)
 	if next.is_empty(): return false
 	root = next
 	dirty.erase(key)
@@ -131,19 +147,48 @@ func _set_entry(hash_value: String, key: String, digest: String, value: String, 
 	page.children[digest[depth]] = child
 	return _write_page(page)
 
+# Group changes by hash prefix. Untouched subtrees keep the same address.
+# Existing leaves use the same split and byte encoding as eviction writes.
+func _set_entries(hash_value: String, updates: Dictionary, depth: int) -> String:
+	if depth > 64: _fail("Regionsindex ist zu tief."); return ""
+	if hash_value.is_empty(): return _partition(updates, depth)
+	var page: Dictionary = _page(hash_value).duplicate(true)
+	if page.is_empty(): return ""
+	var changed := false
+	if page.kind == "leaf":
+		for key: String in updates:
+			if page.entries.get(key) == updates[key]: continue
+			page.entries[key] = updates[key]
+			changed = true
+		return _partition(page.entries, depth) if changed else hash_value
+	if depth == 64: _fail("Regionsindex überschreitet den Adressraum."); return ""
+	var buckets := _group_entries(updates, depth)
+	for digit: String in buckets:
+		var old: String = page.children.get(digit, "")
+		var child := _set_entries(old, buckets[digit], depth + 1)
+		if child.is_empty(): return ""
+		if child != old:
+			page.children[digit] = child
+			changed = true
+	return _write_page(page) if changed else hash_value
+
 func _partition(entries: Dictionary, depth: int) -> String:
 	if entries.size() <= LEAF_LIMIT: return _write_page({"schema": 1, "kind": "leaf", "entries": entries})
 	if depth >= 64: _fail("Regionsindex enthält zu viele gleiche Hashadressen."); return ""
-	var buckets: Dictionary = {}
-	for key: String in entries:
-		var digit: String = key.sha256_text()[depth]
-		if not buckets.has(digit): buckets[digit] = {}
-		buckets[digit][key] = entries[key]
+	var buckets := _group_entries(entries, depth)
 	var children: Dictionary = {}
 	for digit in buckets:
 		children[digit] = _partition(buckets[digit], depth + 1)
 		if children[digit].is_empty(): return ""
 	return _write_page({"schema": 1, "kind": "branch", "children": children})
+
+func _group_entries(entries: Dictionary, depth: int) -> Dictionary:
+	var buckets: Dictionary = {}
+	for key: String in entries:
+		var digit: String = key.sha256_text()[depth]
+		if not buckets.has(digit): buckets[digit] = {}
+		buckets[digit][key] = entries[key]
+	return buckets
 
 func _page(hash_value: String) -> Dictionary:
 	if pages.has(hash_value): return pages[hash_value]

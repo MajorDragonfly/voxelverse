@@ -73,6 +73,11 @@ func _physics_process(delta: float) -> void:
 		_face(_play_session.partner(self), dt)
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
+	# A live player HUD renders one compact plate. Keep a plain label for
+	# isolated scenes without that HUD and never rebuild text every tick.
+	if get_tree().has_group(&"companion_markers"):
+		_label.visible = false
+		return
 	_label.text = "%s · %s\n%s · %d%%" % [controller.member_record(member_id).name,
 		Text.text("LIVING_GUARDIAN" if personality == "guardian" else "LIVING_SCOUT"), status, roundi(current_health)]
 	_label.visible = global_position.distance_to(controller.player.global_position) < 22.0

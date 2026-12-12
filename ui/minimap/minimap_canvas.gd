@@ -13,7 +13,7 @@ var navigation: Dictionary = {}
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	clip_contents = true
 	tooltip_text = "Norden ist oben. Dreieck: Blickrichtung · Haus: Heimat · Punkte: eigene Gruppe.\nTasten + / −: Kartenmaßstab ändern."
 	gui_input.connect(_map_input)
@@ -41,10 +41,20 @@ func _draw() -> void:
 	var area := map_rect()
 	draw_style_box(Style.box(Design.INK, Design.EDGE, 0), Rect2(Vector2.ZERO, size))
 	draw_texture_rect(terrain.texture, area, false)
-	for index in range(1, 4):
-		var fraction: float = float(index) / 4.0
-		draw_line(area.position + Vector2(area.size.x * fraction, 0), area.position + Vector2(area.size.x * fraction, area.size.y), Color(0.8, 0.9, 0.9, 0.08))
-		draw_line(area.position + Vector2(0, area.size.y * fraction), area.position + Vector2(area.size.x, area.size.y * fraction), Color(0.8, 0.9, 0.9, 0.08))
+	# Two distance rings share the terrain scale and north-up projection.
+	# Each interval equals the scale bar. No additional world samples.
+	draw_rect(area, Color("082e3438"))
+	draw_rect(area, Color("acd8bd54"), false, 1)
+	var origin := area.get_center()
+	var unit := area.size.x * 0.25
+	for ring in [1, 2]:
+		draw_arc(origin, unit * ring, 0, TAU, 80, Color("d2fbd13d"), 1.0, true)
+	for tick in range(24):
+		var axis := Vector2.UP.rotated(TAU * tick / 24.0)
+		var radius := unit * 2.0
+		var length := 6.0 if tick % 6 == 0 else 2.0
+		draw_line(origin + axis * (radius - length), origin + axis * radius, Color("e1f4d791"), 1.0, true)
+	draw_colored_polygon(PackedVector2Array([origin + Vector2(-4, -unit*2), origin + Vector2(4, -unit*2), origin + Vector2(0, 7-unit*2)]), Markers.WAYPOINT)
 	var font := get_theme_default_font()
 	draw_string(font, Vector2(size.x * 0.5 - 5, 14), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Style.TEXT)
 	for marker: Dictionary in markers:
@@ -75,7 +85,13 @@ func _draw() -> void:
 			draw_line(center, center + right, Design.SOCIAL, 1.5)
 			draw_arc(center, 7, 0, TAU, 20, Color.WHITE, 1.5)
 		else:
-			draw_colored_polygon(PackedVector2Array([center + heading * 9, center - heading * 5 + side * 5, center - heading * 2, center - heading * 5 - side * 5]), Color("ffffff"))
+			var wedge := PackedVector2Array([center])
+			for step in range(-5, 6):
+				wedge.append(center + heading.rotated(step * 0.108) * unit * 0.86)
+			draw_colored_polygon(wedge, Color("a6ffe64d"))
+			draw_circle(center, 9.5, Color("0d3739"))
+			draw_arc(center, 9.5, 0, TAU, 26, Color("8bffda"), 1.5, true)
+			draw_colored_polygon(PackedVector2Array([center + heading * 8, center - heading * 5 + side * 5, center - heading * 2, center - heading * 5 - side * 5]), Color("ffffff"))
 	_draw_navigation(area)
 	# The bar is one quarter of the full width, in the same projection as terrain.
 	var bar_start := area.position + Vector2(5, area.size.y - 8)

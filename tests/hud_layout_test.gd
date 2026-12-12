@@ -28,6 +28,15 @@ func _run() -> void:
 	player.fall_acceleration = 0
 	await _frames(8)
 	player.set_process(false)
+	var compass := player.find_child("HomeBearing", true, false)
+	_expect(compass != null and compass.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Home bearing can steal clicks")
+	var companions := player.find_child("CompanionMarkers", true, false)
+	_expect(companions != null and companions.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Companion plate can steal clicks")
+	var bearing = preload("res://ui/home_group/home_bearing.gd")
+	_expect(bearing.heading(Vector3.FORWARD, Vector3.UP, Basis.IDENTITY) == Vector2.UP, "Nest ahead points away")
+	_expect(bearing.heading(Vector3.RIGHT, Vector3.UP, Basis.IDENTITY) == Vector2.RIGHT, "Nest on the right points left")
+	var radial := Basis(Vector3(1,2,3).normalized(), 1.21)
+	_expect(bearing.heading(radial * Vector3.BACK, radial.y, radial).is_equal_approx(Vector2.DOWN), "Rebased compass used global up")
 	root.content_scale_size = Vector2i.ZERO
 	hud = player.get_node("HUDPresentation")
 	map = get_first_node_in_group(&"minimap_hud")

@@ -622,6 +622,12 @@ func ground_hit(position: Vector2) -> Dictionary:
 	return player.get_world_3d().direct_space_state.intersect_ray(ray)
 
 func screen_command(position: Vector2) -> void:
+	if not is_active(): return
+	if placement.is_empty() and not selected.is_empty():
+		var marker: String = panel.get_node("VillageMarkers").order_at(position)
+		if not marker.is_empty():
+			request_panel_order(marker)
+			return
 	var hit: Dictionary = ground_hit(position)
 	if hit.is_empty():
 		status = "Hier ist kein geladener Boden."
@@ -640,17 +646,17 @@ func screen_command(position: Vector2) -> void:
 		if kind in ["water", "fiber"] and not village()["economy"]["stations"].has("well" if kind == "water" else "fiberbed"):
 			continue
 		if target.distance_to(Space.resolve(self, village()["deposits"][kind]["position"])) < 1.8:
-			issue_order(kind)
+			request_panel_order(kind)
 			return
-	issue_order("move", target)
+	request_panel_order("move", target)
 
-# The four gathering buttons can wait for disk without blocking the camera.
+# Routine player commands can wait for disk while the camera moves.
 # A transaction locks resident simulation and selection until the receipt.
 # Programmatic commands keep their synchronous durable-result contract.
-func request_panel_order(order: String) -> void:
+func request_panel_order(order: String, destination: Vector3 = Vector3.ZERO) -> void:
 	if gathering_pending: return
-	if order not in ["wood", "stone", "food", "water"] or not _saves.session_active or not is_active() or selected.is_empty():
-		issue_order(order)
+	if order not in ["wood", "stone", "food", "water", "move", "wait", "resume"] or not _saves.session_active or not is_active() or selected.is_empty():
+		issue_order(order, destination)
 		return
 	var origin: Dictionary = village()
 	var started := Time.get_ticks_usec()
@@ -670,7 +676,7 @@ func request_panel_order(order: String) -> void:
 			_finish_order_timing(started, false)
 			return
 	var before: Dictionary = origin.duplicate(true)
-	var ok := _prepare_order(order, Vector3.ZERO, 18.0, "", before)
+	var ok := _prepare_order(order, destination, 18.0, "", before)
 	if ok:
 		_set_gather_pending()
 		var save_start := Time.get_ticks_usec()

@@ -214,7 +214,9 @@ func _refresh() -> void:
 	# warning/exposure text stays reachable without moving behind village orders.
 	Layout.place(_panel, placement)
 	var chrome: float = _panel.get_theme_stylebox("panel").get_minimum_size().y
-	var natural_height: float = maxf(placement.size.y, _content.get_combined_minimum_size().y + chrome)
+	# Rounding the scaled panel can steal a pixel from the column, leaving
+	# a spurious scrollbar by the clock even with every row already in view.
+	var natural_height: float = maxf(placement.size.y, ceilf(_content.get_combined_minimum_size().y + chrome) + 2.0)
 	var panel_minimum: float = _panel.get_combined_minimum_size().y
 	var whole_control: float = 0.0
 	for control: Control in _content.get_children():
