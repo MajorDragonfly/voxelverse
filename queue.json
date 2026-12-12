@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 453,
+  "revision": 454,
   "paused": false,
   "intake_since_utc": "2026-12-12T21:02:57.113Z",
   "next_task_number": 8,
@@ -6576,12 +6576,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "playtest-flow-537ed642-f820-42c4-9c59-5df850475cfe",
+    "owner": null,
     "last_handoff_at": "2026-12-12T22:45:06.012Z",
-    "updated_at": "2026-12-12T22:45:07.653Z",
-    "last_projection_revision": 444,
-    "last_projection_head": "b73813b611e22c250d0b21015b3b7b327df785fe",
-    "last_projection_at": "2026-12-12T18:56:45.855Z",
+    "updated_at": "2026-12-12T22:45:25.125Z",
+    "last_projection_revision": 453,
+    "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
+    "last_projection_at": "2026-12-12T22:45:19.073Z",
     "last_intake": {
       "started": "2026-12-12T21:02:57.113Z",
       "pages": 1,
@@ -6593,7 +6593,7 @@
       "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen."
     }
   },
-  "updated_at": "2026-12-12T22:45:07.653Z",
+  "updated_at": "2026-12-12T22:45:25.125Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
