@@ -83,9 +83,21 @@ func _run() -> void:
 		get_viewport().push_input(motion, true)
 		_expect(is_equal_approx(player.camera_pivot.rotation.y - old_rotation.y, -8.0 * player.mouse_sensitivity * 1.5) and is_equal_approx(player.camera_pivot.rotation.x - old_rotation.x, 4.0 * player.mouse_sensitivity * 1.5), "Player camera did not use the saved sensitivity/inversion: %s -> %s; mouse mode %d." % [old_rotation, player.camera_pivot.rotation, Input.mouse_mode])
 	await _exercise_first_steps(player)
+	var feedback := flow.get_node("SaveFeedback")
 	_expect(saves.save_now(), "In-game save failed.")
+	_expect(feedback.visible and feedback._label.text.contains("Gespeichert"), "In-game commit did not report success.")
 	await _frames(2)
-	_expect(flow.get_node("SaveFeedback").visible and flow.get_node("SaveFeedback")._label.text.contains("Gespeichert"), "In-game save confirmation was not visible.")
+	# Restart schedules its own 0.2 s checkpoint. On a slow render it may
+	# already own the status bar. Verify both transitions, including its
+	# durable result, instead of assuming two frames have a fixed duration.
+	if saves.background_save_pending():
+		_expect(feedback.visible and feedback._label.text == "Wird gespeichert …", "Pending restart save has no progress indicator.")
+		var restart_deadline := Time.get_ticks_msec() + 15000
+		while saves.background_save_pending() and Time.get_ticks_msec() < restart_deadline:
+			await tree.process_frame
+		_expect(not saves.background_save_pending() and saves.last_save_metrics.ok, "Restart checkpoint failed or timed out.")
+		print("FRONTEND_RESTART_CHECKPOINT_OBSERVED")
+	_expect(feedback.visible and feedback._label.text.contains("Gespeichert"), "In-game save confirmation was not visible.")
 	await _capture("save_status")
 	_key(KEY_ESCAPE)
 	await _frames(2)
