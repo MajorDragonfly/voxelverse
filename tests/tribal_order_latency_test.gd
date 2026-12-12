@@ -115,6 +115,8 @@ func _run() -> void:
 	await _click(quick.residents[saved[0].id])
 	_expect(tribe.selected == [saved[0].id], "Quick bar selected the wrong resident.")
 	_expect(quick._meters.is_visible_in_tree() and quick._amounts.food.text == "%d%%" % roundi(saved[0].hunger) and tribe.panel._compact_title.text == saved[0].name, "Quick orders lost live needs or the individual name.")
+	var title: Label = tribe.panel._compact_title
+	_expect(title.is_visible_in_tree() and title.get_visible_line_count() > 0 and title.size.x > 45.0, "Quick title contains text but has no painted line.")
 	await _click(quick.buttons.wood)
 	await _until(func() -> bool: return not tribe.gathering_pending, 900)
 	file = JSON.parse_string(FileAccess.get_file_as_string(SAVE))

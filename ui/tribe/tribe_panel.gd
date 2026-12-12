@@ -189,6 +189,11 @@ func _build() -> void:
 	action_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	action_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_compact_title = action_title
+	# A wrapped, ellipsized Label can report zero visible lines in a
+	# fixed-height header. Keep one line and expose the full text on hover.
+	_compact_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_compact_title.clip_text = true
+	_compact_title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_compact_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_compact_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	header.add_child(action_title)
