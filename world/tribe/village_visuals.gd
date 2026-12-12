@@ -94,6 +94,9 @@ func rebuild(data: Dictionary) -> void:
 		var deposit: Dictionary = sources[source_key]
 		var location: Vector3 = Home.vector(deposit["position"])
 		var amount: int = int(deposit["remaining"])
+		# Before a mine exists the campaign parks its empty ore record at
+		# the village origin. There is no deposit to label or collect there.
+		if kind == "ore" and amount == 0 and not data.economy.stations.has("mine"): continue
 		if kind == "food" and int(data["garden"]) == 1:
 			_box(location + Vector3(0, 0.08, 0), Vector3(1.8, 0.16, 1.8), Color("634933"))
 			for side in [-1, 1]:
@@ -108,11 +111,21 @@ func rebuild(data: Dictionary) -> void:
 			for i in range(8):
 				var root_position: Vector3 = location + Vector3((i % 4 - 1.5) * 0.4, 0.23, (i / 4 - 0.5) * 0.75)
 				_box(root_position, Vector3(0.12, 0.25 if i < amount else 0.08, 0.12), Color("7caa53") if i < amount else Color("46643c"))
-		if amount > 0:
+		if amount > 0 and kind == "wood":
+			for i in range(5):
+				var offset := Vector3((i % 3 - 1) * 0.36 + (0.18 if i >= 3 else 0.0), 0.2 if i < 3 else 0.51, 0.08 * (i % 2))
+				_box(location + offset, Vector3(0.33, 0.31, 1.55), Color("955630") if i % 2 else Color("ad6638"))
+				_box(location + offset + Vector3(0, 0, 0.786), Vector3(0.25, 0.23, 0.035), Color("efbd78"))
+		elif amount > 0 and kind == "food" and int(data.garden) == 0:
+			for i in range(4):
+				var offset := Vector3((i % 2 - 0.5) * 0.57, 0.19, (floori(i / 2.0) - 0.5) * 0.59)
+				_box(location + offset, Vector3(0.4, 0.38, 0.39), Color("d87740"))
+				_box(location + offset + Vector3(0, 0.29, 0), Vector3(0.2, 0.23, 0.22), Color("a6c85b"))
+		elif amount > 0:
 			for i in range(5):
 				var offset := Vector3((i % 3 - 1) * 0.35, 0.22 + (i / 3) * 0.22, (i % 2) * 0.4)
-				var size := Vector3(0.26, 0.26, 1.2) if kind == "wood" else Vector3(0.4, 0.4, 0.4)
-				_box(location + offset, size, Color("95643e") if kind == "wood" else Color("8e9fa4") if kind == "stone" else Color("765d4a") if kind == "ore" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
+				var size := Vector3(0.47, 0.38 + 0.09 * (i % 3), 0.45)
+				_box(location + offset, size, Color("a7bcca" if i % 2 else "8096a7") if kind == "stone" else Color("765d4a") if kind == "ore" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
 		var title: Dictionary = {"key": SOURCE_TITLES[kind]}
 		if kind == "food" and int(data["garden"]) == 1:
 			title = {"key": "VILLAGE_WORLD_GARDEN_READY"}

@@ -66,11 +66,12 @@ func _build() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "MinimapPanel"
 	_panel.theme = Design.theme()
-	_panel.add_theme_stylebox_override("panel", Style.box(Color(Design.INK, 0.94), Design.EDGE, 9))
+	_panel.add_theme_stylebox_override("panel", Layout.surface())
 	add_child(_panel)
-	var column := Style.column(_panel, 5)
+	var column := Style.column(_panel, 4)
 	_title = Style.label("Umgebung", 14, Style.SOCIAL)
 	column.add_child(_title)
+	_title.hide()
 	_map = MapCanvas.new()
 	_map.name = "TerrainMap"
 	_map.terrain = terrain
@@ -88,6 +89,11 @@ func _build() -> void:
 		{"icon": "↗", "key": "TRIBE_MAP_TILT_HIGH", "yaw": 0.0, "tilt": 10.0}]:
 		var button := _button(item.icon, _camera_action.bind(item))
 		button.name = item.key
+		if item.get("center", false):
+			# The old crosshair glyph is missing in the default desktop font.
+			button.text = ""
+			button.icon = Symbols.texture("pin", Layout.MINT, 18)
+			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.tooltip_text = item.key
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_camera_controls.add_child(button)
@@ -137,11 +143,7 @@ func _build() -> void:
 func _button(text: String, action: Callable) -> Button:
 	var button := Style.button(text)
 	button.custom_minimum_size = Vector2(29, 28)
-	button.add_theme_font_size_override("font_size", 15)
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		var surface: Color = Design.DISABLED if state == "disabled" else Design.PRESSED if state == "pressed" else Design.HOVER if state == "hover" else Design.PANEL
-		var edge: Color = Design.ACCENT if state in ["hover", "pressed"] else Design.EDGE
-		button.add_theme_stylebox_override(state, Style.box(surface, edge, 3))
+	Layout.action(button, 28, 15)
 	button.pressed.connect(action)
 	return button
 
@@ -265,6 +267,7 @@ func _refresh_range() -> void:
 	var profile: Dictionary = Profile.for_phase(phase, zoom_index, float(_snapshot.get("body_radius", 0.0)))
 	range_m = profile["radius_m"]
 	_title.text = tr(profile["name"])
+	_atlas_button.tooltip_text = _title.text
 	_scale_label.text = Profile.distance_text(range_m * 2.0)
 	_scale_label.tooltip_text = "Gesamte Kartenbreite"
 	_minus.disabled = zoom_index >= Profile.ZOOMS.size() - 1

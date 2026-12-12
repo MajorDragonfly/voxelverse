@@ -118,8 +118,18 @@ func _initialize_display() -> void:
 	root_window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	root_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	root_window.content_scale_size = BASE_VIEWPORT_SIZE
+	root_window.size_changed.connect(_refresh_font_sampling)
+	_refresh_font_sampling()
 	_build_settings_menu()
 	_apply_settings(false)
+
+
+func _refresh_font_sampling() -> void:
+	# Gameplay controls compensate for canvas stretch. Below the base
+	# resolution a downsampled font atlas would then be enlarged a second time.
+	var window := get_tree().root
+	var floor_needed := window.size.x < window.get_visible_rect().size.x
+	window.oversampling_override = 1.0 if floor_needed else 0.0
 
 
 func _load_settings() -> void:

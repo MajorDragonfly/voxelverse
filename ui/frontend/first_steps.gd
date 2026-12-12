@@ -47,19 +47,21 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "FirstStepsCard"
 	_panel.theme = Style.theme()
-	_panel.add_theme_stylebox_override("panel", Style.box(Color(Design.PANEL, 0.94), Style.EDGE, 14))
+	_panel.add_theme_stylebox_override("panel", Layout.surface(11))
 	add_child(_panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 4)
 	_panel.add_child(box)
 	_heading = Style.paragraph(box, "", 12)
 	_heading.add_theme_color_override("font_color", Style.ACCENT)
-	_title = Style.paragraph(box, "", 18)
+	_title = Style.paragraph(box, "", 17)
 	_title.add_theme_color_override("font_color", Style.TEXT)
 	_hint = Style.paragraph(box, "", 14)
 	_bar = ProgressBar.new()
 	_bar.custom_minimum_size.y = 5
 	_bar.show_percentage = false
+	_bar.add_theme_stylebox_override("background", Layout.pill(Color("081d24")))
+	_bar.add_theme_stylebox_override("fill", Layout.pill(Layout.MINT))
 	box.add_child(_bar)
 	_footer = Style.paragraph(box, "", 12)
 	_ignore_mouse(_panel)
@@ -119,7 +121,7 @@ func _layout_card() -> void:
 	if scaling != _card_scale:
 		_card_scale = scaling
 		_heading.add_theme_font_size_override("font_size", roundi(12 * scaling))
-		_title.add_theme_font_size_override("font_size", roundi(18 * scaling))
+		_title.add_theme_font_size_override("font_size", roundi(17 * scaling))
 		_hint.add_theme_font_size_override("font_size", roundi(14 * scaling))
 		_footer.add_theme_font_size_override("font_size", roundi(12 * scaling))
 		_card_layout_state.clear()

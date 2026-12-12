@@ -1,5 +1,6 @@
 extends Node
 
+const Layout = preload("res://ui/hud_layout.gd")
 const SkillTree = preload("res://ui/behavior_skill_tree.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
@@ -42,7 +43,7 @@ func _install() -> void:
 	var dock := PanelContainer.new()
 	dock.name = "ProgressionDock"
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dock.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 8))
+	dock.add_theme_stylebox_override("panel", Layout.surface(5))
 	_hud.add_child(dock)
 	var column := Style.column(dock, 6)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -98,13 +99,10 @@ func _install() -> void:
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		_shortcut_buttons[entry[0]] = button
 		button.name = entry[1]
-		button.custom_minimum_size = Vector2(0, 36)
-		GameSymbols.apply(button, entry[3], 20)
+		Layout.action(button, 33, 13)
+		button.icon = GameSymbols.texture(entry[3], Layout.MINT if entry[3] == "development" else Color("ffd481"), 19)
 		button.add_theme_constant_override("h_separation", 6)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.add_theme_font_size_override("font_size", 13)
-		for state: String in ["normal", "hover", "pressed", "disabled"]:
-			button.get_theme_stylebox(state).set_content_margin_all(6)
 		button.pressed.connect(entry[2])
 		shortcuts.add_child(button)
 	get_node("/root/DisplaySettings").input_preferences.bindings_changed.connect(_refresh_summary)

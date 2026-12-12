@@ -69,7 +69,10 @@ func handle_input(event: InputEvent) -> bool:
 		for action: String in MOTION:
 			if event.is_action_released(action): held.erase(action)
 	if orbiting and event is InputEventMouseMotion:
-		var motion: Vector2 = _preferences.camera_motion(event.relative, 0.22)
+		# Use physical mouse travel just like the creature camera. Replayed
+		# GUI events may only supply their logical relative motion.
+		var travel: Vector2 = event.screen_relative if not event.screen_relative.is_zero_approx() else event.relative
+		var motion: Vector2 = _preferences.camera_motion(travel, 0.22)
 		yaw = wrapf(yaw - motion.x, -180.0, 180.0)
 		tilt = clampf(tilt + motion.y, MIN_TILT, MAX_TILT)
 		update_camera()
@@ -105,6 +108,9 @@ func advance(delta: float) -> void:
 	if not motion.is_zero_approx():
 		var frame: Basis = view_frame()
 		var speed: float = PAN_METRES_PER_SECOND * float(_preferences.tribe_camera.pan_speed) * (FAST_FACTOR if fast_pan else 1.0)
+		# Pan in proportion to the visible terrain. Close-up placement needs
+		# finer control, while the default view keeps its original velocity.
+		speed *= clampf(current_zoom / 26.0, 0.5, 1.6)
 		var before: Vector3 = controller._focus
 		move_focus((frame.x * motion.x + frame.z * motion.y) * speed * dt)
 		controller.guidance_action.emit("tribe_camera", controller._focus.distance_to(before))

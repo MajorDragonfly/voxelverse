@@ -39,7 +39,7 @@ static func screen_size(control: Node) -> Vector2:
 	return control.get_viewport().get_visible_rect().size / canvas_scale(control)
 
 static func dock_width(control: Node) -> float:
-	var width := 292.0 if screen_size(control).x >= 1000.0 else 248.0
+	var width := 224.0 if screen_size(control).x >= 1000.0 else 202.0
 	var player := control.get_tree().get_first_node_in_group(&"player")
 	var presentation := player.get_node_or_null("HUDPresentation") if player != null else null
 	if presentation != null and presentation.has_method("vitals_reserved_width"):
@@ -67,3 +67,52 @@ static func place(control: Control, rect: Rect2) -> void:
 	control.scale = Vector2.ONE * factor
 	control.position = rect.position * factor
 	control.size = rect.size
+
+# Only gameplay surfaces share this palette. Input, translated captions and
+# the menu theme remain owned by their respective controls.
+const MINT := Color("87e4c3")
+const EDGE := Color("51847f")
+const RESOURCE_COLORS := {
+	"wood": Color("ffc586"), "stone": Color("cee0ef"),
+	"food": Color("b4e980"), "water": Color("70d3ff"),
+}
+
+static func surface(padding: int = 9) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0d2b31ec")
+	style.border_color = EDGE
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(13)
+	style.set_content_margin_all(padding)
+	style.shadow_color = Color("02141c54")
+	style.shadow_offset = Vector2(0, 2)
+	style.shadow_size = 4
+	return style
+
+static func pill(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(5)
+	return style
+
+static func action(button: Button, height: int = 32, font_size: int = 14) -> void:
+	button.custom_minimum_size.y = height
+	button.add_theme_font_size_override("font_size", font_size)
+	button.add_theme_color_override("font_color", Color("f1faf3"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", Color.WHITE)
+	button.add_theme_constant_override("h_separation", 5)
+	var fills := {"normal": "1c4147", "hover": "295f60", "pressed": "146156", "disabled": "143439"}
+	for state: String in fills:
+		var style := pill(Color(fills[state]))
+		style.border_color = MINT if state in ["hover", "pressed"] else Color("396268") if state == "normal" else Color("26494d")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(8)
+		style.set_content_margin_all(4)
+		style.content_margin_left = 6
+		style.content_margin_right = 6
+		button.add_theme_stylebox_override(state, style)
+	var focus := pill(Color.TRANSPARENT)
+	focus.border_color = Color("ffd481")
+	focus.set_border_width_all(2)
+	button.add_theme_stylebox_override("focus", focus)
