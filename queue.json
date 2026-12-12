@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 441,
+  "revision": 442,
   "paused": false,
   "intake_since_utc": "2026-12-12T18:07:59.523Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 310,
       "checkpoint": "PT12-SAVE-HUD · PR #311 d8e504f enthält Hintergrundspeicherung für Timer und Pausenknopf, vier direkt sichtbare Sammelaufträge, eine kompakte Karte, scharfe Schrift, Wetterdetails und feinere Dorfkamera. Godot 4.6.3 unter Linux, gleicher Teststand 15838, fünf automatische Sicherungen in Bewegung. Median der Hauptthreadzeit 677,30 → 26,19 ms. Bei 1280 × 720 belegen die vier großen Dorfanzeigen 30,7 statt 55,7 %. Windows-Entwicklungs-ZIP erstellt, 1503 Ressourcen geprüft. Exportdaten in Godot unter Linux gestartet, Menüeingaben, Pausenmenü, Frontend, Kreatur und Neustart mit intakter Sicherung bestanden. Vollständige CI und Test auf dem Windows-Zielrechner offen.\n\nLetzte Nachprüfung der getrennten PR #310 ergab drei erfolgreiche Gates und einen Fehler im Godot-Gate. Den Originalbeleg des Shards sichern und gezielt prüfen.\n\nVorheriger Stand von M8\nM8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-12T18:40:31.437Z",
+      "updated_at": "2026-12-12T18:46:59.662Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "PT12-WORLD-MOTION · Hilfe bei Schriftvergrößerung prüfen und korrigieren. Den Korrekturstand aus #311 in bf4fd20 integrieren, gemeinsamen Spieltest abschließen, PR und Windows-Paket liefern. #310 und M8-Energie ffc72b2 erhalten.",
+      "next_step": "PT12-WORLD-MOTION · Paket und Messung für #312 e361b42 abschließen. #311 bei 2ea198b ist Voraussetzung. Bestehende #310 und M8-Energie ffc72b2 erhalten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6013,48 +6013,48 @@
         "branch": "feature/pt12-save-hud-20261212",
         "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
         "status": "waiting_ci",
-        "checkpoint": "Daten der ersten lokalen Freigabe und ihr ZIP gehören zu d8e504f. Nach zwei CI-Fehlern #311 auf 603541f aktualisiert. Vordergrundpfad und Isolation für parallele Regionensicherungen sowie Platz für längere Einführungstexte korrigiert. living_fauna_archive, background_save, int30_tribal_guidance_ui und int30_tribal_guidance_world mit 22 Ansichten bestanden.",
+        "checkpoint": "Erster lokaler Spieltest und bisheriger ZIP-Nachweis betreffen d8e504f. Auf 603541f zusätzlich behobene Prüffälle für Sicherungsfehler und Textumbruch. 2ea198b korrigiert die gelegentlich verzögerte Skalierung des Dorfmenüs bei 125 und 150 Prozent. Alle 54 Scrollziele im diagnostischen UI-Durchlauf erreicht.",
         "previous_next_step": "PR304 Head 46eaf85733a28e344549804eeb95f4733b9c15a9 erneut auf vier exakte Pflichtläufe prüfen. Sobald sie erscheinen, laufende CI übernehmen; bei vier Erfolgen und erledigten Threads auf genau diesen Head integrieren und main verifizieren. Danach PR305 Head 1023fc47804137ead1aabf974b9be709d6e39c75 auf main neu aufbauen und dessen exakte vier Gates starten.",
-        "head_sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05",
-        "tree_sha": "eca856b18b33a29b63b876640994f062f4bd8a68",
-        "updated_at": "2026-12-12T18:40:31.437Z",
+        "head_sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1",
+        "tree_sha": "971b82b40357728455aebfbb733b1be980c65334",
+        "updated_at": "2026-12-12T18:46:59.662Z",
         "pr": 311,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/311",
         "validation_links": [
           {
-            "name": "Voxelverse frontend review",
-            "status": "in_progress",
+            "name": "Environment render validation",
+            "status": "pending",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49010059215",
-            "sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011669067",
+            "sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1"
+          },
+          {
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011669197",
+            "sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1"
           },
           {
             "name": "Project dashboard",
             "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49010059127",
-            "sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011669208",
+            "sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1"
           },
           {
             "name": "Desktop export validation",
-            "status": "in_progress",
+            "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49010059101",
-            "sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011669085",
+            "sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1"
           },
           {
-            "name": "Environment render validation",
+            "name": "Voxelverse frontend review",
             "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49010059079",
-            "sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05"
-          },
-          {
-            "name": "Godot validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49010059094",
-            "sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011669258",
+            "sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1"
           }
         ],
         "local_validation": {
@@ -6107,7 +6107,7 @@
           },
           "probe_change": "Der Zweiframe-Test des Frontends wurde durch Prüfungen der laufenden und abgeschlossenen Speicherung mit Zeitlimit vor der Fehlerinjektion ersetzt. Nur dieser Diagnosecode änderte sich gegenüber der ersten Bildmessung."
         },
-        "next_step": "Für #311 dynamische Textskalierung ohne Änderung der Fenstergröße untersuchen. Bildtest je nach Lauf teilweise abgeschnitten. Durchlauf 49010059124, Job 150746782998, Artefakt 16632353646.",
+        "next_step": "Vier Regeln und INT30-Prüfung bei 2ea198b auswerten. Vor Integration Branch, Abhängigkeiten, Threads und aktuellen Integrationsstand bestätigen. Danach #312 nachführen.",
         "package": {
           "name": "Voxelverse-Playtest-Win64-2026-12-12.zip",
           "bytes": 45918249,
@@ -6127,15 +6127,54 @@
         "source_comment_id": 7657113062,
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7657113062",
         "request": "<!-- voxelverse-task-request:v1 -->\n**USER-0007 · Fortsetzung des Spieltests vom 12. Dezember · Welt, Animation und Spielfluss**\n\nLars hat nach dem ersten Umbau der Speicherfunktion und des HUD ausdrücklich mit „dann mach mal richtig“ die nächste Verbesserung des Spielgefühls beauftragt. Den Spieltest aus #311 als Basis erhalten. Den bestehenden Auftrag zur flüssigeren und optisch ansprechenderen Gestaltung jetzt in der spielbaren Kreaturen- und Dorfansicht weiterführen. Die Gestaltung bleibt eigenständig für Voxelverse.\n\n1. Die offene Prüfung des Speicher- und HUD-Stands beobachten. Laufende Prüfungen und M8-Zwischenstände erhalten.\n2. In der wirklichen Spielwelt die Lesbarkeit der Umgebung, den Eindruck der Bewegung und die direkte Rückmeldung auf Aktionen spürbar verbessern. Keine Vorschaugrafik als fertige Spielmechanik ausgeben.\n3. Das Ergebnis in vergleichbaren Spielszenen, in Bewegung und am exportierten Datenpaket prüfen. Einen direkt startbaren Windows-Spieltest liefern und benennen, was noch auf dem Zielgerät zu beurteilen ist.",
-        "basis_sha": "603541f4a4fc6d1d9873d018078d8fdc078a0a05",
+        "basis_sha": "2ea198bb3b9fc978cdde4f3a74c872fb638509e1",
         "branch": "feature/pt12-world-motion-20261212",
         "status": "in_progress",
         "dependency": "PR #311",
-        "checkpoint": "In bf4fd20 liegen Umgebung, Mausradkamera, Schritte, Wiesen, Dorfwerkstatt, Weg- und Lieferanzeige sowie Hintergrundaufträge für vier Sammelknöpfe. Exportiert und 1.512 PCK-Einträge geprüft. Lokale Bestelltests auch bei Fehler und gleichzeitig laufender Sicherung erfolgreich. Spieltest und Untersuchung eines weiteren Befundes bei Schriftvergrößerung laufen noch.",
+        "checkpoint": "#312 auf #311 bei 2ea198b, e361b42 veröffentlicht. Gleicher Tree wie lokaler Liefercommit b09967f. 1.512 PCK-Einträge geprüft. Aktive Kamera während Speichern der vier Sammelknöpfe, Pfade erst nach Annahme, Plusanzeige nur bei tatsächlicher Lieferung. Windows-Spieltest und Nachweise auf dem gemeinsamen Stand abschließen.",
         "previous_next_step": "PT12-SAVE-HUD · Bei PR #311 zuerst die vier Pflichtläufe für d8e504f beobachten, gezielt Fehler beheben, vor Integration Head, Basis, Reviews und Abhängigkeiten bestätigen. Die getrennte #310 auf ea9febd hat einen fehlgeschlagenen Godot-Lauf (Shard 6), vor Übernahme untersuchen. Nach bestätigter Integration die geänderte Basis des jeweils anderen PR beachten. Energie-Zwischenstand ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
-        "updated_at": "2026-12-12T18:40:31.437Z",
-        "head_sha": "bf4fd208eab8922bfb3938530e5272f7e83befd4",
-        "tree_sha": "c6f7d9e07acc35515102c57d8621b1e398b2efa7"
+        "updated_at": "2026-12-12T18:46:59.662Z",
+        "head_sha": "e361b42077104bca9bdaab552a53fab49e663ed2",
+        "tree_sha": "cf52fb99e123a4394244b84cdcc2ba9b137078ed",
+        "pr": 312,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/312",
+        "validation_links": [
+          {
+            "name": "Voxelverse frontend review",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011925377",
+            "sha": "e361b42077104bca9bdaab552a53fab49e663ed2"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011925272",
+            "sha": "e361b42077104bca9bdaab552a53fab49e663ed2"
+          },
+          {
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011925265",
+            "sha": "e361b42077104bca9bdaab552a53fab49e663ed2"
+          },
+          {
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011925411",
+            "sha": "e361b42077104bca9bdaab552a53fab49e663ed2"
+          },
+          {
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49011925383",
+            "sha": "e361b42077104bca9bdaab552a53fab49e663ed2"
+          }
+        ]
       }
     }
   ],
@@ -6190,8 +6229,8 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "playtest-world-9782a7ff-ff39-40aa-975b-a47a75746dac",
-    "last_handoff_at": "2026-12-12T18:40:31.437Z",
-    "updated_at": "2026-12-12T18:40:32.351Z",
+    "last_handoff_at": "2026-12-12T18:46:59.662Z",
+    "updated_at": "2026-12-12T18:47:00.646Z",
     "last_projection_revision": 437,
     "last_projection_head": "fb36e85e86686039171ee8262273ca6f7b7e6623",
     "last_projection_at": "2026-12-12T18:05:29.637Z",
@@ -6202,11 +6241,11 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-12T18:40:31.437Z",
-      "next_step": "PT12-WORLD-MOTION · Hilfe bei Schriftvergrößerung prüfen und korrigieren. Den Korrekturstand aus #311 in bf4fd20 integrieren, gemeinsamen Spieltest abschließen, PR und Windows-Paket liefern. #310 und M8-Energie ffc72b2 erhalten."
+      "at": "2026-12-12T18:46:59.662Z",
+      "next_step": "PT12-WORLD-MOTION · Paket und Messung für #312 e361b42 abschließen. #311 bei 2ea198b ist Voraussetzung. Bestehende #310 und M8-Energie ffc72b2 erhalten."
     }
   },
-  "updated_at": "2026-12-12T18:40:32.351Z",
+  "updated_at": "2026-12-12T18:47:00.646Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
