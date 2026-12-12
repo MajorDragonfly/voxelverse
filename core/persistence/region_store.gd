@@ -214,7 +214,12 @@ func _write(value: Dictionary) -> String:
 		max_io_usec = maxi(max_io_usec, Time.get_ticks_usec() - started)
 		return hash_value
 	if DirAccess.make_dir_recursive_absolute(path.get_base_dir()) != OK: _fail("Regionsverzeichnis kann nicht angelegt werden."); return ""
-	var temporary := "%s.%d.%d.tmp" % [path, OS.get_process_id(), OS.get_thread_caller_id()]
+	# Keep the established foreground staging path. A worker can concurrently
+	# publish the same hash during eviction, so it gets its own sibling file.
+	var temporary := "%s.%d" % [path, OS.get_process_id()]
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		temporary += "." + str(OS.get_thread_caller_id())
+	temporary += ".tmp"
 	if Atomic._write_text(temporary, contents) != OK or FileAccess.get_file_as_string(temporary) != contents or DirAccess.rename_absolute(temporary, path) != OK:
 		_fail("Regionsdatei konnte nicht atomar gesichert werden.")
 		return ""
