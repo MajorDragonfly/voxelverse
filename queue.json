@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 425,
+  "revision": 426,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-industry-03-metal-tool-20261212",
       "basis_sha": "101af8d4a1192e001547af35c2e9967f0ed6c441",
-      "head_sha": "3627e223567f989a2d9ce846d02d85228769c193",
+      "head_sha": "43d6c1230d5e76096d47121d8f264531ca9632ee",
       "pr": 309,
-      "checkpoint": "M8 / M8-INDUSTRY-03 PR #309 Head 3627e22/Baum 483d179 ist veröffentlicht und mergebar. Spieler können 6 real verhüttete Metall genau einmal an der regulären Bewohner-Werkbank reservieren, Teilfortschritt kalt fortsetzen, das übersetzte Werkzeug sichtbar ausrüsten und damit ausschließlich reale Holz-/Stein-/Faser-/Feuerstein-/Erzarbeit dieses Bewohners um exakt 25 % beschleunigen. Review-Reparaturen verhindern doppelte Lagerbuchungen und berücksichtigen rückzahlbar reserviertes Metall bei der Schmelzkapazität; der zuvor gekürzte API-Transport ist in c279d3b vollständig repariert. Lokale Engineprüfungen einschließlich 69 Fachkontrollen, Verhüttung, Werkbank samt Welt-/Kaltstart, Equipment Model/Lifecycle/UI, Work-Snapshot und 2918 Lokalisierungsmeldungen bestehen. Drei Review-Threads sind beantwortet und gelöst. Vier aktuelle Pflichtgates für 3627e22 laufen; noch nicht integriert.",
+      "checkpoint": "M8 / M8-INDUSTRY-03 PR #309 Head 43d6c12/Baum 3116142 ist veröffentlicht und mergebar. Spieler können 6 real verhüttete Metall genau einmal an der regulären Bewohner-Werkbank reservieren, Teilfortschritt kalt fortsetzen, das übersetzte Werkzeug sichtbar ausrüsten und damit ausschließlich reale Holz-/Stein-/Faser-/Feuerstein-/Erzarbeit dieses Bewohners um exakt 25 % beschleunigen. Review-Reparaturen verhindern doppelte Lagerbuchungen und berücksichtigen rückzahlbar reserviertes Metall bei der Schmelzkapazität; der zuvor gekürzte API-Transport ist in c279d3b vollständig repariert. Lokale Engineprüfungen einschließlich 70 Fachkontrollen, Verhüttung, Werkbank samt Welt-/Kaltstart, Equipment Model/Lifecycle/UI, Work-Snapshot und 2918 Lokalisierungsmeldungen bestehen. Drei Review-Threads sind beantwortet und gelöst. Eine zusätzliche Kapazitätsprüfung zählt nun auch getragenes, Recovery- und Fracht-belegtes Metall vor einem Schmelzauftrag. Vier aktuelle Pflichtgates für 43d6c12 laufen; noch nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-12T15:38:10.554Z",
+      "updated_at": "2026-12-12T15:41:00.275Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -208,7 +208,8 @@
         "https://github.com/MajorDragonfly/voxelverse/tree/feature/m8-industry-03-metal-tool-20261212",
         "https://github.com/MajorDragonfly/voxelverse/pull/309",
         "https://github.com/MajorDragonfly/voxelverse/commit/c279d3bc8a1f04b7e0c5464cc91ba0ecd4ee977f",
-        "https://github.com/MajorDragonfly/voxelverse/commit/3627e223567f989a2d9ce846d02d85228769c193"
+        "https://github.com/MajorDragonfly/voxelverse/commit/3627e223567f989a2d9ce846d02d85228769c193",
+        "https://github.com/MajorDragonfly/voxelverse/commit/43d6c1230d5e76096d47121d8f264531ca9632ee"
       ],
       "stages": [
         {
@@ -5888,9 +5889,9 @@
       ],
       "test_case": "Regulär Erz abbauen und 12 Erz verhütten; 6 Metall genau einmal an der Bewohner-Werkbank reservieren; Teilfortschritt speichern und in separatem Prozess fortsetzen; Werkzeug sichtbar ausrüsten; reale Erzarbeit 1,25 gegenüber 1,0 ohne Werkzeug; zweite Siedlung unverändert; Save-Fehler vollständig zurückrollen; zukünftige Rezeptrevision ablehnen.",
       "local_validation": {
-        "head": "3627e223567f989a2d9ce846d02d85228769c193",
+        "head": "43d6c1230d5e76096d47121d8f264531ca9632ee",
         "engine": "Godot 4.7.2",
-        "metal_tool_cold_restart": "success 69 checks",
+        "metal_tool_cold_restart": "success 70 checks",
         "modern_industry_smelting": "success 64 checks",
         "equipment_model": "success 81 checks",
         "equipment_lifecycle": "success 59 checks",
@@ -5898,7 +5899,7 @@
         "village_work_snapshot": "success 1370 checks",
         "localization": "success 2918 messages",
         "equipment_workbench_world": "success including separate cold process",
-        "tree": "483d1798b14829ab2922e3c956c9209fcfbdc222",
+        "tree": "311614246e47a5754d486fc78285b759265e8d26",
         "equipment_workbench": "success 86 checks",
         "review_threads_resolved": 3
       },
@@ -5915,7 +5916,13 @@
           "scope": "refundable metal reservation in smelting capacity",
           "status": "resolved in 3627e22"
         }
-      ]
+      ],
+      "next_playable_step": {
+        "id": "M8-INDUSTRY-04",
+        "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
+        "blocked_by": "PR #309 Head 43d6c12 muss vier aktuelle Pflichtgates bestehen, gelöste Review-Threads behalten und verifiziert auf main integriert sein.",
+        "test": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler-Rollback; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt."
+      }
     }
   ],
   "last_reported_revision": 420,
@@ -5970,7 +5977,7 @@
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
     "last_handoff_at": "2026-12-11T19:46:19.872Z",
-    "updated_at": "2026-12-12T15:38:10.554Z",
+    "updated_at": "2026-12-12T15:41:00.275Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -5981,11 +5988,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T15:38:10.554Z",
-      "next_step": "Vier aktuelle Pflichtgates für PR #309 Head 3627e22 übernehmen. Bei Fehler Originalbeleg diagnostizieren; bei vier Erfolgen Head, main-Basis und gelöste Threads erneut prüfen, exakt 3627e22 mergen und main verifizieren."
+      "at": "2026-12-12T15:41:00.275Z",
+      "next_step": "Vier aktuelle Pflichtgates für PR #309 Head 43d6c12 übernehmen. Bei vier Erfolgen Head, main-Basis und gelöste Threads erneut prüfen, exakt 43d6c12 mergen und main verifizieren; danach M8-INDUSTRY-04 Serienfertigung beginnen."
     }
   },
-  "updated_at": "2026-12-12T15:38:10.554Z",
+  "updated_at": "2026-12-12T15:41:00.275Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Metall aus der integrierten Erz- und Schmelzkette als bezahltes, persistentes Werkzeug im regulären Dorfweg nutzbar machen.",
