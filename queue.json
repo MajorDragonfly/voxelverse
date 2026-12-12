@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 428,
+  "revision": 429,
   "paused": false,
   "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "03280de0ece56179d746b8b918de56d8f979a1bd",
-      "pr": null,
-      "checkpoint": "M8 / M8-INDUSTRY-04 Kandidat 03280de/Baum a582d5f ist auf fester Basis 05b126d veröffentlicht, noch nicht integriert. Eine einmalige 6-Metall-Reservierung fertigt nach Kaltstart genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner können sie ausrüsten. Der read-only Fortschrittsnachweis verlangt in derselben eigenen Siedlung 12 verarbeitetes Erz, 6 erzeugtes Metall und drei ausgerüstete Serienwerkzeuge; M8 bleibt wegen Energie, Institutionen und Runtime gesperrt. Lokale Fach-, Economy-, Fortschritts-, UI-, Transport-, Lokalisierungs- und Vertragsprüfungen bestehen. Die lange Werkbank-Weltprüfung sowie PR und vier offizielle Gates stehen noch aus.",
+      "pr": 310,
+      "checkpoint": "M8 / M8-INDUSTRY-04 PR #310 Head 03280de/Baum a582d5f ist auf Basis 05b126d veröffentlicht. Spieler können 6 Metall einmal reservieren, nach getrenntem Neustart genau drei stabile nutzbare Werkzeug-IDs erhalten und drei Bewohner ausrüsten; erst der vollständige lokale Nachweis 12 Erz → 6 Metall → 3 ausgerüstete Serienwerkzeuge erfüllt das Industrie-Teilkriterium. Legacy-Einzelbelege bleiben lesbar, Materialbilanz und fehlgeschlagene Speicherungen bleiben atomar. Die lange Werkbank-Welt-/Kaltstartprüfung und alle gezielten lokalen Verträge bestehen. PR-Reviews und vier offizielle Gates stehen aus; noch nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-12T16:44:01.909Z",
+      "updated_at": "2026-12-12T16:47:45.329Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -214,7 +214,10 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48992846898",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48992846927",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/48992846940",
-        "https://github.com/MajorDragonfly/voxelverse/commit/05b126ddc1d05f50baf935399b31956e6be9205e"
+        "https://github.com/MajorDragonfly/voxelverse/commit/05b126ddc1d05f50baf935399b31956e6be9205e",
+        "https://github.com/MajorDragonfly/voxelverse/tree/feature/m8-industry-04-series-tools-20261212",
+        "https://github.com/MajorDragonfly/voxelverse/commit/03280de0ece56179d746b8b918de56d8f979a1bd",
+        "https://github.com/MajorDragonfly/voxelverse/pull/310"
       ],
       "stages": [
         {
@@ -5926,7 +5929,8 @@
         "localization": "success 2918 messages",
         "validation_contracts": "success 319 tests/18 contracts",
         "project_hygiene": "success",
-        "work_packets": "success"
+        "work_packets": "success",
+        "equipment_workbench_world": "success including separate cold process"
       },
       "review_fixes": [
         {
@@ -5943,10 +5947,10 @@
         }
       ],
       "next_playable_step": {
-        "id": "M8-INDUSTRY-04-VERIFY",
-        "goal": "Den veröffentlichten Serienkandidaten im langen Werkbank-Weltpfad prüfen, PR eröffnen und die vier offiziellen Gates übernehmen.",
-        "blocked_by": null,
-        "test": "Werkbank-Welt/Kaltstart vollständig; danach PR-Head und Baum exakt, Review-Threads und vier offizielle Gates."
+        "id": "M8-INDUSTRY-04-INTEGRATE",
+        "goal": "Vier aktuelle Pflichtgates und Review-Threads für PR #310 übernehmen; konkrete Fehler beheben, sonst exakt Head 03280de integrieren und main verifizieren.",
+        "blocked_by": "PR #310 wartet auf offizielle CI und Review.",
+        "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; aktueller Head/Basis; keine offenen Review-Threads."
       }
     }
   ],
@@ -6001,8 +6005,8 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
-    "last_handoff_at": "2026-12-12T16:44:01.909Z",
-    "updated_at": "2026-12-12T16:44:01.909Z",
+    "last_handoff_at": "2026-12-12T16:47:45.329Z",
+    "updated_at": "2026-12-12T16:47:45.329Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
@@ -6013,11 +6017,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-12T16:44:01.909Z",
-      "next_step": "Den veröffentlichten Serienkandidaten im langen Werkbank-Weltpfad prüfen, PR eröffnen und die vier offiziellen Gates übernehmen."
+      "at": "2026-12-12T16:47:45.329Z",
+      "next_step": "Vier aktuelle Pflichtgates und Review-Threads für PR #310 übernehmen; konkrete Fehler beheben, sonst exakt Head 03280de integrieren und main verifizieren."
     }
   },
-  "updated_at": "2026-12-12T16:44:01.909Z",
+  "updated_at": "2026-12-12T16:47:45.329Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
