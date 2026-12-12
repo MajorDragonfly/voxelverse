@@ -13399,8 +13399,8 @@
     },
     {
       "key": "EQUIPMENT_COSTS",
-      "de": "Herstellungskosten · {materials}",
-      "en": "Crafting costs · {materials}"
+      "de": "Herstellungskosten · {materials} · Ergebnis: {count} × {item}",
+      "en": "Crafting costs · {materials} · Output: {count} × {item}"
     },
     {
       "key": "EQUIPMENT_CRAFT",
@@ -13409,8 +13409,8 @@
     },
     {
       "key": "EQUIPMENT_CRAFT_HINT",
-      "de": "Handarbeit am Dorfplatz. Verbraucht die angezeigten Lagergüter sofort und stellt einen Gegenstand im freien Dorfbestand her.",
-      "en": "Hand crafting at village storage. Consumes the shown stored materials immediately and makes one item for unassigned village stock."
+      "de": "Handarbeit am Dorfplatz. Verbraucht die angezeigten Lagergüter sofort und stellt die angezeigte Menge im freien Dorfbestand her.",
+      "en": "Hand crafting at village storage. Consumes the shown stored materials immediately and makes the displayed quantity for unassigned village stock."
     },
     {
       "key": "EQUIPMENT_EFFECTS_HINT",
