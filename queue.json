@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 445,
+  "revision": 446,
   "paused": false,
-  "intake_since_utc": "2026-12-12T18:07:59.523Z",
+  "intake_since_utc": "2026-12-12T21:02:57.113Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
       "checkpoint": "PT12-WORLD-MOTION · Spieltest aus #312 17f9413 und #311 2ea198b als Windows-ZIP mit Bildvergleich und separatem Video gebaut. Spielinhalt unter Linux geprüft. Je fünf Messungen ohne Grafikausgabe bei Seed 15838, Median der Hauptthreadarbeit beim automatischen Speichern 674,6 → 26,4 ms gegenüber 05b126d. Sammelknöpfe 143,5 → 10,0 ms gegenüber d8e504f. Bestätigung im Median nach 252,2 ms. Komplette Integration und Windows-Zielrechner offen. Die vorherige M8-Werkzeugserie in #310 und der Energie-Zwischenstand ffc72b2 bleiben erhalten.",
       "blocker": null,
-      "updated_at": "2026-12-12T18:56:22.688Z",
+      "updated_at": "2026-12-12T21:03:17.849Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "PT12 · Zuerst #311 2ea198b und #312 17f9413 im bestehenden Lauf prüfen. Falls beim Neustart der Einführung in #311 noch die Speicherbestätigung vorzeitig geprüft wird, siehe frontend_probe.gd aus 17f9413. Fehler gezielt beheben. Integration nur mit den vier erfolgreichen Pflichtprüfungen, aktuellem Branch und bestätigten Abhängigkeiten. Zuerst #311 integrieren, #312 auf main ausrichten und am aktuellen Merge-Stand prüfen. Alte #310 ea9febd mit fehlgeschlagenem Godot-Lauf (Shard 6) gesondert untersuchen. M8-Energie ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
+      "next_step": "PT12-FLOW · Wetter in #311, Kameravertrag und Phasenwechsel in #312 gezielt prüfen und fortsetzen. Spielfluss und Bedienung beim Speichern und Beauftragen im Spiel verbessern. #310 und M8-Energie erhalten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6374,6 +6374,18 @@
           }
         },
         "previous_checkpoint": "PT12-SAVE-HUD · PR #311 d8e504f enthält Hintergrundspeicherung für Timer und Pausenknopf, vier direkt sichtbare Sammelaufträge, eine kompakte Karte, scharfe Schrift, Wetterdetails und feinere Dorfkamera. Godot 4.6.3 unter Linux, gleicher Teststand 15838, fünf automatische Sicherungen in Bewegung. Median der Hauptthreadzeit 677,30 → 26,19 ms. Bei 1280 × 720 belegen die vier großen Dorfanzeigen 30,7 statt 55,7 %. Windows-Entwicklungs-ZIP erstellt, 1503 Ressourcen geprüft. Exportdaten in Godot unter Linux gestartet, Menüeingaben, Pausenmenü, Frontend, Kreatur und Neustart mit intakter Sicherung bestanden. Vollständige CI und Test auf dem Windows-Zielrechner offen.\n\nLetzte Nachprüfung der getrennten PR #310 ergab drei erfolgreiche Gates und einen Fehler im Godot-Gate. Den Originalbeleg des Shards sichern und gezielt prüfen.\n\nVorheriger Stand von M8\nM8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen."
+      },
+      "playtest_flow": {
+        "id": "PT12-FLOW",
+        "source_comment_id": 7659796599,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7659796599",
+        "request": "<!-- voxelverse-task-request:v1 -->\n**USER-0007 · Fortsetzung Spielgefühl, Steuerung und Spielfluss · PT12-FLOW**\n\nLars hat zum Spieltest von #312 die direkte Fortsetzung beauftragt. Die Prüfungen der bisher gelieferten Spielversion auswerten, gefundene Funktionsfehler beheben und an der tatsächlichen Bedienung und Flüssigkeit der Kreaturen- und Dorfphase weiterarbeiten. Das eigenständige Voxelverse und die Spielstände erhalten.\n\n1. Fehler der laufenden Zweige gezielt nachstellen und beheben, einschließlich Erreichbarkeit des Wetters, Kamerasteuerung und Wechsel ins Dorf.\n2. Verzögerungen beim Speichern und Beauftragen weiter senken und die Interaktion in der Welt samt sichtbarer Rückmeldung und Bedienung verbessern.\n3. Bestehende und neue Abläufe mit dem exportierten Spiel prüfen und eine spielbare Windows-Fassung mit Vergleich, Grenzen und nächstem Stand liefern. M8-Zwischenstände und unabhängige Aufgaben erhalten.",
+        "basis_sha": "17f9413557921b5e3879165648636b5a4f1d9eef",
+        "branch": "feature/pt12-world-motion-20261212",
+        "status": "in_progress",
+        "checkpoint": "Vorhandene Pflichtprüfungen #311 und #312 haben konkrete Fehler bei Wetterbedienung, Kamera-Test und bestätigtem Phasenwechsel ergeben. Windows-Exporte und Renderprüfung erfolgreich.",
+        "previous_next_step": "PT12 · Zuerst #311 2ea198b und #312 17f9413 im bestehenden Lauf prüfen. Falls beim Neustart der Einführung in #311 noch die Speicherbestätigung vorzeitig geprüft wird, siehe frontend_probe.gd aus 17f9413. Fehler gezielt beheben. Integration nur mit den vier erfolgreichen Pflichtprüfungen, aktuellem Branch und bestätigten Abhängigkeiten. Zuerst #311 integrieren, #312 auf main ausrichten und am aktuellen Merge-Stand prüfen. Alte #310 ea9febd mit fehlgeschlagenem Godot-Lauf (Shard 6) gesondert untersuchen. M8-Energie ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten.",
+        "updated_at": "2026-12-12T21:03:17.849Z"
       }
     }
   ],
@@ -6425,26 +6437,26 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
-    "last_handoff_at": "2026-12-12T18:56:22.688Z",
-    "updated_at": "2026-12-12T18:56:59.308Z",
+    "owner": "playtest-flow-537ed642-f820-42c4-9c59-5df850475cfe",
+    "last_handoff_at": "2026-12-12T21:03:17.849Z",
+    "updated_at": "2026-12-12T21:03:17.850Z",
     "last_projection_revision": 444,
     "last_projection_head": "b73813b611e22c250d0b21015b3b7b327df785fe",
     "last_projection_at": "2026-12-12T18:56:45.855Z",
     "last_intake": {
-      "started": "2026-12-12T18:07:59.523Z",
+      "started": "2026-12-12T21:02:57.113Z",
       "pages": 1,
       "changed": 3,
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-12T18:56:22.688Z",
-      "next_step": "PT12 · Zuerst #311 2ea198b und #312 17f9413 im bestehenden Lauf prüfen. Falls beim Neustart der Einführung in #311 noch die Speicherbestätigung vorzeitig geprüft wird, siehe frontend_probe.gd aus 17f9413. Fehler gezielt beheben. Integration nur mit den vier erfolgreichen Pflichtprüfungen, aktuellem Branch und bestätigten Abhängigkeiten. Zuerst #311 integrieren, #312 auf main ausrichten und am aktuellen Merge-Stand prüfen. Alte #310 ea9febd mit fehlgeschlagenem Godot-Lauf (Shard 6) gesondert untersuchen. M8-Energie ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten."
+      "at": "2026-12-12T21:03:17.849Z",
+      "next_step": "PT12-FLOW · Wetter in #311, Kameravertrag und Phasenwechsel in #312 gezielt prüfen und fortsetzen. Spielfluss und Bedienung beim Speichern und Beauftragen im Spiel verbessern. #310 und M8-Energie erhalten."
     }
   },
-  "updated_at": "2026-12-12T18:56:59.308Z",
+  "updated_at": "2026-12-12T21:03:17.850Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
