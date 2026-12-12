@@ -13368,6 +13368,11 @@
       "en": "Fiber tunic"
     },
     {
+      "key": "EQUIPMENT_KIND_METAL_TOOL",
+      "de": "Metallwerkzeug",
+      "en": "Metal tool"
+    },
+    {
       "key": "EQUIPMENT_EQUIP_TOOL",
       "de": "Werkzeug anlegen",
       "en": "Equip tool"
@@ -13409,8 +13414,8 @@
     },
     {
       "key": "EQUIPMENT_EFFECTS_HINT",
-      "de": "Gespeicherter persönlicher Besitz. Keine zusätzlichen Werteboni. Die bisherigen Dorfwerkzeuge und Arbeitswirkungen bleiben erhalten.",
-      "en": "Saved personal ownership. No additional stat bonuses. Existing village tools and work effects remain in effect."
+      "de": "Gespeicherter persönlicher Besitz. Ein Metallwerkzeug beschleunigt echte Rohstoffarbeit begrenzt um 25 %; andere Ausrüstung verändert keine Werte.",
+      "en": "Saved personal ownership. A metal tool speeds up real resource work by a bounded 25%; other equipment does not change stats."
     },
     {
       "key": "EQUIPMENT_INVALID",

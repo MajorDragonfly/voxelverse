@@ -176,7 +176,8 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 			return # Keep ownership of work across empty sources and full stores.
 		if Home.distance(member["position"], deposit["position"]) > 3.0:
 			return
-		member["work"] = minf(4.0, float(member["work"]) + delta * rate)
+		var tool_rate: float = Model.Equipment.work_rate(data, str(member.id), kind)
+		member["work"] = minf(4.0, float(member["work"]) + delta * rate * tool_rate)
 		if float(member["work"]) >= 3.0:
 			if deposit.has("prop_kind"):
 				if not Economy.LocalSources.take(deposit): return

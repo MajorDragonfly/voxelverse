@@ -8019,6 +8019,9 @@ msgstr "Wooden tool"
 msgid "EQUIPMENT_KIND_FIBER_TUNIC"
 msgstr "Fiber tunic"
 
+msgid "EQUIPMENT_KIND_METAL_TOOL"
+msgstr "Metal tool"
+
 msgid "EQUIPMENT_EQUIP_TOOL"
 msgstr "Equip tool"
 
@@ -8044,7 +8047,7 @@ msgid "EQUIPMENT_CRAFT_HINT"
 msgstr "Hand crafting at village storage. Consumes the shown stored materials immediately and makes one item for unassigned village stock."
 
 msgid "EQUIPMENT_EFFECTS_HINT"
-msgstr "Saved personal ownership. No additional stat bonuses. Existing village tools and work effects remain in effect."
+msgstr "Saved personal ownership. A metal tool speeds up real resource work by a bounded 25%; other equipment does not change stats."
 
 msgid "EQUIPMENT_INVALID"
 msgstr "The equipment stock or request is invalid."

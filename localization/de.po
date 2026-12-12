@@ -8019,6 +8019,9 @@ msgstr "Holzwerkzeug"
 msgid "EQUIPMENT_KIND_FIBER_TUNIC"
 msgstr "Fasertunika"
 
+msgid "EQUIPMENT_KIND_METAL_TOOL"
+msgstr "Metallwerkzeug"
+
 msgid "EQUIPMENT_EQUIP_TOOL"
 msgstr "Werkzeug anlegen"
 
@@ -8044,7 +8047,7 @@ msgid "EQUIPMENT_CRAFT_HINT"
 msgstr "Handarbeit am Dorfplatz. Verbraucht die angezeigten Lagergüter sofort und stellt einen Gegenstand im freien Dorfbestand her."
 
 msgid "EQUIPMENT_EFFECTS_HINT"
-msgstr "Gespeicherter persönlicher Besitz. Keine zusätzlichen Werteboni. Die bisherigen Dorfwerkzeuge und Arbeitswirkungen bleiben erhalten."
+msgstr "Gespeicherter persönlicher Besitz. Ein Metallwerkzeug beschleunigt echte Rohstoffarbeit begrenzt um 25 %; andere Ausrüstung verändert keine Werte."
 
 msgid "EQUIPMENT_INVALID"
 msgstr "Der Ausrüstungsbestand oder Auftrag ist ungültig."
