@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 458,
+  "revision": 459,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "PR #313 (024a3a1) als separater Nachfolger auf #312 (2bc5e70) veröffentlicht. Quellbäume und GitHub-Basis überprüft. Lokale Nachprüfung von Vorlagen, Kamera, HUD, Körper und Aufträgen läuft.",
+      "checkpoint": "PR #313 · Korrektur für HUD rechts unten nach Sprachwechsel (2 px bei 800 × 600, 150 %), Kartenbeschriftung und Position der Namensschilder. Echtes Rendern und Laden am Vorgänger, neue Kartenfälle für 125 % und 150 % grün.",
       "blocker": null,
-      "updated_at": "2026-12-12T23:43:31.270Z",
+      "updated_at": "2026-12-12T23:50:52.593Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Lokale und offizielle Tests prüfen. Zuerst #312 gegen main, dann #313 auf aktualisierte Basis und erneut alle Gates, Tree und Reviews prüfen. #310 und Diagnosezweig erhalten.",
+      "next_step": "Godot 4.6.3, r32_14_hud_world_test mit 36 Fällen am korrigierten Stand und Bedienabläufe prüfen. Offizielle Prüfungen von #312 und #313 auswerten. #310 und Diagnosezweig erhalten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6502,19 +6502,14 @@
         "branch": "feature/pt12-weltbild-20261212",
         "status": "in_progress",
         "previous_next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
-        "updated_at": "2026-12-12T23:43:31.270Z",
-        "head_sha": "024a3a1a494af3480302a299c106b279d20fa917",
-        "tree_sha": "e141c617e4fe67eee82fee7175ce725f62099930",
-        "checkpoint": "PR #313 (024a3a1) als separater Nachfolger auf #312 (2bc5e70) veröffentlicht. Quellbäume und GitHub-Basis überprüft. Lokale Nachprüfung von Vorlagen, Kamera, HUD, Körper und Aufträgen läuft.",
-        "next_step": "Lokale und offizielle Tests prüfen. Zuerst #312 gegen main, dann #313 auf aktualisierte Basis und erneut alle Gates, Tree und Reviews prüfen. #310 und Diagnosezweig erhalten.",
+        "updated_at": "2026-12-12T23:50:52.593Z",
+        "head_sha": "8c861dbda21a857c888fa9b293e214c0ea512742",
+        "tree_sha": "8bc1a9644e1e7d320659d07432c31125f964b6d8",
+        "checkpoint": "PR #313 · Korrektur für HUD rechts unten nach Sprachwechsel (2 px bei 800 × 600, 150 %), Kartenbeschriftung und Position der Namensschilder. Echtes Rendern und Laden am Vorgänger, neue Kartenfälle für 125 % und 150 % grün.",
+        "next_step": "Godot 4.6.3, r32_14_hud_world_test mit 36 Fällen am korrigierten Stand und Bedienabläufe prüfen. Offizielle Prüfungen von #312 und #313 auswerten. #310 und Diagnosezweig erhalten.",
         "pr": 313,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/313",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49041692368",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49041692440",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49041692303",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49041692326"
-        ]
+        "validation_links": []
       }
     }
   ],
@@ -6570,7 +6565,7 @@
     "resume_on_new_request": true,
     "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
     "last_handoff_at": "2026-12-12T22:45:06.012Z",
-    "updated_at": "2026-12-12T23:43:32.016Z",
+    "updated_at": "2026-12-12T23:50:52.952Z",
     "last_projection_revision": 453,
     "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
     "last_projection_at": "2026-12-12T22:45:19.073Z",
@@ -6585,7 +6580,7 @@
       "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen."
     }
   },
-  "updated_at": "2026-12-12T23:43:32.016Z",
+  "updated_at": "2026-12-12T23:50:52.952Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
