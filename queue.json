@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 437,
+  "revision": 438,
   "paused": false,
   "intake_since_utc": "2026-12-12T17:33:27.571Z",
   "next_task_number": 8,
@@ -6174,12 +6174,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "playtest-20261212-8d15ab83-ee8a-4a38-a40c-7294af8d0370",
+    "owner": null,
     "last_handoff_at": "2026-12-12T18:05:08.934Z",
-    "updated_at": "2026-12-12T18:05:08.935Z",
-    "last_projection_revision": 432,
-    "last_projection_head": "29d2a323e27e84a55af4a3389aa4a1df3572ff58",
-    "last_projection_at": "2026-12-12T17:32:30.978Z",
+    "updated_at": "2026-12-12T18:05:35.758Z",
+    "last_projection_revision": 437,
+    "last_projection_head": "fb36e85e86686039171ee8262273ca6f7b7e6623",
+    "last_projection_at": "2026-12-12T18:05:29.637Z",
     "last_intake": {
       "started": "2026-12-12T17:33:27.571Z",
       "pages": 1,
@@ -6191,7 +6191,7 @@
       "next_step": "PT12-SAVE-HUD · Bei PR #311 zuerst die vier Pflichtläufe für d8e504f beobachten, gezielt Fehler beheben, vor Integration Head, Basis, Reviews und Abhängigkeiten bestätigen. Die getrennte #310 auf ea9febd hat einen fehlgeschlagenen Godot-Lauf (Shard 6), vor Übernahme untersuchen. Nach bestätigter Integration die geänderte Basis des jeweils anderen PR beachten. Energie-Zwischenstand ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten."
     }
   },
-  "updated_at": "2026-12-12T18:05:08.935Z",
+  "updated_at": "2026-12-12T18:05:35.758Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
