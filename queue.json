@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 444,
+  "revision": 445,
   "paused": false,
   "intake_since_utc": "2026-12-12T18:07:59.523Z",
   "next_task_number": 8,
@@ -6372,7 +6372,8 @@
               }
             }
           }
-        }
+        },
+        "previous_checkpoint": "PT12-SAVE-HUD · PR #311 d8e504f enthält Hintergrundspeicherung für Timer und Pausenknopf, vier direkt sichtbare Sammelaufträge, eine kompakte Karte, scharfe Schrift, Wetterdetails und feinere Dorfkamera. Godot 4.6.3 unter Linux, gleicher Teststand 15838, fünf automatische Sicherungen in Bewegung. Median der Hauptthreadzeit 677,30 → 26,19 ms. Bei 1280 × 720 belegen die vier großen Dorfanzeigen 30,7 statt 55,7 %. Windows-Entwicklungs-ZIP erstellt, 1503 Ressourcen geprüft. Exportdaten in Godot unter Linux gestartet, Menüeingaben, Pausenmenü, Frontend, Kreatur und Neustart mit intakter Sicherung bestanden. Vollständige CI und Test auf dem Windows-Zielrechner offen.\n\nLetzte Nachprüfung der getrennten PR #310 ergab drei erfolgreiche Gates und einen Fehler im Godot-Gate. Den Originalbeleg des Shards sichern und gezielt prüfen.\n\nVorheriger Stand von M8\nM8 / M8-INDUSTRY-04 PR #310 Head ea9febd/Baum 29ea628 bleibt auf Basis 05b126d in Prüfung. Spieler können 6 Metall als eine Serie zu genau drei stabilen Werkzeugen verarbeiten, drei Bewohner ausrüsten und damit den lokalen Nachweis 12 Erz → 6 Metall → 3 Werkzeuge erfüllen. Die UID-Reparatur ist im vollständigen Frontendlauf erfolgreich; Dashboard ist grün, drei offizielle Schwerprüfungen laufen. Als unabhängige Folgeetappe ist M8-ENERGY-01 auf Branch feature/m8-energy-01-20261212, Commit ffc72b2/Baum 0b5a79a gesichert: ein bezahlter Windgenerator bilanziert nur tatsächlich angewandte Schmelzarbeit und setzt 30 lokale Betriebssekunden nach Speichern und getrenntem Neustart fort. Eine unabhängige Prüfung fand und behob, dass der 25-%-Werkzeugbonus die Energieuhr fälschlich beschleunigte; 30 Sekunden bedeuten jetzt tatsächliche aktive Zeit. Der ergänzte Rate-1,25-Kaltstarttest und die fokussierten Godot-4.6.3-Prüfungen bestehen; dieser gestapelte Stand ist noch nicht integriert oder offiziell abgenommen."
       }
     }
   ],
@@ -6426,12 +6427,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "playtest-world-9782a7ff-ff39-40aa-975b-a47a75746dac",
+    "owner": null,
     "last_handoff_at": "2026-12-12T18:56:22.688Z",
-    "updated_at": "2026-12-12T18:56:24.575Z",
-    "last_projection_revision": 437,
-    "last_projection_head": "fb36e85e86686039171ee8262273ca6f7b7e6623",
-    "last_projection_at": "2026-12-12T18:05:29.637Z",
+    "updated_at": "2026-12-12T18:56:59.308Z",
+    "last_projection_revision": 444,
+    "last_projection_head": "b73813b611e22c250d0b21015b3b7b327df785fe",
+    "last_projection_at": "2026-12-12T18:56:45.855Z",
     "last_intake": {
       "started": "2026-12-12T18:07:59.523Z",
       "pages": 1,
@@ -6443,7 +6444,7 @@
       "next_step": "PT12 · Zuerst #311 2ea198b und #312 17f9413 im bestehenden Lauf prüfen. Falls beim Neustart der Einführung in #311 noch die Speicherbestätigung vorzeitig geprüft wird, siehe frontend_probe.gd aus 17f9413. Fehler gezielt beheben. Integration nur mit den vier erfolgreichen Pflichtprüfungen, aktuellem Branch und bestätigten Abhängigkeiten. Zuerst #311 integrieren, #312 auf main ausrichten und am aktuellen Merge-Stand prüfen. Alte #310 ea9febd mit fehlgeschlagenem Godot-Lauf (Shard 6) gesondert untersuchen. M8-Energie ffc72b2 erhalten, erst auf bestätigtes main aufsetzen. Keine Ziel-PC-Abnahme behaupten."
     }
   },
-  "updated_at": "2026-12-12T18:56:24.575Z",
+  "updated_at": "2026-12-12T18:56:59.308Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
