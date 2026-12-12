@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 32,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-11T19:46:19.872Z",
-  "expires_at": null,
+  "epoch": 33,
+  "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-12T15:09:40.686Z",
+  "updated_at": "2026-12-12T15:09:40.686Z",
+  "expires_at": "2026-12-12T17:09:40.686Z",
   "renewed_at": null,
-  "base_tree_sha": "752c456ee8343dca9be0e5c9c337b0d8f6830bc1"
+  "base_tree_sha": "cf83d625a8cb6a0acaeaf346c81d73b937064f4f"
 }

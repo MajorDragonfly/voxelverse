@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 421,
+  "revision": 422,
   "paused": false,
-  "intake_since_utc": "2026-12-11T16:15:17.000Z",
+  "intake_since_utc": "2026-12-12T15:07:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -5933,14 +5933,14 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "queue-run-20261212T150940Z-c99fbb1b-4704-41f8-ad76-f82e0c28fec8",
     "last_handoff_at": "2026-12-11T19:46:19.872Z",
-    "updated_at": "2026-12-11T19:46:19.872Z",
+    "updated_at": "2026-12-12T15:09:40.686Z",
     "last_projection_revision": 420,
     "last_projection_head": "7a8c0c081ec8dc42daf794b583b881334ba11bc5",
     "last_projection_at": "2026-12-11T19:46:19.872Z",
     "last_intake": {
-      "started": "2026-12-11T16:15:17.000Z",
+      "started": "2026-12-12T15:07:00.000Z",
       "pages": 1,
       "changed": 2,
       "eligible": 0
@@ -5950,5 +5950,5 @@
       "next_step": "Ausführungsdienst erneut prüfen. Bei Verfügbarkeit M8-INDUSTRY-03 auf main 101af8d mit fester Basis starten; bei weiterem 502 Blocker belegen und andere unabhängige USER-0007-Arbeit prüfen."
     }
   },
-  "updated_at": "2026-12-11T19:46:19.872Z"
+  "updated_at": "2026-12-12T15:09:40.686Z"
 }
