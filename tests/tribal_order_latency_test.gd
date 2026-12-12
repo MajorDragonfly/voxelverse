@@ -33,6 +33,9 @@ func _run() -> void:
 	var markers: Control = tribe.panel.get_node("VillageMarkers")
 	_expect(markers.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Order feedback intercepts gameplay clicks.")
 	var nodes: Array = tribe._visuals.get_children()
+	var batch: MultiMeshInstance3D = tribe._visuals.get_node_or_null("VillageSupplies")
+	_expect(batch != null and batch.multimesh.instance_count > 60, "Timber, stone and roots are not batched.")
+	var trails: Node = tribe._visuals.get_node_or_null("VillageTrails")
 	var revision: int = tribe._visuals.rebuild_count
 	for index in range(100):
 		tribe.select_member(str(tribe.village().members[0].id)) if index % 2 == 0 else tribe.select_all()
@@ -52,10 +55,24 @@ func _run() -> void:
 	# Source amounts remain visual inputs, even though commands no longer rebuild.
 	tribe.village().deposits.wood.remaining -= 1
 	tribe._visuals.rebuild(tribe.village())
+	_expect(tribe._visuals.get_node_or_null("VillageTrails") == trails, "Resource change rebuilt the hamlet paths.")
 	_expect(tribe._visuals.rebuild_count == revision + 1 and tribe._visuals.get_children() != nodes, "Changed resource amount did not refresh props.")
 	var row: Dictionary = tribe.village().members[0]
+	var shapes: Array = []
+	for kind in ["wood", "stone", "water", "food"]:
+		row.cargo = kind
+		tribe._update_selection()
+		var load_node: MultiMeshInstance3D = tribe.actors[row.id].get_node("TribeCargo")
+		_expect(load_node.visible and load_node.multimesh.instance_count > 1 and not load_node.multimesh in shapes,
+				"Carried resource lacks a distinct load: " + kind)
+		shapes.append(load_node.multimesh)
+	row.cargo = ""
+	tribe._update_selection()
+	_expect(not tribe.actors[row.id].get_node("TribeCargo").visible, "Delivered cargo remains visible.")
 	row.cargo = "wood"
 	row.stage = "return"
+	tribe._update_selection()
+	_expect(tribe.actors[row.id].get_node("TribeCargo").multimesh == shapes[0], "Carrier geometry rebuilt for the same load.")
 	_expect(saves.save_now(), "Cannot save transport fixture.")
 	var before: Dictionary = tribe.village().duplicate(true)
 	var bytes: String = FileAccess.get_file_as_string(SAVE)

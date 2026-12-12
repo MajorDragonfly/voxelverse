@@ -58,7 +58,9 @@ var _medieval_token: String = ""
 var _medieval_signature: String = ""
 var _routes: Dictionary = {}
 var _goals: Dictionary = {}
+const Dressing = preload("res://world/tribe/village_dressing.gd")
 var _visuals: Node3D
+var _carried_loads: Dictionary = {}
 var _shelters: Node3D
 var _growth_retry: float = 0.0
 var _player_processing: Dictionary = {}
@@ -350,7 +352,15 @@ func _activate() -> void:
 		var actor: CharacterBody3D = player if member.id == _state.campaign.data.player_object_id else Companion.new()
 		if actor != player:
 			get_parent().get_parent().add_child(actor)
-			actor.setup(self, member, blueprint, i)
+			# The two founding residents retain their nest colours when the
+			# controller takes over. Identify them by ID even after a reload.
+			var form := blueprint
+			var founders: Array = home.group_state().get("members", [])
+			for index in founders.size():
+				if founders[index].id == member.id:
+					form = preload("res://world/home_group/living_companion.gd").individual_coat(blueprint, index == 0)
+					break
+			actor.setup(self, member, form, i)
 			actor.set_physics_process(false)
 		actor.global_position = Space.resolve(self, member["position"])
 		actor.velocity = Vector3.ZERO
@@ -1494,6 +1504,8 @@ func _update_selection() -> void:
 			ring = MeshInstance3D.new()
 			ring.name = "TribeSelection"
 			var mesh := TorusMesh.new()
+			mesh.rings = 40
+			mesh.ring_segments = 6
 			mesh.inner_radius = 0.65
 			mesh.outer_radius = 0.74
 			ring.mesh = mesh
@@ -1504,20 +1516,21 @@ func _update_selection() -> void:
 			ring.position.y = 0.1
 			actor.add_child(ring)
 		ring.visible = identity in selected
-		var cargo: MeshInstance3D = actor.get_node_or_null("TribeCargo")
-		if cargo == null:
-			cargo = MeshInstance3D.new()
-			cargo.name = "TribeCargo"
-			var mesh := BoxMesh.new()
-			mesh.size = Vector3(0.45, 0.35, 0.5)
-			cargo.mesh = mesh
-			cargo.material_override = StandardMaterial3D.new()
-			cargo.position = Vector3(0, 1.45, 0.1)
-			actor.add_child(cargo)
 		var kind: String = member_record(identity)["cargo"]
 		if SiteTransport.bound(body(), identity) and SiteTransport.job(body()).status != "reserved": kind = SiteTransport.job(body()).resource_id
-		cargo.visible = not kind.is_empty()
-		cargo.material_override.albedo_color = Color(Economy.Resources.definition(kind).get("color", "ffffff"))
+		var cargo: MultiMeshInstance3D = actor.get_node_or_null("TribeCargo")
+		if kind.is_empty():
+			if cargo != null and cargo.visible: cargo.hide()
+			continue
+		if not _carried_loads.has(kind):
+			var tint := Color(Economy.Resources.definition(kind).get("color", "ffffff"))
+			_carried_loads[kind] = Dressing.new().carrier_load(kind, tint)
+		if cargo == null:
+			cargo = Dressing.instance(actor, "TribeCargo", _carried_loads[kind], false)
+			cargo.position = Vector3(0, 1.43, 0.15)
+		elif cargo.multimesh != _carried_loads[kind]:
+			cargo.multimesh = _carried_loads[kind]
+		if not cargo.visible: cargo.show()
 
 func _grow_residents(delta: float) -> void:
 	if body().has("settlements") and Settlements.resident_count(body()) >= Housing.MAX_RESIDENTS: return

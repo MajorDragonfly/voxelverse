@@ -51,6 +51,10 @@ static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	# These depend only on the blueprint, not on each sculpted row/cell.
 	var belly_color: Color = SkinStyle.color(blueprint, "belly_color", palette[0].lightened(0.26))
 	var paint_intensity: float = Blueprint.get_paint_intensity(blueprint)
+	var appearance: Dictionary = blueprint.get("appearance", {})
+	if pattern == "plain" and appearance.get("skin_type") == "fur":
+		pattern = "mantle"
+		paint_intensity *= smoothstep(0.0, 0.42, float(appearance.get("skin_strength", 0.65)))
 	var scale: float = Blueprint.get_body_scale(blueprint)
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * scale
 	var length: float = shape.z * Spine.get_body_length_scale(blueprint)
@@ -124,6 +128,18 @@ static func skin_data(input: Dictionary) -> Dictionary:
 			var angle: float = atan2(radial_y, absf((float(x) + 0.5) * step / radius.x))
 			var mask: bool = false
 			match pattern:
+				"mantle":
+					# The pale ruff follows the neck. Two tapered markings fold
+					# over the back with the spine, including edited silhouettes.
+					var fold := t + cos(angle) * 0.052
+					if radial_y < -0.28 or absf(fold - 0.34) < 0.045:
+						color = color.lerp(belly_color, 0.82 * paint_intensity)
+					elif angle > 0.06 and absf(fold - 0.27) < 0.028:
+						color = color.lerp(palette[1], 0.50 * paint_intensity)
+					elif angle > 0.25 and (absf(fold - 0.64) < 0.032 or absf(fold - 0.79) < 0.041):
+						color = color.lerp(palette[1], 0.70 * paint_intensity)
+					elif angle > 0 and t < 0.12:
+						color = color.lerp(palette[1], 0.36 * paint_intensity)
 				"spots": mask = sin(t * 53.0 + cos(angle * 5.0)) * cos(angle * 7.0) > 0.60
 				"stripes": mask = sin(t * 47.0 + sin(angle * 3.0)) > 0.30
 				"warning": mask = sin(t * 36.0 + angle * 2.0) > 0.30
@@ -142,6 +158,9 @@ static func material(color: Color, vertex_colors: bool = false, blueprint: Dicti
 	result.vertex_color_is_srgb = true
 	result.roughness = 1.0
 	result.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	# Wrap diffuse light over the tiny steps without moving a single voxel
+	# or changing the face normals used by part placement.
+	result.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
 	result.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	SkinStyle.apply(result, blueprint)
 	return result

@@ -63,6 +63,17 @@ func _run() -> void:
 	_expect(is_equal_approx(hud._map.position_m.x - shown.x, 20.0), "Movement scale is wrong.")
 	_expect(hud._map.direction.is_equal_approx(Vector2.RIGHT), "East-facing player points the wrong way.")
 	var initial_range: float = hud.range_m
+	await _frames(3)
+	var bounds: Rect2 = hud._map.map_rect()
+	_expect(hud._map._inside_dial(bounds.get_center()) and not hud._map._inside_dial(bounds.position),
+		"Compass has no circular hit area")
+	await _click(hud._minus)
+	_expect(hud.range_m == initial_range * 2.0 and hud._reset.visible, "Corner zoom button cannot be clicked.")
+	await _click(hud._reset)
+	_expect(hud.range_m == initial_range and not hud._reset.visible, "Reset did not restore the phase range.")
+	await _click(hud._plus)
+	_expect(hud.range_m < initial_range, "Corner zoom-in button cannot be clicked.")
+	await _click(hud._reset)
 	await _key(KEY_MINUS)
 	_expect(hud.range_m == initial_range * 2.0, "Minus did not zoom out.")
 	await _key(KEY_PLUS)
@@ -92,6 +103,9 @@ func _run() -> void:
 		var rect := Rect2(hud._panel.get_global_transform_with_canvas().origin, hud._panel.size * hud.transform.get_scale())
 		_expect(Rect2(Vector2.ZERO, Vector2(dimensions)).encloses(rect), "Map escaped screen at " + str(dimensions))
 		_expect(hud._map.size.x >= 150, "Map is unreadably small.")
+		_expect(hud._scale_label.size.x >= hud._scale_label.get_minimum_size().x and
+			hud._scale_label.autowrap_mode == TextServer.AUTOWRAP_OFF, "The map distance broke across rows.")
+		_expect(not hud._scale_label.get_global_rect().intersects(hud._atlas_button.get_global_rect()), "Atlas covers distance text.")
 	# Source reload: the map has no parallel save file. Markers come back from
 	# the same body-owned record, while phase and cache are derived afresh.
 	_expect(state.campaign.export_state() == original, "Map wrote to campaign state.")
@@ -223,6 +237,19 @@ func _sample_offset(offset: Vector2) -> Color:
 
 func _sample_address(address: Dictionary) -> Color:
 	return Color("3c8195") if float(address.position[0]) < 0 else Color("6e865e")
+
+func _click(button: Button) -> void:
+	var position := button.get_global_transform_with_canvas() * (button.size * 0.5)
+	var motion := InputEventMouseMotion.new()
+	motion.position = position
+	root.push_input(motion, true)
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = position
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = pressed
+		root.push_input(click, true)
+	await _frames(2)
 
 func _key(code: int) -> void:
 	for pressed in [true, false]:

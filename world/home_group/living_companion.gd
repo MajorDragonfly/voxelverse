@@ -33,16 +33,29 @@ var _sense_remaining: float = 0.0
 var _steer_remaining: float = 0.0
 var ai_state: String = "rest"
 
+static func individual_coat(blueprint: Dictionary, guardian: bool) -> Dictionary:
+	var appearance: Dictionary = blueprint.duplicate(true)
+	# The skin renderer reads appearance, not body.color. Tint only this
+	# actor's copy, preserving the player's own design and editor palette.
+	var sculpt = preload("res://creatures/editor/creature_sculpt_surface.gd")
+	var palette: Array[Color] = sculpt.colors(blueprint)
+	var coat := palette[0].lerp(Color("643342"), 0.40) if guardian else palette[0].lerp(Color("ffc86e"), 0.48)
+	var trim := palette[1].lerp(Color("281d39"), 0.58) if guardian else palette[1].lerp(Color("ac482e"), 0.55)
+	if not appearance.has("appearance"): appearance["appearance"] = {}
+	appearance.appearance.base_color = coat.to_html(false)
+	appearance.appearance.accent_color = trim.to_html(false)
+	appearance.paint.intensity = float(appearance.paint.get("intensity", 1.0)) * (0.95 if guardian else 0.74)
+	return appearance
+
 func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: int) -> void:
 	individual_seed = int(str(member.id).sha256_text().left(7).hex_to_int())
 	personality = "guardian" if index == 0 else "scout"
-	var appearance: Dictionary = blueprint.duplicate(true)
-	var color: Color = appearance.get("body", {}).get("color", Color("73b696"))
-	appearance.body.color = color.darkened(0.12) if personality == "guardian" else color.lightened(0.12)
-	appearance.paint.intensity = 0.82 if personality == "guardian" else 0.55
+	var appearance := individual_coat(blueprint, personality == "guardian")
 	super.setup(owner_node, member, appearance, index)
 	_preview = _visual.get_node("BlueprintCreatureVisual")
-	_preview.scale *= 1.06 if personality == "guardian" else 0.94
+	var build := 1.06 if personality == "guardian" else 0.94
+	_preview.scale *= build
+	name_height = _preview.position.y + (name_height - _preview.position.y) * build
 	current_health = float(member.get("health", maximum_health))
 	_recovering = current_health <= 30.0
 	_play_cooldown += float(posmod(individual_seed, 7))

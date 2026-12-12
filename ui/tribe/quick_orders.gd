@@ -1,6 +1,7 @@
 extends HFlowContainer
 ## A small alternative to the full tabbed panel. Both surfaces call the same
 ## controller and take their state from the real selection and order receipt.
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -29,7 +30,7 @@ func _ready() -> void:
 	for action: String in ACTIONS:
 		var button := _build("Quick_" + action)
 		var icon := "pause" if action == "wait" else "play" if action == "resume" else action
-		button.icon = Symbols.texture(icon, Layout.RESOURCE_COLORS.get(action, Layout.MINT), 22)
+		button.icon = Icons.icon(icon, 22, Layout.RESOURCE_COLORS.get(action, Layout.MINT))
 		button.custom_minimum_size.x = 46.0
 		button.pressed.connect(func() -> void:
 			if not button.disabled: controller.request_panel_order(action))
@@ -38,7 +39,7 @@ func _ready() -> void:
 	_meters.custom_minimum_size.y = 37
 	_meters.add_theme_constant_override("separation", 5)
 	for key: String in ["food", "water"]:
-		_meters.add_child(Symbols.view(key, 17, Layout.RESOURCE_COLORS[key]))
+		_meters.add_child(Icons.view(key, 17, Layout.RESOURCE_COLORS[key]))
 		var number := Label.new()
 		number.add_theme_font_size_override("font_size", 13)
 		number.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -134,7 +135,7 @@ func refresh(data: Dictionary) -> void:
 		var task: String = member.cargo if not member.cargo.is_empty() else member.order
 		var tint: Color = Layout.RESOURCE_COLORS.get(task, Layout.MINT)
 		var icon := task if Layout.RESOURCE_COLORS.has(task) else "creature"
-		button.icon = Symbols.texture(icon, tint, 17)
+		button.icon = Icons.icon(icon, 17, tint)
 		button.tooltip_text = button.text + "   " + Text.format_text("FLOW_WORKER_SHORTCUT", {"name": member.name})
 		button.disabled = locked
 		button.set_pressed_no_signal(member.id in controller.selected)

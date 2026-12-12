@@ -70,8 +70,8 @@ static func place(control: Control, rect: Rect2) -> void:
 
 # Only gameplay surfaces share this palette. Input, translated captions and
 # the menu theme remain owned by their respective controls.
-const MINT := Color("87e4c3")
-const EDGE := Color("51847f")
+const MINT := Color("93eacc")
+const EDGE := Color("668b9675")
 const RESOURCE_COLORS := {
 	"wood": Color("ffc586"), "stone": Color("cee0ef"),
 	"food": Color("b4e980"), "water": Color("70d3ff"),
@@ -79,14 +79,14 @@ const RESOURCE_COLORS := {
 
 static func surface(padding: int = 9) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("0d2b31ec")
+	style.bg_color = Color("0a2132ed")
 	style.border_color = EDGE
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(13)
+	style.set_corner_radius_all(8)
 	style.set_content_margin_all(padding)
-	style.shadow_color = Color("02141c54")
+	style.shadow_color = Color("04142466")
 	style.shadow_offset = Vector2(0, 2)
-	style.shadow_size = 4
+	style.shadow_size = 2
 	return style
 
 static func pill(color: Color) -> StyleBoxFlat:
@@ -98,14 +98,14 @@ static func pill(color: Color) -> StyleBoxFlat:
 static func action(button: Button, height: int = 32, font_size: int = 14) -> void:
 	button.custom_minimum_size.y = height
 	button.add_theme_font_size_override("font_size", font_size)
-	button.add_theme_color_override("font_color", Color("f1faf3"))
+	button.add_theme_color_override("font_color", Color("fff5df"))
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
 	button.add_theme_color_override("font_pressed_color", Color.WHITE)
 	button.add_theme_constant_override("h_separation", 5)
-	var fills := {"normal": "1c4147", "hover": "295f60", "pressed": "146156", "disabled": "143439"}
+	var fills := {"normal": "112e42f5", "hover": "275364", "pressed": "17615c", "disabled": "122535e5"}
 	for state: String in fills:
 		var style := pill(Color(fills[state]))
-		style.border_color = MINT if state in ["hover", "pressed"] else Color("396268") if state == "normal" else Color("26494d")
+		style.border_color = MINT if state in ["hover", "pressed"] else Color("73969f80") if state == "normal" else Color("364d59")
 		style.set_border_width_all(1)
 		style.set_corner_radius_all(8)
 		style.set_content_margin_all(4)
@@ -116,3 +116,13 @@ static func action(button: Button, height: int = 32, font_size: int = 14) -> voi
 	focus.border_color = Color("ffd481")
 	focus.set_border_width_all(2)
 	button.add_theme_stylebox_override("focus", focus)
+
+static func pennant(tint: Color, padding: int = 10) -> StyleBoxFlat:
+	var style := surface(padding)
+	style.border_color = tint
+	style.set_border_width_all(0)
+	style.border_width_left = 3
+	style.corner_radius_bottom_left = 2
+	style.corner_radius_top_left = 2
+	style.content_margin_left += 4
+	return style

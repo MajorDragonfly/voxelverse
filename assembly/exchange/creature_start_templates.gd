@@ -16,6 +16,42 @@ static func unlocked_parts() -> Array[String]:
 	return result
 
 
+## Default for fresh sphere campaigns only. These are editable spine knots,
+## colours and starter parts. No reload migration or actor overlay.
+static func standard_form() -> Dictionary:
+	var creature := Creature.create_default()
+	creature.appearance = {
+		"base_color": "e26836", "accent_color": "6a2733", "belly_color": "ffdfa3",
+		"eye_color": "65d5bf", "horn_color": "ffeecc",
+		"skin_type": "fur", "skin_strength": 0.42, "skin_scale": 0.73,
+	}
+	var profile := [
+		Vector3(0.82, 0.86, 0.28), Vector3(1.09, 1.14, 0.31),
+		Vector3(0.79, 0.84, 0.10), Vector3(0.84, 0.89, 0.02),
+		Vector3(0.90, 0.98, 0.01), Vector3(0.85, 0.92, 0.02),
+		Vector3(0.53, 0.64, 0.04)]
+	for i in profile.size():
+		var segment: Dictionary = creature.body.spine[i]
+		var form: Vector3 = profile[i]
+		segment.width_scale = form.x
+		segment.height_scale = form.y
+		segment.y_offset = form.z
+	Creature.BaseBlueprint.add_part(creature, "legs_walker")
+	var ears := Creature.BaseBlueprint.add_part(creature, "ears_cat_pointed")
+	creature.parts[ears].scale = 1.10
+	for part: Dictionary in creature.parts:
+		match part.category:
+			"legs":
+				part.scale = 0.94
+			"tail":
+				part.shape_scale = Vector3(1.72, 1.72, 0.97)
+				part.rotation = Vector3(-14, 8, 0)
+			"eyes": part.scale = 1.18
+	Anatomy.reset_all_anchors(creature)
+	Connections.normalize(creature)
+	return creature
+
+
 static func packages() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for id in IDS:

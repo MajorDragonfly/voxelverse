@@ -1,7 +1,6 @@
 extends Control
 ## Screen-only drawing. Coordinates arrive in metres in a body-local map frame.
 const Design = preload("res://ui/design/design_system.gd")
-const Style = preload("res://ui/progression_style.gd")
 const Markers = preload("res://ui/minimap/map_markers.gd")
 signal heading_requested(direction: Vector2)
 var terrain: RefCounted
@@ -10,6 +9,18 @@ var direction := Vector2.UP
 var markers: Array[Dictionary] = []
 var group_view: bool = false
 var navigation: Dictionary = {}
+var _rim := PackedVector2Array()
+var _uv := PackedVector2Array()
+var _dial := Rect2()
+
+func _has_point(point: Vector2) -> bool:
+	for child: Control in get_children():
+		if child.visible and child.get_rect().has_point(point): return true
+	return _inside_dial(point)
+
+func _inside_dial(point: Vector2) -> bool:
+	var area := map_rect()
+	return area.get_center().distance_to(point) <= area.size.x * 0.5 + 6.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -22,14 +33,14 @@ func _map_input(event: InputEvent) -> void:
 	accept_event()
 	if not group_view or not event is InputEventMouseButton or not event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
 		return
-	if not map_rect().has_point(event.position): return
+	if not _inside_dial(event.position): return
 	var offset: Vector2 = event.position - screen_point(position_m)
 	if offset.length() < 12.0: return # The separate center button moves the focus.
 	heading_requested.emit(offset.normalized())
 
 func map_rect() -> Rect2:
 	# A short HUD window may reduce height; do not stretch distances or headings.
-	var side := minf(size.x - 24, size.y - 30)
+	var side := maxf(1, minf(size.x - 24, size.y - 30))
 	return Rect2(Vector2((size.x - side) * 0.5, 18), Vector2.ONE * side)
 
 func screen_point(point: Vector2) -> Vector2:
@@ -39,42 +50,32 @@ func screen_point(point: Vector2) -> Vector2:
 func _draw() -> void:
 	if terrain == null: return
 	var area := map_rect()
-	draw_style_box(Style.box(Design.INK, Design.EDGE, 0), Rect2(Vector2.ZERO, size))
-	draw_texture_rect(terrain.texture, area, false)
-	# Two distance rings share the terrain scale and north-up projection.
-	# Each interval equals the scale bar. No additional world samples.
-	draw_rect(area, Color("082e3438"))
-	draw_rect(area, Color("acd8bd54"), false, 1)
 	var origin := area.get_center()
 	var unit := area.size.x * 0.25
-	for ring in [1, 2]:
-		draw_arc(origin, unit * ring, 0, TAU, 80, Color("d2fbd13d"), 1.0, true)
-	for tick in range(24):
-		var axis := Vector2.UP.rotated(TAU * tick / 24.0)
-		var radius := unit * 2.0
-		var length := 6.0 if tick % 6 == 0 else 2.0
-		draw_line(origin + axis * (radius - length), origin + axis * radius, Color("e1f4d791"), 1.0, true)
-	draw_colored_polygon(PackedVector2Array([origin + Vector2(-4, -unit*2), origin + Vector2(4, -unit*2), origin + Vector2(0, 7-unit*2)]), Markers.WAYPOINT)
-	var font := get_theme_default_font()
-	draw_string(font, Vector2(size.x * 0.5 - 5, 14), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Style.TEXT)
+	_draw_dial(area, origin, 2 * unit)
+	# Positions stay in metres even when the heading is changed from the rim.
+	var center: Vector2 = screen_point(position_m)
 	for marker: Dictionary in markers:
 		var point: Vector2 = screen_point(marker["position"])
 		if not point.is_finite(): continue
-		var inside: Rect2 = area.grow(-8)
-		if not inside.has_point(point):
+		var safe_radius := 2.0 * unit - 10.0
+		if point.distance_to(origin) > safe_radius:
 			if marker["kind"] != "home": continue
-			var delta: Vector2 = point - inside.get_center()
-			var factor: float = minf((inside.size.x * 0.5) / maxf(absf(delta.x), 0.001), (inside.size.y * 0.5) / maxf(absf(delta.y), 0.001))
-			point = inside.get_center() + delta * factor
-			draw_line(point - delta.normalized() * 12, point, Design.ACCENT, 2)
+			var axis := origin.direction_to(point)
+			point = origin + axis * safe_radius
+			draw_line(point - axis * 12, point, Design.ACCENT, 2)
+		elif marker.kind == "home" and point.distance_to(center) < 19:
+			# A short leader keeps the nest readable under the player arrow.
+			var anchor := point
+			point = center + Vector2(-17, -15)
+			draw_line(anchor, point, Color("fff3b7"), 1.0, true)
 		if marker["kind"] in ["home", "waypoint", "owned_animal"]:
 			Markers.draw_place(self, point, marker.kind, false, 0.8 if marker.kind == "owned_animal" else 1.0)
 		else:
 			draw_circle(point, 4.5, Design.INK)
-			draw_circle(point, 3.0, Style.SOCIAL)
+			draw_circle(point, 3.0, Color("84eed0"))
 			if marker.get("selected", false): draw_arc(point, 6, 0, TAU, 16, Color.WHITE, 1)
-	var center: Vector2 = screen_point(position_m)
-	if area.has_point(center):
+	if center.distance_to(origin) < unit * 2.0:
 		var heading: Vector2 = direction if direction.length_squared() > 0.1 else Vector2.UP
 		var side := Vector2(-heading.y, heading.x)
 		if group_view:
@@ -94,7 +95,7 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([center + heading * 8, center - heading * 5 + side * 5, center - heading * 2, center - heading * 5 - side * 5]), Color("ffffff"))
 	_draw_navigation(area)
 	# The bar is one quarter of the full width, in the same projection as terrain.
-	var bar_start := area.position + Vector2(5, area.size.y - 8)
+	var bar_start := origin + Vector2(-unit * 0.5, unit * 1.58)
 	draw_line(bar_start, bar_start + Vector2(area.size.x / 4.0, 0), Design.INK, 4)
 	draw_line(bar_start, bar_start + Vector2(area.size.x / 4.0, 0), Color.WHITE, 2)
 
@@ -102,13 +103,11 @@ func _draw_navigation(area: Rect2) -> void:
 	if navigation.is_empty(): return
 	var point: Vector2 = screen_point(navigation.position)
 	if not point.is_finite(): return
-	var inside: Rect2 = area.grow(-13)
+	var radius := area.size.x * 0.5 - 13.0
 	var origin: Vector2 = screen_point(navigation.get("origin", position_m))
 	var bearing: Vector2 = (point - origin).normalized()
-	if not inside.has_point(point):
-		var delta: Vector2 = point - inside.get_center()
-		var factor: float = minf(inside.size.x * 0.5 / maxf(absf(delta.x), 0.001), inside.size.y * 0.5 / maxf(absf(delta.y), 0.001))
-		point = inside.get_center() + delta * factor
+	if point.distance_to(area.get_center()) > radius:
+		point = area.get_center() + area.get_center().direction_to(point) * radius
 		if navigation.arrived:
 			Markers.draw_place(self, point, "waypoint", true)
 		else:
@@ -119,3 +118,32 @@ func _draw_navigation(area: Rect2) -> void:
 		Markers.draw_place(self, point, "waypoint", true)
 	if origin.distance_to(point) > 20 and not navigation.arrived:
 		draw_dashed_line(origin + origin.direction_to(point) * 12, point - origin.direction_to(point) * 13, Color(Markers.WAYPOINT, 0.7), 1.5, 5)
+
+func _draw_dial(area: Rect2, origin: Vector2, radius: float) -> void:
+	# A clipped textured polygon reuses the bounded terrain raster. Rebuild
+	# texture coordinates only on resize, never on a pan or a zoom.
+	if area != _dial:
+		_dial = area
+		_rim.clear()
+		_uv.clear()
+		for i in 80:
+			var axis := Vector2.from_angle(TAU * i / 80.0)
+			_rim.append(origin + radius * axis)
+			_uv.append(Vector2.ONE * 0.5 + axis * 0.5)
+	draw_circle(origin + Vector2.DOWN * 2, radius + 8, Color("04142055"), true, -1, true)
+	draw_circle(origin, radius + 6.0, Color("0d2233"), true, -1, true)
+	draw_arc(origin, radius + 5.0, 0, TAU, 96, Color("e2be78"), 1.4, true)
+	draw_polygon(_rim, PackedColorArray([Color.WHITE]), _uv, terrain.texture)
+	draw_circle(origin, radius, Color("0b283c45"))
+	draw_arc(origin, radius, 0, TAU, 96, Color("8ba998"), 1.2, true)
+	draw_arc(origin, radius * 0.5, 0, TAU, 60, Color("e4f9dd54"), 1, true)
+	for tick in 32:
+		var axis := Vector2.UP.rotated(TAU * tick / 32.0)
+		var primary := tick % 8 == 0
+		var length := 6.0 if primary else (3.0 if tick % 4 == 0 else 0.0)
+		draw_line(origin + axis * (radius - length), origin + axis * (radius + 2.0),
+			Color("ffdf96") if primary else Color("effcddbc"), 2.5 if primary else 1.0, true)
+	var north := origin + Vector2.UP * radius
+	draw_circle(north, 10.5, Color("0d2233"), true, -1, true)
+	draw_colored_polygon(PackedVector2Array([north + Vector2(-4, 8), north + Vector2(4, 8), north + Vector2(0, 14)]), Color("ffce73"))
+	draw_string(get_theme_default_font(), north + Vector2(-10, 4), "N", HORIZONTAL_ALIGNMENT_CENTER, 20, 12, Color("ffdf99"))

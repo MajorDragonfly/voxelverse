@@ -5,7 +5,7 @@ const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Icons = preload("res://ui/design/game_symbols.gd")
 var player: CharacterBody3D
-var _card := Layout.pill(Color("102f34e8"))
+var _card := Layout.pill(Color("091e30ee"))
 var _occluded := {}
 var _used: Array[Rect2] = []
 var _scale := 1.0
@@ -60,7 +60,7 @@ func _draw() -> void:
 	var pointer := get_local_mouse_position()
 	for actor in _actors:
 		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or _occluded.get(actor.get_instance_id(), true): continue
-		var top: Vector3 = actor.global_position + actor.up_direction * 1.55
+		var top: Vector3 = actor.global_position + actor.up_direction * (actor.name_height + 0.14)
 		if camera.is_position_behind(top): continue
 		var center := camera.unproject_position(top) / _scale
 		var foot := camera.unproject_position(actor.global_position) / _scale
@@ -78,6 +78,7 @@ func _draw() -> void:
 		_used.append(rect)
 		var tone := Color("fbad87") if percent < 45 else Layout.MINT if actor.personality == "guardian" else Color("ffdb88")
 		draw_style_box(_card, rect)
+		draw_colored_polygon(PackedVector2Array([center + Vector2(-4, 1), center + Vector2(4, 1), center + Vector2(0, 6)]), tone)
 		draw_texture_rect(Icons.texture("creature", tone, 32), Rect2(rect.position + Vector2(7, 5), Vector2.ONE * (pixels + 1)), false)
 		var baseline := rect.position + Vector2(pixels + 13, roundf((pixels + 11 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))
 		draw_string(font, baseline, name_text, HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - pixels - 19, pixels, Color("f6fff4"))

@@ -48,8 +48,12 @@ func _ready() -> void:
 			groups[group] = visual
 		# A shallow pallet remains when empty; nothing resembles a full stock.
 		var base := MeshInstance3D.new()
-		base.mesh = _mesh([[Vector3(0, 0.025, 0), Vector3(1.05, 0.05, 0.85), Color("6e5238")],
-			[Vector3(0, 0.06, 0.42), Vector3(1.05, 0.07, 0.05), Color("b9854d")]])
+		var boards := []
+		for i in range(-2, 3):
+			boards.append([Vector3(i * 0.205, 0.024, 0), Vector3(0.196, 0.048, 0.83), Color("a47546") if i % 2 else Color("8c5e3a")])
+		for side in [-1, 1]:
+			boards.append([Vector3(0, 0.06, side * 0.397), Vector3(1.04, 0.075, 0.065), Color("d6a059")])
+		base.mesh = _mesh(boards)
 		base.material_override = ordinary
 		lot.add_child(base)
 		lots[kind] = groups

@@ -1,6 +1,7 @@
 extends Control
 
 const Style = preload("res://ui/frontend/menu_style.gd")
+const Lettering = preload("res://ui/frontend/title_mark.gd")
 const Planet = preload("res://ui/frontend/menu_planet.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -23,7 +24,7 @@ var _latest: Dictionary = {}
 var _latest_phase: Label
 var _menu_scroll: ScrollContainer
 var _planet_art: Control
-var _wordmark: Label
+var _wordmark: Control
 var _footer: Label
 var _keys: Label
 
@@ -68,26 +69,14 @@ func _ready() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Style.INK)
-	# A quiet orbital frame belongs to the planet; the action area stays clear.
-	var center := Vector2(size.x * 0.75, size.y * 0.49)
-	var radius: float = minf(size.x * 0.245, size.y * 0.40)
-	draw_arc(center, radius, -0.25, 4.50, 100, Color(Style.EDGE, 0.65), 1.0, true)
-	draw_arc(center, radius + 18, 0.8, 3.45, 70, Color(Style.EDGE, 0.25), 1.0, true)
-	for angle: float in [-0.25, 1.2, 4.50]:
-		var marker := center + Vector2.from_angle(angle) * radius
-		draw_circle(marker, 2.5, Style.ACCENT)
-	draw_line(Vector2(size.x * 0.055, size.y - 62), Vector2(size.x * 0.945, size.y - 62), Style.EDGE)
 
 func _build() -> void:
 	resized.connect(_layout)
 	_planet_art = Planet.new()
 	_planet_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_planet_art.anchor_left = 0.47
-	_planet_art.anchor_right = 0.995
-	_planet_art.anchor_top = 0.13
-	_planet_art.anchor_bottom = 0.90
 	add_child(_planet_art)
-	_wordmark = Style.label(self, "VOXELVERSE", 64)
+	_wordmark = Lettering.new()
+	add_child(_wordmark)
 	_wordmark.name = "Wordmark"
 	_wordmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_menu_scroll = ScrollContainer.new()
@@ -107,18 +96,22 @@ func _build() -> void:
 	_status.add_theme_color_override("font_color", Style.ACCENT)
 	_footer = Style.label(self, "ENTWICKLUNGSVERSION    /    KREATURENPHASE", 13, Style.MUTED)
 	_keys = Style.label(self, "Tab  Auswahl    ·    Enter  Bestätigen", 13, Style.MUTED)
+	for text_label: Label in [_keys, _footer]:
+		text_label.add_theme_color_override("font_color", Color("bfdad9"))
+		text_label.add_theme_color_override("font_outline_color", Color("061727"))
+		text_label.add_theme_constant_override("outline_size", 4)
 	_layout()
 
 func _layout() -> void:
 	if not is_instance_valid(_menu_scroll): return
-	var inset: float = maxf(32.0, size.x * 0.055)
+	var inset: float = clampf(size.x * 0.074, 32, 230)
 	var compact: bool = size.x < 1000.0
-	var width: float = minf(520.0, size.x - inset * 2.0) if compact else minf(540.0, size.x * 0.425)
-	_wordmark.position = Vector2(inset - 3.0, maxf(28.0, size.y * 0.075))
-	_wordmark.add_theme_font_size_override("font_size", 48 if compact else 64)
-	_menu_scroll.position = Vector2(inset, maxf(115.0, size.y * 0.21))
+	var width: float = minf(520.0, size.x - inset * 2.0) if compact else minf(524.0, size.x * 0.425)
+	_wordmark.size = Vector2(minf(size.x - inset * 2, width * 1.19), minf(116, size.y * 0.13))
+	_wordmark.position = Vector2(inset, maxf(22.0, size.y * 0.113))
+	_menu_scroll.position = Vector2(inset, _wordmark.position.y + _wordmark.size.y + clampf(size.y * 0.055, 12, 72))
 	_menu_scroll.size = Vector2(width, maxf(120.0, size.y - _menu_scroll.position.y - 82.0))
-	_planet_art.visible = not compact
+	_planet_art.visible = true
 	_footer.position = Vector2(inset, size.y - 41.0)
 	_keys.position = Vector2(maxf(inset, size.x - inset - 340.0), size.y - 41.0)
 	_keys.visible = size.x > 1000.0
@@ -131,7 +124,37 @@ func _action(parent: Node, text: String, action: Callable, id: String, symbol: S
 	button.add_theme_font_size_override("font_size", 16 if small else 21)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Symbols.apply(button, symbol, 20 if small else 24)
-	if primary: button.icon = Symbols.texture(symbol, Style.INK)
+	if primary:
+		button.icon = Symbols.texture(symbol, Style.INK)
+		button.add_theme_stylebox_override("normal", Style.box(Color("ffca6c"), Style.ACCENT, 16))
+	elif _page != "home":
+		for state in ["normal", "hover", "pressed"]:
+			var fill := Color("152f46") if state == "normal" else Color("285366")
+			button.add_theme_stylebox_override(state, Style.box(fill, Color("58737f"), 14))
+	if _page == "home":
+		var auxiliary := id in ["TribalPlaytest", "FleetTrial"]
+		button.custom_minimum_size.y = 48 if auxiliary else (70 if primary else 56)
+		button.add_theme_font_size_override("font_size", 17 if auxiliary else (26 if primary else 23))
+		button.add_theme_constant_override("h_separation", 16)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var bg := Color("ffca6c") if primary else Color.TRANSPARENT
+			var edge := Color.TRANSPARENT
+			if state == "hover" or state == "pressed":
+				bg = Color("ffe3a2") if primary else Color("31647a99")
+			if state == "focus":
+				bg = Color.TRANSPARENT
+				edge = Color("fff2c2")
+			var frame := Style.box(bg, edge, 8 if auxiliary else 18)
+			frame.set_corner_radius_all(3)
+			if state == "focus": frame.set_border_width_all(2)
+			if primary and state == "normal":
+				frame.shadow_color = Color("be623c")
+				frame.shadow_offset = Vector2(0, 4)
+				frame.shadow_size = 1
+			button.add_theme_stylebox_override(state, frame)
+		if not primary:
+			button.icon = Symbols.texture(symbol, Color("9cdcd8") if auxiliary else Color("ffcb79"), 48)
+			button.add_theme_color_override("font_color", Color("9cdcd8") if auxiliary else Color("fff2d6"))
 	return button
 
 func _clear(page: String) -> void:
@@ -154,11 +177,12 @@ func _show_home() -> void:
 	_latest_phase = null
 	var last: Dictionary = _flow.latest_slot()
 	_latest = last
+	_body.add_theme_constant_override("separation", 8)
 	var resume_parent: Node = _body
 	if not last.is_empty():
 		var card := PanelContainer.new()
 		card.name = "LatestAdventure"
-		card.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Style.EDGE, 18))
+		card.add_theme_stylebox_override("panel", Style.box(Color("152d40ca"), Color("396274"), 16))
 		_body.add_child(card)
 		var content := VBoxContainer.new()
 		content.add_theme_constant_override("separation", 14)
@@ -178,22 +202,18 @@ func _show_home() -> void:
 		resume_parent = content
 	var resume := _action(resume_parent, "Fortsetzen", func(): _flow.load_game(str(last.get("path", ""))), "Continue", "play", not last.is_empty())
 	resume.disabled = last.is_empty()
-	var play_row := HBoxContainer.new()
-	play_row.add_theme_constant_override("separation", 10)
-	_body.add_child(play_row)
-	var start := _action(play_row, "Neues Spiel", _show_new, "NewGame", "new_game", last.is_empty())
-	_action(play_row, "Spielstände", _show_slots, "Saves", "save")
-	var utility_row := HBoxContainer.new()
-	utility_row.add_theme_constant_override("separation", 8)
-	_body.add_child(utility_row)
-	_action(utility_row, "Einstellungen", func(): get_node("/root/DisplaySettings").open_menu(), "Settings", "settings", false, true)
-	_action(utility_row, "Steuerung", _show_help, "Controls", "controls", false, true)
-	_action(utility_row, "Beenden", func(): _flow.request_quit(), "Quit", "quit", false, true)
+	resume.visible = not last.is_empty()
+	var start := _action(_body, "Neues Spiel", _show_new, "NewGame", "new_game", last.is_empty())
+	_action(_body, "Spielstände", _show_slots, "Saves", "save")
+	_action(_body, "Einstellungen", func(): get_node("/root/DisplaySettings").open_menu(), "Settings", "settings", false, true)
+	_action(_body, "Steuerung", _show_help, "Controls", "controls", false, true)
+	_action(_body, "Beenden", func(): _flow.request_quit(), "Quit", "quit", false, true)
 	_body.add_child(HSeparator.new())
 	var development_row := HBoxContainer.new()
 	development_row.add_theme_constant_override("separation", 8)
 	_body.add_child(development_row)
-	_action(development_row, "TRIBAL_TEST_ENTRY", _show_tribal_test, "TribalPlaytest", "tribe", false, true)
+	var village := _action(development_row, "TRIBAL_TEST_ENTRY", _show_tribal_test, "TribalPlaytest", "tribe", false, true)
+	village.size_flags_stretch_ratio = 1.65
 	_action(development_row, "FLEET_ENTRY", func(): get_tree().change_scene_to_file("res://space/fleet/fleet_trial.tscn"), "FleetTrial", "fleet", false, true)
 	if last.is_empty(): start.grab_focus()
 	else: resume.grab_focus()
@@ -222,6 +242,9 @@ func _show_new() -> void:
 	_seed_input.custom_minimum_size.y = 48
 	_seed_input.text_changed.connect(func(_text: String): _status.text = ""; _status.hide())
 	_body.add_child(_seed_input)
+	for field: LineEdit in [_seed_input, _title_input]:
+		field.add_theme_stylebox_override("normal", Style.box(Color("0b2236"), Color("58737f"), 12))
+		field.add_theme_color_override("font_placeholder_color", Color("98b6c8"))
 	_template_summary = Style.paragraph(_body, _template_text(), 16)
 	_template_summary.name = "StartingCreatureSummary"
 	_action(_body, "BP_CHOOSE_START", _choose_start_template, "ChooseStartingCreature", "creature", false, true)
@@ -229,7 +252,8 @@ func _show_new() -> void:
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	_body.add_child(actions)
-	_action(actions, "Abenteuer beginnen", _begin, "Begin", "play", true)
+	var begin := _action(actions, "Abenteuer beginnen", _begin, "Begin", "play", true)
+	begin.size_flags_stretch_ratio = 1.7
 	_action(actions, "Zurück", _show_home, "Back", "back", false, true)
 	_title_input.grab_focus()
 
@@ -257,7 +281,7 @@ func _choose_start_template() -> void:
 	if is_instance_valid(_library_panel): return
 	_library_panel = BlueprintLibraryPanel.new()
 	_library_panel.start_mode = true
-	var comparison_start: Dictionary = BlueprintLibraryPanel.Package.Creature.create_default()
+	var comparison_start: Dictionary = BlueprintLibraryPanel.Starter.standard_form()
 	if not _creature_template.is_empty():
 		var prior: Dictionary = BlueprintLibraryPanel.Starter.prepare(_creature_template, comparison_start)
 		if prior.ok: comparison_start = prior.blueprint

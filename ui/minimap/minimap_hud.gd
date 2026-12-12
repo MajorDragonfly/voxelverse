@@ -8,6 +8,7 @@ const MapProjection = preload("res://core/map/surface_map_projection.gd")
 const Terrain = preload("res://ui/minimap/minimap_terrain.gd")
 const Source = preload("res://ui/minimap/minimap_source.gd")
 const MapCanvas = preload("res://ui/minimap/minimap_canvas.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Navigation = preload("res://core/map/navigation_state.gd")
@@ -66,9 +67,13 @@ func _build() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "MinimapPanel"
 	_panel.theme = Design.theme()
-	_panel.add_theme_stylebox_override("panel", Layout.surface())
+	var clear := StyleBoxEmpty.new()
+	clear.set_content_margin_all(9)
+	_panel.add_theme_stylebox_override("panel", clear)
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel)
 	var column := Style.column(_panel, 4)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title = Style.label("Umgebung", 14, Style.SOCIAL)
 	column.add_child(_title)
 	_title.hide()
@@ -104,19 +109,26 @@ func _build() -> void:
 	_minus = _button("−", func() -> void: change_zoom(1))
 	_minus.name = "MapZoomOut"
 	_minus.tooltip_text = "Weiter herauszoomen · Taste −"
-	row.add_child(_minus)
+	_mount_zoom(_minus, Vector2(0, 1))
 	_scale_label = Style.label("", 12)
+	_scale_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_scale_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scale_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	row.add_child(_scale_label)
+	var distance := PanelContainer.new()
+	var background := Layout.pill(Color("0a2031eb"))
+	background.content_margin_left = 7
+	background.content_margin_right = 7
+	distance.add_theme_stylebox_override("panel", background)
+	distance.add_child(_scale_label)
+	row.add_child(distance)
 	_plus = _button("+", func() -> void: change_zoom(-1))
 	_plus.name = "MapZoomIn"
 	_plus.tooltip_text = "Näher heranzoomen · Taste +"
-	row.add_child(_plus)
+	_mount_zoom(_plus, Vector2(1, 1))
 	_reset = _button("↺", func() -> void: zoom_index = 1; _refresh_range())
 	_reset.name = "MapPhaseScale"
 	_reset.tooltip_text = "Zum Maßstab dieses Zeitalters zurückkehren"
-	row.add_child(_reset)
+	_mount_zoom(_reset, Vector2(1, 0))
 	_status = Style.label("", 11, Style.MUTED)
 	_status.hide()
 	column.add_child(_status)
@@ -138,7 +150,30 @@ func _build() -> void:
 	_atlas_button.add_theme_font_size_override("font_size", 13)
 	_atlas_button.name = "OpenWorldMap"
 	Symbols.apply(_atlas_button, "map", 16)
-	column.add_child(_atlas_button)
+	_atlas_button.icon = Icons.icon("map", 16)
+	_atlas_button.add_theme_constant_override("h_separation", 4)
+	_atlas_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_atlas_button.clip_text = true
+	_atlas_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	row.add_child(_atlas_button)
+
+func _mount_zoom(button: Button, corner: Vector2) -> void:
+	_map.add_child(button)
+	button.custom_minimum_size = Vector2(32, 32)
+	button.anchor_left = corner.x
+	button.anchor_right = corner.x
+	button.anchor_top = corner.y
+	button.anchor_bottom = corner.y
+	button.offset_left = -32 * corner.x
+	button.offset_top = -32 * corner.y
+	button.offset_right = 32 * (1.0 - corner.x)
+	button.offset_bottom = 32 * (1.0 - corner.y)
+	button.grow_horizontal = Control.GROW_DIRECTION_BEGIN if corner.x else Control.GROW_DIRECTION_END
+	button.grow_vertical = Control.GROW_DIRECTION_BEGIN if corner.y else Control.GROW_DIRECTION_END
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var shape := button.get_theme_stylebox(state) as StyleBoxFlat
+		shape.set_corner_radius_all(16)
+		shape.set_content_margin_all(0)
 
 func _button(text: String, action: Callable) -> Button:
 	var button := Style.button(text)
@@ -191,8 +226,8 @@ func _process(delta: float) -> void:
 	# source/terrain sample. Reflow against the current forecast before painting.
 	_layout()
 	terrain.step_work()
-	_map.tooltip_text = (tr("TRIBE_MAP_HEADING") if _camera_controls.visible else tr("HUD_MAP_HELP")) + "\n" + tr("HUD_MAP_SCALE") % Profile.distance_text(range_m * 0.5) + "\n" + Text.text("NAV_ANIMALS_HELP")
-	_map.queue_redraw()
+	# ImageTexture.update() refreshes the already submitted dial. Its
+	# projection, labels and markers only change on a new sample or layout.
 
 func _update_snapshot() -> void:
 	if get_tree().paused: hide(); return
@@ -218,11 +253,11 @@ func _update_snapshot() -> void:
 	if new_phase != phase:
 		phase = new_phase
 		zoom_index = 1
-	_refresh_range()
 	_map.position_m = projection.project(address)
 	_map.direction = projection.heading(data.get("forward", Vector3.FORWARD))
 	_map.group_view = bool(data.get("group_view", false))
 	_camera_controls.visible = _map.group_view and _tribe_rig() != null
+	_refresh_range()
 	_map.markers.clear()
 	var additional: Array[Dictionary] = []
 	var animals: Array[Dictionary] = []
@@ -276,6 +311,8 @@ func _refresh_range() -> void:
 	_minus.disabled = zoom_index >= Profile.ZOOMS.size() - 1
 	_plus.disabled = zoom_index <= 0
 	_reset.disabled = zoom_index == 1
+	_reset.visible = not _reset.disabled
+	_map.tooltip_text = (tr("TRIBE_MAP_HEADING") if _camera_controls.visible else tr("HUD_MAP_HELP")) + "\n" + tr("HUD_MAP_SCALE") % Profile.distance_text(range_m * 0.5) + "\n" + Text.text("NAV_ANIMALS_HELP")
 	terrain.request(projection.project(_snapshot["address"]), range_m, _sample_pixel)
 	_map.queue_redraw()
 
@@ -344,7 +381,7 @@ func _layout() -> void:
 	transform = Transform2D(0.0, Vector2.ONE * scale_factor, 0.0, Vector2.ZERO)
 	Layout.scale_fonts(_panel, text_scale)
 	# MapCanvas preserves square metric projection inside the available panel.
-	_map.custom_minimum_size = Vector2(width - 18, width - (42 if pixels.y < 680 else 18))
+	_map.custom_minimum_size = Vector2(width - 18, minf(width - 18, 152 if pixels.y < 680 else 192))
 	var chrome: float = _panel.get_combined_minimum_size().y - _map.custom_minimum_size.y
 	_map.custom_minimum_size.y = maxf(128.0, minf(_map.custom_minimum_size.y, pixels.y - bottom - top - chrome))
 	_panel.size = Vector2(width, 0)
