@@ -261,6 +261,7 @@ func _finish_loading() -> void:
 		_fail_loading("Die Ankunft konnte nicht gespeichert werden. " + saves.last_error)
 		return
 	loading = false
+	_loading_bar.indeterminate = false
 	_layer.hide()
 	if is_instance_valid(_player):
 		_player.process_mode = _player_mode
@@ -345,10 +346,12 @@ func back() -> void:
 func _show_pause(focus_name: String = "ResumeGame") -> void:
 	_pause_page = "pause"
 	_prepare_overlay()
-	Style.label(_content, "VOXELVERSE", 37, Style.ACCENT)
-	Style.label(_content, "Eine kurze Pause.", 26)
+	_wordmark(3)
+	var title := Style.label(_content, "Eine kurze Pause.", 25)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var slot_label := Style.paragraph(_content, get_node("/root/SaveGameService").slot_name, 19)
 	slot_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	slot_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_resume_focus = Style.button(_content, "Weiterspielen", resume, "ResumeGame", true)
 	Style.button(_content, "Einstellungen", _show_settings, "PauseSettings")
 	var help := HBoxContainer.new()
@@ -367,8 +370,15 @@ func _show_pause(focus_name: String = "ResumeGame") -> void:
 		Style.button(actions, "PT17_TRAVEL_CHOOSE", _show_travel, "TravelDestinations").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_TITLE", return_to_title, "ReturnToTitle").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_QUIT", request_quit, "QuitGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Style.paragraph(_content, "PT17_PAUSE_SAVE_HINT", 17)
-	_message = Style.paragraph(_content, "", 18)
+	for container: Container in [_content, help, actions]:
+		for child in container.get_children():
+			if child is Button:
+				child.custom_minimum_size.y = 48
+				child.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				child.add_theme_font_size_override("font_size", 19)
+	Style.paragraph(_content, "PT17_PAUSE_SAVE_HINT", 16)
+	_message = Style.paragraph(_content, "", 17)
+	_message.add_theme_color_override("font_color", Style.ACCENT)
 	_overlay.find_child(focus_name, true, false).grab_focus()
 
 func _show_settings() -> void:
@@ -504,13 +514,23 @@ func _show_loading(text: String) -> void:
 	_startup_trace.begin()
 	startup_phase_changed.emit(startup_diagnostics())
 	_prepare_overlay()
-	Style.label(_content, "VOXELVERSE", 37, Style.ACCENT)
+	_wordmark(5)
 	_loading_label = Style.paragraph(_content, text, 25)
+	_loading_label.add_theme_color_override("font_color", Style.TEXT)
+	_loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_loading_bar = ProgressBar.new()
 	_loading_bar.show_percentage = false
-	_loading_bar.custom_minimum_size.y = 8
+	_loading_bar.custom_minimum_size.y = 6
+	_loading_bar.indeterminate = true
 	_content.add_child(_loading_bar)
-	Style.paragraph(_content, "Deine Welt entsteht Schritt für Schritt.\nMit Esc erreichst du im Spiel jederzeit das Pausemenü.", 19)
+	var hint := Style.paragraph(_content, "Deine Welt entsteht Schritt für Schritt.\nMit Esc erreichst du im Spiel jederzeit das Pausemenü.", 17)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+func _wordmark(pitch: int) -> void:
+	var mark := preload("res://ui/frontend/title_mark.gd").new()
+	mark.custom_minimum_size = Vector2(pitch * 80, pitch * 12)
+	mark.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_content.add_child(mark)
 
 func startup_diagnostics() -> Dictionary:
 	return _startup_trace.snapshot()
@@ -540,20 +560,33 @@ func _prepare_overlay() -> void:
 		child.queue_free()
 	var dimmer := ColorRect.new()
 	dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dimmer.color = Color(0.025, 0.07, 0.085, 0.96 if loading else 0.9)
+	dimmer.color = Color(Style.INK, 1.0 if loading else 0.68)
 	dimmer.mouse_filter = Control.MOUSE_FILTER_STOP
 	_overlay.add_child(dimmer)
+	if loading:
+		var journey := preload("res://ui/frontend/travel_sky.gd").new()
+		dimmer.add_child(journey)
+		journey.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.add_child(center)
 	var panel := PanelContainer.new()
+	var frame := Style.box(Color("081a2bf2"), Color("547285"), 25)
+	frame.content_margin_top = 22
+	frame.content_margin_bottom = 19
+	frame.shadow_color = Color("020e1a58")
+	frame.shadow_size = 12
+	frame.shadow_offset = Vector2(0, 7)
+	frame.set_corner_radius_all(9)
+	panel.add_theme_stylebox_override("panel", frame)
 	center.add_child(panel)
 	_overlay_scroll = ScrollContainer.new()
 	_overlay_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_overlay_scroll.follow_focus = true
 	panel.add_child(_overlay_scroll)
 	_content = VBoxContainer.new()
+	_content.add_theme_constant_override("separation", 14 if loading else 10)
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_overlay_scroll.add_child(_content)
 	_content.minimum_size_changed.connect(_layout_overlay)

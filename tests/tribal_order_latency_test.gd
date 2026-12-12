@@ -32,6 +32,16 @@ func _run() -> void:
 	tribe.select_all()
 	var markers: Control = tribe.panel.get_node("VillageMarkers")
 	_expect(markers.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Order feedback intercepts gameplay clicks.")
+	# A label covered by the stock bar needs a new, visible click target.
+	markers._scale = tribe.panel._scale_factor
+	var bar := Rect2(18, 18, 430, 50)
+	markers._used.assign([bar])
+	var request := Rect2(180, 39, 130, 26)
+	var resolved: Rect2 = markers._place_tag(request, true)
+	_expect(resolved.has_area() and not resolved.intersects(bar), "A supply target is behind the stock bar.")
+	_expect(not markers._place_tag(request, false).has_area(), "Resident labels cover the stock bar.")
+	_expect(not markers._place_tag(Rect2(-300, 30, 90, 26), true).has_area(), "An offscreen resource keeps a hotspot.")
+	markers._used.clear()
 	var nodes: Array = tribe._visuals.get_children()
 	var batch: MultiMeshInstance3D = tribe._visuals.get_node_or_null("VillageSupplies")
 	_expect(batch != null and batch.multimesh.instance_count > 60, "Timber, stone and roots are not batched.")

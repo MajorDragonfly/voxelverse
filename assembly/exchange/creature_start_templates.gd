@@ -22,12 +22,12 @@ static func standard_form() -> Dictionary:
 	var creature := Creature.create_default()
 	creature.appearance = {
 		"base_color": "e26836", "accent_color": "6a2733", "belly_color": "ffdfa3",
-		"eye_color": "65d5bf", "horn_color": "ffeecc",
+		"eye_color": "195166", "horn_color": "ffeecc",
 		"skin_type": "fur", "skin_strength": 0.42, "skin_scale": 0.73,
 	}
 	var profile := [
-		Vector3(0.82, 0.86, 0.28), Vector3(1.09, 1.14, 0.31),
-		Vector3(0.79, 0.84, 0.10), Vector3(0.84, 0.89, 0.02),
+		Vector3(0.96, 0.96, 0.30), Vector3(1.17, 1.27, 0.34),
+		Vector3(0.77, 0.87, 0.11), Vector3(0.84, 0.89, 0.02),
 		Vector3(0.90, 0.98, 0.01), Vector3(0.85, 0.92, 0.02),
 		Vector3(0.53, 0.64, 0.04)]
 	for i in profile.size():
@@ -38,15 +38,21 @@ static func standard_form() -> Dictionary:
 		segment.y_offset = form.z
 	Creature.BaseBlueprint.add_part(creature, "legs_walker")
 	var ears := Creature.BaseBlueprint.add_part(creature, "ears_cat_pointed")
-	creature.parts[ears].scale = 1.10
+	creature.parts[ears].scale = 0.95
 	for part: Dictionary in creature.parts:
 		match part.category:
 			"legs":
-				part.scale = 0.94
+				part.scale = 0.95
+				part.shape_scale = Vector3(1.37, 0.76, 1.09)
 			"tail":
-				part.shape_scale = Vector3(1.72, 1.72, 0.97)
-				part.rotation = Vector3(-14, 8, 0)
-			"eyes": part.scale = 1.18
+				part.scale = 1.17
+				part.shape_scale = Vector3(2.15, 1.45, 1.15)
+				part.rotation = Vector3(-22, 18, 0)
+			"eyes":
+				part.scale = 1.19
+				part.shape_scale = Vector3(1.02, 1.10, 0.55)
+			"mouth":
+				part.shape_scale = Vector3(0.69, 0.76, 0.76)
 	Anatomy.reset_all_anchors(creature)
 	Connections.normalize(creature)
 	return creature

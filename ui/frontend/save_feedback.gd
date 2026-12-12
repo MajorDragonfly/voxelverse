@@ -43,7 +43,11 @@ func _ready() -> void:
 	hide()
 
 func _process(delta: float) -> void:
+	if _timer <= 0.0:
+		hide()
+		return
 	_timer = maxf(0.0, _timer - delta)
+	if _timer < 0.28: _panel.modulate.a = smoothstep(0.0, 0.28, _timer)
 	visible = _timer > 0.0 and _flow.can_pause() and not _flow.loading and (not get_tree().paused or _flow.pause_open)
 
 func _place_status() -> void:
@@ -74,7 +78,7 @@ func _started(_path: String) -> void:
 	_show_status(Text.text("FLOW_SAVING"), Style.MUTED, 30.0)
 
 func _saved(_path: String) -> void:
-	_show_status("✓ " + Text.text("FLOW_SAVED"), Style.ACCENT, 3.0)
+	_show_status("✓ " + Text.text("FLOW_SAVED"), Style.ACCENT, 3.0 if _flow.pause_open else 1.65)
 
 func _failed(_message: String) -> void:
 	_show_status(Text.text("FLOW_SAVE_FAILED"), Color("f2b09b"), 8.0)
@@ -84,6 +88,7 @@ func _show_status(message: String, color: Color, seconds: float) -> void:
 		_timer = 0.0
 		hide()
 		return
+	_panel.modulate.a = 1.0
 	_label.text = message
 	_label.add_theme_color_override("font_color", color)
 	_timer = seconds

@@ -155,6 +155,17 @@ func _new_game_menu() -> void:
 		_expect(menu._creature_template.design_id == "starter_dune", "New game did not retain chosen starting body")
 		_expect(menu._title_input.text == "Mein neues Abenteuer" and menu._seed_input.text == "18842", "Template selection lost adventure input")
 		await _capture("new-game-selected-de")
+		var reset: Button = menu.find_child("ResetStartingCreature", true, false)
+		_expect(reset.is_visible_in_tree(), "Chosen template has no way back to the default.")
+		await _click(reset)
+		_expect(menu._creature_template.is_empty() and not reset.visible and menu._template_summary.text == menu._template_text(),
+				"Reset left a stale selection or caption.")
+		_expect(menu._title_input.text == "Mein neues Abenteuer" and menu._seed_input.text == "18842", "Reset cleared the world settings.")
+		await _click(choose)
+		panel = menu._library_panel
+		await _click(panel.find_child("Template_2", true, false))
+		await _click(panel._use)
+		_expect(menu._creature_template.get("design_id") == "starter_dune", "Template cannot be reselected after resetting.")
 		var expected: Dictionary = _form(Starter.prepare(menu._creature_template, Creature.create_default()).blueprint)
 		var flow: Node = root.get_node("SessionFlow")
 		var launched: Array[bool] = [false]

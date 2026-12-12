@@ -45,16 +45,22 @@ static func build_skin(blueprint: Dictionary) -> ArrayMesh:
 
 
 # Resolve shared libraries and editor defaults before handing data to a worker.
+static func coat_strength(blueprint: Dictionary) -> float:
+	var appearance: Dictionary = blueprint.get("appearance", {})
+	if appearance.get("skin_type") != "fur" or Blueprint.get_paint_part_id(blueprint) != "paint_plain": return 0.0
+	return Blueprint.get_paint_intensity(blueprint) * smoothstep(0.0, 0.42, float(appearance.get("skin_strength", 0.65)))
+
+
 static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	var palette: Array[Color] = colors(blueprint)
 	var pattern: String = str(Parts.get_part(Blueprint.get_paint_part_id(blueprint)).get("pattern", "plain"))
 	# These depend only on the blueprint, not on each sculpted row/cell.
 	var belly_color: Color = SkinStyle.color(blueprint, "belly_color", palette[0].lightened(0.26))
 	var paint_intensity: float = Blueprint.get_paint_intensity(blueprint)
-	var appearance: Dictionary = blueprint.get("appearance", {})
-	if pattern == "plain" and appearance.get("skin_type") == "fur":
+	var coat := coat_strength(blueprint)
+	if coat > 0.0:
 		pattern = "mantle"
-		paint_intensity *= smoothstep(0.0, 0.42, float(appearance.get("skin_strength", 0.65)))
+		paint_intensity = coat
 	var scale: float = Blueprint.get_body_scale(blueprint)
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * scale
 	var length: float = shape.z * Spine.get_body_length_scale(blueprint)

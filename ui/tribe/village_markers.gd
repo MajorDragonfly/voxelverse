@@ -82,6 +82,15 @@ func _draw() -> void:
 	_hotspots.clear()
 	if not is_instance_valid(_camera) or not controller._active or not is_instance_valid(controller._visuals): return
 	_used.clear()
+	# All marker coordinates are in physical pixels, just like dock bounds.
+	# Reserve the live panels before issuing any order hit targets.
+	for owner: Node in get_tree().get_nodes_in_group(&"hud_top_dock"):
+		_used.append_array(owner.hud_top_rects())
+	for owner: Node in get_tree().get_nodes_in_group(&"hud_bottom_dock"):
+		_used.append_array(owner.hud_bottom_rects())
+	var map := get_tree().get_first_node_in_group(&"minimap_hud")
+	if map != null and is_instance_valid(map._panel) and map._panel.is_visible_in_tree():
+		_used.append(Layout.physical_rect(map._panel))
 	if feedback_time > 0.0:
 		for id in route_ids: _route(id)
 	var receipt_y := 0.0
@@ -104,8 +113,14 @@ func _draw() -> void:
 		var tag := location - Vector2(0, 20 if deposit else 30)
 		_tag(tag, label.text, icon, tone, false, deposit)
 		if deposit and _hotspots.has(icon):
-			var base: Vector2 = tag + Vector2.DOWN * (_font_size * 0.5 + 6)
-			draw_colored_polygon(PackedVector2Array([base + Vector2(-4, 0), base + Vector2(4, 0), base + Vector2(0, 5)]), tone)
+			var actual: Rect2 = _hotspots[icon]
+			var center := actual.get_center() / _scale
+			var edge := actual.size * 0.5 / _scale
+			var aim := location + Vector2(0, 18)
+			var direction := (aim - center).normalized()
+			var base := center + direction / maxf(absf(direction.x) / edge.x, absf(direction.y) / edge.y)
+			var wing := direction.orthogonal() * 4
+			draw_colored_polygon(PackedVector2Array([base - wing, base + wing, base + direction * 5]), tone)
 	if not _hotspots.is_empty() and get_viewport().gui_get_hovered_control() == null:
 		var action := order_at(get_viewport().get_mouse_position())
 		if not action.is_empty():
@@ -138,10 +153,8 @@ func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bo
 	var left: int = extent + 5 if extent else 0
 	var length: float = font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
 	var area := Vector2(ceilf(length) + left + 16, pixels + (8 if small else 12))
-	var rect := Rect2((center - area * 0.5).round(), area)
-	if not Rect2(Vector2.ZERO, get_viewport_rect().size / _scale).intersects(rect): return
-	for taken in _used:
-		if taken.intersects(rect.grow(2.0)): return
+	var rect := _place_tag(Rect2((center - area * 0.5).round(), area), hotspot)
+	if not rect.has_area(): return
 	_used.append(rect)
 	if hotspot: _hotspots[icon] = Rect2(rect.position * _scale, rect.size * _scale)
 	draw_style_box(_card, rect)
@@ -150,6 +163,29 @@ func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bo
 		draw_texture_rect(sprite, Rect2(rect.position + Vector2(8, 4), Vector2.ONE * extent), false)
 	var baseline: float = roundf(rect.get_center().y + (font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5)
 	draw_string(font, Vector2(rect.position.x + left + 8, baseline), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, tint if small or icon == "tribe" else PAPER)
+
+func _place_tag(wanted: Rect2, interactive: bool) -> Rect2:
+	var screen := Rect2(Vector2.ZERO, get_viewport_rect().size / _scale).grow(-4.0)
+	if not screen.has_point(wanted.get_center() + Vector2(0, 36 if interactive else 0)): return Rect2()
+	# Preserve the nearest label first. Flank a deposit if its normal
+	# nameplate would be under a dock. Hidden labels never receive clicks.
+	var side := wanted.size.x * 0.5 + 33.0
+	for i in (5 if interactive else 1):
+		var rect := wanted
+		match i:
+			1: rect.position.y += 14.0
+			2: rect.position += Vector2(side, 40.0)
+			3: rect.position += Vector2(-side, 40.0)
+			4: rect.position.y += 96.0
+		if not screen.encloses(rect): continue
+		var fits := true
+		var reserve := rect.grow(5.0)
+		for taken in _used:
+			if taken.intersects(reserve):
+				fits = false
+				break
+		if fits: return rect
+	return Rect2()
 
 func _route(id: String) -> void:
 	var actor: CharacterBody3D = controller.actors.get(id)

@@ -10,6 +10,7 @@ const TribalPlaytest = preload("res://ui/frontend/tribal_playtest.gd")
 var _creature_template: Dictionary = {}
 var _creature_template_builtin: bool = false
 var _template_summary: Label
+var _reset_template: Button
 var _library_panel: Control
 var _body: VBoxContainer
 var _flow: Node
@@ -113,7 +114,7 @@ func _layout() -> void:
 	_menu_scroll.size = Vector2(width, maxf(120.0, size.y - _menu_scroll.position.y - 82.0))
 	_planet_art.visible = true
 	_footer.position = Vector2(inset, size.y - 41.0)
-	_keys.position = Vector2(maxf(inset, size.x - inset - 340.0), size.y - 41.0)
+	_keys.position = Vector2(maxf(inset, size.x - inset - _keys.get_combined_minimum_size().x), size.y - 41.0)
 	_keys.visible = size.x > 1000.0
 	queue_redraw()
 
@@ -247,7 +248,19 @@ func _show_new() -> void:
 		field.add_theme_color_override("font_placeholder_color", Color("98b6c8"))
 	_template_summary = Style.paragraph(_body, _template_text(), 16)
 	_template_summary.name = "StartingCreatureSummary"
-	_action(_body, "BP_CHOOSE_START", _choose_start_template, "ChooseStartingCreature", "creature", false, true)
+	var templates := HBoxContainer.new()
+	templates.add_theme_constant_override("separation", 10)
+	_body.add_child(templates)
+	var choose := _action(templates, "BP_CHOOSE_START", _choose_start_template, "ChooseStartingCreature", "creature", false, true)
+	choose.size_flags_stretch_ratio = 1.8
+	_reset_template = _action(templates, "SAVE_FILTER_RESET", func() -> void:
+		_creature_template = {}
+		_creature_template_builtin = false
+		_template_summary.text = _template_text()
+		_reset_template.hide()
+		choose.grab_focus(), "ResetStartingCreature", "back", false, true)
+	_reset_template.visible = not _creature_template.is_empty()
+	_reset_template.tooltip_text = Text.text("BP_DEFAULT_START")
 	_action(_body, "DEMO_ROUTE_OPTION", _begin.bind(true), "BeginCreatureExpedition", "route", false, true)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
@@ -292,6 +305,7 @@ func _choose_start_template() -> void:
 		_creature_template = package.duplicate(true)
 		_creature_template_builtin = _library_panel._entry().builtin
 		_template_summary.text = _template_text()
+		_reset_template.show()
 		_library_panel._close())
 	_library_panel.closed.connect(func(): _library_panel = null)
 	add_child(_library_panel)
@@ -337,7 +351,9 @@ static func _phase(value: int) -> String:
 	return Text.text(["Kreatur", "Stamm", "Antike / Mittelalter", "Weltmacht", "Weltraum", "Multiversum"][clampi(value, 0, 5)])
 
 func _language_changed(_locale: String) -> void:
-	if _page == "new" and is_instance_valid(_template_summary): _template_summary.text = _template_text()
+	if _page == "new" and is_instance_valid(_template_summary):
+		_template_summary.text = _template_text()
+		_reset_template.tooltip_text = Text.text("BP_DEFAULT_START")
 	if _page == "help" and is_instance_valid(_help_text):
 		_help_text.text = _flow.controls_text()
 	if _page == "home" and is_instance_valid(_latest_summary) and not _latest.is_empty():

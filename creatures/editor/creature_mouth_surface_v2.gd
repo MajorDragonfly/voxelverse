@@ -32,11 +32,12 @@ static func articulation(id: String) -> Array[Dictionary]:
 		"degrees": -25.0 if id != "mouth_octopus_beak" else -18.0}]
 
 
-static func meshes(id: String, skin: Color, accent: Color, horn: Color, shape: Vector3 = Vector3.ONE, side: float = 1.0) -> Array[ArrayMesh]:
+static func meshes(id: String, skin: Color, accent: Color, horn: Color, shape: Vector3 = Vector3.ONE, side: float = 1.0, coat: float = 0.0) -> Array[ArrayMesh]:
 	var p: Dictionary = profile(id)
 	if p.is_empty() or not shape.is_finite() or shape.x < 0.4 or shape.y < 0.4 or shape.z < 0.4 or shape.x > 2.5 or shape.y > 2.5 or shape.z > 2.5: return []
 	var reflected: bool = side < 0
-	var key: String = "%s:%s:%s:%s:%s:%s" % [id, skin, accent, horn, shape, reflected]
+	var key: String = "%s:%s:%s:%s:%s:%s:%s" % [id, skin, accent, horn, shape, reflected, coat]
+	if coat > 0.0 and id == "mouth_grazer": p.nose_color = skin.lerp(Color("211f2b"), coat)
 	if _cache.has(key): return _cache[key]
 	var low := Vector3(-p.width * 0.58, -0.35, -p.length - 0.08) * shape
 	var high := Vector3(p.width * 0.58, p.height + 0.12, 0.15) * shape
@@ -85,6 +86,10 @@ static func _sample(v: Vector3, p: Dictionary, jaw: int, skin: Color, accent: Co
 		if inside and v.y >= -0.015 and v.y <= height:
 			color = horn if kind == "beak" else skin
 			if v.y < 0.006: color = interior
+			# Pigment follows the grazer's existing voxels. Its jaw, sockets,
+			# diet and articulation stay the same as the unpainted part.
+			elif t > 0.80 and p.has("nose_color") and v.y > p.height * 0.14 and absf(v.x) < p.width * (0.12 + 0.12 * v.y / p.height):
+				color = p.nose_color
 		# The throat joins the root to the upper jaw, behind the open slit.
 		if v.z > 0.055 and v.z < 0.115 and absf(v.x) < p.width * 0.37 and v.y > -0.11 and v.y < 0.04: color = interior
 		if kind in ["predator", "canine", "crocodile", "feline", "bear"]:
