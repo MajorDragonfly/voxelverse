@@ -213,6 +213,9 @@ func _matrix(phase: String) -> void:
 						if vitals != null and vitals.is_visible_in_tree():
 							_expect(not weather_rect.intersects(_physical(vitals)), "Forecast covers survival values: " + name)
 				if phase == "tribe":
+					var heading: Label = tribe.panel._compact_title
+					var title_width: float = heading.get_theme_font("font").get_string_size(heading.text, HORIZONTAL_ALIGNMENT_LEFT, -1, heading.get_theme_font_size("font_size")).x
+					_expect(heading.is_visible_in_tree() and heading.size.x >= title_width, "Village heading clipped: %s (%s / %s)" % [name, title_width, heading.size.x])
 					occupied.append(_physical(tribe.panel._hud))
 					occupied.append(_physical(tribe.panel._top_bar))
 					await _click(tribe.panel._residents.get_child(0))

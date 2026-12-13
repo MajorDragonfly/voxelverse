@@ -466,6 +466,11 @@ func _layout() -> void:
 	var minimap := get_tree().get_first_node_in_group(&"minimap_hud")
 	var reserve: float = minimap.reserved_width() if minimap != null else 0.0
 	var hud_width: float = minf(660.0, maxf(viewport_size.x - 36 - reserve, 280.0))
+	# Reserve a whole line for the action heading or resident name. Decide from
+	# the available width, independent of the current translation's minimum size.
+	var short_selection := hud_width < 390.0 * font_scale
+	_select_all.text = Text.text("TRIBE_SELECT_ALL_SHORT" if short_selection else "TRIBE_SELECT_ALL")
+	_select_all.tooltip_text = ("0   " if _quick.visible else "") + Text.text("TRIBE_SELECT_ALL") if short_selection or _quick.visible else ""
 	# Resident captions must wrap against this layout's responsive width.
 	# Using the previous HUD width in refresh() changes their row height on
 	# the next village tick, moving an action after it was scrolled into view.
@@ -659,7 +664,6 @@ func refresh() -> void:
 		# synchronously when expanded instead of rebuilding five times a second.
 		_resident_detail.refresh(data, controller.selected, controller.actors)
 		_quick.refresh(data)
-		_select_all.tooltip_text = "0   " + Text.text("TRIBE_SELECT_ALL")
 		_compact_title.text = _resident_name.text if _resident_detail.visible else "%d / %d  ·  %s" % [controller.selected.size(), data.members.size(), Text.text("TRIBE_ACTIONS_TITLE")]
 		_compact_title.tooltip_text = _resident_activity.text if _resident_detail.visible else ""
 		if controller.gathering_pending:
@@ -669,7 +673,6 @@ func refresh() -> void:
 			_compact_title.tooltip_text = _feedback.result.text
 		_layout()
 		return
-	_select_all.tooltip_text = ""
 	_compact_title.text = Text.text("TRIBE_ACTIONS_TITLE")
 	_compact_title.tooltip_text = ""
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)

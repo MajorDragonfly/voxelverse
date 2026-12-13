@@ -91,6 +91,11 @@ func _starter(saves: Node) -> void:
 		_expect(progression.is_part_unlocked(piece.part_id), "Start form equipped a locked part: " + str(piece.part_id))
 		if piece.part_id == "ears_cat_pointed": ears = true
 	_expect(ears and progression.get_unlocked_part_ids() == Starter.unlocked_parts(), "Authored ears or starter unlocks changed")
+	var exported_starter := Package.export_blueprint(starter)
+	_expect(exported_starter.ok, "The campaign's own form cannot be exported")
+	if exported_starter.ok:
+		var reopened := Starter.prepare(JSON.parse_string(JSON.stringify(exported_starter.package)), Creature.create_default())
+		_expect(reopened.ok, "The exported campaign form cannot be used with starting unlocks")
 	var original_bytes: String = FileAccess.get_file_as_string(original_slot)
 	var before_campaign: Dictionary = state.export_state()
 	var before_progression: Dictionary = progression.export_state()
