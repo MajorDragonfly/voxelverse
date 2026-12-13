@@ -1,0 +1,157 @@
+extends Control
+## A non-interactive field prompt. Targeting, gestures and social state stay
+## with the player and animal. Unknown species are never identified here.
+const Layout = preload("res://ui/hud_layout.gd")
+const Text = preload("res://core/localization/ui_text.gd")
+const InputPrefs = preload("res://core/input_preferences.gd")
+const MOODS := {"vorsichtig": "CAUTIOUS", "neugierig": "CURIOUS", "zurückhaltend": "SHY"}
+const ACTIONS := ["OBSERVE", "APPROACH", "ANSWER"]
+const INK := Color("fbf6e5")
+const GOLD := Color("ffce7e")
+const CORAL := Color("ff917c")
+const DARK := Color("0d2635")
+const REST := Color("395061")
+var _background := Layout.surface(0)
+var _badge := Layout.pill(Layout.MINT)
+var _view := {}
+var _scale := 1.0
+
+func _ready() -> void:
+	name = "BehaviorActions"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_to_group(&"hud_world_mask")
+	hide()
+
+static func _caption(id: String) -> String:
+	return Text.text("ENCOUNTER_PROMPT_" + id)
+
+static func describe(data: Dictionary, status: Dictionary, context: Dictionary) -> Dictionary:
+	var view := {"label": "", "action": "", "key": "", "extra": "", "tint": Layout.MINT, "trust": -1}
+	if data.is_empty(): return view
+	view.trust = clampi(roundi(data.trust), 0, 100)
+	view.label = _caption(str(data.relation).to_upper())
+	if data.relation == "hostile" or data.player_harmed:
+		view.tint = CORAL
+		view.action = _caption("GIVE_SPACE")
+	elif data.need_origin in ["environment", "third_party"] and float(data.health_ratio) < 1.0:
+		view.label += " · " + _caption("WOUNDED")
+		view.tint = GOLD
+		if context.far: view.action = _caption("CLOSER")
+		elif context.healing: view.action = _caption("WAIT")
+		elif context.hungry: view.action = _caption("HUNGRY")
+		else:
+			view.key = "H"
+			view.action = _caption("FOOD")
+	elif data.relation == "ally":
+		if context.far: view.action = _caption("CLOSER")
+		elif context.threat or context.greeting: view.action = _caption("WAIT")
+		else:
+			view.key = InputPrefs.binding_label("primary_action")
+			view.action = _caption("GREET")
+	else:
+		view.label += " · " + _caption(MOODS[status.temperament])
+		if not status.ready:
+			view.action = _caption("WAIT") + "  " + str(ceili(float(status.response_remaining))) + " s"
+			view.tint = GOLD
+		elif context.threat:
+			view.action = _caption("CALM")
+			view.tint = GOLD
+		else:
+			view.key = "Shift + F" if status.playful else "F"
+			view.action = _caption("PLAY" if status.playful else ACTIONS[mini(status.step, 2)])
+			if status.step == 1 and status.temperament == "neugierig":
+				view.extra = _caption("INVITE")
+	return view
+
+func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, context: Dictionary = {}) -> void:
+	if data.is_empty() and stamina >= 100.0:
+		hide()
+		return
+	var next := describe(data,status,context)
+	next.stamina = clampi(floori(stamina),0,100)
+	next.energy_label = _caption("STAMINA")
+	next.progress = Text.format_text("ENCOUNTER_PROMPT_TRUST", {"amount": next.trust})
+	var changed := next != _view
+	if changed:
+		_view = next
+		_badge.bg_color = _view.tint
+		_background.border_color = Color(_view.tint, 0.47)
+	var last_scale := _scale
+	_fit()
+	if changed or not is_equal_approx(last_scale, _scale): queue_redraw()
+	show()
+
+func _fit() -> void:
+	var screen := Layout.screen_size(self)
+	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
+	if _view.stamina < 100: height += 23.0 if height else 33.0
+	var width := 220.0 if _view.trust < 0 else 320.0
+	var desired := Layout.text_scale(self)
+	var bottom := screen.y - 62.0 * desired
+	var left := Layout.MARGIN
+	var right := screen.x - Layout.MARGIN
+	# Tutorial and minimap own their measured rectangles, including on
+	# small windows and after a text-size change.
+	for other: Control in get_tree().get_nodes_in_group(&"hud_world_mask"):
+		if other == self or not other.is_visible_in_tree(): continue
+		var r := Layout.physical_rect(other)
+		if r.position.y >= bottom or r.end.y <= bottom - height * desired: continue
+		if r.end.x < screen.x * 0.5: left = maxf(left, r.end.x + Layout.GAP)
+		elif r.position.x > screen.x * 0.5: right = minf(right, r.position.x - Layout.GAP)
+	var span := right - left
+	if span < 204.0:
+		left = Layout.MARGIN
+		right = screen.x - Layout.MARGIN
+		bottom = screen.y * 0.46
+		span = right - left
+	_scale = clampf(span / width, 0.61, desired)
+	var box := Vector2(width, height) * _scale
+	var x := clampf((screen.x - box.x) * 0.5, left, maxf(left, right - box.x))
+	Layout.place(self,Rect2(Vector2(roundf(x),roundf(bottom - box.y)),box))
+
+func _line(value: String, x: float, y: float, pixels: int, color: Color, width: float, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	var font := get_theme_default_font()
+	var px := maxi(9,roundi(pixels * _scale))
+	while px > 9 and font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x > width * _scale:
+		px -= 1
+	var baseline := y * _scale + (font.get_ascent(px) - font.get_descent(px)) * 0.5
+	draw_string(font, Vector2(roundf(x*_scale),roundf(baseline)), value,align,width*_scale,px,color)
+
+func _action(key: String, caption: String, y: float) -> void:
+	var start := 15.0
+	if not key.is_empty():
+		var extent := clampf(get_theme_default_font().get_string_size(key,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x + 14,25,100)
+		draw_style_box(_badge, Rect2(Vector2(14,y-10)*_scale, Vector2(extent,21)*_scale))
+		_line(key,14,y,13,DARK,extent,HORIZONTAL_ALIGNMENT_CENTER)
+		start = 23.0 + extent
+	_line(caption,start,y,15,INK,306.0-start)
+
+func _draw() -> void:
+	if _view.is_empty(): return
+	draw_style_box(_background,Rect2(Vector2.ZERO,size))
+	if _view.trust >= 0:
+		var tint: Color = _view.tint
+		draw_circle(Vector2(20,19)*_scale,4.0*_scale,tint)
+		for p: Vector2 in [Vector2(14,14), Vector2(20,11), Vector2(26,14)]:
+			draw_circle(p*_scale,2.1*_scale,tint)
+		_line(_view.label,34,16,13,tint,146)
+		_line(_view.progress,180,16,13,INK,126,HORIZONTAL_ALIGNMENT_RIGHT)
+		# Two notches match the actual social thresholds (35, 70).
+		var previous := 0.0
+		for edge: float in preload("res://creatures/behavior/creature_social_component.gd").SOCIAL_TRUST:
+			var bar := Rect2(Vector2(14+2.94*previous,28)*_scale,Vector2((edge-previous)*2.94-2,3)*_scale)
+			draw_rect(bar,REST)
+			bar.size.x *= clampf((_view.trust - previous)/(edge-previous),0.0,1.0)
+			if bar.size.x > 0.0: draw_rect(bar,tint)
+			previous = edge
+		_action(_view.key,_view.action,46)
+		if _view.extra: _action("Shift + F",_view.extra,71)
+	if _view.stamina < 100:
+		var width := size.x / _scale
+		var y := size.y / _scale - 16.0
+		_line(_view.energy_label,14,y,12,GOLD,69)
+		var bar := Rect2(Vector2(86,y-2)*_scale,Vector2(width-139,5)*_scale)
+		draw_rect(bar,REST)
+		bar.size.x *= _view.stamina / 100.0
+		if bar.size.x > 0.0: draw_rect(bar,GOLD)
+		_line(str(_view.stamina),width-47,y,12,INK,33,HORIZONTAL_ALIGNMENT_RIGHT)

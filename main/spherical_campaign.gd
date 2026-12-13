@@ -94,7 +94,9 @@ func _ready() -> void:
 	if not body.has("home_group"): nest_address.height = terrain.surface.sample(nest_address).height + 0.02
 	adapter.bind(str(body.id) + ":nest", nest, nest_address)
 	if terrain.presentation != null:
-		nest.add_child(preload("res://world/surface/visuals/home_meadow.gd").new())
+		var meadow := preload("res://world/surface/visuals/home_meadow.gd").new()
+		meadow.walker = player
+		nest.add_child(meadow)
 	flora = preload("res://world/surface/surface_ecosystem.gd").new()
 	flora.adapter = adapter
 	flora.player = player
@@ -111,6 +113,11 @@ func _ready() -> void:
 	population.player = player
 	population.descriptor = Surface.descriptor(body)
 	add_child(population)
+	if terrain.presentation != null and terrain.surface.body.kind == "planet":
+		var verge := preload("res://world/surface/visuals/wild_verge.gd").new()
+		verge.name = "WildVerge"
+		verge.configure(adapter, player, nest, _atmosphere.sun)
+		add_child(verge)
 	var ecology := preload("res://world/surface/campaign_ecology.gd").new()
 	ecology.population = population
 	add_child(ecology)

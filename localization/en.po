@@ -4341,6 +4341,69 @@ msgstr "Dairy pen · 4 wood / 2 fibre"
 msgid "HUSBANDRY_BUILD_LAYING"
 msgstr "Laying site · 4 wood / 2 fibre"
 
+msgid "ENCOUNTER_PROMPT_WILD"
+msgstr "Wild"
+
+msgid "ENCOUNTER_PROMPT_ALLY"
+msgstr "Friend"
+
+msgid "ENCOUNTER_PROMPT_HOSTILE"
+msgstr "Hostile"
+
+msgid "ENCOUNTER_PROMPT_WOUNDED"
+msgstr "Injured"
+
+msgid "ENCOUNTER_PROMPT_CAUTIOUS"
+msgstr "Cautious"
+
+msgid "ENCOUNTER_PROMPT_SHY"
+msgstr "Shy"
+
+msgid "ENCOUNTER_PROMPT_CURIOUS"
+msgstr "Curious"
+
+msgid "ENCOUNTER_PROMPT_TRUST"
+msgstr "Trust {amount}%"
+
+msgid "ENCOUNTER_PROMPT_STAMINA"
+msgstr "Stamina"
+
+msgid "ENCOUNTER_PROMPT_OBSERVE"
+msgstr "Watch quietly"
+
+msgid "ENCOUNTER_PROMPT_APPROACH"
+msgstr "Move closer slowly"
+
+msgid "ENCOUNTER_PROMPT_ANSWER"
+msgstr "Respond to the animal"
+
+msgid "ENCOUNTER_PROMPT_PLAY"
+msgstr "Play along"
+
+msgid "ENCOUNTER_PROMPT_INVITE"
+msgstr "Invite to play"
+
+msgid "ENCOUNTER_PROMPT_WAIT"
+msgstr "Wait for a response"
+
+msgid "ENCOUNTER_PROMPT_GIVE_SPACE"
+msgstr "Give it space"
+
+msgid "ENCOUNTER_PROMPT_CALM"
+msgstr "Let it calm down"
+
+msgid "ENCOUNTER_PROMPT_FOOD"
+msgstr "Share food"
+
+msgid "ENCOUNTER_PROMPT_CLOSER"
+msgstr "Move closer"
+
+msgid "ENCOUNTER_PROMPT_HUNGRY"
+msgstr "Eat something first"
+
+msgid "ENCOUNTER_PROMPT_GREET"
+msgstr "Greet"
+
 msgid "EXPRESSION_GREET_HINT"
 msgstr "{key} · Greet (move closer)"
 
@@ -8831,6 +8894,33 @@ msgstr "Smelter"
 
 msgid "M8_SMELT_HINT"
 msgstr "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+
+msgid "TRIBE_ORDER_WIND_GENERATOR"
+msgstr "Build wind generator"
+
+msgid "TRIBE_ACTIVITY_WIND_GENERATOR"
+msgstr "builds the wind generator"
+
+msgid "TRIBE_PROJECT_WIND_GENERATOR"
+msgstr "Wind generator"
+
+msgid "M8_ENERGY_HINT"
+msgstr "Costs 4 wood, 4 stone and 2 metal. Run this village’s smelter on wind power for 30 seconds."
+
+msgid "M8_WIND_PROGRESS"
+msgstr "Wind power · {seconds}/{goal} s"
+
+msgid "M8_WIND_READY"
+msgstr "Wind power · Goal reached"
+
+msgid "M8_WIND_METER"
+msgstr "Smelter · {seconds} s on wind power\nGenerated {output} · Used {used}"
+
+msgid "M8_WIND_GOAL"
+msgstr "Wind power · {seconds}/{goal} s at the smelter · Generated {output} · Used {used}"
+
+msgid "M8_WIND_USE"
+msgstr "Select one resident and smelt 12 ore. Only work at the furnace counts."
 
 msgid "FLOW_RELEASE_CURSOR"
 msgstr "Free cursor"

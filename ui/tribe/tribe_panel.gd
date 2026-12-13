@@ -13,7 +13,7 @@ const ORDER_SYMBOLS := {
 	"feed": "food", "wait": "pause", "resume": "play", "water": "water",
 	"provision": "food", "drink": "water", "well": "water", "forester": "wood",
 	"quarry": "stone", "fiberbed": "leaf", "fiber": "fiber", "milk": "milk",
-	"ore": "stone", "mine": "stone", "smelter": "tools", "smelt": "tools",
+	"ore": "stone", "mine": "stone", "smelter": "tools", "smelt": "tools", "wind_generator": "route",
 	"pen": "house", "laying_site": "nest", "tend": "creature", "eggs": "egg",
 }
 const Economy = preload("res://world/tribe/village_economy.gd")
@@ -345,7 +345,7 @@ func _build() -> void:
 	_buttons["cultivate"].tooltip_text = Text.text("FIELD_HINT")
 	var workplaces := HFlowContainer.new()
 	_work_page.add_child(workplaces)
-	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "mine", "smelter", "fiber", "milk", "ore", "smelt"]
+	var station_titles: Array = ["well", "forester", "quarry", "fiberbed", "mine", "smelter", "wind_generator", "fiber", "milk", "ore", "smelt"]
 	for order: String in station_titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
@@ -791,20 +791,25 @@ func refresh() -> void:
 	_buttons["ore"].visible = int(get_node("/root/GameState").current_phase) == 2
 	_buttons["smelter"].visible = int(get_node("/root/GameState").current_phase) == 2
 	_buttons["smelt"].visible = int(get_node("/root/GameState").current_phase) == 2
+	_buttons["wind_generator"].visible = int(get_node("/root/GameState").current_phase) == 2
 	if not ore_available:
+		_buttons["wind_generator"].text = Presentation.order_title(Economy.Energy.SOURCE)
 		_buttons["mine"].disabled = true
 		_buttons["ore"].disabled = true
 		_buttons["smelter"].disabled = true
 		_buttons["smelt"].disabled = true
+		_buttons["wind_generator"].disabled = true
 		_buttons["mine"].tooltip_text = Text.text("M8_MINE_LOCKED")
 		_buttons["ore"].tooltip_text = Text.text("M8_MINE_LOCKED")
 		_buttons["smelter"].tooltip_text = Text.text("M8_MINE_LOCKED")
 		_buttons["smelt"].tooltip_text = Text.text("M8_MINE_LOCKED")
+		_buttons["wind_generator"].tooltip_text = Text.text("M8_MINE_LOCKED")
 	else:
 		_buttons["mine"].tooltip_text = Text.text("TRIBE_STATION_HINT")
 		_buttons["ore"].tooltip_text = Text.text("TRIBE_TRANSPORT_HINT")
 		_buttons["smelter"].tooltip_text = Text.text("TRIBE_STATION_HINT")
 		_buttons["smelt"].tooltip_text = Text.text("M8_SMELT_HINT")
+		_refresh_energy(data)
 		_buttons["smelt"].disabled = _buttons["smelt"].disabled or data.economy.stations.get("smelter", {}).is_empty() or not data.economy.industry.batch.is_empty() or int(data.stock.ore) < 12 or int(data.stock.metal) > 42 or controller.selected.size() != 1
 	_workplaces.refresh(data)
 	_buttons["milk"].visible = not data["economy"]["receipts"].is_empty()
@@ -816,6 +821,19 @@ func refresh() -> void:
 		_neighbors.refresh()
 	_feedback.refresh()
 	_layout()
+
+func _refresh_energy(data: Dictionary) -> void:
+	var button: Button = _buttons[Economy.Energy.SOURCE]
+	if not data.economy.stations.has(Economy.Energy.SOURCE):
+		button.text = Presentation.order_title(Economy.Energy.SOURCE)
+		button.tooltip_text = Text.text("M8_ENERGY_HINT")
+		return
+	var power := Economy.Energy.progress(data)
+	var values := {"goal": int(Economy.Energy.REQUIRED_SECONDS), "seconds": floori(power.powered_seconds)}
+	button.text = Text.text("M8_WIND_READY") if power.met else Text.format_text("M8_WIND_PROGRESS", values)
+	button.tooltip_text = Presentation.power_meter(power)
+	_buttons["smelt"].tooltip_text += "\n" + button.tooltip_text
+	if not power.met: button.tooltip_text += "\n" + Text.text("M8_WIND_USE")
 
 func _refresh_stock(data: Dictionary) -> void:
 	var stock: Dictionary = data["stock"]

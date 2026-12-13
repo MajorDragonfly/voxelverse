@@ -52,6 +52,7 @@ func _run() -> void:
 	legacy.economy.schema = 9
 	legacy.stock.erase("metal")
 	legacy.economy.erase("industry")
+	legacy.economy.erase("energy")
 	var loose: Dictionary = LocalSources.candidate(legacy.anchor, 0, 0)
 	_expect(LocalSources.admit(legacy, loose), "Economy 9 could not admit its saved local source")
 	_expect(not Areas.create(legacy, legacy.anchor, 2.0, "wood").is_empty(), "Economy 9 could not create its saved gathering area")
@@ -61,6 +62,7 @@ func _run() -> void:
 	legacy_before.economy.schema = Tribe.Economy.SCHEMA
 	legacy_before.stock.metal = 0
 	Industry.install(legacy_before.economy)
+	Tribe.Economy.Energy.install(legacy_before.economy)
 	_expect(legacy == legacy_before, "Smelting migration invented metal, work or identities")
 
 	for kind: String in {"wood": 18, "stone": 13}:

@@ -32,6 +32,7 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 	before.stock = data.stock.duplicate()
 	before.economy = data.economy.duplicate()
 	if data.economy.has("industry"): before.economy.industry = data.economy.industry.duplicate(true)
+	if data.economy.has("energy"): before.economy.energy = data.economy.energy.duplicate(true)
 	if data.economy.has(Economy.LocalSources.FIELD):
 		before.economy[Economy.LocalSources.FIELD] = data.economy[Economy.LocalSources.FIELD].duplicate(true)
 	if member.get("resource_area_id", "") != "":

@@ -42,6 +42,10 @@ func _run() -> void:
 	if selected.size() != 3: await _finish_local(); return
 	var wood: Dictionary = Sources.get_source(data, selected.wood.id)
 	var flint: Dictionary = Sources.get_source(data, selected.flint.id)
+	if wood.is_empty() or flint.is_empty():
+		_expect(false, "Admitted sources are missing from the current village economy.")
+		await _finish_local()
+		return
 	var before: Dictionary = data.duplicate(true)
 	_expect(Sources.admit(data, selected.wood) and data == before, "Repeated prop created another source/unit.")
 	_corrupt_local(body, campaign, wood.id)
@@ -103,6 +107,7 @@ func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	_strip_ore_contract(old)
 	old.stock.erase("metal")
 	old.economy.erase("industry")
+	old.economy.erase("energy")
 	old.stock.erase("flint")
 	old.deposits.wood.remaining -= 1
 	old.members[1].merge({"cargo": "wood", "cargo_source_id": old.deposits.wood.id, "order": "wait", "paused_order": "wood", "stage": "return"}, true)
@@ -115,6 +120,7 @@ func _migration_local(body: Dictionary, campaign: Dictionary) -> void:
 	Tribe.Economy.MedievalTechnology.install(expected.economy)
 	expected.stock.metal = 0
 	Tribe.Economy.Industry.install(expected.economy)
+	Tribe.Economy.Energy.install(expected.economy)
 	_expect(old == expected and not Tribe.upgrade(old) and not old.economy.has(Sources.FIELD), "Migration changed old sources/amounts or admitted decoration.")
 
 func _overlap_local(data: Dictionary, source: Dictionary) -> void:

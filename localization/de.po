@@ -4341,6 +4341,69 @@ msgstr "Milchtierplatz · 4 Holz / 2 Fasern"
 msgid "HUSBANDRY_BUILD_LAYING"
 msgstr "Legestelle · 4 Holz / 2 Fasern"
 
+msgid "ENCOUNTER_PROMPT_WILD"
+msgstr "Wild"
+
+msgid "ENCOUNTER_PROMPT_ALLY"
+msgstr "Befreundet"
+
+msgid "ENCOUNTER_PROMPT_HOSTILE"
+msgstr "Feindlich"
+
+msgid "ENCOUNTER_PROMPT_WOUNDED"
+msgstr "Verletzt"
+
+msgid "ENCOUNTER_PROMPT_CAUTIOUS"
+msgstr "Vorsichtig"
+
+msgid "ENCOUNTER_PROMPT_SHY"
+msgstr "Zurückhaltend"
+
+msgid "ENCOUNTER_PROMPT_CURIOUS"
+msgstr "Neugierig"
+
+msgid "ENCOUNTER_PROMPT_TRUST"
+msgstr "Vertrauen {amount} %"
+
+msgid "ENCOUNTER_PROMPT_STAMINA"
+msgstr "Ausdauer"
+
+msgid "ENCOUNTER_PROMPT_OBSERVE"
+msgstr "Ruhig beobachten"
+
+msgid "ENCOUNTER_PROMPT_APPROACH"
+msgstr "Behutsam annähern"
+
+msgid "ENCOUNTER_PROMPT_ANSWER"
+msgstr "Auf das Tier antworten"
+
+msgid "ENCOUNTER_PROMPT_PLAY"
+msgstr "Spielgeste erwidern"
+
+msgid "ENCOUNTER_PROMPT_INVITE"
+msgstr "Spielgeste"
+
+msgid "ENCOUNTER_PROMPT_WAIT"
+msgstr "Reaktion abwarten"
+
+msgid "ENCOUNTER_PROMPT_GIVE_SPACE"
+msgstr "Abstand halten"
+
+msgid "ENCOUNTER_PROMPT_CALM"
+msgstr "Zur Ruhe kommen lassen"
+
+msgid "ENCOUNTER_PROMPT_FOOD"
+msgstr "Nahrung teilen"
+
+msgid "ENCOUNTER_PROMPT_CLOSER"
+msgstr "Näher herangehen"
+
+msgid "ENCOUNTER_PROMPT_HUNGRY"
+msgstr "Erst selbst etwas fressen"
+
+msgid "ENCOUNTER_PROMPT_GREET"
+msgstr "Begrüßen"
+
 msgid "EXPRESSION_GREET_HINT"
 msgstr "{key} · Begrüßen (nah herangehen)"
 
@@ -8831,6 +8894,33 @@ msgstr "Schmelzhütte"
 
 msgid "M8_SMELT_HINT"
 msgstr "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall."
+
+msgid "TRIBE_ORDER_WIND_GENERATOR"
+msgstr "Windgenerator bauen"
+
+msgid "TRIBE_ACTIVITY_WIND_GENERATOR"
+msgstr "baut den Windgenerator"
+
+msgid "TRIBE_PROJECT_WIND_GENERATOR"
+msgstr "Windgenerator"
+
+msgid "M8_ENERGY_HINT"
+msgstr "Kostet 4 Holz, 4 Stein und 2 Metall. Betreibe die Schmelzhütte in diesem Dorf 30 Sekunden mit Windkraft."
+
+msgid "M8_WIND_PROGRESS"
+msgstr "Windkraft · {seconds}/{goal} s"
+
+msgid "M8_WIND_READY"
+msgstr "Windkraft · Ziel erreicht"
+
+msgid "M8_WIND_METER"
+msgstr "Schmelzhütte · {seconds} s mit Windkraft\nErzeugt {output} · Verbraucht {used}"
+
+msgid "M8_WIND_GOAL"
+msgstr "Windkraft · {seconds}/{goal} s am Ofen · Erzeugt {output} · Verbraucht {used}"
+
+msgid "M8_WIND_USE"
+msgstr "Wähle einen Bewohner und schmilz 12 Erz. Nur die Arbeit am Ofen zählt."
 
 msgid "FLOW_RELEASE_CURSOR"
 msgstr "Maus freigeben"

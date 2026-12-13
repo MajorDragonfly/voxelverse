@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert;
 
+uniform vec3 walker = vec3(0.0, -10000.0, 0.0);
 uniform float wind_strength = 0.0;
 uniform float wind_speed = 0.0;
 uniform float motion_time = 0.0;
@@ -13,9 +14,17 @@ void vertex() {
 	float wave = sin(phase + motion_time * wind_speed * 1.65);
 	float sway = wave + 0.25 * sin(phase * 2.0 + motion_time * wind_speed * 3.2);
 	VERTEX.xz += wind_direction * wind_strength * sway * clamp(VERTEX.y * 3.8, 0.0, 1.0);
+	vec3 delta = MODEL_MATRIX[3].xyz - walker;
+	float push = 1.0 - smoothstep(0.32, 1.07, length(delta));
+	vec3 bend = delta * mat3(MODEL_MATRIX);
+	VERTEX.xz += bend.xz * smoothstep(0.0, 0.39, VERTEX.y) * push * 0.63;
+	VERTEX.y *= 1.0 - 0.66 * push;
 	pigment = COLOR.rgb;
+	if (pigment.g > max(pigment.r, pigment.b)) {
+		pigment *= mix(vec3(0.83,0.87,1.08), vec3(1.0,0.98,0.95), INSTANCE_CUSTOM.g);
+	}
 	if (!OUTPUT_IS_SRGB) {
-		pigment = mix(COLOR.rgb / 12.92, pow((COLOR.rgb + vec3(0.055)) / 1.055, vec3(2.4)), step(vec3(0.04045), COLOR.rgb));
+		pigment = mix(pigment / 12.92, pow((pigment + vec3(0.055)) / 1.055, vec3(2.4)), step(vec3(0.04045), pigment));
 	}
 }
 
