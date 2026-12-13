@@ -1,0 +1,165 @@
+{
+  "packet": "M7-BAU-01",
+  "basis": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+  "branch": "feature/m7-gebaeudewerkstatt-20261213",
+  "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+  "tree": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b",
+  "clean_checkout": true,
+  "tree_matched": true,
+  "scope": " 44 files changed, 3457 insertions(+), 201 deletions(-)",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "environment": "Linux x86_64, separate XDG profiles per run. Imported using Godot 4.6.3 --headless --editor --import prior to test.",
+  "checked": {
+    "available": true,
+    "commit": "b39a4f68d2192e21340a1baafab2d5247d77c9f6",
+    "tree": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "eb30161bfb0e9c343c07b7d1d457a13760a91d8074fa0cbd10533ccf5c49846f",
+    "source_sha256": "e646f4bc72c17debc3c367950cbb8dd4f42b09a3c515cc2bb185634ce848ccfc",
+    "complete": true,
+    "file_count": 10195,
+    "bytes": 923037961,
+    "bytes_hashed": 923037961,
+    "seconds": 4.434
+  },
+  "passes": true,
+  "command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --output <isolated> --skip-import --skip-main --tests building_workshop_test int30_building_templates_test building_editor_input_test building_design_exchange_test modular_assembly_framework_test blueprint_contract_test campaign_foundation_test medieval_housing_technology_test medieval_storage_technology_test int30_medieval_technology_test shipyard_test shipyard_presentation_test ship_design_exchange_test",
+  "results": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.165,
+      "sha256": "e148925fe74a701e8256dc99e087681537fc3d50a9ae850afb1764d77840544f"
+    },
+    {
+      "name": "building_workshop_test",
+      "passed": true,
+      "seconds": 8.496,
+      "sha256": "313d58aa0debf94a02103f5681e211996d70881c8d8479827b12f2fc6bccd74e"
+    },
+    {
+      "name": "int30_building_templates_test",
+      "passed": true,
+      "seconds": 11.729,
+      "sha256": "38a7a7ca0c56dde2a6adb3188dda110d16d8024be682925b9e918b063ea75576"
+    },
+    {
+      "name": "building_editor_input_test",
+      "passed": true,
+      "seconds": 12.967,
+      "sha256": "27e64c39ae1bea2d21e40ab4453427c47d266b79ac08e4d09287b75d07b82126"
+    },
+    {
+      "name": "building_design_exchange_test",
+      "passed": true,
+      "seconds": 9.25,
+      "sha256": "371e56fd05b0dbf076b12fd330886ab241b2ae2286e2f470e33fbe4b75368a03"
+    },
+    {
+      "name": "modular_assembly_framework_test",
+      "passed": true,
+      "seconds": 2.726,
+      "sha256": "c1b0c285f279d177deb9c5d6ec624a20274b17de9fc9c54058a7c34e4d61eb6f"
+    },
+    {
+      "name": "blueprint_contract_test",
+      "passed": true,
+      "seconds": 4.849,
+      "sha256": "e8936483c59b09ccdb4a9b0677cabe19274203676b5724c4baf544bb3c9ccdbd"
+    },
+    {
+      "name": "campaign_foundation_test",
+      "passed": true,
+      "seconds": 5.036,
+      "sha256": "66d965624ac4ce3b2669cfa1dcd5fb9a5135ed9d8654d4c924b43f018e7724de"
+    },
+    {
+      "name": "medieval_housing_technology_test",
+      "passed": true,
+      "seconds": 6.035,
+      "sha256": "c93635af7e285d359a81820c7fef43452dcd0ad658131fffbbd773c1c664c496"
+    },
+    {
+      "name": "medieval_storage_technology_test",
+      "passed": true,
+      "seconds": 5.581,
+      "sha256": "b926c5b3ad9575658464c90c0e0c25429b99d4eb5f9e95863a08f2a68263eae6"
+    },
+    {
+      "name": "int30_medieval_technology_test",
+      "passed": true,
+      "seconds": 9.249,
+      "sha256": "66a7fc50f1a63b09025e31f01a365be6e3a833b1e42355ff6f76aa5ec3279f57"
+    },
+    {
+      "name": "shipyard_test",
+      "passed": true,
+      "seconds": 5.232,
+      "sha256": "244882f7fe4f5ba0fdc0a5aada37a20877a7d0c775e7ca53e6d1e4423dc68069"
+    },
+    {
+      "name": "shipyard_presentation_test",
+      "passed": true,
+      "seconds": 6.996,
+      "sha256": "ec645b4f5aa44f7f3954811c7282032cbcb70371265658f102ec27a19e984eb0"
+    },
+    {
+      "name": "ship_design_exchange_test",
+      "passed": true,
+      "seconds": 9.046,
+      "sha256": "9b1271c9c0545691f04a307ec8d5a1190b11c41f2a4edf29b2609dafef8eb93f"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "seconds": null,
+      "sha256": null
+    }
+  ],
+  "details": {
+    "building_workshop_test": 195,
+    "building_editor_input_test": 915,
+    "int30_building_templates_test": 3426
+  },
+  "native": {
+    "command": "Godot 4.6.3 --rendering-method gl_compatibility --resolution 1280x800 --windowed --audio-driver Dummy --disable-render-loop --path . --script res://tests/building_workshop_test.gd -- --capture-dir <isolated>",
+    "output": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nWARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.\nOpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)\nWORKSHOP_PASSED checks=240",
+    "sha256": {
+      "blockbau.png": "8ac824049836e1bb969e82b17c5a881f22bc3541aacf8a8d07e41a1431eb5211",
+      "civic0.png": "0036642e909605d0f541ca5b573cfd4388bf658e773e329f1b7a3362417426f3",
+      "civic1.png": "673b553212f24b62f2c9b47dc781cc65f8fde3f104e268742ab8c9d193bc4bd1",
+      "commercial0.png": "525323826b876214fc24e11efd9b45c37ba71553010f6e30bb941979fcd0bf31",
+      "commercial1.png": "037334ee781ee03647eef890b4cc44763a12fcade5086fcb36737397050d89fb",
+      "compact.png": "07c2b899595d1da7bbb3a936c15c6a10a52faa230e31e06601dd824b39f04023",
+      "entwurf.png": "bdbd83ccfadd659d5796d175325d870d96bcf38653c0895dcf8c1600f8991432",
+      "hafen.png": "43b419b1129ada8fc6ddc139b8d22e561cb6343e221df5daa0e335c543db7d29",
+      "harbor0.png": "abc5550fdf7a1e14b86611440bdb218d65cc7dfb0bdfc301d30ebdf9cb36a32e",
+      "harbor1.png": "aa0035e11e10ac2edfcbb4a3dcb80a6ee54982b169f0367d63f96294c7885a83",
+      "industrial0.png": "f98a5cfbee55296f9ef0950aa37e1fc0c57daa5def55aafaf03a025e5f4f654b",
+      "industrial1.png": "263f44621f63a32905b898e1a2e1168e43cf28fe970b83a32f49383a04138d77",
+      "market0.png": "52e1dcc279359ffc6472fac3ab3ffbc521284e02e2758ee0f44d166e4055850a",
+      "market1.png": "71175daba130b7eb3912fc55ca006db2fb184f7b2406ef4fe8f363c7e4635f30",
+      "military0.png": "15514799d47930c0febb4a8fde89792906d3ccfb595a9a3f9ebaaa598ec774fc",
+      "military1.png": "a5881b398875530c8c5b3728ac506e9b179bcfd3b292719870e707a0ecf5d8fb",
+      "residential0.png": "ab113a1966816b7305c893c2bb012b443ab94dba995da68c5a5d18043145ead4",
+      "residential1.png": "f8ab7ee213a3301c2e4edb7eec3ec2510641f24bde78977cd4e8872a02d0baa8",
+      "schmiede.png": "8f957c75888885833b4dc864979222693bf4dfea2303d317781f538f160f4887",
+      "smithy0.png": "b1866af9b3b4a247565eec63ee57dfc954da9417bb1d3f3901658cc6903eb340",
+      "smithy1.png": "e1abe7efa2bff64c0449689c8e8411187c38b5a64d6e870fd6bc754a535989a4"
+    },
+    "summary": "21 game captures. The overview shows the central viewport cropped and scaled for the 16 designs. Individual PNGs are full native editor views."
+  },
+  "extra_checks": [
+    "source integrity stable",
+    "git diff --check",
+    "python3 tools/check_project_hygiene.py",
+    "python3 tools/check_validation_contracts.py",
+    "python3 tools/localization/catalog.py --check"
+  ],
+  "not_checked": [
+    "323-test full integration including runtime",
+    "native Windows export",
+    "physical test PC",
+    "settlement construction, assignment and jobs for custom designs"
+  ]
+}

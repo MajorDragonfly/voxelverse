@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 536,
+  "revision": 537,
   "paused": false,
   "intake_since_utc": "2026-12-13T22:10:37.931Z",
   "next_task_number": 8,
@@ -7677,10 +7677,12 @@
         "head_sha": "5bd59845e44302db09ac04b14e382e013727cd72",
         "branch": "feature/m7-gebaeudewerkstatt-20261213",
         "status": "in_progress",
-        "checkpoint": "Bauwerkstatt und freier Voxelbau integriert, mit 8 Nutzungsarten, 16 zusätzlichen Vorlagen, 8 Blockmaterialien und einer interaktiven Mindestprüfung. Tests der direkten Verbraucher und native Ansichten laufen.",
+        "checkpoint": "13 von 13 direkten Godot-Tests und native Bauwerkstatt mit 240 Einzelprüfungen erfolgreich. 8 Typen, je 2 neue Vorlagen, 3 bestehende Vorlagen, freier Blockbau, sichere Entwürfe und Pflichtteile.",
         "next_step": "Abschlussnachweis, Pull Request und Integrationsprüfungen.",
-        "updated_at": "2026-12-13T22:35:04.901Z",
-        "tree_sha": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b"
+        "updated_at": "2026-12-13T22:36:34.403Z",
+        "tree_sha": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b",
+        "local_commit": "b39a4f68d2192e21340a1baafab2d5247d77c9f6",
+        "evidence_path": "history/USER-0007/m7-bau-5bd59845/tests.json"
       }
     }
   ],
@@ -7736,7 +7738,7 @@
     "resume_on_new_request": true,
     "owner": "m7-bau-10d48a9f-38a4-489d-a479-d87dfaa54090",
     "last_handoff_at": "2026-12-13T22:04:23.392Z",
-    "updated_at": "2026-12-13T22:35:04.902Z",
+    "updated_at": "2026-12-13T22:36:34.404Z",
     "last_projection_revision": 532,
     "last_projection_head": "614953ad07e0e13da636dbb9d308ff01e2cfbac3",
     "last_projection_at": "2026-12-13T22:05:02.762Z",
@@ -7817,7 +7819,7 @@
       "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png"
     }
   },
-  "updated_at": "2026-12-13T22:35:04.902Z",
+  "updated_at": "2026-12-13T22:36:34.404Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
