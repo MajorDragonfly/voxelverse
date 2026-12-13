@@ -266,6 +266,11 @@ func tick(delta: float, simulation_delta: float) -> void:
 		if data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
 			goal = controller.navigation.snap(Space.offset(self, goal, Vector3(0, 0, -2)))
 		var actor: CharacterBody3D = actors[member["id"]]
+		elif Model.within_workplace(member):
+			# On the sphere the final graph sample can be over 0.45 m from
+			# the workplace but within actual building reach. Let the usual
+			# grounded movement settle, then recheck the measured position.
+			goal = actor.global_position
 		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member)
 		member["position"] = Space.encode(self, actor.global_position)
 		if arrived:

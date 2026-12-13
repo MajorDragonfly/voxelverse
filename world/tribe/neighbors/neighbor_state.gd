@@ -144,12 +144,15 @@ static func work(data: Dictionary, village: Dictionary, member: Dictionary) -> b
 		break
 	return true
 
+static func within_workplace(member: Dictionary) -> bool:
+	return not member.is_empty() and Home.distance(member["position"], member["workplace"]) <= 0.75
+
 static func build(data: Dictionary, member_id: String, delta: float) -> bool:
 	var aid: Dictionary = data["aid"]
 	if aid["status"] != "building" or not is_finite(delta) or delta <= 0.0:
 		return false
 	var builder: Dictionary = resident(data, member_id)
-	if builder.is_empty() or Home.distance(builder["position"], builder["workplace"]) > 0.75:
+	if not within_workplace(builder):
 		return false
 	aid["build_seconds"] = minf(BUILD_SECONDS, float(aid["build_seconds"]) + delta * 0.5)
 	aid["builders"][member_id] = true
