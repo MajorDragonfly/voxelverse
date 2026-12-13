@@ -9,6 +9,7 @@ class TerrainFixture:
 	var origin: Array
 var terrain: TerrainFixture
 var colony_key: String
+var solitary_key: String
 
 func _run() -> void:
 	state = root.get_node("GameState")
@@ -21,7 +22,9 @@ func _run() -> void:
 		_expect(saves.load_now(), "Fresh process failed to load colonies")
 		_bind()
 		colony_key = FileAccess.get_file_as_string("user://colony-key.txt")
+		solitary_key = FileAccess.get_file_as_string("user://solitary-key.txt")
 		_check_colony()
+		_check_solitary()
 		await _finish()
 		return
 	state.start_world_with_seed(15838, Cube.MODE)
@@ -33,14 +36,20 @@ func _run() -> void:
 	terrain.origin = Cube.cartesian(start, host.descriptor.radius)
 	root.add_child(terrain)
 	host.adapter = Adapter.new(terrain)
+	_check_density()
 	var nearby: Dictionary = Model.Cells.nearby(host.descriptor, start)
+	host.storage.pin(nearby.keys())
 	for cell: Dictionary in nearby.values():
-		host.storage.pin([cell.id])
 		host._generate(cell)
 		var region: Dictionary = host.storage.region(cell.id)
 		if region.has("colony") and region.colony.members.size() >= 3:
 			colony_key = cell.id
-			break
+		if not Colonies.nest_site(cell, int(host.descriptor.seed)) and not region.objects.is_empty():
+			solitary_key = cell.id
+			host._generate(cell)
+			_check_solitary()
+		if not solitary_key.is_empty() and not colony_key.is_empty(): break
+	_expect(not solitary_key.is_empty(), "No ordinary animal occupied a clearing")
 	_expect(not colony_key.is_empty(), "Real planet produced no populated nest")
 	if not colony_key.is_empty():
 		var region: Dictionary = host.storage.region(colony_key)
@@ -78,6 +87,9 @@ func _run() -> void:
 		var file := FileAccess.open("user://colony-key.txt", FileAccess.WRITE)
 		file.store_string(colony_key)
 		file.close()
+		file = FileAccess.open("user://solitary-key.txt", FileAccess.WRITE)
+		file.store_string(solitary_key)
+		file.close()
 		_expect(saves.save_now(), "Colony snapshot failed: " + saves.last_error)
 		_check_colony()
 		var output: Array = []
@@ -86,6 +98,24 @@ func _run() -> void:
 	host.adapter.close()
 	terrain.free()
 	await _finish()
+
+func _check_density() -> void:
+	for face in 6:
+		for seed_value in [1, 15838, 2147483647]:
+			for block in 8:
+				var count := 0
+				for corner in 4:
+					var cell := {"face":face, "level":4, "x":2 * block + (corner & 1), "y":corner >> 1}
+					if Colonies.nest_site(cell, seed_value): count += 1
+				_expect(count == 3, "A complete block must reserve one clearing")
+
+
+func _check_solitary() -> void:
+	var region: Dictionary = host.storage.region(solitary_key, false)
+	_expect(region.get("generated", false) and not region.has("colony") and region.get("objects", {}).size() == 1, "Maintenance or reload filled an intended clearing")
+	for resident: Dictionary in region.get("objects", {}).values():
+		_expect(not resident.has("colony_id") and not resident.blueprint.is_empty(), "Solitary resident lost its own body")
+
 
 func _check_colony() -> void:
 	var region: Dictionary = host.storage.region(colony_key)

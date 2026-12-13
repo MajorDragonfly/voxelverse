@@ -5,25 +5,45 @@ const Text = preload("res://core/localization/ui_text.gd")
 var label: Label3D
 var colony: Dictionary
 var living_members: int = 0
+var _hitbox: StaticBody3D
 
 func setup(value: Dictionary, profile: Dictionary, biome: String, prepared: ArrayMesh = null) -> void:
+	var geometry := prepared if prepared != null else Visuals.nest(int(value.seed), 1.7, 0.25, 32, 2, 0.12, profile, biome)
+	show_landmark(value, geometry)
+	set_scannable(true)
+
+
+# Keep this exact mesh through approach, scanning and retreat. Only a
+# confirmed floor may enable the query layer and expose the scanner target.
+func show_landmark(value: Dictionary, geometry: ArrayMesh) -> void:
 	colony = value
-	add_to_group(&"wildlife_nest")
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = prepared if prepared != null else Visuals.nest(int(value.seed), 1.7, 0.25, 32, 2, 0.12, profile, biome)
-	add_child(mesh)
-	# A query-only body lets the same center ray and occlusion rules scan nests.
-	var hitbox := StaticBody3D.new()
-	hitbox.collision_layer = 4
-	hitbox.collision_mask = 0
+	var visual := MeshInstance3D.new()
+	visual.mesh = geometry
+	add_child(visual)
+
+
+func set_scannable(enabled: bool) -> void:
+	if enabled:
+		if _hitbox == null: _build_scanner()
+		_hitbox.collision_layer = 4
+		add_to_group(&"wildlife_nest")
+	elif _hitbox != null:
+		_hitbox.collision_layer = 0
+		remove_from_group(&"wildlife_nest")
+		label.hide()
+
+
+func _build_scanner() -> void:
+	_hitbox = StaticBody3D.new()
+	_hitbox.collision_mask = 0
 	var shape := CollisionShape3D.new()
 	var cylinder := CylinderShape3D.new()
 	cylinder.radius = 1.55
 	cylinder.height = 0.9
 	shape.shape = cylinder
 	shape.position.y = 0.45
-	hitbox.add_child(shape)
-	add_child(hitbox)
+	_hitbox.add_child(shape)
+	add_child(_hitbox)
 	label = Label3D.new()
 	label.position.y = 2.1
 	label.font_size = 28
@@ -31,6 +51,7 @@ func setup(value: Dictionary, profile: Dictionary, biome: String, prepared: Arra
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.modulate = Color(0.98, 0.84, 0.56)
+	label.hide()
 	add_child(label)
 
 func refresh(player: Node3D, living: int) -> void:

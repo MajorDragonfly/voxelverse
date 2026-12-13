@@ -42,6 +42,7 @@ func _run() -> void:
 	_spawn_fairness()
 	await _skin_streaming()
 	await _nest_streaming()
+	await _nest_approach()
 	await _blocked_saved_animal()
 	for failure: String in preload("res://tests/r32_02_readiness_cases.gd").new().run(self):
 		_expect(false, failure)
@@ -277,6 +278,68 @@ func _nest_streaming() -> void:
 	job.request("nest-d", 86, profile, "forest")
 	job.close()
 	_expect(not job.receive() and job._task == -1 and job._mesh == null, "Closing a nest published stale geometry")
+
+
+# Force the old six-slot failure with real floor rays. Seven visible nests
+# keep their mesh when the observer passes the row and turns around.
+func _nest_approach() -> void:
+	var fixture := Node3D.new()
+	root.add_child(fixture)
+	var population: Node = load("res://tests/fixtures/surface_restore_population_fixture.gd").new()
+	var observer := CharacterBody3D.new()
+	fixture.add_child(observer)
+	fixture.add_child(population)
+	population.player = observer
+	population.adapter = adapter
+	population._nest_job = population.WildNest.Preparation.new()
+	var nearby: Array[Dictionary] = []
+	for index in 7:
+		var id := "test-colony-" + str(index)
+		var point := Vector3(8.0 * index, 1000, 0)
+		var colony := {"id":id, "name":"Test", "anchor":center, "members":[], "seed":100+index}
+		nearby.append({"colony":colony, "point":point, "distance":point.distance_squared_to(Vector3(0, 1000, 0))})
+	observer.position = Vector3(0, 1000, 0)
+	population._stream_nest_views(nearby)
+	for index in 7:
+		if not await _receive_geometry(population._nest_job):
+			_expect(false, "Landmark worker stalled before the floor loaded")
+			fixture.free()
+			return
+		population._stream_nest_views(nearby)
+	population._update_nest_scans(nearby)
+	_expect(population.nest_views.size() == 7 and population.nests.is_empty(), "Distant nest depended on a live floor or became scannable in mid-air")
+	var front: Node3D = population.nest_views.get("test-colony-6")
+	if front == null:
+		fixture.free()
+		return
+	var mesh: Mesh = front.get_child(0).mesh
+	_expect(mesh != null and front.is_visible_in_tree() and not front.is_in_group(&"wildlife_nest"), "Forward nest is invisible or already a scan target")
+	var floor_body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(60, 1, 8)
+	shape.shape = box
+	floor_body.add_child(shape)
+	fixture.add_child(floor_body)
+	floor_body.position = Vector3(24, 999.5, 0)
+	await physics_frame
+	await physics_frame
+	population._update_nest_scans(nearby)
+	_expect(population.nests.size() == 6 and not population.nests.has(front.colony.id), "Incorrect near scan budget")
+	nearby.reverse()
+	observer.position = nearby[0].point
+	for entry: Dictionary in nearby: entry.distance = entry.point.distance_squared_to(observer.position)
+	population._update_nest_scans(nearby)
+	_expect(population.nests.size() == 6 and population.nests.get(front.colony.id) == front and front.is_in_group(&"wildlife_nest"), "Six old scanner targets behind the observer blocked the approach")
+	_expect(front.get_child(0).mesh == mesh and front._hitbox.collision_layer == 4, "Promotion rebuilt or detached the visible nest")
+	floor_body.free()
+	await physics_frame
+	population._update_nest_scans(nearby)
+	_expect(population.nests.is_empty() and not front.is_in_group(&"wildlife_nest") and front._hitbox.collision_layer == 0 and front.is_visible_in_tree(), "Retiring a collision tile left a stale scan target or hid the nest")
+	observer.position.x += 200.0
+	population._retire_nest_views({})
+	_expect(population.nest_views.is_empty(), "A distant old nest kept a visual slot")
+	fixture.free()
 
 
 func _blocked_saved_animal() -> void:
