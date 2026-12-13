@@ -1,0 +1,371 @@
+{
+  "id": "M8-ENERGY-01",
+  "date": "2026-12-13T12:51:34.454Z",
+  "head": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+  "base": "163a3646075dd36e7a12776b864a70799deebb9e",
+  "branch": "feature/m8-energy-01-20261212",
+  "local": {
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "execution": "headless_source_project",
+    "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
+    "tree": "457ab8257b8d4366ee5b36a2b645c4b51e189130",
+    "source_sha256": "d79853f88efa6bb05fe6e4a208d2ba711857fe63499cb910a5cd56f6eb775da7",
+    "clean": true,
+    "tests": 19,
+    "checks": [
+      {
+        "name": "source_contracts",
+        "kind": "source_contract",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 0.166,
+        "log_sha256": "1a5bc8c7ee01bed9b4024b11f0239b889a393f5d33a95823eabd8306199e8e8f"
+      },
+      {
+        "name": "r33_05_local_sources_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.139,
+        "log_sha256": "09c71181ea63611ba7a52976ce0ffc2364014e96aec52f5ea7b6ced731deef47"
+      },
+      {
+        "name": "medieval_housing_technology_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.9,
+        "log_sha256": "c93635af7e285d359a81820c7fef43452dcd0ad658131fffbbd773c1c664c496"
+      },
+      {
+        "name": "modern_energy_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.806,
+        "log_sha256": "f67ff032e5c74616428c3c586f1a0b0157bc2b591a3b7b7a1ae9eed537f0a055"
+      },
+      {
+        "name": "modern_industry_smelting_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.989,
+        "log_sha256": "3d71478820267f839b8ee624bd6179589a5b93758ce747f18b6c8aa06634c2dd"
+      },
+      {
+        "name": "modern_industry_metal_tool_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.956,
+        "log_sha256": "fd5cb15bd7866921a0b741f9f8025315b506e4181be9bf2012c7d5aa5f7bbda1"
+      },
+      {
+        "name": "modern_industry_ore_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.24,
+        "log_sha256": "a72af90645c3a1b15ca7eed087e2cdf8dda696163723d73aaaad61c22264ce53"
+      },
+      {
+        "name": "settlement_collection_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.241,
+        "log_sha256": "926b28565769d94a7c416520511545ffdcc85746c814e4f752e68e0e3c02d0de"
+      },
+      {
+        "name": "settlement_save_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 4.837,
+        "log_sha256": "ab7e10e8aad5c387d448bf43c1b75e657929b7a2c4b279313650cc288f732641"
+      },
+      {
+        "name": "construction_control_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.287,
+        "log_sha256": "4646cc115c3ca63144a3da1ea074fc3e1733dcbfdc4e33a07bc2583287355004"
+      },
+      {
+        "name": "workplace_instances_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.143,
+        "log_sha256": "b3665f165e7fbb968a336d5aa1cfd0316c54afec4d81a4b08a5fb695ca513567"
+      },
+      {
+        "name": "medieval_storage_technology_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.897,
+        "log_sha256": "b926c5b3ad9575658464c90c0e0c25429b99d4eb5f9e95863a08f2a68263eae6"
+      },
+      {
+        "name": "tribal_economy_current_schema_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 2.432,
+        "log_sha256": "85718ac9401b38b3a33f3368196d8898bd0267c8deea8035e1226babefbeb46a"
+      },
+      {
+        "name": "egg_production_contract_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 4.859,
+        "log_sha256": "736709dc2930393ac6a54fc41afd27fa746939bb144a6b43dbceb26b28eb85e6"
+      },
+      {
+        "name": "save_participants_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.601,
+        "log_sha256": "edc9586d8fc92590565d5e12d5a9bf2aeb572253f3eebe580954b04dc6a5ab08"
+      },
+      {
+        "name": "r32_21_resource_area_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.792,
+        "log_sha256": "5491cba40f6bab39bfe61e2daaeb43123e1b6b5c89e1cfc8f299c89edd5931cd"
+      },
+      {
+        "name": "localization_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 3.083,
+        "log_sha256": "b22d0435c168c1c52914bbdb75803fb5bb78d4fb80a194c8f5c4d2cd214b0f92"
+      },
+      {
+        "name": "tribe_localization_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 35.14,
+        "log_sha256": "1ab27b3eee09a4cae2620b61c258f399132dd191b165b19ed63ba7d1e74df1b7"
+      },
+      {
+        "name": "world_motion_visual_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 2.637,
+        "log_sha256": "12a033101099a7697119aa4f916fbef24c82992f11247f41a9f44c9d7d56a912"
+      },
+      {
+        "name": "r33_05_local_sources_world_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 90.039,
+        "log_sha256": "8e5e530e6af8ac069b73b3e2f84f20bf6bbdb349d84bbfdecf866da44cb87aeb"
+      },
+      {
+        "name": "source_integrity",
+        "kind": "source_provenance",
+        "passed": true,
+        "status": "stable"
+      }
+    ],
+    "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../m8-final --skip-import --skip-main --tests r33_05_local_sources_test medieval_housing_technology_test modern_energy_test modern_industry_smelting_test modern_industry_metal_tool_test modern_industry_ore_test settlement_collection_test settlement_save_test construction_control_test workplace_instances_test medieval_storage_technology_test tribal_economy_current_schema_test egg_production_contract_test save_participants_test r32_21_resource_area_test localization_test tribe_localization_test world_motion_visual_test r33_05_local_sources_world_test"
+  },
+  "combined_candidate": {
+    "sha": "e1245ad538edf416e6b1d2caa1957a254be7a7ee",
+    "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+    "heads": [
+      "7301caae82f3ac47472122b309912cf28b96c293",
+      "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+      "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6"
+    ],
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "execution": "headless_source_project",
+    "local_commit": "e1245ad538edf416e6b1d2caa1957a254be7a7ee",
+    "source_sha256": "ee89d8a48cf4abe1f0c9cd71025d7b14d87b21a67ea6ac4e3fc8af873b72fe4f",
+    "clean": true,
+    "tests": 9,
+    "checks": [
+      {
+        "name": "source_contracts",
+        "kind": "source_contract",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 0.165,
+        "log_sha256": "3a133f7437317f6c950556cb4737ade3d4f139ca813786d452aca768cda425ac"
+      },
+      {
+        "name": "import",
+        "kind": "editor_import",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 10.368,
+        "log_sha256": "59e5ee2d55c5e477abaec9d60db3a650bb15d1af5625897289b91553f2a4c9c0"
+      },
+      {
+        "name": "art_sources",
+        "kind": "source_contract",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.805,
+        "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+      },
+      {
+        "name": "modern_energy_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.043,
+        "log_sha256": "f67ff032e5c74616428c3c586f1a0b0157bc2b591a3b7b7a1ae9eed537f0a055"
+      },
+      {
+        "name": "weather_forecast_ui_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 3.277,
+        "log_sha256": "418df57f2bcfb6b582b8f42c8fd27e31f1e846009c03bc1c291dca92a9fbf806"
+      },
+      {
+        "name": "resource_visuals_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 7.593,
+        "log_sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740"
+      },
+      {
+        "name": "hud_layout_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 38.577,
+        "log_sha256": "7de4469b9fb782590372b3f024f43121a089831ba86492e97e2b937321773358"
+      },
+      {
+        "name": "localization_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 2.827,
+        "log_sha256": "b22d0435c168c1c52914bbdb75803fb5bb78d4fb80a194c8f5c4d2cd214b0f92"
+      },
+      {
+        "name": "nest_discovery_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.399,
+        "log_sha256": "675da48cabfb22e559273b006e739a9d18d409b09cd08b32063152b367815442"
+      },
+      {
+        "name": "field_plow_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.035,
+        "log_sha256": "1a39a38f96f1ca26d389290969d31e4cc010ca1665dccf9b0f1fb70481ecec44"
+      },
+      {
+        "name": "modern_industry_metal_tool_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.781,
+        "log_sha256": "fd5cb15bd7866921a0b741f9f8025315b506e4181be9bf2012c7d5aa5f7bbda1"
+      },
+      {
+        "name": "tribal_building_preview_world_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 34.747,
+        "log_sha256": "d1ceac819f3f8ff5fe839b4b5d81d95060ce5531d24b42fa12535a5e39a02081"
+      },
+      {
+        "name": "source_integrity",
+        "kind": "source_provenance",
+        "passed": true,
+        "status": "prepared"
+      }
+    ],
+    "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../gemeinsam --skip-main --tests modern_energy_test weather_forecast_ui_test resource_visuals_test hud_layout_test localization_test nest_discovery_test field_plow_test modern_industry_metal_tool_test tribal_building_preview_world_test"
+  },
+  "catalog": {
+    "test": "python3 tools/localization/catalog.py --check",
+    "passed": true,
+    "energy": 2937,
+    "combined": 2958
+  },
+  "hygiene": {
+    "test": "python3 tools/check_project_hygiene.py",
+    "passed": true,
+    "scope": "both, plus git diff --check"
+  },
+  "evidence": {
+    "conditions": "Linux, Godot 4.6.3, isolated profiles. Construction uses the actual panel and command with a prepared map, path graph, resources and a failing save probe. Cold process reads the two-village checkpoint. No full phase unlock or physical Windows assertion.",
+    "before": {
+      "commit": "eeed28d3303abd95adf438dca73d06292c4733f7",
+      "tree": "38158b46acb5be2633d0322bbf92c0f82780d014"
+    },
+    "after": {
+      "commit": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+      "tree": "457ab8257b8d4366ee5b36a2b645c4b51e189130"
+    },
+    "views": [
+      {
+        "path": "history/USER-0007/m8-energy-a8b3c92/vorher.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "916c8369d09b4811de631c38c3906fc138ab419b"
+      },
+      {
+        "path": "history/USER-0007/m8-energy-a8b3c92/schmelzen.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "85b8c06ff8413b26a98c98c0f6d941dcc1294e69"
+      },
+      {
+        "path": "history/USER-0007/m8-energy-a8b3c92/ruhe.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "12bbcd58e8e3f52edafae2f08f96830906a3c063"
+      },
+      {
+        "path": "history/USER-0007/m8-energy-a8b3c92/aufsicht.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c64261255092aef6931b25559762fdb3ba73dfeb"
+      }
+    ],
+    "renderer": "Godot 4.6.3 OpenGL 4.5 Compatibility, Mesa llvmpipe 25.0.7, 1280x720. Prepared surface, fixed camera and light. The figures are runtime village visuals. The render script advances the industry display for the working shot, independently of the economy checks.",
+    "meter": {
+      "save_and_restart_seconds": 18,
+      "still_open_seconds": 29.75,
+      "met_seconds": 30,
+      "final_seconds": 36,
+      "separate_villages": true,
+      "does_not_pool_times": true,
+      "observed_when_paused": 0
+    },
+    "probe": {
+      "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+      "scope": "Prepared medieval HUD after the public sphere playtest entry. Stock/phase set in the disposable session, no phase progression asserted. A ray checks an actual building site. Mouse events open placement without paying. No save of prepared state.",
+      "command": "godot-4.6.3 --headless --path . --script /path/to/bedienung.gd",
+      "output": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\nWIND_UI de Windgenerator bauen [P: (334.0, 660.0), S: (150.0, 48.0)] false true\nWIND_SITE (-3.974387, -3.141005, 3.961327)\nWIND_MOUSE de window=(1280, 720) canvas=[P: (0.0, 0.0), S: (1920.0, 1080.0)] button=[P: (501.0, 885.0), S: (225.0, 72.0)] inside=true exposed=true\nWIND_UI en Build wind generator [P: (334.0, 660.0), S: (150.0, 48.0)] false true\nWIND_SITE (-3.974387, -3.141005, 3.961327)\nWIND_MOUSE en window=(1280, 720) canvas=[P: (0.0, 0.0), S: (1920.0, 1080.0)] button=[P: (501.0, 885.0), S: (225.0, 72.0)] inside=true exposed=true\nWIND_UI de Windgenerator bauen [P: (334.0, 891.0), S: (150.0, 48.0)] false true\nWIND_SITE (-3.974387, -3.141005, 3.961327)\nWIND_MOUSE de window=(1920, 1080) canvas=[P: (0.0, 0.0), S: (1920.0, 1080.0)] button=[P: (334.0, 891.0), S: (150.0, 48.0)] inside=true exposed=true\nWIND_UI en Build wind generator [P: (334.0, 891.0), S: (150.0, 48.0)] false true\nWIND_SITE (-3.974387, -3.141005, 3.961327)\nWIND_MOUSE en window=(1920, 1080) canvas=[P: (0.0, 0.0), S: (1920.0, 1080.0)] button=[P: (334.0, 891.0), S: (150.0, 48.0)] inside=true exposed=true\nWIND_SPHERE_COMPLETE\n{\"failures\":[],\"passed\":true,\"test\":\"tribal_playtest\"}"
+    }
+  }
+}

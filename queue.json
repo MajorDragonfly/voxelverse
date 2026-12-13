@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 499,
+  "revision": 500,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:20:40.657Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
       "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
       "pr": 316,
-      "checkpoint": "Werkzeugserie #310 in 163a364 integriert, Wetter #316 und Wildnis #317 in der Prüfung. M8-ENERGY-01 auf 424629f mit sichtbarer Anlage und Bedienanzeige.",
+      "checkpoint": "Sammelstellen und alter Hausbau korrigiert, Energie auf a8b3c92 mit 19/19 plus 9/9 im lokalen Verbund und Mausprüfung in Deutsch und Englisch.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:45:54.663Z",
+      "updated_at": "2026-12-13T12:51:34.454Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Lokale Quellen und alten Testspielstand an die Energieversion anpassen. Siedlungen, Neustart und gemeinsame Spielabläufe prüfen. #316 vor #317 und Energie integrieren.",
+      "next_step": "M8-ENERGY-01 zur Abnahme stellen und die aktuellen Prüfungen für #316 und #317 prüfen.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5806,17 +5806,55 @@
         "id": "M8-ENERGY-01",
         "branch": "feature/m8-energy-01-20261212",
         "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
-        "head_sha": "424629f4c2e117eae6711b6acd5acb5158454c1c",
-        "tree_sha": "d86c5702966fbec7b3f4750de102b333a339737b",
+        "head_sha": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+        "tree_sha": "457ab8257b8d4366ee5b36a2b645c4b51e189130",
         "status": "in_progress",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
         "local_validation": {
-          "engine": "4.6.3",
+          "engine": "4.6.3.stable.official.7d41c59c4",
           "tests": [
-            "modern_energy_test"
+            "r33_05_local_sources_test",
+            "medieval_housing_technology_test",
+            "modern_energy_test",
+            "modern_industry_smelting_test",
+            "modern_industry_metal_tool_test",
+            "modern_industry_ore_test",
+            "settlement_collection_test",
+            "settlement_save_test",
+            "construction_control_test",
+            "workplace_instances_test",
+            "medieval_storage_technology_test",
+            "tribal_economy_current_schema_test",
+            "egg_production_contract_test",
+            "save_participants_test",
+            "r32_21_resource_area_test",
+            "localization_test",
+            "tribe_localization_test",
+            "world_motion_visual_test",
+            "r33_05_local_sources_world_test"
           ],
-          "observations": "Regulärer Baubefehl mit radialer Oberfläche, Verbindungssuche auf Testgraph, abgewiesener Speichervorgang und Rücknahme, bezahlte Transporte, Abbruch, Speicherstand mit zwei Siedlungen, separater Prozess, 18/29,75/30/36 Sekunden, Bilanz und Zukunftsformat."
+          "observations": "Regulärer Baubefehl mit radialer Oberfläche, Verbindungssuche auf Testgraph, abgewiesener Speichervorgang und Rücknahme, bezahlte Transporte, Abbruch, Speicherstand mit zwei Siedlungen, separater Prozess, 18/29,75/30/36 Sekunden, Bilanz und Zukunftsformat.",
+          "passed": 19,
+          "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../m8-final --skip-import --skip-main --tests r33_05_local_sources_test medieval_housing_technology_test modern_energy_test modern_industry_smelting_test modern_industry_metal_tool_test modern_industry_ore_test settlement_collection_test settlement_save_test construction_control_test workplace_instances_test medieval_storage_technology_test tribal_economy_current_schema_test egg_production_contract_test save_participants_test r32_21_resource_area_test localization_test tribe_localization_test world_motion_visual_test r33_05_local_sources_world_test",
+          "tree": "457ab8257b8d4366ee5b36a2b645c4b51e189130",
+          "combined": {
+            "sha": "e1245ad538edf416e6b1d2caa1957a254be7a7ee",
+            "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+            "heads": [
+              "7301caae82f3ac47472122b309912cf28b96c293",
+              "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+              "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6"
+            ]
+          },
+          "combined_tests_passed": 9,
+          "measurement": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
+          "captures": [
+            "history/USER-0007/m8-energy-a8b3c92/vorher.png",
+            "history/USER-0007/m8-energy-a8b3c92/schmelzen.png",
+            "history/USER-0007/m8-energy-a8b3c92/ruhe.png",
+            "history/USER-0007/m8-energy-a8b3c92/aufsicht.png"
+          ]
         },
         "review_fixes": [
           {
@@ -5846,10 +5884,11 @@
           "localization": "success",
           "modern_energy_rate_1_25": "success; 12 progress seconds require 9.6 actual powered seconds"
         },
-        "previous_head": "eeed28d3303abd95adf438dca73d06292c4733f7",
-        "local_commit": "a2206740aa67b58ef0eb579a0e315b84b1762081",
-        "updated_at": "2026-12-13T12:45:54.663Z",
-        "checkpoint": "Arbeitsabhängiger Windgenerator und Schmelzofen, Energieanzeige auf Deutsch und Englisch. Zusatztests identifizieren noch eine alte Wohntechnik-Testvorlage und die fehlende Unterstützung für Version 11 bei lokalen Quellen."
+        "previous_head": "424629f4c2e117eae6711b6acd5acb5158454c1c",
+        "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
+        "updated_at": "2026-12-13T12:51:34.454Z",
+        "checkpoint": "19/19 gezielte Prüfungen und 9/9 Tests im lokalen Verbund mit #316 und #317 bestanden. Fremde Energieversionen bleiben erhalten, örtliche Sammelstellen unterstützen Version 11. Windrad, Glut und zweisprachiger Fortschritt folgen der Arbeit.",
+        "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json"
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -7034,7 +7073,7 @@
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T12:45:54.664Z",
+    "updated_at": "2026-12-13T12:51:35.779Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
@@ -7049,7 +7088,7 @@
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T12:45:54.664Z",
+  "updated_at": "2026-12-13T12:51:35.779Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
