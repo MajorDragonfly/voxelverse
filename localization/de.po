@@ -2172,6 +2172,9 @@ msgstr "Tierhaltung"
 msgid "TRIBE_SELECT_ALL"
 msgstr "Alle auswählen"
 
+msgid "TRIBE_SELECT_ALL_SHORT"
+msgstr "Alle"
+
 msgid "TRIBE_PROFESSION_LABEL"
 msgstr "Beruf für die Auswahl:"
 
@@ -4897,10 +4900,10 @@ msgid "BP_FAVORITES_ONLY"
 msgstr "Nur Favoriten"
 
 msgid "BP_FAVORITE_ADD"
-msgstr "☆ Als Favorit merken"
+msgstr "Als Favorit merken"
 
 msgid "BP_FAVORITE_REMOVE"
-msgstr "★ Favorit entfernen"
+msgstr "Favorit entfernen"
 
 msgid "BP_FAVORITE_TOOLTIP"
 msgstr "Merkt genau diese Vorlagenrevision auf diesem Gerät. Spielstand und exportierte Vorlage bleiben unverändert."
@@ -5395,7 +5398,7 @@ msgid "GUIDE_STEP_TRIBE_CAMERA"
 msgstr "Die Dorfkamera bewegen"
 
 msgid "GUIDE_HINT_TRIBE_CAMERA"
-msgstr "Bewege die Ansicht mit {forward}/{left}/{back}/{right}."
+msgstr "Kamera mit {forward}/{left}/{back}/{right} bewegen."
 
 msgid "GUIDE_DETAIL_TRIBE_CAMERA"
 msgstr "Du bewegst die Kamera, nicht die Bewohner. Ziehe mit {orbit} zum Drehen und Neigen; das Mausrad zoomt. {home} zeigt das Dorf, {selection} die Auswahl. Tempo, Startneigung und Tasten findest du unter Esc → Einstellungen → Steuerung. Die Kamera vergrößert weder Arbeitsgebiet noch erkundete Karte."
@@ -8762,3 +8765,30 @@ msgstr "Schmelzhütte"
 
 msgid "M8_SMELT_HINT"
 msgstr "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall."
+
+msgid "FLOW_RELEASE_CURSOR"
+msgstr "Maus freigeben"
+
+msgid "FLOW_LOOK_AROUND"
+msgstr "Umsehen"
+
+msgid "FLOW_HOME_DISTANCE"
+msgstr "Nest · {distance}"
+
+msgid "FLOW_WORKER_SHORTCUT"
+msgstr "{name} auswählen · Doppelklick zum Zentrieren"
+
+msgid "FLOW_CLICK_ORDER"
+msgstr "Rechtsklick · {action}"
+
+msgid "FLOW_COMPACT"
+msgstr "Schnellleiste"
+
+msgid "FLOW_SAVING"
+msgstr "Wird gespeichert …"
+
+msgid "FLOW_SAVED"
+msgstr "Gespeichert"
+
+msgid "FLOW_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen"

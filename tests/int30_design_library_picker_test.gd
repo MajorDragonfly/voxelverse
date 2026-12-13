@@ -4,6 +4,7 @@ const Library = LibraryPanel.Library
 const Package = LibraryPanel.Package
 const Starter = LibraryPanel.Starter
 const Creature = Package.Creature
+const LOCKED_PART := "arms_climber"
 const Atomic = preload("res://core/persistence/atomic_json.gd")
 var failures: Array[String] = []
 var checks: int = 0
@@ -92,8 +93,12 @@ func _run() -> void:
 	panel._select("locked@1")
 	var blocked: Dictionary = Starter.prepare(locked, current)
 	print("INT30_LOCKED_DIAGNOSTIC " + JSON.stringify({"result": blocked, "requirements": panel._requirements.text, "disabled": panel._use.disabled}))
-	_expect(blocked.code == "locked_parts", "Fixture must exercise real locked parts")
-	_expect(panel._use.disabled and panel._requirements.text.contains(LibraryPanel.Presentation.part_name(str(blocked.get("missing_parts", [""])[0]))), "Locked parts were hidden or adoption enabled")
+	_expect(blocked.code == "locked_parts" and blocked.get("missing_parts") == [LOCKED_PART], "The named part must be the only unmet requirement")
+	_expect(panel._use.disabled and panel._requirements.text.contains(LibraryPanel.Presentation.part_name(LOCKED_PART)), "Locked parts were hidden or adoption enabled")
+	var earned: Array[String] = Starter.unlocked_parts()
+	earned.append(LOCKED_PART)
+	var allowed := Starter.for_editor(Package.prepare_import(locked, current, 0, earned))
+	_expect(allowed.ok, "Unlocking exactly the named part must enable the same editor template")
 	await _capture("locked-template-de")
 	panel._select("same-a@1")
 	await _click(panel._favorite)
@@ -202,11 +207,12 @@ func _locked_package() -> Dictionary:
 	var blueprint: Dictionary = Creature.create_default()
 	blueprint.design_id = "locked"
 	blueprint.assembly.revision = 1
-	for part: Dictionary in Package.Parts.get_parts_for_category("wings"):
-		if not part.id in Starter.unlocked_parts():
-			Creature.BaseBlueprint.add_part(blueprint, part.id)
-			break
-	var result: Dictionary = Package.export_blueprint(blueprint, {"title": "Gesperrte Flügel"})
+	# All wings inherit the starter feather unlock. This case previously
+	# depended on the default body's own walker legs being unavailable.
+	Creature.BaseBlueprint.add_part(blueprint, LOCKED_PART)
+	Starter.Anatomy.reset_all_anchors(blueprint)
+	Starter.Connections.normalize(blueprint)
+	var result: Dictionary = Package.export_blueprint(blueprint, {"title": "Gesperrte Kletterarme"})
 	_expect(result.ok, "Cannot create locked fixture")
 	return result.get("package", {})
 
@@ -239,6 +245,9 @@ func _sizes(panel: Control) -> void:
 				panel._layout()
 				await _frames(4)
 				_expect(_onscreen(panel._use) and _onscreen(panel._favorite), "Footer unreachable at %s/%s/%s" % [dimensions, scale, locale])
+				if panel.size.x >= 1160 and panel.size.y >= 560:
+					_expect(_onscreen(panel._preview) and panel._preview.size.x >= 275 and panel._preview.size.y >= 160, "Portrait is not visible beside template details")
+					_expect(not panel._preview.get_global_rect().intersects(panel._requirements.get_global_rect()), "Portrait covers adoption requirements")
 				await _reveal(panel._comparison)
 				_expect(not panel._comparison.text.contains("BP_") and panel._origin.text.contains("Autor {revision}"), "Language changed literal data or left untranslated comparison")
 				if dimensions == Vector2i(800, 600) and scale == 1.5:

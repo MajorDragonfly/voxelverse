@@ -79,6 +79,8 @@ func _run() -> void:
 	await _click(tribe.panel._residents.get_child(0))
 	tribe.set_physics_process(true)
 	await _click(tribe.panel._buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 5000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Gather click did not commit in time")
 	_expect(saves.guidance.tribal_done("tribe_order") and not saves.guidance.tribal_done("tribe_delivery"), "Order counted as delivery")
 	# Controlled obstruction: actual navigation has the same points but no edges.
 	# No resident flags or arrived-work events are forged by the fixture.
@@ -277,7 +279,9 @@ func _layout_cases() -> void:
 			for scaling: float in [1.0, 1.25, 1.5]:
 				root.get_node("DisplaySettings").ui_scale = scaling
 				card.refresh()
-				await _frames(6)
+				await _frames(2)
+				_expect(tribe.panel._font_scale == scaling, "Help text scale missed the next layout frame")
+				await _frames(4)
 				var screen := Rect2(Vector2.ZERO, Vector2(dimensions))
 				_expect(screen.encloses(_physical(tribe.panel._hud)), "Context HUD offscreen: " + str([locale, dimensions, scaling]))
 				for label: Control in [card._reason, card._next, card._toggle]:

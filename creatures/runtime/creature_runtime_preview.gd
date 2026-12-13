@@ -40,13 +40,22 @@ const SKIN_CACHE_LIMIT: int = 8
 static var _skin_cache: Array[Dictionary] = []
 
 
-static func _species_skin(design: Dictionary) -> ArrayMesh:
+static func cached_skin(design: Dictionary) -> ArrayMesh:
 	for index in range(_skin_cache.size()):
 		if _skin_cache[index].design == design:
 			var entry: Dictionary = _skin_cache.pop_at(index)
 			_skin_cache.append(entry)
 			return entry.mesh
-	var mesh: ArrayMesh = SculptSurface.build_skin(design)
+	return null
+
+
+static func _species_skin(design: Dictionary) -> ArrayMesh:
+	var cached := cached_skin(design)
+	if cached != null: return cached
+	return remember_skin(design, SculptSurface.build_skin(design))
+
+
+static func remember_skin(design: Dictionary, mesh: ArrayMesh) -> ArrayMesh:
 	_skin_cache.append({"design": design.duplicate(true), "mesh": mesh})
 	if _skin_cache.size() > SKIN_CACHE_LIMIT: _skin_cache.pop_front()
 	return mesh

@@ -15,9 +15,10 @@ var _book: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_theme_constant_override("separation", 1)
 	var row := HBoxContainer.new()
 	add_child(row)
-	selection = Style.label("", 17, Style.SOCIAL)
+	selection = Style.label("", 14, Style.SOCIAL)
 	selection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	selection.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	selection.name = "GroupSelectionSummary"
@@ -30,7 +31,7 @@ func _ready() -> void:
 		if journal != null:
 			journal.open_journal())
 	row.add_child(book)
-	result = Style.label("", 16, Style.MUTED)
+	result = Style.label("", 14, Style.MUTED)
 	result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	result.name = "GroupOrderResult"
 	add_child(result)
@@ -61,7 +62,7 @@ func refresh() -> void:
 		_text = _last_status
 		_receipt.clear()
 		result.add_theme_color_override("font_color", Style.MUTED)
-	var display_text := TribePresentation.legacy_status(_text)
+	var display_text := Text.text(_text) if _text == "Wird gespeichert …" else TribePresentation.legacy_status(_text)
 	if not _receipt.is_empty():
 		display_text = Text.format_text("TRIBE_ORDER_ACCEPTED", {"order": TribePresentation.order_title(_receipt.order), "count": _receipt.count}) if _receipt.accepted else Text.format_text("TRIBE_ORDER_REJECTED", {"reason": TribePresentation.legacy_status(_receipt.reason)})
 	# Only the current neighbor result owns these parameters. Other group commands

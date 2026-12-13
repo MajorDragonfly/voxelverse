@@ -7,6 +7,23 @@ const GENERATION: String = "living_planet_v1"
 const Grammar = preload("res://world/generation/biome_grammar_v9.gd")
 
 
+# Tile workers own their surface. Prepare the material palette once on its
+# creating thread instead of constructing a Dictionary for every vertex.
+var _pigments: Dictionary
+
+func _init(descriptor: Dictionary) -> void:
+	super(descriptor)
+	var slots: Dictionary = terrain.material_slots
+	var ground: Color = slots.ground_base
+	var rock: Color = slots.rock_base
+	_pigments = {"grassland": ground, "savanna": ground.lerp(slots.ground_dry, 0.68),
+		"desert": slots.ground_dry, "forest": ground.lerp(slots.foliage_shadow, 0.30),
+		"dense_forest": ground.lerp(slots.foliage_shadow, 0.46), "rocky_highlands": rock,
+		"alpine": rock.lightened(0.15), "snow": terrain.palette.snow,
+		"coast": slots.coast, "ocean": slots.coast.darkened(0.2)}
+	_pigments.make_read_only()
+
+
 func height_precise(d: Array) -> float:
 	var p: Array = [d[0] * body.radius, d[1] * body.radius, d[2] * body.radius]
 	var land: float = ValueField.sample(d, 0.38, body.seed) * 100.0
@@ -66,15 +83,7 @@ func composition(address: Dictionary) -> Dictionary:
 
 func color_at(d: Vector3, height: float) -> Color:
 	var weights: Dictionary = fields([d.x, d.y, d.z], height).weights
-	var slots: Dictionary = terrain.material_slots
-	var ground: Color = slots.ground_base
-	var rock: Color = slots.rock_base
-	var pigments: Dictionary = {"grassland": ground, "savanna": ground.lerp(slots.ground_dry, 0.68),
-		"desert": slots.ground_dry, "forest": ground.lerp(slots.foliage_shadow, 0.30),
-		"dense_forest": ground.lerp(slots.foliage_shadow, 0.46), "rocky_highlands": rock,
-		"alpine": rock.lightened(0.15), "snow": terrain.palette.snow,
-		"coast": slots.coast, "ocean": slots.coast.darkened(0.2)}
 	var result := Color(0, 0, 0, 0)
 	for key: String in weights:
-		result += pigments[key] * weights[key]
+		result += _pigments[key] * weights[key]
 	return result

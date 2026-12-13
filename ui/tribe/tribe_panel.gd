@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
@@ -44,6 +45,8 @@ var _top_bar: PanelContainer
 var _hud_content: VBoxContainer
 var _stock: Label
 var _stock_items: GridContainer
+var _stock_header: HBoxContainer
+var _stock_column: VBoxContainer
 var _stock_labels: Dictionary = {}
 var _speed_selector: OptionButton
 var _speed_pause: Button
@@ -87,6 +90,9 @@ var _guidance_hint: Label
 var _guidance_help: LinkButton
 var _guidance_text: String = ""
 var _camera_menu: MenuButton
+var _quick: HFlowContainer
+var _compact_title: Label
+var _select_all: Button
 var _collapse: Button
 var _collapsed: bool = false
 var _husbandry_page: VBoxContainer
@@ -123,27 +129,33 @@ func _ready() -> void:
 func _build() -> void:
 	entry = _local_button("TRIBE_AGE_ENTRY")
 	entry.name = "TribalAgeEntry"
-	Symbols.apply(entry, "tribe", 20)
+	Layout.action(entry, 36, 15)
+	entry.icon = Icons.icon("tribe", 20)
 	add_child(entry)
 	entry.pressed.connect(open_confirmation)
 	_top_bar = PanelContainer.new()
 	_top_bar.name = "TribeResourceBar"
 	_top_bar.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_top_bar.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Design.EDGE, 10))
+	_top_bar.add_theme_stylebox_override("panel", Layout.surface(8))
 	add_child(_top_bar)
-	var top_column := Style.column(_top_bar, 5)
+	var top_column := Style.column(_top_bar, 3)
 	var top_header := HBoxContainer.new()
+	top_header.add_theme_constant_override("separation", 6)
 	top_column.add_child(top_header)
-	_stock = Style.label("", 17, Style.SOCIAL)
+	_stock_column = top_column
+	_stock_header = top_header
+	_stock = Style.label("", 15, Layout.MINT)
 	_stock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_header.add_child(_stock)
 	_speed_pause = Style.button("")
 	_speed_pause.name = "TribePause"
-	Symbols.apply(_speed_pause, "pause", 18)
+	Symbols.apply(_speed_pause, "pause", 17)
+	Layout.action(_speed_pause, 29)
 	_speed_pause.pressed.connect(toggle_game_pause)
 	top_header.add_child(_speed_pause)
 	_speed_selector = OptionButton.new()
 	_speed_selector.name = "TribeSpeed"
+	_speed_selector.add_theme_font_size_override("font_size", 14)
 	for label: String in ["1×", "2×", "3×"]:
 		_speed_selector.add_item(label)
 	_speed_selector.item_selected.connect(func(index: int) -> void: controller.set_game_speed(float(index + 1)))
@@ -157,7 +169,7 @@ func _build() -> void:
 	for kind: String in Economy.Resources.IDS:
 		var item := HBoxContainer.new()
 		item.add_theme_constant_override("separation", 4)
-		item.add_child(Symbols.view({"tool": "tools"}.get(kind, kind), 16))
+		item.add_child(Icons.view({"tool": "tools"}.get(kind, kind), 20, Layout.RESOURCE_COLORS.get(kind, Layout.MINT)))
 		_stock_items.add_child(item)
 		var amount := Style.label("", 14, Style.TEXT)
 		amount.name = "Stock_" + kind
@@ -169,14 +181,31 @@ func _build() -> void:
 	_hud = PanelContainer.new()
 	_hud.resized.connect(_place_hud)
 	_hud.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_hud.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Design.EDGE, 10))
+	_hud.add_theme_stylebox_override("panel", Layout.surface(8))
 	add_child(_hud)
-	var column := Style.column(_hud, 7)
+	var column := Style.column(_hud, 4)
 	var header := HBoxContainer.new()
 	column.add_child(header)
-	var action_title := _local_label("TRIBE_ACTIONS_TITLE", 17, Style.SOCIAL)
+	var action_title := _local_label("TRIBE_ACTIONS_TITLE", 15, Layout.MINT)
+	action_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	action_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_compact_title = action_title
+	# A wrapped, ellipsized Label can report zero visible lines in a
+	# fixed-height header. Keep one line and expose the full text on hover.
+	_compact_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_compact_title.clip_text = true
+	_compact_title.mouse_filter = Control.MOUSE_FILTER_PASS
+	_compact_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_compact_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	header.add_child(action_title)
+	var all := _local_button("TRIBE_SELECT_ALL")
+	_select_all = all
+	all.name = "SelectAll"
+	all.custom_minimum_size.x = 0
+	all.autowrap_mode = TextServer.AUTOWRAP_OFF
+	all.icon = Symbols.texture("workers", Layout.MINT, 18)
+	all.pressed.connect(controller.select_all)
+	header.add_child(all)
 	_camera_menu = MenuButton.new()
 	_camera_menu.name = "TribeCameraMenu"
 	_camera_menu.text = Text.text("TRIBE_CAMERA_VIEW")
@@ -193,10 +222,13 @@ func _build() -> void:
 		else:
 			_collapsed = not _collapsed
 		refresh())
+	_quick = preload("res://ui/tribe/quick_orders.gd").new()
+	_quick.controller = controller
+	column.add_child(_quick)
 	_guidance_row = HBoxContainer.new()
 	_guidance_row.name = "TribalGuidance"
 	column.add_child(_guidance_row)
-	_guidance_hint = Style.label("", 15, Style.SOCIAL)
+	_guidance_hint = Style.label("", 14, Color("f6d590"))
 	_guidance_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_guidance_hint.mouse_filter = Control.MOUSE_FILTER_STOP
 	_guidance_row.add_child(_guidance_hint)
@@ -230,6 +262,18 @@ func _build() -> void:
 	_tabs = TabContainer.new()
 	_tabs.use_hidden_tabs_for_min_size = false
 	column.add_child(_tabs)
+	# Put gathering first. Specialist pages, residents and the local guide
+	# remain in the same keyboard- and wheel-accessible scroll viewport.
+	column.move_child(_tabs, 0)
+	_tabs.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_tabs.get_tab_bar().add_theme_font_size_override("font_size", 14)
+	_tabs.get_tab_bar().set_meta("tribe_base_font_size", 14)
+	_tabs.add_theme_color_override("font_selected_color", Layout.MINT)
+	_tabs.add_theme_color_override("font_unselected_color", Color("c4d6da"))
+	for state: String in ["tab_selected", "tab_unselected", "tab_hovered"]:
+		var surface := Layout.pill(Color("235257") if state == "tab_selected" else Color("1e454b") if state == "tab_hovered" else Color.TRANSPARENT)
+		surface.set_content_margin_all(5)
+		_tabs.add_theme_stylebox_override(state, surface)
 	_orders_page = VBoxContainer.new()
 	_orders_page.name = "Aufträge"
 	_tabs.add_child(_orders_page)
@@ -274,16 +318,14 @@ func _build() -> void:
 	_neighbors.controller = controller
 	_neighbors.name = "Nachbarn"
 	var orders := HFlowContainer.new()
+	orders.add_theme_constant_override("h_separation", 6)
+	orders.add_theme_constant_override("v_separation", 6)
 	_orders_page.add_child(orders)
 	var builds := HFlowContainer.new()
 	_build_page.add_child(builds)
 	var care := HFlowContainer.new()
 	_work_page.add_child(care)
-	var all := _local_button("TRIBE_SELECT_ALL")
-	all.name = "SelectAll"
-	orders.add_child(all)
-	all.pressed.connect(controller.select_all)
-	var titles: Array = ["wood", "stone", "food", "supply", "tool", "hut", "tent", "garden", "cultivate", "feed", "wait", "resume", "water", "provision", "drink"]
+	var titles: Array = ["wood", "stone", "food", "water", "supply", "tool", "hut", "tent", "garden", "cultivate", "feed", "wait", "resume", "provision", "drink"]
 	for order: String in titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
@@ -294,7 +336,7 @@ func _build() -> void:
 			care.add_child(button)
 		else:
 			orders.add_child(button)
-		button.pressed.connect(func() -> void: controller.issue_order(order))
+		button.pressed.connect(func() -> void: controller.request_panel_order(order))
 		_buttons[order] = button
 	_buttons["supply"].tooltip_text = Text.text("TRIBE_SUPPLY_HINT")
 	for kind: String in Housing.KINDS:
@@ -347,31 +389,56 @@ func _build() -> void:
 	_message = _feedback.result
 	_residents.tooltip_text = Text.text("TRIBE_CONTROLS")
 	_compact_controls(_hud)
+	for kind: String in Layout.RESOURCE_COLORS:
+		var action: Button = _buttons[kind]
+		action.icon = Icons.icon(ORDER_SYMBOLS[kind], 48, Layout.RESOURCE_COLORS[kind])
+		action.add_theme_constant_override("icon_max_width", 24)
+		action.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		action.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		action.custom_minimum_size.y = 56
+		action.add_theme_constant_override("v_separation", 1)
 	_shade = ColorRect.new()
-	_shade.color = Color(Design.INK, 0.78)
+	_shade.color = Color("101f32")
 	_shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_shade)
+	var scene := preload("res://ui/tribe/founding_scene.gd").new()
+	_shade.add_child(scene)
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_center = CenterContainer.new()
 	_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_shade.add_child(_center)
 	_dialog = PanelContainer.new()
 	_dialog.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_dialog.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Style.SOCIAL, 28))
+	_dialog.add_theme_stylebox_override("panel", Style.box(Color("081927f2"), Color("57747b"), 28))
 	_center.add_child(_dialog)
 	var content := Style.column(_dialog, 12)
-	content.add_child(_local_label("TRIBE_AGE_TITLE", 30, Style.SOCIAL))
+	var title := _local_label("TRIBE_AGE_TITLE", 28, Color("ffcb76"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(title)
 	_dialog_scroll = ScrollContainer.new()
 	_dialog_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(_dialog_scroll)
 	_dialog_content = Style.column(_dialog_scroll, 0)
-	_detail = Style.label("", 19)
+	_detail = Style.label("", 18, Color("dce9e9"))
 	_dialog_content.add_child(_detail)
 	confirm = _local_button("TRIBE_AGE_CONFIRM")
 	confirm.name = "ConfirmTribalAge"
+	confirm.icon = Icons.icon("tribe", 24)
+	confirm.add_theme_color_override("icon_normal_color", Color("344051"))
+	confirm.add_theme_color_override("icon_focus_color", Color("344051"))
+	confirm.add_theme_color_override("icon_hover_color", Color("344051"))
+	confirm.add_theme_stylebox_override("normal", Style.box(Color("ffc76c"), Color("f6ae57"), 10))
+	confirm.add_theme_stylebox_override("hover", Style.box(Color("ffe39d"), Color("ffe6aa"), 10))
+	confirm.add_theme_stylebox_override("pressed", Style.box(Color("edac55"), Color("ffd181"), 10))
+	confirm.add_theme_stylebox_override("focus", Style.box(Color.TRANSPARENT, Color("fff7de"), 10))
+	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
+		confirm.add_theme_color_override(state, Color("152737"))
 	content.add_child(confirm)
 	confirm.pressed.connect(_confirm)
 	cancel = _local_button("TRIBE_AGE_CANCEL")
 	cancel.name = "CancelTribalAge"
+	cancel.add_theme_stylebox_override("normal", Style.box(Color("163043"), Color("4a727b"), 10))
+	cancel.add_theme_stylebox_override("hover", Style.box(Color("275365"), Color("71b1ba"), 10))
 	content.add_child(cancel)
 	cancel.pressed.connect(cancel_confirmation)
 	_selection = Panel.new()
@@ -399,6 +466,11 @@ func _layout() -> void:
 	var minimap := get_tree().get_first_node_in_group(&"minimap_hud")
 	var reserve: float = minimap.reserved_width() if minimap != null else 0.0
 	var hud_width: float = minf(660.0, maxf(viewport_size.x - 36 - reserve, 280.0))
+	# Reserve a whole line for the action heading or resident name. Decide from
+	# the available width, independent of the current translation's minimum size.
+	var short_selection := hud_width < 390.0 * font_scale
+	_select_all.text = Text.text("TRIBE_SELECT_ALL_SHORT" if short_selection else "TRIBE_SELECT_ALL")
+	_select_all.tooltip_text = ("0   " if _quick.visible else "") + Text.text("TRIBE_SELECT_ALL") if short_selection or _quick.visible else ""
 	# Resident captions must wrap against this layout's responsive width.
 	# Using the previous HUD width in refresh() changes their row height on
 	# the next village tick, moving an action after it was scrolled into view.
@@ -407,23 +479,36 @@ func _layout() -> void:
 	for button: Button in _residents.get_children():
 		button.custom_minimum_size.x = resident_width
 	_stock_items.columns = 5 if viewport_size.x >= 1400 else 4 if viewport_size.x >= 700 else 2
+	var bar_width := minf(minf(760.0, maxf(280.0, viewport_size.x * 0.56)), viewport_size.x - 36.0)
+	var title_width := _stock.get_theme_font("font").get_string_size(_stock.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _stock.get_theme_font_size("font_size")).x
+	var inline_width := title_width + _stock_items.get_combined_minimum_size().x + _speed_pause.get_combined_minimum_size().x + _speed_selector.get_combined_minimum_size().x + 32
+	var inline_stock := font_scale <= 1.0 and bar_width >= maxf(610, inline_width)
+	var stock_parent: Node = _stock_header if inline_stock else _stock_column
+	if _stock_items.get_parent() != stock_parent:
+		_stock_items.reparent(stock_parent)
+		if inline_stock: _stock_header.move_child(_stock_items, 1)
+	_stock_items.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_stock.autowrap_mode = TextServer.AUTOWRAP_OFF if inline_stock else TextServer.AUTOWRAP_WORD_SMART
+	_stock.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if inline_stock else Control.SIZE_EXPAND_FILL
 	# Large text in a short window needs the selection/result to scroll with the
 	# orders. Keep the same Controls; placement feedback stays outside the scroll.
 	var compact_feedback: bool = _hud_content.visible and float(get_node("/root/DisplaySettings").ui_scale) > 1.0 and (viewport_size.x < 1100 or viewport_size.y < 750)
 	var feedback_parent: Node = _hud_content if compact_feedback else _hud.get_child(0)
 	if _feedback.get_parent() != feedback_parent:
 		_feedback.reparent(feedback_parent)
-	entry.position = Vector2(viewport_size.x - 282, 76)
-	entry.size = Vector2(260, 46)
+	entry.position = Vector2(viewport_size.x - 242, 16)
+	entry.size = Vector2(226, 36)
 	_top_bar.position = Vector2(18, 18)
-	_top_bar.size = Vector2(minf(minf(760.0, maxf(280.0, viewport_size.x * 0.56)), viewport_size.x - 36.0), 0)
+	_top_bar.size = Vector2(bar_width, 0)
 	_scroll.visible = _hud_content.visible
 	var fixed_height: float = _hud.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
 	var available_height: float = maxf(0.0, viewport_size.y - 36.0 - fixed_height)
-	var height_fraction: float = 0.135 if _tabs.get_current_tab_control() == _orders_page and font_scale <= 1.0 and viewport_size.y >= 900 else 0.36
+	var scroll_budget := viewport_size.y * 0.36
+	if _tabs.get_current_tab_control() == _orders_page and font_scale <= 1.0 and hud_width >= 650.0:
+		scroll_budget = _tabs.get_tab_bar().get_combined_minimum_size().y + _buttons.wood.get_combined_minimum_size().y + 3.0
 	# Scroll offsets are integer pixels. A fractional viewport height can leave
 	# the last button clipped at enlarged canvas scales after ensure_control_visible.
-	_scroll.custom_minimum_size.y = ceilf(minf(_hud_content.get_combined_minimum_size().y, minf(viewport_size.y * height_fraction, available_height))) if _hud_content.visible else 0.0
+	_scroll.custom_minimum_size.y = ceilf(minf(_hud_content.get_combined_minimum_size().y, minf(scroll_budget, available_height))) if _hud_content.visible else 0.0
 	_hud.size = Vector2(hud_width, 0)
 	_place_hud()
 	_shade.size = viewport_size
@@ -478,6 +563,9 @@ func _show_resident_detail(data: Dictionary, _member: Dictionary, activity: Stri
 
 
 func open_confirmation() -> bool:
+	# Recovery needs live physics to find safe ground. A founding modal
+	# would pause that search even though a dead creature cannot found a tribe.
+	if is_instance_valid(controller.player) and controller.player.get("is_dead") == true: return false
 	if confirmation_open or get_tree().paused or controller._active:
 		return false
 	_confirmation_problem = ""
@@ -561,12 +649,32 @@ func refresh() -> void:
 	_update_hud_visibility()
 	_hud_content.visible = not _collapsed and controller.placement.is_empty()
 	_feedback.visible = not _collapsed
-	_collapse.text = Text.text("TRIBE_ORDERS_TAB" if not _hud_content.visible else "TRIBE_COLLAPSE")
+	_quick.visible = controller._active and _collapsed and controller.placement.is_empty()
+	_collapse.text = Text.text("TRIBE_ORDERS_TAB" if not _hud_content.visible else "FLOW_COMPACT")
 	if not controller._active:
 		return
 	var data: Dictionary = controller.village()
 	if data.is_empty():
 		return
+	_refresh_stock(data)
+	_refresh_speed_controls()
+	_guidance_row.visible = not _guidance_text.is_empty() and not _collapsed
+	if _quick.visible:
+		# Selection, cargo, stock and speed stay live. The hidden tabs refresh
+		# synchronously when expanded instead of rebuilding five times a second.
+		_resident_detail.refresh(data, controller.selected, controller.actors)
+		_quick.refresh(data)
+		_compact_title.text = _resident_name.text if _resident_detail.visible else "%d / %d  ·  %s" % [controller.selected.size(), data.members.size(), Text.text("TRIBE_ACTIONS_TITLE")]
+		_compact_title.tooltip_text = _resident_activity.text if _resident_detail.visible else ""
+		if controller.gathering_pending:
+			_compact_title.text = Text.text("FLOW_SAVING")
+		elif _quick.receipt_visible():
+			_compact_title.text = _quick.receipt_title()
+			_compact_title.tooltip_text = _feedback.result.text
+		_layout()
+		return
+	_compact_title.text = Text.text("TRIBE_ACTIONS_TITLE")
+	_compact_title.tooltip_text = ""
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)
 	if is_instance_valid(_plow_controls): _plow_controls.refresh()
 	_construction.refresh(data)
@@ -589,22 +697,9 @@ func refresh() -> void:
 	_storage_technology_acquire.visible = not storage_technology.unlocked
 	_storage_technology_acquire.disabled = get_tree().paused or not storage_technology.available
 	_resource_area.refresh(data)
-	_refresh_speed_controls()
-	_guidance_row.visible = not _guidance_text.is_empty() and not _collapsed
 	_goal.visible = _tabs.get_current_tab_control() == _orders_page and not _guidance_row.visible
 	_supply.visible = true
 	var stock: Dictionary = data["stock"]
-	_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
-	_stock.tooltip_text = Text.format_text("TRIBE_STOCK", stock.merged({"eggs": stock.get("eggs", 0), "residents": data["members"].size(), "capacity": Housing.MAX_RESIDENTS, "beds": Housing.beds(data)}, true)) + "\n" + InventoryView.tooltip(data)
-	var inventory: Dictionary = InventoryView.rows(data)
-	var laying_site: bool = data["husbandry"]["pens"].any(func(pen: Dictionary) -> bool: return pen.get("kind") == "laying_site")
-	for kind: String in _stock_labels:
-		var row: Dictionary = inventory[kind]
-		var amount: Label = _stock_labels[kind]
-		amount.text = "%s %d" % [row.resource, row.stored]
-		amount.tooltip_text = InventoryView.detail(row)
-		amount.visible = kind in ["wood", "stone", "food", "water"] or (kind == "eggs" and laying_site) or row.stored > 0 or row.reserved > 0 or row.carried > 0 or row.pending > 0
-		amount.get_parent().visible = amount.visible
 	_supply.text = Text.text("TRIBE_STORE_HINT")
 	if int(data["garden"]) == 1:
 		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": data["deposits"]["food"]["remaining"], "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data["growth"])) / Model.Field.growth_rate(data))})})
@@ -648,12 +743,7 @@ func refresh() -> void:
 			var button := Style.button("")
 			button.toggle_mode = true
 			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			button.add_theme_font_size_override("font_size", 16)
-			for state_name: String in ["normal", "hover", "pressed", "disabled"]:
-				var style: StyleBoxFlat = button.get_theme_stylebox(state_name).duplicate()
-				style.content_margin_top = 6
-				style.content_margin_bottom = 6
-				button.add_theme_stylebox_override(state_name, style)
+			Layout.action(button, 36, 15)
 			button.name = "Resident_" + str(member["id"])
 			button.pressed.connect(func() -> void: controller.select_member(member["id"], Input.is_key_pressed(KEY_SHIFT)))
 			_residents.add_child(button)
@@ -694,7 +784,7 @@ func refresh() -> void:
 		if controller.selected.size() == 1 and member["id"] == controller.selected[0]:
 			_show_resident_detail(data, member, activity)
 	for order: String in _buttons:
-		_buttons[order].disabled = controller.selected.is_empty() or get_tree().paused
+		_buttons[order].disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 		if order in Economy.BUILDINGS and Economy.next_station(data, order).is_empty(): _buttons[order].disabled = true
 	var ore_available: bool = int(get_node("/root/GameState").current_phase) == 2 and Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
 	_buttons["mine"].visible = int(get_node("/root/GameState").current_phase) == 2
@@ -727,7 +817,22 @@ func refresh() -> void:
 	_feedback.refresh()
 	_layout()
 
+func _refresh_stock(data: Dictionary) -> void:
+	var stock: Dictionary = data["stock"]
+	_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
+	_stock.tooltip_text = Text.format_text("TRIBE_STOCK", stock.merged({"eggs": stock.get("eggs", 0), "residents": data["members"].size(), "capacity": Housing.MAX_RESIDENTS, "beds": Housing.beds(data)}, true)) + "\n" + InventoryView.tooltip(data)
+	var inventory: Dictionary = InventoryView.rows(data)
+	var laying_site: bool = data["husbandry"]["pens"].any(func(pen: Dictionary) -> bool: return pen.get("kind") == "laying_site")
+	for kind: String in _stock_labels:
+		var row: Dictionary = inventory[kind]
+		var amount: Label = _stock_labels[kind]
+		amount.text = "%s %d" % [row.resource, row.stored]
+		amount.tooltip_text = InventoryView.detail(row)
+		amount.visible = kind in ["wood", "stone", "food", "water"] or (kind == "eggs" and laying_site) or row.stored > 0 or row.reserved > 0 or row.carried > 0 or row.pending > 0
+		amount.get_parent().visible = amount.visible
+
 func _update_hud_visibility() -> void:
+	entry.disabled = is_instance_valid(controller.player) and controller.player.get("is_dead") == true
 	entry.visible = not confirmation_open and int(get_node("/root/GameState").current_phase) == 0 and Layout.gameplay_entries_visible(self, controller.player)
 	_hud.visible = controller._active and (not get_tree().paused or _owns_pause)
 	# A nearby building can project behind the resource strip. Keep the world
@@ -763,9 +868,13 @@ func _physics_process(_delta: float) -> void:
 	_founding_ground_was_ready = ready
 
 func _process(delta: float) -> void:
+	# UI scale may change without a viewport resize. Reflow before focus
+	# scrolling reads any label, independently of the 200 ms village tick.
+	if _hud.visible and _font_scale != clampf(float(get_node("/root/DisplaySettings").ui_scale), 1.0, 1.5):
+		_layout()
 	if _waiting_for_founding_ground and _owns_pause and get_tree().paused:
 		controller.advance_confirmation_ground(delta)
-	if controller.camera_rig != null and not controller.is_active():
+	if controller.camera_rig != null and not controller.can_move_camera():
 		controller.camera_rig.cancel_input()
 		_camera_menu.get_popup().hide()
 	# Other modals own their pause. Never draw/capture input above the shared book.
@@ -825,12 +934,15 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not controller.is_active():
+	if not controller.can_move_camera():
 		return
 	# Wheel events can propagate through buttons even when ordinary clicks stop.
 	if event is InputEventMouseButton and get_viewport().gui_get_hovered_control() != null:
 		return
-	if controller.resource_areas != null and controller.resource_areas.handle_input(event):
+	if event is InputEventKey and _quick.is_visible_in_tree() and _quick.shortcut(event):
+		get_viewport().set_input_as_handled()
+		return
+	if controller.is_active() and controller.resource_areas != null and controller.resource_areas.handle_input(event):
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton and event.pressed:
@@ -839,6 +951,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton:
+		if not controller.is_active() and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]: return
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				_drag_start = event.position
@@ -1060,7 +1173,7 @@ func _refresh_language() -> void:
 	_tabs.set_tab_title(_tabs.get_tab_idx_from_control(_build_page), Text.text("TRIBE_BUILD_TAB"))
 	for page: Control in [_orders_page, _work_page, _husbandry_page, _build_page]:
 		var symbol: String = "build" if page == _build_page else "creature" if page == _husbandry_page else "tools" if page == _work_page else "workers"
-		_tabs.set_tab_icon(_tabs.get_tab_idx_from_control(page), Symbols.texture(symbol))
+		_tabs.set_tab_icon(_tabs.get_tab_idx_from_control(page), Symbols.texture(symbol, Layout.MINT, 32))
 	_tabs.get_tab_bar().add_theme_constant_override("icon_max_width", 16)
 	_residents.tooltip_text = Text.text("TRIBE_CONTROLS")
 	for i in range(_tabs.get_tab_count()):
@@ -1095,16 +1208,8 @@ func _apply_hud_fonts(node: Node, font_scale: float) -> void:
 
 func _compact_controls(node: Node) -> void:
 	if node is Button:
-		node.custom_minimum_size.y = 34
-		node.set_meta("tribe_base_font_size", 16)
-		node.add_theme_font_size_override("font_size", 16)
-		for state: String in ["normal", "hover", "pressed", "disabled"]:
-			var style: StyleBox = node.get_theme_stylebox(state).duplicate()
-			style.content_margin_top = 6
-			style.content_margin_bottom = 6
-			style.content_margin_left = 9
-			style.content_margin_right = 9
-			node.add_theme_stylebox_override(state, style)
+		Layout.action(node, 31, 14)
+		node.set_meta("tribe_base_font_size", 14)
 	for child: Node in node.get_children():
 		_compact_controls(child)
 

@@ -32,6 +32,15 @@ func _install() -> void:
 	if _ray == null or _hud == null:
 		return
 
+	var companions := preload("res://ui/home_group/companion_markers.gd").new()
+	companions.player = _player
+	_hud.add_child(companions)
+	_hud.move_child(companions, 0)
+
+	var compass := preload("res://ui/home_group/home_bearing.gd").new()
+	compass.player = _player
+	_hud.add_child(compass)
+
 	_crosshair = Label.new()
 	_crosshair.name = "GameplayCrosshair"
 	_crosshair.set_anchors_preset(Control.PRESET_CENTER)

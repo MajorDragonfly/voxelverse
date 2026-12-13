@@ -6,6 +6,7 @@
       "title": "Kampagne, Körperidentität und Speichern",
       "work": "M1e / ARCH-03,04,06,07,12,18",
       "tests": [
+        "background_save_test",
         "body_identity_test",
         "body_travel_test",
         "campaign_foundation_test",

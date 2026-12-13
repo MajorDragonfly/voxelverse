@@ -51,6 +51,12 @@ var max_spawn_stage_ms: Dictionary = {}
 var max_tick_stage_ms: Dictionary = {}
 # Opt-in route diagnostics. No retained traces or callback work in gameplay.
 var work_probe: Callable
+var _skin_job: RefCounted
+var _nest_job: RefCounted
+var max_nest_publish_ms: float = 0.0
+var _awaiting_skin := false
+var _checkpoint_frame: int = -1
+var max_skin_publish_ms: float = 0.0
 
 func _record_spawn_stage(label: String, started: int) -> void:
 	var now: int = Time.get_ticks_usec()
@@ -68,6 +74,8 @@ func body() -> Dictionary:
 	return state.get_current_body_record()
 
 func _ready() -> void:
+	_skin_job = preload("res://world/surface/wildlife_skin_job.gd").new()
+	_nest_job = WildNest.Preparation.new()
 	var record: Dictionary = body()
 	if not record.has("surface_population"): record.surface_population = Model.create(record.id)
 	if not storage.open(self, descriptor):
@@ -88,6 +96,21 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not storage_error.is_empty() or get_node("/root/SessionFlow").loading or not get_parent().world_initialized: return
 	var started: int = Time.get_ticks_usec()
+	# A detached save already captured the active population this frame.
+	# Let the next frame handle any due model upload or population update.
+	if Engine.get_process_frames() == _checkpoint_frame:
+		_timer = maxf(0.0, _timer - delta)
+		return
+	# Keep the upload apart from actor construction. Re-evaluate the ordinary
+	# candidates next frame, including animal movement, ownership and floor.
+	var skin_ready: bool = _skin_job != null and _skin_job.receive()
+	if skin_ready or (_nest_job != null and _nest_job.receive()):
+		var elapsed := (Time.get_ticks_usec() - started) / 1000.0
+		if skin_ready: max_skin_publish_ms = maxf(max_skin_publish_ms, elapsed)
+		else: max_nest_publish_ms = maxf(max_nest_publish_ms, elapsed)
+		max_frame_work_ms = maxf(max_frame_work_ms, elapsed)
+		_timer = 0.0
+		return
 	if planner != null and body().fauna_catalog.habitat_status == "pending": planner.step(body().fauna_catalog)
 	_timer -= delta
 	if _timer <= 0.0:
@@ -215,6 +238,7 @@ func _spawn_candidates(candidates: Array[Dictionary], plant_candidates: Array[Di
 		var choose_plant: bool = has_plant and (_prefer_plant or not has_animal)
 		var started: int = Time.get_ticks_usec()
 		var spawned: bool
+		_awaiting_skin = false
 		if choose_plant:
 			_plant_cursor %= plant_candidates.size()
 			spawned = _spawn_plant(plant_candidates[_plant_cursor])
@@ -228,13 +252,13 @@ func _spawn_candidates(candidates: Array[Dictionary], plant_candidates: Array[Di
 			# Sorting changes when a family gains a resident. Revisit its new
 			# highest-priority sibling on the next update; rotate only failures.
 			if spawned: _animal_cursor = 0
-			else: _animal_cursor += 1
+			elif not _awaiting_skin: _animal_cursor += 1
 			animal_attempts += 1
 		_prefer_plant = not choose_plant
 		last_spawn_attempts += 1
 		max_spawn_attempt_ms = maxf(max_spawn_attempt_ms, (Time.get_ticks_usec() - started) / 1000.0)
 		# At most one actor/plant construction succeeds per update.
-		if spawned: break
+		if spawned or _awaiting_skin: break
 	peak_spawn_attempts = maxi(peak_spawn_attempts, last_spawn_attempts)
 
 func _prioritize_catalog(candidates: Array[Dictionary], distances: Dictionary = {}) -> void:
@@ -333,6 +357,10 @@ func _spawn_animal(record: Dictionary) -> bool:
 	var encounter: Dictionary = record.get("encounter", {})
 	if encounter.get("dead", false) and float(encounter.get("carcass_food", 0.0)) <= 0: return false
 	var species: Dictionary = Catalog.species_for(body().fauna_catalog, str(record.get("catalog_species_id", "")))
+	var frozen: Dictionary = Encoding.decode(record.blueprint)
+	if _skin_job != null and not _skin_job.request(frozen):
+		_awaiting_skin = true
+		return false
 	var point: Vector3 = _restore_position(record, species) if not encounter.get("dead", false) else _spawn_position(Space.resolve(self, record.location), species)
 	_record_spawn_stage("position", stage_started)
 	if not point.is_finite(): return false
@@ -340,7 +368,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	var actor: CharacterBody3D = preload("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
 	actor.configure(int(record.species_seed), int(record.individual_seed), Vector2i.ZERO, record.role, record.identity.get("habitat_cell", ""), species)
 	actor.supplied_identity = record.identity.duplicate(true)
-	actor.frozen_blueprint = Encoding.decode(record.blueprint)
+	actor.frozen_blueprint = frozen
 	_record_spawn_stage("configure", stage_started)
 	stage_started = Time.get_ticks_usec()
 	actor.colony_id = str(record.get("colony_id", ""))
@@ -436,6 +464,10 @@ func _capture_one(id: String) -> void:
 
 func capture(_path: String = "") -> void:
 	for id in animals: _capture_one(id)
+	var saves := get_node("/root/SaveGameService")
+	if saves.stage_population_checkpoint(storage, body()):
+		_checkpoint_frame = Engine.get_process_frames()
+		return
 	if not storage.checkpoint(): _storage_failed()
 
 func _remove(collection: Dictionary, id: String) -> void:
@@ -447,6 +479,10 @@ func _remove(collection: Dictionary, id: String) -> void:
 	records.erase(id)
 
 func _loaded(_path: String) -> void:
+	if _skin_job != null: _skin_job.close()
+	if _nest_job != null: _nest_job.close()
+	_awaiting_skin = false
+	_checkpoint_frame = -1
 	_spawn_after_generation = false
 	_animal_cursor = 0
 	_spawn_offsets.clear()
@@ -484,6 +520,8 @@ func _upgrade_catalog() -> bool:
 	return true
 
 func _exit_tree() -> void:
+	if _skin_job != null: _skin_job.close()
+	if _nest_job != null: _nest_job.close()
 	# The scene owns these siblings and is already removing them. Only detach
 	# their origin bindings here; normal eviction removes physical nodes earlier.
 	for collection in [animals, plants, nests]:
@@ -534,17 +572,25 @@ func _sync_nests(wanted: Dictionary) -> void:
 		var colony: Dictionary = entry.colony
 		var point: Vector3 = entry.point
 		if not nests.has(colony.id):
-			if created or nests.size() >= MAX_NESTS or not Space.ground_ready(self, point): continue
+			if created or nests.size() >= MAX_NESTS: continue
+			if _nest_job != null and not _nest_job.accepts(colony.id): continue
+			if not Space.ground_ready(self, point): continue
 			var hit: Dictionary = Space.floor_hit(player, point)
 			if hit.is_empty(): continue
+			var prepared: ArrayMesh
+			var biome: String = str(adapter.sample(colony.anchor).biome)
+			if _nest_job != null:
+				prepared = _nest_job.request(colony.id, int(colony.seed), adapter.terrain.surface.terrain, biome)
+				if prepared == null: continue
 			var nest := WildNest.new()
 			nest.position = hit.position + Space.up(self, point) * 0.03
 			get_parent().add_child(nest)
 			Space.orient(nest)
 			var presentation: Dictionary = colony.duplicate()
 			presentation.name = Colony.display_name(self, colony)
-			nest.setup(presentation, adapter.terrain.surface.terrain, str(adapter.sample(colony.anchor).biome))
+			nest.setup(presentation, adapter.terrain.surface.terrain, biome, prepared)
 			Space.track(nest, colony.id)
 			nests[colony.id] = nest
 			created = true
 		nests[colony.id].refresh(player, Colony.living_members(self, colony))
+	if _nest_job != null: _nest_job.discard_unused()

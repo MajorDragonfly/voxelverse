@@ -28,28 +28,59 @@ static func colors(blueprint: Dictionary) -> Array[Color]:
 static func section(blueprint: Dictionary, t: float) -> Dictionary:
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * Blueprint.get_body_scale(blueprint)
 	shape.z *= Spine.get_body_length_scale(blueprint)
-	var profile: Dictionary = Spine.sample(blueprint, t)
+	return _section(shape, Blueprint.get_body_scale(blueprint), Spine.sample(blueprint, t), t)
+
+
+static func _section(shape: Vector3, scale: float, profile: Dictionary, t: float) -> Dictionary:
 	var taper: float = absf(t - 0.5) * 0.46
 	return {
-		"center": Vector3(0.0, float(profile["y_offset"]) * Blueprint.get_body_scale(blueprint), (t - 0.5) * shape.z),
+		"center": Vector3(0.0, float(profile["y_offset"]) * scale, (t - 0.5) * shape.z),
 		"radius": Vector2(shape.x * (1.0 - taper) * float(profile["width_scale"]) * 0.5,
 			shape.y * (1.0 - taper * 0.52) * float(profile["height_scale"]) * 0.5),
 	}
 
 
 static func build_skin(blueprint: Dictionary) -> ArrayMesh:
+	return Voxels.materialize(skin_data(capture_skin(blueprint)))
+
+
+# Resolve shared libraries and editor defaults before handing data to a worker.
+static func coat_strength(blueprint: Dictionary) -> float:
+	var appearance: Dictionary = blueprint.get("appearance", {})
+	if appearance.get("skin_type") != "fur" or Blueprint.get_paint_part_id(blueprint) != "paint_plain": return 0.0
+	return Blueprint.get_paint_intensity(blueprint) * smoothstep(0.0, 0.42, float(appearance.get("skin_strength", 0.65)))
+
+
+static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	var palette: Array[Color] = colors(blueprint)
 	var pattern: String = str(Parts.get_part(Blueprint.get_paint_part_id(blueprint)).get("pattern", "plain"))
 	# These depend only on the blueprint, not on each sculpted row/cell.
 	var belly_color: Color = SkinStyle.color(blueprint, "belly_color", palette[0].lightened(0.26))
 	var paint_intensity: float = Blueprint.get_paint_intensity(blueprint)
+	var coat := coat_strength(blueprint)
+	if coat > 0.0:
+		pattern = "mantle"
+		paint_intensity = coat
 	var scale: float = Blueprint.get_body_scale(blueprint)
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * scale
 	var length: float = shape.z * Spine.get_body_length_scale(blueprint)
+	return {"palette": palette, "pattern": pattern, "belly_color": belly_color, "paint_intensity": paint_intensity,
+		"shape": shape, "length": length, "scale": scale, "segments": Spine.get_segments(blueprint).duplicate(true)}
+
+
+static func skin_data(input: Dictionary) -> Dictionary:
+	var palette: Array[Color] = input.palette
+	var pattern: String = input.pattern
+	var belly_color: Color = input.belly_color
+	var paint_intensity: float = input.paint_intensity
+	var shape: Vector3 = input.shape
+	var length: float = input.length
+	var scale: float = input.scale
+	var segments: Array = input.segments
 	var width: float = 0.0
 	var bottom: float = INF
 	var top: float = -INF
-	for segment: Dictionary in Spine.get_segments(blueprint):
+	for segment: Dictionary in segments:
 		width = maxf(width, shape.x * float(segment["width_scale"]))
 		var center: float = float(segment["y_offset"]) * scale
 		var height: float = shape.y * float(segment["height_scale"]) * 0.5
@@ -66,7 +97,7 @@ static func build_skin(blueprint: Dictionary) -> ArrayMesh:
 		var t: float = (float(z) + 0.5) * step / length + 0.5
 		if t <= 0.0 or t >= 1.0:
 			continue
-		var cross: Dictionary = section(blueprint, t)
+		var cross: Dictionary = _section(Vector3(shape.x, shape.y, length), scale, Spine.sample_segments(segments, t), t)
 		var center: Vector3 = cross["center"]
 		var cap: float = sqrt(maxf(0.0, 1.0 - pow(absf(t * 2.0 - 1.0), 18.0)))
 		var radius: Vector2 = cross["radius"] * cap
@@ -103,6 +134,18 @@ static func build_skin(blueprint: Dictionary) -> ArrayMesh:
 			var angle: float = atan2(radial_y, absf((float(x) + 0.5) * step / radius.x))
 			var mask: bool = false
 			match pattern:
+				"mantle":
+					# The pale ruff follows the neck. Two tapered markings fold
+					# over the back with the spine, including edited silhouettes.
+					var fold := t + cos(angle) * 0.052
+					if radial_y < -0.28 or absf(fold - 0.34) < 0.045:
+						color = color.lerp(belly_color, 0.82 * paint_intensity)
+					elif angle > 0.06 and absf(fold - 0.27) < 0.028:
+						color = color.lerp(palette[1], 0.50 * paint_intensity)
+					elif angle > 0.25 and (absf(fold - 0.64) < 0.032 or absf(fold - 0.79) < 0.041):
+						color = color.lerp(palette[1], 0.70 * paint_intensity)
+					elif angle > 0 and t < 0.12:
+						color = color.lerp(palette[1], 0.36 * paint_intensity)
 				"spots": mask = sin(t * 53.0 + cos(angle * 5.0)) * cos(angle * 7.0) > 0.60
 				"stripes": mask = sin(t * 47.0 + sin(angle * 3.0)) > 0.30
 				"warning": mask = sin(t * 36.0 + angle * 2.0) > 0.30
@@ -111,7 +154,7 @@ static func build_skin(blueprint: Dictionary) -> ArrayMesh:
 				color = color.lerp(palette[1], 0.86 * paint_intensity)
 			var variation: float = Voxels.shade(cell)
 			cells[cell] = color.lightened(variation) if variation > 0.0 else color.darkened(-variation)
-	return Voxels.from_cells(cells, step, true, surface_cells)
+	return Voxels.surface_data(cells, step, true, surface_cells)
 
 
 static func material(color: Color, vertex_colors: bool = false, blueprint: Dictionary = {}) -> StandardMaterial3D:
@@ -121,6 +164,9 @@ static func material(color: Color, vertex_colors: bool = false, blueprint: Dicti
 	result.vertex_color_is_srgb = true
 	result.roughness = 1.0
 	result.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	# Wrap diffuse light over the tiny steps without moving a single voxel
+	# or changing the face normals used by part placement.
+	result.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
 	result.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	SkinStyle.apply(result, blueprint)
 	return result

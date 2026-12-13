@@ -3623,6 +3623,11 @@
       "en": "Select all"
     },
     {
+      "key": "TRIBE_SELECT_ALL_SHORT",
+      "de": "Alle",
+      "en": "All"
+    },
+    {
       "key": "TRIBE_PROFESSION_LABEL",
       "de": "Beruf für die Auswahl:",
       "en": "Profession for selection:"
@@ -8164,13 +8169,13 @@
     },
     {
       "key": "BP_FAVORITE_ADD",
-      "de": "☆ Als Favorit merken",
-      "en": "☆ Add to favorites"
+      "de": "Als Favorit merken",
+      "en": "Add to favorites"
     },
     {
       "key": "BP_FAVORITE_REMOVE",
-      "de": "★ Favorit entfernen",
-      "en": "★ Remove favorite"
+      "de": "Favorit entfernen",
+      "en": "Remove favorite"
     },
     {
       "key": "BP_FAVORITE_TOOLTIP",
@@ -8994,8 +8999,8 @@
     },
     {
       "key": "GUIDE_HINT_TRIBE_CAMERA",
-      "de": "Bewege die Ansicht mit {forward}/{left}/{back}/{right}.",
-      "en": "Move the view with {forward}/{left}/{back}/{right}."
+      "de": "Kamera mit {forward}/{left}/{back}/{right} bewegen.",
+      "en": "Use {forward}/{left}/{back}/{right} to move the camera."
     },
     {
       "key": "GUIDE_DETAIL_TRIBE_CAMERA",
@@ -14606,6 +14611,51 @@
       "key": "M8_SMELT_HINT",
       "de": "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall.",
       "en": "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+    },
+    {
+      "key": "FLOW_RELEASE_CURSOR",
+      "de": "Maus freigeben",
+      "en": "Free cursor"
+    },
+    {
+      "key": "FLOW_LOOK_AROUND",
+      "de": "Umsehen",
+      "en": "Look around"
+    },
+    {
+      "key": "FLOW_HOME_DISTANCE",
+      "de": "Nest · {distance}",
+      "en": "Nest · {distance}"
+    },
+    {
+      "key": "FLOW_WORKER_SHORTCUT",
+      "de": "{name} auswählen · Doppelklick zum Zentrieren",
+      "en": "Select {name} · Double-click to focus"
+    },
+    {
+      "key": "FLOW_CLICK_ORDER",
+      "de": "Rechtsklick · {action}",
+      "en": "Right-click · {action}"
+    },
+    {
+      "key": "FLOW_COMPACT",
+      "de": "Schnellleiste",
+      "en": "Quick bar"
+    },
+    {
+      "key": "FLOW_SAVING",
+      "de": "Wird gespeichert …",
+      "en": "Saving …"
+    },
+    {
+      "key": "FLOW_SAVED",
+      "de": "Gespeichert",
+      "en": "Saved"
+    },
+    {
+      "key": "FLOW_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen",
+      "en": "Save failed"
     }
   ]
 }

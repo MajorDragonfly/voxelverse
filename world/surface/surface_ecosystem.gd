@@ -91,6 +91,7 @@ func _tick(delta: float) -> void:
 		_task = -1
 		max_worker_ms = maxf(max_worker_ms, _job.elapsed_usec / 1000.0)
 		if _ticket_current(_job_ticket):
+			Job.Factory.reuse_nearby_water(adapter.terrain.surface, _job.surface, adapter.up_at(adapter.location(player)))
 			_prepared = _job.result
 		else:
 			discarded_results += 1

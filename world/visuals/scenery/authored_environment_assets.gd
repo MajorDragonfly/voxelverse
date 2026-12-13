@@ -113,9 +113,15 @@ static func set_weather_motion(snapshot: Dictionary, clock: float, enabled: bool
 	for key: String in _materials:
 		_apply_motion(_materials[key], {"family_id": _material_families[key]})
 
+static func apply_meadow_motion(material: ShaderMaterial) -> void:
+	_set_wind(material, 0.8)
+
 static func _apply_motion(material: ShaderMaterial, species: Dictionary) -> void:
 	var family: String = str(species.get("family_id", ""))
 	var scale: float = 0.0 if "rock" in family else 0.55 if "grass" in family else 0.8 if "bush" in family else 1.0
+	_set_wind(material, scale)
+
+static func _set_wind(material: ShaderMaterial, scale: float) -> void:
 	material.set_shader_parameter("wind_strength", _wind_amplitude * scale)
 	material.set_shader_parameter("motion_time", _motion_clock)
 	material.set_shader_parameter("wind_speed", _wind_speed)

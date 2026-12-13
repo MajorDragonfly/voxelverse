@@ -292,6 +292,13 @@ func _forecast_layout_contract(tribe: Node) -> void:
 				"storm_kind":"sandstorm", "storm_phase":"active", "exposure_result":{"protected":false}}, true)
 		panel.present(presented, values, tribe.player)
 		for frame in range(8): await tree.process_frame
+		if variant == "normal":
+			# The clock starts compact. Use the player's actual button before
+			# testing every forecast row and wheel at the smallest resolution.
+			_expect(not panel._title.visible and not panel._rows[0].visible, "Ordinary weather should start compact.")
+			_expect(layout.physical_rect(panel._scroll).grow(1.0).encloses(layout.physical_rect(panel._toggle)), "Forecast opener clipped at EN800/150.")
+			await _toggle_forecast(panel)
+		_expect(panel._title.is_visible_in_tree() and panel._rows.all(func(row: Label) -> bool: return row.is_visible_in_tree()), "Forecast details did not open: " + variant)
 		var forecast_rect: Rect2 = panel.hud_reserved_rect()
 		var hud_rect: Rect2 = layout.physical_rect(tribe.panel._hud)
 		var top_rect: Rect2 = layout.physical_rect(tribe.panel._top_bar)
@@ -336,6 +343,11 @@ func _forecast_layout_contract(tribe: Node) -> void:
 		panel._scroll.ensure_control_visible(panel._rows[-1])
 		for frame in range(2): await tree.process_frame
 		await _capture(tribe, "forecast-en-800x600-150-%s-bottom" % variant)
+		if variant == "normal":
+			panel._scroll.ensure_control_visible(panel._toggle)
+			for frame in range(3): await tree.process_frame
+			await _toggle_forecast(panel)
+			_expect(not panel._rows[-1].visible and panel._scroll.scroll_vertical == 0, "Weather could not return to the compact clock.")
 	_expect(tribe.village() == village_before, "Forecast presentation changed the canonical village.")
 	panel.present(snapshot, values, tribe.player)
 	driver.set_process(driver_processing)
@@ -343,6 +355,17 @@ func _forecast_layout_contract(tribe: Node) -> void:
 	display.ui_scale = scale_before
 	TranslationServer.set_locale(locale_before)
 	tribe.panel.refresh()
+
+func _toggle_forecast(panel: Node) -> void:
+	var point: Vector2 = panel._toggle.get_global_transform_with_canvas() * (panel._toggle.size * 0.5)
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	tree.root.push_input(motion, true)
+	await tree.process_frame
+	_mouse(point, true)
+	await tree.process_frame
+	_mouse(point, false)
+	for frame in range(8): await tree.process_frame
 
 func _record(tribe: Node, stage: String) -> void:
 	ledger.append({"stage": stage, "clock": state.campaign.data.elapsed_seconds, "stock": tribe.village().stock.duplicate(),

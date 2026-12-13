@@ -26,6 +26,10 @@ func _run() -> void:
 		var body: Dictionary = system.bodies[id].duplicate(true)
 		body.surface_generation = Surface.GENERATION
 		var surface := Surface.new(body)
+		_expect(surface._pigments.is_read_only() and surface._pigments.size() == 10, "Incomplete or mutable terrain palette")
+		var sample_direction := Vector3(1, 0.3, 0.8).normalized()
+		_expect(surface.color_at(sample_direction, 170.0).is_equal_approx(surface.terrain.palette.snow), "Snow pigment changed during precomputation")
+		_expect(surface.color_at(sample_direction, -8.0).is_equal_approx(surface.terrain.material_slots.coast.darkened(0.2)), "Ocean pigment changed during precomputation")
 		var layout := Layout.new(body.radius)
 		for face in range(6):
 			var lowest: Dictionary = {}

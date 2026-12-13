@@ -7,6 +7,11 @@ static var _primitive_cache: Dictionary = {}
 
 
 static func from_cells(cells: Dictionary, cell_size: float, keep_cells: bool = false, surface_cells: Array[Vector3i] = []) -> ArrayMesh:
+	return materialize(surface_data(cells, cell_size, keep_cells, surface_cells))
+
+
+# This part is CPU data only. Do not access the primitive cache or the renderer.
+static func surface_data(cells: Dictionary, cell_size: float, keep_cells: bool, surface_cells: Array[Vector3i]) -> Dictionary:
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var colors := PackedColorArray()
@@ -66,19 +71,24 @@ static func from_cells(cells: Dictionary, cell_size: float, keep_cells: bool = f
 			indices[offset + 4] = first + 2
 			indices[offset + 5] = first + 3
 			face += 1
+	return {"vertices": vertices, "normals": normals, "colors": colors, "indices": indices,
+		"size": cell_size, "count": cells.size(), "cells": cells if keep_cells else null}
+
+
+static func materialize(data: Dictionary) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
-	if not vertices.is_empty():
+	if not data.vertices.is_empty():
 		var arrays: Array = []
 		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = vertices
-		arrays[Mesh.ARRAY_NORMAL] = normals
-		arrays[Mesh.ARRAY_COLOR] = colors
-		arrays[Mesh.ARRAY_INDEX] = indices
+		arrays[Mesh.ARRAY_VERTEX] = data.vertices
+		arrays[Mesh.ARRAY_NORMAL] = data.normals
+		arrays[Mesh.ARRAY_COLOR] = data.colors
+		arrays[Mesh.ARRAY_INDEX] = data.indices
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	mesh.set_meta("voxel_size", cell_size)
-	mesh.set_meta("voxel_count", cells.size())
-	if keep_cells:
-		mesh.set_meta("voxel_cells", cells)
+	mesh.set_meta("voxel_size", data["size"])
+	mesh.set_meta("voxel_count", data["count"])
+	if data.cells != null:
+		mesh.set_meta("voxel_cells", data.cells)
 	return mesh
 
 

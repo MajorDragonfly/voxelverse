@@ -14,6 +14,7 @@ const TRANSITION_SECONDS: float = 0.18
 const REFOCUS_METERS: float = 8.0
 const MAX_LOOKAHEAD_METERS: float = 32.0
 var layout: RefCounted
+var _minimum_ground_level: int
 var leaves: Dictionary = {}
 var _staging: Dictionary = {}
 ## Meshes owned only by staging; reused live leaves are counted by leaves.
@@ -96,6 +97,11 @@ func prioritize_walking_floor(point: Array) -> void:
 func configure(descriptor: Dictionary) -> void:
 	surface = Surface.new(descriptor)
 	layout = Layout.new(float(descriptor.radius))
+	_minimum_ground_level = layout.root_level
+	while _minimum_ground_level <= layout.max_level:
+		var width := 2.0 / float(1 << _minimum_ground_level)
+		if Support.cell_width(width, descriptor.radius) <= Support.MAX_GROUND_CELL_METERS: break
+		_minimum_ground_level += 1
 	land_material = ShaderMaterial.new()
 	land_material.shader = preload("res://world/planet_lab/planet_land.gdshader")
 	ocean_material = ShaderMaterial.new()
@@ -139,7 +145,7 @@ func stream_at(direction: Vector3, force: bool = false) -> void:
 	if force or (_job == null and _pending.is_empty() and _retired.is_empty() and _refresh_requested):
 		_request(_focus_direction)
 	if force:
-		_job.advance(true)
+		_job.advance(true, surface)
 		_collect_job()
 		while not _staging.is_empty():
 			while not _pending.is_empty(): _build_next()
@@ -244,7 +250,7 @@ func _advance_job() -> bool:
 			discarded_jobs += 1
 			_request(_focus_direction)
 			return false
-		if not _job.advance(): return false
+		if not _job.advance(false, surface): return false
 		_collect_job()
 	if not _staging.is_empty() and _staging_generation != _generation:
 		discarded_publications += 1
@@ -523,9 +529,9 @@ func ground_ready(point: Array) -> bool:
 		if not (component is int or component is float) or not is_finite(float(component)): return false
 		length_squared += float(component) * float(component)
 	if not is_finite(length_squared) or length_squared < 1.0: return false
-	var address: Dictionary = Cube.from_cartesian(surface.body.id, point, surface.body.radius)
-	var owner: Dictionary = layout.find_at(address.face, address.u, address.v, leaves)
-	if owner.is_empty() or Support.cell_width(owner.width, surface.body.radius) > Support.MAX_GROUND_CELL_METERS: return false
+	var address: Dictionary = Cube.from_direction(surface.body.id, point)
+	var owner: Dictionary = layout.find_leaf(address, leaves, _minimum_ground_level)
+	if owner.is_empty(): return false
 	# Fine rendered geometry alone is not a physical floor. Only the currently
 	# attached owner can release movement, arrival or population placement.
 	var collider: StaticBody3D = active.get(owner.id)

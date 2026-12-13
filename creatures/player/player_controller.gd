@@ -55,6 +55,12 @@ var is_dead: bool = false
 var is_swimming: bool = false
 var recovery: Node
 
+# Brief input windows keep jump timing independent of late frames.
+const JUMP_BUFFER := 0.125
+const LEDGE_GRACE := 0.085
+var _jump_request := 0.0
+var _ground_grace := 0.0
+var _capture_click := false
 var _starvation_damage_timer: float = 0.0
 var _dehydration_damage_timer: float = 0.0
 var _bite_cooldown_timer: float = 0.0
@@ -156,8 +162,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+				_capture_click = true
+				get_viewport().gui_release_focus()
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+
+func _take_jump(grounded: bool, swimming: bool, pressed: bool, delta: float) -> bool:
+	if swimming:
+		_jump_request = 0.0
+		_ground_grace = 0.0
+		return false
+	_jump_request = JUMP_BUFFER if pressed else maxf(0.0, _jump_request - delta)
+	_ground_grace = LEDGE_GRACE if grounded else maxf(0.0, _ground_grace - delta)
+	if _jump_request <= 0.0 or _ground_grace <= 0.0: return false
+	_jump_request = 0.0
+	_ground_grace = 0.0
+	return true
 
 func _physics_process(delta: float) -> void:
 	Space.orient(self)
@@ -188,17 +208,22 @@ func _physics_process(delta: float) -> void:
 	var jumped: bool = false
 	var stepped: bool = false
 	_update_water_movement(delta)
+	var launch := _take_jump(grounded_before_move, is_swimming, Input.is_action_just_pressed("jump"), delta)
 	if is_swimming:
 		velocity = velocity.slide(up_direction) * 0.62 + up_direction * velocity.dot(up_direction)
-	elif grounded_before_move:
+	elif grounded_before_move or launch:
 		velocity = velocity.slide(up_direction)
-		if Input.is_action_just_pressed("jump"):
+		if launch:
 			velocity += up_direction * jump_velocity
 			jumped = true
 	else:
 		velocity -= up_direction * fall_acceleration * delta
 
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	# Clicking empty space to return to the camera must never also
+	# interact with a nearby animal, pickup or food source.
+	var just_captured := _capture_click
+	_capture_click = false
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not just_captured:
 		if Input.is_action_just_pressed("primary_action"):
 			_try_primary_action()
 		if Input.is_action_just_pressed("bite_action"):
@@ -235,6 +260,9 @@ func _apply_step_camera() -> void:
 	camera_pivot.position.y = _camera_rest_height + _camera_step_offset
 
 func _reset_step_camera() -> void:
+	_jump_request = 0.0
+	_ground_grace = 0.0
+	_capture_click = false
 	_camera_step_offset = 0.0
 	_apply_step_camera()
 

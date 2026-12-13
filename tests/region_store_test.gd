@@ -5,6 +5,7 @@ var failures: Array[String] = []
 func _initialize() -> void: call_deferred("_run")
 
 func _run() -> void:
+	_batch_contract()
 	var store := Store.new()
 	store.directory = "user://region-store-test"
 	for i in range(1200):
@@ -51,3 +52,32 @@ func _run() -> void:
 
 func _expect(ok: bool, message: String) -> void:
 	if not ok: failures.append(message)
+
+func _batch_contract() -> void:
+	var batch := Store.new()
+	var serial := Store.new()
+	batch.directory = "user://batch-regions"
+	serial.directory = "user://single-regions"
+	var snapshots: Array[Dictionary] = []
+	for cycle in 3:
+		for i in 80:
+			if cycle > 0 and i % 3 == 0: continue
+			var key := "i:animal-" + str(i)
+			var value := {"id": str(i), "region": "local-" + str(cycle)}
+			_expect(batch.put(key, value) and serial.put(key, value) and serial._flush(key), "Could not stage the same data")
+		var result := batch.checkpoint()
+		_expect(not result.is_empty() and result == serial.manifest(), "Batch differs from single-item publication")
+		snapshots.append(result)
+	_expect(batch.writes < serial.writes, "No shared index pages were coalesced")
+	for cycle in snapshots.size():
+		var reader := Store.new()
+		reader.directory = batch.directory
+		_expect(reader.open(snapshots[cycle]), "Previous batch root no longer readable")
+		for i in 80:
+			var found := reader.get_value("i:animal-" + str(i))
+			_expect(found.get("region") == "local-" + str(0 if i % 3 == 0 else cycle), "Lost or overwritten batch value")
+	var prior := batch.manifest()
+	batch.put("valid", {"id": "ok"})
+	batch.put("invalid", {"id": "no"})
+	batch.validate_value = func(key: String, _item: Dictionary) -> String: return "rejected" if key == "invalid" else ""
+	_expect(batch.checkpoint().is_empty() and batch.manifest() == prior and batch.dirty.size() == 2, "Rejected checkpoint changed the published root or lost dirty values")

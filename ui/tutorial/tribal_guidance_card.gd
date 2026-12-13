@@ -32,6 +32,9 @@ func _ready() -> void:
 	_reason = _label(box, "Reason")
 	_next = _label(box, "NextAction")
 	_next.add_theme_color_override("font_color", Style.SOCIAL)
+	# Reserve the second line before a live stock update wraps the advice.
+	# Menu and tactical pause retain the same scroll position.
+	_next.custom_minimum_size.y = _next.get_line_height() * 2 + _next.get_theme_constant("line_spacing")
 	_toggle = Style.button("")
 	_toggle.custom_minimum_size.y = 30
 	_toggle.name = "ExplainContext"

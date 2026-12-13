@@ -88,16 +88,16 @@ func _exit_tree() -> void:
 
 func _build() -> void:
 	_hud = Label.new()
+	_hud.add_to_group(&"hud_world_mask")
 	_hud.text = Text.text("HOME_HUD")
-	_hud.set_meta("home_font_size", 16)
+	_hud.set_meta("home_font_size", 14)
 	_hud.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hud.add_theme_font_size_override("font_size", 16)
-	_hud.add_theme_color_override("font_color", Design.ACCENT)
-	_hud.add_theme_color_override("font_shadow_color", Color.BLACK)
-	_hud.add_theme_constant_override("shadow_offset_x", 1)
-	_hud.add_theme_constant_override("shadow_offset_y", 1)
+	_hud.add_theme_font_size_override("font_size", 14)
+	_hud.add_theme_color_override("font_color", Layout.MINT)
+	_hud.add_theme_stylebox_override("normal", Layout.surface(8))
+	_hud.minimum_size_changed.connect(_place_status.call_deferred)
 	add_child(_hud)
 	_surface = Control.new()
 	_surface.theme = Design.theme()
@@ -173,8 +173,15 @@ func _layout() -> void:
 	panel.custom_minimum_size.x = maxf(280, minf(730 * _font_scale, size.x - 40))
 	var scroll: Control = panel.get_node("Stack/Scroll")
 	scroll.custom_minimum_size.y = minf(520 * _font_scale, maxf(100, size.y - 100 - 42 * _font_scale))
-	_hud.size = Vector2(minf(700 * _font_scale, size.x - 48), 0)
-	_hud.position = Vector2(24, maxf(24, size.y - 24 - _hud.get_combined_minimum_size().y))
+	_place_status()
+
+func _place_status() -> void:
+	if not is_inside_tree() or not is_instance_valid(_hud): return
+	var screen := Layout.screen_size(self)
+	var font := _hud.get_theme_font("font")
+	var width := font.get_string_size(_hud.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.get_theme_font_size("font_size")).x + 24
+	_hud.size = Vector2(minf(ceilf(width), screen.x - Layout.dock_width(self) - 48), 0)
+	_hud.position = Vector2(Layout.MARGIN, maxf(Layout.MARGIN, screen.y - Layout.MARGIN - _hud.size.y))
 
 func _refresh_members() -> void:
 	for child in _list.get_children():

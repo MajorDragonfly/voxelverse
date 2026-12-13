@@ -84,8 +84,8 @@ func _run() -> void:
 	population._remove(population.animals, food_id)
 	await tree.physics_frame
 	await tree.process_frame
-	_expect(population._spawn_animal(population.storage.record(id)), "Eater could not return after unload")
-	_expect(population._spawn_animal(population.storage.record(food_id)), "Carcass could not return after unload")
+	_expect(await _spawn_prepared(population, population.storage.record(id)), "Eater could not return after unload")
+	_expect(await _spawn_prepared(population, population.storage.record(food_id)), "Carcass could not return after unload")
 	if population.animals.has(id) and population.animals.has(food_id):
 		var returned: Node = population.animals[id]
 		var carcass: Node = population.animals[food_id]
@@ -100,6 +100,19 @@ func _run() -> void:
 	_expect(code == 0 and "".join(output).contains('"passed":true'), "Spherical fresh process failed: " + str(output))
 	observations.restart_exit = code
 	await _finish()
+
+# This fixture pauses the population scheduler while it isolates two actors.
+# Pump its worker handoff here as well. Retry only deferred geometry, never
+# a failed ground, clearance, identity or carcass check.
+func _spawn_prepared(population: Node, record: Dictionary) -> bool:
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 12000:
+		if population._skin_job != null: population._skin_job.receive()
+		population._awaiting_skin = false
+		if population._spawn_animal(record): return true
+		if not population._awaiting_skin: return false
+		await tree.process_frame
+	return false
 
 func _stage(scene: Node3D, record: Dictionary, offset: float) -> CharacterBody3D:
 	var population: Node = scene.population
@@ -134,7 +147,7 @@ func _stage(scene: Node3D, record: Dictionary, offset: float) -> CharacterBody3D
 	_expect(moved, "Generated staging identity could not move: " + population.storage.store.last_error)
 	if not moved: return null
 	record.home = point.duplicate(true)
-	_expect(population._spawn_animal(record), "Generated identity could not spawn on loaded radial terrain: " + str({"id": record.id,
+	_expect(await _spawn_prepared(population, record), "Generated identity could not spawn on loaded radial terrain: " + str({"id": record.id,
 		"location": record.location, "encounter": record.get("encounter", {}), "retry": population._spawn_offsets.get(record.id, 0)}))
 	var actor: CharacterBody3D = population.animals.get(record.id)
 	if actor != null: actor.set_physics_process(false)

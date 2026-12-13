@@ -6,7 +6,9 @@ const Model = preload("res://world/surface/campaign_population_state.gd")
 const Foraging = preload("res://world/resources/plants/foraging_state.gd")
 const Drinking = preload("res://creatures/ai/drinking_state.gd")
 const Encounters = preload("res://core/progression/creature_encounters.gd")
+const Snapshot = preload("res://world/surface/population_snapshot.gd")
 var store := Store.new()
+var _snapshot := Snapshot.new()
 var owner: Node
 var descriptor: Dictionary
 var checked: Dictionary = {}
@@ -143,6 +145,44 @@ func pin(keys: Array) -> void:
 	_touch_active()
 	store.pinned.clear()
 	for key in keys: store.pinned["r:" + str(key)] = true
+
+# The scene keeps all of its dirty flags until the normal eviction or
+# synchronous checkpoint. A late autosave must never mark newer changes clean.
+func detached_checkpoint() -> Dictionary:
+	if not _legacy_moves.is_empty() or not store.last_error.is_empty(): return {}
+	_touch_active()
+	var values := {}
+	for key in store.dirty:
+		if not store.cache.has(key): return {}
+		values[key] = store.cache[key]
+	return {"manifest": store.manifest(), "directory": store.directory,
+		"descriptor": descriptor.duplicate(true), "payload": _snapshot.pack(values)}
+
+# Called on a fresh instance with no owner or scene references.
+func write_detached(batch: Dictionary) -> Dictionary:
+	descriptor = batch.descriptor
+	store.directory = batch.directory
+	store.validate_value = _validate_payload
+	if not store.open(batch.manifest): return {}
+	var values: Variant = Snapshot.unpack(batch.payload)
+	if not values is Dictionary: return {}
+	var prepared_designs := {}
+	for key: String in values:
+		if not store.put(key, values[key]): return {}
+		if key.begins_with("r:"):
+			Snapshot.remember_region(values[key], batch.payload.bodies.get(key, {}), prepared_designs)
+	var manifest: Dictionary = store.checkpoint()
+	if not manifest.is_empty(): batch.prepared_designs = prepared_designs
+	return manifest
+
+
+# Called on the scene thread after joining a successful save. Eviction may
+# have advanced the live tree; newer position and needs updates stay dirty.
+func accept_detached(batch: Dictionary, expected_root: String, body: Dictionary) -> void:
+	_snapshot.previous_designs = batch.prepared_designs
+	if store.root == expected_root and body.has("surface_population"):
+		store.root = batch.result.root
+		body.surface_population.storage = batch.result.duplicate()
 
 func checkpoint() -> bool:
 	_touch_active()

@@ -2172,6 +2172,9 @@ msgstr "Animal husbandry"
 msgid "TRIBE_SELECT_ALL"
 msgstr "Select all"
 
+msgid "TRIBE_SELECT_ALL_SHORT"
+msgstr "All"
+
 msgid "TRIBE_PROFESSION_LABEL"
 msgstr "Profession for selection:"
 
@@ -4897,10 +4900,10 @@ msgid "BP_FAVORITES_ONLY"
 msgstr "Favorites only"
 
 msgid "BP_FAVORITE_ADD"
-msgstr "☆ Add to favorites"
+msgstr "Add to favorites"
 
 msgid "BP_FAVORITE_REMOVE"
-msgstr "★ Remove favorite"
+msgstr "Remove favorite"
 
 msgid "BP_FAVORITE_TOOLTIP"
 msgstr "Bookmarks this exact template revision on this device. Your campaign and exported template stay unchanged."
@@ -5395,7 +5398,7 @@ msgid "GUIDE_STEP_TRIBE_CAMERA"
 msgstr "Move the village camera"
 
 msgid "GUIDE_HINT_TRIBE_CAMERA"
-msgstr "Move the view with {forward}/{left}/{back}/{right}."
+msgstr "Use {forward}/{left}/{back}/{right} to move the camera."
 
 msgid "GUIDE_DETAIL_TRIBE_CAMERA"
 msgstr "You move the camera, not the residents. Drag with {orbit} to rotate and tilt; use the wheel to zoom. {home} shows the village and {selection} the selection. Find speed, starting tilt and bindings under Esc → Settings → Controls. Moving the camera does not expand the work area or explored map."
@@ -8762,3 +8765,30 @@ msgstr "Smelter"
 
 msgid "M8_SMELT_HINT"
 msgstr "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+
+msgid "FLOW_RELEASE_CURSOR"
+msgstr "Free cursor"
+
+msgid "FLOW_LOOK_AROUND"
+msgstr "Look around"
+
+msgid "FLOW_HOME_DISTANCE"
+msgstr "Nest · {distance}"
+
+msgid "FLOW_WORKER_SHORTCUT"
+msgstr "Select {name} · Double-click to focus"
+
+msgid "FLOW_CLICK_ORDER"
+msgstr "Right-click · {action}"
+
+msgid "FLOW_COMPACT"
+msgstr "Quick bar"
+
+msgid "FLOW_SAVING"
+msgstr "Saving …"
+
+msgid "FLOW_SAVED"
+msgstr "Saved"
+
+msgid "FLOW_SAVE_FAILED"
+msgstr "Save failed"
