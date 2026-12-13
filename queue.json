@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 469,
+  "revision": 470,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 310,
       "checkpoint": "Identische 188,09 m im Headless-Vergleich (ABBA): Bewegungsbild P95 von 44,8/42,0 auf 21,9/21,0 ms, 12 auf 1 Bilder über 100 ms. Median der Speicherstartbilder von 48,1/55,1 auf 34,4/29,1 ms. 32/32 bestätigte Sicherungen. Neuester Stand 12189ac ändert nur den Prüflauf. Der lange 1600×900-Software-Rendervergleich mit derselben Startdatei wie beim ersten Zeitlimit läuft.",
       "blocker": null,
-      "updated_at": "2026-12-13T08:57:53.626Z",
+      "updated_at": "2026-12-13T09:10:59.494Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6533,7 +6533,7 @@
         "basis_sha": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7",
         "checkpoint": "Identische 188,09 m im Headless-Vergleich (ABBA): Bewegungsbild P95 von 44,8/42,0 auf 21,9/21,0 ms, 12 auf 1 Bilder über 100 ms. Median der Speicherstartbilder von 48,1/55,1 auf 34,4/29,1 ms. 32/32 bestätigte Sicherungen. Neuester Stand 12189ac ändert nur den Prüflauf. Der lange 1600×900-Software-Rendervergleich mit derselben Startdatei wie beim ersten Zeitlimit läuft.",
         "next_step": "Gerenderte Strecke und Aufnahmen auf 12189ac, anschließend Pflichtprüfungen und verbleibende Bewegungsspitzen beurteilen.",
-        "updated_at": "2026-12-13T08:57:53.626Z",
+        "updated_at": "2026-12-13T09:10:59.494Z",
         "pr": 314,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/314",
         "head_sha": "12189aca079d7d40a8e9d32c83fd3b72803df81f",
@@ -6544,7 +6544,182 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49089921021",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49089921087",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49089920901"
-        ]
+        ],
+        "measurements": {
+          "head": "12189aca079d7d40a8e9d32c83fd3b72803df81f",
+          "source_tree": "4fc3959f482b35cc58870d868d0d07d1a5272b30",
+          "simulation_benchmark_tree": "507fcb167a4470bbbb70a503f29190946bdbf76f",
+          "production_changes_after_cpu_benchmark": false,
+          "base": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7",
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "linux_headless": [
+            {
+              "name": "baseline-1",
+              "distance": 188.09,
+              "ticks": [
+                480,
+                1800
+              ],
+              "saves": 8,
+              "wait_p95_ms": 20.9,
+              "walk_p95_ms": 44.8,
+              "walk_p99_ms": 90,
+              "max_ms": 230,
+              "over100": 7,
+              "save_main_med_ms": 20.6,
+              "save_main_max_ms": 48.1,
+              "cold_ms": 17.2,
+              "start_frame_med_ms": 48.1,
+              "finish_frame_med_ms": 35.2
+            },
+            {
+              "name": "candidate-1",
+              "distance": 188.09,
+              "ticks": [
+                480,
+                1800
+              ],
+              "saves": 8,
+              "wait_p95_ms": 16.2,
+              "walk_p95_ms": 21.9,
+              "walk_p99_ms": 35.3,
+              "max_ms": 101.6,
+              "over100": 1,
+              "save_main_med_ms": 18.7,
+              "save_main_max_ms": 32.4,
+              "cold_ms": 16,
+              "start_frame_med_ms": 34.4,
+              "finish_frame_med_ms": 21.7
+            },
+            {
+              "name": "candidate-2",
+              "distance": 188.09,
+              "ticks": [
+                480,
+                1800
+              ],
+              "saves": 8,
+              "wait_p95_ms": 16.1,
+              "walk_p95_ms": 21,
+              "walk_p99_ms": 35.8,
+              "max_ms": 83,
+              "over100": 0,
+              "save_main_med_ms": 18.7,
+              "save_main_max_ms": 21.8,
+              "cold_ms": 15.1,
+              "start_frame_med_ms": 29.1,
+              "finish_frame_med_ms": 20.6
+            },
+            {
+              "name": "baseline-2",
+              "distance": 188.09,
+              "ticks": [
+                481,
+                1800
+              ],
+              "saves": 8,
+              "wait_p95_ms": 36,
+              "walk_p95_ms": 42,
+              "walk_p99_ms": 62.4,
+              "max_ms": 160.5,
+              "over100": 5,
+              "save_main_med_ms": 25.2,
+              "save_main_max_ms": 35.5,
+              "cold_ms": 16.4,
+              "start_frame_med_ms": 55.1,
+              "finish_frame_med_ms": 40
+            }
+          ],
+          "linux_headless_body": "body_7f5a990cc71f5cea3fbe5efb0d243bbb",
+          "reproduction": "docs/evidence/pt13-nestbewegung/review_walk.py",
+          "optional_renderer": "gl_compatibility, 1600 × 900, Linux Mesa llvmpipe 25.0.7",
+          "tests": {
+            "combined_tree": "66b00af07ec8c8047f9f70fb022fa0cc6cb1f405",
+            "passed": [
+              "background_save_test",
+              "region_store_test",
+              "living_lake_water_test",
+              "surface_support_test",
+              "surface_population_budget_test",
+              "wildlife_foraging_test",
+              "wildlife_drinking_test",
+              "wildlife_hunting_test",
+              "terrain_frontier_test",
+              "terrain_lookahead_test"
+            ],
+            "final_source": {
+              "tree": "4fc3959f482b35cc58870d868d0d07d1a5272b30",
+              "source_integrity": "stable",
+              "passed": [
+                "background_save_test",
+                "region_store_test",
+                "coordinate_persistence_test",
+                "save_slots_test",
+                "save_participants_test"
+              ]
+            }
+          },
+          "linux_rendered": [
+            {
+              "name": "baseline-1",
+              "distance": 149.21,
+              "ticks": [
+                480,
+                1800
+              ],
+              "saves": 8,
+              "wait_p95_ms": 1179.8,
+              "walk_p95_ms": 1361.2,
+              "walk_p99_ms": 1537.1,
+              "max_ms": 2128.6,
+              "over100": 225,
+              "save_main_med_ms": 19.8,
+              "save_main_max_ms": 31,
+              "cold_ms": 14.6,
+              "start_frame_med_ms": 1131.1,
+              "finish_frame_med_ms": 1184.5
+            },
+            {
+              "name": "candidate-1",
+              "distance": 148.38,
+              "ticks": [
+                480,
+                1800
+              ],
+              "saves": 8,
+              "wait_p95_ms": 1130.7,
+              "walk_p95_ms": 1295.5,
+              "walk_p99_ms": 1383.8,
+              "max_ms": 2222.4,
+              "over100": 225,
+              "save_main_med_ms": 17.8,
+              "save_main_max_ms": 24,
+              "cold_ms": 17,
+              "start_frame_med_ms": 1108.7,
+              "finish_frame_med_ms": 1100.6
+            }
+          ],
+          "linux_rendered_body": "body_23dcee8795ea9ec82afcf678fc8b8341",
+          "visible_check": "Zwei normale sichtbare Spielläufe unter OpenGL Compatibility bei tatsächlichen 1600 × 900. Gleiche synthetische Startdatei des ursprünglichen 360-s-Timeouts, Seed 15838, jeweils 1800 Schritte und acht bestätigte Timer-Sicherungen. Spielbild erst nach Ende der Zeitmessung entnommen. Quelle und Ergebnis mit Mesa llvmpipe auf Linux. Unterschiedliche Startdatei gegenüber dem Headless-Paar. Keine Ziel-PC-Abnahme.",
+          "evidence": [
+            {
+              "path": "history/USER-0007/playtest-motion-12189ac/messdaten.zip",
+              "git_blob": "58a8ed44b2607a53e87630552b424f0d03c1b118"
+            },
+            {
+              "path": "history/USER-0007/playtest-motion-12189ac/laufen-am-nest.png",
+              "git_blob": "30f2f2b0e49df5428ee1ff01931521ac138c2a50"
+            }
+          ]
+        },
+        "related_m8_diagnostic": {
+          "pr": 310,
+          "log": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49001044443/job/150719335158",
+          "failed_inputs": [
+            "DRAWBAR_RAY_1_COLLISION"
+          ],
+          "cause_observed": "Linke Deichselspur berührt aktiven Kugelgelände-Collider. Beide Akteure stehen am Boden. Kein Arbeitsfortschritt angesetzt. Feldpflug-Lauf in #313 auf main erfolgreich. Ursprung der abweichenden Position offen."
+        }
       }
     }
   ],
@@ -6600,7 +6775,7 @@
     "resume_on_new_request": true,
     "owner": "spieltempo-9080d138-8720-47b3-9d10-1b9bbe6bb859",
     "last_handoff_at": "2026-12-13T00:32:50.618Z",
-    "updated_at": "2026-12-13T08:57:54.638Z",
+    "updated_at": "2026-12-13T09:10:59.494Z",
     "last_projection_revision": 463,
     "last_projection_head": "9170a6f6ccb9944eb436757e4cb94d18ad8a7773",
     "last_projection_at": "2026-12-13T00:33:15.323Z",
@@ -6615,7 +6790,7 @@
       "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T08:57:54.638Z",
+  "updated_at": "2026-12-13T09:10:59.494Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
