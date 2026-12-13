@@ -5,6 +5,7 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Companion = preload("res://world/home_group/home_companion.gd")
 const Assembly = preload("res://creatures/editor/creature_assembly_blueprint_v7.gd")
+const Market = preload("res://world/tribe/neighbors/river_market.gd")
 const Props = preload("res://world/tribe/village_visuals.gd")
 const StorageLedger = preload("res://world/tribe/medieval_storage_ledger.gd")
 var controller: Node
@@ -42,7 +43,8 @@ func refresh() -> void:
 			actor._label.hide()
 			actor.global_position = Space.resolve(self, member["position"])
 			actors[member["id"]] = actor
-	var signature: String = str(data()["stock"]) + str(data()["technology"])
+	var market_open := Model.Barter.signed(data())
+	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open)
 	if signature == _appearance:
 		return
 	_appearance = signature
@@ -60,6 +62,8 @@ func refresh() -> void:
 		display = Space.visual_data(props, data())
 	else: props.global_transform = Transform3D.IDENTITY
 	var center: Vector3 = Home.vector(display.anchor)
+	var market := Market.new() if market_open else null
+	if market != null: props._dressing = market
 	props._box(center + Vector3(0, 0.12, 0), Vector3(2.5, 0.24, 2.5), Color("765130"))
 	# The amber banner identifies another faction; the body blueprint stays yours.
 	props._box(center + Vector3(1.4, 1.4, 0), Vector3(0.12, 2.8, 0.12), Color("785031"))
@@ -74,6 +78,11 @@ func refresh() -> void:
 			var height: float = raised.y - floor_point.y + 0.2
 			props._box(floor_point + Vector3(0, height * 0.5, 0), Vector3(0.24, height, 0.24), Color("785031"))
 		props._hut(raised + Vector3(0, 0.2, 0))
+		if market != null:
+			market.dress(raised, center, display.stock)
+			market.finish(props, "RiverMarket")
+			props._dressing = null
+			return
 	else:
 		for index in range(int(data()["stock"]["wood"])):
 			props._box(center + Vector3(-0.8 + index * 0.45, 0.4, 0), Vector3(0.3, 0.3, 1.3), Color("95643e"))
@@ -167,7 +176,27 @@ func start_trade() -> bool:
 static func record_trade_withdrawal(village: Dictionary, before_stock: Dictionary) -> void:
 	StorageLedger.observe(village, before_stock)
 
-func start_trade_result() -> Dictionary:
+func sign_market_result() -> Dictionary:
+	if get_tree().paused or not controller.is_active() or controller._transaction or data().is_empty():
+		return _publish(Model.result(false, "neighbor.unavailable"))
+	var village: Dictionary = controller.village()
+	if village.id != Settlements.origin_id(controller.body()):
+		return _publish(Model.result(false, "neighbor.unavailable"))
+	var previous := data().duplicate(true)
+	var outcome := Model.sign_market_result(data(), village, controller._state.campaign.data, controller._state.current_phase)
+	if not outcome.ok: return _publish(outcome)
+	controller._transaction = true
+	var saved: bool = controller._saves.save_now()
+	controller._transaction = false
+	if not saved:
+		controller.body().tribal_neighbor = previous
+		return _publish(Model.result(false, "neighbor.market_save_failed"))
+	refresh()
+	return _publish(outcome)
+
+func start_trade_result(buy_wood: bool = false) -> Dictionary:
+	if controller._transaction or (buy_wood and controller._state.current_phase != 2):
+		return _publish(Model.result(false, "neighbor.unavailable"))
 	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known"))
@@ -178,7 +207,7 @@ func start_trade_result() -> Dictionary:
 	if controller.navigation.route(controller.actors[id].global_position, controller.anchor()).is_empty() or controller.navigation.route(controller.anchor(), Space.resolve(self, data().anchor)).is_empty(): return _publish(Model.result(false, "neighbor.route_blocked"))
 	var previous := data().duplicate(true)
 	var village_before: Dictionary = controller.village().duplicate(true)
-	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected)
+	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected, buy_wood)
 	if not outcome.ok: return _publish(outcome)
 	record_trade_withdrawal(controller.village(), village_before.stock)
 	controller._transaction = true
@@ -221,7 +250,10 @@ func work(member: Dictionary) -> bool:
 		controller._saves.schedule_autosave(1.0)
 		controller._visuals.rebuild(controller.village())
 		if before.get("barter", {}).get("leg", "") in Model.Barter.ACTIVE and data().get("barter", {}).get("leg", "") in ["completed", "cancelled"]:
-			_publish(Model.result(true, "neighbor.trade_completed" if data().barter.leg == "completed" else "neighbor.trade_cancelled"))
+			var wood := Model.Barter.reverse(data().barter)
+			var code := "neighbor.wood_completed" if wood else "neighbor.trade_completed"
+			if data().barter.leg == "cancelled": code = "neighbor.wood_cancelled" if wood else "neighbor.trade_cancelled"
+			_publish(Model.result(true, code))
 		refresh()
 	return handled
 
@@ -230,10 +262,15 @@ func tick(delta: float, simulation_delta: float) -> void:
 		return
 	var before: Dictionary = data().duplicate(true)
 	for member: Dictionary in data()["members"]:
+		var actor: CharacterBody3D = actors[member["id"]]
 		var goal: Vector3 = Space.resolve(self, member["workplace"])
 		if data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
 			goal = controller.navigation.snap(Space.offset(self, goal, Vector3(0, 0, -2)))
-		var actor: CharacterBody3D = actors[member["id"]]
+		elif Model.within_workplace(member):
+			# On the sphere the final graph sample can be over 0.45 m from
+			# the workplace but within actual building reach. Let the usual
+			# grounded movement settle, then recheck the measured position.
+			goal = actor.global_position
 		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member)
 		member["position"] = Space.encode(self, actor.global_position)
 		if arrived:

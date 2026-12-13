@@ -1,14 +1,20 @@
 extends RefCounted
-## A single physical courier exchanges existing wood for existing neighbor food.
+## One courier, two finite stores. A signed market also permits the reverse trip.
 ## The neighbor remains the owner of this finite ledger and its stock.
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Rules = preload("res://core/progression/behavior_catalog.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
-const SCHEMA: int = 1
-const ACTIVE: Array[String] = ["outbound", "inbound", "return_wood"]
+const Ids = preload("res://core/campaign/campaign_ids.gd")
+const LEGACY_SCHEMA: int = 1
+const SCHEMA: int = 2
+const MARKET_SCHEMA: int = 1
+const REQUIRED_TRIPS: int = 3
+const STALL_WOOD: int = 2
+const LIMIT: int = 1000000000
+const ACTIVE: Array[String] = ["outbound", "inbound", "return_wood", "return_food"]
 
 static func create() -> Dictionary:
-	return {"schema": SCHEMA, "wood_sent": 0, "wood_returned": 0, "exchanges": 0, "food_home": 0, "carrier": "", "leg": "idle"}
+	return {"schema": LEGACY_SCHEMA, "wood_sent": 0, "wood_returned": 0, "exchanges": 0, "food_home": 0, "carrier": "", "leg": "idle"}
 
 static func active(data: Dictionary) -> bool:
 	var trade: Variant = data.get("barter")
@@ -22,7 +28,42 @@ static func resident(village: Dictionary, id: String) -> Dictionary:
 static func result(ok: bool, code: String) -> Dictionary:
 	return {"ok": ok, "code": code, "params": {}}
 
-static func begin(data: Dictionary, village: Dictionary, selected: Array) -> Dictionary:
+static func unsupported(trade: Variant) -> bool:
+	if not trade is Dictionary: return false
+	if Rules.is_newer_version(trade.get("schema"), SCHEMA): return true
+	# Schema 2 is reserved for an explicitly signed market. Never infer one.
+	if trade.get("schema") == SCHEMA and not trade.get("market") is Dictionary: return true
+	return trade.get("market") is Dictionary and Rules.is_newer_version(trade.market.get("schema"), MARKET_SCHEMA)
+
+static func signed(data: Dictionary) -> bool:
+	var trade: Variant = data.get("barter")
+	return trade is Dictionary and trade.get("schema") == SCHEMA and trade.get("market") is Dictionary and trade.market.get("schema") == MARKET_SCHEMA
+
+static func agreement_id(data: Dictionary, village: Dictionary) -> String:
+	return Ids.scoped("agreement", str(data.id), "river_market:" + str(village.id))
+
+## Called after NeighborState validates both parties. Only delivered wood is spent.
+static func sign_market(data: Dictionary, village: Dictionary) -> Dictionary:
+	if signed(data): return result(false, "neighbor.market_exists")
+	if active(data): return result(false, "neighbor.trade_busy")
+	var trade: Dictionary = data.get("barter", {})
+	if data.relation != "friendly" or int(trade.get("food_home", 0)) < REQUIRED_TRIPS or int(data.stock.wood) < STALL_WOOD:
+		return result(false, "neighbor.market_required")
+	trade.market = {
+		"schema": MARKET_SCHEMA, "id": agreement_id(data, village), "owner_id": village.faction_id,
+		"signed_after": int(trade.food_home), "timber": STALL_WOOD, "reverse": false,
+		"food_sent": 0, "food_returned": 0, "exchanges": 0, "wood_home": 0}
+	trade.schema = SCHEMA
+	data.stock.wood -= STALL_WOOD
+	return result(true, "neighbor.market_signed")
+
+static func reverse(trade: Dictionary) -> bool:
+	return trade.get("market", {}).get("reverse", false)
+
+static func _cargo(trade: Dictionary) -> String:
+	return "wood" if (trade.leg == "inbound") == reverse(trade) else "food"
+
+static func begin(data: Dictionary, village: Dictionary, selected: Array, buy_wood: bool = false) -> Dictionary:
 	if data.get("aid", {}).get("status") != "completed" or data.get("relation") != "friendly": return result(false, "neighbor.trade_requires_friend")
 	if active(data): return result(false, "neighbor.trade_busy")
 	if selected.size() != 1: return result(false, "neighbor.trade_select_one")
@@ -30,39 +71,46 @@ static func begin(data: Dictionary, village: Dictionary, selected: Array) -> Dic
 	if data.aid.shipments.has(str(selected[0])): return result(false, "neighbor.carriers_busy")
 	if Economy.Path.bound(village, str(selected[0])) or Economy.PlowBinding.bound(village, str(selected[0])) or Economy.EquipmentBinding.bound(village, str(selected[0])) or member.is_empty() or member.get("cargo", "") != "" or member.get("order") != "wait" or member.get("paused_order", "") not in ["", "move", "wait"] or member.get("construction_id", "") != "" or member.get("care_pen_id", "") != "" or member.get("workplace_id", "") != "" or member.get("blocked", false): return result(false, "neighbor.carriers_busy")
 	if Home.distance(member.position, village.anchor) > 2.9: return result(false, "neighbor.trade_at_home")
-	if int(village.stock.get("wood", 0)) < 1 or int(data.stock.get("food", 0)) < 1: return result(false, "neighbor.trade_no_stock")
-	if Economy.reserve(village, "food") >= 48: return result(false, "neighbor.trade_no_capacity")
 	if data.has("barter") and not validate(data, village).is_empty(): return result(false, "neighbor.trade_invalid")
+	if buy_wood and not signed(data): return result(false, "neighbor.market_required")
+	var offer := "food" if buy_wood else "wood"
+	var purchase := "wood" if buy_wood else "food"
+	if int(village.stock.get(offer, 0)) < 1 or int(data.stock.get(purchase, 0)) < 1:
+		return result(false, "neighbor.wood_no_stock" if buy_wood else "neighbor.trade_no_stock")
+	if Economy.reserve(village, purchase) >= 48:
+		return result(false, "neighbor.wood_no_capacity" if buy_wood else "neighbor.trade_no_capacity")
 	var trade: Dictionary = data.get("barter", create())
-	if int(trade.wood_sent) >= 1000000000: return result(false, "neighbor.trade_invalid")
+	var ledger: Dictionary = trade.market if buy_wood else trade
+	if int(ledger[offer + "_sent"]) >= LIMIT: return result(false, "neighbor.trade_invalid")
+	if trade.has("market"): trade.market.reverse = buy_wood
 	data.barter = trade
 	data.schema = 4
 	trade.carrier = member.id
 	trade.leg = "outbound"
-	trade.wood_sent += 1
-	village.stock.wood -= 1
-	member.cargo = "wood"
+	ledger[offer + "_sent"] += 1
+	village.stock[offer] -= 1
+	member.cargo = offer
 	member.order = "move"
 	member.paused_order = ""
 	member.destination = village.anchor.duplicate(true)
 	member.stage = "outbound"
 	member.work = 0.0
-	return result(true, "neighbor.trade_started")
+	return result(true, "neighbor.wood_started" if buy_wood else "neighbor.trade_started")
 
 static func target(data: Dictionary, village: Dictionary, member: Dictionary) -> Variant:
 	if not active(data) or data.barter.carrier != member.id or member.order == "wait": return Vector3.INF
 	var trade: Dictionary = data.barter
 	if member.order != "move" or member.destination != village.anchor:
-		# Before exchange the same wood returns; an already purchased meal returns home.
-		if trade.leg == "outbound": trade.leg = "return_wood"
+		# A new order first brings the actual cargo home, even after the exchange.
+		if trade.leg == "outbound": trade.leg = "return_food" if reverse(trade) else "return_wood"
 	var point: Variant = data.anchor if trade.leg == "outbound" else village.anchor
 	return Home.vector(point) if point is Array else point
 
 static func cancel(data: Dictionary, village: Dictionary) -> Dictionary:
 	if not active(data): return result(false, "neighbor.trade_no_active")
 	var member := resident(village, str(data.barter.carrier))
-	if member.is_empty() or member.cargo != ("food" if data.barter.leg == "inbound" else "wood"): return result(false, "neighbor.trade_invalid")
-	if data.barter.leg == "outbound": data.barter.leg = "return_wood"
+	if member.is_empty() or member.cargo != _cargo(data.barter): return result(false, "neighbor.trade_invalid")
+	if data.barter.leg == "outbound": data.barter.leg = "return_food" if reverse(data.barter) else "return_wood"
 	member.order = "move"
 	member.paused_order = ""
 	member.destination = village.anchor.duplicate(true)
@@ -74,24 +122,25 @@ static func work(data: Dictionary, village: Dictionary, member: Dictionary) -> b
 	var point: Variant = target(data, village, member)
 	if point is Vector3 and not point.is_finite(): return false
 	var trade: Dictionary = data.barter
-	var resource: String = "food" if trade.leg == "inbound" else "wood"
-	# A stale/missing cargo record must never be paid a second time.
+	var resource := _cargo(trade)
 	if member.cargo != resource: return true
 	var arrival_place: Variant = data.anchor if trade.leg == "outbound" else village.anchor
 	if Home.distance(member.position, arrival_place) > 2.9: return true
+	var ledger: Dictionary = trade.market if reverse(trade) else trade
 	if trade.leg == "outbound":
-		if int(data.stock.food) < 1 or Economy.reserve(village, "food") >= 48: return true
-		data.stock.wood += 1
-		data.stock.food -= 1
-		trade.exchanges += 1
-		member.cargo = "food"
+		var purchase := "wood" if reverse(trade) else "food"
+		if int(data.stock[purchase]) < 1 or Economy.reserve(village, purchase) >= 48: return true
+		data.stock[resource] += 1
+		data.stock[purchase] -= 1
+		ledger.exchanges += 1
+		member.cargo = purchase
 		trade.leg = "inbound"
 		member.stage = "return"
 		return true
+	var delivered: bool = trade.leg == "inbound"
 	village.stock[resource] += 1
-	if resource == "wood": trade.wood_returned += 1
-	else: trade.food_home += 1
-	trade.leg = "cancelled" if resource == "wood" else "completed"
+	ledger[resource + ("_home" if delivered else "_returned")] += 1
+	trade.leg = "completed" if delivered else "cancelled"
 	trade.carrier = ""
 	member.cargo = ""
 	member.erase("cargo_source_id")
@@ -100,18 +149,46 @@ static func work(data: Dictionary, village: Dictionary, member: Dictionary) -> b
 	member.stage = "outbound"
 	return true
 
+static func _balanced(ledger: Dictionary, offer: String, purchase: String, leg: String) -> bool:
+	var sent := offer + "_sent"
+	var returned := offer + "_returned"
+	var home := purchase + "_home"
+	for field: String in [sent, returned, "exchanges", home]:
+		if not Rules.is_integer(ledger.get(field), 0, LIMIT): return false
+	var outbound := int(leg == "outbound" or leg == "return_" + offer)
+	var inbound := int(leg == "inbound")
+	return int(ledger[sent]) == int(ledger[returned]) + int(ledger.exchanges) + outbound and int(ledger.exchanges) == int(ledger[home]) + inbound
+
 static func validate(data: Dictionary, village: Dictionary) -> String:
 	if not data.has("barter"): return ""
 	var trade: Variant = data.barter
-	if not trade is Dictionary or trade.size() != 7 or not Rules.is_integer(trade.get("schema"), SCHEMA, SCHEMA) or data.get("aid", {}).get("status") != "completed": return "Ungültiger Nachbarhandel."
-	for field: String in ["wood_sent", "wood_returned", "exchanges", "food_home"]:
-		if not Rules.is_integer(trade.get(field), 0, 1000000000): return "Ungültige Handelsmenge."
-	if not trade.get("carrier") is String or trade.get("leg") not in ["idle", "outbound", "inbound", "return_wood", "completed", "cancelled"]: return "Ungültiger Handelsweg."
-	var wood: int = 1 if trade.leg in ["outbound", "return_wood"] else 0
-	var food: int = 1 if trade.leg == "inbound" else 0
-	if int(trade.wood_sent) != int(trade.wood_returned) + int(trade.exchanges) + wood or int(trade.exchanges) != int(trade.food_home) + food or int(trade.exchanges) > int(data.aid.received.food): return "Handelswaren wurden vervielfacht oder verloren."
+	if not trade is Dictionary or not Rules.is_integer(trade.get("schema"), LEGACY_SCHEMA, SCHEMA) or data.get("aid", {}).get("status") != "completed": return "Ungültiger Nachbarhandel."
+	if not trade.get("carrier") is String or trade.get("leg") not in ACTIVE + ["idle", "completed", "cancelled"]: return "Ungültiger Handelsweg."
+	if not Rules.is_integer(data.aid.received.get("food"), 0, LIMIT): return "Ungültige Hilfslieferung."
+	var buy_wood := false
+	var repaid := 0
+	var timber := 0
+	if trade.schema == SCHEMA:
+		var pact: Variant = trade.get("market")
+		if trade.size() != 8 or not pact is Dictionary or pact.size() != 10 or not Rules.is_integer(pact.get("schema"), MARKET_SCHEMA, MARKET_SCHEMA):
+			return "Ungültiges Marktabkommen."
+		if pact.get("id") != agreement_id(data, village) or pact.get("owner_id") != village.get("faction_id") or not pact.get("reverse") is bool:
+			return "Der Markt gehört zu einer anderen Siedlung."
+		if not Rules.is_integer(pact.get("signed_after"), REQUIRED_TRIPS, int(data.aid.received.food)) or pact.get("timber") != STALL_WOOD:
+			return "Markt ohne bezahlten Stand."
+		buy_wood = pact.reverse
+		if not _balanced(pact, "food", "wood", trade.leg if buy_wood else "idle"): return "Ungültiger Holzrückhandel."
+		repaid = int(pact.exchanges)
+		timber = STALL_WOOD
+	elif trade.size() != 7 or trade.has("market"):
+		return "Ungültiges altes Handelsformat."
+	if (trade.leg == "return_food" and not buy_wood) or (trade.leg == "return_wood" and buy_wood): return "Rückweg mit falscher Ware."
+	if not _balanced(trade, "wood", "food", "idle" if buy_wood else trade.leg): return "Handelswaren wurden vervielfacht oder verloren."
+	if timber > 0 and int(trade.food_home) < int(trade.market.signed_after): return "Fehlende Heimlieferungen vor dem Marktbau."
+	var net := int(trade.exchanges) - repaid
+	if net < timber or net > int(data.aid.received.food): return "Der Markt hat mehr Waren ausgegeben als erhalten."
 	if active(data):
 		var member := resident(village, trade.carrier)
-		if member.is_empty() or member.cargo != ("wood" if wood == 1 else "food") or data.aid.shipments.has(trade.carrier): return "Handelsfracht und Bewohner stimmen nicht überein."
+		if member.is_empty() or member.cargo != _cargo(trade) or data.aid.shipments.has(trade.carrier): return "Handelsfracht und Bewohner stimmen nicht überein."
 	elif trade.carrier != "": return "Abgeschlossener Handel bindet einen Bewohner."
 	return ""

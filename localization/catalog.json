@@ -1450,6 +1450,116 @@
       "en": "View neighboring camp"
     },
     {
+      "key": "NEIGHBOR_MARKET_TITLE",
+      "de": "Marktpakt mit dem Uferbund",
+      "en": "Uferbund market pact"
+    },
+    {
+      "key": "NEIGHBOR_MARKET_COUNT",
+      "de": "{trips}/{required} Tauschreisen · Bringe die Nahrung bis ins Heimatlager.",
+      "en": "{trips}/{required} trades · Bring the food all the way home."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_READY",
+      "de": "Der Uferbund bietet einen Markt an. Er verbaut dafür {timber} Holz aus seinem Lager. Danach kannst du auch Nahrung gegen Holz tauschen.",
+      "en": "The Uferbund offers to build a market with {timber} wood from its store. You can then trade food for wood too."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_BUTTON",
+      "de": "Marktpakt schließen",
+      "en": "Sign market pact"
+    },
+    {
+      "key": "NEIGHBOR_MARKET_SIGNED",
+      "de": "Der Markt ist eröffnet. Du kannst jetzt in beide Richtungen tauschen.",
+      "en": "The market is open. You can now trade both ways."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_ACTIVE",
+      "de": "Marktpakt geschlossen · Beide Tauschrichtungen sind offen.",
+      "en": "Market pact signed · Trade is open both ways."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_REQUIRED",
+      "de": "Hilf zuerst beim Hüttenbau und bringe auf drei Tauschreisen Nahrung nach Hause.",
+      "en": "Help build the shelter, then bring food home on three trading trips."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_EXISTS",
+      "de": "Der Marktpakt besteht bereits.",
+      "en": "The market pact is already in place."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen. Das Angebot bleibt offen und das Holz liegt noch beim Uferbund.",
+      "en": "Saving failed. The offer is still open and the Uferbund kept its wood."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_TRADING",
+      "de": "Lass den laufenden Tausch zuerst abschließen.",
+      "en": "Let the current trade finish first."
+    },
+    {
+      "key": "NEIGHBOR_WOOD_BUTTON",
+      "de": "1 Nahrung gegen 1 Holz",
+      "en": "Trade 1 food for 1 wood"
+    },
+    {
+      "key": "NEIGHBOR_WOOD_HINT",
+      "de": "Wähle einen freien Bewohner am Heimatlager. Er liefert eine Nahrung und bringt ein Holz vom Markt zurück.",
+      "en": "Select an idle resident at home to deliver one food and bring one wood back from the market."
+    },
+    {
+      "key": "NEIGHBOR_WOOD_NO_STOCK",
+      "de": "Für diesen Tausch brauchst du Nahrung im Heimatlager und Holz beim Uferbund.",
+      "en": "This trade needs food at home and wood at the Uferbund market."
+    },
+    {
+      "key": "NEIGHBOR_WOOD_NO_CAPACITY",
+      "de": "Im Heimatlager fehlt Platz für Holz.",
+      "en": "There is no room for wood at home."
+    },
+    {
+      "key": "NEIGHBOR_WOOD_STARTED",
+      "de": "Ein Bewohner bringt Nahrung zum Markt und holt Holz ab.",
+      "en": "A resident is taking food to the market to collect wood."
+    },
+    {
+      "key": "NEIGHBOR_WOOD_OUTBOUND",
+      "de": "Nahrung unterwegs",
+      "en": "taking food to market"
+    },
+    {
+      "key": "NEIGHBOR_WOOD_INBOUND",
+      "de": "Holz auf dem Heimweg",
+      "en": "bringing wood home"
+    },
+    {
+      "key": "NEIGHBOR_WOOD_RETURN",
+      "de": "Nahrung kehrt zurück",
+      "en": "returning unsold food"
+    },
+    {
+      "key": "NEIGHBOR_WOOD_COMPLETED",
+      "de": "Holz eingelagert",
+      "en": "Wood delivered"
+    },
+    {
+      "key": "NEIGHBOR_WOOD_CANCELLED",
+      "de": "Nahrung zurückgebracht",
+      "en": "Food returned"
+    },
+    {
+      "key": "NEIGHBOR_MARKET_OBJECTIVE",
+      "de": "Schließe im Mittelalter den Marktpakt mit dem Uferbund.",
+      "en": "Sign the Uferbund market pact in the medieval age."
+    },
+    {
+      "key": "NEIGHBOR_MARKET_PROGRESS",
+      "de": "{trips}/{required} abgeschlossene Tauschreisen. Den Pakt findest du im Reiter „Nachbarn“.",
+      "en": "{trips}/{required} trading trips completed. Sign the pact on the Neighbors tab."
+    },
+    {
       "key": "NEIGHBOR_HOME",
       "de": "Eigenes Dorf ansehen",
       "en": "View your village"

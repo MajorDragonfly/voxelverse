@@ -2,6 +2,7 @@ extends RefCounted
 ## Versioned planning + hard runtime gates. Saved points/flags are never releases.
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Neighbor = preload("res://world/tribe/neighbors/neighbor_state.gd")
+const Text = preload("res://core/localization/ui_text.gd")
 const VERSION: int = 3
 const PHASES: Dictionary = {
 	2: {"name": "Antike / Mittelalter", "action": "Jetzt ins Mittelalter fortschreiten", "implemented": false,
@@ -20,7 +21,7 @@ const PHASES: Dictionary = {
 			["trade", "Eine begehbare Verbindung zwischen den Siedlungen transportiert insgesamt 30 Waren bis zum Ziellager", true],
 			["industry", "Eine vollständige Rohstoffkette verarbeitet 12 Erz zu 6 Metall und daraus 3 nutzbare Werkzeuge", true],
 			["energy", "Eine Energiequelle betreibt einen Arbeitsplatz für 30 Spielsekunden; Verbrauch und Erzeugung werden bilanziert", true],
-			["institutions", "Ein regionales Abkommen erfüllen ODER ein begrenztes Verteidigungsziel mit Versorgung der eigenen Truppen abschließen", false],
+			["institutions", "Ein regionales Abkommen mit dem Uferbund erfüllen", true],
 			["runtime", "Spielbare Neuzeit mit Industrie, Energienetz, globalen Orten und Fraktionsverwaltung sowie geprüftem Speichern/Laden", false],
 		]},
 }
@@ -42,13 +43,22 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 		facts[goal] = bool(economy_progress.get(goal, {}).get("met", false))
 	var neighbor: Dictionary = campaign.get("bodies", {}).get(body_key, {}).get("tribal_neighbor", {})
 	facts["neighbors"] = owned and not neighbor.is_empty() and Neighbor.validate(neighbor, village, campaign).is_empty() and Neighbor.progress(neighbor)["met"]
+	var market := Neighbor.market_progress(neighbor if facts.neighbors else {})
+	facts["institutions"] = current_phase >= 2 and facts.neighbors and market.met
 	facts["runtime"] = target == 2 and owned and runtime_available
 	var implemented: bool = target == 2 and runtime_available
 	var blockers: Array[String] = []
 	var requirements: Array[Dictionary] = []
 	for requirement: Array in rules["requirements"]:
 		var progress: Dictionary = economy_progress.get(requirement[0], {}).duplicate(true)
-		requirements.append({"id": requirement[0], "text": str(requirement[1]), "progress": progress, "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
+		var title := str(requirement[1])
+		if requirement[0] == "institutions":
+			title = Text.text("NEIGHBOR_MARKET_OBJECTIVE")
+			progress = market.duplicate(true)
+			progress.met = facts.institutions
+			progress.trips = mini(progress.trips, progress.required)
+			progress.text = Text.text("NEIGHBOR_MARKET_ACTIVE") if progress.met else Text.format_text("NEIGHBOR_MARKET_PROGRESS", progress)
+		requirements.append({"id": requirement[0], "text": title, "progress": progress, "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
 			"met": (bool(requirement[2]) or (requirement[0] == "runtime" and implemented)) and bool(facts.get(requirement[0], false))})
 		if not requirements[-1].met:
 			blockers.append(str(requirements[-1].text) + ("\n" + str(progress.get("text", "")) if not progress.is_empty() else ""))

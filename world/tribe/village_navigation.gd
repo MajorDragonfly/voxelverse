@@ -160,6 +160,35 @@ func route(from: Vector3, to: Vector3) -> PackedVector3Array:
 	prefix.append_array(path)
 	return prefix
 
+## A bush can stop a real courier even when a sampled route is clear. Only
+## use connected, physically reachable adjacent points of the current graph.
+## Leave shared edges, stored destinations and cargo entirely untouched.
+func courier_detour(actor: CharacterBody3D, target: Vector3, route_left: PackedVector3Array) -> PackedVector3Array:
+	var best := PackedVector3Array()
+	if not is_ready() or route_left.is_empty() or _occupied(actor.global_position) or _occupied(target): return best
+	var first := graph.get_closest_point(actor.global_position)
+	var last := graph.get_closest_point(target)
+	if graph.get_point_position(last).distance_to(target) > 1.8: return best
+	var closest := INF
+	# The nearest sample may itself have only one way out. Include the
+	# points alongside the obstructed step, within the same 1.2 m probe.
+	var blocked := graph.get_closest_point(route_left[0])
+	var candidates := graph.get_point_connections(first)
+	for side in graph.get_point_connections(blocked):
+		if side != first and not candidates.has(side): candidates.append(side)
+	for id in candidates:
+		var point := graph.get_point_position(id)
+		var remaining := point.distance_squared_to(target)
+		if remaining >= closest or point.is_equal_approx(route_left[0]): continue
+		var offset := (point - actor.global_position).slide(actor.up_direction)
+		var distance := offset.length()
+		if distance <= 0.25 or distance > 1.2 or not home.safe_step(actor, offset.normalized(), distance): continue
+		var path := graph.get_point_path(id, last)
+		if path.is_empty() or path.has(route_left[0]) or path.has(graph.get_point_position(first)): continue
+		closest = remaining
+		best = path
+	return best
+
 func snap(position: Vector3) -> Vector3:
 	return graph.get_point_position(graph.get_closest_point(position)) if is_ready() else Vector3.INF
 

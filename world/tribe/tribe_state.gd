@@ -216,7 +216,7 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 		for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 			if animal.get("handler_id") == worker.id or animal.get("pending", {}).get("actor_id") == worker.id: return "Feldbewohner ist zugleich Tierbetreuer."
 		var neighbor: Dictionary = body.get("tribal_neighbor", {})
-		if neighbor.get("aid", {}).get("shipments", {}).has(worker.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood"] and neighbor.barter.get("carrier") == worker.id): return "Feldbewohner trägt zugleich Nachbarfracht."
+		if neighbor.get("aid", {}).get("shipments", {}).has(worker.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood", "return_food"] and neighbor.barter.get("carrier") == worker.id): return "Feldbewohner trägt zugleich Nachbarfracht."
 	var plow_problem: String = Field.Plow.validate(value, body)
 	if not plow_problem.is_empty(): return plow_problem
 	var equipment_problem: String = Equipment.validate(value)

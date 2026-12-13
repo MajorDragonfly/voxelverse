@@ -65,7 +65,15 @@ func _run() -> void:
 	Neighbor.build(neighbor, builders[0], 24.0)
 	_expect(not Neighbor.progress(neighbor)["met"], "One neighbor built the communal shelter alone")
 	before = neighbor.duplicate(true)
+	var second: Dictionary = neighbor.members[1]
+	var saved_position: Array = second.position.duplicate()
+	second.position = Tribe.Home.offset_place(second.workplace, Vector3(0.76, 0, 0))
 	Neighbor.build(neighbor, builders[1], 0.1)
+	_expect(not Neighbor.within_workplace(second) and neighbor.aid == before.aid, "Out-of-reach builder received credit")
+	second.position = Tribe.Home.offset_place(second.workplace, Vector3(0.56, 0, 0))
+	_expect(Neighbor.within_workplace(second), "Path endpoint in building reach was rejected")
+	Neighbor.build(neighbor, builders[1], 0.1)
+	second.position = saved_position
 	_expect(Neighbor.progress(neighbor)["met"] and Neighbor.validate(neighbor, village, campaign).is_empty(), "Finished real construction rejected")
 	var complete: Dictionary = neighbor.duplicate(true)
 	Neighbor.build(neighbor, builders[1], 24.0)
