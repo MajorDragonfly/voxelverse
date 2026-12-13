@@ -65,6 +65,7 @@ func _run() -> void:
 	for entry: Dictionary in values:
 		_expect(not entry.get("preview", true) and entry.get("hazard_kind", "missing") == "none",
 			"The normal forecast lost its source/benign hazard metadata.")
+	_current_sample_contract(panel, player, weather)
 	var later: Dictionary = weather.duplicate(true)
 	later.elapsed_seconds += 360.0
 	panel.present(later, values, player)
@@ -164,6 +165,45 @@ func _run() -> void:
 	for failure in failures: push_error(failure)
 	print("WEATHER_FORECAST_UI: three local windows, DE/EN, 800x600/1280x720/1920x1080, preview, pause and body isolation: ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+
+# Changes between regional forecasts, including two updates in the same frame.
+func _current_sample_contract(panel: Node, player: Node, weather: Dictionary) -> void:
+	var sample := weather.duplicate(true)
+	sample.elapsed_seconds = 580.25
+	sample.condition = "clear"
+	panel.present_current(sample, player)
+	var progress: float = panel._day_bar.value
+	var clock: String = panel._day.text
+	sample.elapsed_seconds = 580.50
+	panel.present_current(sample, player)
+	_expect(panel._day_bar.value > progress and panel._day.text == clock,
+		"Clock caching froze continuous day progress.")
+	sample.merge({"condition": "rain", "normal_storm_schema": 1,
+		"storm_warning": true, "storm_start_in_seconds": 61.0}, true)
+	panel.present_current(sample, player)
+	_expect(panel._warning.visible and "2" in panel._warning.text and panel._rows[0].visible
+		and panel._segments[0].color == panel._condition_color("rain"),
+		"A same-minute weather change did not show the current warning and condition.")
+	panel._toggle.pressed.emit()
+	sample.storm_start_in_seconds = 60.0
+	panel.present_current(sample, player)
+	_expect("1" in panel._warning.text and not panel._rows[0].visible,
+		"Countdown missed its minute boundary or reopened a dismissed forecast.")
+	sample.merge({"storm_warning": false, "extreme_storm_schema": 1, "hazard_intensity": 0.25,
+		"storm_phase": "peak", "exposure_result": {"protected": false}}, true)
+	panel.present_current(sample, player)
+	_expect(not panel._warning.visible and panel._exposure.visible
+		and panel._exposure.text == TranslationServer.translate("WEATHER_EXTREME_EXPOSED"),
+		"Exposure did not replace the warning at the hazard threshold.")
+	sample.exposure_result.protected = true
+	panel.present_current(sample, player)
+	_expect(panel._exposure.text == TranslationServer.translate("WEATHER_EXTREME_PROTECTED"),
+		"Taking shelter did not change the exposure hint immediately.")
+	sample.hazard_intensity = 0.24
+	panel.present_current(sample, player)
+	_expect(not panel._exposure.visible, "Expired exposure remained visible.")
+	panel.present_current(weather, player)
 
 
 func _tribe_overlap_contract(stage: Node, panel: Node, notice: Node, player: Node, weather: Dictionary, values: Array) -> void:
