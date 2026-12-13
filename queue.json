@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 493,
+  "revision": 494,
   "paused": false,
   "intake_since_utc": "2026-12-13T11:17:03.710Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
       "head_sha": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
       "pr": 310,
-      "checkpoint": "PT16 #317 eingereicht. Drei Bildpaare auf dem gleichen Testspielstand bei Tag, Dämmerung und Nacht. 16 gezielte Prüfungen am sauberen Quellbaum bestanden. Weiterer Weltlauf und gemeinsame Probe mit #310 und #316 laufen.",
+      "checkpoint": "PT16 #317 auf 31dd3a7. Die Bodenänderung am Vorgänger b38dd79 war im separaten Forward+-Vergleich zu klein. Sichtbare Windmuster auf Sand, Schneemulden und neuer Wiesenton ergänzen die Kanten. 15 feste OpenGL-Vergleiche bestanden ohne Änderung am Prüfmaßstab.",
       "blocker": null,
-      "updated_at": "2026-12-13T11:53:59.417Z",
+      "updated_at": "2026-12-13T11:59:20.081Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,9 +49,9 @@
       "stage_goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400348",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400293",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400331",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400332"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400332",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400293"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Spielstand und Rückweg auswerten, Integrationsprobe gesondert kennzeichnen, Pflichtprüfungen #310, #316 und #317 am jeweiligen aktuellen Stand verfolgen.",
+      "next_step": "Bilder und Prüfbelege am neuen Stand aktualisieren, separaten Forward+-Bodenvergleich am aktuellen Commit verifizieren, vier Pflichtprüfungen nachverfolgen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5708,13 +5708,6 @@
           "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
         },
         {
-          "id": 49103400293,
-          "name": "Godot validation",
-          "status": "queued",
-          "conclusion": null,
-          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
-        },
-        {
           "id": 49103400331,
           "name": "Desktop export validation",
           "status": "in_progress",
@@ -5724,6 +5717,13 @@
         {
           "id": 49103400332,
           "name": "Environment render validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
+        },
+        {
+          "id": 49103400293,
+          "name": "Godot validation",
           "status": "in_progress",
           "conclusion": null,
           "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
@@ -5798,7 +5798,7 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Spielstand und Rückweg auswerten, Integrationsprobe gesondert kennzeichnen, Pflichtprüfungen #310, #316 und #317 am jeweiligen aktuellen Stand verfolgen.",
+        "goal": "Bilder und Prüfbelege am neuen Stand aktualisieren, separaten Forward+-Bodenvergleich am aktuellen Commit verifizieren, vier Pflichtprüfungen nachverfolgen.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       },
@@ -6556,7 +6556,7 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "done",
-        "updated_at": "2026-12-13T11:53:59.417Z",
+        "updated_at": "2026-12-13T11:59:20.081Z",
         "pr": 315,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/315",
         "head_sha": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
@@ -6813,19 +6813,19 @@
         "acceptance": "Die Umsetzung anhand echter Spielszenen auswählen und direkt in die spielbare Kampagne einbauen. Sichtbare Unterschiede, Reaktion auf die Spielfigur und Verhalten beim Ortswechsel prüfen. Bestehende Spielstände, Nester und die bisherige Spielmechanik erhalten. Den Fortschritt im laufenden Auftrag sichern.",
         "branch": "feature/pt16-lebendige-wildnis-20261213",
         "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
-        "head_sha": "b38dd79ca49979a8dbf1bf424706dd4e8768a0e7",
+        "head_sha": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
         "status": "in_progress",
-        "updated_at": "2026-12-13T11:53:58.614Z",
-        "checkpoint": "PT16 #317 eingereicht. Drei Bildpaare auf dem gleichen Testspielstand bei Tag, Dämmerung und Nacht. 16 gezielte Prüfungen am sauberen Quellbaum bestanden. Weiterer Weltlauf und gemeinsame Probe mit #310 und #316 laufen.",
-        "next_step": "Spielstand und Rückweg auswerten, Integrationsprobe gesondert kennzeichnen, Pflichtprüfungen #310, #316 und #317 am jeweiligen aktuellen Stand verfolgen.",
-        "tree_sha": "01ca2cd94666a25eb255fbc44d9fc61d4b0fd2a3",
-        "local_commit": "0f2fef66fba01667a7176f4b0865204f7e301ea1",
+        "updated_at": "2026-12-13T11:59:20.081Z",
+        "checkpoint": "PT16 #317 auf 31dd3a7. Die Bodenänderung am Vorgänger b38dd79 war im separaten Forward+-Vergleich zu klein. Sichtbare Windmuster auf Sand, Schneemulden und neuer Wiesenton ergänzen die Kanten. 15 feste OpenGL-Vergleiche bestanden ohne Änderung am Prüfmaßstab.",
+        "next_step": "Bilder und Prüfbelege am neuen Stand aktualisieren, separaten Forward+-Bodenvergleich am aktuellen Commit verifizieren, vier Pflichtprüfungen nachverfolgen.",
+        "tree_sha": "f2efeb563611f1c28f01d539852d557d63de05b2",
+        "local_commit": "e7aea34d8406444679ef1fd0d16820053efdbd3d",
         "pr": 317,
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49105940617",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49105940529",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49105940506",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49105940457"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746026",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746040",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746033",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746179"
         ],
         "images": [
           "history/USER-0007/playtest-wilderness-b38dd79/begegnung.png",
@@ -6837,7 +6837,10 @@
         ],
         "screen_engine": "4.6.3 OpenGL 3, Mesa llvmpipe 1280×720",
         "comparison_tree": "7aaf2f44a46138947690af4817ce2d2f55a3037e",
-        "pr_head": "b38dd79ca49979a8dbf1bf424706dd4e8768a0e7"
+        "pr_head": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
+        "previous_head": "b38dd79ca49979a8dbf1bf424706dd4e8768a0e7",
+        "images_parent": "b38dd79ca49979a8dbf1bf424706dd4e8768a0e7",
+        "shader_review_previous": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49105940510/job/151054451427"
       },
       "integration_after_pt14": {
         "local": "ed098ea141f0a997e308aa46ce59d29b1fc52bd6",
@@ -6901,7 +6904,7 @@
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T11:54:01.700Z",
+    "updated_at": "2026-12-13T11:59:22.739Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
@@ -6916,7 +6919,7 @@
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T11:54:01.700Z",
+  "updated_at": "2026-12-13T11:59:22.739Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
