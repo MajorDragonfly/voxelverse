@@ -176,7 +176,8 @@ func _refresh_equipment(data: Dictionary) -> void:
 	var costs := PackedStringArray()
 	for resource: String in definition.get("inputs", {}):
 		costs.append("%d %s" % [int(definition.inputs[resource]), Presentation.resource_title(resource)])
-	craft_cost.text = Text.format_text("EQUIPMENT_COSTS", {"materials": ", ".join(costs)})
+	craft_cost.text = Text.format_text("EQUIPMENT_COSTS", {"materials": ", ".join(costs),
+		"count": int(definition.get("outputs", 1)), "item": Text.text("EQUIPMENT_KIND_" + _craft_kind().to_upper())})
 	craft_button.text = Text.text("EQUIPMENT_WORK_CRAFT" if data.anchor is Dictionary else "EQUIPMENT_CRAFT")
 	var problem: String = Equipment.preflight(data, _request({"action": "craft", "kind": _craft_kind()}))
 	craft_button.disabled = not command_handler.is_valid() or not problem.is_empty()
