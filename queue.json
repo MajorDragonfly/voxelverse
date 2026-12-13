@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 474,
+  "revision": 475,
   "paused": false,
   "intake_since_utc": "2026-12-13T09:45:38.150Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "Spieltestkorrektur PT14 aufgenommen. #314 mit vorheriger Speicheroptimierung in Prüfung.",
+      "checkpoint": "Vorleistung #314 nach 57 erfolgreichen Prüfungen auf main b1aaeeb integriert. Die bisherige Sichtbarkeit der Wildnester hängt an Nahbereichskollision, sechs Plätzen und der seriellen Regionserzeugung. Vergleichsroute für Erstkontakt und Vorbeilaufen gestartet.",
       "blocker": null,
-      "updated_at": "2026-12-13T09:46:03.657Z",
+      "updated_at": "2026-12-13T09:49:27.228Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Wildnest-Erzeugung und Sichtweite am echten Spieler messen, Dichte reduzieren und mit #314 verbinden.",
+      "next_step": "Sichtbare Modelle vorausschauend bereitstellen und rechtzeitig auf demselben Standort scanbar machen. Neue Nester ausdünnen. Vorher-nachher prüfen und alte Welten laden.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6527,12 +6527,12 @@
       },
       "playtest_motion": {
         "id": "PT13-NESTBEWEGUNG",
-        "status": "waiting_ci",
+        "status": "done",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7661525625",
         "branch": "feature/pt13-nestbewegung-20261213",
         "basis_sha": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7",
-        "checkpoint": "Lauf- und Speicheroptimierung in #314 auf 12189ac. Zwei Läufe je Fassung auf 188,09 m unter Godot 4.6.3 headless. Bildzeit P95 von 42,0–44,8 auf 21,0–21,9 ms, 12 auf 1 Bilder über 100 ms. Startbild einer Sicherung im Median von 48,1–55,1 auf 29,1–34,4 ms. Sichtbar bei 1600×900 je acht bestätigte Autosaves, Spielthread-Median 19,8 auf 17,8 ms. Eine FHD-Spielszene und Rohzeiten liegen im geprüften Beleg 7a9c5b5. Fünf finale Speicher-/Positionsprüfungen einschließlich Neustart und 1.200 Regionen bestanden. Dashboard grün, Desktop/Godot/Render laufen. #313 ist integriert.",
-        "next_step": "Auf dem exakten PR-Head 12189ac die vier offiziellen Prüfungen und Reviews auswerten. Bei Erfolg auf die aktuelle Basis integrieren und main verifizieren. Danach verbleibende Bewegungsbildspitze außerhalb der Speicherung auf der Messroute prüfen und M8-Feldpflug aus #310 mit belegter linker Deichselkollision fortsetzen.",
+        "checkpoint": "PR #314 nach vier erfolgreichen Pflichtprüfungen in main integriert. Eltern und identischen Tree 4fc3959 bestätigt.",
+        "next_step": "PT14-WILDNESTER",
         "updated_at": "2026-12-13T09:11:32.210Z",
         "pr": 314,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/314",
@@ -6719,7 +6719,8 @@
             "DRAWBAR_RAY_1_COLLISION"
           ],
           "cause_observed": "Linke Deichselspur berührt aktiven Kugelgelände-Collider. Beide Akteure stehen am Boden. Kein Arbeitsfortschritt angesetzt. Feldpflug-Lauf in #313 auf main erfolgreich. Ursprung der abweichenden Position offen."
-        }
+        },
+        "merge_sha": "b1aaeebda3901d347339252e0dbad5124054563e"
       },
       "playtest_nests": {
         "id": "PT14-WILDNESTER",
@@ -6728,9 +6729,17 @@
         "goal": "Fremde Nester in Laufrichtung früher sehen, beim Vorbeilaufen kein spätes Auftauchen. Dichte moderat senken.",
         "acceptance": "Vergleich von Sichtweite und Dichte auf der Kugelwelt, direkte Annäherung, Vorbeilaufen und Blick zurück, alte Spielstände und Heimnest erhalten, begrenzte Simulation und Messung der Bildzeiten.",
         "branch": "feature/pt14-wildnester-20261213",
-        "basis_sha": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7",
+        "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "in_progress",
-        "updated_at": "2026-12-13T09:46:03.657Z"
+        "updated_at": "2026-12-13T09:49:27.228Z",
+        "pr": null,
+        "pr_url": null,
+        "head_sha": null,
+        "local_commit": null,
+        "tree_sha": null,
+        "checkpoint": "Vorleistung #314 nach 57 erfolgreichen Prüfungen auf main b1aaeeb integriert. Die bisherige Sichtbarkeit der Wildnester hängt an Nahbereichskollision, sechs Plätzen und der seriellen Regionserzeugung. Vergleichsroute für Erstkontakt und Vorbeilaufen gestartet.",
+        "next_step": "Sichtbare Modelle vorausschauend bereitstellen und rechtzeitig auf demselben Standort scanbar machen. Neue Nester ausdünnen. Vorher-nachher prüfen und alte Welten laden.",
+        "validation_links": []
       }
     }
   ],
@@ -6786,7 +6795,7 @@
     "resume_on_new_request": true,
     "owner": "nester-bdedf2d6-0c1b-4221-a8b8-5eb1d4926760",
     "last_handoff_at": "2026-12-13T09:11:32.210Z",
-    "updated_at": "2026-12-13T09:46:04.138Z",
+    "updated_at": "2026-12-13T09:49:27.229Z",
     "last_projection_revision": 471,
     "last_projection_head": "b572891df22f3301dddb2eb830b88282af0f5d6a",
     "last_projection_at": "2026-12-13T09:11:50.182Z",
@@ -6801,7 +6810,7 @@
       "next_step": "Auf dem exakten PR-Head 12189ac die vier offiziellen Prüfungen und Reviews auswerten. Bei Erfolg auf die aktuelle Basis integrieren und main verifizieren. Danach verbleibende Bewegungsbildspitze außerhalb der Speicherung auf der Messroute prüfen und M8-Feldpflug aus #310 mit belegter linker Deichselkollision fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T09:46:04.138Z",
+  "updated_at": "2026-12-13T09:49:27.229Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
