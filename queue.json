@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 501,
+  "revision": 502,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:52:31.811Z",
   "next_task_number": 8,
@@ -7180,12 +7180,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
+    "owner": null,
     "last_handoff_at": "2026-12-13T12:53:20.592Z",
-    "updated_at": "2026-12-13T12:53:21.068Z",
-    "last_projection_revision": 487,
-    "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
-    "last_projection_at": "2026-12-13T11:11:08.015Z",
+    "updated_at": "2026-12-13T12:53:56.947Z",
+    "last_projection_revision": 501,
+    "last_projection_head": "4f5d23f01148295bc94f5e6bb30fee650ad06d54",
+    "last_projection_at": "2026-12-13T12:53:56.947Z",
     "last_intake": {
       "started": "2026-12-13T12:52:31.811Z",
       "pages": 1,
@@ -7209,7 +7209,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-13T12:53:21.068Z",
+  "updated_at": "2026-12-13T12:53:56.947Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
