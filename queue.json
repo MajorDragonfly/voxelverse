@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 497,
+  "revision": 498,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:20:40.657Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "feature/m8-industry-04-series-tools-20261212",
-      "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
-      "head_sha": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
-      "pr": 310,
-      "checkpoint": "PT16 #317 am Stand 31dd3a7 mit Godot 4.6.3 geprüft. Alle 20 Fachtests und sechs Tests mit #310 und #316 erfolgreich. Je 15 Bodenvergleiche in Forward+ und OpenGL bestanden. Auf 300,8 m alle 13 Nester rechtzeitig, alle 24 bestehenden Orte erhalten, 6/6 Speicherungen. Einzelne lange Bildintervalle im Headless-Test bis 231,2 ms bleiben offen.",
+      "branch": "feature/pt15-wetteranzeige-20261213",
+      "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+      "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
+      "pr": 316,
+      "checkpoint": "Werkzeugserie #310 nach 49 erfolgreichen Prüfungen als 163a364 integriert, beide Eltern und Quellbaum verifiziert. Wetter #316 jetzt 7301caa. M8-ENERGY-01 eeed28d korrigiert die Speicherprüfung für vorbezahltes Metall am Generator. Nutzerauftrag PT16 in #317 gesichert.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:25:33.407Z",
+      "updated_at": "2026-12-13T12:32:59.854Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400348",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400331",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400293",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400332"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895699",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895659",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895658"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Zuerst #310, dann aktuelle Basis für #316 und #317 mit jeweils allen vier Prüfungen. M8-ENERGY-01 mit der neuen Werkstatt zusammenführen und realen Bauauftrag, Speicherung und sichtbaren Betrieb prüfen.",
+      "next_step": "Windgenerator und Schmelzofen mit dem tatsächlichen Arbeitsfortschritt verbinden, im Bild prüfen. #316 nach Freigabe vor #317 integrieren, anschließend M8-ENERGY-01 mit gemeinsamer Basis.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5694,11 +5694,11 @@
         }
       },
       "current_milestone": {
-        "id": "M7",
-        "goal": "Make medieval storage accounting playable after Housing and sustained supply.",
-        "test": "Phase 2 and same-settlement Housing/supply are required. Unlock creates no goods or capacity; one real delivery, withdrawal, freight return and arrival are each recorded exactly once; another settlement stays unchanged; save, separate restart and continued movement preserve the ledger."
+        "id": "M8",
+        "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
+        "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen."
       },
-      "merge_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
+      "merge_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
       "current_official_runs": [
         {
           "id": 49103400348,
@@ -5798,27 +5798,25 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Zuerst #310, dann aktuelle Basis für #316 und #317 mit jeweils allen vier Prüfungen. M8-ENERGY-01 mit der neuen Werkstatt zusammenführen und realen Bauauftrag, Speicherung und sichtbaren Betrieb prüfen.",
+        "goal": "Windgenerator und Schmelzofen mit dem tatsächlichen Arbeitsfortschritt verbinden, im Bild prüfen. #316 nach Freigabe vor #317 integrieren, anschließend M8-ENERGY-01 mit gemeinsamer Basis.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
         "branch": "feature/m8-energy-01-20261212",
-        "basis_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
-        "head_sha": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a",
-        "tree_sha": "0b5a79a287aa5241852ecc36d4c26b44fe9292e7",
-        "status": "published_stacked_local_validation_only",
+        "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+        "head_sha": "eeed28d3303abd95adf438dca73d06292c4733f7",
+        "tree_sha": "38158b46acb5be2633d0322bbf92c0f82780d014",
+        "status": "in_progress",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
         "local_validation": {
-          "engine": "Godot 4.6.3",
-          "result": "12/12 focused checks success",
-          "modern_energy_log_sha256": "3064bed2e47df44097024e276bc8aab7dfd1109e2d474f0bb02d3ece0806bd7a",
-          "source_integrity": "stable",
-          "project_hygiene": "success",
-          "localization": "success",
-          "modern_energy_rate_1_25": "success; 12 progress seconds require 9.6 actual powered seconds"
+          "engine": "4.6.3",
+          "tests": [
+            "modern_energy_test"
+          ],
+          "observations": "Regulärer Baubefehl mit radialer Oberfläche, Verbindungssuche auf Testgraph, abgewiesener Speichervorgang und Rücknahme, bezahlte Transporte, Abbruch, Speicherstand mit zwei Siedlungen, separater Prozess, 18/29,75/30/36 Sekunden, Bilanz und Zukunftsformat."
         },
         "review_fixes": [
           {
@@ -5838,7 +5836,18 @@
             "modern_energy_test",
             "modern_industry_metal_tool_test"
           ]
-        }
+        },
+        "previous_evidence": {
+          "engine": "Godot 4.6.3",
+          "result": "12/12 focused checks success",
+          "modern_energy_log_sha256": "3064bed2e47df44097024e276bc8aab7dfd1109e2d474f0bb02d3ece0806bd7a",
+          "source_integrity": "stable",
+          "project_hygiene": "success",
+          "localization": "success",
+          "modern_energy_rate_1_25": "success; 12 progress seconds require 9.6 actual powered seconds"
+        },
+        "previous_head": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a",
+        "local_commit": "aba3a49aa5d0667388b751f792bcadbe5079227a"
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -6782,11 +6791,11 @@
         "id": "PT15-WETTERANZEIGE",
         "status": "waiting_ci",
         "branch": "feature/pt15-wetteranzeige-20261213",
-        "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
-        "head_sha": "729b1deae4763104b455e50567ae6f8eca230028",
-        "local_commit": "649a42c719d029a61486c0b38bf0cba9fb77297c",
-        "tree_sha": "ed144ddcd25fd9904f8a449298432306eaad7b92",
-        "updated_at": "2026-12-13T11:10:50.529Z",
+        "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+        "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
+        "local_commit": "0e7c3c3b987e98464cc582fa6e607e4c220fbce7",
+        "tree_sha": "49abfb5c6c8020e97f0e6ffa223369307f8ec834",
+        "updated_at": "2026-12-13T12:32:59.854Z",
         "acceptance": "Ein Durchlauf je normalem HUD-Bild. Übersetzung, Uhr, Wetterwarnung, Schutz und Pausenverhalten bleiben aktuell. Vergleich auf identischen Eingaben und mit echten Bildern.",
         "files": [
           "world/weather/campaign_weather.gd",
@@ -6804,16 +6813,19 @@
         "measurements": "Pro Bild einmal statt zweimal. Vier Durchgänge je Stand, 32 identische Bildpaare. Wetterfenster eingeklappt 197 auf 43,5 µs, aufgeklappt 196 auf 42 µs. 36 von 36 HUD-Weltfällen bestanden. Zwei gemeinsame Einzelläufe ohne Grafik mit 6/6 Nestern und je 4/4 Sicherungen. Höchstwerte 60,5 und 99,5 ms.",
         "pr": 316,
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121354",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121583",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121494",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121341"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895699",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895659",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895658"
         ],
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/wetter.zip",
         "route_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/routen.zip",
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/316",
-        "next_step": "Nach #310 den jeweils aktuellen main in #316 nachführen und die vier Pflichtprüfungen prüfen.",
-        "checkpoint": "Doppelte Aktualisierung der Wetteranzeige entfernt. Alle acht ausgewählten Tests und 36 Fälle in der echten Kampagne grün. Die vier offiziellen GitHub-Prüfungen sind separat abzunehmen."
+        "next_step": "Vier Prüfungen samt Review und Gültigkeit gegen 163a364 bestätigen, dann #317 anschließen.",
+        "checkpoint": "Nach #310 auf 163a364 aktualisiert. Quellen entsprechen der vorherigen lokalen Zusammenführung.",
+        "previous_head": "729b1deae4763104b455e50567ae6f8eca230028",
+        "previous_checks": 32,
+        "previous_tree": "ed144ddcd25fd9904f8a449298432306eaad7b92"
       },
       "playtest_wilderness": {
         "id": "PT16-LEBENDIGE-WILDNIS",
@@ -6827,7 +6839,7 @@
         "status": "waiting_ci",
         "updated_at": "2026-12-13T12:25:33.407Z",
         "checkpoint": "PT16 #317 am Stand 31dd3a7 mit Godot 4.6.3 geprüft. Alle 20 Fachtests und sechs Tests mit #310 und #316 erfolgreich. Je 15 Bodenvergleiche in Forward+ und OpenGL bestanden. Auf 300,8 m alle 13 Nester rechtzeitig, alle 24 bestehenden Orte erhalten, 6/6 Speicherungen. Einzelne lange Bildintervalle im Headless-Test bis 231,2 ms bleiben offen.",
-        "next_step": "Zuerst #310, dann aktuelle Basis für #316 und #317 mit jeweils allen vier Prüfungen. M8-ENERGY-01 mit der neuen Werkstatt zusammenführen und realen Bauauftrag, Speicherung und sichtbaren Betrieb prüfen.",
+        "next_step": "Nach #316 den aktuellen Hauptzweig einbeziehen und Pflichtprüfungen kontrollieren.",
         "tree_sha": "f2efeb563611f1c28f01d539852d557d63de05b2",
         "local_commit": "e7aea34d8406444679ef1fd0d16820053efdbd3d",
         "pr": 317,
@@ -6896,7 +6908,51 @@
         "tree": "956cdb6071aeb4bf17a847007bc91e85448b585e",
         "basis": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
         "branch": "feature/m8-industry-04-series-tools-20261212",
-        "previous": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170"
+        "previous": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170",
+        "result": {
+          "n": 310,
+          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
+          "tree": "956cdb6071aeb4bf17a847007bc91e85448b585e",
+          "base": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
+          "merge_preview": "49c7afa981a00300107a48cf1c223970ca525257",
+          "checks": 49,
+          "gates": [
+            {
+              "name": "Godot validation gate",
+              "id": 151066483041,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400293/job/151066483041"
+            },
+            {
+              "name": "Desktop export gate",
+              "id": 151061188722,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400331/job/151061188722"
+            },
+            {
+              "name": "Environment render gate",
+              "id": 151055981886,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400332/job/151055981886"
+            },
+            {
+              "name": "Project dashboard gate",
+              "id": 151046419072,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400348/job/151046419072"
+            }
+          ],
+          "at": "2026-12-13T12:30:53.437Z",
+          "auto": false,
+          "rules": [],
+          "ok": {
+            "checks": true,
+            "pr": true,
+            "commit": true,
+            "tree": true,
+            "reviews": true,
+            "clean": true
+          },
+          "sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+          "merged_at": "2026-12-13T12:31:05Z",
+          "verified": true
+        }
       }
     }
   ],
@@ -6952,7 +7008,7 @@
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T12:25:33.408Z",
+    "updated_at": "2026-12-13T12:33:01.308Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
@@ -6967,10 +7023,10 @@
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T12:25:33.408Z",
+  "updated_at": "2026-12-13T12:33:01.308Z",
   "current_milestone": {
     "id": "M8",
-    "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
-    "test": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler vollständig zurückrollen; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt."
+    "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
+    "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen."
   }
 }
