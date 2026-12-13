@@ -868,6 +868,72 @@ msgstr "Send selected residents"
 msgid "NEIGHBOR_FOCUS"
 msgstr "View neighboring camp"
 
+msgid "NEIGHBOR_MARKET_TITLE"
+msgstr "Uferbund market pact"
+
+msgid "NEIGHBOR_MARKET_COUNT"
+msgstr "{trips}/{required} trades · Bring the food all the way home."
+
+msgid "NEIGHBOR_MARKET_READY"
+msgstr "The Uferbund offers to build a market with {timber} wood from its store. You can then trade food for wood too."
+
+msgid "NEIGHBOR_MARKET_BUTTON"
+msgstr "Sign market pact"
+
+msgid "NEIGHBOR_MARKET_SIGNED"
+msgstr "The market is open. You can now trade both ways."
+
+msgid "NEIGHBOR_MARKET_ACTIVE"
+msgstr "Market pact signed · Trade is open both ways."
+
+msgid "NEIGHBOR_MARKET_REQUIRED"
+msgstr "Help build the shelter, then bring food home on three trading trips."
+
+msgid "NEIGHBOR_MARKET_EXISTS"
+msgstr "The market pact is already in place."
+
+msgid "NEIGHBOR_MARKET_SAVE_FAILED"
+msgstr "Saving failed. The offer is still open and the Uferbund kept its wood."
+
+msgid "NEIGHBOR_MARKET_TRADING"
+msgstr "Let the current trade finish first."
+
+msgid "NEIGHBOR_WOOD_BUTTON"
+msgstr "Trade 1 food for 1 wood"
+
+msgid "NEIGHBOR_WOOD_HINT"
+msgstr "Select an idle resident at home to deliver one food and bring one wood back from the market."
+
+msgid "NEIGHBOR_WOOD_NO_STOCK"
+msgstr "This trade needs food at home and wood at the Uferbund market."
+
+msgid "NEIGHBOR_WOOD_NO_CAPACITY"
+msgstr "There is no room for wood at home."
+
+msgid "NEIGHBOR_WOOD_STARTED"
+msgstr "A resident is taking food to the market to collect wood."
+
+msgid "NEIGHBOR_WOOD_OUTBOUND"
+msgstr "taking food to market"
+
+msgid "NEIGHBOR_WOOD_INBOUND"
+msgstr "bringing wood home"
+
+msgid "NEIGHBOR_WOOD_RETURN"
+msgstr "returning unsold food"
+
+msgid "NEIGHBOR_WOOD_COMPLETED"
+msgstr "Wood delivered"
+
+msgid "NEIGHBOR_WOOD_CANCELLED"
+msgstr "Food returned"
+
+msgid "NEIGHBOR_MARKET_OBJECTIVE"
+msgstr "Sign the Uferbund market pact in the medieval age."
+
+msgid "NEIGHBOR_MARKET_PROGRESS"
+msgstr "{trips}/{required} trading trips completed. Sign the pact on the Neighbors tab."
+
 msgid "NEIGHBOR_HOME"
 msgstr "View your village"
 

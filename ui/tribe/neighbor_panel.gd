@@ -11,6 +11,12 @@ var focus_button: Button
 var home_button: Button
 var trade_button: Button
 var return_trade_button: Button
+var market_card: PanelContainer
+var market_title: Label
+var market_terms: Label
+var market_button: Button
+var wood_button: Button
+var market_steps: Array[ColorRect] = []
 
 func _ready() -> void:
 	name = "Nachbarn"
@@ -19,6 +25,7 @@ func _ready() -> void:
 	detail = Style.label("", 18)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(detail)
+	_build_market()
 	var actions := HFlowContainer.new()
 	add_child(actions)
 	contact_button = Style.button("")
@@ -27,9 +34,11 @@ func _ready() -> void:
 	home_button = Style.button("")
 	trade_button = Style.button("")
 	trade_button.name = "NeighborBarter"
+	wood_button = Style.button("")
+	wood_button.name = "NeighborBuyWood"
 	return_trade_button = Style.button("")
 	return_trade_button.name = "ReturnNeighborBarter"
-	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, return_trade_button]:
+	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, wood_button, return_trade_button]:
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size.x = 200
 		actions.add_child(button)
@@ -38,8 +47,62 @@ func _ready() -> void:
 	focus_button.pressed.connect(func() -> void: controller.neighbors.focus())
 	home_button.pressed.connect(func() -> void: controller.neighbors.focus(true))
 	trade_button.pressed.connect(func() -> void: controller.neighbors.start_trade(); controller.panel.refresh())
+	wood_button.pressed.connect(func() -> void: controller.neighbors.start_trade_result(true); controller.panel.refresh())
 	return_trade_button.pressed.connect(func() -> void: controller.neighbors.cancel_trade(); controller.panel.refresh())
 	call_deferred("refresh")
+
+func _build_market() -> void:
+	market_card = PanelContainer.new()
+	market_card.name = "RiverMarket"
+	market_card.visible = false
+	market_card.add_theme_stylebox_override("panel", Style.box(Color("1d3139"), Color("b19258"), 12))
+	add_child(market_card)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 6)
+	market_card.add_child(content)
+	market_title = Style.label("", 18, Color("ffda8b"))
+	content.add_child(market_title)
+	var strip := HBoxContainer.new()
+	content.add_child(strip)
+	for index in Model.Barter.REQUIRED_TRIPS:
+		var step := ColorRect.new()
+		step.custom_minimum_size.y = 5
+		step.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		step.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		strip.add_child(step)
+		market_steps.append(step)
+	market_terms = Style.label("", 16, Color("eef4f1"))
+	content.add_child(market_terms)
+	market_button = Style.button("")
+	market_button.name = "SignRiverMarket"
+	market_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	market_button.pressed.connect(func() -> void: controller.neighbors.sign_market_result(); controller.panel.refresh())
+	content.add_child(market_button)
+
+func _refresh_market(facts: Dictionary) -> void:
+	var medieval := int(get_node("/root/GameState").current_phase) == 2
+	market_card.visible = medieval and facts.met
+	wood_button.visible = market_card.visible and facts.market.met
+	wood_button.disabled = trade_button.disabled or not wood_button.visible
+	market_button.visible = false
+	if not market_card.visible: return
+	var market: Dictionary = facts.market
+	market_title.text = Text.text("NEIGHBOR_MARKET_TITLE")
+	market_button.text = Text.text("NEIGHBOR_MARKET_BUTTON")
+	wood_button.text = Text.text("NEIGHBOR_WOOD_BUTTON")
+	wood_button.tooltip_text = Text.text("NEIGHBOR_WOOD_HINT")
+	for i in market_steps.size():
+		market_steps[i].color = Color("5bdbc0") if i < market.trips else Color("495861")
+	if market.met:
+		market_terms.text = Text.text("NEIGHBOR_MARKET_ACTIVE")
+	elif market.trips < market.required:
+		market_terms.text = Text.format_text("NEIGHBOR_MARKET_COUNT", market)
+	elif facts.trade.active:
+		market_terms.text = Text.text("NEIGHBOR_MARKET_TRADING")
+	else:
+		market_terms.text = Text.format_text("NEIGHBOR_MARKET_READY", market)
+		market_button.visible = true
+		market_button.disabled = not controller.is_active() or get_tree().paused
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
@@ -68,8 +131,10 @@ func refresh() -> void:
 	focus_button.visible = not data.is_empty()
 	trade_button.visible = not data.is_empty() and data["aid"]["status"] == "completed"
 	return_trade_button.visible = Model.Barter.active(data)
-	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, return_trade_button]:
+	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, wood_button, return_trade_button]:
 		button.disabled = not controller.is_active() or get_tree().paused
 	aid_button.disabled = aid_button.disabled or controller.selected.size() < 2
 	trade_button.disabled = trade_button.disabled or controller.selected.size() != 1 or Model.Barter.active(data)
-	detail.text = Presentation.detail_text(Model.progress(data))
+	var facts := Model.progress(data)
+	_refresh_market(facts)
+	detail.text = Presentation.detail_text(facts)

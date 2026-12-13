@@ -101,7 +101,7 @@ static func _reserved(body: Dictionary, data: Dictionary, handler: String, anima
 		if animal_id != "" and pen.get("animal_id") == animal_id: return true
 	var shipment: Dictionary = body.get("site_transport", {}).get("job", {})
 	if shipment.get("status") in ["reserved", "moving", "arrived"] and shipment.get("carrier_id") == handler: return true
-	return body.get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(handler) or (body.get("tribal_neighbor", {}).get("barter", {}).get("carrier") == handler and body.get("tribal_neighbor", {}).get("barter", {}).get("leg") in ["outbound", "inbound", "return_wood"])
+	return body.get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(handler) or (body.get("tribal_neighbor", {}).get("barter", {}).get("carrier") == handler and body.get("tribal_neighbor", {}).get("barter", {}).get("leg") in ["outbound", "inbound", "return_wood", "return_food"])
 
 static func command(data: Dictionary, request: Dictionary, context: Dictionary) -> Dictionary:
 	if request.get("village_id") != data.get("id"): return result(false, "PLOW_STALE")
