@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 495,
+  "revision": 496,
   "paused": false,
-  "intake_since_utc": "2026-12-13T11:17:03.710Z",
+  "intake_since_utc": "2026-12-13T12:20:40.657Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
       "head_sha": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
       "pr": 310,
-      "checkpoint": "PT16 #317. Bilder nach der Bodenüberarbeitung und für Sand und Küste aufgenommen. 15 lokale OpenGL-Bildpaare geprüft. Alle sechs Tests auf der lokalen Zusammenführung #310 + #316 + #317 bestanden. #316 auf alter Basis mit 32 erfolgreichen Checks.",
+      "checkpoint": "PT16 am gespeicherten Stand 31dd3a7 wiederaufgenommen. Bodenprüfung mit je 15 Ansichten in Forward+ und OpenGL erfolgreich. #310 hat 3 von 4 Pflichtprüfungen, #316 auf früherer Basis alle vier. Die restliche Prüfung von #317 läuft.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:02:46.679Z",
+      "updated_at": "2026-12-13T12:21:01.467Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Einzelprobe und Weltlauf für den aktuellen Quellbaum abschließen. Forward+-Bodenprüfung sowie vier Pflichtprüfungen prüfen. #310 vor #316 und #317 integrieren.",
+      "next_step": "Vorhandene letzte Spielprobe und Vergleichsmessung auswerten. #310 nach Abschluss der Godot-Prüfung prüfen, danach #316 und #317 mit aktueller Basis absichern. M8-ENERGY-01 aufbewahren.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5798,7 +5798,7 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Einzelprobe und Weltlauf für den aktuellen Quellbaum abschließen. Forward+-Bodenprüfung sowie vier Pflichtprüfungen prüfen. #310 vor #316 und #317 integrieren.",
+        "goal": "Vorhandene letzte Spielprobe und Vergleichsmessung auswerten. #310 nach Abschluss der Godot-Prüfung prüfen, danach #316 und #317 mit aktueller Basis absichern. M8-ENERGY-01 aufbewahren.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       },
@@ -6815,9 +6815,9 @@
         "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
         "head_sha": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
         "status": "in_progress",
-        "updated_at": "2026-12-13T12:02:45.806Z",
-        "checkpoint": "PT16 #317. Bilder nach der Bodenüberarbeitung und für Sand und Küste aufgenommen. 15 lokale OpenGL-Bildpaare geprüft. Alle sechs Tests auf der lokalen Zusammenführung #310 + #316 + #317 bestanden. #316 auf alter Basis mit 32 erfolgreichen Checks.",
-        "next_step": "Einzelprobe und Weltlauf für den aktuellen Quellbaum abschließen. Forward+-Bodenprüfung sowie vier Pflichtprüfungen prüfen. #310 vor #316 und #317 integrieren.",
+        "updated_at": "2026-12-13T12:21:01.467Z",
+        "checkpoint": "PT16 am gespeicherten Stand 31dd3a7 wiederaufgenommen. Bodenprüfung mit je 15 Ansichten in Forward+ und OpenGL erfolgreich. #310 hat 3 von 4 Pflichtprüfungen, #316 auf früherer Basis alle vier. Die restliche Prüfung von #317 läuft.",
+        "next_step": "Vorhandene letzte Spielprobe und Vergleichsmessung auswerten. #310 nach Abschluss der Godot-Prüfung prüfen, danach #316 und #317 mit aktueller Basis absichern. M8-ENERGY-01 aufbewahren.",
         "tree_sha": "f2efeb563611f1c28f01d539852d557d63de05b2",
         "local_commit": "e7aea34d8406444679ef1fd0d16820053efdbd3d",
         "pr": 317,
@@ -6845,7 +6845,23 @@
           "history/USER-0007/playtest-wilderness-b38dd79/vorher-abend.png",
           "history/USER-0007/playtest-wilderness-b38dd79/vorher-nacht.png"
         ],
-        "combined_test_tree": "3fc3230f6ddc2fdc5d364aca7fc94cfc4fb13f24"
+        "combined_test_tree": "3fc3230f6ddc2fdc5d364aca7fc94cfc4fb13f24",
+        "shader_reviews": [
+          {
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746081/job/151057026734",
+            "renderer": "forward_plus",
+            "views": 15,
+            "state": "success",
+            "hash": "0d798eced3660990189f1775fc20fb8b0ce132486bf67b047478cddeb95352a0"
+          },
+          {
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746081/job/151057026501",
+            "renderer": "gl_compatibility",
+            "views": 15,
+            "state": "success",
+            "hash": "0d798eced3660990189f1775fc20fb8b0ce132486bf67b047478cddeb95352a0"
+          }
+        ]
       },
       "integration_after_pt14": {
         "local": "ed098ea141f0a997e308aa46ce59d29b1fc52bd6",
@@ -6909,22 +6925,22 @@
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T12:02:49.026Z",
+    "updated_at": "2026-12-13T12:21:01.467Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
     "last_intake": {
-      "started": "2026-12-13T11:17:03.710Z",
+      "started": "2026-12-13T12:20:40.657Z",
       "pages": 1,
-      "changed": 3,
-      "eligible": 1
+      "changed": 1,
+      "eligible": 0
     },
     "handoff": {
       "at": "2026-12-13T11:10:50.529Z",
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T12:02:49.026Z",
+  "updated_at": "2026-12-13T12:21:01.467Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
