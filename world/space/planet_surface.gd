@@ -78,6 +78,12 @@ func sample_direction(d: Vector3) -> Dictionary:
 	return _sample([d.x, d.y, d.z])
 
 
+# Legacy planets and moons use sea level zero. Living surfaces with
+# freshwater override this query for the same direction as a full sample.
+func water_level_precise(_direction: Array) -> float:
+	return 0.0
+
+
 func _sample(d: Array) -> Dictionary:
 	var h: float = height_precise(d)
 	var lapse_height: float = 9000.0 if body.get("terrain_revision", 1) >= 3 else 100.0

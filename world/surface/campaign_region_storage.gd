@@ -6,7 +6,9 @@ const Model = preload("res://world/surface/campaign_population_state.gd")
 const Foraging = preload("res://world/resources/plants/foraging_state.gd")
 const Drinking = preload("res://creatures/ai/drinking_state.gd")
 const Encounters = preload("res://core/progression/creature_encounters.gd")
+const Snapshot = preload("res://world/surface/population_snapshot.gd")
 var store := Store.new()
+var _snapshot := Snapshot.new()
 var owner: Node
 var descriptor: Dictionary
 var checked: Dictionary = {}
@@ -154,7 +156,7 @@ func detached_checkpoint() -> Dictionary:
 		if not store.cache.has(key): return {}
 		values[key] = store.cache[key]
 	return {"manifest": store.manifest(), "directory": store.directory,
-		"descriptor": descriptor.duplicate(true), "payload": var_to_bytes(values)}
+		"descriptor": descriptor.duplicate(true), "payload": _snapshot.pack(values)}
 
 # Called on a fresh instance with no owner or scene references.
 func write_detached(batch: Dictionary) -> Dictionary:
@@ -162,11 +164,25 @@ func write_detached(batch: Dictionary) -> Dictionary:
 	store.directory = batch.directory
 	store.validate_value = _validate_payload
 	if not store.open(batch.manifest): return {}
-	var values: Variant = bytes_to_var(batch.payload)
+	var values: Variant = Snapshot.unpack(batch.payload)
 	if not values is Dictionary: return {}
-	for key in values:
+	var prepared_designs := {}
+	for key: String in values:
 		if not store.put(key, values[key]): return {}
-	return store.checkpoint()
+		if key.begins_with("r:"):
+			Snapshot.remember_region(values[key], batch.payload.bodies.get(key, {}), prepared_designs)
+	var manifest: Dictionary = store.checkpoint()
+	if not manifest.is_empty(): batch.prepared_designs = prepared_designs
+	return manifest
+
+
+# Called on the scene thread after joining a successful save. Eviction may
+# have advanced the live tree; newer position and needs updates stay dirty.
+func accept_detached(batch: Dictionary, expected_root: String, body: Dictionary) -> void:
+	_snapshot.previous_designs = batch.prepared_designs
+	if store.root == expected_root and body.has("surface_population"):
+		store.root = batch.result.root
+		body.surface_population.storage = batch.result.duplicate()
 
 func checkpoint() -> bool:
 	_touch_active()

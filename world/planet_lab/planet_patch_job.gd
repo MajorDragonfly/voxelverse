@@ -34,7 +34,7 @@ func _select() -> void:
 	selection_usec = Time.get_ticks_usec() - _started
 
 
-func advance(blocking: bool = false) -> bool:
+func advance(blocking: bool = false, receiving_surface: RefCounted = null) -> bool:
 	if _selection_task >= 0:
 		if not blocking and not WorkerThreadPool.is_task_completed(_selection_task):
 			return false
@@ -63,6 +63,8 @@ func advance(blocking: bool = false) -> bool:
 	for task: int in _tasks:
 		WorkerThreadPool.wait_for_task_completion(task)
 	_tasks.clear()
+	for batch: RefCounted in _batches:
+		Batch.SurfaceFactory.reuse_nearby_water(receiving_surface, batch.surface, direction)
 	_batches.clear()
 	mesh_usec = Time.get_ticks_usec() - _meshing_started
 	duration_usec = Time.get_ticks_usec() - _started

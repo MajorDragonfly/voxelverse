@@ -64,14 +64,22 @@ func _init(surface: RefCounted, lake: Dictionary) -> void:
 
 
 func level_at(d: Array) -> float:
-	var relative := Vector3((d[0] - direction[0]) * radius, (d[1] - direction[1]) * radius, (d[2] - direction[2]) * radius)
-	var grid := Vector2(relative.dot(frame.x), relative.dot(frame.z)) / CELL + Vector2.ONE * HALF
-	if grid.x <= 0.0 or grid.y <= 0.0 or grid.x >= SIDE - 1 or grid.y >= SIDE - 1: return 0.0
+	var grid := grid_coordinates(d, direction, radius, frame)
+	if not inside_grid(grid): return 0.0
 	var x: int = floori(grid.x)
 	var y: int = floori(grid.y)
 	var a: int = y * SIDE + x
 	return lerpf(lerpf(levels[a], levels[a + 1], grid.x - x),
 		lerpf(levels[a + SIDE], levels[a + SIDE + 1], grid.x - x), grid.y - y)
+
+
+static func grid_coordinates(d: Array, center: Array, body_radius: float, axes: Basis) -> Vector2:
+	var relative := Vector3((d[0] - center[0]) * body_radius, (d[1] - center[1]) * body_radius, (d[2] - center[2]) * body_radius)
+	return Vector2(relative.dot(axes.x), relative.dot(axes.z)) / CELL + Vector2.ONE * HALF
+
+
+static func inside_grid(grid: Vector2) -> bool:
+	return grid.x > 0.0 and grid.y > 0.0 and grid.x < SIDE - 1 and grid.y < SIDE - 1
 
 
 func _direction_at(offset: Vector2) -> Array:

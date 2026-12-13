@@ -43,6 +43,7 @@ func _process(_delta: float) -> void:
 		_task = -1
 		max_worker_ms = maxf(max_worker_ms, _job.elapsed_usec / 1000.0)
 		var result: Dictionary = _job.result
+		var prepared_surface: RefCounted = _job.surface
 		_job = null
 		if result.has("error"):
 			push_error(result.error)
@@ -52,6 +53,7 @@ func _process(_delta: float) -> void:
 			discarded_results += 1
 			_center = []
 		else:
+			preload("res://world/surface/planet_surface_factory.gd").reuse_nearby_water(adapter.terrain.surface, prepared_surface, adapter.up_at(here))
 			_begin(result)
 	if not _staging.is_empty():
 		# Teleports must not publish stale trees over the newly prepared surface.
