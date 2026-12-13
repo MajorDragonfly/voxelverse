@@ -164,6 +164,7 @@ static func validate(data: Dictionary, village: Dictionary) -> String:
 	var trade: Variant = data.barter
 	if not trade is Dictionary or not Rules.is_integer(trade.get("schema"), LEGACY_SCHEMA, SCHEMA) or data.get("aid", {}).get("status") != "completed": return "Ungültiger Nachbarhandel."
 	if not trade.get("carrier") is String or trade.get("leg") not in ACTIVE + ["idle", "completed", "cancelled"]: return "Ungültiger Handelsweg."
+	if not Rules.is_integer(data.aid.received.get("food"), 0, LIMIT): return "Ungültige Hilfslieferung."
 	var buy_wood := false
 	var repaid := 0
 	var timber := 0

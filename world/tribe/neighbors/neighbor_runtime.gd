@@ -5,6 +5,7 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Companion = preload("res://world/home_group/home_companion.gd")
 const Assembly = preload("res://creatures/editor/creature_assembly_blueprint_v7.gd")
+const Market = preload("res://world/tribe/neighbors/river_market.gd")
 const Props = preload("res://world/tribe/village_visuals.gd")
 const StorageLedger = preload("res://world/tribe/medieval_storage_ledger.gd")
 var controller: Node
@@ -42,7 +43,8 @@ func refresh() -> void:
 			actor._label.hide()
 			actor.global_position = Space.resolve(self, member["position"])
 			actors[member["id"]] = actor
-	var signature: String = str(data()["stock"]) + str(data()["technology"])
+	var market_open := Model.Barter.signed(data())
+	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open)
 	if signature == _appearance:
 		return
 	_appearance = signature
@@ -60,6 +62,8 @@ func refresh() -> void:
 		display = Space.visual_data(props, data())
 	else: props.global_transform = Transform3D.IDENTITY
 	var center: Vector3 = Home.vector(display.anchor)
+	var market := Market.new() if market_open else null
+	if market != null: props._dressing = market
 	props._box(center + Vector3(0, 0.12, 0), Vector3(2.5, 0.24, 2.5), Color("765130"))
 	# The amber banner identifies another faction; the body blueprint stays yours.
 	props._box(center + Vector3(1.4, 1.4, 0), Vector3(0.12, 2.8, 0.12), Color("785031"))
@@ -74,6 +78,11 @@ func refresh() -> void:
 			var height: float = raised.y - floor_point.y + 0.2
 			props._box(floor_point + Vector3(0, height * 0.5, 0), Vector3(0.24, height, 0.24), Color("785031"))
 		props._hut(raised + Vector3(0, 0.2, 0))
+		if market != null:
+			market.dress(raised, center, display.stock)
+			market.finish(props, "RiverMarket")
+			props._dressing = null
+			return
 	else:
 		for index in range(int(data()["stock"]["wood"])):
 			props._box(center + Vector3(-0.8 + index * 0.45, 0.4, 0), Vector3(0.3, 0.3, 1.3), Color("95643e"))

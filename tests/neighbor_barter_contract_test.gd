@@ -127,6 +127,7 @@ func _run() -> void:
 	future = data.duplicate(true)
 	future.barter.schema = 2
 	_expect(Neighbor.has_unsupported_contract(future),"Future barter was not protected")
+	_market_contract(campaign, data, village, member.id)
 	print(JSON.stringify({"test":"neighbor_barter_contract","checks":checks,"passed":failures.is_empty(),"failures":failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self,0 if failures.is_empty() else 1)
 
@@ -182,3 +183,71 @@ func _radial_roundtrip(campaign: Dictionary, original_home: Dictionary) -> void:
 	if saved.data.barter.food_home != 1 or saved.data.stock.food != 5 or courier.cargo != "" or not radial_problem.is_empty():
 		print("RADIAL_BARTER_DIAGNOSTIC ",JSON.stringify({"barter":saved.data.barter,"stock":saved.data.stock,"courier":courier,"problem":radial_problem}))
 	_expect(saved.data.barter.food_home == 1 and saved.data.stock.food == 5 and courier.cargo == "" and radial_problem.is_empty(),"Saved radial barter lost inventory on inbound return")
+
+## A long-running legacy save may already have exchanged all six food.
+## Signing spends two of those delivered logs, never retroactively opens a pact.
+func _market_contract(campaign: Dictionary, original: Dictionary, home: Dictionary, id: String) -> void:
+	var data := original.duplicate(true)
+	var village := home.duplicate(true)
+	var carrier := Neighbor.resident(village, id)
+	var before := data.duplicate(true)
+	_expect(not Neighbor.Barter.signed(data) and Neighbor.market_progress(data).trips == 6 and data == before, "Reading old trades wrote an agreement")
+	_expect(not Neighbor.sign_market_result(data,village,campaign,1).ok and data == before, "Early signature accepted")
+	_expect(not Neighbor.begin_trade_result(data,village,[id],true).ok and data == before, "Reverse trip before signature")
+	var wrong := campaign.duplicate(true)
+	wrong.player_faction_id = "outsider"
+	_expect(not Neighbor.sign_market_result(data,village,wrong,2).ok and data == before, "Wrong owner signed")
+	_expect(Neighbor.sign_market_result(data,village,campaign,2).ok and Neighbor.Barter.signed(data), "Exhausted village could not sign")
+	if not Neighbor.Barter.signed(data): return
+	_expect(data.stock == {"food":0,"wood":4} and village == home and Neighbor.validate(data,village,campaign).is_empty(), "Stall used the wrong inventory")
+	before = data.duplicate(true)
+	_expect(not Neighbor.sign_market_result(data,village,campaign,2).ok and before == data, "Second stall payment")
+	for key in ["schema","id","owner_id","signed_after","timber","food_sent","wood_home","reverse"]:
+		var corrupt := data.duplicate(true)
+		corrupt.barter.market[key] = {"schema":99,"id":"copy","owner_id":"stranger","signed_after":2,"timber":0,"food_sent":1,"wood_home":1,"reverse":1}[key]
+		var frozen := corrupt.duplicate(true)
+		_expect(not Neighbor.validate(corrupt,village,campaign).is_empty() and not Neighbor.begin_trade_result(corrupt,village,[id],true).ok and corrupt == frozen, "Invalid market accepted: " + key)
+		if key == "schema": _expect(Neighbor.has_unsupported_contract(corrupt), "Future pact not protected")
+	var fake := data.duplicate(true)
+	fake.stock.wood += 1
+	_expect(not Neighbor.validate(fake,village,campaign).is_empty(), "Timber still spendable after construction")
+	var full := village.duplicate(true)
+	full.stock.wood = 48
+	_expect(not Neighbor.begin_trade_result(data,full,[id],true).ok and data == before, "Full warehouse accepted wood")
+	_expect(Neighbor.begin_trade_result(data,village,[id],true).ok and carrier.cargo == "food", "Reverse shipment did not reserve food")
+	carrier.order = "wait"
+	before = data.duplicate(true)
+	Neighbor.work(data,village,carrier)
+	_expect(before == data and carrier.cargo == "food", "Paused carrier made a delivery")
+	_expect(Neighbor.cancel_trade_result(data,village).ok and data.barter.leg == "return_food" and Neighbor.validate(data,village,campaign).is_empty(), "Food could not be recalled")
+	Neighbor.work(data,village,carrier)
+	_expect(village.stock == home.stock and carrier.cargo == "" and data.barter.market.food_returned == 1, "Recall duplicated food")
+	for i in 4:
+		_expect(Neighbor.begin_trade_result(data,village,[id],true).ok, "Finite reverse pickup was rejected")
+		carrier.position = data.anchor.duplicate()
+		Neighbor.work(data,village,carrier)
+		_expect(Neighbor.validate(data,village,campaign).is_empty() and carrier.cargo == "wood" and data.stock.wood == 3-i, "Reverse transfer did not conserve real stock")
+		_expect(Neighbor.cancel_trade_result(data,village).ok and data.barter.leg == "inbound", "Post-exchange recall lost wood")
+		carrier.position = village.anchor.duplicate()
+		Neighbor.work(data,village,carrier)
+		before = data.duplicate(true)
+		Neighbor.work(data,village,carrier)
+		_expect(before == data and Neighbor.validate(data,village,campaign).is_empty() and village.stock.wood == home.stock.wood+i+1, "Wood paid twice")
+	_expect(not Neighbor.begin_trade_result(data,village,[id],true).ok and data.stock == {"wood":0,"food":4}, "Empty rack produced wood")
+	_expect(Neighbor.begin_trade_result(data,village,[id]).ok, "Cannot switch back to regular trade")
+	carrier.position = data.anchor.duplicate()
+	Neighbor.work(data,village,carrier)
+	carrier.position = village.anchor.duplicate()
+	Neighbor.work(data,village,carrier)
+	_expect(Neighbor.validate(data,village,campaign).is_empty() and data.barter.food_home == 7 and data.stock == {"wood":1,"food":3}, "Replenished stock blocked a seventh food sale")
+	# The existing far owner must deliver this same wood back, exactly once.
+	for member: Dictionary in village.members:
+		member.order = "wait"
+		member.position = village.anchor.duplicate()
+	_expect(Neighbor.begin_trade_result(data,village,[id],true).ok, "Cannot start far market trip")
+	var roads: Dictionary = {}
+	for place: Variant in [village.anchor, data.anchor]:
+		roads[Simulation.key(place)] = [village.anchor.duplicate(), place.duplicate()]
+	var body := {"id":village.body_id, "tribe":village, "tribal_neighbor":data, "village_simulation":Simulation.create(village.body_id,0,roads,[],str(village.members[0].id))}
+	for tick in range(80): Simulation.advance(body,20.0)
+	_expect(data.barter.market.wood_home == 5 and carrier.cargo == "" and data.stock.wood == 0 and Neighbor.validate(data,village,campaign).is_empty(), "Offscreen route did not conserve market cargo")

@@ -328,7 +328,8 @@
         "tribal_neighbors_contract_test",
         "tribal_neighbors_generated_test",
         "tribal_neighbors_world_test",
-        "neighbor_barter_contract_test"
+        "neighbor_barter_contract_test",
+        "regional_market_world_test"
       ]
     },
     {
