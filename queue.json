@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 491,
+  "revision": 492,
   "paused": false,
   "intake_since_utc": "2026-12-13T11:17:03.710Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
       "head_sha": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
       "pr": 310,
-      "checkpoint": "PT16 Wildnis im eigenen Zweig. Vier gezielte Tests grün. Durchlauf mit Altstand, 35 Bodenspuren und vier bestätigten Sicherungen. PT14 #315 mit 29 grünen Prüfungen integriert. #310 auf 70e1411 nachgezogen.",
+      "checkpoint": "PT16 Wiesen, Farne, Insekten, Spuren, geflochtene Nester, Abendlicht und kompakte Begegnungsanzeige auf eigenem Branch. Gezielte HUD-/Sprach- und Sozialtests bestanden. Nachkontrolle des Gesamtstands läuft.",
       "blocker": null,
-      "updated_at": "2026-12-13T11:38:35.469Z",
+      "updated_at": "2026-12-13T11:49:12.690Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400332",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400348",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400293",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400331",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400293"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49103400332"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Übergänge, Regentage und Dämmerung im laufenden Spiel prüfen, Auswertung und PR für PT16 ergänzen. #310 zuerst weiterverfolgen.",
+      "next_step": "Kombinierte Welt-, Audio- und Spielstandtests abschließen, Bilder und Laufdaten mit PR verknüpfen, #310 auf aktuellem Stand beobachten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5701,13 +5701,6 @@
       "merge_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "current_official_runs": [
         {
-          "id": 49103400332,
-          "name": "Environment render validation",
-          "status": "queued",
-          "conclusion": null,
-          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
-        },
-        {
           "id": 49103400348,
           "name": "Project dashboard",
           "status": "completed",
@@ -5715,16 +5708,23 @@
           "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
         },
         {
-          "id": 49103400331,
-          "name": "Desktop export validation",
+          "id": 49103400293,
+          "name": "Godot validation",
           "status": "queued",
           "conclusion": null,
           "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
         },
         {
-          "id": 49103400293,
-          "name": "Godot validation",
-          "status": "queued",
+          "id": 49103400331,
+          "name": "Desktop export validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
+        },
+        {
+          "id": 49103400332,
+          "name": "Environment render validation",
+          "status": "in_progress",
           "conclusion": null,
           "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
         }
@@ -5798,7 +5798,7 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Übergänge, Regentage und Dämmerung im laufenden Spiel prüfen, Auswertung und PR für PT16 ergänzen. #310 zuerst weiterverfolgen.",
+        "goal": "Kombinierte Welt-, Audio- und Spielstandtests abschließen, Bilder und Laufdaten mit PR verknüpfen, #310 auf aktuellem Stand beobachten.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       },
@@ -6556,7 +6556,7 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "done",
-        "updated_at": "2026-12-13T11:38:35.469Z",
+        "updated_at": "2026-12-13T11:49:12.690Z",
         "pr": 315,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/315",
         "head_sha": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
@@ -6813,13 +6813,13 @@
         "acceptance": "Die Umsetzung anhand echter Spielszenen auswählen und direkt in die spielbare Kampagne einbauen. Sichtbare Unterschiede, Reaktion auf die Spielfigur und Verhalten beim Ortswechsel prüfen. Bestehende Spielstände, Nester und die bisherige Spielmechanik erhalten. Den Fortschritt im laufenden Auftrag sichern.",
         "branch": "feature/pt16-lebendige-wildnis-20261213",
         "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
-        "head_sha": "c7c52d078f5a6845f3ab92a67dcf7203c3376d40",
+        "head_sha": "b38dd79ca49979a8dbf1bf424706dd4e8768a0e7",
         "status": "in_progress",
-        "updated_at": "2026-12-13T11:38:35.469Z",
-        "checkpoint": "PT16 Wildnis im eigenen Zweig. Vier gezielte Tests grün. Durchlauf mit Altstand, 35 Bodenspuren und vier bestätigten Sicherungen. PT14 #315 mit 29 grünen Prüfungen integriert. #310 auf 70e1411 nachgezogen.",
-        "next_step": "Übergänge, Regentage und Dämmerung im laufenden Spiel prüfen, Auswertung und PR für PT16 ergänzen. #310 zuerst weiterverfolgen.",
-        "tree_sha": "9eafb012145e213b0bd48cdb027f64a6d32ce3fa",
-        "local_commit": "8462936bbe0bf46e3d8653770530018e9ab0b6e3",
+        "updated_at": "2026-12-13T11:49:12.690Z",
+        "checkpoint": "PT16 Wiesen, Farne, Insekten, Spuren, geflochtene Nester, Abendlicht und kompakte Begegnungsanzeige auf eigenem Branch. Gezielte HUD-/Sprach- und Sozialtests bestanden. Nachkontrolle des Gesamtstands läuft.",
+        "next_step": "Kombinierte Welt-, Audio- und Spielstandtests abschließen, Bilder und Laufdaten mit PR verknüpfen, #310 auf aktuellem Stand beobachten.",
+        "tree_sha": "01ca2cd94666a25eb255fbc44d9fc61d4b0fd2a3",
+        "local_commit": "0f2fef66fba01667a7176f4b0865204f7e301ea1",
         "pr": null,
         "validation_links": []
       },
@@ -6885,7 +6885,7 @@
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T11:38:37.014Z",
+    "updated_at": "2026-12-13T11:49:14.052Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
@@ -6900,7 +6900,7 @@
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T11:38:37.014Z",
+  "updated_at": "2026-12-13T11:49:14.052Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
