@@ -4275,6 +4275,69 @@ msgstr "Dairy pen · 4 wood / 2 fibre"
 msgid "HUSBANDRY_BUILD_LAYING"
 msgstr "Laying site · 4 wood / 2 fibre"
 
+msgid "ENCOUNTER_PROMPT_WILD"
+msgstr "Wild"
+
+msgid "ENCOUNTER_PROMPT_ALLY"
+msgstr "Friend"
+
+msgid "ENCOUNTER_PROMPT_HOSTILE"
+msgstr "Hostile"
+
+msgid "ENCOUNTER_PROMPT_WOUNDED"
+msgstr "Injured"
+
+msgid "ENCOUNTER_PROMPT_CAUTIOUS"
+msgstr "Cautious"
+
+msgid "ENCOUNTER_PROMPT_SHY"
+msgstr "Shy"
+
+msgid "ENCOUNTER_PROMPT_CURIOUS"
+msgstr "Curious"
+
+msgid "ENCOUNTER_PROMPT_TRUST"
+msgstr "Trust {amount}%"
+
+msgid "ENCOUNTER_PROMPT_STAMINA"
+msgstr "Stamina"
+
+msgid "ENCOUNTER_PROMPT_OBSERVE"
+msgstr "Watch quietly"
+
+msgid "ENCOUNTER_PROMPT_APPROACH"
+msgstr "Move closer slowly"
+
+msgid "ENCOUNTER_PROMPT_ANSWER"
+msgstr "Respond to the animal"
+
+msgid "ENCOUNTER_PROMPT_PLAY"
+msgstr "Play along"
+
+msgid "ENCOUNTER_PROMPT_INVITE"
+msgstr "Invite to play"
+
+msgid "ENCOUNTER_PROMPT_WAIT"
+msgstr "Wait for a response"
+
+msgid "ENCOUNTER_PROMPT_GIVE_SPACE"
+msgstr "Give it space"
+
+msgid "ENCOUNTER_PROMPT_CALM"
+msgstr "Let it calm down"
+
+msgid "ENCOUNTER_PROMPT_FOOD"
+msgstr "Share food"
+
+msgid "ENCOUNTER_PROMPT_CLOSER"
+msgstr "Move closer"
+
+msgid "ENCOUNTER_PROMPT_HUNGRY"
+msgstr "Eat something first"
+
+msgid "ENCOUNTER_PROMPT_GREET"
+msgstr "Greet"
+
 msgid "EXPRESSION_GREET_HINT"
 msgstr "{key} · Greet (move closer)"
 

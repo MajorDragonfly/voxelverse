@@ -81,6 +81,7 @@ func _run() -> void:
 				var vital_rect := _physical(vitals)
 				_expect(screen.encloses(map_rect) and screen.encloses(vital_rect), "Map or vital panel outside " + str(dimensions))
 				_expect(map_rect.end.y + 8 <= vital_rect.position.y, "Map overlaps vitals.")
+				_encounter_check(screen,map_rect,vital_rect,language)
 				_expect(map._map.map_rect().size.x == map._map.map_rect().size.y, "Compact minimap distorts distances.")
 				_expect(absf(map_rect.position.x - vital_rect.position.x) < 1, "Map and vitals lose their shared edge.")
 				_expect(screen.encloses(_physical(progression)), "Progression dock outside viewport.")
@@ -267,3 +268,43 @@ func _capture(filename: String) -> void:
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition: failures.append(message)
+
+
+func _encounter_check(screen: Rect2, map_rect: Rect2, vital_rect: Rect2, language: String) -> void:
+	var prompt := player.get_node("HUD/BehaviorActions")
+	var data := {"relation":"wild","trust":35.0,"player_harmed":false,"need_origin":"none","health_ratio":1.0}
+	var status := {"step":1,"ready":true,"playful":false,"temperament":"neugierig","response_remaining":0.0}
+	var context := {"far":false,"healing":false,"hungry":false,"greeting":false,"threat":false}
+	prompt.present(58.0,data,status,context)
+	var box := _physical(prompt)
+	_expect(screen.encloses(box) and not map_rect.intersects(box) and not vital_rect.intersects(box),
+		"Encounter prompt clipped or covered a dock at " + str(screen))
+	_expect(prompt.mouse_filter == Control.MOUSE_FILTER_IGNORE and prompt._view.key == "F"
+		and not prompt._view.extra.is_empty(), "Optional social gesture or click-through lost")
+	_expect(prompt._view.label == ("Wild · Neugierig" if language == "de" else "Wild · Curious"), "Wrong encounter locale")
+	status.ready = false
+	status.response_remaining = 0.7
+	prompt.present(100.0,data,status,context)
+	_expect(prompt._view.key.is_empty() and prompt._view.extra.is_empty() and prompt._view.action.ends_with("1 s"), "Gesture offered before the response")
+	status.merge({"ready":true,"playful":true,"step":2},true)
+	prompt.present(100.0,data,status,context)
+	_expect(prompt._view.key == "Shift + F", "Playful reply offered the wrong key")
+	data.need_origin = "environment"
+	data.health_ratio = 0.45
+	context.far = true
+	prompt.present(100.0,data,status,context)
+	_expect(prompt._view.key.is_empty(), "Help offered out of reach")
+	context.far = false
+	context.hungry = true
+	prompt.present(100.0,data,status,context)
+	_expect(prompt._view.key.is_empty(), "Help offered without food")
+	context.hungry = false
+	prompt.present(100.0,data,status,context)
+	_expect(prompt._view.key == "H", "Missing help for injured animal")
+	data.player_harmed = true
+	prompt.present(100.0,data,status,context)
+	_expect(prompt._view.key.is_empty(), "Help offered for self-caused injury")
+	prompt.present(99.5)
+	_expect(prompt.visible and prompt._view.trust < 0 and prompt._view.stamina == 99, "Lost recovering stamina")
+	prompt.present(100.0)
+	_expect(not prompt.visible, "Empty field prompt remains")

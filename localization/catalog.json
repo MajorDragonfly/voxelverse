@@ -7128,6 +7128,111 @@
       "en": "Laying site · 4 wood / 2 fibre"
     },
     {
+      "key": "ENCOUNTER_PROMPT_WILD",
+      "de": "Wild",
+      "en": "Wild"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_ALLY",
+      "de": "Befreundet",
+      "en": "Friend"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_HOSTILE",
+      "de": "Feindlich",
+      "en": "Hostile"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_WOUNDED",
+      "de": "Verletzt",
+      "en": "Injured"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_CAUTIOUS",
+      "de": "Vorsichtig",
+      "en": "Cautious"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_SHY",
+      "de": "Zurückhaltend",
+      "en": "Shy"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_CURIOUS",
+      "de": "Neugierig",
+      "en": "Curious"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_TRUST",
+      "de": "Vertrauen {amount} %",
+      "en": "Trust {amount}%"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_STAMINA",
+      "de": "Ausdauer",
+      "en": "Stamina"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_OBSERVE",
+      "de": "Ruhig beobachten",
+      "en": "Watch quietly"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_APPROACH",
+      "de": "Behutsam annähern",
+      "en": "Move closer slowly"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_ANSWER",
+      "de": "Auf das Tier antworten",
+      "en": "Respond to the animal"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_PLAY",
+      "de": "Spielgeste erwidern",
+      "en": "Play along"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_INVITE",
+      "de": "Spielgeste",
+      "en": "Invite to play"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_WAIT",
+      "de": "Reaktion abwarten",
+      "en": "Wait for a response"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_GIVE_SPACE",
+      "de": "Abstand halten",
+      "en": "Give it space"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_CALM",
+      "de": "Zur Ruhe kommen lassen",
+      "en": "Let it calm down"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_FOOD",
+      "de": "Nahrung teilen",
+      "en": "Share food"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_CLOSER",
+      "de": "Näher herangehen",
+      "en": "Move closer"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_HUNGRY",
+      "de": "Erst selbst etwas fressen",
+      "en": "Eat something first"
+    },
+    {
+      "key": "ENCOUNTER_PROMPT_GREET",
+      "de": "Begrüßen",
+      "en": "Greet"
+    },
+    {
       "key": "EXPRESSION_GREET_HINT",
       "de": "{key} · Begrüßen (nah herangehen)",
       "en": "{key} · Greet (move closer)"

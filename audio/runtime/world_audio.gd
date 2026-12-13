@@ -11,6 +11,10 @@ const UNDERWATER_FADE_OUT := 0.35
 ## scenes may supply sample_provider(position). A radial listener never falls
 ## through to planar sampling when its surface or water port is missing.
 
+# The stride owner also drives visual contacts. Emit independently of volume,
+# voice availability and the audio mixer. The offset is measured along local up.
+signal stride_contact(actor: CharacterBody3D, event: StringName, water_depth: float)
+
 var sample_provider: Callable
 var automatic_tracking := true
 var _player: CharacterBody3D
@@ -195,6 +199,7 @@ func _track_world(delta: float) -> void:
 				_distance = fmod(_distance, stride)
 				var event: StringName = &"swim" if swimming else StringName("step_" + _surface(wet))
 				_audio.play_world(event, position, -3.0, randf_range(0.94, 1.06), _player.get_instance_id())
+				stride_contact.emit(_player, event, depth)
 		else:
 			_distance = 0.0
 	_last_position = position
