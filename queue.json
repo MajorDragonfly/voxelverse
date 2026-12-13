@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 485,
+  "revision": 486,
   "paused": false,
   "intake_since_utc": "2026-12-13T10:33:39.104Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
       "head_sha": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170",
       "pr": 310,
-      "checkpoint": "PT14 und Ackerbau nach korrigierten Fehlern erneut in CI. PT15 729b1de beseitigt doppelten Wetterdurchlauf. Neue Warnung, Countdown, Schutzwechsel und Bildvergleich bestanden. Prüfung der Welt-HUDs folgt.",
+      "checkpoint": "PT15 acht gezielte Tests, 36 HUD-Weltfälle und 32 Bildpaare erfolgreich. Zwei Einzelproben auf zusammengeführten Quellen ohne spät erscheinende Nester. Bei Belastung einzelne lange Intervalle, auch ohne Sicherung.",
       "blocker": null,
-      "updated_at": "2026-12-13T10:59:36.865Z",
+      "updated_at": "2026-12-13T11:08:48.862Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168029",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168128",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168032",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168064"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168064",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168128",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49100168029"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Die HUD-Welt und Wetterlaufzeit auf 729b1de prüfen. Die vier Freigaben pro PR zuerst für #315, dann für #310 sichern. Energie-Zwischenstand ffc72b2 erhalten.",
+      "next_step": "PT15 als eigenständige Korrektur zur Prüfung einreichen. Vier Freigaben pro PR zuerst für #315, dann für #310 sichern. Energie-Zwischenstand ffc72b2 erhalten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5701,20 +5701,6 @@
       "merge_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "current_official_runs": [
         {
-          "id": 49100168029,
-          "name": "Environment render validation",
-          "status": "queued",
-          "conclusion": null,
-          "head": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170"
-        },
-        {
-          "id": 49100168128,
-          "name": "Godot validation",
-          "status": "queued",
-          "conclusion": null,
-          "head": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170"
-        },
-        {
           "id": 49100168032,
           "name": "Project dashboard",
           "status": "completed",
@@ -5726,6 +5712,20 @@
           "name": "Desktop export validation",
           "status": "in_progress",
           "conclusion": null,
+          "head": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170"
+        },
+        {
+          "id": 49100168128,
+          "name": "Godot validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "head": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170"
+        },
+        {
+          "id": 49100168029,
+          "name": "Environment render validation",
+          "status": "completed",
+          "conclusion": "success",
           "head": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170"
         }
       ],
@@ -5798,7 +5798,7 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Die HUD-Welt und Wetterlaufzeit auf 729b1de prüfen. Die vier Freigaben pro PR zuerst für #315, dann für #310 sichern. Energie-Zwischenstand ffc72b2 erhalten.",
+        "goal": "PT15 als eigenständige Korrektur zur Prüfung einreichen. Vier Freigaben pro PR zuerst für #315, dann für #310 sichern. Energie-Zwischenstand ffc72b2 erhalten.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       },
@@ -6556,7 +6556,7 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "waiting_ci",
-        "updated_at": "2026-12-13T10:59:36.865Z",
+        "updated_at": "2026-12-13T11:08:48.862Z",
         "pr": 315,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/315",
         "head_sha": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
@@ -6759,13 +6759,13 @@
       },
       "playtest_weather_hud": {
         "id": "PT15-WETTERANZEIGE",
-        "status": "local_validation",
+        "status": "local_validation_passed",
         "branch": "feature/pt15-wetteranzeige-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "head_sha": "729b1deae4763104b455e50567ae6f8eca230028",
         "local_commit": "649a42c719d029a61486c0b38bf0cba9fb77297c",
         "tree_sha": "ed144ddcd25fd9904f8a449298432306eaad7b92",
-        "updated_at": "2026-12-13T10:59:36.865Z",
+        "updated_at": "2026-12-13T11:08:48.862Z",
         "acceptance": "Ein Durchlauf je normalem HUD-Bild. Übersetzung, Uhr, Wetterwarnung, Schutz und Pausenverhalten bleiben aktuell. Vergleich auf identischen Eingaben und mit echten Bildern.",
         "files": [
           "world/weather/campaign_weather.gd",
@@ -6775,7 +6775,12 @@
         "commands": [
           "python3 -u tools/validate_godot.py --godot \"/workspace/scratch/7ac4ebc38933/engine/godot\" --output ../wetter-kurz --skip-import --skip-main --tests weather_forecast_ui_test regional_weather_test weather_model_test weather_storm_test",
           "python3 -u tools/validate_godot.py --godot \"/workspace/scratch/7ac4ebc38933/engine/godot\" --output ../wetter-integration --skip-import --skip-main --tests weather_runtime_test r33_07_extreme_weather_test hud_layout_test r32_14_hud_world_test"
-        ]
+        ],
+        "test_count": 8,
+        "hud_checks": 1154,
+        "tests_passed": true,
+        "shared_source_tree": "49abfb5c6c8020e97f0e6ffa223369307f8ec834",
+        "measurements": "Pro Bild einmal statt zweimal. Vier Durchgänge je Stand, 32 identische Bildpaare. Wetterfenster eingeklappt 197 auf 43,5 µs, aufgeklappt 196 auf 42 µs. 36 von 36 HUD-Weltfällen bestanden. Zwei gemeinsame Einzelläufe ohne Grafik mit 6/6 Nestern und je 4/4 Sicherungen. Höchstwerte 60,5 und 99,5 ms."
       }
     }
   ],
@@ -6831,7 +6836,7 @@
     "resume_on_new_request": true,
     "owner": "pt14-ci-b97f90eb-f1c3-4de4-b84f-73a8fe721e09",
     "last_handoff_at": "2026-12-13T10:14:51.996Z",
-    "updated_at": "2026-12-13T10:59:37.961Z",
+    "updated_at": "2026-12-13T11:08:50.018Z",
     "last_projection_revision": 479,
     "last_projection_head": "b8945d292ac617d7d7c309979eea61adf69cde20",
     "last_projection_at": "2026-12-13T10:15:03.263Z",
@@ -6846,7 +6851,7 @@
       "next_step": "Zuerst #315 auf 068ec8f prüfen. Die vier offiziellen Gates einschließlich vollständiger Godot-Tests, Render und Exporte am aktuellen Stand abnehmen. Bei Fehlern gezielt korrigieren. Erst nach geprüften Reviews, Branch-Aktualität und identischem Merge-Tree übernehmen und verifizieren. Danach USER-0007 mit #310 und M8 am gesicherten Stand fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T10:59:37.961Z",
+  "updated_at": "2026-12-13T11:08:50.018Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
