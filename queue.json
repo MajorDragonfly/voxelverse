@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 463,
+  "revision": 464,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -6575,12 +6575,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
+    "owner": null,
     "last_handoff_at": "2026-12-13T00:32:50.618Z",
-    "updated_at": "2026-12-13T00:32:51.795Z",
-    "last_projection_revision": 453,
-    "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
-    "last_projection_at": "2026-12-12T22:45:19.073Z",
+    "updated_at": "2026-12-13T00:33:15.323Z",
+    "last_projection_revision": 463,
+    "last_projection_head": "9170a6f6ccb9944eb436757e4cb94d18ad8a7773",
+    "last_projection_at": "2026-12-13T00:33:15.323Z",
     "last_intake": {
       "started": "2026-12-12T22:55:33.154Z",
       "pages": 1,
@@ -6592,7 +6592,7 @@
       "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T00:32:51.795Z",
+  "updated_at": "2026-12-13T00:33:15.323Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
