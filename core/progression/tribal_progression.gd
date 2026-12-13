@@ -8,6 +8,8 @@ const Neighbor = preload("res://world/tribe/neighbors/neighbor_state.gd")
 const Settlements = preload("res://world/tribe/settlement_collection.gd")
 const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const FreightLedger = preload("res://world/tribe/transport/freight_ledger.gd")
+const Industry = preload("res://world/tribe/modern_industry.gd")
+const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
 const SCHEMA: int = 4
 const COUNTERS: Array[String] = ["delivered", "meals", "tools", "huts", "garden"]
 const MILESTONES: Dictionary = {
@@ -243,6 +245,7 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 	var owned: int = 0
 	var ready: int = 0
 	var delivered: int = 0
+	var industry: Dictionary = {"met": false, "tools": 0, "required": 3, "ore_spent": 0, "metal_produced": 0, "village_id": ""}
 	for settlement_id: String in Settlements.ids(body):
 		var village: Dictionary = Settlements.village(body, settlement_id)
 		if village.is_empty() or village.get("species_id") != campaign.get("player_species_id") or village.get("faction_id") != campaign.get("player_faction_id"):
@@ -250,17 +253,40 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 		owned += 1
 		if MedievalTechnology.unlocked(village) and has_milestone("sustained_supply", str(village.get("id", ""))):
 			ready += 1
+		var candidate: Dictionary = _industry_progress(village)
+		if (bool(candidate.met) and not bool(industry.met)) \
+			or (bool(candidate.met) == bool(industry.met) and int(candidate.tools) > int(industry.tools)) \
+			or (bool(candidate.met) == bool(industry.met) and int(candidate.tools) == int(industry.tools) and int(candidate.ore_spent) > int(industry.ore_spent)) \
+			or (bool(candidate.met) == bool(industry.met) and int(candidate.tools) == int(industry.tools) and int(candidate.ore_spent) == int(industry.ore_spent) and int(candidate.metal_produced) > int(industry.metal_produced)):
+			industry = candidate
 		var ledger: Variant = village.get("economy", {}).get("freight")
 		if not FreightLedger.valid(ledger):
 			continue
 		for kind: String in FreightLedger.KINDS:
 			delivered += FreightLedger.amount(village, "imports", kind)
+	industry.text = "%d/3 nutzbare Metallwerkzeuge · %d/12 Erz verarbeitet · %d/6 Metall erzeugt." % [mini(int(industry.tools), 3), mini(int(industry.ore_spent), 12), mini(int(industry.metal_produced), 6)]
 	return {
 		"settlements": {"met": ready >= 2, "owned": owned, "ready": ready, "required": 2,
 			"text": "%d/2 eigene Siedlungen besitzen Wohnbau und ihren eigenen Versorgungsbeleg." % mini(ready, 2)},
 		"trade": {"met": delivered >= 30, "delivered": delivered, "required": 30,
 			"text": "%d/30 Waren wurden tatsächlich in ein anderes Siedlungslager geliefert." % mini(delivered, 30)},
+		"industry": industry,
 	}
+
+static func _industry_progress(village: Dictionary) -> Dictionary:
+	var result: Dictionary = {"met": false, "tools": 0, "required": 3, "ore_spent": 0, "metal_produced": 0, "village_id": str(village.get("id", ""))}
+	if not Industry.validate(village).is_empty() or not Equipment.validate(village).is_empty(): return result
+	result.ore_spent = Industry.ore_spent(village)
+	result.metal_produced = Industry.metal_produced(village)
+	var owners: Dictionary = {}
+	for identity: String in Equipment.items(village):
+		var item: Dictionary = Equipment.items(village)[identity]
+		if item.get("kind") != "metal_tool" or item.get("recipe_id") != "equipment.metal_tool_unit" or str(item.get("owner_id", "")).is_empty(): continue
+		if Equipment.member(village, str(item.owner_id)).is_empty() or not is_equal_approx(Equipment.work_rate(village, str(item.owner_id), "ore"), 1.25): continue
+		owners[str(item.owner_id)] = true
+	result.tools = owners.size()
+	result.met = int(result.ore_spent) >= 12 and int(result.metal_produced) >= 6 and int(result.tools) >= 3
+	return result
 
 func has_milestone(id: String, village_id: String) -> bool:
 	var receipt: Variant = data.get("awards", {}).get(id)

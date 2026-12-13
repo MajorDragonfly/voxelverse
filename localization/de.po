@@ -8041,13 +8041,13 @@ msgid "EQUIPMENT_RETURN_HINT"
 msgstr "Derselbe Gegenstand kehrt in den freien Dorfbestand zurück."
 
 msgid "EQUIPMENT_COSTS"
-msgstr "Herstellungskosten · {materials}"
+msgstr "Herstellungskosten · {materials} · Ergebnis: {count} × {item}"
 
 msgid "EQUIPMENT_CRAFT"
 msgstr "Herstellen → Dorfbestand"
 
 msgid "EQUIPMENT_CRAFT_HINT"
-msgstr "Handarbeit am Dorfplatz. Verbraucht die angezeigten Lagergüter sofort und stellt einen Gegenstand im freien Dorfbestand her."
+msgstr "Handarbeit am Dorfplatz. Verbraucht die angezeigten Lagergüter sofort und stellt die angezeigte Menge im freien Dorfbestand her."
 
 msgid "EQUIPMENT_EFFECTS_HINT"
 msgstr "Gespeicherter persönlicher Besitz. Ein Metallwerkzeug beschleunigt echte Rohstoffarbeit begrenzt um 25 %; andere Ausrüstung verändert keine Werte."

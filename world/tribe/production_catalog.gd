@@ -12,7 +12,12 @@ const RECIPES: Dictionary = {
 	"equipment.stone_tool": {"revision": 1, "inputs": {"wood": 3, "stone": 2}},
 	"equipment.wooden_tool": {"revision": 1, "inputs": {"wood": 2, "fiber": 1}},
 	"equipment.fiber_tunic": {"revision": 1, "inputs": {"fiber": 4}},
-	"equipment.metal_tool": {"revision": 1, "inputs": {"metal": 6}},
+	# Keep the released single-tool receipt readable. New player orders use the
+	# series recipe; each resulting unit carries its two-metal material share.
+	"equipment.metal_tool": {"revision": 1, "inputs": {"metal": 6}, "output_kind": "metal_tool"},
+	"equipment.metal_tool_series": {"revision": 1, "inputs": {"metal": 6}, "output_kind": "metal_tool",
+		"outputs": 3, "item_recipe_id": "equipment.metal_tool_unit"},
+	"equipment.metal_tool_unit": {"revision": 1, "inputs": {"metal": 2}, "output_kind": "metal_tool"},
 	MILK: {"revision": 1, "resource_id": "milk", "role": "milk", "diet": "plant",
 		"care_seconds": CARE_SECONDS, "conditions": ["tamed", "same_faction", "foreign_species", "pen_attendance", "food", "water", "simulation_time"],
 		"yield_field": "milk_yield", "interval_field": "milk_interval"},

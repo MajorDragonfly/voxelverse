@@ -22,5 +22,5 @@ static func spent(data: Dictionary, resource: String) -> int:
 	var value: Variant = data.get(FIELD, {})
 	if not value is Dictionary or not value.get("items", {}) is Dictionary: return total
 	for item: Variant in value.get("items", {}).values():
-		if item is Dictionary: total += int(Recipes.definition("equipment." + str(item.get("kind", ""))).get("inputs", {}).get(resource, 0))
+		if item is Dictionary: total += int(Recipes.definition(str(item.get("recipe_id", ""))).get("inputs", {}).get(resource, 0))
 	return total
