@@ -8,6 +8,9 @@ const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const BodyContract = preload("res://creatures/runtime/creature_body_contract.gd")
 const ENTRY_MARGIN: float = 0.15
+# A half-metre terrain step is within the draught animal's 0.55 m gait.
+# The implement can clear it in transport, never during a productive cut.
+const TRANSPORT_LIFT := 0.5
 const Visual = preload("res://world/tribe/field_plow_visual.gd")
 var controller: Node
 var _feedback_code: String = ""
@@ -82,7 +85,7 @@ func sockets(actor: Node3D) -> Dictionary:
 		if not pose.is_finite() or not local_pose.is_finite() or absf(pose.basis.determinant()) < 0.000001: return {}
 	return result
 
-func _blade(animal: CharacterBody3D) -> Dictionary:
+func _blade(animal: CharacterBody3D, approaching: bool = false) -> Dictionary:
 	var mounts: Dictionary = sockets(animal)
 	if mounts.is_empty(): return {}
 	var left: Vector3 = mounts.left.world_transform.origin
@@ -91,9 +94,14 @@ func _blade(animal: CharacterBody3D) -> Dictionary:
 	var point: Vector3 = (left + right) * 0.5 + rear * 1.0
 	var hit: Dictionary = Space.floor_hit(animal, point, 0.85, 6.0)
 	if hit.is_empty() or not Space.dry(animal, hit.position): return {}
-	if not _drawbar_clear(animal, left, right, hit.position): return {}
-	_visual.update_pose(left, right, hit.position, animal.up_direction)
-	return {"position": hit.position, "sockets": mounts}
+	var excluded: Array[RID] = [animal.get_rid()]
+	var handler := controller.actors.get(str(binding().get("handler_id", ""))) as CharacterBody3D
+	if is_instance_valid(handler): excluded.append(handler.get_rid())
+	var lift := _drawbar_lift(animal, left, right, hit, excluded, approaching)
+	if lift < 0.0: return {}
+	var pose: Vector3 = hit.position + animal.up_direction * lift
+	_visual.update_pose(left, right, pose, animal.up_direction)
+	return {"position": pose, "sockets": mounts, "raised": lift > 0.0}
 
 func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_delta: float) -> void:
 	var interval: int = Engine.get_physics_frames()
@@ -134,7 +142,7 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 		_hold(actor, animal, "FIELD_COMPLETE")
 		return
 	var identity: String = str(member.id) + ":" + str(draught.animal_id)
-	var blade_before: Dictionary = _blade(animal)
+	var blade_before: Dictionary = _blade(animal, _phase < 3)
 	if blade_before.is_empty() or not actor.is_on_floor() or not animal.is_on_floor():
 		_hold(actor, animal, "PLOW_GROUND")
 		return
@@ -183,15 +191,16 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	var handler_arrived: bool = controller._walk(actor, str(member.id), handler_target, delta, minf(float(member.hunger), float(member.hydration)), member, speed, 0.06, cutting)
 	var animal_arrived: bool = animal.plow_drive(animal_target, delta, speed, forward, cutting)
 	member.position = Space.encode(self, actor.global_position)
-	var blade_after: Dictionary = _blade(animal)
+	var blade_after: Dictionary = _blade(animal, not cutting)
 	if blade_after.is_empty():
 		_hold(actor, animal, "PLOW_GROUND")
 		return
+	var transported: bool = blade_before.raised or blade_after.raised
 	var blocked: bool = bool(member.get("blocked", false)) or animal.status == "Weg blockiert"
 	if handler_arrived and animal_arrived and _phase < 3:
 		if _phase < 2:
 			_phase += 1
-		elif (-animal.plow_rear_direction()).dot(forward) >= 0.995:
+		elif not transported and (-animal.plow_rear_direction()).dot(forward) >= 0.995:
 			var contact: Vector3 = Home.local_offset(Field.cell_position(controller.village(), index), Space.encode(self, blade_after.position))
 			# Both bodies arriving is insufficient: the real grounded blade must
 			# still be in the lead-in, before the productive soil frontier.
@@ -210,6 +219,9 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 		"blade_from": Space.encode(self, blade_before.position), "blade_to": Space.encode(self, blade_after.position),
 		"stroke_ground_from": Space.encode(self, ground_from.position), "stroke_ground_to": Space.encode(self, ground_to.position),
 		"harness_ready": not sockets(animal).is_empty(), "grounded": actor.is_on_floor() and animal.is_on_floor(), "blocked": blocked or not cutting}
+	# A raised interval must never provide soil work or continuity evidence,
+	# even on the first frame in which the blade touches down again.
+	if transported: _proof.clear()
 	var effects: Array = []
 	controller.Work.step(controller.village(), member, simulation_delta, work_rate, effects, _proof)
 	controller._apply_work_effects(member, effects)
@@ -234,19 +246,28 @@ func _reset_route() -> void:
 	_identity = ""
 	_proof.clear()
 
-func _drawbar_clear(animal: CharacterBody3D, left: Vector3, right: Vector3, blade: Vector3) -> bool:
-	var excluded: Array[RID] = [animal.get_rid()]
-	var handler: CharacterBody3D = controller.actors.get(str(binding().get("handler_id", ""))) as CharacterBody3D
-	if is_instance_valid(handler): excluded.append(handler.get_rid())
-	var up: Vector3 = animal.up_direction
-	# Check the actual swept implement width and both traces against loaded
-	# static geometry. The animal's own capsule handles its physical movement.
-	var side: Vector3 = (right - left).normalized()
-	for endpoints: Array in [[left, blade + up * 0.25], [right, blade + up * 0.25], [blade - side * 0.16 + up * 0.12, blade + side * 0.16 + up * 0.12]]:
-		var ray := PhysicsRayQueryParameters3D.create(endpoints[0], endpoints[1], 1 | 2)
-		ray.exclude = excluded
-		if not animal.get_world_3d().direct_space_state.intersect_ray(ray).is_empty(): return false
-	return true
+# Negative means blocked. Only a low edge of the very same ground surface
+# can trigger a lift. A building, tree or different body still stops the pair.
+static func _drawbar_lift(animal: CharacterBody3D, left: Vector3, right: Vector3, ground: Dictionary, excluded: Array[RID], approaching: bool) -> float:
+	var up := animal.up_direction
+	var side := (right - left).normalized()
+	var space := animal.get_world_3d().direct_space_state
+	for lift: float in [0.0, TRANSPORT_LIFT]:
+		var blade: Vector3 = ground.position + up * lift
+		var clear := true
+		for endpoints: Array in [[left, blade + up * 0.25], [right, blade + up * 0.25], [blade - side * 0.16 + up * 0.12, blade + side * 0.16 + up * 0.12]]:
+			var ray := PhysicsRayQueryParameters3D.create(endpoints[0], endpoints[1], 1 | 2)
+			ray.exclude = excluded
+			var hit := space.intersect_ray(ray)
+			if hit.is_empty(): continue
+			if not approaching or lift > 0.0 or hit.rid != ground.rid: return -1.0
+			if not hit.collider is StaticBody3D or hit.collider.collision_layer != 1: return -1.0
+			if (Vector3(hit.position) - blade).dot(up) > TRANSPORT_LIFT + 0.001: return -1.0
+			clear = false
+		# Both traces and the full blade width must clear at the new pose.
+		if clear: return lift
+	return -1.0
+
 
 func _same_physical_context(previous: Dictionary, member: Dictionary, handler: CharacterBody3D, animal: CharacterBody3D, blade: Dictionary) -> bool:
 	if previous.get("owner") != "near" or previous.get("handler_id") != member.id or previous.get("animal_id") != binding().get("animal_id"): return false

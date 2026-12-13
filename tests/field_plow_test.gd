@@ -1,6 +1,7 @@
 extends "res://tests/cultivated_field_test.gd"
-## Pure arrived-work and D1/D2 read-port fixtures, not physical taming evidence.
+## Arrived-work contracts and a physical transport fixture. Taming uses the world test.
 const Plow = preload("res://world/tribe/field_plow_model.gd")
+const Rig = preload("res://world/tribe/field_plow_runtime.gd")
 const PLOW_FILE: String = "user://field-plow-contract.json"
 
 func _plow_request(data: Dictionary, resident: Dictionary, action: String, extra: Dictionary = {}) -> Dictionary:
@@ -76,6 +77,7 @@ func _run() -> void:
 		_cold_plow()
 		await _finish()
 		return
+	await _transport_clearance()
 	var fixture: Dictionary = _plow_fixture()
 	var data: Dictionary = fixture.body.tribe
 	var resident: Dictionary = data.members[1]
@@ -302,3 +304,55 @@ func _cold_plow() -> void:
 	_expect(Field.total_work(data) == total and Field.growth_rate(data) == 1.25 and data.deposits.food.remaining == fixture.plow_food_baseline.remaining and data.grown == fixture.plow_food_baseline.grown and data.stock.food == fixture.plow_food_baseline.stock, "Repeated plowing stacked growth or created extra food")
 	_expect(Tribe.validate(data, fixture.body, fixture.campaign).is_empty(), "Completed cold plow state invalid: " + Tribe.validate(data, fixture.body, fixture.campaign))
 	if failures.is_empty(): print("FIELD_PLOW_COLD_PASSED")
+
+# Only the left trace catches the low voxel edge, as in the actual field
+# failure. The floor and step are shapes of one static terrain patch.
+func _transport_clearance() -> void:
+	var patch := StaticBody3D.new()
+	var animal := CharacterBody3D.new()
+	var origin := Vector3(0, 1000, 0)
+	patch.position = origin
+	animal.position = origin + Vector3(0, 0.5, 1)
+	root.add_child(patch)
+	root.add_child(animal)
+	_rig_box(patch, Vector3(0, -0.5, 0), Vector3(5, 1, 5))
+	var edge := _rig_box(patch, Vector3(-0.15, 0.25, 0.16), Vector3(0.25, 0.5, 0.1))
+	await physics_frame
+	await physics_frame
+	var left := origin + Vector3(-0.6, 1.65, 1)
+	var right := origin + Vector3(0.6, 1.65, 1)
+	var ground := Rig.Space.floor_hit(animal, origin)
+	var excluded: Array[RID] = [animal.get_rid()]
+	_expect(not ground.is_empty(), "Missing transport floor")
+	if not ground.is_empty():
+		_expect(Rig._drawbar_lift(animal, left, right, ground, excluded, false) < 0, "Cut ignored terrain in the left trace")
+		_expect(Rig._drawbar_lift(animal, left, right, ground, excluded, true) == Rig.TRANSPORT_LIFT, "A low step permanently blocked the approach")
+		var barrier := StaticBody3D.new()
+		barrier.collision_layer = 2
+		barrier.position = origin
+		root.add_child(barrier)
+		_rig_box(barrier, Vector3(0.12, 0.88, 0.2), Vector3(0.14, 0.18, 0.11))
+		await physics_frame
+		await physics_frame
+		_expect(Rig._drawbar_lift(animal, left, right, ground, excluded, true) < 0, "Lift missed an obstacle on the opposite raised trace")
+		barrier.free()
+		edge.position.y = 0.75
+		await physics_frame
+		await physics_frame
+		_expect(Rig._drawbar_lift(animal, left, right, ground, excluded, true) < 0, "Tall ledge failed to block transport")
+		edge.free()
+		await physics_frame
+		await physics_frame
+		_expect(Rig._drawbar_lift(animal, left, right, ground, excluded, true) == 0.0, "Clear ground did not lower the plow")
+	patch.free()
+	animal.free()
+
+
+func _rig_box(parent: StaticBody3D, at: Vector3, size: Vector3) -> CollisionShape3D:
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	shape.position = at
+	parent.add_child(shape)
+	return shape
