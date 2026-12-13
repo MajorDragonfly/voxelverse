@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 507,
+  "revision": 508,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:56:28.059Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 316,
       "checkpoint": "Nestabstand und Vorausladen aus #315 sowie Werkzeugserie und Pflug aus #310 sind in main. #316 Wetter, #317 Wildnis mit reparierter Paketprüfung und #318 Windkraft sind gesichert. 19 gezielte und 9 gemeinsame Tests bestanden. Bauplatz und Mausklick in zwei Sprachen und zwei Fenstergrößen geprüft. Native Abnahmen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T13:26:57.810Z",
+      "updated_at": "2026-12-13T13:31:12.299Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -7132,26 +7132,30 @@
         "id": "M8-PACT-01",
         "branch": "feature/m8-uferbund-marktpakt-20261213",
         "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
-        "head_sha": "97cf3afa56e94054777bb0ea775d4de4f13dcc07",
+        "head_sha": "ab51a43ef54d6979f9e044ba459be6a5083c4ce6",
         "status": "in_progress",
-        "updated_at": "2026-12-13T13:26:57.810Z",
+        "updated_at": "2026-12-13T13:31:12.299Z",
         "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
         "acceptance": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel.",
         "scope": "Nachbarstaat, Tausch, Darstellung, Nachbarmenü, Übersetzungen und Epochenanforderung. Unabhängig vom Generator auf 163a364. Auf späterem gemeinsamen Stand nochmals abgleichen.",
         "snapshot": "Live 13.12., #137 und elf offene PRs geprüft. Geschützte Zweige unberührt.",
-        "previous_head": "870344fca8e78f500cb7c116c8ab27c11c5aa75f",
-        "tree_sha": "d1e7449a51877aab4040bcfd765be9d6171e0c28",
-        "local_commit": "407ce57e4f8dcc3ad125e51c96463275a52b3bbd",
-        "checkpoint": "13 gezielte und 10 Verbundtests bestanden. Zusätzliche Weltprobe bei Rückkehr eines Helfers nach dem Unterkunftsbau blockiert. Im gesicherten Stand 25-mal dieselbe Kollision mit BerryBush bei 7,25 m zum Heimatlager beobachtet. Kurze lokale Ausweichroute und erneuter Lauf mit derselben Ausgangslage in Arbeit.",
+        "previous_head": "97cf3afa56e94054777bb0ea775d4de4f13dcc07",
+        "tree_sha": "15012893bd4c8df1719ac05f36c1df4955e98746",
+        "local_commit": "e8e1643dff32a86169ae7694714721fe0e097c48",
+        "checkpoint": "Rückkehr im unveränderten blockierten Testspielstand erfolgreich. Der Helfer erreicht das Heimatlager um den Beerenstrauch herum und wechselt zurück zu Warten. Markt im geladenen Dorf aufgenommen. Gezielte Tests und kombinierter Test laufen.",
         "initial_checks": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-oberflaeche --skip-main --tests neighbor_localization_test neighbor_barter_contract_test tribal_neighbors_contract_test localization_test",
-        "next_step": "Blockierten Rückweg an echtem Hindernis absichern, anschließend Spieltest und gezielte Prüfungen wiederholen. Kein Überspringen der physischen Zustellung.",
+        "next_step": "Ergebnisse aus den beiden sauberen Quellständen prüfen. Anschließend den PR mit Weltaufnahme und dem Uferbund-Ablauf veröffentlichen. Die Übernahme folgt nach Wetter, Wildnis und Windkraft.",
         "intermediate_checks": {
           "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-final --skip-import --skip-main --tests neighbor_barter_contract_test regional_market_world_test neighbor_localization_test tribal_neighbors_contract_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test field_plow_test medieval_phase_handoff_test localization_test settlement_collection_test tribal_economy_current_schema_test development_path_test",
           "passed": 13,
           "tree": "d1e7449a51877aab4040bcfd765be9d6171e0c28",
           "combined_tree": "f85444b8975283c6ee0a732f0d138ec309ddfd05",
           "combined_passed": 10
-        }
+        },
+        "commands": [
+          "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../marktpakt-geprueft --skip-import --skip-main --tests neighbor_barter_contract_test village_navigation_budget_test regional_market_world_test home_group_test neighbor_localization_test tribal_neighbors_contract_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test field_plow_test medieval_phase_handoff_test localization_test settlement_collection_test tribal_economy_current_schema_test development_path_test",
+          "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../markt-verbund-neu --skip-import --skip-main --tests regional_market_world_test modern_energy_test weather_forecast_ui_test resource_visuals_test hud_layout_test nest_discovery_test neighbor_barter_contract_test localization_test modern_industry_metal_tool_test field_plow_test village_navigation_budget_test tribal_order_latency_test"
+        ]
       }
     }
   ],
@@ -7207,7 +7211,7 @@
     "resume_on_new_request": true,
     "owner": "pt17-b56109cb-0e89-4e4d-8479-eb61711bf6bb",
     "last_handoff_at": "2026-12-13T12:53:20.592Z",
-    "updated_at": "2026-12-13T13:26:57.810Z",
+    "updated_at": "2026-12-13T13:31:12.300Z",
     "last_projection_revision": 501,
     "last_projection_head": "4f5d23f01148295bc94f5e6bb30fee650ad06d54",
     "last_projection_at": "2026-12-13T12:53:56.947Z",
@@ -7234,7 +7238,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-13T13:26:57.810Z",
+  "updated_at": "2026-12-13T13:31:12.300Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
