@@ -7,6 +7,7 @@ const PATCHES := 520
 const PER_TICK := 24
 const RADIUS := 19.0
 const FLOWERS := [Color("ffba35"), Color("fff7da"), Color("b190ff"), Color("ff7754")]
+var walker: CharacterBody3D
 var _material := ShaderMaterial.new()
 var _groups: Array[MultiMesh] = []
 var _seed: int
@@ -24,6 +25,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	Assets.apply_meadow_motion(_material)
+	if is_instance_valid(walker):
+		_material.set_shader_parameter("walker", walker.global_position)
 
 func _physics_process(delta: float) -> void:
 	var surface: RefCounted = Space.adapter(self)

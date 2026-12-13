@@ -22,6 +22,9 @@ var _content: VBoxContainer
 var _forecast: Array[Dictionary] = []
 var _snapshot: Dictionary = {}
 var _player: Node
+var _presented_frame := -1
+var _label_inputs: Array = []
+var _font_scale := -1.0
 
 
 func _ready() -> void:
@@ -126,6 +129,8 @@ func _ready() -> void:
 
 
 func present(snapshot: Dictionary, forecast: Array, player: Node) -> void:
+	# A regional update may change any future row without advancing the clock.
+	_label_inputs.clear()
 	_forecast.clear()
 	for entry in forecast:
 		if entry is Dictionary: _forecast.append(entry.duplicate(true))
@@ -137,13 +142,16 @@ func present_current(snapshot: Dictionary, player: Node) -> void:
 	# regional samples keep their independent one-second refresh budget.
 	_snapshot = snapshot.duplicate(true)
 	_player = player
+	_presented_frame = Engine.get_process_frames()
 	_refresh()
 
 
 func _process(_delta: float) -> void:
 	# Paused/modal visibility, viewport size and live language can all change
-	# without a new weather sample.
-	_refresh()
+	# without a new weather sample. CampaignWeather already presented the
+	# current sample synchronously on normal running frames.
+	if _presented_frame != Engine.get_process_frames():
+		_refresh()
 
 
 func _refresh() -> void:
@@ -153,20 +161,44 @@ func _refresh() -> void:
 	_panel.visible = _forecast.size() == 3 and not _snapshot.is_empty() \
 		and not bool(_snapshot.get("preview", false)) and Layout.gameplay_entries_visible(self, _player)
 	if not _panel.visible: return
-	_title.text = Text.text("WEATHER_FORECAST_TITLE")
 	var clock: float = float(_snapshot.get("elapsed_seconds", 0.0))
 	var day_fraction: float = Atmosphere.day_progress(clock)
-	var minute_of_day: int = int(floor(day_fraction * 1440.0))
-	_day.text = Text.format_text("WEATHER_DAY_CLOCK", {
-		"day": int(floor(maxf(clock, 0.0) / Atmosphere.DAY_SECONDS + Atmosphere.CLOCK_START)) + 1,
-		"hour": str(floori(float(minute_of_day) / 60.0)).pad_zeros(2),
-		"minute": str(minute_of_day % 60).pad_zeros(2)})
 	_day_bar.value = day_fraction * 100.0
-	_segments[0].color = _condition_color(str(_snapshot.get("condition", "")))
-	var storm_minutes: int = 0
+	var day := floori(maxf(clock, 0.0) / Atmosphere.DAY_SECONDS + Atmosphere.CLOCK_START) + 1
+	var minute_of_day := floori(day_fraction * 1440.0)
 	var regular: bool = _snapshot.get("normal_storm_schema") == 1
+	var storm_minutes := 0
 	if regular and bool(_snapshot.get("storm_warning", false)):
 		storm_minutes = maxi(1, ceili(float(_snapshot.get("storm_start_in_seconds", 0.0)) / 60.0))
+	var exposure := _exposure_key()
+	var condition := str(_snapshot.get("condition", ""))
+	# Update the progress bar continuously. Only format translated text when
+	# a visible value changes. The owner invalidates the future rows in present().
+	var inputs := [TranslationServer.get_locale(), day, minute_of_day, condition,
+		regular, storm_minutes, exposure, _snapshot.get("storm_phase", "")]
+	if inputs != _label_inputs:
+		_label_inputs = inputs
+		_update_labels(day, minute_of_day, condition, regular, storm_minutes, exposure)
+	_layout()
+
+
+func _exposure_key() -> String:
+	if _snapshot.get("extreme_storm_schema") != 1 or float(_snapshot.get("hazard_intensity", 0.0)) < 0.25:
+		return ""
+	var tribe: Node = get_tree().get_first_node_in_group(&"tribe_controller")
+	if tribe != null and tribe.is_active(): return "WEATHER_EXTREME_WORK"
+	var actual: Dictionary = _snapshot.get("exposure_result", {})
+	return "WEATHER_EXTREME_PROTECTED" if bool(actual.get("protected", false)) else "WEATHER_EXTREME_EXPOSED"
+
+
+func _update_labels(day: int, minute_of_day: int, current: String, regular: bool,
+		storm_minutes: int, exposure: String) -> void:
+	_title.text = Text.text("WEATHER_FORECAST_TITLE")
+	_day.text = Text.format_text("WEATHER_DAY_CLOCK", {
+		"day": day,
+		"hour": str(floori(float(minute_of_day) / 60.0)).pad_zeros(2),
+		"minute": str(minute_of_day % 60).pad_zeros(2)})
+	_segments[0].color = _condition_color(current)
 	for index in range(3):
 		var forecast: Dictionary = _forecast[index]
 		var condition: String = str(forecast.get("condition", ""))
@@ -185,14 +217,18 @@ func _refresh() -> void:
 	_warning.visible = storm_minutes > 0
 	if _warning.visible:
 		_warning.text = Text.format_text("WEATHER_STORM_APPROACHES", {"minutes": storm_minutes})
-	_exposure.visible = _snapshot.get("extreme_storm_schema") == 1 and float(_snapshot.get("hazard_intensity", 0.0)) >= 0.25
+	_exposure.visible = not exposure.is_empty()
 	if _exposure.visible:
-		var actual: Dictionary = _snapshot.get("exposure_result", {})
-		var key: String = "WEATHER_EXTREME_PROTECTED" if bool(actual.get("protected", false)) else "WEATHER_EXTREME_EXPOSED"
-		var tribe: Node = get_tree().get_first_node_in_group(&"tribe_controller")
-		if tribe != null and tribe.is_active(): key = "WEATHER_EXTREME_WORK"
-		_exposure.text = Text.text(key)
-		if _exposure.text == key: _exposure.text = Text.text("WEATHER_FORECAST_SANDSTORM") + " · " + Text.text("WEATHER_STORM_PHASE_" + str(_snapshot.storm_phase).to_upper())
+		_exposure.text = Text.text(exposure)
+		if _exposure.text == exposure:
+			_exposure.text = Text.text("WEATHER_FORECAST_SANDSTORM") + " · " + Text.text("WEATHER_STORM_PHASE_" + str(_snapshot.get("storm_phase", "")).to_upper())
+
+
+func _layout() -> void:
+	var scale := Layout.text_scale(self)
+	if scale != _font_scale:
+		_font_scale = scale
+		Layout.scale_fonts(_panel, scale)
 	var screen: Vector2 = Layout.screen_size(self)
 	# The full-width rows keep their enlarged font in a short window too.
 	# Warnings themselves always stay visible. Reveal the forecast once at
@@ -208,11 +244,13 @@ func _refresh() -> void:
 	for label: Label in _rows: label.visible = detailed
 	var width: float = minf(292.0 if detailed or danger else maxf(204.0, _day.get_parent().get_combined_minimum_size().x + 22.0), screen.x - 32.0)
 	var placement := Rect2(Vector2(screen.x - width - 16.0, 16.0), Vector2(width, 143.0 if detailed else 55.0))
-	Layout.scale_fonts(_panel, Layout.text_scale(self))
 	placement = avoid_tribe_controls(self, placement)
 	# The scroll viewport owns the finite right-hand stack. Long translated
 	# warning/exposure text stays reachable without moving behind village orders.
-	Layout.place(_panel, placement)
+	# A different width affects wrapping. Don't shrink the panel to its
+	# nominal height and immediately grow it again on every steady frame.
+	if not is_equal_approx(_panel.size.x, width):
+		Layout.place(_panel, placement)
 	var chrome: float = _panel.get_theme_stylebox("panel").get_minimum_size().y
 	# Rounding the scaled panel can steal a pixel from the column, leaving
 	# a spurious scrollbar by the clock even with every row already in view.

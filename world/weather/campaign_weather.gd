@@ -43,6 +43,8 @@ func _ready() -> void:
 	add_child(_storm_notice)
 	_forecast_panel = ForecastPanel.new()
 	_forecast_panel.name = "WeatherForecast"
+	# Let the clock consume the new sample before its no-sample fallback.
+	_forecast_panel.process_priority = process_priority + 1
 	add_child(_forecast_panel)
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--weather-preview="):

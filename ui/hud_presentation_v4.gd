@@ -152,12 +152,6 @@ func _layout() -> void:
 		var message_width := minf(520.0, screen.x - 2.0 * Layout.MARGIN)
 		Layout.place(label, Rect2(Vector2((screen.x - message_width) / 2.0, top), Vector2(message_width, 0)))
 		top += label.size.y + 10.0
-	var behavior := _hud.get_node_or_null("BehaviorActions") as Label
-	if behavior != null:
-		var action_width := maxf(220, minf(480, screen.x - 2 * (Layout.dock_width(self) + 26)))
-		behavior.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		behavior.add_theme_font_size_override("font_size", 14)
-		Layout.place(behavior, Rect2(Vector2((screen.x - action_width) / 2, screen.y / 2 + 125), Vector2(action_width, 0)))
 
 func _request_layout() -> void:
 	call_deferred("_layout")

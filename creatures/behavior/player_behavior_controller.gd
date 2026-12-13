@@ -9,7 +9,7 @@ var player: Node3D
 var stamina: float = MAX_STAMINA
 var recovery_delay: float = 0.0
 var _target: Node
-var _hud: Label
+var _hud: Control
 var _hud_timer: float = 0.0
 
 
@@ -21,19 +21,7 @@ func _ready() -> void:
 	player = get_parent()
 	player.respawned.connect(reset_stamina)
 	player.died.connect(func() -> void: _target = null)
-	_hud = Label.new()
-	_hud.name = "BehaviorActions"
-	_hud.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_hud.offset_left = -340
-	_hud.offset_right = 340
-	_hud.offset_top = -126
-	_hud.offset_bottom = -20
-	_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hud.add_theme_font_size_override("font_size", 17)
-	_hud.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1))
-	_hud.add_theme_constant_override("shadow_offset_x", 2)
-	_hud.add_theme_constant_override("shadow_offset_y", 2)
+	_hud = preload("res://ui/encounter_prompt.gd").new()
 	player.get_node("HUD").add_child(_hud)
 	_refresh_hud()
 
@@ -68,9 +56,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	_hud.visible = _active()
-	if not _active(): return
-	advance_recovery(delta)
+	var active := _active()
+	if active: advance_recovery(delta)
+	if not active or player.inspection_mode_enabled:
+		_hud.hide()
+		_hud_timer = 0.0
+		return
 	_hud_timer -= delta
 	if _hud_timer <= 0.0:
 		_hud_timer = 0.12
@@ -124,23 +115,22 @@ func import_state(data: Dictionary) -> void:
 func _refresh_hud() -> void:
 	if _hud == null:
 		return
-	_hud.text = "Ausdauer %d / 100" % roundi(stamina)
 	var target: Node = find_target()
 	if target == null:
-		if stamina >= MAX_STAMINA: _hud.text = ""
+		_hud.present(stamina)
 		return
-	var data: Dictionary = target.get_node("SocialBehavior").entry()
-	var relation: String = {"wild": "Wild", "ally": "Befreundet", "hostile": "Feindlich"}[data["relation"]]
-	# Species identity is reserved for the scanner. Keep actionable relation feedback.
-	_hud.text += "\n%s · Vertrauen %d %%" % [relation, roundi(data["trust"])]
-	if data["need_origin"] in ["environment", "third_party"] and not data["player_harmed"]:
-		_hud.text += "\nVerletzt · H: Nahrung teilen"
-	elif data["relation"] == "wild":
-		var status: Dictionary = target.get_node("SocialBehavior").social_status(data)
-		var hint: String = "Reaktion abwarten" if not status.ready else ("Shift+F: " if status.playful else "F: ") + status.action
-		if status.ready and status.step == 1 and status.temperament == "neugierig":
-			hint += " / Shift+F: Spielgeste"
-		_hud.text += "\nTier %s · %s" % [status.temperament, hint]
-	elif data["relation"] == "ally":
-		_hud.text += "\n" + preload("res://core/localization/ui_text.gd").format_text("EXPRESSION_GREET_HINT", {
-			"key": preload("res://core/input_preferences.gd").binding_label("primary_action")})
+	var social: Node = target.get_node("SocialBehavior")
+	var data: Dictionary = social.entry()
+	if data.is_empty():
+		_hud.present(stamina)
+		return
+	var context := {
+		"far": target.global_position.distance_squared_to(player.global_position) > 3.6 * 3.6,
+		"hungry": player.current_hunger < social.HELP_COST + 10.0,
+		"healing": social.help_cooldown > 0.0,
+		"greeting": social.greet_cooldown > 0.0,
+		"threat": target._threat_timer > 0.0,
+	}
+	if data.relation == "ally" and target.has_method("get_expression_context"):
+		context.threat = context.threat or target.get_expression_context().get("intent","rest") in ["flee","alert","chase"]
+	_hud.present(stamina, data, social.social_status(data), context)
