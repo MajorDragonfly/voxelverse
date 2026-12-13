@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 475,
+  "revision": 476,
   "paused": false,
   "intake_since_utc": "2026-12-13T09:45:38.150Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "Vorleistung #314 nach 57 erfolgreichen Prüfungen auf main b1aaeeb integriert. Die bisherige Sichtbarkeit der Wildnester hängt an Nahbereichskollision, sechs Plätzen und der seriellen Regionserzeugung. Vergleichsroute für Erstkontakt und Vorbeilaufen gestartet.",
+      "checkpoint": "Vorher auf 211 m bei 4 von 11 Annäherungen kein sichtbares Modell am nächsten Punkt. Scout-Test nach Entkopplung 0 von 8, 24 bestehende Nester erhalten. Neu sind auch gestaffeltes Öffnen der Regionen auf dem Rückweg und eine gezielte Auswahl beim Katalogwechsel. Branch 068ec8f und sauber geprüfter lokaler Commit 40137cd haben denselben Tree 31b1c2d. Acht Godot-Tests plus Quellenvertrag und Integrität erfolgreich.",
       "blocker": null,
-      "updated_at": "2026-12-13T09:49:27.228Z",
+      "updated_at": "2026-12-13T10:04:47.445Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Sichtbare Modelle vorausschauend bereitstellen und rechtzeitig auf demselben Standort scanbar machen. Neue Nester ausdünnen. Vorher-nachher prüfen und alte Welten laden.",
+      "next_step": "Vergleichsfahrten mit endgültigem Tree abschließen, Nachweise sichern und PR zur Gesamtprüfung öffnen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6731,14 +6731,14 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "in_progress",
-        "updated_at": "2026-12-13T09:49:27.228Z",
+        "updated_at": "2026-12-13T10:04:47.445Z",
         "pr": null,
         "pr_url": null,
-        "head_sha": null,
-        "local_commit": null,
-        "tree_sha": null,
-        "checkpoint": "Vorleistung #314 nach 57 erfolgreichen Prüfungen auf main b1aaeeb integriert. Die bisherige Sichtbarkeit der Wildnester hängt an Nahbereichskollision, sechs Plätzen und der seriellen Regionserzeugung. Vergleichsroute für Erstkontakt und Vorbeilaufen gestartet.",
-        "next_step": "Sichtbare Modelle vorausschauend bereitstellen und rechtzeitig auf demselben Standort scanbar machen. Neue Nester ausdünnen. Vorher-nachher prüfen und alte Welten laden.",
+        "head_sha": "068ec8f9ebd66d29ea0f7f8f26c076a4ff540ae5",
+        "local_commit": "40137cd1ce782fa88106fbc5d1778082cbed44dd",
+        "tree_sha": "31b1c2d90aa87a3ad640ec95c1998745786fc476",
+        "checkpoint": "Vorher auf 211 m bei 4 von 11 Annäherungen kein sichtbares Modell am nächsten Punkt. Scout-Test nach Entkopplung 0 von 8, 24 bestehende Nester erhalten. Neu sind auch gestaffeltes Öffnen der Regionen auf dem Rückweg und eine gezielte Auswahl beim Katalogwechsel. Branch 068ec8f und sauber geprüfter lokaler Commit 40137cd haben denselben Tree 31b1c2d. Acht Godot-Tests plus Quellenvertrag und Integrität erfolgreich.",
+        "next_step": "Vergleichsfahrten mit endgültigem Tree abschließen, Nachweise sichern und PR zur Gesamtprüfung öffnen.",
         "validation_links": []
       }
     }
@@ -6795,7 +6795,7 @@
     "resume_on_new_request": true,
     "owner": "nester-bdedf2d6-0c1b-4221-a8b8-5eb1d4926760",
     "last_handoff_at": "2026-12-13T09:11:32.210Z",
-    "updated_at": "2026-12-13T09:49:27.229Z",
+    "updated_at": "2026-12-13T10:04:47.956Z",
     "last_projection_revision": 471,
     "last_projection_head": "b572891df22f3301dddb2eb830b88282af0f5d6a",
     "last_projection_at": "2026-12-13T09:11:50.182Z",
@@ -6810,7 +6810,7 @@
       "next_step": "Auf dem exakten PR-Head 12189ac die vier offiziellen Prüfungen und Reviews auswerten. Bei Erfolg auf die aktuelle Basis integrieren und main verifizieren. Danach verbleibende Bewegungsbildspitze außerhalb der Speicherung auf der Messroute prüfen und M8-Feldpflug aus #310 mit belegter linker Deichselkollision fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T09:49:27.229Z",
+  "updated_at": "2026-12-13T10:04:47.956Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
