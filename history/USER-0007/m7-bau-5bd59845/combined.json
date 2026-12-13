@@ -1,0 +1,86 @@
+{
+  "joint": {
+    "source": {
+      "available": true,
+      "commit": "5f4dad76304b1db25166dabc9c311efbb9df5e91",
+      "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "64288f6a5cb38cd2694d9ec644a779dc4d063feee309d9ea7d65b942a811cfb3",
+      "source_sha256": "5ad849f02aa8ed38999501b9cb8171a5872728fd60e494c8edc9b7539e57fc89",
+      "complete": true,
+      "file_count": 10213,
+      "bytes": 923172729,
+      "bytes_hashed": 923172729,
+      "seconds": 1.3868
+    },
+    "completed": true,
+    "passed": true,
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "checks": [
+      {
+        "name": "source_contracts",
+        "passed": true,
+        "seconds": 0.315,
+        "sha256": "1b4b83532df356c2719bec08a1a7c5c9694c088228503bf12b57282e35796f2c"
+      },
+      {
+        "name": "import",
+        "passed": true,
+        "seconds": 10.659,
+        "sha256": "d268168fb0a4bc648b1c326f2e01b6d40564be9746b7473050d365c5bcbb2b1a"
+      },
+      {
+        "name": "art_sources",
+        "passed": true,
+        "seconds": 5.954,
+        "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+      },
+      {
+        "name": "building_workshop_test",
+        "passed": true,
+        "seconds": 8.207,
+        "sha256": "313d58aa0debf94a02103f5681e211996d70881c8d8479827b12f2fc6bccd74e"
+      },
+      {
+        "name": "regional_atlas_test",
+        "passed": true,
+        "seconds": 88.919,
+        "sha256": "15dba6b071178e219f0f85654d729809af11732e77bb7e90ccfd3f8198ecce16"
+      },
+      {
+        "name": "river_council_contract_test",
+        "passed": true,
+        "seconds": 2.332,
+        "sha256": "449cb02c5d5e70441ddc8b17e5c43d3d533e9bd4605a82d139a1b77bc7dbcf93"
+      },
+      {
+        "name": "source_integrity",
+        "passed": true,
+        "seconds": null,
+        "sha256": null
+      }
+    ]
+  },
+  "environment": "Linux x86_64, isolated user profiles, Godot 4.6.3, full import",
+  "command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --output <isolated> --skip-main --tests building_workshop_test regional_atlas_test river_council_contract_test",
+  "combined": {
+    "commit": "5f4dad76304b1db25166dabc9c311efbb9df5e91",
+    "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+    "heads": [
+      "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+      "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+      "5bd59845e44302db09ac04b14e382e013727cd72"
+    ]
+  },
+  "branches": [
+    320,
+    321,
+    322
+  ],
+  "checks": [
+    "check_project_hygiene",
+    "catalog --check",
+    "check_validation_contracts"
+  ],
+  "limitations": "Local combined tree only. Actual per-PR merge trees require fresh gates."
+}

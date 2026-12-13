@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 537,
+  "revision": 538,
   "paused": false,
   "intake_since_utc": "2026-12-13T22:10:37.931Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-gebaeudewerkstatt-20261213",
       "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
       "head_sha": "5bd59845e44302db09ac04b14e382e013727cd72",
-      "pr": null,
-      "checkpoint": "Bauwerkstatt und freier Voxelbau integriert, mit 8 Nutzungsarten, 16 zusätzlichen Vorlagen, 8 Blockmaterialien und einer interaktiven Mindestprüfung. Tests der direkten Verbraucher und native Ansichten laufen.",
+      "pr": 322,
+      "checkpoint": "Gebäudeeditor #322 auf 5bd59845 veröffentlicht. Je 2 neue Vorlagen für 8 Nutzungsarten, 3 Originale erhalten. Freies Setzen von Einzelblöcken aus 8 Materialien in 3 Größen, Auswahl und Ziehen im Modell, Leerstart, Mindestteile, Kopien- und Speicherschutz. 13 gezielte Godot-Tests und native Bauwerkstatt mit 240 Einzelprüfungen erfolgreich. Gemeinsame Prüfung mit #320 und #321 erfolgreich. Gesamtintegration und Referenz-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-13T22:11:02.638Z",
+      "updated_at": "2026-12-13T22:40:21.545Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Vor weiterem Epochenfortschritt die Gebäude vertiefen. Je Gebäudetyp fertige bearbeitbare Vorlagen und leeren Start ermöglichen.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750230",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750207",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750156",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750192"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563932",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563949",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563876",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563934"
       ],
       "stages": [
         {
@@ -1890,9 +1890,9 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Gebäudetypen, Vorlagen und Freigabe am vorhandenen Bauplan prüfen und umsetzen.",
-      "stage_test_case": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
-      "stage_testcase": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
+      "next_step": "Vor neuem Epochenfortschritt den Gebäudeauftrag bis zur Übernahme führen. #320 nach erfolgreichem Neulauf und vier aktuellen Gates samt Reviews prüfen und übernehmen. #321 danach ohne Force mit main aktualisieren und nach Freigabe übernehmen, dann #322 auf den aktuellen Hauptzweig bringen. Alle vier Gates, offene Reviews und gemeinsamen Tree für den jeweiligen Stand prüfen. Lokal kombinierter Tree 29bca484 für die drei Pakete. Keine vorgezogene Phasenfreigabe.",
+      "stage_test_case": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
+      "stage_testcase": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5701,36 +5701,36 @@
       "merge_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
       "current_official_runs": [
         {
-          "id": 49169750230,
-          "name": "Godot validation",
-          "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
-          "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-          "status": "queued",
-          "conclusion": null
-        },
-        {
-          "id": 49169750207,
-          "name": "Desktop export validation",
-          "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
-          "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-          "status": "queued",
-          "conclusion": null
-        },
-        {
-          "id": 49169750156,
+          "id": 49173563932,
           "name": "Environment render validation",
-          "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+          "head": "5bd59845e44302db09ac04b14e382e013727cd72",
           "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
           "status": "queued",
           "conclusion": null
         },
         {
-          "id": 49169750192,
-          "name": "Project dashboard",
-          "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+          "id": 49173563949,
+          "name": "Desktop export validation",
+          "head": "5bd59845e44302db09ac04b14e382e013727cd72",
           "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
           "status": "queued",
           "conclusion": null
+        },
+        {
+          "id": 49173563876,
+          "name": "Godot validation",
+          "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+          "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 49173563934,
+          "name": "Project dashboard",
+          "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+          "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "ci_failure_history": [
@@ -7375,7 +7375,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-13T22:04:23.392Z",
+      "checks_observed_at": "2026-12-13T22:40:21.545Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "waiting_ci",
@@ -7408,8 +7408,16 @@
           "world_map_test",
           "world_map_localization_test"
         ],
-        "checks_observed_at": "2026-12-13T22:04:23.392Z",
+        "checks_observed_at": "2026-12-13T22:40:21.545Z",
         "current_official_runs": [
+          {
+            "id": 49168024275,
+            "name": "Environment render validation",
+            "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "completed",
+            "conclusion": "success"
+          },
           {
             "id": 49168024552,
             "name": "Project dashboard",
@@ -7419,35 +7427,27 @@
             "conclusion": "success"
           },
           {
-            "id": 49168024317,
-            "name": "Desktop export validation",
-            "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
-            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "id": 49168024275,
-            "name": "Environment render validation",
-            "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
-            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "id": 49168024300,
             "name": "Godot validation",
             "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
             "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
             "status": "in_progress",
             "conclusion": null
+          },
+          {
+            "id": 49168024317,
+            "name": "Desktop export validation",
+            "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "queued",
+            "conclusion": null
           }
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024552",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024317",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024275",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024300"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024552",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024300",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024317"
         ],
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/320",
         "last_review": {
@@ -7574,7 +7574,8 @@
           "proof": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
           "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
         },
-        "previous_head_sha": "004b4e1e9b690836f543afca23138c49580c7920"
+        "previous_head_sha": "004b4e1e9b690836f543afca23138c49580c7920",
+        "godot_retry": "Der Contracts-Job 151255083666 endete durch das 3-Minuten-Limit. Nur fehlgeschlagene Jobs des Laufs 49168024300 erneut gestartet. Contracts erfolgreich, Folgeprüfungen laufen."
       },
       "previous_stage_validation": {
         "id": "M8-ORTE-01",
@@ -7620,19 +7621,27 @@
         },
         "current_official_runs": [
           {
-            "id": 49169750230,
-            "name": "Godot validation",
+            "id": 49169750192,
+            "name": "Project dashboard",
             "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
             "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 49169750207,
             "name": "Desktop export validation",
             "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
             "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-            "status": "queued",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 49169750230,
+            "name": "Godot validation",
+            "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "in_progress",
             "conclusion": null
           },
           {
@@ -7640,25 +7649,17 @@
             "name": "Environment render validation",
             "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
             "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 49169750192,
-            "name": "Project dashboard",
-            "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
-            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750230",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750192",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750207",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750156",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750192"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750230",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750156"
         ],
-        "checks_observed_at": "2026-12-13T22:04:23.392Z",
+        "checks_observed_at": "2026-12-13T22:40:21.545Z",
         "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/endstand.json",
         "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/Uferbund.png",
         "combined_map": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
@@ -7676,13 +7677,94 @@
         "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
         "head_sha": "5bd59845e44302db09ac04b14e382e013727cd72",
         "branch": "feature/m7-gebaeudewerkstatt-20261213",
-        "status": "in_progress",
-        "checkpoint": "13 von 13 direkten Godot-Tests und native Bauwerkstatt mit 240 Einzelprüfungen erfolgreich. 8 Typen, je 2 neue Vorlagen, 3 bestehende Vorlagen, freier Blockbau, sichere Entwürfe und Pflichtteile.",
-        "next_step": "Abschlussnachweis, Pull Request und Integrationsprüfungen.",
-        "updated_at": "2026-12-13T22:36:34.403Z",
+        "status": "waiting_ci",
+        "checkpoint": "Gebäudeeditor #322 auf 5bd59845 veröffentlicht. Je 2 neue Vorlagen für 8 Nutzungsarten, 3 Originale erhalten. Freies Setzen von Einzelblöcken aus 8 Materialien in 3 Größen, Auswahl und Ziehen im Modell, Leerstart, Mindestteile, Kopien- und Speicherschutz. 13 gezielte Godot-Tests und native Bauwerkstatt mit 240 Einzelprüfungen erfolgreich. Gemeinsame Prüfung mit #320 und #321 erfolgreich. Gesamtintegration und Referenz-PC offen.",
+        "next_step": "Vor neuem Epochenfortschritt den Gebäudeauftrag bis zur Übernahme führen. #320 nach erfolgreichem Neulauf und vier aktuellen Gates samt Reviews prüfen und übernehmen. #321 danach ohne Force mit main aktualisieren und nach Freigabe übernehmen, dann #322 auf den aktuellen Hauptzweig bringen. Alle vier Gates, offene Reviews und gemeinsamen Tree für den jeweiligen Stand prüfen. Lokal kombinierter Tree 29bca484 für die drei Pakete. Keine vorgezogene Phasenfreigabe.",
+        "updated_at": "2026-12-13T22:40:21.545Z",
         "tree_sha": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b",
         "local_commit": "b39a4f68d2192e21340a1baafab2d5247d77c9f6",
-        "evidence_path": "history/USER-0007/m7-bau-5bd59845/tests.json"
+        "evidence_path": "history/USER-0007/m7-bau-5bd59845/tests.json",
+        "current_official_runs": [
+          {
+            "id": 49173563932,
+            "name": "Environment render validation",
+            "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49173563949,
+            "name": "Desktop export validation",
+            "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49173563876,
+            "name": "Godot validation",
+            "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49173563934,
+            "name": "Project dashboard",
+            "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+            "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563932",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563949",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563876",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563934"
+        ],
+        "checks_observed_at": "2026-12-13T22:40:21.545Z",
+        "pr": 322,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/322",
+        "phase": "Gebäude vor Epochenfortschritt",
+        "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/tests.json",
+        "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/hafen.png",
+        "ui_evidence": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/schmiede.png",
+        "overview": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/vorlagen.jpg",
+        "free_build": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/blockbau.png",
+        "tests": [
+          "building_workshop_test",
+          "int30_building_templates_test",
+          "building_editor_input_test",
+          "building_design_exchange_test",
+          "modular_assembly_framework_test",
+          "blueprint_contract_test",
+          "campaign_foundation_test",
+          "medieval_housing_technology_test",
+          "medieval_storage_technology_test",
+          "int30_medieval_technology_test",
+          "shipyard_test",
+          "shipyard_presentation_test",
+          "ship_design_exchange_test"
+        ],
+        "combined_test": [
+          "building_workshop_test",
+          "regional_atlas_test",
+          "river_council_contract_test"
+        ],
+        "combined_source": {
+          "commit": "5f4dad76304b1db25166dabc9c311efbb9df5e91",
+          "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+          "heads": [
+            "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+            "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+            "5bd59845e44302db09ac04b14e382e013727cd72"
+          ]
+        },
+        "combined_evidence_path": "history/USER-0007/m7-bau-5bd59845/combined.json",
+        "limits": "Verwendung im Editor und Designregister. Keine Zuweisung an reale begehbare Dorfhäuser oder Produktionsaufträge. Die Mindestteile werden auf Vorhandensein geprüft."
       }
     }
   ],
@@ -7734,11 +7816,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "m7-bau-10d48a9f-38a4-489d-a479-d87dfaa54090",
-    "last_handoff_at": "2026-12-13T22:04:23.392Z",
-    "updated_at": "2026-12-13T22:36:34.404Z",
+    "last_handoff_at": "2026-12-13T22:40:21.545Z",
+    "updated_at": "2026-12-13T22:40:21.929Z",
     "last_projection_revision": 532,
     "last_projection_head": "614953ad07e0e13da636dbb9d308ff01e2cfbac3",
     "last_projection_at": "2026-12-13T22:05:02.762Z",
@@ -7749,9 +7831,9 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-13T22:04:23.392Z",
+      "at": "2026-12-13T22:40:21.545Z",
       "task_id": "USER-0007",
-      "next_step": "Zuerst #320 auf Basis 5009fabd mit vier aktuellen Pflichtprüfungen und Reviews abgleichen. Nach verifizierter Integration den neuen Hauptzweig ohne Force in #321 übernehmen. Kombinierten Tree mit 43f52b83 vergleichen und #321 mit frischen Gates und Reviews prüfen. Bei bestandenem aktuellem Stand übernehmen, dann M8 mit der bestätigten Weiterentwicklung der vorhandenen Siedlungen fortführen.",
+      "next_step": "Vor neuem Epochenfortschritt den Gebäudeauftrag bis zur Übernahme führen. #320 nach erfolgreichem Neulauf und vier aktuellen Gates samt Reviews prüfen und übernehmen. #321 danach ohne Force mit main aktualisieren und nach Freigabe übernehmen, dann #322 auf den aktuellen Hauptzweig bringen. Alle vier Gates, offene Reviews und gemeinsamen Tree für den jeweiligen Stand prüfen. Lokal kombinierter Tree 29bca484 für die drei Pakete. Keine vorgezogene Phasenfreigabe.",
       "main": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
       "verified_merge": {
         "pr": 319,
@@ -7761,7 +7843,8 @@
       },
       "waiting_prs": [
         320,
-        321
+        321,
+        322
       ],
       "prs": {
         "319": {
@@ -7781,45 +7864,72 @@
           "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
           "tree": "36b7face670c84a5e5c19d26fd22d4f0a4406d95",
           "checks": [
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024552",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024317",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024275",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024300"
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024552",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024300",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024317"
           ],
-          "successful": 33,
-          "total": 52,
+          "successful": 54,
+          "total": 63,
           "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
         },
         "321": {
           "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
           "tree": "3cfee59c5face43543055e8184f80f705ffd879c",
           "checks": [
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750230",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750192",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750207",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750156",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750192"
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750230",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750156"
           ],
-          "successful": 0,
-          "total": 28,
+          "successful": 42,
+          "total": 48,
+          "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
+        },
+        "322": {
+          "head": "5bd59845e44302db09ac04b14e382e013727cd72",
+          "tree": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b",
+          "checks": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563932",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563949",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563876",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563934"
+          ],
+          "successful": 3,
+          "total": 26,
           "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
         }
       },
       "combined_source": {
-        "commit": "fa57f9a8d2468b70ff147358c16a7d642b4a74c6",
-        "tree": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
+        "commit": "5f4dad76304b1db25166dabc9c311efbb9df5e91",
+        "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
         "heads": [
           "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
-          "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad"
+          "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+          "5bd59845e44302db09ac04b14e382e013727cd72"
         ],
-        "verified": true
+        "verified": true,
+        "tests": [
+          "building_workshop_test",
+          "regional_atlas_test",
+          "river_council_contract_test"
+        ],
+        "evidence_path": "history/USER-0007/m7-bau-5bd59845/combined.json"
       },
-      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/endstand.json",
-      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/Uferbund.png",
+      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/tests.json",
+      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/hafen.png",
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
-      "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png"
+      "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
+      "workshop_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/schmiede.png",
+      "building_catalog": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/vorlagen.jpg",
+      "priority": {
+        "id": "M7-BAU-01",
+        "goal": "Vor weiterem Epochenfortschritt die Gebäude vertiefen. Je Gebäudetyp fertige bearbeitbare Vorlagen und leeren Start ermöglichen.",
+        "test": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne."
+      }
     }
   },
-  "updated_at": "2026-12-13T22:36:34.404Z",
+  "updated_at": "2026-12-13T22:40:21.929Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
