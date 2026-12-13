@@ -1,0 +1,127 @@
+{
+  "recorded_at": "2026-12-13T22:03:30.262Z",
+  "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+  "tree": "3cfee59c5face43543055e8184f80f705ffd879c",
+  "local": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
+  "pr": 321,
+  "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+  "targeted": {
+    "source": {
+      "available": true,
+      "commit": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
+      "tree": "3cfee59c5face43543055e8184f80f705ffd879c",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "0e562f326c8a6801de6905b58dde2cae5787c0514bbcafee943a81302b6929c8",
+      "source_sha256": "79e0560ba67ff5a0256c3a4f5c1c4e43fe6c30dfa65d8008798b03cd21317aab",
+      "complete": true,
+      "file_count": 10177,
+      "bytes": 922962189,
+      "bytes_hashed": 922962189,
+      "seconds": 1.9723
+    },
+    "completed": true,
+    "passed": true,
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "checks": [
+      {
+        "name": "source_contracts",
+        "passed": true,
+        "seconds": 0.166,
+        "sha256": "04db5045109728ad21eb60338568bf6e9119be7ac128764450a1c5131a653ed9"
+      },
+      {
+        "name": "river_council_world_test",
+        "passed": true,
+        "seconds": 121.008,
+        "sha256": "9037718298e9934a226392904f393e2efdfd0f18d001a706258ced05eb489b07"
+      },
+      {
+        "name": "river_council_contract_test",
+        "passed": true,
+        "seconds": 2.336,
+        "sha256": "449cb02c5d5e70441ddc8b17e5c43d3d533e9bd4605a82d139a1b77bc7dbcf93"
+      },
+      {
+        "name": "neighbor_barter_contract_test",
+        "passed": true,
+        "seconds": 4.993,
+        "sha256": "a2ebaa2d9d7e48bee9d5bdb5c766a8431a28e29b9d1a1f184ec3c40b6223ee28"
+      },
+      {
+        "name": "regional_market_world_test",
+        "passed": true,
+        "seconds": 87.533,
+        "sha256": "4e9eed299a7873f5ad94daab3a00933893a19ec11daca1a08ce59445feb3d070"
+      },
+      {
+        "name": "neighbor_localization_test",
+        "passed": true,
+        "seconds": 4.483,
+        "sha256": "47d54af27f7a1f90c6696ec28f45c8e29f94ddbce6b4192f864fb8be437f7298"
+      },
+      {
+        "name": "source_integrity",
+        "passed": true,
+        "seconds": null,
+        "sha256": null
+      }
+    ]
+  },
+  "actual_command": "python3 tools/validate_godot.py --godot <Godot-4.6.3> --skip-import --skip-main --tests river_council_world_test river_council_contract_test neighbor_barter_contract_test regional_market_world_test neighbor_localization_test",
+  "prior_results": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/marktprobe.json",
+  "integration": {
+    "local": "fa57f9a8d2468b70ff147358c16a7d642b4a74c6",
+    "tree": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
+    "parents": [
+      "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+      "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8"
+    ],
+    "github_heads": [
+      "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+      "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad"
+    ],
+    "verified_merge_tree": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
+    "command": "godot --rendering-method gl_compatibility --resolution 1280x800 --audio-driver Dummy --disable-render-loop --path . --script <rat-integriert.gd> -- --market-restart --capture-dir <Ausgabe>",
+    "setup": "Abgeschlossene Kampagnenprobe des Rats im eigenen Nutzerdatenverzeichnis kopiert. Reales Laden des fertigen Bündnisses. Zusätzliche Kameraperspektive für den Markt, dann Kartenaufruf in der laufenden Lieferung. Spielzeit und Waren während geöffneter Karte unverändert.",
+    "environment": "Linux, Mesa llvmpipe 25.0.7, Godot 4.6.3 Compatibility, Xvfb",
+    "exit": 0,
+    "result": "RAT_ATLAS_PASSED",
+    "confirmed_before": 10,
+    "confirmed_after": 12,
+    "deliveries": 2,
+    "stops_per_trader": [
+      2,
+      2
+    ],
+    "positions_x": [
+      -2.998423,
+      2.99913
+    ],
+    "blocked": [
+      false,
+      false
+    ],
+    "world_model_instances": 182,
+    "files": [
+      {
+        "path": "history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47d621ec921cfb0f0f39848397e7d2f9cde1d153"
+      },
+      {
+        "path": "history/USER-0007/m8-rat-e7131aac/rat-integriert.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8041bcbf8fed6f1fc1445de2ec46952eb07f4ac"
+      },
+      {
+        "path": "history/USER-0007/m8-rat-e7131aac/Flussmarkt.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c18a90fe7965314560327b1299eadda09a974b4c"
+      }
+    ]
+  },
+  "limits": "Ergänzende lokale Probe mit gestellter Versorgung und isoliertem Phasenbeleg. Kein vollständiger Epochenlauf. Kein GPU-Benchmark und keine Ziel-PC-Freigabe."
+}
