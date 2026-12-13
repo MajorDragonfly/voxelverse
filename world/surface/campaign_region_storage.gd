@@ -166,9 +166,23 @@ func write_detached(batch: Dictionary) -> Dictionary:
 	if not store.open(batch.manifest): return {}
 	var values: Variant = Snapshot.unpack(batch.payload)
 	if not values is Dictionary: return {}
-	for key in values:
+	var prepared_designs := {}
+	for key: String in values:
 		if not store.put(key, values[key]): return {}
-	return store.checkpoint()
+		if key.begins_with("r:"):
+			Snapshot.remember_region(values[key], batch.payload.bodies.get(key, {}), prepared_designs)
+	var manifest: Dictionary = store.checkpoint()
+	if not manifest.is_empty(): batch.prepared_designs = prepared_designs
+	return manifest
+
+
+# Called on the scene thread after joining a successful save. Eviction may
+# have advanced the live tree; newer position and needs updates stay dirty.
+func accept_detached(batch: Dictionary, expected_root: String, body: Dictionary) -> void:
+	_snapshot.previous_designs = batch.prepared_designs
+	if store.root == expected_root and body.has("surface_population"):
+		store.root = batch.result.root
+		body.surface_population.storage = batch.result.duplicate()
 
 func checkpoint() -> bool:
 	_touch_active()

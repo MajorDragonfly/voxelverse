@@ -298,11 +298,7 @@ func _publish_save(job: Dictionary) -> bool:
 	if job.ok:
 		for i in _region_hosts.size():
 			var host: Dictionary = _region_hosts[i]
-			var manifest: Dictionary = job.batches[i].result
-			# Eviction may have advanced the live tree. Never rewind that root.
-			if host.storage.store.root == host.root and host.body.has("surface_population"):
-				host.storage.store.root = manifest.root
-				host.body.surface_population.storage = manifest.duplicate()
+			host.storage.accept_detached(job.batches[i], host.root, host.body)
 		if _design_revision == job.revision:
 			_design_files = job.data.design_files
 			_design_snapshot_active = true

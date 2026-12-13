@@ -2,12 +2,14 @@ extends RefCounted
 ## Worker payload for one checkpoint. A resident's design is much larger than
 ## its moving position and needs. Compare the complete design before reusing
 ## its packed bytes, including for different individuals of the same species.
-var _previous_designs: Dictionary = {}
+# Only the completed writer supplies these detached templates.
+var previous_designs: Dictionary = {}
 
 func pack(values: Dictionary) -> Dictionary:
+	if previous_designs.is_empty():
+		return {"records": var_to_bytes(values), "bodies": {}}
 	var regions := values.duplicate()
 	var bodies := {}
-	var current_designs := {}
 	for key: String in values:
 		if not key.begins_with("r:"): continue
 		var objects: Variant = values[key].get("objects")
@@ -19,7 +21,9 @@ func pack(values: Dictionary) -> Dictionary:
 			if not record is Dictionary or not record.get("blueprint") is Dictionary: continue
 			var identity: Variant = record.get("identity")
 			if not identity is Dictionary or not identity.get("species_id") is String: continue
-			encoded[id] = _pack_design(identity.species_id, record.blueprint, current_designs)
+			var previous: Dictionary = previous_designs.get(identity.species_id, {})
+			if previous.is_empty() or previous.design != record.blueprint: continue
+			encoded[id] = previous.bytes
 			var remaining: Dictionary = record.duplicate()
 			remaining.erase("blueprint")
 			records[id] = remaining
@@ -28,19 +32,22 @@ func pack(values: Dictionary) -> Dictionary:
 			region.objects = records
 			regions[key] = region
 			bodies[key] = encoded
-	# Drop residents that left the bounded region cache. The worker only owns
-	# bytes and its new lookup tables, never the scene or its live records.
-	_previous_designs = current_designs
 	return {"records": var_to_bytes(regions), "bodies": bodies}
 
 
-func _pack_design(species: String, design: Dictionary, current: Dictionary) -> PackedByteArray:
-	var entry: Dictionary = current.get(species, _previous_designs.get(species, {}))
-	if entry.is_empty() or entry.design != design:
-		var bytes := var_to_bytes(design)
-		entry = {"design": bytes_to_var(bytes), "bytes": bytes}
-	current[species] = entry
-	return entry.bytes
+# Learn one template per species from the actual detached checkpoint. This
+# also warms the first save without decoding any blueprints on the game thread.
+static func remember_region(region: Dictionary, encoded: Dictionary, next: Dictionary) -> void:
+	var objects: Variant = region.get("objects")
+	if not objects is Dictionary: return
+	for id in objects:
+		var record: Variant = objects[id]
+		if not record is Dictionary or not record.get("blueprint") is Dictionary: continue
+		var identity: Variant = record.get("identity")
+		if not identity is Dictionary or not identity.get("species_id") is String: continue
+		if next.has(identity.species_id): continue
+		var bytes: PackedByteArray = encoded[id] if encoded.has(id) else var_to_bytes(record.blueprint)
+		next[identity.species_id] = {"design": record.blueprint, "bytes": bytes}
 
 
 static func unpack(payload: Dictionary) -> Variant:

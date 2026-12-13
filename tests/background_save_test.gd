@@ -103,13 +103,20 @@ func _check_population_snapshot() -> void:
 	var codec := Snapshot.new()
 	var original := live.duplicate(true)
 	var first: Dictionary = codec.pack(live)
+	var detached_region: Dictionary = Snapshot.unpack(first)["r:here"]
+	Snapshot.remember_region(detached_region, {}, codec.previous_designs)
+	var warm: Dictionary = codec.pack(live)
+	_expect(warm.bodies.get("r:here", {}).size() == 2, "Unchanged complete designs were not reused.")
 	record.blueprint.parts[0].size = 2.0
 	other.health = 8
 	region.plants.p.growth = 0.2
 	var changed := live.duplicate(true)
 	var second: Dictionary = codec.pack(live)
+	var reused: Dictionary = second.bodies.get("r:here", {})
+	_expect(not reused.has("a") and reused.has("b"), "Changed and unchanged designs used the same cached body.")
 	record.blueprint.parts.append({"size": 3.0})
 	future.extension.append(10)
+	_expect(Snapshot.unpack(warm) == original, "A later live edit changed reused packed bodies.")
 	_expect(Snapshot.unpack(first) == original, "Later edits changed a captured shape, plant or unknown field.")
 	_expect(Snapshot.unpack(second) == changed, "Individuals sharing a species lost their differing shape or health.")
 	_expect(Snapshot.unpack(codec.pack(live)) == live, "A nested change reused a stale body from the previous checkpoint.")
