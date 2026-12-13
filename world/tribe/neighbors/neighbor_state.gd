@@ -170,18 +170,33 @@ static func progress(data: Dictionary) -> Dictionary:
 		"received": aid["received"].duplicate(true), "required": COST.duplicate(true),
 		"contributors": aid["carriers"].size(),
 		"shelter_percent": roundi(float(aid["build_seconds"]) / BUILD_SECONDS * 100),
-		"trade": {"food": int(data.stock.food), "wood": int(data.stock.wood), "leg": str(data.get("barter", {}).get("leg", "idle")), "exchanges": int(data.get("barter", {}).get("exchanges", 0)), "active": Barter.active(data)}}
+		"market": market_progress(data),
+		"trade": {"food": int(data.stock.food), "wood": int(data.stock.wood), "leg": str(data.get("barter", {}).get("leg", "idle")), "exchanges": int(data.get("barter", {}).get("exchanges", 0)) + int(data.get("barter", {}).get("market", {}).get("exchanges", 0)),
+			"reverse": Barter.reverse(data.get("barter", {})), "active": Barter.active(data)}}
 
-static func begin_trade_result(data: Dictionary, village: Dictionary, selected: Array) -> Dictionary:
+static func market_progress(data: Dictionary) -> Dictionary:
+	var trade: Dictionary = data.get("barter", {})
+	return {"met": Barter.signed(data), "trips": int(trade.get("food_home", 0)),
+		"required": Barter.REQUIRED_TRIPS, "timber": Barter.STALL_WOOD,
+		"agreement_id": str(trade.get("market", {}).get("id", ""))}
+
+static func sign_market_result(data: Dictionary, village: Dictionary, campaign: Dictionary, phase: int) -> Dictionary:
+	if phase != 2 or village.get("faction_id") != campaign.get("player_faction_id") or village.get("species_id") != campaign.get("player_species_id"):
+		return result(false, "neighbor.unavailable")
+	if has_unsupported_contract(data) or not validate(data, village, campaign).is_empty():
+		return result(false, "neighbor.trade_invalid")
+	return Barter.sign_market(data, village)
+
+static func begin_trade_result(data: Dictionary, village: Dictionary, selected: Array, buy_wood: bool = false) -> Dictionary:
 	if has_unsupported_contract(data): return result(false, "neighbor.trade_invalid")
-	return Barter.begin(data, village, selected)
+	return Barter.begin(data, village, selected, buy_wood)
 
 static func cancel_trade_result(data: Dictionary, village: Dictionary) -> Dictionary:
 	if has_unsupported_contract(data): return result(false, "neighbor.trade_invalid")
 	return Barter.cancel(data, village)
 
 static func has_unsupported_contract(data: Variant) -> bool:
-	return data is Dictionary and (Rules.is_newer_version(data.get("schema"), SCHEMA) or (data.get("schema") == 3 and not data.get("anchor") is Dictionary) or (data.get("barter") is Dictionary and Rules.is_newer_version(data.barter.get("schema"), Barter.SCHEMA)))
+	return data is Dictionary and (Rules.is_newer_version(data.get("schema"), SCHEMA) or (data.get("schema") == 3 and not data.get("anchor") is Dictionary) or Barter.unsupported(data.get("barter")))
 
 static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -> String:
 	if not data is Dictionary or not Rules.is_integer(data.get("schema"), 1, SCHEMA) or village.is_empty():
@@ -236,11 +251,13 @@ static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -
 	var trade_problem := Barter.validate(data, village)
 	if not trade_problem.is_empty(): return trade_problem
 	var complete: bool = aid["status"] == "completed"
+	var trade: Dictionary = data.get("barter", {})
+	var market: Dictionary = trade.get("market", {})
+	var exchange := int(trade.get("exchanges", 0)) - int(market.get("exchanges", 0))
 	for resource: String in COST:
 		if not Rules.is_integer(aid["received"].get(resource), 0, COST[resource]) or not Rules.is_integer(aid["withdrawn"].get(resource), 0, 1000000000) or not Rules.is_integer(aid["returned"].get(resource), 0, 1000000000):
 			return "Ungültige Liefermenge."
-		var exchange: int = int(data.get("barter", {}).get("exchanges", 0))
-		var expected_stock: int = int(aid["received"][resource]) - (4 if complete and resource == "wood" else 0) + (exchange if resource == "wood" else -exchange)
+		var expected_stock: int = int(aid["received"][resource]) - (4 if complete and resource == "wood" else 0) + (exchange - int(market.get("timber", 0)) if resource == "wood" else -exchange)
 		if int(aid["withdrawn"][resource]) != int(aid["received"][resource]) + int(aid["returned"][resource]) + int(carried[resource]) or int(aid["received"][resource]) + int(carried[resource]) > int(COST[resource]) or data["stock"].get(resource) != expected_stock:
 			return "Hilfswaren wurden vervielfacht oder verloren."
 	if total != int(aid["received"]["food"]) + int(aid["received"]["wood"]):

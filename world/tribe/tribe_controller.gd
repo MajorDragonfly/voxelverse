@@ -750,7 +750,7 @@ func _cultivation_problem(order: String) -> String:
 	for animal: Dictionary in body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == member.id or animal.get("pending", {}).get("actor_id") == member.id: return "FIELD_BUSY"
 	var neighbor: Dictionary = body().get("tribal_neighbor", {})
-	if neighbor.get("aid", {}).get("shipments", {}).has(member.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood"] and neighbor.barter.get("carrier") == member.id): return "FIELD_BUSY"
+	if neighbor.get("aid", {}).get("shipments", {}).has(member.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood", "return_food"] and neighbor.barter.get("carrier") == member.id): return "FIELD_BUSY"
 	if not navigation.is_ready(): return "FIELD_UNREACHABLE"
 	for index in range(Model.Field.CELLS):
 		var target: Vector3 = Space.resolve(self, Model.Field.cell_position(village(), index))

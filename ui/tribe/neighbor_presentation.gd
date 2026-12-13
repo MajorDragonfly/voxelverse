@@ -2,6 +2,15 @@ extends RefCounted
 ## Translation belongs here; faction names and command parameters remain literal.
 const Text = preload("res://core/localization/ui_text.gd")
 const RESULT_KEYS := {
+	"neighbor.market_exists": "NEIGHBOR_MARKET_EXISTS",
+	"neighbor.market_required": "NEIGHBOR_MARKET_REQUIRED",
+	"neighbor.market_signed": "NEIGHBOR_MARKET_SIGNED",
+	"neighbor.market_save_failed": "NEIGHBOR_MARKET_SAVE_FAILED",
+	"neighbor.wood_no_stock": "NEIGHBOR_WOOD_NO_STOCK",
+	"neighbor.wood_no_capacity": "NEIGHBOR_WOOD_NO_CAPACITY",
+	"neighbor.wood_started": "NEIGHBOR_WOOD_STARTED",
+	"neighbor.wood_completed": "NEIGHBOR_WOOD_COMPLETED",
+	"neighbor.wood_cancelled": "NEIGHBOR_WOOD_CANCELLED",
 	"neighbor.unavailable": "NEIGHBOR_UNAVAILABLE",
 	"neighbor.already_known": "NEIGHBOR_ALREADY_KNOWN",
 	"neighbor.not_known": "NEIGHBOR_NOT_KNOWN",
@@ -47,5 +56,7 @@ static func detail_text(facts: Dictionary) -> String:
 	if facts.get("met", false) and facts.has("trade"):
 		var trade: Dictionary = facts.trade
 		var status_key: String = {"idle": "NEIGHBOR_TRADE_IDLE", "outbound": "NEIGHBOR_TRADE_OUTBOUND", "inbound": "NEIGHBOR_TRADE_INBOUND", "return_wood": "NEIGHBOR_TRADE_RETURN", "completed": "NEIGHBOR_TRADE_DONE", "cancelled": "NEIGHBOR_TRADE_CANCELLED"}.get(trade.leg, "NEIGHBOR_TRADE_INVALID")
+		if trade.get("reverse", false):
+			status_key = {"outbound": "NEIGHBOR_WOOD_OUTBOUND", "inbound": "NEIGHBOR_WOOD_INBOUND", "return_food": "NEIGHBOR_WOOD_RETURN", "completed": "NEIGHBOR_WOOD_COMPLETED", "cancelled": "NEIGHBOR_WOOD_CANCELLED"}.get(trade.leg, "NEIGHBOR_TRADE_INVALID")
 		detail += "\n" + Text.format_text("NEIGHBOR_TRADE_DETAIL", {"food": trade.food, "wood": trade.wood, "exchanges": trade.exchanges, "status": Text.text(status_key)})
 	return detail

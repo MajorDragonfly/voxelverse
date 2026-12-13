@@ -167,7 +167,27 @@ func start_trade() -> bool:
 static func record_trade_withdrawal(village: Dictionary, before_stock: Dictionary) -> void:
 	StorageLedger.observe(village, before_stock)
 
-func start_trade_result() -> Dictionary:
+func sign_market_result() -> Dictionary:
+	if get_tree().paused or not controller.is_active() or controller._transaction or data().is_empty():
+		return _publish(Model.result(false, "neighbor.unavailable"))
+	var village: Dictionary = controller.village()
+	if village.id != Settlements.origin_id(controller.body()):
+		return _publish(Model.result(false, "neighbor.unavailable"))
+	var previous := data().duplicate(true)
+	var outcome := Model.sign_market_result(data(), village, controller._state.campaign.data, controller._state.current_phase)
+	if not outcome.ok: return _publish(outcome)
+	controller._transaction = true
+	var saved: bool = controller._saves.save_now()
+	controller._transaction = false
+	if not saved:
+		controller.body().tribal_neighbor = previous
+		return _publish(Model.result(false, "neighbor.market_save_failed"))
+	refresh()
+	return _publish(outcome)
+
+func start_trade_result(buy_wood: bool = false) -> Dictionary:
+	if controller._transaction or (buy_wood and controller._state.current_phase != 2):
+		return _publish(Model.result(false, "neighbor.unavailable"))
 	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known"))
@@ -178,7 +198,7 @@ func start_trade_result() -> Dictionary:
 	if controller.navigation.route(controller.actors[id].global_position, controller.anchor()).is_empty() or controller.navigation.route(controller.anchor(), Space.resolve(self, data().anchor)).is_empty(): return _publish(Model.result(false, "neighbor.route_blocked"))
 	var previous := data().duplicate(true)
 	var village_before: Dictionary = controller.village().duplicate(true)
-	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected)
+	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected, buy_wood)
 	if not outcome.ok: return _publish(outcome)
 	record_trade_withdrawal(controller.village(), village_before.stock)
 	controller._transaction = true
@@ -221,7 +241,10 @@ func work(member: Dictionary) -> bool:
 		controller._saves.schedule_autosave(1.0)
 		controller._visuals.rebuild(controller.village())
 		if before.get("barter", {}).get("leg", "") in Model.Barter.ACTIVE and data().get("barter", {}).get("leg", "") in ["completed", "cancelled"]:
-			_publish(Model.result(true, "neighbor.trade_completed" if data().barter.leg == "completed" else "neighbor.trade_cancelled"))
+			var wood := Model.Barter.reverse(data().barter)
+			var code := "neighbor.wood_completed" if wood else "neighbor.trade_completed"
+			if data().barter.leg == "cancelled": code = "neighbor.wood_cancelled" if wood else "neighbor.trade_cancelled"
+			_publish(Model.result(true, code))
 		refresh()
 	return handled
 

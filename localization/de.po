@@ -868,6 +868,72 @@ msgstr "Auswahl liefert Hilfe"
 msgid "NEIGHBOR_FOCUS"
 msgstr "Nachbarlager ansehen"
 
+msgid "NEIGHBOR_MARKET_TITLE"
+msgstr "Marktpakt mit dem Uferbund"
+
+msgid "NEIGHBOR_MARKET_COUNT"
+msgstr "{trips}/{required} Tauschreisen · Bringe die Nahrung bis ins Heimatlager."
+
+msgid "NEIGHBOR_MARKET_READY"
+msgstr "Der Uferbund bietet einen Markt an. Er verbaut dafür {timber} Holz aus seinem Lager. Danach kannst du auch Nahrung gegen Holz tauschen."
+
+msgid "NEIGHBOR_MARKET_BUTTON"
+msgstr "Marktpakt schließen"
+
+msgid "NEIGHBOR_MARKET_SIGNED"
+msgstr "Der Markt ist eröffnet. Du kannst jetzt in beide Richtungen tauschen."
+
+msgid "NEIGHBOR_MARKET_ACTIVE"
+msgstr "Marktpakt geschlossen · Beide Tauschrichtungen sind offen."
+
+msgid "NEIGHBOR_MARKET_REQUIRED"
+msgstr "Hilf zuerst beim Hüttenbau und bringe auf drei Tauschreisen Nahrung nach Hause."
+
+msgid "NEIGHBOR_MARKET_EXISTS"
+msgstr "Der Marktpakt besteht bereits."
+
+msgid "NEIGHBOR_MARKET_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen. Das Angebot bleibt offen und das Holz liegt noch beim Uferbund."
+
+msgid "NEIGHBOR_MARKET_TRADING"
+msgstr "Lass den laufenden Tausch zuerst abschließen."
+
+msgid "NEIGHBOR_WOOD_BUTTON"
+msgstr "1 Nahrung gegen 1 Holz"
+
+msgid "NEIGHBOR_WOOD_HINT"
+msgstr "Wähle einen freien Bewohner am Heimatlager. Er liefert eine Nahrung und bringt ein Holz vom Markt zurück."
+
+msgid "NEIGHBOR_WOOD_NO_STOCK"
+msgstr "Für diesen Tausch brauchst du Nahrung im Heimatlager und Holz beim Uferbund."
+
+msgid "NEIGHBOR_WOOD_NO_CAPACITY"
+msgstr "Im Heimatlager fehlt Platz für Holz."
+
+msgid "NEIGHBOR_WOOD_STARTED"
+msgstr "Ein Bewohner bringt Nahrung zum Markt und holt Holz ab."
+
+msgid "NEIGHBOR_WOOD_OUTBOUND"
+msgstr "Nahrung unterwegs"
+
+msgid "NEIGHBOR_WOOD_INBOUND"
+msgstr "Holz auf dem Heimweg"
+
+msgid "NEIGHBOR_WOOD_RETURN"
+msgstr "Nahrung kehrt zurück"
+
+msgid "NEIGHBOR_WOOD_COMPLETED"
+msgstr "Holz eingelagert"
+
+msgid "NEIGHBOR_WOOD_CANCELLED"
+msgstr "Nahrung zurückgebracht"
+
+msgid "NEIGHBOR_MARKET_OBJECTIVE"
+msgstr "Schließe im Mittelalter den Marktpakt mit dem Uferbund."
+
+msgid "NEIGHBOR_MARKET_PROGRESS"
+msgstr "{trips}/{required} abgeschlossene Tauschreisen. Den Pakt findest du im Reiter „Nachbarn“."
+
 msgid "NEIGHBOR_HOME"
 msgstr "Eigenes Dorf ansehen"
 
