@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 464,
+  "revision": 465,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
       "checkpoint": "PR #312 auf main 7b4d8fb integriert. PR #313 auf main, 6e3caf3811f1b788a46cdf8e85139df986eec71a mit Spielstart, bearbeitbarer Fuchsgestalt, Vorlagenvergleich, Bewegung, HUD, Karte, Dorf und Gelände. 36/36 HUD-Fälle und 145 Prüfungen der Vorlagenauswahl auf Zwischenständen. Auf 6e3caf3 Menüflüsse inkl. Negativfälle und Neustart bestanden. Die Auswahl mit echtem Weltstart und acht Ansichten bestand einzeln. Bei zwei gleichzeitigen Weltstarts wurde die Zeitgrenze für das Startsignal überschritten. Eigene Linux-Messung am Vorgänger, 8/8 automatische Sicherungen beim sofortigen Laufen und erneut 8/8 nach Warten. Nach Warten am Nest 89/892 Bilder über 100 ms, 73 davon außerhalb laufender Sicherungen. Keine Windows-FPS-Abnahme. Keine separate Version gewünscht.",
       "blocker": null,
-      "updated_at": "2026-12-13T00:32:50.618Z",
+      "updated_at": "2026-12-13T08:21:52.116Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6573,11 +6573,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "spieltempo-9080d138-8720-47b3-9d10-1b9bbe6bb859",
     "last_handoff_at": "2026-12-13T00:32:50.618Z",
-    "updated_at": "2026-12-13T00:33:15.323Z",
+    "updated_at": "2026-12-13T08:21:52.117Z",
     "last_projection_revision": 463,
     "last_projection_head": "9170a6f6ccb9944eb436757e4cb94d18ad8a7773",
     "last_projection_at": "2026-12-13T00:33:15.323Z",
@@ -6592,7 +6592,7 @@
       "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T00:33:15.323Z",
+  "updated_at": "2026-12-13T08:21:52.117Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
