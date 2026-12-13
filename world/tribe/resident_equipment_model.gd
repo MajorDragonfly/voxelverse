@@ -32,7 +32,19 @@ static func _work_contract(data: Dictionary) -> void:
 		data[FIELD].merge({"schema": SCHEMA, "job": {}, "next_work": 1}, true)
 
 static func recipe(kind: String) -> Dictionary:
-	return Recipes.definition("equipment." + kind) if kind in KINDS else {}
+	return Recipes.definition(_craft_recipe_id(kind)) if kind in KINDS else {}
+
+static func _craft_recipe_id(kind: String) -> String:
+	return "equipment.metal_tool_series" if kind == "metal_tool" else "equipment." + kind
+
+static func _receipt_recipe(identity: String, kind: String) -> Dictionary:
+	var definition: Dictionary = Recipes.definition(identity)
+	if definition.is_empty(): return {}
+	var output_kind: String = str(definition.get("output_kind", identity.trim_prefix("equipment.")))
+	return definition if output_kind == kind else {}
+
+static func _outputs(definition: Dictionary) -> int:
+	return int(definition.get("outputs", 1))
 
 static func items(data: Dictionary) -> Dictionary:
 	return data.get(FIELD, {}).get("items", {})
@@ -106,7 +118,7 @@ static func preflight(data: Dictionary, request: Dictionary) -> String:
 			if not job(data).is_empty(): return "EQUIPMENT_BUSY"
 			if int(data.get(FIELD, {}).get("next_work", 1)) >= 1000000000: return "EQUIPMENT_FULL"
 			if data.anchor is Dictionary and (resident.get("blocked", false) or resident.order != "wait" or resident.get("paused_order", "") not in [""] + Economy.RESOURCES + ["move", "wait", "supply", "provision"] or resident.get("workplace_id", "") != ""): return "EQUIPMENT_BUSY"
-			if items(data).size() >= MAX_ITEMS: return "EQUIPMENT_FULL"
+			if items(data).size() + _outputs(definition) > MAX_ITEMS: return "EQUIPMENT_FULL"
 			for resource: String in definition.inputs:
 				# Existing construction/transport reserve by removing stock first.
 				# Their capacity holds and pending/cargo are not spendable materials.
@@ -140,20 +152,23 @@ static func command(data: Dictionary, request: Dictionary) -> Dictionary:
 				var sequence: int = int(data[FIELD].next_work)
 				var identity: String = Ids.scoped("equipment_work", data.id, str(sequence))
 				data[FIELD].job = {"id": identity, "sequence": sequence, "resident_id": request.resident_id,
-					"kind": request.kind, "recipe_id": "equipment." + request.kind, "recipe_revision": definition.revision,
+					"kind": request.kind, "recipe_id": _craft_recipe_id(request.kind), "recipe_revision": definition.revision,
 					"state": "working", "progress": 0.0}
 				data[FIELD].next_work = sequence + 1
 				result.work_id = identity
 				result.code = "EQUIPMENT_WORK_STARTED"
 			else:
 				# Existing planar fixtures retain their supported paid receipt path.
-				result.item_id = _create_item(data, request.kind)
+				var created: Array[String] = _complete_recipe(data, request.kind, _craft_recipe_id(request.kind))
+				result.item_id = created[0]
+				result.item_ids = created
 		"pause_craft", "resume_craft":
 			job(data).state = "paused" if request.action == "pause_craft" else "working"
 			result.code = "EQUIPMENT_WORK_PAUSED" if request.action == "pause_craft" else "EQUIPMENT_WORK_STARTED"
 		"cancel_craft":
-			for resource: String in recipe(job(data).kind).inputs:
-				data.stock[resource] += int(recipe(job(data).kind).inputs[resource])
+			var pending_recipe: Dictionary = _receipt_recipe(str(job(data).recipe_id), str(job(data).kind))
+			for resource: String in pending_recipe.inputs:
+				data.stock[resource] += int(pending_recipe.inputs[resource])
 			data[FIELD].job = {}
 			result.code = "EQUIPMENT_WORK_CANCELLED"
 		"equip":
@@ -167,14 +182,23 @@ static func command(data: Dictionary, request: Dictionary) -> Dictionary:
 			item.owner_id = ""
 	return result
 
-static func _create_item(data: Dictionary, kind: String) -> String:
+static func _create_item(data: Dictionary, kind: String, recipe_id: String = "") -> String:
 	var sequence: int = int(data[FIELD].next_sequence)
 	var identity: String = Ids.scoped("equipment", data.id, str(sequence))
-	var definition: Dictionary = recipe(kind)
+	if recipe_id.is_empty(): recipe_id = "equipment." + kind
+	var definition: Dictionary = _receipt_recipe(recipe_id, kind)
 	items(data)[identity] = {"id": identity, "sequence": sequence, "kind": kind,
-		"recipe_id": "equipment." + kind, "recipe_revision": definition.revision, "owner_id": ""}
+		"recipe_id": recipe_id, "recipe_revision": definition.revision, "owner_id": ""}
 	data[FIELD].next_sequence = sequence + 1
 	return identity
+
+static func _complete_recipe(data: Dictionary, kind: String, recipe_id: String) -> Array[String]:
+	var definition: Dictionary = _receipt_recipe(recipe_id, kind)
+	var item_recipe_id: String = str(definition.get("item_recipe_id", recipe_id))
+	var result: Array[String] = []
+	for index: int in _outputs(definition):
+		result.append(_create_item(data, kind, item_recipe_id))
+	return result
 
 static func advance(data: Dictionary, worker: Dictionary, delta: float, rate: float, effects: Array) -> void:
 	var pending: Dictionary = job(data)
@@ -183,13 +207,13 @@ static func advance(data: Dictionary, worker: Dictionary, delta: float, rate: fl
 	if not is_finite(delta) or not is_finite(rate) or delta <= 0.0 or rate <= 0.0: return
 	pending.progress = minf(WORK_SECONDS, float(pending.progress) + delta * rate)
 	if float(pending.progress) < WORK_SECONDS: return
-	_create_item(data, str(pending.kind))
+	_complete_recipe(data, str(pending.kind), str(pending.recipe_id))
 	data[FIELD].job = {}
 	effects.append({"kind": "changed"})
 
 static func spent(data: Dictionary, resource: String) -> int:
 	var total: int = Binding.reserved(data, resource)
-	for item: Dictionary in items(data).values(): total += int(recipe(item.kind).get("inputs", {}).get(resource, 0))
+	for item: Dictionary in items(data).values(): total += int(_receipt_recipe(str(item.recipe_id), str(item.kind)).get("inputs", {}).get(resource, 0))
 	return total
 
 static func unsupported(data: Variant) -> bool:
@@ -199,13 +223,13 @@ static func unsupported(data: Variant) -> bool:
 	if value.get("schema") != LEGACY_SCHEMA and value.get("schema") != SCHEMA: return true
 	var pending: Dictionary = Binding.job(data)
 	if not pending.is_empty():
-		var definition: Dictionary = recipe(str(pending.get("kind", "")))
-		if definition.is_empty() or pending.get("recipe_id") != "equipment." + str(pending.get("kind", "")) or pending.get("recipe_revision") != definition.get("revision"): return true
+		var definition: Dictionary = _receipt_recipe(str(pending.get("recipe_id", "")), str(pending.get("kind", "")))
+		if definition.is_empty() or pending.get("recipe_revision") != definition.get("revision"): return true
 	if value.get("items") is Dictionary:
 		for item: Variant in value.items.values():
 			if not item is Dictionary: continue
-			var definition: Dictionary = recipe(str(item.get("kind", "")))
-			if definition.is_empty() or item.get("recipe_id") != "equipment." + str(item.get("kind", "")) or item.get("recipe_revision") != definition.get("revision"): return true
+			var definition: Dictionary = _receipt_recipe(str(item.get("recipe_id", "")), str(item.get("kind", "")))
+			if definition.is_empty() or item.get("recipe_revision") != definition.get("revision"): return true
 	return false
 
 static func validate(data: Dictionary) -> String:
@@ -218,9 +242,9 @@ static func validate(data: Dictionary) -> String:
 		var pending: Dictionary = value.job
 		if not pending.is_empty():
 			var resident: Dictionary = member(data, str(pending.get("resident_id", "")))
-			var definition: Dictionary = recipe(str(pending.get("kind", "")))
-			if pending.size() != 8 or resident.is_empty() or definition.is_empty() or not Economy.integer(pending.get("sequence"), 1, int(value.next_work) - 1) or pending.get("id") != Ids.scoped("equipment_work", str(data.id), str(int(pending.get("sequence", 0)))) or pending.get("recipe_id") != "equipment." + str(pending.get("kind", "")) or pending.get("recipe_revision") != definition.get("revision"): return "Ungültiger Werkbankbeleg."
-			if int(pending.sequence) != int(value.next_work) - 1 or pending.get("state") not in ["working", "paused"] or not Economy.number(pending.get("progress"), 0, WORK_SECONDS) or float(pending.progress) >= WORK_SECONDS or items(data).size() >= MAX_ITEMS or int(data.get("tools", 0)) != 1: return "Ungültiger Werkbankfortschritt."
+			var definition: Dictionary = _receipt_recipe(str(pending.get("recipe_id", "")), str(pending.get("kind", "")))
+			if pending.size() != 8 or resident.is_empty() or definition.is_empty() or not Economy.integer(pending.get("sequence"), 1, int(value.next_work) - 1) or pending.get("id") != Ids.scoped("equipment_work", str(data.id), str(int(pending.get("sequence", 0)))) or pending.get("recipe_revision") != definition.get("revision"): return "Ungültiger Werkbankbeleg."
+			if int(pending.sequence) != int(value.next_work) - 1 or pending.get("state") not in ["working", "paused"] or not Economy.number(pending.get("progress"), 0, WORK_SECONDS) or float(pending.progress) >= WORK_SECONDS or items(data).size() + _outputs(definition) > MAX_ITEMS or int(data.get("tools", 0)) != 1: return "Ungültiger Werkbankfortschritt."
 			for resource: String in definition.inputs:
 				if Economy.reserve(data, resource) > 48: return "Werkbankmaterial hat keinen sicheren Rückgabeplatz."
 			if resident.order != "wait" or resident.get("paused_order", "") != "" or resident.cargo != "" or resident.get("construction_id", "") != "" or resident.get("care_pen_id", "") != "" or resident.get("resource_area_id", "") != "" or resident.get("resource_source_id", "") != "" or resident.get("workplace_id", "") != "": return "Werkbankbewohner ist doppelt zugewiesen."
@@ -229,8 +253,8 @@ static func validate(data: Dictionary) -> String:
 	for identity: Variant in value.items:
 		var item: Variant = value.items[identity]
 		if not item is Dictionary or item.size() != 6 or item.get("kind") not in KINDS or not Economy.integer(item.get("sequence"), 1, int(value.next_sequence) - 1): return "Ungültiger Ausrüstungsgegenstand."
-		var definition: Dictionary = recipe(item.kind)
-		if definition.is_empty() or item.get("recipe_id") != "equipment." + item.kind or item.get("recipe_revision") != definition.revision: return "Nicht unterstützter Herstellungsbeleg."
+		var definition: Dictionary = _receipt_recipe(str(item.get("recipe_id", "")), str(item.get("kind", "")))
+		if definition.is_empty() or item.get("recipe_revision") != definition.revision: return "Nicht unterstützter Herstellungsbeleg."
 		if item.get("id") != identity or identity != Ids.scoped("equipment", str(data.id), str(int(item.sequence))) or seen.has(int(item.sequence)) or not item.get("owner_id") is String: return "Ungültige Ausrüstungskennung."
 		seen[int(item.sequence)] = true
 		if item.owner_id == "": continue

@@ -8104,13 +8104,13 @@ msgid "EQUIPMENT_RETURN_HINT"
 msgstr "The same item returns to free village stock."
 
 msgid "EQUIPMENT_COSTS"
-msgstr "Crafting costs · {materials}"
+msgstr "Crafting costs · {materials} · Output: {count} × {item}"
 
 msgid "EQUIPMENT_CRAFT"
 msgstr "Craft → village stock"
 
 msgid "EQUIPMENT_CRAFT_HINT"
-msgstr "Hand crafting at village storage. Consumes the shown stored materials immediately and makes one item for unassigned village stock."
+msgstr "Hand crafting at village storage. Consumes the shown stored materials immediately and makes the displayed quantity for unassigned village stock."
 
 msgid "EQUIPMENT_EFFECTS_HINT"
 msgstr "Saved personal ownership. A metal tool speeds up real resource work by a bounded 25%; other equipment does not change stats."

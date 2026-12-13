@@ -1,6 +1,8 @@
 extends "res://tests/modern_industry_smelting_test.gd"
 ## M8 tool slice: one actual smelting batch pays one persistent metal tool.
 const EquipmentRuntime = preload("res://world/tribe/resident_equipment_runtime.gd")
+const TribalProgression = preload("res://core/progression/tribal_progression.gd")
+const Civilization = preload("res://core/progression/civilization_contract.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const METAL_TOOL_CHECKPOINT: String = "user://modern-industry-metal-tool.json"
 
@@ -46,7 +48,7 @@ func _run() -> void:
 	worker.position = village.economy.stations.smelter.position.duplicate(true)
 	Work.step(village, worker, Industry.WORK_SECONDS, 1.0, [])
 	_expect(Ledger.observe(village, before_stock) and village.stock.metal == 6 and Industry.metal_produced(village) == 6, "One actual batch did not deliver exactly six tool metal")
-	_expect(Equipment.KINDS.get("metal_tool") == "tool" and Equipment.recipe("metal_tool").inputs == {"metal": 6} and Text.text("EQUIPMENT_KIND_METAL_TOOL") != "EQUIPMENT_KIND_METAL_TOOL", "Regular equipment UI sources omitted the translated metal recipe")
+	_expect(Equipment.KINDS.get("metal_tool") == "tool" and Equipment.recipe("metal_tool").inputs == {"metal": 6} and Equipment.recipe("metal_tool").outputs == 3 and Text.text("EQUIPMENT_KIND_METAL_TOOL") != "EQUIPMENT_KIND_METAL_TOOL", "Regular equipment UI sources omitted the translated three-tool series recipe")
 	worker.position = village.anchor.duplicate(true)
 	var capacity: Dictionary = village.duplicate(true)
 	capacity.economy.industry.completed_batches = 8
@@ -104,14 +106,35 @@ func _cold_tool_restart() -> void:
 	var worker: Dictionary = Equipment.member(village, str(Equipment.job(village).resident_id))
 	var item_count_before: int = Equipment.items(village).size()
 	_expect(village.stock.metal == 0 and is_equal_approx(float(Equipment.job(village).progress), Equipment.WORK_SECONDS / 2.0), "Cold load advanced or lost the partial metal tool")
+	var legacy: Dictionary = village.duplicate(true)
+	legacy.resident_equipment.job.recipe_id = "equipment.metal_tool"
+	legacy.resident_equipment.job.recipe_revision = 1
+	var legacy_worker: Dictionary = Equipment.member(legacy, str(legacy.resident_equipment.job.resident_id))
+	Work.step(legacy, legacy_worker, Equipment.WORK_SECONDS / 2.0, 1.0, [])
+	_expect(Equipment.items(legacy).size() == item_count_before + 1 and Equipment.items(legacy).values().any(func(item: Dictionary) -> bool: return item.get("recipe_id") == "equipment.metal_tool") and Equipment.validate(legacy).is_empty(), "Released single-tool work receipt no longer resumes as one valid legacy tool")
 	Work.step(village, worker, Equipment.WORK_SECONDS / 2.0, 1.0, [])
-	_expect(Equipment.items(village).size() == item_count_before + 1 and Equipment.job(village).is_empty(), "Cold continuation did not create exactly one tool")
-	var item_id: String = ""
+	_expect(Equipment.items(village).size() == item_count_before + 3 and Equipment.job(village).is_empty(), "Cold continuation did not create exactly three tools")
+	var item_ids: Array[String] = []
 	for identity: String in Equipment.items(village):
-		if Equipment.items(village)[identity].kind == "metal_tool": item_id = identity
-	_expect(Equipment.command(village, _equipment_request(village, worker, "equip", {"slot": "tool", "item_id": item_id})).ok and Equipment.owned(village, str(worker.id), "tool").kind == "metal_tool", "Completed metal tool was not visibly equippable")
+		var item: Dictionary = Equipment.items(village)[identity]
+		if item.kind == "metal_tool" and item.recipe_id == "equipment.metal_tool_unit": item_ids.append(identity)
+	item_ids.sort()
+	_expect(item_ids.size() == 3 and item_ids[0] != item_ids[1] and item_ids[1] != item_ids[2], "Series output did not retain three stable unique tool IDs")
+	for index: int in 3:
+		var resident: Dictionary = village.members[index]
+		resident.position = village.anchor.duplicate(true)
+		resident.order = "wait"
+		resident.paused_order = ""
+		resident.cargo = ""
+		resident.blocked = false
+		resident.construction_id = ""
+		resident.care_pen_id = ""
+		resident.resource_area_id = ""
+		resident.resource_source_id = ""
+		resident.workplace_id = ""
+		_expect(Equipment.command(village, _equipment_request(village, resident, "equip", {"slot": "tool", "item_id": item_ids[index]})).ok and Equipment.owned(village, str(resident.id), "tool").kind == "metal_tool", "Series metal tool %d was not visibly equippable" % index)
 	var baseline: Dictionary = village.duplicate(true)
-	Equipment.items(baseline)[item_id].owner_id = ""
+	Equipment.items(baseline)[Equipment.owned(baseline, str(worker.id), "tool").id].owner_id = ""
 	for data: Dictionary in [baseline, village]:
 		var resident: Dictionary = Equipment.member(data, str(worker.id))
 		Tribe.Economy.tick(data, Tribe.Economy.INTERVALS.ore)
@@ -121,11 +144,24 @@ func _cold_tool_restart() -> void:
 		Work.step(data, resident, 1.0, 1.0, [])
 	_expect(is_equal_approx(float(baseline.members[1].work), 1.0) and is_equal_approx(float(village.members[1].work), 1.25), "Equipped metal tool did not apply exactly the bounded 25% real resource-work effect")
 	var restored: Dictionary = Atomic.parse_dictionary(Atomic.stringify(village, ""))
-	_expect(Equipment.owned(restored, str(worker.id), "tool").get("kind") == "metal_tool" and Equipment.work_rate(restored, str(worker.id), "ore") == 1.25, "Equipped metal tool did not survive save and restart")
+	for resident: Dictionary in restored.members:
+		_expect(Equipment.owned(restored, str(resident.id), "tool").get("kind") == "metal_tool" and Equipment.work_rate(restored, str(resident.id), "ore") == 1.25, "Equipped series metal tool did not survive save and restart for " + str(resident.id))
+	var body: Dictionary = saved.body.duplicate(true)
+	body.tribe = restored
+	var progression := TribalProgression.new()
+	var industry: Dictionary = progression.civilization_progress(body, saved.campaign).industry
+	_expect(industry.met and industry.tools == 3 and industry.ore_spent >= 12 and industry.metal_produced >= 6, "Three equipped series tools did not close the read-only industry criterion")
+	var two_tools: Dictionary = restored.duplicate(true)
+	Equipment.items(two_tools)[item_ids[2]].owner_id = ""
+	body.tribe = two_tools
+	_expect(not progression.civilization_progress(body, saved.campaign).industry.met, "Two usable tools prematurely closed the industry criterion")
+	var epoch: Dictionary = Civilization.describe(saved.campaign, str(body.id), 2, 3, {"industry": industry}, false)
+	var industry_requirement: Dictionary = epoch.requirements.filter(func(row: Dictionary) -> bool: return row.id == "industry")[0]
+	_expect(industry_requirement.supported and industry_requirement.met and not epoch.implemented and not epoch.available, "Industry evidence unlocked unsupported M8 requirements or the phase transition")
 	_expect(saved.second == saved.second_before, "Metal tool work changed the second settlement")
 	_expect(Tribe.validate(village, saved.body, saved.campaign).is_empty(), "Saved metal tool state is invalid: " + Tribe.validate(village, saved.body, saved.campaign))
 	var future: Dictionary = village.duplicate(true)
-	future.resident_equipment.items[item_id].recipe_revision = 2
-	_expect(Equipment.unsupported(future) and not Equipment.validate(future).is_empty(), "Future metal recipe revision was accepted")
+	future.resident_equipment.items[item_ids[0]].recipe_revision = 2
+	_expect(Equipment.unsupported(future) and not Equipment.validate(future).is_empty(), "Future metal series revision was accepted")
 	if failures.is_empty(): print("MODERN_INDUSTRY_METAL_TOOL_COLD_PASSED")
 	await _finish()
