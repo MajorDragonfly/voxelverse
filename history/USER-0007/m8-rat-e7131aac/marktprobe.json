@@ -1,0 +1,246 @@
+{
+  "recorded_at": "2026-12-13T22:01:01.480Z",
+  "head": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+  "tree": "3cfee59c5face43543055e8184f80f705ffd879c",
+  "local": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "environment": "Linux, Mesa llvmpipe 25.0.7, OpenGL Compatibility, Xvfb",
+  "previous_evidence": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/ratsprobe.json",
+  "commands": [
+    "python3 tools/validate_godot.py --skip-main --skip-import --tests river_council_contract_test river_council_world_test neighbor_barter_contract_test regional_market_world_test neighbor_localization_test tribal_neighbors_contract_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test medieval_phase_handoff_test medieval_storage_technology_test far_simulation_test",
+    "python3 tools/validate_godot.py --skip-main --tests regional_atlas_test river_council_world_test river_council_contract_test",
+    "godot --rendering-method gl_compatibility --resolution 1280x800 --audio-driver Dummy --disable-render-loop --path . --script <rat-stand.gd> -- --market-restart --capture-dir <Ausgabe>"
+  ],
+  "prior_to_aisles": {
+    "source": {
+      "available": true,
+      "commit": "c90c28089a02673b15e5e1b4155efa5c2a73e986",
+      "tree": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "fdc6fc6244de703c630424597144810abf456bf326ff4419a1d694d4c423ae73",
+      "source_sha256": "2fd6c284723aefa4bd93746127c38963a9fdb6be6a32452c447ceae17dc7291c",
+      "complete": true,
+      "file_count": 10177,
+      "bytes": 922958319,
+      "bytes_hashed": 922958319,
+      "seconds": 1.488
+    },
+    "completed": true,
+    "passed": true,
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "checks": [
+      {
+        "name": "source_contracts",
+        "passed": true,
+        "seconds": 0.165,
+        "sha256": "04db5045109728ad21eb60338568bf6e9119be7ac128764450a1c5131a653ed9"
+      },
+      {
+        "name": "river_council_contract_test",
+        "passed": true,
+        "seconds": 2.325,
+        "sha256": "449cb02c5d5e70441ddc8b17e5c43d3d533e9bd4605a82d139a1b77bc7dbcf93"
+      },
+      {
+        "name": "river_council_world_test",
+        "passed": true,
+        "seconds": 105.454,
+        "sha256": "87e5df0d6120c743508238c49f9a0a1cc4f17da2afc9eb4bd5a529be56014cbe"
+      },
+      {
+        "name": "neighbor_barter_contract_test",
+        "passed": true,
+        "seconds": 5.14,
+        "sha256": "a2ebaa2d9d7e48bee9d5bdb5c766a8431a28e29b9d1a1f184ec3c40b6223ee28"
+      },
+      {
+        "name": "regional_market_world_test",
+        "passed": true,
+        "seconds": 92.803,
+        "sha256": "7b85976a7dcf33c5f291bd60ada852313b069e3eff73cf72ece27c7349254d85"
+      },
+      {
+        "name": "neighbor_localization_test",
+        "passed": true,
+        "seconds": 4.693,
+        "sha256": "47d54af27f7a1f90c6696ec28f45c8e29f94ddbce6b4192f864fb8be437f7298"
+      },
+      {
+        "name": "tribal_neighbors_contract_test",
+        "passed": true,
+        "seconds": 2.829,
+        "sha256": "294cf1d6b960b4243d1b276f90b5fe918cb308c8129a2f7c6c352a6bb3aa8010"
+      },
+      {
+        "name": "tribal_neighbors_generated_test",
+        "passed": true,
+        "seconds": 47.373,
+        "sha256": "f557aa65ba5802782bd3e880ad4fd48ec6dabce0e2103e4f65fb957b03fd26fe"
+      },
+      {
+        "name": "tribal_neighbors_world_test",
+        "passed": true,
+        "seconds": 41.262,
+        "sha256": "2068e30539fd1972f0e28e752cd22cedcd4787227e5f4bfca75e25a502ba3a6d"
+      },
+      {
+        "name": "save_participants_test",
+        "passed": true,
+        "seconds": 5.9,
+        "sha256": "edc9586d8fc92590565d5e12d5a9bf2aeb572253f3eebe580954b04dc6a5ab08"
+      },
+      {
+        "name": "medieval_phase_handoff_test",
+        "passed": true,
+        "seconds": 2.996,
+        "sha256": "001141899d7deb46015c5ddd892330d923c394caeee2f4e4dcc082b7f82adfa3"
+      },
+      {
+        "name": "medieval_storage_technology_test",
+        "passed": true,
+        "seconds": 6.44,
+        "sha256": "b926c5b3ad9575658464c90c0e0c25429b99d4eb5f9e95863a08f2a68263eae6"
+      },
+      {
+        "name": "far_simulation_test",
+        "passed": true,
+        "seconds": 5.338,
+        "sha256": "6979efdeaea418c5fc9faf06a47e2bd0b639d79da20f50da568f250862291015"
+      },
+      {
+        "name": "source_integrity",
+        "passed": true,
+        "seconds": null,
+        "sha256": null
+      }
+    ]
+  },
+  "prior_combination": {
+    "source": {
+      "available": true,
+      "commit": "650aa42592058113c7fea23b879f46563ee6aa98",
+      "tree": "19114ec9d29a34c62b3f85ec42c2f4fabf331ebf",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "97e7ebca67fd18a708d6d4381f780a66442f080a8f7161104d274d4305e9c5f7",
+      "source_sha256": "f42e356ee1d5b50ba259bfe63c1bb92ae8371281a6bf2d146235f74738f823e8",
+      "complete": true,
+      "file_count": 10185,
+      "bytes": 923018021,
+      "bytes_hashed": 923018021,
+      "seconds": 3.1145
+    },
+    "completed": true,
+    "passed": true,
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "checks": [
+      {
+        "name": "source_contracts",
+        "passed": true,
+        "seconds": 0.166,
+        "sha256": "00f65737340f4e560dc3eff71ecce1f2efa8db8301f6b0f5de4d4bc74890b134"
+      },
+      {
+        "name": "import",
+        "passed": true,
+        "seconds": 6.494,
+        "sha256": "f6777a48aa2f48336e194206d0f320123c7942a1f76457710ddb6cbf75f57c4f"
+      },
+      {
+        "name": "art_sources",
+        "passed": true,
+        "seconds": 6.183,
+        "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+      },
+      {
+        "name": "regional_atlas_test",
+        "passed": true,
+        "seconds": 95.069,
+        "sha256": "d214d1c8839d0cf438ff5829d0f4d53fc61723095b36abba2cf5c89ee77d173e"
+      },
+      {
+        "name": "river_council_world_test",
+        "passed": true,
+        "seconds": 112.007,
+        "sha256": "87e5df0d6120c743508238c49f9a0a1cc4f17da2afc9eb4bd5a529be56014cbe"
+      },
+      {
+        "name": "river_council_contract_test",
+        "passed": true,
+        "seconds": 2.531,
+        "sha256": "449cb02c5d5e70441ddc8b17e5c43d3d533e9bd4605a82d139a1b77bc7dbcf93"
+      },
+      {
+        "name": "source_integrity",
+        "passed": true,
+        "seconds": null,
+        "sha256": null
+      }
+    ]
+  },
+  "prior_map_probe": {
+    "test": "rat-kugel.gd",
+    "combination": "650aa42592058113c7fea23b879f46563ee6aa98",
+    "exit": 0,
+    "result": "RAT_ATLAS_PASSED",
+    "before": 10,
+    "after": 12,
+    "stock_before": {
+      "wood": 4,
+      "food": 0
+    },
+    "stock_after": {
+      "wood": 2,
+      "food": 2
+    },
+    "capture": "Lieferweg.png"
+  },
+  "final_market_probe": {
+    "test": "rat-stand.gd",
+    "setup": "Kopie des isolierten Spielstands aus der bestandenen Flussratsprobe nach der letzten Lieferung. Für beide Perspektiven nur Kamera und HUD angepasst.",
+    "source": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
+    "tree": "3cfee59c5face43543055e8184f80f705ffd879c",
+    "exit": 0,
+    "result": "RAT_STALL_PASSED",
+    "capture": "Uferbund.png",
+    "aisles": [
+      {
+        "x": -2.89963,
+        "blocked": false,
+        "stops": 2
+      },
+      {
+        "x": 2.991252,
+        "blocked": false,
+        "stops": 2
+      }
+    ],
+    "mesh_instances": 182
+  },
+  "files": [
+    {
+      "path": "history/USER-0007/m8-rat-e7131aac/Uferbund.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "199798c0f113b04e0f0db4fb6f4c9f307898d186"
+    },
+    {
+      "path": "history/USER-0007/m8-rat-e7131aac/Lieferweg.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b89d6ce19028a62d349819d7b587739546cb5751"
+    },
+    {
+      "path": "history/USER-0007/m8-rat-e7131aac/rat-stand.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90ccb4aadd3f5cbd37a5a7b8b3e27b0b39ca0c49"
+    },
+    {
+      "path": "history/USER-0007/m8-rat-e7131aac/rat-kugel.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe97d2082fed69aa10f95a7eebe799723d9aa3aa"
+    }
+  ],
+  "limits": "Testvorräte und isolierter Epochenbeleg. Keine Grafik-, Export-, Performance- oder Zielhardwarefreigabe. Die 12 und 3 Tests gehören zum ausgewiesenen Vorstand, die Händlerwege und das Licht sind ergänzend separat geprüft."
+}
