@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 502,
+  "revision": 503,
   "paused": false,
-  "intake_since_utc": "2026-12-13T12:52:31.811Z",
+  "intake_since_utc": "2026-12-13T12:56:28.059Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/pt15-wetteranzeige-20261213",
       "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
       "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
       "pr": 316,
       "checkpoint": "Nestabstand und Vorausladen aus #315 sowie Werkzeugserie und Pflug aus #310 sind in main. #316 Wetter, #317 Wildnis mit reparierter Paketprüfung und #318 Windkraft sind gesichert. 19 gezielte und 9 gemeinsame Tests bestanden. Bauplatz und Mausklick in zwei Sprachen und zwei Fenstergrößen geprüft. Native Abnahmen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:53:20.592Z",
+      "updated_at": "2026-12-13T12:56:47.984Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -7178,16 +7178,16 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "pt17-b56109cb-0e89-4e4d-8479-eb61711bf6bb",
     "last_handoff_at": "2026-12-13T12:53:20.592Z",
-    "updated_at": "2026-12-13T12:53:56.947Z",
+    "updated_at": "2026-12-13T12:56:48.142Z",
     "last_projection_revision": 501,
     "last_projection_head": "4f5d23f01148295bc94f5e6bb30fee650ad06d54",
     "last_projection_at": "2026-12-13T12:53:56.947Z",
     "last_intake": {
-      "started": "2026-12-13T12:52:31.811Z",
+      "started": "2026-12-13T12:56:28.059Z",
       "pages": 1,
       "changed": 1,
       "eligible": 0
@@ -7209,7 +7209,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-13T12:53:56.947Z",
+  "updated_at": "2026-12-13T12:56:48.142Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
