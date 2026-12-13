@@ -32,6 +32,7 @@ func _ready() -> void:
 
 func configure(rows: Array[Dictionary], source: Node) -> void:
 	places = rows
+	selected = 0
 	tracker = source
 	terrain.reset()
 	if not surface.configure(rows[0].address, source.snapshot.body_radius): return
@@ -58,13 +59,25 @@ func clear() -> void:
 	_visible_supplies.clear()
 	_hover(-1)
 
+func focus_site(index: int) -> void:
+	if index < 0 or index >= places.size(): return
+	var refit: bool = _can_found and index != selected
+	selected = index
+	# Keep the founding radius at home. Close neighbours need their own
+	# framing so the trip between the two markers is visible.
+	if refit: _fit()
+	queue_redraw()
+
+func _show_band() -> bool:
+	return _can_found and selected == 0
+
 func _fit() -> void:
 	if places.is_empty() or size.x < 1 or size.y < 1: return
 	var margin := Vector2(minf(size.x * 0.21, 92 * ui_scale), minf(size.y * 0.26, 92 * ui_scale))
 	var area: Vector2 = size - margin * 2
 	var span: float = maxf(size.x, size.y)
 	var meters_per_pixel: float = maxf(18.0 / span, maxf(_bounds.size.x / area.x, _bounds.size.y / area.y))
-	if _can_found:
+	if _show_band():
 		var outer: float = Places.Sites.MAX_SITE_DISTANCE
 		terrain.request(Vector2.ZERO, outer * 1.14 * span / minf(size.x, size.y), _sample)
 	else:
@@ -93,7 +106,15 @@ func point_at(address: Dictionary) -> Vector2:
 	return size * 0.5 + (surface.project(address) - terrain.center) * _pixels_per_meter()
 
 func _scale() -> float:
-	return clampf(minf(size.y, size.x) / 370.0, 0.54, 1.22)
+	var factor: float = clampf(minf(size.y, size.x) / 370.0, 0.54, 1.22)
+	# At most three sites. Preserve a clear gap even for a nearby contact
+	# while keeping a larger input radius and the keyboard list available.
+	for i: int in places.size():
+		var a: Vector2 = point_at(places[i].address)
+		for j: int in i:
+			var distance: float = a.distance_to(point_at(places[j].address))
+			factor = minf(factor, maxf(0.39, distance / 95.0))
+	return factor
 
 func _hit(point: Vector2) -> int:
 	var hit: int = -1
@@ -148,7 +169,7 @@ func _draw() -> void:
 			while offset < size.dot(axis):
 				draw_line(axis * offset, axis * offset + (Vector2.ONE - axis) * size, Color(Design.TEXT, 0.095))
 				offset += unit
-	if _can_found: _founding_ring(home)
+	if _show_band(): _founding_ring(home)
 	_draw_deposits()
 	_scale_and_north()
 	for row: Dictionary in places:
@@ -168,13 +189,14 @@ func _draw() -> void:
 	for pos: Vector2 in _visible_supplies:
 		occupied.append(Rect2(pos - Vector2(16, 20), Vector2(32, 32)))
 	occupied.append(Rect2(Vector2(size.x - 56, 0), Vector2(56, 66)))
+	var factor: float = _scale()
 	var order: Array = range(places.size())
 	order.erase(selected)
 	order.append(selected)
 	for index: int in order:
 		var row: Dictionary = places[index]
 		var point: Vector2 = point_at(row.address)
-		var scale_factor: float = _scale() * (1.1 if index == _hovered else 1.0)
+		var scale_factor: float = factor * (1.1 if index == _hovered else 1.0)
 		occupied.append(Rect2(point - Vector2(36, 44) * scale_factor, Vector2(72, 81) * scale_factor))
 		draw_set_transform(point, 0.0, Vector2.ONE * scale_factor)
 		_draw_site(row, index == selected)
@@ -200,15 +222,16 @@ func _founding_ring(home: Vector2) -> void:
 
 func _draw_deposits() -> void:
 	_visible_supplies.clear()
+	var factor: float = _scale()
 	var taken: Array[Vector2] = []
 	for row: Dictionary in places: taken.append(point_at(row.address))
 	for deposit: Dictionary in _deposits:
 		var pos: Vector2 = point_at(deposit.address)
 		if not Rect2(Vector2.ZERO, size).grow(-19).has_point(pos): continue
-		if taken.any(func(p: Vector2) -> bool: return p.distance_to(pos) < 52 * _scale()): continue
+		if taken.any(func(p: Vector2) -> bool: return p.distance_to(pos) < 52 * factor): continue
 		taken.append(pos)
 		_visible_supplies[pos] = deposit
-		draw_set_transform(pos, 0.0, Vector2.ONE * minf(_scale(), 1))
+		draw_set_transform(pos, 0.0, Vector2.ONE * minf(factor, 1))
 		draw_rect(Rect2(-13, 2, 27, 8), Color(Design.INK, 0.30))
 		match deposit.kind:
 			"wood":

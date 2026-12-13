@@ -130,6 +130,21 @@ class RegionalProbe extends "res://core/diagnostics/settlement_runtime_probe.gd"
 		var stock: int = tribe.village().stock.wood
 		if not await _open_region(3): return
 		_expect(not region.chart._can_found, "Founding band outlived the second settlement")
+		# Isolate the same contact before an outpost is displayed. The
+		# founding extent would obscure most of this short trade route.
+		var pair := preload("res://ui/world_map/regional_chart.gd").new()
+		add_child(pair)
+		pair.size = Vector2(640, 480)
+		var contacts: Array[Dictionary] = [region.rows[0], region.rows[2]]
+		pair.configure(contacts, atlas.tracker)
+		var wide: float = pair.terrain.radius
+		pair.focus_site(1)
+		var gap: float = pair.point_at(contacts[0].address).distance_to(pair.point_at(contacts[1].address))
+		_expect(not pair._show_band() and pair.terrain.radius < wide and gap > pair._scale() * 80, "Market route hidden behind pins")
+		pair.focus_site(0)
+		_expect(pair._show_band() and is_equal_approx(pair.terrain.radius, wide), "Home band not restored")
+		pair.clear()
+		pair.queue_free()
 		await _site_click(1)
 		_expect(region.current == 1 and region._suggested == "wood", "Regional supply shortcut is missing")
 		await _shot("aussenlager")

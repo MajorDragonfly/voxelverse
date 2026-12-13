@@ -146,7 +146,7 @@ func select(index: int) -> void:
 	current = index
 	_note = ""
 	_scroll.scroll_vertical = 0
-	chart.selected = index
+	chart.focus_site(index)
 	refresh()
 
 func feedback(key: String) -> void:
