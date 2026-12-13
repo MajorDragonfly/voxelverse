@@ -5,7 +5,7 @@ const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Icons = preload("res://ui/design/game_symbols.gd")
 var player: CharacterBody3D
-var _card := Layout.pill(Color("102f34e8"))
+var _card := Layout.pill(Color("091e30ee"))
 var _occluded := {}
 var _used: Array[Rect2] = []
 var _scale := 1.0
@@ -54,13 +54,13 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if not _can_draw(camera): return
-	_used.clear()
+	Layout.marker_obstacles(self, _used)
 	var font := get_theme_default_font()
 	var pixels := roundi(13 * Layout.text_scale(self))
 	var pointer := get_local_mouse_position()
 	for actor in _actors:
 		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or _occluded.get(actor.get_instance_id(), true): continue
-		var top: Vector3 = actor.global_position + actor.up_direction * 1.55
+		var top: Vector3 = actor.global_position + actor.up_direction * (actor.name_height + 0.14)
 		if camera.is_position_behind(top): continue
 		var center := camera.unproject_position(top) / _scale
 		var foot := camera.unproject_position(actor.global_position) / _scale
@@ -70,14 +70,15 @@ func _draw() -> void:
 		var percent := clampi(roundi(100.0 * actor.current_health / maxf(actor.maximum_health, 1.0)), 0, 100)
 		var name_text: String = member.name
 		var detail := Text.text("LIVING_GUARDIAN" if actor.personality == "guardian" else "LIVING_SCOUT") + " · %d %%" % percent if hover else ""
-		var width := minf(216.0, maxf(font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 34, font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 20))
+		var width := minf(216.0, maxf(font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + pixels + 24, font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 20))
 		var height := (pixels + 11.0) + (pixels + 5.0 if hover else 0.0)
-		var rect := Rect2((center - Vector2(width * 0.5, height)).round(), Vector2(ceilf(width), height))
-		if not Rect2(Vector2(5, 5), size - Vector2(10, 10)).encloses(rect): continue
-		if _used.any(func(other: Rect2) -> bool: return other.grow(3).intersects(rect)): continue
+		var rect := _placement(center, Vector2(ceilf(width), height))
+		if not rect.has_area(): continue
 		_used.append(rect)
 		var tone := Color("fbad87") if percent < 45 else Layout.MINT if actor.personality == "guardian" else Color("ffdb88")
 		draw_style_box(_card, rect)
+		var base := Vector2(rect.get_center().x, rect.end.y)
+		draw_colored_polygon(PackedVector2Array([base + Vector2(-4, 0), base + Vector2(4, 0), base + Vector2(0, 5)]), tone)
 		draw_texture_rect(Icons.texture("creature", tone, 32), Rect2(rect.position + Vector2(7, 5), Vector2.ONE * (pixels + 1)), false)
 		var baseline := rect.position + Vector2(pixels + 13, roundf((pixels + 11 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))
 		draw_string(font, baseline, name_text, HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - pixels - 19, pixels, Color("f6fff4"))
@@ -86,3 +87,18 @@ func _draw() -> void:
 		if percent < 100:
 			var start := Vector2(rect.position.x + 7, rect.end.y - 2)
 			draw_line(start, start + Vector2((rect.size.x - 14) * percent / 100.0, 0), tone, 2.0)
+
+func _placement(anchor: Vector2, dimensions: Vector2) -> Rect2:
+	var frame := Rect2(Vector2(5, 5), size - Vector2(10, 10))
+	var plate := Rect2((anchor - Vector2(dimensions.x * 0.5, dimensions.y)).round(), dimensions)
+	# Keep the marker aligned with its companion. Move it up only far
+	# enough to clear overlapping controls. Never detach it across the HUD.
+	for attempt in 3:
+		if not frame.encloses(plate) or anchor.y - plate.end.y > 48.0: break
+		var bottom := plate.end.y
+		for other in _used:
+			if other.grow(3).intersects(plate):
+				bottom = minf(bottom, floorf(other.position.y) - 8.0)
+		if bottom == plate.end.y: return plate
+		plate.position.y = bottom - dimensions.y
+	return Rect2()

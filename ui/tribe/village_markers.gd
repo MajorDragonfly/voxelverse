@@ -1,13 +1,13 @@
 extends Control
 ## One screen-space pass. Uses the simulation's route and actual warehouse
 ## receipts. Never calculates paths, moves residents or accepts clicks.
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
-const Symbols = preload("res://ui/design/game_symbols.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
 const DURATION := 2.4
 const RECEIPT_DURATION := 1.65
-const INK := Color("102f34e8")
+const INK := Color("0a2132e8")
 const PAPER := Color("f6fff4")
 var controller: Node
 var route_ids: Array[String] = []
@@ -30,7 +30,7 @@ func _ready() -> void:
 	_highlight.border_color = Layout.MINT
 	_card.set_corner_radius_all(9)
 	_card.set_border_width_all(1)
-	_card.border_color = Color("9cd9b470")
+	_card.border_color = Color("93bece70")
 	controller.order_resolved.connect(_on_order)
 	controller.community_event.connect(_on_community)
 
@@ -81,7 +81,7 @@ func order_at(point: Vector2) -> String:
 func _draw() -> void:
 	_hotspots.clear()
 	if not is_instance_valid(_camera) or not controller._active or not is_instance_valid(controller._visuals): return
-	_used.clear()
+	Layout.marker_obstacles(self, _used)
 	if feedback_time > 0.0:
 		for id in route_ids: _route(id)
 	var receipt_y := 0.0
@@ -98,7 +98,20 @@ func _draw() -> void:
 		var location := _at(point)
 		var icon: String = label.get_meta("map_icon", "")
 		var tone: Color = Layout.RESOURCE_COLORS.get(icon, label.modulate)
-		_tag(location - Vector2(0, 19), label.text, icon, tone, false, icon in ["wood", "stone", "food"])
+		var deposit := icon in ["wood", "stone", "food"]
+		# The 3D label anchor already includes clearance. A second 19 px
+		# offset detached the label at close zoom and hid the way back.
+		var tag := location - Vector2(0, 20 if deposit else 30)
+		_tag(tag, label.text, icon, tone, false, deposit)
+		if deposit and _hotspots.has(icon):
+			var actual: Rect2 = _hotspots[icon]
+			var center := actual.get_center() / _scale
+			var edge := actual.size * 0.5 / _scale
+			var aim := location + Vector2(0, 18)
+			var direction := (aim - center).normalized()
+			var base := center + direction / maxf(absf(direction.x) / edge.x, absf(direction.y) / edge.y)
+			var wing := direction.orthogonal() * 4
+			draw_colored_polygon(PackedVector2Array([base - wing, base + wing, base + direction * 5]), tone)
 	if not _hotspots.is_empty() and get_viewport().gui_get_hovered_control() == null:
 		var action := order_at(get_viewport().get_mouse_position())
 		if not action.is_empty():
@@ -117,7 +130,12 @@ func _draw() -> void:
 		if not hover and (id not in controller.selected or controller.selected.size() > 3 or actor == controller.player): continue
 		var member: Dictionary = controller.member_record(id)
 		if member.is_empty(): continue
-		_tag(_at(actor.global_position + actor.up_direction * 1.9) - Vector2(0, 12), member.name, "", Layout.MINT, true)
+		var clearance: float = actor.name_height if actor != controller.player else 2.1
+		var point := _at(actor.global_position + actor.up_direction * clearance)
+		# A crest or ears can project towards the top edge in the tactical
+		# view. Account for the body's forward extent as well as its height.
+		var reach := absf(_at(actor.global_position + actor.global_basis.z * 0.87).y - pos.y)
+		_tag(point - Vector2(0, 12 + reach), member.name, "", Layout.MINT, true)
 
 func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bool = false, hotspot: bool = false) -> void:
 	var font: Font = get_theme_default_font()
@@ -126,18 +144,41 @@ func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bo
 	var left: int = extent + 5 if extent else 0
 	var length: float = font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
 	var area := Vector2(ceilf(length) + left + 16, pixels + (8 if small else 12))
-	var rect := Rect2((center - area * 0.5).round(), area)
-	if not Rect2(Vector2.ZERO, get_viewport_rect().size / _scale).intersects(rect): return
-	for taken in _used:
-		if taken.intersects(rect.grow(2.0)): return
+	var rect := _place_tag(Rect2((center - area * 0.5).round(), area), hotspot)
+	if not rect.has_area(): return
 	_used.append(rect)
 	if hotspot: _hotspots[icon] = Rect2(rect.position * _scale, rect.size * _scale)
 	draw_style_box(_card, rect)
 	if extent:
-		var sprite := Symbols.texture(icon, tint, extent * 2)
+		var sprite := Icons.icon(icon, extent * 2, tint)
 		draw_texture_rect(sprite, Rect2(rect.position + Vector2(8, 4), Vector2.ONE * extent), false)
 	var baseline: float = roundf(rect.get_center().y + (font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5)
 	draw_string(font, Vector2(rect.position.x + left + 8, baseline), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, tint if small or icon == "tribe" else PAPER)
+
+func _place_tag(wanted: Rect2, interactive: bool) -> Rect2:
+	var screen := Rect2(Vector2.ZERO, get_viewport_rect().size / _scale).grow(-4.0)
+	if not screen.has_point(wanted.get_center() + Vector2(0, 36 if interactive else 0)): return Rect2()
+	# Preserve the nearest label first. Flank a deposit if its normal
+	# nameplate would be under a dock. Hidden labels never receive clicks.
+	var side := wanted.size.x * 0.5 + 33.0
+	for i in (7 if interactive else 1):
+		var rect := wanted
+		match i:
+			1: rect.position.y += 14.0
+			2: rect.position += Vector2(side, 40.0)
+			3: rect.position += Vector2(-side, 40.0)
+			4: rect.position += Vector2(side, 72.0)
+			5: rect.position += Vector2(-side, 72.0)
+			6: rect.position.y += 96.0
+		if not screen.encloses(rect): continue
+		var fits := true
+		var reserve := rect.grow(5.0)
+		for taken in _used:
+			if taken.intersects(reserve):
+				fits = false
+				break
+		if fits: return rect
+	return Rect2()
 
 func _route(id: String) -> void:
 	var actor: CharacterBody3D = controller.actors.get(id)

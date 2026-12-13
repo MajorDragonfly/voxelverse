@@ -695,14 +695,16 @@ func create_slot(title: String, seed_value: int = 0, surface_mode: String = Surf
 			return ""
 		seed_value = guidance.EXPEDITION_SEED
 	# Validate against a fresh starter context before changing the live campaign.
-	var initial_creature: Dictionary = PlayerBlueprint.create_default()
+	var initial_creature: Dictionary = {}
+	var templates = preload("res://assembly/exchange/creature_start_templates.gd")
 	if not creature_template.is_empty():
-		var templates = preload("res://assembly/exchange/creature_start_templates.gd")
-		var prepared: Dictionary = templates.prepare(creature_template, initial_creature)
+		var prepared: Dictionary = templates.prepare(creature_template, PlayerBlueprint.create_default())
 		if not prepared.ok or surface_mode != Surface.Cube.MODE:
 			_report_failure(TranslationServer.translate("BP_ERROR_START"))
 			return ""
 		initial_creature = prepared.blueprint
+	elif surface_mode == Surface.Cube.MODE:
+		initial_creature = templates.standard_form()
 	if DirAccess.make_dir_recursive_absolute(SLOT_DIRECTORY) != OK:
 		_report_failure("Der Ordner für Spielstände konnte nicht angelegt werden.")
 		return ""

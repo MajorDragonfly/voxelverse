@@ -3,9 +3,10 @@ extends "res://ui/hud_presentation.gd"
 const Style = preload("res://ui/progression_style.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Design = preload("res://ui/design/design_system.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
-const ITEMS := [["HealthBar", "health", "HUD_HEALTH", Color("ff897e")],
-	["HungerBar", "diet_plant", "HUD_FOOD", Color("ffcb73")],
+const ITEMS := [["HealthBar", "health", "HUD_HEALTH", Color("ff7668")],
+	["HungerBar", "diet_plant", "HUD_FOOD", Color("a7db65")],
 	["ThirstBar", "thirst", "HUD_THIRST", Color("71d5ff")]]
 var _vitals: Dictionary = {}
 var _panel: PanelContainer
@@ -37,7 +38,10 @@ func _process(delta: float) -> void:
 		row.bar.value = source.value
 		var low := source.value <= source.max_value * 0.25
 		critical = critical or low
-		row.value.text = ("! " if low else "") + "%d/%d" % [roundi(source.value), roundi(source.max_value)]
+		var current := Vector2i(roundi(source.value), roundi(source.max_value))
+		if row.shown != current or row.low != low:
+			row.shown = current
+			row.value.text = ("! " if low else "") + "%d/%d" % [current.x, current.y]
 		if row.low != low:
 			row.low = low
 			row.value.add_theme_color_override("font_color", Design.DANGER if low else Design.TEXT)
@@ -60,6 +64,12 @@ func _style_status_panel() -> void:
 	original.hide()
 	_panel = PanelContainer.new()
 	_panel.name = "CompactVitals"
+	_panel.add_to_group(&"hud_world_mask")
+	# Translation and larger glyphs can resize a row after the viewport
+	# notification. Keep the two outside edges fixed during that reflow.
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_panel.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_theme_stylebox_override("panel", Layout.surface())
 	_hud.add_child(_panel)
@@ -72,7 +82,7 @@ func _style_status_panel() -> void:
 		column.add_child(row)
 		var icon := TextureRect.new()
 		icon.name = "VitalIcon_" + item[1]
-		icon.texture = Symbols.texture(item[1], item[3])
+		icon.texture = Icons.icon({"diet_plant":"food", "thirst":"water"}.get(item[1], item[1]), 18)
 		icon.tooltip_text = tr(item[2])
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -87,17 +97,22 @@ func _style_status_panel() -> void:
 		bar.show_percentage = false
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		bar.custom_minimum_size = Vector2(38, 8)
+		bar.custom_minimum_size = Vector2(38, 9)
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bar.add_theme_stylebox_override("background", Layout.pill(Color("081d24")))
-		bar.add_theme_stylebox_override("fill", Layout.pill(item[3]))
+		var ink := Layout.pill(item[3])
+		ink.set_corner_radius_all(2)
+		ink.border_width_top = 1
+		ink.border_width_bottom = 2
+		ink.border_color = item[3].darkened(0.18)
+		bar.add_theme_stylebox_override("fill", ink)
 		row.add_child(bar)
 		var value := Style.label("", 12)
 		value.autowrap_mode = TextServer.AUTOWRAP_OFF
 		value.custom_minimum_size.x = 58
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(value)
-		_vitals[item[0]] = {"source": original.get_node(item[0]), "bar": bar, "value": value, "low": false}
+		_vitals[item[0]] = {"source": original.get_node(item[0]), "bar": bar, "value": value, "low": false, "shown": Vector2i(-1, -1)}
 	_process(1.0)
 
 func vitals_reserved_height() -> float:

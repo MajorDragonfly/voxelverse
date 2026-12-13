@@ -88,6 +88,7 @@ func _exit_tree() -> void:
 
 func _build() -> void:
 	_hud = Label.new()
+	_hud.add_to_group(&"hud_world_mask")
 	_hud.text = Text.text("HOME_HUD")
 	_hud.set_meta("home_font_size", 14)
 	_hud.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

@@ -67,17 +67,21 @@ void sky() {
 		if (atmosphere_present && clouds_enabled && elevation > 0.015) {
 			// Flatten at the horizon in the body's frame. One field supplies
 			// the silhouette, pale edge and softly shaded base of each cloud.
-			vec3 p = ray * 7.5 + radial_up * (elevation * 12.0) + cloud_offset;
+			vec3 p = ray * 6.3 + radial_up * (elevation * 10.5) + cloud_offset;
 			float field = clouds(p);
 			float threshold = mix(0.615, 0.355, cloud_cover);
 			float fringe = field - threshold;
-			float opacity = smoothstep(-0.026, 0.082, fringe) * smoothstep(0.015, 0.105, elevation);
+			float opacity = smoothstep(-0.011, 0.037, fringe) * smoothstep(0.015, 0.105, elevation);
 			opacity *= smoothstep(0.0, 0.08, cloud_cover);
-			vec3 shade = mix(night_cloud_color, horizon_color * 0.74, daylight);
+			vec3 shade = mix(night_cloud_color, mix(horizon_color, zenith_color, 0.28) * 0.87, daylight);
 			vec3 lit = mix(shade, mix(vec3(1.18),sunlight_color,sunset*0.65), daylight);
-			float sunlit = smoothstep(-0.015, 0.24, fringe + elevation * 0.10);
+			// Broad, stepped cloud faces with a sunward rim. Use the same
+			// density sample at every detail level, including low settings.
+			float tone = fringe + elevation * 0.095 + sun_dot * 0.032;
+			float sunlit = smoothstep(0.035, 0.065, tone) * 0.47
+				+ smoothstep(0.107, 0.143, tone) * 0.53;
 			float rim = 1.0 - smoothstep(0.0, 0.065, abs(fringe - 0.032));
-			vec3 cloud_color = mix(shade, lit, max(sunlit, rim * 0.37));
+			vec3 cloud_color = mix(shade, lit, max(sunlit, rim * (0.32 + sun_dot * 0.26)));
 			cloud_color += sunlight_color * pow(sun_dot,16.0) * 0.22 * daylight;
 			color = mix(color,cloud_color,opacity*0.95);
 		}

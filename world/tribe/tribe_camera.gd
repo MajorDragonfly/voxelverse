@@ -2,7 +2,8 @@ extends RefCounted
 ## Local view state only. Camera movement never moves a resident or a save address.
 const Space = preload("res://world/surface/gameplay_space.gd")
 const RANGE: float = 128.0
-const DEFAULT_ZOOM: float = 21.0
+const DEFAULT_ZOOM: float = 18.5
+const DEFAULT_YAW: float = 23.0
 const MIN_ZOOM: float = 12.0
 const MAX_ZOOM: float = 72.0
 const MIN_TILT: float = 3.0
@@ -15,7 +16,7 @@ const MOTION := ["move_forward", "move_back", "move_left", "move_right",
 	"tribe_turn_left", "tribe_turn_right", "tribe_tilt_up", "tribe_tilt_down"]
 var controller: Node
 var surface: RefCounted
-var yaw: float = 0.0
+var yaw: float = DEFAULT_YAW
 var tilt: float = 55.0
 var current_zoom: float = DEFAULT_ZOOM
 var orbiting: bool = false
@@ -178,7 +179,7 @@ func focus_selection() -> void:
 		update_camera()
 
 func reset_view() -> void:
-	yaw = 0.0
+	yaw = DEFAULT_YAW
 	tilt = float(_preferences.tribe_camera.tilt)
 	controller._zoom = DEFAULT_ZOOM
 	current_zoom = DEFAULT_ZOOM
@@ -243,7 +244,7 @@ func update_camera() -> void:
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE if perspective else Camera3D.PROJECTION_ORTHOGONAL
 	if perspective:
 		camera.fov = rad_to_deg(2.0 * atan(current_zoom * 0.5 / maxf(aim.distance_to(eye), 1.0)))
-	camera.v_offset = 0.0 if perspective else -current_zoom * 0.118
+	camera.v_offset = 0.0 if perspective else -current_zoom * 0.073
 	camera.global_position = eye
 	_orient_camera(camera, aim, frame.y)
 	# The orthographic lens at the 25-degree boundary can put its lower edge

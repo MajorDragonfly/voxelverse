@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
@@ -129,7 +130,7 @@ func _build() -> void:
 	entry = _local_button("TRIBE_AGE_ENTRY")
 	entry.name = "TribalAgeEntry"
 	Layout.action(entry, 36, 15)
-	entry.icon = Symbols.texture("tribe", Layout.MINT, 20)
+	entry.icon = Icons.icon("tribe", 20)
 	add_child(entry)
 	entry.pressed.connect(open_confirmation)
 	_top_bar = PanelContainer.new()
@@ -168,7 +169,7 @@ func _build() -> void:
 	for kind: String in Economy.Resources.IDS:
 		var item := HBoxContainer.new()
 		item.add_theme_constant_override("separation", 4)
-		item.add_child(Symbols.view({"tool": "tools"}.get(kind, kind), 20, Layout.RESOURCE_COLORS.get(kind, Layout.MINT)))
+		item.add_child(Icons.view({"tool": "tools"}.get(kind, kind), 20, Layout.RESOURCE_COLORS.get(kind, Layout.MINT)))
 		_stock_items.add_child(item)
 		var amount := Style.label("", 14, Style.TEXT)
 		amount.name = "Stock_" + kind
@@ -390,37 +391,54 @@ func _build() -> void:
 	_compact_controls(_hud)
 	for kind: String in Layout.RESOURCE_COLORS:
 		var action: Button = _buttons[kind]
-		action.icon = Symbols.texture(ORDER_SYMBOLS[kind], Layout.RESOURCE_COLORS[kind], 48)
+		action.icon = Icons.icon(ORDER_SYMBOLS[kind], 48, Layout.RESOURCE_COLORS[kind])
 		action.add_theme_constant_override("icon_max_width", 24)
 		action.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		action.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		action.custom_minimum_size.y = 56
 		action.add_theme_constant_override("v_separation", 1)
 	_shade = ColorRect.new()
-	_shade.color = Color(Design.INK, 0.78)
+	_shade.color = Color("101f32")
 	_shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_shade)
+	var scene := preload("res://ui/tribe/founding_scene.gd").new()
+	_shade.add_child(scene)
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_center = CenterContainer.new()
 	_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_shade.add_child(_center)
 	_dialog = PanelContainer.new()
 	_dialog.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_dialog.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Style.SOCIAL, 28))
+	_dialog.add_theme_stylebox_override("panel", Style.box(Color("081927f2"), Color("57747b"), 28))
 	_center.add_child(_dialog)
 	var content := Style.column(_dialog, 12)
-	content.add_child(_local_label("TRIBE_AGE_TITLE", 30, Style.SOCIAL))
+	var title := _local_label("TRIBE_AGE_TITLE", 28, Color("ffcb76"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(title)
 	_dialog_scroll = ScrollContainer.new()
 	_dialog_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(_dialog_scroll)
 	_dialog_content = Style.column(_dialog_scroll, 0)
-	_detail = Style.label("", 19)
+	_detail = Style.label("", 18, Color("dce9e9"))
 	_dialog_content.add_child(_detail)
 	confirm = _local_button("TRIBE_AGE_CONFIRM")
 	confirm.name = "ConfirmTribalAge"
+	confirm.icon = Icons.icon("tribe", 24)
+	confirm.add_theme_color_override("icon_normal_color", Color("344051"))
+	confirm.add_theme_color_override("icon_focus_color", Color("344051"))
+	confirm.add_theme_color_override("icon_hover_color", Color("344051"))
+	confirm.add_theme_stylebox_override("normal", Style.box(Color("ffc76c"), Color("f6ae57"), 10))
+	confirm.add_theme_stylebox_override("hover", Style.box(Color("ffe39d"), Color("ffe6aa"), 10))
+	confirm.add_theme_stylebox_override("pressed", Style.box(Color("edac55"), Color("ffd181"), 10))
+	confirm.add_theme_stylebox_override("focus", Style.box(Color.TRANSPARENT, Color("fff7de"), 10))
+	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
+		confirm.add_theme_color_override(state, Color("152737"))
 	content.add_child(confirm)
 	confirm.pressed.connect(_confirm)
 	cancel = _local_button("TRIBE_AGE_CANCEL")
 	cancel.name = "CancelTribalAge"
+	cancel.add_theme_stylebox_override("normal", Style.box(Color("163043"), Color("4a727b"), 10))
+	cancel.add_theme_stylebox_override("hover", Style.box(Color("275365"), Color("71b1ba"), 10))
 	content.add_child(cancel)
 	cancel.pressed.connect(cancel_confirmation)
 	_selection = Panel.new()
@@ -448,6 +466,11 @@ func _layout() -> void:
 	var minimap := get_tree().get_first_node_in_group(&"minimap_hud")
 	var reserve: float = minimap.reserved_width() if minimap != null else 0.0
 	var hud_width: float = minf(660.0, maxf(viewport_size.x - 36 - reserve, 280.0))
+	# Reserve a whole line for the action heading or resident name. Decide from
+	# the available width, independent of the current translation's minimum size.
+	var short_selection := hud_width < 390.0 * font_scale
+	_select_all.text = Text.text("TRIBE_SELECT_ALL_SHORT" if short_selection else "TRIBE_SELECT_ALL")
+	_select_all.tooltip_text = ("0   " if _quick.visible else "") + Text.text("TRIBE_SELECT_ALL") if short_selection or _quick.visible else ""
 	# Resident captions must wrap against this layout's responsive width.
 	# Using the previous HUD width in refresh() changes their row height on
 	# the next village tick, moving an action after it was scrolled into view.
@@ -641,7 +664,6 @@ func refresh() -> void:
 		# synchronously when expanded instead of rebuilding five times a second.
 		_resident_detail.refresh(data, controller.selected, controller.actors)
 		_quick.refresh(data)
-		_select_all.tooltip_text = "0   " + Text.text("TRIBE_SELECT_ALL")
 		_compact_title.text = _resident_name.text if _resident_detail.visible else "%d / %d  ·  %s" % [controller.selected.size(), data.members.size(), Text.text("TRIBE_ACTIONS_TITLE")]
 		_compact_title.tooltip_text = _resident_activity.text if _resident_detail.visible else ""
 		if controller.gathering_pending:
@@ -651,7 +673,6 @@ func refresh() -> void:
 			_compact_title.tooltip_text = _feedback.result.text
 		_layout()
 		return
-	_select_all.tooltip_text = ""
 	_compact_title.text = Text.text("TRIBE_ACTIONS_TITLE")
 	_compact_title.tooltip_text = ""
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)

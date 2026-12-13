@@ -84,7 +84,10 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 		"mouth", "head":
 			root.set_meta("part_articulation", MouthGeometry.articulation(id, revision))
 			if revision == 2:
-				var surfaces: Array[ArrayMesh] = MouthGeometry.SurfaceV2.meshes(id, skin, accent, horn, Blueprint.get_part_shape(placement), float(root.get_meta("creature_part_side", 1.0)))
+				var coat := Surface.coat_strength(blueprint) if id == "mouth_grazer" else 0.0
+				var muzzle := skin.lerp(SkinStyle.color(blueprint, "belly_color", skin.lightened(0.4)), 0.95 * coat)
+				var surfaces: Array[ArrayMesh] = MouthGeometry.SurfaceV2.meshes(id, muzzle, accent, horn,
+						Blueprint.get_part_shape(placement), float(root.get_meta("creature_part_side", 1.0)), coat)
 				for index in range(surfaces.size()):
 					var surface := MeshInstance3D.new()
 					surface.name = "UpperJawSurface" if index == 0 else "LowerJawSurface"
@@ -113,7 +116,27 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 					for index in range(4):
 						_cone(root, "Tooth%d" % index, Vector3(float(index) * 0.13 - 0.195, -0.035, -0.28), Vector3(float(index) * 0.13 - 0.195, -0.16, -0.29), 0.075, horn)
 		"tail":
+			var coat := Surface.coat_strength(blueprint) if id == "tail_balance" else 0.0
+			var shape := Blueprint.get_part_shape(placement)
+			var brush := smoothstep(1.0, 1.8, shape.x / shape.z) * coat
 			for piece: Dictionary in TailGeometry.recipe(id, skin, accent, horn, revision):
+				if piece.name == "TailPoint" and brush > 0.0:
+					piece.color = skin.lerp(SkinStyle.color(blueprint, "belly_color", horn), coat)
+					piece.width *= 1.0 + brush * 0.7
+				if piece.name == "TailTip" and brush > 0.0:
+					# A wide fur brush tapers on both ends. Retain the three
+					# original parts and the same socket, hit grid and joint.
+					var start := _point(root, piece.start)
+					var end := _point(root, piece.end)
+					var tuft := MeshInstance3D.new()
+					tuft.name = piece.name
+					tuft.position = (start + end) * 0.5
+					tuft.quaternion = Quaternion(Vector3.BACK, (end - start).normalized())
+					var width: float = piece.width * minf(shape.x, shape.z) * (1.0 + brush * 1.40)
+					tuft.mesh = Surface.Voxels.primitive(Vector3(width, width, start.distance_to(end) + 0.12 * shape.z))
+					tuft.material_override = Surface.material(skin.lerp(horn, brush * 0.10), true, blueprint)
+					root.add_child(tuft)
+					continue
 				match piece.kind:
 					"bone": _bone(root, piece.name, piece.start, piece.end, piece.width, piece.color, piece.skin)
 					"cone": _cone(root, piece.name, piece.start, piece.end, piece.width, piece.color)

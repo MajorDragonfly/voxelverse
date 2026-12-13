@@ -40,6 +40,27 @@ func _init() -> void:
 	_piece(Vector3(-0.49, 0.70, 0.08), Vector3(0.65, 0.04, 0.80), DYE)
 	_piece(Vector3(-0.49, 0.53, 0.46), Vector3(0.65, 0.34, 0.04), DYE)
 	_piece(Vector3(-0.49, 0.40, 0.46), Vector3(0.67, 0.05, 0.05), LINEN)
+	# A dyed mat, two tall standards and a carved sun in the gable
+	# distinguish the community workbench from loose supplies.
+	for i in range(-5, 6):
+		var x := i * 0.31
+		_piece(Vector3(x, 0.04, 0.24), Vector3(0.31, 0.07, 1.77), BEAM if i % 2 else BEAM.darkened(0.16))
+		_piece(Vector3(x, 0.09, 0.64), Vector3(0.31, 0.035, 0.72), DYE if absi(i) != 4 else REED)
+		_piece(Vector3(x, 0.12, 0.95), Vector3(0.15, 0.03, 0.14), LINEN)
+	for side in [-1, 1]:
+		var x: float = side * 1.81
+		_piece(Vector3(x, 1.65, -0.54), Vector3(0.12, 3.32, 0.12), TIMBER)
+		_piece(Vector3(x, 3.35, -0.54), Vector3(0.19, 0.19, 0.19), REED)
+		for j in 5:
+			var offset: float = x + side * (0.17 + j * 0.225)
+			var height := 0.75 - j * 0.09
+			_piece(Vector3(offset, 3.16 - 0.5 * height - j * 0.068, -0.54 + 0.10 * sin(j * 1.65)),
+				Vector3(0.24, height, 0.14), LINEN if j == 1 else DYE)
+		_piece(Vector3(x, 0.22, -0.54), Vector3(0.36, 0.42, 0.36), Color("705040"))
+		_piece(Vector3(x, 0.40, -0.54), Vector3(0.27, 0.15, 0.27), REED)
+	_piece(Vector3(0, 2.09, 0.52), Vector3(0.55, 0.55, 0.14), DYE, 0, PI / 4.0)
+	_piece(Vector3(0, 2.11, 0.61), Vector3(0.32, 0.32, 0.13), LINEN, 0, PI / 4.0)
+	_piece(Vector3(0, 2.11, 0.69), Vector3(0.17, 0.17, 0.10), REED)
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true

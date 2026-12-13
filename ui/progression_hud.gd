@@ -1,5 +1,6 @@
 extends Node
 
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const SkillTree = preload("res://ui/behavior_skill_tree.gd")
 const Style = preload("res://ui/progression_style.gd")
@@ -43,7 +44,7 @@ func _install() -> void:
 	var dock := PanelContainer.new()
 	dock.name = "ProgressionDock"
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dock.add_theme_stylebox_override("panel", Layout.surface(5))
+	dock.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_hud.add_child(dock)
 	var column := Style.column(dock, 6)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -100,7 +101,7 @@ func _install() -> void:
 		_shortcut_buttons[entry[0]] = button
 		button.name = entry[1]
 		Layout.action(button, 33, 13)
-		button.icon = GameSymbols.texture(entry[3], Layout.MINT if entry[3] == "development" else Color("ffd481"), 19)
+		button.icon = Icons.icon("creature" if entry[3] == "development" else "journal", 19)
 		button.add_theme_constant_override("h_separation", 6)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(entry[2])

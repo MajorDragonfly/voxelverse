@@ -3623,6 +3623,11 @@
       "en": "Select all"
     },
     {
+      "key": "TRIBE_SELECT_ALL_SHORT",
+      "de": "Alle",
+      "en": "All"
+    },
+    {
       "key": "TRIBE_PROFESSION_LABEL",
       "de": "Beruf für die Auswahl:",
       "en": "Profession for selection:"
@@ -8164,13 +8169,13 @@
     },
     {
       "key": "BP_FAVORITE_ADD",
-      "de": "☆ Als Favorit merken",
-      "en": "☆ Add to favorites"
+      "de": "Als Favorit merken",
+      "en": "Add to favorites"
     },
     {
       "key": "BP_FAVORITE_REMOVE",
-      "de": "★ Favorit entfernen",
-      "en": "★ Remove favorite"
+      "de": "Favorit entfernen",
+      "en": "Remove favorite"
     },
     {
       "key": "BP_FAVORITE_TOOLTIP",
@@ -8994,8 +8999,8 @@
     },
     {
       "key": "GUIDE_HINT_TRIBE_CAMERA",
-      "de": "Bewege die Ansicht mit {forward}/{left}/{back}/{right}.",
-      "en": "Move the view with {forward}/{left}/{back}/{right}."
+      "de": "Kamera mit {forward}/{left}/{back}/{right} bewegen.",
+      "en": "Use {forward}/{left}/{back}/{right} to move the camera."
     },
     {
       "key": "GUIDE_DETAIL_TRIBE_CAMERA",

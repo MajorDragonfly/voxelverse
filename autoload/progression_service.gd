@@ -55,6 +55,9 @@ func reset_for_new_game() -> void:
 	_encounters.reset()
 	_research = Research.defaults()
 	_ensure_starter_parts()
+	# The campaign body already wears walker legs. Make them removable
+	# and reusable in the editor on a fresh start. Imports keep their ledger.
+	unlocked_parts["legs_walker"] = {"reason": "Starter part", "order": unlocked_parts.size()}
 	discovery_points_changed.emit(discovery_points)
 	behavior_changed.emit()
 	research_changed.emit()

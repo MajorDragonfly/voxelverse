@@ -167,9 +167,10 @@ func _frame_camera() -> void:
 	var direction := Vector3(sin(_angle), ORBIT_ELEVATION, cos(_angle)).normalized()
 	# Fit the whole yaw orbit: dragging changes direction, never the zoom.
 	var distance: float = _orbit_fit_distance(aspect, tangent) * 1.12 * _zoom
-	_camera.position = _center + direction * distance
 	_camera.far = maxf(distance + _radius * 4.0, 100.0)
-	_camera.look_at(_center)
+	# A responsive layout can resize the viewport while its camera is
+	# between parents. Fit in local space even during that notification.
+	_camera.transform = Transform3D(Basis.IDENTITY, _center + direction * distance).looking_at(_center)
 	if is_instance_valid(_model) and is_visible_in_tree():
 		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 

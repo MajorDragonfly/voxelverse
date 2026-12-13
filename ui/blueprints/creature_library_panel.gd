@@ -28,6 +28,10 @@ var _header_title: Label
 var _tools: HFlowContainer
 var _side: VBoxContainer
 var _detail: VBoxContainer
+var _inspection: HBoxContainer
+var _portrait: PanelContainer
+var _contact: MeshInstance3D
+var _decision: BoxContainer
 var _list: VBoxContainer
 var _preview: Preview
 var _name: Label
@@ -173,11 +177,16 @@ func _ready() -> void:
 	_detail.add_theme_constant_override("separation", 12)
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(_detail)
+	_inspection = HBoxContainer.new()
+	_inspection.add_theme_constant_override("separation", 20)
+	_inspection.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_detail.add_child(_inspection)
 	var details_scroll := ScrollContainer.new()
+	details_scroll.name = "TemplateDetailsScroll"
 	details_scroll.follow_focus = true
-	details_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	details_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_detail.add_child(details_scroll)
+	_inspection.add_child(details_scroll)
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 12)
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -188,28 +197,32 @@ func _ready() -> void:
 	_preview = Preview.new()
 	_preview.name = "TemplatePreview"
 	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var portrait_frame := PanelContainer.new()
-	portrait_frame.name = "TemplatePortraitFrame"
-	portrait_frame.add_theme_stylebox_override("panel", Design.box(Design.INK, Design.EDGE, 2))
-	details.add_child(portrait_frame)
-	portrait_frame.add_child(_preview)
-	for child in _preview.viewport.get_children():
-		if child is WorldEnvironment: child.environment.background_color = Design.INK
+	_portrait = PanelContainer.new()
+	_portrait.name = "TemplatePortraitFrame"
+	_portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_portrait.add_theme_stylebox_override("panel", Design.box(Design.INK, Design.EDGE, 2))
+	details.add_child(_portrait)
+	_portrait.add_child(_preview)
+	_light_portrait()
 	_origin = Style.paragraph(details, "", 18)
 	_origin.name = "TemplateOrigin"
 	_requirements = Style.paragraph(details, "", 20)
 	_requirements.name = "TemplateRequirements"
 	_comparison = Style.paragraph(details, "", 18)
 	_comparison.name = "TemplateComparison"
-	# Restrictions and changes are visible before the large preview/provenance.
+	# Keep the name and any missing parts above the portrait on narrow screens.
 	details.move_child(_requirements, 1)
-	details.move_child(_comparison, 2)
+	details.move_child(_comparison, 3)
 	_selection_notice = Style.paragraph(_detail, "", 18)
 	_selection_notice.name = "TemplateSelectionNotice"
 	_selection_notice.hide()
-	_favorite = _button(_detail, "BP_FAVORITE_ADD", _toggle_favorite, "ToggleTemplateFavorite")
+	_decision = BoxContainer.new()
+	_decision.add_theme_constant_override("separation", 12)
+	_detail.add_child(_decision)
+	_favorite = _button(_decision, "BP_FAVORITE_ADD", _toggle_favorite, "ToggleTemplateFavorite")
 	_favorite.toggle_mode = true
-	_use = _button(_detail, "BP_USE", _choose, "UseBlueprint", true)
+	_use = _button(_decision, "BP_USE", _choose, "UseBlueprint", true)
+	_use.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_file = FileDialog.new()
 	_file.name = "BlueprintFileDialog"
 	_file.access = FileDialog.ACCESS_FILESYSTEM
@@ -314,7 +327,7 @@ func _entry_before(a: Dictionary, b: Dictionary) -> bool:
 func _current_for_comparison() -> Dictionary:
 	if compare_current.is_valid(): return compare_current.call().duplicate(true)
 	if capture_current.is_valid(): return capture_current.call().duplicate(true)
-	if start_mode and _start_baseline.is_empty(): _start_baseline = Package.Creature.create_default()
+	if start_mode and _start_baseline.is_empty(): _start_baseline = Starter.standard_form()
 	return _start_baseline.duplicate(true) if start_mode else {}
 
 
@@ -346,6 +359,7 @@ func _refresh_details() -> void:
 	var entry: Dictionary = _entry()
 	_refresh_favorite()
 	_can_use = false
+	_contact.hide()
 	_use.disabled = true
 	_export.disabled = entry.is_empty()
 	_remove.disabled = entry.is_empty() or entry.get("builtin", true)
@@ -373,7 +387,12 @@ func _refresh_details() -> void:
 		_preview_blueprint = checked.preview.duplicate(true)
 		_preview.show_blueprint(checked.preview)
 		_preview._angle = -2.55
+		_preview._zoom = 0.93
 		_preview._frame_camera()
+	var bounds := _preview._bounds
+	_contact.position = Vector3(bounds.get_center().x, bounds.position.y - 0.004, bounds.get_center().z)
+	_contact.scale = Vector3(maxf(0.1, bounds.size.x * 1.65), 1.0, maxf(0.1, bounds.size.z * 1.3))
+	_contact.show()
 	var result: Dictionary = prepare_template.call(entry.package) if prepare_template.is_valid() else {"ok": false, "code": "no_campaign"}
 	_requirements.text = Text.format_text("BP_COMPLEXITY", {"count": checked.stats.complexity, "limit": checked.stats.complexity_limit}) + "\n" + (Text.text("BP_AVAILABLE_START" if start_mode else "BP_AVAILABLE") if result.ok else error_text(result))
 	_requirements.add_theme_color_override("font_color", Design.SOCIAL if result.ok else Design.DANGER)
@@ -382,6 +401,36 @@ func _refresh_details() -> void:
 	_can_use = result.ok
 	_availability[entry.key] = _can_use
 	_use.disabled = not _can_use or not _selected in _visible_keys
+
+
+# One soft footprint in the existing preview viewport. Keep it outside the
+# model, so orbit fitting and authored body bounds remain unchanged.
+func _light_portrait() -> void:
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([Color("010b16de"), Color("010b1600")])
+	var fading := GradientTexture2D.new()
+	fading.gradient = gradient
+	fading.width = 64
+	fading.height = 64
+	fading.fill = GradientTexture2D.FILL_RADIAL
+	fading.fill_from = Vector2(0.5, 0.5)
+	fading.fill_to = Vector2(0.5, 1.0)
+	var material := StandardMaterial3D.new()
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_texture = fading
+	var ground := PlaneMesh.new()
+	ground.size = Vector2.ONE
+	ground.material = material
+	_contact = MeshInstance3D.new()
+	_contact.mesh = ground
+	_contact.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_preview.viewport.add_child(_contact)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-28, 36, 0)
+	rim.light_color = Color("ffe6be")
+	rim.light_energy = 0.53
+	_preview.viewport.add_child(rim)
 
 
 func _refresh_favorite() -> void:
@@ -535,7 +584,15 @@ func _layout() -> void:
 	_back.visible = narrow and _show_detail
 	_header_title.visible = not _back.visible
 	_tools.visible = not _back.visible
-	_preview.custom_minimum_size.y = clampf(size.y * 0.44, 140, 260) if narrow else clampf(size.y * 0.5, 300, 520)
+	_decision.vertical = size.x < 625.0 or (not narrow and size.x < 1050.0)
+	# Keep the same viewport, model and orbit when the two columns stack.
+	# In the wide layout the comparison scrolls independently of the portrait.
+	var split := size.x >= 1160.0 and size.y >= 560.0
+	var host: Control = _inspection if split else _name.get_parent()
+	if _portrait.get_parent() != host:
+		_portrait.reparent(host, false)
+		host.move_child(_portrait, 0 if split else 2)
+	_preview.custom_minimum_size.y = 0.0 if split else clampf(size.y * 0.35, 145.0, 320.0)
 
 
 func _input(event: InputEvent) -> void:
