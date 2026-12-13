@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 514,
+  "revision": 515,
   "paused": false,
   "intake_since_utc": "2026-12-13T15:07:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-energy-01-20261212",
       "basis_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
-      "head_sha": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+      "head_sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
       "pr": 318,
-      "checkpoint": "Wildnis #317 am erwarteten Head 3807ec7 nach 23 erfolgreichen Prüfungen, leeren Review-Threads und vier aktuellen Pflichtgates als 10c41a05 in main integriert; Merge-Baum und beide Eltern bestätigt. Windkraft #318 hat am bisherigen Head 18 erfolgreiche Prüfungen und leere Reviews, muss jetzt main 10c41a05 aufnehmen und danach neue Pflichtgates erhalten. Keine Abnahme am Ziel-PC.",
+      "checkpoint": "Wildnis #317 als 10c41a05 integriert. Für Windkraft #318 wurde main 10c41a05 konfliktfrei und ohne Force in den Feature-Head aufgenommen. Neuer Head 978f0e04 reproduziert exakt den bereits mit Wetter, Wildnis und Energie geprüften Baum 7877ee5; Reviews sind leer, neue CI-Läufe stehen noch aus. Keine Abnahme am Ziel-PC.",
       "blocker": null,
-      "updated_at": "2026-12-13T15:11:43.232Z",
+      "updated_at": "2026-12-13T15:15:35.500Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "main 10c41a05 ohne Force in #318 aufnehmen; den resultierenden Head mit vier neuen offiziellen Gates und leeren Reviews prüfen und exakt übernehmen. Danach #319 auf den gemeinsamen Hauptzweig führen, Energie- und Institutionsziel erhalten und neu prüfen.",
+      "next_step": "Neue CI am Head 978f0e04 übernehmen. Nur nach vier aktuellen erfolgreichen Pflichtgates, unverändertem Head und leeren Reviews exakt mergen; danach #319 auf den gemeinsamen Hauptzweig führen und Energie- sowie Institutionsziel erhalten.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5699,36 +5699,7 @@
         "test": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel."
       },
       "merge_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
-      "current_official_runs": [
-        {
-          "id": 49116088391,
-          "name": "Project dashboard",
-          "head": "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 49116088296,
-          "name": "Godot validation",
-          "head": "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 49116088289,
-          "name": "Environment render validation",
-          "head": "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 49116088302,
-          "name": "Desktop export validation",
-          "head": "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
-          "status": "completed",
-          "conclusion": "success"
-        }
-      ],
+      "current_official_runs": [],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -5811,8 +5782,8 @@
         "id": "M8-ENERGY-01",
         "branch": "feature/m8-energy-01-20261212",
         "basis_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
-        "head_sha": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
-        "tree_sha": "457ab8257b8d4366ee5b36a2b645c4b51e189130",
+        "head_sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+        "tree_sha": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
         "status": "waiting_ci",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
@@ -5891,8 +5862,8 @@
         },
         "previous_head": "424629f4c2e117eae6711b6acd5acb5158454c1c",
         "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
-        "updated_at": "2026-12-13T13:41:24.552Z",
-        "checkpoint": "Alter Head a8b3c92: 19 gezielte und 9 gemeinsame lokale Tests sowie 18 CI-Workflows erfolgreich; Reviews leer. main 10c41a05 noch nicht im PR-Head, daher neue Integration und CI erforderlich.",
+        "updated_at": "2026-12-13T15:15:35.500Z",
+        "checkpoint": "main 10c41a05 konfliktfrei ohne Force integriert; neuer Head 978f0e04, exakter vorab geprüfter Verbundbaum 7877ee5. Reviews leer; neue CI-Läufe noch nicht sichtbar.",
         "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
         "pr": 318,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/318",
@@ -5934,7 +5905,7 @@
           }
         ],
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-        "next_step": "main 10c41a05 ohne Force integrieren; danach aktuelle vier Pflichtgates und Reviews am neuen Head prüfen."
+        "next_step": "Aktuelle vier Pflichtgates am Head 978f0e04 abwarten und prüfen."
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -7376,7 +7347,7 @@
       "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
     }
   },
-  "updated_at": "2026-12-13T15:11:43.232Z",
+  "updated_at": "2026-12-13T15:15:35.500Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
