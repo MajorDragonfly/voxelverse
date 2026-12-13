@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 487,
+  "revision": 488,
   "paused": false,
   "intake_since_utc": "2026-12-13T10:33:39.104Z",
   "next_task_number": 8,
@@ -6847,12 +6847,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "pt14-ci-b97f90eb-f1c3-4de4-b84f-73a8fe721e09",
+    "owner": null,
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T11:10:53.496Z",
-    "last_projection_revision": 479,
-    "last_projection_head": "b8945d292ac617d7d7c309979eea61adf69cde20",
-    "last_projection_at": "2026-12-13T10:15:03.263Z",
+    "updated_at": "2026-12-13T11:11:18.826Z",
+    "last_projection_revision": 487,
+    "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
+    "last_projection_at": "2026-12-13T11:11:08.015Z",
     "last_intake": {
       "started": "2026-12-13T10:33:39.104Z",
       "pages": 1,
@@ -6864,7 +6864,7 @@
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T11:10:53.496Z",
+  "updated_at": "2026-12-13T11:11:18.826Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
