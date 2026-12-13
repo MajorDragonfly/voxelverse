@@ -115,6 +115,7 @@ func _first_market() -> void:
 		await _until(func() -> bool: return not Neighbor.Barter.active(data), 950)
 		_expect(Council.facts(data.barter)["wood" if reverse else "food"] and tribe.member_record(courier).cargo == "", "Real order stalled " + str(data.barter))
 		if not failures.is_empty(): return
+		_check_stalls()
 		print("COUNCIL_WORLD delivered ", data.stock)
 	_reject_save("ally", 0, "")
 	if not failures.is_empty(): return
@@ -127,6 +128,7 @@ func _first_market() -> void:
 	var treaty: Dictionary = stage.requirements.filter(func(r: Dictionary) -> bool: return r.id == "institutions")[0]
 	_expect(treaty.met and "Flussbund" in treaty.progress.text and not stage.available, "Alliance advanced or invalidated the era")
 	_expect(Council.allied(neighbor.barter) and tribe.neighbors.props.get_child_count() == 1, "Flags missing or unbatched")
+	_expect(tribe.neighbors.props.has_node("RiverMarket/Lanterns"), "Alliance not visible at night")
 	if not failures.is_empty(): return
 	root.get_node("LocaleManager")._apply("en")
 	panel = await _open()
@@ -175,6 +177,18 @@ func _first_market() -> void:
 	_expect(exit_code == 0 and str(output).contains("COUNCIL_COLD_PASSED") and not str(output).contains("SCRIPT ERROR"), "Council cold process " + str(output))
 	if failures.is_empty(): print("RIVER_COUNCIL_PASSED")
 
+func _check_stalls() -> void:
+	var partner: Node = tribe.neighbors
+	var allied := Council.allied(partner.data().barter)
+	_expect(partner.props.has_node("RiverMarket/Lanterns") == allied, "Expected lanterns only on allied market")
+	var frame: Transform3D = partner.props.global_transform.affine_inverse()
+	for index in 2:
+		var id: String = partner.data().members[index].id
+		var actual: Vector3 = frame * partner.actors[id].global_position
+		var side := -1.0 if index == 0 else 1.0
+		_expect(actual.x * side > 2.0 and not partner.data().members[index].blocked, "Trader clipped through counter or stalled " + str(actual))
+	_expect(Neighbor.validate(partner.data(), tribe.village(), state.campaign.data).is_empty(), "Invalid trader positions")
+
 func _restart_market() -> void:
 	var expected := Atomic.parse_dictionary(FileAccess.get_file_as_string(EXPECTED))
 	await flow.load_game(expected.path)
@@ -186,5 +200,6 @@ func _restart_market() -> void:
 	_expect(tribe.village().stock.wood == expected.wood - 3 and tribe.village().stock.food == expected.food + 3 and tribe.member_record(expected.courier).cargo == "", "Restart lost or duplicated a trip")
 	_expect(neighbor.stock.wood == 4 and neighbor.stock.food == 0, "Incorrect stock " + str(neighbor.stock))
 	_expect(Neighbor.Barter.signed(neighbor) and tribe.neighbors.props.has_node("RiverMarket"), "Signed stall missing on reload")
+	_check_stalls()
 	_expect(saves.save_now(), "Final delivery invalidated the campaign " + saves.last_error)
 	if failures.is_empty(): print("COUNCIL_COLD_PASSED")

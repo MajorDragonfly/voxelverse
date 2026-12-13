@@ -74,7 +74,7 @@ func dress(origin: Vector3, banner: Vector3, stock: Dictionary) -> void:
 		box(pos + Vector3(0,0,0.313), Vector3(0.079, 0.063, 0.02), PINE)
 
 ## Two streamers and a shared lozenge above the ridge. Same mesh and ground
-## frame as the stall, no light sources, collisions or change to pathfinding.
+## frame as the stall, without collisions or changes to pathfinding.
 func dress_alliance(origin: Vector3) -> void:
 	var ridge := origin + Vector3(0, 3.36, 0.32)
 	box(ridge - Vector3(0, 0.38, 0), Vector3(0.13, 1.49, 0.13), BEAM)
@@ -93,3 +93,19 @@ func dress_alliance(origin: Vector3) -> void:
 		for dy in [-0.18, 0.18]:
 			box(lamp + Vector3(0, dy, 0), Vector3(0.28, 0.07, 0.28), TEAL)
 		box(lamp + Vector3(0, 0.32, 0), Vector3(0.048, 0.28, 0.048), BEAM)
+
+## One small warm pool beneath the two lanterns. No shadow pass, particles,
+## timer or per-lamp processing. Only the actual allied market has a light.
+func lanterns(stand: MultiMeshInstance3D, origin: Vector3) -> void:
+	var glow := OmniLight3D.new()
+	glow.name = "Lanterns"
+	glow.position = origin + Vector3(0, 1.53, 2.45)
+	glow.light_color = Color("ffc477")
+	glow.light_energy = 2.45
+	glow.omni_range = 4.7
+	glow.omni_attenuation = 1.1
+	glow.shadow_enabled = false
+	glow.distance_fade_enabled = true
+	glow.distance_fade_begin = 33.0
+	glow.distance_fade_length = 12.0
+	stand.add_child(glow)

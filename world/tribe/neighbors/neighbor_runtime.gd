@@ -12,6 +12,9 @@ var controller: Node
 var actors: Dictionary = {}
 var props: Node3D
 var _appearance: String = ""
+var _market_graph: int = 0
+var _stalls: Dictionary = {}
+var _dwell: Dictionary = {}
 # Ephemeral command feedback; never part of a campaign snapshot.
 var last_result: Dictionary = {}
 
@@ -23,6 +26,9 @@ func clear_runtime() -> void:
 	actors.clear()
 	props = null
 	_appearance = ""
+	_market_graph = 0
+	_stalls.clear()
+	_dwell.clear()
 	last_result.clear()
 
 func data() -> Dictionary:
@@ -82,7 +88,8 @@ func refresh() -> void:
 		if market != null:
 			market.dress(raised, center, display.stock)
 			if allied: market.dress_alliance(raised)
-			market.finish(props, "RiverMarket")
+			var stand := market.finish(props, "RiverMarket")
+			if allied: market.lanterns(stand, raised)
 			props._dressing = null
 			return
 	else:
@@ -282,27 +289,73 @@ func work(member: Dictionary) -> bool:
 		refresh()
 	return handled
 
+## The original construction positions lie inside the awning. Once open,
+## each trader walks a short aisle beside it. Cache grounded addresses until
+## navigation changes, independent of stock redraws and camera rebasing.
+func _market_aisles(partner: Dictionary) -> void:
+	var nav: RefCounted = controller.navigation
+	if not nav.is_ready() or _market_graph == nav.graph.get_instance_id(): return
+	_market_graph = nav.graph.get_instance_id()
+	_stalls.clear()
+	_dwell.clear()
+	var center := Space.resolve(self, partner.anchor)
+	var frame := Space.frame(self, center)
+	for index in partner.members.size():
+		var person: Dictionary = partner.members[index]
+		var side := -1.0 if index == 0 else 1.0
+		var previous := Space.resolve(self, person.position)
+		var stops: Array = []
+		for z: float in [1.0, -1.5, 2.0, -2.0]:
+			var ideal := center + frame * Vector3(side * 3.1, 0, z)
+			var point: Vector3 = nav.snap(ideal)
+			if not point.is_finite() or point.distance_to(ideal) > 1.15: continue
+			if point.distance_to(controller.anchor()) > Model.MEMBER_RADIUS - 1.0: continue
+			if not stops.is_empty() and point.distance_to(previous) < 1.8: continue
+			var path: PackedVector3Array = nav.route(previous, point)
+			if path.is_empty() or path.size() > 8: continue
+			# The initial exit can start under the canopy. Subsequent trips
+			# must stay on the same side even if a rock splits the graph.
+			var clear := true
+			if not stops.is_empty():
+				for step: Vector3 in path:
+					if (step - center).dot(frame.x) * side < 2.35: clear = false
+			if not clear: continue
+			stops.append(Space.encode(self, point))
+			previous = point
+			if stops.size() == 2: break
+		if not stops.is_empty(): _stalls[person.id] = stops
+
 func tick(delta: float, simulation_delta: float) -> void:
 	if data().is_empty():
 		return
 	var before: Dictionary = data().duplicate(true)
+	var market := Model.Barter.signed(before)
+	if market: _market_aisles(before)
 	for member: Dictionary in data()["members"]:
 		var actor: CharacterBody3D = actors[member["id"]]
 		var goal: Vector3 = Space.resolve(self, member["workplace"])
-		if data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
+		var stops: Array = _stalls.get(member.id, []) if market else []
+		if not stops.is_empty():
+			if float(_dwell.get(member.id, 0.0)) > 0.0:
+				_dwell[member.id] -= simulation_delta
+				continue
+			goal = Space.resolve(self, stops[int(member.walk) % stops.size()])
+		elif data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
 			goal = controller.navigation.snap(Space.offset(self, goal, Vector3(0, 0, -2)))
 		elif Model.within_workplace(member):
 			# On the sphere the final graph sample can be over 0.45 m from
 			# the workplace but within actual building reach. Let the usual
 			# grounded movement settle, then recheck the measured position.
 			goal = actor.global_position
-		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member)
+		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member,
+			1.8 if not stops.is_empty() else -1.0, -1.0, false, not stops.is_empty())
 		member["position"] = Space.encode(self, actor.global_position)
 		if arrived:
 			if data()["aid"]["status"] == "building":
 				Model.build(data(), member["id"], simulation_delta)
 			else:
 				member["walk"] = 1 - int(member["walk"])
+				if not stops.is_empty(): _dwell[member.id] = 2.4 if member.walk == 0 else 3.8
 	if before["aid"]["status"] != data()["aid"]["status"]:
 		get_node("/root/ProgressionService").record_neighbor_help(before, controller)
 		controller._saves.schedule_autosave(1.0)
