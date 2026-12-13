@@ -103,6 +103,12 @@ func run(tree: SceneTree) -> Array[String]:
 	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 0, "Restoring a missing role forced a scan or removed a unique representative")
 	population.animals.resident1.position.x = 20.0
 	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 1, "Nearby catalog replacement lost the camera target")
+	# A detached actor has no world position even when its local transform
+	# looks distant. Never rank it against a world-space scanner.
+	var detached: Node3D = population.animals.resident0
+	tree.root.remove_child(detached)
+	detached.position.x = 100.0
+	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 2, "Detached catalog actor bypassed the focus check")
 	for node: Node in population.animals.values(): node.free()
 	population.animals.clear()
 	population.player.free()

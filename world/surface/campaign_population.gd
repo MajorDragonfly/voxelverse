@@ -333,23 +333,25 @@ func _catalog_release_id(represented: Dictionary) -> String:
 	# The scanner excludes all actors outside its radius. Prefer the farthest
 	# eligible one there without doing a full silhouette query while walking.
 	var farthest := ""
-	var radius: float = player.inspection_radius if "inspection_radius" in player else INF
-	var limit := radius * radius
-	var close: Array[String] = []
+	var spatial := player.is_inside_tree() and "inspection_radius" in player
+	var limit: float = player.inspection_radius ** 2 if spatial else INF
+	var eligible: Array[String] = []
 	for id: String in animals:
-		var actor: Node3D = animals[id]
+		var actor: Node = animals[id]
 		var species_id: String = str(actor.catalog_species.get("id", ""))
 		if not species_id.is_empty() and int(represented.get(species_id, 0)) <= 1: continue
+		eligible.append(id)
+		# A catalog entry can participate without a world transform. Only a
+		# live spatial pair proves that the actor is outside the scan radius.
+		if not spatial or not actor is Node3D or not actor.is_inside_tree(): continue
 		var distance := player.global_position.distance_squared_to(actor.global_position)
 		if distance > limit:
 			farthest = id
 			limit = distance
-		else:
-			close.append(id)
-	if not farthest.is_empty() or close.is_empty(): return farthest
-	# All eligible animals are close. Preserve the one under the camera.
+	if not farthest.is_empty() or eligible.is_empty(): return farthest
+	# Without a proven distant candidate preserve the current camera target.
 	var focused: Node = player.get_scan_target() if player.has_method("get_scan_target") else null
-	for id: String in close:
+	for id: String in eligible:
 		if animals[id] != focused: return id
 	return ""
 
