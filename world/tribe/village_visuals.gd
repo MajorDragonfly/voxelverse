@@ -14,6 +14,7 @@ const STATION_TITLES := {"well": "VILLAGE_WORLD_WELL", "forester": "TRIBE_PROJEC
 var _drawn_state: Dictionary = {}
 var screen_labels := false
 var _workshop: MultiMeshInstance3D
+var _industry: Node3D
 var _dressing: RefCounted
 var _paths: MultiMeshInstance3D
 var _layout_key: Array = []
@@ -55,6 +56,9 @@ func show_work(actor: Node3D, kind: String) -> void:
 		actor.add_child(tool)
 	tool.pulse(kind)
 
+func industry_step(delta: float, working: bool) -> void:
+	if _industry != null: _industry.advance(delta, working)
+
 func update_stock(data: Dictionary) -> void:
 	if Space.adapter(self) != null:
 		global_position = Space.resolve(self, data.anchor)
@@ -85,7 +89,7 @@ func rebuild(data: Dictionary) -> void:
 	_captions.clear()
 	_dressing = Dressing.new()
 	for child: Node in get_children():
-		if child == stockpiles or child == _workshop or child == _paths: continue
+		if child == stockpiles or child == _workshop or child == _paths or child == _industry: continue
 		remove_child(child)
 		child.queue_free()
 	var center: Vector3 = Home.vector(data["anchor"])
@@ -157,17 +161,21 @@ func rebuild(data: Dictionary) -> void:
 				else:
 					_box(location + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("6b5b45"))
 		_label(location + Vector3(0, 2.1, 0), {"key": "VILLAGE_WORLD_COUNT", "values": {"name": title, "count": amount}}, Color("c6dec7"), kind)
-	if data.economy.stations.has("smelter"):
-		var smelter: Vector3 = Home.vector(data.economy.stations.smelter.position)
-		_box(smelter + Vector3(0, 0.55, 0), Vector3(2.1, 1.1, 2.1), Color("6f7276"))
-		_box(smelter + Vector3(0.65, 1.55, 0), Vector3(0.45, 2.0, 0.45), Color("4d5155"))
-		_label(smelter + Vector3(0, 2.9, 0), {"key": "TRIBE_PROJECT_SMELTER"}, Color("d7dce0"))
-	if data.economy.stations.has("wind_generator"):
-		var generator: Vector3 = Home.vector(data.economy.stations.wind_generator.position)
-		_box(generator + Vector3(0, 1.15, 0), Vector3(0.35, 2.3, 0.35), Color("d2d7d9"))
-		_box(generator + Vector3(0, 2.2, 0), Vector3(3.0, 0.18, 0.18), Color("ecf2f4"))
-		_box(generator + Vector3(0, 2.2, 0), Vector3(0.18, 3.0, 0.18), Color("ecf2f4"))
-		_label(generator + Vector3(0, 3.4, 0), {"key": "TRIBE_PROJECT_WIND_GENERATOR"}, Color("dff3f5"))
+	var stations: Dictionary = data.economy.stations
+	if stations.has("smelter") or stations.has("wind_generator"):
+		if _industry == null:
+			_industry = preload("res://world/tribe/village_industry_visuals.gd").new()
+			_industry.name = "VillageIndustry"
+			add_child(_industry)
+		_industry.sync(stations)
+		if stations.has("smelter"):
+			_label(Home.vector(stations.smelter.position) + Vector3.UP * 3.36, {"key": "TRIBE_PROJECT_SMELTER"}, Color("ffe6ac"), "tools")
+		if stations.has("wind_generator"):
+			_label(Home.vector(stations.wind_generator.position) + Vector3.UP * 4.65, {"key": "TRIBE_PROJECT_WIND_GENERATOR"}, Color("dff3f5"), "route")
+	elif _industry != null:
+		remove_child(_industry)
+		_industry.queue_free()
+		_industry = null
 	if not data["project"].is_empty() and data["project"]["kind"] in Economy.BUILDINGS:
 		var site: Vector3 = Home.vector(data["project"]["position"])
 		_box(site + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("b6a46a"))

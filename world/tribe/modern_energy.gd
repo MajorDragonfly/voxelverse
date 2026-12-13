@@ -16,7 +16,8 @@ static func unsupported(value: Variant) -> bool:
 static func observe_powered_work(data: Dictionary, workplace: String, seconds: float) -> float:
 	if workplace != WORKPLACE or not is_finite(seconds) or seconds <= 0.0: return 0.0
 	var economy: Variant = data.get("economy")
-	if not economy is Dictionary or not economy.get("stations") is Dictionary or not economy.stations.has(SOURCE): return 0.0
+	if not economy is Dictionary or not economy.get("stations") is Dictionary: return 0.0
+	if not economy.stations.has(SOURCE) or not economy.stations.has(WORKPLACE): return 0.0
 	var ledger: Variant = economy.get("energy")
 	if not ledger is Dictionary or not validate(ledger).is_empty(): return 0.0
 	var applied: float = minf(seconds, MAX_SECONDS - float(ledger.powered_seconds))
@@ -39,6 +40,6 @@ static func validate(value: Variant) -> String:
 		var amount: Variant = value.get(key)
 		if not (amount is int or amount is float) or not is_finite(float(amount)) or float(amount) < 0.0 or float(amount) > MAX_SECONDS:
 			return "Ungültige Energiebilanz."
-	if not is_equal_approx(float(value.generated), float(value.consumed)) or not is_equal_approx(float(value.consumed), float(value.powered_seconds)):
+	if float(value.generated) != float(value.consumed) or float(value.consumed) != float(value.powered_seconds):
 		return "Erzeugung und Verbrauch widersprechen sich."
 	return ""

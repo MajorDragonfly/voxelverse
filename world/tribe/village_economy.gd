@@ -48,7 +48,7 @@ static func install(data: Dictionary) -> void:
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))
 	if version not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]: return false
-	if data.economy.has("energy") or data.economy.get("stations", {}).has(Energy.SOURCE): return false
+	if data.economy.has("energy") or not data.economy.get("stations") is Dictionary or data.economy.stations.has(Energy.SOURCE): return false
 	if version < 7 and data.economy.has("technology") and not MedievalTechnology.empty(data.economy.technology): return false
 	if version == 7 and (not data.economy.has("technology") or not MedievalTechnology.upgrade(data)): return false
 	# No source is admitted/refilled on migration; old cargo and IDs stay intact.
@@ -331,7 +331,8 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	if e.schema >= 10:
 		var industry_problem: String = Industry.validate(data)
 		if not industry_problem.is_empty(): return industry_problem
-	if e.schema < 11 and (e.has("energy") or e.stations.has(Energy.SOURCE) or data.project.get("kind") == Energy.SOURCE or data.members.any(func(member: Dictionary) -> bool: return member.get("order") == Energy.SOURCE or member.get("paused_order") == Energy.SOURCE)):
+	if e.schema < 11 and (e.has("energy") or e.stations.has(Energy.SOURCE) or data.get("project", {}).get("kind") == Energy.SOURCE
+			or data.members.any(func(member: Dictionary) -> bool: return member.get("order") == Energy.SOURCE or member.get("paused_order") == Energy.SOURCE)):
 		return "Energie benötigt Wirtschaftsformat 11."
 	if e.schema >= 11:
 		var energy_problem: String = Energy.validate(e.get("energy"))

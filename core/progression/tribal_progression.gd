@@ -10,6 +10,7 @@ const MedievalTechnology = preload("res://world/tribe/medieval_technology.gd")
 const FreightLedger = preload("res://world/tribe/transport/freight_ledger.gd")
 const Industry = preload("res://world/tribe/modern_industry.gd")
 const Energy = preload("res://world/tribe/modern_energy.gd")
+const Text = preload("res://core/localization/ui_text.gd")
 const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
 const SCHEMA: int = 4
 const COUNTERS: Array[String] = ["delivered", "meals", "tools", "huts", "garden"]
@@ -247,7 +248,7 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 	var ready: int = 0
 	var delivered: int = 0
 	var industry: Dictionary = {"met": false, "tools": 0, "required": 3, "ore_spent": 0, "metal_produced": 0, "village_id": ""}
-	var energy: Dictionary = {"met": false, "generated": 0.0, "consumed": 0.0, "powered_seconds": 0.0, "required": 30.0, "village_id": ""}
+	var energy: Dictionary = {"met": false, "generated": 0.0, "consumed": 0.0, "powered_seconds": 0.0, "required": Energy.REQUIRED_SECONDS, "village_id": ""}
 	for settlement_id: String in Settlements.ids(body):
 		var village: Dictionary = Settlements.village(body, settlement_id)
 		if village.is_empty() or village.get("species_id") != campaign.get("player_species_id") or village.get("faction_id") != campaign.get("player_faction_id"):
@@ -271,7 +272,11 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 		for kind: String in FreightLedger.KINDS:
 			delivered += FreightLedger.amount(village, "imports", kind)
 	industry.text = "%d/3 nutzbare Metallwerkzeuge · %d/12 Erz verarbeitet · %d/6 Metall erzeugt." % [mini(int(industry.tools), 3), mini(int(industry.ore_spent), 12), mini(int(industry.metal_produced), 6)]
-	energy.text = "%.1f/30 Sekunden Arbeitsplatzbetrieb · %.1f erzeugt · %.1f verbraucht." % [minf(float(energy.powered_seconds), 30.0), float(energy.generated), float(energy.consumed)]
+	energy.text = Text.format_text("M8_WIND_GOAL", {
+		"seconds": Text.number(minf(energy.powered_seconds, Energy.REQUIRED_SECONDS), 1),
+		"goal": int(Energy.REQUIRED_SECONDS), "output": Text.number(energy.generated, 1),
+		"used": Text.number(energy.consumed, 1),
+	})
 	return {
 		"settlements": {"met": ready >= 2, "owned": owned, "ready": ready, "required": 2,
 			"text": "%d/2 eigene Siedlungen besitzen Wohnbau und ihren eigenen Versorgungsbeleg." % mini(ready, 2)},
@@ -282,7 +287,7 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 	}
 
 static func _energy_progress(village: Dictionary) -> Dictionary:
-	var result: Dictionary = {"met": false, "generated": 0.0, "consumed": 0.0, "powered_seconds": 0.0, "required": 30.0, "village_id": str(village.get("id", ""))}
+	var result: Dictionary = {"met": false, "generated": 0.0, "consumed": 0.0, "powered_seconds": 0.0, "required": Energy.REQUIRED_SECONDS, "village_id": str(village.get("id", ""))}
 	if not village.get("economy", {}).get("stations", {}) is Dictionary or not village.economy.stations.has(Energy.SOURCE): return result
 	result.merge(Energy.progress(village), true)
 	return result

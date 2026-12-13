@@ -182,6 +182,13 @@ const LEGACY_RESOURCES := {
 	"Erz": "ore"
 }
 
+static func power_meter(power: Dictionary) -> String:
+	return Text.format_text("M8_WIND_METER", {
+		"seconds": Text.number(power.powered_seconds, 1),
+		"output": Text.number(power.generated, 1),
+		"used": Text.number(power.consumed, 1),
+	})
+
 static func order_title(identity: String) -> String:
 	return Text.text(ORDERS.get(identity, "TRIBE_COMMAND"))
 

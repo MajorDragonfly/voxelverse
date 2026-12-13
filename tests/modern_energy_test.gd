@@ -110,9 +110,37 @@ func _build_generator(fixture: Dictionary) -> void:
 		duplicate.stock.metal += 1
 		_expect(not Tribe.validate(duplicate, fixture.body, fixture.campaign).is_empty(), "Built generator refunded its own metal")
 		_expect(not host.issue_order(Energy.SOURCE, target) and data.stock == reserved, "Duplicate generator consumed a second payment")
+		_check_motion(host._visuals, panel, data)
 	adapter.close()
 	scene.free()
 	current_scene = null
+
+func _check_motion(visuals: Node3D, panel: BuildPanel, data: Dictionary) -> void:
+	var before := data.duplicate(true)
+	visuals.rebuild(data)
+	var assembly: Node3D = visuals.get_node("VillageIndustry")
+	var wheel: MultiMeshInstance3D = assembly.get_node("WindWheel")
+	var fire: MultiMeshInstance3D = assembly.get_node("FurnaceGlow")
+	_expect(assembly.get_child_count() == 3 and not fire.visible, "Idle industry lost the bounded prop batches")
+	visuals.industry_step(0.45, true)
+	var angle := wheel.rotation.z
+	_expect(fire.visible and not is_zero_approx(angle), "Powered furnace and wheel did not respond")
+	visuals.industry_step(0.0, false)
+	_expect(wheel.rotation.z == angle and fire.visible, "A paused tick advanced industry animation")
+	visuals.rebuild(data)
+	_expect(assembly.get_node("WindWheel") == wheel and wheel.rotation.z == angle, "Ordinary refresh reset the wheel")
+	visuals.industry_step(1.0, false)
+	_expect(not fire.visible, "Furnace stayed alight during idle time")
+	panel._refresh_energy(data)
+	_expect(panel._buttons[Energy.SOURCE].text.contains("0/30") and panel._buttons[Energy.SOURCE].tooltip_text.contains("\n"), "Generator readout lost the target or energy totals")
+	var other: Dictionary = data.duplicate(true)
+	other.economy.stations.erase(Energy.SOURCE)
+	other.economy.stations.erase(Energy.WORKPLACE)
+	visuals.rebuild(other)
+	_expect(not visuals.has_node("VillageIndustry"), "Industry leaked into an undeveloped village")
+	panel._refresh_energy(other)
+	_expect(panel._buttons[Energy.SOURCE].text == Text.text("TRIBE_ORDER_WIND_GENERATOR"), "Placement control kept another village's power readout")
+	_expect(data == before, "Readout or animation modified the save state")
 
 func _run() -> void:
 	root.get_node("GameState").set_process(false)

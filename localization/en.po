@@ -8776,7 +8776,22 @@ msgid "TRIBE_PROJECT_WIND_GENERATOR"
 msgstr "Wind generator"
 
 msgid "M8_ENERGY_HINT"
-msgstr "Costs 4 wood, 4 stone, and 2 metal. Actual smelter work then records balanced generation and consumption."
+msgstr "Costs 4 wood, 4 stone and 2 metal. Run this village’s smelter on wind power for 30 seconds."
+
+msgid "M8_WIND_PROGRESS"
+msgstr "Wind power · {seconds}/{goal} s"
+
+msgid "M8_WIND_READY"
+msgstr "Wind power · Goal reached"
+
+msgid "M8_WIND_METER"
+msgstr "Smelter · {seconds} s on wind power\nGenerated {output} · Used {used}"
+
+msgid "M8_WIND_GOAL"
+msgstr "Wind power · {seconds}/{goal} s at the smelter · Generated {output} · Used {used}"
+
+msgid "M8_WIND_USE"
+msgstr "Select one resident and smelt 12 ore. Only work at the furnace counts."
 
 msgid "FLOW_RELEASE_CURSOR"
 msgstr "Free cursor"

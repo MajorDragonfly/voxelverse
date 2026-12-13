@@ -8776,7 +8776,22 @@ msgid "TRIBE_PROJECT_WIND_GENERATOR"
 msgstr "Windgenerator"
 
 msgid "M8_ENERGY_HINT"
-msgstr "Kostet 4 Holz, 4 Stein und 2 Metall. Danach bilanziert echte Arbeit an der Schmelzhütte Erzeugung und Verbrauch."
+msgstr "Kostet 4 Holz, 4 Stein und 2 Metall. Betreibe die Schmelzhütte in diesem Dorf 30 Sekunden mit Windkraft."
+
+msgid "M8_WIND_PROGRESS"
+msgstr "Windkraft · {seconds}/{goal} s"
+
+msgid "M8_WIND_READY"
+msgstr "Windkraft · Ziel erreicht"
+
+msgid "M8_WIND_METER"
+msgstr "Schmelzhütte · {seconds} s mit Windkraft\nErzeugt {output} · Verbraucht {used}"
+
+msgid "M8_WIND_GOAL"
+msgstr "Windkraft · {seconds}/{goal} s am Ofen · Erzeugt {output} · Verbraucht {used}"
+
+msgid "M8_WIND_USE"
+msgstr "Wähle einen Bewohner und schmilz 12 Erz. Nur die Arbeit am Ofen zählt."
 
 msgid "FLOW_RELEASE_CURSOR"
 msgstr "Maus freigeben"

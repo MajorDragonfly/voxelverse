@@ -60,6 +60,7 @@ var _routes: Dictionary = {}
 var _goals: Dictionary = {}
 const Dressing = preload("res://world/tribe/village_dressing.gd")
 var _visuals: Node3D
+var _smelting_now := false
 var _carried_loads: Dictionary = {}
 var _shelters: Node3D
 var _growth_retry: float = 0.0
@@ -1046,6 +1047,7 @@ func _physics_process(delta: float) -> void:
 	if not owner.is_empty():
 		if owner.owner != "near": return
 		owner.cursor = _state.campaign.data.elapsed_seconds
+	_smelting_now = false
 	var grew: bool = Model.grow(village(), simulation_delta)
 	var renewed: bool = Economy.tick(village(), simulation_delta)
 	if grew or renewed:
@@ -1138,6 +1140,7 @@ func _physics_process(delta: float) -> void:
 			player.current_thirst = player.maximum_thirst * float(member["hydration"]) / 100.0
 	_update_selection()
 	_shelters.clear_entrances(actors)
+	if is_instance_valid(_visuals): _visuals.industry_step(simulation_delta, _smelting_now)
 	husbandry.tick(simulation_delta)
 	_grow_residents(simulation_delta)
 	neighbors.tick(delta, simulation_delta)
@@ -1270,7 +1273,9 @@ func _apply_work_effects(member: Dictionary, effects: Array) -> void:
 			status = preload("res://core/localization/ui_text.gd").text("PATH_SECTION_FINISHED")
 		elif effect.kind == "care_delivery": husbandry.deliver(member)
 		elif effect.kind == "care_pickup": husbandry.pickup(member)
-		elif effect.kind == "changed": changed = true
+		elif effect.kind == "changed":
+			changed = true
+			if effect.get("smelting_seconds", 0.0) > 0.0: _smelting_now = true
 		else:
 			if effect.kind == "construction":
 				_shelters.sync(village(), actors)
