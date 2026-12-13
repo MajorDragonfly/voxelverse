@@ -19,6 +19,11 @@ const NavigationPanel = preload("res://ui/world_map/navigation_panel.gd")
 const OwnedAnimals = preload("res://ui/minimap/owned_animal_markers.gd")
 const AnimalPanel = preload("res://ui/world_map/animal_navigation_panel.gd")
 const NavigationView = preload("res://ui/world_map/navigation_presentation.gd")
+const RegionalPanel = preload("res://ui/world_map/regional_panel.gd")
+const RegionalPlaces = RegionalPanel.Places
+var _region: VBoxContainer
+var _region_toggle: Button
+var _tools: HFlowContainer
 var player: Node3D
 var lab: Node3D
 var tracker: Node
@@ -129,9 +134,13 @@ func _build() -> void:
 	_column.add_child(header)
 	_header = Style.label(header, "Weltkarte", 32)
 	_header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_header.clip_text = true
+	_region_toggle = _button(header, "REGION_OPEN", toggle_region, "AtlasRegion")
+	_region_toggle.hide()
 	_close = _button(header, "Schließen", close_map, "CloseWorldMap")
 	_close.tooltip_text = "Karte schließen · Esc"
 	var tools_row := HFlowContainer.new()
+	_tools = tools_row
 	tools_row.add_theme_constant_override("h_separation", 8)
 	_column.add_child(tools_row)
 	_button(tools_row, "−", func() -> void: zoom(1), "AtlasZoomOut").tooltip_text = "Weiter herauszoomen"
@@ -296,6 +305,11 @@ func _build() -> void:
 	_scale_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_help = Style.label(_column, "Ziehen: verschieben · Mausrad: zoomen · Ortsname: Karte zentrieren", 16, Style.MUTED)
 	_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_region = RegionalPanel.new()
+	_region.hide()
+	_column.add_child(_region)
+	_region.manage.connect(_manage_region)
+	_region.navigate.connect(_track_region)
 
 func _button(parent: Node, text: String, action: Callable, id: String = "") -> Button:
 	var button := Button.new()
@@ -319,6 +333,7 @@ func open_map() -> bool:
 		return false
 	var data: Dictionary = tracker.snapshot
 	if not projection.configure(data.address, float(data.body_radius)): return false
+	_region_toggle.visible = not _regional_rows().is_empty()
 	_previous_mouse = Input.mouse_mode
 	_previous_focus = weakref(get_viewport().gui_get_focus_owner())
 	_owns_pause = true
@@ -353,6 +368,8 @@ func open_map() -> bool:
 func close_map() -> void:
 	if not is_open: return
 	is_open = false
+	_region.hide()
+	_region.clear()
 	_search_pending = false
 	_place_query.cancel()
 	_type_census.cancel()
@@ -389,6 +406,12 @@ func _input(event: InputEvent) -> void:
 	if _closing: get_viewport().set_input_as_handled(); return
 	if not is_open or not event is InputEventKey: return
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if _region.visible:
+		if event.pressed and not event.echo and (key == KEY_ESCAPE or Keys.menu_event(event, "open_world_map")):
+			if key == KEY_ESCAPE: toggle_region()
+			else: close_map()
+			get_viewport().set_input_as_handled()
+		return
 	if _place_search.has_focus() or _navigation.editing_name():
 		# Let the LineEdit receive letters (including M), arrows, clipboard and
 		# selection shortcuts. Escape first leaves text input; then closes the map.
@@ -444,6 +467,9 @@ func _process(delta: float) -> void:
 	if not is_open: return
 	if tracker.snapshot.is_empty() or tracker.atlas.data.is_empty() or tracker.atlas.data.body_id != projection.local.body_id:
 		close_map()
+		return
+	if _region.visible:
+		if not _region.matches(_navigation_body(), _campaign_id()): close_map()
 		return
 	_animal_refresh -= delta
 	if _animal_refresh <= 0.0:
@@ -708,6 +734,66 @@ func _navigation_body() -> Dictionary:
 	var body: Dictionary = get_node("/root/GameState").get_current_body_record()
 	return body if body.get("id") == tracker.atlas.data.get("body_id") else {}
 
+func _campaign_id() -> String:
+	return str(get_node("/root/GameState").campaign.data.get("id", ""))
+
+func _regional_rows() -> Array[Dictionary]:
+	var tribe: Node = get_tree().get_first_node_in_group(&"tribe_controller")
+	var body: Dictionary = _navigation_body()
+	if tribe == null or body.is_empty() or not tribe.has_loaded_village() or not is_same(tribe.body(), body): return []
+	return RegionalPlaces.read(body, get_node("/root/GameState").campaign.data)
+
+func toggle_region() -> void:
+	if not is_open: return
+	if _region.visible:
+		_region.hide()
+		_region.clear()
+		_layout()
+		_region_toggle.grab_focus()
+		return
+	var places: Array[Dictionary] = _regional_rows()
+	if places.is_empty(): return
+	_canvas.cancel_drag()
+	_region.show()
+	_layout()
+	_region.begin(places, _navigation_body(), _campaign_id(), tracker)
+
+func _current_region_place(row: Dictionary) -> bool:
+	if not is_open or not _region.visible or not _region.matches(_navigation_body(), _campaign_id()): return false
+	for actual: Dictionary in _regional_rows():
+		if actual.id == row.id: return actual == row
+	return false
+
+func _track_region(row: Dictionary) -> void:
+	if not _current_region_place(row): return
+	_edit_navigation(func(body: Dictionary) -> bool: return RegionalPlaces.track(body, row, tracker.atlas))
+	_region.feedback(_navigation_message)
+
+func _manage_region(row: Dictionary, resource: String) -> void:
+	if not _current_region_place(row): return
+	var tribe: Node = get_tree().get_first_node_in_group(&"tribe_controller")
+	if tribe.settlements.busy or not tribe.placement.is_empty() or tribe.gathering_pending or tribe.panel.confirmation_open:
+		_region.feedback("SETTLEMENT_NOT_READY")
+		return
+	var campaign: String = _campaign_id()
+	var body: Dictionary = tribe.body()
+	var selected: String = RegionalPlaces.Sites.selected_id(body)
+	# Let the map release its pause and consume the original mouse event.
+	# Switching sites is the existing saved transaction with its own pause.
+	close_map()
+	await get_tree().process_frame
+	if not is_inside_tree() or not is_instance_valid(tribe) or not tribe.is_inside_tree() or not tribe.is_active(): return
+	if _campaign_id() != campaign or not is_same(tribe.body(), body) or selected != RegionalPlaces.Sites.selected_id(body): return
+	if not tribe.placement.is_empty() or tribe.gathering_pending or tribe.settlements.busy: return
+	var destination: String = row.manager if resource.is_empty() else selected
+	if selected != destination and not await tribe.settlements.select(destination): return
+	if not is_instance_valid(tribe) or not tribe.is_inside_tree() or not tribe.is_active(): return
+	if _campaign_id() != campaign or not is_same(tribe.body(), body) or RegionalPlaces.Sites.selected_id(body) != destination: return
+	var neighbor: bool = row.kind == "neighbor"
+	if neighbor and tribe.neighbors.data().get("id") != row.id: return
+	tribe.neighbors.focus(not neighbor)
+	tribe.panel.open_regional_place(neighbor, row.manager, resource)
+
 func toggle_navigation() -> void:
 	_show_animals = false
 	_show_navigation = not _show_navigation
@@ -817,6 +903,7 @@ func _refresh_language() -> void:
 	# Do not rebuild the list or request new terrain: selection, focus, scroll,
 	# projection and the exploration record all belong to the existing session.
 	if not is_instance_valid(_panel) or not is_instance_valid(tracker): return
+	_region.refresh()
 	_update_type_filter()
 	if is_open and not _place_search.text.strip_edges().is_empty():
 		# Built-in names change language; keep the term and map position, but
@@ -878,6 +965,12 @@ func _layout() -> void:
 	_panel.theme.default_font_size = roundi(20 * _font_scale)
 	_canvas.ui_scale = _font_scale
 	_scale_contents(_panel)
+	_region.layout(minf(pixels.x * 0.94, 1600) - 36, _font_scale)
+	var compact_title: bool = pixels.x < 860 * _font_scale
+	_header.text = ("REGION_OPEN" if compact_title else "REGION_TITLE") if _region.visible else "Weltkarte"
+	_region_toggle.text = "ATLAS_INFO_BACK" if _region.visible else "REGION_OPEN"
+	_tools.visible = not _region.visible
+	_body.visible = not _region.visible
 	_small = pixels.x < 1100 or _font_scale >= 1.5
 	# Compact search keeps a complete result and both paging controls visible.
 	# Filters remain keyboard/mouse reachable in the scrollable legend drawer.
@@ -909,6 +1002,10 @@ func _layout() -> void:
 	_info_toggle.text = "ATLAS_INFO_BACK" if _show_info else "ATLAS_INFO"
 	_places_toggle.text = "Zur Karte" if _show_list else "Orte"
 	_help.visible = pixels.y >= 720 and not compact_places and not _show_info and not _show_navigation and not _show_animals
+	if _region.visible:
+		_scale_label.hide()
+		_detail.hide()
+		_help.hide()
 	_panel.size = Vector2(minf(pixels.x * 0.94, 1600), pixels.y * 0.92)
 	_panel.position = (pixels - _panel.size) * 0.5
 	# Container minimum sizes settle after visibility/font changes. Recenter once

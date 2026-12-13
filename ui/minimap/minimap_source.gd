@@ -75,7 +75,7 @@ static func sample_plane(address: Dictionary, generator: Node) -> Color:
 	var base: Color = COLORS.get(biome, COLORS["grassland"])
 	return base.lightened(clampf(height / 200.0, -0.12, 0.16))
 
-static func sample_sphere(address: Dictionary, surface: RefCounted) -> Color:
+static func sample_sphere(address: Dictionary, surface: RefCounted, close_up: bool = false) -> Color:
 	var d: Array = Cube.direction(address.face, address.u, address.v)
 	var height: float = surface.height_precise(d)
 	if surface.body.get("kind") == "planet" and height < 0.0:
@@ -88,6 +88,15 @@ static func sample_sphere(address: Dictionary, surface: RefCounted) -> Color:
 		var altitude: float = smoothstep(0.0, 60.0, height)
 		var meadow: Color = Color("377b61").lerp(Color("b6ce72"), altitude)
 		base = base.lerp(meadow, grass * 0.77)
+		if close_up:
+			# Half-metre contours at village scale. One terrain sample per
+			# known pixel, no extra slope probes and no invented geography.
+			var band: float = fposmod(height, 0.5)
+			var line: float = minf(band, 0.5 - band)
+			var hue: Color = Color("3b7961").lerp(Color("aec472"), smoothstep(0.0, 3.0, fposmod(floor(height * 2.0) * 0.5, 6.0)))
+			base = base.lerp(hue, grass * 0.48)
+			base = base.lerp(Color("193f42"), 0.32 * (1.0 - smoothstep(0.0, 0.038, line)))
+			return base.lightened(0.075 * smoothstep(0.39, 0.47, band))
 		var phase: float = fposmod(height, 6.0)
 		base = base.darkened(0.13 * (1.0 - smoothstep(0.0, 0.95, minf(phase, 6.0 - phase))))
 	return base.lerp(Color("b7c0ad"), 0.10)

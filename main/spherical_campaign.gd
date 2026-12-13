@@ -162,6 +162,7 @@ func map_snapshot() -> Dictionary:
 	return {"context_id": str(state.campaign.data.id) + ":" + str(body.id),
 		"address": Space.encode(self, focus), "forward": -camera.global_basis.z, "phase": state.current_phase,
 		"body_radius": body.surface_context.radius, "markers": markers, "explorers": explorers, "group_view": in_tribe,
+		"regional_sample": preload("res://ui/minimap/minimap_source.gd").sample_sphere.bind(terrain.surface, true),
 		"sample": preload("res://ui/minimap/minimap_source.gd").sample_sphere.bind(terrain.surface)}
 
 func known_map_places() -> Array[Dictionary]:
