@@ -1,0 +1,371 @@
+{
+  "packet": "M8-ORTE-01",
+  "task": "USER-0007",
+  "user_story": "Siedlungen und Handel auf der Weltkarte verwalten",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "pr_320": {
+    "sha": "004b4e1e9b690836f543afca23138c49580c7920",
+    "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+    "basis": "d6848e82641a469828a37f4c9706dde949ea7da9",
+    "branch": "feature/m8-orte-und-handel-20261213",
+    "previous": "50450cc1816ba08f9727a4ba45e25ab0af5540ec",
+    "local": "bf760c727fadb91d45084b7559846c83cc252a52"
+  },
+  "pr_319": {
+    "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+    "tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a"
+  },
+  "reviewed_together": {
+    "parents": [
+      "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+      "004b4e1e9b690836f543afca23138c49580c7920"
+    ],
+    "local": "55df987d84c86ab433984e08bb0e913a987909b6",
+    "tree": "36b7face670c84a5e5c19d26fd22d4f0a4406d95"
+  },
+  "checks": [
+    {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "5a491006ab293b5a77877c747178661757fc9587",
+        "tree": "9f7a4f77d6b3683f09bdb7c083fa214e185e17ad",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "b5a5a17acfe94b10162381b83efd3bdf91acb74d0f70e09443242258435df24e",
+        "source_sha256": "cdabd6d22ab569d8730a6b6da8463656d5b4d9f63a96c2d888496c9f612e5156",
+        "complete": true,
+        "file_count": 10171,
+        "bytes": 922901948,
+        "bytes_hashed": 922901948,
+        "seconds": 4.4358
+      },
+      "passed": true,
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "user_data": "isolated_per_check"
+      },
+      "selected_tests": [
+        "world_map_test",
+        "world_map_localization_test",
+        "regional_atlas_test",
+        "minimap_test",
+        "navigation_state_test",
+        "settlement_collection_test",
+        "tribal_neighbors_contract_test",
+        "atlas_places_test",
+        "atlas_search_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.165
+        },
+        {
+          "name": "import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.439
+        },
+        {
+          "name": "art_sources",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.617
+        },
+        {
+          "name": "world_map_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.923
+        },
+        {
+          "name": "world_map_localization_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 12.432
+        },
+        {
+          "name": "regional_atlas_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 103.599
+        },
+        {
+          "name": "minimap_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.138
+        },
+        {
+          "name": "navigation_state_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.424
+        },
+        {
+          "name": "settlement_collection_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.886
+        },
+        {
+          "name": "tribal_neighbors_contract_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.429
+        },
+        {
+          "name": "atlas_places_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 21.444
+        },
+        {
+          "name": "atlas_search_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 25.633
+        },
+        {
+          "name": "source_integrity",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ],
+      "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-main --tests world_map_test world_map_localization_test regional_atlas_test minimap_test navigation_state_test settlement_collection_test tribal_neighbors_contract_test atlas_places_test atlas_search_test",
+      "label": "Erste Lieferung 50450cc1"
+    },
+    {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "7a1c1d63e2be811d7c5eab324236bf1e904d3243",
+        "tree": "c40f1426b5bac3e482dbe0e23bcf41a8789312dc",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "fe74313ccbfc1ed321269beaa67ed931597397c5541c15711c16c677b9429cd4",
+        "source_sha256": "325501636cfeb6b95b6a89f88f11a28a2dea9b416448ecc869e3c0d62b873db5",
+        "complete": true,
+        "file_count": 10175,
+        "bytes": 922945171,
+        "bytes_hashed": 922945171,
+        "seconds": 1.7788
+      },
+      "passed": true,
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "user_data": "isolated_per_check"
+      },
+      "selected_tests": [
+        "modern_energy_test",
+        "neighbor_barter_contract_test",
+        "tribal_neighbors_contract_test",
+        "settlement_collection_test",
+        "medieval_phase_handoff_test",
+        "regional_market_world_test",
+        "regional_atlas_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.165
+        },
+        {
+          "name": "import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 12.734
+        },
+        {
+          "name": "art_sources",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.537
+        },
+        {
+          "name": "modern_energy_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.64
+        },
+        {
+          "name": "neighbor_barter_contract_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.335
+        },
+        {
+          "name": "tribal_neighbors_contract_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.624
+        },
+        {
+          "name": "settlement_collection_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.831
+        },
+        {
+          "name": "medieval_phase_handoff_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.627
+        },
+        {
+          "name": "regional_market_world_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 96.207
+        },
+        {
+          "name": "regional_atlas_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 101.042
+        },
+        {
+          "name": "source_integrity",
+          "passed": true,
+          "status": "prepared",
+          "reusable_source": true
+        }
+      ],
+      "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-main --tests modern_energy_test neighbor_barter_contract_test tribal_neighbors_contract_test settlement_collection_test medieval_phase_handoff_test regional_market_world_test regional_atlas_test",
+      "label": "Erste Lieferung zusammen mit #319"
+    },
+    {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "bf760c727fadb91d45084b7559846c83cc252a52",
+        "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "132f803e64b019a055d839694bc7910b556183319ab1a8834e63cb9af091dd20",
+        "source_sha256": "e193a0fe2b4d6b435588f8e0a3e6dd3255d16f873dc0cc4ff963651a7a511a6e",
+        "complete": true,
+        "file_count": 10171,
+        "bytes": 922903602,
+        "bytes_hashed": 922903602,
+        "seconds": 1.6309
+      },
+      "passed": true,
+      "environment": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "user_data": "isolated_per_check"
+      },
+      "selected_tests": [
+        "regional_atlas_test",
+        "world_map_test",
+        "world_map_localization_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.215
+        },
+        {
+          "name": "regional_atlas_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 102.884
+        },
+        {
+          "name": "world_map_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.491
+        },
+        {
+          "name": "world_map_localization_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 12.421
+        },
+        {
+          "name": "source_integrity",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ],
+      "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-import --skip-main --tests regional_atlas_test world_map_test world_map_localization_test",
+      "label": "Abschließende Prüfung nach der Verbesserung kurzer Handelswege"
+    }
+  ],
+  "scope": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat.",
+  "native": [
+    {
+      "local": "bf760c727fadb91d45084b7559846c83cc252a52",
+      "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+      "exit_code": 0,
+      "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+      "renderer": "Mesa llvmpipe Xvfb, OpenGL Compatibility, 2D-Oberfläche mit deaktiviertem 3D-Hintergrund, isolierte XDG-Pfade",
+      "command": "godot --rendering-method gl_compatibility --resolution 1280x720 --windowed --audio-driver Dummy --disable-render-loop --path . --script res://tests/regional_atlas_test.gd -- --capture-dir <Ausgabe>",
+      "notes": "Echte Kugelkampagne mit Gründung, Gängen, Vorräten, gewollt unterbrochenem Speichern, Zielwahl, Transport, Kleinstlayout, Orts- und Sprachwechsel.",
+      "warnings": "Die Umgebung unterstützt V-Sync nicht. Gezielte Fehlschreibversuche für den Rückrolltest.",
+      "lines": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+        "SECOND_SITE_WORK {\"campaign_seconds\":6.04485611111112,\"complete\":true,\"max_fps\":0,\"physics_seconds\":6.05,\"step\":\"walk\",\"wall_seconds\":6.102}",
+        "SECOND_SITE_WORK {\"campaign_seconds\":13.2864816666667,\"complete\":true,\"max_fps\":0,\"physics_seconds\":13.3666666666667,\"step\":\"wood\",\"wall_seconds\":15.257}",
+        "SECOND_SITE_WORK {\"campaign_seconds\":0.347001666666667,\"complete\":true,\"max_fps\":0,\"physics_seconds\":0.4,\"step\":\"return\",\"wall_seconds\":0.389}",
+        "REGION founded, gathered, contacted",
+        "SECOND_SITE_WORK {\"campaign_seconds\":1.90405799999999,\"complete\":true,\"max_fps\":0,\"physics_seconds\":1.88333333333333,\"step\":\"delivery\",\"wall_seconds\":1.916}",
+        "REGIONAL_ATLAS_PASSED: real sites, protected fog, target rollback, stock, transport, locale, handoffs"
+      ]
+    },
+    {
+      "local": "55df987d84c86ab433984e08bb0e913a987909b6",
+      "tree": "36b7face670c84a5e5c19d26fd22d4f0a4406d95",
+      "exit_code": 0,
+      "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+      "renderer": "Mesa llvmpipe Xvfb, OpenGL Compatibility, 2D-Oberfläche mit deaktiviertem 3D-Hintergrund, isolierte XDG-Pfade",
+      "command": "godot --rendering-method gl_compatibility --resolution 1280x720 --windowed --audio-driver Dummy --disable-render-loop --path . --script market_final.gd -- --capture-dir <Ausgabe>",
+      "notes": "Zusatzprobe zum gemeinsamen Stand beider PRs. Bestehende isolierte Marktszene mit vorbereitetem Mittelalterbeleg und Startvorräten. Drei Tauschreisen, Pakt, englische Gegenlieferung und Neustart während des Rückwegs.",
+      "warnings": "Die Umgebung unterstützt V-Sync nicht. Gezielte Fehlschreibversuche für den Rückrolltest.",
+      "lines": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+        "MARKET_WORLD contact (1280, 800) [P: (26.0, 430.0), S: (644.0, 288.0)] [P: (26.0, 560.0), S: (200.0, 31.0)] true",
+        "MARKET_WORLD shelter ready { \"food\": 6, \"wood\": 0 }",
+        "MARKET_WORLD food returned 1",
+        "MARKET_WORLD food returned 2",
+        "MARKET_WORLD food returned 3",
+        "REGION_MARKET marktpakt Marktpakt Abgeschlossene Tauschreisen · 3",
+        "REGION_MARKET export Market pact Completed trades · 3",
+        "Food  →  Uferbund",
+        "MARKET_WORLD restarting with wood in transit",
+        "RIVER_MARKET_PASSED"
+      ]
+    }
+  ],
+  "at": "2026-12-13T21:08:08.294Z",
+  "catalog": {
+    "branch": 2982,
+    "combined": 3004,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "verified": true
+  },
+  "screens": {
+    "lieferweg.png": "987a9791fbf840ea442e10db3f00a304267105e4",
+    "heimat.png": "b7d2b4808ade00e65e36f1558bf14dde3b19a302",
+    "aussenlager.png": "0d8cdb7eac781039c517f3755b22cb808dc2c4be",
+    "uferbund.png": "838d699e7e746d0820f73be0a44181c9f5643e7d",
+    "compact.png": "91b71d990c870f049727d6f54463735ccf2108dd",
+    "marktpakt.png": "f92c8ee50cfdcaef9d3ccd46511b43451d301ecf",
+    "export.png": "468f2febd054be00d18717f0aa90f4b3fa8d363b"
+  }
+}
