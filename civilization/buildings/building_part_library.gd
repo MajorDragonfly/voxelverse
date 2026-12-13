@@ -22,6 +22,9 @@ const GLASS := Color(0.28, 0.58, 0.70, 1.0)
 const ACCENT := Color(0.72, 0.48, 0.18, 1.0)
 
 
+static var _catalog: Dictionary = {}
+
+
 static func get_categories() -> Array:
 	return [
 		{"id": CATEGORY_MASS, "name": "Structure"},
@@ -37,7 +40,7 @@ static func get_categories() -> Array:
 
 static func get_parts_for_category(category_id: String) -> Array:
 	var result: Array = []
-	for definition in get_all_parts().values():
+	for definition in _catalogue().values():
 		if str(definition.get("category", "")) == category_id:
 			result.append(definition.duplicate(true))
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -47,14 +50,18 @@ static func get_parts_for_category(category_id: String) -> Array:
 
 
 static func get_part(part_id: String) -> Dictionary:
-	return get_all_parts().get(part_id, {}).duplicate(true)
+	return _catalogue().get(part_id, {}).duplicate(true)
 
 
 static func get_all_parts() -> Dictionary:
-	var parts: Dictionary = {}
-	for definition in _definitions():
-		parts[str(definition.get("id", ""))] = definition
-	return parts
+	return _catalogue().duplicate(true)
+
+
+static func _catalogue() -> Dictionary:
+	if _catalog.is_empty():
+		for definition in _definitions():
+			_catalog[definition.id] = definition
+	return _catalog
 
 
 static func get_default_part_id() -> String:
@@ -108,6 +115,11 @@ static func _definitions() -> Array:
 
 		_part("opening_door_wood", "Wood Door", CATEGORY_OPENING, "Heavy wooden entrance.", [
 			_box(Vector3(0, 1.0, 0), Vector3(1.25, 2.0, 0.22), TIMBER),
+			_box(Vector3(-.54, 1, -.12), Vector3(.09, 2, .06), Color("965e30")),
+			_box(Vector3(.54, 1, -.12), Vector3(.09, 2, .06), Color("965e30")),
+			_box(Vector3(0, 1.92, -.12), Vector3(1.3, .16, .08), Color("965e30")),
+			_box(Vector3(-.35, 1.56, -.13), Vector3(.45, .09, .06), METAL),
+			_box(Vector3(-.35, .39, -.13), Vector3(.45, .09, .06), METAL),
 			_box(Vector3(0.4, 1.0, -0.13), Vector3(0.10, 0.10, 0.10), ACCENT),
 		], {"cost": 2, "housing": 1}),
 		_part("opening_gate", "City Gate", CATEGORY_OPENING, "Large reinforced gateway.", [
@@ -117,10 +129,16 @@ static func _definitions() -> Array:
 		], {"cost": 12, "defense": 5, "prestige": 2}),
 		_part("opening_window_small", "Small Window", CATEGORY_OPENING, "Simple glass window.", [
 			_box(Vector3(0, 0, 0), Vector3(0.8, 0.95, 0.16), GLASS),
+			_box(Vector3(0, 0, -.09), Vector3(.085, 0.95, .08), TIMBER),
+			_box(Vector3(0, .07, -.09), Vector3(0.8, .085, .085), TIMBER),
+			_box(Vector3(0, -0.475, -.08), Vector3(1.0, .11, .29), TIMBER),
 			_box(Vector3(0, 0, 0.05), Vector3(0.10, 1.15, 0.22), TIMBER),
 		], {"cost": 2, "housing": 1, "prestige": 1}),
 		_part("opening_window_wide", "Wide Window", CATEGORY_OPENING, "Commercial glass opening.", [
 			_box(Vector3(0, 0, 0), Vector3(1.8, 1.15, 0.14), GLASS),
+			_box(Vector3(0, 0, -.09), Vector3(.085, 1.15, .08), METAL),
+			_box(Vector3(0, .07, -.09), Vector3(1.8, .085, .085), METAL),
+			_box(Vector3(0, -0.575, -.08), Vector3(2.0, .11, .29), METAL),
 			_box(Vector3(0, 0, 0.04), Vector3(0.10, 1.35, 0.20), METAL),
 		], {"cost": 4, "commerce": 2, "prestige": 1}),
 
@@ -149,6 +167,9 @@ static func _definitions() -> Array:
 
 		_part("utility_chimney", "Chimney", CATEGORY_UTILITY, "Production chimney stack.", [
 			_box(Vector3(0, 1.8, 0), Vector3(0.8, 3.6, 0.8), Color(0.42, 0.24, 0.15, 1.0)),
+			_box(Vector3(0, 2.92, 0), Vector3(.9, .15, .9), Color("a55834")),
+			_box(Vector3(0, 3.25, 0), Vector3(.9, .12, .9), Color("b16c4a")),
+			_box(Vector3(0, 3.84, 0), Vector3(.66, .05, .66), Color("211c21")),
 			_box(Vector3(0, 3.65, 0), Vector3(1.0, 0.35, 1.0), DARK_STONE),
 		], {"cost": 6, "industry": 3, "pollution": 2}),
 		_part("utility_water_tank", "Water Tank", CATEGORY_UTILITY, "Elevated utility tank.", [
@@ -160,6 +181,29 @@ static func _definitions() -> Array:
 			_box(Vector3(0, 2.8, 0), Vector3(1.2, 0.12, 0.12), ACCENT),
 		], {"cost": 7, "energy": -1, "prestige": 1}),
 
+		_part("support_pier", "Landing stage", CATEGORY_SUPPORT, "A planked walkway with mooring posts.", _pier(), {"cost": 4}),
+		_part("utility_workbench", "Workbench", CATEGORY_UTILITY, "Plank worktop with a shelf and tools.", _bench(), {"cost": 3}),
+		_part("utility_hearth", "Forge hearth", CATEGORY_UTILITY, "Banked coals inside a brick hearth.", _hearth(), {"cost": 5}),
+		_part("decor_lantern", "Wall lantern", CATEGORY_DECOR, "Amber glass on an iron bracket.", [
+			_box(Vector3(0, .38, -.2), Vector3(.1, .1, .54), METAL),
+			_box(Vector3(0, .24, -.36), Vector3(.07, .27, .07), ACCENT),
+			_box(Vector3(0, .08, -.36), Vector3(.38, .08, .38), METAL),
+			_box(Vector3(0, -.13, -.36), Vector3(.29, .39, .29), Color("ffb849")),
+			_box(Vector3(0, -.35, -.36), Vector3(.36, .07, .36), METAL),
+		], {"cost": 1}),
+		_part("decor_planter", "Flower box", CATEGORY_DECOR, "A timber trough with foliage and flowers.", _planter(), {"cost": 1}),
+		_part("decor_crate", "Cargo crate", CATEGORY_DECOR, "Timber crate held by two iron bands.", [
+			_box(Vector3(0, .4, 0), Vector3(1, .8, .8), Color("a96e39")),
+			_box(Vector3(-.32, .42, 0), Vector3(.1, .84, .86), METAL),
+			_box(Vector3(.32, .42, 0), Vector3(.1, .84, .86), METAL),
+			_box(Vector3(0, .72, 0), Vector3(1.05, .09, .83), TIMBER),
+		], {"cost": 1}),
+		_part("decor_frame", "Timber framing", CATEGORY_DECOR, "Dark corner beams and a cornice for one facade.", [
+			_box(Vector3(-1.9, 1.5, 0), Vector3(.21, 3, .24), TIMBER),
+			_box(Vector3(1.9, 1.5, 0), Vector3(.21, 3, .24), TIMBER),
+			_box(Vector3(0, 2.85, 0), Vector3(4.14, .25, .26), TIMBER),
+			_box(Vector3(0, 2.56, 0), Vector3(4.11, .13, .22), Color("956538")),
+		], {"cost": 2}),
 		_part("decor_sign", "Hanging Sign", CATEGORY_DECOR, "Commercial hanging sign.", [
 			_box(Vector3(0, 0.55, 0), Vector3(1.3, 0.9, 0.18), ACCENT),
 			_box(Vector3(-0.72, 1.05, 0), Vector3(0.12, 0.9, 0.12), TIMBER),
@@ -204,7 +248,7 @@ static func _gable_roof(width: float, depth: float, color: Color) -> Array:
 	for level in range(5):
 		var factor: float = 1.0 - float(level) * 0.17
 		boxes.append(_box(
-			Vector3(0, float(level) * 0.32, 0),
+			Vector3(0, float(level) * 0.30, 0),
 			Vector3(width * factor, 0.30, depth),
 			color.lightened(float(level) * 0.025)
 		))
@@ -216,7 +260,7 @@ static func _pyramid_roof(size: float, color: Color) -> Array:
 	for level in range(6):
 		var factor: float = 1.0 - float(level) * 0.15
 		boxes.append(_box(
-			Vector3(0, float(level) * 0.30, 0),
+			Vector3(0, float(level) * 0.28, 0),
 			Vector3(size * factor, 0.28, size * factor),
 			color.lightened(float(level) * 0.02)
 		))
@@ -248,3 +292,53 @@ static func _arch() -> Array:
 		_box(Vector3(0.65, 2.8, 0), Vector3(0.55, 0.45, 0.55), STONE),
 		_box(Vector3(0, 3.1, 0), Vector3(0.9, 0.45, 0.55), LIGHT_STONE),
 	]
+
+
+static func _pier() -> Array:
+	var boxes: Array = []
+	for row in 9:
+		boxes.append(_box(Vector3(0, .31, -.15 - row * .33), Vector3(2.75, .2, .322),
+			Color("9b643e").lightened(.04 * (row % 3))))
+	for x in [-1.18, 1.18]:
+		boxes.append(_box(Vector3(x, .15, -1.5), Vector3(.18, .2, 3), TIMBER))
+		for z in [-.36, -2.72]:
+			boxes.append(_box(Vector3(x, .46, z), Vector3(.25, .92, .25), TIMBER))
+			boxes.append(_box(Vector3(x, .78, z), Vector3(.28, .12, .28), ACCENT))
+	return boxes
+
+
+static func _bench() -> Array:
+	var boxes: Array = [
+		_box(Vector3(0, .86, 0), Vector3(2.2, .18, 1), Color("af7542")),
+		_box(Vector3(0, .23, 0), Vector3(2, .1, .83), TIMBER),
+		_box(Vector3(.64, 1.02, .13), Vector3(.56, .15, .33), METAL),
+		_box(Vector3(-.45, 1, -.13), Vector3(.85, .11, .11), TIMBER),
+		_box(Vector3(-.77, 1.08, -.13), Vector3(.19, .23, .53), METAL),
+	]
+	for x in [-.9, .9]:
+		for z in [-.35, .35]:
+			boxes.append(_box(Vector3(x, .42, z), Vector3(.18, .84, .18), TIMBER))
+	return boxes
+
+
+static func _hearth() -> Array:
+	var boxes: Array = [
+		_box(Vector3(0, .39, 0), Vector3(2.1, .78, 1.4), DARK_STONE),
+		_box(Vector3(0, 1.14, .5), Vector3(2.08, 1.2, .4), STONE),
+		_box(Vector3(0, .82, -.14), Vector3(1.61, .13, .92), Color("e5481c")),
+	]
+	for x in [-.9, .9]:
+		boxes.append(_box(Vector3(x, 1, 0), Vector3(.37, .57, 1.37), STONE))
+	for i in 5:
+		boxes.append(_box(Vector3(-.56 + i * .28, .94, -.1), Vector3(.23, .25 + .28 * (i % 2), .42),
+			Color("ffbb3c") if i % 2 else Color("fe7a21")))
+	return boxes
+
+
+static func _planter() -> Array:
+	var boxes: Array = [_box(Vector3(0, 0, -.16), Vector3(1.35, .28, .44), TIMBER)]
+	for i in 6:
+		var x := -.52 + .21 * i
+		boxes.append(_box(Vector3(x, .2, -.19), Vector3(.24, .24, .36), Color("547237").lightened(.07 * (i % 3))))
+		boxes.append(_box(Vector3(x, .33, -.22), Vector3(.12, .14, .14), Color("ffbd51") if i % 2 else Color("cc4453")))
+	return boxes

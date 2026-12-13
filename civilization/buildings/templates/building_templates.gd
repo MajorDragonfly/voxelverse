@@ -5,43 +5,66 @@ const Assembly = preload("res://assembly/core/modular_assembly.gd")
 const DIRECTORY: String = "res://civilization/buildings/templates/"
 
 
+# Installed assets never change during play. Keep the originals private and
+# hand out deep copies, even to callers that only request a preview.
+static var _entries: Array[Dictionary] = []
+static var _sources: Dictionary = {}
+
+
 static func list_templates() -> Array[Dictionary]:
+	_ensure_catalog()
+	return _entries.duplicate(true)
+
+
+## Free construction examples are separate from campaign entitlement IDs.
+static func studio_entries(type_name: String) -> Array[Dictionary]:
+	_ensure_catalog()
 	var result: Array[Dictionary] = []
-	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIRECTORY + "catalog.json"))
-	if not manifest is Dictionary or manifest.get("schema") != 1:
-		return result
-	for entry in manifest.get("templates", []):
-		if entry is Dictionary and not load_template(str(entry.get("id", ""))).is_empty():
+	for entry in _entries:
+		if entry.get("studio_type") == type_name:
 			result.append(entry.duplicate(true))
 	return result
 
 
 static func load_template(template_id: String) -> Dictionary:
+	_ensure_catalog()
+	return _sources.get(template_id, {}).duplicate(true)
+
+
+static func _ensure_catalog() -> void:
+	if not _entries.is_empty(): return
 	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIRECTORY + "catalog.json"))
-	if not manifest is Dictionary or manifest.get("schema") != 1:
-		return {}
+	if not manifest is Dictionary or manifest.get("schema") != 1: return
 	for entry in manifest.get("templates", []):
-		if not entry is Dictionary or str(entry.get("id", "")) != template_id:
-			continue
-		var relative: String = str(entry.get("path", ""))
-		if not relative.begins_with("designs/") or relative.contains("..") or not relative.ends_with(".json"):
-			return {}
-		var text: String = FileAccess.get_file_as_string(DIRECTORY + relative)
-		if not Blueprint.Contract.inspect_text(text, "building").ok:
-			return {}
-		var raw: Dictionary = JSON.parse_string(text)
-		if raw.get("assembly_type") != "building" or raw.get("design_id") != entry.get("design_id") or raw.get("revision") != entry.get("revision"):
-			return {}
-		var origin: Dictionary = raw.get("metadata", {}).get("template", {})
-		if origin.get("id") != template_id or origin.get("revision") != entry.get("revision"):
-			return {}
-		# Validate BEFORE compatibility normalization can replace missing parts.
-		if not Blueprint.validate(raw).is_empty():
-			return {}
-		var loaded: Dictionary = Assembly.deserialize(raw)
-		Blueprint.normalize(loaded)
-		return loaded
-	return {}
+		if not entry is Dictionary: continue
+		var template_id: String = str(entry.get("id", ""))
+		if template_id.is_empty() or _sources.has(template_id): continue
+		var loaded: Dictionary = _load_entry(entry, template_id)
+		if loaded.is_empty(): continue
+		if entry.has("studio_type") and entry.studio_type != Blueprint.get_building_type(loaded): continue
+		_entries.append(entry)
+		_sources[template_id] = loaded
+
+
+static func _load_entry(entry: Dictionary, template_id: String) -> Dictionary:
+	var relative: String = str(entry.get("path", ""))
+	if not relative.begins_with("designs/") or relative.contains("..") or not relative.ends_with(".json"):
+		return {}
+	var text: String = FileAccess.get_file_as_string(DIRECTORY + relative)
+	if not Blueprint.Contract.inspect_text(text, "building").ok:
+		return {}
+	var raw: Dictionary = JSON.parse_string(text)
+	if raw.get("assembly_type") != "building" or raw.get("design_id") != entry.get("design_id") or raw.get("revision") != entry.get("revision"):
+		return {}
+	var origin: Dictionary = raw.get("metadata", {}).get("template", {})
+	if origin.get("id") != template_id or origin.get("revision") != entry.get("revision"):
+		return {}
+	# Validate BEFORE compatibility normalization can replace missing parts.
+	if not Blueprint.validate(raw).is_empty():
+		return {}
+	var loaded: Dictionary = Assembly.deserialize(raw)
+	Blueprint.normalize(loaded)
+	return loaded
 
 
 static func create_copy(template_id: String) -> Dictionary:

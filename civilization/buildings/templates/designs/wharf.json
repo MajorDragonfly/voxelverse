@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "design_id": "design_557e5dd714d3b5ebc2d9023713ef0c3b",
+  "assembly_type": "building",
+  "name": "Pilots’ house",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_344504e0b350bb35112aa8e93251212d", "part_id": "mass_house_core", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_40c1896a64aee8410cd530a20a3f63e1", "part_id": "decor_frame", "position": [0, 0, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_f2fdfd397397d66a24cb5db515d9f915", "part_id": "decor_frame", "position": [0, 0, 2], "rotation": [0, 180, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_805e68cfb5dd60e94182033c33f4a831", "part_id": "opening_window_small", "position": [-2, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_e3972681edbc93760fda0db8c0381e43", "part_id": "opening_window_small", "position": [2, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7b17835581ad82ba003be11a71835ce5", "part_id": "opening_window_small", "position": [-1.18, 1.6, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_6aebd6ab9a30f83906906bdd6b2ac96d", "part_id": "opening_window_small", "position": [1.18, 1.6, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_920eb1c968e27787d8ddf4d3b52e3966", "part_id": "opening_window_small", "position": [-1.18, 1.6, 2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_fc61ddc08808cc324f68a16c8607ad4d", "part_id": "opening_window_small", "position": [1.18, 1.6, 2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_633ac1d4c9acb50375c58853379f322c", "part_id": "opening_door_wood", "position": [0, 0, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_cc7e6ef383d978087cbd0569569346ae", "part_id": "decor_lantern", "position": [0.79, 2.1, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_ea12470e06b678c7ad45f45947c00be0", "part_id": "roof_gable_dark", "position": [0, 3, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9e51eba26cf5b5c5498f137908ce53aa", "part_id": "support_pier", "position": [0, 0, -2.07], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_4eb1ff19959848d381054a7f9b996162", "part_id": "decor_awning", "position": [0, 2.46, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_34f0e057080cfc79747419dd7701addc", "part_id": "decor_banner", "position": [2, 0.7, -1.13], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a7eef5a8e555a65752a3ec016749f35b", "part_id": "decor_crate", "position": [0.52, 0.41, -3.66], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.wharf",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "harbor",
+    "style_name": "Riverlands"
+  }
+}

@@ -7465,7 +7465,7 @@ msgid "BEDITOR_NO_SELECTION"
 msgstr "No part selected"
 
 msgid "BEDITOR_SELECT_HINT"
-msgstr "Choose a part from the list."
+msgstr "Pick a part in the model or the list."
 
 msgid "BEDITOR_POSITION"
 msgstr "Position (m)"
@@ -7516,10 +7516,10 @@ msgid "BEDITOR_LOAD"
 msgstr "Load design"
 
 msgid "BEDITOR_SAVE"
-msgstr "Save design"
+msgstr "Save building"
 
 msgid "BEDITOR_NEW"
-msgstr "New design"
+msgstr "Start empty"
 
 msgid "BEDITOR_AUTOSAVE"
 msgstr "Autosave"
@@ -7608,23 +7608,260 @@ msgstr "Loaded {file}."
 msgid "BEDITOR_TYPE_CHANGE"
 msgstr "Change building type"
 
+msgid "BUILDING_TEMPLATE_ROSE"
+msgstr "Rose cottage"
+
+msgid "BUILDING_TEMPLATE_ROSE_DETAIL"
+msgstr "Window boxes beneath a red tiled roof."
+
+msgid "BUILDING_TEMPLATE_LOFT"
+msgstr "Gable house"
+
+msgid "BUILDING_TEMPLATE_LOFT_DETAIL"
+msgstr "Two floors with timber framing and a wooden balcony."
+
+msgid "BUILDING_TEMPLATE_SALT"
+msgstr "Salt warehouse"
+
+msgid "BUILDING_TEMPLATE_SALT_DETAIL"
+msgstr "Wide loading bay and crates under a slate roof."
+
+msgid "BUILDING_TEMPLATE_GRAIN"
+msgstr "Granary"
+
+msgid "BUILDING_TEMPLATE_GRAIN_DETAIL"
+msgstr "A slim storehouse with an upper loading bay."
+
+msgid "BUILDING_TEMPLATE_JOINER"
+msgstr "Joinery"
+
+msgid "BUILDING_TEMPLATE_JOINER_DETAIL"
+msgstr "An open workbench beneath a striped awning."
+
+msgid "BUILDING_TEMPLATE_POTTER"
+msgstr "Pottery"
+
+msgid "BUILDING_TEMPLATE_POTTER_DETAIL"
+msgstr "A yard kiln and a sheltered work surface."
+
+msgid "BUILDING_TEMPLATE_ALDER"
+msgstr "Lowland council"
+
+msgid "BUILDING_TEMPLATE_ALDER_DETAIL"
+msgstr "A colonnaded hall with a dome and town banners."
+
+msgid "BUILDING_TEMPLATE_GUILD"
+msgstr "Guildhall"
+
+msgid "BUILDING_TEMPLATE_GUILD_DETAIL"
+msgstr "A stone balcony over the entrance arch."
+
+msgid "BUILDING_TEMPLATE_BEACON"
+msgstr "Hill watch"
+
+msgid "BUILDING_TEMPLATE_BEACON_DETAIL"
+msgstr "A lookout with a pointed roof and lanterns."
+
+msgid "BUILDING_TEMPLATE_GATEHOUSE"
+msgstr "Gate lodge"
+
+msgid "BUILDING_TEMPLATE_GATEHOUSE_DETAIL"
+msgstr "Twin towers flank a low gateway."
+
+msgid "BUILDING_TEMPLATE_WHARF"
+msgstr "Pilots’ house"
+
+msgid "BUILDING_TEMPLATE_WHARF_DETAIL"
+msgstr "A short jetty leads to the gabled entrance."
+
+msgid "BUILDING_TEMPLATE_LIGHT"
+msgstr "Light station"
+
+msgid "BUILDING_TEMPLATE_LIGHT_DETAIL"
+msgstr "A tall signal tower with its own landing stage."
+
+msgid "BUILDING_TEMPLATE_SPICE"
+msgstr "Spice market"
+
+msgid "BUILDING_TEMPLATE_SPICE_DETAIL"
+msgstr "Two colorful stalls share a single roof."
+
+msgid "BUILDING_TEMPLATE_CLOTH"
+msgstr "Cloth exchange"
+
+msgid "BUILDING_TEMPLATE_CLOTH_DETAIL"
+msgstr "Arcades and a rooftop garden above the market."
+
+msgid "BUILDING_TEMPLATE_EMBER"
+msgstr "Ember yard"
+
+msgid "BUILDING_TEMPLATE_EMBER_DETAIL"
+msgstr "An open hearth, workbench and brick chimney."
+
+msgid "BUILDING_TEMPLATE_COPPER"
+msgstr "Copper court"
+
+msgid "BUILDING_TEMPLATE_COPPER_DETAIL"
+msgstr "Twin hearths, tall chimneys and a timber canopy."
+
+msgid "BEDITOR_PART_SUPPORT_PIER_NAME"
+msgstr "Landing stage"
+
+msgid "BEDITOR_PART_SUPPORT_PIER_DESCRIPTION"
+msgstr "A planked walkway with mooring posts."
+
+msgid "BEDITOR_PART_UTILITY_WORKBENCH_NAME"
+msgstr "Workbench"
+
+msgid "BEDITOR_PART_UTILITY_WORKBENCH_DESCRIPTION"
+msgstr "Plank worktop with a shelf and tools."
+
+msgid "BEDITOR_PART_UTILITY_HEARTH_NAME"
+msgstr "Forge hearth"
+
+msgid "BEDITOR_PART_UTILITY_HEARTH_DESCRIPTION"
+msgstr "Banked coals inside a brick hearth."
+
+msgid "BEDITOR_PART_DECOR_LANTERN_NAME"
+msgstr "Wall lantern"
+
+msgid "BEDITOR_PART_DECOR_LANTERN_DESCRIPTION"
+msgstr "Amber glass on an iron bracket."
+
+msgid "BEDITOR_PART_DECOR_PLANTER_NAME"
+msgstr "Flower box"
+
+msgid "BEDITOR_PART_DECOR_PLANTER_DESCRIPTION"
+msgstr "A timber trough with foliage and flowers."
+
+msgid "BEDITOR_PART_DECOR_CRATE_NAME"
+msgstr "Cargo crate"
+
+msgid "BEDITOR_PART_DECOR_CRATE_DESCRIPTION"
+msgstr "Timber crate held by two iron bands."
+
+msgid "BEDITOR_PART_DECOR_FRAME_NAME"
+msgstr "Timber framing"
+
+msgid "BEDITOR_PART_DECOR_FRAME_DESCRIPTION"
+msgstr "Dark corner beams and a cornice for one facade."
+
+msgid "BEDITOR_TYPE_MARKET"
+msgstr "Market hall"
+
+msgid "BEDITOR_TYPE_SMITHY"
+msgstr "Smithy"
+
+msgid "BEDITOR_REQUIRE_BODY"
+msgstr "Structure"
+
+msgid "BEDITOR_REQUIRE_DOOR"
+msgstr "Entrance door"
+
+msgid "BEDITOR_REQUIRE_DELIVERY"
+msgstr "Gate or door"
+
+msgid "BEDITOR_REQUIRE_ENTRANCE"
+msgstr "Door or gate"
+
+msgid "BEDITOR_REQUIRE_WORK"
+msgstr "Bench or chimney"
+
+msgid "BEDITOR_REQUIRE_LANDING"
+msgstr "Pier or door"
+
+msgid "BEDITOR_REQUIRE_STALL"
+msgstr "Awning or sign"
+
+msgid "BEDITOR_REQUIRE_CHIMNEY"
+msgstr "Chimney"
+
+msgid "BEDITOR_REQUIRE_TOWER"
+msgstr "Tower"
+
+msgid "BEDITOR_STUDIO"
+msgstr "Building plans"
+
+msgid "BEDITOR_STUDIO_HEADER"
+msgstr "VOXELVERSE · BUILDING PLANS"
+
+msgid "BEDITOR_STUDIO_HINT"
+msgstr "Choose a building type and inspect either design from every angle."
+
+msgid "BEDITOR_STUDIO_NAME"
+msgstr "{type} · {id}"
+
+msgid "BEDITOR_STUDIO_USE"
+msgstr "Edit this plan"
+
+msgid "BEDITOR_STUDIO_BACK"
+msgstr "Back to design"
+
+msgid "BEDITOR_STUDIO_KIND"
+msgstr "BUILDING TYPE"
+
+msgid "BEDITOR_STUDIO_VARIANTS"
+msgstr "PLANS"
+
+msgid "BEDITOR_STUDIO_METRICS"
+msgstr "{count} parts   ·   Cost {cost}"
+
+msgid "BEDITOR_STUDIO_REQUIREMENTS"
+msgstr "REQUIREMENTS"
+
+msgid "BEDITOR_STUDIO_VIEW"
+msgstr "Drag to rotate   ·   Scroll to zoom"
+
+msgid "BEDITOR_STUDIO_ADDED"
+msgstr "Your own copy is ready. You can change any part."
+
+msgid "BEDITOR_STUDIO_PROGRESS"
+msgstr "Required parts   {count} / {total}"
+
+msgid "BEDITOR_STUDIO_READY"
+msgstr "All requirements met"
+
+msgid "BEDITOR_STUDIO_MISSING"
+msgstr "Still needed · {items}"
+
+msgid "BEDITOR_STUDIO_ADD"
+msgstr "Add {name}"
+
+msgid "BEDITOR_STUDIO_SELECT"
+msgstr "Select {name}"
+
+msgid "BEDITOR_STUDIO_START"
+msgstr "Click a missing requirement or choose a part on the left."
+
+msgid "BEDITOR_STUDIO_FIT"
+msgstr "Frame design"
+
+msgid "BEDITOR_STUDIO_SAVE_AS"
+msgstr "Another building uses this name. Choose a different name."
+
+msgid "BEDITOR_STUDIO_DRAFT"
+msgstr "You can keep a draft even with missing parts."
+
+msgid "BEDITOR_STUDIO_EDIT_HINT"
+msgstr "Click a part   ·   Middle mouse to rotate   ·   Scroll to zoom"
+
 msgid "BEDITOR_TYPE_RESIDENTIAL"
-msgstr "Residential"
+msgstr "House"
 
 msgid "BEDITOR_TYPE_COMMERCIAL"
-msgstr "Commercial"
+msgstr "Warehouse"
 
 msgid "BEDITOR_TYPE_INDUSTRIAL"
-msgstr "Industrial"
+msgstr "Workshop"
 
 msgid "BEDITOR_TYPE_CIVIC"
-msgstr "Civic"
+msgstr "Town hall"
 
 msgid "BEDITOR_TYPE_MILITARY"
-msgstr "Military"
+msgstr "Watchtower"
 
 msgid "BEDITOR_TYPE_HARBOR"
-msgstr "Harbor"
+msgstr "Harbor house"
 
 msgid "BEDITOR_CATEGORY_MASS"
 msgstr "Structure"
@@ -7636,7 +7873,7 @@ msgid "BEDITOR_CATEGORY_TOWER"
 msgstr "Towers"
 
 msgid "BEDITOR_CATEGORY_OPENING"
-msgstr "Doors / Windows"
+msgstr "Openings"
 
 msgid "BEDITOR_CATEGORY_BALCONY"
 msgstr "Balconies"

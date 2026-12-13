@@ -665,7 +665,9 @@ func _move_selected(direction: Vector3) -> void:
 		return
 	_record("BEDITOR_POSITION")
 	var step: float = float(blueprint.get("grid_size", Assembly.DEFAULT_GRID_SIZE)) * MOVE_STEP_MULTIPLIER
-	Assembly.transform_part(blueprint, selected_part_index, direction * step)
+	# Relative grid moves preserve intentional offsets on a fitted facade.
+	var part: Dictionary = Assembly.get_part(blueprint, selected_part_index)
+	part.position += direction * step
 	_refresh_all()
 
 

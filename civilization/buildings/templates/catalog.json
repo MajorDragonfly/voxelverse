@@ -24,6 +24,150 @@
       "path": "designs/workshop.json",
       "title_key": "BUILDING_TEMPLATE_WORKSHOP",
       "description_key": "BUILDING_TEMPLATE_WORKSHOP_DETAIL"
+    },
+    {
+      "id": "building.template.rose",
+      "design_id": "design_510e41554c7f395d6fb66b496a2cfa57",
+      "revision": 1,
+      "path": "designs/rose.json",
+      "title_key": "BUILDING_TEMPLATE_ROSE",
+      "description_key": "BUILDING_TEMPLATE_ROSE_DETAIL",
+      "studio_type": "residential"
+    },
+    {
+      "id": "building.template.loft",
+      "design_id": "design_17986203b8705a68fe7e5581bae2ddce",
+      "revision": 1,
+      "path": "designs/loft.json",
+      "title_key": "BUILDING_TEMPLATE_LOFT",
+      "description_key": "BUILDING_TEMPLATE_LOFT_DETAIL",
+      "studio_type": "residential"
+    },
+    {
+      "id": "building.template.salt",
+      "design_id": "design_47ed24eee6aa76f7a363f2032f14ea1d",
+      "revision": 1,
+      "path": "designs/salt.json",
+      "title_key": "BUILDING_TEMPLATE_SALT",
+      "description_key": "BUILDING_TEMPLATE_SALT_DETAIL",
+      "studio_type": "commercial"
+    },
+    {
+      "id": "building.template.grain",
+      "design_id": "design_5d82a9daf0bf6660245a2540acecd121",
+      "revision": 1,
+      "path": "designs/grain.json",
+      "title_key": "BUILDING_TEMPLATE_GRAIN",
+      "description_key": "BUILDING_TEMPLATE_GRAIN_DETAIL",
+      "studio_type": "commercial"
+    },
+    {
+      "id": "building.template.joiner",
+      "design_id": "design_9948a91443ee386170ab2c9685368547",
+      "revision": 1,
+      "path": "designs/joiner.json",
+      "title_key": "BUILDING_TEMPLATE_JOINER",
+      "description_key": "BUILDING_TEMPLATE_JOINER_DETAIL",
+      "studio_type": "industrial"
+    },
+    {
+      "id": "building.template.potter",
+      "design_id": "design_3d928e30897cff377e5229fe025d7c9e",
+      "revision": 1,
+      "path": "designs/potter.json",
+      "title_key": "BUILDING_TEMPLATE_POTTER",
+      "description_key": "BUILDING_TEMPLATE_POTTER_DETAIL",
+      "studio_type": "industrial"
+    },
+    {
+      "id": "building.template.alder",
+      "design_id": "design_ce4ebbe714cf35095c03b2174db21363",
+      "revision": 1,
+      "path": "designs/alder.json",
+      "title_key": "BUILDING_TEMPLATE_ALDER",
+      "description_key": "BUILDING_TEMPLATE_ALDER_DETAIL",
+      "studio_type": "civic"
+    },
+    {
+      "id": "building.template.guild",
+      "design_id": "design_f88e98bebbd4d4e92278324ae2cbd8fd",
+      "revision": 1,
+      "path": "designs/guild.json",
+      "title_key": "BUILDING_TEMPLATE_GUILD",
+      "description_key": "BUILDING_TEMPLATE_GUILD_DETAIL",
+      "studio_type": "civic"
+    },
+    {
+      "id": "building.template.beacon",
+      "design_id": "design_96582f05da420716ac34c60153f8b760",
+      "revision": 1,
+      "path": "designs/beacon.json",
+      "title_key": "BUILDING_TEMPLATE_BEACON",
+      "description_key": "BUILDING_TEMPLATE_BEACON_DETAIL",
+      "studio_type": "military"
+    },
+    {
+      "id": "building.template.gatehouse",
+      "design_id": "design_6550e1ce5d3a117441f88efb07964ac2",
+      "revision": 1,
+      "path": "designs/gatehouse.json",
+      "title_key": "BUILDING_TEMPLATE_GATEHOUSE",
+      "description_key": "BUILDING_TEMPLATE_GATEHOUSE_DETAIL",
+      "studio_type": "military"
+    },
+    {
+      "id": "building.template.wharf",
+      "design_id": "design_557e5dd714d3b5ebc2d9023713ef0c3b",
+      "revision": 1,
+      "path": "designs/wharf.json",
+      "title_key": "BUILDING_TEMPLATE_WHARF",
+      "description_key": "BUILDING_TEMPLATE_WHARF_DETAIL",
+      "studio_type": "harbor"
+    },
+    {
+      "id": "building.template.light",
+      "design_id": "design_7167bc5be233b81f347eeb1584e1ab10",
+      "revision": 1,
+      "path": "designs/light.json",
+      "title_key": "BUILDING_TEMPLATE_LIGHT",
+      "description_key": "BUILDING_TEMPLATE_LIGHT_DETAIL",
+      "studio_type": "harbor"
+    },
+    {
+      "id": "building.template.spice",
+      "design_id": "design_e77e6dcb9672fc10b1a48fade40f8727",
+      "revision": 1,
+      "path": "designs/spice.json",
+      "title_key": "BUILDING_TEMPLATE_SPICE",
+      "description_key": "BUILDING_TEMPLATE_SPICE_DETAIL",
+      "studio_type": "market"
+    },
+    {
+      "id": "building.template.cloth",
+      "design_id": "design_b7e1f5b0d6a3ea0c7dc8b10d76ede4dc",
+      "revision": 1,
+      "path": "designs/cloth.json",
+      "title_key": "BUILDING_TEMPLATE_CLOTH",
+      "description_key": "BUILDING_TEMPLATE_CLOTH_DETAIL",
+      "studio_type": "market"
+    },
+    {
+      "id": "building.template.ember",
+      "design_id": "design_9911414f165e503634fbc8d6de789d16",
+      "revision": 1,
+      "path": "designs/ember.json",
+      "title_key": "BUILDING_TEMPLATE_EMBER",
+      "description_key": "BUILDING_TEMPLATE_EMBER_DETAIL",
+      "studio_type": "smithy"
+    },
+    {
+      "id": "building.template.copper",
+      "design_id": "design_b3024398638e090e7a333407062aee82",
+      "revision": 1,
+      "path": "designs/copper.json",
+      "title_key": "BUILDING_TEMPLATE_COPPER",
+      "description_key": "BUILDING_TEMPLATE_COPPER_DETAIL",
+      "studio_type": "smithy"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "design_id": "design_ce4ebbe714cf35095c03b2174db21363",
+  "assembly_type": "building",
+  "name": "Lowland council",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_c49e729145c4d0f5e008ee1370e68213", "part_id": "mass_long_hall", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_c4739a3add9af6ed9cc8b27f69ccc048", "part_id": "roof_dome", "position": [0, 3.2, 0], "rotation": [0, 0, 0], "scale": [1.21, 1.31, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_65c095008d96a83010dcfb28c84b76b2", "part_id": "opening_window_small", "position": [-3.5, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_54d3c33bfb76541de46a06d1de7b714b", "part_id": "opening_window_small", "position": [3.5, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_64147357104f1249b3b3674d2be913ab", "part_id": "roof_flat_garden", "position": [0, 3.14, 0], "rotation": [0, 0, 0], "scale": [1.74, 1, 1.2], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d13654272a8fb5cc59214f0a42e2ba47", "part_id": "opening_door_wood", "position": [0, 0, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_24da1adf032e96c061282925b0090494", "part_id": "support_arch", "position": [0, 0, -1.94], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_bdc2d9a47a817a5e1ac99d97582f90a6", "part_id": "support_column_stone", "position": [-3.15, 0, -1.8], "rotation": [0, 0, 0], "scale": [1, 1.1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2277087de0b4f7028aa8a6a744ef52ae", "part_id": "support_column_stone", "position": [3.15, 0, -1.8], "rotation": [0, 0, 0], "scale": [1, 1.1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_c3157412a4206d04f7d3373fce9840f2", "part_id": "decor_banner", "position": [-2.1, 0.64, -1.78], "rotation": [0, 0, 0], "scale": [1.25, 1.25, 1.25], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_6f4d261cb3fb0e4a59c44b159eaecd2a", "part_id": "decor_banner", "position": [2.1, 0.64, -1.78], "rotation": [0, 0, 0], "scale": [1.25, 1.25, 1.25], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_fd3734a8c63aa405781b2b46d14efc0c", "part_id": "decor_lantern", "position": [-1.03, 1.94, -2.2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_ba3ae6c517f4d56ec242db9840603f02", "part_id": "decor_lantern", "position": [1.03, 1.94, -2.2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1c2453239f9b5e5bb4a4fcc73a8f1d53", "part_id": "opening_window_wide", "position": [-2.1, 1.5, 1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_ac47f36f37bf4bbf96111fda80ed1051", "part_id": "opening_window_wide", "position": [2.1, 1.5, 1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.alder",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "civic",
+    "style_name": "Riverlands"
+  }
+}

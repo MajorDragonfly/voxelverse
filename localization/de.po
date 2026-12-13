@@ -7465,7 +7465,7 @@ msgid "BEDITOR_NO_SELECTION"
 msgstr "Kein Bauteil ausgewählt"
 
 msgid "BEDITOR_SELECT_HINT"
-msgstr "Wähle ein Bauteil aus der Liste."
+msgstr "Wähle ein Bauteil im Modell oder in der Liste."
 
 msgid "BEDITOR_POSITION"
 msgstr "Position (m)"
@@ -7516,10 +7516,10 @@ msgid "BEDITOR_LOAD"
 msgstr "Entwurf laden"
 
 msgid "BEDITOR_SAVE"
-msgstr "Entwurf speichern"
+msgstr "Gebäude speichern"
 
 msgid "BEDITOR_NEW"
-msgstr "Neuer Entwurf"
+msgstr "Leer starten"
 
 msgid "BEDITOR_AUTOSAVE"
 msgstr "Zwischenstand"
@@ -7608,23 +7608,260 @@ msgstr "{file} geladen."
 msgid "BEDITOR_TYPE_CHANGE"
 msgstr "Gebäudetyp ändern"
 
+msgid "BUILDING_TEMPLATE_ROSE"
+msgstr "Rosenkate"
+
+msgid "BUILDING_TEMPLATE_ROSE_DETAIL"
+msgstr "Blumenkästen unter den Fenstern und ein rotes Ziegeldach."
+
+msgid "BUILDING_TEMPLATE_LOFT"
+msgstr "Giebelhaus"
+
+msgid "BUILDING_TEMPLATE_LOFT_DETAIL"
+msgstr "Zwei Geschosse mit Fachwerk und einem Holzbalkon."
+
+msgid "BUILDING_TEMPLATE_SALT"
+msgstr "Salzspeicher"
+
+msgid "BUILDING_TEMPLATE_SALT_DETAIL"
+msgstr "Breites Ladetor und Kisten unter einem Schieferdach."
+
+msgid "BUILDING_TEMPLATE_GRAIN"
+msgstr "Kornspeicher"
+
+msgid "BUILDING_TEMPLATE_GRAIN_DETAIL"
+msgstr "Schmaler Speicher mit Ladeluke im Obergeschoss."
+
+msgid "BUILDING_TEMPLATE_JOINER"
+msgstr "Tischlerei"
+
+msgid "BUILDING_TEMPLATE_JOINER_DETAIL"
+msgstr "Eine offene Werkbank unter einer gestreiften Markise."
+
+msgid "BUILDING_TEMPLATE_POTTER"
+msgstr "Töpferei"
+
+msgid "BUILDING_TEMPLATE_POTTER_DETAIL"
+msgstr "Brennofen im Hof und eine überdachte Arbeitsfläche."
+
+msgid "BUILDING_TEMPLATE_ALDER"
+msgstr "Rat der Auen"
+
+msgid "BUILDING_TEMPLATE_ALDER_DETAIL"
+msgstr "Säulenhalle mit Kuppel und den Farben des Ortes."
+
+msgid "BUILDING_TEMPLATE_GUILD"
+msgstr "Gildenhaus"
+
+msgid "BUILDING_TEMPLATE_GUILD_DETAIL"
+msgstr "Ein steinerner Balkon über dem Eingangsbogen."
+
+msgid "BUILDING_TEMPLATE_BEACON"
+msgstr "Hochwacht"
+
+msgid "BUILDING_TEMPLATE_BEACON_DETAIL"
+msgstr "Aussichtsplattform mit Spitzdach und Laternen."
+
+msgid "BUILDING_TEMPLATE_GATEHOUSE"
+msgstr "Torwache"
+
+msgid "BUILDING_TEMPLATE_GATEHOUSE_DETAIL"
+msgstr "Zwei Türme flankieren einen niedrigen Torbogen."
+
+msgid "BUILDING_TEMPLATE_WHARF"
+msgstr "Lotsenhaus"
+
+msgid "BUILDING_TEMPLATE_WHARF_DETAIL"
+msgstr "Ein kurzer Steg führt zur Tür unter dem Dachgiebel."
+
+msgid "BUILDING_TEMPLATE_LIGHT"
+msgstr "Leuchtstation"
+
+msgid "BUILDING_TEMPLATE_LIGHT_DETAIL"
+msgstr "Hoher Signalturm mit eigenem Bootssteg."
+
+msgid "BUILDING_TEMPLATE_SPICE"
+msgstr "Gewürzmarkt"
+
+msgid "BUILDING_TEMPLATE_SPICE_DETAIL"
+msgstr "Zwei bunte Verkaufsstände unter einem gemeinsamen Dach."
+
+msgid "BUILDING_TEMPLATE_CLOTH"
+msgstr "Tuchbörse"
+
+msgid "BUILDING_TEMPLATE_CLOTH_DETAIL"
+msgstr "Arkaden und ein begrüntes Dach über dem Markt."
+
+msgid "BUILDING_TEMPLATE_EMBER"
+msgstr "Gluthof"
+
+msgid "BUILDING_TEMPLATE_EMBER_DETAIL"
+msgstr "Offene Esse, Werkbank und ein gemauerter Schornstein."
+
+msgid "BUILDING_TEMPLATE_COPPER"
+msgstr "Kupferhof"
+
+msgid "BUILDING_TEMPLATE_COPPER_DETAIL"
+msgstr "Zwei Essen, hohe Schornsteine und ein Vordach aus Holz."
+
+msgid "BEDITOR_PART_SUPPORT_PIER_NAME"
+msgstr "Anlegesteg"
+
+msgid "BEDITOR_PART_SUPPORT_PIER_DESCRIPTION"
+msgstr "Planken, Poller und Pfosten für den Zugang vom Wasser."
+
+msgid "BEDITOR_PART_UTILITY_WORKBENCH_NAME"
+msgstr "Werkbank"
+
+msgid "BEDITOR_PART_UTILITY_WORKBENCH_DESCRIPTION"
+msgstr "Bohlenplatte mit Ablage und kleinen Werkzeugen."
+
+msgid "BEDITOR_PART_UTILITY_HEARTH_NAME"
+msgstr "Schmiedefeuer"
+
+msgid "BEDITOR_PART_UTILITY_HEARTH_DESCRIPTION"
+msgstr "Glühende Kohlen in einem gemauerten Herd."
+
+msgid "BEDITOR_PART_DECOR_LANTERN_NAME"
+msgstr "Wandlaterne"
+
+msgid "BEDITOR_PART_DECOR_LANTERN_DESCRIPTION"
+msgstr "Warmes Glas an einem eisernen Wandarm."
+
+msgid "BEDITOR_PART_DECOR_PLANTER_NAME"
+msgstr "Blumenkasten"
+
+msgid "BEDITOR_PART_DECOR_PLANTER_DESCRIPTION"
+msgstr "Ein Holzkasten mit Blattwerk und Blüten."
+
+msgid "BEDITOR_PART_DECOR_CRATE_NAME"
+msgstr "Frachtkiste"
+
+msgid "BEDITOR_PART_DECOR_CRATE_DESCRIPTION"
+msgstr "Holzkiste mit zwei dunklen Eisenbändern."
+
+msgid "BEDITOR_PART_DECOR_FRAME_NAME"
+msgstr "Fachwerk"
+
+msgid "BEDITOR_PART_DECOR_FRAME_DESCRIPTION"
+msgstr "Dunkle Eckbalken und Gesims für eine ganze Fassade."
+
+msgid "BEDITOR_TYPE_MARKET"
+msgstr "Markthalle"
+
+msgid "BEDITOR_TYPE_SMITHY"
+msgstr "Schmiede"
+
+msgid "BEDITOR_REQUIRE_BODY"
+msgstr "Baukörper"
+
+msgid "BEDITOR_REQUIRE_DOOR"
+msgstr "Haustür"
+
+msgid "BEDITOR_REQUIRE_DELIVERY"
+msgstr "Tor oder Tür"
+
+msgid "BEDITOR_REQUIRE_ENTRANCE"
+msgstr "Tür oder Tor"
+
+msgid "BEDITOR_REQUIRE_WORK"
+msgstr "Werkbank oder Schornstein"
+
+msgid "BEDITOR_REQUIRE_LANDING"
+msgstr "Steg oder Tür"
+
+msgid "BEDITOR_REQUIRE_STALL"
+msgstr "Markise oder Schild"
+
+msgid "BEDITOR_REQUIRE_CHIMNEY"
+msgstr "Schornstein"
+
+msgid "BEDITOR_REQUIRE_TOWER"
+msgstr "Turm"
+
+msgid "BEDITOR_STUDIO"
+msgstr "Bauvorlagen"
+
+msgid "BEDITOR_STUDIO_HEADER"
+msgstr "VOXELVERSE · BAUVORLAGEN"
+
+msgid "BEDITOR_STUDIO_HINT"
+msgstr "Wähle einen Gebäudetyp und sieh dir beide Entwürfe von allen Seiten an."
+
+msgid "BEDITOR_STUDIO_NAME"
+msgstr "{type} · {id}"
+
+msgid "BEDITOR_STUDIO_USE"
+msgstr "Vorlage bearbeiten"
+
+msgid "BEDITOR_STUDIO_BACK"
+msgstr "Zum Entwurf"
+
+msgid "BEDITOR_STUDIO_KIND"
+msgstr "GEBÄUDETYP"
+
+msgid "BEDITOR_STUDIO_VARIANTS"
+msgstr "VORLAGEN"
+
+msgid "BEDITOR_STUDIO_METRICS"
+msgstr "{count} Bauteile   ·   Kosten {cost}"
+
+msgid "BEDITOR_STUDIO_REQUIREMENTS"
+msgstr "MINDESTANFORDERUNGEN"
+
+msgid "BEDITOR_STUDIO_VIEW"
+msgstr "Ziehen zum Drehen   ·   Mausrad zum Zoomen"
+
+msgid "BEDITOR_STUDIO_ADDED"
+msgstr "Eigene Kopie erstellt. Du kannst jedes Teil verändern."
+
+msgid "BEDITOR_STUDIO_PROGRESS"
+msgstr "Pflichtteile   {count} / {total}"
+
+msgid "BEDITOR_STUDIO_READY"
+msgstr "Alle Pflichtteile vorhanden"
+
+msgid "BEDITOR_STUDIO_MISSING"
+msgstr "Noch offen · {items}"
+
+msgid "BEDITOR_STUDIO_ADD"
+msgstr "{name} einsetzen"
+
+msgid "BEDITOR_STUDIO_SELECT"
+msgstr "{name} auswählen"
+
+msgid "BEDITOR_STUDIO_START"
+msgstr "Klicke auf ein fehlendes Pflichtteil oder wähle links ein Bauteil aus."
+
+msgid "BEDITOR_STUDIO_FIT"
+msgstr "Ansicht zentrieren"
+
+msgid "BEDITOR_STUDIO_SAVE_AS"
+msgstr "Dieser Name gehört zu einem anderen Gebäude. Wähle einen neuen Namen."
+
+msgid "BEDITOR_STUDIO_DRAFT"
+msgstr "Dein Zwischenstand bleibt auch ohne alle Pflichtteile erhalten."
+
+msgid "BEDITOR_STUDIO_EDIT_HINT"
+msgstr "Bauteil anklicken   ·   Mittlere Maustaste zum Drehen   ·   Mausrad zum Zoomen"
+
 msgid "BEDITOR_TYPE_RESIDENTIAL"
-msgstr "Wohnen"
+msgstr "Wohnhaus"
 
 msgid "BEDITOR_TYPE_COMMERCIAL"
-msgstr "Handel"
+msgstr "Lagerhaus"
 
 msgid "BEDITOR_TYPE_INDUSTRIAL"
-msgstr "Industrie"
+msgstr "Werkstatt"
 
 msgid "BEDITOR_TYPE_CIVIC"
-msgstr "Öffentlich"
+msgstr "Rathaus"
 
 msgid "BEDITOR_TYPE_MILITARY"
-msgstr "Militär"
+msgstr "Wachturm"
 
 msgid "BEDITOR_TYPE_HARBOR"
-msgstr "Hafen"
+msgstr "Hafenhaus"
 
 msgid "BEDITOR_CATEGORY_MASS"
 msgstr "Baukörper"
@@ -7636,7 +7873,7 @@ msgid "BEDITOR_CATEGORY_TOWER"
 msgstr "Türme"
 
 msgid "BEDITOR_CATEGORY_OPENING"
-msgstr "Türen / Fenster"
+msgstr "Öffnungen"
 
 msgid "BEDITOR_CATEGORY_BALCONY"
 msgstr "Balkone"

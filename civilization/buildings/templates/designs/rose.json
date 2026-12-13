@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "design_id": "design_510e41554c7f395d6fb66b496a2cfa57",
+  "assembly_type": "building",
+  "name": "Rose cottage",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_4be345fdbfbf3ccdefbef5a0ed9e28e8", "part_id": "mass_house_core", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_e2ce1115038bcec11ab1b13f09c0da89", "part_id": "decor_frame", "position": [0, 0, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_fbafd6bbf477ce907c041d9f8947ddb4", "part_id": "decor_frame", "position": [0, 0, 2], "rotation": [0, 180, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_85ea31bc9c0ab1ea8ffc8a3138b0e99b", "part_id": "opening_window_small", "position": [-2, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d8de992366a36017363c0cbcc9c30171", "part_id": "opening_window_small", "position": [2, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2f8e3010626aadf0687830e2c733b92e", "part_id": "opening_window_small", "position": [-1.18, 1.6, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7cc58f3b2fb0898d3440468ac556d45e", "part_id": "opening_window_small", "position": [1.18, 1.6, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_c0fd7f1affd6a0ea07ef7d98b6942620", "part_id": "opening_window_small", "position": [-1.18, 1.6, 2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_698739ce81c5b1ac343b7af2b730b8b8", "part_id": "opening_window_small", "position": [1.18, 1.6, 2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_8a5bf48e500040884520df692907457a", "part_id": "opening_door_wood", "position": [0, 0, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_737fa520778dbfecb4a58560beeb983c", "part_id": "decor_lantern", "position": [0.79, 2.1, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_dd7b5f55e4b52d3046620d47e62a4169", "part_id": "roof_gable_red", "position": [0, 3, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2d003f4f7333870e6b5b26cdd60fe2ba", "part_id": "utility_chimney", "position": [-1.23, 0.96, 0.4], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7340eb2d813172ddf5425582183047b5", "part_id": "decor_planter", "position": [-1.16, 0.94, -2.05], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_ce30526ba4df87ca484cde22dbbae8ac", "part_id": "decor_planter", "position": [1.16, 0.94, -2.05], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_dccb9f79b59ba8aa22f585170c4588f4", "part_id": "decor_planter", "position": [2, 0.87, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.rose",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "residential",
+    "style_name": "Riverlands"
+  }
+}

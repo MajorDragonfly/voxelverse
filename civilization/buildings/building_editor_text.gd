@@ -45,7 +45,9 @@ static func validation(errors: Array[String]) -> String:
 			"Assembly type is missing.": translated.append(render("BEDITOR_TYPE_MISSING"))
 			_:
 				# Translate the validator's fixed sentences while retaining its literal IDs.
-				if error.begins_with("Unknown part '"):
+				if error.begins_with("BEDITOR_REQUIRE_"):
+					translated.append(render(error))
+				elif error.begins_with("Unknown part '"):
 					translated.append(render(message("BEDITOR_UNKNOWN_PART", {"id": error.trim_prefix("Unknown part '").trim_suffix("'.")})))
 				elif error.begins_with("Duplicate part UID '"):
 					translated.append(render(message("BEDITOR_DUPLICATE_UID", {"id": error.trim_prefix("Duplicate part UID '").trim_suffix("'.")})))

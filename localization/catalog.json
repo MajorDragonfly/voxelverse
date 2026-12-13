@@ -12444,8 +12444,8 @@
     },
     {
       "key": "BEDITOR_SELECT_HINT",
-      "de": "Wähle ein Bauteil aus der Liste.",
-      "en": "Choose a part from the list."
+      "de": "Wähle ein Bauteil im Modell oder in der Liste.",
+      "en": "Pick a part in the model or the list."
     },
     {
       "key": "BEDITOR_POSITION",
@@ -12529,13 +12529,13 @@
     },
     {
       "key": "BEDITOR_SAVE",
-      "de": "Entwurf speichern",
-      "en": "Save design"
+      "de": "Gebäude speichern",
+      "en": "Save building"
     },
     {
       "key": "BEDITOR_NEW",
-      "de": "Neuer Entwurf",
-      "en": "New design"
+      "de": "Leer starten",
+      "en": "Start empty"
     },
     {
       "key": "BEDITOR_AUTOSAVE",
@@ -12683,34 +12683,429 @@
       "en": "Change building type"
     },
     {
+      "key": "BUILDING_TEMPLATE_ROSE",
+      "de": "Rosenkate",
+      "en": "Rose cottage"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_ROSE_DETAIL",
+      "de": "Blumenkästen unter den Fenstern und ein rotes Ziegeldach.",
+      "en": "Window boxes beneath a red tiled roof."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LOFT",
+      "de": "Giebelhaus",
+      "en": "Gable house"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LOFT_DETAIL",
+      "de": "Zwei Geschosse mit Fachwerk und einem Holzbalkon.",
+      "en": "Two floors with timber framing and a wooden balcony."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SALT",
+      "de": "Salzspeicher",
+      "en": "Salt warehouse"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SALT_DETAIL",
+      "de": "Breites Ladetor und Kisten unter einem Schieferdach.",
+      "en": "Wide loading bay and crates under a slate roof."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GRAIN",
+      "de": "Kornspeicher",
+      "en": "Granary"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GRAIN_DETAIL",
+      "de": "Schmaler Speicher mit Ladeluke im Obergeschoss.",
+      "en": "A slim storehouse with an upper loading bay."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_JOINER",
+      "de": "Tischlerei",
+      "en": "Joinery"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_JOINER_DETAIL",
+      "de": "Eine offene Werkbank unter einer gestreiften Markise.",
+      "en": "An open workbench beneath a striped awning."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_POTTER",
+      "de": "Töpferei",
+      "en": "Pottery"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_POTTER_DETAIL",
+      "de": "Brennofen im Hof und eine überdachte Arbeitsfläche.",
+      "en": "A yard kiln and a sheltered work surface."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_ALDER",
+      "de": "Rat der Auen",
+      "en": "Lowland council"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_ALDER_DETAIL",
+      "de": "Säulenhalle mit Kuppel und den Farben des Ortes.",
+      "en": "A colonnaded hall with a dome and town banners."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GUILD",
+      "de": "Gildenhaus",
+      "en": "Guildhall"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GUILD_DETAIL",
+      "de": "Ein steinerner Balkon über dem Eingangsbogen.",
+      "en": "A stone balcony over the entrance arch."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_BEACON",
+      "de": "Hochwacht",
+      "en": "Hill watch"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_BEACON_DETAIL",
+      "de": "Aussichtsplattform mit Spitzdach und Laternen.",
+      "en": "A lookout with a pointed roof and lanterns."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GATEHOUSE",
+      "de": "Torwache",
+      "en": "Gate lodge"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GATEHOUSE_DETAIL",
+      "de": "Zwei Türme flankieren einen niedrigen Torbogen.",
+      "en": "Twin towers flank a low gateway."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_WHARF",
+      "de": "Lotsenhaus",
+      "en": "Pilots’ house"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_WHARF_DETAIL",
+      "de": "Ein kurzer Steg führt zur Tür unter dem Dachgiebel.",
+      "en": "A short jetty leads to the gabled entrance."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LIGHT",
+      "de": "Leuchtstation",
+      "en": "Light station"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LIGHT_DETAIL",
+      "de": "Hoher Signalturm mit eigenem Bootssteg.",
+      "en": "A tall signal tower with its own landing stage."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SPICE",
+      "de": "Gewürzmarkt",
+      "en": "Spice market"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SPICE_DETAIL",
+      "de": "Zwei bunte Verkaufsstände unter einem gemeinsamen Dach.",
+      "en": "Two colorful stalls share a single roof."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_CLOTH",
+      "de": "Tuchbörse",
+      "en": "Cloth exchange"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_CLOTH_DETAIL",
+      "de": "Arkaden und ein begrüntes Dach über dem Markt.",
+      "en": "Arcades and a rooftop garden above the market."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_EMBER",
+      "de": "Gluthof",
+      "en": "Ember yard"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_EMBER_DETAIL",
+      "de": "Offene Esse, Werkbank und ein gemauerter Schornstein.",
+      "en": "An open hearth, workbench and brick chimney."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_COPPER",
+      "de": "Kupferhof",
+      "en": "Copper court"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_COPPER_DETAIL",
+      "de": "Zwei Essen, hohe Schornsteine und ein Vordach aus Holz.",
+      "en": "Twin hearths, tall chimneys and a timber canopy."
+    },
+    {
+      "key": "BEDITOR_PART_SUPPORT_PIER_NAME",
+      "de": "Anlegesteg",
+      "en": "Landing stage"
+    },
+    {
+      "key": "BEDITOR_PART_SUPPORT_PIER_DESCRIPTION",
+      "de": "Planken, Poller und Pfosten für den Zugang vom Wasser.",
+      "en": "A planked walkway with mooring posts."
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_WORKBENCH_NAME",
+      "de": "Werkbank",
+      "en": "Workbench"
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_WORKBENCH_DESCRIPTION",
+      "de": "Bohlenplatte mit Ablage und kleinen Werkzeugen.",
+      "en": "Plank worktop with a shelf and tools."
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_HEARTH_NAME",
+      "de": "Schmiedefeuer",
+      "en": "Forge hearth"
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_HEARTH_DESCRIPTION",
+      "de": "Glühende Kohlen in einem gemauerten Herd.",
+      "en": "Banked coals inside a brick hearth."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_LANTERN_NAME",
+      "de": "Wandlaterne",
+      "en": "Wall lantern"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_LANTERN_DESCRIPTION",
+      "de": "Warmes Glas an einem eisernen Wandarm.",
+      "en": "Amber glass on an iron bracket."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_PLANTER_NAME",
+      "de": "Blumenkasten",
+      "en": "Flower box"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_PLANTER_DESCRIPTION",
+      "de": "Ein Holzkasten mit Blattwerk und Blüten.",
+      "en": "A timber trough with foliage and flowers."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_CRATE_NAME",
+      "de": "Frachtkiste",
+      "en": "Cargo crate"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_CRATE_DESCRIPTION",
+      "de": "Holzkiste mit zwei dunklen Eisenbändern.",
+      "en": "Timber crate held by two iron bands."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_FRAME_NAME",
+      "de": "Fachwerk",
+      "en": "Timber framing"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_FRAME_DESCRIPTION",
+      "de": "Dunkle Eckbalken und Gesims für eine ganze Fassade.",
+      "en": "Dark corner beams and a cornice for one facade."
+    },
+    {
+      "key": "BEDITOR_TYPE_MARKET",
+      "de": "Markthalle",
+      "en": "Market hall"
+    },
+    {
+      "key": "BEDITOR_TYPE_SMITHY",
+      "de": "Schmiede",
+      "en": "Smithy"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_BODY",
+      "de": "Baukörper",
+      "en": "Structure"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_DOOR",
+      "de": "Haustür",
+      "en": "Entrance door"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_DELIVERY",
+      "de": "Tor oder Tür",
+      "en": "Gate or door"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_ENTRANCE",
+      "de": "Tür oder Tor",
+      "en": "Door or gate"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_WORK",
+      "de": "Werkbank oder Schornstein",
+      "en": "Bench or chimney"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_LANDING",
+      "de": "Steg oder Tür",
+      "en": "Pier or door"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_STALL",
+      "de": "Markise oder Schild",
+      "en": "Awning or sign"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_CHIMNEY",
+      "de": "Schornstein",
+      "en": "Chimney"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_TOWER",
+      "de": "Turm",
+      "en": "Tower"
+    },
+    {
+      "key": "BEDITOR_STUDIO",
+      "de": "Bauvorlagen",
+      "en": "Building plans"
+    },
+    {
+      "key": "BEDITOR_STUDIO_HEADER",
+      "de": "VOXELVERSE · BAUVORLAGEN",
+      "en": "VOXELVERSE · BUILDING PLANS"
+    },
+    {
+      "key": "BEDITOR_STUDIO_HINT",
+      "de": "Wähle einen Gebäudetyp und sieh dir beide Entwürfe von allen Seiten an.",
+      "en": "Choose a building type and inspect either design from every angle."
+    },
+    {
+      "key": "BEDITOR_STUDIO_NAME",
+      "de": "{type} · {id}",
+      "en": "{type} · {id}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_USE",
+      "de": "Vorlage bearbeiten",
+      "en": "Edit this plan"
+    },
+    {
+      "key": "BEDITOR_STUDIO_BACK",
+      "de": "Zum Entwurf",
+      "en": "Back to design"
+    },
+    {
+      "key": "BEDITOR_STUDIO_KIND",
+      "de": "GEBÄUDETYP",
+      "en": "BUILDING TYPE"
+    },
+    {
+      "key": "BEDITOR_STUDIO_VARIANTS",
+      "de": "VORLAGEN",
+      "en": "PLANS"
+    },
+    {
+      "key": "BEDITOR_STUDIO_METRICS",
+      "de": "{count} Bauteile   ·   Kosten {cost}",
+      "en": "{count} parts   ·   Cost {cost}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_REQUIREMENTS",
+      "de": "MINDESTANFORDERUNGEN",
+      "en": "REQUIREMENTS"
+    },
+    {
+      "key": "BEDITOR_STUDIO_VIEW",
+      "de": "Ziehen zum Drehen   ·   Mausrad zum Zoomen",
+      "en": "Drag to rotate   ·   Scroll to zoom"
+    },
+    {
+      "key": "BEDITOR_STUDIO_ADDED",
+      "de": "Eigene Kopie erstellt. Du kannst jedes Teil verändern.",
+      "en": "Your own copy is ready. You can change any part."
+    },
+    {
+      "key": "BEDITOR_STUDIO_PROGRESS",
+      "de": "Pflichtteile   {count} / {total}",
+      "en": "Required parts   {count} / {total}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_READY",
+      "de": "Alle Pflichtteile vorhanden",
+      "en": "All requirements met"
+    },
+    {
+      "key": "BEDITOR_STUDIO_MISSING",
+      "de": "Noch offen · {items}",
+      "en": "Still needed · {items}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_ADD",
+      "de": "{name} einsetzen",
+      "en": "Add {name}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_SELECT",
+      "de": "{name} auswählen",
+      "en": "Select {name}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_START",
+      "de": "Klicke auf ein fehlendes Pflichtteil oder wähle links ein Bauteil aus.",
+      "en": "Click a missing requirement or choose a part on the left."
+    },
+    {
+      "key": "BEDITOR_STUDIO_FIT",
+      "de": "Ansicht zentrieren",
+      "en": "Frame design"
+    },
+    {
+      "key": "BEDITOR_STUDIO_SAVE_AS",
+      "de": "Dieser Name gehört zu einem anderen Gebäude. Wähle einen neuen Namen.",
+      "en": "Another building uses this name. Choose a different name."
+    },
+    {
+      "key": "BEDITOR_STUDIO_DRAFT",
+      "de": "Dein Zwischenstand bleibt auch ohne alle Pflichtteile erhalten.",
+      "en": "You can keep a draft even with missing parts."
+    },
+    {
+      "key": "BEDITOR_STUDIO_EDIT_HINT",
+      "de": "Bauteil anklicken   ·   Mittlere Maustaste zum Drehen   ·   Mausrad zum Zoomen",
+      "en": "Click a part   ·   Middle mouse to rotate   ·   Scroll to zoom"
+    },
+    {
       "key": "BEDITOR_TYPE_RESIDENTIAL",
-      "de": "Wohnen",
-      "en": "Residential"
+      "de": "Wohnhaus",
+      "en": "House"
     },
     {
       "key": "BEDITOR_TYPE_COMMERCIAL",
-      "de": "Handel",
-      "en": "Commercial"
+      "de": "Lagerhaus",
+      "en": "Warehouse"
     },
     {
       "key": "BEDITOR_TYPE_INDUSTRIAL",
-      "de": "Industrie",
-      "en": "Industrial"
+      "de": "Werkstatt",
+      "en": "Workshop"
     },
     {
       "key": "BEDITOR_TYPE_CIVIC",
-      "de": "Öffentlich",
-      "en": "Civic"
+      "de": "Rathaus",
+      "en": "Town hall"
     },
     {
       "key": "BEDITOR_TYPE_MILITARY",
-      "de": "Militär",
-      "en": "Military"
+      "de": "Wachturm",
+      "en": "Watchtower"
     },
     {
       "key": "BEDITOR_TYPE_HARBOR",
-      "de": "Hafen",
-      "en": "Harbor"
+      "de": "Hafenhaus",
+      "en": "Harbor house"
     },
     {
       "key": "BEDITOR_CATEGORY_MASS",
@@ -12729,8 +13124,8 @@
     },
     {
       "key": "BEDITOR_CATEGORY_OPENING",
-      "de": "Türen / Fenster",
-      "en": "Doors / Windows"
+      "de": "Öffnungen",
+      "en": "Openings"
     },
     {
       "key": "BEDITOR_CATEGORY_BALCONY",

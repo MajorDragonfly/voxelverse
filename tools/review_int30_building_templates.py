@@ -47,7 +47,7 @@ def main():
             timed_out = False
             with (output / (name + '.log')).open('w') as log:
                 try:
-                    run = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env, timeout=150)
+                    run = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env, timeout=150 if args.headless_only else 600)
                     exit_code = run.returncode
                 except subprocess.TimeoutExpired:
                     timed_out = True
@@ -61,11 +61,12 @@ def main():
             if not passed:
                 print(text[-10000:])
                 break
-    expected_images = {f'{design}-{view}.png' for design in ['residence', 'warehouse', 'workshop']
+    entries = json.loads((project / 'civilization/buildings/templates/catalog.json').read_text())['templates']
+    expected_images = {f'{design}-{view}.png' for design in (entry['id'].split('.')[2] for entry in entries)
                        for view in ['front', 'rear', 'top', 'editor-open', 'editor-edited-reload-de']}
     images = sorted(p.name for p in output.glob('*.png') if p.name in expected_images)
     passed = len(results) == 2 and all(result['passed'] for result in results)
-    passed = passed and (args.headless_only or len(images) == 15)
+    passed = passed and (args.headless_only or len(images) == len(expected_images))
     passed = passed and all(hashlib.sha256((project / path).read_bytes()).hexdigest() == digest for path, digest in source_hashes.items())
     report = {'passed': passed, 'source': before, 'source_files_sha256': source_hashes,
               'engine': subprocess.check_output([args.godot, '--version'], text=True).strip(),
