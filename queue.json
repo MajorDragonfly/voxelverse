@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 465,
+  "revision": 466,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "PR #312 auf main 7b4d8fb integriert. PR #313 auf main, 6e3caf3811f1b788a46cdf8e85139df986eec71a mit Spielstart, bearbeitbarer Fuchsgestalt, Vorlagenvergleich, Bewegung, HUD, Karte, Dorf und Gelände. 36/36 HUD-Fälle und 145 Prüfungen der Vorlagenauswahl auf Zwischenständen. Auf 6e3caf3 Menüflüsse inkl. Negativfälle und Neustart bestanden. Die Auswahl mit echtem Weltstart und acht Ansichten bestand einzeln. Bei zwei gleichzeitigen Weltstarts wurde die Zeitgrenze für das Startsignal überschritten. Eigene Linux-Messung am Vorgänger, 8/8 automatische Sicherungen beim sofortigen Laufen und erneut 8/8 nach Warten. Nach Warten am Nest 89/892 Bilder über 100 ms, 73 davon außerhalb laufender Sicherungen. Keine Windows-FPS-Abnahme. Keine separate Version gewünscht.",
+      "checkpoint": "PR #313 nach allen vier erfolgreichen Pflichtprüfungen in main integriert. Eltern und der identische Tree 254b826 verifiziert.",
       "blocker": null,
-      "updated_at": "2026-12-13T08:21:52.116Z",
+      "updated_at": "2026-12-13T08:22:29.514Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen.",
+      "next_step": "Nach längerer Standzeit am Nest mit festem Seed die Bewegungs- und Speicherzeiten messen, die teure Arbeit eingrenzen und einen belastbar verbesserten Spielpfad gegen die unveränderte Basis prüfen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6504,24 +6504,36 @@
         "request": "<!-- voxelverse-task-request:v1 -->\n**USER-0007 · Fortsetzung Gestaltung und Spielqualität · PT12-WELTBILD**\n\nLars hat die direkte Weiterentwicklung in einem möglichst umfangreichen Durchgang beauftragt. Die Gestaltung und der Aufbau sollen sich an bewährten Bedien- und Gestaltungsprinzipien aus anderen Spielen orientieren und als eigenständiges, stimmiges Voxelverse wirken. Keine separaten Versionsdownloads bereitstellen.\n\n1. Bestehende Prüfungen und echte Spielansichten auswerten. Spielwelt, Kreaturen und Bedienoberfläche visuell zusammenführen. Lesbarkeit, Proportionen und Übersicht in beiden Spielphasen priorisieren.\n2. Direkt im Godot-Projekt umsetzen. Steuerung, Spielfluss und bestehende Nutzerstände erhalten. Offene Fehler der zugehörigen Lieferung berücksichtigen.\n3. Vergleichbare gerenderte Spielszenen und tatsächliche Bedienabläufe prüfen, im bestehenden Entwicklungsablauf sichern und die Grenzen kurz nennen. Keine Änderungen an fremden Zuständigkeiten.",
         "basis_sha": "2bc5e70582c77b680e3a67eaa2a0ed276ba031c4",
         "branch": "feature/pt12-weltbild-20261212",
-        "status": "waiting_ci",
+        "status": "done",
         "previous_next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
-        "updated_at": "2026-12-13T00:32:50.618Z",
+        "updated_at": "2026-12-13T08:22:29.514Z",
         "head_sha": "6e3caf3811f1b788a46cdf8e85139df986eec71a",
         "tree_sha": "254b826a27c26b0512fc0ee657f5da2a45c13e51",
-        "checkpoint": "PR #312 auf main 7b4d8fb integriert. PR #313 auf main, 6e3caf3811f1b788a46cdf8e85139df986eec71a mit Spielstart, bearbeitbarer Fuchsgestalt, Vorlagenvergleich, Bewegung, HUD, Karte, Dorf und Gelände. 36/36 HUD-Fälle und 145 Prüfungen der Vorlagenauswahl auf Zwischenständen. Auf 6e3caf3 Menüflüsse inkl. Negativfälle und Neustart bestanden. Die Auswahl mit echtem Weltstart und acht Ansichten bestand einzeln. Bei zwei gleichzeitigen Weltstarts wurde die Zeitgrenze für das Startsignal überschritten. Eigene Linux-Messung am Vorgänger, 8/8 automatische Sicherungen beim sofortigen Laufen und erneut 8/8 nach Warten. Nach Warten am Nest 89/892 Bilder über 100 ms, 73 davon außerhalb laufender Sicherungen. Keine Windows-FPS-Abnahme. Keine separate Version gewünscht.",
+        "checkpoint": "PR #313 nach allen vier erfolgreichen Pflichtprüfungen in main integriert. Eltern und der identische Tree 254b826 verifiziert.",
         "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen.",
         "pr": 313,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/313",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809221",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809191",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809171",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809326"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809171/job/150881673418",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809221/job/150881217258",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809191/job/150870572380",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809326/job/150862825971"
         ],
         "local_commit": "4e631ac38e925bee23316fbf758817b3a8b9d65e",
         "integrated_base_sha": "7b4d8fb964e243d783e4a7e4c3cd929942a56156",
-        "validation_command": "python3 docs/evidence/int30-design-library/review_picker.py --editor-only --godot <Godot 4.6.3> --output <isoliert> und python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests frontend_test menu_input_test"
+        "validation_command": "python3 docs/evidence/int30-design-library/review_picker.py --editor-only --godot <Godot 4.6.3> --output <isoliert> und python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests frontend_test menu_input_test",
+        "merged_head_sha": "6e3caf3811f1b788a46cdf8e85139df986eec71a",
+        "merge_sha": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7"
+      },
+      "playtest_motion": {
+        "id": "PT13-NESTBEWEGUNG",
+        "status": "in_progress",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7661525625",
+        "branch": "feature/pt13-nestbewegung-20261213",
+        "basis_sha": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7",
+        "checkpoint": "Anschluss an #313 und an den dokumentierten Auftrag zum Spielfluss.",
+        "next_step": "Nach längerer Standzeit am Nest mit festem Seed die Bewegungs- und Speicherzeiten messen, die teure Arbeit eingrenzen und einen belastbar verbesserten Spielpfad gegen die unveränderte Basis prüfen.",
+        "updated_at": "2026-12-13T08:22:29.514Z"
       }
     }
   ],
@@ -6577,7 +6589,7 @@
     "resume_on_new_request": true,
     "owner": "spieltempo-9080d138-8720-47b3-9d10-1b9bbe6bb859",
     "last_handoff_at": "2026-12-13T00:32:50.618Z",
-    "updated_at": "2026-12-13T08:21:52.117Z",
+    "updated_at": "2026-12-13T08:22:29.514Z",
     "last_projection_revision": 463,
     "last_projection_head": "9170a6f6ccb9944eb436757e4cb94d18ad8a7773",
     "last_projection_at": "2026-12-13T00:33:15.323Z",
@@ -6592,7 +6604,7 @@
       "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T08:21:52.117Z",
+  "updated_at": "2026-12-13T08:22:29.514Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
