@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 479,
+  "revision": 480,
   "paused": false,
   "intake_since_utc": "2026-12-13T09:45:38.150Z",
   "next_task_number": 8,
@@ -6943,12 +6943,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "nester-bdedf2d6-0c1b-4221-a8b8-5eb1d4926760",
+    "owner": null,
     "last_handoff_at": "2026-12-13T10:14:51.996Z",
-    "updated_at": "2026-12-13T10:14:52.697Z",
-    "last_projection_revision": 471,
-    "last_projection_head": "b572891df22f3301dddb2eb830b88282af0f5d6a",
-    "last_projection_at": "2026-12-13T09:11:50.182Z",
+    "updated_at": "2026-12-13T10:15:07.673Z",
+    "last_projection_revision": 479,
+    "last_projection_head": "b8945d292ac617d7d7c309979eea61adf69cde20",
+    "last_projection_at": "2026-12-13T10:15:03.263Z",
     "last_intake": {
       "started": "2026-12-12T22:55:33.154Z",
       "pages": 1,
@@ -6960,7 +6960,7 @@
       "next_step": "Zuerst #315 auf 068ec8f prüfen. Die vier offiziellen Gates einschließlich vollständiger Godot-Tests, Render und Exporte am aktuellen Stand abnehmen. Bei Fehlern gezielt korrigieren. Erst nach geprüften Reviews, Branch-Aktualität und identischem Merge-Tree übernehmen und verifizieren. Danach USER-0007 mit #310 und M8 am gesicherten Stand fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T10:14:52.697Z",
+  "updated_at": "2026-12-13T10:15:07.673Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
