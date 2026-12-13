@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 533,
+  "revision": 534,
   "paused": false,
-  "intake_since_utc": "2026-12-13T21:27:53.301Z",
+  "intake_since_utc": "2026-12-13T22:10:37.931Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m8-flussrat-handelsbund-20261213",
+      "status": "in_progress",
+      "branch": "feature/m7-gebaeudewerkstatt-20261213",
       "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-      "head_sha": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
-      "pr": 321,
-      "checkpoint": "Marktpakt #319 mit allen vier Pflichtprüfungen und 52/52 Prüfungen als 5009fabd integriert. Regionskarte #320 auf bfeafb44 und Flussrat #321 auf e7131aac warten auf CI. Fünf Endprüfungen und zwei reale Händlerwege bestanden, Bündnis nach dem Neustart erhalten, Karte pausiert bei zehn Heimreisen und zeigt nach der Rückkehr zwölf. Keine Epochen- oder Zielhardwarefreigabe.",
+      "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+      "pr": null,
+      "checkpoint": "Bauauftrag als vorgezogene Vertiefung zum laufenden Gesamtauftrag erfasst.",
       "blocker": null,
-      "updated_at": "2026-12-13T22:04:23.392Z",
+      "updated_at": "2026-12-13T22:11:02.638Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Rat am Fluss. Bilaterale Lieferaufträge mit geschützten Vorräten, handelnden Bewohnern, Bund nach Gegenseitigkeit und sichtbaren Zeichen am Markt.",
+      "stage_goal": "Vor weiterem Epochenfortschritt die Gebäude vertiefen. Je Gebäudetyp fertige bearbeitbare Vorlagen und leeren Start ermöglichen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750230",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49169750207",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Zuerst #320 auf Basis 5009fabd mit vier aktuellen Pflichtprüfungen und Reviews abgleichen. Nach verifizierter Integration den neuen Hauptzweig ohne Force in #321 übernehmen. Kombinierten Tree mit 43f52b83 vergleichen und #321 mit frischen Gates und Reviews prüfen. Bei bestandenem aktuellem Stand übernehmen, dann M8 mit der bestätigten Weiterentwicklung der vorhandenen Siedlungen fortführen.",
+      "next_step": "Gebäudetypen, Vorlagen und Freigabe am vorhandenen Bauplan prüfen und umsetzen.",
       "stage_test_case": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
       "stage_testcase": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
       "common_integration": {
@@ -7663,6 +7663,23 @@
         "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/Uferbund.png",
         "combined_map": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
         "acceptance_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png"
+      },
+      "building_workshop": {
+        "id": "M7-BAU-01",
+        "source_comment_id": 7681385147,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7681385147",
+        "goal": "Vor weiterem Epochenfortschritt die Gebäude vertiefen. Je Gebäudetyp fertige bearbeitbare Vorlagen und leeren Start ermöglichen.",
+        "acceptance": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
+        "scope": "Gebäudeeditor, Bauteile, Vorlagen und Bauplanverwendung, Texte und direkte Tests. #320 und #321 bleiben eigene Prüfungen.",
+        "snapshot": "2026-12-13T22:10:15+00:00",
+        "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "branch": "feature/m7-gebaeudewerkstatt-20261213",
+        "status": "in_progress",
+        "checkpoint": "Bauauftrag als vorgezogene Vertiefung zum laufenden Gesamtauftrag erfasst.",
+        "next_step": "Gebäudetypen, Vorlagen und Freigabe am vorhandenen Bauplan prüfen und umsetzen.",
+        "updated_at": "2026-12-13T22:11:02.638Z"
       }
     }
   ],
@@ -7714,19 +7731,19 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "m7-bau-10d48a9f-38a4-489d-a479-d87dfaa54090",
     "last_handoff_at": "2026-12-13T22:04:23.392Z",
-    "updated_at": "2026-12-13T22:05:02.762Z",
+    "updated_at": "2026-12-13T22:11:03.162Z",
     "last_projection_revision": 532,
     "last_projection_head": "614953ad07e0e13da636dbb9d308ff01e2cfbac3",
     "last_projection_at": "2026-12-13T22:05:02.762Z",
     "last_intake": {
-      "started": "2026-12-13T21:27:53.301Z",
+      "started": "2026-12-13T22:10:37.931Z",
       "pages": 1,
-      "changed": 2,
-      "eligible": 0
+      "changed": 3,
+      "eligible": 1
     },
     "handoff": {
       "at": "2026-12-13T22:04:23.392Z",
@@ -7799,7 +7816,7 @@
       "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png"
     }
   },
-  "updated_at": "2026-12-13T22:05:02.762Z",
+  "updated_at": "2026-12-13T22:11:03.162Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
