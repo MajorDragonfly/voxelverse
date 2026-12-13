@@ -34,7 +34,7 @@ void vertex() {
 	// Keep the low corridor of the existing home meadow open. Close to
 	// inhabited bowls the detailed rim owns the silhouette.
 	float home_dist = distance(root, home);
-	cover *= smoothstep(3.0, 6.5, home_dist);
+	cover *= smoothstep(4.0, 14.0, home_dist);
 	for (int i = 0; i < 8; i++) {
 		if (clearings[i].w <= 0.0) { break; }
 		float d = distance(root, clearings[i].xyz);
@@ -59,15 +59,22 @@ void vertex() {
 		// evening insects. Bad weather suppresses both.
 		float day_size = 1.0 - smoothstep(0.06, 0.45, dusk);
 		float night_size = smoothstep(0.58, 0.97, dusk);
-		float pulse = pow(0.5 + sin(t * 2.45) * 0.5, 3.0);
-		light = night_size * (0.23 + pulse * 1.38);
+		float pulse = pow(0.5 + sin(t * 2.45) * 0.5, 2.0);
+		light = night_size * (0.45 + pulse * 1.29);
 		if (dusk > 0.50) {
-			VERTEX = vec3(VERTEX.x, -VERTEX.z, VERTEX.y) * 0.26;
+			// Stay legible when edge-on and lift the night flight above
+			// the heads of grass. No additional light nodes per insect.
+			vec3 side = normalize(INV_VIEW_MATRIX[0].xyz * mat3(MODEL_MATRIX));
+			vec3 vertical = normalize(INV_VIEW_MATRIX[1].xyz * mat3(MODEL_MATRIX));
+			VERTEX = (side * VERTEX.x - vertical * VERTEX.z) * 0.36;
+			air = max(air, 0.74);
 			tint = vec3(1.0, 0.93, 0.38);
 		}
 		float yaw = t * 1.35;
-		VERTEX.xz = mat2(vec2(cos(yaw), sin(yaw)), vec2(-sin(yaw), cos(yaw))) * VERTEX.xz;
-		VERTEX *= (day_size + night_size * (0.5 + pulse)) * flight * cover;
+		if (dusk <= 0.50) {
+			VERTEX.xz = mat2(vec2(cos(yaw), sin(yaw)), vec2(-sin(yaw), cos(yaw))) * VERTEX.xz;
+		}
+		VERTEX *= (day_size + night_size * (0.74 + pulse)) * flight * cover;
 		VERTEX += vec3(-0.069, 0.565, 0.15) + vec3(sin(yaw) * 0.66,
 			0.54 + 0.28 * sin(t * 3.2), cos(yaw) * sin(t) * 0.85) * air;
 		VERTEX.y += startle * 0.66;

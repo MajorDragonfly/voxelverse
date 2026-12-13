@@ -130,17 +130,31 @@ func _clearings() -> void:
 
 func _focus() -> void:
 	_wanted.clear()
+	var priorities := {}
 	for id: String in _terrain.active:
 		var tile: Dictionary = _terrain.leaves.get(id, {})
 		if not tile.has("shape") or not tile.has("node"): continue
-		if tile.node.global_position.distance_squared_to(_last) > RADIUS * RADIUS: continue
+		var distance: float = tile.node.global_position.distance_squared_to(_last)
+		if distance > RADIUS * RADIUS: continue
 		_wanted[id] = tile.shape
+		priorities[id] = distance
+	# When the active cover is larger than our budget, do not let an old
+	# far page starve the next near one. Small bias prevents boundary churn.
+	if _wanted.size() > MAX_PAGES:
+		_trim(priorities)
 	for id: String in _pages.keys():
 		var page: Dictionary = _pages[id]
 		if _wanted.get(id) == page.shape: continue
 		page.root.queue_free()
 		_slots[page.slot] = 0.0
 		_pages.erase(id)
+
+func _trim(priorities: Dictionary) -> void:
+	var ids := _wanted.keys()
+	for id: String in ids:
+		if _pages.has(id): priorities[id] -= 50.0
+	ids.sort_custom(func(a: String, b: String) -> bool: return priorities[a] < priorities[b])
+	for i in range(MAX_PAGES, ids.size()): _wanted.erase(ids[i])
 
 func _stream() -> void:
 	if _task >= 0:

@@ -67,8 +67,26 @@ func run() -> Array[String]:
 	_check(Scatter.form_for("savanna",0.44,0.99) == Scatter.Form.OATS, "Dry grass lost its seed heads")
 	_check(Verge.flight_activity({"precipitation": 0.8}) == 0.0 and Verge.flight_activity({"wind_mps": 17.0}) == 0.0, "Visitors fly during storms")
 	_check(Verge.flight_activity({"atmosphere_present": false}) == 0.0 and Verge.flight_activity({"wind_mps": 3.0}) == 1.0, "Invalid visitor climate")
+	_window()
 	_marks()
 	return failures
+
+func _window() -> void:
+	var layer := Verge.new()
+	var priorities := {}
+	for i in range(Verge.MAX_PAGES):
+		var id := str(i)
+		layer._wanted[id] = true
+		layer._pages[id] = true
+		priorities[id] = float(i * i)
+	layer._wanted["close"] = true
+	layer._wanted["border"] = true
+	priorities["close"] = 4.0
+	priorities["border"] = 470.0
+	layer._trim(priorities)
+	_check(layer._wanted.size() == Verge.MAX_PAGES and layer._wanted.has("close"), "A distant tile blocked the player")
+	_check(not layer._wanted.has("border") and layer._wanted.has("22"), "Boundary hysteresis failed")
+	layer.free()
 
 func _marks() -> void:
 	var actor := CharacterBody3D.new()

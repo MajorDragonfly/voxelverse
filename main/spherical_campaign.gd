@@ -94,7 +94,9 @@ func _ready() -> void:
 	if not body.has("home_group"): nest_address.height = terrain.surface.sample(nest_address).height + 0.02
 	adapter.bind(str(body.id) + ":nest", nest, nest_address)
 	if terrain.presentation != null:
-		nest.add_child(preload("res://world/surface/visuals/home_meadow.gd").new())
+		var meadow := preload("res://world/surface/visuals/home_meadow.gd").new()
+		meadow.walker = player
+		nest.add_child(meadow)
 	flora = preload("res://world/surface/surface_ecosystem.gd").new()
 	flora.adapter = adapter
 	flora.player = player

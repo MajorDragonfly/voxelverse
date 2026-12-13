@@ -47,6 +47,7 @@ func _run() -> void:
 	var day_energy: float = air.sun.light_energy
 	var day_white: float = air.environment.tonemap_white
 	_expect(day_white > 1.0, "Daylight clips pale materials at the default white point.")
+	_expect(not air.night_fill.visible and air.night_fill.light_energy == 0.0, "Daylight has an extra night light")
 	var first_sun: Vector3 = air._sun_direction
 	sample.seconds += Atmosphere.DAY_SECONDS * 0.5
 	air.update_view(0.1, true)
@@ -54,6 +55,13 @@ func _run() -> void:
 		"Campaign time did not move the sun to the home hemisphere's night side.")
 	_expect(air.sky_material.get_shader_parameter("sun_direction").is_equal_approx(air._sun_direction),
 		"Sky sun did not follow the real light.")
+	_expect(air.night_fill.visible and air.night_fill.light_energy > 0.0 and air.night_fill.basis.z.dot(sample.up) > 0.5
+		and not air.night_fill.shadow_enabled, "Missing radial night light or extra shadow maps")
+	sample.weather = {"atmosphere_present": false}
+	air.update_view(0.1, true)
+	_expect(not air.night_fill.visible and air.night_fill.light_energy == 0.0, "Night sky fill leaked into vacuum")
+	sample.erase("weather")
+	air.update_view(0.1, true)
 	_expect(air.environment.ambient_light_color.is_equal_approx(Color("6582b0"))
 		and is_equal_approx(air.environment.ambient_light_energy, 0.12 * float(air._profile.ambient_scale)),
 		"The daylight pass changed established night visibility.")

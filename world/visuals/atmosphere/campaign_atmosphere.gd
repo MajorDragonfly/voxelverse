@@ -8,6 +8,7 @@ const DAY_SECONDS: float = 1440.0
 const CLOCK_START: float = 0.625 # The starting home view is afternoon daylight.
 var environment: Environment
 var sun: DirectionalLight3D
+var night_fill: DirectionalLight3D
 var sky_material: ShaderMaterial
 var quality: int = 1
 var graphics_values: Dictionary = GraphicsPreferences.preset(1)
@@ -79,6 +80,18 @@ func _ready() -> void:
 	sun.shadow_bias = 0.035
 	sun.light_angular_distance = 0.6
 	add_child(sun)
+	# Cool skylight grazes upper faces at night. No new shadow maps, sky
+	# discs, fog injection or changes to the saved exposure preference.
+	night_fill = DirectionalLight3D.new()
+	night_fill.name = "NightSkyFill"
+	night_fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	night_fill.light_color = Color("98bdfa")
+	night_fill.light_specular = 0.12
+	night_fill.light_volumetric_fog_energy = 0.0
+	night_fill.light_energy = 0.0
+	night_fill.shadow_enabled = false
+	night_fill.visible = false
+	add_child(night_fill)
 	var settings := get_node_or_null("/root/DisplaySettings")
 	if settings != null:
 		apply_graphics(settings.graphics_values, settings.atmosphere_quality)
@@ -199,6 +212,13 @@ func update_view(delta: float, immediate: bool = false) -> void:
 	sun.light_color = warm
 	sun.light_energy = lerpf(0.0, 1.1 if _forward_plus else 0.72, smoothstep(-0.035,0.3,elevation)) * float(_profile.get("sun_energy_scale",1.0))
 	sun.light_energy *= lerpf(1.0, 0.6, overcast)
+	var fill := (1.0 - smoothstep(-0.15, 0.11, elevation)) * air * lerpf(1.0, 0.58, overcast)
+	night_fill.visible = fill > 0.001
+	night_fill.light_energy = fill * (0.057 if _forward_plus else 0.155)
+	if night_fill.visible:
+		var from_sky := (up * 1.18 - _sun_direction).normalized()
+		var reference := Vector3.RIGHT if absf(from_sky.x) < 0.9 else Vector3.FORWARD
+		night_fill.basis = Basis.looking_at(-from_sky, reference)
 	# Keep the planet's sky pigment, but avoid filling every shaded face with
 	# the bright horizon colour. Clear-day relief reads against a cooler fill;
 	# under overcast skies that fill broadens as the direct light softens.

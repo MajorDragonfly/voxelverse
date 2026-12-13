@@ -74,7 +74,14 @@ func run() -> void:
 		var cross := side.cross(edge)
 		var twice_area := cross.length()
 		if twice_area < 0.02 or absf(cross.dot(up)) < 0.935 * twice_area: continue
-		var point := faces[i] + edge * 0.32 + side * 0.32
+		# Fold a square into the triangle and leave an inset on all three
+		# sides. Rows of terrain faces should never read as planted rows.
+		var a := rng.randf()
+		var b := rng.randf()
+		if a + b > 1.0:
+			a = 1.0 - a
+			b = 1.0 - b
+		var point := faces[i] + edge * (0.13 + 0.61 * a) + side * (0.13 + 0.61 * b)
 		var p := Cube.global_position(point, anchor)
 		var wave := drift(p)
 		if rng.randf() > minf(0.94, twice_area * (0.15 + 0.72 * wave)): continue
