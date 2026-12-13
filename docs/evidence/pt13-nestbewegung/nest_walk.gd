@@ -24,7 +24,7 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var isolation := OS.get_environment("VOXELVERSE_WALK_PROFILE").replace("\\", "/").trim_suffix("/")
 	var user_data := OS.get_user_data_dir().replace("\\", "/")
-	if args.size() != 3 or isolation.is_empty() or not user_data.begins_with(isolation + "/"):
+	if args.size() not in [3, 4] or isolation.is_empty() or not user_data.begins_with(isolation + "/"):
 		push_error("Run review_walk.py with an isolated user directory.")
 		await Shutdown.finish(self, 1)
 		return
@@ -93,6 +93,11 @@ func _run() -> void:
 		return
 	output.store_string(JSON.stringify(report))
 	output.close()
+	# The GPU readback happens after timings and receipts have been recorded.
+	if args.size() == 4:
+		await RenderingServer.frame_post_draw
+		var picture := root.get_texture().get_image()
+		passed = passed and picture != null and not picture.is_empty() and picture.save_png(args[3]) == OK
 	if passed: print("NEST_WALK_PASSED")
 	await Shutdown.finish(self, 0 if passed else 1)
 

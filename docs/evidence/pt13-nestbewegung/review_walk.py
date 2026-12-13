@@ -43,14 +43,14 @@ def summarize(data):
     return summary
 
 
-def execute(engine, project, profile, args, log, renderer):
+def execute(engine, project, profile, args, log, renderer, timeout):
     env = isolated_env(profile)
     env["VOXELVERSE_WALK_PROFILE"] = str(profile.resolve())
     display = ["--headless"] if renderer == "headless" else ["--rendering-method", renderer, "--windowed", "--resolution", "1600x900"]
     command = [str(engine), "--path", str(project), *display, "--audio-driver", "Dummy",
                "--script", str(PROBE), "--", *map(str, args)]
     with log.open("w", encoding="utf-8") as handle:
-        result = subprocess.run(command, env=env, stdout=handle, stderr=subprocess.STDOUT, timeout=360)
+        result = subprocess.run(command, env=env, stdout=handle, stderr=subprocess.STDOUT, timeout=timeout)
     message = log.read_text(encoding="utf-8", errors="replace")
     if result.returncode or ERROR.search(message) or (args[0] == "walk" and "NEST_WALK_PASSED" not in message):
         raise RuntimeError(f"Check {log}\n{message[-1000:]}")
@@ -64,7 +64,14 @@ def main():
     parser.add_argument("--runs", type=int, default=2, choices=range(1, 7), metavar="1..6")
     parser.add_argument("--output", type=Path, required=True, help="New or empty result directory")
     parser.add_argument("--renderer", choices=["headless", "gl_compatibility", "forward_plus"], default="headless")
+    parser.add_argument("--timeout", type=int, help="Seconds per process (default: 360 headless or 900 rendered)")
+    parser.add_argument("--screenshots", action="store_true", help="Save the final rendered frame after recording timings")
     args = parser.parse_args()
+    if args.timeout is not None and args.timeout < 1:
+        parser.error("--timeout must be a positive number of seconds")
+    if args.screenshots and args.renderer == "headless":
+        parser.error("--screenshots requires a renderer")
+    timeout = args.timeout if args.timeout is not None else (360 if args.renderer == "headless" else 900)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
@@ -83,7 +90,7 @@ def main():
         version = subprocess.check_output([str(engine), "--version"], text=True).strip()
         if not version.startswith("4.6.3."):
             parser.error(f"Expected Godot 4.6.3, got {version}")
-        execute(engine, next(iter(projects.values())), fixture, ("create", slot, output), output / "fixture.log", args.renderer)
+        execute(engine, next(iter(projects.values())), fixture, ("create", slot, output), output / "fixture.log", args.renderer, timeout)
         results = []
         for iteration in range(args.runs):
             order = list(projects.items())
@@ -94,7 +101,10 @@ def main():
                 profile = workspace / name
                 shutil.copytree(fixture, profile)
                 raw = output / f"{name}.json"
-                execute(engine, project, profile, ("walk", slot, raw), output / f"{name}.log", args.renderer)
+                route = ["walk", slot, raw]
+                if args.screenshots:
+                    route.append(output / f"{name}.png")
+                execute(engine, project, profile, route, output / f"{name}.log", args.renderer, timeout)
                 data = json.loads(raw.read_text(encoding="utf-8"))
                 if not data["passed"] or data["seed"] != 15838 or len(data["receipts"]) != 8:
                     raise RuntimeError(f"Incomplete route: {name}")
