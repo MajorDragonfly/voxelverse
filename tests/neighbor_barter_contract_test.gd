@@ -5,6 +5,42 @@ const Tribe = preload("res://world/tribe/tribe_state.gd")
 var failures: Array[String] = []
 var checks: int = 0
 
+class StepProbe extends Node:
+	var shut := false
+	var probes := 0
+	func safe_step(_actor: CharacterBody3D, direction: Vector3, distance: float) -> bool:
+		probes += 1
+		return not shut and direction.dot(Vector3.RIGHT) > 0.9 and distance <= 1.2
+
+func _courier_detour() -> void:
+	var nav := preload("res://world/tribe/village_navigation.gd").new()
+	var probe := StepProbe.new()
+	var actor := CharacterBody3D.new()
+	root.add_child(actor)
+	nav.home = probe
+	# The shortest path leads into a bush. A second branch has a safe
+	# first step. The disconnected point nearer the goal cannot be used.
+	var points := [Vector3.ZERO, Vector3.FORWARD, Vector3.FORWARD * 2.0,
+		Vector3.RIGHT, Vector3(0.5,0,-1), Vector3(0.25,0,-1.5), Vector3(0.7,0,-0.8)]
+	for i in points.size(): nav.graph.add_point(i, points[i])
+	for pair in [[0,1],[1,2],[0,3],[3,4],[4,5],[5,2]]: nav.graph.connect_points(pair[0],pair[1])
+	var old_path := PackedVector3Array([points[1], points[2]])
+	var detour := nav.courier_detour(actor, points[2], old_path)
+	_expect(detour == PackedVector3Array([points[3],points[4],points[5],points[2]]), "Courier did not take the safe side branch")
+	_expect(actor.global_position == Vector3.ZERO and nav.graph.get_id_path(0,2) == PackedInt64Array([0,1,2]) and old_path.size() == 2, "Detour moved actor or altered shared path")
+	probe.shut = true
+	_expect(nav.courier_detour(actor, points[2], old_path).is_empty() and probe.probes == 2, "Closed route bypassed collision check")
+	probe.shut = false
+	# On the saved spherical route the nearest sample can only reach the
+	# obstructed step. A reachable side sample still leads to the destination.
+	nav.graph.disconnect_points(0,3)
+	nav.graph.connect_points(1,3)
+	_expect(nav.courier_detour(actor, points[2], old_path) == detour, "Lost safe side step beside a blocked exit")
+	nav.graph.disconnect_points(4,5)
+	_expect(nav.courier_detour(actor, points[2], old_path).is_empty(), "Dead end led courier back into obstruction")
+	actor.free()
+	probe.free()
+
 func _initialize() -> void:
 	call_deferred("_verify" if "--verify" in OS.get_cmdline_user_args() else "_run")
 
@@ -13,6 +49,7 @@ func _expect(ok: bool, message: String) -> void:
 	if not ok: failures.append(message)
 
 func _run() -> void:
+	_courier_detour()
 	var campaign: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/home_group_pr20.json")).campaign
 	var body: Dictionary = campaign.bodies["15838"]
 	var anchor: Array = body.home_group.anchor

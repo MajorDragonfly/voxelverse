@@ -1127,7 +1127,7 @@ func _physics_process(delta: float) -> void:
 			var index: int = village()["members"].find(member)
 			target = _construction_workplace(target, index) if construction else _workplace(target, index)
 		# Fixed section endpoints and actual storage trips do not use a formation.
-		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])), member, -1.0, 0.40 if path_worker else -1.0)
+		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])), member, -1.0, 0.40 if path_worker else -1.0, false, neighbor_target.is_finite())
 		member["position"] = Space.encode(self, actor.global_position)
 		if arrived:
 			_work(member, simulation_delta)
@@ -1155,7 +1155,7 @@ func _workplace(center: Vector3, index: int) -> Vector3:
 		return target
 	return center
 
-func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: float, hunger: float, record: Dictionary = {}, speed_limit: float = -1.0, exact_arrival: float = -1.0, direct_cut: bool = false) -> bool:
+func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: float, hunger: float, record: Dictionary = {}, speed_limit: float = -1.0, exact_arrival: float = -1.0, direct_cut: bool = false, courier: bool = false) -> bool:
 	if record.is_empty():
 		record = member_record(identity)
 	if not home.has_ground(actor.global_position):
@@ -1170,6 +1170,7 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 	var arrived: bool = offset.length() < arrival_radius
 	var direction := Vector3.ZERO
 	var lookahead: float = 1.2
+	var try_alternate: bool = courier and (not record.get("blocked", false) or not _goals.has(identity))
 	if not arrived:
 		if direct_cut:
 			# An entered plow furrow is already a physical straight target. Do
@@ -1200,17 +1201,28 @@ func _walk(actor: CharacterBody3D, identity: String, target: Vector3, delta: flo
 				route.remove_at(0)
 			_routes[identity] = route
 		if direction != Vector3.ZERO and not home.safe_step(actor, direction, lookahead):
-			direction = Vector3.ZERO
-			status = "Weg blockiert · der Auftrag bleibt erhalten; neue Wege werden geprüft."
+			# An assigned courier may be wider than the static graph probe.
+			# Try once per obstruction or fresh route, never a search every tick.
+			var alternate := PackedVector3Array()
+			if try_alternate:
+				alternate = navigation.courier_detour(actor, target, _routes.get(identity, PackedVector3Array()))
+			if alternate.is_empty():
+				direction = Vector3.ZERO
+				status = "Weg blockiert · der Auftrag bleibt erhalten; neue Wege werden geprüft."
+			else:
+				_routes[identity] = alternate
+				var stride := (alternate[0] - actor.global_position).slide(actor.up_direction)
+				lookahead = stride.length()
+				direction = stride.normalized()
 		elif direction != Vector3.ZERO and status.begins_with("Weg blockiert"):
 			status = "Die Bewohner setzen ihre Aufträge fort."
 	record["blocked"] = not arrived and direction == Vector3.ZERO
 	var speed: float = 3.8 * _state.simulation_delta(1.0) * (0.6 if hunger < 20.0 else 1.0)
 	if is_instance_valid(local_path):
-		var displacement_speed_cap: float = lookahead / maxf(delta, 0.000001) if field_work or path_work or speed_limit > 0.0 or direct_cut else INF
+		var displacement_speed_cap: float = lookahead / maxf(delta, 0.000001) if field_work or path_work or speed_limit > 0.0 or direct_cut or courier else INF
 		speed *= local_path.walking_factor(actor, direction, delta, speed, speed_limit, displacement_speed_cap, direct_cut)
 	if speed_limit > 0.0: speed = minf(speed, speed_limit * _state.simulation_delta(1.0))
-	if field_work or path_work or speed_limit > 0.0 or direct_cut: speed = minf(speed, lookahead / maxf(delta, 0.000001))
+	if field_work or path_work or speed_limit > 0.0 or direct_cut or courier: speed = minf(speed, lookahead / maxf(delta, 0.000001))
 	actor.velocity = direction * speed + actor.up_direction * (-0.5 if actor.is_on_floor() else maxf(-12.0, actor.velocity.dot(actor.up_direction) - 20.0 * delta))
 	if actor.is_on_floor(): Space.step(actor, direction * speed * delta, 0.55, 0.15)
 	var before_motion: Vector3 = actor.global_position
