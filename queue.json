@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 525,
+  "revision": 526,
   "paused": false,
   "intake_since_utc": "2026-12-13T21:27:53.301Z",
   "next_task_number": 8,
@@ -7597,7 +7597,9 @@
         "scope": "Uferbund, Warenübergabe und Abkommen, Stammesmenü, Marktmodell, Sprachkatalog und Tests. Gestapelt auf #319. #320 bleibt eigener Auftragsteil.",
         "acceptance": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
         "snapshot": "M8-RAT-01-20261213T2128",
-        "updated_at": "2026-12-13T21:30:42.371Z"
+        "updated_at": "2026-12-13T21:30:42.371Z",
+        "phase": "working",
+        "checkpoint": "Flussrat, Lagervergleich, Bewohnerwahl, Lieferfolgen und 3D-Flussübergang lokal integriert. Import erfolgreich. Reale Ankunft, Rückruf, Speicherfehler, Fernsimulation und Neustart prüfen."
       }
     }
   ],
@@ -7653,7 +7655,7 @@
     "resume_on_new_request": true,
     "owner": "m8-rat-a57f7f3d-fc82-40cb-b3d8-46d385854dfc",
     "last_handoff_at": "2026-12-13T21:09:18.329Z",
-    "updated_at": "2026-12-13T21:30:42.372Z",
+    "updated_at": "2026-12-13T21:40:25.343Z",
     "last_projection_revision": 522,
     "last_projection_head": "2472133c4c0bd3bb8f81da259330671a979d2de9",
     "last_projection_at": "2026-12-13T21:09:50.304Z",
@@ -7713,7 +7715,7 @@
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png"
     }
   },
-  "updated_at": "2026-12-13T21:30:42.372Z",
+  "updated_at": "2026-12-13T21:40:25.343Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
