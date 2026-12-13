@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 466,
+  "revision": 467,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "PR #313 nach allen vier erfolgreichen Pflichtprüfungen in main integriert. Eltern und der identische Tree 254b826 verifiziert.",
+      "checkpoint": "PR #314 auf 9525e41 nach geprüftem Merge von #313. Bewegung vor dem Schritt, Auswahl feiner aktiver Collider und Wiederverwendung gepackter Bewohnerentwürfe umgesetzt, vorbereitete Seepegel aus den abgeschlossenen Aufträgen übernommen. Ausgangsläufe: 8/8 Sicherungen je Lauf, 25,3 bzw. 33,1 ms p95 beim Gehen. Kombinierte Fassung in Prüfung.",
       "blocker": null,
-      "updated_at": "2026-12-13T08:22:29.514Z",
+      "updated_at": "2026-12-13T08:39:23.270Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Nach längerer Standzeit am Nest mit festem Seed die Bewegungs- und Speicherzeiten messen, die teure Arbeit eingrenzen und einen belastbar verbesserten Spielpfad gegen die unveränderte Basis prüfen.",
+      "next_step": "Kombinierten Stand mit identischem Slot, Prüfung von Kaltstart, Datenfehlern, Seepegeln und Wald-/Kugelboden sowie offiziellen Prüfungen auf dem aktuellen Head auswerten. #310 und Diagnosezweig erhalten.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6531,9 +6531,20 @@
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7661525625",
         "branch": "feature/pt13-nestbewegung-20261213",
         "basis_sha": "9525e41ccbca53ce67ea8a548e602521fd3c0ac7",
-        "checkpoint": "Anschluss an #313 und an den dokumentierten Auftrag zum Spielfluss.",
-        "next_step": "Nach längerer Standzeit am Nest mit festem Seed die Bewegungs- und Speicherzeiten messen, die teure Arbeit eingrenzen und einen belastbar verbesserten Spielpfad gegen die unveränderte Basis prüfen.",
-        "updated_at": "2026-12-13T08:22:29.514Z"
+        "checkpoint": "PR #314 auf 9525e41 nach geprüftem Merge von #313. Bewegung vor dem Schritt, Auswahl feiner aktiver Collider und Wiederverwendung gepackter Bewohnerentwürfe umgesetzt, vorbereitete Seepegel aus den abgeschlossenen Aufträgen übernommen. Ausgangsläufe: 8/8 Sicherungen je Lauf, 25,3 bzw. 33,1 ms p95 beim Gehen. Kombinierte Fassung in Prüfung.",
+        "next_step": "Kombinierten Stand mit identischem Slot, Prüfung von Kaltstart, Datenfehlern, Seepegeln und Wald-/Kugelboden sowie offiziellen Prüfungen auf dem aktuellen Head auswerten. #310 und Diagnosezweig erhalten.",
+        "updated_at": "2026-12-13T08:39:23.270Z",
+        "pr": 314,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/314",
+        "head_sha": "b38eff011bb31f9576fb294c8dcbc45e55175a22",
+        "local_commit": "0c4d6fd9dc997aa62b9ff480b29dbaaf3c383750",
+        "tree_sha": "66b00af07ec8c8047f9f70fb022fa0cc6cb1f405",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49088221073",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49088221185",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49088221053",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49088221058"
+        ]
       }
     }
   ],
@@ -6589,7 +6600,7 @@
     "resume_on_new_request": true,
     "owner": "spieltempo-9080d138-8720-47b3-9d10-1b9bbe6bb859",
     "last_handoff_at": "2026-12-13T00:32:50.618Z",
-    "updated_at": "2026-12-13T08:22:29.514Z",
+    "updated_at": "2026-12-13T08:39:24.014Z",
     "last_projection_revision": 463,
     "last_projection_head": "9170a6f6ccb9944eb436757e4cb94d18ad8a7773",
     "last_projection_at": "2026-12-13T00:33:15.323Z",
@@ -6604,7 +6615,7 @@
       "next_step": "Am aktuellen Head #313 die offiziellen Prüfungen und Abhängigkeiten auswerten, Fehler gezielt bearbeiten. Vor Übernahme main, vier Gates, Head, Reviews und Tree prüfen. Danach den Übergang nach längerem Stand am Nest weiter untersuchen, insbesondere acht aufeinanderfolgende Physikschritte und Tiergebiete. M8 #310 inklusive Godot-Fehler, Energie ffc72b2 und Diagnosezweig erhalten und auf gültiger Basis fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T08:22:29.514Z",
+  "updated_at": "2026-12-13T08:39:24.014Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
