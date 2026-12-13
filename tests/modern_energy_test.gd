@@ -153,6 +153,10 @@ func _run() -> void:
 	var worker: Dictionary = village.members[1]
 	var legacy: Dictionary = village.duplicate(true)
 	legacy.economy.schema = 10
+	var inconsistent: Dictionary = legacy.duplicate(true)
+	inconsistent.economy.energy.schema = Energy.SCHEMA + 1
+	var untouched: Dictionary = inconsistent.duplicate(true)
+	_expect(not Tribe.Economy.upgrade(inconsistent) and inconsistent == untouched, "Older economy replaced a newer energy ledger")
 	legacy.economy.erase("energy")
 	var before_upgrade: Dictionary = legacy.duplicate(true)
 	_expect(Tribe.validate(legacy, fixture.body, fixture.campaign).is_empty(), "Economy 10 was rejected before energy migration")

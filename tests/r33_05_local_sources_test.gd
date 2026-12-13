@@ -42,6 +42,10 @@ func _run() -> void:
 	if selected.size() != 3: await _finish_local(); return
 	var wood: Dictionary = Sources.get_source(data, selected.wood.id)
 	var flint: Dictionary = Sources.get_source(data, selected.flint.id)
+	if wood.is_empty() or flint.is_empty():
+		_expect(false, "Admitted sources are missing from the current village economy.")
+		await _finish_local()
+		return
 	var before: Dictionary = data.duplicate(true)
 	_expect(Sources.admit(data, selected.wood) and data == before, "Repeated prop created another source/unit.")
 	_corrupt_local(body, campaign, wood.id)
