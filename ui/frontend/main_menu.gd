@@ -24,6 +24,8 @@ var _latest_summary: Label
 var _latest: Dictionary = {}
 var _latest_phase: Label
 var _menu_scroll: ScrollContainer
+var _menu_frame: VBoxContainer
+var _new_actions: HBoxContainer
 var _planet_art: Control
 var _wordmark: Control
 var _footer: Label
@@ -80,19 +82,24 @@ func _build() -> void:
 	add_child(_wordmark)
 	_wordmark.name = "Wordmark"
 	_wordmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_menu_frame = VBoxContainer.new()
+	_menu_frame.add_theme_constant_override("separation", 14)
+	add_child(_menu_frame)
 	_menu_scroll = ScrollContainer.new()
 	_menu_scroll.follow_focus = true
 	_menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(_menu_scroll)
-	var column := VBoxContainer.new()
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 12)
-	_menu_scroll.add_child(column)
+	_menu_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_menu_frame.add_child(_menu_scroll)
+	_new_actions = HBoxContainer.new()
+	_new_actions.add_theme_constant_override("separation", 10)
+	_new_actions.hide()
+	_menu_frame.add_child(_new_actions)
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 12)
-	column.add_child(_body)
-	_status = Style.paragraph(column, "", 17)
+	_menu_scroll.add_child(_body)
+	_status = Style.paragraph(_menu_frame, "", 17)
+	_menu_frame.move_child(_status, _new_actions.get_index())
 	_status.name = "MenuStatus"
 	_status.add_theme_color_override("font_color", Style.ACCENT)
 	_footer = Style.label(self, "ENTWICKLUNGSVERSION    /    KREATURENPHASE", 13, Style.MUTED)
@@ -110,12 +117,20 @@ func _layout() -> void:
 	var width: float = minf(520.0, size.x - inset * 2.0) if compact else minf(524.0, size.x * 0.425)
 	_wordmark.size = Vector2(minf(size.x - inset * 2, width * 1.19), minf(116, size.y * 0.13))
 	_wordmark.position = Vector2(inset, maxf(22.0, size.y * 0.113))
-	_menu_scroll.position = Vector2(inset, _wordmark.position.y + _wordmark.size.y + clampf(size.y * 0.055, 12, 72))
-	_menu_scroll.size = Vector2(width, maxf(120.0, size.y - _menu_scroll.position.y - 82.0))
+	var form := _page == "new"
+	if form:
+		_wordmark.size = Vector2(width, clampf(size.y * 0.095, 36.0, 84.0))
+		_wordmark.position.y = clampf((size.y - 620.0) * 0.24, 16.0, 164.0)
+	var gap := 16.0 if form else clampf(size.y * 0.055, 12, 72)
+	_menu_frame.position = Vector2(inset, _wordmark.position.y + _wordmark.size.y + gap)
+	_footer.visible = not form or size.y >= 660
+	var bottom := (66.0 if _footer.visible else 16.0) if form else 82.0
+	var available := maxf(120.0, size.y - _menu_frame.position.y - bottom)
+	_menu_frame.size = Vector2(width, minf(available, 528.0) if form else available)
 	_planet_art.visible = true
 	_footer.position = Vector2(inset, size.y - 41.0)
 	_keys.position = Vector2(maxf(inset, size.x - inset - _keys.get_combined_minimum_size().x), size.y - 41.0)
-	_keys.visible = size.x > 1000.0
+	_keys.visible = _footer.visible and size.x > 1000.0
 	queue_redraw()
 
 func _action(parent: Node, text: String, action: Callable, id: String, symbol: String, primary: bool = false, small: bool = false) -> Button:
@@ -127,7 +142,10 @@ func _action(parent: Node, text: String, action: Callable, id: String, symbol: S
 	Symbols.apply(button, symbol, 20 if small else 24)
 	if primary:
 		button.icon = Symbols.texture(symbol, Style.INK)
-		button.add_theme_stylebox_override("normal", Style.box(Color("ffca6c"), Style.ACCENT, 16))
+		# Keep text wrapping stable while the pointer moves over the action.
+		button.add_theme_stylebox_override("normal", Style.box(Color("ffca6c"), Style.ACCENT, 14))
+		button.add_theme_stylebox_override("hover", Style.box(Color("ffe19d"), Style.ACCENT, 14))
+		button.add_theme_stylebox_override("pressed", Style.box(Color("f0a553"), Style.ACCENT, 14))
 	elif _page != "home":
 		for state in ["normal", "hover", "pressed"]:
 			var fill := Color("152f46") if state == "normal" else Color("285366")
@@ -160,9 +178,12 @@ func _action(parent: Node, text: String, action: Callable, id: String, symbol: S
 
 func _clear(page: String) -> void:
 	_page = page
-	for child in _body.get_children():
-		_body.remove_child(child)
-		child.queue_free()
+	for container: BoxContainer in [_body, _new_actions]:
+		for child in container.get_children():
+			container.remove_child(child)
+			child.queue_free()
+	_new_actions.visible = page == "new"
+	_layout()
 	_status.text = ""
 	_status.hide()
 	_body.add_theme_constant_override("separation", 12)
@@ -178,7 +199,7 @@ func _show_home() -> void:
 	_latest_phase = null
 	var last: Dictionary = _flow.latest_slot()
 	_latest = last
-	_body.add_theme_constant_override("separation", 8)
+	_body.add_theme_constant_override("separation", 6)
 	var resume_parent: Node = _body
 	if not last.is_empty():
 		var card := PanelContainer.new()
@@ -225,7 +246,7 @@ func _latest_information() -> String:
 
 func _show_new() -> void:
 	_clear("new")
-	_body.add_theme_constant_override("separation", 8)
+	_body.add_theme_constant_override("separation", 6)
 	Style.label(_body, "DEIN ABENTEUER", 27)
 	Style.paragraph(_body, "Du beginnst in der Kreaturenphase. Dein Fortschritt erhält einen eigenen Spielstand.", 17)
 	Style.label(_body, "Name", 18, Style.MUTED)
@@ -262,12 +283,11 @@ func _show_new() -> void:
 	_reset_template.visible = not _creature_template.is_empty()
 	_reset_template.tooltip_text = Text.text("BP_DEFAULT_START")
 	_action(_body, "DEMO_ROUTE_OPTION", _begin.bind(true), "BeginCreatureExpedition", "route", false, true)
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 10)
-	_body.add_child(actions)
-	var begin := _action(actions, "Abenteuer beginnen", _begin, "Begin", "play", true)
+	# Keep both decisions reachable when long names or validation messages
+	# make the form scroll. Tab order still follows the fields and templates.
+	var begin := _action(_new_actions, "Abenteuer beginnen", _begin, "Begin", "play", true)
 	begin.size_flags_stretch_ratio = 1.7
-	_action(actions, "Zurück", _show_home, "Back", "back", false, true)
+	_action(_new_actions, "Zurück", _show_home, "Back", "back", false, true)
 	_title_input.grab_focus()
 
 func _show_tribal_test() -> void:
@@ -340,7 +360,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _show_error(message: String) -> void:
 	_status.text = message
 	_status.show()
-	_menu_scroll.ensure_control_visible.call_deferred(_status)
+	if _page == "new":
+		_menu_scroll.ensure_control_visible.call_deferred(_seed_input)
 
 static func _date(unix_time: int) -> String:
 	if unix_time <= 0:

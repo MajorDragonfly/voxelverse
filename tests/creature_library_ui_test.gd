@@ -154,7 +154,32 @@ func _new_game_menu() -> void:
 		await _click(panel._use)
 		_expect(menu._creature_template.design_id == "starter_dune", "New game did not retain chosen starting body")
 		_expect(menu._title_input.text == "Mein neues Abenteuer" and menu._seed_input.text == "18842", "Template selection lost adventure input")
+		var begin: Button = menu.find_child("Begin", true, false)
+		var back: Button = menu.find_child("Back", true, false)
+		_expect(_onscreen(begin) and _onscreen(back) and not menu._menu_scroll.get_global_rect().intersects(begin.get_global_rect()),
+			"Starting a new adventure requires scrolling past the chosen template.")
 		await _capture("new-game-selected-de")
+		root.size = Vector2i(800, 600)
+		root.content_scale_size = root.size
+		root.content_scale_factor = 1.5
+		await _frames(5)
+		var fixed := begin.get_global_rect()
+		menu._menu_scroll.scroll_vertical = 10000
+		await _frames(3)
+		_expect(_onscreen(begin) and _onscreen(back) and begin.get_global_rect() == fixed and not fixed.intersects(back.get_global_rect()),
+			"Primary action was scrolled away or overlapped at 800 × 600 / 150%.")
+		menu._seed_input.text = "abc"
+		await _click(begin)
+		await _frames(3)
+		_expect(menu._status.is_visible_in_tree() and _onscreen(menu._status) and not fixed.intersects(menu._status.get_global_rect())
+				and begin.get_global_rect() == fixed and menu._menu_scroll.get_global_rect().encloses(menu._seed_input.get_global_rect()),
+			"Invalid seed hid the feedback, shifted the action or obscured the field at 150%.")
+		menu._seed_input.text = "18842"
+		menu._seed_input.text_changed.emit(menu._seed_input.text)
+		root.content_scale_factor = 1.0
+		root.size = Vector2i(1280, 720)
+		root.content_scale_size = root.size
+		await _frames(5)
 		var reset: Button = menu.find_child("ResetStartingCreature", true, false)
 		_expect(reset.is_visible_in_tree(), "Chosen template has no way back to the default.")
 		await _click(reset)
