@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 518,
+  "revision": 519,
   "paused": false,
   "intake_since_utc": "2026-12-13T20:40:36.474Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "feature/m8-energy-01-20261212",
-      "basis_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
-      "head_sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-      "pr": 318,
-      "checkpoint": "Wildnis #317 am erwarteten Head integriert als 10c41a05. Windkraft #318 steht auf aktuellem main am Head 978f0e04 / Baum 7877ee5; Reviews leer. 17/18 neue Workflows sind erfolgreich, Environment und Dashboard grün; Desktop-Export und Godot-Validierung laufen ohne Fehler. Marktpakt #319 wurde lokal ohne Remote-Schreibvorgang mit dem exakten belegten Konfliktblob 14d4ef31 und Baum b11acc6 reproduziert. Keine Abnahme am Ziel-PC.",
+      "branch": "feature/m8-uferbund-marktpakt-20261213",
+      "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+      "head_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+      "pr": 319,
+      "checkpoint": "Windkraft #318 in main. #319 mit Windkraft abgeglichen. Die Übersicht der Orte wird auf d6848e8 entwickelt.",
       "blocker": null,
-      "updated_at": "2026-12-13T20:40:58.235Z",
+      "updated_at": "2026-12-13T20:46:23.865Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513844",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513697",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513731"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368769",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368864",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368758",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368710"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "CI von #318 am Head 978f0e04 übernehmen. Bei vier aktuellen erfolgreichen Pflichtgates, unverändertem Head und leeren Reviews exakt mergen und main samt Eltern/Baum prüfen. Danach main in #319 aufnehmen, dabei Energie- und Institutionsziel mit Blob 14d4ef31 erhalten, neuen Head publizieren und aktuelle vier Gates abwarten.",
+      "next_step": "Während #319 läuft, M8-ORTE-01 umsetzen und gemeinsam testen.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5695,38 +5695,38 @@
       },
       "current_milestone": {
         "id": "M8",
-        "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
-        "test": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel."
+        "goal": "Regionale Orte und Verwaltung über die Weltkarte mit sichtbaren Versorgungs- und Handelsverbindungen.",
+        "test": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen."
       },
       "merge_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
       "current_official_runs": [
         {
-          "id": 49126513844,
-          "name": "Project dashboard",
-          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 49126513697,
+          "id": 49161368769,
           "name": "Godot validation",
-          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "in_progress",
+          "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "status": "queued",
           "conclusion": null
         },
         {
-          "id": 49126513745,
-          "name": "Environment render validation",
-          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+          "id": 49161368864,
+          "name": "Project dashboard",
+          "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 49126513731,
+          "id": 49161368758,
+          "name": "Environment render validation",
+          "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 49161368710,
           "name": "Desktop export validation",
-          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "completed",
-          "conclusion": "success"
+          "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "status": "in_progress",
+          "conclusion": null
         }
       ],
       "ci_failure_history": [
@@ -5797,14 +5797,13 @@
         }
       ],
       "next_playable_step": {
-        "id": "PT16-M8-ENERGY-01-M8-PACT-01",
-        "goal": "Zuerst #317 (3807ec7) auf fa4ff05 prüfen und nach Freigabe übernehmen. Danach #318 (a8b3c92), dann #319 (5c170f0) jeweils mit dem neuen Hauptzweig abgleichen. Nur aktuelle vier Pflichtprüfungen, unveränderter Head und geklärte Reviews erlauben die jeweilige Übernahme. Bei #319 beide Epochenziele im gemeinsamen Vertrag erhalten und den integrierten Stand prüfen. Danach gemäß ROADMAP den nächsten offenen M8-Schritt zu globalen Orten und Fraktionsverwaltung im Spiel bestimmen. Neuzeit nicht vorzeitig freigeben.",
+        "id": "M8-ORTE-01",
+        "goal": "Während #319 läuft, M8-ORTE-01 umsetzen und gemeinsam testen.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Jeweils vier offizielle Prüfungen für den aktuellen Merge-Stand und Prüfung der Reviews. Bei Änderungen am gemeinsamen Spielstand erneut die betroffenen Abläufe testen.",
         "order": [
-          317,
-          318,
-          319
+          319,
+          "M8-ORTE-01"
         ]
       },
       "next_stage_preview": {
@@ -5813,7 +5812,7 @@
         "basis_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
         "head_sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
         "tree_sha": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
-        "status": "waiting_ci",
+        "status": "done",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
         "local_validation": {
@@ -5891,8 +5890,8 @@
         },
         "previous_head": "424629f4c2e117eae6711b6acd5acb5158454c1c",
         "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
-        "updated_at": "2026-12-13T15:15:35.500Z",
-        "checkpoint": "Aktueller Head 978f0e04 / Baum 7877ee5; 17/18 Workflows grün, keine Fehler, Reviews leer. Desktop und Godot laufen.",
+        "updated_at": "2026-12-13T20:46:23.865Z",
+        "checkpoint": "Windkraft nach 65 erfolgreichen Checks inklusive vier Gates und Reviewprüfung integriert. Hauptzweig verifiziert.",
         "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
         "pr": 318,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/318",
@@ -5934,7 +5933,53 @@
           }
         ],
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-        "next_step": "Laufende CI übernehmen; nach vier Pflichtgates exakt integrieren."
+        "next_step": "Abgeschlossen.",
+        "merge_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+        "merged_at": "2026-12-13T20:42:02Z",
+        "result": {
+          "n": 318,
+          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+          "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+          "base": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
+          "merge_preview": "9417a2fc60363fe6a7dcdc4fdec3751aac8e4764",
+          "checks": 65,
+          "gates": [
+            {
+              "name": "Godot validation gate",
+              "id": 151135262936,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513697/job/151135262936"
+            },
+            {
+              "name": "Desktop export gate",
+              "id": 151132869154,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513731/job/151132869154"
+            },
+            {
+              "name": "Environment render gate",
+              "id": 151128466036,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745/job/151128466036"
+            },
+            {
+              "name": "Project dashboard gate",
+              "id": 151119409725,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513844/job/151119409725"
+            }
+          ],
+          "at": "2026-12-13T20:41:54.345Z",
+          "auto": false,
+          "rules": [],
+          "ok": {
+            "checks": true,
+            "pr": true,
+            "commit": true,
+            "tree": true,
+            "reviews": true,
+            "clean": true
+          },
+          "sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+          "merged_at": "2026-12-13T20:42:02Z",
+          "verified": true
+        }
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -7179,20 +7224,20 @@
       "regional_market": {
         "id": "M8-PACT-01",
         "branch": "feature/m8-uferbund-marktpakt-20261213",
-        "basis_sha": "fa4ff05a1e4adbd0cae0685e6bdd7a3a07d4baaf",
-        "head_sha": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
+        "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+        "head_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
         "status": "waiting_ci",
-        "updated_at": "2026-12-13T13:41:24.552Z",
+        "updated_at": "2026-12-13T20:46:23.865Z",
         "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
         "acceptance": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel.",
         "scope": "Nachbarstaat, Tausch, Darstellung, Nachbarmenü, Übersetzungen und Epochenanforderung. Unabhängig vom Generator auf 163a364. Auf späterem gemeinsamen Stand nochmals abgleichen.",
         "snapshot": "Live 13.12., #137 und elf offene PRs geprüft. Geschützte Zweige unberührt.",
-        "previous_head": "020daa236cf855c79fc7eda2b32ce04fd91a75b4",
-        "tree_sha": "59dce6bcb25200e1f28b29cf530222d0a2b8c618",
-        "local_commit": "9c3fea1554bf6dad2aec84ac7e009c7f13febd09",
-        "checkpoint": "16 gezielte und 13 gemeinsame Tests bestanden. 115 Einzelprüfungen für den Tausch und Ausweichwege. Beide blockierten Speicherstände sind mit der Korrektur weitergelaufen. Gemeinsamen lokalen Git-Baum anhand der drei GitHub-Stände erneut bestätigt. Vollständige CI offen.",
+        "previous_head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
+        "tree_sha": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+        "local_commit": "0f66341c6ecb97229dcd639ae7e3fe42165872d9",
+        "checkpoint": "Mit #318 zusammengeführt, Vertrag mit Energie und Institutionen. Baum entspricht kombiniertem Teststand b11acc6. Hygiene und Katalog grün.",
         "initial_checks": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-oberflaeche --skip-main --tests neighbor_localization_test neighbor_barter_contract_test tribal_neighbors_contract_test localization_test",
-        "next_step": "Nach #317 und #318 aktuellen Hauptzweig einbeziehen. In core/progression/civilization_contract.gd sowohl energy als auch institutions als unterstützt erhalten. Geprüfte gemeinsame Datei auf den drei angegebenen Ständen hat die Blob-ID 14d4ef31bc0ddb0ad01b41573f466e1350956c7b. Den tatsächlichen Stand prüfen, alle vier Gates und Reviews abwarten.",
+        "next_step": "Vier Gates und Reviews für ddaf089 prüfen.",
         "intermediate_checks": {
           "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-final --skip-import --skip-main --tests neighbor_barter_contract_test regional_market_world_test neighbor_localization_test tribal_neighbors_contract_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test field_plow_test medieval_phase_handoff_test localization_test settlement_collection_test tribal_economy_current_schema_test development_path_test",
           "passed": 13,
@@ -7239,40 +7284,40 @@
             "scope": "For these exact revisions only. The resolved local tree was independently reconstructed from all three published heads and compared to the locally tested tree."
           }
         },
-        "checks_observed_at": "2026-12-13T13:41:24.552Z",
+        "checks_observed_at": "2026-12-13T20:46:23.865Z",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49116709174",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49116709036",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49116709183",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49116709134"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368769",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368864",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368758",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368710"
         ],
         "current_official_runs": [
           {
-            "id": 49116709174,
-            "name": "Environment render validation",
-            "head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 49116709036,
+            "id": 49161368769,
             "name": "Godot validation",
-            "head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
+            "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
             "status": "queued",
             "conclusion": null
           },
           {
-            "id": 49116709183,
+            "id": 49161368864,
             "name": "Project dashboard",
-            "head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
+            "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 49161368758,
+            "name": "Environment render validation",
+            "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
             "status": "queued",
             "conclusion": null
           },
           {
-            "id": 49116709134,
+            "id": 49161368710,
             "name": "Desktop export validation",
-            "head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
-            "status": "queued",
+            "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+            "status": "in_progress",
             "conclusion": null
           }
         ],
@@ -7292,7 +7337,19 @@
           "note": "Lokale, reproduzierte Merge-Vorbereitung; kein veröffentlichter Head und keine neue CI. Beide Ziele energy und institutions bleiben true."
         }
       },
-      "checks_observed_at": "2026-12-13T15:55:40.861Z"
+      "checks_observed_at": "2026-12-13T20:46:23.865Z",
+      "regional_atlas": {
+        "id": "M8-ORTE-01",
+        "status": "in_progress",
+        "goal": "Regionale Orte und Verwaltung über die Weltkarte mit sichtbaren Versorgungs- und Handelsverbindungen.",
+        "acceptance": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
+        "scope": "Weltkarte, gezielter Einstieg in die Stammesoberfläche, Lokalisierung, Tests.",
+        "branch": "feature/m8-orte-und-handel-20261213",
+        "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+        "head_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+        "updated_at": "2026-12-13T20:46:23.865Z",
+        "snapshot": "M8-ORTE-01-20261213T2043"
+      }
     }
   ],
   "last_reported_revision": 432,
@@ -7347,7 +7404,7 @@
     "resume_on_new_request": true,
     "owner": "m8-orte-2f2e040e-6077-426f-a4de-c8d00f2d73f8",
     "last_handoff_at": "2026-12-13T13:41:24.552Z",
-    "updated_at": "2026-12-13T20:40:58.326Z",
+    "updated_at": "2026-12-13T20:46:23.866Z",
     "last_projection_revision": 511,
     "last_projection_head": "0a12601e28d2828c28827dd2fff1fbb1b1510774",
     "last_projection_at": "2026-12-13T13:41:54.967Z",
@@ -7386,7 +7443,7 @@
       "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
     }
   },
-  "updated_at": "2026-12-13T20:40:58.326Z",
+  "updated_at": "2026-12-13T20:46:23.866Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
