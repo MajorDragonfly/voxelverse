@@ -70,6 +70,11 @@ func _admission() -> void:
 				var place: Dictionary = Cube.address("layout", face, uv.x, uv.y)
 				var leaves: Dictionary = layout.choose(Cube.vector(Cube.direction(place.face, place.u, place.v)))
 				var owner: Dictionary = layout.find_at(place.face, place.u, place.v, leaves)
+				var minimum: int = layout.root_level
+				while minimum <= layout.max_level and Support.cell_width(2.0 / (1 << minimum), radius) > Support.MAX_GROUND_CELL_METERS:
+					minimum += 1
+				var physical: Dictionary = layout.find_leaf(Cube.from_direction("layout", Cube.cartesian(place, radius)), leaves, minimum)
+				_expect(physical.get("id", "") == owner.get("id", ""), "Physical and rendered tile differ at a face boundary.")
 				_expect(leaves.size() <= Layout.MAX_LEAVES and not owner.is_empty(), "Bounded layout lost coverage")
 				if not owner.is_empty():
 					_expect(Support.cell_width(owner.width, radius) <= Support.MAX_GROUND_CELL_METERS, "Leaf budget coarsened the walkable floor")

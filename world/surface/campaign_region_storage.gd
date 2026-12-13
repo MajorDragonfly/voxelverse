@@ -6,7 +6,9 @@ const Model = preload("res://world/surface/campaign_population_state.gd")
 const Foraging = preload("res://world/resources/plants/foraging_state.gd")
 const Drinking = preload("res://creatures/ai/drinking_state.gd")
 const Encounters = preload("res://core/progression/creature_encounters.gd")
+const Snapshot = preload("res://world/surface/population_snapshot.gd")
 var store := Store.new()
+var _snapshot := Snapshot.new()
 var owner: Node
 var descriptor: Dictionary
 var checked: Dictionary = {}
@@ -154,7 +156,7 @@ func detached_checkpoint() -> Dictionary:
 		if not store.cache.has(key): return {}
 		values[key] = store.cache[key]
 	return {"manifest": store.manifest(), "directory": store.directory,
-		"descriptor": descriptor.duplicate(true), "payload": var_to_bytes(values)}
+		"descriptor": descriptor.duplicate(true), "payload": _snapshot.pack(values)}
 
 # Called on a fresh instance with no owner or scene references.
 func write_detached(batch: Dictionary) -> Dictionary:
@@ -162,7 +164,7 @@ func write_detached(batch: Dictionary) -> Dictionary:
 	store.directory = batch.directory
 	store.validate_value = _validate_payload
 	if not store.open(batch.manifest): return {}
-	var values: Variant = bytes_to_var(batch.payload)
+	var values: Variant = Snapshot.unpack(batch.payload)
 	if not values is Dictionary: return {}
 	for key in values:
 		if not store.put(key, values[key]): return {}

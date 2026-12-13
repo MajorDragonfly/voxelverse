@@ -41,6 +41,9 @@ var _progress_position := Vector3.ZERO
 var _label: Label3D
 var _emotion_cue := EmotionCue.new()
 var _cue_height: float = 0.0
+var _support_frame: int = -1
+var _support_position := Vector3.ZERO
+var _has_support := false
 var _sensed_neighbors: Array[Node3D] = []
 var _sensed_carcasses: Array[Node3D] = []
 
@@ -75,6 +78,17 @@ func get_expression_context() -> Dictionary:
 		context["look_yaw"] = atan2(-local.x, -local.z)
 	return context
 
+# Feeding and drinking run before movement in the same physics callback.
+# Share their raycast only until the body is about to move.
+func _ground_before_moving() -> bool:
+	var frame := Engine.get_physics_frames()
+	if _support_frame != frame or _support_position != global_position:
+		_has_support = not Steering.ground(self, global_position).is_empty()
+		_support_frame = frame
+		_support_position = global_position
+	return _has_support
+
+
 func _physics_process(delta: float) -> void:
 	Space.orient(self)
 	if not _anchor_ready:
@@ -89,7 +103,9 @@ func _physics_process(delta: float) -> void:
 	_steer_remaining -= delta
 	if _intent in ["chase", "search", "alert"]:
 		_chase_time += delta
-	if not is_dead and Steering.ground(self, global_position).is_empty():
+	var can_move := is_dead or _ground_before_moving()
+	_support_frame = -1
+	if not can_move:
 		velocity = Vector3.ZERO
 		_wander_direction = Vector3.ZERO
 		ai_state = "unloaded"

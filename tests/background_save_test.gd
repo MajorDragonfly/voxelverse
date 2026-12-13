@@ -1,6 +1,7 @@
 extends SceneTree
 ## Exercise publication order using actual slot, history, regional root and cold reader.
 const Storage = preload("res://world/surface/campaign_region_storage.gd")
+const Snapshot = preload("res://world/surface/population_snapshot.gd")
 const Store = preload("res://core/persistence/region_store.gd")
 const Shutdown = preload("res://core/runtime_shutdown.gd")
 const Model = preload("res://world/surface/campaign_population_state.gd")
@@ -34,6 +35,7 @@ func _run() -> void:
 			_expect(reader.get_value("i:watch").get("id") == "before", "Region snapshot followed a later live mutation.")
 		await _finish()
 		return
+	_check_population_snapshot()
 	var path: String = saves.create_slot("First", 15838)
 	if path.is_empty():
 		problems.append(saves.last_error)
@@ -91,6 +93,27 @@ func _run() -> void:
 	saves._finish_autosave()
 	_expect(saves._write_blocked and rejected.size() == 2 and acknowledged.size() == count and FileAccess.get_file_as_bytes(path) == before and FileAccess.get_file_as_bytes(path + ".bak") == backup, "Future version or its backup was changed.")
 	await _finish()
+
+func _check_population_snapshot() -> void:
+	var record := {"identity": {"species_id": "shared"}, "blueprint": {"parts": [{"size": 1.0}]}, "health": 10}
+	var other := record.duplicate(true)
+	var future := {"extension": [9], "blueprint": 2}
+	var region := {"objects": {"a": record, "b": other, "opaque": future}, "plants": {"p": {"growth": 0.1}}}
+	var live := {"r:here": region, "i:a": {"region": "here", "id": "a"}}
+	var codec := Snapshot.new()
+	var original := live.duplicate(true)
+	var first: Dictionary = codec.pack(live)
+	record.blueprint.parts[0].size = 2.0
+	other.health = 8
+	region.plants.p.growth = 0.2
+	var changed := live.duplicate(true)
+	var second: Dictionary = codec.pack(live)
+	record.blueprint.parts.append({"size": 3.0})
+	future.extension.append(10)
+	_expect(Snapshot.unpack(first) == original, "Later edits changed a captured shape, plant or unknown field.")
+	_expect(Snapshot.unpack(second) == changed, "Individuals sharing a species lost their differing shape or health.")
+	_expect(Snapshot.unpack(codec.pack(live)) == live, "A nested change reused a stale body from the previous checkpoint.")
+
 
 func _finish() -> void:
 	for problem in problems: push_error(problem)

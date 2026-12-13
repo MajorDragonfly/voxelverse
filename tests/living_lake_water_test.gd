@@ -46,6 +46,7 @@ func _run() -> void:
 			var center: Array = lake.direction
 			var frame: Basis = Cube.frame(Cube.vector(center))
 			var stage: float = surface.water_level_precise(center)
+			_check_reuse(surface, lake, frame, stage)
 			drained += int(stage < float(lake.level) - 0.01)
 			_expect(stage <= lake.level, "Drainage raised a saved lake above its source head")
 			for angle in range(48):
@@ -66,6 +67,27 @@ func _run() -> void:
 	for failure in failures: push_error(failure)
 	print("LIVING_LAKE_WATER ", JSON.stringify({"checks": checks, "passed": failures.is_empty(), "measurements": report}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_reuse(surface: RefCounted, lake: Dictionary, frame: Basis, stage: float) -> void:
+	var center: Array = lake.direction
+	var near := Surface.new(surface.body.duplicate(true))
+	var focus: Vector3 = Cube.vector(center)
+	near.reuse_nearby_basins(surface, -focus)
+	_expect(not near._water_basins.has(lake.key), "An opposite-face lake displaced the local cache.")
+	var outside := _offset(center, frame.x * 32.0, surface.body.radius)
+	var selected: Dictionary = near._feature(outside, Basin.REACH)
+	if selected.get("key") == lake.key:
+		_expect(near.water_level_precise(outside) == 0.0 and not near._water_basins.has(lake.key),
+			"A query outside the lake grid built an unused basin.")
+	near.reuse_nearby_basins(surface, focus)
+	_expect(is_same(near._water_basins.get(lake.key), surface._water_basins.get(lake.key))
+			and near.water_level_precise(center) == stage, "Finished worker water was recomputed or changed.")
+	var other_body: Dictionary = surface.body.duplicate(true)
+	other_body.seed += 1
+	var other := Surface.new(other_body)
+	other.reuse_nearby_basins(surface, focus)
+	_expect(other._water_basins.is_empty(), "A different terrain seed accepted the original lake.")
+
 
 func _containment() -> void:
 	var surface := Fixture.new()

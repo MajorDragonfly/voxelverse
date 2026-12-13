@@ -112,7 +112,13 @@ static func children(tile: Dictionary) -> Array[Dictionary]:
 
 func find_at(face: int, u: float, v: float, leaves: Dictionary) -> Dictionary:
 	var address: Dictionary = Cube.from_direction("layout", Cube.direction(face, u, v))
-	for level in range(root_level, max_level + 1):
+	return find_leaf(address, leaves, root_level)
+
+
+## The caller supplies canonical face coordinates. Published leaves cover a
+## point at exactly one level. A floor query can skip all coarser levels.
+func find_leaf(address: Dictionary, leaves: Dictionary, minimum_level: int) -> Dictionary:
+	for level in range(minimum_level, max_level + 1):
 		var side: int = 1 << level
 		var x: int = clampi(floori((float(address.u) + 1.0) * 0.5 * side), 0, side - 1)
 		var y: int = clampi(floori((float(address.v) + 1.0) * 0.5 * side), 0, side - 1)
