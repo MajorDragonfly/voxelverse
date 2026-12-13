@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 500,
+  "revision": 501,
   "paused": false,
-  "intake_since_utc": "2026-12-13T12:20:40.657Z",
+  "intake_since_utc": "2026-12-13T12:52:31.811Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/pt15-wetteranzeige-20261213",
       "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
       "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
       "pr": 316,
-      "checkpoint": "Sammelstellen und alter Hausbau korrigiert, Energie auf a8b3c92 mit 19/19 plus 9/9 im lokalen Verbund und Mausprüfung in Deutsch und Englisch.",
+      "checkpoint": "Nestabstand und Vorausladen aus #315 sowie Werkzeugserie und Pflug aus #310 sind in main. #316 Wetter, #317 Wildnis mit reparierter Paketprüfung und #318 Windkraft sind gesichert. 19 gezielte und 9 gemeinsame Tests bestanden. Bauplatz und Mausklick in zwei Sprachen und zwei Fenstergrößen geprüft. Native Abnahmen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:51:34.454Z",
+      "updated_at": "2026-12-13T12:53:20.592Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,8 +49,8 @@
       "stage_goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895699",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895659",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895658"
       ],
       "stages": [
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "M8-ENERGY-01 zur Abnahme stellen und die aktuellen Prüfungen für #316 und #317 prüfen.",
+      "next_step": "Zuerst #316 (7301caa) prüfen. Anschließend den bestätigten Hauptzweig ohne Force in #317 (8e9af94), nach dessen Übernahme in #318 (a8b3c92) einbeziehen. Jeweils die vier Pflichtprüfungen auf aktueller Basis, Freigabe und Review-Threads kontrollieren, Fehler direkt am betroffenen Stand beheben. Erst nach Übernahme die nächste offene M8-Anforderung aus der Roadmap auswählen.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5701,32 +5701,32 @@
       "merge_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
       "current_official_runs": [
         {
-          "id": 49103400348,
+          "id": 49109895699,
           "name": "Project dashboard",
+          "head": "7301caae82f3ac47472122b309912cf28b96c293",
           "status": "completed",
-          "conclusion": "success",
-          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
+          "conclusion": "success"
         },
         {
-          "id": 49103400331,
-          "name": "Desktop export validation",
-          "status": "in_progress",
-          "conclusion": null,
-          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
-        },
-        {
-          "id": 49103400293,
-          "name": "Godot validation",
-          "status": "in_progress",
-          "conclusion": null,
-          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
-        },
-        {
-          "id": 49103400332,
+          "id": 49109895659,
           "name": "Environment render validation",
-          "status": "completed",
-          "conclusion": "success",
-          "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
+          "head": "7301caae82f3ac47472122b309912cf28b96c293",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 49109895721,
+          "name": "Godot validation",
+          "head": "7301caae82f3ac47472122b309912cf28b96c293",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 49109895658,
+          "name": "Desktop export validation",
+          "head": "7301caae82f3ac47472122b309912cf28b96c293",
+          "status": "in_progress",
+          "conclusion": null
         }
       ],
       "ci_failure_history": [
@@ -5757,7 +5757,7 @@
           "retry_count": 0
         }
       ],
-      "test_case": "6 Metall einmal reservieren; genau drei stabile nutzbare Werkzeug-IDs; drei Bewohner ausrüsten; Speichern, separater Neustart und Weiterarbeit; Save-Fehler vollständig zurückrollen; zweite Siedlung unverändert; zukünftige Revision abweisen; Industrie-Kriterium erst nach drei Werkzeugen erfüllt.",
+      "test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "local_validation": {
         "head": "ea9febdbec92eed893a4202c404ec4488a537cb6",
         "tree": "29ea6285569cd1ecea6daa4375a38fd2855ce6e2",
@@ -5797,10 +5797,15 @@
         }
       ],
       "next_playable_step": {
-        "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "Windgenerator und Schmelzofen mit dem tatsächlichen Arbeitsfortschritt verbinden, im Bild prüfen. #316 nach Freigabe vor #317 integrieren, anschließend M8-ENERGY-01 mit gemeinsamer Basis.",
+        "id": "PT15-PT16-M8-ENERGY-01",
+        "goal": "Zuerst #316 (7301caa) prüfen. Anschließend den bestätigten Hauptzweig ohne Force in #317 (8e9af94), nach dessen Übernahme in #318 (a8b3c92) einbeziehen. Jeweils die vier Pflichtprüfungen auf aktueller Basis, Freigabe und Review-Threads kontrollieren, Fehler direkt am betroffenen Stand beheben. Erst nach Übernahme die nächste offene M8-Anforderung aus der Roadmap auswählen.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
-        "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
+        "test": "Jeweils vier offizielle Prüfungen für den aktuellen Merge-Stand und Prüfung der Reviews. Bei Änderungen am gemeinsamen Spielstand erneut die betroffenen Abläufe testen.",
+        "order": [
+          316,
+          317,
+          318
+        ]
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
@@ -5808,7 +5813,7 @@
         "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
         "head_sha": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
         "tree_sha": "457ab8257b8d4366ee5b36a2b645c4b51e189130",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
         "local_validation": {
@@ -5886,9 +5891,50 @@
         },
         "previous_head": "424629f4c2e117eae6711b6acd5acb5158454c1c",
         "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
-        "updated_at": "2026-12-13T12:51:34.454Z",
+        "updated_at": "2026-12-13T12:53:20.592Z",
         "checkpoint": "19/19 gezielte Prüfungen und 9/9 Tests im lokalen Verbund mit #316 und #317 bestanden. Fremde Energieversionen bleiben erhalten, örtliche Sammelstellen unterstützen Version 11. Windrad, Glut und zweisprachiger Fortschritt folgen der Arbeit.",
-        "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json"
+        "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
+        "pr": 318,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/318",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49111874663",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49111874691",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49111874692",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49111874775"
+        ],
+        "checks_observed_at": "2026-12-13T12:53:20.592Z",
+        "current_official_runs": [
+          {
+            "id": 49111874663,
+            "name": "Desktop export validation",
+            "head": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49111874691,
+            "name": "Environment render validation",
+            "head": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49111874692,
+            "name": "Godot validation",
+            "head": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49111874775,
+            "name": "Project dashboard",
+            "head": "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json",
+        "next_step": "Nach #316 und #317 die aktuelle Basis in #318 aufnehmen. Fortschritt, Neustart, Fundstellen und Bedienung absichern. Erst nach allen Pflichtprüfungen und Reviews integrieren."
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -6836,7 +6882,7 @@
         "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
         "local_commit": "0e7c3c3b987e98464cc582fa6e607e4c220fbce7",
         "tree_sha": "49abfb5c6c8020e97f0e6ffa223369307f8ec834",
-        "updated_at": "2026-12-13T12:32:59.854Z",
+        "updated_at": "2026-12-13T12:53:20.592Z",
         "acceptance": "Ein Durchlauf je normalem HUD-Bild. Übersetzung, Uhr, Wetterwarnung, Schutz und Pausenverhalten bleiben aktuell. Vergleich auf identischen Eingaben und mit echten Bildern.",
         "files": [
           "world/weather/campaign_weather.gd",
@@ -6855,18 +6901,49 @@
         "pr": 316,
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895699",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895659",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895658"
         ],
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/wetter.zip",
         "route_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/routen.zip",
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/316",
-        "next_step": "Vier Prüfungen samt Review und Gültigkeit gegen 163a364 bestätigen, dann #317 anschließen.",
+        "next_step": "Aktuelle Prüfungen, Freigabe und Reviews für #316 kontrollieren. Danach den bestätigten Hauptzweig in #317 übernehmen.",
         "checkpoint": "Nach #310 auf 163a364 aktualisiert. Quellen entsprechen der vorherigen lokalen Zusammenführung.",
         "previous_head": "729b1deae4763104b455e50567ae6f8eca230028",
         "previous_checks": 32,
-        "previous_tree": "ed144ddcd25fd9904f8a449298432306eaad7b92"
+        "previous_tree": "ed144ddcd25fd9904f8a449298432306eaad7b92",
+        "checks_observed_at": "2026-12-13T12:53:20.592Z",
+        "current_official_runs": [
+          {
+            "id": 49109895699,
+            "name": "Project dashboard",
+            "head": "7301caae82f3ac47472122b309912cf28b96c293",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 49109895659,
+            "name": "Environment render validation",
+            "head": "7301caae82f3ac47472122b309912cf28b96c293",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49109895721,
+            "name": "Godot validation",
+            "head": "7301caae82f3ac47472122b309912cf28b96c293",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 49109895658,
+            "name": "Desktop export validation",
+            "head": "7301caae82f3ac47472122b309912cf28b96c293",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
       },
       "playtest_wilderness": {
         "id": "PT16-LEBENDIGE-WILDNIS",
@@ -6878,17 +6955,17 @@
         "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
         "head_sha": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
         "status": "waiting_ci",
-        "updated_at": "2026-12-13T12:45:54.663Z",
+        "updated_at": "2026-12-13T12:53:20.592Z",
         "checkpoint": "Prüfklasse im externen Ressourcen-Test gekapselt. Test beider PCK-Dateien mit getrenntem Neustart auf Linux bestanden. Native Prüfungen für 8e9af94 laufen.",
         "next_step": "Nach #316 den aktuellen Hauptzweig einbeziehen und Pflichtprüfungen kontrollieren.",
         "tree_sha": "dfd9b84cdeebfe77fdc53243da6597f4b8da379b",
         "local_commit": "a09f803f54cefff8826d7727dd6b47598a0903e4",
         "pr": 317,
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525640",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525636",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525684",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525469"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525469",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525640",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525684"
         ],
         "images": [
           "history/USER-0007/playtest-wilderness-31dd3a7/begegnung.png",
@@ -6965,7 +7042,39 @@
           ],
           "same_pck_sha256": "29847c0767805d0f9570fae786f8415242ec560efb2593183a832c6f8b2fe0a2",
           "resource_restart": "passed (Linux headless, both packs)"
-        }
+        },
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/317",
+        "checks_observed_at": "2026-12-13T12:53:20.592Z",
+        "current_official_runs": [
+          {
+            "id": 49110525636,
+            "name": "Environment render validation",
+            "head": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 49110525469,
+            "name": "Godot validation",
+            "head": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "id": 49110525640,
+            "name": "Project dashboard",
+            "head": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 49110525684,
+            "name": "Desktop export validation",
+            "head": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
       },
       "integration_after_pt14": {
         "local": "ed098ea141f0a997e308aa46ce59d29b1fc52bd6",
@@ -7069,26 +7178,38 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
-    "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T12:51:35.779Z",
+    "last_handoff_at": "2026-12-13T12:53:20.592Z",
+    "updated_at": "2026-12-13T12:53:21.068Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
     "last_intake": {
-      "started": "2026-12-13T12:20:40.657Z",
+      "started": "2026-12-13T12:52:31.811Z",
       "pages": 1,
       "changed": 1,
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-13T11:10:50.529Z",
-      "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
+      "at": "2026-12-13T12:53:20.592Z",
+      "task_id": "USER-0007",
+      "next_step": "Zuerst #316 (7301caa) prüfen. Anschließend den bestätigten Hauptzweig ohne Force in #317 (8e9af94), nach dessen Übernahme in #318 (a8b3c92) einbeziehen. Jeweils die vier Pflichtprüfungen auf aktueller Basis, Freigabe und Review-Threads kontrollieren, Fehler direkt am betroffenen Stand beheben. Erst nach Übernahme die nächste offene M8-Anforderung aus der Roadmap auswählen.",
+      "main": "163a3646075dd36e7a12776b864a70799deebb9e",
+      "verified_merge": 310,
+      "waiting_prs": [
+        316,
+        317,
+        318
+      ],
+      "measurements": [
+        "https://github.com/MajorDragonfly/voxelverse/blob/1fcfbec5518afe9a8fdb65eab2d02bb0f3fb68ad/history/USER-0007/playtest-wilderness-31dd3a7/messung.json",
+        "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json"
+      ]
     }
   },
-  "updated_at": "2026-12-13T12:51:35.779Z",
+  "updated_at": "2026-12-13T12:53:21.068Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
