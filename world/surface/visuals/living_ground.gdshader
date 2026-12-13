@@ -106,13 +106,31 @@ void fragment() {
 	// and rocky palettes and all vertical risers independent.
 	float leafy = smoothstep(0.0, 0.13, COLOR.g - COLOR.r);
 	float meadow = top * max(leafy, grass * 0.82) * (1.0 - snow);
-	vec3 cool = COLOR.rgb * vec3(0.52, 0.99, 1.21) + vec3(0.00, 0.08, 0.085);
-	vec3 light = COLOR.rgb * vec3(0.98, 1.12, 0.94) + vec3(0.01, 0.075, 0.03);
-	float tint = smoothstep(0.14, 0.86, 0.5 + patch * 0.5);
+	vec3 cool = COLOR.rgb * vec3(0.48, 0.93, 1.26) + vec3(0.00, 0.073, 0.098);
+	vec3 light = COLOR.rgb * vec3(1.05, 1.10, 0.91) + vec3(0.025, 0.067, 0.034);
+	float tint = smoothstep(0.18, 0.82, 0.5 + patch * 0.5);
 	base = mix(base, vertex_pigment(mix(cool, light, tint)), meadow);
 	float grain = fine * (grass * 0.04 + dry * 0.055 + sand * 0.045 + rock * 0.07 + snow * 0.025);
 	grain += mid * (grass * 0.035 + dry * 0.05 + sand * 0.035 + rock * 0.05 + snow * 0.025);
 	grain += patch * (grass * 0.115 + dry * 0.09 + sand * 0.085 + rock * 0.085 + snow * 0.035);
+	// Wind-shaped ripples on sand and pale drifts in snow. Integer wave
+	// counts make all phases periodic at the same 128 m as the origin.
+	// Use a low-frequency crosswind to bend the crests. The derivative
+	// fades out each ridge before the projected width falls below a pixel.
+	vec3 phase128 = surface_position * (TAU / 128.0);
+	float crosswind = sin(dot(phase128, vec3(9.0, -13.0, 7.0)));
+	float crest = dot(phase128, vec3(93.0, 32.0, -69.0)) + 1.7 * crosswind + islands * 7.0;
+	float resolved = mid_detail * (1.0 - smoothstep(0.75, 2.4, fwidth(crest)));
+	float sandbed = top * clamp(sand + 0.65 * dry, 0.0, 1.0);
+	float ridge = sin(crest);
+	float ripple = (ridge * (0.8 + 0.4 * ridge) - 0.2) * resolved;
+	grain += ripple * (0.17 * sandbed + 0.07 * snow);
+	// The same islands tint broad sun-baked flats, slate outcrops and
+	// cool blue snow hollows even when the small ripples have faded.
+	float basin = smoothstep(0.20, 0.74, 1.0 - islands) * macro_detail;
+	base *= mix(vec3(1.0), vec3(1.09,0.93,0.77), sandbed * (0.32 * macro_detail + 0.68 * basin));
+	base *= mix(vec3(1.0), vec3(0.79,0.89,1.015), snow * basin);
+	base *= mix(vec3(1.0), vec3(0.81,0.94,1.08), rock * basin);
 	vec3 side = mix(soil_color, rock_color, smoothstep(38.0, 95.0, surface_altitude));
 	float strata = (filtered_strata(surface_altitude * 2.0) - 0.3) * 0.09 * mid_detail * rock;
 	// A ragged turf lip on the upper part of half-metre lowland risers.
@@ -127,9 +145,10 @@ void fragment() {
 	float high = fract(phase) + half_width;
 	float lip = ((floor(high) - floor(low)) * band +
 		max(fract(high) - (1.0 - band), 0.0) - max(fract(low) - (1.0 - band), 0.0)) / width;
+	lip = clamp(lip, 0.0, 1.0);
 	vec3 rim = mix(base * 1.17, grass_color, 0.21);
 	base = mix(mix(base, side, 0.68) * (1.0 + strata), base, top);
-	base = mix(base, rim, turf * clamp(lip, 0.0, 1.0));
+	base = mix(base, rim, turf * lip);
 	// Keep the shadowed soil readable while retaining a distinct step.
 	vec3 up_view = mat3(VIEW_MATRIX) * normalize(surface_up);
 	NORMAL = normalize(mix(NORMAL, up_view, wall * (0.25 + 0.21 * turf * lip)));
