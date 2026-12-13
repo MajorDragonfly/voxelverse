@@ -100,21 +100,29 @@ static func nest_data(seed_value: int, radius: float, voxel: float, strands: int
 	random.seed = seed_value
 	var bark: Color = palette.get("bark_base", Color("795740"))
 	var moss: Color = palette.get("foliage_base", Color("58714a"))
-	var straw: Color = Color("b49a64").lerp(bark.lightened(0.28), 0.22)
-	var cell := Vector3(voxel*0.24, voxel*0.18, voxel*0.24)
+	var straw: Color = Color("e5ad5c").lerp(bark.lightened(0.36), 0.22)
+	# Keep the stems warm at grazing angles. The three accents mix the
+	# planet's own pigments with the material brought back to the bowl.
+	var style := posmod(seed_value, 3)
+	var accent: Color = [Color("ffb446"), Color("72d9bd"), Color("ff8866")][style]
+	var leaf := moss.lerp(Color("73ad49"), 0.45)
+	bark = bark.lerp(Color("924925"), 0.33)
+	var cell := Vector3(voxel*0.26, voxel*0.18, voxel*0.26)
 	var cells: Dictionary = {}
 	var ellipse := Vector3(random.randf_range(0.91,1.06), 1, random.randf_range(0.91,1.06))
 	var yaw: Basis = Basis(Vector3.UP, random.randf()*TAU)
 	# A shallow cupped bed, with flecks and short interwoven fibers.
-	var reach: int = ceili(radius / cell.x)
-	for x in range(-reach,reach+1):
-		for z in range(-reach,reach+1):
-			var distance: float = Vector2(x,z).length()*cell.x/radius
-			if distance > 0.93: continue
-			var height: int = 1 + floori(pow(distance,3)*3)
-			var point: Vector3 = yaw * (Vector3(x*cell.x,height*cell.y,z*cell.z)*ellipse)
-			var key := Vector3i((point/cell).round())
-			cells[key] = straw.darkened(random.randf_range(0.10,0.32))
+	# Rasterize the rotated ellipse in reverse. Rounding already rotated
+	# grid coordinates used to leave small holes in the bedding.
+	var reach: int = ceili(radius * 1.06 / cell.x)
+	for x in range(-reach, reach + 1):
+		for z in range(-reach, reach + 1):
+			var local := (Vector3(x, 0, z) * yaw) / ellipse
+			var distance := local.length() * cell.x / radius
+			if distance > 0.95: continue
+			var height := 1 + floori(pow(distance, 3.0) * 3.0)
+			var shade := 0.12 + 0.08 * sin(distance * 24.0 + local.z * 0.16)
+			cells[Vector3i(x, height, z)] = straw.darkened(shade + random.randf_range(0.01, 0.09))
 	for i in range(strands*3):
 		var angle: float = random.randf()*TAU
 		var center := Vector3(cos(angle),0,sin(angle))*random.randf_range(0.1,0.78)*radius
@@ -127,13 +135,13 @@ static func nest_data(seed_value: int, radius: float, voxel: float, strands: int
 		for i in range(strands):
 			var angle: float = (i+layer*0.45)*TAU/strands
 			if layer > 0 and sin(angle) > 0.88: continue
-			var r: float = radius*random.randf_range(0.88,1.02)
+			var r: float = radius * (0.945 + 0.045 * sin(angle * 5 + layer * PI) + random.randf_range(-0.02,0.02))
 			var center := Vector3(cos(angle)*r, (layer+1.0)*voxel*0.42, sin(angle)*r)
 			var tangent := Vector3(-sin(angle),random.randf_range(-0.14,0.14),cos(angle))
 			var half_length: float = radius*random.randf_range(0.17,0.29)
 			for thickness in range(2):
 				var lift := Vector3.UP*thickness*cell.y
-				Voxels.line(cells, yaw*((center-tangent*half_length+lift)*ellipse), yaw*((center+tangent*half_length+lift)*ellipse), cell, bark.lightened(random.randf_range(0.02,0.24)))
+				Voxels.line(cells, yaw*((center-tangent*half_length+lift)*ellipse), yaw*((center+tangent*half_length+lift)*ellipse), cell, bark.lightened(random.randf_range(0.02,0.12) + 0.12 * (layer % 2)))
 	# Local leaves caught in the lower rim tie it to the planet's vegetation.
 	for i in range(strands/2):
 		var angle: float = random.randf()*TAU
@@ -141,4 +149,40 @@ static func nest_data(seed_value: int, radius: float, voxel: float, strands: int
 		for x in range(-1,2):
 			for z in range(-1,2):
 				cells[Vector3i((center/cell).round())+Vector3i(x,0,z)] = moss.lightened(random.randf_range(-0.08,0.12))
+	# Leave the lowered front entirely free. A handful of bound rushes
+	# and leaf fans break up the far rim without suggesting a collectible.
+	_rim_details(cells, cell, yaw, ellipse, radius, layers, style, bark, leaf, straw, accent)
 	return Voxels.surface_data(cells, cell)
+
+
+static func _rim_details(cells: Dictionary, cell: Vector3, yaw: Basis, ellipse: Vector3,
+		radius: float, layers: int, style: int, bark: Color, leaf: Color, straw: Color, accent: Color) -> void:
+	var rim := cell.y * (layers + 2.0) * 2.33
+	for tuft in range(5):
+		var angle := -2.95 + tuft * 0.69 + style * 0.09
+		var out := yaw * Vector3(cos(angle), 0, sin(angle))
+		var across := out.cross(Vector3.UP)
+		var base := yaw * (Vector3(cos(angle), 0, sin(angle)) * ellipse) * radius * 0.94
+		# Wicker ties wrap over the upper twigs.
+		var knot := base + Vector3.UP * rim
+		for band: int in [-1, 1]:
+			var end := knot + across * band * cell.x
+			Voxels.line(cells, end - out * cell.x, end + out * cell.x, cell, straw)
+			Voxels.line(cells, end + out * cell.x, end + out * cell.x * 2.0 - Vector3.UP * rim * 0.52, cell, straw.darkened(0.15))
+		var root := base + out * cell.x * 1.65 + Vector3.UP * rim * 0.52
+		for arm in range(-1, 2):
+			var tip := root + out * (0.108 + 0.045 * style) + across * (arm * 0.18)
+			tip.y += 0.13 if arm else 0.22
+			Voxels.line(cells, root, tip, cell, leaf.lightened(0.09 * (arm + 1)))
+			Voxels.line(cells, root, tip.lerp(root, 0.22) + across * cell.x, cell, leaf.darkened(0.1))
+		if tuft % 2 != 0: continue
+		var fan_size := 1.0 if radius > 1.5 else 0.48
+		var tie := knot + out * cell.x
+		for arm in range(-1, 2):
+			var height := fan_size * (0.34 - 0.075 * absf(arm) + 0.046 * style)
+			var tip := tie + Vector3.UP * height + out * 0.11 + across * 0.19 * arm
+			Voxels.line(cells, root, tip, cell, bark)
+			var plume := tip.lerp(tie, 0.42)
+			Voxels.line(cells, plume, tip, cell, accent)
+			Voxels.line(cells, plume - across * cell.x, tip, cell, accent.lightened(0.25))
+			cells[Vector3i((tip / cell).round())] = straw.lightened(0.57)

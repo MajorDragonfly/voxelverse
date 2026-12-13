@@ -1,0 +1,220 @@
+extends Node3D
+## Cosmetic undergrowth on the current solid cover. No save data, game targets,
+## physics objects, or additional requests to the terrain streamer.
+const Cube = preload("res://world/space/cube_sphere.gd")
+const Assets = preload("res://world/visuals/scenery/authored_environment_assets.gd")
+const Scatter = preload("res://world/surface/visuals/verge_scatter.gd")
+const Forms = preload("res://world/surface/visuals/verge_forms.gd")
+const Shade = preload("res://world/surface/visuals/verge.gdshader")
+const MAX_PAGES := 24
+const RADIUS := 45.0
+const EDGE := 0.3
+
+var trail: MultiMeshInstance3D
+var _surface: RefCounted
+var _terrain: Node3D
+var _player: CharacterBody3D
+var _nest: Node3D
+var _sun: DirectionalLight3D
+var _weather: Node
+var _state: Node
+var _job: RefCounted
+var _task := -1
+var _pending := ""
+var _pending_shape: Shape3D
+var _wanted := {}
+var _pages := {}
+var _meshes := {}
+var _green := ShaderMaterial.new()
+var _flight := ShaderMaterial.new()
+var _slots := PackedFloat32Array()
+var _timer := 0.0
+var _last := Vector3.ZERO
+var _wake := Vector3.ZERO
+var _breeze := 1.0
+var _air := 0.0
+var _max_us := 0
+var _worker_us := 0
+var _published := 0
+var _stale := 0
+
+func configure(surface: RefCounted, actor: CharacterBody3D, nest: Node3D, sun: DirectionalLight3D) -> void:
+	_surface = surface
+	_terrain = surface.terrain
+	_player = actor
+	_nest = nest
+	_sun = sun
+	_job = Scatter.new(_terrain.surface.body)
+
+func _ready() -> void:
+	process_priority = 114
+	_state = get_node("/root/GameState")
+	_last = _player.global_position
+	_wake = _last
+	_slots.resize(MAX_PAGES)
+	_green.shader = Shade
+	_flight.shader = Shade
+	_flight.set_shader_parameter("insects", true)
+	_surface.origin_shifted.connect(_rebase)
+	trail = preload("res://world/surface/visuals/footfall_trail.gd").new()
+	trail.configure(_player, _nest, _terrain)
+	add_child(trail)
+	get_node("/root/AudioManager").director.stride_contact.connect(trail.contact)
+
+func _rebase(shift: Vector3) -> void:
+	trail.rebase(shift)
+	_wake += shift
+	_last += shift
+	for page: Dictionary in _pages.values():
+		page.root.global_position = Cube.local_position(page.anchor, _terrain.origin)
+	_timer = 0.0
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(_player) or not is_instance_valid(_terrain) or not is_instance_valid(_nest): return
+	var start := Time.get_ticks_usec()
+	var dt: float = _state.simulation_delta(delta)
+	var position_now := _player.global_position
+	if position_now.distance_squared_to(_last) > 16.0:
+		_wake = position_now
+		_timer = 0.0
+	_wake = _wake.lerp(position_now, 1.0 - exp(-dt * 6.0))
+	_last = position_now
+	_timer -= delta
+	if _timer <= 0.0:
+		_timer = 0.18
+		_focus()
+		_clearings()
+		if not is_instance_valid(_weather): _weather = get_tree().get_first_node_in_group(&"campaign_weather")
+		if is_instance_valid(_weather):
+			var sample: Dictionary = _weather.snapshot()
+			_breeze = flight_activity(sample)
+	_stream()
+	trail.advance(dt)
+	_animate(dt)
+	_max_us = maxi(_max_us, Time.get_ticks_usec() - start)
+
+static func flight_activity(sample: Dictionary) -> float:
+	if not sample.get("atmosphere_present", true) or sample.get("preview", false): return 0.0
+	var rain := float(sample.get("precipitation", 0.0))
+	return (1.0 - smoothstep(0.06, 0.42, rain)) * (1.0 - smoothstep(7.5, 14.0, float(sample.get("wind_mps", 0.0))))
+
+func _animate(dt: float) -> void:
+	var changed := false
+	for page: Dictionary in _pages.values():
+		if _slots[page.slot] < 1.0:
+			_slots[page.slot] = minf(1.0, _slots[page.slot] + dt / EDGE)
+			changed = true
+	_air = move_toward(_air, _breeze, dt * 1.4)
+	var elevation := _sun.global_basis.z.dot(_player.up_direction)
+	_flight.set_shader_parameter("dusk", 1.0 - smoothstep(-0.15, 0.15, elevation))
+	_flight.set_shader_parameter("flight", _air)
+	for mat: ShaderMaterial in [_green, _flight]:
+		Assets.apply_meadow_motion(mat)
+		mat.set_shader_parameter("walker", _last)
+		mat.set_shader_parameter("wake", _wake)
+		mat.set_shader_parameter("home", _nest.global_position)
+		if changed: mat.set_shader_parameter("growth", _slots)
+
+func _clearings() -> void:
+	var clear := PackedVector4Array()
+	clear.resize(8)
+	var index := 0
+	for nest: Node3D in get_tree().get_nodes_in_group(&"wildlife_nest"):
+		if index == clear.size(): break
+		if nest.global_position.distance_squared_to(_last) > 33.0 * 33.0: continue
+		var p := nest.global_position
+		clear[index] = Vector4(p.x, p.y, p.z, 1.82)
+		index += 1
+	_green.set_shader_parameter("clearings", clear)
+	_flight.set_shader_parameter("clearings", clear)
+
+func _focus() -> void:
+	_wanted.clear()
+	for id: String in _terrain.active:
+		var tile: Dictionary = _terrain.leaves.get(id, {})
+		if not tile.has("shape") or not tile.has("node"): continue
+		if tile.node.global_position.distance_squared_to(_last) > RADIUS * RADIUS: continue
+		_wanted[id] = tile.shape
+	for id: String in _pages.keys():
+		var page: Dictionary = _pages[id]
+		if _wanted.get(id) == page.shape: continue
+		page.root.queue_free()
+		_slots[page.slot] = 0.0
+		_pages.erase(id)
+
+func _stream() -> void:
+	if _task >= 0:
+		if not WorkerThreadPool.is_task_completed(_task): return
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+		_worker_us = maxi(_worker_us, _job.elapsed_us)
+		var tile: Dictionary = _terrain.leaves.get(_pending, {})
+		if not _terrain.active.has(_pending) or _wanted.get(_pending) != _pending_shape or tile.get("shape") != _pending_shape:
+			_stale += 1
+		else:
+			_publish()
+		_pending_shape = null
+		_pending = ""
+		return
+	if _pages.size() >= MAX_PAGES: return
+	var id := ""
+	var nearest := RADIUS * RADIUS
+	for key: String in _wanted:
+		if _pages.has(key) or not _terrain.active.has(key): continue
+		var tile: Dictionary = _terrain.leaves.get(key, {})
+		if tile.get("shape") != _wanted[key]: continue
+		var distance: float = tile.node.global_position.distance_squared_to(_last)
+		if distance < nearest:
+			nearest = distance
+			id = key
+	if id.is_empty(): return
+	var chosen: Dictionary = _terrain.leaves[id]
+	# Snapshot collision faces once. No GPU readback, rays or shared live arrays.
+	_pending = id
+	_pending_shape = chosen.shape
+	var used := {}
+	for page: Dictionary in _pages.values(): used[page.slot] = true
+	_job.page = 0
+	while used.has(_job.page): _job.page += 1
+	_job.prepare(id, chosen.anchor, chosen.shape.get_faces(), chosen.get("water") != null)
+	_task = WorkerThreadPool.add_task(_job.run, false, "Meadow silhouettes")
+
+func _publish() -> void:
+	var holder := Node3D.new()
+	add_child(holder)
+	holder.global_position = Cube.local_position(_job.anchor, _terrain.origin)
+	for kind: int in _job.batches:
+		if not _meshes.has(kind): _meshes[kind] = Forms.new().build(kind)
+		var values: PackedFloat32Array = _job.batches[kind]
+		var geometry := MultiMesh.new()
+		geometry.transform_format = MultiMesh.TRANSFORM_3D
+		geometry.use_colors = true
+		geometry.use_custom_data = true
+		geometry.mesh = _meshes[kind]
+		geometry.instance_count = values.size() / 20
+		geometry.buffer = values
+		var visual := MultiMeshInstance3D.new()
+		visual.multimesh = geometry
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		visual.extra_cull_margin = 3.2 if kind == Scatter.Form.FLIGHT else 0.9
+		visual.material_override = _flight if kind == Scatter.Form.FLIGHT else _green
+		holder.add_child(visual)
+	_pages[_pending] = {"root": holder, "anchor": _job.anchor, "shape": _pending_shape,
+		"count": _job.count, "slot": _job.page}
+	_published += 1
+
+func report() -> Dictionary:
+	var clumps := 0
+	var visuals := 0
+	for page: Dictionary in _pages.values():
+		clumps += int(page.count)
+		visuals += page.root.get_child_count()
+	return {"pages": _pages.size(), "clumps": clumps, "visuals": visuals, "published": _published,
+		"max_us": _max_us, "worker_us": _worker_us, "rejected": _stale, "forms": _meshes.keys(), "steps": trail.total, "rings": trail.waves}
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+	if _surface != null and _surface.origin_shifted.is_connected(_rebase):
+		_surface.origin_shifted.disconnect(_rebase)

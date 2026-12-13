@@ -115,7 +115,24 @@ void fragment() {
 	grain += patch * (grass * 0.115 + dry * 0.09 + sand * 0.085 + rock * 0.085 + snow * 0.035);
 	vec3 side = mix(soil_color, rock_color, smoothstep(38.0, 95.0, surface_altitude));
 	float strata = (filtered_strata(surface_altitude * 2.0) - 0.3) * 0.09 * mid_detail * rock;
+	// A ragged turf lip on the upper part of half-metre lowland risers.
+	// Use a filtered periodic band so distant terraces don't sparkle.
+	float wall = (1.0 - top) * (1.0 - side_rock);
+	float turf = wall * leafy * smoothstep(0.7, 2.2, surface_altitude);
+	float phase = surface_altitude * 2.0;
+	float band = 0.22 + 0.10 * mid + 0.05 * fine;
+	float width = max(0.0001, fwidth(phase));
+	float half_width = 0.5 * width;
+	float low = fract(phase) - half_width;
+	float high = fract(phase) + half_width;
+	float lip = ((floor(high) - floor(low)) * band +
+		max(fract(high) - (1.0 - band), 0.0) - max(fract(low) - (1.0 - band), 0.0)) / width;
+	vec3 rim = mix(base * 1.17, grass_color, 0.21);
 	base = mix(mix(base, side, 0.68) * (1.0 + strata), base, top);
+	base = mix(base, rim, turf * clamp(lip, 0.0, 1.0));
+	// Keep the shadowed soil readable while retaining a distinct step.
+	vec3 up_view = mat3(VIEW_MATRIX) * normalize(surface_up);
+	NORMAL = normalize(mix(NORMAL, up_view, wall * (0.25 + 0.21 * turf * lip)));
 	float damp = (1.0 - smoothstep(0.1, 1.4, surface_altitude)) * (1.0 - smoothstep(500.0, 1200.0, camera_distance));
 	ALBEDO = clamp(base * (1.0 + grain) * (1.0 - damp * 0.16), vec3(0.0), vec3(1.0));
 	ROUGHNESS = clamp(0.97 - rock * 0.04 - snow * 0.07 - damp * 0.14, 0.78, 0.98);

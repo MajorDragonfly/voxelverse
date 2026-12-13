@@ -111,6 +111,11 @@ func _ready() -> void:
 	population.player = player
 	population.descriptor = Surface.descriptor(body)
 	add_child(population)
+	if terrain.presentation != null and terrain.surface.body.kind == "planet":
+		var verge := preload("res://world/surface/visuals/wild_verge.gd").new()
+		verge.name = "WildVerge"
+		verge.configure(adapter, player, nest, _atmosphere.sun)
+		add_child(verge)
 	var ecology := preload("res://world/surface/campaign_ecology.gd").new()
 	ecology.population = population
 	add_child(ecology)

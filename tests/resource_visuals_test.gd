@@ -19,6 +19,7 @@ func _run() -> void:
 	root.get_node("SaveGameService").autosave_enabled = false
 	root.get_node("GameState").start_world_with_seed(15838)
 	await process_frame
+	failures.append_array(preload("res://tests/fixtures/verge_checks.gd").new().run())
 	var profile: Dictionary = Profile.terrain_profile(15838)
 	var signatures: Array = []
 	var shapes: Dictionary = {}
