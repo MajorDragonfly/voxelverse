@@ -13,6 +13,9 @@ signal inspection_mode_changed(enabled: bool)
 @export_range(20.0, 120.0, 1.0) var bite_cone_degrees: float = 72.0
 @export_range(0.1, 2.0, 0.05) var target_center_height: float = 0.70
 
+const NEAR_VIEW := 4.65
+const FAR_VIEW := 10.1 # Leave enough ray length for the full player interaction range.
+var _view_distance: float
 var inspection_mode_enabled: bool = false
 var _gameplay_camera: Camera3D
 var last_scan_rays: int = 0
@@ -21,6 +24,7 @@ var _scan_target_pixel: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	super._ready()
+	_view_distance = spring_arm.spring_length
 	_gameplay_camera = get_node_or_null(
 		"CameraPivot/SpringArm3D/Camera3D"
 	) as Camera3D
@@ -39,8 +43,50 @@ func _ready() -> void:
 	)
 
 
+func _process(delta: float) -> void:
+	super._process(delta)
+	if is_dead or _gameplay_camera == null or not _gameplay_camera.is_current(): return
+	var distance: float = spring_arm.spring_length
+	if is_equal_approx(distance, _view_distance): return
+	# Only change the arm's request. Collision and the origin guard always
+	# own the final clearance. A delayed frame cannot snap the lens.
+	var weight: float = 1.0 - exp(-13.0 * clampf(delta, 0.0, 0.05))
+	var next: float = lerpf(distance, _view_distance, weight)
+	spring_arm.spring_length = _view_distance if absf(next - _view_distance) < 0.002 else next
+
+
+func _zoom_view(event: InputEventMouseButton) -> bool:
+	if not event.pressed or inspection_mode_enabled or not is_instance_valid(_gameplay_camera) or not _gameplay_camera.is_current(): return false
+	if event.button_index not in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: return false
+	var direction: float = -1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0
+	var ticks: float = event.factor if event.factor > 0 else 1.0
+	_view_distance = clampf(_view_distance + direction * ticks * 0.78, NEAR_VIEW, FAR_VIEW)
+	return true
+
+
+func _input(event: InputEvent) -> void:
+	# A plain Tab has a single owner in live third-person play. Menus,
+	# scanner, text input and the village keep their keyboard navigation.
+	if not (event is InputEventKey and event.pressed and not event.echo): return
+	if event.keycode != KEY_TAB and event.physical_keycode != KEY_TAB: return
+	if event.alt_pressed or event.ctrl_pressed or event.meta_pressed or event.shift_pressed: return
+	if is_dead or inspection_mode_enabled or not is_physics_processing() or get_tree().paused: return
+	if not is_instance_valid(_gameplay_camera) or not _gameplay_camera.is_current(): return
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return
+	var flow := get_node_or_null("/root/SessionFlow")
+	if flow != null and (flow.loading or flow.pause_open): return
+	if Input.mouse_mode not in [Input.MOUSE_MODE_VISIBLE, Input.MOUSE_MODE_CAPTURED]: return
+	get_viewport().gui_release_focus()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
+	get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if is_dead: return
+	if event is InputEventMouseButton and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and _zoom_view(event):
+		get_viewport().set_input_as_handled()
+		return
 	super._unhandled_input(event)
 	if _is_inspection_toggle_event(event):
 		toggle_inspection_mode()

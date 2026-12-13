@@ -56,6 +56,9 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 		controller.player.creature_attacked.connect(_player_attacked)
 
 func _physics_process(delta: float) -> void:
+	# The mixer drains for a few frames after AudioManager leaves the tree.
+	# Do not reattach voices or mutate the party after the final snapshot.
+	if get_tree().has_meta(&"runtime_finishing"): return
 	var dt: float = get_node("/root/GameState").simulation_delta(delta)
 	if dt <= 0.0 or get_tree().paused: return
 	if not is_instance_valid(controller) or not controller.is_active():
@@ -73,6 +76,11 @@ func _physics_process(delta: float) -> void:
 		_face(_play_session.partner(self), dt)
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
+	# A live player HUD renders one compact plate. Keep a plain label for
+	# isolated scenes without that HUD and never rebuild text every tick.
+	if get_tree().has_group(&"companion_markers"):
+		_label.visible = false
+		return
 	_label.text = "%s · %s\n%s · %d%%" % [controller.member_record(member_id).name,
 		Text.text("LIVING_GUARDIAN" if personality == "guardian" else "LIVING_SCOUT"), status, roundi(current_health)]
 	_label.visible = global_position.distance_to(controller.player.global_position) < 22.0
@@ -165,7 +173,8 @@ func _choice(target: Vector3, move: bool, activity: String, stop: float = 1.1) -
 
 func _sense_party(order: String) -> void:
 	# Reuse the bounded voice registry through its public attachment port.
-	var voices: Node = get_node("/root/AudioManager").creatures
+	var audio := get_node_or_null("/root/AudioManager")
+	var voices: Node = audio.creatures if audio != null and not audio.is_queued_for_deletion() else null
 	if is_instance_valid(voices) and voices.audible(self): voices.attach(self, true)
 	var previous: Node3D = _enemy
 	_enemy = null

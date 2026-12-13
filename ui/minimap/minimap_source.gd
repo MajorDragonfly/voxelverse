@@ -80,4 +80,14 @@ static func sample_sphere(address: Dictionary, surface: RefCounted) -> Color:
 	var height: float = surface.height_precise(d)
 	if surface.body.get("kind") == "planet" and height < 0.0:
 		return Color("387f96").lerp(Color("234d6c"), clampf(-height / 120.0, 0.0, 1.0))
-	return surface.color_at(Cube.vector(d), height).lerp(Color("b7c0ad"), 0.14)
+	# A hypsometric tint reveals shallow hills in a single biome. Reuse
+	# the height we just sampled; no extra map probes or normal queries.
+	var base: Color = surface.color_at(Cube.vector(d), height)
+	if surface.body.get("kind") == "planet":
+		var grass: float = smoothstep(-0.02, 0.10, base.g - base.r)
+		var altitude: float = smoothstep(0.0, 60.0, height)
+		var meadow: Color = Color("377b61").lerp(Color("b6ce72"), altitude)
+		base = base.lerp(meadow, grass * 0.77)
+		var phase: float = fposmod(height, 6.0)
+		base = base.darkened(0.13 * (1.0 - smoothstep(0.0, 0.95, minf(phase, 6.0 - phase))))
+	return base.lerp(Color("b7c0ad"), 0.10)

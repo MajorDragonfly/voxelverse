@@ -73,14 +73,15 @@ func _run() -> void:
 		hud._update_snapshot()
 		_expect(hud.zoom_index == 1 and hud.range_m == Profile.for_phase(phase)["radius_m"], "Phase did not reset to its wider default.")
 	_expect(state.current_phase == 0 and state.campaign.export_state() == future, "Map preview enabled an unimplemented phase.")
+	hud._timer = 0.12
 	paused = true
 	hud._process(1.0)
 	var samples_before: int = hud.terrain.samples_total
 	await _key(KEY_MINUS)
 	_expect(not hud.visible and hud.terrain.samples_total == samples_before, "Paused map remained active.")
 	paused = false
-	hud._process(1.0)
-	_expect(hud.visible, "Map did not return after pause.")
+	hud._process(1.0 / 120.0)
+	_expect(hud.visible and hud._atlas_button.is_visible_in_tree(), "Map did not return on the first live frame after pause.")
 	# Measure the taller tribal controls at compact resolutions as well.
 	hud._camera_controls.show()
 	hud._timer = 1000.0
@@ -160,11 +161,23 @@ func _test_raster() -> void:
 	var raster := Raster.new()
 	raster.request(Vector2.ZERO, 64, _sample_offset)
 	var attempts: int = 0
+	while raster.samples_total < 64 and attempts < 64:
+		raster.step_work()
+		attempts += 1
+	_expect(raster._cache.size() == raster.samples_total and not raster.completed, "Coarse preview polluted the exact cache.")
+	_expect(raster.image.get_pixel(0, 0) == Color("3c8195") and raster.image.get_pixel(47, 47) == Color("6e865e"), "Preview did not cover both edges.")
 	while not raster.completed and attempts < 500:
 		raster.step_work()
 		_expect(raster.last_samples <= Raster.MAX_SAMPLES, "Exceeded per-frame sample budget.")
 		attempts += 1
 	_expect(raster.completed and sample_calls == Raster.GRID * Raster.GRID, "Raster coverage incomplete.")
+	var moving := Raster.new()
+	moving.request(Vector2.ZERO, 64, _sample_offset)
+	for i in 64:
+		if moving.samples_total >= 64: break
+		moving.step_work()
+	moving.request(Vector2(moving.cell * 1.1, 0), 64, _sample_offset)
+	_expect(moving.image.get_pixel(0, 0) == Color("3c8195") and moving.image.get_pixel(47, 0) == Raster.UNKNOWN, "Moving preview lost overlap or revealed new cells.")
 	var count: int = sample_calls
 	raster.request(Vector2(0.01, 0.01), 64, _sample_offset)
 	raster.step_work()

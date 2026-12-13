@@ -70,6 +70,8 @@ func _run() -> void:
 	_expect(not tribe.issue_order("wood") and not saves.guidance.tribal_done("tribe_order"), "Failed order save completed a tutorial step.")
 	saves.save_path = path
 	await _click(tribe.panel._buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 5000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Gather click did not commit in time")
 	_expect(saves.guidance.tribal_done("tribe_order") and not saves.guidance.tribal_done("tribe_delivery"), "Accepted order did not count, or counted a delivery before arrival.")
 	# A temporarily unavailable route cannot produce an arrived-goods event.
 	var graph: AStar3D = tribe.navigation.graph

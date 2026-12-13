@@ -67,6 +67,8 @@ func _run() -> void:
 	state.set_process(true)
 	tribe.set_physics_process(true)
 	await _click(tribe.panel._buttons.wood)
+	await _until(func() -> bool: return not tribe.gathering_pending, 5000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Gather click did not commit in time")
 	_expect(tribe.village().members.all(func(m: Dictionary) -> bool: return m.order == "wood"), "World gather click failed")
 	for speed: int in [1, 2, 3]:
 		await _mouse_speed(speed-1)
@@ -86,6 +88,8 @@ func _run() -> void:
 	await _until(func() -> bool: return int(tribe.village().stock.wood) > 0, 25000)
 	_expect(int(tribe.village().stock.wood) > 0, "Resume does not deliver real wood")
 	await _click(tribe.panel._buttons.wait)
+	await _until(func() -> bool: return not tribe.gathering_pending, 25000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Wait order was not saved")
 	await _picture("tribe-delivered-stock")
 	# A conservative preview fixture relocates finite goods; it is separate from the delivery.
 	tribe.set_physics_process(false)
@@ -137,6 +141,15 @@ func _run() -> void:
 	await _done()
 
 func _confirm_after_layouts() -> bool:
+	# A live predator can down the player during the 18 combinations.
+	# Wait for the real recovery and its ground check without pausing or
+	# modifying the health, wildlife, or ordinary confirmation contract.
+	if tribe.player.is_dead:
+		_expect(not tribe.panel.open_confirmation() and not paused, "Recovery was frozen by the age dialog")
+		await _until(func() -> bool: return not tribe.player.is_dead and not tribe.panel.entry.disabled, 25000)
+		if tribe.player.is_dead:
+			_expect(false, "Creature did not recover before founding: " + tribe.player.recovery.stage)
+			return false
 	var home: Node = tribe.home
 	var anchor: Vector3 = home.home_position()
 	# The layout matrix leaves creature physics running. Regroup through the
@@ -247,6 +260,12 @@ func _matrix(phase: String) -> void:
 				await _key(KEY_ESCAPE)
 				_expect(flow.pause_open and paused, "Esc pause entry failed: " + name)
 				if show_modal: await _picture(phase+"-escape-menu")
+				# SessionFlow starts the initial autosave after world_started. The
+				# pending receipt may publish the live region root even in a menu.
+				# Settle that earlier work before comparing all campaign bytes.
+				if saves.background_save_pending():
+					await _until(func() -> bool: return not saves.background_save_pending(), 25000)
+					_expect(not saves.background_save_pending() and saves.last_save_metrics.ok and paused and flow.pause_open, "Save did not settle during modal: " + name)
 				var before: Dictionary = state.export_state()
 				await _world_click(Vector2(10, 10), MOUSE_BUTTON_RIGHT)
 				_expect(state.export_state() == before, "Modal pointer leaked into the world: " + name)
@@ -291,11 +310,14 @@ func _free_world_click(context: String) -> void:
 		var hit: Dictionary = tribe.ground_hit(point)
 		if hit.is_empty(): continue
 		await _world_click(point,MOUSE_BUTTON_RIGHT)
-		if member.order == "move":
+		await _until(func() -> bool: return not tribe.gathering_pending, 25000)
+		if member.order == "move" and tribe.last_order_metrics.committed and not tribe.gathering_pending:
 			found = true
 			break
 	_expect(found, "Free world right-click cannot issue a move: " + context)
 	await _click(tribe.panel._buttons.wait)
+	await _until(func() -> bool: return not tribe.gathering_pending, 25000)
+	_expect(not tribe.gathering_pending and tribe.last_order_metrics.committed, "Wait order was not saved")
 	_expect(member.order == "wait", "Actual order button cannot stop selected resident: " + context)
 
 func _physical(control: Control) -> Rect2:
@@ -355,8 +377,13 @@ func _click(button: Button) -> bool:
 		await _show_in_scroll(button)
 	var point: Vector2 = button.get_global_transform_with_canvas() * (button.size*0.5)
 	await _pointer(point)
+	# A resumed minimap, forecast or translated title can reflow after
+	# pointer delivery. Re-pick the live centre immediately before pressing,
+	# with no intervening simulation or layout frame.
 	point = button.get_global_transform_with_canvas() * (button.size*0.5)
-	await _pointer(point)
+	var aim := InputEventMouseMotion.new()
+	aim.position = point
+	root.push_input(aim, true)
 	var name := String(button.name)
 	var reachable: bool = button.is_visible_in_tree() and root.gui_get_hovered_control() == button and not button.disabled
 	_expect(reachable, "Cannot activate " + name + ": " + str({"disabled":button.disabled, "hovered":root.gui_get_hovered_control()}))
@@ -367,7 +394,7 @@ func _click(button: Button) -> bool:
 	await _world_click(point, MOUSE_BUTTON_LEFT)
 	if is_instance_valid(button) and button.pressed.is_connected(observe): button.pressed.disconnect(observe)
 	await _paint_layout()
-	_expect(pressed[0], "Real pointer click did not activate " + name)
+	_expect(pressed[0], "Real pointer click did not activate " + name + " at " + str(point) + " hovered " + str(root.gui_get_hovered_control()))
 	return pressed[0]
 
 func _show_in_scroll(control: Control) -> void:

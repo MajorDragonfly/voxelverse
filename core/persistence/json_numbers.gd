@@ -2,6 +2,8 @@ extends RefCounted
 const LIMB_BITS: int = 26
 const LIMB_BASE: int = 1 << LIMB_BITS
 const LIMB_MASK: int = LIMB_BASE - 1
+# 5^11 fits a 26-bit limb. Larger factors would need a multi-limb carry.
+const FIVE_POWERS := [1, 5, 25, 125, 625, 3125, 15625, 78125, 390625, 1953125, 9765625, 48828125]
 const MAX_FINITE: int = 0x7fefffffffffffff
 
 
@@ -21,7 +23,7 @@ static func restore(value: Dictionary, text: String) -> Dictionary:
 			var after: int = found.get_end()
 			while after < text.length() and text[after] in [" ", "\t", "\r", "\n"]: after += 1
 			if after < text.length() and text[after] == ":":
-				var key: String = JSON.parse_string(token)
+				var key: String = JSON.parse_string(token) if token.contains("\\") else token.substr(1, token.length() - 2)
 				# A replacement key retains its original insertion position;
 				# token counts alone cannot detect that reordering.
 				if objects[-1].has(key): return value
@@ -29,22 +31,24 @@ static func restore(value: Dictionary, text: String) -> Dictionary:
 		var number: String = found.get_string(1)
 		if not number.is_empty(): tokens.append(number)
 	var cursor: Array[int] = [0]
-	var restored: Dictionary = _restore(value, tokens, cursor, false)
+	# Keep the token cache local to this parse. Parallel reads and older
+	# frozen anatomy cannot inherit another file's conversion decisions.
+	var restored: Dictionary = _restore(value, tokens, cursor, false, {})
 	# Duplicate object keys are outside written saves. Keep the engine's
 	# original parse semantics rather than misassigning their discarded tokens.
 	return restored if cursor[0] == tokens.size() else value
 
-static func _restore(value: Variant, tokens: Array[String], cursor: Array[int], frozen: bool) -> Variant:
+static func _restore(value: Variant, tokens: Array[String], cursor: Array[int], frozen: bool, cache: Dictionary) -> Variant:
 	if value is Dictionary:
 		var result: Dictionary = {}
 		var proof: Variant = value.get("body_evidence")
 		var frozen_anatomy: bool = proof is Dictionary and proof.get("schema") == 1
 		for key: Variant in value:
-			result[key] = _restore(value[key], tokens, cursor, frozen or (frozen_anatomy and key == "blueprint"))
+			result[key] = _restore(value[key], tokens, cursor, frozen or (frozen_anatomy and key == "blueprint"), cache)
 		return result
 	if value is Array:
 		var result: Array = []
-		for child: Variant in value: result.append(_restore(child, tokens, cursor, frozen))
+		for child: Variant in value: result.append(_restore(child, tokens, cursor, frozen, cache))
 		return result
 	if value is float or value is int:
 		if cursor[0] >= tokens.size(): return value
@@ -55,7 +59,10 @@ static func _restore(value: Variant, tokens: Array[String], cursor: Array[int], 
 		var integer: String = token.trim_suffix(".0")
 		if integer.length() <= 16 and integer.is_valid_int() and absi(int(integer)) <= 9007199254740991:
 			return -0.0 if int(integer) == 0 and integer.begins_with("-") else float(int(integer))
-		return precise(token, float(value))
+		if cache.has(token): return cache[token]
+		var exact := precise(token, float(value))
+		if cache.size() < 4096 and token.length() <= 32: cache[token] = exact
+		return exact
 	return value
 
 static func precise(token: String, original: float) -> float:
@@ -77,10 +84,19 @@ static func precise(token: String, original: float) -> float:
 		exponent += 1
 	# Preserve the existing non-finite/schema rejection for extreme input.
 	if text.length() > 400 or exponent < -400 or exponent > 400: return original
-	var decimal: Array[int] = [0]
-	for ch: String in text:
-		_mul(decimal, 10)
-		_add(decimal, int(ch))
+	# Most precise coordinates have 16–18 significant digits. Build those
+	# limbs directly from an exact int64. Longer input keeps the general path.
+	var decimal: Array[int] = []
+	if text.length() <= 18:
+		var whole: int = int(text)
+		while whole > 0:
+			decimal.append(whole & LIMB_MASK)
+			whole >>= LIMB_BITS
+	else:
+		decimal.append(0)
+		for ch: String in text:
+			_mul(decimal, 10)
+			_add(decimal, int(ch))
 	var bytes := PackedByteArray()
 	bytes.resize(8)
 	bytes.encode_double(0, absf(original))
@@ -134,8 +150,12 @@ static func _compare(decimal: Array[int], exponent: int, mantissa: int, binary_e
 		b.append(mantissa & LIMB_MASK)
 		mantissa >>= LIMB_BITS
 	if b.is_empty(): b.append(0)
-	for unused in range(absi(exponent)):
-		_mul(a if exponent >= 0 else b, 5)
+	var scaled := a if exponent >= 0 else b
+	var power := absi(exponent)
+	while power >= 11:
+		_mul(scaled, FIVE_POWERS[11])
+		power -= 11
+	if power > 0: _mul(scaled, FIVE_POWERS[power])
 	var shift: int = exponent - binary_exponent
 	_shift(a if shift >= 0 else b, absi(shift))
 	_trim(a)

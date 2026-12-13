@@ -52,7 +52,7 @@ void sky() {
 	float elevation = dot(ray, radial_up);
 	float sun_dot = clamp(dot(ray, sun_direction), 0.0, 1.0);
 	vec3 night = mix(night_horizon_color, night_zenith_color, max(elevation,0.0));
-	vec3 day = mix(horizon_color, zenith_color, pow(max(elevation,0.0),0.42));
+	vec3 day = mix(horizon_color, zenith_color, pow(smoothstep(0.0, 0.58, max(elevation,0.0)), 0.34));
 	vec3 color = atmosphere_present ? mix(night, day, daylight) : vec3(0.0);
 	float horizon_band = exp(-abs(elevation) * 5.5);
 	if (atmosphere_present) { color = mix(color, sunlight_color * 0.85, sunset * horizon_band * pow(sun_dot,3.0) * 0.72); }
@@ -65,12 +65,19 @@ void sky() {
 		float star = step(0.9985,hash31(star_cell + vec3(star_seed))) * pow(max(0.0,1.0-length(fract(ray*700.0)-0.5)*2.0),4.0);
 		color += vec3(star) * (atmosphere_present ? 1.0-daylight : 1.0) * smoothstep(0.0,0.2,elevation);
 		if (atmosphere_present && clouds_enabled && elevation > 0.015) {
-			float field = clouds(ray * 5.5 + cloud_offset);
-			float threshold = mix(0.72,0.38,cloud_cover);
-			float opacity = smoothstep(threshold,threshold+0.16,field) * smoothstep(0.015,0.16,elevation);
-			vec3 shade = mix(night_cloud_color, horizon_color * 0.68, daylight);
-			vec3 lit = mix(shade, mix(vec3(1.04),sunlight_color,sunset*0.6), daylight);
-			vec3 cloud_color = mix(shade,lit,smoothstep(threshold,threshold+0.3,field));
+			// Flatten at the horizon in the body's frame. One field supplies
+			// the silhouette, pale edge and softly shaded base of each cloud.
+			vec3 p = ray * 7.5 + radial_up * (elevation * 12.0) + cloud_offset;
+			float field = clouds(p);
+			float threshold = mix(0.615, 0.355, cloud_cover);
+			float fringe = field - threshold;
+			float opacity = smoothstep(-0.026, 0.082, fringe) * smoothstep(0.015, 0.105, elevation);
+			opacity *= smoothstep(0.0, 0.08, cloud_cover);
+			vec3 shade = mix(night_cloud_color, horizon_color * 0.74, daylight);
+			vec3 lit = mix(shade, mix(vec3(1.18),sunlight_color,sunset*0.65), daylight);
+			float sunlit = smoothstep(-0.015, 0.24, fringe + elevation * 0.10);
+			float rim = 1.0 - smoothstep(0.0, 0.065, abs(fringe - 0.032));
+			vec3 cloud_color = mix(shade, lit, max(sunlit, rim * 0.37));
 			cloud_color += sunlight_color * pow(sun_dot,16.0) * 0.22 * daylight;
 			color = mix(color,cloud_color,opacity*0.95);
 		}

@@ -6,11 +6,11 @@ var label: Label3D
 var colony: Dictionary
 var living_members: int = 0
 
-func setup(value: Dictionary, profile: Dictionary, biome: String) -> void:
+func setup(value: Dictionary, profile: Dictionary, biome: String, prepared: ArrayMesh = null) -> void:
 	colony = value
 	add_to_group(&"wildlife_nest")
 	var mesh := MeshInstance3D.new()
-	mesh.mesh = Visuals.nest(int(value.seed), 1.7, 0.25, 32, 2, 0.12, profile, biome)
+	mesh.mesh = prepared if prepared != null else Visuals.nest(int(value.seed), 1.7, 0.25, 32, 2, 0.12, profile, biome)
 	add_child(mesh)
 	# A query-only body lets the same center ray and occlusion rules scan nests.
 	var hitbox := StaticBody3D.new()
@@ -52,3 +52,55 @@ func _species_name() -> String:
 
 static func _is_role(value: String) -> bool:
 	return value.strip_edges().to_lower() in ["", "grazer", "predator", "scavenger", "forager", "herbivore", "carnivore", "pflanzenfresser", "fleischfresser", "aggressiv"]
+
+# Only the appearance is staged. The current floor and colony are always
+# resolved again on the next population update before a physical nest exists.
+class Preparation extends RefCounted:
+	var _task := -1
+	var _target := ""
+	var _seed := 0
+	var _palette: Dictionary = {}
+	var _arrays: Array = []
+	var _mesh: ArrayMesh
+
+	func accepts(id: String) -> bool:
+		return _task < 0 and (_mesh == null or _target == id)
+
+	func request(id: String, seed_value: int, profile: Dictionary, biome: String) -> ArrayMesh:
+		if _task >= 0: return null
+		if _mesh != null:
+			if id != _target or _seed != seed_value: return null
+			var result := _mesh
+			discard_unused()
+			return result
+		_target = id
+		_seed = seed_value
+		_palette = Visuals.species(profile, biome, seed_value).palette.duplicate(true)
+		_task = WorkerThreadPool.add_task(_build, false, "Wildlife nest surface")
+		if _task >= 0: return null
+		discard_unused()
+		return Visuals.nest(seed_value, 1.7, 0.25, 32, 2, 0.12, profile, biome)
+
+	func _build() -> void:
+		_arrays = Visuals.nest_data(_seed, 1.7, 0.25, 32, 2, 0.12, _palette)
+
+	func receive() -> bool:
+		if _task < 0 or not WorkerThreadPool.is_task_completed(_task): return false
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+		_mesh = Visuals.Voxels.materialize(_arrays)
+		_arrays = []
+		_palette = {}
+		return true
+
+	func discard_unused() -> void:
+		if _task >= 0: return
+		_mesh = null
+		_target = ""
+		_palette = {}
+		_arrays = []
+
+	func close() -> void:
+		if _task >= 0: WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+		discard_unused()

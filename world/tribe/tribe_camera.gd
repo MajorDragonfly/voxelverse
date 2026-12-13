@@ -2,6 +2,7 @@ extends RefCounted
 ## Local view state only. Camera movement never moves a resident or a save address.
 const Space = preload("res://world/surface/gameplay_space.gd")
 const RANGE: float = 128.0
+const DEFAULT_ZOOM: float = 21.0
 const MIN_ZOOM: float = 12.0
 const MAX_ZOOM: float = 72.0
 const MIN_TILT: float = 3.0
@@ -16,7 +17,7 @@ var controller: Node
 var surface: RefCounted
 var yaw: float = 0.0
 var tilt: float = 55.0
-var current_zoom: float = 26.0
+var current_zoom: float = DEFAULT_ZOOM
 var orbiting: bool = false
 var held: Dictionary = {}
 var fast_pan: bool = false
@@ -54,7 +55,7 @@ func _settings_changed() -> void:
 	_default_tilt = next
 
 func handle_input(event: InputEvent) -> bool:
-	if not controller.is_active():
+	if not controller.can_move_camera():
 		cancel_input()
 		return false
 	# Releases must reach the owner even after the pointer enters a GUI control.
@@ -80,7 +81,7 @@ func handle_input(event: InputEvent) -> bool:
 	return false
 
 func handle_unhandled(event: InputEvent) -> bool:
-	if not controller.is_active(): return false
+	if not controller.can_move_camera(): return false
 	if event.is_action_pressed("tribe_orbit"):
 		orbiting = true
 		return true
@@ -97,7 +98,7 @@ func handle_unhandled(event: InputEvent) -> bool:
 	return false
 
 func advance(delta: float) -> void:
-	if not controller.is_active():
+	if not controller.can_move_camera():
 		cancel_input()
 		return
 	var dt: float = minf(delta, 0.1)
@@ -110,7 +111,7 @@ func advance(delta: float) -> void:
 		var speed: float = PAN_METRES_PER_SECOND * float(_preferences.tribe_camera.pan_speed) * (FAST_FACTOR if fast_pan else 1.0)
 		# Pan in proportion to the visible terrain. Close-up placement needs
 		# finer control, while the default view keeps its original velocity.
-		speed *= clampf(current_zoom / 26.0, 0.5, 1.6)
+		speed *= clampf(current_zoom / DEFAULT_ZOOM, 0.5, 1.6)
 		var before: Vector3 = controller._focus
 		move_focus((frame.x * motion.x + frame.z * motion.y) * speed * dt)
 		controller.guidance_action.emit("tribe_camera", controller._focus.distance_to(before))
@@ -135,7 +136,7 @@ func view_frame() -> Basis:
 	return Space.frame(controller, controller._focus, forward)
 
 func adjust_view(yaw_delta: float, tilt_delta: float) -> void:
-	if not controller.is_active(): return
+	if not controller.can_move_camera(): return
 	yaw = wrapf(yaw + yaw_delta, -180.0, 180.0)
 	tilt = clampf(tilt + tilt_delta, MIN_TILT, MAX_TILT)
 	update_camera()
@@ -179,8 +180,8 @@ func focus_selection() -> void:
 func reset_view() -> void:
 	yaw = 0.0
 	tilt = float(_preferences.tribe_camera.tilt)
-	controller._zoom = 26.0
-	current_zoom = 26.0
+	controller._zoom = DEFAULT_ZOOM
+	current_zoom = DEFAULT_ZOOM
 	focus_home()
 
 func update_camera() -> void:
@@ -242,7 +243,7 @@ func update_camera() -> void:
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE if perspective else Camera3D.PROJECTION_ORTHOGONAL
 	if perspective:
 		camera.fov = rad_to_deg(2.0 * atan(current_zoom * 0.5 / maxf(aim.distance_to(eye), 1.0)))
-	camera.v_offset = 0.0 if perspective else -current_zoom * 0.16
+	camera.v_offset = 0.0 if perspective else -current_zoom * 0.118
 	camera.global_position = eye
 	_orient_camera(camera, aim, frame.y)
 	# The orthographic lens at the 25-degree boundary can put its lower edge

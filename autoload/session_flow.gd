@@ -307,7 +307,7 @@ func _fail_loading(message: String) -> void:
 	menu_error.emit(message)
 
 func can_pause() -> bool:
-	if not managed or loading:
+	if not is_inside_tree() or not managed or loading:
 		return false
 	var scene := get_tree().current_scene
 	return scene != null and scene.scene_file_path in [SPHERE_SCENE, LEGACY_TEST_SCENE]
@@ -325,6 +325,8 @@ func toggle_pause() -> void:
 	if pause_open:
 		back()
 	elif can_open_pause():
+		var feedback := get_node_or_null("SaveFeedback")
+		if feedback != null: feedback.capture_before_pause()
 		_previous_pause = get_tree().paused
 		_previous_mouse = Input.mouse_mode
 		pause_open = true

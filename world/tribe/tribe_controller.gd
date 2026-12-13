@@ -67,11 +67,12 @@ var _player_visible_before: bool = true
 var _previous_time_scale: float = 1.0
 var _original_camera: Camera3D
 var _focus := Vector3.ZERO
-var _zoom: float = 26.0
+var _zoom: float = preload("res://world/tribe/tribe_camera.gd").DEFAULT_ZOOM
 ## Last command diagnostics, independent from the campaign/save state.
 var last_order_metrics: Dictionary = {}
 var _timer: float = 0.0
 var _transaction: bool = false
+var gathering_pending := false
 var placement: String = ""
 var building_preview: Node3D
 var _route_retry: float = 0.0
@@ -91,6 +92,10 @@ func _ready() -> void:
 	panel = TribePanel.new()
 	panel.controller = self
 	add_child(panel)
+	var markers := preload("res://ui/tribe/village_markers.gd").new()
+	markers.controller = self
+	panel.add_child(markers)
+	panel.move_child(markers, 0)
 	building_preview = preload("res://world/tribe/building_placement_preview.gd").new()
 	building_preview.controller = self
 	add_child(building_preview)
@@ -131,7 +136,7 @@ func _process(delta: float) -> void:
 		_deactivate()
 	if not _active and int(_state.current_phase) in [1, 2] and not village().is_empty():
 		_activate()
-	if is_active():
+	if can_move_camera():
 		camera_rig.advance(delta)
 	_timer -= delta
 	if _timer <= 0:
@@ -173,6 +178,9 @@ func anchor() -> Vector3:
 
 func is_active() -> bool:
 	return has_loaded_village() and not _transaction and not get_tree().paused
+
+func can_move_camera() -> bool:
+	return is_active() or (gathering_pending and has_loaded_village() and not get_tree().paused)
 
 func has_loaded_village() -> bool:
 	# Read-only maps/save observers still need the loaded residents at pause and
@@ -359,6 +367,7 @@ func _activate() -> void:
 	camera_rig.setup(self)
 	camera.make_current()
 	_visuals = Visuals.new()
+	_visuals.screen_labels = true
 	get_parent().get_parent().add_child(_visuals)
 	_visuals.rebuild(village())
 	_shelters = Shelters.new()
@@ -383,6 +392,9 @@ func _deactivate() -> void:
 	if not _active:
 		return
 	_active = false
+	if gathering_pending:
+		gathering_pending = false
+		_transaction = false
 	Engine.time_scale = _previous_time_scale
 	neighbors.clear_runtime()
 	for actor: Node in actors.values():
@@ -430,7 +442,7 @@ func _update_camera() -> void:
 	if camera_rig != null: camera_rig.update_camera()
 
 func zoom(amount: float) -> void:
-	if not is_active(): return
+	if not can_move_camera(): return
 	_zoom = clampf(_zoom + amount, camera_rig.MIN_ZOOM, camera_rig.MAX_ZOOM)
 
 func set_game_speed(multiplier: float) -> void:
@@ -452,6 +464,7 @@ func member_record(identity: String) -> Dictionary:
 	return {}
 
 func select_member(identity: String, additive: bool = false) -> void:
+	if gathering_pending: return
 	if not actors.has(identity):
 		return
 	if not additive:
@@ -465,6 +478,7 @@ func select_member(identity: String, additive: bool = false) -> void:
 	panel.refresh()
 
 func select_all() -> void:
+	if gathering_pending: return
 	selected.clear()
 	for identity: String in actors:
 		selected.append(identity)
@@ -473,6 +487,7 @@ func select_all() -> void:
 	panel.refresh()
 
 func screen_select(rect: Rect2, additive: bool) -> bool:
+	if gathering_pending: return false
 	if not additive:
 		selected.clear()
 	var found: bool = false
@@ -607,6 +622,12 @@ func ground_hit(position: Vector2) -> Dictionary:
 	return player.get_world_3d().direct_space_state.intersect_ray(ray)
 
 func screen_command(position: Vector2) -> void:
+	if not is_active(): return
+	if placement.is_empty() and not selected.is_empty():
+		var marker: String = panel.get_node("VillageMarkers").order_at(position)
+		if not marker.is_empty():
+			request_panel_order(marker)
+			return
 	var hit: Dictionary = ground_hit(position)
 	if hit.is_empty():
 		status = "Hier ist kein geladener Boden."
@@ -625,9 +646,65 @@ func screen_command(position: Vector2) -> void:
 		if kind in ["water", "fiber"] and not village()["economy"]["stations"].has("well" if kind == "water" else "fiberbed"):
 			continue
 		if target.distance_to(Space.resolve(self, village()["deposits"][kind]["position"])) < 1.8:
-			issue_order(kind)
+			request_panel_order(kind)
 			return
-	issue_order("move", target)
+	request_panel_order("move", target)
+
+# Routine player commands can wait for disk while the camera moves.
+# A transaction locks resident simulation and selection until the receipt.
+# Programmatic commands keep their synchronous durable-result contract.
+func request_panel_order(order: String, destination: Vector3 = Vector3.ZERO) -> void:
+	if gathering_pending: return
+	if order not in ["wood", "stone", "food", "water", "move", "wait", "resume"] or not _saves.session_active or not is_active() or selected.is_empty():
+		issue_order(order, destination)
+		return
+	var origin: Dictionary = village()
+	var started := Time.get_ticks_usec()
+	last_order_metrics = {"order": order, "ok": false, "committed": false}
+	if _saves.background_save_pending():
+		# Wait for the existing writer before mutating this village. Do not
+		# start a writer reentrantly inside the completion signal of a load.
+		_set_gather_pending()
+		while _saves.background_save_pending():
+			await get_tree().process_frame
+			if not _still_gathering(origin): return
+		gathering_pending = false
+		_transaction = false
+		if not is_active() or not _saves.session_active:
+			status = "Die Gruppe kann gerade keine Befehle annehmen."
+			_resolve_order(order, false)
+			_finish_order_timing(started, false)
+			return
+	var before: Dictionary = origin.duplicate(true)
+	var ok := _prepare_order(order, destination, 18.0, "", before)
+	if ok:
+		_set_gather_pending()
+		var save_start := Time.get_ticks_usec()
+		ok = _saves.request_background_save()
+		last_order_metrics["dispatch_ms"] = (Time.get_ticks_usec() - save_start) / 1000.0
+		if ok and _saves.background_save_pending():
+			ok = await _saves.background_save_finished
+			if not _still_gathering(origin): return
+		gathering_pending = false
+		_finish_commit(ok, before, save_start)
+	var feedback_started := Time.get_ticks_usec()
+	_resolve_order(order, ok)
+	last_order_metrics["feedback_ms"] = (Time.get_ticks_usec() - feedback_started) / 1000.0
+	_finish_order_timing(started, ok)
+
+func _still_gathering(origin: Dictionary) -> bool:
+	if not gathering_pending: return false
+	if is_same(village(), origin): return true
+	# Never publish a receipt or roll back into another village.
+	gathering_pending = false
+	_transaction = false
+	return false
+
+func _set_gather_pending() -> void:
+	gathering_pending = true
+	_transaction = true
+	status = "Wird gespeichert …"
+	panel.refresh()
 
 func issue_order(order: String, destination: Vector3 = Vector3.ZERO, movement_limit: float = 18.0) -> bool:
 	var started: int = Time.get_ticks_usec()
@@ -800,6 +877,15 @@ func _construction_problem(order: String, data: Dictionary) -> String:
 	return ""
 
 func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_limit: float = 18.0, workplace_id: String = "") -> bool:
+	var before: Dictionary = village().duplicate(true)
+	var prepared := _prepare_order(order, destination, movement_limit, workplace_id, before)
+	# Smelting already owns an economy transaction.
+	if not prepared or order == Industry.ORDER: return prepared
+	_transaction = true
+	var started := Time.get_ticks_usec()
+	return _finish_commit(_saves.save_now(), before, started)
+
+func _prepare_order(order: String, destination: Vector3, movement_limit: float, workplace_id: String, before: Dictionary) -> bool:
 	var started: int = Time.get_ticks_usec()
 	if order == LocalPath.KIND:
 		status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
@@ -822,7 +908,6 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 		return false
 	if not is_active() or selected.is_empty() or order not in Model.ORDERS + Economy.ORDERS + ["resume", "profession"]:
 		return false
-	var before: Dictionary = village().duplicate(true)
 	var data: Dictionary = village()
 	var smelting_worker: String = Industry.assigned_worker(data)
 	if order != Industry.ORDER and not smelting_worker.is_empty() and smelting_worker in selected:
@@ -914,9 +999,9 @@ func _commit_order(order: String, destination: Vector3 = Vector3.ZERO, movement_
 			member["destination"] = Space.encode(self, _workplace(destination, selected.find(identity)) if selected.size() > 1 else destination)
 	last_order_metrics["prepare_ms"] = (Time.get_ticks_usec() - started) / 1000.0
 	MedievalTechnology.StorageLedger.observe(village(), before.stock)
-	_transaction = true
-	started = Time.get_ticks_usec()
-	var success: bool = _saves.save_now()
+	return true
+
+func _finish_commit(success: bool, before: Dictionary, started: int) -> bool:
 	last_order_metrics["save_ms"] = (Time.get_ticks_usec() - started) / 1000.0
 	last_order_metrics["committed"] = success
 	if not success:

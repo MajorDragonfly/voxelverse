@@ -8762,3 +8762,30 @@ msgstr "Smelter"
 
 msgid "M8_SMELT_HINT"
 msgstr "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+
+msgid "FLOW_RELEASE_CURSOR"
+msgstr "Free cursor"
+
+msgid "FLOW_LOOK_AROUND"
+msgstr "Look around"
+
+msgid "FLOW_HOME_DISTANCE"
+msgstr "Nest · {distance}"
+
+msgid "FLOW_WORKER_SHORTCUT"
+msgstr "Select {name} · Double-click to focus"
+
+msgid "FLOW_CLICK_ORDER"
+msgstr "Right-click · {action}"
+
+msgid "FLOW_COMPACT"
+msgstr "Quick bar"
+
+msgid "FLOW_SAVING"
+msgstr "Saving …"
+
+msgid "FLOW_SAVED"
+msgstr "Saved"
+
+msgid "FLOW_SAVE_FAILED"
+msgstr "Save failed"

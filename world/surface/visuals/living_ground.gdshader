@@ -101,15 +101,18 @@ void fragment() {
 	float mid = (voxel_hash(grain_position, 2.0) - 0.5) * 2.0 * mid_detail;
 	float islands = ground_patch(surface_position);
 	float patch = (islands - 0.5) * 2.0 * macro_detail;
-	// Small exposed loam pockets and cool moss break up continuous green flats.
-	// Palette-relative tints retain each planet's own biome colours.
-	float loam = (1.0 - smoothstep(0.20, 0.40, islands)) * grass * macro_detail;
-	float moss = smoothstep(0.60, 0.82, islands) * grass * macro_detail;
-	base = mix(base, mix(base, soil_color, 0.62), loam * 0.72);
-	base = mix(base, base * vec3(0.77, 0.91, 0.80), moss * 0.65);
-	float grain = fine * (grass * 0.10 + dry * 0.13 + sand * 0.06 + rock * 0.11 + snow * 0.025);
-	grain += mid * (grass * 0.08 + dry * 0.085 + sand * 0.055 + rock * 0.075 + snow * 0.03);
-	grain += patch * (grass * 0.20 + dry * 0.11 + sand * 0.085 + rock * 0.085 + snow * 0.035);
+	// Grove shadows and sunlit meadow edges read at walking and planning
+	// heights. Work in pigment space in both renderers, leaving dry, snowy
+	// and rocky palettes and all vertical risers independent.
+	float leafy = smoothstep(0.0, 0.13, COLOR.g - COLOR.r);
+	float meadow = top * max(leafy, grass * 0.82) * (1.0 - snow);
+	vec3 cool = COLOR.rgb * vec3(0.52, 0.99, 1.21) + vec3(0.00, 0.08, 0.085);
+	vec3 light = COLOR.rgb * vec3(0.98, 1.12, 0.94) + vec3(0.01, 0.075, 0.03);
+	float tint = smoothstep(0.14, 0.86, 0.5 + patch * 0.5);
+	base = mix(base, vertex_pigment(mix(cool, light, tint)), meadow);
+	float grain = fine * (grass * 0.04 + dry * 0.055 + sand * 0.045 + rock * 0.07 + snow * 0.025);
+	grain += mid * (grass * 0.035 + dry * 0.05 + sand * 0.035 + rock * 0.05 + snow * 0.025);
+	grain += patch * (grass * 0.115 + dry * 0.09 + sand * 0.085 + rock * 0.085 + snow * 0.035);
 	vec3 side = mix(soil_color, rock_color, smoothstep(38.0, 95.0, surface_altitude));
 	float strata = (filtered_strata(surface_altitude * 2.0) - 0.3) * 0.09 * mid_detail * rock;
 	base = mix(mix(base, side, 0.68) * (1.0 + strata), base, top);

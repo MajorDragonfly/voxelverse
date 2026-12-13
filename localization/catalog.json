@@ -14606,6 +14606,51 @@
       "key": "M8_SMELT_HINT",
       "de": "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall.",
       "en": "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
+    },
+    {
+      "key": "FLOW_RELEASE_CURSOR",
+      "de": "Maus freigeben",
+      "en": "Free cursor"
+    },
+    {
+      "key": "FLOW_LOOK_AROUND",
+      "de": "Umsehen",
+      "en": "Look around"
+    },
+    {
+      "key": "FLOW_HOME_DISTANCE",
+      "de": "Nest · {distance}",
+      "en": "Nest · {distance}"
+    },
+    {
+      "key": "FLOW_WORKER_SHORTCUT",
+      "de": "{name} auswählen · Doppelklick zum Zentrieren",
+      "en": "Select {name} · Double-click to focus"
+    },
+    {
+      "key": "FLOW_CLICK_ORDER",
+      "de": "Rechtsklick · {action}",
+      "en": "Right-click · {action}"
+    },
+    {
+      "key": "FLOW_COMPACT",
+      "de": "Schnellleiste",
+      "en": "Quick bar"
+    },
+    {
+      "key": "FLOW_SAVING",
+      "de": "Wird gespeichert …",
+      "en": "Saving …"
+    },
+    {
+      "key": "FLOW_SAVED",
+      "de": "Gespeichert",
+      "en": "Saved"
+    },
+    {
+      "key": "FLOW_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen",
+      "en": "Save failed"
     }
   ]
 }

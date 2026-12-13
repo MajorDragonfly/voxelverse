@@ -25,6 +25,10 @@ static func line(cells: Dictionary, start: Vector3, end: Vector3, cell: Vector3,
 		cells[Vector3i((start.lerp(end, float(i) / steps) / cell).round())] = color
 
 static func build(cells: Dictionary, cell: Vector3) -> ArrayMesh:
+	return materialize(surface_data(cells, cell))
+
+
+static func surface_data(cells: Dictionary, cell: Vector3) -> Array:
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var colors := PackedColorArray()
@@ -40,14 +44,19 @@ static func build(cells: Dictionary, cell: Vector3) -> ArrayMesh:
 				colors.append(cells[key])
 			# Clockwise front faces, matching Godot's native primitive meshes.
 			for index in [0, 2, 1, 0, 3, 2]: indices.append(offset + index)
-	var mesh := ArrayMesh.new()
-	if vertices.is_empty(): return mesh
+	if vertices.is_empty(): return []
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_INDEX] = indices
+	return arrays
+
+
+static func materialize(arrays: Array) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	if arrays.is_empty(): return mesh
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(0, material())
 	return mesh

@@ -53,7 +53,10 @@ func advance(blocking: bool = false) -> bool:
 			for tile_index in range(index, missing.size(), worker_count):
 				batch.tiles.append(missing[tile_index])
 			_batches.append(batch)
-			_tasks.append(WorkerThreadPool.add_task(batch.run, false, "Planet mesh batch"))
+		# Finish all surface/noise resource setup on the owner thread before
+		# any worker begins sampling. The batches share no mutable palette.
+		for prepared: RefCounted in _batches:
+			_tasks.append(WorkerThreadPool.add_task(prepared.run, false, "Planet mesh batch"))
 	for task: int in _tasks:
 		if not blocking and not WorkerThreadPool.is_task_completed(task):
 			return false

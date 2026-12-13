@@ -149,7 +149,7 @@ func _button(text: String, action: Callable) -> Button:
 
 func _tribe_rig() -> RefCounted:
 	var tribe: Node = get_tree().get_first_node_in_group(&"tribe_controller")
-	return tribe.camera_rig if tribe != null and tribe.is_active() else null
+	return tribe.camera_rig if tribe != null and tribe.can_move_camera() else null
 
 func _camera_action(item: Dictionary) -> void:
 	var rig: RefCounted = _tribe_rig()
@@ -177,6 +177,9 @@ func invalidate(_value: Variant = null) -> void:
 
 func _process(delta: float) -> void:
 	if get_tree().paused:
+		# Never keep the last fraction of the sampling interval on resume.
+		# Restore the button row and its pick area on the first live frame.
+		_timer = 0.0
 		hide()
 		return
 	_timer -= delta
