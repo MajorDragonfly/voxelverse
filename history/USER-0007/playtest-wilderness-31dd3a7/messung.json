@@ -1,0 +1,1218 @@
+{
+  "wiesenboden": {
+    "source": {
+      "available": true,
+      "commit": "e7aea34d8406444679ef1fd0d16820053efdbd3d",
+      "tree": "f2efeb563611f1c28f01d539852d557d63de05b2",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ceea143bf84b7d6d4be599e59ee66e54461e9f81b7a2d7d2942e8d53d4682458",
+      "source_sha256": "4d6794904cd8552cb489580173cebd39120a2c511068ab96eb87cfa5a6c16e8a",
+      "complete": true,
+      "file_count": 10159,
+      "bytes": 922792479,
+      "bytes_hashed": 922792479,
+      "seconds": 2.6422
+    },
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "command": "python3 tools/validate_godot.py --godot <godot-4.6.3> --skip-import --skip-main --tests resource_visuals_test surface_population_budget_test audio/audio_runtime_test audio/foley_runtime_test living_surface_materials_test environment_production_test world_motion_visual_test campaign_atmosphere_test wildlife_colony_test nest_discovery_test background_save_test terrain_lookahead_test hud_layout_test creature_behavior_gameplay_test wildlife_social_play_test localization_test",
+    "verified_logs": {
+      "resource_visuals_test": {
+        "log_sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740",
+        "seconds": 7.391,
+        "passed": true
+      },
+      "surface_population_budget_test": {
+        "log_sha256": "c3ffc71dc88f72cb7965615fe2eb16aa528b2c9ef43e9623e4206692866dce53",
+        "seconds": 3.732,
+        "passed": true
+      },
+      "audio/audio_runtime_test": {
+        "log_sha256": "0727a8fc65b9bf2223940e1eec02286da48b412b88707e51cfcdae1cb6e5d288",
+        "seconds": 15.922,
+        "passed": true
+      },
+      "audio/foley_runtime_test": {
+        "log_sha256": "cab5c8dd29dc16c3d17b8a4fd5d134aae31ee63f5aaffb57e42552419e36370d",
+        "seconds": 14.236,
+        "passed": true
+      },
+      "living_surface_materials_test": {
+        "log_sha256": "c84f965153abd750ef1248c1dfdacac15180e34817edcd59f907b0b0cedd9adc",
+        "seconds": 2.924,
+        "passed": true
+      },
+      "environment_production_test": {
+        "log_sha256": "50e6356e7a89365f4a41b45013be3c307f96ace5ee141ae6331fe812f5f91389",
+        "seconds": 5.899,
+        "passed": true
+      },
+      "world_motion_visual_test": {
+        "log_sha256": "12a033101099a7697119aa4f916fbef24c82992f11247f41a9f44c9d7d56a912",
+        "seconds": 2.829,
+        "passed": true
+      },
+      "campaign_atmosphere_test": {
+        "log_sha256": "621ecde1f1fe23036c416e433e462d029139f6975de41ed1ff8af098b0ad8157",
+        "seconds": 5.463,
+        "passed": true
+      },
+      "wildlife_colony_test": {
+        "log_sha256": "2447622fcc966f4c3417c4037242ab270428b424543a913b85d98b965abe1d49",
+        "seconds": 6.675,
+        "passed": true
+      },
+      "nest_discovery_test": {
+        "log_sha256": "675da48cabfb22e559273b006e739a9d18d409b09cd08b32063152b367815442",
+        "seconds": 8.138,
+        "passed": true
+      },
+      "background_save_test": {
+        "log_sha256": "8d4f22c73ed1610a4d752483fbd04389a63acaa78c1357113c6c8e8fdf495cab",
+        "seconds": 5.567,
+        "passed": true
+      },
+      "terrain_lookahead_test": {
+        "log_sha256": "0b1225a4572ab0c26ce17b1dbdb2c762b432f0a6b77f4261d255970694186ac4",
+        "seconds": 58.881,
+        "passed": true
+      },
+      "hud_layout_test": {
+        "log_sha256": "7de4469b9fb782590372b3f024f43121a089831ba86492e97e2b937321773358",
+        "seconds": 41.239,
+        "passed": true
+      },
+      "creature_behavior_gameplay_test": {
+        "log_sha256": "0d8ec539fd750c3866442aa278e876cda5a98b7e50e67be90917218d3d6ee610",
+        "seconds": 13.22,
+        "passed": true
+      },
+      "wildlife_social_play_test": {
+        "log_sha256": "77599a30d5acb3473ec7305efa27d99aa5693f4e3ae194730636bb89971764e8",
+        "seconds": 17.555,
+        "passed": true
+      },
+      "localization_test": {
+        "log_sha256": "b22d0435c168c1c52914bbdb75803fb5bb78d4fb80a194c8f5c4d2cd214b0f92",
+        "seconds": 3.144,
+        "passed": true
+      }
+    },
+    "integrity": "stable"
+  },
+  "wiesenwelt": {
+    "source": {
+      "available": true,
+      "commit": "e7aea34d8406444679ef1fd0d16820053efdbd3d",
+      "tree": "f2efeb563611f1c28f01d539852d557d63de05b2",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "ceea143bf84b7d6d4be599e59ee66e54461e9f81b7a2d7d2942e8d53d4682458",
+      "source_sha256": "4d6794904cd8552cb489580173cebd39120a2c511068ab96eb87cfa5a6c16e8a",
+      "complete": true,
+      "file_count": 10159,
+      "bytes": 922792479,
+      "bytes_hashed": 922792479,
+      "seconds": 2.126
+    },
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "command": "python3 tools/validate_godot.py --godot <godot-4.6.3> --skip-import --skip-main --tests spherical_campaign_runtime_test r32_14_hud_world_test weather_runtime_test audio/audio_scene_lifecycle_test",
+    "verified_logs": {
+      "spherical_campaign_runtime_test": {
+        "log_sha256": "69c300a9955be9046d98be1ac8cbd105dea1d9ed00849eb3dc70807574947905",
+        "seconds": 109.102,
+        "passed": true
+      },
+      "r32_14_hud_world_test": {
+        "log_sha256": "c9c18c11b5541859ed8ccf14d15fa16f1a087616b85286ed9ad8591ebe8e7d41",
+        "seconds": 160.45,
+        "passed": true
+      },
+      "weather_runtime_test": {
+        "log_sha256": "aa81ea12ba872c0dfa7735a6cbd07e343af51a1dd5caab1e099c23bab9d5639f",
+        "seconds": 90.83,
+        "passed": true
+      },
+      "audio/audio_scene_lifecycle_test": {
+        "log_sha256": "5c81a41ee2c064a3a394d0d38d4ef2cd0fb00b084b4ce09b7ea23c775b43a531",
+        "seconds": 2.834,
+        "passed": true
+      }
+    },
+    "integrity": "stable"
+  },
+  "wiesenmix": {
+    "source": {
+      "available": true,
+      "commit": "9a14cc0e507f4c59fe24080656baf64f1771ab8a",
+      "tree": "3fc3230f6ddc2fdc5d364aca7fc94cfc4fb13f24",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "1622d326b94e07ee5528f22684d37a33ad7c1a223b902faa6497408c5382d051",
+      "source_sha256": "2b9209b22ec551ecf7f286d1b9f7b589472c058bb55cca520a08c49aaf53a60f",
+      "complete": true,
+      "file_count": 10159,
+      "bytes": 922806447,
+      "bytes_hashed": 922806447,
+      "seconds": 4.9926
+    },
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "command": "python3 tools/validate_godot.py --godot <godot-4.6.3> --skip-import --skip-main --tests weather_forecast_ui_test hud_layout_test modern_industry_metal_tool_test field_plow_test localization_test living_surface_materials_test",
+    "verified_logs": {
+      "weather_forecast_ui_test": {
+        "log_sha256": "418df57f2bcfb6b582b8f42c8fd27e31f1e846009c03bc1c291dca92a9fbf806",
+        "seconds": 3.183,
+        "passed": true
+      },
+      "hud_layout_test": {
+        "log_sha256": "7de4469b9fb782590372b3f024f43121a089831ba86492e97e2b937321773358",
+        "seconds": 42.531,
+        "passed": true
+      },
+      "modern_industry_metal_tool_test": {
+        "log_sha256": "fd5cb15bd7866921a0b741f9f8025315b506e4181be9bf2012c7d5aa5f7bbda1",
+        "seconds": 7.299,
+        "passed": true
+      },
+      "field_plow_test": {
+        "log_sha256": "1a39a38f96f1ca26d389290969d31e4cc010ca1665dccf9b0f1fb70481ecec44",
+        "seconds": 6.742,
+        "passed": true
+      },
+      "localization_test": {
+        "log_sha256": "b22d0435c168c1c52914bbdb75803fb5bb78d4fb80a194c8f5c4d2cd214b0f92",
+        "seconds": 3.106,
+        "passed": true
+      },
+      "living_surface_materials_test": {
+        "log_sha256": "8bbb22f8ea24baeea25b8a1194f373b8b8c8b3dbf51283a57816cc0c2eaa2e9b",
+        "seconds": 3.81,
+        "passed": true
+      }
+    },
+    "integrity": "stable"
+  },
+  "origin": {
+    "marks": 3,
+    "maximum_displacement_m": 0.000003568322654246,
+    "pages": 22
+  },
+  "routes": {
+    "feld-basis": {
+      "route": "feld-basis",
+      "ticks": 2160,
+      "wait": 100,
+      "distance": 13.5,
+      "colonies": 35,
+      "generated": 40,
+      "max_views": 26,
+      "max_active": 6,
+      "max_animals": 12,
+      "p95": 16,
+      "p99": 27.1,
+      "max_frame": 190.7,
+      "nest_tick_max": 73.829,
+      "confirmed": 4,
+      "saves": 4,
+      "storage": "",
+      "approaches": 6,
+      "passed": 6,
+      "starts": [
+        90.3,
+        54.9,
+        91.3,
+        59.6,
+        93.8,
+        92.9
+      ],
+      "nearby_scan_missed": 0,
+      "missing_at_closest": 0,
+      "late": 0,
+      "lost": 0,
+      "travel_m": 217.51,
+      "existing_total": 24,
+      "existing_same": 24,
+      "saves_main_ms": [
+        23.857,
+        20.95,
+        17,
+        23.435
+      ],
+      "detail": {},
+      "slowest": [
+        [
+          158,
+          190.7,
+          false
+        ],
+        [
+          1887,
+          136.5,
+          false
+        ],
+        [
+          2011,
+          113.5,
+          false
+        ],
+        [
+          138,
+          98.3,
+          false
+        ],
+        [
+          164,
+          62.3,
+          false
+        ]
+      ],
+      "over50ms": 10,
+      "approach_rows": [
+        {
+          "cell": "18:0:131075:15728",
+          "start": 127.8,
+          "closest": 14.1,
+          "first": 90.3,
+          "first_camera": 90.3,
+          "physical": 33.6,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15728",
+          "start": 54.9,
+          "closest": 3.8,
+          "first": 54.9,
+          "first_camera": 54.9,
+          "physical": 33.8,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15728",
+          "start": 91.3,
+          "closest": 3.4,
+          "first": 91.3,
+          "first_camera": 91.3,
+          "physical": 41.8,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15729",
+          "start": 59.6,
+          "closest": 23.4,
+          "first": 59.6,
+          "first_camera": 59.6,
+          "physical": 51.3,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15729",
+          "start": 94.2,
+          "closest": 23.7,
+          "first": 93.8,
+          "first_camera": 93.8,
+          "physical": 36.7,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131075:15729",
+          "start": 129.9,
+          "closest": 27.6,
+          "first": 92.9,
+          "first_camera": 92.9,
+          "physical": 31.7,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        }
+      ],
+      "sha256": "6de8873766a8e7e2ff1de6f70c36703ca50b0b95605a2ba08bdf48419314f984"
+    },
+    "feld-ende": {
+      "route": "feld-ende",
+      "ticks": 2160,
+      "wait": 100,
+      "distance": 13.6,
+      "colonies": 35,
+      "generated": 40,
+      "max_views": 26,
+      "max_active": 6,
+      "max_animals": 12,
+      "p95": 17.1,
+      "p99": 26.3,
+      "max_frame": 103.5,
+      "nest_tick_max": 13.118,
+      "confirmed": 4,
+      "saves": 4,
+      "storage": "",
+      "approaches": 6,
+      "passed": 6,
+      "starts": [
+        87.5,
+        54.9,
+        91.3,
+        59.6,
+        94.2,
+        90.1
+      ],
+      "nearby_scan_missed": 0,
+      "missing_at_closest": 0,
+      "late": 0,
+      "lost": 0,
+      "travel_m": 217.53,
+      "existing_total": 24,
+      "existing_same": 24,
+      "saves_main_ms": [
+        26.005,
+        22.089,
+        19.29,
+        20.483
+      ],
+      "detail": {
+        "clumps": 6181,
+        "forms": [
+          1,
+          0,
+          2,
+          5
+        ],
+        "max_us": 7257,
+        "pages": 24,
+        "published": 107,
+        "rejected": 0,
+        "rings": 0,
+        "steps": 23,
+        "visuals": 96,
+        "worker_us": 36335
+      },
+      "slowest": [
+        [
+          2080,
+          103.5,
+          false
+        ],
+        [
+          272,
+          55.7,
+          true
+        ],
+        [
+          2084,
+          51.4,
+          false
+        ],
+        [
+          261,
+          51,
+          true
+        ],
+        [
+          1595,
+          46,
+          false
+        ]
+      ],
+      "over50ms": 4,
+      "approach_rows": [
+        {
+          "cell": "18:0:131075:15728",
+          "start": 127.8,
+          "closest": 14.2,
+          "first": 87.5,
+          "first_camera": 87.5,
+          "physical": 35.5,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15728",
+          "start": 54.9,
+          "closest": 3.9,
+          "first": 54.9,
+          "first_camera": 54.9,
+          "physical": 34.4,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15728",
+          "start": 91.3,
+          "closest": 3.4,
+          "first": 91.3,
+          "first_camera": 91.3,
+          "physical": 42.7,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15729",
+          "start": 59.6,
+          "closest": 23.4,
+          "first": 59.6,
+          "first_camera": 59.6,
+          "physical": 50.6,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15729",
+          "start": 94.2,
+          "closest": 23.7,
+          "first": 94.2,
+          "first_camera": 94.2,
+          "physical": 38,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131075:15729",
+          "start": 129.9,
+          "closest": 27.7,
+          "first": 90.1,
+          "first_camera": 90.1,
+          "physical": 36.4,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        }
+      ],
+      "sha256": "1ed789463442b4c1d273b3e25bec57685799d187c5cac65e67613a695ab02edf"
+    },
+    "feld-mix": {
+      "route": "feld-mix",
+      "ticks": 2160,
+      "wait": 100,
+      "distance": 12.8,
+      "colonies": 35,
+      "generated": 40,
+      "max_views": 26,
+      "max_active": 6,
+      "max_animals": 12,
+      "p95": 26.8,
+      "p99": 49.8,
+      "max_frame": 197.2,
+      "nest_tick_max": 60.319,
+      "confirmed": 4,
+      "saves": 4,
+      "storage": "",
+      "approaches": 6,
+      "passed": 6,
+      "starts": [
+        89.7,
+        54.9,
+        91.3,
+        59.6,
+        94.2,
+        92.3
+      ],
+      "nearby_scan_missed": 0,
+      "missing_at_closest": 0,
+      "late": 0,
+      "lost": 0,
+      "travel_m": 217.68,
+      "existing_total": 24,
+      "existing_same": 24,
+      "saves_main_ms": [
+        18.719,
+        27.993,
+        27.079,
+        26.576
+      ],
+      "detail": {
+        "clumps": 6181,
+        "forms": [
+          1,
+          0,
+          2,
+          5
+        ],
+        "max_us": 16117,
+        "pages": 24,
+        "published": 110,
+        "rejected": 0,
+        "rings": 0,
+        "steps": 27,
+        "visuals": 96,
+        "worker_us": 50872
+      },
+      "slowest": [
+        [
+          870,
+          197.2,
+          false
+        ],
+        [
+          369,
+          140,
+          false
+        ],
+        [
+          1641,
+          119.9,
+          false
+        ],
+        [
+          1299,
+          101.3,
+          true
+        ],
+        [
+          1885,
+          98.4,
+          false
+        ]
+      ],
+      "over50ms": 29,
+      "approach_rows": [
+        {
+          "cell": "18:0:131075:15728",
+          "start": 127.8,
+          "closest": 14.2,
+          "first": 89.7,
+          "first_camera": 89.7,
+          "physical": 35.2,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15728",
+          "start": 54.9,
+          "closest": 3.5,
+          "first": 54.9,
+          "first_camera": 54.9,
+          "physical": 33.8,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15728",
+          "start": 91.3,
+          "closest": 3.4,
+          "first": 91.3,
+          "first_camera": 91.3,
+          "physical": 42,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15729",
+          "start": 59.6,
+          "closest": 23.5,
+          "first": 59.6,
+          "first_camera": 59.6,
+          "physical": 54.6,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15729",
+          "start": 94.2,
+          "closest": 23.7,
+          "first": 94.2,
+          "first_camera": 94.2,
+          "physical": 35.7,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131075:15729",
+          "start": 129.9,
+          "closest": 27.7,
+          "first": 92.3,
+          "first_camera": 92.3,
+          "physical": 35.8,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        }
+      ],
+      "sha256": "371d41e8ecc7731c0a63e43a4dc680985a4f3bf71bcb81525959393863909a21"
+    },
+    "wiederkehr-mix": {
+      "route": "wiederkehr-mix",
+      "ticks": 2160,
+      "wait": 100,
+      "distance": 17.1,
+      "colonies": 35,
+      "generated": 40,
+      "max_views": 26,
+      "max_active": 6,
+      "max_animals": 12,
+      "p95": 14,
+      "p99": 23.6,
+      "max_frame": 231.2,
+      "nest_tick_max": 11.535,
+      "confirmed": 4,
+      "saves": 4,
+      "storage": "",
+      "approaches": 6,
+      "passed": 6,
+      "starts": [
+        89,
+        54.9,
+        91.3,
+        59.6,
+        94.2,
+        92
+      ],
+      "nearby_scan_missed": 0,
+      "missing_at_closest": 0,
+      "late": 0,
+      "lost": 0,
+      "travel_m": 218.64,
+      "existing_total": 24,
+      "existing_same": 24,
+      "saves_main_ms": [
+        16.004,
+        18.838,
+        24.706,
+        17.581
+      ],
+      "detail": {
+        "clumps": 5663,
+        "forms": [
+          1,
+          0,
+          2,
+          5
+        ],
+        "max_us": 3527,
+        "pages": 22,
+        "published": 109,
+        "rejected": 0,
+        "rings": 0,
+        "steps": 31,
+        "visuals": 88,
+        "worker_us": 42147
+      },
+      "slowest": [
+        [
+          315,
+          231.2,
+          false
+        ],
+        [
+          933,
+          127.4,
+          false
+        ],
+        [
+          438,
+          125.1,
+          false
+        ],
+        [
+          689,
+          122.4,
+          false
+        ],
+        [
+          1876,
+          98.4,
+          false
+        ]
+      ],
+      "over50ms": 7,
+      "approach_rows": [
+        {
+          "cell": "18:0:131075:15728",
+          "start": 127.8,
+          "closest": 12.1,
+          "first": 89,
+          "first_camera": 89,
+          "physical": 32.7,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15728",
+          "start": 54.9,
+          "closest": 3.4,
+          "first": 54.9,
+          "first_camera": 54.9,
+          "physical": 34.6,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15728",
+          "start": 91.3,
+          "closest": 3.4,
+          "first": 91.3,
+          "first_camera": 91.3,
+          "physical": 42.1,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15729",
+          "start": 59.6,
+          "closest": 23.6,
+          "first": 59.6,
+          "first_camera": 59.6,
+          "physical": 52.2,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15729",
+          "start": 94.2,
+          "closest": 23.7,
+          "first": 94.2,
+          "first_camera": 94.2,
+          "physical": 37.1,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131075:15729",
+          "start": 129.9,
+          "closest": 26.6,
+          "first": 92,
+          "first_camera": 92,
+          "physical": 32.3,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        }
+      ],
+      "sha256": "4b02bde65488a6b8601415fc1d75d6befa7d739837f972b4d22a3368995f2604"
+    },
+    "wiesen-ferne": {
+      "route": "wiesen-ferne",
+      "ticks": 2980,
+      "wait": 100,
+      "distance": 297,
+      "colonies": 53,
+      "generated": 65,
+      "max_views": 26,
+      "max_active": 6,
+      "max_animals": 12,
+      "p95": 14.7,
+      "p99": 26.1,
+      "max_frame": 214.4,
+      "nest_tick_max": 65.017,
+      "confirmed": 6,
+      "saves": 6,
+      "storage": "",
+      "approaches": 13,
+      "passed": 12,
+      "starts": [
+        80.7,
+        91.8,
+        89.8,
+        84.2,
+        91.6,
+        89.3,
+        91.4,
+        54.9,
+        91.3,
+        59.6,
+        94.2,
+        91.9,
+        92.4
+      ],
+      "nearby_scan_missed": 0,
+      "missing_at_closest": 0,
+      "late": 0,
+      "lost": 0,
+      "travel_m": 300.8,
+      "existing_total": 24,
+      "existing_same": 24,
+      "saves_main_ms": [
+        15.332,
+        23.453,
+        17.441,
+        18.557,
+        18.239,
+        19.027
+      ],
+      "detail": {
+        "clumps": 4668,
+        "forms": [
+          1,
+          0,
+          2,
+          5
+        ],
+        "max_us": 6341,
+        "pages": 18,
+        "published": 141,
+        "rejected": 0,
+        "rings": 0,
+        "steps": 40,
+        "visuals": 72,
+        "worker_us": 44568
+      },
+      "slowest": [
+        [
+          2463,
+          214.4,
+          false
+        ],
+        [
+          1206,
+          192.4,
+          false
+        ],
+        [
+          2720,
+          175,
+          false
+        ],
+        [
+          2594,
+          162.5,
+          false
+        ],
+        [
+          723,
+          162,
+          false
+        ]
+      ],
+      "over50ms": 11,
+      "approach_rows": [
+        {
+          "cell": "18:0:131078:15728",
+          "start": 237.2,
+          "closest": 3.3,
+          "first": 80.7,
+          "first_camera": 80.7,
+          "physical": 53.1,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131079:15729",
+          "start": 274.7,
+          "closest": 24.2,
+          "first": 91.8,
+          "first_camera": 91.8,
+          "physical": 37.9,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131076:15728",
+          "start": 164.3,
+          "closest": 3.3,
+          "first": 89.8,
+          "first_camera": 89.8,
+          "physical": 35.3,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131078:15729",
+          "start": 238.4,
+          "closest": 24.3,
+          "first": 84.2,
+          "first_camera": 84.2,
+          "physical": 43.9,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131077:15729",
+          "start": 202.1,
+          "closest": 24.2,
+          "first": 91.6,
+          "first_camera": 91.6,
+          "physical": 36.5,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131075:15728",
+          "start": 127.8,
+          "closest": 3.4,
+          "first": 89.3,
+          "first_camera": 89.3,
+          "physical": 33.2,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131080:15729",
+          "start": 311.1,
+          "closest": 27.5,
+          "first": 91.4,
+          "first_camera": 91.4,
+          "physical": 43.1,
+          "passed": false,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15728",
+          "start": 54.9,
+          "closest": 3.9,
+          "first": 54.9,
+          "first_camera": 54.9,
+          "physical": 34.4,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15728",
+          "start": 91.3,
+          "closest": 3.4,
+          "first": 91.3,
+          "first_camera": 91.3,
+          "physical": 42,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131073:15729",
+          "start": 59.6,
+          "closest": 23.5,
+          "first": 59.6,
+          "first_camera": 59.6,
+          "physical": 52,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131074:15729",
+          "start": 94.2,
+          "closest": 23.7,
+          "first": 94.2,
+          "first_camera": 94.2,
+          "physical": 35,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131075:15729",
+          "start": 129.9,
+          "closest": 24,
+          "first": 91.9,
+          "first_camera": 91.9,
+          "physical": 38.2,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        },
+        {
+          "cell": "18:0:131076:15729",
+          "start": 165.9,
+          "closest": 24.3,
+          "first": 92.4,
+          "first_camera": 92.4,
+          "physical": 42.5,
+          "passed": true,
+          "atmin": true,
+          "misses": 0,
+          "after": false,
+          "lost": false
+        }
+      ],
+      "sha256": "b5519093950ab108aad570509f795006cbccbe858496ffffaa827459753a3d4f"
+    }
+  },
+  "method": {
+    "route": "Isolated copy of the same campaign save, Godot 4.6.3 Linux headless, input move_forward after 100 physics ticks. Turn at 54% of 2060 ticks except wiesen-ferne, straight for 2880 ticks. First = visible nest mesh attached to scene. Does not test occlusion. Frame intervals from process_frame, not GPU times.",
+    "basis": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
+    "feld-ende": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
+    "combined_tree": "3fc3230f6ddc2fdc5d364aca7fc94cfc4fb13f24",
+    "combined": [
+      "feld-mix",
+      "wiederkehr-mix",
+      "wiesen-ferne"
+    ],
+    "load": "feld-mix coincided with shader captures and other tests. wiederkehr-mix ran separately. wiesen-ferne overlapped the next import at the end. No FPS acceptance."
+  },
+  "shader_reviews": [
+    {
+      "id": 151057026734,
+      "name": "review (forward_plus)",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746081/job/151057026734",
+      "state": "success",
+      "renderer": "forward_plus",
+      "views": 15,
+      "rgb": [
+        0.01749,
+        0.01709,
+        0.01136,
+        0.01573,
+        0.01196,
+        0.00673,
+        0.00839,
+        0.01135,
+        0.00513,
+        0.01544,
+        0.01026,
+        0.00332,
+        0.01602,
+        0.01485,
+        0.0079
+      ],
+      "draws": [
+        12,
+        18,
+        25,
+        14,
+        19,
+        25,
+        15,
+        19,
+        25,
+        17,
+        22,
+        25,
+        14,
+        20,
+        25
+      ],
+      "hash": "0d798eced3660990189f1775fc20fb8b0ce132486bf67b047478cddeb95352a0"
+    },
+    {
+      "id": 151057026501,
+      "name": "review (gl_compatibility)",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746081/job/151057026501",
+      "state": "success",
+      "renderer": "gl_compatibility",
+      "views": 15,
+      "rgb": [
+        0.0179,
+        0.01723,
+        0.01145,
+        0.03129,
+        0.02507,
+        0.01399,
+        0.01862,
+        0.02138,
+        0.00864,
+        0.02893,
+        0.01995,
+        0.00648,
+        0.03449,
+        0.03055,
+        0.01299
+      ],
+      "draws": [
+        12,
+        18,
+        25,
+        14,
+        19,
+        25,
+        15,
+        19,
+        25,
+        17,
+        22,
+        25,
+        14,
+        20,
+        25
+      ],
+      "hash": "0d798eced3660990189f1775fc20fb8b0ce132486bf67b047478cddeb95352a0"
+    }
+  ]
+}
