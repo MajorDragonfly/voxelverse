@@ -15,6 +15,10 @@ const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Colony = preload("res://world/surface/wildlife_colony.gd")
 const WildNest = preload("res://world/resources/nests/wildlife_nest.gd")
 const MAX_NESTS: int = 6
+# One 5 x 5 region window, plus a small trailing margin when a cell changes.
+const MAX_NEST_VIEWS: int = 32
+const NEST_VIEW_DISTANCE: float = 96.0
+const NEST_RETIRE_DISTANCE: float = 108.0
 const MAX_ANIMALS: int = 12
 const MAX_PLANTS: int = 16
 const ACTIVE_DISTANCE: float = 82.0
@@ -28,7 +32,9 @@ var _spawn_offsets: Dictionary = {}
 var _spawn_origins: Dictionary = {}
 var animals: Dictionary = {}
 var plants: Dictionary = {}
+# "nests" is the grounded, scan-ready subset of the same visible landmarks.
 var nests: Dictionary = {}
+var nest_views: Dictionary = {}
 var records: Dictionary = {}
 var adapter: RefCounted
 var player: CharacterBody3D
@@ -121,7 +127,8 @@ func _process(delta: float) -> void:
 
 func _tick() -> void:
 	var stage_started: int = Time.get_ticks_usec()
-	var wanted: Dictionary = Model.Cells.nearby(descriptor, player.location())
+	var observer: Dictionary = player.location()
+	var wanted: Dictionary = Model.Cells.nearby(descriptor, observer)
 	var active_keys: Array = wanted.keys()
 	for record: Dictionary in records.values(): active_keys.append(Model.cell(descriptor, record.location).id)
 	storage.pin(active_keys)
@@ -147,11 +154,7 @@ func _tick() -> void:
 		var food_id: String = id + ":food"
 		storage.put({"id": food_id, "location": _place_value(habitat.food_position), "food_key": food_id}, true)
 	stage_started = _record_tick_stage("pin_habitats", stage_started)
-	var keys: Array = wanted.keys()
-	var generation_debt: bool = _spawn_after_generation
-	_spawn_after_generation = false
-	if not generation_debt and not keys.is_empty():
-		_generate(_generation_cell(wanted, player.location()))
+	_stream_regions(wanted, observer)
 	var generation_usec: int = Time.get_ticks_usec() - stage_started
 	stage_started = _record_tick_stage("generation", stage_started)
 	for id in animals.keys():
@@ -199,6 +202,19 @@ func _tick() -> void:
 	_record_tick_stage("nests", stage_started)
 	peak_animals = maxi(peak_animals, animals.size())
 
+# Keep the full ring pinned, but only open one pending population page per
+# update. On a return trip even a read-only probe can decode an entire family.
+func _stream_regions(wanted: Dictionary, observer: Dictionary) -> void:
+	if not _spawn_after_generation and not wanted.is_empty():
+		_generate(_generation_cell(wanted, observer))
+	_spawn_after_generation = false
+	# Neither the actor nor the landmark pass may implicitly open the rest.
+	for key: String in wanted.keys():
+		if storage.region_loaded(key): continue
+		wanted.erase(key)
+		_timer = minf(_timer, 0.06)
+
+
 func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
 	# Keep the observer's own cell first, then fill the nearest missing cell.
 	# A fixed 5x5 ring otherwise spends its first updates on distant corners
@@ -206,11 +222,11 @@ func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
 	var central: Dictionary = Model.cell(descriptor, observer)
 	var pending: Array[Dictionary] = []
 	for cell: Dictionary in wanted.values():
-		var region: Dictionary = storage.region(cell.id, false)
-		if region.is_empty() or not bool(region.get("generated", false)):
+		if not storage.region_loaded(cell.id) or not storage.region(cell.id, false).get("generated", false):
 			if cell.id == central.id: return cell
 			pending.append(cell)
-	if not pending.is_empty(): return Model.nearest_cell(descriptor, observer, pending)
+	if not pending.is_empty():
+		return Model.nearest_cell(descriptor, _look_ahead(observer), pending)
 	# Old generated regions can still need an additive colony upgrade. Retain
 	# the bounded rotating maintenance path once new cells are complete.
 	var keys: Array = wanted.keys()
@@ -218,6 +234,17 @@ func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
 	var cell: Dictionary = wanted[keys[_generation_cursor]]
 	_generation_cursor += 1
 	return cell
+
+# Bias the next ungenerated cell toward the actual walk, including strafing.
+# Project on the sphere before converting to local float coordinates.
+func _look_ahead(observer: Dictionary) -> Dictionary:
+	var up := Cube.vector(Cube.direction(observer.face, observer.u, observer.v))
+	var motion := player.velocity.slide(up)
+	if motion.length_squared() < 1.0: return observer
+	var lead := (motion * 2.5).limit_length(18.0)
+	var origin := Cube.cartesian(observer, descriptor.radius)
+	return Cube.from_direction(descriptor.id, [origin[0] + lead.x, origin[1] + lead.y, origin[2] + lead.z])
+
 
 func _spawn_candidates(candidates: Array[Dictionary], plant_candidates: Array[Dictionary]) -> void:
 	last_spawn_attempts = 0
@@ -294,19 +321,38 @@ func _prioritize_catalog(candidates: Array[Dictionary], distances: Dictionary = 
 	# A full old population must not starve the additive fourth role. Preserve
 	# the sole nearby representative of each other role; unload one ordinary
 	# animal or duplicate through the existing capture/streaming path.
-	# Keep the animal under the player's camera stable through scanning and
-	# returning from its journal. Another ordinary animal can release the slot.
-	var focused: Node = player.get_scan_target() if is_instance_valid(player) and player.has_method("get_scan_target") else null
+	var released := _catalog_release_id(represented)
+	if released.is_empty(): return
+	_capture_one(released)
+	_remove(animals, released)
+	# A cursor from a previous region must not refill the slot with a duplicate.
+	_animal_cursor = 0
+
+
+func _catalog_release_id(represented: Dictionary) -> String:
+	# The scanner excludes all actors outside its radius. Prefer the farthest
+	# eligible one there without doing a full silhouette query while walking.
+	var farthest := ""
+	var radius: float = player.inspection_radius if "inspection_radius" in player else INF
+	var limit := radius * radius
+	var close: Array[String] = []
 	for id: String in animals:
-		if animals[id] == focused: continue
-		var species_id: String = str(animals[id].catalog_species.get("id", ""))
+		var actor: Node3D = animals[id]
+		var species_id: String = str(actor.catalog_species.get("id", ""))
 		if not species_id.is_empty() and int(represented.get(species_id, 0)) <= 1: continue
-		_capture_one(id)
-		_remove(animals, id)
-		# The freed slot belongs to the missing role at the front of this queue.
-		# A cursor retained from another region must not refill it with a duplicate.
-		_animal_cursor = 0
-		return
+		var distance := player.global_position.distance_squared_to(actor.global_position)
+		if distance > limit:
+			farthest = id
+			limit = distance
+		else:
+			close.append(id)
+	if not farthest.is_empty() or close.is_empty(): return farthest
+	# All eligible animals are close. Preserve the one under the camera.
+	var focused: Node = player.get_scan_target() if player.has_method("get_scan_target") else null
+	for id: String in close:
+		if animals[id] != focused: return id
+	return ""
+
 
 func _place_value(point: Dictionary) -> Dictionary:
 	var result: Dictionary = point.duplicate(true)
@@ -318,7 +364,7 @@ func _generate(cell: Dictionary) -> void:
 	if region.is_empty(): return
 	if region.generated:
 		# Upgrade only the original ordinary resident, even after it migrated.
-		if not region.has("colony"):
+		if not region.has("colony") and Colony.nest_site(cell, int(descriptor.seed)):
 			var center: Dictionary = Cube.address(descriptor.id, cell.face, -1.0 + (cell.x + 0.5) * cell.step, -1.0 + (cell.y + 0.5) * cell.step)
 			var original_id: String = Ids.scoped("object", Habitat.region_id(descriptor.id, center), cell.id + ":resident")
 			Colony.ensure(self, region, storage.record(original_id))
@@ -342,7 +388,8 @@ func _generate(cell: Dictionary) -> void:
 		"design_ref": {"design_id": blueprint.get("design_id", ""), "revision": 0}}
 	storage.put({"id": id, "identity": identity, "location": point, "home": point.duplicate(true),
 		"species_seed": seed_value, "individual_seed": individual, "role": role, "blueprint": Encoding.encode(blueprint)})
-	Colony.ensure(self, region, storage.record(id))
+	if Colony.nest_site(cell, int(descriptor.seed)):
+		Colony.ensure(self, region, storage.record(id))
 	var food: Dictionary = adapter.offset(point, adapter.frame_at(point).x * 5.0)
 	if Planner.dry(adapter.terrain.surface, food):
 		var food_id: String = id + ":food"
@@ -492,7 +539,8 @@ func _loaded(_path: String) -> void:
 	last_spawn_attempts = 0
 	for id in animals.keys(): _remove(animals, id)
 	for id in plants.keys(): _remove(plants, id)
-	for id in nests.keys(): _remove(nests, id)
+	nests.clear()
+	for id in nest_views.keys(): _remove(nest_views, id)
 	records.clear()
 	storage = preload("res://world/surface/campaign_region_storage.gd").new()
 	storage_error = ""
@@ -524,11 +572,12 @@ func _exit_tree() -> void:
 	if _nest_job != null: _nest_job.close()
 	# The scene owns these siblings and is already removing them. Only detach
 	# their origin bindings here; normal eviction removes physical nodes earlier.
-	for collection in [animals, plants, nests]:
+	for collection in [animals, plants, nest_views]:
 		for actor in collection.values():
 			if is_instance_valid(actor): Space.untrack(actor)
 	animals.clear()
 	plants.clear()
+	nest_views.clear()
 	nests.clear()
 	records.clear()
 
@@ -556,41 +605,84 @@ func store_encounter(id: String, entry: Dictionary) -> bool:
 	return true
 
 func _sync_nests(wanted: Dictionary) -> void:
-	for id: String in nests.keys():
-		if nests[id].global_position.distance_to(player.global_position) > ACTIVE_DISTANCE + 12.0: _remove(nests, id)
 	var nearby: Array[Dictionary] = []
+	var retained := {}
+	var eye := player.global_position
 	for key: String in wanted:
 		var colony: Dictionary = storage.region(key, false).get("colony", {})
 		if colony.is_empty(): continue
-		var point: Vector3 = Space.resolve(self, colony.anchor)
-		if point.distance_to(player.global_position) <= ACTIVE_DISTANCE:
-			nearby.append({"colony": colony, "point": point})
-	nearby.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		return a.point.distance_squared_to(player.global_position) < b.point.distance_squared_to(player.global_position))
-	var created: bool = false
+		var point: Vector3 = adapter.to_local(colony.anchor)
+		var distance: float = point.distance_squared_to(eye)
+		if distance > NEST_VIEW_DISTANCE * NEST_VIEW_DISTANCE: continue
+		nearby.append({"colony": colony, "point": point, "distance": distance})
+		retained[colony.id] = true
+	_retire_nest_views(retained)
+	nearby.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
+	_stream_nest_views(nearby)
+	_update_nest_scans(nearby)
+
+
+func _retire_nest_views(retained: Dictionary) -> void:
+	# Leave the previous row visible on a turn. In a dense legacy world
+	# reserve enough slots for every current site before retaining old ones.
+	var trailing: Array[String] = []
+	var eye := player.global_position
+	for id: String in nest_views.keys():
+		if retained.has(id): continue
+		var nest: Node3D = nest_views[id]
+		if nest.global_position.distance_squared_to(eye) > NEST_RETIRE_DISTANCE * NEST_RETIRE_DISTANCE:
+			nests.erase(id)
+			_remove(nest_views, id)
+		else:
+			trailing.append(id)
+	if trailing.size() + retained.size() <= MAX_NEST_VIEWS: return
+	trailing.sort_custom(func(a: String, b: String) -> bool:
+		return nest_views[a].global_position.distance_squared_to(eye) > nest_views[b].global_position.distance_squared_to(eye))
+	for index in trailing.size() + retained.size() - MAX_NEST_VIEWS:
+		var id := trailing[index]
+		nests.erase(id)
+		_remove(nest_views, id)
+
+
+func _stream_nest_views(nearby: Array[Dictionary]) -> void:
 	for entry: Dictionary in nearby:
 		var colony: Dictionary = entry.colony
-		var point: Vector3 = entry.point
-		if not nests.has(colony.id):
-			if created or nests.size() >= MAX_NESTS: continue
-			if _nest_job != null and not _nest_job.accepts(colony.id): continue
-			if not Space.ground_ready(self, point): continue
-			var hit: Dictionary = Space.floor_hit(player, point)
-			if hit.is_empty(): continue
-			var prepared: ArrayMesh
-			var biome: String = str(adapter.sample(colony.anchor).biome)
-			if _nest_job != null:
-				prepared = _nest_job.request(colony.id, int(colony.seed), adapter.terrain.surface.terrain, biome)
-				if prepared == null: continue
-			var nest := WildNest.new()
-			nest.position = hit.position + Space.up(self, point) * 0.03
-			get_parent().add_child(nest)
-			Space.orient(nest)
-			var presentation: Dictionary = colony.duplicate()
-			presentation.name = Colony.display_name(self, colony)
-			nest.setup(presentation, adapter.terrain.surface.terrain, biome, prepared)
-			Space.track(nest, colony.id)
-			nests[colony.id] = nest
-			created = true
-		nests[colony.id].refresh(player, Colony.living_members(self, colony))
-	if _nest_job != null: _nest_job.discard_unused()
+		if nest_views.has(colony.id) or not _nest_job.accepts(colony.id): continue
+		var biome: String = str(adapter.sample(colony.anchor).biome)
+		var geometry: ArrayMesh = _nest_job.request(colony.id, int(colony.seed), adapter.terrain.surface.terrain, biome)
+		if geometry == null: break
+		var nest := WildNest.new()
+		get_parent().add_child(nest)
+		nest.global_position = entry.point + adapter.up_at(colony.anchor) * 0.03
+		Space.orient(nest)
+		nest.show_landmark(colony.duplicate(), geometry)
+		Space.track(nest, colony.id)
+		nest_views[colony.id] = nest
+		# The single worker can now prepare the next missing landmark.
+	_nest_job.discard_unused()
+
+
+func _update_nest_scans(nearby: Array[Dictionary]) -> void:
+	var grounded := {}
+	for entry: Dictionary in nearby:
+		if grounded.size() >= MAX_NESTS or entry.distance > ACTIVE_DISTANCE * ACTIVE_DISTANCE: break
+		var colony: Dictionary = entry.colony
+		var nest: Node3D = nest_views.get(colony.id)
+		if nest == null: continue
+		var hit := Space.floor_hit(player, entry.point)
+		if hit.is_empty(): continue
+		grounded[colony.id] = hit.position + adapter.up_at(colony.anchor) * 0.03
+	# Release old query slots first so the six closest valid sites can take
+	# them this tick, even if the previous six are still visible behind us.
+	for id: String in nests.keys():
+		if grounded.has(id): continue
+		nests[id].set_scannable(false)
+		nests.erase(id)
+	for id: String in grounded:
+		var nest: Node3D = nest_views[id]
+		nest.global_position = grounded[id]
+		if not nests.has(id):
+			nest.colony.name = Colony.display_name(self, nest.colony)
+			nest.set_scannable(true)
+			nests[id] = nest
+		nest.refresh(player, Colony.living_members(self, nest.colony))

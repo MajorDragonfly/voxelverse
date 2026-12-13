@@ -6,11 +6,23 @@ const Cube = preload("res://world/space/cube_sphere.gd")
 class StorageFixture:
 	extends "res://world/surface/campaign_region_storage.gd"
 	var regions: Dictionary = {}
+	var reads: int = 0
+	func region_loaded(key: String) -> bool:
+		return regions.has(key)
 	func region(key: String, _create: bool = true) -> Dictionary:
-		return regions.get(key, {})
+		if not regions.has(key):
+			reads += 1
+			regions[key] = {"generated":true, "colony":{}}
+		return regions[key]
 
 class Observer:
 	extends CharacterBody3D
+	var inspection_radius := 20.0
+	var focused: Node3D
+	var queries := 0
+	func get_scan_target() -> Node3D:
+		queries += 1
+		return focused
 
 class Resident:
 	extends Node3D
@@ -31,7 +43,13 @@ func run(tree: SceneTree) -> Array[String]:
 	var wanted: Dictionary = Model.Cells.nearby(population.descriptor, observer)
 	var central: Dictionary = Model.cell(population.descriptor, observer)
 	_expect(population._generation_cell(wanted, observer).id == central.id, "Observer cell lost first-generation priority")
-	storage.regions[central.id] = {"generated":true}
+	var first_window := wanted.duplicate()
+	population._stream_regions(first_window, observer)
+	_expect(storage.reads == 1 and first_window.keys() == [central.id], "Cold load opened multiple saved regions")
+	population._spawn_after_generation = true
+	var spare_window := wanted.duplicate()
+	population._stream_regions(spare_window, observer)
+	_expect(storage.reads == 1 and spare_window.keys() == [central.id], "Actor update pulled in another cold page")
 	var pending: Array[Dictionary] = []
 	for cell: Dictionary in wanted.values():
 		if cell.id != central.id: pending.append(cell)
@@ -77,6 +95,14 @@ func run(tree: SceneTree) -> Array[String]:
 	_expect(ordinary[0].id == "other", "Provided distances were ignored")
 	population._prioritize_catalog(ordinary, {"new-family":0.1, "other":100.0})
 	_expect(ordinary[0].id == "new-family", "Ordering reused distances from an earlier tick")
+	for node: Node in population.animals.values(): tree.root.add_child(node)
+	population.player.focused = population.animals.resident0
+	represented.position.x = 60.0
+	population.animals.resident1.position.x = 30.0
+	var roles := {"role-present":1}
+	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 0, "Restoring a missing role forced a scan or removed a unique representative")
+	population.animals.resident1.position.x = 20.0
+	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 1, "Nearby catalog replacement lost the camera target")
 	for node: Node in population.animals.values(): node.free()
 	population.animals.clear()
 	population.player.free()
