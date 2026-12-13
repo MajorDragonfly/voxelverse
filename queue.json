@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 516,
+  "revision": 517,
   "paused": false,
   "intake_since_utc": "2026-12-13T15:07:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
       "head_sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
       "pr": 318,
-      "checkpoint": "Wildnis #317 als 10c41a05 integriert. Windkraft #318 steht am aktuellen Verbund-Head 978f0e04 / Baum 7877ee5; Reviews leer. Alle 18 neuen Workflows sind gestartet, darunter die vier Pflichtgates 49126513844, 49126513697, 49126513745 und 49126513731. Keine Abnahme am Ziel-PC.",
+      "checkpoint": "Wildnis #317 am erwarteten Head integriert als 10c41a05. Windkraft #318 steht auf aktuellem main am Head 978f0e04 / Baum 7877ee5; Reviews leer. 17/18 neue Workflows sind erfolgreich, Environment und Dashboard grün; Desktop-Export und Godot-Validierung laufen ohne Fehler. Marktpakt #319 wurde lokal ohne Remote-Schreibvorgang mit dem exakten belegten Konfliktblob 14d4ef31 und Baum b11acc6 reproduziert. Keine Abnahme am Ziel-PC.",
       "blocker": null,
-      "updated_at": "2026-12-13T15:15:58.871Z",
+      "updated_at": "2026-12-13T15:55:40.861Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,8 +49,8 @@
       "stage_goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513844",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513697",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513731"
       ],
       "stages": [
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Neue CI am Head 978f0e04 übernehmen. Nur nach vier aktuellen erfolgreichen Pflichtgates, unverändertem Head und leeren Reviews exakt mergen; danach #319 auf den gemeinsamen Hauptzweig führen und Energie- sowie Institutionsziel erhalten.",
+      "next_step": "CI von #318 am Head 978f0e04 übernehmen. Bei vier aktuellen erfolgreichen Pflichtgates, unverändertem Head und leeren Reviews exakt mergen und main samt Eltern/Baum prüfen. Danach main in #319 aufnehmen, dabei Energie- und Institutionsziel mit Blob 14d4ef31 erhalten, neuen Head publizieren und aktuelle vier Gates abwarten.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5704,29 +5704,29 @@
           "id": 49126513844,
           "name": "Project dashboard",
           "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "queued",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 49126513697,
+          "name": "Godot validation",
+          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+          "status": "in_progress",
           "conclusion": null
         },
         {
           "id": 49126513745,
           "name": "Environment render validation",
           "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "queued",
-          "conclusion": null
-        },
-        {
-          "id": 49126513697,
-          "name": "Godot validation",
-          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "id": 49126513731,
           "name": "Desktop export validation",
           "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "ci_failure_history": [
@@ -5892,49 +5892,49 @@
         "previous_head": "424629f4c2e117eae6711b6acd5acb5158454c1c",
         "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
         "updated_at": "2026-12-13T15:15:35.500Z",
-        "checkpoint": "Aktueller Head 978f0e04 und exakt vorab geprüfter Verbundbaum 7877ee5; 18 neue Workflows laufen, vier Pflichtgates erfasst; Reviews leer.",
+        "checkpoint": "Aktueller Head 978f0e04 / Baum 7877ee5; 17/18 Workflows grün, keine Fehler, Reviews leer. Desktop und Godot laufen.",
         "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
         "pr": 318,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/318",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513844",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513697",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513731"
         ],
-        "checks_observed_at": "2026-12-13T15:15:58.871Z",
+        "checks_observed_at": "2026-12-13T15:55:40.861Z",
         "current_official_runs": [
           {
             "id": 49126513844,
             "name": "Project dashboard",
             "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "queued",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 49126513697,
+            "name": "Godot validation",
+            "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+            "status": "in_progress",
             "conclusion": null
           },
           {
             "id": 49126513745,
             "name": "Environment render validation",
             "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 49126513697,
-            "name": "Godot validation",
-            "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 49126513731,
             "name": "Desktop export validation",
             "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "queued",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-        "next_step": "Aktuelle vier Pflichtgates am Head 978f0e04 abwarten und prüfen."
+        "next_step": "Laufende CI übernehmen; nach vier Pflichtgates exakt integrieren."
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -7280,9 +7280,19 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/319",
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/pruefung.json",
         "world_image": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/marktdorf.png",
-        "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
+        "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch",
+        "prepared_after_energy": {
+          "source_energy_head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+          "source_market_head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
+          "conflict": "core/progression/civilization_contract.gd",
+          "resolved_blob": "14d4ef31bc0ddb0ad01b41573f466e1350956c7b",
+          "resulting_tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+          "verified_at": "2026-12-13T15:55:40.861Z",
+          "remote_ref_updated": false,
+          "note": "Lokale, reproduzierte Merge-Vorbereitung; kein veröffentlichter Head und keine neue CI. Beide Ziele energy und institutions bleiben true."
+        }
       },
-      "checks_observed_at": "2026-12-13T13:41:24.552Z"
+      "checks_observed_at": "2026-12-13T15:55:40.861Z"
     }
   ],
   "last_reported_revision": 432,
@@ -7376,7 +7386,7 @@
       "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
     }
   },
-  "updated_at": "2026-12-13T15:15:58.871Z",
+  "updated_at": "2026-12-13T15:55:40.861Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
