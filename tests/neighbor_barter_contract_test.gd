@@ -50,31 +50,13 @@ func _expect(ok: bool, message: String) -> void:
 
 func _run() -> void:
 	_courier_detour()
-	var campaign: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/home_group_pr20.json")).campaign
+	var fixture := _friendly()
+	var campaign: Dictionary = fixture.campaign
 	var body: Dictionary = campaign.bodies["15838"]
-	var anchor: Array = body.home_group.anchor
-	var village := Tribe.create(body.home_group, campaign, {"position": anchor}, {"wood": anchor, "stone": anchor, "food": anchor, "huts": [anchor, anchor]})
-	var center := Tribe.Home.vector(anchor) + Vector3(10, 0, 0)
-	var data := Neighbor.create(campaign, village, center, [center + Vector3(1,0,1), center + Vector3(-1,0,1)])
-	var ids: Array = village.members.map(func(m: Dictionary) -> String: return m.id)
-	var untouched := data.duplicate(true)
-	_expect(not Neighbor.begin_trade_result(data, village, [ids[0]]).ok and data == untouched, "Unknown neighbor traded")
-	for kind: String in ["wood", "food"]:
-		village.stock[kind] = 18
-		village.deposits[kind].remaining -= 18
-	_expect(Neighbor.begin_result(data, village, ids.slice(0,2)).ok, "Cannot prepare real aid")
-	for id: String in ids.slice(0,2):
-		var courier := Neighbor.resident(village, id)
-		for unit in range(5):
-			courier.position = anchor.duplicate()
-			Neighbor.work(data, village, courier)
-			courier.position = Tribe.Home.vector_array(center)
-			Neighbor.work(data, village, courier)
-		courier.position = anchor.duplicate()
-		Neighbor.work(data, village, courier)
-	Neighbor.build(data, data.members[0].id, 24.0)
-	Neighbor.build(data, data.members[1].id, 0.1)
-	_expect(Neighbor.validate(data,village,campaign).is_empty() and data.stock.food == 6 and data.stock.wood == 0, "Aid did not conserve actual stock")
+	var village: Dictionary = fixture.village
+	var data: Dictionary = fixture.data
+	var anchor: Array = village.anchor
+	var center: Vector3 = fixture.center
 	var member: Dictionary = village.members[2]
 	member.position = anchor.duplicate()
 	member.order = "wait"
@@ -288,3 +270,31 @@ func _market_contract(campaign: Dictionary, original: Dictionary, home: Dictiona
 	var body := {"id":village.body_id, "tribe":village, "tribal_neighbor":data, "village_simulation":Simulation.create(village.body_id,0,roads,[],str(village.members[0].id))}
 	for tick in range(80): Simulation.advance(body,20.0)
 	_expect(data.barter.market.wood_home == 5 and carrier.cargo == "" and data.stock.wood == 0 and Neighbor.validate(data,village,campaign).is_empty(), "Offscreen route did not conserve market cargo")
+
+func _friendly() -> Dictionary:
+	var campaign: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/home_group_pr20.json")).campaign
+	var body: Dictionary = campaign.bodies["15838"]
+	var anchor: Array = body.home_group.anchor
+	var village := Tribe.create(body.home_group, campaign, {"position": anchor}, {"wood": anchor, "stone": anchor, "food": anchor, "huts": [anchor, anchor]})
+	var center := Tribe.Home.vector(anchor) + Vector3(10, 0, 0)
+	var data := Neighbor.create(campaign, village, center, [center + Vector3(1,0,1), center + Vector3(-1,0,1)])
+	var ids: Array = village.members.map(func(m: Dictionary) -> String: return m.id)
+	var untouched := data.duplicate(true)
+	_expect(not Neighbor.begin_trade_result(data, village, [ids[0]]).ok and data == untouched, "Unknown neighbor traded")
+	for kind: String in ["wood", "food"]:
+		village.stock[kind] = 18
+		village.deposits[kind].remaining -= 18
+	_expect(Neighbor.begin_result(data, village, ids.slice(0,2)).ok, "Cannot prepare real aid")
+	for id: String in ids.slice(0,2):
+		var courier := Neighbor.resident(village, id)
+		for unit in range(5):
+			courier.position = anchor.duplicate()
+			Neighbor.work(data, village, courier)
+			courier.position = Tribe.Home.vector_array(center)
+			Neighbor.work(data, village, courier)
+		courier.position = anchor.duplicate()
+		Neighbor.work(data, village, courier)
+	Neighbor.build(data, data.members[0].id, 24.0)
+	Neighbor.build(data, data.members[1].id, 0.1)
+	_expect(Neighbor.validate(data,village,campaign).is_empty() and data.stock.food == 6 and data.stock.wood == 0, "Aid did not conserve actual stock")
+	return {"campaign":campaign, "village":village, "data":data, "center":center}

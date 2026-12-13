@@ -46,6 +46,7 @@ LONG_TESTS.update({"int30_menu_audio_book_test", "building_design_exchange_test"
 # the two 90 s load watchdogs plus real work must fit the aggregate budget.
 LONG_TESTS.update({"spherical_creature_test", "player_recovery_world_test", "wildlife_hunting_world_test"})
 
+LONG_TESTS.add("river_council_world_test")
 LONG_TESTS.add("regional_market_world_test")  # public sphere, physical couriers and a second cold campaign
 LONG_TESTS.add("r33_05_local_sources_world_test")
 LONG_TESTS.add("r32_21_resource_area_world_test")  # real public entry, physical trips, UI and restart

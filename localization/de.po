@@ -883,6 +883,132 @@ msgstr "Marktpakt schließen"
 msgid "NEIGHBOR_MARKET_SIGNED"
 msgstr "Der Markt ist eröffnet. Du kannst jetzt in beide Richtungen tauschen."
 
+msgid "COUNCIL_OPEN"
+msgstr "Flussrat einberufen"
+
+msgid "COUNCIL_TITLE"
+msgstr "Flussrat"
+
+msgid "COUNCIL_PACT"
+msgstr "Marktpakt"
+
+msgid "COUNCIL_UNION"
+msgstr "Flussbund"
+
+msgid "COUNCIL_JOIN"
+msgstr "Flussbund schließen"
+
+msgid "COUNCIL_PROOF"
+msgstr "Schließe für jede Ware einen Auftrag ab. Sobald beide Siegel da sind, könnt ihr euch verbünden."
+
+msgid "COUNCIL_REWARD"
+msgstr "Der Uferbund bietet drei Reisen pro Auftrag an und gibt bei Bedarf seine letzte Einheit ab."
+
+msgid "COUNCIL_FOOD"
+msgstr "Nahrung holen"
+
+msgid "COUNCIL_WOOD"
+msgstr "Holz holen"
+
+msgid "COUNCIL_JOURNEY"
+msgstr "Auftrag planen"
+
+msgid "COUNCIL_COUNT"
+msgstr "Reisen"
+
+msgid "COUNCIL_COURIER"
+msgstr "Bote"
+
+msgid "COUNCIL_EMPTY"
+msgstr "Lass einen freien Bewohner zu Hause warten."
+
+msgid "COUNCIL_LOCAL"
+msgstr "Dein Dorf"
+
+msgid "COUNCIL_FLOOR"
+msgstr "Pro Reise eine Einheit gegen eine. Beide Seiten behalten eine Einheit in Reserve."
+
+msgid "COUNCIL_HOME_ONLY"
+msgstr "Pro Reise eine Einheit gegen eine. Dein Dorf behält eine Einheit in Reserve."
+
+msgid "COUNCIL_SEND"
+msgstr "Auftrag erteilen"
+
+msgid "COUNCIL_PROGRESS"
+msgstr "{done} von {amount} Lieferungen zu Hause"
+
+msgid "COUNCIL_RECALL"
+msgstr "Auftrag beenden und Boten zurückrufen"
+
+msgid "COUNCIL_RETURN"
+msgstr "Der Bote bringt die Ladung nach Hause. Danach endet der Auftrag."
+
+msgid "COUNCIL_SINGLE"
+msgstr "Einzelreise"
+
+msgid "COUNCIL_STOCK"
+msgstr "Für diesen Auftrag fehlen Vorräte oder Lagerplatz. Prüfe auch die Reserve."
+
+msgid "COUNCIL_STARTED"
+msgstr "Der Bote ist zur ersten Lieferung aufgebrochen."
+
+msgid "COUNCIL_COMPLETED"
+msgstr "Alle Lieferungen sind eingetroffen."
+
+msgid "COUNCIL_STOPPED"
+msgstr "Der Auftrag ist beendet. Die Ladung ist wieder im Dorf."
+
+msgid "COUNCIL_REQUIRED"
+msgstr "Für den Flussbund brauchst du beide Siegel."
+
+msgid "COUNCIL_ALLIED"
+msgstr "Flussbund geschlossen. Du kannst jetzt bis zu drei Reisen vereinbaren."
+
+msgid "COUNCIL_SEAL"
+msgstr "{item} · {state}"
+
+msgid "COUNCIL_EARNED"
+msgstr "besiegelt"
+
+msgid "COUNCIL_MISSING"
+msgstr "offen"
+
+msgid "COUNCIL_SENT"
+msgstr "Unterwegs mit {item}"
+
+msgid "COUNCIL_PREDICT"
+msgstr "Bei Abschluss"
+
+msgid "COUNCIL_FIND"
+msgstr "Boten zeigen"
+
+msgid "COUNCIL_ROUTE"
+msgstr "{name} · Reise {current}/{amount}"
+
+msgid "COUNCIL_GOODS"
+msgstr "{count} × {offer} gegen {count} × {purchase}"
+
+msgid "COUNCIL_SHIP"
+msgstr "Auftrag ansehen"
+
+msgid "COUNCIL_INVENTORY"
+msgstr "Dein Dorf kann nichts abgeben, ohne die letzte Einheit zu verbrauchen."
+
+msgid "COUNCIL_SCARCE"
+msgstr "Der Uferbund behält seine letzte Einheit. Tausche zuerst in die andere Richtung."
+
+msgid "COUNCIL_RACK_EMPTY"
+msgstr "Beim Uferbund ist diese Ware ausverkauft. Tausche zuerst in die andere Richtung."
+
+msgid "COUNCIL_FULL"
+msgstr "Für diese Ware ist kein Lagerplatz frei. Unterwegs befindliche Lieferungen zählen mit."
+
+msgid "COUNCIL_PACT_READY"
+msgstr "Beide Siegel sind da. Im Flussrat kannst du jetzt den Bund schließen."
+
+msgid "COUNCIL_ACTIVE"
+msgstr "Im Flussbund sind bis zu drei Reisen pro Auftrag möglich."
+
 msgid "NEIGHBOR_MARKET_ACTIVE"
 msgstr "Marktpakt geschlossen · Beide Tauschrichtungen sind offen."
 

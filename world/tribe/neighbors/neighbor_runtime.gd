@@ -44,7 +44,8 @@ func refresh() -> void:
 			actor.global_position = Space.resolve(self, member["position"])
 			actors[member["id"]] = actor
 	var market_open := Model.Barter.signed(data())
-	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open)
+	var allied := Model.Barter.Council.allied(data().get("barter", {}))
+	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open) + str(allied)
 	if signature == _appearance:
 		return
 	_appearance = signature
@@ -80,6 +81,7 @@ func refresh() -> void:
 		props._hut(raised + Vector3(0, 0.2, 0))
 		if market != null:
 			market.dress(raised, center, display.stock)
+			if allied: market.dress_alliance(raised)
 			market.finish(props, "RiverMarket")
 			props._dressing = null
 			return
@@ -177,13 +179,24 @@ static func record_trade_withdrawal(village: Dictionary, before_stock: Dictionar
 	StorageLedger.observe(village, before_stock)
 
 func sign_market_result() -> Dictionary:
+	return _agreement(false)
+
+func council_result(action: String, trips: int = 0, carrier: String = "") -> Dictionary:
+	if action == "ally" and trips == 0: return _agreement(true)
+	if action not in ["food", "wood"] or trips < 1:
+		return _publish(Model.result(false, "neighbor.trade_invalid"))
+	return _start_trade(action == "wood", [carrier], trips)
+
+func _agreement(ally: bool) -> Dictionary:
 	if get_tree().paused or not controller.is_active() or controller._transaction or data().is_empty():
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	var village: Dictionary = controller.village()
 	if village.id != Settlements.origin_id(controller.body()):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	var previous := data().duplicate(true)
-	var outcome := Model.sign_market_result(data(), village, controller._state.campaign.data, controller._state.current_phase)
+	var campaign: Dictionary = controller._state.campaign.data
+	var phase: int = controller._state.current_phase
+	var outcome := Model.council_result(data(), village, campaign, phase, [], "ally") if ally else Model.sign_market_result(data(), village, campaign, phase)
 	if not outcome.ok: return _publish(outcome)
 	controller._transaction = true
 	var saved: bool = controller._saves.save_now()
@@ -195,19 +208,27 @@ func sign_market_result() -> Dictionary:
 	return _publish(outcome)
 
 func start_trade_result(buy_wood: bool = false) -> Dictionary:
-	if controller._transaction or (buy_wood and controller._state.current_phase != 2):
+	return _start_trade(buy_wood, controller.selected, 0)
+
+func _start_trade(buy_wood: bool, selected: Array, trips: int) -> Dictionary:
+	if controller._transaction or ((buy_wood or trips > 0) and controller._state.current_phase != 2):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known"))
-	if controller.selected.size() != 1: return _publish(Model.result(false, "neighbor.trade_select_one"))
-	var id: String = str(controller.selected[0])
+	if selected.size() != 1: return _publish(Model.result(false, "neighbor.trade_select_one"))
+	var id: String = str(selected[0])
 	if controller.SiteTransport.bound(controller.body(), id) or not controller.actors.has(id) or not is_instance_valid(controller.actors[id]): return _publish(Model.result(false, "neighbor.carriers_busy"))
 	if controller.actors[id].get("is_dead") == true: return _publish(Model.result(false, "neighbor.carriers_busy"))
 	if controller.navigation.route(controller.actors[id].global_position, controller.anchor()).is_empty() or controller.navigation.route(controller.anchor(), Space.resolve(self, data().anchor)).is_empty(): return _publish(Model.result(false, "neighbor.route_blocked"))
 	var previous := data().duplicate(true)
 	var village_before: Dictionary = controller.village().duplicate(true)
-	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected, buy_wood)
+	var outcome: Dictionary
+	if trips > 0:
+		outcome = Model.council_result(data(), controller.village(), controller._state.campaign.data,
+			controller._state.current_phase, selected, "wood" if buy_wood else "food", trips)
+	else:
+		outcome = Model.begin_trade_result(data(), controller.village(), selected, buy_wood)
 	if not outcome.ok: return _publish(outcome)
 	record_trade_withdrawal(controller.village(), village_before.stock)
 	controller._transaction = true
@@ -224,7 +245,7 @@ func target(member: Dictionary) -> Vector3:
 	return Space.resolve(self, Model.target(data(), controller.village(), member)) if not data().is_empty() else Vector3.INF
 
 func cancel_trade() -> bool:
-	if get_tree().paused or not controller.is_active():
+	if get_tree().paused or not controller.is_active() or controller._transaction:
 		return _publish(Model.result(false, "neighbor.unavailable")).ok
 	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known")).ok
 	var previous: Dictionary = data().duplicate(true)
@@ -253,6 +274,10 @@ func work(member: Dictionary) -> bool:
 			var wood := Model.Barter.reverse(data().barter)
 			var code := "neighbor.wood_completed" if wood else "neighbor.trade_completed"
 			if data().barter.leg == "cancelled": code = "neighbor.wood_cancelled" if wood else "neighbor.trade_cancelled"
+			var plan := Model.Barter.Council.order(before.barter)
+			if not plan.is_empty():
+				var delivered := Model.Barter.Council.receipt(data().barter, wood) - int(plan.baseline)
+				code = "neighbor.council_completed" if delivered == int(plan.amount) else "neighbor.council_stopped"
 			_publish(Model.result(true, code))
 		refresh()
 	return handled
@@ -294,3 +319,13 @@ func focus(own: bool = false) -> void:
 	if controller.is_active() and (own or not data().is_empty()):
 		controller._focus = controller.anchor() if own else Space.resolve(self, data()["anchor"])
 		controller._update_camera()
+
+func focus_carrier() -> bool:
+	if not controller.is_active() or not Model.Barter.active(data()): return false
+	var id: String = data().barter.carrier
+	var actor: CharacterBody3D = controller.actors.get(id)
+	if not is_instance_valid(actor): return false
+	controller._focus = actor.global_position
+	controller._update_camera()
+	controller.panel.get_node("VillageMarkers").show_route(id)
+	return true

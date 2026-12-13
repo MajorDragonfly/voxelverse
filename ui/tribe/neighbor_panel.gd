@@ -1,4 +1,6 @@
 extends VBoxContainer
+const CouncilPanel = preload("res://ui/tribe/river_council_panel.gd")
+const Symbols = preload("res://ui/design/game_symbols.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/neighbor_presentation.gd")
@@ -15,6 +17,8 @@ var market_card: PanelContainer
 var market_title: Label
 var market_terms: Label
 var market_button: Button
+var council_button: Button
+var council: CanvasLayer
 var wood_button: Button
 var market_steps: Array[ColorRect] = []
 
@@ -78,6 +82,19 @@ func _build_market() -> void:
 	market_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	market_button.pressed.connect(func() -> void: controller.neighbors.sign_market_result(); controller.panel.refresh())
 	content.add_child(market_button)
+	council_button = Style.button("")
+	council_button.name = "OpenRiverCouncil"
+	Symbols.apply(council_button, "social", 22)
+	council_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	council_button.pressed.connect(_open_council)
+	content.add_child(council_button)
+
+func _open_council() -> void:
+	if not is_instance_valid(council):
+		council = CouncilPanel.new()
+		council.controller = controller
+		controller.panel.add_child(council)
+	council.open()
 
 func _refresh_market(facts: Dictionary) -> void:
 	var medieval := int(get_node("/root/GameState").current_phase) == 2
@@ -85,6 +102,9 @@ func _refresh_market(facts: Dictionary) -> void:
 	wood_button.visible = market_card.visible and facts.market.met
 	wood_button.disabled = trade_button.disabled or not wood_button.visible
 	market_button.visible = false
+	council_button.visible = wood_button.visible
+	council_button.disabled = not controller.is_active()
+	council_button.text = Text.text("COUNCIL_OPEN")
 	if not market_card.visible: return
 	var market: Dictionary = facts.market
 	market_title.text = Text.text("NEIGHBOR_MARKET_TITLE")
@@ -94,7 +114,14 @@ func _refresh_market(facts: Dictionary) -> void:
 	for i in market_steps.size():
 		market_steps[i].color = Color("5bdbc0") if i < market.trips else Color("495861")
 	if market.met:
-		market_terms.text = Text.text("NEIGHBOR_MARKET_ACTIVE")
+		var treaty: Dictionary = facts.council
+		if treaty.allied: market_title.text = Text.text("COUNCIL_UNION")
+		market_terms.text = Text.text("COUNCIL_ACTIVE" if treaty.allied else "NEIGHBOR_MARKET_ACTIVE")
+		if facts.trade.active: council_button.text = Text.text("COUNCIL_SHIP")
+		if treaty.amount > 0:
+			market_terms.text = Text.text("COUNCIL_RETURN") if treaty.stopping else Text.format_text("COUNCIL_PROGRESS", treaty)
+		elif treaty.ready and not treaty.allied and not facts.trade.active:
+			market_terms.text = Text.text("COUNCIL_PACT_READY")
 	elif market.trips < market.required:
 		market_terms.text = Text.format_text("NEIGHBOR_MARKET_COUNT", market)
 	elif facts.trade.active:

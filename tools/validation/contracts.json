@@ -330,7 +330,9 @@
         "tribal_neighbors_generated_test",
         "tribal_neighbors_world_test",
         "neighbor_barter_contract_test",
-        "regional_market_world_test"
+        "regional_market_world_test",
+        "river_council_contract_test",
+        "river_council_world_test"
       ]
     },
     {
