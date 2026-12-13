@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 503,
+  "revision": 504,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:56:28.059Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 316,
       "checkpoint": "Nestabstand und Vorausladen aus #315 sowie Werkzeugserie und Pflug aus #310 sind in main. #316 Wetter, #317 Wildnis mit reparierter Paketprüfung und #318 Windkraft sind gesichert. 19 gezielte und 9 gemeinsame Tests bestanden. Bauplatz und Mausklick in zwei Sprachen und zwei Fenstergrößen geprüft. Native Abnahmen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:56:47.984Z",
+      "updated_at": "2026-12-13T12:59:50.971Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Zuerst #316 (7301caa) prüfen. Anschließend den bestätigten Hauptzweig ohne Force in #317 (8e9af94), nach dessen Übernahme in #318 (a8b3c92) einbeziehen. Jeweils die vier Pflichtprüfungen auf aktueller Basis, Freigabe und Review-Threads kontrollieren, Fehler direkt am betroffenen Stand beheben. Erst nach Übernahme die nächste offene M8-Anforderung aus der Roadmap auswählen.",
+      "next_step": "Während #316, #317 und #318 geprüft werden, das unabhängige regionale Abkommen aus USER-0007 umsetzen und gemeinsam erproben. Integrationsreihenfolge bleibt erhalten.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -7127,6 +7127,18 @@
           "merged_at": "2026-12-13T12:31:05Z",
           "verified": true
         }
+      },
+      "regional_market": {
+        "id": "M8-PACT-01",
+        "branch": "feature/m8-uferbund-marktpakt-20261213",
+        "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+        "head_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+        "status": "in_progress",
+        "updated_at": "2026-12-13T12:59:50.971Z",
+        "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
+        "acceptance": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel.",
+        "scope": "Nachbarstaat, Tausch, Darstellung, Nachbarmenü, Übersetzungen und Epochenanforderung. Unabhängig vom Generator auf 163a364. Auf späterem gemeinsamen Stand nochmals abgleichen.",
+        "snapshot": "Live 13.12., #137 und elf offene PRs geprüft. Geschützte Zweige unberührt."
       }
     }
   ],
@@ -7182,7 +7194,7 @@
     "resume_on_new_request": true,
     "owner": "pt17-b56109cb-0e89-4e4d-8479-eb61711bf6bb",
     "last_handoff_at": "2026-12-13T12:53:20.592Z",
-    "updated_at": "2026-12-13T12:56:48.142Z",
+    "updated_at": "2026-12-13T12:59:50.972Z",
     "last_projection_revision": 501,
     "last_projection_head": "4f5d23f01148295bc94f5e6bb30fee650ad06d54",
     "last_projection_at": "2026-12-13T12:53:56.947Z",
@@ -7209,7 +7221,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-13T12:56:48.142Z",
+  "updated_at": "2026-12-13T12:59:50.972Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
