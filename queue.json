@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 519,
+  "revision": 520,
   "paused": false,
   "intake_since_utc": "2026-12-13T20:40:36.474Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
       "head_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
       "pr": 319,
-      "checkpoint": "Windkraft #318 in main. #319 mit Windkraft abgeglichen. Die Übersicht der Orte wird auf d6848e8 entwickelt.",
+      "checkpoint": "Windkraft übernommen. #319 mit Energie abgeglichen. Spielbarer Kartenbereich auf 50450cc1. Ursprung, Außenlager, Uferbund, 14–20 m Gründungsring, bekannte lokale Vorkommen, echte Frachtroute und Übergabe an Ort/Transport, keine eigenen Speicherfelder. Entwicklungsdurchlauf in Godot 4.6.3 bestanden. Finale Prüfungen einschließlich Kombination mit #319 laufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T20:46:23.865Z",
+      "updated_at": "2026-12-13T21:01:59.089Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Während #319 läuft, M8-ORTE-01 umsetzen und gemeinsam testen.",
+      "next_step": "Bildbelege, kombinierte Prüfungen und PR. Integration nach #319.",
       "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -7346,9 +7346,18 @@
         "scope": "Weltkarte, gezielter Einstieg in die Stammesoberfläche, Lokalisierung, Tests.",
         "branch": "feature/m8-orte-und-handel-20261213",
         "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
-        "head_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
-        "updated_at": "2026-12-13T20:46:23.865Z",
-        "snapshot": "M8-ORTE-01-20261213T2043"
+        "head_sha": "50450cc1816ba08f9727a4ba45e25ab0af5540ec",
+        "updated_at": "2026-12-13T21:01:59.089Z",
+        "snapshot": "M8-ORTE-01-20261213T2043",
+        "tree_sha": "9f7a4f77d6b3683f09bdb7c083fa214e185e17ad",
+        "local_commit": "5a491006ab293b5a77877c747178661757fc9587",
+        "checkpoint": "Spielbarer Kartenbereich auf 50450cc1. Ursprung, Außenlager, Uferbund, 14–20 m Gründungsring, bekannte lokale Vorkommen, echte Frachtroute und Übergabe an Ort/Transport, keine eigenen Speicherfelder. Entwicklungsdurchlauf in Godot 4.6.3 bestanden. Finale Prüfungen einschließlich Kombination mit #319 laufen.",
+        "next_step": "Bildbelege, kombinierte Prüfungen und PR. Integration nach #319.",
+        "combined_test": {
+          "base": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "local": "7a1c1d63e2be811d7c5eab324236bf1e904d3243",
+          "tree": "c40f1426b5bac3e482dbe0e23bcf41a8789312dc"
+        }
       }
     }
   ],
@@ -7404,7 +7413,7 @@
     "resume_on_new_request": true,
     "owner": "m8-orte-2f2e040e-6077-426f-a4de-c8d00f2d73f8",
     "last_handoff_at": "2026-12-13T13:41:24.552Z",
-    "updated_at": "2026-12-13T20:46:23.866Z",
+    "updated_at": "2026-12-13T21:01:59.090Z",
     "last_projection_revision": 511,
     "last_projection_head": "0a12601e28d2828c28827dd2fff1fbb1b1510774",
     "last_projection_at": "2026-12-13T13:41:54.967Z",
@@ -7443,7 +7452,7 @@
       "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
     }
   },
-  "updated_at": "2026-12-13T20:46:23.866Z",
+  "updated_at": "2026-12-13T21:01:59.090Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
