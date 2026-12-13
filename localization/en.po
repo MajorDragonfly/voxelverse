@@ -7441,7 +7441,7 @@ msgid "BEDITOR_TITLE"
 msgstr "VOXELVERSE · BUILDING EDITOR"
 
 msgid "BEDITOR_SUBTITLE"
-msgstr "Design your own architecture · Building editor from the medieval age"
+msgstr "Drag to move   ·   Shift + drag for height   ·   F centers the view"
 
 msgid "BEDITOR_NAME"
 msgstr "Building design name"
@@ -7781,6 +7781,78 @@ msgstr "Tower"
 
 msgid "BEDITOR_STUDIO"
 msgstr "Building plans"
+
+msgid "BEDITOR_BLOCKS"
+msgstr "Individual blocks"
+
+msgid "BEDITOR_BLOCKS_DONE"
+msgstr "Back to parts"
+
+msgid "BEDITOR_BLOCKS_HELP"
+msgstr "Left click to place   ·   Right click to remove a block   ·   Esc exits block mode"
+
+msgid "BEDITOR_BLOCKS_TIP"
+msgstr "Place blocks on the ground or against a face."
+
+msgid "BEDITOR_BLOCKS_MATERIAL"
+msgstr "Choose material"
+
+msgid "BEDITOR_BLOCKS_SIZE"
+msgstr "Block size"
+
+msgid "BEDITOR_BLOCKS_HERE"
+msgstr "A block is already here."
+
+msgid "BEDITOR_BLOCKS_ONLY"
+msgstr "Only individual blocks can be removed this way."
+
+msgid "BEDITOR_PART_BLOCK_TIMBER_NAME"
+msgstr "Oak"
+
+msgid "BEDITOR_PART_BLOCK_TIMBER_DESCRIPTION"
+msgstr "Single oak block."
+
+msgid "BEDITOR_PART_BLOCK_PLASTER_NAME"
+msgstr "Plaster"
+
+msgid "BEDITOR_PART_BLOCK_PLASTER_DESCRIPTION"
+msgstr "Single plaster block."
+
+msgid "BEDITOR_PART_BLOCK_SLATE_NAME"
+msgstr "Slate"
+
+msgid "BEDITOR_PART_BLOCK_SLATE_DESCRIPTION"
+msgstr "Single slate block."
+
+msgid "BEDITOR_PART_BLOCK_BRICK_NAME"
+msgstr "Brick"
+
+msgid "BEDITOR_PART_BLOCK_BRICK_DESCRIPTION"
+msgstr "Single brick block."
+
+msgid "BEDITOR_PART_BLOCK_SANDSTONE_NAME"
+msgstr "Sandstone"
+
+msgid "BEDITOR_PART_BLOCK_SANDSTONE_DESCRIPTION"
+msgstr "Single sandstone block."
+
+msgid "BEDITOR_PART_BLOCK_GLASS_NAME"
+msgstr "Glass"
+
+msgid "BEDITOR_PART_BLOCK_GLASS_DESCRIPTION"
+msgstr "Single glass block."
+
+msgid "BEDITOR_PART_BLOCK_MOSS_NAME"
+msgstr "Moss"
+
+msgid "BEDITOR_PART_BLOCK_MOSS_DESCRIPTION"
+msgstr "Single moss block."
+
+msgid "BEDITOR_PART_BLOCK_BASALT_NAME"
+msgstr "Basalt"
+
+msgid "BEDITOR_PART_BLOCK_BASALT_DESCRIPTION"
+msgstr "Single basalt block."
 
 msgid "BEDITOR_STUDIO_HEADER"
 msgstr "VOXELVERSE · BUILDING PLANS"
@@ -9070,7 +9142,7 @@ msgid "MEDIEVAL_HOUSING_ACQUIRE"
 msgstr "Develop housing"
 
 msgid "MEDIEVAL_HOUSING_EDITOR"
-msgstr "Design residence"
+msgstr "Design buildings"
 
 msgid "MEDIEVAL_STORAGE_OWNED"
 msgstr "Storage ledger active · {deliveries} deliveries and {withdrawals} withdrawals recorded."

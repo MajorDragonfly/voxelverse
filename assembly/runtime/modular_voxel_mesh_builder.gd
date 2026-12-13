@@ -136,7 +136,9 @@ static func _append_face(
 	normal: Vector3,
 	color: Color
 ) -> void:
-	var order: Array[int] = [0, 1, 2, 0, 2, 3]
+	# Godot treats clockwise triangles as front-facing. The order must agree
+	# with the outward normals so a closed box never shows its inner faces.
+	var order: Array[int] = [0, 2, 1, 0, 3, 2]
 	for order_index in order:
 		vertices.append(corners[int(indices[order_index])])
 		normals.append(normal.normalized())

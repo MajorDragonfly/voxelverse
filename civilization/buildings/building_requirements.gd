@@ -35,7 +35,7 @@ const FOUNDATIONS := {
 static func checklist(blueprint: Dictionary) -> Array[Dictionary]:
 	var kind: String = str(blueprint.get("building", {}).get("type", "residential"))
 	var found := {}
-	var definitions: Dictionary = Parts.get_all_parts()
+	var definitions: Dictionary = Parts._catalogue()
 	for i in blueprint.get("parts", []).size():
 		var part: Variant = blueprint.parts[i]
 		if not part is Dictionary or not str(part.get("missing_part_id", "")).is_empty():
@@ -43,7 +43,7 @@ static func checklist(blueprint: Dictionary) -> Array[Dictionary]:
 		var id: String = str(part.get("part_id", ""))
 		if not definitions.has(id): continue
 		var category: String = definitions[id].category
-		if category == Parts.CATEGORY_MASS or category == Parts.CATEGORY_TOWER:
+		if category in [Parts.CATEGORY_MASS, Parts.CATEGORY_TOWER, Parts.CATEGORY_BLOCK]:
 			found.get_or_add("body", i)
 		if category == Parts.CATEGORY_TOWER: found.get_or_add("tower", i)
 		found.get_or_add(id, i)

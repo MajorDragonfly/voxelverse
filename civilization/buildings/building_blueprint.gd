@@ -102,6 +102,21 @@ static func load_autosave() -> Dictionary:
 	return blueprint
 
 
+## Protect other named buildings, including legacy names in the loose-file
+## store when a campaign snapshot is authoritative.
+static func name_available(blueprint: Dictionary) -> bool:
+	var path := get_design_path(_slugify(str(blueprint.get("name", ""))) + ".json")
+	var texts: Array[String] = [Store.read_text(path)]
+	if FileAccess.file_exists(path): texts.append(FileAccess.get_file_as_string(path))
+	for text: String in texts:
+		if text.is_empty(): continue
+		if not Contract.inspect_text(text, "building").ok: return false
+		var previous: Dictionary = JSON.parse_string(text)
+		Ids.ensure_design(previous, path)
+		if previous.design_id != blueprint.get("design_id"): return false
+	return true
+
+
 static func save_design(
 	blueprint: Dictionary,
 	design_name: String = ""
@@ -113,6 +128,8 @@ static func save_design(
 		safe_name = str(blueprint.get("name", "building"))
 	var candidate: Dictionary = blueprint.duplicate(true)
 	candidate["name"] = safe_name
+	if not name_available(candidate): return ""
+	if candidate.has("metadata"): candidate.metadata.erase("suggested_name")
 	_ensure_design_directory()
 	var filename: String = _slugify(safe_name) + ".json"
 	var path: String = "%s/%s" % [DESIGN_DIR, filename]

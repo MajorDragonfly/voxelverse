@@ -7441,7 +7441,7 @@ msgid "BEDITOR_TITLE"
 msgstr "VOXELVERSE · GEBÄUDEEDITOR"
 
 msgid "BEDITOR_SUBTITLE"
-msgstr "Eigene Architektur entwerfen · Gebäudeeditor ab der Mittelalterphase"
+msgstr "Ziehen zum Verschieben   ·   Umschalt + Ziehen für die Höhe   ·   F zentriert die Ansicht"
 
 msgid "BEDITOR_NAME"
 msgstr "Name des Gebäudeentwurfs"
@@ -7781,6 +7781,78 @@ msgstr "Turm"
 
 msgid "BEDITOR_STUDIO"
 msgstr "Bauvorlagen"
+
+msgid "BEDITOR_BLOCKS"
+msgstr "Einzelblöcke"
+
+msgid "BEDITOR_BLOCKS_DONE"
+msgstr "Zurück zu Bauteilen"
+
+msgid "BEDITOR_BLOCKS_HELP"
+msgstr "Links setzen   ·   Rechts Block entfernen   ·   Esc beendet den Blockbau"
+
+msgid "BEDITOR_BLOCKS_TIP"
+msgstr "Setze Blöcke auf den Boden oder direkt an eine Fläche."
+
+msgid "BEDITOR_BLOCKS_MATERIAL"
+msgstr "Baustoff wählen"
+
+msgid "BEDITOR_BLOCKS_SIZE"
+msgstr "Kantenlänge"
+
+msgid "BEDITOR_BLOCKS_HERE"
+msgstr "Hier steht schon ein Block."
+
+msgid "BEDITOR_BLOCKS_ONLY"
+msgstr "Nur Einzelblöcke lassen sich so entfernen."
+
+msgid "BEDITOR_PART_BLOCK_TIMBER_NAME"
+msgstr "Eiche"
+
+msgid "BEDITOR_PART_BLOCK_TIMBER_DESCRIPTION"
+msgstr "Einzelblock aus Eiche."
+
+msgid "BEDITOR_PART_BLOCK_PLASTER_NAME"
+msgstr "Putz"
+
+msgid "BEDITOR_PART_BLOCK_PLASTER_DESCRIPTION"
+msgstr "Einzelblock aus Putz."
+
+msgid "BEDITOR_PART_BLOCK_SLATE_NAME"
+msgstr "Schiefer"
+
+msgid "BEDITOR_PART_BLOCK_SLATE_DESCRIPTION"
+msgstr "Einzelblock aus Schiefer."
+
+msgid "BEDITOR_PART_BLOCK_BRICK_NAME"
+msgstr "Ziegel"
+
+msgid "BEDITOR_PART_BLOCK_BRICK_DESCRIPTION"
+msgstr "Einzelblock aus Ziegel."
+
+msgid "BEDITOR_PART_BLOCK_SANDSTONE_NAME"
+msgstr "Sandstein"
+
+msgid "BEDITOR_PART_BLOCK_SANDSTONE_DESCRIPTION"
+msgstr "Einzelblock aus Sandstein."
+
+msgid "BEDITOR_PART_BLOCK_GLASS_NAME"
+msgstr "Glas"
+
+msgid "BEDITOR_PART_BLOCK_GLASS_DESCRIPTION"
+msgstr "Einzelblock aus Glas."
+
+msgid "BEDITOR_PART_BLOCK_MOSS_NAME"
+msgstr "Moos"
+
+msgid "BEDITOR_PART_BLOCK_MOSS_DESCRIPTION"
+msgstr "Einzelblock aus Moos."
+
+msgid "BEDITOR_PART_BLOCK_BASALT_NAME"
+msgstr "Basalt"
+
+msgid "BEDITOR_PART_BLOCK_BASALT_DESCRIPTION"
+msgstr "Einzelblock aus Basalt."
 
 msgid "BEDITOR_STUDIO_HEADER"
 msgstr "VOXELVERSE · BAUVORLAGEN"
@@ -9070,7 +9142,7 @@ msgid "MEDIEVAL_HOUSING_ACQUIRE"
 msgstr "Wohnbau entwickeln"
 
 msgid "MEDIEVAL_HOUSING_EDITOR"
-msgstr "Wohnhaus entwerfen"
+msgstr "Gebäude entwerfen"
 
 msgid "MEDIEVAL_STORAGE_OWNED"
 msgstr "Lagerbuch aktiv · {deliveries} Lieferungen und {withdrawals} Entnahmen verbucht."

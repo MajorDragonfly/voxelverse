@@ -138,6 +138,15 @@ func _check_geometry(raw: Dictionary, design: Dictionary) -> void:
 	var mesh: ArrayMesh = MeshBuilder.build_mesh(design, Parts.get_all_parts())
 	_expect(mesh.get_surface_count() == 1, "Template must use the existing merged mesh path")
 	_expect(mesh.get_aabb().position.is_equal_approx(bounds.position) and mesh.get_aabb().size.is_equal_approx(bounds.size), "Rendered bounds disagree with transformed catalog geometry")
+	var surface: Array = mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array = surface[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = surface[Mesh.ARRAY_NORMAL]
+	var outward := true
+	for i in range(0, vertices.size(), 3):
+		if (vertices[i + 2] - vertices[i]).cross(vertices[i + 1] - vertices[i]).dot(normals[i]) <= 0.0:
+			outward = false
+			break
+	_expect(outward, "Clockwise faces disagree with outward normals for " + str(design.name))
 	var reached: Dictionary = {0: true}
 	var pending: Array[int] = [0]
 	while not pending.is_empty():

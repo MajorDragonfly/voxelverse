@@ -170,6 +170,7 @@
         "modular_assembly_framework_test",
         "int30_design_library_picker_test",
         "building_editor_input_test",
+        "building_workshop_test",
         "int30_community_gallery_test",
         "building_design_exchange_test",
         "int30_building_templates_test"

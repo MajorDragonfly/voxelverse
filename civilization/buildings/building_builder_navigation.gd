@@ -6,7 +6,8 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		_return_to_world()
+		if not get_parent().call("_cancel_tool"):
+			_return_to_world()
 		get_viewport().set_input_as_handled()
 
 
@@ -35,7 +36,10 @@ func _return_to_world() -> void:
 		var blueprint_value: Variant = builder.get("blueprint")
 		if blueprint_value is Dictionary:
 			var BuildingBlueprint = load("res://civilization/buildings/building_blueprint.gd")
-			BuildingBlueprint.save_autosave(blueprint_value)
+			var saved: Error = BuildingBlueprint.save_autosave(blueprint_value)
+			if saved != OK:
+				builder.call("_set_status", {"key": "BEDITOR_AUTOSAVE_FAILED", "values": {"error": saved}})
+				# Keep the normal return path available for a read-only legacy save.
 	var error: Error = get_node("/root/SessionFlow").return_from_editor()
 	if error != OK:
 		push_error("Could not return to world: %s" % error)

@@ -12404,8 +12404,8 @@
     },
     {
       "key": "BEDITOR_SUBTITLE",
-      "de": "Eigene Architektur entwerfen · Gebäudeeditor ab der Mittelalterphase",
-      "en": "Design your own architecture · Building editor from the medieval age"
+      "de": "Ziehen zum Verschieben   ·   Umschalt + Ziehen für die Höhe   ·   F zentriert die Ansicht",
+      "en": "Drag to move   ·   Shift + drag for height   ·   F centers the view"
     },
     {
       "key": "BEDITOR_NAME",
@@ -12971,6 +12971,126 @@
       "key": "BEDITOR_STUDIO",
       "de": "Bauvorlagen",
       "en": "Building plans"
+    },
+    {
+      "key": "BEDITOR_BLOCKS",
+      "de": "Einzelblöcke",
+      "en": "Individual blocks"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_DONE",
+      "de": "Zurück zu Bauteilen",
+      "en": "Back to parts"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_HELP",
+      "de": "Links setzen   ·   Rechts Block entfernen   ·   Esc beendet den Blockbau",
+      "en": "Left click to place   ·   Right click to remove a block   ·   Esc exits block mode"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_TIP",
+      "de": "Setze Blöcke auf den Boden oder direkt an eine Fläche.",
+      "en": "Place blocks on the ground or against a face."
+    },
+    {
+      "key": "BEDITOR_BLOCKS_MATERIAL",
+      "de": "Baustoff wählen",
+      "en": "Choose material"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_SIZE",
+      "de": "Kantenlänge",
+      "en": "Block size"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_HERE",
+      "de": "Hier steht schon ein Block.",
+      "en": "A block is already here."
+    },
+    {
+      "key": "BEDITOR_BLOCKS_ONLY",
+      "de": "Nur Einzelblöcke lassen sich so entfernen.",
+      "en": "Only individual blocks can be removed this way."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_TIMBER_NAME",
+      "de": "Eiche",
+      "en": "Oak"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_TIMBER_DESCRIPTION",
+      "de": "Einzelblock aus Eiche.",
+      "en": "Single oak block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_PLASTER_NAME",
+      "de": "Putz",
+      "en": "Plaster"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_PLASTER_DESCRIPTION",
+      "de": "Einzelblock aus Putz.",
+      "en": "Single plaster block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SLATE_NAME",
+      "de": "Schiefer",
+      "en": "Slate"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SLATE_DESCRIPTION",
+      "de": "Einzelblock aus Schiefer.",
+      "en": "Single slate block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BRICK_NAME",
+      "de": "Ziegel",
+      "en": "Brick"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BRICK_DESCRIPTION",
+      "de": "Einzelblock aus Ziegel.",
+      "en": "Single brick block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SANDSTONE_NAME",
+      "de": "Sandstein",
+      "en": "Sandstone"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SANDSTONE_DESCRIPTION",
+      "de": "Einzelblock aus Sandstein.",
+      "en": "Single sandstone block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_GLASS_NAME",
+      "de": "Glas",
+      "en": "Glass"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_GLASS_DESCRIPTION",
+      "de": "Einzelblock aus Glas.",
+      "en": "Single glass block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_MOSS_NAME",
+      "de": "Moos",
+      "en": "Moss"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_MOSS_DESCRIPTION",
+      "de": "Einzelblock aus Moos.",
+      "en": "Single moss block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BASALT_NAME",
+      "de": "Basalt",
+      "en": "Basalt"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BASALT_DESCRIPTION",
+      "de": "Einzelblock aus Basalt.",
+      "en": "Single basalt block."
     },
     {
       "key": "BEDITOR_STUDIO_HEADER",
@@ -15119,8 +15239,8 @@
     },
     {
       "key": "MEDIEVAL_HOUSING_EDITOR",
-      "de": "Wohnhaus entwerfen",
-      "en": "Design residence"
+      "de": "Gebäude entwerfen",
+      "en": "Design buildings"
     },
     {
       "key": "MEDIEVAL_STORAGE_OWNED",
