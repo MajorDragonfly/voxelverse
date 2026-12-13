@@ -48,6 +48,7 @@ static func install(data: Dictionary) -> void:
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))
 	if version not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]: return false
+	if data.economy.has("energy") or data.economy.get("stations", {}).has(Energy.SOURCE): return false
 	if version < 7 and data.economy.has("technology") and not MedievalTechnology.empty(data.economy.technology): return false
 	if version == 7 and (not data.economy.has("technology") or not MedievalTechnology.upgrade(data)): return false
 	# No source is admitted/refilled on migration; old cargo and IDs stay intact.
@@ -81,8 +82,7 @@ static func upgrade(data: Dictionary) -> bool:
 		if storage is Dictionary and not storage.is_empty():
 			storage.deliveries["metal"] = 0
 			storage.withdrawals["metal"] = 0
-	if version <= 10:
-		Energy.install(data.economy)
+	Energy.install(data.economy)
 	data.economy.schema = SCHEMA
 	return true
 
@@ -114,7 +114,7 @@ static func source(data: Dictionary, member: Dictionary, resource: String) -> Di
 		var local: Dictionary = LocalSources.get_source(data, member.resource_source_id)
 		return local if local.get("resource_id") == resource else {}
 	var key: String = station_key(data, str(member.get("workplace_id", "")))
-	if not key.is_empty() and STATIONS[station_kind(key)] == resource:
+	if not key.is_empty() and STATIONS.get(station_kind(key)) == resource:
 		return station_source(data, key)
 	return data.deposits.get(resource, {})
 
@@ -187,8 +187,10 @@ static func recovery_reserved(data: Dictionary, kind: String) -> int:
 	return count
 
 static func personal_spent(data: Dictionary, kind: String) -> int:
-	# One resource budget for personal recipes and the garden-owned implement.
+	# Paid items and permanent installations share a single material budget.
 	var total: int = EquipmentBinding.reserved(data, kind) + PlowBinding.spent(data, kind) + MedievalTechnology.spent(data, kind) + (Path.paid_stone(data) if kind == "stone" else 0)
+	if data.economy.stations.has(Energy.SOURCE):
+		total += int(COSTS[Energy.SOURCE].get(kind, 0))
 	for item: Dictionary in data.get("resident_equipment", {}).get("items", {}).values():
 		total += int(EquipmentBinding.Recipes.definition(str(item.get("recipe_id", ""))).get("inputs", {}).get(kind, 0))
 	return total
@@ -329,11 +331,13 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	if e.schema >= 10:
 		var industry_problem: String = Industry.validate(data)
 		if not industry_problem.is_empty(): return industry_problem
-	if e.schema < 11 and (e.has("energy") or e.stations.has("wind_generator")):
+	if e.schema < 11 and (e.has("energy") or e.stations.has(Energy.SOURCE) or data.project.get("kind") == Energy.SOURCE or data.members.any(func(member: Dictionary) -> bool: return member.get("order") == Energy.SOURCE or member.get("paused_order") == Energy.SOURCE)):
 		return "Energie benötigt Wirtschaftsformat 11."
 	if e.schema >= 11:
 		var energy_problem: String = Energy.validate(e.get("energy"))
 		if not energy_problem.is_empty(): return energy_problem
+		if float(e.energy.powered_seconds) > 0.0 and (not e.stations.has(Energy.SOURCE) or not e.stations.has(Energy.WORKPLACE) or int(e.industry.next_batch) == 1):
+			return "Energiebilanz ohne Generator oder Schmelzauftrag."
 	if e.schema < 7 and e.has("technology") and not MedievalTechnology.empty(e.technology): return "Mittelalterliche Technik benötigt Wirtschaftsformat 7."
 	if e.schema >= 7:
 		var technology_problem: String = MedievalTechnology.validate_legacy(data) if e.schema == 7 else MedievalTechnology.validate(data)

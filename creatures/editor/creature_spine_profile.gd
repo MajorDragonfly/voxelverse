@@ -279,8 +279,11 @@ static func sample(
 	blueprint: Dictionary,
 	normalized_position: float
 ) -> Dictionary:
-	var segments: Array = get_segments(blueprint)
+	return sample_segments(get_segments(blueprint), normalized_position)
 
+
+# A single body samples the same immutable profile at every slice.
+static func sample_segments(segments: Array, normalized_position: float) -> Dictionary:
 	var safe_position: float = clampf(
 		normalized_position,
 		0.0,

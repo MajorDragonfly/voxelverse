@@ -1,21 +1,21 @@
 extends RefCounted
 ## Expedition: one visual language for campaign, progression and front end.
-## Bone text on warm charcoal; brass marks an action, verdigris a friendly state.
+## Blue shadow, warm light and mint accents shared by the field and menus.
 
-const INK := Color("181e1b")
-const PANEL := Color("252c26")
-const TEXT := Color("eee7d7")
-const MUTED := Color("a6b0a0")
-const ACCENT := Color("cfad6c")
-const EDGE := Color("505d4e")
-const CONTROL := Color("84937d")
-const SOCIAL := Color("75b29a")
-const AGGRESSION := Color("ce986d")
-const DANGER := Color("dc8578")
-const HOVER := Color("343e33")
-const PRESSED := Color("414936")
-const DISABLED := Color("202720")
-const DISABLED_TEXT := Color("778173")
+const INK := Color("081a2b")
+const PANEL := Color("122e43")
+const TEXT := Color("fff4de")
+const MUTED := Color("b1cad3")
+const ACCENT := Color("ffca6c")
+const EDGE := Color("426072")
+const CONTROL := Color("638797")
+const SOCIAL := Color("8de2c4")
+const AGGRESSION := Color("ffad73")
+const DANGER := Color("ff9285")
+const HOVER := Color("235069")
+const PRESSED := Color("206570")
+const DISABLED := Color("112435")
+const DISABLED_TEXT := Color("829ba9")
 const SPACING := 8
 const PANEL_SPACING := 16
 const TOUCH_HEIGHT := 46
@@ -84,7 +84,7 @@ static func theme() -> Theme:
 		result.set_stylebox("read_only", type, _control_box(DISABLED, EDGE))
 		result.set_color("font_placeholder_color", type, MUTED)
 		result.set_color("caret_color", type, ACCENT)
-		result.set_color("selection_color", type, Color("526145"))
+		result.set_color("selection_color", type, Color("2c6579"))
 		result.set_color("font_selected_color", type, TEXT)
 	for type in ["Panel", "PanelContainer", "PopupPanel", "AcceptDialog", "Window", "PopupMenu"]:
 		result.set_stylebox("panel", type, box(PANEL))
@@ -109,7 +109,7 @@ static func theme() -> Theme:
 		track.content_margin_right = 3
 		result.set_stylebox("slider", type, track)
 		result.set_stylebox("grabber_area", type, box(ACCENT, ACCENT, 3))
-		result.set_stylebox("grabber_area_highlight", type, box(Color("dfc18a"), ACCENT, 3))
+		result.set_stylebox("grabber_area_highlight", type, box(Color("ffe19d"), ACCENT, 3))
 		result.set_icon("grabber", type, _glyph('<path d="M6 4h12v16H6z" fill="#%s"/>' % ACCENT.to_html(false), ACCENT))
 		result.set_icon("grabber_highlight", type, _glyph('<path d="M6 4h12v16H6z" fill="#%s"/>' % TEXT.to_html(false), TEXT))
 		result.set_constant("center_grabber", type, 1)

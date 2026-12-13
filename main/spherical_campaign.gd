@@ -93,6 +93,8 @@ func _ready() -> void:
 	var nest_address: Dictionary = body.get("home_group", {}).get("anchor", body.surface_context.spawn).duplicate(true)
 	if not body.has("home_group"): nest_address.height = terrain.surface.sample(nest_address).height + 0.02
 	adapter.bind(str(body.id) + ":nest", nest, nest_address)
+	if terrain.presentation != null:
+		nest.add_child(preload("res://world/surface/visuals/home_meadow.gd").new())
 	flora = preload("res://world/surface/surface_ecosystem.gd").new()
 	flora.adapter = adapter
 	flora.player = player

@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	_visual_root.rotation.y = lerp_angle(
 		_visual_root.rotation.y,
 		_target_yaw,
-		1.0 - exp(-turn_speed * delta)
+		1.0 - exp(-turn_speed * (1.0 + 0.62 * smoothstep(0.3, PI, absf(angle_difference(_visual_root.rotation.y, _target_yaw)))) * delta)
 	)
 
 

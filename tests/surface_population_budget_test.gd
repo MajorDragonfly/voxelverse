@@ -5,6 +5,7 @@ const System = preload("res://world/space/celestial_system.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
 const Adapter = preload("res://world/surface/radial_surface_adapter.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
+const SkinJob = preload("res://world/surface/wildlife_skin_job.gd")
 const Job = preload("res://world/surface/surface_population_job.gd")
 const Flora = preload("res://world/visuals/scenery/flora_species_factory_v9.gd")
 const Assets = preload("res://world/visuals/scenery/authored_environment_assets.gd")
@@ -39,6 +40,9 @@ func _run() -> void:
 	await _cancel_and_reenter()
 	await _worker_pause_and_close()
 	_spawn_fairness()
+	await _skin_streaming()
+	await _nest_streaming()
+	await _nest_approach()
 	await _blocked_saved_animal()
 	for failure: String in preload("res://tests/r32_02_readiness_cases.gd").new().run(self):
 		_expect(false, failure)
@@ -224,6 +228,120 @@ func _remove_patch(id: String) -> void:
 	eco.patches[id].node.free()
 	eco.patches.erase(id)
 
+func _receive_geometry(job: RefCounted) -> bool:
+	var deadline := Time.get_ticks_msec() + 15000
+	while Time.get_ticks_msec() < deadline:
+		if job.receive(): return true
+		await process_frame
+	return false
+
+
+func _skin_streaming() -> void:
+	var job := SkinJob.new()
+	var factory = preload("res://creatures/wildlife/species_assembly_factory_v7.gd")
+	var first: Dictionary = factory.create_species(981371)
+	var other: Dictionary = factory.create_species(981372)
+	var input := first.duplicate(true)
+	var expected: ArrayMesh = SkinJob.Sculpt.build_skin(first.duplicate(true))
+	_expect(not job.request(input), "A new wildlife surface was built synchronously")
+	var task: int = job._task
+	input.body.scale = 0.6
+	_expect(not job.request(other) and job._task == task, "Skin job queue exceeded one detached design")
+	_expect(await _receive_geometry(job), "Bounded wildlife skin job did not finish")
+	var actual: ArrayMesh = SkinJob.Preview.cached_skin(first)
+	_expect(actual != null and job.request(first) and job._task == -1, "The original design did not reuse its prepared mesh")
+	if actual != null:
+		_expect(actual.surface_get_arrays(0) == expected.surface_get_arrays(0), "Prepared skin changed vertices, colors or normals")
+		for key: String in ["voxel_cells", "voxel_count", "voxel_size"]:
+			_expect(actual.get_meta(key) == expected.get_meta(key), "Prepared skin changed " + key)
+	_expect(not job.request(other), "A second design reused the wrong skin")
+	job.close()
+	_expect(not job.receive() and job._task == -1 and SkinJob.Preview.cached_skin(other) == null, "Closed job published a stale skin")
+	_expect(not job.request(other) and await _receive_geometry(job), "Skin job could not restart after cancellation")
+	job.close()
+
+
+func _nest_streaming() -> void:
+	var nesting = preload("res://world/resources/nests/wildlife_nest.gd")
+	var job: RefCounted = nesting.Preparation.new()
+	var profile: Dictionary = terrain.surface.terrain
+	var expected: ArrayMesh = nesting.Visuals.nest(185, 1.7, 0.25, 32, 2, 0.12, profile, "forest")
+	_expect(job.request("nest-a", 185, profile, "forest") == null and not job.accepts("nest-b"), "Concurrent nest preparation exceeded its bound")
+	_expect(await _receive_geometry(job), "The nest surface did not finish")
+	_expect(job.request("nest-b", 185, profile, "forest") == null, "Another colony received a stale mesh")
+	var actual: ArrayMesh = job.request("nest-a", 185, profile, "forest")
+	_expect(actual != null and actual.surface_get_arrays(0) == expected.surface_get_arrays(0), "Nest geometry changed while preparing it")
+	job.request("nest-c", 27, profile, "forest")
+	_expect(await _receive_geometry(job), "Unloaded nest did not finish")
+	job.discard_unused()
+	_expect(job.accepts("nest-d") and job._mesh == null, "An unloaded colony left a prepared mesh behind")
+	job.request("nest-d", 86, profile, "forest")
+	job.close()
+	_expect(not job.receive() and job._task == -1 and job._mesh == null, "Closing a nest published stale geometry")
+
+
+# Force the old six-slot failure with real floor rays. Seven visible nests
+# keep their mesh when the observer passes the row and turns around.
+func _nest_approach() -> void:
+	var fixture := Node3D.new()
+	root.add_child(fixture)
+	var population: Node = load("res://tests/fixtures/surface_restore_population_fixture.gd").new()
+	var observer := CharacterBody3D.new()
+	fixture.add_child(observer)
+	fixture.add_child(population)
+	population.player = observer
+	population.adapter = adapter
+	population._nest_job = population.WildNest.Preparation.new()
+	var nearby: Array[Dictionary] = []
+	for index in 7:
+		var id := "test-colony-" + str(index)
+		var point := Vector3(8.0 * index, 1000, 0)
+		var colony := {"id":id, "name":"Test", "anchor":center, "members":[], "seed":100+index}
+		nearby.append({"colony":colony, "point":point, "distance":point.distance_squared_to(Vector3(0, 1000, 0))})
+	observer.position = Vector3(0, 1000, 0)
+	population._stream_nest_views(nearby)
+	for index in 7:
+		if not await _receive_geometry(population._nest_job):
+			_expect(false, "Landmark worker stalled before the floor loaded")
+			fixture.free()
+			return
+		population._stream_nest_views(nearby)
+	population._update_nest_scans(nearby)
+	_expect(population.nest_views.size() == 7 and population.nests.is_empty(), "Distant nest depended on a live floor or became scannable in mid-air")
+	var front: Node3D = population.nest_views.get("test-colony-6")
+	if front == null:
+		fixture.free()
+		return
+	var mesh: Mesh = front.get_child(0).mesh
+	_expect(mesh != null and front.is_visible_in_tree() and not front.is_in_group(&"wildlife_nest"), "Forward nest is invisible or already a scan target")
+	var floor_body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(60, 1, 8)
+	shape.shape = box
+	floor_body.add_child(shape)
+	fixture.add_child(floor_body)
+	floor_body.position = Vector3(24, 999.5, 0)
+	await physics_frame
+	await physics_frame
+	population._update_nest_scans(nearby)
+	_expect(population.nests.size() == 6 and not population.nests.has(front.colony.id), "Incorrect near scan budget")
+	nearby.reverse()
+	observer.position = nearby[0].point
+	for entry: Dictionary in nearby: entry.distance = entry.point.distance_squared_to(observer.position)
+	population._update_nest_scans(nearby)
+	_expect(population.nests.size() == 6 and population.nests.get(front.colony.id) == front and front.is_in_group(&"wildlife_nest"), "Six old scanner targets behind the observer blocked the approach")
+	_expect(front.get_child(0).mesh == mesh and front._hitbox.collision_layer == 4, "Promotion rebuilt or detached the visible nest")
+	floor_body.free()
+	await physics_frame
+	population._update_nest_scans(nearby)
+	_expect(population.nests.is_empty() and not front.is_in_group(&"wildlife_nest") and front._hitbox.collision_layer == 0 and front.is_visible_in_tree(), "Retiring a collision tile left a stale scan target or hid the nest")
+	observer.position.x += 200.0
+	population._retire_nest_views({})
+	_expect(population.nest_views.is_empty(), "A distant old nest kept a visual slot")
+	fixture.free()
+
+
 func _blocked_saved_animal() -> void:
 	var fixture := Node3D.new()
 	root.add_child(fixture)
@@ -255,6 +373,11 @@ func _blocked_saved_animal() -> void:
 	await process_frame
 	var candidates: Array[Dictionary] = [record]
 	var no_plants: Array[Dictionary] = []
+	population._skin_job = SkinJob.new()
+	population._spawn_candidates(candidates, no_plants)
+	_expect(population.animals.is_empty() and population._spawn_offsets.is_empty() and population._skin_job._task >= 0,
+		"Preparing a skin should not reserve a location or create an actor")
+	_expect(await _receive_geometry(population._skin_job), "Restoration skin never reached the main thread")
 	for attempt in range(20):
 		population._spawn_candidates(candidates, no_plants)
 		_expect(population.last_spawn_attempts <= population.MAX_SPAWN_ATTEMPTS, "Blocked restoration exceeded the existing spawn budget")

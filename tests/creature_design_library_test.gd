@@ -83,6 +83,19 @@ func _starter(saves: Node) -> void:
 		_expect(result.ok, "Starter cannot be used without extra unlocks: " + str(result))
 	var original_slot: String = saves.create_slot("Original campaign", 15838)
 	_expect(not original_slot.is_empty(), "Original slot fixture failed")
+	var starter := Creature.load_best_available()
+	_expect(starter.appearance.get("skin_type") == "fur" and starter.body.spine[1].y_offset > starter.body.spine[4].y_offset,
+		"Fresh sphere has no authored coat or raised head")
+	var ears := false
+	for piece: Dictionary in starter.parts:
+		_expect(progression.is_part_unlocked(piece.part_id), "Start form equipped a locked part: " + str(piece.part_id))
+		if piece.part_id == "ears_cat_pointed": ears = true
+	_expect(ears and progression.get_unlocked_part_ids() == Starter.unlocked_parts(), "Authored ears or starter unlocks changed")
+	var exported_starter := Package.export_blueprint(starter)
+	_expect(exported_starter.ok, "The campaign's own form cannot be exported")
+	if exported_starter.ok:
+		var reopened := Starter.prepare(JSON.parse_string(JSON.stringify(exported_starter.package)), Creature.create_default())
+		_expect(reopened.ok, "The exported campaign form cannot be used with starting unlocks")
 	var original_bytes: String = FileAccess.get_file_as_string(original_slot)
 	var before_campaign: Dictionary = state.export_state()
 	var before_progression: Dictionary = progression.export_state()
@@ -103,7 +116,7 @@ func _starter(saves: Node) -> void:
 	Starter.Connections.normalize(creature)
 	_expect(Package.Schema.project(Creature.serialize_snapshot(creature), Package.Schema.BLUEPRINT) == original_shape, "Runtime migration changed chosen geometry")
 	var expected: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string("user://library-expectations.json"))
-	expected.merge({"slot": slot, "design": Creature.serialize_snapshot(creature), "campaign": state.campaign.export_state(), "progression": progression.export_state()})
+	expected.merge({"standard_slot": original_slot, "standard_form": Creature.serialize_snapshot(starter), "slot": slot, "design": Creature.serialize_snapshot(creature), "campaign": state.campaign.export_state(), "progression": progression.export_state()})
 	Atomic.write("user://library-expectations.json", expected, false)
 
 
@@ -111,6 +124,9 @@ func _restart(saves: Node) -> void:
 	var expected: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string("user://library-expectations.json"))
 	_expect(Library.get_package(expected.variant_key).ok and Library.get_package(expected.import_key).ok, "Restart lost offline variants/import")
 	_expect(not FileAccess.file_exists("user://incoming.json"), "Offline proof retained transfer file")
+	_expect(saves.select_slot(expected.standard_slot), "Restart failed to load standard adventure")
+	var restored := Creature.load_best_available()
+	_expect(Atomic.parse_dictionary(Atomic.stringify(Creature.serialize_snapshot(restored))) == expected.standard_form, "Restart altered the standard form")
 	_expect(saves.select_slot(expected.slot), "Restart failed to load template adventure")
 	var creature: Dictionary = Creature.load_best_available()
 	_expect(Atomic.parse_dictionary(Atomic.stringify(Creature.serialize_snapshot(creature))) == expected.design, "Restart altered template authoring data")

@@ -33,16 +33,29 @@ var _sense_remaining: float = 0.0
 var _steer_remaining: float = 0.0
 var ai_state: String = "rest"
 
+static func individual_coat(blueprint: Dictionary, guardian: bool) -> Dictionary:
+	var appearance: Dictionary = blueprint.duplicate(true)
+	# The skin renderer reads appearance, not body.color. Tint only this
+	# actor's copy, preserving the player's own design and editor palette.
+	var sculpt = preload("res://creatures/editor/creature_sculpt_surface.gd")
+	var palette: Array[Color] = sculpt.colors(blueprint)
+	var coat := palette[0].lerp(Color("643342"), 0.40) if guardian else palette[0].lerp(Color("ffc86e"), 0.48)
+	var trim := palette[1].lerp(Color("281d39"), 0.58) if guardian else palette[1].lerp(Color("ac482e"), 0.55)
+	if not appearance.has("appearance"): appearance["appearance"] = {}
+	appearance.appearance.base_color = coat.to_html(false)
+	appearance.appearance.accent_color = trim.to_html(false)
+	appearance.paint.intensity = float(appearance.paint.get("intensity", 1.0)) * (0.95 if guardian else 0.74)
+	return appearance
+
 func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: int) -> void:
 	individual_seed = int(str(member.id).sha256_text().left(7).hex_to_int())
 	personality = "guardian" if index == 0 else "scout"
-	var appearance: Dictionary = blueprint.duplicate(true)
-	var color: Color = appearance.get("body", {}).get("color", Color("73b696"))
-	appearance.body.color = color.darkened(0.12) if personality == "guardian" else color.lightened(0.12)
-	appearance.paint.intensity = 0.82 if personality == "guardian" else 0.55
+	var appearance := individual_coat(blueprint, personality == "guardian")
 	super.setup(owner_node, member, appearance, index)
 	_preview = _visual.get_node("BlueprintCreatureVisual")
-	_preview.scale *= 1.06 if personality == "guardian" else 0.94
+	var build := 1.06 if personality == "guardian" else 0.94
+	_preview.scale *= build
+	name_height = _preview.position.y + (name_height - _preview.position.y) * build
 	current_health = float(member.get("health", maximum_health))
 	_recovering = current_health <= 30.0
 	_play_cooldown += float(posmod(individual_seed, 7))
@@ -56,6 +69,9 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 		controller.player.creature_attacked.connect(_player_attacked)
 
 func _physics_process(delta: float) -> void:
+	# The mixer drains for a few frames after AudioManager leaves the tree.
+	# Do not reattach voices or mutate the party after the final snapshot.
+	if get_tree().has_meta(&"runtime_finishing"): return
 	var dt: float = get_node("/root/GameState").simulation_delta(delta)
 	if dt <= 0.0 or get_tree().paused: return
 	if not is_instance_valid(controller) or not controller.is_active():
@@ -73,6 +89,11 @@ func _physics_process(delta: float) -> void:
 		_face(_play_session.partner(self), dt)
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
+	# A live player HUD renders one compact plate. Keep a plain label for
+	# isolated scenes without that HUD and never rebuild text every tick.
+	if get_tree().has_group(&"companion_markers"):
+		_label.visible = false
+		return
 	_label.text = "%s · %s\n%s · %d%%" % [controller.member_record(member_id).name,
 		Text.text("LIVING_GUARDIAN" if personality == "guardian" else "LIVING_SCOUT"), status, roundi(current_health)]
 	_label.visible = global_position.distance_to(controller.player.global_position) < 22.0
@@ -165,7 +186,8 @@ func _choice(target: Vector3, move: bool, activity: String, stop: float = 1.1) -
 
 func _sense_party(order: String) -> void:
 	# Reuse the bounded voice registry through its public attachment port.
-	var voices: Node = get_node("/root/AudioManager").creatures
+	var audio := get_node_or_null("/root/AudioManager")
+	var voices: Node = audio.creatures if audio != null and not audio.is_queued_for_deletion() else null
 	if is_instance_valid(voices) and voices.audible(self): voices.attach(self, true)
 	var previous: Node3D = _enemy
 	_enemy = null

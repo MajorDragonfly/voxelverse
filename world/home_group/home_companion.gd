@@ -15,6 +15,7 @@ var current_health: float = 100.0
 var is_dead: bool = false
 var _visual: Node3D
 var _label: Label3D
+var name_height: float = 1.55
 const STATUS_TEXT := {
 	"waiting": "Wartet", "at_home": "Am Heimatplatz", "near_player": "Bei dir",
 	"following": "Folgt dir", "returning": "Kehrt heim",
@@ -50,6 +51,8 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	preview.scale = Vector3.ONE * 0.68
 	_visual.add_child(preview)
 	preview.set_editor_state(blueprint.duplicate(true), -1, -1, false)
+	var bounds := preload("res://creatures/runtime/creature_limb_rig.gd").bounds(preview)
+	name_height = maxf(1.0, preview.position.y + bounds.end.y * preview.scale.y + 0.18)
 	_disable_collisions(preview)
 	var animator := Animator.new()
 	animator.name = "AdaptiveLocomotionAnimator"
@@ -58,6 +61,8 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	_label.text = str(member["name"])
 	_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_label.position.y = 2.0
+	# The tribe HUD projects names at a constant, readable pixel size.
+	_label.visible = not controller.has_signal(&"order_resolved")
 	_label.font_size = 28
 	_label.pixel_size = 0.007
 	_label.modulate = Color(0.98, 0.87, 0.57)

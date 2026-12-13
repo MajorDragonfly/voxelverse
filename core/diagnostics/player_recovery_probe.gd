@@ -36,6 +36,9 @@ func _run() -> void:
 	player.respawn_delay = 0.2
 	player.respawned.connect(func(): returns += 1)
 	player.receive_damage(100000)
+	var village_panel: Node = scene.get_node("Nest/Tribe").panel
+	village_panel.refresh()
+	_expect(village_panel.entry.disabled and not village_panel.open_confirmation() and not tree.paused, "Dead player could interrupt recovery with the founding dialog")
 	flow.toggle_pause()
 	var remaining: float = player.recovery.remaining
 	await tree.create_timer(0.3).timeout
@@ -47,6 +50,8 @@ func _run() -> void:
 	await _until(func(): return returns == 1, 35000)
 	print("RECOVERY_STAGE: returned ", returns, " failures ", failures)
 	_expect(returns == 1 and not player.is_dead, "Radial recovery did not finish")
+	village_panel.refresh()
+	_expect(not village_panel.entry.disabled, "Recovery did not restore the age entry")
 	_expect(Home.distance(_radius(player.location()), anchor) < 8.0, "Recovery did not use canonical home after distant rebase")
 	_expect(Space.ground_ready(player, player.global_position) and not Space.floor_hit(player, player.global_position).is_empty(), "Player revived before real ground existed")
 	_expect(player.up_direction.dot(scene.adapter.up_at(player.location())) > 0.999, "Recovery used global Y instead of radial up")

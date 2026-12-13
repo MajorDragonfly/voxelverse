@@ -15,6 +15,7 @@ const BUTTON_SYMBOLS := {
 	"FleetTrial": "fleet", "Saves": "save", "Settings": "settings", "Controls": "controls",
 	"Quit": "quit", "Begin": "play", "Back": "back", "ChooseStartingCreature": "creature",
 	"BeginTribalPlaytest": "tribe", "CancelTribalPlaytest": "back",
+	"PauseControls": "controls", "PauseFirstSteps": "book",
 	"ResumeGame": "play", "PauseSettings": "settings", "SaveGame": "save",
 	"TravelDestinations": "route", "ReturnToTitle": "house", "QuitGame": "quit",
 	"BackToPause": "back", "RestartFirstSteps": "history", "SkipFirstSteps": "right",
@@ -55,8 +56,8 @@ static func button(parent: Node, text: String, action: Callable, id: String = ""
 		Symbols.apply(node, symbol, 24)
 	if primary:
 		node.add_theme_stylebox_override("normal", box(ACCENT, ACCENT))
-		node.add_theme_stylebox_override("hover", box(Color("dfc18a"), ACCENT))
-		node.add_theme_stylebox_override("pressed", box(Color("ba995b"), ACCENT))
+		node.add_theme_stylebox_override("hover", box(Color("ffe19d"), ACCENT))
+		node.add_theme_stylebox_override("pressed", box(Color("f0a553"), ACCENT))
 		node.add_theme_color_override("font_color", INK)
 		node.add_theme_color_override("font_focus_color", INK)
 		node.add_theme_color_override("font_hover_color", INK)

@@ -6,6 +6,16 @@ const Planner = preload("res://world/fauna/domestication/domestic_surface_planne
 const Encoding = preload("res://world/fauna/domestication/domestication_contract.gd")
 const MAX_MEMBERS: int = 4
 
+# Leave one site in each 2 x 2 block for a solitary resident. The choice
+# only depends on the planet and the canonical cell, never exploration order.
+static func nest_site(cell: Dictionary, world_seed: int) -> bool:
+	var x := int(cell.x)
+	var y := int(cell.y)
+	var block := "%d:%d:%d:%d:%d" % [world_seed, cell.face, cell.level, x >> 1, y >> 1]
+	var clearing := int(block.sha256_text().left(2).hex_to_int()) % 4
+	return (x & 1) + 2 * (y & 1) != clearing
+
+
 static func ensure(host: Node, region: Dictionary, original: Dictionary) -> void:
 	if region.has("colony") or original.is_empty() or original.has("catalog_species_id"): return
 	var anchor: Dictionary = original.get("home", original.location).duplicate(true)

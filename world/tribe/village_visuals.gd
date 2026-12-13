@@ -5,12 +5,18 @@ const Economy = preload("res://world/tribe/village_economy.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Field = preload("res://world/tribe/cultivated_field.gd")
+const Dressing = preload("res://world/tribe/village_dressing.gd")
 const WorkMotion = preload("res://world/tribe/village_work_motion.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
 const SOURCE_TITLES := {"wood": "VILLAGE_WORLD_WOOD", "stone": "VILLAGE_WORLD_STONE", "food": "VILLAGE_WORLD_ROOTS", "water": "VILLAGE_WORLD_WELL", "fiber": "TRIBE_PROJECT_FIBERBED", "ore": "VILLAGE_WORLD_ORE"}
 const STATION_TITLES := {"well": "VILLAGE_WORLD_WELL", "forester": "TRIBE_PROJECT_FORESTER", "quarry": "TRIBE_PROJECT_QUARRY", "fiberbed": "TRIBE_PROJECT_FIBERBED", "mine": "TRIBE_PROJECT_MINE"}
 var _drawn_state: Dictionary = {}
+var screen_labels := false
+var _workshop: MultiMeshInstance3D
+var _dressing: RefCounted
+var _paths: MultiMeshInstance3D
+var _layout_key: Array = []
 var rebuild_count: int = 0
 var stockpiles: Node3D
 const LABEL_HIDE_DISTANCE: float = 70.0
@@ -77,13 +83,28 @@ func rebuild(data: Dictionary) -> void:
 		data = Space.visual_data(self, data)
 
 	_captions.clear()
+	_dressing = Dressing.new()
 	for child: Node in get_children():
-		if child == stockpiles: continue
+		if child == stockpiles or child == _workshop or child == _paths: continue
 		remove_child(child)
 		child.queue_free()
 	var center: Vector3 = Home.vector(data["anchor"])
-	_box(center + Vector3(0, 0.16, -1.3), Vector3(2.2, 0.32, 0.8), Color("765130"))
-	_label(center + Vector3(0, 2.8, 0), {"key": "VILLAGE_WORLD_CENTER"}, Color("ead19a"))
+	var layout_key: Array = [data.id, data.anchor]
+	for key in ["wood", "stone", "food"]:
+		layout_key.append(data.deposits.get(key, {}).get("position"))
+	if layout_key != _layout_key:
+		_layout_key = layout_key.duplicate(true)
+		if is_instance_valid(_paths):
+			remove_child(_paths)
+			_paths.queue_free()
+		var trails := Dressing.new()
+		trails.footpaths(self, center, data.deposits)
+		_paths = trails.finish(self, "VillageTrails", false)
+	if not is_instance_valid(_workshop):
+		_workshop = preload("res://world/tribe/village_workshop.gd").new()
+		add_child(_workshop)
+	_workshop.position = center + Vector3(0, 0, -1.55)
+	_label(center + Vector3(0, 3.28, -1.55), {"key": "VILLAGE_WORLD_CENTER"}, Color("ffdb88"), "tribe")
 	var sources: Dictionary = data.deposits.duplicate()
 	for key: String in data.economy.stations:
 		if key not in Economy.STATIONS and Economy.station_kind(key) not in Economy.PROCESSORS: sources[key] = data.economy.stations[key]
@@ -94,6 +115,9 @@ func rebuild(data: Dictionary) -> void:
 		var deposit: Dictionary = sources[source_key]
 		var location: Vector3 = Home.vector(deposit["position"])
 		var amount: int = int(deposit["remaining"])
+		# Before a mine exists the campaign parks its empty ore record at
+		# the village origin. There is no deposit to label or collect there.
+		if kind == "ore" and amount == 0 and not data.economy.stations.has("mine"): continue
 		if kind == "food" and int(data["garden"]) == 1:
 			_box(location + Vector3(0, 0.08, 0), Vector3(1.8, 0.16, 1.8), Color("634933"))
 			for side in [-1, 1]:
@@ -108,11 +132,17 @@ func rebuild(data: Dictionary) -> void:
 			for i in range(8):
 				var root_position: Vector3 = location + Vector3((i % 4 - 1.5) * 0.4, 0.23, (i / 4 - 0.5) * 0.75)
 				_box(root_position, Vector3(0.12, 0.25 if i < amount else 0.08, 0.12), Color("7caa53") if i < amount else Color("46643c"))
-		if amount > 0:
+		if amount > 0 and kind == "wood":
+			_dressing.timber(location, amount)
+		elif amount > 0 and kind == "food" and int(data.garden) == 0:
+			_dressing.roots(location, amount)
+		elif amount > 0 and kind == "stone":
+			_dressing.rocks(location, amount)
+		elif amount > 0:
 			for i in range(5):
 				var offset := Vector3((i % 3 - 1) * 0.35, 0.22 + (i / 3) * 0.22, (i % 2) * 0.4)
-				var size := Vector3(0.26, 0.26, 1.2) if kind == "wood" else Vector3(0.4, 0.4, 0.4)
-				_box(location + offset, size, Color("95643e") if kind == "wood" else Color("8e9fa4") if kind == "stone" else Color("765d4a") if kind == "ore" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
+				var size := Vector3(0.47, 0.38 + 0.09 * (i % 3), 0.45)
+				_box(location + offset, size, Color("a7bcca" if i % 2 else "8096a7") if kind == "stone" else Color("765d4a") if kind == "ore" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
 		var title: Dictionary = {"key": SOURCE_TITLES[kind]}
 		if kind == "food" and int(data["garden"]) == 1:
 			title = {"key": "VILLAGE_WORLD_GARDEN_READY"}
@@ -126,7 +156,7 @@ func rebuild(data: Dictionary) -> void:
 					_box(location + Vector3(0, 0.2, 0), Vector3(1.2, 0.15, 1.2), Color("438fa9"))
 				else:
 					_box(location + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("6b5b45"))
-		_label(location + Vector3(0, 2.3, 0), {"key": "VILLAGE_WORLD_COUNT", "values": {"name": title, "count": amount}}, Color("c6dec7"))
+		_label(location + Vector3(0, 2.1, 0), {"key": "VILLAGE_WORLD_COUNT", "values": {"name": title, "count": amount}}, Color("c6dec7"), kind)
 	if data.economy.stations.has("smelter"):
 		var smelter: Vector3 = Home.vector(data.economy.stations.smelter.position)
 		_box(smelter + Vector3(0, 0.55, 0), Vector3(2.1, 1.1, 2.1), Color("6f7276"))
@@ -186,8 +216,10 @@ func rebuild(data: Dictionary) -> void:
 		_box(Home.vector(p["entrance"]) + Vector3(0, 0.03, 0), Vector3(1.3, 0.06, 0.7), Color("c9b080"))
 		_label(location + Vector3(0, 3, 0), {"key": "VILLAGE_WORLD_SITE", "values": {"name": {"key": "VILLAGE_WORLD_LAYING_SITE" if p.get("kind", "pen") == "laying_site" else "VILLAGE_WORLD_DAIRY_PEN"}, "status": {"key": "VILLAGE_WORLD_FREE" if p["animal_id"] == "" else "VILLAGE_WORLD_OCCUPIED"}}}, Color("ead19a"))
 	if int(data["tools"]) == 1:
-		_box(center + Vector3(0, 0.6, -1.3), Vector3(0.18, 0.7, 0.18), Color("b08451"))
-		_box(center + Vector3(0.14, 0.9, -1.3), Vector3(0.5, 0.3, 0.22), Color("b2c0c2"))
+		_box(center + Vector3(0.48, 0.98, -1.3), Vector3(0.18, 0.7, 0.18), Color("b08451"))
+		_box(center + Vector3(0.62, 1.28, -1.3), Vector3(0.5, 0.3, 0.22), Color("b2c0c2"))
+	_dressing.finish(self, "VillageSupplies")
+	_dressing = null
 	_caption_clock = 0.0
 	set_process(not _captions.is_empty())
 	_process(0.0)
@@ -209,6 +241,10 @@ func _egg(location: Vector3) -> void:
 	_box(location + Vector3(0, 0.09, 0), Vector3(0.1, 0.08, 0.1), Color("f2e6ce"))
 
 func _box(location: Vector3, size: Vector3, color: Color) -> void:
+	if _dressing != null:
+		_dressing.box(location, size, color)
+		return
+	# Neighbour settlements also use this primitive outside a rebuild.
 	var visual := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = size
@@ -220,10 +256,12 @@ func _box(location: Vector3, size: Vector3, color: Color) -> void:
 	add_child(visual)
 	visual.position = location
 
-func _label(location: Vector3, caption: Dictionary, color: Color) -> void:
+func _label(location: Vector3, caption: Dictionary, color: Color, icon: String = "") -> void:
 	var label := Label3D.new()
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.set_meta("village_caption", caption)
+	label.set_meta("map_icon", icon)
+	if screen_labels: label.layers = 0
 	label.text = _caption_text(caption)
 	label.font_size = 26
 	label.pixel_size = 0.017

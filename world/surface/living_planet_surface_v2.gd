@@ -2,6 +2,7 @@ extends "res://world/surface/living_planet_surface.gd"
 ## Versioned freshwater basins. Old v1 terrain remains byte-for-byte procedural.
 ## Candidate cells and centers are canonical across cube seams; bounded cache.
 const VERSION: String = "living_planet_v2"
+const MAX_WATER_BASINS: int = 32
 const LakeWater = preload("res://world/surface/living_lake_water.gd")
 var _lakes: Dictionary = {}
 var _neighborhoods: Dictionary = {}
@@ -59,9 +60,30 @@ func water_level_precise(d: Array) -> float:
 	var lake: Dictionary = _feature(d, LakeWater.REACH)
 	if lake.is_empty(): return 0.0
 	if not _water_basins.has(lake.key):
-		if _water_basins.size() >= 32: _water_basins.erase(_water_basins.keys()[0])
-		_water_basins[lake.key] = LakeWater.new(self, lake)
+		# The broad circular search also finds points outside the square lake
+		# grid. Their exact level is zero without solving its 841 heights.
+		var axes: Basis = Cube.frame(Cube.vector(lake.direction))
+		if not LakeWater.inside_grid(LakeWater.grid_coordinates(d, lake.direction, body.radius, axes)):
+			return 0.0
+		_remember_basin(lake.key, LakeWater.new(self, lake))
 	return _water_basins[lake.key].level_at(d)
+
+func _remember_basin(key: String, basin: RefCounted) -> void:
+	if _water_basins.size() >= MAX_WATER_BASINS: _water_basins.erase(_water_basins.keys()[0])
+	_water_basins[key] = basin
+
+
+## Called after the worker has joined. Completed basins contain only numeric
+## samples and geometry. Noise generators and mutable caches stay per surface.
+func reuse_nearby_basins(source: RefCounted, focus: Vector3) -> void:
+	if source.body != body: return
+	var range_squared := pow(256.0 / float(body.radius), 2)
+	for key: String in source._water_basins:
+		if _water_basins.has(key): continue
+		var basin: RefCounted = source._water_basins[key]
+		if focus.distance_squared_to(Cube.vector(basin.direction)) <= range_squared:
+			_remember_basin(key, basin)
+
 
 func _sample(d: Array) -> Dictionary:
 	var result: Dictionary = super._sample(d)

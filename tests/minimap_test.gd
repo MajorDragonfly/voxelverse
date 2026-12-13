@@ -63,6 +63,17 @@ func _run() -> void:
 	_expect(is_equal_approx(hud._map.position_m.x - shown.x, 20.0), "Movement scale is wrong.")
 	_expect(hud._map.direction.is_equal_approx(Vector2.RIGHT), "East-facing player points the wrong way.")
 	var initial_range: float = hud.range_m
+	await _frames(3)
+	var bounds: Rect2 = hud._map.map_rect()
+	_expect(hud._map._inside_dial(bounds.get_center()) and not hud._map._inside_dial(bounds.position),
+		"Compass has no circular hit area")
+	await _click(hud._minus)
+	_expect(hud.range_m == initial_range * 2.0 and hud._reset.visible, "Corner zoom button cannot be clicked.")
+	await _click(hud._reset)
+	_expect(hud.range_m == initial_range and not hud._reset.visible, "Reset did not restore the phase range.")
+	await _click(hud._plus)
+	_expect(hud.range_m < initial_range, "Corner zoom-in button cannot be clicked.")
+	await _click(hud._reset)
 	await _key(KEY_MINUS)
 	_expect(hud.range_m == initial_range * 2.0, "Minus did not zoom out.")
 	await _key(KEY_PLUS)
@@ -73,14 +84,15 @@ func _run() -> void:
 		hud._update_snapshot()
 		_expect(hud.zoom_index == 1 and hud.range_m == Profile.for_phase(phase)["radius_m"], "Phase did not reset to its wider default.")
 	_expect(state.current_phase == 0 and state.campaign.export_state() == future, "Map preview enabled an unimplemented phase.")
+	hud._timer = 0.12
 	paused = true
 	hud._process(1.0)
 	var samples_before: int = hud.terrain.samples_total
 	await _key(KEY_MINUS)
 	_expect(not hud.visible and hud.terrain.samples_total == samples_before, "Paused map remained active.")
 	paused = false
-	hud._process(1.0)
-	_expect(hud.visible, "Map did not return after pause.")
+	hud._process(1.0 / 120.0)
+	_expect(hud.visible and hud._atlas_button.is_visible_in_tree(), "Map did not return on the first live frame after pause.")
 	# Measure the taller tribal controls at compact resolutions as well.
 	hud._camera_controls.show()
 	hud._timer = 1000.0
@@ -91,6 +103,33 @@ func _run() -> void:
 		var rect := Rect2(hud._panel.get_global_transform_with_canvas().origin, hud._panel.size * hud.transform.get_scale())
 		_expect(Rect2(Vector2.ZERO, Vector2(dimensions)).encloses(rect), "Map escaped screen at " + str(dimensions))
 		_expect(hud._map.size.x >= 150, "Map is unreadably small.")
+		_expect(hud._scale_label.size.x >= hud._scale_label.get_minimum_size().x and
+			hud._scale_label.autowrap_mode == TextServer.AUTOWRAP_OFF, "The map distance broke across rows.")
+		_expect(not hud._scale_label.get_global_rect().intersects(hud._atlas_button.get_global_rect()), "Atlas covers distance text.")
+	var display: Node = root.get_node("DisplaySettings")
+	var original_scale: float = display.ui_scale
+	for factor in [1.25, 1.50]:
+		display.ui_scale = factor
+		hud._layout()
+		await _frames(5)
+		hud._fit_atlas_button()
+		var action: Button = hud._atlas_button
+		var text_width := action.get_theme_font("font").get_string_size(action.text, HORIZONTAL_ALIGNMENT_LEFT, -1, action.get_theme_font_size("font_size")).x
+		var pad := action.get_theme_stylebox("normal").get_minimum_size().x + (20 if action.icon != null else 0)
+		_expect(action.text.begins_with(action.tr("HUD_MAP")) and text_width + pad <= action.size.x + 1 and
+				action.tooltip_text.contains(hud.atlas_window.shortcut_text()), "Atlas title or binding lost on a compact screen.")
+		var marker := preload("res://ui/home_group/companion_markers.gd").new()
+		marker.size = Vector2(800, 900)
+		HUD.Layout.marker_obstacles(hud, marker._used)
+		var map_bounds := HUD.Layout.physical_rect(hud._panel)
+		_expect(map_bounds in marker._used, "Minimap is not reserved for nameplates.")
+		var plate := marker._placement(Vector2(map_bounds.get_center().x, map_bounds.position.y + 21.0), Vector2(121, 32))
+		_expect(plate.has_area() and not plate.intersects(map_bounds), "Minimap covers a companion's name.")
+		_expect(not marker._placement(map_bounds.get_center(), Vector2(121, 32)).has_area(), "Marker detached from an obscured companion.")
+		marker.free()
+	display.ui_scale = original_scale
+	hud._layout()
+	await _frames(3)
 	# Source reload: the map has no parallel save file. Markers come back from
 	# the same body-owned record, while phase and cache are derived afresh.
 	_expect(state.campaign.export_state() == original, "Map wrote to campaign state.")
@@ -160,11 +199,23 @@ func _test_raster() -> void:
 	var raster := Raster.new()
 	raster.request(Vector2.ZERO, 64, _sample_offset)
 	var attempts: int = 0
+	while raster.samples_total < 64 and attempts < 64:
+		raster.step_work()
+		attempts += 1
+	_expect(raster._cache.size() == raster.samples_total and not raster.completed, "Coarse preview polluted the exact cache.")
+	_expect(raster.image.get_pixel(0, 0) == Color("3c8195") and raster.image.get_pixel(47, 47) == Color("6e865e"), "Preview did not cover both edges.")
 	while not raster.completed and attempts < 500:
 		raster.step_work()
 		_expect(raster.last_samples <= Raster.MAX_SAMPLES, "Exceeded per-frame sample budget.")
 		attempts += 1
 	_expect(raster.completed and sample_calls == Raster.GRID * Raster.GRID, "Raster coverage incomplete.")
+	var moving := Raster.new()
+	moving.request(Vector2.ZERO, 64, _sample_offset)
+	for i in 64:
+		if moving.samples_total >= 64: break
+		moving.step_work()
+	moving.request(Vector2(moving.cell * 1.1, 0), 64, _sample_offset)
+	_expect(moving.image.get_pixel(0, 0) == Color("3c8195") and moving.image.get_pixel(47, 0) == Raster.UNKNOWN, "Moving preview lost overlap or revealed new cells.")
 	var count: int = sample_calls
 	raster.request(Vector2(0.01, 0.01), 64, _sample_offset)
 	raster.step_work()
@@ -210,6 +261,19 @@ func _sample_offset(offset: Vector2) -> Color:
 
 func _sample_address(address: Dictionary) -> Color:
 	return Color("3c8195") if float(address.position[0]) < 0 else Color("6e865e")
+
+func _click(button: Button) -> void:
+	var position := button.get_global_transform_with_canvas() * (button.size * 0.5)
+	var motion := InputEventMouseMotion.new()
+	motion.position = position
+	root.push_input(motion, true)
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = position
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = pressed
+		root.push_input(click, true)
+	await _frames(2)
 
 func _key(code: int) -> void:
 	for pressed in [true, false]:

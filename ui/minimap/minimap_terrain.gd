@@ -20,6 +20,10 @@ var _cache_order: Array[Vector3i] = []
 var _eviction_cursor: int = 0
 var _queue: Array[Vector2i] = []
 var _cursor: int = 0
+const PREVIEW_BLOCK := 6
+var _pixel_order: Array[Vector2i] = []
+var _preview_count := 0
+var _coarse := false
 var _key: Vector3i = Vector3i(2147483647, 0, 0)
 var samples_total: int = 0
 var last_samples: int = 0
@@ -33,6 +37,20 @@ func _init(grid_size: int = GRID) -> void:
 	image = Image.create(resolution, resolution, false, Image.FORMAT_RGBA8)
 	image.fill(UNKNOWN)
 	texture = ImageTexture.create_from_image(image)
+	# Prepare traversal once. Re-sorting every missing pixel on the main
+	# thread used to bypass the sampling budget on a pan or a zoom.
+	var rings: Array[Array] = []
+	for i in range(resolution + 1): rings.append([])
+	for y in range(resolution):
+		for x in range(resolution):
+			var pixel := Vector2i(x, y)
+			if resolution == GRID and x % PREVIEW_BLOCK == PREVIEW_BLOCK / 2 and y % PREVIEW_BLOCK == PREVIEW_BLOCK / 2:
+				_pixel_order.append(pixel)
+				continue
+			var radius_px := roundi((Vector2(pixel) - Vector2.ONE * (resolution - 1) * 0.5).length())
+			rings[radius_px].append(pixel)
+	_preview_count = _pixel_order.size()
+	for ring in rings: _pixel_order.append_array(ring)
 
 func reset() -> void:
 	_cache.clear()
@@ -54,22 +72,29 @@ func request(position: Vector2, extent: float, sample: Callable) -> void:
 	var snapped := Vector2i((position / step).floor())
 	var request_key := Vector3i(snapped.x, snapped.y, roundi(extent * 100.0))
 	if _key == request_key: return
+	# Carry unfinished preview pixels to the same world location when the
+	# player crosses a grid line. Cached real samples always win below.
+	var reuse := not completed and _key.z == request_key.z and resolution == GRID
+	if reuse:
+		var shift := Vector2i(_key.x - snapped.x, _key.y - snapped.y)
+		var previous := image.duplicate()
+		image.fill(UNKNOWN)
+		image.blit_rect(previous, Rect2i(Vector2i.ZERO, image.get_size()), shift)
+	else:
+		image.fill(UNKNOWN)
 	_key = request_key
 	radius = extent
 	cell = step
 	center = Vector2(snapped) * cell
 	_queue.clear()
 	_cursor = 0
-	for y in range(resolution):
-		for x in range(resolution):
-			var pixel := Vector2i(x, y)
-			var key: Vector3i = _pixel_key(pixel)
-			if _cache.has(key): image.set_pixel(x, y, _cache[key])
-			else:
-				image.set_pixel(x, y, UNKNOWN)
-				_queue.append(pixel)
-	_queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		return (Vector2(a) - Vector2.ONE * resolution * 0.5).length_squared() < (Vector2(b) - Vector2.ONE * resolution * 0.5).length_squared())
+	for pixel in _pixel_order:
+		var key: Vector3i = _pixel_key(pixel)
+		if _cache.has(key): image.set_pixelv(pixel, _cache[key])
+		else: _queue.append(pixel)
+	# Only approximate a completely new viewport. A pan must never overwrite
+	# detailed cached samples. Only real full-resolution samples enter cache.
+	_coarse = _queue.size() == resolution * resolution
 	completed = _queue.is_empty()
 	texture.update(image)
 	revision += 1
@@ -93,7 +118,11 @@ func step_work() -> void:
 		else:
 			_cache_order.append(_pixel_key(pixel))
 		_cache[_pixel_key(pixel)] = color
-		image.set_pixelv(pixel, color)
+		if _coarse and _cursor <= _preview_count:
+			var corner := pixel - Vector2i.ONE * (PREVIEW_BLOCK / 2)
+			image.fill_rect(Rect2i(corner, Vector2i.ONE * PREVIEW_BLOCK), color)
+		else:
+			image.set_pixelv(pixel, color)
 		last_samples += 1
 		samples_total += 1
 		if Time.get_ticks_usec() - started >= BUDGET_USEC: break

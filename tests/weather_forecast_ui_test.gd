@@ -57,6 +57,11 @@ func _run() -> void:
 	_expect(panel._segments.size() == 4 and absf(panel._day_bar.value - Atmosphere.day_progress(580.0) * 100.0) < 0.05,
 		"Day/weather timeline does not read the supplied campaign snapshot.")
 	_expect(not panel._warning.visible, "Normal forecast displayed a storm warning.")
+	_expect(not panel._rows[0].visible and panel._panel.size.y < 90, "Calm weather occupies the full forecast.")
+	panel._toggle.pressed.emit()
+	_expect(panel._rows[2].visible, "Full forecast not reachable from the clock.")
+	panel._toggle.pressed.emit()
+	_expect(not panel._rows[0].visible, "Forecast did not collapse.")
 	for entry: Dictionary in values:
 		_expect(not entry.get("preview", true) and entry.get("hazard_kind", "missing") == "none",
 			"The normal forecast lost its source/benign hazard metadata.")
@@ -94,6 +99,9 @@ func _run() -> void:
 		panel.present(weather, coming, player)
 		_expect(panel._warning.visible and ("Sturm naht" if language == "de" else "Storm approaching") in panel._warning.text,
 			"The future-source storm presentation port has no visible warning.")
+		_expect(panel._rows[2].visible, "Storm did not reveal the forecast.")
+		panel._toggle.pressed.emit()
+		_expect(panel._warning.visible and not panel._rows[0].visible, "Closing details hid a weather warning.")
 		coming[1].preview = true
 		panel.present(weather, coming, player)
 		_expect(not panel._warning.visible, "A diagnostic forecast entry manufactured a normal storm warning.")

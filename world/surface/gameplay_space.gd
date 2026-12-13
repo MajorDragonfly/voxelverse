@@ -93,8 +93,18 @@ static func sample(node: Node, point: Vector3) -> Dictionary:
 	return {"height": height, "altitude": point.y, "water_level": water, "water": water > height}
 
 static func dry(node: Node, point: Vector3, clearance: float = 0.18) -> bool:
-	var value: Dictionary = sample(node, point)
-	return float(value.water_level) < float(value.altitude) - clearance
+	var surface: RefCounted = adapter(node)
+	if surface == null:
+		var generator := node.get_node("/root/WorldGenerator")
+		return generator.get_water_level(point.x, point.z) < point.y - clearance
+	var place: Dictionary = address(node, point)
+	var level: float
+	if surface.terrain.surface.has_method("water_level_precise"):
+		var direction: Array = Cube.direction(place.face, place.u, place.v)
+		level = surface.terrain.surface.water_level_precise(direction)
+	else:
+		level = float(surface.sample(place).get("water_level", 0.0))
+	return level < float(place.height) - clearance
 
 static func ground_ready(node: Node, point: Vector3) -> bool:
 	var surface: RefCounted = adapter(node)

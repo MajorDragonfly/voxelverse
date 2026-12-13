@@ -39,7 +39,10 @@ static func compare(current: Dictionary, candidate: Dictionary) -> String:
 	var lines: Array[String] = []
 	if before.body != after.body:
 		lines.append(Text.text("BP_CHANGE_BODY"))
-		lines.append(Text.format_text("BP_BODY_DIMENSIONS", {"before": _dimensions(current), "after": _dimensions(candidate)}))
+		var old_size := _dimensions(current)
+		var new_size := _dimensions(candidate)
+		if old_size != new_size:
+			lines.append(Text.format_text("BP_BODY_DIMENSIONS", {"before": old_size, "after": new_size}))
 	var old_parts: Dictionary = _counts(before.parts)
 	var new_parts: Dictionary = _counts(after.parts)
 	var ids: Array = old_parts.keys()

@@ -8,6 +8,9 @@ const Atmosphere = preload("res://world/visuals/atmosphere/campaign_atmosphere.g
 
 var _panel: PanelContainer
 var _title: Label
+var _toggle: Button
+var _expanded := false
+var _danger := false
 var _day: Label
 var _day_bar: ProgressBar
 var _segments: Array[ColorRect] = []
@@ -29,13 +32,7 @@ func _ready() -> void:
 	_panel.name = "ForecastPanel"
 	_panel.theme = Design.theme()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(Design.INK, 0.94)
-	style.border_color = Design.EDGE
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(3)
-	style.set_content_margin_all(9)
-	_panel.add_theme_stylebox_override("panel", style)
+	_panel.add_theme_stylebox_override("panel", Layout.surface())
 	add_child(_panel)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "ForecastScroll"
@@ -54,17 +51,33 @@ func _ready() -> void:
 	_title.add_theme_font_size_override("font_size", 15)
 	_title.add_theme_color_override("font_color", Design.ACCENT)
 	column.add_child(_title)
+	var clock_row := HBoxContainer.new()
+	clock_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(clock_row)
+	clock_row.add_theme_constant_override("separation", 7)
+	clock_row.add_child(preload("res://ui/design/game_symbols.gd").view("sun", 21, Color("ffd481")))
 	_day = Label.new()
+	_day.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_day.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_day.name = "DayClock"
 	_day.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_day.add_theme_font_size_override("font_size", 14)
 	_day.add_theme_color_override("font_color", Design.TEXT)
-	column.add_child(_day)
+	clock_row.add_child(_day)
+	_toggle = Button.new()
+	_toggle.name = "ToggleForecast"
+	Layout.action(_toggle, 25, 13)
+	_toggle.custom_minimum_size.x = 28
+	_toggle.pressed.connect(func() -> void:
+		_expanded = not _expanded
+		_scroll.scroll_vertical = 0
+		_refresh())
+	clock_row.add_child(_toggle)
 	_day_bar = ProgressBar.new()
 	_day_bar.name = "DayProgress"
 	_day_bar.show_percentage = false
 	_day_bar.step = 0.0
-	_day_bar.custom_minimum_size.y = 9
+	_day_bar.custom_minimum_size.y = 4
 	_day_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var night := StyleBoxFlat.new()
 	night.bg_color = Design.INK
@@ -81,7 +94,7 @@ func _ready() -> void:
 	for index in range(4):
 		var segment := ColorRect.new()
 		segment.name = "WeatherSegment%d" % index
-		segment.custom_minimum_size = Vector2(32, 9)
+		segment.custom_minimum_size = Vector2(22, 4)
 		segment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		strip.add_child(segment)
@@ -182,15 +195,28 @@ func _refresh() -> void:
 		if _exposure.text == key: _exposure.text = Text.text("WEATHER_FORECAST_SANDSTORM") + " · " + Text.text("WEATHER_STORM_PHASE_" + str(_snapshot.storm_phase).to_upper())
 	var screen: Vector2 = Layout.screen_size(self)
 	# The full-width rows keep their enlarged font in a short window too.
-	var width: float = minf(292.0, screen.x - 32.0)
-	var placement := Rect2(Vector2(screen.x - width - 16.0, 16.0), Vector2(width, 164.0 if _warning.visible else 143.0))
+	# Warnings themselves always stay visible. Reveal the forecast once at
+	# the onset, without forcing a manually closed list back open every frame.
+	var danger := _warning.visible or _exposure.visible
+	if danger != _danger:
+		_danger = danger
+		_expanded = danger
+	var detailed := _expanded
+	_title.visible = detailed
+	_toggle.tooltip_text = _title.text
+	_toggle.text = "−" if _expanded else "+"
+	for label: Label in _rows: label.visible = detailed
+	var width: float = minf(292.0 if detailed or danger else maxf(204.0, _day.get_parent().get_combined_minimum_size().x + 22.0), screen.x - 32.0)
+	var placement := Rect2(Vector2(screen.x - width - 16.0, 16.0), Vector2(width, 143.0 if detailed else 55.0))
 	Layout.scale_fonts(_panel, Layout.text_scale(self))
 	placement = avoid_tribe_controls(self, placement)
 	# The scroll viewport owns the finite right-hand stack. Long translated
 	# warning/exposure text stays reachable without moving behind village orders.
 	Layout.place(_panel, placement)
 	var chrome: float = _panel.get_theme_stylebox("panel").get_minimum_size().y
-	var natural_height: float = maxf(placement.size.y, _content.get_combined_minimum_size().y + chrome)
+	# Rounding the scaled panel can steal a pixel from the column, leaving
+	# a spurious scrollbar by the clock even with every row already in view.
+	var natural_height: float = maxf(placement.size.y, ceilf(_content.get_combined_minimum_size().y + chrome) + 2.0)
 	var panel_minimum: float = _panel.get_combined_minimum_size().y
 	var whole_control: float = 0.0
 	for control: Control in _content.get_children():
