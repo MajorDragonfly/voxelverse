@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 459,
+  "revision": 460,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 310,
       "checkpoint": "PR #313 · Korrektur für HUD rechts unten nach Sprachwechsel (2 px bei 800 × 600, 150 %), Kartenbeschriftung und Position der Namensschilder. Echtes Rendern und Laden am Vorgänger, neue Kartenfälle für 125 % und 150 % grün.",
       "blocker": null,
-      "updated_at": "2026-12-12T23:50:52.593Z",
+      "updated_at": "2026-12-13T00:09:40.045Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6502,14 +6502,20 @@
         "branch": "feature/pt12-weltbild-20261212",
         "status": "in_progress",
         "previous_next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
-        "updated_at": "2026-12-12T23:50:52.593Z",
-        "head_sha": "8c861dbda21a857c888fa9b293e214c0ea512742",
-        "tree_sha": "8bc1a9644e1e7d320659d07432c31125f964b6d8",
-        "checkpoint": "PR #313 · Korrektur für HUD rechts unten nach Sprachwechsel (2 px bei 800 × 600, 150 %), Kartenbeschriftung und Position der Namensschilder. Echtes Rendern und Laden am Vorgänger, neue Kartenfälle für 125 % und 150 % grün.",
-        "next_step": "Godot 4.6.3, r32_14_hud_world_test mit 36 Fällen am korrigierten Stand und Bedienabläufe prüfen. Offizielle Prüfungen von #312 und #313 auswerten. #310 und Diagnosezweig erhalten.",
+        "updated_at": "2026-12-13T00:09:40.045Z",
+        "head_sha": "2904d70948f00689661100cc4000c3c03e98dc14",
+        "tree_sha": "6c2cb9866d5e21d889a8bb57caa074d0fbda420c",
+        "checkpoint": "PR #313 · 36/36 HUD-Szenen mit Textbreite, erste Holzlieferung, Editor-Vorlagen. Echter Schlosstest mit Kletterarmen und Gegenprobe. Gerenderte 3D-Vorschau, 145 Prüfungen und 9 Bilder bestanden. Abschlussmessung und Prüfung des Editors laufen.",
+        "next_step": "Messung mit automatischen Sicherungen, Editor und Vorlagen testen. Offizielle Prüfungen von #312 und #313 auswerten. #310 und Diagnosezweig erhalten.",
         "pr": 313,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/313",
-        "validation_links": []
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044035926",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044035968",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044036238",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044036014"
+        ],
+        "local_commit": "35cdb4a106b35f3bd9e5c37553ea327de19b67b2"
       }
     }
   ],
@@ -6565,7 +6571,7 @@
     "resume_on_new_request": true,
     "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
     "last_handoff_at": "2026-12-12T22:45:06.012Z",
-    "updated_at": "2026-12-12T23:50:52.952Z",
+    "updated_at": "2026-12-13T00:09:40.867Z",
     "last_projection_revision": 453,
     "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
     "last_projection_at": "2026-12-12T22:45:19.073Z",
@@ -6580,7 +6586,7 @@
       "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen."
     }
   },
-  "updated_at": "2026-12-12T23:50:52.952Z",
+  "updated_at": "2026-12-13T00:09:40.867Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
