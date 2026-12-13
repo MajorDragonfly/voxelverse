@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 539,
+  "revision": 540,
   "paused": false,
-  "intake_since_utc": "2026-12-13T22:10:37.931Z",
+  "intake_since_utc": "2026-12-13T22:46:38.923Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m7-gebaeudewerkstatt-20261213",
+      "status": "in_progress",
+      "branch": "feature/m7-m8-epochenpfad-20261213",
       "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-      "head_sha": "5bd59845e44302db09ac04b14e382e013727cd72",
-      "pr": 322,
-      "checkpoint": "Gebäudeeditor #322 auf 5bd59845 veröffentlicht. Je 2 neue Vorlagen für 8 Nutzungsarten, 3 Originale erhalten. Freies Setzen von Einzelblöcken aus 8 Materialien in 3 Größen, Auswahl und Ziehen im Modell, Leerstart, Mindestteile, Kopien- und Speicherschutz. 13 gezielte Godot-Tests und native Bauwerkstatt mit 240 Einzelprüfungen erfolgreich. Gemeinsame Prüfung mit #320 und #321 erfolgreich. Gesamtintegration und Referenz-PC offen.",
+      "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+      "pr": null,
+      "checkpoint": "Anschluss nach der Bauwerkstatt, reale Übergänge und Voraussetzungen prüfen.",
       "blocker": null,
-      "updated_at": "2026-12-13T22:40:21.545Z",
+      "updated_at": "2026-12-13T22:46:55.427Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Vor neuem Epochenfortschritt den Gebäudeauftrag bis zur Übernahme führen. #320 nach erfolgreichem Neulauf und vier aktuellen Gates samt Reviews prüfen und übernehmen. #321 danach ohne Force mit main aktualisieren und nach Freigabe übernehmen, dann #322 auf den aktuellen Hauptzweig bringen. Alle vier Gates, offene Reviews und gemeinsamen Tree für den jeweiligen Stand prüfen. Lokal kombinierter Tree 29bca484 für die drei Pakete. Keine vorgezogene Phasenfreigabe.",
+      "next_step": "Epochenwege und Technologie-Fortschritt mit dem produktiven Spielstand verbinden.",
       "stage_test_case": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
       "stage_testcase": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
       "common_integration": {
@@ -7765,6 +7765,20 @@
         },
         "combined_evidence_path": "history/USER-0007/m7-bau-5bd59845/combined.json",
         "limits": "Verwendung im Editor und Designregister. Keine Zuweisung an reale begehbare Dorfhäuser oder Produktionsaufträge. Die Mindestteile werden auf Vorhandensein geprüft."
+      },
+      "epoch_path": {
+        "id": "M7-M8-EPO-01",
+        "source_comment_id": 7681946700,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7681946700",
+        "goal": "Stamm, Antike/Mittelalter und Neuzeit über sichtbare Forschung und bewusste Epochenwechsel verbinden.",
+        "acceptance": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
+        "branch": "feature/m7-m8-epochenpfad-20261213",
+        "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "updated_at": "2026-12-13T22:46:55.427Z",
+        "status": "in_progress",
+        "checkpoint": "Anschluss nach der Bauwerkstatt, reale Übergänge und Voraussetzungen prüfen."
       }
     }
   ],
@@ -7816,16 +7830,16 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "m7-epo-2eac434e-a0b3-4c7c-b5e6-3a4c1e597b3b",
     "last_handoff_at": "2026-12-13T22:40:21.545Z",
-    "updated_at": "2026-12-13T22:40:37.686Z",
+    "updated_at": "2026-12-13T22:46:56.669Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-13T22:10:37.931Z",
+      "started": "2026-12-13T22:46:38.923Z",
       "pages": 1,
       "changed": 3,
       "eligible": 1
@@ -7929,7 +7943,7 @@
       }
     }
   },
-  "updated_at": "2026-12-13T22:40:37.686Z",
+  "updated_at": "2026-12-13T22:46:56.669Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
