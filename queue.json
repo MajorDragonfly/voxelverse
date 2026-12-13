@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 481,
+  "revision": 482,
   "paused": false,
   "intake_since_utc": "2026-12-13T10:33:39.104Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "PR #315, 068ec8f. Änderung und Bildvergleich geprüft. Am gleichen Ort fehlen jetzt 0/8 statt 3/8 Modelle. In 50 neuen Regionen 34 statt 48 Nester, alle 24 Nester aus dem Altstand erhalten. Zehn automatische Sicherungen und acht lokale Tests grün. Dashboard erfolgreich. Weitere drei Pflichtprüfungen laufen. Der gesonderte Project-live-Status startete wie zuvor bei #314 ohne Jobs nicht.",
+      "checkpoint": "PR #315, neuer Head f17f4cd. Das Eierspezies-Szenario auf 068ec8f lokal reproduziert. Räumliche Einstufung nur für aktive 3D-Paare, Fokusschutz bei einfachen und abgelösten Einträgen. Neun lokale Godot-Tests plus Quellenvertrag und Integrität grün. Auf #310 ist der Pflug in einer Bodenstufe stecken geblieben. Separater Arbeitsstand mit main b1aaeeb und unverändertem Serienauftrag ea9febd.",
       "blocker": null,
-      "updated_at": "2026-12-13T10:33:51.650Z",
+      "updated_at": "2026-12-13T10:38:20.546Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Fehler im Eierspezies-Vertrag aus Lauf 49096457001 an #315 reproduzieren und korrigieren. Pflugtest aus #310 für M8 getrennt einordnen.",
+      "next_step": "An #315 die neuen vier Gates prüfen. Innerhalb derselben Aufgabe den unabhängigen Feldtest aus #310 mit realem Hindernisfall und echter Arbeitskette absichern. Keine Bodenarbeit ohne bestätigten Bodenkontakt.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6731,19 +6731,19 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "in_progress",
-        "updated_at": "2026-12-13T10:14:51.996Z",
+        "updated_at": "2026-12-13T10:38:20.546Z",
         "pr": 315,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/315",
-        "head_sha": "068ec8f9ebd66d29ea0f7f8f26c076a4ff540ae5",
-        "local_commit": "40137cd1ce782fa88106fbc5d1778082cbed44dd",
-        "tree_sha": "31b1c2d90aa87a3ad640ec95c1998745786fc476",
-        "checkpoint": "PR #315, 068ec8f. Änderung und Bildvergleich geprüft. Am gleichen Ort fehlen jetzt 0/8 statt 3/8 Modelle. In 50 neuen Regionen 34 statt 48 Nester, alle 24 Nester aus dem Altstand erhalten. Zehn automatische Sicherungen und acht lokale Tests grün. Dashboard erfolgreich. Weitere drei Pflichtprüfungen laufen. Der gesonderte Project-live-Status startete wie zuvor bei #314 ohne Jobs nicht.",
-        "next_step": "Fehler im Eierspezies-Vertrag aus Lauf 49096457001 an #315 reproduzieren und korrigieren. Pflugtest aus #310 für M8 getrennt einordnen.",
+        "head_sha": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
+        "local_commit": "ce879f16c3bb433765144be18cfd8557207fc7a0",
+        "tree_sha": "7aaf2f44a46138947690af4817ce2d2f55a3037e",
+        "checkpoint": "PR #315, neuer Head f17f4cd. Das Eierspezies-Szenario auf 068ec8f lokal reproduziert. Räumliche Einstufung nur für aktive 3D-Paare, Fokusschutz bei einfachen und abgelösten Einträgen. Neun lokale Godot-Tests plus Quellenvertrag und Integrität grün. Auf #310 ist der Pflug in einer Bodenstufe stecken geblieben. Separater Arbeitsstand mit main b1aaeeb und unverändertem Serienauftrag ea9febd.",
+        "next_step": "An #315 die neuen vier Gates prüfen. Innerhalb derselben Aufgabe den unabhängigen Feldtest aus #310 mit realem Hindernisfall und echter Arbeitskette absichern. Keine Bodenarbeit ohne bestätigten Bodenkontakt.",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096456942",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096456977",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096457015",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096457001"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49099279890",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49099279846",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49099279831",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49099279825"
         ],
         "measurements": {
           "seed": 15838,
@@ -6889,6 +6889,15 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096456793",
           "conclusion": "startup_failure",
           "same_before": 49094686291
+        },
+        "ci_correction": {
+          "source": "068ec8f9ebd66d29ea0f7f8f26c076a4ff540ae5",
+          "failure_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096457001/job/151024687349",
+          "observed": "egg_species_contract_test / capacity_check / Node to Node3D",
+          "fixed": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
+          "command": "python3 -u tools/validate_godot.py --godot \"/workspace/scratch/7ac4ebc38933/engine/godot\" --output ../ei-nachher --skip-import --skip-main --tests egg_species_contract_test living_creatures_world_test surface_population_budget_test wildlife_colony_test nest_discovery_test scan_circle_test population_register_test background_save_test wildlife_spawn_budget_test",
+          "passed": 9,
+          "tree": "7aaf2f44a46138947690af4817ce2d2f55a3037e"
         }
       }
     }
@@ -6945,7 +6954,7 @@
     "resume_on_new_request": true,
     "owner": "pt14-ci-b97f90eb-f1c3-4de4-b84f-73a8fe721e09",
     "last_handoff_at": "2026-12-13T10:14:51.996Z",
-    "updated_at": "2026-12-13T10:33:51.650Z",
+    "updated_at": "2026-12-13T10:38:21.098Z",
     "last_projection_revision": 479,
     "last_projection_head": "b8945d292ac617d7d7c309979eea61adf69cde20",
     "last_projection_at": "2026-12-13T10:15:03.263Z",
@@ -6960,7 +6969,7 @@
       "next_step": "Zuerst #315 auf 068ec8f prüfen. Die vier offiziellen Gates einschließlich vollständiger Godot-Tests, Render und Exporte am aktuellen Stand abnehmen. Bei Fehlern gezielt korrigieren. Erst nach geprüften Reviews, Branch-Aktualität und identischem Merge-Tree übernehmen und verifizieren. Danach USER-0007 mit #310 und M8 am gesicherten Stand fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T10:33:51.650Z",
+  "updated_at": "2026-12-13T10:38:21.098Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
