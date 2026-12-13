@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 522,
+  "revision": 523,
   "paused": false,
   "intake_since_utc": "2026-12-13T20:40:36.474Z",
   "next_task_number": 8,
@@ -7639,12 +7639,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "m8-orte-2f2e040e-6077-426f-a4de-c8d00f2d73f8",
+    "owner": null,
     "last_handoff_at": "2026-12-13T21:09:18.329Z",
-    "updated_at": "2026-12-13T21:09:18.854Z",
-    "last_projection_revision": 511,
-    "last_projection_head": "0a12601e28d2828c28827dd2fff1fbb1b1510774",
-    "last_projection_at": "2026-12-13T13:41:54.967Z",
+    "updated_at": "2026-12-13T21:09:50.305Z",
+    "last_projection_revision": 522,
+    "last_projection_head": "2472133c4c0bd3bb8f81da259330671a979d2de9",
+    "last_projection_at": "2026-12-13T21:09:50.304Z",
     "last_intake": {
       "started": "2026-12-13T20:40:36.474Z",
       "pages": 1,
@@ -7701,7 +7701,7 @@
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png"
     }
   },
-  "updated_at": "2026-12-13T21:09:18.854Z",
+  "updated_at": "2026-12-13T21:09:50.305Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
