@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 512,
+  "revision": 513,
   "paused": false,
-  "intake_since_utc": "2026-12-13T12:56:28.059Z",
+  "intake_since_utc": "2026-12-13T15:07:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -7331,18 +7331,18 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "queue-run-20261213T150757Z-7d759749-1db2-4eca-94f8-07cc3dfec7dc",
     "last_handoff_at": "2026-12-13T13:41:24.552Z",
-    "updated_at": "2026-12-13T13:41:54.968Z",
+    "updated_at": "2026-12-13T15:09:25.009Z",
     "last_projection_revision": 511,
     "last_projection_head": "0a12601e28d2828c28827dd2fff1fbb1b1510774",
     "last_projection_at": "2026-12-13T13:41:54.967Z",
     "last_intake": {
-      "started": "2026-12-13T12:56:28.059Z",
+      "started": "2026-12-13T15:07:00.000Z",
       "pages": 1,
-      "changed": 1,
+      "changed": 2,
       "eligible": 0
     },
     "handoff": {
@@ -7374,7 +7374,7 @@
       "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
     }
   },
-  "updated_at": "2026-12-13T13:41:54.968Z",
+  "updated_at": "2026-12-13T15:09:25.009Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
