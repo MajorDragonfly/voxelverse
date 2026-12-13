@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 528,
+  "revision": 529,
   "paused": false,
   "intake_since_utc": "2026-12-13T21:27:53.301Z",
   "next_task_number": 8,
@@ -7601,14 +7601,15 @@
         "scope": "Uferbund, Warenübergabe und Abkommen, Stammesmenü, Marktmodell, Sprachkatalog und Tests. Gestapelt auf #319. #320 bleibt eigener Auftragsteil.",
         "acceptance": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
         "snapshot": "M8-RAT-01-20261213T2128",
-        "updated_at": "2026-12-13T21:53:32.648Z",
+        "updated_at": "2026-12-13T21:55:36.837Z",
         "phase": "working",
-        "checkpoint": "Flussrat, Botenfokus, Rückruf und Speicherpfad auf dem eigenen Branch. 121 Vertragsprüfungen erfolgreich. Integration mit neuer Regionskarte lokal konfliktfrei. Laufende Prüfungen der Weltszene mit echtem Neustart, Sprachwechsel, Lagerkonkurrenz und Nachbarabläufen.",
+        "checkpoint": "121 Vertragsprüfungen, Warenbewegung und Bündnis in der Kugelkampagne mit echtem Prozessneustart lokal bestanden. Beobachtungen und fünf Ratsansichten abgelegt. Regressionstests und kombinierte Kartenprobe laufen.",
         "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
         "tree_sha": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
         "local_commit": "c90c28089a02673b15e5e1b4155efa5c2a73e986",
         "previous_basis_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
-        "next_step": "Gezielte Godot-Läufe, Bilder und kombinierte Prüfung auswerten. PR gegen main öffnen. #320 ist separat und wird zuerst integriert."
+        "next_step": "Gezielte Godot-Läufe, Bilder und kombinierte Prüfung auswerten. PR gegen main öffnen. #320 ist separat und wird zuerst integriert.",
+        "evidence_path": "history/USER-0007/m8-rat-2315737d"
       }
     }
   ],
@@ -7664,7 +7665,7 @@
     "resume_on_new_request": true,
     "owner": "m8-rat-a57f7f3d-fc82-40cb-b3d8-46d385854dfc",
     "last_handoff_at": "2026-12-13T21:09:18.329Z",
-    "updated_at": "2026-12-13T21:53:32.648Z",
+    "updated_at": "2026-12-13T21:55:36.837Z",
     "last_projection_revision": 522,
     "last_projection_head": "2472133c4c0bd3bb8f81da259330671a979d2de9",
     "last_projection_at": "2026-12-13T21:09:50.304Z",
@@ -7724,7 +7725,7 @@
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png"
     }
   },
-  "updated_at": "2026-12-13T21:53:32.648Z",
+  "updated_at": "2026-12-13T21:55:36.837Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",

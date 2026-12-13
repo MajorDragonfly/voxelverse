@@ -1,0 +1,98 @@
+{
+  "recorded_at": "2026-12-13T21:55:36.837Z",
+  "head": "2315737d5bdbe69640af61ab0506ffc656ee2421",
+  "tree": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
+  "local": "c90c28089a02673b15e5e1b4155efa5c2a73e986",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "system": "Linux, Mesa llvmpipe 25.0.7, Godot Compatibility, Xvfb",
+  "commands": [
+    "python3 tools/validate_godot.py --godot <Godot-4.6.3> --skip-import --skip-main --tests river_council_contract_test river_council_world_test neighbor_barter_contract_test regional_market_world_test neighbor_localization_test tribal_neighbors_contract_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test medieval_phase_handoff_test medieval_storage_technology_test far_simulation_test",
+    "godot --rendering-method gl_compatibility --resolution 1280x800 --windowed --audio-driver Dummy --disable-render-loop --path . --script res://tests/river_council_world_test.gd -- --capture-dir <Ausgabe>"
+  ],
+  "headless_snapshot": {
+    "source": {
+      "available": true,
+      "commit": "c90c28089a02673b15e5e1b4155efa5c2a73e986",
+      "tree": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "fdc6fc6244de703c630424597144810abf456bf326ff4419a1d694d4c423ae73",
+      "source_sha256": "2fd6c284723aefa4bd93746127c38963a9fdb6be6a32452c447ceae17dc7291c",
+      "complete": true,
+      "file_count": 10177,
+      "bytes": 922958319,
+      "bytes_hashed": 922958319,
+      "seconds": 1.488
+    },
+    "completed": false,
+    "passed": null,
+    "godot": null,
+    "checks": [
+      {
+        "name": "source_contracts",
+        "passed": true,
+        "seconds": 0.165,
+        "sha256": "04db5045109728ad21eb60338568bf6e9119be7ac128764450a1c5131a653ed9"
+      },
+      {
+        "name": "river_council_contract_test",
+        "passed": true,
+        "seconds": 2.325,
+        "sha256": "449cb02c5d5e70441ddc8b17e5c43d3d533e9bd4605a82d139a1b77bc7dbcf93"
+      },
+      {
+        "name": "river_council_world_test",
+        "passed": true,
+        "seconds": 105.454,
+        "sha256": "87e5df0d6120c743508238c49f9a0a1cc4f17da2afc9eb4bd5a529be56014cbe"
+      },
+      {
+        "name": "neighbor_barter_contract_test",
+        "passed": true,
+        "seconds": 5.14,
+        "sha256": "a2ebaa2d9d7e48bee9d5bdb5c766a8431a28e29b9d1a1f184ec3c40b6223ee28"
+      }
+    ]
+  },
+  "native": {
+    "exit": 0,
+    "result": "RIVER_COUNCIL_PASSED",
+    "captures": [
+      {
+        "path": "history/USER-0007/m8-rat-2315737d/01-Flussrat.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d9eec5ebc8c2d82a4ff43a288edd97bbc295ce41"
+      },
+      {
+        "path": "history/USER-0007/m8-rat-2315737d/02-Bote.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5fd383c7678e7dbd404eeb2e06bd9efc8afb5541"
+      },
+      {
+        "path": "history/USER-0007/m8-rat-2315737d/03-Abkommen.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18d00289e35368c19c9367c013e3e4d2ddd2cf32"
+      },
+      {
+        "path": "history/USER-0007/m8-rat-2315737d/04-Compact.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e06f6319577a4f2d32c17d38255197dae56941b3"
+      },
+      {
+        "path": "history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b190d2a48dd8757a00abf83aa654efbff5a16ded"
+      }
+    ],
+    "scenes": "Reale Eingaben in der Kugelkampagne mit isoliertem Phasenbeleg und Startvorräten. Hintergrund-3D für Oberflächenaufnahmen abgeschaltet, Miniaturszene nativ gerendert. Neuer Prozess bei der zweiten Rückfahrt, alle drei Fahrten abgeschlossen."
+  },
+  "limits": [
+    "Keine durchgespielte Epoche",
+    "Keine Zielhardware- oder Leistungsfreigabe",
+    "Weitere Regressionstests und CI separat."
+  ]
+}
