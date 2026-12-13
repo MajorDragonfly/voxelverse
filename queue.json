@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 509,
+  "revision": 510,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:56:28.059Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 317,
       "checkpoint": "Wetteranzeige #316 mit 32 Prüfungen in main. #317 auf fa4ff05, anschließend #318 Windkraft und M8-PACT-01 mit Marktstand, Handel in beide Richtungen und Laufwegen der Bewohner.",
       "blocker": null,
-      "updated_at": "2026-12-13T13:36:39.896Z",
+      "updated_at": "2026-12-13T13:40:24.397Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -7179,7 +7179,7 @@
         "basis_sha": "fa4ff05a1e4adbd0cae0685e6bdd7a3a07d4baaf",
         "head_sha": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
         "status": "in_progress",
-        "updated_at": "2026-12-13T13:36:39.896Z",
+        "updated_at": "2026-12-13T13:40:24.397Z",
         "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
         "acceptance": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel.",
         "scope": "Nachbarstaat, Tausch, Darstellung, Nachbarmenü, Übersetzungen und Epochenanforderung. Unabhängig vom Generator auf 163a364. Auf späterem gemeinsamen Stand nochmals abgleichen.",
@@ -7187,9 +7187,9 @@
         "previous_head": "020daa236cf855c79fc7eda2b32ce04fd91a75b4",
         "tree_sha": "59dce6bcb25200e1f28b29cf530222d0a2b8c618",
         "local_commit": "9c3fea1554bf6dad2aec84ac7e009c7f13febd09",
-        "checkpoint": "Helfer kommt am Beerenstrauch vorbei. Ein weiterer Spielstand zeigt einen Bauarbeiter in 0,555 m Reichweite bei 0,45 m Laufziel und 0,75 m erlaubter Arbeitsdistanz. Arbeit und Ankunft nutzen jetzt die gleiche Distanz. Syntax in der Zielwahl korrigiert und beide Skripte geprüft. Zwei neue Testläufe laufen auf sauberem Stand.",
+        "checkpoint": "16 gezielte und 13 gemeinsame Tests bestanden. 115 Einzelprüfungen für den Tausch und Ausweichwege. Beide blockierten Speicherstände sind mit der Korrektur weitergelaufen. Gemeinsamen lokalen Git-Baum anhand der drei GitHub-Stände erneut bestätigt. Vollständige CI offen.",
         "initial_checks": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-oberflaeche --skip-main --tests neighbor_localization_test neighbor_barter_contract_test tribal_neighbors_contract_test localization_test",
-        "next_step": "Abnahme mit dem blockierten Bauarbeiter und dem regulären Ablauf, Spielansichten und PR.",
+        "next_step": "PR auf fa4ff05 eröffnen, danach hinter #317 und #318 einordnen.",
         "intermediate_checks": {
           "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-final --skip-import --skip-main --tests neighbor_barter_contract_test regional_market_world_test neighbor_localization_test tribal_neighbors_contract_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test field_plow_test medieval_phase_handoff_test localization_test settlement_collection_test tribal_economy_current_schema_test development_path_test",
           "passed": 13,
@@ -7201,7 +7201,41 @@
           "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../ufer-final --skip-import --skip-main --tests tribal_neighbors_contract_test neighbor_barter_contract_test village_navigation_budget_test regional_market_world_test home_group_test neighbor_localization_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test field_plow_test medieval_phase_handoff_test localization_test settlement_collection_test tribal_economy_current_schema_test development_path_test weather_forecast_ui_test",
           "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../dorf-final --skip-import --skip-main --tests regional_market_world_test modern_energy_test weather_forecast_ui_test resource_visuals_test hud_layout_test nest_discovery_test neighbor_barter_contract_test localization_test modern_industry_metal_tool_test field_plow_test village_navigation_budget_test tribal_order_latency_test tribal_neighbors_contract_test"
         ],
-        "combined_test_tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a"
+        "combined_test_tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+        "measurement": "history/USER-0007/m8-ufermarkt-42/pruefung.json",
+        "images": [
+          "history/USER-0007/m8-ufermarkt-42/bisher.png",
+          "history/USER-0007/m8-ufermarkt-42/marktpakt.png",
+          "history/USER-0007/m8-ufermarkt-42/marktdach.png",
+          "history/USER-0007/m8-ufermarkt-42/holz.png",
+          "history/USER-0007/m8-ufermarkt-42/nahrung.png",
+          "history/USER-0007/m8-ufermarkt-42/angebot.png",
+          "history/USER-0007/m8-ufermarkt-42/menue.png",
+          "history/USER-0007/m8-ufermarkt-42/english.png",
+          "history/USER-0007/m8-ufermarkt-42/ufer-im-spiel.png",
+          "history/USER-0007/m8-ufermarkt-42/marktdorf.png"
+        ],
+        "local_validation": {
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "checks": 16,
+          "combined": 13,
+          "barter_checks": 115,
+          "clean": true,
+          "report": "history/USER-0007/m8-ufermarkt-42/pruefung.json",
+          "merge_resolution": {
+            "official_heads": [
+              "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
+              "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+              "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e"
+            ],
+            "after_317_and_318_tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+            "sole_conflict": "core/progression/civilization_contract.gd",
+            "patch_from_318": "epochen.patch",
+            "result_file_sha": "14d4ef31bc0ddb0ad01b41573f466e1350956c7b",
+            "resulting_tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+            "scope": "For these exact revisions only. The resolved local tree was independently reconstructed from all three published heads and compared to the locally tested tree."
+          }
+        }
       },
       "checks_observed_at": "2026-12-13T13:36:39.896Z"
     }
@@ -7258,7 +7292,7 @@
     "resume_on_new_request": true,
     "owner": "pt17-b56109cb-0e89-4e4d-8479-eb61711bf6bb",
     "last_handoff_at": "2026-12-13T12:53:20.592Z",
-    "updated_at": "2026-12-13T13:36:39.897Z",
+    "updated_at": "2026-12-13T13:40:24.397Z",
     "last_projection_revision": 501,
     "last_projection_head": "4f5d23f01148295bc94f5e6bb30fee650ad06d54",
     "last_projection_at": "2026-12-13T12:53:56.947Z",
@@ -7285,7 +7319,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-13T13:36:39.897Z",
+  "updated_at": "2026-12-13T13:40:24.397Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",

@@ -1,0 +1,450 @@
+{
+  "task": "USER-0007",
+  "packet": "M8-PACT-01",
+  "as_of": "2026-12-13T13:40:23.360Z",
+  "source": {
+    "sha": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
+    "tree": "59dce6bcb25200e1f28b29cf530222d0a2b8c618",
+    "basis": "fa4ff05a1e4adbd0cae0685e6bdd7a3a07d4baaf",
+    "branch": "feature/m8-uferbund-marktpakt-20261213",
+    "previous": "020daa236cf855c79fc7eda2b32ce04fd91a75b4",
+    "local": "9c3fea1554bf6dad2aec84ac7e009c7f13febd09"
+  },
+  "combined_source": {
+    "sha": "32db9750685e19cfa791c3fd520887ac18d9082c",
+    "tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+    "heads": [
+      "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
+      "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+      "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e"
+    ]
+  },
+  "method": "Isolated Godot 4.6.3 profiles. The $GODOT binary is recorded as godot-4.6.3. All hashes and counts below come from the runner on clean worktrees.",
+  "source_checks": {
+    "diff_check": true,
+    "project_hygiene": true,
+    "combined_localization_messages": 2980,
+    "combined_languages": 2,
+    "decision": "Full CI required. Plan selected 321 of 321 tests. Source results below are scoped and exclude native desktop and target-PC acceptance.",
+    "imports": "Existing Godot 4.6.3 imports in both worktrees, unchanged assets. Source script checks and actual world load after final change."
+  },
+  "barter_assertions": 115,
+  "world_scenario": "Tribal playtest on a real sphere, 1280x800. Starting 18 wood and food each taken out of the village deposits, confirmed phase-2 receipt installed after the three trips. All aid, exchange, build of the shelter, market payment, pickup and delivery through the public systems. Two induced invalid paths verify rollback. The second process loads the normal slot. This does not cover earning the medieval transition in an uninterrupted campaign.",
+  "join": "When #318 and the pact both touch the M8 requirements in core/progression/civilization_contract.gd retain both the energy and the institutions lines as supported and the energy reader. No change to the phase 3 runtime lock.",
+  "readout": {
+    "file": "kombination.gd",
+    "run": "godot-4.6.3 --headless --path <combined-project> --script <absolute-path>/kombination.gd",
+    "scope": "Four independent combinations on a prepared village using completed trips, station markers and the actual energy meter. Injected progress flags cannot stand in for the pact.",
+    "lines": [
+      "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+      "",
+      "M8_GOALS power=false pact=false observed={ \"energy\": false, \"institutions\": false } phase3=false",
+      "M8_GOALS power=false pact=true observed={ \"energy\": false, \"institutions\": true } phase3=false",
+      "M8_GOALS power=true pact=false observed={ \"energy\": true, \"institutions\": false } phase3=false",
+      "M8_GOALS power=true pact=true observed={ \"energy\": true, \"institutions\": true } phase3=false",
+      "M8_COMBINED_READOUT_PASSED",
+      "{\"checks\":90,\"failures\":[],\"passed\":true,\"test\":\"neighbor_barter_contract\"}"
+    ]
+  },
+  "views": {
+    "camera": "Godot on Mesa llvmpipe via a dedicated display at 1280x720. The comparison and menu are isolated model views with prepared stock, a fixed camera, and the game mesh and controls. The number in the last column counts prop children, not GPU draw calls.",
+    "scripts": [
+      "ansicht.gd",
+      "menue.gd"
+    ],
+    "log": [
+      "../ufer-ui2.log:OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "../ufer-ui2.log:UFERBUND_VIEW offer 0 24",
+      "../ufer-ui2.log:UFERBUND_VIEW open 0 1",
+      "../ufer-ui2.log:UFERBUND_VIEW trading 0 1",
+      "../ufer-ui2.log:UFERBUND_VIEW english 0 1",
+      "../ufer-dach.log:OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "../ufer-dach.log:UFERBUND_VIEW front 0 1",
+      "../ufer-dach.log:UFERBUND_VIEW top 0 1",
+      "../ufer-dach.log:UFERBUND_VIEW wood 0 1",
+      "../ufer-dach.log:UFERBUND_VIEW food 0 1",
+      "../ufer-alt.log:OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "../ufer-alt.log:UFERBUND_VIEW front 0 24",
+      "../ufer-alt.log:UFERBUND_VIEW top 0 24",
+      "../ufer-alt.log:UFERBUND_VIEW wood 0 21",
+      "../ufer-alt.log:UFERBUND_VIEW food 0 25"
+    ],
+    "world": {
+      "rendered_tree": "f85444b8975283c6ee0a732f0d138ec309ddfd05",
+      "files": [
+        "ufer-im-spiel.png",
+        "marktdorf.png"
+      ],
+      "script": "aufnahme.gd",
+      "setup": "Actual Uferbund after the fourth exchange on the spherical campaign built by regional_market_world_test. Loaded into a graphical process with a separate framing camera and hidden HUD. Captured before the movement fix. Subsequent changes affect courier movement, builder arrivals, and tests. The stall mesh, props, menu and stock rules are unchanged.",
+      "output": [
+        "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+        "MARKET_ON_SPHERE { \"food\": 4.0, \"wood\": 0.0 } normal=1.0",
+        "SHOT ufer (1280, 720) 0",
+        "SHOT dorf (1280, 720) 0",
+        "SHOT vonoben (1280, 720) 0"
+      ]
+    },
+    "models_source": "d1e7449a51877aab4040bcfd765be9d6171e0c28"
+  },
+  "obstructed_return": {
+    "source": "Isolated spherical campaign. This particular save was captured after delivery of six food and four wood. The helper had left the shelter empty-handed for the origin.",
+    "save_sha256": "2bf8e6f6696c0c20d1fea65931744fc8a2dc1f1aeacf3c456f8b0e312ac66d50",
+    "original_combined_tree": "f85444b8975283c6ee0a732f0d138ec309ddfd05",
+    "before": {
+      "samples": 25,
+      "note": "The first raised body sweep hit BerryBush in all 25 samples. The floor remained valid.",
+      "excerpt": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "",
+        "LOADED true ",
+        "TRACE 0 block=true at=(0.0, 0.0, 0.0) goal=(-3.397837, -4.577675, 0.040172) way=8 next=(-0.119724, -0.136051, -0.959828) safe=false diff=0.18288896977901 hit=BerryBush home=7.25002479553223 ground=true status=Die Bewohner setzen ihre Aufträge fort.",
+        "TRACE 24 block=true at=(0.0, 0.0, 0.0) goal=(-3.397837, -4.577675, 0.040172) way=8 next=(-0.119724, -0.136051, -0.959828) safe=false diff=0.18288896977901 hit=BerryBush home=7.25002479553223 ground=true status=Die Bewohner setzen ihre Aufträge fort."
+      ],
+      "source_tree": "f85444b8975283c6ee0a732f0d138ec309ddfd05"
+    },
+    "after": {
+      "note": "Same input snapshot and regional data. The helper arrived, went idle and the shipment cleared. Probe ran on the final gameplay scripts before the last test-only assertion.",
+      "output": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "",
+        "LOADED true ",
+        "FREE 0 (-3.460844, -4.457505, -0.402576) wait"
+      ],
+      "gameplay_tree": "e3f92f807f1fd7320e685f289cfc42f7dc6113d3"
+    },
+    "tested_limits": "Only the courier on a neighbor route tries the alternative. Candidate endpoints are connected to the nearest or blocked graph sample and within the existing 1.2 m ground and body probe. No graph mutating, teleport, cargo update or credit from the detour."
+  },
+  "workplace": {
+    "note": "A second real saved campaign stalled after the last graph sample. One of the two Uferbund workers had reached 0.55549 m, within the existing 0.75 m building range but outside 0.45 m walking arrival. Movement now uses the model's actual distance. The post-move builder check and both required workers remain in effect. Separate 0.56 m and 0.76 m regression cases.",
+    "slot_sha256": "253e0f26acd2ee0749b60ddfec6eb5a12c3767c15f731b326822db1d586b1af9",
+    "before_tree": "15012893bd4c8df1719ac05f36c1df4955e98746",
+    "after_tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+    "before": [
+      "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+      "",
+      "LOADED true ",
+      "AT_WORK 0.55548876523972 registered=1 work=12.0",
+      "TRACE 0 block=true at=(3.162804, 4.378481, 0.335592) goal=(3.086614, 4.150109, -0.165016) way=0 next=(0.0, 0.0, 0.0) safe=true diff=0.00411986932158 hit=- home=0.55548870563507 ground=true status=Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge."
+    ],
+    "after": [
+      "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+      "",
+      "LOADED true ",
+      "FREE 0 (4.04845, 5.384898, 0.324254) 2"
+    ]
+  },
+  "merge_preview": {
+    "official_heads": [
+      "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
+      "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
+      "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e"
+    ],
+    "after_317_and_318_tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+    "sole_conflict": "core/progression/civilization_contract.gd",
+    "patch_from_318": "epochen.patch",
+    "result_file_sha": "14d4ef31bc0ddb0ad01b41573f466e1350956c7b",
+    "resulting_tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+    "scope": "For these exact revisions only. The resolved local tree was independently reconstructed from all three published heads and compared to the locally tested tree."
+  },
+  "world_test_lines": [
+    "MARKET_WORLD contact (1280, 800) [P: (26.0, 430.0), S: (644.0, 288.0)] [P: (26.0, 560.0), S: (200.0, 31.0)] true",
+    "MARKET_WORLD shelter ready { \"food\": 6, \"wood\": 0 }",
+    "MARKET_WORLD food returned 1",
+    "MARKET_WORLD food returned 2",
+    "MARKET_WORLD food returned 3",
+    "WARNING: Could not commit save: user://missing-market-parent/rejected.json (File not found)",
+    "WARNING: Could not commit save: user://missing-market-parent/rejected.json (File not found)",
+    "MARKET_WORLD restarting with wood in transit",
+    "RIVER_MARKET_PASSED"
+  ],
+  "validation": {
+    "target": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "execution": "headless_source_project",
+      "local_commit": "9c3fea1554bf6dad2aec84ac7e009c7f13febd09",
+      "tree": "59dce6bcb25200e1f28b29cf530222d0a2b8c618",
+      "source_sha256": "b35274a060e78e8c5c8759b42e3ebb54f4779a89c235815b92f7486643146895",
+      "clean": true,
+      "tests": 16,
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.216,
+          "log_sha256": "647d235a86423e3f6fcd5493d262fc53aabf6084324f12e6084fd5084c661764"
+        },
+        {
+          "name": "tribal_neighbors_contract_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.889,
+          "log_sha256": "294cf1d6b960b4243d1b276f90b5fe918cb308c8129a2f7c6c352a6bb3aa8010"
+        },
+        {
+          "name": "neighbor_barter_contract_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.947,
+          "log_sha256": "a2ebaa2d9d7e48bee9d5bdb5c766a8431a28e29b9d1a1f184ec3c40b6223ee28"
+        },
+        {
+          "name": "village_navigation_budget_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.429,
+          "log_sha256": "9a3af774ea93f9ac80d892df273375f8b2fd0ecc7f38d76c96e8fd17ac352178"
+        },
+        {
+          "name": "regional_market_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 100.795,
+          "log_sha256": "299b9ad55e84f1e1354bfd47ebbf0c65418e1f687396aa741dc95ba4b3fd5556"
+        },
+        {
+          "name": "home_group_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 19.048,
+          "log_sha256": "39ffc11e23c26c5b87fa1835cb32f148916facd4bdb9396f2638c715fef22f2a"
+        },
+        {
+          "name": "neighbor_localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.731,
+          "log_sha256": "094a114c7ad114ca1afa9a8afe32a22fb7a80926fb4574ee39c341e523bbb9e5"
+        },
+        {
+          "name": "tribal_neighbors_generated_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 50.109,
+          "log_sha256": "75158bcf4c2bd6dffb0735c88004af47626be454d9a623f068c3bbddb5787ab5"
+        },
+        {
+          "name": "tribal_neighbors_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 42.682,
+          "log_sha256": "38947688f69f8eca78273f917576250dbd44b89b5ec443b105fb04578c086c8f"
+        },
+        {
+          "name": "save_participants_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.782,
+          "log_sha256": "e0fd0bc9ad7ba9a003c40af35574e49b6be1435c24566cf0776ae525ddfa7d36"
+        },
+        {
+          "name": "field_plow_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.213,
+          "log_sha256": "1a39a38f96f1ca26d389290969d31e4cc010ca1665dccf9b0f1fb70481ecec44"
+        },
+        {
+          "name": "medieval_phase_handoff_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.527,
+          "log_sha256": "001141899d7deb46015c5ddd892330d923c394caeee2f4e4dcc082b7f82adfa3"
+        },
+        {
+          "name": "localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.83,
+          "log_sha256": "b22d0435c168c1c52914bbdb75803fb5bb78d4fb80a194c8f5c4d2cd214b0f92"
+        },
+        {
+          "name": "settlement_collection_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.685,
+          "log_sha256": "926b28565769d94a7c416520511545ffdcc85746c814e4f752e68e0e3c02d0de"
+        },
+        {
+          "name": "tribal_economy_current_schema_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.431,
+          "log_sha256": "85718ac9401b38b3a33f3368196d8898bd0267c8deea8035e1226babefbeb46a"
+        },
+        {
+          "name": "development_path_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.393,
+          "log_sha256": "7912012b5842163a7e9fbc7884c5d0a27c4a5c00ddcee67a66e51d34f6fa08b8"
+        },
+        {
+          "name": "weather_forecast_ui_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.975,
+          "log_sha256": "418df57f2bcfb6b582b8f42c8fd27e31f1e846009c03bc1c291dca92a9fbf806"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable"
+        }
+      ],
+      "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../ufer-final --skip-import --skip-main --tests tribal_neighbors_contract_test neighbor_barter_contract_test village_navigation_budget_test regional_market_world_test home_group_test neighbor_localization_test tribal_neighbors_generated_test tribal_neighbors_world_test save_participants_test field_plow_test medieval_phase_handoff_test localization_test settlement_collection_test tribal_economy_current_schema_test development_path_test weather_forecast_ui_test"
+    },
+    "combined": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "execution": "headless_source_project",
+      "local_commit": "32db9750685e19cfa791c3fd520887ac18d9082c",
+      "tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+      "source_sha256": "dc8a5b36fd93e1d8238239f2484bd36c491d1d7d06f9977e02236133d86c2430",
+      "clean": true,
+      "tests": 13,
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.216,
+          "log_sha256": "488598a8b3e91f9559899d37ee749a85d47acfdac84c72963f5eb83bb573c856"
+        },
+        {
+          "name": "regional_market_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 104.699,
+          "log_sha256": "bbe0b0fe9541b8bcc0b7f11ec75490f9283a2099a604e8fc370f1cb9414a30d4"
+        },
+        {
+          "name": "modern_energy_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.928,
+          "log_sha256": "f67ff032e5c74616428c3c586f1a0b0157bc2b591a3b7b7a1ae9eed537f0a055"
+        },
+        {
+          "name": "weather_forecast_ui_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.946,
+          "log_sha256": "418df57f2bcfb6b582b8f42c8fd27e31f1e846009c03bc1c291dca92a9fbf806"
+        },
+        {
+          "name": "resource_visuals_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.509,
+          "log_sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740"
+        },
+        {
+          "name": "hud_layout_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 40.376,
+          "log_sha256": "7de4469b9fb782590372b3f024f43121a089831ba86492e97e2b937321773358"
+        },
+        {
+          "name": "nest_discovery_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.912,
+          "log_sha256": "675da48cabfb22e559273b006e739a9d18d409b09cd08b32063152b367815442"
+        },
+        {
+          "name": "neighbor_barter_contract_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.968,
+          "log_sha256": "a2ebaa2d9d7e48bee9d5bdb5c766a8431a28e29b9d1a1f184ec3c40b6223ee28"
+        },
+        {
+          "name": "localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.28,
+          "log_sha256": "b22d0435c168c1c52914bbdb75803fb5bb78d4fb80a194c8f5c4d2cd214b0f92"
+        },
+        {
+          "name": "modern_industry_metal_tool_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.752,
+          "log_sha256": "fd5cb15bd7866921a0b741f9f8025315b506e4181be9bf2012c7d5aa5f7bbda1"
+        },
+        {
+          "name": "field_plow_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.155,
+          "log_sha256": "1a39a38f96f1ca26d389290969d31e4cc010ca1665dccf9b0f1fb70481ecec44"
+        },
+        {
+          "name": "village_navigation_budget_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.625,
+          "log_sha256": "9a3af774ea93f9ac80d892df273375f8b2fd0ecc7f38d76c96e8fd17ac352178"
+        },
+        {
+          "name": "tribal_order_latency_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 11.318,
+          "log_sha256": "9fbe9c6f5cdb5c97fa41f90eb3dae3d284516a78202d0dd7a634f23ad517465a"
+        },
+        {
+          "name": "tribal_neighbors_contract_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 2.323,
+          "log_sha256": "294cf1d6b960b4243d1b276f90b5fe918cb308c8129a2f7c6c352a6bb3aa8010"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable"
+        }
+      ],
+      "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../dorf-final --skip-import --skip-main --tests regional_market_world_test modern_energy_test weather_forecast_ui_test resource_visuals_test hud_layout_test nest_discovery_test neighbor_barter_contract_test localization_test modern_industry_metal_tool_test field_plow_test village_navigation_budget_test tribal_order_latency_test tribal_neighbors_contract_test"
+    }
+  },
+  "history": "The earlier sphere attempts exposed two blocked paths. Old runs with those obstructions or an interim script parse error are excluded. Both reported runs used clean final trees, new isolated profiles and unchanged imported assets."
+}
