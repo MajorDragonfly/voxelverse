@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 521,
+  "revision": 522,
   "paused": false,
   "intake_since_utc": "2026-12-13T20:40:36.474Z",
   "next_task_number": 8,
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-orte-und-handel-20261213",
       "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
       "head_sha": "004b4e1e9b690836f543afca23138c49580c7920",
       "pr": 320,
       "checkpoint": "Windkraft #318 in main. #319 abgeglichen. Regionalansicht über M → Region mit Gründungsring, Versorgung, Wegpunkten, Kurier und Uferbund umgesetzt. Neun Tests auf dem Zwischenstand, sieben in Kombination mit #319. Abschließend kurze Handelswege neu eingerahmt. Drei gezielte Tests auf dem finalen Baum und beide Oberflächenprüfungen erfolgreich, einschließlich Gegenhandel und Neustart auf kombiniertem Stand.",
       "blocker": null,
-      "updated_at": "2026-12-13T21:08:09.661Z",
+      "updated_at": "2026-12-13T21:09:18.329Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
+      "stage_goal": "Regionale Orte und Verwaltung über die Weltkarte mit sichtbaren Versorgungs- und Handelsverbindungen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873449",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873458",
@@ -1890,9 +1890,9 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "#319 und anschließend #320 erst nach vier aktuellen Pflichtprüfungen, Abgleich mit main und Reviewprüfung integrieren. Neuzeit bleibt an die vollständigen Voraussetzungen und Bestätigung gebunden.",
-      "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
-      "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
+      "next_step": "Zuerst #319 auf d6848e82 mit vier aktuellen offiziellen Gates und Reviews prüfen und nach Freigabe exakt integrieren. Danach #320 mit aktuellem main abgleichen, Vergleich mit Kombinationsbaum 36b7face und auf diesem neuen Stand gezielt prüfen. Übernahme nur nach den aktuellen Pflichtprüfungen. Nächsten offenen M8-Schritt zu Fraktionsverwaltung und Diplomatie prüfen. Keine vorzeitige Epochenfreigabe.",
+      "stage_test_case": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
+      "stage_testcase": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5698,7 +5698,7 @@
         "goal": "Regionale Orte und Verwaltung über die Weltkarte mit sichtbaren Versorgungs- und Handelsverbindungen.",
         "test": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen."
       },
-      "merge_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
+      "merge_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
       "current_official_runs": [
         {
           "id": 49163873449,
@@ -5757,30 +5757,32 @@
           "retry_count": 0
         }
       ],
-      "test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
+      "test_case": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
       "local_validation": {
-        "head": "ea9febdbec92eed893a4202c404ec4488a537cb6",
-        "tree": "29ea6285569cd1ecea6daa4375a38fd2855ce6e2",
-        "engine": "Godot 4.6.3",
-        "metal_tool_series": "success including separate cold process, three stable IDs, three equipped owners, bounded effect, rollback, second settlement, legacy single receipt and future revision rejection",
-        "modern_industry_smelting": "success 64 checks",
-        "equipment_workbench": "success 86 checks",
-        "equipment_model": "success 81 checks",
-        "equipment_lifecycle": "success 59 checks",
-        "equipment_ui": "success 583 checks",
-        "village_work_snapshot": "success 1370 checks",
-        "site_transport": "success 193 checks",
-        "economy_current_schema": "success 85 checks",
-        "development_path": "success",
-        "tribal_economy_progress": "success",
-        "localization": "success 2918 messages",
-        "validation_contracts": "success 319 tests/18 contracts",
-        "project_hygiene": "success",
-        "work_packets": "success",
-        "equipment_workbench_world": "success including separate cold process",
-        "fresh_import_source_clean": "success in detached fresh worktree",
-        "metal_tool_series_recheck": "success after UID repair",
-        "project_hygiene_recheck": "success after UID repair"
+        "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+        "head": "004b4e1e9b690836f543afca23138c49580c7920",
+        "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+        "local": "bf760c727fadb91d45084b7559846c83cc252a52",
+        "preliminary": {
+          "tests": 9,
+          "tree": "9f7a4f77d6b3683f09bdb7c083fa214e185e17ad",
+          "passed": true
+        },
+        "combined_preliminary": {
+          "tests": 7,
+          "tree": "c40f1426b5bac3e482dbe0e23bcf41a8789312dc",
+          "passed": true
+        },
+        "headless": {
+          "tests": 3,
+          "passed": true,
+          "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-import --skip-main --tests regional_atlas_test world_map_test world_map_localization_test"
+        },
+        "atlas_render": true,
+        "combined_market_ui": true,
+        "combined_cold_restart": true,
+        "proof": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
+        "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
       },
       "review_fixes": [
         {
@@ -5799,8 +5801,8 @@
       "next_playable_step": {
         "id": "M8-ORTE-01",
         "goal": "#319 und anschließend #320 erst nach vier aktuellen Pflichtprüfungen, Abgleich mit main und Reviewprüfung integrieren. Neuzeit bleibt an die vollständigen Voraussetzungen und Bestätigung gebunden.",
-        "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
-        "test": "Jeweils vier offizielle Prüfungen für den aktuellen Merge-Stand und Prüfung der Reviews. Bei Änderungen am gemeinsamen Spielstand erneut die betroffenen Abläufe testen.",
+        "blocked_by": "Aktuelle Hauptprüfungen und Reviews für #319, danach #320 auf neuem main. Keine Freigabe auf Grund von lokalen Proben allein.",
+        "test": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
         "order": [
           319,
           320
@@ -7227,7 +7229,7 @@
         "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
         "head_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
         "status": "waiting_ci",
-        "updated_at": "2026-12-13T20:46:23.865Z",
+        "updated_at": "2026-12-13T21:09:18.329Z",
         "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
         "acceptance": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel.",
         "scope": "Nachbarstaat, Tausch, Darstellung, Nachbarmenü, Übersetzungen und Epochenanforderung. Unabhängig vom Generator auf 163a364. Auf späterem gemeinsamen Stand nochmals abgleichen.",
@@ -7284,7 +7286,7 @@
             "scope": "For these exact revisions only. The resolved local tree was independently reconstructed from all three published heads and compared to the locally tested tree."
           }
         },
-        "checks_observed_at": "2026-12-13T21:08:09.661Z",
+        "checks_observed_at": "2026-12-13T21:09:18.329Z",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368864",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368710",
@@ -7335,19 +7337,47 @@
           "verified_at": "2026-12-13T15:55:40.861Z",
           "remote_ref_updated": false,
           "note": "Lokale, reproduzierte Merge-Vorbereitung; kein veröffentlichter Head und keine neue CI. Beide Ziele energy und institutions bleiben true."
+        },
+        "last_review": {
+          "proposal": "9d908a0fbff62af68f33f2d1ff4ab2de3d9e4bcf",
+          "tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+          "source": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "main": "d6848e82641a469828a37f4c9706dde949ea7da9",
+          "matching_tree": true,
+          "head_matches": true,
+          "mergeable": true,
+          "review_count": 0,
+          "threads": 0,
+          "notes": 0,
+          "requested": 0,
+          "labels": [],
+          "runs": [
+            [
+              "Desktop export validation",
+              "in_progress"
+            ],
+            [
+              "Environment render validation",
+              "in_progress"
+            ],
+            [
+              "Godot validation",
+              "in_progress"
+            ]
+          ]
         }
       },
-      "checks_observed_at": "2026-12-13T21:08:09.661Z",
+      "checks_observed_at": "2026-12-13T21:09:18.329Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "waiting_ci",
         "goal": "Regionale Orte und Verwaltung über die Weltkarte mit sichtbaren Versorgungs- und Handelsverbindungen.",
         "acceptance": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
-        "scope": "Weltkarte, gezielter Einstieg in die Stammesoberfläche, Lokalisierung, Tests.",
+        "scope": "Weltkarte und Geländeabtastung für die Region, Übergaben im Stammesmenü, gemeinsame bestehende Gründungsabstände, Lokalisierung, Prüfzuordnung und Spieltest.",
         "branch": "feature/m8-orte-und-handel-20261213",
         "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
         "head_sha": "004b4e1e9b690836f543afca23138c49580c7920",
-        "updated_at": "2026-12-13T21:08:09.661Z",
+        "updated_at": "2026-12-13T21:09:18.329Z",
         "snapshot": "M8-ORTE-01-20261213T2043",
         "tree_sha": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
         "local_commit": "bf760c727fadb91d45084b7559846c83cc252a52",
@@ -7370,7 +7400,7 @@
           "world_map_test",
           "world_map_localization_test"
         ],
-        "checks_observed_at": "2026-12-13T21:08:09.661Z",
+        "checks_observed_at": "2026-12-13T21:09:18.329Z",
         "current_official_runs": [
           {
             "id": 49163873449,
@@ -7406,7 +7436,156 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873458",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873489",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873462"
-        ]
+        ],
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/320",
+        "last_review": {
+          "proposal": "91033a1872189fcca64b9f06b2b807ddd9c97245",
+          "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+          "source": "004b4e1e9b690836f543afca23138c49580c7920",
+          "main": "d6848e82641a469828a37f4c9706dde949ea7da9",
+          "matching_tree": true,
+          "head_matches": true,
+          "mergeable": true,
+          "review_count": 0,
+          "threads": 0,
+          "notes": 0,
+          "requested": 0,
+          "labels": [],
+          "runs": [
+            [
+              "Godot validation",
+              "queued"
+            ],
+            [
+              "Public campaign regression review",
+              "queued"
+            ],
+            [
+              "Planet diversity V9",
+              "queued"
+            ],
+            [
+              "Modular assembly validation",
+              "queued"
+            ],
+            [
+              "Voxelverse frontend review",
+              "queued"
+            ],
+            [
+              "Desktop export validation",
+              "queued"
+            ],
+            [
+              "Tribal building preview",
+              "queued"
+            ],
+            [
+              "Performance route diagnostics",
+              "queued"
+            ],
+            [
+              "Environment render validation",
+              "queued"
+            ],
+            [
+              "Domestication D2",
+              "queued"
+            ],
+            [
+              "Tribal camera",
+              "queued"
+            ],
+            [
+              "Tribal tutorial",
+              "queued"
+            ],
+            [
+              "Settlement gameplay render",
+              "queued"
+            ],
+            [
+              "Player progression UI",
+              "queued"
+            ],
+            [
+              "Project dashboard",
+              "queued"
+            ],
+            [
+              "INT30 feature review",
+              "queued"
+            ],
+            [
+              "Tribal stockpile visuals",
+              "queued"
+            ],
+            [
+              "Building editor review",
+              "in_progress"
+            ]
+          ]
+        },
+        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
+        "images": [
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/lieferweg.png",
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/heimat.png",
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/aussenlager.png",
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/uferbund.png",
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/compact.png",
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png",
+          "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/export.png"
+        ],
+        "local_validation": {
+          "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+          "head": "004b4e1e9b690836f543afca23138c49580c7920",
+          "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+          "local": "bf760c727fadb91d45084b7559846c83cc252a52",
+          "preliminary": {
+            "tests": 9,
+            "tree": "9f7a4f77d6b3683f09bdb7c083fa214e185e17ad",
+            "passed": true
+          },
+          "combined_preliminary": {
+            "tests": 7,
+            "tree": "c40f1426b5bac3e482dbe0e23bcf41a8789312dc",
+            "passed": true
+          },
+          "headless": {
+            "tests": 3,
+            "passed": true,
+            "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-import --skip-main --tests regional_atlas_test world_map_test world_map_localization_test"
+          },
+          "atlas_render": true,
+          "combined_market_ui": true,
+          "combined_cold_restart": true,
+          "proof": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
+          "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
+        }
+      },
+      "previous_stage_validation": {
+        "head": "ea9febdbec92eed893a4202c404ec4488a537cb6",
+        "tree": "29ea6285569cd1ecea6daa4375a38fd2855ce6e2",
+        "engine": "Godot 4.6.3",
+        "metal_tool_series": "success including separate cold process, three stable IDs, three equipped owners, bounded effect, rollback, second settlement, legacy single receipt and future revision rejection",
+        "modern_industry_smelting": "success 64 checks",
+        "equipment_workbench": "success 86 checks",
+        "equipment_model": "success 81 checks",
+        "equipment_lifecycle": "success 59 checks",
+        "equipment_ui": "success 583 checks",
+        "village_work_snapshot": "success 1370 checks",
+        "site_transport": "success 193 checks",
+        "economy_current_schema": "success 85 checks",
+        "development_path": "success",
+        "tribal_economy_progress": "success",
+        "localization": "success 2918 messages",
+        "validation_contracts": "success 319 tests/18 contracts",
+        "project_hygiene": "success",
+        "work_packets": "success",
+        "equipment_workbench_world": "success including separate cold process",
+        "fresh_import_source_clean": "success in detached fresh worktree",
+        "metal_tool_series_recheck": "success after UID repair",
+        "project_hygiene_recheck": "success after UID repair"
       }
     }
   ],
@@ -7458,11 +7637,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "m8-orte-2f2e040e-6077-426f-a4de-c8d00f2d73f8",
-    "last_handoff_at": "2026-12-13T13:41:24.552Z",
-    "updated_at": "2026-12-13T21:08:09.662Z",
+    "last_handoff_at": "2026-12-13T21:09:18.329Z",
+    "updated_at": "2026-12-13T21:09:18.854Z",
     "last_projection_revision": 511,
     "last_projection_head": "0a12601e28d2828c28827dd2fff1fbb1b1510774",
     "last_projection_at": "2026-12-13T13:41:54.967Z",
@@ -7473,35 +7652,56 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-13T13:41:24.552Z",
+      "at": "2026-12-13T21:09:18.329Z",
       "task_id": "USER-0007",
-      "next_step": "Zuerst #317 (3807ec7) auf fa4ff05 prüfen und nach Freigabe übernehmen. Danach #318 (a8b3c92), dann #319 (5c170f0) jeweils mit dem neuen Hauptzweig abgleichen. Nur aktuelle vier Pflichtprüfungen, unveränderter Head und geklärte Reviews erlauben die jeweilige Übernahme. Bei #319 beide Epochenziele im gemeinsamen Vertrag erhalten und den integrierten Stand prüfen. Danach gemäß ROADMAP den nächsten offenen M8-Schritt zu globalen Orten und Fraktionsverwaltung im Spiel bestimmen. Neuzeit nicht vorzeitig freigeben.",
-      "main": "fa4ff05a1e4adbd0cae0685e6bdd7a3a07d4baaf",
-      "verified_merge": 316,
-      "waiting_prs": [
-        317,
-        318,
-        319
-      ],
-      "measurements": [
-        "https://github.com/MajorDragonfly/voxelverse/blob/1fcfbec5518afe9a8fdb65eab2d02bb0f3fb68ad/history/USER-0007/playtest-wilderness-31dd3a7/messung.json",
-        "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-        "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/pruefung.json"
-      ],
-      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/marktdorf.png",
-      "combined_source": {
-        "sha": "32db9750685e19cfa791c3fd520887ac18d9082c",
-        "tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
-        "heads": [
-          "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
-          "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6",
-          "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e"
-        ]
+      "next_step": "Zuerst #319 auf d6848e82 mit vier aktuellen offiziellen Gates und Reviews prüfen und nach Freigabe exakt integrieren. Danach #320 mit aktuellem main abgleichen, Vergleich mit Kombinationsbaum 36b7face und auf diesem neuen Stand gezielt prüfen. Übernahme nur nach den aktuellen Pflichtprüfungen. Nächsten offenen M8-Schritt zu Fraktionsverwaltung und Diplomatie prüfen. Keine vorzeitige Epochenfreigabe.",
+      "main": "d6848e82641a469828a37f4c9706dde949ea7da9",
+      "verified_merge": {
+        "pr": 318,
+        "sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
+        "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
+        "verified": true
       },
-      "rehearsal_patch": "https://github.com/MajorDragonfly/voxelverse/blob/0a597635ff0a14813bdd6a002c7f2437bb880415/history/USER-0007/m8-ufermarkt-42/epochen.patch"
+      "waiting_prs": [
+        319,
+        320
+      ],
+      "prs": {
+        "319": {
+          "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "tree": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
+          "checks": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368864",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368710",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368758",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49161368769"
+          ]
+        },
+        "320": {
+          "head": "004b4e1e9b690836f543afca23138c49580c7920",
+          "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+          "checks": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873449",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873458",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873489",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49163873462"
+          ]
+        }
+      },
+      "combined_source": {
+        "parents": [
+          "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+          "004b4e1e9b690836f543afca23138c49580c7920"
+        ],
+        "local": "55df987d84c86ab433984e08bb0e913a987909b6",
+        "tree": "36b7face670c84a5e5c19d26fd22d4f0a4406d95"
+      },
+      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
+      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/lieferweg.png",
+      "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png"
     }
   },
-  "updated_at": "2026-12-13T21:08:09.662Z",
+  "updated_at": "2026-12-13T21:09:18.854Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
