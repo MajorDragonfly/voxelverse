@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 461,
+  "revision": 462,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 310,
       "checkpoint": "PR #313 · Korrektur für HUD rechts unten nach Sprachwechsel (2 px bei 800 × 600, 150 %), Kartenbeschriftung und Position der Namensschilder. Echtes Rendern und Laden am Vorgänger, neue Kartenfälle für 125 % und 150 % grün.",
       "blocker": null,
-      "updated_at": "2026-12-13T00:23:55.204Z",
+      "updated_at": "2026-12-13T00:28:29.156Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6506,21 +6506,22 @@
         "branch": "feature/pt12-weltbild-20261212",
         "status": "in_progress",
         "previous_next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen.",
-        "updated_at": "2026-12-13T00:23:55.204Z",
-        "head_sha": "58805f032d9ffe030087a5b6f4da73ac38f4db71",
-        "tree_sha": "6c2cb9866d5e21d889a8bb57caa074d0fbda420c",
-        "checkpoint": "PR #313 auf main nach #312. Verifizierter Tree von 2904d70 unverändert. 36 von 36 HUD-Varianten und 145 Prüfungen der Vorlagenauswahl bestanden. 8/8 automatische Sicherungen beim Loslaufen und nach Warten. Spitzen mit mehreren Physikschritten bleiben. Letzte Verbesserung des Spielstarts lokal in Prüfung.",
-        "next_step": "Prüfung der immer sichtbaren Start- und Zurück-Schaltflächen. #313 aktualisieren, gegen main prüfen. #310, Energie und Diagnosezweig erhalten.",
+        "updated_at": "2026-12-13T00:28:29.156Z",
+        "head_sha": "6e3caf3811f1b788a46cdf8e85139df986eec71a",
+        "tree_sha": "254b826a27c26b0512fc0ee657f5da2a45c13e51",
+        "checkpoint": "PR #313 auf main nach #312. Starten, Zurück und die Fehlermeldung im Menü bleiben sichtbar. Alle vier Rendergrößen mit Maus geprüft. Unter paralleler Last auf dem Software-Renderer lief die 90-s-Frist für world_started ab, obwohl die richtige Figur mit der richtigen Vorlage und dem richtigen Seed vorhanden war. Einzellauf ausstehend.",
+        "next_step": "Einzellauf für die Startvorlage ohne zeitgleichen headless Weltstart prüfen und PR-Übergabe aktualisieren. #310, Energie und Diagnosezweig erhalten.",
         "pr": 313,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/313",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044795509",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044795465",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044795507",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49044795483"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809326",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809221",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809191",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49045809171"
         ],
-        "local_commit": "35cdb4a106b35f3bd9e5c37553ea327de19b67b2",
-        "integrated_base_sha": "7b4d8fb964e243d783e4a7e4c3cd929942a56156"
+        "local_commit": "4e631ac38e925bee23316fbf758817b3a8b9d65e",
+        "integrated_base_sha": "7b4d8fb964e243d783e4a7e4c3cd929942a56156",
+        "validation_command": "python3 docs/evidence/int30-design-library/review_picker.py --editor-only --godot <Godot 4.6.3> --output <isoliert> und python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests frontend_test menu_input_test"
       }
     }
   ],
@@ -6576,7 +6577,7 @@
     "resume_on_new_request": true,
     "owner": "weltbild-ea117acd-4f91-4344-8216-a3bed89aede7",
     "last_handoff_at": "2026-12-12T22:45:06.012Z",
-    "updated_at": "2026-12-13T00:23:56.109Z",
+    "updated_at": "2026-12-13T00:28:29.970Z",
     "last_projection_revision": 453,
     "last_projection_head": "c725c007b945288f633ad636e368fc7da7a75d72",
     "last_projection_at": "2026-12-12T22:45:19.073Z",
@@ -6591,7 +6592,7 @@
       "next_step": "Laufende Prüfungen von #312 (95adf7e) auf main 12fb2d5 übernehmen. Bei Fehlern gezielt prüfen und beheben, sonst nach allen vier Gates, Head, Aktualität und Reviews integrieren. Bildzeiten beim Übergang vom Warten am Nest zur Bewegung getrennt vom sofortigen Lauf profilieren, acht aufeinanderfolgende Physikschritte prüfen. M8 #310 inklusive zuvor gescheitertem Prüfungslauf und Energie ffc72b2 erhalten, anschließend am gültigen Hauptstand fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T00:23:56.109Z",
+  "updated_at": "2026-12-13T00:28:29.970Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
