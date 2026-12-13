@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 486,
+  "revision": 487,
   "paused": false,
   "intake_since_utc": "2026-12-13T10:33:39.104Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-industry-04-series-tools-20261212",
       "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
       "head_sha": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170",
       "pr": 310,
-      "checkpoint": "PT15 acht gezielte Tests, 36 HUD-Weltfälle und 32 Bildpaare erfolgreich. Zwei Einzelproben auf zusammengeführten Quellen ohne spät erscheinende Nester. Bei Belastung einzelne lange Intervalle, auch ohne Sicherung.",
+      "checkpoint": "USER-0007. PT14 #315 f17f4cd, M8 #310 c2bccf5 und PT15 #316 729b1de eingereicht. 22 gezielte Godot-Tests erfolgreich, 32 identische Grafikpaare und 36 HUD-Weltfälle. Zwei Einzelmessungen des gemeinsamen Teststands mit 6/6 Annäherungen, allen 24 alten Nestern und je vier erfolgreichen Speicherungen. Bei paralleler Last bleiben einzelne Bildintervalle über 100 ms. Die GitHub-Prüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T11:08:48.862Z",
+      "updated_at": "2026-12-13T11:10:50.529Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "PT15 als eigenständige Korrektur zur Prüfung einreichen. Vier Freigaben pro PR zuerst für #315, dann für #310 sichern. Energie-Zwischenstand ffc72b2 erhalten.",
+      "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -5798,7 +5798,7 @@
       ],
       "next_playable_step": {
         "id": "M8-INDUSTRY-04-INTEGRATE",
-        "goal": "PT15 als eigenständige Korrektur zur Prüfung einreichen. Vier Freigaben pro PR zuerst für #315, dann für #310 sichern. Energie-Zwischenstand ffc72b2 erhalten.",
+        "goal": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen.",
         "blocked_by": "Erst die aktuellen vier Gates, geprüfte Reviews und ein konfliktfreier Merge je Kandidat.",
         "test": "Project dashboard, Godot validation, Environment render validation und Desktop export validation erfolgreich; Frontend-Checkout unverändert; aktueller Head/Basis; keine offenen Review-Threads."
       },
@@ -6556,13 +6556,13 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "waiting_ci",
-        "updated_at": "2026-12-13T11:08:48.862Z",
+        "updated_at": "2026-12-13T11:10:50.529Z",
         "pr": 315,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/315",
         "head_sha": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
         "local_commit": "ce879f16c3bb433765144be18cfd8557207fc7a0",
         "tree_sha": "7aaf2f44a46138947690af4817ce2d2f55a3037e",
-        "checkpoint": "Neun lokale Godot-Tests und erneute Fahrt erfolgreich für Nestbewohner, 24 Standorte und sechs Annäherungen. Vier lange Bildintervalle auf der Rückfahrt unabhängig von Autosave separat profiliert.",
+        "checkpoint": "Neun lokale Godot-Tests, 24 bekannte Standorte unverändert, sechs von sechs Nestern bei Annäherung rechtzeitig vorhanden. Vier lange Intervalle auf der Rückfahrt am Stand f17f4cd, in den beiden späteren gemeinsamen Einzelproben keine über 100 ms. Unter Last weiterhin zwei.",
         "next_step": "PR #315 am aktuellen Head zuerst fertig prüfen. Nach bestätigter Übernahme den neuen Merge-Stand für #310 herstellen und prüfen.",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49099279846",
@@ -6737,7 +6737,8 @@
           "saves": 4,
           "max_save_capture_ms": 22.091
         },
-        "ci_log_url": "https://github.com/MajorDragonfly/voxelverse/blob/c17ed7d99a267c4ddac97781526ffa0f35d77e51/history/USER-0007/playtest-nests-f17f4cd/tierwechsel.zip"
+        "ci_log_url": "https://github.com/MajorDragonfly/voxelverse/blob/c17ed7d99a267c4ddac97781526ffa0f35d77e51/history/USER-0007/playtest-nests-f17f4cd/tierwechsel.zip",
+        "combined_route_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/routen.zip"
       },
       "physical_plow_fix": {
         "sha": "c2bccf5276b6d7b80ada12fbddd3e4c4403ef170",
@@ -6759,13 +6760,13 @@
       },
       "playtest_weather_hud": {
         "id": "PT15-WETTERANZEIGE",
-        "status": "local_validation_passed",
+        "status": "waiting_ci",
         "branch": "feature/pt15-wetteranzeige-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "head_sha": "729b1deae4763104b455e50567ae6f8eca230028",
         "local_commit": "649a42c719d029a61486c0b38bf0cba9fb77297c",
         "tree_sha": "ed144ddcd25fd9904f8a449298432306eaad7b92",
-        "updated_at": "2026-12-13T11:08:48.862Z",
+        "updated_at": "2026-12-13T11:10:50.529Z",
         "acceptance": "Ein Durchlauf je normalem HUD-Bild. Übersetzung, Uhr, Wetterwarnung, Schutz und Pausenverhalten bleiben aktuell. Vergleich auf identischen Eingaben und mit echten Bildern.",
         "files": [
           "world/weather/campaign_weather.gd",
@@ -6780,7 +6781,19 @@
         "hud_checks": 1154,
         "tests_passed": true,
         "shared_source_tree": "49abfb5c6c8020e97f0e6ffa223369307f8ec834",
-        "measurements": "Pro Bild einmal statt zweimal. Vier Durchgänge je Stand, 32 identische Bildpaare. Wetterfenster eingeklappt 197 auf 43,5 µs, aufgeklappt 196 auf 42 µs. 36 von 36 HUD-Weltfällen bestanden. Zwei gemeinsame Einzelläufe ohne Grafik mit 6/6 Nestern und je 4/4 Sicherungen. Höchstwerte 60,5 und 99,5 ms."
+        "measurements": "Pro Bild einmal statt zweimal. Vier Durchgänge je Stand, 32 identische Bildpaare. Wetterfenster eingeklappt 197 auf 43,5 µs, aufgeklappt 196 auf 42 µs. 36 von 36 HUD-Weltfällen bestanden. Zwei gemeinsame Einzelläufe ohne Grafik mit 6/6 Nestern und je 4/4 Sicherungen. Höchstwerte 60,5 und 99,5 ms.",
+        "pr": 316,
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121354",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121583",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121494",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49102121341"
+        ],
+        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/wetter.zip",
+        "route_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/58ba13e3c895ad63df6faef4628f695e11d65baf/history/USER-0007/playtest-hud-729b1de/routen.zip",
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/316",
+        "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen.",
+        "checkpoint": "Doppelte Aktualisierung der Wetteranzeige entfernt. Alle acht ausgewählten Tests und 36 Fälle in der echten Kampagne grün. Die vier offiziellen GitHub-Prüfungen sind separat abzunehmen."
       }
     }
   ],
@@ -6832,11 +6845,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "pt14-ci-b97f90eb-f1c3-4de4-b84f-73a8fe721e09",
-    "last_handoff_at": "2026-12-13T10:14:51.996Z",
-    "updated_at": "2026-12-13T11:08:50.018Z",
+    "last_handoff_at": "2026-12-13T11:10:50.529Z",
+    "updated_at": "2026-12-13T11:10:53.496Z",
     "last_projection_revision": 479,
     "last_projection_head": "b8945d292ac617d7d7c309979eea61adf69cde20",
     "last_projection_at": "2026-12-13T10:15:03.263Z",
@@ -6847,11 +6860,11 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-13T10:14:51.996Z",
-      "next_step": "Zuerst #315 auf 068ec8f prüfen. Die vier offiziellen Gates einschließlich vollständiger Godot-Tests, Render und Exporte am aktuellen Stand abnehmen. Bei Fehlern gezielt korrigieren. Erst nach geprüften Reviews, Branch-Aktualität und identischem Merge-Tree übernehmen und verifizieren. Danach USER-0007 mit #310 und M8 am gesicherten Stand fortsetzen."
+      "at": "2026-12-13T11:10:50.529Z",
+      "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T11:08:50.018Z",
+  "updated_at": "2026-12-13T11:10:53.496Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
