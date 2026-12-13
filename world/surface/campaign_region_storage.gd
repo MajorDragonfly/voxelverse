@@ -47,6 +47,10 @@ func open(host: Node, body_descriptor: Dictionary) -> bool:
 	body.erase("surface_ecology")
 	return true
 
+func region_loaded(key: String) -> bool:
+	return store.cache.has("r:" + key)
+
+
 func region(key: String, create: bool = true) -> Dictionary:
 	var value: Dictionary = store.get_value("r:" + key, true)
 	if value.is_empty() and store.last_error.is_empty() and create:
