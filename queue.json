@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 527,
+  "revision": 528,
   "paused": false,
   "intake_since_utc": "2026-12-13T21:27:53.301Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "feature/m8-orte-und-handel-20261213",
-      "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
-      "head_sha": "004b4e1e9b690836f543afca23138c49580c7920",
+      "branch": "feature/m8-flussrat-handelsbund-20261213",
+      "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+      "head_sha": "2315737d5bdbe69640af61ab0506ffc656ee2421",
       "pr": 320,
-      "checkpoint": "#319 und #320 laufen. M8-RAT-01 arbeitet auf dem geprüften Marktpakt-Branch.",
+      "checkpoint": "Flussrat, Botenfokus, Rückruf und Speicherpfad auf dem eigenen Branch. 121 Vertragsprüfungen erfolgreich. Integration mit neuer Regionskarte lokal konfliktfrei. Laufende Prüfungen der Weltszene mit echtem Neustart, Sprachwechsel, Lagerkonkurrenz und Nachbarabläufen.",
       "blocker": null,
-      "updated_at": "2026-12-13T21:30:42.371Z",
+      "updated_at": "2026-12-13T21:53:32.648Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Flussrat umsetzen und gemeinsam mit der Regionskarte prüfen, #319 und #320 bei vollständigen Gates nacheinander übernehmen.",
+      "next_step": "Gezielte Godot-Läufe, Bilder und kombinierte Prüfung auswerten. PR gegen main öffnen. #320 ist separat und wird zuerst integriert.",
       "stage_test_case": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
       "stage_testcase": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
       "common_integration": {
@@ -7595,16 +7595,20 @@
         "id": "M8-RAT-01",
         "status": "in_progress",
         "branch": "feature/m8-flussrat-handelsbund-20261213",
-        "basis_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
-        "head_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+        "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "head_sha": "2315737d5bdbe69640af61ab0506ffc656ee2421",
         "goal": "Rat am Fluss. Bilaterale Lieferaufträge mit geschützten Vorräten, handelnden Bewohnern, Bund nach Gegenseitigkeit und sichtbaren Zeichen am Markt.",
         "scope": "Uferbund, Warenübergabe und Abkommen, Stammesmenü, Marktmodell, Sprachkatalog und Tests. Gestapelt auf #319. #320 bleibt eigener Auftragsteil.",
         "acceptance": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
         "snapshot": "M8-RAT-01-20261213T2128",
-        "updated_at": "2026-12-13T21:30:42.371Z",
+        "updated_at": "2026-12-13T21:53:32.648Z",
         "phase": "working",
-        "checkpoint": "Zwei Lieferfolgen mit realen Bewohnern, Rückabwicklung und kompaktes UI lokal gelaufen. Numerische Marktversion nach JSON-Laden berichtigt. Kalten Neustart wiederholen.",
-        "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
+        "checkpoint": "Flussrat, Botenfokus, Rückruf und Speicherpfad auf dem eigenen Branch. 121 Vertragsprüfungen erfolgreich. Integration mit neuer Regionskarte lokal konfliktfrei. Laufende Prüfungen der Weltszene mit echtem Neustart, Sprachwechsel, Lagerkonkurrenz und Nachbarabläufen.",
+        "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "tree_sha": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
+        "local_commit": "c90c28089a02673b15e5e1b4155efa5c2a73e986",
+        "previous_basis_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+        "next_step": "Gezielte Godot-Läufe, Bilder und kombinierte Prüfung auswerten. PR gegen main öffnen. #320 ist separat und wird zuerst integriert."
       }
     }
   ],
@@ -7660,7 +7664,7 @@
     "resume_on_new_request": true,
     "owner": "m8-rat-a57f7f3d-fc82-40cb-b3d8-46d385854dfc",
     "last_handoff_at": "2026-12-13T21:09:18.329Z",
-    "updated_at": "2026-12-13T21:45:40.648Z",
+    "updated_at": "2026-12-13T21:53:32.648Z",
     "last_projection_revision": 522,
     "last_projection_head": "2472133c4c0bd3bb8f81da259330671a979d2de9",
     "last_projection_at": "2026-12-13T21:09:50.304Z",
@@ -7720,7 +7724,7 @@
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png"
     }
   },
-  "updated_at": "2026-12-13T21:45:40.648Z",
+  "updated_at": "2026-12-13T21:53:32.648Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
