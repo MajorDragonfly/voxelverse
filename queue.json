@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 498,
+  "revision": 499,
   "paused": false,
   "intake_since_utc": "2026-12-13T12:20:40.657Z",
   "next_task_number": 8,
@@ -38,15 +38,15 @@
       "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
       "head_sha": "7301caae82f3ac47472122b309912cf28b96c293",
       "pr": 316,
-      "checkpoint": "Werkzeugserie #310 nach 49 erfolgreichen Prüfungen als 163a364 integriert, beide Eltern und Quellbaum verifiziert. Wetter #316 jetzt 7301caa. M8-ENERGY-01 eeed28d korrigiert die Speicherprüfung für vorbezahltes Metall am Generator. Nutzerauftrag PT16 in #317 gesichert.",
+      "checkpoint": "Werkzeugserie #310 in 163a364 integriert, Wetter #316 und Wildnis #317 in der Prüfung. M8-ENERGY-01 auf 424629f mit sichtbarer Anlage und Bedienanzeige.",
       "blocker": null,
-      "updated_at": "2026-12-13T12:32:59.854Z",
+      "updated_at": "2026-12-13T12:45:54.663Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
+      "stage_goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895699",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49109895721",
@@ -1890,8 +1890,8 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Windgenerator und Schmelzofen mit dem tatsächlichen Arbeitsfortschritt verbinden, im Bild prüfen. #316 nach Freigabe vor #317 integrieren, anschließend M8-ENERGY-01 mit gemeinsamer Basis.",
-      "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
+      "next_step": "Lokale Quellen und alten Testspielstand an die Energieversion anpassen. Siedlungen, Neustart und gemeinsame Spielabläufe prüfen. #316 vor #317 und Energie integrieren.",
+      "stage_test_case": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
         "pr": 299,
@@ -5806,8 +5806,8 @@
         "id": "M8-ENERGY-01",
         "branch": "feature/m8-energy-01-20261212",
         "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
-        "head_sha": "eeed28d3303abd95adf438dca73d06292c4733f7",
-        "tree_sha": "38158b46acb5be2633d0322bbf92c0f82780d014",
+        "head_sha": "424629f4c2e117eae6711b6acd5acb5158454c1c",
+        "tree_sha": "d86c5702966fbec7b3f4750de102b333a339737b",
         "status": "in_progress",
         "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
         "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
@@ -5846,8 +5846,10 @@
           "localization": "success",
           "modern_energy_rate_1_25": "success; 12 progress seconds require 9.6 actual powered seconds"
         },
-        "previous_head": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a",
-        "local_commit": "aba3a49aa5d0667388b751f792bcadbe5079227a"
+        "previous_head": "eeed28d3303abd95adf438dca73d06292c4733f7",
+        "local_commit": "a2206740aa67b58ef0eb579a0e315b84b1762081",
+        "updated_at": "2026-12-13T12:45:54.663Z",
+        "checkpoint": "Arbeitsabhängiger Windgenerator und Schmelzofen, Energieanzeige auf Deutsch und Englisch. Zusatztests identifizieren noch eine alte Wohntechnik-Testvorlage und die fehlende Unterstützung für Version 11 bei lokalen Quellen."
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -6834,20 +6836,20 @@
         "goal": "Lars möchte das nächste große zusammenhängende Paket für Voxelverse. Das Spiel soll sich beim Erkunden deutlich liebevoller, detailreicher und fertiger anfühlen. Die bisherigen Wünsche zu Spielfluss, flüssiger Darstellung und rechtzeitig sichtbaren Nestern gelten weiter.",
         "acceptance": "Die Umsetzung anhand echter Spielszenen auswählen und direkt in die spielbare Kampagne einbauen. Sichtbare Unterschiede, Reaktion auf die Spielfigur und Verhalten beim Ortswechsel prüfen. Bestehende Spielstände, Nester und die bisherige Spielmechanik erhalten. Den Fortschritt im laufenden Auftrag sichern.",
         "branch": "feature/pt16-lebendige-wildnis-20261213",
-        "basis_sha": "70e1411477a234ed0f6022d4ebc307b80ea58e18",
-        "head_sha": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
+        "basis_sha": "163a3646075dd36e7a12776b864a70799deebb9e",
+        "head_sha": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
         "status": "waiting_ci",
-        "updated_at": "2026-12-13T12:25:33.407Z",
-        "checkpoint": "PT16 #317 am Stand 31dd3a7 mit Godot 4.6.3 geprüft. Alle 20 Fachtests und sechs Tests mit #310 und #316 erfolgreich. Je 15 Bodenvergleiche in Forward+ und OpenGL bestanden. Auf 300,8 m alle 13 Nester rechtzeitig, alle 24 bestehenden Orte erhalten, 6/6 Speicherungen. Einzelne lange Bildintervalle im Headless-Test bis 231,2 ms bleiben offen.",
+        "updated_at": "2026-12-13T12:45:54.663Z",
+        "checkpoint": "Prüfklasse im externen Ressourcen-Test gekapselt. Test beider PCK-Dateien mit getrenntem Neustart auf Linux bestanden. Native Prüfungen für 8e9af94 laufen.",
         "next_step": "Nach #316 den aktuellen Hauptzweig einbeziehen und Pflichtprüfungen kontrollieren.",
-        "tree_sha": "f2efeb563611f1c28f01d539852d557d63de05b2",
-        "local_commit": "e7aea34d8406444679ef1fd0d16820053efdbd3d",
+        "tree_sha": "dfd9b84cdeebfe77fdc53243da6597f4b8da379b",
+        "local_commit": "a09f803f54cefff8826d7727dd6b47598a0903e4",
         "pr": 317,
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746026",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746179",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746033",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49106746040"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525640",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525636",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525684",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49110525469"
         ],
         "images": [
           "history/USER-0007/playtest-wilderness-31dd3a7/begegnung.png",
@@ -6858,8 +6860,8 @@
         ],
         "screen_engine": "4.6.3 OpenGL 3, Mesa llvmpipe 1280×720",
         "comparison_tree": "7aaf2f44a46138947690af4817ce2d2f55a3037e",
-        "pr_head": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
-        "previous_head": "b38dd79ca49979a8dbf1bf424706dd4e8768a0e7",
+        "pr_head": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+        "previous_head": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
         "images_parent": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
         "shader_review_previous": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49105940510/job/151054451427",
         "base_images": [
@@ -6900,6 +6902,30 @@
             "confirmed_saves": 6,
             "stored_sites": 24
           }
+        },
+        "export_failure_previous": {
+          "head": "31dd3a777f0c3bb406ba1eecc5acb07794a820ce",
+          "job_ids": [
+            151058748847,
+            151058748863
+          ],
+          "reason": "Externes Prüfszenario lud ein vom Spielepaket ausgeschlossenes Hilfsskript."
+        },
+        "export_repair": {
+          "head": "8e9af94f920d44b61143d9db0fed00888bb4ea29",
+          "engine": "4.6.3",
+          "platform": "Linux",
+          "tests": [
+            "hud_layout_test",
+            "localization_test",
+            "resource_visuals_test"
+          ],
+          "pack_presets": [
+            "Linux Desktop",
+            "Windows Desktop"
+          ],
+          "same_pck_sha256": "29847c0767805d0f9570fae786f8415242ec560efb2593183a832c6f8b2fe0a2",
+          "resource_restart": "passed (Linux headless, both packs)"
         }
       },
       "integration_after_pt14": {
@@ -7008,7 +7034,7 @@
     "resume_on_new_request": true,
     "owner": "pt16-472e7c01-5598-461e-a94d-4ae6a8266317",
     "last_handoff_at": "2026-12-13T11:10:50.529Z",
-    "updated_at": "2026-12-13T12:33:01.308Z",
+    "updated_at": "2026-12-13T12:45:54.664Z",
     "last_projection_revision": 487,
     "last_projection_head": "96c16f337e4fafc1031832a6d1726ddec2fb961f",
     "last_projection_at": "2026-12-13T11:11:08.015Z",
@@ -7023,7 +7049,7 @@
       "next_step": "Zuerst #315 am aktuellen Head prüfen. Für jeden Kandidaten alle vier offiziellen Gates am gültigen Merge-Stand, Reviews und Freigabe prüfen, konkrete Fehlschläge beheben. Nach der Übernahme jeweils neuen main ohne Force in #310 und danach #316 integrieren und neu prüfen. Den M8-Energie-Zwischenstand ffc72b2 erhalten, nach #310 Windgenerator und 30 echte Betriebssekunden am Schmelzofen prüfen. Bei weiterer Spieltestoptimierung Aufbereitung, Tieraufbau und Arbeit vor dem ersten Physikschritt getrennt messen. Windows-Abnahme bleibt offen."
     }
   },
-  "updated_at": "2026-12-13T12:33:01.308Z",
+  "updated_at": "2026-12-13T12:45:54.664Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
