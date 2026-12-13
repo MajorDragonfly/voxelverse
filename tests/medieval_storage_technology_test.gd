@@ -61,6 +61,7 @@ func _run() -> void:
 	migration.stock.erase("ore")
 	migration.stock.erase("metal")
 	migration.economy.erase("industry")
+	migration.economy.erase("energy")
 	migration.deposits.erase("ore")
 	migration.economy.clocks.erase("ore")
 	migration.economy.produced.erase("ore")

@@ -5,6 +5,7 @@ const Home = preload("res://world/home_group/home_group_state.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const FIELD: String = "local_resource_sources"
 const SCHEMA: int = 1
+const ECONOMY_SCHEMAS: Array[int] = [6, 7, 8, 9, 10, 11]
 const MAX_SOURCES: int = 64
 const LIMIT: float = 20.0
 const KINDS: Array[String] = ["wood", "stone", "flint"]
@@ -46,7 +47,7 @@ static func identity_for(body_id: String, slot: Array) -> String:
 	return Ids.scoped("local_source", body_id, "%d:%d:%d:%d" % [int(slot[0]), int(slot[1]), int(slot[2]), int(slot[3])])
 
 static func admit(data: Dictionary, proposal: Dictionary) -> bool:
-	if int(data.economy.get("schema", 0)) not in [6, 7, 8, 9, 10] or not record_valid(data, proposal): return false
+	if int(data.economy.get("schema", 0)) not in ECONOMY_SCHEMAS or not record_valid(data, proposal): return false
 	var existing: Dictionary = entries(data).get(proposal.id, {})
 	if not existing.is_empty():
 		var immutable: Dictionary = existing.duplicate(true)
@@ -103,7 +104,7 @@ static func record_valid(data: Dictionary, value: Variant) -> bool:
 static func validate(data: Dictionary) -> String:
 	if not data.get("economy", {}).has(FIELD): return ""
 	var bank: Variant = data.economy[FIELD]
-	if int(data.economy.get("schema", 0)) not in [6, 7, 8, 9, 10] or not bank is Dictionary or bank.size() != 2 or bank.get("schema") != SCHEMA or not bank.get("entries") is Dictionary or bank.entries.size() > MAX_SOURCES: return "Ungültiger örtlicher Quellenvertrag."
+	if int(data.economy.get("schema", 0)) not in ECONOMY_SCHEMAS or not bank is Dictionary or bank.size() != 2 or bank.get("schema") != SCHEMA or not bank.get("entries") is Dictionary or bank.entries.size() > MAX_SOURCES: return "Ungültiger örtlicher Quellenvertrag."
 	for id: Variant in bank.entries:
 		if not record_valid(data, bank.entries[id]) or bank.entries[id].id != id: return "Ungültige örtliche Quelle oder Ortsbindung."
 	var held: Dictionary = {}

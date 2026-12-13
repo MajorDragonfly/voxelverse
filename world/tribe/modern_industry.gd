@@ -3,6 +3,7 @@ extends RefCounted
 ## simulation time at the built workplace is the only progress author.
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
+const Energy = preload("res://world/tribe/modern_energy.gd")
 const Areas = preload("res://world/tribe/resource_area_model.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Freight = preload("res://world/tribe/transport/freight_ledger.gd")
@@ -91,8 +92,14 @@ static func advance(data: Dictionary, member: Dictionary, delta: float, rate: fl
 	var batch: Dictionary = industry.batch
 	if batch.is_empty() or str(batch.worker_id) != str(member.id) or delta <= 0.0: return
 	if Home.distance(member.position, target(data)) > 3.0: return
-	batch.progress = minf(WORK_SECONDS, float(batch.progress) + delta * rate)
-	effects.append({"kind": "changed"})
+	if not is_finite(delta) or not is_finite(rate) or rate <= 0.0: return
+	var needed := maxf(0.0, WORK_SECONDS - float(batch.progress)) / rate
+	var active_seconds := minf(delta, needed)
+	# Completing an already full batch recovers the output without awarding
+	# time again. Clamp the final step exactly even with a fractional rate.
+	batch.progress = WORK_SECONDS if delta >= needed else float(batch.progress) + active_seconds * rate
+	Energy.observe_powered_work(data, BUILD_KIND, active_seconds)
+	effects.append({"kind": "changed", "smelting_seconds": active_seconds})
 	if float(batch.progress) < WORK_SECONDS: return
 	data.stock.metal += int(batch.metal_output)
 	industry.completed_batches += 1

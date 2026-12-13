@@ -14718,6 +14718,51 @@
       "en": "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."
     },
     {
+      "key": "TRIBE_ORDER_WIND_GENERATOR",
+      "de": "Windgenerator bauen",
+      "en": "Build wind generator"
+    },
+    {
+      "key": "TRIBE_ACTIVITY_WIND_GENERATOR",
+      "de": "baut den Windgenerator",
+      "en": "builds the wind generator"
+    },
+    {
+      "key": "TRIBE_PROJECT_WIND_GENERATOR",
+      "de": "Windgenerator",
+      "en": "Wind generator"
+    },
+    {
+      "key": "M8_ENERGY_HINT",
+      "de": "Kostet 4 Holz, 4 Stein und 2 Metall. Betreibe die Schmelzhütte in diesem Dorf 30 Sekunden mit Windkraft.",
+      "en": "Costs 4 wood, 4 stone and 2 metal. Run this village’s smelter on wind power for 30 seconds."
+    },
+    {
+      "key": "M8_WIND_PROGRESS",
+      "de": "Windkraft · {seconds}/{goal} s",
+      "en": "Wind power · {seconds}/{goal} s"
+    },
+    {
+      "key": "M8_WIND_READY",
+      "de": "Windkraft · Ziel erreicht",
+      "en": "Wind power · Goal reached"
+    },
+    {
+      "key": "M8_WIND_METER",
+      "de": "Schmelzhütte · {seconds} s mit Windkraft\nErzeugt {output} · Verbraucht {used}",
+      "en": "Smelter · {seconds} s on wind power\nGenerated {output} · Used {used}"
+    },
+    {
+      "key": "M8_WIND_GOAL",
+      "de": "Windkraft · {seconds}/{goal} s am Ofen · Erzeugt {output} · Verbraucht {used}",
+      "en": "Wind power · {seconds}/{goal} s at the smelter · Generated {output} · Used {used}"
+    },
+    {
+      "key": "M8_WIND_USE",
+      "de": "Wähle einen Bewohner und schmilz 12 Erz. Nur die Arbeit am Ofen zählt.",
+      "en": "Select one resident and smelt 12 ore. Only work at the furnace counts."
+    },
+    {
       "key": "FLOW_RELEASE_CURSOR",
       "de": "Maus freigeben",
       "en": "Free cursor"

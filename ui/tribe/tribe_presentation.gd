@@ -10,6 +10,7 @@ const ORDERS := {
 	"mine": "TRIBE_ORDER_MINE",
 	"smelter": "TRIBE_ORDER_SMELTER",
 	"smelt": "TRIBE_ORDER_SMELT",
+	"wind_generator": "TRIBE_ORDER_WIND_GENERATOR",
 	"wood": "TRIBE_ORDER_WOOD",
 	"stone": "TRIBE_ORDER_STONE",
 	"food": "TRIBE_ORDER_FOOD",
@@ -72,6 +73,7 @@ const ACTIVITIES := {
 	"mine": "TRIBE_ACTIVITY_MINE",
 	"smelter": "TRIBE_ACTIVITY_SMELTER",
 	"smelt": "TRIBE_ACTIVITY_SMELT",
+	"wind_generator": "TRIBE_ACTIVITY_WIND_GENERATOR",
 	"stone": "TRIBE_ACTIVITY_STONE",
 	"food": "TRIBE_ACTIVITY_FOOD",
 	"tool": "TRIBE_ACTIVITY_TOOL",
@@ -110,7 +112,8 @@ const PROJECTS := {
 	"quarry": "TRIBE_PROJECT_QUARRY",
 	"fiberbed": "TRIBE_PROJECT_FIBERBED",
 	"mine": "TRIBE_PROJECT_MINE",
-	"smelter": "TRIBE_PROJECT_SMELTER"
+	"smelter": "TRIBE_PROJECT_SMELTER",
+	"wind_generator": "TRIBE_PROJECT_WIND_GENERATOR"
 }
 const LEGACY := {
 	"Führe ein passendes gezähmtes Tier hierher und ordne es zu.": "HUSBANDRY_NEED_ANIMAL",
@@ -178,6 +181,13 @@ const LEGACY_RESOURCES := {
 	"Eier": "eggs",
 	"Erz": "ore"
 }
+
+static func power_meter(power: Dictionary) -> String:
+	return Text.format_text("M8_WIND_METER", {
+		"seconds": Text.number(power.powered_seconds, 1),
+		"output": Text.number(power.generated, 1),
+		"used": Text.number(power.consumed, 1),
+	})
 
 static func order_title(identity: String) -> String:
 	return Text.text(ORDERS.get(identity, "TRIBE_COMMAND"))
