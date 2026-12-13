@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 526,
+  "revision": 527,
   "paused": false,
   "intake_since_utc": "2026-12-13T21:27:53.301Z",
   "next_task_number": 8,
@@ -7228,7 +7228,7 @@
         "branch": "feature/m8-uferbund-marktpakt-20261213",
         "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
         "head_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
-        "status": "waiting_ci",
+        "status": "merged",
         "updated_at": "2026-12-13T21:09:18.329Z",
         "goal": "Ein regionales Marktabkommen mit dem Uferbund nach drei bis zum Heimatlager abgeschlossenen Tauschreisen. Der Uferbund verbaut zwei der gelieferten Hölzer am Markt. Danach kann ein Bewohner Nahrung gegen vorhandenes Holz tauschen.",
         "acceptance": "Tatsächliche Hin- und Rückwege und lokale Bestände, gespeicherte Identitäten, Abbruch, Speicherfehler, Neustart und alter Handel. Sichtbarer Marktplatz, deutsch-englisches Menü und Institutionsziel. Kein vorzeitiger Epochenwechsel.",
@@ -7237,7 +7237,7 @@
         "previous_head": "5c170f0f4f50aa14c3a8533f89cf3f07aed5285e",
         "tree_sha": "b11acc6a5d3d4b197a8b873d73297e8728a9e06a",
         "local_commit": "0f66341c6ecb97229dcd639ae7e3fe42165872d9",
-        "checkpoint": "Mit #318 zusammengeführt, Vertrag mit Energie und Institutionen. Baum entspricht kombiniertem Teststand b11acc6. Hygiene und Katalog grün.",
+        "checkpoint": "Vier Pflichtprüfungen und 52/52 Prüfungen erfolgreich. Merge mit identischem Baum und beiden erwarteten Eltern verifiziert.",
         "initial_checks": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../pakt-oberflaeche --skip-main --tests neighbor_localization_test neighbor_barter_contract_test tribal_neighbors_contract_test localization_test",
         "next_step": "Vier Gates und Reviews für ddaf089 prüfen.",
         "intermediate_checks": {
@@ -7365,7 +7365,10 @@
               "in_progress"
             ]
           ]
-        }
+        },
+        "merged_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "merged_at": "2026-12-13T21:43:17Z",
+        "checks": 52
       },
       "checks_observed_at": "2026-12-13T21:09:18.329Z",
       "regional_atlas": {
@@ -7375,13 +7378,13 @@
         "acceptance": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
         "scope": "Weltkarte und Geländeabtastung für die Region, Übergaben im Stammesmenü, gemeinsame bestehende Gründungsabstände, Lokalisierung, Prüfzuordnung und Spieltest.",
         "branch": "feature/m8-orte-und-handel-20261213",
-        "basis_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
-        "head_sha": "004b4e1e9b690836f543afca23138c49580c7920",
+        "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "head_sha": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
         "updated_at": "2026-12-13T21:09:18.329Z",
         "snapshot": "M8-ORTE-01-20261213T2043",
-        "tree_sha": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+        "tree_sha": "36b7face670c84a5e5c19d26fd22d4f0a4406d95",
         "local_commit": "bf760c727fadb91d45084b7559846c83cc252a52",
-        "checkpoint": "Regionalansicht über M → Region mit Gründungsring, Versorgung, Wegpunkten, Kurier und Uferbund umgesetzt. Neun Tests auf dem Zwischenstand, sieben in Kombination mit #319. Abschließend kurze Handelswege neu eingerahmt. Drei gezielte Tests auf dem finalen Baum und beide Oberflächenprüfungen erfolgreich, einschließlich Gegenhandel und Neustart auf kombiniertem Stand.",
+        "checkpoint": "Aktuellen Hauptzweig nach #319 konfliktfrei in #320 integriert. Baum entspricht exakt der bereits geprüften Kombination. Neue Pflichtprüfungen abwarten.",
         "next_step": "Nach #319 mit dem aktuellen Hauptzweig abgleichen. Dateibaum der Kombinationsprobe vergleichen, vier offizielle Prüfungen und Reviews für den tatsächlichen PR-Kopf prüfen.",
         "combined_test": {
           "parents": [
@@ -7561,7 +7564,8 @@
           "combined_cold_restart": true,
           "proof": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
           "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
-        }
+        },
+        "previous_head_sha": "004b4e1e9b690836f543afca23138c49580c7920"
       },
       "previous_stage_validation": {
         "head": "ea9febdbec92eed893a4202c404ec4488a537cb6",
@@ -7599,7 +7603,8 @@
         "snapshot": "M8-RAT-01-20261213T2128",
         "updated_at": "2026-12-13T21:30:42.371Z",
         "phase": "working",
-        "checkpoint": "Flussrat, Lagervergleich, Bewohnerwahl, Lieferfolgen und 3D-Flussübergang lokal integriert. Import erfolgreich. Reale Ankunft, Rückruf, Speicherfehler, Fernsimulation und Neustart prüfen."
+        "checkpoint": "Zwei Lieferfolgen mit realen Bewohnern, Rückabwicklung und kompaktes UI lokal gelaufen. Numerische Marktversion nach JSON-Laden berichtigt. Kalten Neustart wiederholen.",
+        "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       }
     }
   ],
@@ -7655,7 +7660,7 @@
     "resume_on_new_request": true,
     "owner": "m8-rat-a57f7f3d-fc82-40cb-b3d8-46d385854dfc",
     "last_handoff_at": "2026-12-13T21:09:18.329Z",
-    "updated_at": "2026-12-13T21:40:25.343Z",
+    "updated_at": "2026-12-13T21:45:40.648Z",
     "last_projection_revision": 522,
     "last_projection_head": "2472133c4c0bd3bb8f81da259330671a979d2de9",
     "last_projection_at": "2026-12-13T21:09:50.304Z",
@@ -7715,7 +7720,7 @@
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/marktpakt.png"
     }
   },
-  "updated_at": "2026-12-13T21:40:25.343Z",
+  "updated_at": "2026-12-13T21:45:40.648Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
