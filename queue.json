@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 477,
+  "revision": 478,
   "paused": false,
   "intake_since_utc": "2026-12-13T09:45:38.150Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "05b126ddc1d05f50baf935399b31956e6be9205e",
       "head_sha": "ea9febdbec92eed893a4202c404ec4488a537cb6",
       "pr": 310,
-      "checkpoint": "PR #315, 068ec8f. Auf rund 211 m 34 statt 48 Wildnester in denselben 50 Regionen, am nächsten Punkt jetzt 8 von 8 bereit. Modell beim kritischen Vorbeilauf ab 54,9 m. Im Altstand alle 24 Nester erhalten. Auf dem Rückweg 0 statt 5 Bilder über 100 ms. 8/8 lokale Tests plus Integrität grün, Dashboard erfolgreich.",
+      "checkpoint": "PR #315 ab b1aaeeb, Head 068ec8f und lokal 40137cd mit identischem Tree 31b1c2d. 8/8 gezielte Tests, Quellenvertrag und Integrität grün. Dieselben acht Standorte, vorher 3 am nächsten Punkt ohne Modell, jetzt 0. 24 alte Nester intakt. Im Bildpaar bei 4,7 m auf identischer Position zu sehen. Zehn erfolgreiche automatische Speicherungen je Fassung auf drei Wegen.",
       "blocker": null,
-      "updated_at": "2026-12-13T10:08:15.106Z",
+      "updated_at": "2026-12-13T10:13:20.760Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2065,7 +2065,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Kamerawende mit dem Altstand prüfen, Messprotokoll und vergleichbare Spielszenen sichern. Vier Pflichtprüfungen für den genauen Head abnehmen.",
+      "next_step": "Bildvergleich und Prüfnachweis am PR verknüpfen, dann Pflichtprüfungen für den unveränderten Head abnehmen.",
       "stage_test_case": "Actual9a99 quarry profile: stone1→0 and wood1 preserved; actual worker/cargo/travel/4simulationseconds→one canonical section receipt; Village8/Save10 separatecold matches before simulation, livecontroller/ownedD2 follow restored. No fixture resources or full M7 claim.",
       "stage_testcase": "First currentSource clean import/focused schema9→10/retention/handoff checks; then genuine earned M6 profile, real modal cancel/stale/failedwriter rollback, confirmedphase2andcoldresumeactualjobs/sites/freight, actualoldSave9readerbackupfirst→future10refusal withbothstreamsimmutable. No fake milestone/stock/positions.",
       "common_integration": {
@@ -6731,19 +6731,19 @@
         "branch": "feature/pt14-wildnester-20261213",
         "basis_sha": "b1aaeebda3901d347339252e0dbad5124054563e",
         "status": "in_progress",
-        "updated_at": "2026-12-13T10:08:15.106Z",
+        "updated_at": "2026-12-13T10:13:20.760Z",
         "pr": 315,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/315",
         "head_sha": "068ec8f9ebd66d29ea0f7f8f26c076a4ff540ae5",
         "local_commit": "40137cd1ce782fa88106fbc5d1778082cbed44dd",
         "tree_sha": "31b1c2d90aa87a3ad640ec95c1998745786fc476",
-        "checkpoint": "PR #315, 068ec8f. Auf rund 211 m 34 statt 48 Wildnester in denselben 50 Regionen, am nächsten Punkt jetzt 8 von 8 bereit. Modell beim kritischen Vorbeilauf ab 54,9 m. Im Altstand alle 24 Nester erhalten. Auf dem Rückweg 0 statt 5 Bilder über 100 ms. 8/8 lokale Tests plus Integrität grün, Dashboard erfolgreich.",
-        "next_step": "Kamerawende mit dem Altstand prüfen, Messprotokoll und vergleichbare Spielszenen sichern. Vier Pflichtprüfungen für den genauen Head abnehmen.",
+        "checkpoint": "PR #315 ab b1aaeeb, Head 068ec8f und lokal 40137cd mit identischem Tree 31b1c2d. 8/8 gezielte Tests, Quellenvertrag und Integrität grün. Dieselben acht Standorte, vorher 3 am nächsten Punkt ohne Modell, jetzt 0. 24 alte Nester intakt. Im Bildpaar bei 4,7 m auf identischer Position zu sehen. Zehn erfolgreiche automatische Speicherungen je Fassung auf drei Wegen.",
+        "next_step": "Bildvergleich und Prüfnachweis am PR verknüpfen, dann Pflichtprüfungen für den unveränderten Head abnehmen.",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096457001",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096456942",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096456977",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096457015",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096456942"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49096457001"
         ],
         "measurements": {
           "seed": 15838,
@@ -6804,8 +6804,83 @@
             8
           ],
           "test_command": "python3 -u tools/validate_godot.py --godot \"/workspace/scratch/7ac4ebc38933/engine/godot\" --output ../pruefung --skip-import --skip-main --tests wildlife_colony_test surface_population_budget_test living_creatures_world_test nest_discovery_test scan_circle_test population_register_test background_save_test wildlife_spawn_budget_test",
-          "tests": 8
-        }
+          "tests": 8,
+          "turn": {
+            "runs": [
+              {
+                "name": "wende-alt",
+                "site": "group_7fd8c60ea0b3e9c3288a7f04418122ea",
+                "frame": 616,
+                "distance": 4.7,
+                "present": false,
+                "in_camera": false,
+                "scannable": false,
+                "pos": [
+                  -0.227929636836052,
+                  0.205002292990685,
+                  -51.9836044311523
+                ],
+                "first": -1,
+                "closest": 3.8,
+                "after": false,
+                "first_tick": -1,
+                "lost": false,
+                "turn": 744,
+                "in_camera_at_turn": false,
+                "turn_views": 6,
+                "saved": 2,
+                "misses": 3,
+                "ap": 3,
+                "max_alignment": 0.03
+              },
+              {
+                "name": "wende-neu",
+                "site": "group_7fd8c60ea0b3e9c3288a7f04418122ea",
+                "frame": 616,
+                "distance": 4.7,
+                "present": true,
+                "in_camera": true,
+                "scannable": true,
+                "pos": [
+                  -0.227929636836052,
+                  0.205002292990685,
+                  -51.9836044311523
+                ],
+                "first": 51.5,
+                "closest": 3.8,
+                "after": false,
+                "first_tick": 152,
+                "lost": false,
+                "turn": 744,
+                "in_camera_at_turn": true,
+                "turn_views": 23,
+                "saved": 2,
+                "misses": 0,
+                "ap": 2,
+                "max_alignment": 0.129
+              }
+            ],
+            "distance_between": 0
+          }
+        },
+        "evidence_files": [
+          {
+            "path": "history/USER-0007/playtest-nests-068ec8f/messdaten.zip",
+            "blob": "8035270e0011720e55bffaabb8025bd014a97df4"
+          },
+          {
+            "path": "history/USER-0007/playtest-nests-068ec8f/vergleich.md",
+            "blob": "65e246055edf0b4a582df745c2b0792083a4abd8"
+          },
+          {
+            "path": "history/USER-0007/playtest-nests-068ec8f/vorher.png",
+            "blob": "06243faad7f0d2213cf3c12e759555c709ed5c73"
+          },
+          {
+            "path": "history/USER-0007/playtest-nests-068ec8f/nachher.png",
+            "blob": "7b7da274621ac4b997addb5be6f5d63beeaa8c32"
+          }
+        ]
       }
     }
   ],
@@ -6861,7 +6936,7 @@
     "resume_on_new_request": true,
     "owner": "nester-bdedf2d6-0c1b-4221-a8b8-5eb1d4926760",
     "last_handoff_at": "2026-12-13T09:11:32.210Z",
-    "updated_at": "2026-12-13T10:08:15.760Z",
+    "updated_at": "2026-12-13T10:13:21.324Z",
     "last_projection_revision": 471,
     "last_projection_head": "b572891df22f3301dddb2eb830b88282af0f5d6a",
     "last_projection_at": "2026-12-13T09:11:50.182Z",
@@ -6876,7 +6951,7 @@
       "next_step": "Auf dem exakten PR-Head 12189ac die vier offiziellen Prüfungen und Reviews auswerten. Bei Erfolg auf die aktuelle Basis integrieren und main verifizieren. Danach verbleibende Bewegungsbildspitze außerhalb der Speicherung auf der Messroute prüfen und M8-Feldpflug aus #310 mit belegter linker Deichselkollision fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T10:08:15.760Z",
+  "updated_at": "2026-12-13T10:13:21.324Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
