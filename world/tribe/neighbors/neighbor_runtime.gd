@@ -262,10 +262,10 @@ func tick(delta: float, simulation_delta: float) -> void:
 		return
 	var before: Dictionary = data().duplicate(true)
 	for member: Dictionary in data()["members"]:
+		var actor: CharacterBody3D = actors[member["id"]]
 		var goal: Vector3 = Space.resolve(self, member["workplace"])
 		if data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
 			goal = controller.navigation.snap(Space.offset(self, goal, Vector3(0, 0, -2)))
-		var actor: CharacterBody3D = actors[member["id"]]
 		elif Model.within_workplace(member):
 			# On the sphere the final graph sample can be over 0.45 m from
 			# the workplace but within actual building reach. Let the usual
