@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 472,
+  "revision": 473,
   "paused": false,
   "intake_since_utc": "2026-12-12T22:55:33.154Z",
   "next_task_number": 8,
@@ -6773,9 +6773,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "nester-bdedf2d6-0c1b-4221-a8b8-5eb1d4926760",
     "last_handoff_at": "2026-12-13T09:11:32.210Z",
-    "updated_at": "2026-12-13T09:11:50.183Z",
+    "updated_at": "2026-12-13T09:45:46.308Z",
     "last_projection_revision": 471,
     "last_projection_head": "b572891df22f3301dddb2eb830b88282af0f5d6a",
     "last_projection_at": "2026-12-13T09:11:50.182Z",
@@ -6790,7 +6790,7 @@
       "next_step": "Auf dem exakten PR-Head 12189ac die vier offiziellen Prüfungen und Reviews auswerten. Bei Erfolg auf die aktuelle Basis integrieren und main verifizieren. Danach verbleibende Bewegungsbildspitze außerhalb der Speicherung auf der Messroute prüfen und M8-Feldpflug aus #310 mit belegter linker Deichselkollision fortsetzen."
     }
   },
-  "updated_at": "2026-12-13T09:11:50.183Z",
+  "updated_at": "2026-12-13T09:45:46.308Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Den Übergangsvertrag 12 Erz → 6 Metall → 3 nutzbare Werkzeuge als echte Serienfertigung und Fortschrittsnachweis schließen.",
