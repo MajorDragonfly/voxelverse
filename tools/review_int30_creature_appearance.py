@@ -5,6 +5,7 @@ Requires Godot 4.6.3 and a display for --render (e.g. Xvfb/Mesa). Never edits
 production owner files in the source checkout. Validation/userdata are isolated.
 """
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -53,6 +54,34 @@ def prepare(source, checkout, output):
     subprocess.run(['git', '-C', str(checkout), 'commit', '-m', 'QA only: apply INT30-22 owner attachments'], check=True, stdout=subprocess.DEVNULL)
 
 
+@contextmanager
+def baseline_editor(source, checkout):
+    # The joint editor overrides methods on the studio. Replacing just its
+    # parent mixed revisions and broke script loading before the first image.
+    # Keep the new capture driver, swap the historical editor family together.
+    hosts = subprocess.check_output(
+        ['git', '-C', str(source), 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'creatures/editor'],
+        text=True,
+    ).splitlines()
+    if 'creatures/editor/creature_editor_studio.gd' not in hosts:
+        raise RuntimeError('Missing baseline editor studio')
+    originals = {}
+    try:
+        for host in hosts:
+            if not Path(host).match('creature_editor_*.gd'):
+                continue
+            path = checkout / host
+            baseline = subprocess.check_output(['git', '-C', str(source), 'show', 'HEAD:' + host])
+            current = path.read_bytes()
+            if baseline != current:
+                originals[path] = current
+                path.write_bytes(baseline)
+        yield
+    finally:
+        for path, current in originals.items():
+            path.write_bytes(current)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', type=Path, default=Path(__file__).resolve().parents[1])
@@ -84,19 +113,13 @@ def main():
             print((output / 'import.log').read_text()[-8000:])
             return 1
     if args.render:
-        # Baseline uses identical new capture driver but original host source.
-        baseline = subprocess.check_output(['git', '-C', str(source), 'show', 'HEAD:creatures/editor/creature_editor_studio.gd'], text=True)
-        applied = (checkout / 'creatures/editor/creature_editor_studio.gd').read_text()
-        (checkout / 'creatures/editor/creature_editor_studio.gd').write_text(baseline)
-        try:
+        with baseline_editor(source, checkout):
             with validation_editor(args.godot) as editor, tempfile.TemporaryDirectory(prefix='appearance-before-') as temp:
                 env = isolated_env(Path(temp))
                 env['LIBGL_ALWAYS_SOFTWARE'] = '1'
                 before = execute([str(editor), '--path', str(checkout), '--rendering-method', 'gl_compatibility',
                                   '--audio-driver', 'Dummy', '--script', 'res://tests/int30_creature_appearance_test.gd',
                                   '--', '--before', '--capture', str(output)], output / 'before-render.log', env)
-        finally:
-            (checkout / 'creatures/editor/creature_editor_studio.gd').write_text(applied)
         if not before:
             print((output / 'before-render.log').read_text()[-8000:])
             return 1
