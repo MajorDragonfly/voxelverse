@@ -38,6 +38,13 @@ func environment_at(point: Vector3) -> Dictionary:
 	if _environments.has(point):
 		return _environments[point].duplicate(true)
 	var place := Cube.from_cartesian(source.body.id, Cube.global_position(point, terrain.origin), source.body.radius)
+	# Adapters also accept providers with only the original sample contract.
+	# Their water may change within a frame, so always read it live.
+	if not source.has_method(&"sample_environment"):
+		var full := sample(place)
+		full.altitude = place.height
+		full.water_level = float(full.get("water_level", 0.0))
+		return full
 	var result: Dictionary = source.sample_environment(place)
 	result.altitude = place.height
 	if _environments.size() < ENVIRONMENT_LIMIT:
