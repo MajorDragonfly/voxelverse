@@ -34,6 +34,7 @@ func _run() -> void:
 	_expect(navigation.route(Vector3(-5, 100, 0), Vector3(-3, 100, 0)).size() > 0, "Clear local ground was disconnected.")
 	_expect(navigation.route(Vector3(-5, 100, 0), Vector3(5, 100, 0)).is_empty(), "A complete wall produced a traversable path.")
 	_check_streets(scene, navigation)
+	_check_occupied_square()
 	var previous_graph: AStar3D = navigation.graph
 	var previous_route: PackedVector3Array = navigation.route(Vector3(-5, 100, 0), Vector3(-3, 100, 0))
 	_box(scene, Vector3(0.5, 6, 50), Vector3(-4, 102, 0))
@@ -71,6 +72,24 @@ func _run() -> void:
 	for failure in failures: push_error(failure)
 	if failures.is_empty(): print("NAVIGATION_BUDGET_PASSED: real floor/walls, bounded slices, retained complete routes during soft retries, atomic replacement, rebase and canceled body generation.")
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_occupied_square() -> void:
+	# Observed in the spherical campaign. The plaza centre is occupied and
+	# the nearest accessible point is 1.5 m away, below the saved plane.
+	var graph := AStar3D.new()
+	graph.add_point(40, Vector3(0, -0.85, -1.5)) # bench, deliberately isolated
+	for i in 11:
+		graph.add_point(i, Vector3(0.5 * i, -0.85, 1.5))
+		if i: graph.connect_points(i - 1, i)
+	var planner := preload("res://world/tribe/village_street_plan.gd").new()
+	planner.begin(graph, Transform3D.IDENTITY, [
+		{"kind": "well", "at": Vector3.ZERO},
+		{"kind": "hut", "at": Vector3(5, 0, -0.5), "door": Vector3(5, 0, 1.5)}])
+	for i in 30:
+		if planner.advance(graph, Transform3D.IDENTITY): break
+	var paving := planner.paving(3)
+	_expect(planner.connected.size() == 1 and paving.has(Vector2i(10, 3)), "Well blocked every street in the settlement.")
+	_expect(paving.has(Vector2i(0, 3)) and not paving.has(Vector2i.ZERO) and not paving.has(Vector2i(0, -3)), "Approach cuts through the well or bench.")
 
 func _check_streets(scene: Node3D, nav: RefCounted) -> void:
 	var streets := preload("res://world/tribe/village_streets.gd").new()

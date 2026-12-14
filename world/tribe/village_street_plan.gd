@@ -62,7 +62,19 @@ func begin(graph: AStar3D, frame: Transform3D, sites: Array) -> void:
 				break
 	_root = graph.get_closest_point(frame.origin)
 	var start: Vector3 = inverse * graph.get_point_position(_root)
-	if not _near_ground(start, 1.25) or blocked.has(cell(start)): return
+	if not _near_ground(start, 1.25) or blocked.has(cell(start)):
+		# The nest or the well can occupy the centre. Begin at a free
+		# landing in front, then try the two sides. Never invent edges
+		# through the centre or use a distant graph component.
+		var found := false
+		for side: Vector2i in [Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var landing := point(side * 3)
+			_root = graph.get_closest_point(frame * landing)
+			start = inverse * graph.get_point_position(_root)
+			if not _near_ground(start - landing, 0.8) or blocked.has(cell(start)): continue
+			found = true
+			break
+		if not found: return
 	_cells[_root] = start
 	_parent[_root] = _root
 	_queue.append(_root)
@@ -135,4 +147,12 @@ func paving(era: int) -> Dictionary:
 			for x in range(-4, 5):
 				var tile := Vector2i(x, z)
 				if absi(x) + absi(z) <= 6 and not blocked.has(tile): result[tile] = heights[Vector2i.ZERO]
+	elif _cells.has(_root):
+		# Keep the inlaid approach in front of the occupied centre.
+		var landing := cell(_cells[_root])
+		for z in range(-2, 3):
+			for x in range(-2, 3):
+				var tile := landing + Vector2i(x, z)
+				if absi(x) + absi(z) > 3 or tile.length_squared() < 4 or blocked.has(tile): continue
+				if not result.has(tile): result[tile] = heights[landing]
 	return result
