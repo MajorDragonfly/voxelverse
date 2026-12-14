@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 635,
+  "revision": 636,
   "paused": false,
   "intake_since_utc": "2026-12-14T19:10:02.614Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T21:54:57.461Z",
+      "updated_at": "2026-12-14T22:06:07.119Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8812,7 +8812,7 @@
         "basis_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
         "basis_tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
         "status": "in_progress",
-        "updated_at": "2026-12-14T21:54:57.461Z",
+        "updated_at": "2026-12-14T22:06:07.119Z",
         "areas": [
           "core/progression",
           "ui/behavior_skill_tree",
@@ -8821,9 +8821,9 @@
           "tests",
           "localization"
         ],
-        "head_sha": "9ec6474c98a359fcd2dd121a41cf6e11e30b8ec8",
-        "tree": "fa36d0073cc46bb8ed744a19f32ebf20f420c15f",
-        "local_sha": "5ebb003ab85d9b32ecbc563d126fa0d6da993bee",
+        "head_sha": "2bbad412695a5c93e0c0181ec4cef22846d31fbe",
+        "tree": "fd06ac40c492c609889cd43f26cfa58728403c87",
+        "local_sha": "8dea5e3bb9feef97f791da4734c19ec013d215bf",
         "changed_files": [
           "autoload/progression_service.gd",
           "core/diagnostics/spherical_creature_probe.gd",
@@ -8860,7 +8860,7 @@
         ],
         "pr": 335,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/335",
-        "checkpoint": "15 Talente, Erkundungskonto mit Übernahme der bisherigen Käufe, Rufspiel, Witterung und Kampftiming. Godot 4.6.3, fokussierte Tests und grafische Kampagnenprüfung laufen. Desktop-Exporte erfolgreich, Startprüfungen folgen.",
+        "checkpoint": "Ein bei verworfenen Szenen verwaistes Anzeigeelement aus der Journalprüfung behoben, Regressionstest ergänzt. Grafiktest wartet auf geladene Tiere. Erneute Paket- und Spielprüfungen laufen.",
         "next_step": "Testberichte, Lauf auf alter Kampagne, Renderansichten und Windows-Paket prüfen. Danach Übergabe und gemeinsamer Prüfstand nach #334."
       }
     }
@@ -8917,7 +8917,7 @@
     "resume_on_new_request": true,
     "owner": "kreatur-instinkt-20261214-2131",
     "last_handoff_at": "2026-12-14T21:25:47.672Z",
-    "updated_at": "2026-12-14T21:54:57.461Z",
+    "updated_at": "2026-12-14T22:06:07.119Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9161,7 +9161,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T21:54:57.461Z",
+  "updated_at": "2026-12-14T22:06:07.119Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
