@@ -181,6 +181,15 @@ class VergeChecks extends RefCounted:
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches == original, "Regrowing the same tile changed the meadow")
+			field.level = 5.5
+			job.prepare("bank", anchor, land, true)
+			job.run()
+			_check(job.batches.has(Scatter.Form.REEDS) and job.batches.has(Scatter.Form.SCREE), "Missing raised shore")
+			_check(job.count <= Scatter.LIMIT, "Unbounded shoreline")
+			var bank: Dictionary = job.batches
+			job.prepare("bank", anchor, land, true)
+			job.run()
+			_check(job.batches == bank, "Shore changed after reloading")
 			field.level = 7.0
 			job.prepare("meadow", anchor, land, true)
 			job.run()
@@ -198,10 +207,29 @@ class VergeChecks extends RefCounted:
 			job.prepare("wall", anchor, wall, false)
 			job.run()
 			_check(job.batches.is_empty(), "A vertical riser sprouted grass")
+			# Steep walls receive a thin facing only. The art follows local
+			# gravity on each cube face and never gets a separate collider.
+			var cliff := PackedVector3Array()
+			for x in range(-10, 10):
+				for y in range(-4, 4):
+					var a := frame * Vector3(x, y, 0)
+					var b := a + up
+					cliff.append_array(PackedVector3Array([a, b, b + frame.x, a, b + frame.x, a + frame.x]))
+			job.prepare("slate", [apex[0] * 6371100.0, apex[1] * 6371100.0, apex[2] * 6371100.0], cliff, false)
+			job.run()
+			_check(job.batches.keys() == [Scatter.Form.LEDGE] and job.count <= Scatter.MAX_LEDGES, "Missing or unbounded cliff relief")
+			var ledges: PackedFloat32Array = job.batches.get(Scatter.Form.LEDGE, PackedFloat32Array())
+			for i in range(0, ledges.size(), 20):
+				var root := Vector3(ledges[i + 3], ledges[i + 7], ledges[i + 11])
+				_check(absf(root.dot(frame.z) + 0.035) < 0.001, "Relief detached from the parent wall")
 		for kind: int in Scatter.Form.values():
 			var mesh := Forms.new().build(kind)
 			_check(mesh.get_surface_count() == 1 and mesh.get_aabb().size.length() > 0.2, "Empty verge silhouette")
 			_check(mesh.surface_get_array_len(0) < 720, "Form exceeds the small detail budget")
+			if kind == Scatter.Form.LEDGE:
+				_check(mesh.surface_get_array_index_len(0) <= 120, "Cliff panel exceeds forty triangles")
+				var marker: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+				_check(marker[0].y == 1.0, "Cliff panels move in wind")
 			if kind in [Scatter.Form.WINDFALL, Scatter.Form.SCREE]:
 				var marker: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
 				_check(marker.size() == mesh.surface_get_array_len(0) and marker[0].y == 1.0, "Debris bends with grass")

@@ -217,7 +217,7 @@ func _publish() -> void:
 		geometry.buffer = values
 		var visual := MultiMeshInstance3D.new()
 		visual.multimesh = geometry
-		if kind not in [Scatter.Form.COPSE, Scatter.Form.WINDFALL, Scatter.Form.SCREE]:
+		if kind not in [Scatter.Form.COPSE, Scatter.Form.WINDFALL, Scatter.Form.SCREE, Scatter.Form.LEDGE]:
 			visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		visual.extra_cull_margin = 3.2 if kind == Scatter.Form.FLIGHT else 0.9
 		visual.material_override = _flight if kind == Scatter.Form.FLIGHT else _green

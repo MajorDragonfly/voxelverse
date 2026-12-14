@@ -47,10 +47,11 @@ func run() -> void:
 	var u: float = -1.0 + cell.x * cell.step
 	var v: float = -1.0 + cell.y * cell.step
 	var center: Dictionary = Cube.address(body.id, cell.face, u + cell.step * 0.5, v + cell.step * 0.5)
-	center.height = surface.sample(center).height
+	var center_sample: Dictionary = surface.sample(center)
+	center.height = center_sample.height
 	var anchor: Array = Cube.cartesian(center, body.radius)
 	var composition: Dictionary = surface.composition(center)
-	var biome: String = surface.sample(center).biome
+	var biome: String = center_sample.biome
 	var random := RandomNumberGenerator.new()
 	var placement_seed: int = body.seed + cell.x * 73856093 + cell.y * 19349663 + cell.face * 83492791
 	random.seed = placement_seed
@@ -70,11 +71,11 @@ func run() -> void:
 				continue
 			var address: Dictionary = Cube.address(body.id, cell.face,
 				u + random.randf_range(0.05, 0.95) * cell.step, v + random.randf_range(0.05, 0.95) * cell.step)
-			var sample: Dictionary = surface.sample(address)
-			var up: Vector3 = Cube.vector(Cube.direction(address.face, address.u, address.v))
-			if sample.water or sample.height < sample.water_level + 0.6 or sample.normal.dot(up) < 0.87:
-				continue
-			address.height = snappedf(sample.height, 0.5) - 0.1
+			var d := Cube.direction(address.face, address.u, address.v)
+			var up: Vector3 = Cube.vector(d)
+			var height := Groups.root_height(surface, d, up, 0.87)
+			if is_nan(height): continue
+			address.height = height
 			var position: Vector3 = Cube.local_position(Cube.cartesian(address, body.radius), anchor)
 			var tree_asset: bool = asset in ["ancient_oak_v2", "tall_pine_v2"]
 			var blocked: bool = false

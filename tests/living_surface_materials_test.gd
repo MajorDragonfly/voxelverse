@@ -10,11 +10,21 @@ const Materials = preload("res://world/surface/visuals/living_surface_materials.
 var failures: Array[String] = []
 
 
+class LakeShelf extends RefCounted:
+	var body := {"id": "test", "kind": "planet", "radius": 6371000.0, "terrain_revision": 4,
+		"surface_generation": "living_planet_v2"}
+	var level := 20.25
+	func water_level_precise(_d: Array) -> float: return level
+	func height_precise(_d: Array) -> float: return 20.0
+	func color_at(_d: Vector3, _height: float) -> Color: return Color("537944")
+
+
 func _initialize() -> void:
 	call_deferred("_run")
 
 
 func _run() -> void:
+	_lake_margin()
 	var system := System.new(false, true)
 	var count: int = 0
 	var max_depth_error: float = 0.0
@@ -98,6 +108,25 @@ func _run() -> void:
 		push_error(message)
 	print("SURFACE_MATERIAL_PASSED ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+
+func _lake_margin() -> void:
+	var shelf := LakeShelf.new()
+	var level := Layout.new(shelf.body.radius).max_level
+	var start := 1 << (level - 1)
+	var tile := Layout.patch(0, level, start, start)
+	tile.mask = 3
+	tile.anchor = Cube.cartesian(Cube.address("test", 0, 0.0, 0.0, 20.0), shelf.body.radius)
+	var wet := Patch.build_arrays(tile, shelf)
+	shelf.level = 19.65 # buried at the inactive basin's freeboard
+	var dry := Patch.build_arrays(tile, shelf)
+	_expect(Patch.collision_faces(wet.land_arrays) == Patch.collision_faces(dry.land_arrays), "Wetness changed collision")
+	var ink: PackedColorArray = wet.land_arrays[Mesh.ARRAY_COLOR]
+	var plain: PackedColorArray = dry.land_arrays[Mesh.ARRAY_COLOR]
+	_expect(ink.size() == plain.size() and ink.size() > 289, "Missing terraced wet edge")
+	for i in ink.size():
+		_expect(ink[i].a < 0.05 and plain[i].a > 0.99, "Lake mask failed on the seam or the terrace")
+		_expect(ink[i].r == plain[i].r and ink[i].g == plain[i].g and ink[i].b == plain[i].b, "Changed biome pigment")
 
 
 func _expect(value: bool, message: String) -> void:

@@ -14,7 +14,7 @@ var colors: PackedColorArray
 var indices := PackedInt32Array()
 
 
-func build(tile: Dictionary, surface: RefCounted, seam_arrays: Array) -> Array:
+func build(tile: Dictionary, surface: RefCounted, seam_arrays: Array, lake_edge: bool = false) -> Array:
 	# Keep the canonical boundary samples addressable for seam checks; render
 	# indices below refer only to the real column tops/walls, never an overlay.
 	vertices = (seam_arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
@@ -34,6 +34,11 @@ func build(tile: Dictionary, surface: RefCounted, seam_arrays: Array) -> Array:
 			var pigment: Color = surface.color_at(direction, height)
 			var hash_value: int = absi((tile.x * CELLS + x) * 73856093 ^ (tile.y * CELLS + y) * 19349663 ^ tile.face * 83492791)
 			pigment = pigment.darkened(float(hash_value % 5) * 0.012)
+			if lake_edge:
+				# Carry the four corner samples onto the terraced column and
+				# its risers. No extra basin probes or vertex attributes.
+				var a := y * STRIDE + x
+				pigment.a = (colors[a].a + colors[a + 1].a + colors[a + STRIDE].a + colors[a + STRIDE + 1].a) * 0.25
 			var top := PackedVector3Array()
 			for corner: Vector2i in [Vector2i(x, y), Vector2i(x + 1, y), Vector2i(x + 1, y + 1), Vector2i(x, y + 1)]:
 				if corner.x == 0 or corner.y == 0 or corner.x == CELLS or corner.y == CELLS:

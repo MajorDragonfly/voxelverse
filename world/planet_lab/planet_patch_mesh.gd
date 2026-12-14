@@ -18,6 +18,8 @@ static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
 	var has_water: bool = false
+	var has_lake_edge := false
+	var freshwater: bool = surface.body.get("surface_generation", "") == "living_planet_v2"
 	for y in range(STRIDE):
 		for x in range(STRIDE):
 			# Scalar doubles retain individual cells even near the upper radius
@@ -32,7 +34,13 @@ static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
 			ocean.append(local_point(precise, surface.body.radius + water_level, tile.anchor))
 			vertices.append(local_point(precise, surface.body.radius + height, tile.anchor))
 			normals.append(d if surface.body.get("terrain_revision", 1) >= 3 else surface.normal_at(d))
-			colors.append(surface.color_at(d, height))
+			var pigment: Color = surface.color_at(d, height)
+			# The opaque ground shader can carry a freshwater edge in the
+			# existing colour alpha. A buried, inactive lake stays dry.
+			if freshwater and water_level > 0.0 and height < water_level + 0.35:
+				pigment.a = smoothstep(-0.28, 0.35, height - water_level)
+				has_lake_edge = true
+			colors.append(pigment)
 			has_water = has_water or height < water_level + 1.0
 	if surface.body.get("terrain_revision", 1) >= 3:
 		# Derive render normals from already sampled local geometry. Repeating
@@ -69,7 +77,7 @@ static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var land: Array = arrays.duplicate()
 	if surface.body.get("terrain_revision", 1) >= 2 and float(tile.width) * float(surface.body.radius) / CELLS <= Voxels.MAX_CELL_WIDTH:
-		land = Voxels.new().build(tile, surface, land)
+		land = Voxels.new().build(tile, surface, land, has_lake_edge)
 	var water: Array = []
 	if has_water and surface.body.kind == "planet":
 		arrays[Mesh.ARRAY_VERTEX] = ocean

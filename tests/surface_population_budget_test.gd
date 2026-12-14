@@ -7,6 +7,7 @@ const Adapter = preload("res://world/surface/radial_surface_adapter.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const SkinJob = preload("res://world/surface/wildlife_skin_job.gd")
 const Job = preload("res://world/surface/surface_population_job.gd")
+const Groups = preload("res://world/surface/woodland_groups.gd")
 const Flora = preload("res://world/visuals/scenery/flora_species_factory_v9.gd")
 const Assets = preload("res://world/visuals/scenery/authored_environment_assets.gd")
 
@@ -62,6 +63,24 @@ func _stand_limits() -> void:
 	var surface := Factory.create(record)
 	var level := Job.level_for(record.radius)
 	var step := 2.0 / (1 << level)
+	# Verify the fast dry-ground path against full climate samples at the
+	# coast, a raised lake, a cliff, a grove and a highland outcrop.
+	var accepted := 0
+	var rejected := 0
+	for site in [[0, 90827, 54690], [0, 49577, 208686], [0, 109914, 119175], [2, 51980, 112750], [0, 173639, 147850]]:
+		for f in [0.1, 0.5, 0.9]:
+			var d := Cube.direction(site[0], -1.0 + (site[1] + f) * step, -1.0 + (site[2] + f) * step)
+			var up := Cube.vector(d)
+			var sample: Dictionary = surface._sample(d)
+			for slope in [0.87, 0.9]:
+				var actual := Groups.root_height(surface, d, up, slope)
+				if sample.water or sample.height < sample.water_level + 0.6 or sample.normal.dot(up) < slope:
+					rejected += 1
+					_expect(is_nan(actual), "Wet or steep scenery root accepted")
+				else:
+					accepted += 1
+					_expect(actual == snappedf(sample.height, 0.5) - 0.1, "Scenery left its original terrace")
+	_expect(accepted > 0 and rejected > 0, "Missing wet or dry placement cases")
 	var peak_meshes := 0
 	var peak_shapes := 0
 	for site in [[2, 51980, 112750], [0, 173639, 147850]]:

@@ -27,6 +27,16 @@ var _count := 0
 var _probes := 0
 
 
+# Both scenery layers only need dry ground, elevation and slope. The complete
+# biome/temperature blend belongs to the cell, not to each potential root.
+static func root_height(surface: RefCounted, d: Array, up: Vector3, alignment: float) -> float:
+	var height: float = surface.height_precise(d)
+	# This clearance also excludes all submerged samples. Skip their normals.
+	if height < surface.water_level_precise(d) + 0.6: return NAN
+	if surface.normal_precise(d, 2.0, height).dot(up) < alignment: return NAN
+	return snappedf(height, 0.5) - 0.1
+
+
 func populate(surface: RefCounted, cell: Dictionary, anchor: Array, composition: Dictionary,
 		biome: String, seed_value: int, batches: Array[Dictionary]) -> int:
 	_surface = surface
@@ -137,10 +147,11 @@ func _place(parent: Transform3D, angle: float, radius: float, asset: String, var
 	# One exact terrain sample after all cheap rejections. Never copy a
 	# parent's height onto the next terrace, or grow through a lake bank.
 	_probes += 1
-	var sample: Dictionary = _surface.sample(address)
 	var up := Cube.vector(Cube.normalized(absolute))
-	if sample.water or sample.height < sample.water_level + 0.6 or sample.normal.dot(up) < 0.9: return
-	address.height = snappedf(sample.height, 0.5) - 0.1
+	var d := Cube.direction(address.face, address.u, address.v)
+	var root_y := root_height(_surface, d, up, 0.9)
+	if is_nan(root_y): return
+	address.height = root_y
 	var root := Cube.local_position(Cube.cartesian(address, _surface.body.radius), _anchor)
 	if absf((root - parent.origin).dot(up)) > radius * 0.32 + 0.25: return
 	var yaw := -angle + _rng.randf_range(-0.28, 0.28) if asset == ROCK else _rng.randf() * TAU

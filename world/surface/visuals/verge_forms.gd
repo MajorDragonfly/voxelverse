@@ -31,6 +31,8 @@ const EDGES := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 var _tool: SurfaceTool
 
 func build(kind: int) -> ArrayMesh:
+	if kind == Scatter.Form.REEDS: return _reeds()
+	if kind == Scatter.Form.LEDGE: return _ledge()
 	if kind == Scatter.Form.COPSE: return _copse()
 	if kind == Scatter.Form.WINDFALL: return _debris(true)
 	if kind == Scatter.Form.SCREE: return _debris(false)
@@ -97,6 +99,49 @@ static func sward(tool: SurfaceTool, span: float = 0.122, shape: Array = SEDGE) 
 
 # The broken branch and flaked stone share the solid ground channel.
 # UV.y distinguishes them from flexible grass and flowers in the wind.
+# Two dark seed heads, a pale tip and a fan of short, broken leaves. The
+# lowest half voxel sinks into the actual terrace, including on an incline.
+static func _reeds() -> ArrayMesh:
+	var cells := {}
+	for stalk: Vector3i in [Vector3i(-2, 7, 0), Vector3i(2, 6, 1)]:
+		for y in range(stalk.y):
+			var pigment := Color("637637") if y < 3 else Color("98a14c")
+			if y >= stalk.y - 2: pigment = Color("7f4326") if y < stalk.y - 1 else Color("d6994c")
+			cells[Vector3i(stalk.x, y, stalk.z)] = pigment
+	# Join leaves at the two stem bases. Shared voxels eliminate hidden
+	# side faces, and the elbow keeps each stepped tip attached.
+	for blade: Vector3i in [Vector3i(-3, 3, 0), Vector3i(-1, 4, 0), Vector3i(1, 3, 1),
+			Vector3i(3, 4, 1), Vector3i(-2, 4, -1), Vector3i(2, 3, 0)]:
+		for y in blade.y:
+			var x := blade.x + (signi(blade.x) if y >= blade.y - 2 else 0)
+			var tint := Color("425b35").lerp(Color("b2be54"), float(y) / blade.y)
+			cells[Vector3i(x, y, blade.z)] = tint
+			if y == blade.y - 2: cells[Vector3i(blade.x, y, blade.z)] = tint
+	return Voxels.materialize(Voxels.surface_data(cells, Vector3(0.065, 0.14, 0.06)))
+
+
+# One quad per exposed panel, no buried back faces. Four stepped blocks
+# share the same 11 cm grid. Z points out of the parent wall.
+static func _ledge() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for slab: Array in [
+		[Vector3(-4, 0, 0), Vector3(10, 4, 3), Color("79736b")],
+		[Vector3(4, -1, 0), Vector3(6, 4, 2), Color("716f6d")],
+		[Vector3(-1, 2.5, 0), Vector3(8, 1, 2), Color("89827a")],
+		[Vector3(7, 1, 0), Vector3(4, 2, 1), Color("625e5a")],
+	]:
+		for side in 5: # +X, -X, +Y, -Y, +Z
+			tool.set_normal(Vector3(Voxels.DIRECTIONS[side]))
+			tool.set_color(slab[2])
+			tool.set_uv(Vector2(0, 1))
+			for index in [0, 2, 1, 0, 3, 2]:
+				var unit: Vector3 = slab[0] + Voxels.CORNERS[side][index] * slab[1] * 0.5
+				tool.add_vertex(unit * 0.11)
+	tool.index()
+	return tool.commit()
+
+
 static func _debris(wood: bool) -> ArrayMesh:
 	var cells := {}
 	var size := Vector3(0.13, 0.081, 0.112)

@@ -52,7 +52,9 @@ func height_precise(d: Array) -> float:
 		+ ValueField.sample(p, 48.0, seed_value + 1973) * 2.0
 
 
-func normal_precise(d: Array, span: float = 2.0) -> Vector3:
+# Placement already knows this direction's exact (unsnapped) height.
+# Reuse it for the centre of the finite difference, including at a lake.
+func normal_precise(d: Array, span: float = 2.0, center_height: float = NAN) -> Vector3:
 	if body.get("terrain_revision", 1) < 3:
 		return normal_at(Cube.vector(d))
 	var up: Vector3 = Cube.vector(d)
@@ -60,7 +62,7 @@ func normal_precise(d: Array, span: float = 2.0) -> Vector3:
 	var epsilon: float = span / float(body.radius)
 	var a: Array = Cube.normalized([d[0] + frame.x.x * epsilon, d[1] + frame.x.y * epsilon, d[2] + frame.x.z * epsilon])
 	var b: Array = Cube.normalized([d[0] + frame.z.x * epsilon, d[1] + frame.z.y * epsilon, d[2] + frame.z.z * epsilon])
-	var r: float = float(body.radius) + height_precise(d)
+	var r: float = float(body.radius) + (height_precise(d) if is_nan(center_height) else center_height)
 	var ra: float = float(body.radius) + height_precise(a)
 	var rb: float = float(body.radius) + height_precise(b)
 	var center: Array = [d[0] * r, d[1] * r, d[2] * r]
