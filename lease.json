@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 59,
-  "owner": "play14-kreatur-20261214-1816",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-14T18:17:29.614Z",
-  "updated_at": "2026-12-14T18:44:59.672Z",
-  "expires_at": "2026-12-14T20:35:00.035Z",
-  "renewed_at": "2026-12-14T18:44:59.672Z",
-  "base_tree_sha": "cb6ed3540a967a532092948c51466ad202b76bad"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-14T18:47:10.629Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "241d1c3052168806efc28d4c93032afdd95ea66f"
 }

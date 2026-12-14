@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 618,
+  "revision": 619,
   "paused": false,
   "intake_since_utc": "2026-12-14T18:16:06.168Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T18:44:59.672Z",
+      "updated_at": "2026-12-14T18:47:10.629Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8623,14 +8623,30 @@
         "branch": "feature/spieltest-kreaturen-20261214",
         "basis_sha": "fcf0569c1bd0de69d761373c64b6ff6bf73c4fe1",
         "basis_tree": "569f5932fe5e7dd79075dc9ed462e042e438a931",
-        "status": "in_progress",
-        "updated_at": "2026-12-14T18:44:59.672Z",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-14T18:47:10.629Z",
         "head_sha": "dae0cd847c9098a992e4ea30f106536633e74575",
         "tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
         "remote_basis": "21fc5786bdc0c6322e5e37a0647c245176fbefd1",
-        "checkpoint": "25 gezielte Prüfungen am Spielcode, nach Korrektur des Diagnoseskripts 8 Paketprüfungen einschließlich der neuen Ladeprüfung. Windows- und Linux-PCK identisch. Noch offen sind PR, Pflichtprüfungen und Ziel-PC.",
+        "checkpoint": "25 gezielte Prüfungen am sauberen Tree 194cca97 bestanden. Danach nur die neue Probe korrigiert, beide Plattformen exportiert und alle 8 Prüfungen mit identischer PCK bestanden, einschließlich Neustart und erstmaligem Hintergrundaufbau. 7 Werkstattaufnahmen und grafischer Start mit 737 verschiedenen Fuchsphasen während des Geländeladens. Einzelne Pausen beim Szenen- und ersten 3D-Bildwechsel unter Mesa llvmpipe bleiben. Windows selbst nicht geprüft. ZIP und Bildvergleich bereitgestellt.",
         "local_sha": "fc7d4d065d91056e110e004619ca4d0b06092a31",
-        "proof_file": "history/USER-0007/playtest-dae0cd84/checks.json"
+        "proof_file": "history/USER-0007/playtest-dae0cd84/checks.json",
+        "pr": 332,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/332",
+        "next_step": "PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen.",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/332",
+          "https://github.com/MajorDragonfly/voxelverse/blob/16b964f93e51047076ee2e352033d450c613b594/history/USER-0007/playtest-dae0cd84/checks.json",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364138279",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137736",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137778",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137767",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137581",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137529"
+        ],
+        "windows_zip_sha256": "7f09e587b9119aa99b92034532018490ba8828a60b39302c8a09433dcb2b521f",
+        "pack_sha256": "d9de8a9390658d61f044da4f0e8fc341ca005aa3b2781dfe87ed8ffec1cb26a3",
+        "checks_observed_at": "2026-12-14T18:47:10.629Z"
       }
     }
   ],
@@ -8682,11 +8698,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "play14-kreatur-20261214-1816",
-    "last_handoff_at": "2026-12-14T17:07:47.690Z",
-    "updated_at": "2026-12-14T18:44:59.672Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-14T18:47:10.629Z",
+    "updated_at": "2026-12-14T18:47:10.629Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8697,9 +8713,9 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-14T17:07:47.690Z",
+      "at": "2026-12-14T18:47:10.629Z",
       "task_id": "USER-0007",
-      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren. Zusätzlich CREATURE-STUDIO-02, PR #331 auf a817e29a erhalten. PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren.",
+      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren. Zusätzlich CREATURE-STUDIO-02, PR #331 auf a817e29a erhalten. PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren. PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen.",
       "main": "33d14ea0a42d06595612049634614a102e4e45a2",
       "active_pr": {
         "pr": 322,
@@ -8743,10 +8759,45 @@
         "pr": 331,
         "status": "waiting_ci",
         "next_step": "PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren."
+      },
+      "playtest_creature": {
+        "id": "PLAY-14-KREATUR",
+        "source_comment_id": 7709222587,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7709222587",
+        "goal": "Lars’ Windows-Playtest bis #331 überarbeiten. Nester von Steinen freihalten, Vegetation weiter und ohne Hochpoppen anzeigen, Beerenbüsche erkennbar und durchlässig gestalten. Blickkontakt bei Nähe und Gruß, deutsche Rückmeldungen unten, flüssiger Gang, Reaktionen auf Biss, Anfreunden und Beerenessen mit Ton. Werkstatt an Menü und Buch angleichen, Farbe und Fell an einem Ort bündeln, Achsen erhalten. Ladefuchs durchgehend bewegen.",
+        "acceptance": "Gelände und alte Nester prüfen, Sichtweite und Detailübergang bei Bewegung, sammelbare passierbare Beeren, Blickrichtung und Aktionsanimationen beider Seiten, Futterfehler und Kampfmeldungen unten auf Deutsch, einheitliche übersichtliche Werkstatt, bewegter Fuchs während der Ladephasen. Änderungen gemeinsam testen.",
+        "branch": "feature/spieltest-kreaturen-20261214",
+        "basis_sha": "fcf0569c1bd0de69d761373c64b6ff6bf73c4fe1",
+        "basis_tree": "569f5932fe5e7dd79075dc9ed462e042e438a931",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-14T18:47:10.629Z",
+        "head_sha": "dae0cd847c9098a992e4ea30f106536633e74575",
+        "tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
+        "remote_basis": "21fc5786bdc0c6322e5e37a0647c245176fbefd1",
+        "checkpoint": "25 gezielte Prüfungen am sauberen Tree 194cca97 bestanden. Danach nur die neue Probe korrigiert, beide Plattformen exportiert und alle 8 Prüfungen mit identischer PCK bestanden, einschließlich Neustart und erstmaligem Hintergrundaufbau. 7 Werkstattaufnahmen und grafischer Start mit 737 verschiedenen Fuchsphasen während des Geländeladens. Einzelne Pausen beim Szenen- und ersten 3D-Bildwechsel unter Mesa llvmpipe bleiben. Windows selbst nicht geprüft. ZIP und Bildvergleich bereitgestellt.",
+        "local_sha": "fc7d4d065d91056e110e004619ca4d0b06092a31",
+        "proof_file": "history/USER-0007/playtest-dae0cd84/checks.json",
+        "pr": 332,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/332",
+        "next_step": "PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen.",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/332",
+          "https://github.com/MajorDragonfly/voxelverse/blob/16b964f93e51047076ee2e352033d450c613b594/history/USER-0007/playtest-dae0cd84/checks.json",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364138279",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137736",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137778",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137767",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137581",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137529"
+        ],
+        "windows_zip_sha256": "7f09e587b9119aa99b92034532018490ba8828a60b39302c8a09433dcb2b521f",
+        "pack_sha256": "d9de8a9390658d61f044da4f0e8fc341ca005aa3b2781dfe87ed8ffec1cb26a3",
+        "checks_observed_at": "2026-12-14T18:47:10.629Z"
       }
     }
   },
-  "updated_at": "2026-12-14T18:44:59.672Z",
+  "updated_at": "2026-12-14T18:47:10.629Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
