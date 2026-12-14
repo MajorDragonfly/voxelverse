@@ -1,0 +1,273 @@
+{
+  "package": "M8-ZOOM-01",
+  "head": "4a592e86884c35aba129557c9ac3822c40d726d9",
+  "tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
+  "parent": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+  "method": "Paired mode comparison within a single native process per scene. Baseline uses the previous player-distance mesh rule with every verge holder enabled. New view uses the active orthographic lens and skips completely faded groups. Nah and Zurueck both use the new code, before and after the zoom cycle. Counters from RenderingServer after two synchronous draws per capture. Includes all rendering passes reported by the backend. No elapsed time, GPU hardware or FPS claim.",
+  "zDorf": {
+    "harness": "live.gd",
+    "script_sha256": "43593a129445e7dde4a296677e507a4d787bfcc8f59fa5feaffd102394f86f72",
+    "environment": "Godot 4.6.3 stable 7d41c59c4, Linux x86_64, OpenGL Compatibility, llvmpipe, 1600 x 900",
+    "captures": {
+      "Nah": {
+        "draw_calls": 3019,
+        "primitives": 10629296,
+        "active_cells": 25,
+        "page_groups_shown": 13,
+        "view_level": 0,
+        "vertical_m": 18.5,
+        "eye": "(14.81335, -20.75849, 13.65821)",
+        "image_sha256": "b421fb1aaddf89649dd476537ddf7606f26129c00fba3fd4e82b408bf32ce0f7"
+      },
+      "MittelAlt": {
+        "draw_calls": 4866,
+        "primitives": 17800948,
+        "active_cells": 25,
+        "page_groups_shown": 22,
+        "view_level": 0,
+        "vertical_m": 42,
+        "eye": "(28.10947, -39.79568, 26.63351)",
+        "image_sha256": "d4bd121585b5d87f1bd3e5349984aba6918d0494afa850fd41ae21d4bfe7425e"
+      },
+      "MittelNeu": {
+        "draw_calls": 4782,
+        "primitives": 10726054,
+        "active_cells": 25,
+        "page_groups_shown": 0,
+        "view_level": 2,
+        "vertical_m": 42,
+        "eye": "(28.10947, -39.79568, 26.63351)",
+        "image_sha256": "59bf232f2a4f46032c79fdb05dc642d5973b45740ea4c2b27b1357c8ca77ccd2"
+      },
+      "FernAlt": {
+        "draw_calls": 6279,
+        "primitives": 24493259,
+        "active_cells": 25,
+        "page_groups_shown": 22,
+        "view_level": 0,
+        "vertical_m": 72,
+        "eye": "(47.60378, -67.70735, 45.65745)",
+        "image_sha256": "982c7320fed1de25498a82c4161ec5b835622217e3f68e068b2158ecc38475c9"
+      },
+      "FernNeu": {
+        "draw_calls": 5993,
+        "primitives": 11793380,
+        "active_cells": 25,
+        "page_groups_shown": 0,
+        "view_level": 3,
+        "vertical_m": 72,
+        "eye": "(47.60378, -67.70735, 45.65745)",
+        "image_sha256": "3488d91177cea8b03eb2ee6c76b71b055215a16e68b5bf364fec04ce012f09a2"
+      },
+      "Zurueck": {
+        "draw_calls": 3019,
+        "primitives": 10629296,
+        "active_cells": 25,
+        "page_groups_shown": 13,
+        "view_level": 0,
+        "vertical_m": 18.5,
+        "eye": "(14.81335, -20.75849, 13.65821)",
+        "image_sha256": "b421fb1aaddf89649dd476537ddf7606f26129c00fba3fd4e82b408bf32ce0f7"
+      }
+    },
+    "pairs": [
+      {
+        "a": "FernAlt",
+        "b": "FernNeu",
+        "draw_delta_percent": -4.55,
+        "primitive_delta_percent": -51.85,
+        "exact_rgb_match": false,
+        "different_luma_pixels": 150336
+      },
+      {
+        "a": "MittelAlt",
+        "b": "MittelNeu",
+        "draw_delta_percent": -1.73,
+        "primitive_delta_percent": -39.74,
+        "exact_rgb_match": false,
+        "different_luma_pixels": 81390
+      },
+      {
+        "a": "Nah",
+        "b": "Zurueck",
+        "draw_delta_percent": 0,
+        "primitive_delta_percent": 0,
+        "exact_rgb_match": true,
+        "different_luma_pixels": 0
+      }
+    ],
+    "input_manifest_sha256": "da9494795d4395003e024f06003c4dc04605cc72fc0efee9e3ea0baf96b1a796",
+    "description": "Restored Zeitenwende test campaign with region data. Active modern village. Paused gameplay, same settlement camera (58° tilt, 23° yaw) and same loaded world. The initial incomplete copy without region data was discarded before the first capture."
+  },
+  "zStudy": {
+    "harness": "study.gd",
+    "script_sha256": "376852d43aaf3597fb44aa1f3134ccd403edd9bae07ff0cb9119906783c87250",
+    "environment": "Godot 4.6.3 stable 7d41c59c4, Linux x86_64, OpenGL Compatibility, llvmpipe, 1600 x 900",
+    "captures": {
+      "Nah": {
+        "draw_calls": 171,
+        "primitives": 6554686,
+        "active_cells": 25,
+        "page_groups_shown": 10,
+        "view_level": 0,
+        "vertical_m": 18.5,
+        "eye": "(-11.27008, 18.677, 17.55433)",
+        "image_sha256": "99b0a29975961c8ccccb4b71e1b3b8df8c1be9cfa23acb4b96224ced80c13792"
+      },
+      "MittelAlt": {
+        "draw_calls": 315,
+        "primitives": 11237261,
+        "active_cells": 25,
+        "page_groups_shown": 12,
+        "view_level": 0,
+        "vertical_m": 42,
+        "eye": "(-21.97666, 36.42016, 34.23095)",
+        "image_sha256": "66bb25cee9eff026af053f044a0508da9099fcf2a5a8448917445eae6c6a4f13"
+      },
+      "MittelNeu": {
+        "draw_calls": 235,
+        "primitives": 3029632,
+        "active_cells": 25,
+        "page_groups_shown": 2,
+        "view_level": 2,
+        "vertical_m": 42,
+        "eye": "(-21.97666, 36.42016, 34.23095)",
+        "image_sha256": "83af083805d86515c1131f5bd362a7c327504f9cc21d7e1ef1f4743b8a6fb724"
+      },
+      "FernAlt": {
+        "draw_calls": 438,
+        "primitives": 14350168,
+        "active_cells": 25,
+        "page_groups_shown": 12,
+        "view_level": 0,
+        "vertical_m": 72,
+        "eye": "(-37.67428, 62.43456, 58.68163)",
+        "image_sha256": "00a153ee85bc9240bc56671ad63dea9e5ceb50589bb3c315801f3f4c5f888f39"
+      },
+      "FernNeu": {
+        "draw_calls": 298,
+        "primitives": 3009122,
+        "active_cells": 25,
+        "page_groups_shown": 0,
+        "view_level": 3,
+        "vertical_m": 72,
+        "eye": "(-37.67428, 62.43456, 58.68163)",
+        "image_sha256": "0d0c5769b97c8abfebb21ec1c327d6c68b1faf41506966d9fb12e321f1800356"
+      },
+      "Zurueck": {
+        "draw_calls": 171,
+        "primitives": 6554686,
+        "active_cells": 25,
+        "page_groups_shown": 10,
+        "view_level": 0,
+        "vertical_m": 18.5,
+        "eye": "(-11.27008, 18.677, 17.55433)",
+        "image_sha256": "99b0a29975961c8ccccb4b71e1b3b8df8c1be9cfa23acb4b96224ced80c13792"
+      }
+    },
+    "pairs": [
+      {
+        "a": "FernAlt",
+        "b": "FernNeu",
+        "draw_delta_percent": -31.96,
+        "primitive_delta_percent": -79.03,
+        "exact_rgb_match": false,
+        "different_luma_pixels": 482156
+      },
+      {
+        "a": "MittelAlt",
+        "b": "MittelNeu",
+        "draw_delta_percent": -25.4,
+        "primitive_delta_percent": -73.04,
+        "exact_rgb_match": false,
+        "different_luma_pixels": 632566
+      },
+      {
+        "a": "Nah",
+        "b": "Zurueck",
+        "draw_delta_percent": 0,
+        "primitive_delta_percent": 0,
+        "exact_rgb_match": true,
+        "different_luma_pixels": 0
+      }
+    ],
+    "description": "Isolated forest scene on living_planet_v2, seed 15838, face 2, cell 51980,112750. Orthographic camera at 58 degrees. Same generated flora, ground, directional light and materials. No HUD, animals or insect flight. Production LOD code and conservative page radius with fixed focus."
+  },
+  "files": {
+    "01-Dorf-72m-vorher.png": {
+      "key": "FernAlt",
+      "sha256": "982c7320fed1de25498a82c4161ec5b835622217e3f68e068b2158ecc38475c9",
+      "bytes": 1318148
+    },
+    "02-Dorf-72m-neu.png": {
+      "key": "FernNeu",
+      "sha256": "3488d91177cea8b03eb2ee6c76b71b055215a16e68b5bf364fec04ce012f09a2",
+      "bytes": 1258671
+    },
+    "03-Dorf-42m-vorher.png": {
+      "key": "MittelAlt",
+      "sha256": "d4bd121585b5d87f1bd3e5349984aba6918d0494afa850fd41ae21d4bfe7425e",
+      "bytes": 1649350
+    },
+    "04-Dorf-42m-neu.png": {
+      "key": "MittelNeu",
+      "sha256": "59bf232f2a4f46032c79fdb05dc642d5973b45740ea4c2b27b1357c8ca77ccd2",
+      "bytes": 1636378
+    },
+    "05-Dorf-18m-nah.png": {
+      "key": "Nah",
+      "sha256": "b421fb1aaddf89649dd476537ddf7606f26129c00fba3fd4e82b408bf32ce0f7",
+      "bytes": 1642927
+    },
+    "06-Dorf-18m-zurueck.png": {
+      "key": "Zurueck",
+      "sha256": "b421fb1aaddf89649dd476537ddf7606f26129c00fba3fd4e82b408bf32ce0f7",
+      "bytes": 1642927
+    },
+    "07-Wald-72m-vorher.png": {
+      "key": "FernAlt",
+      "sha256": "00a153ee85bc9240bc56671ad63dea9e5ceb50589bb3c315801f3f4c5f888f39",
+      "bytes": 2239742
+    },
+    "08-Wald-72m-neu.png": {
+      "key": "FernNeu",
+      "sha256": "0d0c5769b97c8abfebb21ec1c327d6c68b1faf41506966d9fb12e321f1800356",
+      "bytes": 2113876
+    },
+    "09-Wald-42m-vorher.png": {
+      "key": "MittelAlt",
+      "sha256": "66bb25cee9eff026af053f044a0508da9099fcf2a5a8448917445eae6c6a4f13",
+      "bytes": 2330922
+    },
+    "10-Wald-42m-neu.png": {
+      "key": "MittelNeu",
+      "sha256": "83af083805d86515c1131f5bd362a7c327504f9cc21d7e1ef1f4743b8a6fb724",
+      "bytes": 2131877
+    },
+    "11-Wald-18m-nah.png": {
+      "key": "Nah",
+      "sha256": "99b0a29975961c8ccccb4b71e1b3b8df8c1be9cfa23acb4b96224ced80c13792",
+      "bytes": 1823431
+    },
+    "12-Wald-18m-zurueck.png": {
+      "key": "Zurueck",
+      "sha256": "99b0a29975961c8ccccb4b71e1b3b8df8c1be9cfa23acb4b96224ced80c13792",
+      "bytes": 1823431
+    },
+    "study.gd": {
+      "key": "study",
+      "sha256": "376852d43aaf3597fb44aa1f3134ccd403edd9bae07ff0cb9119906783c87250",
+      "bytes": 8021
+    },
+    "live.gd": {
+      "key": "live",
+      "sha256": "43593a129445e7dde4a296677e507a4d787bfcc8f59fa5feaffd102394f86f72",
+      "bytes": 5249
+    }
+  },
+  "commands": {
+    "campaign": "godot --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script <evidence>/live.gd -- --capture-dir <output>",
+    "forest": "godot --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script <evidence>/study.gd -- --capture-dir <output>",
+    "conditions": "Separate temporary XDG_DATA_HOME, XDG_CONFIG_HOME, XDG_CACHE_HOME. Native X11 display 1600x900 via Xvfb. Campaign uses a copy of the isolated modern QA slot with complete regions. No user data included. Neither measurement script is loaded in the shipping project."
+  }
+}

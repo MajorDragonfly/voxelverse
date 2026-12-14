@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 586,
+  "revision": 587,
   "paused": false,
   "intake_since_utc": "2026-12-14T10:35:22Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "head_sha": "4a592e86884c35aba129557c9ac3822c40d726d9",
       "pr": 329,
-      "checkpoint": "Kameraabhängige Pflanzen und Felsen, ausgeschwenkte Grasgruppen und Rückkehrtests in PR #329 veröffentlicht. Neuzeitvergleich und lokale Prüfung aktiv.",
+      "checkpoint": "PR #329, sechs gezielte Godot-Tests und beide Quellprüfungen bestanden. 72 m im Neuzeit-Dorf 51,85 % weniger Geometrie, im Wald 79,03 %. In beiden Szenen pixelgleiche Rückkehr bei 18,5 m. Keine FPS-Aussage.",
       "blocker": null,
-      "updated_at": "2026-12-14T10:46:01.583Z",
+      "updated_at": "2026-12-14T10:55:29.273Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Messwerte und Vergleichsansichten je Zoomstufe prüfen und vor der Integration sichern.",
+      "next_step": "Native Belege mit PR verknüpfen, laufende Integrationsprüfungen und Abhängigkeiten übergeben.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8251,9 +8251,9 @@
           328
         ],
         "status": "in_progress",
-        "checkpoint": "Kameraabhängige Pflanzen und Felsen, ausgeschwenkte Grasgruppen und Rückkehrtests in PR #329 veröffentlicht. Neuzeitvergleich und lokale Prüfung aktiv.",
-        "next_step": "Messwerte und Vergleichsansichten je Zoomstufe prüfen und vor der Integration sichern.",
-        "updated_at": "2026-12-14T10:46:01.583Z",
+        "checkpoint": "PR #329, sechs gezielte Godot-Tests und beide Quellprüfungen bestanden. 72 m im Neuzeit-Dorf 51,85 % weniger Geometrie, im Wald 79,03 %. In beiden Szenen pixelgleiche Rückkehr bei 18,5 m. Keine FPS-Aussage.",
+        "next_step": "Native Belege mit PR verknüpfen, laufende Integrationsprüfungen und Abhängigkeiten übergeben.",
+        "updated_at": "2026-12-14T10:55:29.273Z",
         "pr": 329,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/329",
         "validation_links": [
@@ -8579,7 +8579,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:46:01.583Z",
+  "updated_at": "2026-12-14T10:55:29.273Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
