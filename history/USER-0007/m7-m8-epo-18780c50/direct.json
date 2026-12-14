@@ -1,0 +1,219 @@
+{
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "source": {
+    "available": true,
+    "commit": "18780c5010e14c1b52fa5ae3c17fb88905440e84",
+    "tree": "67de87bd8d01f766fb909a28415eea43ea425dbc",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "7b8949e117cbe60633ebf377e2e23ad52404e8e66373a744a2bb3e00eb4136c3",
+    "source_sha256": "5bd5f12b6d542fd44dc00066ddcd25c132e116b899144489fcc651a398c0cbcb",
+    "complete": true,
+    "file_count": 10221,
+    "bytes": 923225432,
+    "bytes_hashed": 923225432,
+    "seconds": 5.8877
+  },
+  "passed": true,
+  "selected_tests": [
+    "epoch_research_test",
+    "development_path_test",
+    "medieval_phase_handoff_test",
+    "save_schema10_layout_test",
+    "save_slots_test",
+    "campaign_foundation_test",
+    "phase_handoff_test",
+    "tribal_progression_test",
+    "tribal_economy_progress_test",
+    "medieval_housing_technology_test",
+    "medieval_storage_technology_test",
+    "modern_industry_metal_tool_test",
+    "modern_energy_test",
+    "modern_industry_ore_test",
+    "modern_industry_smelting_test",
+    "neighbor_barter_contract_test",
+    "river_council_contract_test",
+    "site_transport_test",
+    "settlement_save_test",
+    "behavior_skill_tree_test",
+    "creature_behavior_gameplay_test"
+  ],
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "kind": "source_contract",
+      "seconds": 0.165,
+      "exit_code": 0
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "kind": "editor_import",
+      "seconds": 9.597,
+      "exit_code": 0
+    },
+    {
+      "name": "art_sources",
+      "passed": true,
+      "kind": "source_contract",
+      "seconds": 8.612,
+      "exit_code": 0
+    },
+    {
+      "name": "epoch_research_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.867,
+      "exit_code": 0
+    },
+    {
+      "name": "development_path_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.955,
+      "exit_code": 0
+    },
+    {
+      "name": "medieval_phase_handoff_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.377,
+      "exit_code": 0
+    },
+    {
+      "name": "save_schema10_layout_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.48,
+      "exit_code": 0
+    },
+    {
+      "name": "save_slots_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.626,
+      "exit_code": 0
+    },
+    {
+      "name": "campaign_foundation_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 5.587,
+      "exit_code": 0
+    },
+    {
+      "name": "phase_handoff_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 12.865,
+      "exit_code": 0
+    },
+    {
+      "name": "tribal_progression_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.748,
+      "exit_code": 0
+    },
+    {
+      "name": "tribal_economy_progress_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.838,
+      "exit_code": 0
+    },
+    {
+      "name": "medieval_housing_technology_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.444,
+      "exit_code": 0
+    },
+    {
+      "name": "medieval_storage_technology_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.862,
+      "exit_code": 0
+    },
+    {
+      "name": "modern_industry_metal_tool_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.355,
+      "exit_code": 0
+    },
+    {
+      "name": "modern_energy_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.006,
+      "exit_code": 0
+    },
+    {
+      "name": "modern_industry_ore_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.105,
+      "exit_code": 0
+    },
+    {
+      "name": "modern_industry_smelting_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 8.31,
+      "exit_code": 0
+    },
+    {
+      "name": "neighbor_barter_contract_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 6.244,
+      "exit_code": 0
+    },
+    {
+      "name": "river_council_contract_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.844,
+      "exit_code": 0
+    },
+    {
+      "name": "site_transport_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 7.308,
+      "exit_code": 0
+    },
+    {
+      "name": "settlement_save_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 5.239,
+      "exit_code": 0
+    },
+    {
+      "name": "behavior_skill_tree_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 6.202,
+      "exit_code": 0
+    },
+    {
+      "name": "creature_behavior_gameplay_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 11.061,
+      "exit_code": 0
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "kind": "source_provenance",
+      "status": "stable",
+      "reusable_source": true
+    }
+  ],
+  "command": "python3 -u tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --output <isolated> --tests epoch_research_test development_path_test medieval_phase_handoff_test save_schema10_layout_test save_slots_test campaign_foundation_test phase_handoff_test tribal_progression_test tribal_economy_progress_test medieval_housing_technology_test medieval_storage_technology_test modern_industry_metal_tool_test modern_energy_test modern_industry_ore_test modern_industry_smelting_test neighbor_barter_contract_test river_council_contract_test site_transport_test settlement_save_test behavior_skill_tree_test creature_behavior_gameplay_test",
+  "scope": "Linux, Godot 4.6.3. Identische Spielquellen auf 3605f13f. Folgecommit ändert nur den Python-Export und dessen Test."
+}
