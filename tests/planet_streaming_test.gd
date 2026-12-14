@@ -62,6 +62,15 @@ func _run() -> void:
 	var hits_before: int = terrain.cache_hits
 	for u in [0.3 - 180.0 / body.radius, 0.3 + 96.0 / body.radius, 0.3]:
 		terrain.stream_at(Cube.vector(Cube.direction(0, u, 0.2)), true)
+		_expect(terrain._masks.size() == terrain.leaves.size(), "Published cover and worker mask snapshot diverged.")
+		var grids := 0
+		for id: String in terrain.leaves:
+			var leaf: Dictionary = terrain.leaves[id]
+			_expect(terrain._masks.get(id, -1) == leaf.mask, "Worker retained an obsolete seam mask.")
+			if leaf.has("grid"):
+				grids += 1
+				_expect(is_same(terrain._grids.get(id), leaf.grid), "Worker snapshot lost a published sample grid.")
+		_expect(grids == terrain._grids.size(), "Obsolete terrain grids survived publication.")
 		_expect(terrain._cache.size() <= 256 and terrain.peak_resident_meshes <= 1536 and terrain.active.size() == 24, "Backtracking retained unbounded meshes or colliders.")
 		await process_frame
 	_expect(terrain.cache_hits > hits_before, "Backtracking never reused an evicted mesh variant.")

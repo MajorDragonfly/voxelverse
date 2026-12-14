@@ -72,9 +72,11 @@ func run() -> void:
 	var batches: Dictionary = {}
 	var ids: Array = cells.keys()
 	ids.sort()
+	var slots: Dictionary = {}
 	var instances: int = 0
 	for index in range(ids.size()):
 		var id: String = ids[index]
+		slots[id] = index
 		if not placements.has(id):
 			var job := Placement.new()
 			job.body = body
@@ -105,5 +107,5 @@ func run() -> void:
 				instances += 1
 	for batch: Dictionary in batches.values():
 		batch["buffer"] = Buffer.pack(batch.transforms, batch.custom)
-	result = {"focus": focus, "anchor": anchor, "cell_ids": ids, "batches": batches.values(), "instances": instances}
+	result = {"focus": focus, "anchor": anchor, "cell_ids": ids, "slots": slots, "batches": batches.values(), "instances": instances}
 	elapsed_usec = Time.get_ticks_usec() - started

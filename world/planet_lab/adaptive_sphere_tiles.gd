@@ -17,6 +17,13 @@ var layout: RefCounted
 var _minimum_ground_level: int
 var leaves: Dictionary = {}
 var _staging: Dictionary = {}
+# Published sample data stays read-only from selection through the last
+# mesh task. Only a successful handoff can replace this snapshot.
+var _masks: Dictionary = {}
+var _grids: Dictionary = {}
+var _next_masks: Dictionary = {}
+var _next_arrivals: Array[String] = []
+var _next_retirements: Array[String] = []
 ## Meshes owned only by staging; reused live leaves are counted by leaves.
 ## Updated on cache transfer/upload and reset when staging publishes/discards.
 var _staging_mesh_count: int = 0
@@ -176,10 +183,8 @@ func _request(direction: Vector3) -> void:
 	# Only same-body, currently published grids can cross into a new job.
 	# Retired mesh variants do not retain CPU sampling data.
 	var same_body: bool = not _mesh_pool.is_empty() and _mesh_pool[0].body == _job.body
-	for id: String in leaves:
-		if same_body and leaves[id].has("grid"): _job.previous_grids[id] = leaves[id].grid
-		_job.previous_masks[id] = leaves[id].mask
-		_job.available[PatchJob.variant_key(leaves[id])] = true
+	_job.previous_masks = _masks
+	if same_body: _job.previous_grids = _grids
 	for key: String in _cache:
 		_job.available[key] = true
 	_job.start()
@@ -195,21 +200,20 @@ func _collect_job() -> void:
 	max_worker_usec = maxi(max_worker_usec, _job.duration_usec)
 	if job_samples.size() < 256:
 		job_samples.append({"worker_ms": _job.duration_usec / 1000.0, "selection_ms": _job.selection_usec / 1000.0, "mesh_ms": _job.mesh_usec / 1000.0, "workers": _job.worker_count, "tiles": _staging.size(), "restitched": _job.reused_grids})
-	var previous_grids: Dictionary = _job.previous_grids
+	_next_masks = _job.masks
+	_next_arrivals = _job.arriving
+	_next_retirements = _job.retiring
+	for id: String in _job.retained: _staging[id] = leaves[id]
 	_job = null
-	for id: String in _staging:
+	for id: String in _next_arrivals:
 		var tile: Dictionary = _staging[id]
-		if leaves.has(id) and leaves[id].mask == tile.mask:
-			_staging[id] = leaves[id]
-		else:
-			var key: String = PatchJob.variant_key(tile)
-			if _cache.has(key):
-				tile.merge(_cache[key])
-				if previous_grids.has(id): tile["grid"] = previous_grids[id]
-				_cache.erase(key)
-				_staging_mesh_count += 1
-				cache_hits += 1
-			_pending.append(id)
+		var key: String = PatchJob.variant_key(tile)
+		if _cache.has(key):
+			tile.merge(_cache[key])
+			_cache.erase(key)
+			_staging_mesh_count += 1
+			cache_hits += 1
+		_pending.append(id)
 	_queue_near_preparation()
 	_trim_cache()
 	_pending.sort_custom(func(a: String, b: String): return _staging[a].direction.distance_squared_to(_last_direction) > _staging[b].direction.distance_squared_to(_last_direction))
@@ -408,12 +412,12 @@ func _publish() -> void:
 	if not _pending.is_empty(): return
 	var started: int = Time.get_ticks_usec()
 	var retired: Array[Dictionary] = []
-	for tile: Dictionary in leaves.values():
-		if not _staging.has(tile.id) or _staging[tile.id].node != tile.node:
-			retired.append(tile)
-	for tile: Dictionary in _staging.values():
-		if tile.node.visible:
-			continue
+	for id: String in _next_retirements:
+		retired.append(leaves[id])
+		_grids.erase(id)
+	for id: String in _next_arrivals:
+		var tile: Dictionary = _staging[id]
+		if tile.has("grid"): _grids[id] = tile.grid
 		tile.node.visible = true
 		if not retired.is_empty():
 			_arriving.append(tile)
@@ -422,6 +426,8 @@ func _publish() -> void:
 			_drop_collider(leaves[id])
 			active.erase(id)
 	leaves = _staging
+	_masks = _next_masks
+	_reset_delta()
 	_published_generation = _staging_generation
 	_staging = {}
 	_staging_mesh_count = 0
@@ -533,7 +539,14 @@ func _trim_cache() -> void:
 	peak_resident_meshes = maxi(peak_resident_meshes, resident + _cache.size())
 
 
+func _reset_delta() -> void:
+	_next_masks = {}
+	_next_arrivals = []
+	_next_retirements = []
+
+
 func _discard_staging() -> void:
+	_reset_delta()
 	for tile: Dictionary in _staging.values():
 		if tile.has("node") and (not leaves.has(tile.id) or leaves[tile.id].node != tile.node):
 			remove_child(tile.node)

@@ -44,6 +44,7 @@ var planner: RefCounted
 var _timer: float = 0.0
 var _generation_cursor: int = 0
 var _spawn_after_generation: bool = false
+var _nest_pass_due: bool = false
 var _terrain_deferrals: int = 0
 var _resident: ResidentPlan
 
@@ -134,6 +135,16 @@ func _process(delta: float) -> void:
 		_timer = maxf(0.0, _timer - delta)
 		return
 	_terrain_deferrals = 0
+	if _nest_pass_due:
+		# Only carry a flag across frames. Re-evaluate the current observer,
+		# loaded pages and floor after a turn, teleport or origin change.
+		_nest_pass_due = false
+		_timer = maxf(0.0, _timer - delta)
+		_sync_nests(Model.Cells.nearby(descriptor, player.location()))
+		_record_tick_stage("nests", started)
+		if not storage.store.last_error.is_empty(): _storage_failed()
+		max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
+		return
 	# Keep the upload apart from actor construction. Re-evaluate the ordinary
 	# candidates next frame, including animal movement, ownership and floor.
 	var skin_ready: bool = _skin_job != null and _skin_job.receive()
@@ -154,7 +165,8 @@ func _process(delta: float) -> void:
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
 
 func _tick() -> void:
-	var stage_started: int = Time.get_ticks_usec()
+	var started := Time.get_ticks_usec()
+	var stage_started: int = started
 	var observer: Dictionary = player.location()
 	var wanted: Dictionary = Model.Cells.nearby(descriptor, observer)
 	var active_keys: Array = wanted.keys()
@@ -209,7 +221,7 @@ func _tick() -> void:
 	var full: bool = animals.size() >= MAX_ANIMALS
 	var owned: Dictionary = body().get("domesticated_animals", {}).get("registry", {}).get("animals", {})
 	for key in wanted:
-		var region: Dictionary = storage.region(key, false)
+		var region: Dictionary = storage.loaded_region(key)
 		if region.is_empty(): continue
 		for record: Dictionary in region.objects.values():
 			# Only missing catalog species can replace an active actor at capacity.
@@ -232,8 +244,10 @@ func _tick() -> void:
 		return distances[a.id] < distances[b.id])
 	_spawn_candidates(candidates, plant_candidates)
 	stage_started = _record_tick_stage("spawn", stage_started)
-	_sync_nests(wanted)
-	_record_tick_stage("nests", stage_started)
+	_nest_pass_due = last_spawn_attempts > 0 or stage_started - started >= GENERATION_FRAME_BUDGET_USEC
+	if not _nest_pass_due:
+		_sync_nests(wanted)
+		_record_tick_stage("nests", stage_started)
 	peak_animals = maxi(peak_animals, animals.size())
 
 # Keep the full ring pinned, but only open one pending population page per
@@ -260,7 +274,7 @@ func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
 	var central: Dictionary = Model.cell(descriptor, observer)
 	var pending: Array[Dictionary] = []
 	for cell: Dictionary in wanted.values():
-		if not storage.region_loaded(cell.id) or not storage.region(cell.id, false).get("generated", false):
+		if not storage.loaded_region(cell.id).get("generated", false):
 			if cell.id == central.id: return cell
 			pending.append(cell)
 	if not pending.is_empty():
@@ -609,6 +623,7 @@ func _loaded(_path: String) -> void:
 	_awaiting_skin = false
 	_checkpoint_frame = -1
 	_spawn_after_generation = false
+	_nest_pass_due = false
 	_animal_cursor = 0
 	_spawn_offsets.clear()
 	_spawn_origins.clear()
@@ -688,7 +703,7 @@ func _sync_nests(wanted: Dictionary) -> void:
 	var retained := {}
 	var eye := player.global_position
 	for key: String in wanted:
-		var colony: Dictionary = storage.region(key, false).get("colony", {})
+		var colony: Dictionary = storage.loaded_region(key).get("colony", {})
 		if colony.is_empty(): continue
 		var point: Vector3 = adapter.to_local(colony.anchor)
 		var distance: float = point.distance_squared_to(eye)

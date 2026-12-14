@@ -73,11 +73,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	last_publish_units = 0
 	if _closed: return
-	_advance_scenery_transitions(delta)
 	var started: int = Time.get_ticks_usec()
+	_advance_scenery_transitions(delta)
 	_update_view(get_viewport().get_camera_3d())
 	if _scenery_frame != Engine.get_process_frames(): _tick(delta)
-	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
+	var elapsed := Time.get_ticks_usec() - started
+	max_frame_work_ms = maxf(max_frame_work_ms, elapsed / 1000.0)
+	# Actor admission shares the existing bounded terrain deferral.
+	if elapsed >= 1000 and "heavy_stream_frame" in adapter.terrain:
+		adapter.terrain.heavy_stream_frame = Engine.get_process_frames()
 
 
 func reserve_scenery_frame() -> void:
@@ -90,11 +94,12 @@ func _tick(delta: float) -> void:
 	_timer += delta
 	if _timer > 0.25:
 		_timer = 0.0
+		var started := Time.get_ticks_usec()
 		_refresh()
 		_update_animals()
 		# Creature meshes share the main thread with flora publication.
 		# Never submit both kinds in the same streaming step.
-		if last_publish_units > 0: return
+		if last_publish_units > 0 or Time.get_ticks_usec() - started >= 1000: return
 	if _task >= 0:
 		if not WorkerThreadPool.is_task_completed(_task):
 			return
@@ -148,8 +153,10 @@ func _refresh() -> void:
 	for id in ordered:
 		sorted[id] = wanted[id]
 	wanted = sorted
+	var changed := false
 	for id: String in _retiring_patches.keys():
 		if wanted.has(id):
+			changed = true
 			# Reversal resumes the same canonical patch and the current blend.
 			patches[id] = _retiring_patches[id]
 			if patches[id].view_level != _view_level: _view_pending = true
@@ -172,16 +179,18 @@ func _refresh() -> void:
 				_release_patch(patches, id)
 			patches.erase(id)
 			unloaded += 1
-			patches_changed.emit()
+			changed = true
 	for data: Dictionary in patches.values():
 		_update_distance(data)
+	if changed: patches_changed.emit()
 
 
 func _update_distance(data: Dictionary) -> void:
 	# Player distance still owns physics, loading and the walk LOD. Camera
 	# motion cannot create a path through a tree or move a wildlife cell.
 	var distance: float = data.node.position.distance_to(player.position)
-	data.node.collision_layer = 2 if distance < 90.0 else 0
+	var layer := 2 if distance < 90.0 else 0
+	if data.node.collision_layer != layer: data.node.collision_layer = layer
 	var tier := 0 if distance < 80.0 else 1
 	if data.get("walk_tier", -1) != tier:
 		data.walk_tier = tier

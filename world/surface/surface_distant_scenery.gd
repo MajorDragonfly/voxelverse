@@ -36,7 +36,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	last_publish_units = 0
 	if _closed: return
-	_update_ownership(_active)
 	var here: Dictionary = adapter.location(player)
 	var absolute: Array = Cube.cartesian(here, adapter.terrain.surface.body.radius)
 	if _task >= 0:
@@ -143,9 +142,12 @@ func _update_ownership(data: Dictionary, force: bool = false) -> void:
 	var coverage: Dictionary = nearby.scenery_coverage()
 	if not force and data.near_coverage == coverage: return
 	data.near_coverage = coverage
+	# A zeroed row also clears retired cells. Touch only the near patches
+	# in this cover, even while the next distant set is being prepared.
 	var image := Image.create(Job.MAX_CELLS, 1, false, Image.FORMAT_R8)
-	for index in range(data.cell_ids.size()):
-		image.set_pixel(index, 0, Color(float(coverage.get(data.cell_ids[index], 0.0)), 0.0, 0.0))
+	for id: String in coverage:
+		var slot: int = data.slots.get(id, -1)
+		if slot >= 0: image.set_pixel(slot, 0, Color(float(coverage[id]), 0.0, 0.0))
 	data["ownership_image"] = image
 	data.ownership.update(image)
 

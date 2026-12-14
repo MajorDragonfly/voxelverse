@@ -266,6 +266,7 @@ class VergeChecks extends RefCounted:
 		_check(Verge.flight_activity({"precipitation": 0.8}) == 0.0 and Verge.flight_activity({"wind_mps": 17.0}) == 0.0, "Visitors fly during storms")
 		_check(Verge.flight_activity({"atmosphere_present": false}) == 0.0 and Verge.flight_activity({"wind_mps": 3.0}) == 1.0, "Invalid visitor climate")
 		_window()
+		_moving_window()
 		_marks()
 		return failures
 
@@ -285,6 +286,30 @@ class VergeChecks extends RefCounted:
 		_check(layer._wanted.size() == Verge.MAX_PAGES and layer._wanted.has("close"), "A distant tile blocked the player")
 		_check(not layer._wanted.has("border") and layer._wanted.has(str(Verge.MAX_PAGES - 2)), "Boundary hysteresis failed")
 		layer.free()
+
+	func _moving_window() -> void:
+		var layer := Verge.new()
+		var cover := preload("res://world/surface/surface_terrain.gd").new()
+		Engine.get_main_loop().root.add_child(cover)
+		layer._terrain = cover
+		for x in [0, 89, 92, 103, 570]:
+			var patch := Node3D.new()
+			cover.add_child(patch)
+			patch.position.x = x
+			cover.leaves[str(x)] = {"id":str(x), "node":patch, "collision_faces":[]}
+		for x in [0, 3, 10, 14, 510, 0]:
+			layer._last.x = x
+			layer._focus()
+			for id: String in cover.leaves:
+				_check(layer._wanted.has(id) == (absi(int(id) - x) <= Verge.RADIUS), "Meadow shortlist changed the visible radius")
+		var replacement := Node3D.new()
+		cover.add_child(replacement)
+		cover.leaves["570"].node = replacement
+		cover.updates += 1
+		layer._focus()
+		_check(layer._wanted.get("570") == replacement, "A new cover inherited the previous meadow shortlist")
+		layer.free()
+		cover.free()
 
 	func _marks() -> void:
 		var actor := CharacterBody3D.new()

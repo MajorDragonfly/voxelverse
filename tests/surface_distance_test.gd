@@ -68,6 +68,9 @@ func _run() -> void:
 	job.prepare()
 	job.run()
 	_expect(not job.result.has("error") and job.result.instances > 40, "Real starting landscape has no distant scenery")
+	_expect(job.result.slots.size() == job.result.cell_ids.size(), "Missing distant ownership slots")
+	for slot in job.result.cell_ids.size():
+		_expect(job.result.slots.get(job.result.cell_ids[slot], -1) == slot, "Worker and shader disagree on coverage slot")
 	var distant: int = 0
 	var maximum_error: float = 0.0
 	var cells: Dictionary = Job.cells_within(body, job.focus)

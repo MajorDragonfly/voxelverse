@@ -11,6 +11,11 @@ var previous_grids: Dictionary = {}
 var reused_grids: int = 0
 var available: Dictionary = {}
 var result: Dictionary = {}
+var masks: Dictionary = {}
+var retained: Array[String] = []
+var arriving: Array[String] = []
+var retiring: Array[String] = []
+var _missing: Array[Dictionary] = []
 var duration_usec: int = 0
 var selection_usec: int = 0
 var mesh_usec: int = 0
@@ -36,6 +41,21 @@ func start() -> void:
 
 func _select() -> void:
 	result = Layout.new(body.radius).choose(direction, previous_masks, view_direction)
+	# Compute the cover delta while the worker still owns the layout. No
+	# nodes, physics handles or mutable mesh cache cross this boundary.
+	for id: String in result:
+		var tile: Dictionary = result[id]
+		masks[id] = tile.mask
+		if previous_masks.get(id, -1) == tile.mask:
+			retained.append(id)
+			continue
+		arriving.append(id)
+		if previous_grids.has(id): tile["grid"] = previous_grids[id]
+		if available.has(variant_key(tile)): continue
+		if tile.has("grid"): reused_grids += 1
+		_missing.append(tile)
+	for id: String in previous_masks:
+		if masks.get(id, -1) != previous_masks[id]: retiring.append(id)
 	selection_usec = Time.get_ticks_usec() - _started
 
 
@@ -46,17 +66,10 @@ func advance(blocking: bool = false, receiving_surface: RefCounted = null) -> bo
 		WorkerThreadPool.wait_for_task_completion(_selection_task)
 		_selection_task = -1
 		_meshing_started = Time.get_ticks_usec()
-		var missing: Array[Dictionary] = []
-		for tile: Dictionary in result.values():
-			if not available.has(variant_key(tile)):
-				if previous_grids.has(tile.id):
-					tile["grid"] = previous_grids[tile.id]
-					reused_grids += 1
-				missing.append(tile)
 		# Leave CPU headroom for physics, foliage and the fauna workers on
 		# a moving surface. First arrival still uses the full worker cohort.
 		var limit: int = MAX_WORKERS if blocking or previous_masks.is_empty() else 2
-		worker_count = mini(missing.size(), clampi(OS.get_processor_count() - 1, 1, limit))
+		worker_count = mini(_missing.size(), clampi(OS.get_processor_count() - 1, 1, limit))
 		for index in range(worker_count):
 			var batch: RefCounted
 			if index < pool.size() and pool[index].body == body:
@@ -67,8 +80,8 @@ func advance(blocking: bool = false, receiving_surface: RefCounted = null) -> bo
 				batch.prepare()
 				if index < pool.size(): pool[index] = batch
 				else: pool.append(batch)
-			for tile_index in range(index, missing.size(), worker_count):
-				batch.tiles.append(missing[tile_index])
+			for tile_index in range(index, _missing.size(), worker_count):
+				batch.tiles.append(_missing[tile_index])
 			_batches.append(batch)
 		# Finish all surface/noise resource setup on the owner thread before
 		# any worker begins sampling. The batches share no mutable palette.

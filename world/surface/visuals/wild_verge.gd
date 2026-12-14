@@ -8,6 +8,7 @@ const Forms = preload("res://world/surface/visuals/verge_forms.gd")
 const Shade = preload("res://world/surface/visuals/verge.gdshader")
 const MAX_PAGES := Scatter.PAGE_COUNT
 const RADIUS := 90.0
+const SEARCH_MARGIN := 12.0
 const EDGE := 0.3
 # verge.gdshader reaches zero at 68 m from each individual root. Keep an
 # extra metre for rounding and retain all instances for a fast zoom back.
@@ -26,6 +27,10 @@ var _task := -1
 var _pending := ""
 var _pending_node: Node3D
 var _wanted := {}
+var _near_ids: Array[String] = []
+var _search_center := Vector3.ZERO
+var _search_revision := -1
+var _deferred := false
 var _pages := {}
 var _meshes := {}
 var _next_form := 0
@@ -77,6 +82,7 @@ func _rebase(shift: Vector3) -> void:
 	trail.rebase(shift)
 	_wake += shift
 	_last += shift
+	_search_revision = -1
 	for page: Dictionary in _pages.values():
 		page.root.global_position = Cube.local_position(page.anchor, _terrain.origin)
 	_timer = 0.0
@@ -97,7 +103,10 @@ func _process(delta: float) -> void:
 	_wake = _wake.lerp(position_now, 1.0 - exp(-dt * 6.0))
 	_last = position_now
 	_timer -= delta
-	if _timer <= 0.0:
+	# Keep player motion and fades live even on a terrain handoff. Delay
+	# scenery work by at most one frame, never indefinitely at low FPS.
+	_deferred = not _deferred and _terrain.heavy_stream_frame == Engine.get_process_frames()
+	if _timer <= 0.0 and not _deferred:
 		_timer = 0.18
 		_focus()
 		_clearings()
@@ -105,7 +114,7 @@ func _process(delta: float) -> void:
 		if is_instance_valid(_weather):
 			var sample: Dictionary = _weather.snapshot()
 			_breeze = flight_activity(sample)
-	_stream()
+	if not _deferred: _stream()
 	trail.advance(dt)
 	_animate(dt)
 	_max_us = maxi(_max_us, Time.get_ticks_usec() - start)
@@ -162,11 +171,21 @@ func _focus() -> void:
 	# Published terrain has CPU triangles before acquiring one of the
 	# 24 physics slots. Stream flora independently, using the same node
 	# across the shape transition to avoid a second publication.
-	for tile: Dictionary in _terrain.tiles:
+	# Within the margin every eligible page must have been inside the
+	# previous expanded sphere. Keep IDs only, never retired mesh owners.
+	var rebuild := _search_revision != int(_terrain.updates) or _last.distance_squared_to(_search_center) >= SEARCH_MARGIN * SEARCH_MARGIN
+	if rebuild:
+		_search_revision = _terrain.updates
+		_search_center = _last
+		_near_ids.clear()
+	var candidates: Array = _terrain.leaves.keys() if rebuild else _near_ids
+	for id: String in candidates:
+		var tile: Dictionary = _terrain.leaves[id]
 		if not tile.has("node") or not (tile.has("shape") or tile.has("collision_faces")): continue
 		var distance: float = tile.node.global_position.distance_squared_to(_last)
+		if rebuild and distance <= (RADIUS + SEARCH_MARGIN) * (RADIUS + SEARCH_MARGIN):
+			_near_ids.append(id)
 		if distance > RADIUS * RADIUS: continue
-		var id: String = tile.id
 		_wanted[id] = tile.node
 		priorities[id] = distance
 	# When the active cover is larger than our budget, do not let an old
@@ -209,7 +228,7 @@ func _stream() -> void:
 		_pending_node = null
 		_pending = ""
 		return
-	if _pages.size() >= MAX_PAGES: return
+	if _pages.size() >= MAX_PAGES or _pages.size() == _wanted.size(): return
 	var id := ""
 	var nearest := RADIUS * RADIUS
 	for key: String in _wanted:
