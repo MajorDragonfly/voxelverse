@@ -23,6 +23,7 @@ var _base_vertex: int = 0
 var _source_vertices := PackedVector3Array()
 var _source_normals := PackedVector3Array()
 var _source_uvs := PackedVector2Array()
+var _source_colors := PackedColorArray()
 var _source_indices := PackedInt32Array()
 var _transform: Transform3D
 var _normal_basis: Basis
@@ -44,6 +45,7 @@ func step() -> void:
 		_source_vertices = arrays[Mesh.ARRAY_VERTEX]
 		_source_normals = arrays[Mesh.ARRAY_NORMAL]
 		_source_uvs = arrays[Mesh.ARRAY_TEX_UV]
+		_source_colors = arrays[Mesh.ARRAY_COLOR] if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
 		_source_indices = arrays[Mesh.ARRAY_INDEX]
 		var count: int = source["transforms"].size()
 		if _source_vertices.is_empty() or _source_normals.size() != _source_vertices.size() or _source_uvs.size() != _source_vertices.size() or _source_indices.is_empty():
@@ -67,7 +69,10 @@ func step() -> void:
 			vertices.append(_transform * _source_vertices[index])
 			normals.append((_normal_basis * _source_normals[index]).normalized())
 			uvs.append(Vector2(_source_uvs[index].x, row))
-			shades.append(Vector2(_shade, 0.0))
+			# Preserve authored corner shadows in the unused component.
+			# Unpainted geometry should receive full ambient light.
+			var occlusion := _source_colors[index].a if index < _source_colors.size() else 1.0
+			shades.append(Vector2(_shade, occlusion))
 		_vertex_index = end
 		return
 	var end: int = mini(_index_index + ELEMENTS_PER_STEP * 3, _source_indices.size())
@@ -113,4 +118,5 @@ func _release_inputs() -> void:
 	_source_vertices.clear()
 	_source_normals.clear()
 	_source_uvs.clear()
+	_source_colors.clear()
 	_source_indices.clear()

@@ -68,6 +68,16 @@ vec3 planet_palette_color(vec2 atlas_uv) {
 	return color;
 }
 
+// Keep the warm hue of sun-facing tips even after individual leaves
+// merge into a single far mesh. Only the local grain needs coordinates.
+vec3 planet_leaf_tint(vec3 color, float slot, float spray, float fleck) {
+	float tip = (slot == 0.0 || slot == 21.0) ? 0.87 : (slot == 1.0 || slot == 20.0) ? 0.48 : 0.12;
+	float green = smoothstep(0.008, 0.085, color.g - max(color.r, color.b));
+	float warmth = clamp(tip + spray * 0.42 + fleck * 0.16, 0.0, 1.0) * green * foliage_pigment_strength;
+	color += vec3(color.g * 0.17, color.g * 0.04, -color.b * 0.29) * warmth;
+	return color;
+}
+
 vec3 planet_surface_color(vec2 atlas_uv, vec3 surface_position) {
 	float slot = floor(atlas_uv.x * 32.0);
 	vec3 color = planet_palette_color(atlas_uv);
@@ -85,10 +95,7 @@ vec3 planet_surface_color(vec2 atlas_uv, vec3 surface_position) {
 		// Both LOD shaders use the same local coordinates before bending.
 		float spray = planet_cell_grain(surface_position, vec3(1.8, 2.4, 1.8));
 		float fleck = planet_cell_grain(surface_position, vec3(8.0));
-		float tip = (slot == 0.0 || slot == 21.0) ? 0.87 : (slot == 1.0 || slot == 20.0) ? 0.48 : 0.12;
-		float green = smoothstep(0.008, 0.085, color.g - max(color.r, color.b));
-		float warmth = clamp(tip + spray * 0.42 + fleck * 0.16, 0.0, 1.0) * green * foliage_pigment_strength;
-		color += vec3(color.g * 0.17, color.g * 0.04, -color.b * 0.29) * warmth;
+		color = planet_leaf_tint(color, slot, spray, fleck);
 		grain = (spray * 0.29 + fleck * 0.16) * foliage_pigment_strength;
 	} else if (slot >= 12.0 && slot <= 14.0) {
 		// Strata follow the stone through its ledges. Break the seam into
