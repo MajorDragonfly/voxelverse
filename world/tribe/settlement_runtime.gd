@@ -24,7 +24,7 @@ func founding_reason() -> String:
 	if member.is_empty() or member.id == controller._state.campaign.data.player_object_id: return Text.text("SETTLEMENT_KEEP_PLAYER")
 	if member.order != "wait" or member.cargo != "" or member.construction_id != "" or member.care_pen_id != "" or member.paused_order != "": return Text.text("SETTLEMENT_FOUNDER_BUSY")
 	var distance: float = Collection.Home.distance(member.position, controller.village().anchor)
-	if distance < 14.0 or distance > 20.0: return Text.text("SETTLEMENT_WALK_FIRST")
+	if distance < Collection.MIN_SITE_DISTANCE or distance > Collection.MAX_SITE_DISTANCE: return Text.text("SETTLEMENT_WALK_FIRST")
 	return ""
 
 func found() -> bool:

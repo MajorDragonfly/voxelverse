@@ -57,6 +57,7 @@ LONG_TESTS.add("local_path_world_test")  # paid quarry path, actual walking and 
 LONG_TESTS.add("r33_06_equipment_ui_test")  # paid tool/fiberbed, three physical material routes, rollback and cold restart
 
 LONG_TESTS.update({'int30_world_map_campaign_test'})  # INT30-11 cold campaign/map restart
+LONG_TESTS.add("regional_atlas_test")  # cold sphere, physical founding, shipment and two ownership handoffs
 LONG_TESTS.add("navigation_world_test")  # Public map input, cold process and actual A-B-A body travel.
 
 ERROR = re.compile(r"SCRIPT ERROR|(?:^|\n)ERROR:|Shader compilation failed|Parse Error|ObjectDB instances leaked at exit")

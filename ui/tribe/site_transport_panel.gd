@@ -53,6 +53,14 @@ func _ready() -> void:
 	add_child(_state)
 	refresh()
 
+func prepare(destination: String, resource: String) -> Control:
+	refresh()
+	if destination != _destination or resource not in Model.Ledger.KINDS: return null
+	_resource.select(Model.Ledger.KINDS.find(resource))
+	_amount.value = 1
+	refresh()
+	return _resource
+
 func refresh() -> void:
 	if _title == null: return
 	var body: Dictionary = runtime.controller.body()

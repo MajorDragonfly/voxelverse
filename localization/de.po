@@ -8076,6 +8076,78 @@ msgstr "Quellen erreichbar"
 msgid "GATHER_TARGET_REACHED"
 msgstr "Lagerziel erreicht"
 
+msgid "REGION_OPEN"
+msgstr "Region"
+
+msgid "REGION_TITLE"
+msgstr "Siedlungen & Handel"
+
+msgid "REGION_MARKET"
+msgstr "Marktpakt"
+
+msgid "REGION_FRIEND"
+msgstr "Handelspartner"
+
+msgid "REGION_CONTACT"
+msgstr "Nachbarn"
+
+msgid "REGION_PEOPLE"
+msgstr "Bewohner · {count}"
+
+msgid "REGION_DISTANCE"
+msgstr "{distance} vom Heimatdorf"
+
+msgid "REGION_STOCK"
+msgstr "Vorräte im Dorf"
+
+msgid "REGION_COMPARE"
+msgstr "Vorräte hier  /  {other}"
+
+msgid "REGION_MANAGE"
+msgstr "Siedlung verwalten"
+
+msgid "REGION_DIPLOMACY"
+msgstr "Zum Uferbund"
+
+msgid "REGION_PREPARE"
+msgstr "Lieferung planen · {resource}"
+
+msgid "REGION_PREPARE_HINT"
+msgstr "Öffnet den Transport von {source} nach {target}. Du bestätigst den Versand dort."
+
+msgid "REGION_PIN"
+msgstr "Wegpunkt als Ziel setzen"
+
+msgid "REGION_TARGET"
+msgstr "Als Ziel setzen"
+
+msgid "REGION_TRACKING"
+msgstr "Aktuelles Ziel"
+
+msgid "REGION_KNOWN"
+msgstr "Erkunde zuerst das Gelände an diesem Ort."
+
+msgid "REGION_TARGET_HELP"
+msgstr "Nutzt den vorhandenen Wegpunkt oder speichert einen neuen für diesen Ort."
+
+msgid "REGION_IDLE"
+msgstr "Keine Lieferung unterwegs"
+
+msgid "REGION_DEPOSIT"
+msgstr "Vorkommen · {resource} · noch {count}"
+
+msgid "REGION_FOUND"
+msgstr "Im goldenen Ring kann ein Bewohner auf geeignetem Boden ein Außenlager gründen."
+
+msgid "REGION_SHELTER"
+msgstr "Nahrung {food}/{food_goal}  ·  Holz {wood}/{wood_goal}\nUnterkunft {percent} %"
+
+msgid "REGION_EXCHANGES"
+msgstr "Abgeschlossene Tauschreisen · {count}"
+
+msgid "REGION_TRIPS"
+msgstr "Reisen für den Marktpakt · {count}/{goal}"
+
 msgid "ATLAS_INFO"
 msgstr "Legende"
 

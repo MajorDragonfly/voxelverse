@@ -23,6 +23,7 @@ const Neighbors = preload("res://ui/tribe/neighbor_panel.gd")
 var _path_controls: VBoxContainer
 var _plow_controls: VBoxContainer
 var _neighbors: VBoxContainer
+var _settlement_page: ScrollContainer
 
 var controller: Node
 var confirmation_open: bool = false
@@ -1231,8 +1232,21 @@ func _compact_controls(node: Node) -> void:
 	for child: Node in node.get_children():
 		_compact_controls(child)
 
+func open_regional_place(neighbor: bool, settlement_id: String, resource: String) -> void:
+	_collapsed = false
+	var page: Control = _neighbors if neighbor else _settlement_page
+	_tabs.current_tab = _tabs.get_tab_idx_from_control(page)
+	refresh()
+	if neighbor:
+		_neighbors.refresh()
+		_scroll_to_detail(_neighbors.detail)
+	else:
+		var control: Control = _settlement_page.inspect(settlement_id, resource)
+		if control != null: _scroll_to_detail(control)
+
 func add_settlements(runtime: Node) -> void:
 	var page := preload("res://ui/tribe/settlement_panel.gd").new()
+	_settlement_page = page
 	page.runtime = runtime
 	# The host owns vertical scrolling. A second zero-height scroll viewport
 	# inside the tab otherwise clips every settlement/freight action.
