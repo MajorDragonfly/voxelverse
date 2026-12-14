@@ -36,6 +36,7 @@ func _initialize() -> void: call_deferred("_run")
 func _run() -> void:
 	root.get_node("SaveGameService").autosave_enabled = false
 	_setup()
+	_stand_limits()
 	await _publication_contract()
 	await _cancel_and_reenter()
 	await _worker_pause_and_close()
@@ -52,6 +53,40 @@ func _run() -> void:
 	for message in failures: push_error(message)
 	print("SURFACE_POPULATION_BUDGET_PASSED ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _stand_limits() -> void:
+	var record := descriptor.duplicate(true)
+	record.surface_generation = "living_planet_v2"
+	record.seed = 15838
+	record.radius = 6371000.0
+	var surface := Factory.create(record)
+	var level := Job.level_for(record.radius)
+	var step := 2.0 / (1 << level)
+	var peak_meshes := 0
+	var peak_shapes := 0
+	for site in [[2, 51980, 112750], [0, 173639, 147850]]:
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				var job := Job.new()
+				job.body = record
+				job.surface = surface
+				job.cell = {"id": "stand", "face": site[0], "x": site[1]+dx, "y": site[2]+dy, "level": level, "step": step}
+				job.run()
+				var shapes := 0
+				var total := 0
+				for batch: Dictionary in job.result.batches:
+					var count: int = batch.transforms.size()
+					total += count
+					_expect(count == batch.custom.size(), "Stand tint count diverged")
+					if batch.asset_id in ["ancient_oak_v2", "tall_pine_v2", "dense_bush_v2", "layered_rock_v2"]:
+						shapes += count
+				peak_meshes = maxi(peak_meshes, job.result.batches.size())
+				peak_shapes = maxi(peak_shapes, shapes)
+				_expect(job.result.instances == total, "Stand packing lost or duplicated roots")
+				_expect(shapes <= 24 and job.result.batches.size() <= 7, "Compound scenery exceeded its cell budget")
+	_expect(peak_meshes == 7 and peak_shapes > 12, "Stand budget cases did not exercise dense cells")
+	print("STAND_LIMITS ", JSON.stringify({"cells": 18, "peak_meshes": peak_meshes, "peak_shapes": peak_shapes}))
+
 
 func _setup() -> void:
 	host = Node3D.new()

@@ -8,6 +8,11 @@ const OAK := "ancient_oak_v2"
 const PINE := "tall_pine_v2"
 const ROCK := "layered_rock_v2"
 const BUSH := "dense_bush_v2"
+# Per-cell limits shared with the collision capture. Four original solid
+# families plus two stand variants still leave room for the soft ground layer.
+const MAX_MESHES := 7
+const MAX_SHAPES := 24
+const MAX_STAND_MESHES := 2
 const MAX_ADDITIONS := 12
 const MAX_PROBES := 16
 const CLEARANCE := 18.0
@@ -31,8 +36,10 @@ func populate(surface: RefCounted, cell: Dictionary, anchor: Array, composition:
 	_rng.seed = seed_value ^ 0x51d734b1
 	var trees: Array[Transform3D] = []
 	var rocks: Array[Transform3D] = []
+	var solid_batches := 0
 	for batch: Dictionary in batches:
 		if batch.asset_id not in [OAK, PINE, BUSH, ROCK]: continue
+		solid_batches += 1
 		for pose: Transform3D in batch.transforms:
 			_occupied.append(pose.origin)
 			if batch.asset_id == ROCK: rocks.append(pose)
@@ -46,8 +53,27 @@ func populate(surface: RefCounted, cell: Dictionary, anchor: Array, composition:
 		_outcrops(rocks, highland)
 	_groves(trees, cover, highland)
 	if highland <= 0.32: _outcrops(rocks, highland)
-	for group: Dictionary in _groups.values(): batches.append(group)
-	return _count
+	return _pack(batches, solid_batches)
+
+
+func _pack(batches: Array[Dictionary], solid_batches: int) -> int:
+	# Pick the most populated silhouettes independently of near-only cover.
+	# Stable ties keep the generation order on both sides of the LOD boundary.
+	var stands := _groups.values()
+	stands.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return a.transforms.size() > b.transforms.size())
+	if stands.size() > MAX_STAND_MESHES: stands.resize(MAX_STAND_MESHES)
+	# Base recipes put soft cover last, starting with grass. Under pressure
+	# reuse its mesh for the smaller patches. Keep all roots and their tint.
+	while batches.size() + stands.size() > MAX_MESHES:
+		var cover: Dictionary = batches.pop_back()
+		batches[solid_batches].transforms.append_array(cover.transforms)
+		batches[solid_batches].custom.append_array(cover.custom)
+	var added := 0
+	for stand: Dictionary in stands:
+		batches.append(stand)
+		added += stand.transforms.size()
+	return added
 
 
 func _groves(trees: Array[Transform3D], cover: float, highland: float) -> void:
@@ -91,7 +117,7 @@ func _outcrops(rocks: Array[Transform3D], highland: float) -> void:
 
 
 func _full() -> bool:
-	return _count >= MAX_ADDITIONS or _probes >= MAX_PROBES
+	return _occupied.size() >= MAX_SHAPES or _count >= MAX_ADDITIONS or _probes >= MAX_PROBES
 
 
 func _place(parent: Transform3D, angle: float, radius: float, asset: String, variant: int,
