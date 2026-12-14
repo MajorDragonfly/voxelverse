@@ -170,14 +170,19 @@ class VergeChecks extends RefCounted:
 			job.run()
 			var original: Dictionary = job.batches
 			_check(job.count > 30 and job.count <= Scatter.LIMIT, "Empty or unbounded meadow on a solid tile")
+			var radius_squared := 0.0
 			for kind: int in original:
 				var values: PackedFloat32Array = original[kind]
 				_check(values.size() % 20 == 0, "Malformed multimesh stride")
 				if kind == Scatter.Form.FLIGHT: _check(values.size() <= 20 * Scatter.MAX_FLIGHT, "Too many pollinators")
 				for i in range(0,values.size(),20):
 					var local := Vector3(values[i+3],values[i+7],values[i+11])
+					radius_squared = maxf(radius_squared, local.length_squared())
 					_check(absf(up.dot(local)) < 0.001, "Grass left its supporting triangle")
 					_check(values.slice(i+12,i+16) == PackedFloat32Array([1,1,1,1]), "Missing vertex tint multiplier")
+			_check(is_equal_approx(radius_squared, job.root_radius_squared), "Page bounds missed an outer root")
+			var reach := sqrt(Verge.page_reach_squared(job.root_radius_squared))
+			_check(reach >= sqrt(radius_squared) + 31.0 and reach < sqrt(radius_squared) + 33.0, "Invalid fade margin")
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches == original, "Regrowing the same tile changed the meadow")
@@ -194,6 +199,7 @@ class VergeChecks extends RefCounted:
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches.is_empty(), "Grass was placed in a lake")
+			_check(job.root_radius_squared == 0.0, "A new page kept the previous tile radius")
 			field.biome = "rocky_highlands"
 			job.prepare("scree", anchor, land, true)
 			job.run()

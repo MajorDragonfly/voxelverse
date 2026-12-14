@@ -15,6 +15,13 @@ const Fauna = preload("res://world/surface/living_fauna_archive.gd")
 const SceneryShader = preload("res://world/surface/visuals/surface_scenery.gdshader")
 const SCENERY_FADE_SECONDS: float = 0.35
 const WOODLAND_RANGE: float = 24.0
+# Vertical world span in the settlement's orthographic projection. Keep the
+# normal walk/low orbit path and stagger small and large silhouette changes.
+const ZOOM_OUT := [30.0, 40.0, 56.0]
+const ZOOM_IN := [26.0, 36.0, 50.0]
+const VIEW_PATCHES_PER_FRAME := 4
+var _view_level := 0
+var _view_pending := false
 var scenery_transitions_enabled: bool = false
 # Retiring visuals have no collisions, workers or simulation. At most one
 # previous near set survives a teleport; normal movement retires a narrow row.
@@ -67,9 +74,9 @@ func _process(delta: float) -> void:
 	last_publish_units = 0
 	if _closed: return
 	_advance_scenery_transitions(delta)
-	if _scenery_frame == Engine.get_process_frames(): return
 	var started: int = Time.get_ticks_usec()
-	_tick(delta)
+	_update_view(get_viewport().get_camera_3d())
+	if _scenery_frame != Engine.get_process_frames(): _tick(delta)
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
 
 
@@ -140,6 +147,7 @@ func _refresh() -> void:
 		if wanted.has(id):
 			# Reversal resumes the same canonical patch and the current blend.
 			patches[id] = _retiring_patches[id]
+			if patches[id].view_level != _view_level: _view_pending = true
 			_retiring_patches.erase(id)
 	# Invalidate when leaving the requested region, including A -> B -> A
 	# while its worker is still running. Re-entry cannot revive the old job.
@@ -161,10 +169,56 @@ func _refresh() -> void:
 			unloaded += 1
 			patches_changed.emit()
 	for data: Dictionary in patches.values():
-		var distance: float = data.node.position.distance_to(player.position)
-		data.node.collision_layer = 2 if distance < 90.0 else 0
-		for visual: MultiMeshInstance3D in data.node.get_children():
-			visual.multimesh.mesh = Assets.get_mesh(visual.get_meta("asset"), 0 if distance < 80.0 else 1, visual.get_meta("variant", 0))
+		_update_distance(data)
+
+
+func _update_distance(data: Dictionary) -> void:
+	# Player distance still owns physics, loading and the walk LOD. Camera
+	# motion cannot create a path through a tree or move a wildlife cell.
+	var distance: float = data.node.position.distance_to(player.position)
+	data.node.collision_layer = 2 if distance < 90.0 else 0
+	var tier := 0 if distance < 80.0 else 1
+	if data.get("walk_tier", -1) != tier:
+		data.walk_tier = tier
+		_apply_view(data)
+
+
+func _update_view(camera: Camera3D) -> void:
+	var span := 0.0
+	if camera != null and camera.projection == Camera3D.PROJECTION_ORTHOGONAL:
+		span = camera.size
+	var previous := _view_level
+	while _view_level < ZOOM_OUT.size() and span >= ZOOM_OUT[_view_level]:
+		_view_level += 1
+	while _view_level > 0 and span <= ZOOM_IN[_view_level - 1]:
+		_view_level -= 1
+	if previous != _view_level: _view_pending = true
+	if not _view_pending: return
+	# A reversal always reads the latest level. No queued node references
+	# survive retirement, teleportation or a camera handoff.
+	var remaining := VIEW_PATCHES_PER_FRAME
+	for data: Dictionary in patches.values():
+		if data.get("view_level", -1) == _view_level: continue
+		_apply_view(data)
+		remaining -= 1
+		if remaining == 0: return
+	_view_pending = false
+
+
+func _apply_view(data: Dictionary) -> void:
+	data.view_level = _view_level
+	for visual: MultiMeshInstance3D in data.node.get_children():
+		var asset: String = visual.get_meta("asset")
+		var tier: int = data.walk_tier
+		# Keep crowns, rock outlines and their shadows at medium even in
+		# the widest plan view. The distant model is for ground cover only.
+		var ground := asset in ["grass_tuft_v2", "flower_cluster_v2", "fern_cluster_v2"]
+		if _view_level >= 2 or (ground and _view_level >= 1): tier = 1
+		if ground and _view_level == 3: tier = 2
+		if ground:
+			visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier == 2 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		var mesh := Assets.get_mesh(asset, tier, visual.get_meta("variant", 0))
+		if visual.multimesh.mesh != mesh: visual.multimesh.mesh = mesh
 
 
 func has_woodland_at(point: Vector3) -> bool:
@@ -282,8 +336,8 @@ func _step_publication() -> void:
 		get_parent().add_child(patch_root)
 		adapter.bind(data.cell.id, patch_root, _publication.center)
 		patch_root.basis = Basis.IDENTITY
-		patch_root.collision_layer = 2 if patch_root.position.distance_to(player.position) < 90.0 else 0
 		data.node = patch_root
+		_update_distance(data)
 		if scenery_transitions_enabled:
 			data.coverage = 0.0
 			_set_patch_coverage(data, 0.0)

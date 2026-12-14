@@ -9,6 +9,9 @@ const Shade = preload("res://world/surface/visuals/verge.gdshader")
 const MAX_PAGES := 24
 const RADIUS := 45.0
 const EDGE := 0.3
+# verge.gdshader reaches zero at 31 m from each individual root. Keep an
+# extra metre for rounding and retain all instances for a fast zoom back.
+const ROOT_FADE_END := 31.0
 
 var trail: MultiMeshInstance3D
 var _surface: RefCounted
@@ -106,9 +109,20 @@ static func flight_activity(sample: Dictionary) -> float:
 	var rain := float(sample.get("precipitation", 0.0))
 	return (1.0 - smoothstep(0.06, 0.42, rain)) * (1.0 - smoothstep(7.5, 14.0, float(sample.get("wind_mps", 0.0))))
 
+# The farthest actual root covers off-centre tiles and steep cliffs.
+# Resolve this once per worker result, without reading geometry back.
+static func page_reach_squared(radius_squared: float) -> float:
+	var reach := ROOT_FADE_END + 1.0 + sqrt(radius_squared)
+	return reach * reach
+
 func _animate(dt: float) -> void:
 	var changed := false
+	var camera := get_viewport().get_camera_3d()
+	var eye := camera.get_camera_transform().origin if camera != null else Vector3.ZERO
 	for page: Dictionary in _pages.values():
+		var holder: Node3D = page.root
+		var in_range := camera == null or holder.global_position.distance_squared_to(eye) <= float(page.reach_squared)
+		if holder.visible != in_range: holder.visible = in_range
 		if _slots[page.slot] < 1.0:
 			_slots[page.slot] = minf(1.0, _slots[page.slot] + dt / EDGE)
 			changed = true
@@ -223,6 +237,7 @@ func _publish() -> void:
 		visual.material_override = _flight if kind == Scatter.Form.FLIGHT else _green
 		holder.add_child(visual)
 	_pages[_pending] = {"root": holder, "anchor": _job.anchor, "shape": _pending_shape,
+		"reach_squared": page_reach_squared(_job.root_radius_squared),
 		"count": _job.count, "slot": _job.page}
 	_published += 1
 

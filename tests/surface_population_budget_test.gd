@@ -194,7 +194,74 @@ func _publication_contract() -> void:
 	_expect(patch.node.position.distance_to(adapter.to_local(center)) < 0.001, "Published patch lost origin tracking")
 	_expect(eco.has_woodland_at(adapter.to_local(center)), "Published woodland stayed at an obsolete floating origin")
 	print("SURFACE_PUBLICATION_CONTRACT ", JSON.stringify({"steps":steps,"instances":patch.instances,"shapes":patch.node.shape_count,"diagnostics":eco.streaming_diagnostics()}))
+	_zoom_contract(patch, expected.batches)
 	_remove_patch(data.cell.id)
+	_zoom_budget()
+
+func _zoom_contract(patch: Dictionary, batches: Array) -> void:
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	var tree: MultiMeshInstance3D = patch.node.get_child(0)
+	var grass: MultiMeshInstance3D = patch.node.get_child(2)
+	var transforms := tree.multimesh.buffer
+	var layer: int = patch.node.collision_layer
+	var close_tree := tree.multimesh.mesh
+	var close_grass := grass.multimesh.mesh
+	var mid_tree := Assets.get_mesh(batches[0].asset_id, 1, batches[0].species.geometry_variant)
+	var mid_grass := Assets.get_mesh(batches[2].asset_id, 1, batches[2].species.geometry_variant)
+	var far_grass := Assets.get_mesh(batches[2].asset_id, 2, batches[2].species.geometry_variant)
+	camera.size = 32.0
+	eco._update_view(camera)
+	_expect(tree.multimesh.mesh == close_tree and grass.multimesh.mesh == mid_grass, "Zoom lost crowns too early")
+	camera.size = 72.0
+	eco._update_view(camera)
+	_expect(tree.multimesh.mesh == mid_tree and grass.multimesh.mesh == far_grass, "Plan view kept excessive detail")
+	_expect(grass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Plan view kept tiny shadows")
+	_expect(tree.multimesh.buffer == transforms and patch.node.collision_layer == layer and patch.node.shape_count == 6,
+		"Changing the lens changed placement or physics")
+	camera.size = 52.0
+	eco._update_view(camera)
+	_expect(grass.multimesh.mesh == far_grass, "Oscillation near a zoom threshold")
+	camera.size = 49.0
+	eco._update_view(camera)
+	_expect(grass.multimesh.mesh == mid_grass and tree.multimesh.mesh == mid_tree, "Return to medium failed")
+	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	eco._update_view(camera)
+	_expect(tree.multimesh.mesh == close_tree and grass.multimesh.mesh == close_grass
+		and grass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "Walk camera kept simplified assets")
+	# A reversing walk can reclaim a retiring patch after the zoom has settled.
+	var id: String = patch.cell.id
+	eco._retiring_patches[id] = patch
+	eco.patches.erase(id)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 72.0
+	eco._update_view(camera)
+	eco._refresh()
+	eco._update_view(camera)
+	_expect(eco.patches.has(id) and tree.multimesh.mesh == mid_tree, "Reclaimed a stale level of detail")
+	eco._update_view(null)
+	_expect(tree.multimesh.mesh == close_tree, "Lost camera stranded a simplified patch")
+	camera.free()
+
+func _zoom_budget() -> void:
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 72.0
+	for i in range(Ecosystem.MAX_PATCHES):
+		eco.patches[str(i)] = {"node": Node3D.new(), "view_level": 0, "walk_tier": 0}
+	eco._update_view(camera)
+	var changed := 0
+	for data: Dictionary in eco.patches.values():
+		if data.view_level == 3: changed += 1
+	_expect(changed == Ecosystem.VIEW_PATCHES_PER_FRAME, "Zoom exceeded or stalled its patch budget")
+	camera.size = 18.5
+	eco._update_view(camera)
+	for data: Dictionary in eco.patches.values():
+		_expect(data.view_level == 0, "Zoom reversal committed stale work")
+		data.node.free()
+	eco.patches.clear()
+	eco._update_view(null)
+	camera.free()
 
 func _cancel_and_reenter() -> void:
 	var data: Dictionary = _payload()

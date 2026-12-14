@@ -17,6 +17,7 @@ var wet_tile: bool
 var batches: Dictionary = {}
 var elapsed_us := 0
 var count := 0
+var root_radius_squared := 0.0
 
 func _init(body: Dictionary) -> void:
 	surface = Factory.create(body.duplicate(true))
@@ -28,6 +29,7 @@ func prepare(id: String, origin: Array, points: PackedVector3Array, check_water:
 	wet_tile = check_water
 	batches = {}
 	count = 0
+	root_radius_squared = 0.0
 
 # Region-scale drifts cross tile edges. Do the additions in doubles before
 # taking the remainder, including on an Earth-sized planet at the poles.
@@ -176,7 +178,8 @@ func _ledge(groups: Dictionary, i: int, a: Vector3, b: Vector3, up: Vector3, nor
 	return true
 
 
-static func _add(groups: Dictionary, kind: int, pose: Transform3D, custom: Color) -> void:
+func _add(groups: Dictionary, kind: int, pose: Transform3D, custom: Color) -> void:
+	root_radius_squared = maxf(root_radius_squared, pose.origin.length_squared())
 	if not groups.has(kind): groups[kind] = [[], []]
 	groups[kind][0].append(pose)
 	groups[kind][1].append(custom)
