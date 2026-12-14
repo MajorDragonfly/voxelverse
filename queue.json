@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 583,
+  "revision": 584,
   "paused": false,
   "intake_since_utc": "2026-12-14T09:57:16Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-flussufer-20261214",
       "basis_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
       "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "pr": 328,
-      "checkpoint": "PR #328. 7/8 lokale Tests bestanden, große Kugelgeometrie lief im Sammellauf ins 120-s-Limit und separat in 109 s für alle drei Körper fehlerfrei durch. Zeitlimit unverändert.",
+      "checkpoint": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json",
       "blocker": null,
-      "updated_at": "2026-12-14T10:28:57.868Z",
+      "updated_at": "2026-12-14T10:29:35.373Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Flussufer, größere Felswände und natürliche Geländeübergänge in Lars’ Bildrichtung weiterentwickeln.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Vier Pflichtprüfungen und offene Abhängigkeiten überwachen.",
+      "next_step": "An #328 die vier Pflichtprüfungen samt großem Geometrietest und nativer Forward+-Prüfung verfolgen. Vor Integration der Kette #321–#328 die offenen Fehler Flussmarkt und ResidentName bei den Vorgängern sowie die unvollständige Forward+-Prüfung aus #327 klären. Grenzwerte beibehalten. Gleiche Szenen auf dem Ziel-PC mit Framezeiten und Nachladespitzen prüfen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -7375,7 +7375,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-14T10:27:13.014Z",
+      "checks_observed_at": "2026-12-14T10:29:34.883Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8210,22 +8210,23 @@
           326,
           327
         ],
-        "status": "in_progress",
-        "checkpoint": "PR #328. 7/8 lokale Tests bestanden, große Kugelgeometrie lief im Sammellauf ins 120-s-Limit und separat in 109 s für alle drei Körper fehlerfrei durch. Zeitlimit unverändert.",
-        "next_step": "Vier Pflichtprüfungen und offene Abhängigkeiten überwachen.",
-        "updated_at": "2026-12-14T10:28:57.868Z",
+        "status": "waiting_ci",
+        "checkpoint": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json",
+        "next_step": "An #328 die vier Pflichtprüfungen samt großem Geometrietest und nativer Forward+-Prüfung verfolgen. Vor Integration der Kette #321–#328 die offenen Fehler Flussmarkt und ResidentName bei den Vorgängern sowie die unvollständige Forward+-Prüfung aus #327 klären. Grenzwerte beibehalten. Gleiche Szenen auf dem Ziel-PC mit Framezeiten und Nachladespitzen prüfen.",
+        "updated_at": "2026-12-14T10:29:35.373Z",
         "native_evidence_dir": "history/USER-0007/m8-ufer-4eb0f79e",
         "validation_command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests resource_visuals_test surface_population_budget_test living_surface_materials_test living_lake_water_test water_flow_visual_test int30_scenery_collision_test surface_distance_test large_planet_geometry_test --output ../ort/uLive",
         "pr": 328,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/328",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628"
         ],
-        "checks_observed_at": "2026-12-14T10:27:13.014Z",
-        "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json"
+        "checks_observed_at": "2026-12-14T10:29:34.883Z",
+        "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json",
+        "measurements_url": "https://github.com/MajorDragonfly/voxelverse/blob/2de247458f28067065ac2f0e2b86afb5b2415576/history/USER-0007/m8-ufer-4eb0f79e/measurements.json"
       }
     }
   ],
@@ -8277,11 +8278,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "ufer-20261214-jck0qy",
-    "last_handoff_at": "2026-12-14T09:52:15.683Z",
-    "updated_at": "2026-12-14T09:57:49.873Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-14T10:29:35.373Z",
+    "updated_at": "2026-12-14T10:29:35.373Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8292,9 +8293,9 @@
       "eligible": 2
     },
     "handoff": {
-      "at": "2026-12-14T09:52:15.683Z",
+      "at": "2026-12-14T10:29:35.373Z",
       "task_id": "USER-0007",
-      "next_step": "Status der vier Pflichtprüfungen prüfen. Vor Integration die Kette ab #321 samt früheren Fehlern Flussmarkt und ResidentName klären. Bei #327 die native Veröffentlichung der Vegetation unter Forward+ anhand https://github.com/MajorDragonfly/voxelverse/actions/runs/49256131002/job/151538322771 und der früheren Diagnose collision-c5 untersuchen. Bestehende Grenzen beibehalten, Ziel-PC separat prüfen.",
+      "next_step": "An #328 die vier Pflichtprüfungen samt großem Geometrietest und nativer Forward+-Prüfung verfolgen. Vor Integration der Kette #321–#328 die offenen Fehler Flussmarkt und ResidentName bei den Vorgängern sowie die unvollständige Forward+-Prüfung aus #327 klären. Grenzwerte beibehalten. Gleiche Szenen auf dem Ziel-PC mit Framezeiten und Nachladespitzen prüfen.",
       "main": "0489bb2a62e48ab57793370c8929240917943907",
       "verified_merge": {
         "pr": 320,
@@ -8334,7 +8335,8 @@
         324,
         325,
         326,
-        327
+        327,
+        328
       ],
       "prs": {
         "319": {
@@ -8488,42 +8490,59 @@
           "open_failures": [
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256131002/job/151538322771"
           ]
+        },
+        "328": {
+          "base": "0489bb2a62e48ab57793370c8929240917943907",
+          "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+          "tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
+          "merge_candidate": "679e4869514d1151ff64d5d3657d68d1bcfb3e9b",
+          "checks": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628"
+          ],
+          "checks_total": 87,
+          "checks_passed": 27,
+          "observed_at": "2026-12-14T10:29:34.883Z",
+          "open_failures": []
         }
       },
       "combined_source": {
-        "head": "526095f93c8e6849f29d10179533b43e1201ffcd",
-        "tree": "6293ebd7fb596986b06dda5221b3154ba378f6cb",
+        "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+        "tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
         "parents": [
           "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
           "b21d329f54d1a3842218d3833c1502bc0f5197a0",
           "ee1e422cdad736d6580888e5f150f26094b8744a",
           "e37d5a049f1281ff30c778a48cc21f34cecaa151",
           "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
-          "2ef6ef761baafff6e52af374b4a29e29a7893872"
+          "2ef6ef761baafff6e52af374b4a29e29a7893872",
+          "526095f93c8e6849f29d10179533b43e1201ffcd"
         ],
-        "scope": "M8-LAND-02 · PR #327 auf 526095f9 nach #326. Neun Waldzellen mit 94 statt 50 Bäumen, Felsgruppen und Bruchholz. 18 Zellen mit höchstens sieben Modellgruppen und 23 Kollisionsformen. Sechs gezielte Tests, acht Wege und OpenGL bestanden. Forward+ auf llvmpipe veröffentlichte 5/25 Zellen in 91 s, brach beim Fernaufbau nach 360 s ab. 12 aufgezeichnete Kontakte und Strahlen bestanden, Rückkehr ungeprüft. Messungen https://github.com/MajorDragonfly/voxelverse/blob/cd7ac4540c6a0fed61f9581af00879604e739aa5/history/USER-0007/m8-wald-526095f9/tests.json"
+        "scope": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json"
       },
-      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/cd7ac4540c6a0fed61f9581af00879604e739aa5/history/USER-0007/m8-wald-526095f9/tests.json",
-      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/cd7ac4540c6a0fed61f9581af00879604e739aa5/history/USER-0007/m8-wald-526095f9/02-Kronen.png",
+      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json",
+      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/2de247458f28067065ac2f0e2b86afb5b2415576/history/USER-0007/m8-ufer-4eb0f79e/02-Ufer.png",
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
       "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
       "workshop_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/schmiede.png",
       "building_catalog": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/vorlagen.jpg",
       "priority": {
-        "id": "M8-LAND-02",
-        "goal": "Die Landschaft nach Lars’ Vorlagen mit dichteren Waldsilhouetten und gestuften Felsen weiterentwickeln.",
-        "test": "Vergleichbare Godot-Ansichten, lesbare Wege und Figuren, unveränderte Spielregeln und geprüfte Streuung."
+        "id": "M8-LAND-03",
+        "goal": "Flussufer, größere Felswände und natürliche Geländeübergänge in Lars’ Bildrichtung weiterentwickeln.",
+        "test": "Vergleichbare Spielansichten, gemessener Aufwand am selben Gelände, bestehende Grenzen, belastbare Erklärung der Downloadgröße."
       },
       "workshop_integration": "https://github.com/MajorDragonfly/voxelverse/blob/1a5241de156e38b937d4ef50b46623e7e00b3f1a/history/USER-0007/m7-bau-b21d329f/integration.json",
       "research_view": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/06-Entwicklung.png",
-      "notes": "M8-LAND-02 · PR #327 auf 526095f9 nach #326. Neun Waldzellen mit 94 statt 50 Bäumen, Felsgruppen und Bruchholz. 18 Zellen mit höchstens sieben Modellgruppen und 23 Kollisionsformen. Sechs gezielte Tests, acht Wege und OpenGL bestanden. Forward+ auf llvmpipe veröffentlichte 5/25 Zellen in 91 s, brach beim Fernaufbau nach 360 s ab. 12 aufgezeichnete Kontakte und Strahlen bestanden, Rückkehr ungeprüft. Messungen https://github.com/MajorDragonfly/voxelverse/blob/cd7ac4540c6a0fed61f9581af00879604e739aa5/history/USER-0007/m8-wald-526095f9/tests.json",
-      "commit": "655d779f2b935f43c6f27d82d518323c4743d801",
+      "notes": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json",
+      "commit": "63c71880ea73f27b5c1a1fefbe1b62bbe48e44da",
       "title_scene": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/02-Menue.png",
       "epoch_housing": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/09-Haeuser.png",
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:28:57.868Z",
+  "updated_at": "2026-12-14T10:29:35.373Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
