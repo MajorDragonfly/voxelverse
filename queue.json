@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 628,
+  "revision": 629,
   "paused": false,
   "intake_since_utc": "2026-12-14T19:10:02.614Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T20:42:13.603Z",
+      "updated_at": "2026-12-14T20:57:33.451Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8732,14 +8732,18 @@
           "goal": "Verbleibende Aussetzer beim Durchlaufen der Kugelkampagne weiter verringern. Fehlgeschlagenen Lauf der Forward+-Szenenkollision eingrenzen und die betroffenen Laufzeitsysteme optimieren.",
           "acceptance": "Gleiche Grafik, echte Kampagne, Welt- und Spielstanddaten erhalten. Prüffristen und Sollwerte bleiben gleich. Gegen #334 auf der vorhandenen Strecke messen. Windows gesondert beurteilen.",
           "areas": [
+            "world/space",
             "world/surface",
             "world/weather",
-            "core/diagnostics",
-            "tests"
+            "world/tribe/tribe_camera.gd",
+            "creatures/player",
+            "tests",
+            "tools/int30_scenery_collision_probe.gd"
           ],
           "status": "in_progress",
-          "updated_at": "2026-12-14T20:42:13.603Z",
-          "ci_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113914"
+          "updated_at": "2026-12-14T20:57:33.451Z",
+          "ci_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113914",
+          "checkpoint": "Lokaler Ursprung cc0ed849. Forward+ auf llvmpipe reproduziert. RenderingDevice zeichnet beim Freigeben auch mit deaktivierter Schleife. Root-Viewport im manuellen Capture genau pro Aufnahme zeichnen, 120 Bilder mit positiven Primitivzahlen und unveränderte Zeit- und Kollisionsregeln. Präzise Skalar- und Gitterabfragen, Vegetationsdarstellung auf der Laufstrecke in Prüfung. Keine Änderung an #246."
         }
       }
     }
@@ -8796,7 +8800,7 @@
     "resume_on_new_request": true,
     "owner": "lauf14-takt-20261214-2040",
     "last_handoff_at": "2026-12-14T20:23:57.171Z",
-    "updated_at": "2026-12-14T20:42:13.603Z",
+    "updated_at": "2026-12-14T20:57:33.451Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8967,7 +8971,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T20:42:13.603Z",
+  "updated_at": "2026-12-14T20:57:33.451Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
