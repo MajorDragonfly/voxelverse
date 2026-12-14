@@ -1,0 +1,2252 @@
+{
+  "task": "RUN-14-STREAM",
+  "date": "2026-12-14",
+  "branch": "feature/laufstrecke-streaming-20261214",
+  "pr": 333,
+  "tested_source": {
+    "sha": "cd203d8873b744592bebabc17ec843aa668f2a3d",
+    "tree": "28c7435e8a2e0491beec5041adf6bb08076413d7",
+    "local": "613db7a75799cd7398a1a980621acf8f835dbf22"
+  },
+  "previous": {
+    "local": "fc7d4d065d91056e110e004619ca4d0b06092a31",
+    "sha": "dae0cd847c9098a992e4ea30f106536633e74575",
+    "tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce"
+  },
+  "clean_checkout": true,
+  "scope": "Focused, no merge or target-PC acceptance",
+  "checks": [
+    {
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --output ../strbig --skip-main --skip-import --tests large_planet_geometry_test large_planet_runtime_test living_planet_test living_planet_entry_test",
+      "source_integrity": "stable",
+      "results": [
+        {
+          "name": "large_planet_geometry_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 26.392,
+          "log_sha256": "89b8bc1fe9fc19c6393313b893740b9544b19e3e2d7d2f459b58aca30af728b2"
+        },
+        {
+          "name": "large_planet_runtime_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 43.216,
+          "log_sha256": "eca6a941aa83f690369bb309e71c268f22f6ecfc510033158f80ab660d5c6249"
+        },
+        {
+          "name": "living_planet_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 44.723,
+          "log_sha256": "a8457df3fa419313109e6cfc0b034faca31cf26292d71acb0376110a97945b5d"
+        },
+        {
+          "name": "living_planet_entry_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 44.811,
+          "log_sha256": "179b8dbeac7edd2d79dcd716d05483d0bde4ceaf2873fb77a6e67d056eab05d5"
+        }
+      ]
+    },
+    {
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --output ../strgeo --skip-main --skip-import --tests planet_streaming_test terrain_lookahead_test terrain_frontier_test terrain_transition_test adaptive_planet_test",
+      "source_integrity": "stable",
+      "results": [
+        {
+          "name": "planet_streaming_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.543,
+          "log_sha256": "c556dabbdb84ea948966ed2af67b6cd1357ebe506b7e7a095a874618edced37c"
+        },
+        {
+          "name": "terrain_lookahead_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 49.325,
+          "log_sha256": "3ae19bcdb72af0779b2b3f5aded0e01834c53d88cf4462f381543b8c37fcfdaf"
+        },
+        {
+          "name": "terrain_frontier_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 28.924,
+          "log_sha256": "184df180fbdff910a6e351dc08104a9b4c44700f5567084bf38ca8654f5b6bb3"
+        },
+        {
+          "name": "terrain_transition_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.402,
+          "log_sha256": "9d3569372321fc004d98e41a8a42468ac11504dd63c9742641ae5a056cb34127"
+        },
+        {
+          "name": "adaptive_planet_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 16.6,
+          "log_sha256": "682749f0f6534389a2abec414cfe135e8a322ad3691cb1ba4d19a7c580b1d339"
+        }
+      ]
+    },
+    {
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --output ../strworld --skip-main --skip-import --tests surface_population_budget_test surface_distance_test living_surface_materials_test resource_visuals_test int30_scenery_collision_test surface_distance_world_test",
+      "source_integrity": "stable",
+      "results": [
+        {
+          "name": "surface_population_budget_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.938,
+          "log_sha256": "d2e61b29688cda48fa6761128ed9728aa0aabcb8c5a2acad386dd3a9c0e73a95"
+        },
+        {
+          "name": "surface_distance_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.505,
+          "log_sha256": "3b1c42b59c9b381ca8840c6cd330609b9b073f3370a4e28d01688dd01c04f9c8"
+        },
+        {
+          "name": "living_surface_materials_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.738,
+          "log_sha256": "ecd4f8647727659a2074ab2af3fdb7468de43d54e736b154736c50c74569effd"
+        },
+        {
+          "name": "resource_visuals_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 8.65,
+          "log_sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740"
+        },
+        {
+          "name": "int30_scenery_collision_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.632,
+          "log_sha256": "c39c6c77eef486f51c5846a4af75784f12ed42ce4ee1259be22b421e17eaad05"
+        },
+        {
+          "name": "surface_distance_world_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 36.827,
+          "log_sha256": "8844cd1a7e79a3317c987cba05b43ab25dd50a191db7b37ebdcfd9586e9e6eb4"
+        }
+      ]
+    },
+    {
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --output ../strfauna --skip-main --skip-import --tests wildlife_colony_test wildlife_vigilance_test wildlife_foraging_test wildlife_spawn_budget_test creature_animation_continuity_test creature_scan_test wildlife_ai_test wildlife_social_play_test",
+      "source_integrity": "stable",
+      "results": [
+        {
+          "name": "wildlife_colony_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.991,
+          "log_sha256": "2447622fcc966f4c3417c4037242ab270428b424543a913b85d98b965abe1d49"
+        },
+        {
+          "name": "wildlife_vigilance_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 19.959,
+          "log_sha256": "bcbe3468c9b5f244bfe04837bd4d2d9a7358bf81faf541c97a43597743f939b4"
+        },
+        {
+          "name": "wildlife_foraging_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 23.741,
+          "log_sha256": "71fc34a7617d7e2a23ff6685e32d4660181a8e9558bd4df18684b60cb904ec42"
+        },
+        {
+          "name": "wildlife_spawn_budget_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.078,
+          "log_sha256": "7cc77e9c39d088bdbaba4bf0739e6c43bd59c5c835f63b911bda6b20447b3817"
+        },
+        {
+          "name": "creature_animation_continuity_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 10.395,
+          "log_sha256": "5e1b897a81c95d197ce7c30edf54aefaeeb2834ff528d0d630c6c3532b55fd42"
+        },
+        {
+          "name": "creature_scan_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.127,
+          "log_sha256": "e789c1be282eeb6817cf8ed9820b58250f967c30090f0ff1ebc535feb2bff127"
+        },
+        {
+          "name": "wildlife_ai_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 27.015,
+          "log_sha256": "713d174c3ddcff3fc262e816a3c1976eb6ab7ba63942b2694795baf6ed3883aa"
+        },
+        {
+          "name": "wildlife_social_play_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 17.644,
+          "log_sha256": "3ef0bb2da1c41434262bd819a04609ab2c919ddf741e453ad89f64231c1f8b35"
+        }
+      ]
+    }
+  ],
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "user_data": "isolated_per_check"
+  },
+  "source_sha256": "1dc2ffbc4653c827e4c5b62cf8c53c2d44fe5fa83022bf088bdb327bbebe3e83",
+  "static_checks": [
+    {
+      "command": "python3 tools/check_project_hygiene.py",
+      "output": "PROJECT_HYGIENE_PASSED: metadata, embedded palettes, import and export boundaries"
+    },
+    {
+      "command": "python3 tools/work_packet.py check",
+      "output": "WORK_PACKETS_PASSED: 12 briefs; references valid (no gameplay executed)"
+    },
+    {
+      "command": "python3 tools/localization/catalog.py --check",
+      "output": "LOCALIZATION_CATALOG_PASSED: 3222 messages, 2 languages"
+    },
+    {
+      "command": "python3 tools/validate_godot.py --changed-since fc7d4d065d91056e110e004619ca4d0b06092a31 --plan --summary",
+      "output": "VALIDATION PLAN — no tests executed\nBase: fc7d4d065d91056e110e004619ca4d0b06092a31\nHEAD: 613db7a75799cd7398a1a980621acf8f835dbf22\nCommitted tree: 28c7435e8a2e0491beec5041adf6bb08076413d7 (checkout changes included below)\nChanged paths: 22\nScope: full\nSelected tests: 328/328\nMain/runtime checks required: yes\nContracts: audio, blueprints, campaign, creature_body, discovery_map, domestic_fauna, domestication, expedition_design (+10 more; see full JSON plan)\nReasons: changed_registered_test=5, domain_and_direct_consumers=9, shared_infrastructure_requires_full=7, unmapped_path_requires_full=1\nRemove --summary to inspect the complete JSON plan and per-file hashes.\nRemove --plan and --summary to run this selection against the then-current checkout.\nIntegration CI, native exports, graphics and target-PC acceptance remain separate."
+    }
+  ],
+  "exports": {
+    "windows_exe": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+    "windows_and_linux_pck": "9cf00193ff7f61f24876c9cf91512ed698d90872d45317ecf01a0d14feab6399",
+    "previous_windows_pck": "d9de8a9390658d61f044da4f0e8fc341ca005aa3b2781dfe87ed8ffec1cb26a3",
+    "native_windows_tested": false,
+    "graphics_fps_tested": false,
+    "full_suite_run_locally": false
+  },
+  "smoke": [
+    {
+      "probe": "creature",
+      "passed": true,
+      "seconds": 53.52,
+      "code": 0,
+      "marker": "SPHERICAL_CREATURE_PASSED",
+      "log_sha256": "c015209816a3b7fcb48eed45ae495da779c2c07e3c2dd6135d44d0fec84b9424",
+      "runtime": "Linux release --headless"
+    },
+    {
+      "probe": "creature_joint_studio_test",
+      "passed": true,
+      "seconds": 4.4,
+      "code": 0,
+      "marker": null,
+      "log_sha256": "f56e6cae546b351ee3a147e67891a2dcecb7d65ba1b1613c60672431c2115d8f",
+      "runtime": "Godot Linux --headless --main-pack Windows PCK"
+    },
+    {
+      "probe": "creature_parts_studio_test",
+      "passed": true,
+      "seconds": 13.96,
+      "code": 0,
+      "marker": null,
+      "log_sha256": "6f61539f73b5c01e1dd60c07fffe4b41e5abfcd5ae82af86b5bd2d456821fcb2",
+      "runtime": "Godot Linux --headless --main-pack Windows PCK"
+    },
+    {
+      "probe": "creature_studio_test",
+      "passed": true,
+      "seconds": 6.51,
+      "code": 0,
+      "marker": null,
+      "log_sha256": "14c3194c4c350f022fd0c502991fb1e3e8ce43af5b6c27f6649a768c35109223",
+      "runtime": "Godot Linux --headless --main-pack Windows PCK"
+    },
+    {
+      "probe": "frontend",
+      "passed": true,
+      "seconds": 102.43,
+      "code": 0,
+      "marker": "FRONTEND_PASSED",
+      "log_sha256": "127035f388ebdc4984d3059cf91c7e847b55ca818b36dcf0131bef309ff3da84",
+      "runtime": "Linux release --headless"
+    },
+    {
+      "probe": "menu",
+      "passed": true,
+      "seconds": 23.68,
+      "code": 0,
+      "marker": "MENU_INPUT_PASSED",
+      "log_sha256": "7e01ac419722e9e20048ed84b54672f2c4eee5bf67559394b54082fee68280bb",
+      "runtime": "Linux release --headless"
+    },
+    {
+      "probe": "save_slots_test",
+      "passed": true,
+      "seconds": 2.25,
+      "code": 0,
+      "marker": null,
+      "log_sha256": "78df5def53cf1bf80941a2d080e33bdc1a089f37761ff214035974eecb11dc74",
+      "runtime": "Godot Linux --headless --main-pack Windows PCK"
+    },
+    {
+      "probe": "sphere",
+      "passed": true,
+      "seconds": 89.31,
+      "code": 0,
+      "marker": "SPHERICAL_CAMPAIGN_RUNTIME_PASSED",
+      "log_sha256": "e28c8f475c14feb0b21c729c9ddd19f71c585690603436da2f71b104bead756b",
+      "runtime": "Linux release --headless"
+    }
+  ],
+  "geometry": {
+    "comparison": "72 sample tiles, 48 wet. Hash of var_to_bytes for packed land, water and derived collision triangle arrays, using both Windows PCKs under the same Godot 4.6.3 Linux engine.",
+    "observed": "MESH_OUTPUT 72 wet 48 8437ce96e46804fb74ffa55bede38c648c86a34a975b4d7408048d18bfc6ede4",
+    "harness": "extends SceneTree\nconst Context = preload(\"res://core/campaign/surface_context.gd\")\nconst Layout = preload(\"res://world/planet_lab/planet_tile_layout.gd\")\nconst Factory = preload(\"res://world/surface/planet_surface_factory.gd\")\nconst Patch = preload(\"res://world/planet_lab/planet_patch_mesh.gd\")\nfunc _initialize(): call_deferred(\"_run\")\nfunc _run():\n\tvar body: Dictionary = Context.descriptor(Context.create({\"id\": \"distance-fixture\", \"seed\": 15838}))\n\tvar surface = Factory.create(body)\n\tvar hasher = HashingContext.new()\n\thasher.start(HashingContext.HASH_SHA256)\n\tvar count=0\n\tvar wet=0\n\tfor face in range(6):\n\t\tfor level in [Layout.new(body.radius).max_level,Layout.new(body.radius).max_level-2,Layout.new(body.radius).max_level-4]:\n\t\t\tvar n = 1 << level\n\t\t\tfor i in range(4):\n\t\t\t\tvar tile=Layout.patch(face,level,[n/2,n-1,0,n/4][i],[n/2,n-1,n-1,n/8][i])\n\t\t\t\ttile.mask=[0,5,10,15][i]\n\t\t\t\ttile.anchor=surface.point(face,tile.uv.x+tile.width*0.5,tile.uv.y+tile.width*0.5)\n\t\t\t\tvar data=Patch.build_arrays(tile,surface)\n\t\t\t\tif not data.water_arrays.is_empty():wet+=1\n\t\t\t\thasher.update(var_to_bytes(data.land_arrays))\n\t\t\t\thasher.update(var_to_bytes(data.water_arrays))\n\t\t\t\thasher.update(var_to_bytes(Patch.collision_faces(data.land_arrays)))\n\t\t\t\tcount+=1\n\tprint(\"MESH_OUTPUT \", count, \" wet \",wet,\" \",hasher.finish().hex_encode())\n\tawait preload(\"res://core/runtime_shutdown.gd\").finish(self,0)\n"
+  },
+  "selection": {
+    "comparison": "Isolated compare on 32 coupled directions and radii on the same host. Tests ordered keys and full resulting maps. Not FPS.",
+    "observed": "TESTED 32 times_us [20509598, 2503609] errors 0",
+    "harness": "extends SceneTree\nconst Layout=preload(\"res://world/planet_lab/planet_tile_layout.gd\")\nconst Cube=preload(\"res://world/space/cube_sphere.gd\")\nfunc _initialize():call_deferred(\"_run\")\nfunc _run():\n\tvar old=load(OS.get_environment(\"ROOTDIR\")+\"/chunks/origlayout.gd\")\n\tvar total=[0,0]\n\tvar count=0\n\tvar mismatch=0\n\tfor r in [16384.0,50000.0,6371000.0,100000000.0]:\n\t\tvar a=old.new(r)\n\t\tvar b=Layout.new(r)\n\t\tvar prev={}\n\t\tfor d in [Vector3(1,-0.88,0), Vector3(1,-0.88,-9.0/r),Vector3(1,-0.88,-25.0/r),Vector3(1,1,1),Vector3(0,1,0),Vector3(1,-0.01,-1.0),Vector3(-1,1,0.99999),Vector3(-0.2,0.6,1.0)]:\n\t\t\td=d.normalized()\n\t\t\tvar view=(d*r+Cube.frame(d).x*126.0).normalized() if count%3==0 else Vector3.ZERO\n\t\t\tvar t=Time.get_ticks_usec()\n\t\t\tvar x=a.choose(d,prev,view)\n\t\t\ttotal[0]+=Time.get_ticks_usec()-t\n\t\t\tt=Time.get_ticks_usec()\n\t\t\tvar y=b.choose(d,prev,view)\n\t\t\ttotal[1]+=Time.get_ticks_usec()-t\n\t\t\tif x!=y or x.keys()!=y.keys():\n\t\t\t\tprint(\"DIFF \",r,\" \",d,\" \",x.size(),\" \",y.size())\n\t\t\t\tmismatch+=1\n\t\t\tprev.clear()\n\t\t\tfor k in x:prev[k]=x[k].mask\n\t\t\tcount+=1\n\t\tprint(\"TESTED \",count,\" times_us \",total,\" errors \",mismatch)\n\tawait preload(\"res://core/runtime_shutdown.gd\").finish(self,0 if not mismatch else 1)\n",
+    "baseline_layout_sha256": "cc21597c8b8af61d9cd888a0fc0fb5a5a84071d8d8b0d4d14d1c7acac8c46773",
+    "baseline_note": "Removed only class_name PlanetTileLayout from the baseline layout to load both definitions together."
+  },
+  "walk_protocol": {
+    "conditions": "Godot 4.6.3 Linux --headless with Windows PCK, frame cap 100. Isolated copy of same saved simulation and region files in each process. Seed 15838, no other Godot process run in parallel. Five seconds to settle. Move forward until a 150 m chord projected to the tangent plane. No avoidance interventions. Times in ms, wall clock including physics, nearest-rank percentiles. Worker timings are asynchronous and overlap frames. Observations only, not Windows graphics measurements.",
+    "order": [
+      "post1",
+      "pre1",
+      "pre2r",
+      "post2",
+      "post3",
+      "pre3"
+    ],
+    "saved_fixture_sha256": "4de2e8334c6275f3636d6a5c104e3bb81da9da12731029b6b072b166f91fe504",
+    "harness": "extends SceneTree\nconst Cube=preload(\"res://world/space/cube_sphere.gd\")\nconst Steering=preload(\"res://creatures/ai/wildlife_steering.gd\")\nconst Shut=preload(\"res://core/runtime_shutdown.gd\")\nvar times:Dictionary={}\nvar phase:Dictionary={}\nvar probes:Array=[]\nvar start:int\nclass Stamp extends Node:\n\tvar k:String\n\tvar start:bool\n\tvar ownerprobe\n\tfunc _process(_d:float):\n\t\townerprobe.mark(k,start)\n\tfunc _physics_process(_d:float):\n\t\townerprobe.mark(k+\"_ph\",start)\nfunc mark(k:String,a:bool):\n\tvar t=Time.get_ticks_usec()\n\tif a: phase[k]=t\n\telse:times[k]=times.get(k,0)+t-phase.get(k,t)\nfunc attach(n:Node,k:String):\n\tif n==null:return\n\tfor first in [true,false]:\n\t\tvar tag=Stamp.new()\n\t\ttag.k=k\n\t\ttag.start=first\n\t\ttag.ownerprobe=self\n\t\ttag.process_priority=n.process_priority\n\t\ttag.process_physics_priority=n.process_physics_priority\n\t\tvar par=n.get_parent()\n\t\tpar.add_child(tag)\n\t\tpar.move_child(tag,n.get_index()+(0 if first else 1))\n\t\tprobes.append(tag)\nfunc _initialize():call_deferred(\"_run\")\nfunc _run():\n\tvar args=OS.get_cmdline_user_args()\n\tvar duration=float(args[0])\n\tvar _world_seed=int(args[1])\n\tvar turn=float(args[2])\n\tvar dir=OS.get_environment(\"CAPTURE_DIR\")+\"/\"\n\tEngine.max_fps=100\n\tchange_scene_to_file(\"res://ui/frontend/main_menu.tscn\")\n\tawait scene_changed\n\tvar flow=root.get_node(\"SessionFlow\")\n\tvar saves=root.get_node(\"SaveGameService\")\n\tstart=Time.get_ticks_usec()\n\tflow.load_game(\"user://saves/slot_cf96f43c011a4b1fb4501479.json\")\n\twhile flow.loading:await process_frame\n\tvar w=current_scene\n\tvar p=w.player\n\tvar t=w.terrain\n\tvar a=w.population\n\tvar v=w.get_node_or_null(\"WildVerge\")\n\tprint(\"READY \",(Time.get_ticks_usec()-start)*0.000001,\"s  \",p.location())\n\tattach(p,\"player\")\n\tattach(t,\"ground\")\n\tattach(w.scenery,\"far\")\n\tattach(w.flora,\"near\")\n\tattach(a,\"actors\")\n\tattach(v,\"grass\")\n\tattach(root.get_node(\"SaveGameService\"),\"save\")\n\tfor first in [true,false]:\n\t\tvar tag=Stamp.new()\n\t\ttag.k=\"all\"\n\t\ttag.start=first\n\t\ttag.ownerprobe=self\n\t\ttag.process_priority=-500 if first else 500\n\t\ttag.process_physics_priority=tag.process_priority\n\t\troot.add_child(tag)\n\t\tprobes.append(tag)\n\ta.work_probe=func(group:String,key:String,begin_us:int,end_us:int): times[group+\"_\"+key]=end_us-begin_us\n\tvar cols=\"ms,fm,m,waiting,version,req,job,pending,build,rebase,animals,veg,nodes,proc,phys,deaths,player,player_ph,ground,far,near,actors,actors_ph,grass,save,all,all_ph,spawn_actor_ready,tick_spawn,tick_nests,tick_generation,tick_prioritize,tick_candidates,tick_pin_habitats,tick_retire,far_ms,discarded,far_flight,far_exports\"\n\tvar raw=FileAccess.open(dir+\"frames.csv\",FileAccess.WRITE)\n\traw.store_line(cols)\n\tvar tags=cols.split(\",\").slice(16)\n\tvar fwd=p.forward.rotated(p.up_direction,deg_to_rad(turn))\n\tvar off=p.global_position\n\tvar begin=p.location()\n\tvar init=Cube.cartesian(begin,t.surface.body.radius)\n\tvar n=0\n\tvar elapsed=0.0\n\tvar next_print=1\n\tvar wait_physical=0\n\tvar restore_slot=saves.save_path\n\tvar wait=0\n\tvar avoid=0\n\tvar next_steer=5.0\n\tvar prev_dist=0.0\n\tvar dist=0.0\n\tvar stuck=0.0\n\tvar last=Time.get_ticks_usec()\n\tstart=last\n\tvar walking=false\n\ttimes={}\n\twhile elapsed<duration+5.0:\n\t\tawait process_frame\n\t\tvar now=Time.get_ticks_usec()\n\t\tvar frame=(now-last)*0.001\n\t\tlast=now\n\t\telapsed=(now-start)*0.000001\n\t\tvar d=Cube.local_position(Cube.cartesian(p.location(),t.surface.body.radius),init).slide(p.up_direction).length()\n\t\tvar row=PackedStringArray([str(snappedf((elapsed-5)*1000,0.01)),str(frame),str(snappedf(d,0.01)),str(int(p.waiting_for_terrain)),str(t.updates),str(t._generation),str(int(t._job!=null)),str(t._pending.size()),str(t.last_build_count),str(int(off.distance_to(p.global_position)>32)),str(a.animals.size()),str(w.flora.patches.size()),str(get_node_count()),str(Performance.get_monitor(Performance.TIME_PROCESS)*1000),str(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000),str(int(p.is_dead))])\n\t\tfor k in tags.slice(0,-4): row.append(str(times.get(k,0)*0.001))\n\t\trow.append_array(PackedStringArray([str(w.scenery.max_worker_ms),str(w.scenery.discarded_results),str(int(w.scenery._task>=0)),str(int(w.scenery.last_publish_units))]))\n\t\traw.store_csv_line(row)\n\t\ttimes.clear()\n\t\toff=p.global_position\n\t\tif p.waiting_for_terrain:wait+=1\n\t\tif elapsed>=next_print:\n\t\t\tif next_print%4==0:print(\"WALK \",next_print-5,\"s \",snappedf(d,0.1),\"m waiting \",wait,\" pubs \",t.updates,\" jobs \",t._generation,\" animals \",a.animals.size(),\" leaves \",t.leaves.size(),\" avoid \",avoid)\n\t\t\tnext_print+=1\n\t\t\traw.flush()\n\t\tif elapsed<5.0:continue\n\t\tif not walking:\n\t\t\tp.global_basis=Cube.frame(p.up_direction,fwd)\n\t\t\tInput.action_press(\"move_forward\")\n\t\t\twalking=true\n\t\tif elapsed>=next_steer:\n\t\t\tif d-prev_dist<0.08 and not p.waiting_for_terrain:stuck+=0.1\n\t\t\telse:stuck=0.0\n\t\t\tif stuck>=0.3 or (p.forward.dot(fwd)<0.999 and avoid>0):\n\t\t\t\tvar steer=Steering.choose(p,fwd,p.maximum_step_height,1.0,1.4)\n\t\t\t\tif steer!=Vector3.ZERO:p.global_basis=Cube.frame(p.up_direction,steer)\n\t\t\t\tif steer.dot(fwd)<0.99:avoid+=1\n\t\t\tprev_dist=d\n\t\t\tnext_steer=elapsed+0.1\n\t\tdist=d\n\t\tn+=1\n\t\tif p.is_dead or d>=float(args[3]):break\n\tInput.action_release(\"move_forward\")\n\traw.close()\n\tprint(\"FINAL \",p.location(),\" alive \",not p.is_dead,\" reloaded \",restore_slot)\n\ta.work_probe=Callable()\n\tvar result={\"elapsed\":elapsed-5,\"distance\":dist,\"frames\":n,\"wait\":wait,\"avoid\":avoid,\"terrain\":t.streaming_diagnostics(),\"jobs\":t.job_samples,\"op\":t.max_operation_usec,\"max_publish_us\":t.max_publish_usec,\"max_prepare_us\":t.max_prepare_usec,\"pop\":a.max_tick_stage_ms,\"spawn\":a.max_spawn_stage_ms,\"animals\":a.max_frame_work_ms,\"near\":w.flora.max_frame_work_ms,\"far\":w.scenery.max_publish_ms,\"ground\":v.report() if v else {}}\n\tFileAccess.open(dir+\"stats.json\",FileAccess.WRITE).store_string(JSON.stringify(result))\n\tprint(\"FINISH \",dist,\" \",n,\" \",wait)\n\tfor x in probes:x.queue_free()\n\tawait process_frame\n\tawait Shut.finish(self,0)\n",
+    "analysis": "import os,csv,json,math,statistics as st,hashlib\nfrom pathlib import Path\nC=Path(\"chunks\")\ndef sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()\ndef M(a):\n a=sorted(a)\n if not a:return {}\n b=len(a)\n return dict(n=b,mean=round(st.mean(a),3),**{'p'+str(v).replace('.','_'):round(a[math.ceil(b*v/100)-1],3) for v in [50,95,99,99.9]},worst=round(a[-1],3),over16_67=sum(x>1000/60 for x in a),over25=sum(x>25 for x in a),over33_33=sum(x>1000/30 for x in a),over50=sum(x>50 for x in a))\ndef load(tag):\n d=C/tag\n results=json.loads((d/'stats.json').read_text())\n assert results['distance']>=150 and results['avoid']==0\n with (d/'frames.csv').open() as f:\n  rows=[{k:float(v) for k,v in row.items()} for row in csv.DictReader(f)]\n assert not any(row[\"deaths\"] for row in rows)\n # same time gate as pressing move_forward, all frames through first 150m\n rows=[r for r in rows if r['ms']>0]\n assert rows[-1]['m']>=150 and all(r['m']<=150 for r in rows[:-1])\n jobs=results['jobs'][1:]\n return dict(id=tag,frames_sha256=sha(d/'frames.csv'),stats_sha256=sha(d/'stats.json'),walk_m=round(results['distance'],3),s=round(results['elapsed'],3),avoid=results['avoid'],waiting_frames=sum(int(x['waiting']) for x in rows),terrain=results[\"terrain\"],meadow=results['ground'],restitched=sum(j.get('restitched',0) for j in jobs),initial_load_job_ms=round(results['jobs'][0]['worker_ms'],2)),rows,jobs\ndef analyze(rows,jobs):\n a=dict(frames=M([r['fm'] for r in rows]),terrain_job_frames=M([r['fm'] for r in rows if r['job']]),visible_geometry_changes=M([r['fm'] for r in rows if r['build']]),animal_spawn_frames=M([r['fm'] for r in rows if r['spawn_actor_ready']>0]),admission_only=M([r['spawn_actor_ready'] for r in rows if r['spawn_actor_ready']>0]),generation_only=M([r['tick_generation'] for r in rows if r['tick_generation']>0]),terrain_worker_layout=M([j['selection_ms'] for j in jobs]),terrain_worker_total=M([j['worker_ms'] for j in jobs]),far_busy_frames=sum(r['far_flight']>0 for r in rows),terrain_busy_frames=sum(r['job']>0 for r in rows),main_terrain=M([r[\"ground\"] for r in rows]),main_population=M([r[\"actors\"] for r in rows if r[\"actors\"]>0.05]),floor_wait=sum(r['waiting']>0 for r in rows))\n return a\nif __name__==\"__main__\":\n names={\"playtest2\":[\"pre1\",\"pre2r\",\"pre3\"],\"streaming\":[\"post1\",\"post2\",\"post3\"]}\n out={}\n for group,tags in names.items():\n  series=[];j=[];runs=[]\n  for tag in tags:\n   if not (C/tag/\"stats.json\").exists():continue\n   meta,rows,jobs=load(tag)\n   meta.update(analyze(rows,jobs))\n   runs.append(meta)\n   series.extend(rows);j.extend(jobs)\n   m=meta['frames']\n   print(tag,m['n'],m['p95'],m['p99'],m['worst'],m['over25'],m['over33_33'],m['over50'],'wait',meta['waiting_frames'],'reused',meta['restitched'])\n  if not series:continue\n  out[group]=dict(combined=analyze(series,j),runs=runs)\n  print(group, out[group]['combined']['frames'])\n (C/'comparison.json').write_text(json.dumps(out,indent=2))\n",
+    "harness_notes": "Command after --script replay.gd -- 64 15838 0 150 (endurance 90 15838 0 400). The saved slot supplies the actual seed. Each player takes the same initial heading. The underlying simulation and host scheduling can vary. The route ends at the first unrounded distance of at least 150 m. CSV positions are rounded to centimetres."
+  },
+  "benchmark": {
+    "playtest2": {
+      "combined": {
+        "frames": {
+          "n": 6621,
+          "mean": 10.82,
+          "p50": 10.402,
+          "p95": 18.173,
+          "p99": 27.109,
+          "p99_9": 49.149,
+          "worst": 81.748,
+          "over16_67": 514,
+          "over25": 95,
+          "over33_33": 32,
+          "over50": 6
+        },
+        "terrain_job_frames": {
+          "n": 4669,
+          "mean": 10.871,
+          "p50": 10.574,
+          "p95": 18.07,
+          "p99": 26.961,
+          "p99_9": 50.406,
+          "worst": 81.748,
+          "over16_67": 359,
+          "over25": 68,
+          "over33_33": 24,
+          "over50": 5
+        },
+        "visible_geometry_changes": {
+          "n": 909,
+          "mean": 11.597,
+          "p50": 10.519,
+          "p95": 22.046,
+          "p99": 32.314,
+          "p99_9": 52.842,
+          "worst": 52.842,
+          "over16_67": 113,
+          "over25": 26,
+          "over33_33": 8,
+          "over50": 1
+        },
+        "animal_spawn_frames": {
+          "n": 36,
+          "mean": 25.27,
+          "p50": 24.2,
+          "p95": 45.126,
+          "p99": 50.406,
+          "p99_9": 50.406,
+          "worst": 50.406,
+          "over16_67": 31,
+          "over25": 16,
+          "over33_33": 6,
+          "over50": 1
+        },
+        "admission_only": {
+          "n": 36,
+          "mean": 8.869,
+          "p50": 6.707,
+          "p95": 24.088,
+          "p99": 25.504,
+          "p99_9": 25.504,
+          "worst": 25.504,
+          "over16_67": 4,
+          "over25": 1,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "generation_only": {
+          "n": 398,
+          "mean": 1.339,
+          "p50": 0.147,
+          "p95": 9.076,
+          "p99": 13.033,
+          "p99_9": 20.155,
+          "worst": 20.155,
+          "over16_67": 1,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "terrain_worker_layout": {
+          "n": 46,
+          "mean": 667.889,
+          "p50": 658.237,
+          "p95": 797.527,
+          "p99": 801.598,
+          "p99_9": 801.598,
+          "worst": 801.598,
+          "over16_67": 46,
+          "over25": 46,
+          "over33_33": 46,
+          "over50": 46
+        },
+        "terrain_worker_total": {
+          "n": 46,
+          "mean": 1071.116,
+          "p50": 877.141,
+          "p95": 1758.216,
+          "p99": 2287.347,
+          "p99_9": 2287.347,
+          "worst": 2287.347,
+          "over16_67": 46,
+          "over25": 46,
+          "over33_33": 46,
+          "over50": 46
+        },
+        "far_busy_frames": 960,
+        "terrain_busy_frames": 4669,
+        "main_terrain": {
+          "n": 6621,
+          "mean": 0.229,
+          "p50": 0.026,
+          "p95": 0.375,
+          "p99": 6.181,
+          "p99_9": 13.712,
+          "worst": 16.11,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "main_population": {
+          "n": 520,
+          "mean": 5.097,
+          "p50": 3.986,
+          "p95": 13.916,
+          "p99": 22.972,
+          "p99_9": 30.369,
+          "worst": 30.369,
+          "over16_67": 12,
+          "over25": 4,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "floor_wait": 0
+      },
+      "runs": [
+        {
+          "id": "pre1",
+          "frames_sha256": "f2360fd2eb8d4396b1c466422bcf41c52e2771db89dbade9808cb19074cec31b",
+          "stats_sha256": "e08d38b5389e490d610660dca157a3f852f49ee7c1ef4226a4d087722bc1dab9",
+          "walk_m": 150.101,
+          "s": 23.882,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "terrain": {
+            "discarded_jobs": 0,
+            "discarded_publications": 0,
+            "generation": 18,
+            "lookahead_m": 13.3905357033655,
+            "max_operation_usec": {
+              "collider": 4304,
+              "land": 1839,
+              "node": 4543,
+              "shape": 65,
+              "water": 367
+            },
+            "operations": {
+              "collider": 94,
+              "land": 754,
+              "node": 754,
+              "shape": 94,
+              "water": 375
+            },
+            "pending_collisions": 0,
+            "pending_uploads": 0,
+            "published_generation": 18,
+            "refresh_queued": true,
+            "staging_meshes": 0,
+            "worker_active": false
+          },
+          "meadow": {
+            "clumps": 11860,
+            "forms": [
+              1,
+              0,
+              2,
+              5,
+              6,
+              9,
+              8
+            ],
+            "max_us": 3895,
+            "pages": 43,
+            "published": 160,
+            "rejected": 0,
+            "rings": 0,
+            "steps": 20,
+            "visuals": 191,
+            "worker_us": 38513
+          },
+          "restitched": 0,
+          "initial_load_job_ms": 20483.77,
+          "frames": {
+            "n": 2256,
+            "mean": 10.588,
+            "p50": 10.218,
+            "p95": 17.775,
+            "p99": 26.933,
+            "p99_9": 36.302,
+            "worst": 67.571,
+            "over16_67": 153,
+            "over25": 29,
+            "over33_33": 6,
+            "over50": 1
+          },
+          "terrain_job_frames": {
+            "n": 1582,
+            "mean": 10.594,
+            "p50": 10.229,
+            "p95": 17.404,
+            "p99": 26.573,
+            "p99_9": 36.733,
+            "worst": 67.571,
+            "over16_67": 101,
+            "over25": 20,
+            "over33_33": 5,
+            "over50": 1
+          },
+          "visible_geometry_changes": {
+            "n": 303,
+            "mean": 11.468,
+            "p50": 10.517,
+            "p95": 22.195,
+            "p99": 28.387,
+            "p99_9": 31.104,
+            "worst": 31.104,
+            "over16_67": 40,
+            "over25": 8,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "animal_spawn_frames": {
+            "n": 12,
+            "mean": 26.064,
+            "p50": 25.017,
+            "p95": 35.298,
+            "p99": 35.298,
+            "p99_9": 35.298,
+            "worst": 35.298,
+            "over16_67": 11,
+            "over25": 7,
+            "over33_33": 2,
+            "over50": 0
+          },
+          "admission_only": {
+            "n": 12,
+            "mean": 8.844,
+            "p50": 7.779,
+            "p95": 23.922,
+            "p99": 23.922,
+            "p99_9": 23.922,
+            "worst": 23.922,
+            "over16_67": 1,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "generation_only": {
+            "n": 131,
+            "mean": 1.333,
+            "p50": 0.143,
+            "p95": 9.076,
+            "p99": 12.424,
+            "p99_9": 14.006,
+            "worst": 14.006,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "terrain_worker_layout": {
+            "n": 16,
+            "mean": 645.003,
+            "p50": 630.912,
+            "p95": 757.255,
+            "p99": 757.255,
+            "p99_9": 757.255,
+            "worst": 757.255,
+            "over16_67": 16,
+            "over25": 16,
+            "over33_33": 16,
+            "over50": 16
+          },
+          "terrain_worker_total": {
+            "n": 16,
+            "mean": 1038.333,
+            "p50": 759.691,
+            "p95": 1878.083,
+            "p99": 1878.083,
+            "p99_9": 1878.083,
+            "worst": 1878.083,
+            "over16_67": 16,
+            "over25": 16,
+            "over33_33": 16,
+            "over50": 16
+          },
+          "far_busy_frames": 314,
+          "terrain_busy_frames": 1582,
+          "main_terrain": {
+            "n": 2256,
+            "mean": 0.223,
+            "p50": 0.026,
+            "p95": 0.341,
+            "p99": 6.02,
+            "p99_9": 13.712,
+            "worst": 16.11,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "main_population": {
+            "n": 171,
+            "mean": 5.005,
+            "p50": 3.797,
+            "p95": 14.145,
+            "p99": 18.307,
+            "p99_9": 27.285,
+            "worst": 27.285,
+            "over16_67": 3,
+            "over25": 1,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "floor_wait": 0
+        },
+        {
+          "id": "pre2r",
+          "frames_sha256": "47d90db39807f254ca4c1a24a92df935a0c04bccff0a06474410e113b2e079e6",
+          "stats_sha256": "745445dd16d57af3a3ff81a89df713fefd7c921fc523742d12a0109cdc989328",
+          "walk_m": 150.101,
+          "s": 23.879,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "terrain": {
+            "discarded_jobs": 0,
+            "discarded_publications": 0,
+            "generation": 17,
+            "lookahead_m": 12.6363030376524,
+            "max_operation_usec": {
+              "collider": 1683,
+              "land": 619,
+              "node": 880,
+              "shape": 139,
+              "water": 141
+            },
+            "operations": {
+              "collider": 95,
+              "land": 754,
+              "node": 754,
+              "shape": 94,
+              "water": 375
+            },
+            "pending_collisions": 0,
+            "pending_uploads": 0,
+            "published_generation": 16,
+            "refresh_queued": false,
+            "staging_meshes": 0,
+            "worker_active": true
+          },
+          "meadow": {
+            "clumps": 17075,
+            "forms": [
+              1,
+              0,
+              2,
+              5,
+              6,
+              9,
+              8
+            ],
+            "max_us": 4453,
+            "pages": 63,
+            "published": 180,
+            "rejected": 0,
+            "rings": 0,
+            "steps": 20,
+            "visuals": 286,
+            "worker_us": 41996
+          },
+          "restitched": 0,
+          "initial_load_job_ms": 20547.08,
+          "frames": {
+            "n": 2058,
+            "mean": 11.605,
+            "p50": 11.261,
+            "p95": 20.337,
+            "p99": 34.067,
+            "p99_9": 52.842,
+            "worst": 81.748,
+            "over16_67": 247,
+            "over25": 52,
+            "over33_33": 21,
+            "over50": 4
+          },
+          "terrain_job_frames": {
+            "n": 1504,
+            "mean": 11.671,
+            "p50": 11.429,
+            "p95": 20.039,
+            "p99": 34.067,
+            "p99_9": 53.435,
+            "worst": 81.748,
+            "over16_67": 177,
+            "over25": 38,
+            "over33_33": 16,
+            "over50": 3
+          },
+          "visible_geometry_changes": {
+            "n": 305,
+            "mean": 12.597,
+            "p50": 11.173,
+            "p95": 25.044,
+            "p99": 38.475,
+            "p99_9": 52.842,
+            "worst": 52.842,
+            "over16_67": 55,
+            "over25": 16,
+            "over33_33": 6,
+            "over50": 1
+          },
+          "animal_spawn_frames": {
+            "n": 12,
+            "mean": 29.627,
+            "p50": 25.064,
+            "p95": 50.406,
+            "p99": 50.406,
+            "p99_9": 50.406,
+            "worst": 50.406,
+            "over16_67": 12,
+            "over25": 7,
+            "over33_33": 3,
+            "over50": 1
+          },
+          "admission_only": {
+            "n": 12,
+            "mean": 10.209,
+            "p50": 6.809,
+            "p95": 25.504,
+            "p99": 25.504,
+            "p99_9": 25.504,
+            "worst": 25.504,
+            "over16_67": 2,
+            "over25": 1,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "generation_only": {
+            "n": 133,
+            "mean": 1.47,
+            "p50": 0.166,
+            "p95": 9.997,
+            "p99": 13.033,
+            "p99_9": 20.155,
+            "worst": 20.155,
+            "over16_67": 1,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "terrain_worker_layout": {
+            "n": 14,
+            "mean": 749.335,
+            "p50": 765.454,
+            "p95": 801.598,
+            "p99": 801.598,
+            "p99_9": 801.598,
+            "worst": 801.598,
+            "over16_67": 14,
+            "over25": 14,
+            "over33_33": 14,
+            "over50": 14
+          },
+          "terrain_worker_total": {
+            "n": 14,
+            "mean": 1221.678,
+            "p50": 1223.976,
+            "p95": 2287.347,
+            "p99": 2287.347,
+            "p99_9": 2287.347,
+            "worst": 2287.347,
+            "over16_67": 14,
+            "over25": 14,
+            "over33_33": 14,
+            "over50": 14
+          },
+          "far_busy_frames": 348,
+          "terrain_busy_frames": 1504,
+          "main_terrain": {
+            "n": 2058,
+            "mean": 0.263,
+            "p50": 0.033,
+            "p95": 0.499,
+            "p99": 6.984,
+            "p99_9": 13.148,
+            "worst": 15.725,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "main_population": {
+            "n": 174,
+            "mean": 5.544,
+            "p50": 4.258,
+            "p95": 14.784,
+            "p99": 25.479,
+            "p99_9": 30.369,
+            "worst": 30.369,
+            "over16_67": 7,
+            "over25": 2,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "floor_wait": 0
+        },
+        {
+          "id": "pre3",
+          "frames_sha256": "8ec2f89f44acaecec68906130e0254d534fa697e493ba4df29fcfda6959f1250",
+          "stats_sha256": "d6707655dbcdebe5feff8254fa0a79f5ac7a2f0f887287b38d0aff8954139043",
+          "walk_m": 150.063,
+          "s": 23.871,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "terrain": {
+            "discarded_jobs": 0,
+            "discarded_publications": 0,
+            "generation": 19,
+            "lookahead_m": 11.8180655317701,
+            "max_operation_usec": {
+              "collider": 1057,
+              "land": 1208,
+              "node": 693,
+              "shape": 162,
+              "water": 282
+            },
+            "operations": {
+              "collider": 92,
+              "land": 754,
+              "node": 754,
+              "shape": 92,
+              "water": 375
+            },
+            "pending_collisions": 0,
+            "pending_uploads": 0,
+            "published_generation": 18,
+            "refresh_queued": true,
+            "staging_meshes": 0,
+            "worker_active": true
+          },
+          "meadow": {
+            "clumps": 17075,
+            "forms": [
+              1,
+              0,
+              2,
+              5,
+              6,
+              9,
+              8
+            ],
+            "max_us": 4775,
+            "pages": 63,
+            "published": 180,
+            "rejected": 0,
+            "rings": 0,
+            "steps": 20,
+            "visuals": 286,
+            "worker_us": 46886
+          },
+          "restitched": 0,
+          "initial_load_job_ms": 21666.75,
+          "frames": {
+            "n": 2307,
+            "mean": 10.348,
+            "p50": 10.001,
+            "p95": 16.583,
+            "p99": 21.501,
+            "p99_9": 38.727,
+            "worst": 63.942,
+            "over16_67": 114,
+            "over25": 14,
+            "over33_33": 5,
+            "over50": 1
+          },
+          "terrain_job_frames": {
+            "n": 1583,
+            "mean": 10.388,
+            "p50": 10.049,
+            "p95": 16.708,
+            "p99": 21.596,
+            "p99_9": 38.727,
+            "worst": 63.942,
+            "over16_67": 81,
+            "over25": 10,
+            "over33_33": 3,
+            "over50": 1
+          },
+          "visible_geometry_changes": {
+            "n": 301,
+            "mean": 10.713,
+            "p50": 10.066,
+            "p95": 17.364,
+            "p99": 20.966,
+            "p99_9": 47.356,
+            "worst": 47.356,
+            "over16_67": 18,
+            "over25": 2,
+            "over33_33": 2,
+            "over50": 0
+          },
+          "animal_spawn_frames": {
+            "n": 12,
+            "mean": 20.118,
+            "p50": 17.6,
+            "p95": 38.727,
+            "p99": 38.727,
+            "p99_9": 38.727,
+            "worst": 38.727,
+            "over16_67": 8,
+            "over25": 2,
+            "over33_33": 1,
+            "over50": 0
+          },
+          "admission_only": {
+            "n": 12,
+            "mean": 7.554,
+            "p50": 4.818,
+            "p95": 24.088,
+            "p99": 24.088,
+            "p99_9": 24.088,
+            "worst": 24.088,
+            "over16_67": 1,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "generation_only": {
+            "n": 134,
+            "mean": 1.215,
+            "p50": 0.131,
+            "p95": 7.825,
+            "p99": 12.494,
+            "p99_9": 14.793,
+            "worst": 14.793,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "terrain_worker_layout": {
+            "n": 16,
+            "mean": 619.509,
+            "p50": 626.489,
+            "p95": 727.75,
+            "p99": 727.75,
+            "p99_9": 727.75,
+            "worst": 727.75,
+            "over16_67": 16,
+            "over25": 16,
+            "over33_33": 16,
+            "over50": 16
+          },
+          "terrain_worker_total": {
+            "n": 16,
+            "mean": 972.157,
+            "p50": 819.269,
+            "p95": 1681.327,
+            "p99": 1681.327,
+            "p99_9": 1681.327,
+            "worst": 1681.327,
+            "over16_67": 16,
+            "over25": 16,
+            "over33_33": 16,
+            "over50": 16
+          },
+          "far_busy_frames": 298,
+          "terrain_busy_frames": 1583,
+          "main_terrain": {
+            "n": 2307,
+            "mean": 0.205,
+            "p50": 0.022,
+            "p95": 0.296,
+            "p99": 5.794,
+            "p99_9": 12.136,
+            "worst": 14.716,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "main_population": {
+            "n": 175,
+            "mean": 4.744,
+            "p50": 3.687,
+            "p95": 12.39,
+            "p99": 23.298,
+            "p99_9": 28.301,
+            "worst": 28.301,
+            "over16_67": 2,
+            "over25": 1,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "floor_wait": 0
+        }
+      ]
+    },
+    "streaming": {
+      "combined": {
+        "frames": {
+          "n": 6970,
+          "mean": 10.275,
+          "p50": 9.919,
+          "p95": 15.782,
+          "p99": 20.964,
+          "p99_9": 64.966,
+          "worst": 85.24,
+          "over16_67": 212,
+          "over25": 36,
+          "over33_33": 20,
+          "over50": 11
+        },
+        "terrain_job_frames": {
+          "n": 1443,
+          "mean": 10.604,
+          "p50": 10.33,
+          "p95": 16.399,
+          "p99": 21.698,
+          "p99_9": 79.844,
+          "worst": 83.438,
+          "over16_67": 61,
+          "over25": 11,
+          "over33_33": 7,
+          "over50": 4
+        },
+        "visible_geometry_changes": {
+          "n": 900,
+          "mean": 10.242,
+          "p50": 9.876,
+          "p95": 15.486,
+          "p99": 19.661,
+          "p99_9": 79.844,
+          "worst": 79.844,
+          "over16_67": 26,
+          "over25": 3,
+          "over33_33": 3,
+          "over50": 1
+        },
+        "animal_spawn_frames": {
+          "n": 38,
+          "mean": 16.76,
+          "p50": 15.817,
+          "p95": 24.953,
+          "p99": 31.926,
+          "p99_9": 31.926,
+          "worst": 31.926,
+          "over16_67": 14,
+          "over25": 1,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "admission_only": {
+          "n": 38,
+          "mean": 5.25,
+          "p50": 5.119,
+          "p95": 8.287,
+          "p99": 10.836,
+          "p99_9": 10.836,
+          "worst": 10.836,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "generation_only": {
+          "n": 450,
+          "mean": 0.606,
+          "p50": 0.128,
+          "p95": 3.64,
+          "p99": 6.548,
+          "p99_9": 8.527,
+          "worst": 8.527,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "terrain_worker_layout": {
+          "n": 57,
+          "mean": 56.817,
+          "p50": 53.809,
+          "p95": 74.642,
+          "p99": 86.818,
+          "p99_9": 86.818,
+          "worst": 86.818,
+          "over16_67": 57,
+          "over25": 57,
+          "over33_33": 57,
+          "over50": 47
+        },
+        "terrain_worker_total": {
+          "n": 57,
+          "mean": 211.629,
+          "p50": 97.505,
+          "p95": 581.204,
+          "p99": 619.436,
+          "p99_9": 619.436,
+          "worst": 619.436,
+          "over16_67": 57,
+          "over25": 57,
+          "over33_33": 57,
+          "over50": 56
+        },
+        "far_busy_frames": 87,
+        "terrain_busy_frames": 1443,
+        "main_terrain": {
+          "n": 6970,
+          "mean": 0.117,
+          "p50": 0.025,
+          "p95": 0.318,
+          "p99": 2.601,
+          "p99_9": 4.68,
+          "worst": 19.311,
+          "over16_67": 1,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "main_population": {
+          "n": 620,
+          "mean": 2.765,
+          "p50": 2.187,
+          "p95": 7.839,
+          "p99": 10.003,
+          "p99_9": 17.183,
+          "worst": 17.183,
+          "over16_67": 1,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "floor_wait": 0
+      },
+      "runs": [
+        {
+          "id": "post1",
+          "frames_sha256": "53c8c438d7683662f31ec90c38e85804abb996b88bde4f345a0d76da50a02655",
+          "stats_sha256": "a87227dd5de2b64a3f28972837108c9e87d5a55ae94c431a0fee806ee5b5b154",
+          "walk_m": 150.101,
+          "s": 23.869,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "terrain": {
+            "discarded_jobs": 0,
+            "discarded_publications": 0,
+            "generation": 22,
+            "lookahead_m": 5.0839984396589,
+            "max_operation_usec": {
+              "collider": 955,
+              "land": 1142,
+              "node": 319,
+              "shape": 46,
+              "water": 2961
+            },
+            "operations": {
+              "collider": 89,
+              "land": 755,
+              "node": 755,
+              "shape": 89,
+              "water": 375
+            },
+            "pending_collisions": 0,
+            "pending_uploads": 0,
+            "published_generation": 21,
+            "refresh_queued": false,
+            "staging_meshes": 0,
+            "worker_active": true
+          },
+          "meadow": {
+            "clumps": 15195,
+            "forms": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "max_us": 4934,
+            "pages": 56,
+            "published": 174,
+            "rejected": 0,
+            "rings": 0,
+            "steps": 20,
+            "visuals": 249,
+            "worker_us": 47808
+          },
+          "restitched": 94,
+          "initial_load_job_ms": 20615.06,
+          "frames": {
+            "n": 2332,
+            "mean": 10.241,
+            "p50": 9.893,
+            "p95": 15.785,
+            "p99": 20.926,
+            "p99_9": 51.148,
+            "worst": 65.81,
+            "over16_67": 70,
+            "over25": 9,
+            "over33_33": 4,
+            "over50": 3
+          },
+          "terrain_job_frames": {
+            "n": 482,
+            "mean": 10.413,
+            "p50": 10.336,
+            "p95": 16.209,
+            "p99": 20.077,
+            "p99_9": 38.242,
+            "worst": 38.242,
+            "over16_67": 16,
+            "over25": 1,
+            "over33_33": 1,
+            "over50": 0
+          },
+          "visible_geometry_changes": {
+            "n": 300,
+            "mean": 10.077,
+            "p50": 9.916,
+            "p95": 15.214,
+            "p99": 17.159,
+            "p99_9": 20.392,
+            "worst": 20.392,
+            "over16_67": 7,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "animal_spawn_frames": {
+            "n": 13,
+            "mean": 17.025,
+            "p50": 15.061,
+            "p95": 31.926,
+            "p99": 31.926,
+            "p99_9": 31.926,
+            "worst": 31.926,
+            "over16_67": 4,
+            "over25": 1,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "admission_only": {
+            "n": 13,
+            "mean": 5.604,
+            "p50": 5.045,
+            "p95": 10.836,
+            "p99": 10.836,
+            "p99_9": 10.836,
+            "worst": 10.836,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "generation_only": {
+            "n": 149,
+            "mean": 0.589,
+            "p50": 0.125,
+            "p95": 3.492,
+            "p99": 6.548,
+            "p99_9": 6.845,
+            "worst": 6.845,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "terrain_worker_layout": {
+            "n": 19,
+            "mean": 56.535,
+            "p50": 54.276,
+            "p95": 74.642,
+            "p99": 74.642,
+            "p99_9": 74.642,
+            "worst": 74.642,
+            "over16_67": 19,
+            "over25": 19,
+            "over33_33": 19,
+            "over50": 14
+          },
+          "terrain_worker_total": {
+            "n": 19,
+            "mean": 206.309,
+            "p50": 92.137,
+            "p95": 578.584,
+            "p99": 578.584,
+            "p99_9": 578.584,
+            "worst": 578.584,
+            "over16_67": 19,
+            "over25": 19,
+            "over33_33": 19,
+            "over50": 18
+          },
+          "far_busy_frames": 31,
+          "terrain_busy_frames": 482,
+          "main_terrain": {
+            "n": 2332,
+            "mean": 0.119,
+            "p50": 0.025,
+            "p95": 0.344,
+            "p99": 2.838,
+            "p99_9": 4.68,
+            "worst": 6.992,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "main_population": {
+            "n": 200,
+            "mean": 2.871,
+            "p50": 2.17,
+            "p95": 7.551,
+            "p99": 10.582,
+            "p99_9": 17.183,
+            "worst": 17.183,
+            "over16_67": 1,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "floor_wait": 0
+        },
+        {
+          "id": "post2",
+          "frames_sha256": "72db9df3587edf65b3fb4315da17f13967da617c13762844493016379700fc65",
+          "stats_sha256": "fde2d3cef101541766cb5981a4f0a5eee900ac20b8392f4d247c9e452dcf5da3",
+          "walk_m": 150.101,
+          "s": 23.861,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "terrain": {
+            "discarded_jobs": 0,
+            "discarded_publications": 0,
+            "generation": 22,
+            "lookahead_m": 5.23019091815513,
+            "max_operation_usec": {
+              "collider": 920,
+              "land": 2400,
+              "node": 340,
+              "shape": 128,
+              "water": 295
+            },
+            "operations": {
+              "collider": 89,
+              "land": 755,
+              "node": 755,
+              "shape": 89,
+              "water": 375
+            },
+            "pending_collisions": 0,
+            "pending_uploads": 0,
+            "published_generation": 21,
+            "refresh_queued": false,
+            "staging_meshes": 0,
+            "worker_active": true
+          },
+          "meadow": {
+            "clumps": 14694,
+            "forms": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "max_us": 9576,
+            "pages": 54,
+            "published": 172,
+            "rejected": 0,
+            "rings": 0,
+            "steps": 20,
+            "visuals": 239,
+            "worker_us": 43070
+          },
+          "restitched": 94,
+          "initial_load_job_ms": 20162.12,
+          "frames": {
+            "n": 2326,
+            "mean": 10.262,
+            "p50": 9.926,
+            "p95": 15.817,
+            "p99": 19.882,
+            "p99_9": 58.817,
+            "worst": 85.24,
+            "over16_67": 74,
+            "over25": 11,
+            "over33_33": 7,
+            "over50": 3
+          },
+          "terrain_job_frames": {
+            "n": 491,
+            "mean": 10.54,
+            "p50": 10.049,
+            "p95": 16.349,
+            "p99": 20.21,
+            "p99_9": 73.622,
+            "worst": 73.622,
+            "over16_67": 19,
+            "over25": 3,
+            "over33_33": 2,
+            "over50": 1
+          },
+          "visible_geometry_changes": {
+            "n": 300,
+            "mean": 10.091,
+            "p50": 9.844,
+            "p95": 15.094,
+            "p99": 18.619,
+            "p99_9": 23.485,
+            "worst": 23.485,
+            "over16_67": 10,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "animal_spawn_frames": {
+            "n": 12,
+            "mean": 17.73,
+            "p50": 16.534,
+            "p95": 24.953,
+            "p99": 24.953,
+            "p99_9": 24.953,
+            "worst": 24.953,
+            "over16_67": 6,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "admission_only": {
+            "n": 12,
+            "mean": 5.162,
+            "p50": 5.295,
+            "p95": 6.819,
+            "p99": 6.819,
+            "p99_9": 6.819,
+            "worst": 6.819,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "generation_only": {
+            "n": 149,
+            "mean": 0.602,
+            "p50": 0.125,
+            "p95": 3.541,
+            "p99": 6.202,
+            "p99_9": 7.919,
+            "worst": 7.919,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "terrain_worker_layout": {
+            "n": 19,
+            "mean": 56.841,
+            "p50": 53.919,
+            "p95": 70.802,
+            "p99": 70.802,
+            "p99_9": 70.802,
+            "worst": 70.802,
+            "over16_67": 19,
+            "over25": 19,
+            "over33_33": 19,
+            "over50": 18
+          },
+          "terrain_worker_total": {
+            "n": 19,
+            "mean": 213.982,
+            "p50": 100.334,
+            "p95": 604.247,
+            "p99": 604.247,
+            "p99_9": 604.247,
+            "worst": 604.247,
+            "over16_67": 19,
+            "over25": 19,
+            "over33_33": 19,
+            "over50": 19
+          },
+          "far_busy_frames": 29,
+          "terrain_busy_frames": 491,
+          "main_terrain": {
+            "n": 2326,
+            "mean": 0.111,
+            "p50": 0.025,
+            "p95": 0.294,
+            "p99": 2.493,
+            "p99_9": 4.532,
+            "worst": 5.483,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "main_population": {
+            "n": 213,
+            "mean": 2.696,
+            "p50": 2.102,
+            "p95": 7.988,
+            "p99": 10.003,
+            "p99_9": 10.097,
+            "worst": 10.097,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "floor_wait": 0
+        },
+        {
+          "id": "post3",
+          "frames_sha256": "863d033b51bcd3fbe8bd8c464df791abc48449c6114ebb128d0db8681ea9a85a",
+          "stats_sha256": "31a51ea10fb36ce4dd085db0974ed2f27780d893ca50c954e65f8ec1c87fad26",
+          "walk_m": 150.05,
+          "s": 23.861,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "terrain": {
+            "discarded_jobs": 0,
+            "discarded_publications": 0,
+            "generation": 22,
+            "lookahead_m": 5.47075084432436,
+            "max_operation_usec": {
+              "collider": 6426,
+              "land": 1148,
+              "node": 1935,
+              "shape": 301,
+              "water": 287
+            },
+            "operations": {
+              "collider": 89,
+              "land": 755,
+              "node": 755,
+              "shape": 89,
+              "water": 375
+            },
+            "pending_collisions": 0,
+            "pending_uploads": 0,
+            "published_generation": 21,
+            "refresh_queued": false,
+            "staging_meshes": 0,
+            "worker_active": true
+          },
+          "meadow": {
+            "clumps": 14181,
+            "forms": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "max_us": 3378,
+            "pages": 52,
+            "published": 170,
+            "rejected": 0,
+            "rings": 0,
+            "steps": 18,
+            "visuals": 230,
+            "worker_us": 43978
+          },
+          "restitched": 94,
+          "initial_load_job_ms": 19837.19,
+          "frames": {
+            "n": 2312,
+            "mean": 10.323,
+            "p50": 9.939,
+            "p95": 15.736,
+            "p99": 23.054,
+            "p99_9": 65.353,
+            "worst": 83.438,
+            "over16_67": 68,
+            "over25": 16,
+            "over33_33": 9,
+            "over50": 5
+          },
+          "terrain_job_frames": {
+            "n": 470,
+            "mean": 10.867,
+            "p50": 10.403,
+            "p95": 16.989,
+            "p99": 32.097,
+            "p99_9": 83.438,
+            "worst": 83.438,
+            "over16_67": 26,
+            "over25": 7,
+            "over33_33": 4,
+            "over50": 3
+          },
+          "visible_geometry_changes": {
+            "n": 300,
+            "mean": 10.557,
+            "p50": 9.854,
+            "p95": 15.736,
+            "p99": 23.054,
+            "p99_9": 79.844,
+            "worst": 79.844,
+            "over16_67": 9,
+            "over25": 3,
+            "over33_33": 3,
+            "over50": 1
+          },
+          "animal_spawn_frames": {
+            "n": 13,
+            "mean": 15.601,
+            "p50": 14.098,
+            "p95": 23.697,
+            "p99": 23.697,
+            "p99_9": 23.697,
+            "worst": 23.697,
+            "over16_67": 4,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "admission_only": {
+            "n": 13,
+            "mean": 4.977,
+            "p50": 4.55,
+            "p95": 7.652,
+            "p99": 7.652,
+            "p99_9": 7.652,
+            "worst": 7.652,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "generation_only": {
+            "n": 152,
+            "mean": 0.628,
+            "p50": 0.131,
+            "p95": 3.672,
+            "p99": 7.117,
+            "p99_9": 8.527,
+            "worst": 8.527,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "terrain_worker_layout": {
+            "n": 19,
+            "mean": 57.076,
+            "p50": 52.503,
+            "p95": 86.818,
+            "p99": 86.818,
+            "p99_9": 86.818,
+            "worst": 86.818,
+            "over16_67": 19,
+            "over25": 19,
+            "over33_33": 19,
+            "over50": 15
+          },
+          "terrain_worker_total": {
+            "n": 19,
+            "mean": 214.596,
+            "p50": 97.505,
+            "p95": 619.436,
+            "p99": 619.436,
+            "p99_9": 619.436,
+            "worst": 619.436,
+            "over16_67": 19,
+            "over25": 19,
+            "over33_33": 19,
+            "over50": 19
+          },
+          "far_busy_frames": 27,
+          "terrain_busy_frames": 470,
+          "main_terrain": {
+            "n": 2312,
+            "mean": 0.121,
+            "p50": 0.025,
+            "p95": 0.353,
+            "p99": 2.508,
+            "p99_9": 5.33,
+            "worst": 19.311,
+            "over16_67": 1,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "main_population": {
+            "n": 207,
+            "mean": 2.734,
+            "p50": 2.263,
+            "p95": 7.839,
+            "p99": 9.488,
+            "p99_9": 11.483,
+            "worst": 11.483,
+            "over16_67": 0,
+            "over25": 0,
+            "over33_33": 0,
+            "over50": 0
+          },
+          "floor_wait": 0
+        }
+      ]
+    }
+  },
+  "endurance": {
+    "summary": "Zusätzlicher Dauerlauf über 400,0 m in 64,2 s mit 48 Geländewechseln und 0 Wartebildern wegen fehlendem Boden. Die Figur konnte bei Hindernissen ausweichen. Dieser Lauf ist separat ausgewertet.",
+    "details": {
+      "frames": {
+        "n": 6241,
+        "mean": 10.292,
+        "p50": 9.97,
+        "p95": 15.966,
+        "p99": 22.071,
+        "p99_9": 35.958,
+        "worst": 71.014,
+        "over16_67": 239,
+        "over25": 35,
+        "over33_33": 9,
+        "over50": 2
+      },
+      "terrain_job_frames": {
+        "n": 1659,
+        "mean": 10.358,
+        "p50": 10.099,
+        "p95": 16.117,
+        "p99": 21.683,
+        "p99_9": 43.8,
+        "worst": 67.051,
+        "over16_67": 63,
+        "over25": 10,
+        "over33_33": 3,
+        "over50": 1
+      },
+      "visible_geometry_changes": {
+        "n": 999,
+        "mean": 10.214,
+        "p50": 9.97,
+        "p95": 15.606,
+        "p99": 22.804,
+        "p99_9": 30.654,
+        "worst": 30.654,
+        "over16_67": 37,
+        "over25": 3,
+        "over33_33": 0,
+        "over50": 0
+      },
+      "animal_spawn_frames": {
+        "n": 40,
+        "mean": 20.046,
+        "p50": 18.262,
+        "p95": 27.012,
+        "p99": 67.051,
+        "p99_9": 67.051,
+        "worst": 67.051,
+        "over16_67": 26,
+        "over25": 5,
+        "over33_33": 1,
+        "over50": 1
+      },
+      "admission_only": {
+        "n": 40,
+        "mean": 5.54,
+        "p50": 4.949,
+        "p95": 8.74,
+        "p99": 11.079,
+        "p99_9": 11.079,
+        "worst": 11.079,
+        "over16_67": 0,
+        "over25": 0,
+        "over33_33": 0,
+        "over50": 0
+      },
+      "generation_only": {
+        "n": 436,
+        "mean": 0.758,
+        "p50": 0.125,
+        "p95": 4.298,
+        "p99": 9.523,
+        "p99_9": 14.839,
+        "worst": 14.839,
+        "over16_67": 0,
+        "over25": 0,
+        "over33_33": 0,
+        "over50": 0
+      },
+      "terrain_worker_layout": {
+        "n": 48,
+        "mean": 51.595,
+        "p50": 50.274,
+        "p95": 63.777,
+        "p99": 69.371,
+        "p99_9": 69.371,
+        "worst": 69.371,
+        "over16_67": 48,
+        "over25": 48,
+        "over33_33": 48,
+        "over50": 26
+      },
+      "terrain_worker_total": {
+        "n": 48,
+        "mean": 348.538,
+        "p50": 159.178,
+        "p95": 1244.161,
+        "p99": 4007.876,
+        "p99_9": 4007.876,
+        "worst": 4007.876,
+        "over16_67": 48,
+        "over25": 48,
+        "over33_33": 48,
+        "over50": 48
+      },
+      "far_busy_frames": 321,
+      "terrain_busy_frames": 1659,
+      "main_terrain": {
+        "n": 6241,
+        "mean": 0.118,
+        "p50": 0.026,
+        "p95": 0.355,
+        "p99": 2.557,
+        "p99_9": 5.04,
+        "worst": 9.911,
+        "over16_67": 0,
+        "over25": 0,
+        "over33_33": 0,
+        "over50": 0
+      },
+      "main_population": {
+        "n": 598,
+        "mean": 2.914,
+        "p50": 2.169,
+        "p95": 9.024,
+        "p99": 12.852,
+        "p99_9": 15.372,
+        "worst": 15.372,
+        "over16_67": 0,
+        "over25": 0,
+        "over33_33": 0,
+        "over50": 0
+      },
+      "floor_wait": 0
+    },
+    "segments": [
+      {
+        "from_m": 0,
+        "frames": {
+          "n": 1555,
+          "mean": 10.219,
+          "p50": 9.792,
+          "p95": 16.037,
+          "p99": 20.943,
+          "p99_9": 47.864,
+          "worst": 71.014,
+          "over16_67": 56,
+          "over25": 10,
+          "over33_33": 3,
+          "over50": 1
+        },
+        "terrain": {
+          "n": 1555,
+          "mean": 0.12,
+          "p50": 0.024,
+          "p95": 0.472,
+          "p99": 2.683,
+          "p99_9": 4.234,
+          "worst": 5.466,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "wait": 0
+      },
+      {
+        "from_m": 100,
+        "frames": {
+          "n": 1599,
+          "mean": 10.223,
+          "p50": 9.921,
+          "p95": 15.628,
+          "p99": 22.14,
+          "p99_9": 37.438,
+          "worst": 43.8,
+          "over16_67": 47,
+          "over25": 8,
+          "over33_33": 3,
+          "over50": 0
+        },
+        "terrain": {
+          "n": 1599,
+          "mean": 0.111,
+          "p50": 0.025,
+          "p95": 0.283,
+          "p99": 2.505,
+          "p99_9": 4.727,
+          "worst": 5.235,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "wait": 0
+      },
+      {
+        "from_m": 200,
+        "frames": {
+          "n": 1573,
+          "mean": 10.225,
+          "p50": 9.817,
+          "p95": 15.897,
+          "p99": 22.982,
+          "p99_9": 33.652,
+          "worst": 43.531,
+          "over16_67": 61,
+          "over25": 11,
+          "over33_33": 2,
+          "over50": 0
+        },
+        "terrain": {
+          "n": 1573,
+          "mean": 0.105,
+          "p50": 0.026,
+          "p95": 0.243,
+          "p99": 2.557,
+          "p99_9": 5.054,
+          "worst": 9.911,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "wait": 0
+      },
+      {
+        "from_m": 300,
+        "frames": {
+          "n": 1513,
+          "mean": 10.51,
+          "p50": 10.362,
+          "p95": 16.648,
+          "p99": 22.627,
+          "p99_9": 29.432,
+          "worst": 67.051,
+          "over16_67": 75,
+          "over25": 6,
+          "over33_33": 1,
+          "over50": 1
+        },
+        "terrain": {
+          "n": 1513,
+          "mean": 0.138,
+          "p50": 0.032,
+          "p95": 0.441,
+          "p99": 2.564,
+          "p99_9": 5.258,
+          "worst": 6.741,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "wait": 0
+      }
+    ],
+    "elapsed_s": 64.221067,
+    "distance_m": 400.035217285156,
+    "steering_interventions": 1,
+    "rebases": 6,
+    "changes": 48,
+    "terrain": {
+      "discarded_jobs": 0,
+      "discarded_publications": 0,
+      "generation": 50,
+      "lookahead_m": 4.71922995347995,
+      "max_operation_usec": {
+        "collider": 2077,
+        "land": 759,
+        "node": 2353,
+        "shape": 190,
+        "water": 1008
+      },
+      "operations": {
+        "collider": 195,
+        "land": 1266,
+        "node": 1266,
+        "shape": 193,
+        "water": 533
+      },
+      "pending_collisions": 0,
+      "pending_uploads": 0,
+      "published_generation": 50,
+      "refresh_queued": false,
+      "staging_meshes": 0,
+      "worker_active": false
+    },
+    "deaths": 0,
+    "frames_sha256": "3d9da3fdd67cfaaef65eae45862978afeb61271f8d02cbe7c4b4105ca6ab2fd9",
+    "stats_sha256": "7349ce135f24c01d0766c119e948428a36cdf2d89633d2c790c2821b070d53c4"
+  },
+  "zip": {
+    "filename": "Voxelverse-2026-12-14-Streaming-Win64.zip",
+    "bytes": 46451352,
+    "sha256": "d28d0900ef29e66140fcf92c0b7efdfd8fb6cd36cbf41e382903c4afae16e28c",
+    "entries": 5,
+    "crc": "passed"
+  },
+  "probe_followup": {
+    "head": {
+      "sha": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
+      "tree": "3ce6769b2b13deab46b310436bf04eeba31456ad",
+      "local": "983cae035f64ac400558cc0702437562f6772ee2"
+    },
+    "issue": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49373815978/job/151953542261",
+    "reason": "First route capture read population.storage one frame before the streamed world attached its population on reload. Probe now requires all streamers for world-only snapshots while frame, memory and process telemetry continue.",
+    "path": "tools/performance_route_probe.gd",
+    "initial_error": "SCRIPT ERROR: Invalid access to property or key 'storage' on a base object of type 'Nil'. at _world_snapshot res://tools/performance_route_probe.gd:337",
+    "plan": "VALIDATION PLAN — no tests executed\nBase: fc7d4d065d91056e110e004619ca4d0b06092a31\nHEAD: 983cae035f64ac400558cc0702437562f6772ee2\nCommitted tree: 3ce6769b2b13deab46b310436bf04eeba31456ad (checkout changes included below)\nChanged paths: 23\nScope: full\nSelected tests: 328/328\nMain/runtime checks required: yes\nContracts: audio, blueprints, campaign, creature_body, discovery_map, domestic_fauna, domestication, expedition_design (+10 more; see full JSON plan)\nReasons: changed_registered_test=5, domain_and_direct_consumers=9, shared_infrastructure_requires_full=8, unmapped_path_requires_full=1\nRemove --summary to inspect the complete JSON plan and per-file hashes.\nRemove --plan and --summary to run this selection against the then-current checkout.\nIntegration CI, native exports, graphics and target-PC acceptance remain separate.\n",
+    "static_checks": [
+      "PROJECT_HYGIENE_PASSED: metadata, embedded palettes, import and export boundaries",
+      "WORK_PACKETS_PASSED: 12 briefs; references valid (no gameplay executed)",
+      "LOCALIZATION_CATALOG_PASSED: 3222 messages, 2 languages"
+    ],
+    "focused": [
+      {
+        "name": "performance_measurement_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 2.523,
+        "log_sha256": "7b19e8d29cc55995a60a8a0f17abd62bed0f6b7008f9d129c6ccf2b0d7f1413a"
+      }
+    ],
+    "check_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --output ../strprobe2 --skip-main --skip-import --tests performance_measurement_test",
+    "reexport_same_bytes": true,
+    "route_command": "python3 tools/profile_performance.py --godot \"$GODOT\" --cycles 2 --renderer headless --walk-seconds 6 --output ../strprofile",
+    "route_log_sha256": "faed1f4dc51ddaebb06abe8b69f95a59a2eb2f1e2d038d40a29d8e70b62015fb",
+    "route": {
+      "passed": true,
+      "full_walk_protocol": false,
+      "failures": [],
+      "target_pc_acceptance": false,
+      "snapshot_count": 76,
+      "stages": [
+        {
+          "cycle": -1,
+          "frame_ms": {
+            "count": 60,
+            "max": 217.594,
+            "median": 16.67,
+            "p95": 16.941,
+            "p99": 217.594
+          },
+          "stage": "cold_menu"
+        },
+        {
+          "cycle": 0,
+          "frame_ms": {
+            "count": 1437,
+            "max": 312.415,
+            "median": 16.646,
+            "p95": 17.939,
+            "p99": 25.959
+          },
+          "stage": "cold_world"
+        },
+        {
+          "cycle": 0,
+          "frame_ms": {
+            "count": 60,
+            "max": 35.997,
+            "median": 16.6055,
+            "p95": 21.19,
+            "p99": 35.997
+          },
+          "stage": "settle"
+        },
+        {
+          "actual_outward_m": 36.7277451753616,
+          "cycle": 0,
+          "stage": "route_outcome"
+        },
+        {
+          "cycle": 0,
+          "frame_ms": {
+            "count": 356,
+            "max": 43.636,
+            "median": 16.617,
+            "p95": 23.868,
+            "p99": 36.522
+          },
+          "stage": "walk_outward"
+        },
+        {
+          "cycle": 0,
+          "distance_from_start_m": 0.647441446781158,
+          "stage": "return_outcome"
+        },
+        {
+          "cycle": 0,
+          "frame_ms": {
+            "count": 337,
+            "max": 76.539,
+            "median": 16.696,
+            "p95": 20.669,
+            "p99": 32.008
+          },
+          "stage": "walk_return"
+        },
+        {
+          "cycle": 0,
+          "frame_ms": {
+            "count": 61,
+            "max": 444.035,
+            "median": 16.686,
+            "p95": 16.923,
+            "p99": 444.035
+          },
+          "stage": "save_and_menu"
+        },
+        {
+          "cycle": 1,
+          "frame_ms": {
+            "count": 1258,
+            "max": 254.856,
+            "median": 16.638,
+            "p95": 17.725,
+            "p99": 23.603
+          },
+          "stage": "reload_world"
+        },
+        {
+          "cycle": 1,
+          "frame_ms": {
+            "count": 60,
+            "max": 26.978,
+            "median": 16.6665,
+            "p95": 21.299,
+            "p99": 26.978
+          },
+          "stage": "settle"
+        },
+        {
+          "actual_outward_m": 36.7016293406487,
+          "cycle": 1,
+          "stage": "route_outcome"
+        },
+        {
+          "cycle": 1,
+          "frame_ms": {
+            "count": 359,
+            "max": 48.984,
+            "median": 16.628,
+            "p95": 19.4,
+            "p99": 30.11
+          },
+          "stage": "walk_outward"
+        },
+        {
+          "cycle": 1,
+          "distance_from_start_m": 0.631387412548065,
+          "stage": "return_outcome"
+        },
+        {
+          "cycle": 1,
+          "frame_ms": {
+            "count": 345,
+            "max": 39.496,
+            "median": 16.583,
+            "p95": 18.933,
+            "p99": 21.844
+          },
+          "stage": "walk_return"
+        },
+        {
+          "cycle": 1,
+          "frame_ms": {
+            "count": 61,
+            "max": 434.499,
+            "median": 16.656,
+            "p95": 16.935,
+            "p99": 434.499
+          },
+          "stage": "save_and_menu"
+        }
+      ]
+    }
+  }
+}
