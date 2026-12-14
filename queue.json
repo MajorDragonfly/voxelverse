@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 548,
+  "revision": 549,
   "paused": false,
-  "intake_since_utc": "2026-12-14T06:03:57.722Z",
+  "intake_since_utc": "2026-12-14T06:13:47.679Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m7-m8-epochenpfad-20261213",
-      "basis_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+      "status": "in_progress",
+      "branch": "feature/m8-voxelstil-20261214",
+      "basis_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
       "head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
-      "pr": 323,
-      "checkpoint": "Flussregion #320 auf main 0489bb2a übernommen. Flussrat #321, Bauwerkstatt #322 und Epochenpfad #323 bauen aufeinander auf. #323 auf ee1e422c verbindet Stamm, gemeinsame Antike/Mittelalter und Einstieg in die Neuzeit mit zwei bestätigten Übergängen und dauerhaftem Industrieschwerpunkt. In der Testreihe 28 verschiedene Godot-Fälle und 39 Backup-Fälle bestanden. Acht gezielte Godot-Fälle und der Klickpfad in der Kugelwelt auf dem letzten Stand erfolgreich. Vollständige CI und Referenz-PC offen.",
+      "pr": null,
+      "checkpoint": "Auftrag zu Gestaltung und Maßstab auf #323 aufgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-14T06:04:09.077Z",
+      "updated_at": "2026-12-14T06:13:58.276Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Stamm, Antike/Mittelalter und Neuzeit über sichtbare Forschung und bewusste Epochenwechsel verbinden.",
+      "stage_goal": "Eine eigene Voxelgestaltung für HUD, Entwicklungsbuch und Menüs. Bebauung der Neuzeit gegenüber Stammeshütten glaubwürdig vergrößern und detaillieren.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49223489912",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49223489935",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Zuerst #321 auf main 0489bb2a anhand des tatsächlichen Stands prüfen. Nach erfolgreicher Übernahme #322 und dann #323 ohne Force mit dem jeweils neuen main abgleichen. Jeweils vier aktuelle Pflichtprüfungen, aktuellen Merge-Tree, Review-Threads und Abhängigkeiten prüfen. Den früheren Wiederaufbaufehler auf #322 beobachten. Keine Gesamtfreigabe durch lokale Teiltests. Danach M8 gemäß Roadmap fortsetzen, insbesondere die reguläre Kette ohne vorbereitete Wirtschaft und die Weltmachtsysteme.",
+      "next_step": "Vergleichbare Spielansichten vor und nach der Änderung, HUD und Menüs lesbar und bedienbar, Maßstab für Bewohner, Epochen sichtbar verschieden, Kampagne erhalten.",
       "stage_test_case": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "stage_testcase": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "common_integration": {
@@ -8012,7 +8012,26 @@
       "tree_sha": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
       "candidate_tree": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/323"
+      "pr_url": null,
+      "visual_design": {
+        "id": "M8-STIL-01",
+        "source_comment_id": 7689499010,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7689499010",
+        "goal": "Eine eigene Voxelgestaltung für HUD, Entwicklungsbuch und Menüs. Bebauung der Neuzeit gegenüber Stammeshütten glaubwürdig vergrößern und detaillieren.",
+        "acceptance": "Vergleichbare Spielansichten vor und nach der Änderung, HUD und Menüs lesbar und bedienbar, Maßstab für Bewohner, Epochen sichtbar verschieden, Kampagne erhalten.",
+        "scope": "ui, world/tribe und gezielte visuelle Prüfungen",
+        "branch": "feature/m8-voxelstil-20261214",
+        "basis_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
+        "head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
+        "status": "in_progress",
+        "integration_dependencies": [
+          321,
+          322,
+          323
+        ],
+        "updated_at": "2026-12-14T06:13:58.276Z"
+      }
     }
   ],
   "last_reported_revision": 432,
@@ -8063,19 +8082,19 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "stil-20261214-r6g0lago7",
     "last_handoff_at": "2026-12-14T06:03:59.813Z",
-    "updated_at": "2026-12-14T06:04:09.077Z",
+    "updated_at": "2026-12-14T06:13:58.276Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-14T06:03:57.722Z",
+      "started": "2026-12-14T06:13:47.679Z",
       "pages": 1,
-      "changed": 0,
-      "eligible": 0
+      "changed": 2,
+      "eligible": 1
     },
     "handoff": {
       "at": "2026-12-14T06:03:59.813Z",
@@ -8222,7 +8241,7 @@
       "commit": "8e9ffe41a810d8b895c2e82cf3e86e83fa91625a"
     }
   },
-  "updated_at": "2026-12-14T06:04:09.077Z",
+  "updated_at": "2026-12-14T06:13:58.276Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
