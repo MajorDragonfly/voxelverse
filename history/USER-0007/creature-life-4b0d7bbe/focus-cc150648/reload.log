@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SPHERE_LOAD {"error":"","loading":false,"milliseconds":40405,"scene":"res://main/spherical_campaign.tscn","startup":{"context":{"body_id":"body_d72313d16d2dab4693173775991615bb","resource_cached":false,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":255.262,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":5.269,"phase":"state_settle","start_ms":255.262},{"completed":true,"duration_ms":3522.665,"phase":"threaded_load","start_ms":260.531},{"completed":true,"duration_ms":0.493,"phase":"scene_instantiation","start_ms":3783.196},{"completed":true,"duration_ms":33933.291,"phase":"scene_ready","start_ms":3783.689},{"completed":true,"duration_ms":2597.18,"phase":"start_terrain","start_ms":37716.98},{"completed":true,"duration_ms":0.274,"phase":"arrival","start_ms":40314.16}],"sequence":1,"status":"ready","total_ms":40314.434}}
+RESTORED object_853e566c0f5d45a46084d25810161efe trust=35.0 relation=wild
+ANIMAL_RESTORED object_853e566c0f5d45a46084d25810161efe trust=35.0 state=rest fresh_window=false
+SPHERE_RELOAD {"done":true,"errors":[]}

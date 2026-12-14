@@ -1,0 +1,13 @@
+VALIDATION PLAN — no tests executed
+Base: 33d14ea0a42d06595612049634614a102e4e45a2
+HEAD: 3a60a9411501b4deaeda40404873752389198d7a
+Committed tree: 91b254e275e85eed72243311a721714d5741df35 (checkout changes included below)
+Changed paths: 14
+Scope: full
+Selected tests: 326/326
+Main/runtime checks required: yes
+Contracts: audio, blueprints, campaign, creature_body, discovery_map, domestic_fauna, domestication, expedition_design (+10 more; see full JSON plan)
+Reasons: changed_registered_test=3, domain_and_direct_consumers=3, shared_infrastructure_requires_full=4, unmapped_path_requires_full=4
+Remove --summary to inspect the complete JSON plan and per-file hashes.
+Remove --plan and --summary to run this selection against the then-current checkout.
+Integration CI, native exports, graphics and target-PC acceptance remain separate.

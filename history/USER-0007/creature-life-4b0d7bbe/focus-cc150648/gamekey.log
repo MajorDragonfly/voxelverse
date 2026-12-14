@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SPHERE_LOAD {"error":"","loading":false,"milliseconds":40383,"scene":"res://main/spherical_campaign.tscn","startup":{"context":{"body_id":"body_d72313d16d2dab4693173775991615bb","resource_cached":false,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":69.467,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":2.888,"phase":"state_settle","start_ms":69.467},{"completed":true,"duration_ms":3314.136,"phase":"threaded_load","start_ms":72.355},{"completed":true,"duration_ms":0.512,"phase":"scene_instantiation","start_ms":3386.491},{"completed":true,"duration_ms":34441.696,"phase":"scene_ready","start_ms":3387.003},{"completed":true,"duration_ms":2532.532,"phase":"start_terrain","start_ms":37828.699},{"completed":true,"duration_ms":0.504,"phase":"arrival","start_ms":40361.231}],"sequence":1,"status":"ready","total_ms":40361.735}}
+CANDIDATE object_853e566c0f5d45a46084d25810161efe wander
+NOTICE Horcht auf · kurz stillhalten d=8.13461208343506 0.0
+CALM Ruhig · jetzt annähern d=8.13461208343506 old_trust=0.0
+TRACE Player:<CharacterBody3D#594433543705> cone=0.99971908330917 hit=/root/SphericalCampaign/@CharacterBody3D@1868 picks=/root/SphericalCampaign/@CharacterBody3D@1868 target=/root/SphericalCampaign/@CharacterBody3D@1868 sight=true reachable=true origin=(1.251141, 0.367617, 2.378535) point=(2.414269, 2.41778, 7.370292)
+AIM_ADJUSTED true direct=true legacy_cone=true can_reach=true selected=@CharacterBody3D@1868:<CharacterBody3D#1524746971711>
+REACHED d=5.52029609680176 aimed=true state=watch trust=0.0
+KEY_F mode=2 active=true direct=true
+FRIEND_AFTER_KEY trust=35.0 state=social
+SPHERE_WATCH {"done":true,"errors":[],"live":12,"tested":1}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 607,
+  "revision": 608,
   "paused": false,
   "intake_since_utc": "2026-12-14T15:25:35.419Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T15:50:55.240Z",
+      "updated_at": "2026-12-14T15:54:02.916Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8495,33 +8495,19 @@
         "acceptance": "Reaktionen und Übergänge in der Kreaturenphase durch echte Wahrnehmungs-, Bewegungs- und Animationsfälle und vergleichbare Ansichten prüfen. Pause und Nahbereichsbudget erhalten.",
         "branch": "feature/kreaturen-wachsamkeit-20261214",
         "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
-        "status": "in_progress",
-        "updated_at": "2026-12-14T15:50:55.240Z",
-        "checkpoint": "PR #330 um Kamerafokus für Begegnungen erweitert. Test mit zwei Tieren auf dem alten Verhalten fehlgeschlagen und nach Korrektur bestanden. Erneute Annäherung auf der Kugelwelt an eines der ersten Tiere bei 5,51 m erfolgreich. Weitere lokale Prüfungen auf dem neuen Stand laufen.",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-14T15:54:02.916Z",
+        "checkpoint": "17 gezielte Godot-Tests auf dem sauberen, identischen Tree erfolgreich, dazu Spielprüfung mit Kamera und echtem F-Eingabeereignis, 0 auf 35 Prozent Vertrauen bei 5,52 m auf der Kugelwelt. Neuer Prozess lädt dasselbe Tier mit 35 Vertrauen ohne altes Annäherungsfenster. Gruppenauswahl und niedrige Deckung im Regressionstest abgesichert. GitHub-Prüfungen laufen. Abnahme am Ziel-PC offen.",
         "head_sha": "cc150648a7ee8e762ab10f083f15528ab2f89a3f",
         "tree_sha": "91b254e275e85eed72243311a721714d5741df35",
         "local_commit": "3a60a9411501b4deaeda40404873752389198d7a",
         "validation_command": "python3 tools/validate_godot.py --skip-main --skip-import --tests wildlife_vigilance_test creature_behavior_gameplay_test living_creature_ai_test creature_expression_test wildlife_ai_test creature_animation_continuity_test wildlife_hunting_test wildlife_social_play_test wildlife_foraging_test wildlife_drinking_test r32_10_state_signs_test r32_11_friendship_test living_creatures_world_test\npython3 tools/validate_godot.py --skip-main --skip-import --tests creature_scan_test creature_part_articulation_test gameplay_acceptance_test player_recovery_test",
-        "next_step": "Eingabe über F im Spiel und laufende Fachprüfungen abschließen. Status von #330 am neuen Head und Anschluss an #322–329 beachten.",
+        "next_step": "PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren.",
         "evidence_path": "history/USER-0007/creature-life-4b0d7bbe",
         "pr": 330,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/330",
-        "checks_observed_at": "2026-12-14T15:50:55.236Z",
+        "checks_observed_at": "2026-12-14T15:54:02.909Z",
         "current_official_runs": [
-          {
-            "name": "Godot validation",
-            "id": 49326794143,
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794143"
-          },
-          {
-            "name": "Project dashboard",
-            "id": 49326794100,
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794100"
-          },
           {
             "name": "Desktop export validation",
             "id": 49326793997,
@@ -8530,19 +8516,33 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326793997"
           },
           {
+            "name": "Project dashboard",
+            "id": 49326794100,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794100"
+          },
+          {
             "name": "Environment render validation",
             "id": 49326794014,
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794014"
+          },
+          {
+            "name": "Godot validation",
+            "id": 49326794143,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794143"
           }
         ],
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/pull/330",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794143",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794100",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326793997",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794014"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794100",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794014",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49326794143"
         ],
         "latest_evidence_path": "history/USER-0007/creature-life-4b0d7bbe/focus-cc150648"
       }
@@ -8646,12 +8646,12 @@
         "head": "cc150648a7ee8e762ab10f083f15528ab2f89a3f",
         "tree": "91b254e275e85eed72243311a721714d5741df35",
         "pr": 330,
-        "status": "in_progress",
-        "next_step": "Eingabe über F im Spiel und laufende Fachprüfungen abschließen. Status von #330 am neuen Head und Anschluss an #322–329 beachten."
+        "status": "waiting_ci",
+        "next_step": "PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren."
       }
     }
   },
-  "updated_at": "2026-12-14T15:50:56.148Z",
+  "updated_at": "2026-12-14T15:54:03.918Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
