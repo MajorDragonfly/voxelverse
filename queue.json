@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 592,
+  "revision": 593,
   "paused": false,
   "intake_since_utc": "2026-12-14T11:03:40.983Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "head_sha": "4a592e86884c35aba129557c9ac3822c40d726d9",
       "pr": 329,
-      "checkpoint": "Ursprünglicher Hänger beim Beerenbusch behoben. 133 Ratsprüfungen und 115 Handelstests erfolgreich. Vorher blockierter Händler mit 4 Übergaben in 480 Schritten wieder mobil. Zusätzlich #329 mit derselben Korrektur lokal geprüft, 3 Übergaben, beide Seiten frei. Im ersten Zeitlauf lud das Dorf unter Parallelbetrieb zu langsam für den Flussrat.",
+      "checkpoint": "Markt und 248 Vertragsprüfungen erfolgreich auf b82e666b, erster Zeitlauf des Flussrats beim Laden unter hoher Last abgebrochen, isolierter Flussratlauf noch aktiv. Für #329 ist die Pflichtprüfung der Fernfarben fehlgeschlagen (0,004196 statt höchstens 0,004).",
       "blocker": null,
-      "updated_at": "2026-12-14T11:28:35.663Z",
+      "updated_at": "2026-12-14T11:30:27.240Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Flussrat nach beendeter Aufnahme isoliert mit Standard-Zeitgrenze prüfen, Neustart kontrollieren und Pflichtläufe dokumentieren.",
+      "next_step": "Wiederholung des Flussrats auf b82e666b auswerten. Vergleich far_batches und far_cluster auf #329 im gleichen Licht überprüfen, Detailgrad und Grenzwert beibehalten.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8247,10 +8247,10 @@
           327,
           328
         ],
-        "status": "waiting_ci",
+        "status": "in_progress",
         "checkpoint": "M8-ZOOM-01 in #329 auf #328. Kamerastufen und Ausblenden unsichtbarer Vegetation bei unveränderter Dichte, 6 Godot-Tests sowie Quellvertrag und Integrität bestanden. Nahbilder vor/nach der Fahrt gleich. Geometrie bei 72 m im Dorf −51,85 %, im Wald −79,03 %. Ziel-PC offen. Zusätzliche INT30-Kollisionsaufnahme mit GL vollständig, Forward+ wie auf der Basis wegen Zeitlimit unvollständig (3/25 Zellen im Nahbereich).",
         "next_step": "Vier Pflichtläufe und Reviews auf aktuellem Stand beobachten, Vorgänger #321–328 in Reihenfolge klären. Bei der separaten INT30-Diagnose auf Software-Vulkan die Zeit der Mesh-/Materialübergabe und des Rücklesens trennen. 90/360-s-Grenzen, alle vier Familien und 120 Aufnahmen erhalten. Bei der PC-Abnahme Frametime und Nachladeruckler an derselben Neuzeit-Siedlung beim Zoomen messen. Vorhandene Detaildichte beibehalten.",
-        "updated_at": "2026-12-14T10:59:38.669Z",
+        "updated_at": "2026-12-14T11:30:27.240Z",
         "pr": 329,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/329",
         "validation_links": [
@@ -8270,7 +8270,21 @@
         },
         "checks_observed_at": "2026-12-14T10:59:25.093Z",
         "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/tests.json",
-        "measurements_url": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/measurements.json"
+        "measurements_url": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/measurements.json",
+        "phase": "ci_fix",
+        "far_color": {
+          "basis": "4a592e86884c35aba129557c9ac3822c40d726d9",
+          "tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
+          "pr": 329,
+          "observed_at": "2026-12-14T11:30:26.622Z",
+          "failure_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528/job/151583539761",
+          "case": "far_cluster",
+          "renderer": "gl_compatibility",
+          "seed": 15838,
+          "mean_rgb_error": 0.004196,
+          "limit": 0.004,
+          "status": "diagnosis"
+        }
       },
       "market_activity": {
         "id": "M8-MARKT-02",
@@ -8285,9 +8299,9 @@
         "status": "in_progress",
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/321",
         "failure_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506/job/151424622990",
-        "checkpoint": "Ursprünglicher Hänger beim Beerenbusch behoben. 133 Ratsprüfungen und 115 Handelstests erfolgreich. Vorher blockierter Händler mit 4 Übergaben in 480 Schritten wieder mobil. Zusätzlich #329 mit derselben Korrektur lokal geprüft, 3 Übergaben, beide Seiten frei. Im ersten Zeitlauf lud das Dorf unter Parallelbetrieb zu langsam für den Flussrat.",
+        "checkpoint": "Markt und 248 Vertragsprüfungen erfolgreich auf b82e666b, erster Zeitlauf des Flussrats beim Laden unter hoher Last abgebrochen, isolierter Flussratlauf noch aktiv. Für #329 ist die Pflichtprüfung der Fernfarben fehlgeschlagen (0,004196 statt höchstens 0,004).",
         "next_step": "Flussrat nach beendeter Aufnahme isoliert mit Standard-Zeitgrenze prüfen, Neustart kontrollieren und Pflichtläufe dokumentieren.",
-        "updated_at": "2026-12-14T11:28:35.663Z",
+        "updated_at": "2026-12-14T11:30:27.240Z",
         "phase": "validation",
         "current_official_runs": [
           {
@@ -8334,7 +8348,8 @@
         "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests river_council_contract_test neighbor_barter_contract_test river_council_world_test regional_market_world_test --output ../../ort/nTests",
         "combined_tree": "87218724b1f172993ac1279d416bf5a1aa08d981",
         "combined_base": "4a592e86884c35aba129557c9ac3822c40d726d9",
-        "repeat_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests river_council_world_test --output ../../ort/nCouncil"
+        "repeat_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests river_council_world_test --output ../../ort/nCouncil",
+        "native_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/f6837e2f83fd51e31fa9ed1bedc2d3861b808abb/history/USER-0007/m8-markt-b82e666b/market.json"
       }
     }
   ],
@@ -8670,7 +8685,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T11:28:35.663Z",
+  "updated_at": "2026-12-14T11:30:27.240Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
