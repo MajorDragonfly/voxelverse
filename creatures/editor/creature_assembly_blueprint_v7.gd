@@ -55,8 +55,9 @@ static func create_starter() -> Dictionary:
 	for part: Dictionary in design.parts:
 		match part.category:
 			"eyes":
-				part.shape_scale = Vector3(1.24, 1.20, 0.82)
-				part.rotation = Vector3(0, -12, 0)
+				# Mirrored sockets turn outwards so the iris also reads in profile.
+				part.shape_scale = Vector3(1.24, 1.20, 0.68)
+				part.rotation = Vector3(0, -36, 0)
 			"mouth": part.shape_scale = Vector3(0.77, 0.85, 0.82)
 			"legs": part.shape_scale = Vector3(1.32, 0.95, 1.12)
 			"tail": part.shape_scale = Vector3(1.85, 1.70, 1.32)
