@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 609,
+  "revision": 610,
   "paused": false,
-  "intake_since_utc": "2026-12-14T15:25:35.419Z",
+  "intake_since_utc": "2026-12-14T16:29:16.473Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T15:54:47.590Z",
+      "updated_at": "2026-12-14T16:31:19.749Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8546,6 +8546,21 @@
         ],
         "latest_evidence_path": "history/USER-0007/creature-life-4b0d7bbe/focus-cc150648",
         "evidence_url": "https://github.com/MajorDragonfly/voxelverse/tree/9f71e3bd5a7a3cf33eabb55b638e17641bc6f768/history/USER-0007/creature-life-4b0d7bbe/focus-cc150648"
+      },
+      "creature_studio": {
+        "id": "CREATURE-STUDIO-02",
+        "source_comment_id": 7706111084,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7706111084",
+        "goal": "Kreaturenbau direkter und flüssiger gestalten und das Aussehen der Kreaturen verbessern.",
+        "acceptance": "Bedienung beim Auswählen, Formen und Platzieren erleichtern. Vergleichbare Godot-Ansichten zur Form- und Farbwirkung, funktionierende Rückgängig-Schritte und kompatible Kreaturenvorlagen prüfen.",
+        "branch": "feature/kreaturenbau-direkt-20261214",
+        "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
+        "status": "in_progress",
+        "updated_at": "2026-12-14T16:31:19.749Z",
+        "head_sha": null,
+        "checkpoint": "Auftrag gesichert. Eigener Arbeitsbereich für Editor, Vorschau, Körperoberfläche und direkte Prüfungen. Keine Übernahme offener Körperteil-Lieferungen oder Änderung an #259.",
+        "next_step": "Ausgangsansichten sichern, Kernbedienung und sichtbare Körpergestaltung in der aktiven Editor- und Laufzeitkette verbessern, selbst prüfen und als separaten PR für USER-0007 liefern."
       }
     }
   ],
@@ -8649,10 +8664,16 @@
         "pr": 330,
         "status": "waiting_ci",
         "next_step": "PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren."
+      },
+      "creature_studio": {
+        "id": "CREATURE-STUDIO-02",
+        "branch": "feature/kreaturenbau-direkt-20261214",
+        "status": "in_progress",
+        "next_step": "Ausgangsansichten sichern, Kernbedienung und sichtbare Körpergestaltung in der aktiven Editor- und Laufzeitkette verbessern, selbst prüfen und als separaten PR für USER-0007 liefern."
       }
     }
   },
-  "updated_at": "2026-12-14T15:54:48.703Z",
+  "updated_at": "2026-12-14T16:31:20.725Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
