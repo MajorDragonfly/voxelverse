@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 588,
+  "revision": 589,
   "paused": false,
   "intake_since_utc": "2026-12-14T10:35:22Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-kamerazoom-20261214",
       "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "head_sha": "4a592e86884c35aba129557c9ac3822c40d726d9",
       "pr": 329,
-      "checkpoint": "PR #329, sechs gezielte Godot-Tests und beide Quellprüfungen bestanden. 72 m im Neuzeit-Dorf 51,85 % weniger Geometrie, im Wald 79,03 %. In beiden Szenen pixelgleiche Rückkehr bei 18,5 m. Keine FPS-Aussage.",
+      "checkpoint": "M8-ZOOM-01 in #329 auf #328. Kamerastufen und Ausblenden unsichtbarer Vegetation bei unveränderter Dichte, 6 Godot-Tests sowie Quellvertrag und Integrität bestanden. Nahbilder vor/nach der Fahrt gleich. Geometrie bei 72 m im Dorf −51,85 %, im Wald −79,03 %. Ziel-PC offen. Zusätzliche INT30-Kollisionsaufnahme mit GL vollständig, Forward+ wie auf der Basis wegen Zeitlimit unvollständig (3/25 Zellen im Nahbereich).",
       "blocker": null,
-      "updated_at": "2026-12-14T10:58:29.182Z",
+      "updated_at": "2026-12-14T10:59:38.669Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,9 +49,9 @@
       "stage_goal": "Detaildichte erhalten, Kameraübersicht späterer Phasen günstiger machen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291555",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Native Belege mit PR verknüpfen, laufende Integrationsprüfungen und Abhängigkeiten übergeben.",
+      "next_step": "Vier Pflichtläufe und Reviews auf aktuellem Stand beobachten, Vorgänger #321–328 in Reihenfolge klären. Bei der separaten INT30-Diagnose auf Software-Vulkan die Zeit der Mesh-/Materialübergabe und des Rücklesens trennen. 90/360-s-Grenzen, alle vier Familien und 120 Aufnahmen erhalten. Bei der PC-Abnahme Frametime und Nachladeruckler an derselben Neuzeit-Siedlung beim Zoomen messen. Vorhandene Detaildichte beibehalten.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -7375,7 +7375,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-14T10:29:34.883Z",
+      "checks_observed_at": "2026-12-14T10:59:25.093Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8250,17 +8250,17 @@
           327,
           328
         ],
-        "status": "in_progress",
-        "checkpoint": "PR #329, sechs gezielte Godot-Tests und beide Quellprüfungen bestanden. 72 m im Neuzeit-Dorf 51,85 % weniger Geometrie, im Wald 79,03 %. In beiden Szenen pixelgleiche Rückkehr bei 18,5 m. Keine FPS-Aussage.",
-        "next_step": "Native Belege mit PR verknüpfen, laufende Integrationsprüfungen und Abhängigkeiten übergeben.",
-        "updated_at": "2026-12-14T10:58:29.182Z",
+        "status": "waiting_ci",
+        "checkpoint": "M8-ZOOM-01 in #329 auf #328. Kamerastufen und Ausblenden unsichtbarer Vegetation bei unveränderter Dichte, 6 Godot-Tests sowie Quellvertrag und Integrität bestanden. Nahbilder vor/nach der Fahrt gleich. Geometrie bei 72 m im Dorf −51,85 %, im Wald −79,03 %. Ziel-PC offen. Zusätzliche INT30-Kollisionsaufnahme mit GL vollständig, Forward+ wie auf der Basis wegen Zeitlimit unvollständig (3/25 Zellen im Nahbereich).",
+        "next_step": "Vier Pflichtläufe und Reviews auf aktuellem Stand beobachten, Vorgänger #321–328 in Reihenfolge klären. Bei der separaten INT30-Diagnose auf Software-Vulkan die Zeit der Mesh-/Materialübergabe und des Rücklesens trennen. 90/360-s-Grenzen, alle vier Familien und 120 Aufnahmen erhalten. Bei der PC-Abnahme Frametime und Nachladeruckler an derselben Neuzeit-Siedlung beim Zoomen messen. Vorhandene Detaildichte beibehalten.",
+        "updated_at": "2026-12-14T10:59:38.669Z",
         "pr": 329,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/329",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291555",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452"
         ],
         "native_evidence_dir": "history/USER-0007/m8-zoom-4a592e86",
         "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests surface_population_budget_test resource_visuals_test int30_scenery_collision_test surface_distance_test tribal_camera_test r32_07_scenery_margin_test --output ../ort/zTests",
@@ -8270,7 +8270,10 @@
           "comparison": "history/USER-0007/m8-zoom-4a592e86/ci-comparison.json",
           "description": "Beim Zugriff auf die Zielzellen 3/25 im zusätzlichen Softwarelauf Forward+. Die Eiche wurde angefordert und stand noch aus. GL vollständig mit 16 physischen Fällen. Keine Änderung der Prüfgrenzen.",
           "baseline_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399572/job/151566271074"
-        }
+        },
+        "checks_observed_at": "2026-12-14T10:59:25.093Z",
+        "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/tests.json",
+        "measurements_url": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/measurements.json"
       }
     }
   ],
@@ -8322,11 +8325,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "zoom-20261214-qwkxb2",
-    "last_handoff_at": "2026-12-14T10:29:35.373Z",
-    "updated_at": "2026-12-14T10:35:39.828Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-14T10:59:38.669Z",
+    "updated_at": "2026-12-14T10:59:38.669Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8337,9 +8340,9 @@
       "eligible": 2
     },
     "handoff": {
-      "at": "2026-12-14T10:29:35.373Z",
+      "at": "2026-12-14T10:59:38.669Z",
       "task_id": "USER-0007",
-      "next_step": "An #328 die vier Pflichtprüfungen samt großem Geometrietest und nativer Forward+-Prüfung verfolgen. Vor Integration der Kette #321–#328 die offenen Fehler Flussmarkt und ResidentName bei den Vorgängern sowie die unvollständige Forward+-Prüfung aus #327 klären. Grenzwerte beibehalten. Gleiche Szenen auf dem Ziel-PC mit Framezeiten und Nachladespitzen prüfen.",
+      "next_step": "Vier Pflichtläufe und Reviews auf aktuellem Stand beobachten, Vorgänger #321–328 in Reihenfolge klären. Bei der separaten INT30-Diagnose auf Software-Vulkan die Zeit der Mesh-/Materialübergabe und des Rücklesens trennen. 90/360-s-Grenzen, alle vier Familien und 120 Aufnahmen erhalten. Bei der PC-Abnahme Frametime und Nachladeruckler an derselben Neuzeit-Siedlung beim Zoomen messen. Vorhandene Detaildichte beibehalten.",
       "main": "0489bb2a62e48ab57793370c8929240917943907",
       "verified_merge": {
         "pr": 320,
@@ -8380,7 +8383,8 @@
         325,
         326,
         327,
-        328
+        328,
+        329
       ],
       "prs": {
         "319": {
@@ -8550,11 +8554,29 @@
           "checks_passed": 27,
           "observed_at": "2026-12-14T10:29:34.883Z",
           "open_failures": []
+        },
+        "329": {
+          "base": "0489bb2a62e48ab57793370c8929240917943907",
+          "head": "4a592e86884c35aba129557c9ac3822c40d726d9",
+          "tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
+          "merge_candidate": "1c016bb2e1608218cec1348f12de3571d2713016",
+          "checks": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291555",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452"
+          ],
+          "checks_total": 87,
+          "checks_passed": 33,
+          "observed_at": "2026-12-14T10:59:25.093Z",
+          "open_failures": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291367/job/151579632383"
+          ]
         }
       },
       "combined_source": {
-        "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-        "tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
+        "head": "4a592e86884c35aba129557c9ac3822c40d726d9",
+        "tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
         "parents": [
           "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
           "b21d329f54d1a3842218d3833c1502bc0f5197a0",
@@ -8562,31 +8584,32 @@
           "e37d5a049f1281ff30c778a48cc21f34cecaa151",
           "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
           "2ef6ef761baafff6e52af374b4a29e29a7893872",
-          "526095f93c8e6849f29d10179533b43e1201ffcd"
+          "526095f93c8e6849f29d10179533b43e1201ffcd",
+          "4eb0f79e9a79f791ef8906885451e28bbafa10b4"
         ],
-        "scope": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json"
+        "scope": "M8-ZOOM-01 in #329 auf #328. Kamerastufen und Ausblenden unsichtbarer Vegetation bei unveränderter Dichte, 6 Godot-Tests sowie Quellvertrag und Integrität bestanden. Nahbilder vor/nach der Fahrt gleich. Geometrie bei 72 m im Dorf −51,85 %, im Wald −79,03 %. Ziel-PC offen. Zusätzliche INT30-Kollisionsaufnahme mit GL vollständig, Forward+ wie auf der Basis wegen Zeitlimit unvollständig (3/25 Zellen im Nahbereich)."
       },
-      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json",
-      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/2de247458f28067065ac2f0e2b86afb5b2415576/history/USER-0007/m8-ufer-4eb0f79e/02-Ufer.png",
+      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/tests.json",
+      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/fd3b8eead2ecfdd0f4464333a011e656e4e49de6/history/USER-0007/m8-zoom-4a592e86/02-Dorf-72m-neu.png",
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
       "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
       "workshop_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/schmiede.png",
       "building_catalog": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/vorlagen.jpg",
       "priority": {
-        "id": "M8-LAND-03",
-        "goal": "Flussufer, größere Felswände und natürliche Geländeübergänge in Lars’ Bildrichtung weiterentwickeln.",
-        "test": "Vergleichbare Spielansichten, gemessener Aufwand am selben Gelände, bestehende Grenzen, belastbare Erklärung der Downloadgröße."
+        "id": "M8-ZOOM-01",
+        "goal": "Detaildichte erhalten, Kameraübersicht späterer Phasen günstiger machen.",
+        "test": "Vergleich Nah- und Übersichtsansicht, Rückkehr, Renderaufwand sowie unveränderte Kollision und Spiellogik."
       },
       "workshop_integration": "https://github.com/MajorDragonfly/voxelverse/blob/1a5241de156e38b937d4ef50b46623e7e00b3f1a/history/USER-0007/m7-bau-b21d329f/integration.json",
       "research_view": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/06-Entwicklung.png",
-      "notes": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json",
-      "commit": "63c71880ea73f27b5c1a1fefbe1b62bbe48e44da",
+      "notes": "M8-ZOOM-01 in #329 auf #328. Kamerastufen und Ausblenden unsichtbarer Vegetation bei unveränderter Dichte, 6 Godot-Tests sowie Quellvertrag und Integrität bestanden. Nahbilder vor/nach der Fahrt gleich. Geometrie bei 72 m im Dorf −51,85 %, im Wald −79,03 %. Ziel-PC offen. Zusätzliche INT30-Kollisionsaufnahme mit GL vollständig, Forward+ wie auf der Basis wegen Zeitlimit unvollständig (3/25 Zellen im Nahbereich).",
+      "commit": "ee346ee777020779979840423745a1794e720f58",
       "title_scene": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/02-Menue.png",
       "epoch_housing": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/09-Haeuser.png",
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:58:29.182Z",
+  "updated_at": "2026-12-14T10:59:38.669Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
