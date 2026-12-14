@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 567,
+  "revision": 568,
   "paused": false,
   "intake_since_utc": "2026-12-14T08:04:49.800Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 325,
       "checkpoint": "Sechs Godot-Fälle und Kampagnenvergleich bestanden auf 3d77b448. Aus der Dorfperspektive zu regelmäßige Grasflecken weiter variiert. Letzter Bildvergleich und Folgeprüfungen in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-14T08:30:40.496Z",
+      "updated_at": "2026-12-14T08:32:41.500Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8063,27 +8063,27 @@
         "scope": "Darstellung von Wegen, Ortsdetails, Bewohnern und Kreaturen sowie zugehörige Tests",
         "branch": "feature/m8-dorfwege-20261214",
         "basis_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
-        "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
+        "head_sha": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
         "integration_dependencies": [
           321,
           322,
           323,
           324
         ],
-        "updated_at": "2026-12-14T07:58:24.646Z",
+        "updated_at": "2026-12-14T08:32:41.500Z",
         "status": "waiting_ci",
         "checkpoint": "PR #325 auf bd4967d8. Kampagnenspielstand mit acht von acht Zielen, sechs Laternen, zwei am Boden ausgerichteten Haustüren und 49 ausgeblendeten Zierpflanzen. Acht Godot-Fälle auf e93dfc9b bestanden, erweiterter Wegetest und geladene Kugelkampagne auf dem letzten Tree bestanden. 17 Ansichten und Prüfnachweis. Gesamtprüfung läuft.",
-        "tree_sha": "d2f2776825759a17871e8a1541cd986b20c6fd02",
+        "tree_sha": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
         "validation_command": "godot --headless --path . --script res://tests/village_navigation_budget_test.gd",
         "pr": 325,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/325",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472983",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472816",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472785"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014280",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014264",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014422",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014328"
         ],
-        "checks_observed_at": "2026-12-14T07:58:11.520Z",
+        "checks_observed_at": "2026-12-14T08:32:40.804Z",
         "native_evidence_dir": "history/USER-0007/m8-ort-bd4967d8",
         "test_count": 8,
         "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/tests.json",
@@ -8099,7 +8099,18 @@
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837/job/151484844352",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837/job/151484844322"
           ],
-          "goal": "Fell der ganzen Figur von der Referenzfarbe einzelner Katalogteile trennen. Vergleichsdaten erhalten."
+          "goal": "Fell der ganzen Figur von der Referenzfarbe einzelner Katalogteile trennen. Vergleichsdaten erhalten.",
+          "head_sha": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+          "tree_sha": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
+          "observed_at": "2026-12-14T08:32:41.500Z",
+          "validation_links": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014280",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014264",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014422",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014328"
+          ],
+          "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/partChecks\" --tests creature_tail_family_test creature_fin_family_test creature_studio_test creature_mouth_refresh_test creature_ear_family_test",
+          "checkpoint": "Teilfarben werden nur im eingebauten Zustand auf das Fell abgestimmt. Testvorlagen bleiben unverändert. Kamera-Einzelfall im Vorgänger nach Wiederholung bestanden."
         }
       },
       "landscape": {
@@ -8190,7 +8201,7 @@
     "resume_on_new_request": true,
     "owner": "land-20261214-htu88rmd",
     "last_handoff_at": "2026-12-14T07:58:24.646Z",
-    "updated_at": "2026-12-14T08:30:40.496Z",
+    "updated_at": "2026-12-14T08:32:41.500Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8347,19 +8358,19 @@
           "open_failures": []
         },
         "325": {
-          "head": "bd4967d84d29b5bd127d155195296183aa6911c2",
-          "tree": "d2f2776825759a17871e8a1541cd986b20c6fd02",
+          "head": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+          "tree": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
           "base": "0489bb2a62e48ab57793370c8929240917943907",
-          "merge_candidate": "6d2810a845ad1ec20bcf90d83b483cb692a538d6",
+          "merge_candidate": "cab3042fffcabfe4607099caa0f261359b58bbd9",
           "checks": [
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472983",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472816",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472785"
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014280",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014264",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014422",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014328"
           ],
-          "checks_total": 57,
-          "checks_passed": 6,
-          "observed_at": "2026-12-14T07:58:11.520Z",
+          "checks_total": 58,
+          "checks_passed": 0,
+          "observed_at": "2026-12-14T08:32:40.804Z",
           "open_failures": []
         }
       },
@@ -8394,7 +8405,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T08:30:40.496Z",
+  "updated_at": "2026-12-14T08:32:41.500Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
