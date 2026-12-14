@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 581,
+  "revision": 582,
   "paused": false,
   "intake_since_utc": "2026-12-14T09:57:16Z",
   "next_task_number": 8,
@@ -37,10 +37,10 @@
       "branch": "feature/m8-flussufer-20261214",
       "basis_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
       "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-      "pr": null,
-      "checkpoint": "Ufer, Schilf und Felswände umgesetzt. Zehn native Kamerabilder über fünf Orte, Messwerte und Vergleich der Platzierungsdaten gesichert. Schilf nach Überschreitung der Meshgrenze vereinfacht.",
+      "pr": 328,
+      "checkpoint": "PR #328. Sieben von acht Godot-Tests und Quellverträge bestanden. Der Geometrietest meldete zwei von drei Planeten vor der Grenze von 120 s.",
       "blocker": null,
-      "updated_at": "2026-12-14T10:22:44.288Z",
+      "updated_at": "2026-12-14T10:27:13.454Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Flussufer, größere Felswände und natürliche Geländeübergänge in Lars’ Bildrichtung weiterentwickeln.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256131152",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256130837",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256130907",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256130875"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Validierung auf 4eb0f79e abschließen, PR mit Nachweisen anlegen und CI prüfen.",
+      "next_step": "Den laufenden isolierten Geometrietest und die CI am selben Stand auswerten. Kein Merge vor #321 bis #327.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -7375,7 +7375,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-14T09:51:51.873Z",
+      "checks_observed_at": "2026-12-14T10:27:13.014Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8012,7 +8012,7 @@
       "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
       "candidate_tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
-      "pr_url": null,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/328",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8211,11 +8211,20 @@
           327
         ],
         "status": "in_progress",
-        "checkpoint": "Ufer, Schilf und Felswände umgesetzt. Zehn native Kamerabilder über fünf Orte, Messwerte und Vergleich der Platzierungsdaten gesichert. Schilf nach Überschreitung der Meshgrenze vereinfacht.",
-        "next_step": "Validierung auf 4eb0f79e abschließen, PR mit Nachweisen anlegen und CI prüfen.",
-        "updated_at": "2026-12-14T10:22:44.288Z",
+        "checkpoint": "PR #328. Sieben von acht Godot-Tests und Quellverträge bestanden. Der Geometrietest meldete zwei von drei Planeten vor der Grenze von 120 s.",
+        "next_step": "Den laufenden isolierten Geometrietest und die CI am selben Stand auswerten. Kein Merge vor #321 bis #327.",
+        "updated_at": "2026-12-14T10:27:13.454Z",
         "native_evidence_dir": "history/USER-0007/m8-ufer-4eb0f79e",
-        "validation_command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests resource_visuals_test surface_population_budget_test living_surface_materials_test living_lake_water_test water_flow_visual_test int30_scenery_collision_test surface_distance_test large_planet_geometry_test --output ../ort/uLive"
+        "validation_command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests resource_visuals_test surface_population_budget_test living_surface_materials_test living_lake_water_test water_flow_visual_test int30_scenery_collision_test surface_distance_test large_planet_geometry_test --output ../ort/uLive",
+        "pr": 328,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/328",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317"
+        ],
+        "checks_observed_at": "2026-12-14T10:27:13.014Z"
       }
     }
   ],
@@ -8513,7 +8522,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:22:44.288Z",
+  "updated_at": "2026-12-14T10:27:13.454Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
