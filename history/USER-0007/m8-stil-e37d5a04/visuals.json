@@ -1,0 +1,78 @@
+{
+  "package": "M8-STIL-01",
+  "source": {
+    "head": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+    "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+    "local": "0368a072637939cd80fef506af6d5a4fb89ce481",
+    "branch": "feature/m8-voxelstil-20261214",
+    "parent": "ee1e422cdad736d6580888e5f150f26094b8744a"
+  },
+  "basis": "ee1e422cdad736d6580888e5f150f26094b8744a",
+  "source_verification": "The clean local commit, the published commit and the fetched result have the same git tree. Native headless display backend is X11 over Xvfb with Mesa llvmpipe 25.0.7 and Godot 4.6.3.stable.official.7d41c59c4.",
+  "native_command": "godot --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script /isolated/<probe>.gd -- --capture-dir /isolated/views",
+  "runs": [
+    {
+      "script": "look_menu",
+      "scope": "Title, Deutsch 1600x900, 800x600, English 1280x720. No saves in isolated profile."
+    },
+    {
+      "script": "look_book",
+      "scope": "German guide rendered with the standard player, empty journal and parts library. 800x600 / 1280x720 / 1920x1080 at 100 and 150 %."
+    },
+    {
+      "script": "look_models",
+      "scope": "Comparison on a temporary stage, constant orthographic camera per pair. Actual shelter and industrial models. Actual default HomeCompanion with unmodified 0.68 scale. No world-size or gameplay edits."
+    },
+    {
+      "script": "look_world",
+      "scope": "Isolated pre-transition fixture, two settlements with craft, market and power. Load via title, K, Development, Modern, choose power, confirm with pointer, save, default camera. 10-Tag and 10-Zeile set only the isolated in-memory campaign clock to 1270s after the real save. The latter also changes the camera angle."
+    }
+  ],
+  "files": {
+    "history/USER-0007/m8-stil-e37d5a04/01-Menue-vorher.png": "95edb4570fc45e5c1ab7aba546f0b97af2ccb504",
+    "history/USER-0007/m8-stil-e37d5a04/02-Menue.png": "754ed6754513138bfadd7a2938a8226f154ef698",
+    "history/USER-0007/m8-stil-e37d5a04/03-Faehigkeiten.png": "b50484da5bc03b9ffc36237f053effd9f8374f7e",
+    "history/USER-0007/m8-stil-e37d5a04/04-Entdeckungsbuch.png": "6cb8a5a309d7a6779e11fe1e332837d6926a3210",
+    "history/USER-0007/m8-stil-e37d5a04/05-Entwicklung-vorher.png": "9074d6da685c7590042584ead694be2fa27a6182",
+    "history/USER-0007/m8-stil-e37d5a04/06-Entwicklung.png": "1b53907dd5c30e8db174f9d726be3ed4c1e833bd",
+    "history/USER-0007/m8-stil-e37d5a04/07-Buch-800x600-150.png": "7e3aec6e216dd1428f79b455bf400cbd31ab7fe2",
+    "history/USER-0007/m8-stil-e37d5a04/08-Haeuser-vorher.png": "ec8a8f4c0eef06592febbc40c35bd819fd6c7cc9",
+    "history/USER-0007/m8-stil-e37d5a04/09-Haeuser.png": "2a0ff330f7e3c767e27b0651b0b4d8516f934d79",
+    "history/USER-0007/m8-stil-e37d5a04/10-Industrie.png": "f8f4b7567b33e5317f30ab38487c2238cb3542ba",
+    "history/USER-0007/m8-stil-e37d5a04/11-Dorf-vorher.png": "eee0eba58cd65fe8445a788c318efab412fac672",
+    "history/USER-0007/m8-stil-e37d5a04/12-Dorf.png": "3df619638ca49b829112e77d261ecb8b113ce9c6",
+    "history/USER-0007/m8-stil-e37d5a04/13-Tageslicht.png": "aa290402e537717b217d629ec12107bb6fae180e",
+    "history/USER-0007/m8-stil-e37d5a04/14-Zeile.png": "8da2142bd2bd3285aaeb632002a23b7484a1b45c",
+    "history/USER-0007/m8-stil-e37d5a04/15-Buch.png": "07002e9e8e7fc9162883a792c0f87966955feceb",
+    "history/USER-0007/m8-stil-e37d5a04/16-Bestaetigung.png": "fc056abcb26e6d349689d9e9414a740752878a83",
+    "history/USER-0007/m8-stil-e37d5a04/17-Hauptmenue-EN.png": "3603257d067d9f830d925c46fd2044239f84f295",
+    "history/USER-0007/m8-stil-e37d5a04/18-Industrie-vorher.png": "514244834f0c7fb3de5ab5d00c274128e66f6cca"
+  },
+  "comparison": "Before captures 01, 05, 08, 11 and 18 use #323. All other views use the new Voxelverse art. No manually repainted models or UI.",
+  "measurements": {
+    "hut_ridge_m": 3.28,
+    "timber_ridge_m": 5.83,
+    "townhouse_chimney_cap_m": 8.44,
+    "wind_hub_m": 7.23,
+    "foundry_stack_m": 8.32
+  },
+  "fixture_digest": "5fcf3a76be3bcd42923d792e1bcc59365ac3b45ffaf7470b3bd09e208acea24a",
+  "campaign": [
+    "SCENE SphericalCampaign 2 3 ready true Weg blockiert · der Auftrag bleibt erhalten; neue Wege werden geprüft. focus ",
+    "K true paused true",
+    "SAVED 00-Buch",
+    "SAVED 01-Auswahl",
+    "SAVED 06-Forschung-in-der-Welt",
+    "SAVED 07-Epochenwechsel",
+    "CONFIRMED 3 power  false",
+    "SAVED 08-Neuzeit",
+    "SAVED 09-Siedlung",
+    "SAVED 10-Tag",
+    "HOMES (-4.294081, -4.879638, 2.0) Stadthaus · 2 Schlafplätze 55.0",
+    "SAVED 10-Zeile",
+    "SAVED 11-Nah",
+    "FINAL 3 power ",
+    "LIVE_EPOCH_PASSED"
+  ],
+  "limitations": "Exterior art. House sites, navigation, capacity, workshop production, costs and player blueprints stay controlled by existing systems. No claim on playable extra floors, reference-PC FPS or native export."
+}

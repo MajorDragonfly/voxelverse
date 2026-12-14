@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 550,
+  "revision": 551,
   "paused": false,
   "intake_since_utc": "2026-12-14T06:13:47.679Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "Voxelmenü, Bücher, HUD und Epochenmodelle im Fachbranch gesichert. Vergleichsbilder in Arbeit, gezielte Prüfungen auf dem verifizierten Spieltree laufen.",
       "blocker": null,
-      "updated_at": "2026-12-14T06:34:44.359Z",
+      "updated_at": "2026-12-14T06:38:02.942Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8030,9 +8030,11 @@
           322,
           323
         ],
-        "updated_at": "2026-12-14T06:34:44.359Z",
+        "updated_at": "2026-12-14T06:38:02.942Z",
         "tree_sha": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
-        "checkpoint": "Voxelmenü, Bücher, HUD und Epochenmodelle im Fachbranch gesichert. Vergleichsbilder in Arbeit, gezielte Prüfungen auf dem verifizierten Spieltree laufen."
+        "checkpoint": "18 vergleichbare Aufnahmen mit der echten Oberfläche und den Modellen gespeichert. Gezielte Prüfungen einschließlich des ursprünglichen Marktpfads laufen.",
+        "native_evidence_dir": "history/USER-0007/m8-stil-e37d5a04",
+        "native_result": "LIVE_EPOCH_PASSED · zwei Siedlungen · drei Bewohner · Fokus power · Tageslicht und Abend"
       }
     }
   ],
@@ -8243,7 +8245,7 @@
       "commit": "8e9ffe41a810d8b895c2e82cf3e86e83fa91625a"
     }
   },
-  "updated_at": "2026-12-14T06:34:44.359Z",
+  "updated_at": "2026-12-14T06:38:02.942Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
