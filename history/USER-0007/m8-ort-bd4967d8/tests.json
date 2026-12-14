@@ -1,0 +1,381 @@
+{
+  "package": "M8-ORT-01",
+  "pr": 325,
+  "branch": "feature/m8-dorfwege-20261214",
+  "head": "bd4967d84d29b5bd127d155195296183aa6911c2",
+  "tree": "d2f2776825759a17871e8a1541cd986b20c6fd02",
+  "basis": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+  "verified_checkout": true,
+  "local_same_tree": "4935af22676be20623706c252b901be7f29995d0",
+  "plan": [
+    "VALIDATION PLAN — no tests executed",
+    "Base: e37d5a049f1281ff30c778a48cc21f34cecaa151",
+    "HEAD: bd4967d84d29b5bd127d155195296183aa6911c2",
+    "Committed tree: d2f2776825759a17871e8a1541cd986b20c6fd02 (checkout changes included below)",
+    "Changed paths: 20",
+    "Scope: full",
+    "Selected tests: 327/327",
+    "Main/runtime checks required: yes",
+    "Contracts: audio, blueprints, campaign, creature_body, discovery_map, domestic_fauna, domestication, expedition_design (+10 more; see full JSON plan)",
+    "Reasons: changed_registered_test=3, domain_and_direct_consumers=16, shared_infrastructure_requires_full=1"
+  ],
+  "test_count": 8,
+  "prior_checks": {
+    "tag": "checks",
+    "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-main --output \"$ROOT/ort/checks\" --tests village_navigation_budget_test tribal_shelter_labels_test creature_eye_expression_test creature_studio_test local_path_model_test local_path_geometry_test tribal_building_preview_test modern_energy_test",
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "source": {
+      "commit": "e93dfc9ba1cd8108095f46dcaafa9827b757935b",
+      "tree": "b93face9e0590a55337fb50747928951ff644ea9",
+      "tracked_worktree_dirty": false,
+      "source_sha256": "88f841e0d86c8f57efea4c1b941c75452f48cff74dc585fdab24ce91102e1e72"
+    },
+    "selected_tests": [
+      "village_navigation_budget_test",
+      "tribal_shelter_labels_test",
+      "creature_eye_expression_test",
+      "creature_studio_test",
+      "local_path_model_test",
+      "local_path_geometry_test",
+      "tribal_building_preview_test",
+      "modern_energy_test"
+    ],
+    "checks": [
+      {
+        "name": "source_contracts",
+        "kind": "source_contract",
+        "passed": true,
+        "elapsed": 3.003,
+        "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+      },
+      {
+        "name": "import",
+        "kind": "editor_import",
+        "passed": true,
+        "elapsed": 93.013,
+        "sha256": "7da4838a8050e1b48fd45c2d120d8a4e27892be228bbb3c8805387d8857dbd0b"
+      },
+      {
+        "name": "art_sources",
+        "kind": "source_contract",
+        "passed": true,
+        "elapsed": 52.574,
+        "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+      },
+      {
+        "name": "village_navigation_budget_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 32.802,
+        "sha256": "9a3af774ea93f9ac80d892df273375f8b2fd0ecc7f38d76c96e8fd17ac352178"
+      },
+      {
+        "name": "tribal_shelter_labels_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 29.903,
+        "sha256": "b6589bd06b2d9c446f5e3da9f90a11247fdf25359748806490466457c9970551"
+      },
+      {
+        "name": "creature_eye_expression_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 27.653,
+        "sha256": "22b079191ee51a86d5223240ad59c1cee4d58543dd78255e98f50488c5db7385"
+      },
+      {
+        "name": "creature_studio_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 54.334,
+        "sha256": "8cf92e90fa02c310217c2aa1161c8651ec9eb879067784683bdb5621225975a9"
+      },
+      {
+        "name": "local_path_model_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 48.826,
+        "sha256": "cb8cd8cfa07ec93bd723019576ff59e6acd6f8a4c00ac49a7a51a474e47aa995"
+      },
+      {
+        "name": "local_path_geometry_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 15.964,
+        "sha256": "4c7c4de3eb1947d082742fcf6928d6c095b969ee35eda3723f7df2c76e4db6bc"
+      },
+      {
+        "name": "tribal_building_preview_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 57.164,
+        "sha256": "f7afb4e660b0ae0adc7bc9e82c9a9f508957a85f6b3c1a2b1997e742d3e31eda"
+      },
+      {
+        "name": "modern_energy_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "elapsed": 60.435,
+        "sha256": "f67ff032e5c74616428c3c586f1a0b0157bc2b591a3b7b7a1ae9eed537f0a055"
+      },
+      {
+        "name": "source_integrity",
+        "kind": "source_provenance",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "direct_test": {
+    "head": "bd4967d84d29b5bd127d155195296183aa6911c2",
+    "tree": "d2f2776825759a17871e8a1541cd986b20c6fd02",
+    "equal_tree_local": "4935af22676be20623706c252b901be7f29995d0",
+    "command": "godot --headless --path . --script res://tests/village_navigation_budget_test.gd",
+    "test": "village_navigation_budget_test",
+    "log_sha256": "171365df98763e513044f1863ac233825c3dfade8ed9f024b1695d060b6fbb86",
+    "result": "NAVIGATION_BUDGET_PASSED",
+    "observation": "Immediately before the local commit against the same four changed files and the same content as the delivered tree. Clean post-commit tree verified independently with the 3D campaign capture."
+  },
+  "changes_after_prior_checks": [
+    "tests/village_navigation_budget_test.gd",
+    "world/tribe/village_street_plan.gd",
+    "world/tribe/village_streets.gd",
+    "world/surface/visuals/home_meadow.gd"
+  ],
+  "environment": "Linux • Godot 4.6.3.stable.official.7d41c59c4 • captures X11 / Xvfb, Mesa llvmpipe Compatibility • isolated user data • no FPS inference",
+  "renders": [
+    {
+      "tag": "album1",
+      "command": "--display 356 -- timeout 390s \"$GODOT\" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script \"$ROOT/ort/album.gd\" -- --capture-dir \"$WD/views\" ",
+      "log_sha256": "f7717a6b3c10656c1962ebeef30573ce5bed8da723090bf7b6ffaac8da97a2e2",
+      "lines": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+        "PHASE 1 7 lights 0 graph 589",
+        "Stamm (1680, 960) 0",
+        "PHASE 2 9 lights 6 graph 589",
+        "Fachwerk (1680, 960) 0",
+        "PHASE 3 9 lights 6 graph 589",
+        "Stadt (1680, 960) 0",
+        "Markt (1680, 960) 0"
+      ]
+    },
+    {
+      "tag": "portraits",
+      "command": "--display 357 -- timeout 390s \"$GODOT\" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script \"$ROOT/ort/portraits.gd\" -- --capture-dir \"$WD/views\" ",
+      "log_sha256": "8f3c9a1c1af9cf0d6bc1224afc994a6047407c653b142172dab3901c0241e584",
+      "lines": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+        "FORM { \"base_color\": \"e26836\", \"accent_color\": \"6a2733\", \"belly_color\": \"ffdfa3\", \"eye_color\": \"195166\", \"horn_color\": \"ffeecc\", \"skin_type\": \"fur\", \"skin_strength\": 0.42, \"skin_scale\": 0.73 }",
+        "Bewohner (1680, 960) 0",
+        "Vorne (1680, 960) 0",
+        "Seite (1680, 960) 0",
+        "Haustuer (1680, 960) 0",
+        "plain (1680, 960) 0",
+        "paint_forest_spots (1680, 960) 0",
+        "paint_sand_stripes (1680, 960) 0",
+        "paint_warning_marks (1680, 960) 0",
+        "paint_crystal_bloom (1680, 960) 0"
+      ]
+    },
+    {
+      "tag": "town7",
+      "command": "--display 361 -- timeout 820s \"$GODOT\" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script \"$ROOT/ort/streets.gd\" -- --capture-dir \"$WD/views\" ",
+      "log_sha256": "2bf1b019e6f4475b3994ee19cb5787223f6ac298f1e0ec249831c80604677178",
+      "lines": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+        "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+        "SCENE SphericalCampaign 3 3 ready true Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge. focus power",
+        "ROOT (-0.0, -0.848589, 1.5) TARGETS { 4262: (10, 12), 3620: (16, 4), 3995: (-14, 9), 4481: (-14, 15), 4967: (-14, 21), 2625: (-7, -8), 3921: (-7, 8), 2639: (7, -8) } SITES [{ \"kind\": \"hut\", \"at\": (5.0, 0.0, 4.0), \"door\":",
+        "HOUSE (5.0, -0.908591, 4.0) gap 0.00000023841858",
+        "HOUSE (8.0, -1.039776, 0.0) gap 0.00000067434956",
+        "BENCH (0.0, -0.908591, -1.55) PLACES { (0.0, 0.0, -1.55): (0.0, -0.908591, -1.55), (-5.0, -0.0, 4.0): (-5.0, -0.908593, 4.0), (-7.0, 0.0, 3.0): (-7.0, -0.908593, 3.0), (5.0, 0.0, -4.0): (5.0, -0.908591, -4.0), (0.0, 0.0,",
+        "ROADS 8 6 622 <null>",
+        "SAVED 10-Tag",
+        "SAVED 10-Zeile",
+        "SAVED 12-Platz",
+        "NAV true 5017",
+        "BATCH Ground 840",
+        "BATCH StreetFurniture 72",
+        "BATCH Lanterns 6",
+        "MEADOW 49 of 507",
+        "ACTIVITY true 8 lamps 6",
+        "LIVE_STREETS_PASSED"
+      ]
+    }
+  ],
+  "live": {
+    "routes": 8,
+    "lamps": 6,
+    "foot": [
+      "HOUSE (5.0, -0.908591, 4.0) gap 0.00000023841858",
+      "HOUSE (8.0, -1.039776, 0.0) gap 0.00000067434956"
+    ],
+    "masked_plants": 49,
+    "meadow_total": 507
+  },
+  "prior_well_stage": {
+    "head": "3879fdae1d6d7cdc086b35e86ee54cb59c07b348",
+    "parent": "e93dfc9ba1cd8108095f46dcaafa9827b757935b",
+    "tree": "8c9e77662e3721dc1a989b41618ca47376b3d0f0",
+    "local": "c13f54200a5ba5bad5540e79c70c25b55ed4fbef",
+    "branch": "feature/m8-dorfwege-20261214"
+  },
+  "checks": [
+    {
+      "name": "Environment render validation",
+      "id": 49239472983,
+      "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472983"
+    },
+    {
+      "name": "Project dashboard",
+      "id": 49239472785,
+      "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472785"
+    },
+    {
+      "name": "Godot validation",
+      "id": 49239472837,
+      "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
+      "status": "pending",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837"
+    },
+    {
+      "name": "Desktop export validation",
+      "id": 49239472816,
+      "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
+      "status": "pending",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472816"
+    }
+  ],
+  "prior_stage": {
+    "head": "e93dfc9ba1cd8108095f46dcaafa9827b757935b",
+    "parent": "f4091e34d7910bc0625f5376ccd3fc35dae89e8b",
+    "tree": "b93face9e0590a55337fb50747928951ff644ea9",
+    "local": "2f36edd9b1f92e51e5143fde144e4c985a525884",
+    "branch": "feature/m8-dorfwege-20261214"
+  },
+  "capture_notes": [
+    "01,03,05 are the earlier architecture baseline (#324). 02 and 04, 08 to 16 were rendered on e93dfc9b with the same game meshes and materials on a controlled comparison stage. Subsequent changes add a landing at occupied squares, fallback access to workplaces, cosmetic meadow masking and corresponding tests.",
+    "06,07 and 17 show the spherical campaign on the delivered tree. Prepared two-village modern slot, seed 15838, no epoch unlock being tested here. In this disposable instance the clock was set to daylight and normal navigation and drawing slices were advanced consecutively for a still. The 180 s game startup limit and campaign scripts were unmodified. Camera angles and the test scripts are archived alongside the frames.",
+    "Earlier attempts to render a loaded world timed out on the software host, including one on e93dfc9b. A completed run showed the real obstacles. f4091e34 had no streets. The shifted ground was fixed on e93dfc9b, but a blocked centre with the first free node 1.5 m away still produced zero routes. 3879fdae connected seven of the eight destinations. The final tree also tries alternative reachable service sides, checks ground gaps and counts connections and hidden clumps on that same settlement.",
+    "The 3D settlement shot shows a strip of grass between stones near the mine where the sampled terrain changes. The path is connected in the resident graph. This is not a continuous perfectly flush road mesh."
+  ],
+  "limits": [
+    "Coverage is scoped to the named tests and scenes, not full CI, Windows, hardware performance, a long playthrough or integration.",
+    "The road layer is visual and active-settlement only. Existing constructed paths keep their distinct speed effects."
+  ],
+  "checkpoint": "PR #325 auf bd4967d8. Kampagnenspielstand mit acht von acht Zielen, sechs Laternen, zwei am Boden ausgerichteten Haustüren und 49 ausgeblendeten Zierpflanzen. Acht Godot-Fälle auf e93dfc9b bestanden, erweiterter Wegetest und geladene Kugelkampagne auf dem letzten Tree bestanden. 17 Ansichten und Prüfnachweis. Gesamtprüfung läuft.",
+  "images": [
+    {
+      "name": "01-Fuchs-vorher.png",
+      "blob": "c841714679658b59ba56371a07ef3b028ce912c3",
+      "sha256": "ba337f5e5c6590133228a0a5a92c107ce79d94a21b173319578152a6c5c46763",
+      "size": 409219
+    },
+    {
+      "name": "03-Bewohner-vorher.png",
+      "blob": "c391626459fbb930fa549c04a668343ca6d9a23a",
+      "sha256": "e68697ac63f2255e6255d0368452a7ee226bc649bc67b36ed54d0d5ce4d5966c",
+      "size": 218412
+    },
+    {
+      "name": "05-Dorf-vorher.png",
+      "blob": "aa290402e537717b217d629ec12107bb6fae180e",
+      "sha256": "0e0c9ed8928a816b30d93a353be80fadc2b574719403a8233f69247d8028fdcd",
+      "size": 1478517
+    },
+    {
+      "name": "02-Fuchs.png",
+      "blob": "570f5550139411fc269b6e7204a1677a6b35c6d3",
+      "sha256": "acd7ab4867e6e46bc35ad2592d6c61df671e2b8886ca3733aa03dd3e81d757bb",
+      "size": 365418
+    },
+    {
+      "name": "04-Bewohner.png",
+      "blob": "d7f36213e8f37a45282db19568917a6faf28c3e6",
+      "sha256": "679dd2e5768fb7d244e73a7e35268fd87427ceb1f8df7bf2df043b876fa1725c",
+      "size": 203013
+    },
+    {
+      "name": "08-Stamm.png",
+      "blob": "4a3b661334cd85394e610cd3ec3b7229b715a6dc",
+      "sha256": "45048e0a714574be1cd08972b64ae4c66918c9baeb6dc526c0460f5f82e73812",
+      "size": 307233
+    },
+    {
+      "name": "09-Fachwerk.png",
+      "blob": "625abd66f079bf9a908f16ec21332fa2f27f703a",
+      "sha256": "034af3abc9829a6eb07215e33107d6b6bdff45e6a7510642dc9266a8d92e1223",
+      "size": 404954
+    },
+    {
+      "name": "10-Stadt.png",
+      "blob": "af36bb9a7ff057efc3027505c0e07e8f9356647f",
+      "sha256": "52664775dc1364d212562a943cc5c1d61eee126e4a81f3b1048b75c3ba6b4f37",
+      "size": 443968
+    },
+    {
+      "name": "11-Markt.png",
+      "blob": "52a45f7e3103571ac90a7a9af9a95e2328839c36",
+      "sha256": "861c9087943ece150ab14f49d8776b0177034bcb759fde0884ef01e5141a4c6a",
+      "size": 497065
+    },
+    {
+      "name": "12-Wald.png",
+      "blob": "729f4c3ef37b04919a3fc0e8ca7937e2ac5ea207",
+      "sha256": "0175dee3b69aaea701512c700b817e92c70843c9c53dbead27cc6a1372efcfda",
+      "size": 207277
+    },
+    {
+      "name": "13-Sand.png",
+      "blob": "1a6cde48ebce62d49d69c2035fb9bc7df047f0ed",
+      "sha256": "2263b1d797ab15aed4bd51f702a3cf4365e95a810371adb947ba5f9d796698b2",
+      "size": 208389
+    },
+    {
+      "name": "14-Warnfarben.png",
+      "blob": "7d6bc024622f4980a51fa31fcc82ef88148e5e83",
+      "sha256": "4eb438efbb00a0ba47eef4fdb2d16bacdc241488892c7f9f4b00a455574ca127",
+      "size": 204173
+    },
+    {
+      "name": "15-Kristall.png",
+      "blob": "4141c0e184a52228d01c745ef22e7817c743707c",
+      "sha256": "538fb73f58dcf986d6d314d0b210f2f7a4bf39699dd31a437a51f632c97bb97b",
+      "size": 209759
+    },
+    {
+      "name": "16-Haustuer.png",
+      "blob": "8d27d8656fda5675cd1163454f9f503567beb04e",
+      "sha256": "63d1180666f1dfaf0ea5620a9b03c7f1d886a9b4e17442cdac6b9e56575094d8",
+      "size": 230756
+    },
+    {
+      "name": "06-Dorf.png",
+      "blob": "1c14631c912dac15a3b2f6888e9dc47192cff734",
+      "sha256": "40dd77bb9ddd6a28eaa6c6e1bdcae84cb5f2224487cea6f606ffd6f83fec489d",
+      "size": 1430513
+    },
+    {
+      "name": "07-Wege.png",
+      "blob": "a29a8b03de86bce6655d7e71b52676c2eecdd0f7",
+      "sha256": "dc291b9c227b3350cfa3c66a57721098f218d5434d4b978c84ca94faa432f8cc",
+      "size": 1006537
+    },
+    {
+      "name": "17-Zeile.png",
+      "blob": "e3d187eb0a7700ba6c9215f6467b3c1db70e036b",
+      "sha256": "8ace6eaf72c16053f260cc321bd5b54d62d1812c9d4a4db9e0fe4512f40fec44",
+      "size": 1660110
+    }
+  ]
+}
