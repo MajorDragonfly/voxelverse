@@ -308,6 +308,23 @@ class VergeChecks extends RefCounted:
 		cover.updates += 1
 		layer._focus()
 		_check(layer._wanted.get("570") == replacement, "A new cover inherited the previous meadow shortlist")
+		# A stitch change must retain the old visible holder and shader slot,
+		# then release both if the observer leaves before the replacement.
+		var old_root := Node3D.new()
+		cover.add_child(old_root)
+		layer._slots.resize(Verge.MAX_PAGES)
+		layer._slots[7] = 1.0
+		layer._pages["0"] = {"tile":cover.leaves["0"].node, "root":old_root, "anchor":[0.0,0.0,0.0], "slot":7}
+		var stitched := Node3D.new()
+		cover.add_child(stitched)
+		cover.leaves["0"].node = stitched
+		cover.leaves["0"].anchor = [0.0,0.0,0.0]
+		cover.updates += 1
+		layer._focus()
+		_check(layer._restitch.has("0") and not old_root.is_queued_for_deletion() and layer._slots[7] == 1.0, "Restitch exposed an empty meadow")
+		layer._last.x = 900
+		layer._focus()
+		_check(layer._restitch.is_empty() and layer._pages.is_empty() and old_root.is_queued_for_deletion() and layer._slots[7] == 0.0, "Retired meadow leaked a replacement slot")
 		layer.free()
 		cover.free()
 

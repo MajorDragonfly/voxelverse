@@ -9,6 +9,7 @@ const Shade = preload("res://world/surface/visuals/verge.gdshader")
 const MAX_PAGES := Scatter.PAGE_COUNT
 const RADIUS := 90.0
 const SEARCH_MARGIN := 12.0
+const ARRIVAL_RADIUS := 40.0
 const EDGE := 0.3
 # verge.gdshader reaches zero at 68 m from each individual root. Keep an
 # extra metre for rounding and retain all instances for a fast zoom back.
@@ -32,6 +33,8 @@ var _search_center := Vector3.ZERO
 var _search_revision := -1
 var _deferred := false
 var _pages := {}
+var _restitch := {}
+var _replaced := 0
 var _meshes := {}
 var _next_form := 0
 var _green := ShaderMaterial.new()
@@ -194,7 +197,15 @@ func _focus() -> void:
 		_trim(priorities)
 	for id: String in _pages.keys():
 		var page: Dictionary = _pages[id]
-		if _wanted.get(id) == page.tile: continue
+		if _wanted.has(id):
+			if _wanted[id] == page.tile: continue
+			if _terrain.leaves[id].anchor == page.anchor:
+				# Same physical patch, new edge stitching. Keep the existing
+				# vegetation and growth slot until its new triangles are ready.
+				page.tile = _wanted[id]
+				_restitch[id] = true
+				continue
+		_restitch.erase(id)
 		page.root.queue_free()
 		_slots[page.slot] = 0.0
 		_pages.erase(id)
@@ -203,7 +214,7 @@ func near_cover_ready() -> bool:
 	if _wanted.is_empty(): _focus()
 	for id: String in _wanted:
 		var tile: Node3D = _wanted[id]
-		if not _pages.has(id) and is_instance_valid(tile) and tile.global_position.distance_squared_to(_last) < 40.0 * 40.0:
+		if not _pages.has(id) and is_instance_valid(tile) and tile.global_position.distance_squared_to(_last) < ARRIVAL_RADIUS * ARRIVAL_RADIUS:
 			return false
 	return true
 
@@ -228,14 +239,17 @@ func _stream() -> void:
 		_pending_node = null
 		_pending = ""
 		return
-	if _pages.size() >= MAX_PAGES or _pages.size() == _wanted.size(): return
+	if _restitch.is_empty() and _pages.size() == _wanted.size(): return
 	var id := ""
-	var nearest := RADIUS * RADIUS
+	var nearest := INF
 	for key: String in _wanted:
-		if _pages.has(key): continue
+		if _pages.has(key) and not _restitch.has(key): continue
 		var tile: Dictionary = _terrain.leaves.get(key, {})
 		if not is_instance_valid(tile.get("node")) or tile.node != _wanted[key]: continue
 		var distance: float = tile.node.global_position.distance_squared_to(_last)
+		# Empty ground inside the arrival radius takes precedence over
+		# replanting a seam that still has its previous cover.
+		if _restitch.has(key): distance += ARRIVAL_RADIUS * ARRIVAL_RADIUS
 		if distance < nearest:
 			nearest = distance
 			id = key
@@ -244,10 +258,13 @@ func _stream() -> void:
 	# Snapshot collision faces once. No GPU readback, rays or shared live arrays.
 	_pending = id
 	_pending_node = chosen.node
-	var used := {}
-	for page: Dictionary in _pages.values(): used[page.slot] = true
-	_job.page = 0
-	while used.has(_job.page): _job.page += 1
+	if _restitch.has(id):
+		_job.page = _pages[id].slot
+	else:
+		var used := {}
+		for page: Dictionary in _pages.values(): used[page.slot] = true
+		_job.page = 0
+		while used.has(_job.page): _job.page += 1
 	var faces: PackedVector3Array = chosen.collision_faces if chosen.has("collision_faces") else chosen.shape.get_faces()
 	_job.prepare(id, chosen.anchor, faces, chosen.get("water") != null)
 	_task = WorkerThreadPool.add_task(_job.run, false, "Meadow silhouettes")
@@ -273,6 +290,11 @@ func _publish() -> void:
 		visual.extra_cull_margin = 3.2 if kind == Scatter.Form.FLIGHT else 0.9
 		visual.material_override = _flight if kind == Scatter.Form.FLIGHT else _green
 		holder.add_child(visual)
+	if _restitch.erase(_pending):
+		var old: Node3D = _pages[_pending].root
+		remove_child(old)
+		old.queue_free()
+		_replaced += 1
 	_pages[_pending] = {"root": holder, "anchor": _job.anchor, "tile": _pending_node,
 		"reach_squared": page_reach_squared(_job.root_radius_squared),
 		"count": _job.count, "slot": _job.page}
@@ -289,7 +311,7 @@ func report() -> Dictionary:
 	for page: Dictionary in _pages.values():
 		clumps += int(page.count)
 		visuals += page.root.get_child_count()
-	return {"pages": _pages.size(), "clumps": clumps, "visuals": visuals, "published": _published,
+	return {"pages": _pages.size(), "replaced": _replaced, "refreshing": _restitch.size(), "clumps": clumps, "visuals": visuals, "published": _published,
 		"max_us": _max_us, "worker_us": _worker_us, "rejected": _stale, "forms": _meshes.keys(), "steps": trail.total, "rings": trail.waves}
 
 func _exit_tree() -> void:
