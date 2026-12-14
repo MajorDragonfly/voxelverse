@@ -9,6 +9,7 @@ const Style = preload("res://ui/progression_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const GameSymbols = preload("res://ui/design/game_symbols.gd")
 const Development = preload("res://ui/development_path_panel.gd")
+const InstinctMap = preload("res://ui/instinct_map.gd")
 const PHASES = Presentation.Phases.PHASES
 
 var player: Node
@@ -41,7 +42,7 @@ var _phase_selection: Dictionary = {0: "creature.social.approach", 1: "tribe.soc
 var _tree_heading: Label
 var _wallet_context: Label
 var _planned_earning: Dictionary = {}
-var _index := ScrollContainer.new()
+var _index: ScrollContainer
 var _development: VBoxContainer
 var _development_tab: Button
 var _previous_mouse_mode: int = Input.MOUSE_MODE_VISIBLE
@@ -60,7 +61,7 @@ var _phase_navigation: VBoxContainer
 var _phase_strip: HBoxContainer
 var _phase_buttons: Array[Button] = []
 var _era_hint: Label
-var _instincts := preload("res://ui/instinct_map.gd").new()
+var _instincts: InstinctMap
 var _gain: VBoxContainer
 var _gain_label: Label
 var _account: Label
@@ -261,6 +262,7 @@ func _build() -> void:
 	spread.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spread.add_theme_constant_override("separation", 16)
 	spread.draw.connect(_binding.bind(spread))
+	_index = ScrollContainer.new()
 	_index.visibility_changed.connect(spread.queue_redraw)
 	_index.resized.connect(spread.queue_redraw)
 	content.add_child(spread)
@@ -292,6 +294,7 @@ func _build() -> void:
 	tree_area.add_child(_tree_heading)
 	_wallet_context = _label("", 12, Style.MUTED)
 	tree_area.add_child(_wallet_context)
+	_instincts = InstinctMap.new()
 	tree_area.add_child(_instincts)
 	_instincts.mount(get_node("/root/ProgressionService").get_behavior_nodes(0), _cards, _select)
 	_branches = BoxContainer.new()

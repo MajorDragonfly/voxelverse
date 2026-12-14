@@ -6,6 +6,7 @@ const RECOVERY_PER_SECOND: float = 15.0
 const RECOVERY_DELAY: float = 0.8
 
 const Text = preload("res://core/localization/ui_text.gd")
+const FriendCallSigns = preload("res://ui/friend_call_signs.gd")
 var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
 var _attacker := 0
 var _counter_left := 0.0
@@ -14,7 +15,7 @@ var _chain_left := 0.0
 var player: Node3D
 var stamina: float = MAX_STAMINA
 var recovery_delay: float = 0.0
-var _signs := preload("res://ui/friend_call_signs.gd").new()
+var _signs: FriendCallSigns
 var _target: Node
 var _hud: Control
 var _hud_timer: float = 0.0
@@ -30,6 +31,7 @@ func _ready() -> void:
 	player.died.connect(clear_outing)
 	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: clear_outing())
 	_hud = preload("res://ui/encounter_prompt.gd").new()
+	_signs = FriendCallSigns.new()
 	player.get_node("HUD").add_child(_signs)
 	echo_game.note_played.connect(_signs.call_at)
 	player.get_node("HUD").add_child(_hud)

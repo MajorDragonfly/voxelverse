@@ -27,6 +27,16 @@ func _run() -> void:
 		if failures.is_empty(): print("INSTINCT_RESTART_OK")
 		await _finish()
 		return
+	# Previews may discard a whole scene before _ready or deferred HUD setup.
+	# No Control may depend on that setup for its lifetime.
+	var orphan_count := Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)
+	for script in [
+		preload("res://ui/creature_inspection_hud.gd"),
+		preload("res://ui/behavior_skill_tree.gd"),
+		preload("res://creatures/behavior/player_behavior_controller.gd"),
+	]:
+		script.new().free()
+	_expect(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT) == orphan_count, "Unopened creature UI left orphan nodes")
 	state.start_world_with_seed(12345)
 	await process_frame
 	player = load("res://creatures/player/player.tscn").instantiate()

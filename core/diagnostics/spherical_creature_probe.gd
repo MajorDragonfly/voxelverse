@@ -12,7 +12,17 @@ func _run() -> void:
 	await _open(path)
 	if not _expect_world(): await _finish(); return
 	var scene: Node3D = tree.current_scene
-	await _until(func() -> bool: return scene.population.animals.size() >= 2, 25000)
+	# Terrain readiness can precede the first animal by many rendered frames.
+	# Software Forward+ may spend the entire headless budget compiling shaders.
+	# Observe regular streaming, without spawning actors or advancing it by hand.
+	var capture := "--capture" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless"
+	var started := Time.get_ticks_msec()
+	await _until(func() -> bool: return scene.population.animals.size() >= 2, 120000 if capture else 25000)
+	print("SPHERE_WILDLIFE ", JSON.stringify({"actors": scene.population.animals.size(), "wait_ms": Time.get_ticks_msec() - started}))
+	if scene.population.animals.is_empty():
+		_expect(false, "No wildlife streamed before the camera check.")
+		await _finish()
+		return
 	var player: CharacterBody3D = scene.player
 	var scanner: Node = player.get_node("CreatureScanner")
 	var progression: Node = tree.root.get_node("ProgressionService")

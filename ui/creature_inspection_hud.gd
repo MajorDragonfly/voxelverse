@@ -8,6 +8,7 @@ const ProgressStyle = preload("res://ui/progression_style.gd")
 const KeyHints = preload("res://core/input_preferences.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 const Reticle = preload("res://ui/discovery/scan_reticle.gd")
+const ScentGuide = preload("res://ui/discovery/scent_guide.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const METRIC_KEYS := {"health": "BP_METRIC_HEALTH", "speed": "BP_METRIC_SPEED", "attack": "BP_METRIC_ATTACK", "defense": "BP_METRIC_DEFENSE"}
 # Retained scene property for compatibility with existing player scenes.
@@ -21,7 +22,7 @@ var _diet_icon: TextureRect
 var _detail: Label
 var _controls: Label
 var _reticle: Control
-var _scents := preload("res://ui/discovery/scent_guide.gd").new()
+var _scents: ScentGuide
 var _scan_label: Label
 var _stats: Dictionary = {}
 var _metric_labels: Dictionary = {}
@@ -99,6 +100,7 @@ func _install() -> void:
 	_controls = Style.paragraph(box, "", 13)
 	_controls.add_theme_color_override("font_color", Design.MUTED)
 	_ignore_mouse(_panel)
+	_scents = ScentGuide.new()
 	_scents.mount(hud, _player)
 	_reticle = Reticle.new()
 	_reticle.name = "CreatureScanReticle"
