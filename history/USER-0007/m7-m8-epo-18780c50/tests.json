@@ -1,0 +1,264 @@
+{
+  "id": "M7-M8-EPO-01",
+  "pr": 323,
+  "base_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+  "depends_on": [
+    321,
+    322
+  ],
+  "source": {
+    "available": true,
+    "commit": "ee1e422cdad736d6580888e5f150f26094b8744a",
+    "tree": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "8285e3ae2335c0cd080c644e1e7447277476943fa60fcde2dcf967a864f81623",
+    "source_sha256": "2e33bed1feca46ebc0aeca6e0557aa9a33eaf3b583edc9bfd12a6bfb319b0cd1",
+    "complete": true,
+    "file_count": 10221,
+    "bytes": 923227425,
+    "bytes_hashed": 923227425,
+    "seconds": 2.1595
+  },
+  "final_checks": {
+    "command": "python3 -u tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --output <isolated> --tests epoch_research_test development_path_test modern_industry_smelting_test modern_energy_test far_simulation_test save_schema10_layout_test village_work_observation_test modern_industry_metal_tool_test",
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "source": {
+      "available": true,
+      "commit": "ee1e422cdad736d6580888e5f150f26094b8744a",
+      "tree": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "8285e3ae2335c0cd080c644e1e7447277476943fa60fcde2dcf967a864f81623",
+      "source_sha256": "2e33bed1feca46ebc0aeca6e0557aa9a33eaf3b583edc9bfd12a6bfb319b0cd1",
+      "complete": true,
+      "file_count": 10221,
+      "bytes": 923227425,
+      "bytes_hashed": 923227425,
+      "seconds": 2.1595
+    },
+    "passed": true,
+    "selected_tests": [
+      "epoch_research_test",
+      "development_path_test",
+      "modern_industry_smelting_test",
+      "modern_energy_test",
+      "far_simulation_test",
+      "save_schema10_layout_test",
+      "village_work_observation_test",
+      "modern_industry_metal_tool_test"
+    ],
+    "checks": [
+      {
+        "name": "source_contracts",
+        "passed": true,
+        "kind": "source_contract",
+        "seconds": 0.216,
+        "exit_code": 0
+      },
+      {
+        "name": "import",
+        "passed": true,
+        "kind": "editor_import",
+        "seconds": 8.592,
+        "exit_code": 0
+      },
+      {
+        "name": "art_sources",
+        "passed": true,
+        "kind": "source_contract",
+        "seconds": 7.397,
+        "exit_code": 0
+      },
+      {
+        "name": "epoch_research_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 9.357,
+        "exit_code": 0
+      },
+      {
+        "name": "development_path_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 9.055,
+        "exit_code": 0
+      },
+      {
+        "name": "modern_industry_smelting_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 7.393,
+        "exit_code": 0
+      },
+      {
+        "name": "modern_energy_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 7.768,
+        "exit_code": 0
+      },
+      {
+        "name": "far_simulation_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 5.95,
+        "exit_code": 0
+      },
+      {
+        "name": "save_schema10_layout_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 2.73,
+        "exit_code": 0
+      },
+      {
+        "name": "village_work_observation_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 3.288,
+        "exit_code": 0
+      },
+      {
+        "name": "modern_industry_metal_tool_test",
+        "passed": true,
+        "kind": "headless_godot",
+        "seconds": 6.909,
+        "exit_code": 0
+      },
+      {
+        "name": "source_integrity",
+        "passed": true,
+        "kind": "source_provenance",
+        "status": "stable",
+        "reusable_source": true
+      }
+    ],
+    "epoch_case": "EPOCH_RESEARCH_PASSED 62, including a separate cold process with the wind-powered remote batch at 9.59999 and 9.6 seconds and a frozen clock."
+  },
+  "earlier_results": [
+    {
+      "file": "direct.json",
+      "commit": "18780c5010e14c1b52fa5ae3c17fb88905440e84",
+      "tests": 21
+    },
+    {
+      "file": "backup-and-consumers.json",
+      "commit": "3605f13f69619353ba184a306993693c98b1913d",
+      "tests": 9,
+      "backup_tests": 39
+    }
+  ],
+  "unique_godot_cases_in_series": 28,
+  "native": {
+    "source_tree": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
+    "local_commit_at_start": "fe7ba1a876c1ef5d1ea3561aa0df69b1fcf117f1",
+    "verified_remote_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
+    "display": "Godot 4.6.3, X11/Xvfb 1600 × 900 on Linux x86_64, OpenGL Compatibility, Mesa 25.0.7 llvmpipe. Isolated XDG directories. On-demand rendering for captures only.",
+    "command": "godot --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script <probes>/sphere_ui.gd -- --capture-dir <images>",
+    "scope": "Mittelalterlicher Teststand mit vorbereiteten Vorräten und Nachweisen. Die aktive Kugelwelt, drei Bewohner der Ursprungssiedlung, K, Mausklicks im Buch und Bestätigungsfenster, Wiederaufnahme und der abschließende Schreibvorgang sind echt. Keine Messung der Bildrate. Beim ersten Laden meldete ein Weg in der Testaufstellung eine Blockade. Kein vollständiger Navigations- oder Langzeittest.",
+    "photos": [
+      "06-Forschung-in-der-Welt.png",
+      "07-Epochenwechsel.png",
+      "08-Neuzeit.png",
+      "09-Siedlung.png"
+    ],
+    "run": [
+      "SCENE SphericalCampaign 2 3 ready true Weg blockiert · der Auftrag bleibt erhalten; neue Wege werden geprüft. focus ",
+      "K true paused true",
+      "RESEARCH Forschungsziele   5 / 5 Im Mittelalter kannst du beide Wege vergleichen. Erst beim Aufstieg legst du dich fest.",
+      "REQUIREMENTS []",
+      "SAVED 06-Forschung-in-der-Welt",
+      "SAVED 07-Epochenwechsel",
+      "CONFIRMED 3 power  false",
+      "SAVED 08-Neuzeit",
+      "AFTER true 3 true Dauerauftrag mit Transport zum gemeinsamen Lager. Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall.",
+      "SAVED 09-Siedlung",
+      "FINAL 3 power ",
+      "LIVE_EPOCH_PASSED"
+    ]
+  },
+  "far_production": {
+    "description": "Diagnostic with isolated copies of both saved specializations. No output before work or while the clock is frozen. A fractional final step initially missed its output until the next tick. The corrected smelter code was rechecked with both approaches.",
+    "command": "godot --headless --path . --script <probes>/far_focus.gd",
+    "run": [
+      "FAR mining ore work 1.5625 seconds 0.0 ore 0.0 metal 0.0 iterations 4",
+      "FAR mining smelt work 0.0 seconds 12.0 ore -12.0 metal 6.0 iterations 48",
+      "FAR power ore work 1.25 seconds 0.0 ore 0.0 metal 0.0 iterations 4",
+      "FAR power smelt work 0.0 seconds 9.59999999999999 ore -12.0 metal 6.0 iterations 39",
+      "FAR_FOCUS_OK",
+      "EPOCH_RESEARCH_PASSED 18"
+    ]
+  },
+  "save_transition": {
+    "from_tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+    "to_tree": "67de87bd8d01f766fb909a28415eea43ea425dbc",
+    "command": "godot --headless --path <old project, then current project> --script <probes>/old_guard.gd",
+    "setup": "A phase-2 test fixture is loaded with envelope 10 and saved by the actual previous writer. It refuses to open or overwrite an envelope 11 with a valid version 10 fallback. Current writer opens the earlier snapshot, preserves its exact original and writes version 11.",
+    "old": [
+      "GENUINE PREDECESSOR WRITER 10 PHASE 2",
+      "OLDER READER BLOCKED AND BOTH BYTE STREAMS RETAINED true"
+    ],
+    "current": [
+      "READ VERSION 10.0 WROTE 11.0 PHASE 2 ORIGINAL BACKUP true CAMPAIGN AND VILLAGES true"
+    ]
+  },
+  "sphere_reload": {
+    "source": "18780c5010e14c1b52fa5ae3c17fb88905440e84",
+    "first": [
+      "SCENE SphericalCampaign 2 3 ready true Weg blockiert · der Auftrag bleibt erhalten; neue Wege werden geprüft. focus ",
+      "K true paused true",
+      "CONFIRMED 3 mining  false",
+      "FINAL 3 mining ",
+      "LIVE_EPOCH_PASSED"
+    ],
+    "restart": [
+      "SCENE SphericalCampaign 3 3 ready true Die Bewohner setzen ihre Aufträge fort. focus mining",
+      "K true paused true",
+      "FINAL 3 mining ",
+      "LIVE_EPOCH_PASSED"
+    ]
+  },
+  "backup": {
+    "tree": "4e3d302cff8989424ead326f0e703f7591badd5c",
+    "script": "tools/region_backup.py export --slot <slot_zeit.json> --regions-dir <regions/blobs> --output <fresh userdir> && tools/region_backup.py verify <fresh userdir>",
+    "slot_bytes_equal_before_restart": true,
+    "export": {
+      "ok": true,
+      "snapshots": 8,
+      "roots": 6,
+      "verified_blobs": 806,
+      "copied_blobs": 227,
+      "copied_bytes": 1343703,
+      "peak_pending": 26,
+      "peak_blob_bytes": 42241,
+      "place_records": 0,
+      "index_reads": 0,
+      "peak_index_pages": 0
+    },
+    "verified": {
+      "ok": true,
+      "snapshots": 8,
+      "roots": 6,
+      "verified_blobs": 806,
+      "copied_blobs": 0,
+      "copied_bytes": 0,
+      "peak_pending": 26,
+      "peak_blob_bytes": 42241,
+      "place_records": 0,
+      "index_reads": 0,
+      "peak_index_pages": 0
+    },
+    "fresh_world": [
+      "SCENE SphericalCampaign 3 3 ready true Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge. focus mining",
+      "K true paused true",
+      "FINAL 3 mining ",
+      "LIVE_EPOCH_PASSED"
+    ]
+  },
+  "repro": [
+    "Only use separate disposable XDG_DATA_HOME, XDG_CONFIG_HOME, XDG_CACHE_HOME for every probe or explicitly paired series. Keep the scripts outside the project. These tests write and replace isolated fixtures.",
+    "Run Godot 4.6.3 with --headless --path . --script <probes>/stage_world.gd. Preserve copies of the resulting saves/slot_zeit.json before the transition and saves/slot_neu.json after it. Use the first unmodified medieval save for native testing in a fresh profile.",
+    "In the initial world profile run live_epoch.gd, then again with -- --reload. Export and verify the resulting slot and regional store, then run the same reload within the restored profile.",
+    "For old_guard.gd stage the initial medieval fixture as before.json and the new one as later.json. Use the same isolated data root for both checkouts. For far_focus.gd copy epoch-mining.json to mining.json and slot_neu.json to power.json in another test profile."
+  ],
+  "scope": "Gezielte lokale Prüfungen. Die gemeinsame CI mit allen 327 Fällen, regulären Starts und Exporten sowie die Abnahme auf dem Referenz-PC sind separat."
+}

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 545,
+  "revision": 546,
   "paused": false,
-  "intake_since_utc": "2026-12-14T05:29:42.811Z",
+  "intake_since_utc": "2026-12-14T05:59:59.305Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-m8-epochenpfad-20261213",
       "basis_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
       "head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
       "pr": 323,
-      "checkpoint": "9 weitere Godot-Fälle und 39 Backup-Tests auf 3605f13f bestanden. Neuzeit aus geprüfter Sicherung auf der Kugel wieder gestartet. Grenzfehler bei 9,6 s im Fernbetrieb behoben. Zusatztest auf ee1e422c prüft frühe, genaue und wiederholte Abrechnung. Erstöffnung des Bestätigungsfensters korrigiert.",
+      "checkpoint": "Flussregion #320 auf main 0489bb2a übernommen. Flussrat #321, Bauwerkstatt #322 und Epochenpfad #323 bauen aufeinander auf. #323 auf ee1e422c verbindet Stamm, gemeinsame Antike/Mittelalter und Einstieg in die Neuzeit mit zwei bestätigten Übergängen und dauerhaftem Industrieschwerpunkt. In der Testreihe 28 verschiedene Godot-Fälle und 39 Backup-Fälle bestanden. Acht gezielte Godot-Fälle und der Klickpfad in der Kugelwelt auf dem letzten Stand erfolgreich. Vollständige CI und Referenz-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T05:59:36.386Z",
+      "updated_at": "2026-12-14T06:02:20.331Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Abschlussprüfung des Epochenwechsels und der Zeitgrenze. Aktuelle CI in der Reihenfolge #321, #322, #323 integrieren.",
+      "next_step": "Zuerst #321 auf main 0489bb2a anhand des tatsächlichen Stands prüfen. Nach erfolgreicher Übernahme #322 und dann #323 ohne Force mit dem jeweils neuen main abgleichen. Jeweils vier aktuelle Pflichtprüfungen, aktuellen Merge-Tree, Review-Threads und Abhängigkeiten prüfen. Den früheren Wiederaufbaufehler auf #322 beobachten. Keine Gesamtfreigabe durch lokale Teiltests. Danach M8 gemäß Roadmap fortsetzen, insbesondere die reguläre Kette ohne vorbereitete Wirtschaft und die Weltmachtsysteme.",
       "stage_test_case": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "stage_testcase": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "common_integration": {
@@ -7375,7 +7375,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-14T05:59:24.231Z",
+      "checks_observed_at": "2026-12-14T06:00:47.596Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -7389,8 +7389,8 @@
         "snapshot": "M8-ORTE-01-20261213T2043",
         "tree_sha": "36b7face670c84a5e5c19d26fd22d4f0a4406d95",
         "local_commit": "bf760c727fadb91d45084b7559846c83cc252a52",
-        "checkpoint": "Aktuellen Hauptzweig nach #319 konfliktfrei in #320 integriert. Baum entspricht exakt der bereits geprüften Kombination. Neue Pflichtprüfungen abwarten.",
-        "next_step": "Vier Pflichtprüfungen und Reviews für den mit #319 aktualisierten Stand prüfen, danach mit erwartetem Head übernehmen und main verifizieren.",
+        "checkpoint": "PR #320 mit 64 erfolgreichen Prüfungen auf main übernommen. Hauptzweig und resultierender Tree geprüft.",
+        "next_step": "Mit der Folgeintegration von #321 weiterarbeiten.",
         "combined_test": {
           "parents": [
             "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
@@ -7642,14 +7642,14 @@
         "scope": "Uferbund, Warenübergabe und Abkommen, Stammesmenü, Marktmodell, Sprachkatalog und Tests. Gestapelt auf #319. #320 bleibt eigener Auftragsteil.",
         "acceptance": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
         "snapshot": "M8-RAT-01-20261213T2128",
-        "updated_at": "2026-12-14T05:33:44.866Z",
+        "updated_at": "2026-12-14T06:02:20.331Z",
         "phase": "waiting_ci",
-        "checkpoint": "PR #321 offen gegen main nach #319, fünf Endprüfungen plus kombinierter Atlas erfolgreich. CI von #320 und #321 noch abzuwarten.",
+        "checkpoint": "PR #321 auf main nach #320 aktualisiert. Aktueller Head 3d82d214, gemeinsamer Tree 43f52b83. Prüfungen laufen.",
         "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
         "tree_sha": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
         "local_commit": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
         "previous_basis_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
-        "next_step": "Vier Pflichtprüfungen, Basis und Reviews zuerst für #320 klären, nach dessen Integration #321 konfliktfrei auf main aktualisieren und neu prüfen.",
+        "next_step": "Am aktuellen Head alle vier Pflichtprüfungen und Reviews, aktuellen Hauptzweig sowie Merge-Tree prüfen. Nach Freigabe vor #322 und #323 übernehmen.",
         "evidence_path": "history/USER-0007/m8-rat-e7131aac",
         "previous_head_sha": "2315737d5bdbe69640af61ab0506ffc656ee2421",
         "previous_tree_sha": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
@@ -7703,7 +7703,7 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210530"
         ],
-        "checks_observed_at": "2026-12-14T05:54:14.641Z",
+        "checks_observed_at": "2026-12-14T06:00:47.263Z",
         "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/endstand.json",
         "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/Uferbund.png",
         "combined_map": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
@@ -7736,7 +7736,7 @@
         "status": "waiting_ci",
         "checkpoint": "Auf #321 aktualisiert. Der identische gemeinsame Tree 29bca484 hat die fünf gezielten Tests einschließlich Wiederaufbau und Körperwechsel bestanden. Der Fehler des Einzelstands wurde nicht reproduziert. CI läuft.",
         "next_step": "Nach #321 main ohne Force nachziehen und aktuelle Prüfungen, Reviews und Tree für #322 verifizieren.",
-        "updated_at": "2026-12-14T05:49:18.557Z",
+        "updated_at": "2026-12-14T06:02:20.331Z",
         "tree_sha": "29bca484106f575f4eaae06ce3600e7f716ec19e",
         "local_commit": "6acfa27b498bebe6bed55be35a70a8b8b0352c47",
         "evidence_path": "history/USER-0007/m7-bau-5bd59845/tests.json",
@@ -7748,14 +7748,6 @@
             "base": "0489bb2a62e48ab57793370c8929240917943907",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": 49220382031,
-            "name": "Desktop export validation",
-            "head": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
-            "base": "0489bb2a62e48ab57793370c8929240917943907",
-            "status": "queued",
-            "conclusion": null
           },
           {
             "id": 49220381926,
@@ -7772,15 +7764,23 @@
             "base": "0489bb2a62e48ab57793370c8929240917943907",
             "status": "queued",
             "conclusion": null
+          },
+          {
+            "id": 49220382031,
+            "name": "Desktop export validation",
+            "head": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+            "base": "0489bb2a62e48ab57793370c8929240917943907",
+            "status": "in_progress",
+            "conclusion": null
           }
         ],
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381933",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220382031",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381926",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381861"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381861",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220382031"
         ],
-        "checks_observed_at": "2026-12-14T05:54:14.501Z",
+        "checks_observed_at": "2026-12-14T06:00:48.087Z",
         "pr": 322,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/322",
         "phase": "Gebäude vor Epochenfortschritt",
@@ -7855,9 +7855,9 @@
         "branch": "feature/m7-m8-epochenpfad-20261213",
         "basis_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
         "head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
-        "updated_at": "2026-12-14T05:59:36.386Z",
-        "status": "in_progress",
-        "checkpoint": "9 weitere Godot-Fälle und 39 Backup-Tests auf 3605f13f bestanden. Neuzeit aus geprüfter Sicherung auf der Kugel wieder gestartet. Grenzfehler bei 9,6 s im Fernbetrieb behoben. Zusatztest auf ee1e422c prüft frühe, genaue und wiederholte Abrechnung. Erstöffnung des Bestätigungsfensters korrigiert.",
+        "updated_at": "2026-12-14T06:02:20.331Z",
+        "status": "waiting_ci",
+        "checkpoint": "Flussregion #320 auf main 0489bb2a übernommen. Flussrat #321, Bauwerkstatt #322 und Epochenpfad #323 bauen aufeinander auf. #323 auf ee1e422c verbindet Stamm, gemeinsame Antike/Mittelalter und Einstieg in die Neuzeit mit zwei bestätigten Übergängen und dauerhaftem Industrieschwerpunkt. In der Testreihe 28 verschiedene Godot-Fälle und 39 Backup-Fälle bestanden. Acht gezielte Godot-Fälle und der Klickpfad in der Kugelwelt auf dem letzten Stand erfolgreich. Vollständige CI und Referenz-PC offen.",
         "tree_sha": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
         "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
         "integration_dependencies": [
@@ -7905,7 +7905,7 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49223490009",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49223490055"
         ],
-        "checks_observed_at": "2026-12-14T05:59:24.231Z",
+        "checks_observed_at": "2026-12-14T06:00:47.596Z",
         "candidate_tree": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
         "pr": 323,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/323",
@@ -7934,9 +7934,21 @@
           "creature_behavior_gameplay_test"
         ],
         "validation_command": "python3 -u tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --output <isolated> --tests epoch_research_test development_path_test modern_industry_smelting_test modern_energy_test far_simulation_test save_schema10_layout_test village_work_observation_test modern_industry_metal_tool_test",
-        "next_step": "Abschlussprüfung des Epochenwechsels und der Zeitgrenze. Aktuelle CI in der Reihenfolge #321, #322, #323 integrieren.",
+        "next_step": "Zuerst #321 auf main 0489bb2a anhand des tatsächlichen Stands prüfen. Nach erfolgreicher Übernahme #322 und dann #323 ohne Force mit dem jeweils neuen main abgleichen. Jeweils vier aktuelle Pflichtprüfungen, aktuellen Merge-Tree, Review-Threads und Abhängigkeiten prüfen. Den früheren Wiederaufbaufehler auf #322 beobachten. Keine Gesamtfreigabe durch lokale Teiltests. Danach M8 gemäß Roadmap fortsetzen, insbesondere die reguläre Kette ohne vorbereitete Wirtschaft und die Weltmachtsysteme.",
         "research_view": "https://github.com/MajorDragonfly/voxelverse/blob/859553615331e6bde26f4bde67ce855683ade9bb/history/USER-0007/m7-m8-epo-18780c50/03-Neuzeit.png",
-        "confirmation": "https://github.com/MajorDragonfly/voxelverse/blob/859553615331e6bde26f4bde67ce855683ade9bb/history/USER-0007/m7-m8-epo-18780c50/04-Bestaetigung.png"
+        "confirmation": "https://github.com/MajorDragonfly/voxelverse/blob/859553615331e6bde26f4bde67ce855683ade9bb/history/USER-0007/m7-m8-epo-18780c50/04-Bestaetigung.png",
+        "final_tests": [
+          "epoch_research_test",
+          "development_path_test",
+          "modern_industry_smelting_test",
+          "modern_energy_test",
+          "far_simulation_test",
+          "save_schema10_layout_test",
+          "village_work_observation_test",
+          "modern_industry_metal_tool_test"
+        ],
+        "local_commit": "fe7ba1a876c1ef5d1ea3561aa0df69b1fcf117f1",
+        "limits": "Zwei vorbereitete eigene Siedlungen, echte Oberfläche und Kugellaufzeit. Ein Weg meldete beim Laden vorübergehend eine Blockade. Kein kompletter Durchlauf von der Kreatur oder Ziel-PC-Test. Gemeinsame Antike/Mittelalter wie bisher. Die Neuzeit umfasst Industrie und regionale Zusammenarbeit. Spätere Zeitalter bleiben gesperrt."
       },
       "tree_sha": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
@@ -7992,19 +8004,19 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "epo-weiter-20261214-fo435ct0z6",
     "last_handoff_at": "2026-12-13T22:40:21.545Z",
-    "updated_at": "2026-12-14T05:59:36.386Z",
+    "updated_at": "2026-12-14T06:02:20.331Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-13T22:46:38.923Z",
+      "started": "2026-12-14T05:59:59.305Z",
       "pages": 1,
-      "changed": 3,
-      "eligible": 1
+      "changed": 1,
+      "eligible": 0
     },
     "handoff": {
       "at": "2026-12-13T22:40:21.545Z",
@@ -8105,7 +8117,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T05:59:36.386Z",
+  "updated_at": "2026-12-14T06:02:20.331Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
