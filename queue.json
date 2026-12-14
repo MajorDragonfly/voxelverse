@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 541,
+  "revision": 542,
   "paused": false,
   "intake_since_utc": "2026-12-14T05:29:42.811Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
       "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
       "pr": null,
-      "checkpoint": "Epochenpfad auf 5009fabd wiederaufgenommen. #320 und #321 erfolgreich geprüft. #322 Zusatzprüfung Bauplatz gesondert untersuchen.",
+      "checkpoint": "Regionskarte #320 mit 64/64 integriert. #321 auf 0489bb2 aktualisiert. Kombinierte Bauwerkstatt im Prüflauf. Epochenpfad in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-14T05:30:20.406Z",
+      "updated_at": "2026-12-14T05:33:44.866Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Geprüfte Vorgänger in Reihenfolge verbinden. Fortschritt und bestätigten Übergang der bestehenden Zivilisation implementieren.",
+      "next_step": "Neuzeit für bestehende Siedlungen mit erfüllten Voraussetzungen, bestätigter Übernahme, geschützten Saves und Produktionsvorteil verbinden.",
       "stage_test_case": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "stage_testcase": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "common_integration": {
@@ -7378,14 +7378,14 @@
       "checks_observed_at": "2026-12-13T22:40:21.545Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
-        "status": "waiting_ci",
+        "status": "done",
         "goal": "Regionale Orte und Verwaltung über die Weltkarte mit sichtbaren Versorgungs- und Handelsverbindungen.",
         "acceptance": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
         "scope": "Weltkarte und Geländeabtastung für die Region, Übergaben im Stammesmenü, gemeinsame bestehende Gründungsabstände, Lokalisierung, Prüfzuordnung und Spieltest.",
         "branch": "feature/m8-orte-und-handel-20261213",
         "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
         "head_sha": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
-        "updated_at": "2026-12-13T22:04:23.392Z",
+        "updated_at": "2026-12-14T05:33:44.866Z",
         "snapshot": "M8-ORTE-01-20261213T2043",
         "tree_sha": "36b7face670c84a5e5c19d26fd22d4f0a4406d95",
         "local_commit": "bf760c727fadb91d45084b7559846c83cc252a52",
@@ -7575,7 +7575,51 @@
           "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
         },
         "previous_head_sha": "004b4e1e9b690836f543afca23138c49580c7920",
-        "godot_retry": "Der Contracts-Job 151255083666 endete durch das 3-Minuten-Limit. Nur fehlgeschlagene Jobs des Laufs 49168024300 erneut gestartet. Contracts erfolgreich, Folgeprüfungen laufen."
+        "godot_retry": "Der Contracts-Job 151255083666 endete durch das 3-Minuten-Limit. Nur fehlgeschlagene Jobs des Laufs 49168024300 erneut gestartet. Contracts erfolgreich, Folgeprüfungen laufen.",
+        "merge_sha": "0489bb2a62e48ab57793370c8929240917943907",
+        "verified_integration": {
+          "n": 320,
+          "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+          "base": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+          "sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+          "ms": "26c49d47220b3712ca75549dd7c9e2cc6597a5f3",
+          "tree": "36b7face670c84a5e5c19d26fd22d4f0a4406d95",
+          "count": 64,
+          "done": 64,
+          "gates": [
+            [
+              151277103979,
+              "success",
+              "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024300/job/151277103979"
+            ],
+            [
+              151270689390,
+              "success",
+              "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024317/job/151270689390"
+            ],
+            [
+              151260372746,
+              "success",
+              "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024275/job/151260372746"
+            ],
+            [
+              151252007695,
+              "success",
+              "https://github.com/MajorDragonfly/voxelverse/actions/runs/49168024552/job/151252007695"
+            ]
+          ],
+          "failed": [],
+          "ok": {
+            "pr": true,
+            "tree": true,
+            "main": true,
+            "reviews": true,
+            "checks": true
+          },
+          "merge": "0489bb2a62e48ab57793370c8929240917943907",
+          "verified": true,
+          "at": "2026-12-14T05:31:21.274Z"
+        }
       },
       "previous_stage_validation": {
         "id": "M8-ORTE-01",
@@ -7592,17 +7636,17 @@
         "id": "M8-RAT-01",
         "status": "waiting_ci",
         "branch": "feature/m8-flussrat-handelsbund-20261213",
-        "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "head_sha": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+        "basis_sha": "0489bb2a62e48ab57793370c8929240917943907",
+        "head_sha": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
         "goal": "Rat am Fluss. Bilaterale Lieferaufträge mit geschützten Vorräten, handelnden Bewohnern, Bund nach Gegenseitigkeit und sichtbaren Zeichen am Markt.",
         "scope": "Uferbund, Warenübergabe und Abkommen, Stammesmenü, Marktmodell, Sprachkatalog und Tests. Gestapelt auf #319. #320 bleibt eigener Auftragsteil.",
         "acceptance": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
         "snapshot": "M8-RAT-01-20261213T2128",
-        "updated_at": "2026-12-13T22:04:23.392Z",
+        "updated_at": "2026-12-14T05:33:44.866Z",
         "phase": "waiting_ci",
         "checkpoint": "PR #321 offen gegen main nach #319, fünf Endprüfungen plus kombinierter Atlas erfolgreich. CI von #320 und #321 noch abzuwarten.",
         "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "tree_sha": "3cfee59c5face43543055e8184f80f705ffd879c",
+        "tree_sha": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
         "local_commit": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
         "previous_basis_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
         "next_step": "Vier Pflichtprüfungen, Basis und Reviews zuerst für #320 klären, nach dessen Integration #321 konfliktfrei auf main aktualisieren und neu prüfen.",
@@ -7663,7 +7707,17 @@
         "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/endstand.json",
         "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/Uferbund.png",
         "combined_map": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
-        "acceptance_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png"
+        "acceptance_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
+        "integrated_source": {
+          "head": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
+          "tree": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
+          "local": "077a38ee9834c471220e840d8538123bddbc5787",
+          "branch": "feature/m8-flussrat-handelsbund-20261213",
+          "parent": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
+          "extraParents": [
+            "0489bb2a62e48ab57793370c8929240917943907"
+          ]
+        }
       },
       "building_workshop": {
         "id": "M7-BAU-01",
@@ -7764,7 +7818,12 @@
           ]
         },
         "combined_evidence_path": "history/USER-0007/m7-bau-5bd59845/combined.json",
-        "limits": "Verwendung im Editor und Designregister. Keine Zuweisung an reale begehbare Dorfhäuser oder Produktionsaufträge. Die Mindestteile werden auf Vorhandensein geprüft."
+        "limits": "Verwendung im Editor und Designregister. Keine Zuweisung an reale begehbare Dorfhäuser oder Produktionsaufträge. Die Mindestteile werden auf Vorhandensein geprüft.",
+        "ci_diagnosis": {
+          "job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563919/job/151269754890",
+          "reason": "Wiederaufbau nach realer Rücklieferung abgelehnt. Wiederholung auf dem gemeinsamen Stand mit Region und Rat.",
+          "gates_passed": true
+        }
       },
       "epoch_path": {
         "id": "M7-M8-EPO-01",
@@ -7943,7 +8002,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T05:30:20.406Z",
+  "updated_at": "2026-12-14T05:33:44.866Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
