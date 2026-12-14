@@ -397,6 +397,9 @@ func refresh(refresh_development: bool = true) -> void:
 	var definitions: Array[Dictionary] = progression.get_behavior_nodes(_view_phase)
 	_tree_heading.text = Text.text("SKILLS_OPEN_PATH") if _view_phase == 0 else Text.text("SKILLS_TRIBE_PATH") if _view_phase == 1 else Presentation.phase_name(_view_phase) + Text.text("SKILLS_FUTURE_PATH")
 	_wallet_context.text = Text.text("SKILLS_ERA_PLANNED") if definitions.is_empty() else Text.text("SKILLS_COMBINE")
+	if _view_phase in [2, 3]:
+		_tree_heading.text = Presentation.phase_name(_view_phase)
+		_wallet_context.text = Text.text("EPOCH_OPEN_RESEARCH")
 	_wallet_context.tooltip_text = Text.text("SKILLS_WALLET_CONTEXT") % Presentation.phase_name(_view_phase)
 	if _view_phase > 0: _wallet_context.tooltip_text += Text.text("SKILLS_OLD_POINTS")
 	_availability.visible = _view_phase == 0

@@ -47,7 +47,7 @@ func _ready() -> void:
 	set_process(false)
 
 func open() -> void:
-	if _owns_pause or not controller.is_active() or controller._state.current_phase != 2: return
+	if _owns_pause or not controller.is_active() or controller._state.current_phase not in [2, 3]: return
 	_origin = controller.village()
 	_partner = controller.neighbors.data()
 	_campaign = controller._state.campaign.data
@@ -66,7 +66,7 @@ func open() -> void:
 	set_process(true)
 
 func _current() -> bool:
-	return is_instance_valid(controller) and controller.has_loaded_village() and controller._state.current_phase == 2 \
+	return is_instance_valid(controller) and controller.has_loaded_village() and controller._state.current_phase in [2, 3] \
 		and is_same(_campaign, controller._state.campaign.data) and is_same(_origin, controller.village()) \
 		and is_same(_partner, controller.neighbors.data()) and Barter.signed(_partner)
 

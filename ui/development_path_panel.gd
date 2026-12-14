@@ -1,6 +1,7 @@
 extends VBoxContainer
 
-## Read-only chapter browser. Progress, blockers and saves remain with ProgressionService.
+## Chapters read live evidence. The active village and SaveGameService authorize changes.
+const Research = preload("res://ui/epoch_research.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Symbols = preload("res://ui/catalog/development_symbols.gd")
 const Style = preload("res://ui/progression_style.gd")
@@ -37,8 +38,10 @@ var _future_heading: Label
 var _selected: String = "creature"
 var _initialized_selection: bool = false
 var _epoch_dialog: ConfirmationDialog
+var _epoch_shade: CanvasLayer
 var _epoch_controller: Node
 var _epoch_token: String = ""
+var _epoch_target: int = 0
 var _epoch_dialog_open: bool = false
 var _epoch_was_paused: bool = false
 
@@ -131,23 +134,42 @@ func _ready() -> void:
 			detail.move_child(_goals_toggle, 3)
 			detail.move_child(_goals, 4)
 		if stage_id in ["medieval", "modern"]:
-			var goals := Style.label("", 13, Style.MUTED)
-			detail.add_child(goals)
+			var target := 2 if stage_id == "medieval" else 3
+			var research := Research.new()
+			research.setup(target)
+			detail.add_child(research)
+			research.focus_selected.connect(_focus_selected)
 			var action := Style.button("")
 			action.disabled = true
-			if stage_id == "medieval": action.pressed.connect(_open_epoch_confirmation)
+			action.pressed.connect(_open_epoch_confirmation.bind(target))
 			action.custom_minimum_size.y = 38
 			action.add_theme_font_size_override("font_size", 13)
 			detail.add_child(action)
-			_epochs[2 if stage_id == "medieval" else 3] = {
-				"title": title, "goals": goals, "action": action}
+			var toggle := Style.button("")
+			toggle.toggle_mode = true
+			toggle.custom_minimum_size.y = 34
+			toggle.add_theme_font_size_override("font_size", 13)
+			detail.add_child(toggle)
+			var goals := Style.label("", 13, Style.MUTED)
+			detail.add_child(goals)
+			goals.visible = false
+			toggle.toggled.connect(func(expanded: bool) -> void: goals.visible = expanded)
+			_epochs[target] = {"title": title, "goals": goals, "action": action,
+				"research": research, "toggle": toggle, "available": false}
 	get_viewport().size_changed.connect(_layout)
 	var epoch_state: Node = get_node("/root/GameState")
 	epoch_state.phase_changed.connect(func(_phase: int) -> void: _close_epoch_confirmation())
 	epoch_state.world_seed_changed.connect(func(_seed: int) -> void: _close_epoch_confirmation())
 	epoch_state.planet_changed.connect(func(_system: int, _index: int, _seed: int) -> void: _close_epoch_confirmation())
-	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: _close_epoch_confirmation())
+	get_node("/root/SaveGameService").game_loaded.connect(_reset_epoch_selection)
 	_layout()
+	refresh()
+
+
+func _reset_epoch_selection(_path: String) -> void:
+	_close_epoch_confirmation()
+	_initialized_selection = false
+	_epochs[3].research.selected_focus = ""
 	refresh()
 
 
@@ -173,7 +195,7 @@ func refresh() -> void:
 		return
 	var data: Dictionary = get_node("/root/ProgressionService").get_development_path()
 	var phase: int = int(data["current_phase"])
-	if _epoch_dialog_open and phase != 1: _close_epoch_confirmation()
+	if _epoch_dialog_open and phase != _epoch_target - 1: _close_epoch_confirmation()
 	var current_stage: String = str(data["current_stage"])
 	if not _initialized_selection:
 		_selected = current_stage
@@ -191,16 +213,20 @@ func refresh() -> void:
 			status_key = "SKILLS_LOCKED"
 		var title := Text.text(title_key)
 		var status := Text.text(status_key)
-		var future: bool = stage_id in ["medieval", "modern", "space"] and not (stage_id == "medieval" and phase >= 2)
-		# Keep the chapter name and state readable in separate compact lines.
-		# A preview remains browsable, but none of the unfinished eras is playable.
+		var stage_number: int = CHAPTERS.find(stage_id) - 1
+		if stage_id in ["tribe", "medieval", "modern"] and phase > stage_number: status = Text.text("PATH_PAST")
+		var future := stage_id == "space" or (stage_id in ["medieval", "modern"] and phase < stage_number)
+		if stage_id in ["medieval", "modern"] and phase + 1 == stage_number:
+			var ready: bool = data.epochs[stage_number - 2].available
+			status = Text.text("EPOCH_READY" if ready else "EPOCH_DEVELOPING")
+			future = false
 		_chapter_buttons[stage_id].text = title + "\n" + (Text.text("SKILLS_LOCKED") if future else status)
 		_chapter_buttons[stage_id].tooltip_text = title + " · " + status
 		labels["title"].text = title
 		labels["status"].text = Text.text("SKILLS_LOCKED") + " · " + status if future else status
 		labels["control"].text = Text.text("PATH_" + stage_id.to_upper() + "_CONTROL")
 		labels["description"].text = Text.text("PATH_" + stage_id.to_upper() + "_DETAIL")
-		var reached: bool = stage_id == "creature" or stage_id == "nest_group" and data["home"]["status"] == "saved" or stage_id == "tribe" and phase >= 1
+		var reached: bool = stage_id == "creature" or stage_id == "nest_group" and data["home"]["status"] == "saved" or stage_id in ["tribe", "medieval", "modern"] and phase >= stage_number
 		labels["icon"].texture = Symbols.texture(stage_id, reached)
 		_chapter_buttons[stage_id].icon = Symbols.texture(stage_id, reached)
 		labels["status"].add_theme_color_override("font_color", Design.SOCIAL if stage_id == current_stage else Design.MUTED)
@@ -248,10 +274,20 @@ func refresh() -> void:
 				controls["goals"].text += "\n   " + Text.format_text("PATH_PROGRESS_SETTLEMENTS", {"ready": int(progress.get("ready", 0)), "required": int(progress.get("required", 2))})
 			elif requirement["id"] == "trade" and not progress.is_empty():
 				controls["goals"].text += "\n   " + Text.format_text("PATH_PROGRESS_TRADE", {"delivered": int(progress.get("delivered", 0)), "required": int(progress.get("required", 30))})
-		var playable: bool = target == 2 and bool(epoch.get("implemented", false))
-		controls["action"].text = Text.text("EPOCH_MEDIEVAL_ACTIVE" if phase >= 2 else "EPOCH_MEDIEVAL_ENTER") if playable else Text.text("PATH_LOCKED_ACTION")
-		controls["action"].tooltip_text = "\n".join(epoch.get("blockers", [])) if playable and not epoch.get("available", false) else Text.text("EPOCH_MEDIEVAL_CONFIRM_DETAIL") if playable else Text.text("PATH_FUTURE_BLOCKED")
-		controls["action"].disabled = not playable or not bool(epoch.get("available", false)) or phase != 1
+		controls.available = bool(epoch.available)
+		controls.toggle.text = Text.text("EPOCH_DETAILS")
+		controls.research.render(epoch, phase, data.focus)
+		var prefix := "EPOCH_MEDIEVAL_" if target == 2 else "EPOCH_MODERN_"
+		var reached := phase >= target
+		controls.action.text = Text.text(prefix + "ACTIVE" if reached else prefix + "ENTER" if epoch.available else "PATH_LOCKED_ACTION")
+		controls.action.tooltip_text = Text.text(prefix + "CONFIRM_DETAIL") if epoch.available else controls.goals.text
+		controls.action.disabled = not epoch.available or (target == 3 and controls.research.selected_focus.is_empty())
+		if target == 3 and reached:
+			_stage_labels[chapter_id].description.text = Text.text("EPOCH_MODERN_LIVE")
+		if target == 3 and epoch.available and controls.research.selected_focus.is_empty():
+			controls.action.text = Text.text("EPOCH_FOCUS_CHOOSE")
+		if not reached and phase == target - 1 and not epoch.implemented:
+			_stage_labels[chapter_id].description.text = Text.text("EPOCH_MODERN_RETURN" if target == 3 else "PATH_REQUIREMENT_MEDIEVAL_RUNTIME")
 	_update_selection()
 	_layout()
 
@@ -283,6 +319,8 @@ func _layout() -> void:
 		_set_minimum_height(button, maxf(58 * scale, 44.0 / pixel_scale))
 		button.add_theme_constant_override("icon_max_width", roundi(32 * scale))
 	for epoch: Dictionary in _epochs.values():
+		epoch.research.fit(scale, ceili(MIN_TEXT_PIXELS / pixel_scale), minf(width - 92, 850 * minf(scale, 1.15)))
+		_set_font_size(epoch.toggle, maxi(roundi(13 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
 		var action: Button = epoch["action"]
 		_set_font_size(action, maxi(roundi(13 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
 		_set_minimum_height(action, maxf(38 * scale, 30.0 / pixel_scale))
@@ -320,18 +358,34 @@ func _notification(what: int) -> void:
 		call_deferred("refresh")
 
 
-func _open_epoch_confirmation() -> void:
+func _focus_selected(_choice: String) -> void:
+	if _epoch_dialog_open: return
+	var modern: Dictionary = _epochs[3]
+	modern.action.disabled = not modern.available
+	modern.action.text = Text.text("EPOCH_MODERN_ENTER" if modern.available else "PATH_LOCKED_ACTION")
+
+func _open_epoch_confirmation(target: int = 2) -> void:
 	if _epoch_dialog_open: return
 	var state: Node = get_node("/root/GameState")
-	if int(state.current_phase) != 1: return
+	if target not in [2, 3] or int(state.current_phase) != target - 1: return
+	var focus: String = _epochs[target].research.selected_focus if target == 3 else ""
+	if target == 3 and focus.is_empty(): return
+	_epoch_target = target
 	_epoch_controller = get_tree().get_first_node_in_group(&"tribe_controller")
-	if _epoch_controller == null or not _epoch_controller.has_method("prepare_medieval_confirmation"): return
+	if _epoch_controller == null or not _epoch_controller.has_method("prepare_epoch_confirmation"): return
 	_epoch_was_paused = get_tree().paused
 	get_tree().paused = true
 	_epoch_dialog_open = true
-	var prepared: Dictionary = _epoch_controller.prepare_medieval_confirmation()
+	var prepared: Dictionary = _epoch_controller.prepare_epoch_confirmation(target, focus)
 	_epoch_token = str(prepared.get("token", "")) if prepared.get("ok", false) else ""
 	if _epoch_dialog == null:
+		_epoch_shade = CanvasLayer.new()
+		_epoch_shade.layer = 96
+		add_child(_epoch_shade)
+		var shade := ColorRect.new()
+		shade.color = Color(0.01, 0.045, 0.08, 0.91)
+		_epoch_shade.add_child(shade)
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_epoch_dialog = ConfirmationDialog.new()
 		_epoch_dialog.name = "ConfirmMedievalAge"
 		_epoch_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -340,21 +394,28 @@ func _open_epoch_confirmation() -> void:
 		add_child(_epoch_dialog)
 		_epoch_dialog.confirmed.connect(_confirm_epoch)
 		_epoch_dialog.canceled.connect(_close_epoch_confirmation)
-	_epoch_dialog.title = Text.text("EPOCH_MEDIEVAL_CONFIRM_TITLE")
-	_epoch_dialog.dialog_text = Text.text("EPOCH_MEDIEVAL_CONFIRM_DETAIL")
+	var prefix := "EPOCH_MEDIEVAL_" if target == 2 else "EPOCH_MODERN_"
+	_epoch_dialog.name = "ConfirmMedievalAge" if target == 2 else "ConfirmModernAge"
+	_epoch_dialog.title = Text.text(prefix + "CONFIRM_TITLE")
+	_epoch_dialog.dialog_autowrap = true
+	_epoch_dialog.dialog_text = Text.text(prefix + "CONFIRM_DETAIL")
+	if target == 3:
+		_epoch_dialog.dialog_text += "\n\n" + Text.text("EPOCH_HELP_" + focus.to_upper())
 	if not prepared.get("ok", false):
 		_epoch_dialog.dialog_text += "\n\n" + str(prepared.get("problem", ""))
-	_epoch_dialog.get_ok_button().text = Text.text("EPOCH_MEDIEVAL_CONFIRM")
+	_epoch_dialog.get_ok_button().text = Text.text(prefix + "CONFIRM")
 	_epoch_dialog.get_cancel_button().text = Text.text("EPOCH_MEDIEVAL_CANCEL")
 	_epoch_dialog.get_ok_button().disabled = _epoch_token.is_empty()
-	_epoch_dialog.popup_centered(Vector2i(600, 260))
+	_epoch_shade.show()
+	_epoch_dialog.popup_centered(Vector2i(660, 300))
+	_epoch_dialog.get_cancel_button().grab_focus()
 
 
 func _confirm_epoch() -> void:
 	if not _epoch_dialog_open or _epoch_token.is_empty(): return
 	_epoch_dialog.get_ok_button().disabled = true
 	var saves: Node = get_node("/root/SaveGameService")
-	if saves.request_phase_transition(2, _epoch_token):
+	if saves.request_phase_transition(_epoch_target, _epoch_token):
 		_close_epoch_confirmation()
 		refresh()
 	else:
@@ -372,7 +433,9 @@ func _close_epoch_confirmation() -> void:
 		_epoch_controller.cancel_medieval_confirmation(_epoch_token)
 	_epoch_token = ""
 	_epoch_dialog_open = false
+	_epoch_target = 0
 	if is_instance_valid(_epoch_dialog): _epoch_dialog.hide()
+	if is_instance_valid(_epoch_shade): _epoch_shade.hide()
 	get_tree().paused = _epoch_was_paused
 
 

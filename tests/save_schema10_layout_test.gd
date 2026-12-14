@@ -24,7 +24,12 @@ func _run() -> void:
 	if current.is_empty():
 		await _finish()
 		return
-	_expect(current.schema == 10 and current.game_state.schema == 4 and current.game_state.campaign.schema == 3, "Envelope bump changed unrelated schemas")
+	_expect(current.schema == 11 and current.game_state.schema == 4 and current.game_state.campaign.schema == 3, "Envelope bump changed unrelated schemas")
+	var previous := current.duplicate(true)
+	previous.schema = 10
+	var converted10 := Registry.upgrade_save(previous)
+	var normalized := Atomic.parse_dictionary(Atomic.stringify(converted10.data, ""))
+	_expect(saves._validate_save(previous).is_empty() and converted10.ok and normalized == current and previous.schema == 10, "Envelope 10 changed state or lost compatibility")
 	var source: Dictionary = current.duplicate(true)
 	source.schema = 9
 	source.regions_by_body = {a.id: {"schema": 1, "world_seed": a.seed, "body_id": a.id, "regions": {}}, b.id: {"schema": 1, "world_seed": b.seed, "body_id": b.id, "regions": {}}}
@@ -33,7 +38,7 @@ func _run() -> void:
 	var converted: Dictionary = Registry.upgrade_save(source)
 	_expect(converted.ok and Atomic.stringify(source, "") == original, "Save 9 conversion failed or mutated source")
 	if converted.ok:
-		_expect(converted.data.schema == 10 and converted.data.regions_by_body == source.regions_by_body, "Save 9 body-ID regions were lost or reassigned")
+		_expect(converted.data.schema == 11 and converted.data.regions_by_body == source.regions_by_body, "Save 9 body-ID regions were lost or reassigned")
 		_expect(Atomic.stringify(converted.data.game_state.campaign.bodies, "") == Atomic.stringify(source.game_state.campaign.bodies, ""), "Save 9 conversion rewrote full body extensions")
 		_expect(saves._validate_save(converted.data).is_empty(), "Migrated envelope failed normal validation")
 		converted.data.game_state.campaign.bodies[a.id].layout_extension.nested[0].cargo = "changed"
@@ -51,7 +56,7 @@ func _run() -> void:
 	var migrated: Dictionary = Registry.upgrade_save(legacy)
 	_expect(migrated.ok and Atomic.stringify(legacy, "") == old, "Legacy seed layout failed or changed source")
 	if migrated.ok:
-		_expect(migrated.data.schema == 10 and migrated.data.regions_by_body.has(a.id) and not migrated.data.has("regions_by_world"), "Legacy source did not acquire body-ID layout")
+		_expect(migrated.data.schema == 11 and migrated.data.regions_by_body.has(a.id) and not migrated.data.has("regions_by_world"), "Legacy source did not acquire body-ID layout")
 	var ambiguous: Dictionary = source.duplicate(true)
 	ambiguous.schema = 8
 	ambiguous.regions_by_world = {str(int(a.seed)): {"world_seed": a.seed, "regions": {}}}
@@ -62,7 +67,7 @@ func _run() -> void:
 	mismatch.regions_by_body[a.id].body_id = b.id
 	_expect(not Registry.upgrade_save(mismatch).ok, "Body-ID region mismatch was silently remapped")
 	var future: Dictionary = current.duplicate(true)
-	future.schema = 11
+	future.schema = 12
 	_expect(saves._has_unsupported_contract(future), "Future envelope was not classified before backup fallback")
 	if failures.is_empty(): print("SAVE_SCHEMA10_LAYOUT_PASSED")
 	await _finish()

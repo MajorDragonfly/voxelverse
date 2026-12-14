@@ -238,6 +238,7 @@
         "behavior_progression_test",
         "behavior_skill_tree_test",
         "development_path_test",
+        "epoch_research_test",
         "gameplay_acceptance_test",
         "home_group_localization_test",
         "home_group_test",

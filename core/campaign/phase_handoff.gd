@@ -8,6 +8,7 @@ const Civilization = preload("res://core/progression/civilization_contract.gd")
 const ADAPTERS: Dictionary = {
 	1: preload("res://world/tribe/tribal_phase_handoff.gd"),
 	2: preload("res://world/tribe/medieval_phase_handoff.gd"),
+	3: preload("res://world/tribe/modern_phase_handoff.gd"),
 }
 
 
@@ -34,7 +35,7 @@ static func prepare(state: Node, target: int, confirmation_token: String) -> Dic
 	var adapter: Script = _adapter(int(state.current_phase), target)
 	var handoff: Dictionary = adapter.confirmed_handoff(state, confirmation_token)
 	if handoff.is_empty():
-		return _failure("confirmation_required", "Bestätige den Wechsel im Fenster für das Stammeszeitalter erneut.")
+		return _failure("confirmation_required", "Bestätige den Epochenwechsel erneut.")
 	var before: Dictionary = state.campaign.export_state()
 	var transition_id: String = Ids.scoped("transition", before["id"], "%d:%d" % [state.current_phase, target])
 	if before["completed_transitions"].has(transition_id):

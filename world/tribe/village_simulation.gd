@@ -71,7 +71,7 @@ static func path_to(data: Dictionary, simulation: Dictionary, from: Variant, to:
 	path.append_array(last)
 	return path
 
-static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, observer: Callable = Callable(), include_player: bool = false) -> bool:
+static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, observer: Callable = Callable(), include_player: bool = false, focus: String = "") -> bool:
 	var simulation: Dictionary = body.get("village_simulation", {})
 	if simulation.is_empty() or simulation.owner != "far": return false
 	var delta: float = minf(STEP, clock - float(simulation.cursor))
@@ -107,7 +107,7 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 		var effects: Array = []
 		var aid_work: bool = not neighbor.is_empty() and Neighbor.work(neighbor, data, member)
 		if not aid_work:
-			Work.step(data, member, delta, cooperation * (0.5 if minf(member.hunger, member.hydration) < 20.0 else 1.0), effects)
+			Work.step(data, member, delta, cooperation * (0.5 if minf(member.hunger, member.hydration) < 20.0 else 1.0), effects, {"focus": focus})
 		for effect: Dictionary in effects:
 			if effect.kind == "care_pickup": _pickup(body, member)
 			elif effect.kind == "care_delivery": _deliver(body, member)

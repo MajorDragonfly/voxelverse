@@ -2539,8 +2539,8 @@
     },
     {
       "key": "PATH_FUTURE",
-      "de": "SPÄTERE ZEITALTER · VORSCHAU",
-      "en": "FUTURE ERAS · PREVIEW"
+      "de": "ZEITALTER & FORSCHUNG",
+      "en": "AGES & RESEARCH"
     },
     {
       "key": "PATH_CURRENT",
@@ -2614,8 +2614,8 @@
     },
     {
       "key": "PATH_MEDIEVAL_NAME",
-      "de": "Mittelalter",
-      "en": "Medieval era"
+      "de": "Antike / Mittelalter",
+      "en": "Antiquity / Middle Ages"
     },
     {
       "key": "PATH_MEDIEVAL_CONTROL",
@@ -2624,8 +2624,8 @@
     },
     {
       "key": "PATH_MEDIEVAL_DETAIL",
-      "de": "Voraussetzungen sind sichtbar; der Spielablauf und die sichere Übergabe werden noch entwickelt.",
-      "en": "Requirements are visible; the playable loop and safe transition are still in development."
+      "de": "Entwickle den Wohnbau im Dorf und gründe eine zweite Siedlung. Das Lagerbuch öffnet den Weg zu Bergbau und Windkraft.",
+      "en": "Develop housing in the village and found a second settlement. The storage ledger opens up mining and wind power."
     },
     {
       "key": "PATH_MODERN_NAME",
@@ -2639,8 +2639,8 @@
     },
     {
       "key": "PATH_MODERN_DETAIL",
-      "de": "Diese Epoche ist eine Vorschau und noch nicht spielbar.",
-      "en": "This era is a preview and is not yet playable."
+      "de": "Verbinde deine Siedlungen, fertige Metallwerkzeuge und schließe den Marktpakt. Beim Aufstieg wählst du einen Schwerpunkt für alle Siedlungen.",
+      "en": "Connect your settlements, make metal tools and sign the market pact. Pick one specialization for all settlements as you advance."
     },
     {
       "key": "PATH_SPACE_NAME",
@@ -2849,8 +2849,8 @@
     },
     {
       "key": "PATH_REQUIREMENT_MODERN_INSTITUTIONS",
-      "de": "Regionaler Vertrag oder Verteidigungsziel",
-      "en": "Regional treaty or defense goal"
+      "de": "Marktpakt mit dem Uferbund abschließen",
+      "en": "Sign the market pact with the River Union"
     },
     {
       "key": "PATH_REQUIREMENT_MODERN_RUNTIME",
@@ -3349,33 +3349,33 @@
     },
     {
       "key": "SKILLS_PHASE_3_NAME",
-      "de": "Neuzeit / Weltmacht",
-      "en": "Modern age / World power"
+      "de": "Neuzeit",
+      "en": "Modern era"
     },
     {
       "key": "SKILLS_PHASE_3_SCOPE",
-      "de": "Staat und internationaler Konflikt",
-      "en": "State and international conflict"
+      "de": "Industrie und regionale Zusammenarbeit",
+      "en": "Industry and regional cooperation"
     },
     {
       "key": "SKILLS_PHASE_3_CONTROL",
-      "de": "Du führst einen Staat und lenkst Wirtschaft, Diplomatie und Verteidigung.",
-      "en": "You lead a state and direct its economy, diplomacy and defence."
+      "de": "Du spezialisierst die Betriebe deiner Siedlungen.",
+      "en": "Choose a specialization for production across your settlements."
     },
     {
       "key": "SKILLS_PHASE_3_LOOP_0",
-      "de": "Industrie entwickeln",
-      "en": "Develop industry"
+      "de": "Erz fördern",
+      "en": "Extract ore"
     },
     {
       "key": "SKILLS_PHASE_3_LOOP_1",
-      "de": "Internationale Beziehungen gestalten",
-      "en": "Shape international relations"
+      "de": "Mit Windkraft schmelzen",
+      "en": "Smelt with wind power"
     },
     {
       "key": "SKILLS_PHASE_3_LOOP_2",
-      "de": "Den Schritt ins All vorbereiten",
-      "en": "Prepare the journey into space"
+      "de": "Metallwerkzeuge verteilen",
+      "en": "Distribute metal tools"
     },
     {
       "key": "SKILLS_PHASE_3_SOCIAL",
@@ -3389,8 +3389,8 @@
     },
     {
       "key": "SKILLS_PHASE_3_NEXT",
-      "de": "Wirtschaftsverbünde und strategische Logistik für die Weltraumphase vorbereiten.",
-      "en": "Prepare economic alliances and strategic logistics for the space phase."
+      "de": "Versorge deine Siedlungen und vertiefe den Handel mit dem Uferbund. Der Weg ins All ist noch gesperrt.",
+      "en": "Supply your settlements and expand trade with the River League. Space travel is still locked."
     },
     {
       "key": "SKILLS_PHASE_4_NAME",
@@ -15519,8 +15519,8 @@
     },
     {
       "key": "EPOCH_MEDIEVAL_ENTER",
-      "de": "Mittelalter …",
-      "en": "Medieval age …"
+      "de": "Ins Mittelalter aufsteigen …",
+      "en": "Advance to the medieval age …"
     },
     {
       "key": "EPOCH_MEDIEVAL_ACTIVE",
@@ -15534,8 +15534,8 @@
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM_DETAIL",
-      "de": "Deine Spezies, Bewohner, Siedlungen, Vorräte, Aufträge und Tiere bleiben erhalten. Der Wechsel wird gemeinsam gespeichert. Die Neuzeit bleibt gesperrt.",
-      "en": "Your species, residents, settlements, stock, orders and animals are retained. The transition is saved together. The modern age remains locked."
+      "de": "Du behältst deine Spezies, Bewohner, Siedlungen, Tiere, Vorräte und Aufträge. Im Mittelalter kannst du Wohnbau und Lagertechnik entwickeln. Der Wechsel wird sofort gespeichert.",
+      "en": "Your species, residents, settlements, animals, stock and orders carry over. The medieval age unlocks housing and storage research. Advancing saves the game immediately."
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM",
@@ -15761,6 +15761,231 @@
       "key": "FLOW_SAVE_FAILED",
       "de": "Speichern fehlgeschlagen",
       "en": "Save failed"
+    },
+    {
+      "key": "EPOCH_MODERN_ENTER",
+      "de": "In die Neuzeit aufsteigen …",
+      "en": "Advance to the modern age …"
+    },
+    {
+      "key": "EPOCH_MODERN_ACTIVE",
+      "de": "Neuzeit aktiv",
+      "en": "Modern age reached"
+    },
+    {
+      "key": "EPOCH_MODERN_CONFIRM_TITLE",
+      "de": "In die Neuzeit aufsteigen?",
+      "en": "Advance to the modern age?"
+    },
+    {
+      "key": "EPOCH_MODERN_CONFIRM_DETAIL",
+      "de": "Beide Siedlungen, deine Bewohner, Tiere, Vorräte und Aufträge bleiben erhalten. Dein Schwerpunkt gilt dauerhaft für alle eigenen Siedlungen. Mit der Bestätigung speicherst du den Wechsel.",
+      "en": "Both settlements, residents, animals, stock and orders carry over. Your choice is permanent for all your settlements. Confirm to advance and save."
+    },
+    {
+      "key": "EPOCH_MODERN_CONFIRM",
+      "de": "Neuzeit beginnen",
+      "en": "Enter modern age"
+    },
+    {
+      "key": "EPOCH_MODERN_SEQUENCE",
+      "de": "Wechsle zuerst mit deiner ursprünglichen Siedlung ins Mittelalter.",
+      "en": "Advance to the medieval age with your original settlement first."
+    },
+    {
+      "key": "EPOCH_MODERN_RETURN",
+      "de": "Kehre für den Aufstieg zu deinen Siedlungen zurück und warte, bis Dorfwege und Karte bereit sind.",
+      "en": "Return to your settlements and wait for the village paths and map to be ready before advancing."
+    },
+    {
+      "key": "EPOCH_READY",
+      "de": "Aufstieg möglich",
+      "en": "Ready to advance"
+    },
+    {
+      "key": "EPOCH_DEVELOPING",
+      "de": "In Entwicklung",
+      "en": "In progress"
+    },
+    {
+      "key": "EPOCH_DETAILS",
+      "de": "Alle Voraussetzungen anzeigen",
+      "en": "Show all requirements"
+    },
+    {
+      "key": "EPOCH_PROGRESS",
+      "de": "Forschungsziele   {done} / {total}",
+      "en": "Research goals   {done} / {total}"
+    },
+    {
+      "key": "EPOCH_REACHED",
+      "de": "Zeitalter erreicht · Aktueller Stand",
+      "en": "Age reached · Current progress"
+    },
+    {
+      "key": "EPOCH_FOCUS_CHOOSE",
+      "de": "Schwerpunkt wählen",
+      "en": "Choose a specialization"
+    },
+    {
+      "key": "EPOCH_FOCUS_ACTIVE",
+      "de": "Dein Forschungsschwerpunkt",
+      "en": "Your specialization"
+    },
+    {
+      "key": "EPOCH_FOCUS_PREVIEW",
+      "de": "Im Mittelalter kannst du beide Wege vergleichen. Erst beim Aufstieg legst du dich fest.",
+      "en": "Compare both paths in the medieval age. Your choice becomes final when you advance."
+    },
+    {
+      "key": "EPOCH_NODE_MINING",
+      "de": "Fördertechnik",
+      "en": "Mining machinery"
+    },
+    {
+      "key": "EPOCH_NODE_POWER",
+      "de": "Elektrometallurgie",
+      "en": "Electrometallurgy"
+    },
+    {
+      "key": "EPOCH_HELP_MINING",
+      "de": "Fördertechnik erhöht das Arbeitstempo beim Erzabbau in deinen Minen um 25 %. Der Transport dauert genauso lange wie bisher.",
+      "en": "Mining machinery increases ore extraction speed at your mines by 25 %. Transport time stays the same."
+    },
+    {
+      "key": "EPOCH_HELP_POWER",
+      "de": "Elektrometallurgie erhöht das Schmelztempo in Siedlungen mit Windgenerator um 25 %. Der Erzbedarf bleibt gleich.",
+      "en": "Electrometallurgy increases smelting speed by 25 % in settlements with a wind generator. Ore costs stay the same."
+    },
+    {
+      "key": "EPOCH_NODE_HOUSING",
+      "de": "Hütten",
+      "en": "Huts"
+    },
+    {
+      "key": "EPOCH_NODE_CRAFT",
+      "de": "Steinwerkzeug",
+      "en": "Stone tool"
+    },
+    {
+      "key": "EPOCH_NODE_FARMING",
+      "de": "Anbau",
+      "en": "Farming"
+    },
+    {
+      "key": "EPOCH_NODE_SUPPLY",
+      "de": "Versorgung",
+      "en": "Supply"
+    },
+    {
+      "key": "EPOCH_NODE_PROFESSIONS",
+      "de": "Berufe",
+      "en": "Professions"
+    },
+    {
+      "key": "EPOCH_NODE_NEIGHBORS",
+      "de": "Nachbarn",
+      "en": "Neighbors"
+    },
+    {
+      "key": "EPOCH_NODE_SETTLEMENTS",
+      "de": "Siedlungen",
+      "en": "Settlements"
+    },
+    {
+      "key": "EPOCH_NODE_TRADE",
+      "de": "Lieferungen",
+      "en": "Freight"
+    },
+    {
+      "key": "EPOCH_NODE_INDUSTRY",
+      "de": "Werkzeuge",
+      "en": "Tools"
+    },
+    {
+      "key": "EPOCH_NODE_ENERGY",
+      "de": "Windkraft",
+      "en": "Wind power"
+    },
+    {
+      "key": "EPOCH_NODE_INSTITUTIONS",
+      "de": "Marktpakt",
+      "en": "Market pact"
+    },
+    {
+      "key": "EPOCH_HELP_HOUSING",
+      "de": "Baue am Heimatort zwei Hütten für deine ersten drei Bewohner.",
+      "en": "Build two huts at home for your first three residents."
+    },
+    {
+      "key": "EPOCH_HELP_CRAFT",
+      "de": "Lass die Bewohner ein Steinwerkzeug fertigstellen. Es wird für die Feldarbeit gebraucht.",
+      "en": "Have residents finish a stone tool so they can work the fields."
+    },
+    {
+      "key": "EPOCH_HELP_FARMING",
+      "de": "Lege einen Wurzelgarten an und warte, bis dort Nahrung nachgewachsen ist.",
+      "en": "Plant a root garden and let it regrow food."
+    },
+    {
+      "key": "EPOCH_HELP_SUPPLY",
+      "de": "Versorge alle Bewohner 180 Spielsekunden lang mit erneuerbarer Nahrung und Wasser.",
+      "en": "Supply all residents with renewable food and water for 180 seconds of play."
+    },
+    {
+      "key": "EPOCH_HELP_PROFESSIONS",
+      "de": "Verteile zwei Berufe auf mindestens zwei Bewohner. Schließt je Beruf drei erneuerbare Arbeits- und Lieferzyklen ab.",
+      "en": "Assign two trades to at least two residents. Complete three renewable work and delivery cycles per trade."
+    },
+    {
+      "key": "EPOCH_HELP_NEIGHBORS",
+      "de": "Liefere mit mindestens zwei Bewohnern 6 Nahrung und 4 Holz. Warte, bis die Nachbarn ihre Unterkunft gebaut haben.",
+      "en": "Send at least two residents with 6 food and 4 wood. Wait for the neighbors to build their shelter."
+    },
+    {
+      "key": "EPOCH_HELP_SETTLEMENTS",
+      "de": "Entwickle in beiden Siedlungen den Wohnbau und sichere dort jeweils 180 Sekunden die Versorgung.",
+      "en": "Develop housing in both settlements and maintain supplies for 180 seconds in each."
+    },
+    {
+      "key": "EPOCH_HELP_TRADE",
+      "de": "Lass 30 Waren über den Lieferweg einlagern. Nur am Ziel angenommene Waren zählen.",
+      "en": "Send 30 goods along the freight route. Only goods stored at the destination count."
+    },
+    {
+      "key": "EPOCH_HELP_INDUSTRY",
+      "de": "Baue nach der Lagertechnik eine Mine und eine Schmelzhütte. Rüste drei Bewohner derselben Siedlung mit Metallwerkzeugen aus.",
+      "en": "After storage research, build a mine and a smelter. Equip three residents in the same settlement with metal tools."
+    },
+    {
+      "key": "EPOCH_HELP_ENERGY",
+      "de": "Betreibe eine Schmelzhütte in derselben Siedlung 30 Sekunden mit Windkraft. Nur aktive Arbeit zählt.",
+      "en": "Power one settlement’s smelter with wind for 30 seconds. Only active work counts."
+    },
+    {
+      "key": "EPOCH_HELP_INSTITUTIONS",
+      "de": "Kehre von drei Tauschreisen heim. Öffne im Dorf den Reiter Nachbarn und schließe den Marktpakt.",
+      "en": "Return from three barter trips. Open Neighbors in your village and sign the market pact."
+    },
+    {
+      "key": "EPOCH_CHAIN",
+      "de": "{ore} Erz verarbeitet · {metal} Metall erzeugt · {tools}/3 ausgerüstet",
+      "en": "{ore} ore processed · {metal} metal made · {tools}/3 equipped"
+    },
+    {
+      "key": "EPOCH_SUPPLY",
+      "de": "Mahlzeiten {fed}/{count} · Wasser getrunken {drunk}/{count} · Lager {food}/12 Nahrung und {water}/6 Wasser",
+      "en": "Meals {fed}/{count} · Drinks {drunk}/{count} · Stock {food}/12 food and {water}/6 water"
+    },
+    {
+      "key": "EPOCH_MODERN_LIVE",
+      "de": "Dein Schwerpunkt gilt in allen eigenen Siedlungen. Zeige auf den Auftrag für Erzabbau oder Schmelzen, um den Bonus zu sehen.",
+      "en": "Your specialization applies to all your settlements. Check the relevant work order for its effect."
+    },
+    {
+      "key": "EPOCH_OPEN_RESEARCH",
+      "de": "Öffne den Entwicklungspfad, um deine Forschungsziele und die nächsten Schritte zu sehen.",
+      "en": "Open the development path to see your research goals and next steps."
     }
   ]
 }

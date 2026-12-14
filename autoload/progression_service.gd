@@ -434,9 +434,12 @@ func get_development_path() -> Dictionary:
 	result["tribal_goals"] = _tribal.goals()
 	result["tribal_wallet"] = _tribal.wallet()
 	result["epochs"] = []
+	var medieval_runtime: bool = tribe != null and tribe.has_method("medieval_runtime_available") and bool(tribe.medieval_runtime_available())
+	var modern_runtime: bool = medieval_runtime and tribe.has_method("modern_runtime_available") and tribe.modern_runtime_available()
+	var progress := get_tribal_economy_progress()
+	result["focus"] = preload("res://core/progression/modern_focus.gd").read(state.campaign.data, state.current_phase)
 	for target: int in [2, 3]:
-		var medieval_runtime: bool = tribe != null and tribe.has_method("medieval_runtime_available") and bool(tribe.medieval_runtime_available())
-		result["epochs"].append(Civilization.describe(state.campaign.data, str(state.active_body_id), int(state.current_phase), target, get_tribal_economy_progress(), medieval_runtime))
+		result["epochs"].append(Civilization.describe(state.campaign.data, str(state.active_body_id), int(state.current_phase), target, progress, medieval_runtime, modern_runtime))
 	result["factions"] = "Unter Dorf → Nachbarn findest du eine Fraktion deiner Spezies mit eigenem Lager. Gemeinsame Hilfslieferungen verbessern eure Beziehung. Fremde Wildarten bleiben Tiere; Zähmung macht sie nicht zu Bürgern."
 	return result
 
@@ -446,7 +449,7 @@ func get_development_path() -> Dictionary:
 func record_tribal_work(before: Dictionary, actor_id: String, producer: Node) -> void:
 	var state := get_node("/root/GameState")
 	var controller := get_tree().get_first_node_in_group(&"tribe_controller")
-	if controller == null or producer != controller or int(state.current_phase) not in [1, 2] or not controller.is_active() or is_behavior_transaction_active():
+	if controller == null or producer != controller or int(state.current_phase) not in [1, 2, 3] or not controller.is_active() or is_behavior_transaction_active():
 		return
 	var result: Dictionary = _tribal.observe(before, controller.village(), actor_id, controller.village_body(), state.campaign.data, int(state.current_phase))
 	_publish_tribal_result(result)

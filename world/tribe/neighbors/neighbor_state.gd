@@ -184,14 +184,14 @@ static func market_progress(data: Dictionary) -> Dictionary:
 		"agreement_id": str(trade.get("market", {}).get("id", ""))}
 
 static func sign_market_result(data: Dictionary, village: Dictionary, campaign: Dictionary, phase: int) -> Dictionary:
-	if phase != 2 or village.get("faction_id") != campaign.get("player_faction_id") or village.get("species_id") != campaign.get("player_species_id"):
+	if (phase != 2 and preload("res://core/progression/modern_focus.gd").read(campaign, phase).is_empty()) or village.get("faction_id") != campaign.get("player_faction_id") or village.get("species_id") != campaign.get("player_species_id"):
 		return result(false, "neighbor.unavailable")
 	if has_unsupported_contract(data) or not validate(data, village, campaign).is_empty():
 		return result(false, "neighbor.trade_invalid")
 	return Barter.sign_market(data, village)
 
 static func council_result(data: Dictionary, village: Dictionary, campaign: Dictionary, phase: int, selected: Array, action: String, trips: int = 0) -> Dictionary:
-	if phase != 2 or village.get("faction_id") != campaign.get("player_faction_id") or village.get("species_id") != campaign.get("player_species_id"):
+	if (phase != 2 and preload("res://core/progression/modern_focus.gd").read(campaign, phase).is_empty()) or village.get("faction_id") != campaign.get("player_faction_id") or village.get("species_id") != campaign.get("player_species_id"):
 		return result(false, "neighbor.unavailable")
 	if has_unsupported_contract(data) or not validate(data, village, campaign).is_empty(): return result(false, "neighbor.trade_invalid")
 	if not Barter.signed(data): return result(false, "neighbor.market_required")

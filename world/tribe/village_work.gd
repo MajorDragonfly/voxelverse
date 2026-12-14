@@ -5,6 +5,7 @@ const Model = preload("res://world/tribe/tribe_state.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
+const Focus = preload("res://core/progression/modern_focus.gd")
 const Industry = preload("res://world/tribe/modern_industry.gd")
 
 static func effective_order(data: Dictionary, member: Dictionary) -> String:
@@ -161,7 +162,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		effects.append({"kind": "changed"})
 		return
 	if order == Industry.ORDER:
-		Industry.advance(data, member, delta, rate, effects)
+		Industry.advance(data, member, delta, rate * Focus.rate(joint.get("focus", ""), order, data), effects)
 	elif order == "cultivate":
 		Model.Field.advance(data, member, delta, rate, effects)
 	elif order == "tend":
@@ -178,6 +179,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		if Home.distance(member["position"], deposit["position"]) > 3.0:
 			return
 		var tool_rate: float = Model.Equipment.work_rate(data, str(member.id), kind)
+		if kind == "ore": tool_rate *= Focus.rate(joint.get("focus", ""), kind, data)
 		member["work"] = minf(4.0, float(member["work"]) + delta * rate * tool_rate)
 		if float(member["work"]) >= 3.0:
 			if deposit.has("prop_kind"):

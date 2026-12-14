@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Focus = preload("res://core/progression/modern_focus.gd")
 const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -787,12 +788,12 @@ func refresh() -> void:
 	for order: String in _buttons:
 		_buttons[order].disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 		if order in Economy.BUILDINGS and Economy.next_station(data, order).is_empty(): _buttons[order].disabled = true
-	var ore_available: bool = int(get_node("/root/GameState").current_phase) == 2 and Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
-	_buttons["mine"].visible = int(get_node("/root/GameState").current_phase) == 2
-	_buttons["ore"].visible = int(get_node("/root/GameState").current_phase) == 2
-	_buttons["smelter"].visible = int(get_node("/root/GameState").current_phase) == 2
-	_buttons["smelt"].visible = int(get_node("/root/GameState").current_phase) == 2
-	_buttons["wind_generator"].visible = int(get_node("/root/GameState").current_phase) == 2
+	var ore_available: bool = int(get_node("/root/GameState").current_phase) in [2, 3] and Economy.MedievalTechnology.unlocked(data, Economy.MedievalTechnology.STORAGE)
+	_buttons["mine"].visible = int(get_node("/root/GameState").current_phase) in [2, 3]
+	_buttons["ore"].visible = int(get_node("/root/GameState").current_phase) in [2, 3]
+	_buttons["smelter"].visible = int(get_node("/root/GameState").current_phase) in [2, 3]
+	_buttons["smelt"].visible = int(get_node("/root/GameState").current_phase) in [2, 3]
+	_buttons["wind_generator"].visible = int(get_node("/root/GameState").current_phase) in [2, 3]
 	if not ore_available:
 		_buttons["wind_generator"].text = Presentation.order_title(Economy.Energy.SOURCE)
 		_buttons["mine"].disabled = true
@@ -811,6 +812,9 @@ func refresh() -> void:
 		_buttons["smelter"].tooltip_text = Text.text("TRIBE_STATION_HINT")
 		_buttons["smelt"].tooltip_text = Text.text("M8_SMELT_HINT")
 		_refresh_energy(data)
+		match get_node("/root/GameState").industrial_focus():
+			Focus.MINING: _buttons["ore"].tooltip_text += "\n" + Text.text("EPOCH_HELP_MINING")
+			Focus.POWER: _buttons["smelt"].tooltip_text += "\n" + Text.text("EPOCH_HELP_POWER")
 		_buttons["smelt"].disabled = _buttons["smelt"].disabled or data.economy.stations.get("smelter", {}).is_empty() or not data.economy.industry.batch.is_empty() or int(data.stock.ore) < 12 or int(data.stock.metal) > 42 or controller.selected.size() != 1
 	_workplaces.refresh(data)
 	_buttons["milk"].visible = not data["economy"]["receipts"].is_empty()

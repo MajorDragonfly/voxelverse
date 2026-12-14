@@ -96,7 +96,7 @@ func select(id: String) -> bool:
 	while target.village_simulation.get("owner") == "far" and float(target.village_simulation.cursor) + 0.000001 < float(controller._state.campaign.data.elapsed_seconds):
 		var started: int = Time.get_ticks_usec()
 		for index in range(32):
-			if not Collection.Simulation.advance(target, float(controller._state.campaign.data.elapsed_seconds), float(progression.get_behavior_effect("group_cooperation", 1).value), progression.record_far_work.bind(controller._state), true): break
+			if not Collection.Simulation.advance(target, float(controller._state.campaign.data.elapsed_seconds), float(progression.get_behavior_effect("group_cooperation", 1).value), progression.record_far_work.bind(controller._state), true, controller._state.industrial_focus()): break
 			if Collection.SiteTransport.active(body): Collection.SiteTransport.advance(body, float(controller._state.campaign.data.elapsed_seconds))
 			if Time.get_ticks_usec() - started >= 2000: break
 		await get_tree().process_frame

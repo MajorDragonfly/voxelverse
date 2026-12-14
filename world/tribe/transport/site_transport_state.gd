@@ -34,7 +34,12 @@ static func available(body: Dictionary, source: String, carrier: String, player:
 	if Economy.Path.bound(village(body, source), carrier) or active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
 	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == carrier or animal.get("pending", {}).get("actor_id") == carrier: return false
-	if carrier in body.get("tribal_neighbor", {}).get("aid", {}).get("carriers", []): return false
+	# Carriers are permanent proof of past aid. Only an outstanding shipment
+	# or a live trade leg owns the resident beyond the exchange.
+	var neighbor: Dictionary = body.get("tribal_neighbor", {})
+	if neighbor.get("aid", {}).get("shipments", {}).has(carrier): return false
+	var trade: Dictionary = neighbor.get("barter", {})
+	if trade.get("carrier") == carrier and trade.get("leg") in ["outbound", "inbound", "return_wood", "return_food"]: return false
 	for resident: Dictionary in village(body, source).get("members", []):
 		if resident.id == carrier:
 			return resident.order == "wait" and resident.paused_order == "" and resident.cargo == "" and resident.construction_id == "" and resident.care_pen_id == "" and Home.distance(resident.position, village(body, source).anchor) <= 1.0

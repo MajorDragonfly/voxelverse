@@ -418,7 +418,7 @@ func _build_ui() -> void:
 	if state != null and saves != null and bool(saves.get("session_active")):
 		templates.entitlement_filter_enabled = true
 		var village: Dictionary = Settlements.village(state.get_current_body_record())
-		templates.allowed_template_ids = MedievalTechnology.entitlements(village) if int(state.current_phase) == 2 else []
+		templates.allowed_template_ids = MedievalTechnology.entitlements(village) if int(state.current_phase) in [2, 3] else []
 	templates.template_chosen.connect(func(copy: Dictionary):
 		if _brush.visible: _set_blocks(false)
 		if TemplateSelection.apply_to_editor(self, copy): _fit_view()

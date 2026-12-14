@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 		campaign.data["elapsed_seconds"] = float(campaign.data["elapsed_seconds"]) + elapsed
 		var progression: Node = get_node_or_null("/root/ProgressionService")
 		var cooperation: float = float(progression.get_behavior_effect("group_cooperation", 1).value) if progression != null else 1.0
-		far_scheduler.process(campaign.data, active_body_id, cooperation, progression.record_far_work.bind(self) if progression != null else Callable())
+		far_scheduler.process(campaign.data, active_body_id, cooperation, progression.record_far_work.bind(self) if progression != null else Callable(), industrial_focus())
 
 
 func simulation_delta(delta: float) -> float:
@@ -88,6 +88,9 @@ func get_current_body() -> Dictionary:
 
 ## Runtime services share the campaign's current record. Snapshot callers keep
 ## using get_current_body(); physics must not deep-copy all frozen fauna bodies.
+func industrial_focus() -> String:
+	return preload("res://core/progression/modern_focus.gd").read(campaign.data, current_phase)
+
 func get_current_body_record() -> Dictionary:
 	return campaign.body_record(active_body_id)
 

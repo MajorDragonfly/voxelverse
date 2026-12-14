@@ -218,7 +218,7 @@ func start_trade_result(buy_wood: bool = false) -> Dictionary:
 	return _start_trade(buy_wood, controller.selected, 0)
 
 func _start_trade(buy_wood: bool, selected: Array, trips: int) -> Dictionary:
-	if controller._transaction or ((buy_wood or trips > 0) and controller._state.current_phase != 2):
+	if controller._transaction or ((buy_wood or trips > 0) and controller._state.current_phase not in [2, 3]):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
 		return _publish(Model.result(false, "neighbor.unavailable"))

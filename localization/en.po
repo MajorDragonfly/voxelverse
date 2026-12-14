@@ -1522,7 +1522,7 @@ msgid "PATH_SUMMARY"
 msgstr "Now: {stage} · {phase}"
 
 msgid "PATH_FUTURE"
-msgstr "FUTURE ERAS · PREVIEW"
+msgstr "AGES & RESEARCH"
 
 msgid "PATH_CURRENT"
 msgstr "Current"
@@ -1567,13 +1567,13 @@ msgid "PATH_TRIBE_DETAIL"
 msgstr "The transition requires explicit confirmation in the game. Points alone do not trigger it."
 
 msgid "PATH_MEDIEVAL_NAME"
-msgstr "Medieval era"
+msgstr "Antiquity / Middle Ages"
 
 msgid "PATH_MEDIEVAL_CONTROL"
 msgstr "Settlements, crafting and trade."
 
 msgid "PATH_MEDIEVAL_DETAIL"
-msgstr "Requirements are visible; the playable loop and safe transition are still in development."
+msgstr "Develop housing in the village and found a second settlement. The storage ledger opens up mining and wind power."
 
 msgid "PATH_MODERN_NAME"
 msgstr "Modern era"
@@ -1582,7 +1582,7 @@ msgid "PATH_MODERN_CONTROL"
 msgstr "Industry, energy and regional relations."
 
 msgid "PATH_MODERN_DETAIL"
-msgstr "This era is a preview and is not yet playable."
+msgstr "Connect your settlements, make metal tools and sign the market pact. Pick one specialization for all settlements as you advance."
 
 msgid "PATH_SPACE_NAME"
 msgstr "Space age"
@@ -1708,7 +1708,7 @@ msgid "PATH_REQUIREMENT_MODERN_ENERGY"
 msgstr "Energy source for a workplace"
 
 msgid "PATH_REQUIREMENT_MODERN_INSTITUTIONS"
-msgstr "Regional treaty or defense goal"
+msgstr "Sign the market pact with the River Union"
 
 msgid "PATH_REQUIREMENT_MODERN_RUNTIME"
 msgstr "Playable modern era with safe save/load"
@@ -2008,22 +2008,22 @@ msgid "SKILLS_PHASE_2_NEXT"
 msgstr "Supply two of your own settlements and deliver 30 goods along their walkable connection. Industry, energy and institutions for the modern age come next."
 
 msgid "SKILLS_PHASE_3_NAME"
-msgstr "Modern age / World power"
+msgstr "Modern era"
 
 msgid "SKILLS_PHASE_3_SCOPE"
-msgstr "State and international conflict"
+msgstr "Industry and regional cooperation"
 
 msgid "SKILLS_PHASE_3_CONTROL"
-msgstr "You lead a state and direct its economy, diplomacy and defence."
+msgstr "Choose a specialization for production across your settlements."
 
 msgid "SKILLS_PHASE_3_LOOP_0"
-msgstr "Develop industry"
+msgstr "Extract ore"
 
 msgid "SKILLS_PHASE_3_LOOP_1"
-msgstr "Shape international relations"
+msgstr "Smelt with wind power"
 
 msgid "SKILLS_PHASE_3_LOOP_2"
-msgstr "Prepare the journey into space"
+msgstr "Distribute metal tools"
 
 msgid "SKILLS_PHASE_3_SOCIAL"
 msgstr "Complete cooperation, humanitarian aid and joint research."
@@ -2032,7 +2032,7 @@ msgid "SKILLS_PHASE_3_AGGRESSION"
 msgstr "Achieve strategic conflict objectives and protect your territory."
 
 msgid "SKILLS_PHASE_3_NEXT"
-msgstr "Prepare economic alliances and strategic logistics for the space phase."
+msgstr "Supply your settlements and expand trade with the River League. Space travel is still locked."
 
 msgid "SKILLS_PHASE_4_NAME"
 msgstr "Space"
@@ -9310,7 +9310,7 @@ msgid "PATH_MISSING"
 msgstr "This path task does not match the current village state."
 
 msgid "EPOCH_MEDIEVAL_ENTER"
-msgstr "Medieval age …"
+msgstr "Advance to the medieval age …"
 
 msgid "EPOCH_MEDIEVAL_ACTIVE"
 msgstr "Medieval age active"
@@ -9319,7 +9319,7 @@ msgid "EPOCH_MEDIEVAL_CONFIRM_TITLE"
 msgstr "Enter the medieval age?"
 
 msgid "EPOCH_MEDIEVAL_CONFIRM_DETAIL"
-msgstr "Your species, residents, settlements, stock, orders and animals are retained. The transition is saved together. The modern age remains locked."
+msgstr "Your species, residents, settlements, animals, stock and orders carry over. The medieval age unlocks housing and storage research. Advancing saves the game immediately."
 
 msgid "EPOCH_MEDIEVAL_CONFIRM"
 msgstr "Enter medieval age"
@@ -9455,3 +9455,138 @@ msgstr "Saved"
 
 msgid "FLOW_SAVE_FAILED"
 msgstr "Save failed"
+
+msgid "EPOCH_MODERN_ENTER"
+msgstr "Advance to the modern age …"
+
+msgid "EPOCH_MODERN_ACTIVE"
+msgstr "Modern age reached"
+
+msgid "EPOCH_MODERN_CONFIRM_TITLE"
+msgstr "Advance to the modern age?"
+
+msgid "EPOCH_MODERN_CONFIRM_DETAIL"
+msgstr "Both settlements, residents, animals, stock and orders carry over. Your choice is permanent for all your settlements. Confirm to advance and save."
+
+msgid "EPOCH_MODERN_CONFIRM"
+msgstr "Enter modern age"
+
+msgid "EPOCH_MODERN_SEQUENCE"
+msgstr "Advance to the medieval age with your original settlement first."
+
+msgid "EPOCH_MODERN_RETURN"
+msgstr "Return to your settlements and wait for the village paths and map to be ready before advancing."
+
+msgid "EPOCH_READY"
+msgstr "Ready to advance"
+
+msgid "EPOCH_DEVELOPING"
+msgstr "In progress"
+
+msgid "EPOCH_DETAILS"
+msgstr "Show all requirements"
+
+msgid "EPOCH_PROGRESS"
+msgstr "Research goals   {done} / {total}"
+
+msgid "EPOCH_REACHED"
+msgstr "Age reached · Current progress"
+
+msgid "EPOCH_FOCUS_CHOOSE"
+msgstr "Choose a specialization"
+
+msgid "EPOCH_FOCUS_ACTIVE"
+msgstr "Your specialization"
+
+msgid "EPOCH_FOCUS_PREVIEW"
+msgstr "Compare both paths in the medieval age. Your choice becomes final when you advance."
+
+msgid "EPOCH_NODE_MINING"
+msgstr "Mining machinery"
+
+msgid "EPOCH_NODE_POWER"
+msgstr "Electrometallurgy"
+
+msgid "EPOCH_HELP_MINING"
+msgstr "Mining machinery increases ore extraction speed at your mines by 25 %. Transport time stays the same."
+
+msgid "EPOCH_HELP_POWER"
+msgstr "Electrometallurgy increases smelting speed by 25 % in settlements with a wind generator. Ore costs stay the same."
+
+msgid "EPOCH_NODE_HOUSING"
+msgstr "Huts"
+
+msgid "EPOCH_NODE_CRAFT"
+msgstr "Stone tool"
+
+msgid "EPOCH_NODE_FARMING"
+msgstr "Farming"
+
+msgid "EPOCH_NODE_SUPPLY"
+msgstr "Supply"
+
+msgid "EPOCH_NODE_PROFESSIONS"
+msgstr "Professions"
+
+msgid "EPOCH_NODE_NEIGHBORS"
+msgstr "Neighbors"
+
+msgid "EPOCH_NODE_SETTLEMENTS"
+msgstr "Settlements"
+
+msgid "EPOCH_NODE_TRADE"
+msgstr "Freight"
+
+msgid "EPOCH_NODE_INDUSTRY"
+msgstr "Tools"
+
+msgid "EPOCH_NODE_ENERGY"
+msgstr "Wind power"
+
+msgid "EPOCH_NODE_INSTITUTIONS"
+msgstr "Market pact"
+
+msgid "EPOCH_HELP_HOUSING"
+msgstr "Build two huts at home for your first three residents."
+
+msgid "EPOCH_HELP_CRAFT"
+msgstr "Have residents finish a stone tool so they can work the fields."
+
+msgid "EPOCH_HELP_FARMING"
+msgstr "Plant a root garden and let it regrow food."
+
+msgid "EPOCH_HELP_SUPPLY"
+msgstr "Supply all residents with renewable food and water for 180 seconds of play."
+
+msgid "EPOCH_HELP_PROFESSIONS"
+msgstr "Assign two trades to at least two residents. Complete three renewable work and delivery cycles per trade."
+
+msgid "EPOCH_HELP_NEIGHBORS"
+msgstr "Send at least two residents with 6 food and 4 wood. Wait for the neighbors to build their shelter."
+
+msgid "EPOCH_HELP_SETTLEMENTS"
+msgstr "Develop housing in both settlements and maintain supplies for 180 seconds in each."
+
+msgid "EPOCH_HELP_TRADE"
+msgstr "Send 30 goods along the freight route. Only goods stored at the destination count."
+
+msgid "EPOCH_HELP_INDUSTRY"
+msgstr "After storage research, build a mine and a smelter. Equip three residents in the same settlement with metal tools."
+
+msgid "EPOCH_HELP_ENERGY"
+msgstr "Power one settlement’s smelter with wind for 30 seconds. Only active work counts."
+
+msgid "EPOCH_HELP_INSTITUTIONS"
+msgstr "Return from three barter trips. Open Neighbors in your village and sign the market pact."
+
+msgid "EPOCH_CHAIN"
+msgstr "{ore} ore processed · {metal} metal made · {tools}/3 equipped"
+
+msgid "EPOCH_SUPPLY"
+msgstr "Meals {fed}/{count} · Drinks {drunk}/{count} · Stock {food}/12 food and {water}/6 water"
+
+msgid "EPOCH_MODERN_LIVE"
+msgstr "Your specialization applies to all your settlements. Check the relevant work order for its effect."
+
+msgid "EPOCH_OPEN_RESEARCH"
+msgstr "Open the development path to see your research goals and next steps."

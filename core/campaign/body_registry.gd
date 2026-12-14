@@ -7,7 +7,7 @@ const CAMPAIGN_SCHEMA: int = 3
 const STATE_SCHEMA: int = 4
 ## Version 9 introduced body-ID storage; this layout boundary never advances.
 const BODY_ID_SAVE_SCHEMA: int = 9
-const SAVE_SCHEMA: int = 10
+const SAVE_SCHEMA: int = 11
 
 static func context_key(system_id: String, seed_value: int) -> String:
 	return JSON.stringify([system_id, seed_value])

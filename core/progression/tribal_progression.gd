@@ -110,7 +110,7 @@ func goals() -> Array[Dictionary]:
 ## before/after must enclose ONE resident's arrived work step. A UI action is not evidence.
 func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dictionary, campaign: Dictionary, phase: int) -> Dictionary:
 	var rejected: Dictionary = {"changed": false, "rewards": []}
-	if phase not in [1, 2] or before.get("id") != after.get("id") or not _village_problem(before, body, campaign).is_empty() or not _village_problem(after, body, campaign).is_empty():
+	if phase not in [1, 2, 3] or before.get("id") != after.get("id") or not _village_problem(before, body, campaign).is_empty() or not _village_problem(after, body, campaign).is_empty():
 		return rejected
 	if not data["campaign_id"].is_empty() and not matches_campaign(campaign):
 		return rejected
@@ -151,7 +151,7 @@ func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dict
 		EconomyProgress.observe_work(entry["economy"], before, after, previous, member)
 		if EconomyProgress.progress(entry["economy"], after)["professions"]["met"]:
 			completed.append("working_professions")
-	if phase == 2:
+	if phase in [2, 3]:
 		if original == entry:
 			return rejected
 		data["campaign_id"] = campaign["id"]
@@ -209,11 +209,11 @@ func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dict
 ## Called once per active simulation step, after the village has updated.
 func observe_supply(village: Dictionary, body: Dictionary, campaign: Dictionary, phase: int, delta: float) -> Dictionary:
 	var result: Dictionary = {"changed": false, "rewards": []}
-	if phase not in [1, 2] or not is_finite(delta) or delta <= 0.0 or not EconomyProgress.supported(village) or not _village_problem(village, body, campaign).is_empty() or not matches_campaign(campaign):
+	if phase not in [1, 2, 3] or not is_finite(delta) or delta <= 0.0 or not EconomyProgress.supported(village) or not _village_problem(village, body, campaign).is_empty() or not matches_campaign(campaign):
 		return result
 	var entry: Dictionary = data["villages"].get(village["id"], {})
 	if entry.is_empty():
-		if phase != 2:
+		if phase not in [2, 3]:
 			return result
 		entry = _supply_entry(village)
 		data["campaign_id"] = campaign["id"]
