@@ -17,15 +17,24 @@ void fragment() {
 	// Depth comes from the same terrain samples as the mesh, not screen depth.
 	// It remains valid below water, across a cube edge and in Compatibility.
 	float depth = max(UV.x, 0.0);
-	float deep = 1.0 - exp(-depth / 9.0);
-	vec3 pigment = mix(shallow_color, deep_color, deep);
+	float deep = 1.0 - exp(-depth / 3.8);
+	// Thin water picks up the lit river bed. Let the planet palette
+	// dominate outside the shallow shelf, including alien oceans.
+	float shelf = 1.0 - smoothstep(0.35, 3.6, depth);
+	float blue = smoothstep(0.0, 0.065, shallow_color.b - shallow_color.r);
+	vec3 shoal = shallow_color * mix(vec3(1.0), vec3(0.55, 1.04, 0.81), blue);
+	vec3 pigment = mix(mix(shallow_color, shoal, shelf), deep_color * 0.79, deep);
 	vec3 phase = surface_position * (6.28318530718 / 8.0);
 	vec3 ripple = vec3(cos(phase.y + phase.z + surface_time * 0.62),
 		sin(phase.z - phase.x + surface_time * 0.47), cos(phase.x + phase.y - surface_time * 0.53));
 	vec3 tangent = ripple - up * dot(ripple, up);
 	vec3 water_normal = normalize(up + tangent * 0.025 * detail);
-	float cell = voxel_hash(surface_position, 2.0);
-	float patch = (cell - 0.5) * 0.055 * detail;
+	float footprint = max(length(dFdx(surface_position)), length(dFdy(surface_position)));
+	float resolved = detail * (1.0 - smoothstep(0.045, 0.15, footprint));
+	float cell = voxel_hash(surface_position + vec3(0.0001), 2.0);
+	float bed = voxel_hash(surface_position + vec3(0.0001), 8.0) - 0.5;
+	float patch = (cell - 0.5) * (0.055 + shelf * 0.10) * detail;
+	patch += (bed * 0.20 + smoothstep(0.24, 0.49, bed) * 0.06) * resolved * shelf;
 	float surge = sin(surface_time * 0.8 + dot(phase, vec3(1.0, 1.0, 1.0))) * 0.12;
 	float foam = (1.0 - smoothstep(0.1, 0.6 + surge, depth)) * smoothstep(0.55, 0.85, cell) * detail;
 	// Eight- and sixteen-metre periods remain identical when origin_phase
@@ -35,6 +44,8 @@ void fragment() {
 	float flow_phase = dot(surface_position, vec3(1.0, 0.0, -1.0)) * (6.28318530718 / 8.0)
 		- surface_time * 0.85 + sin(cross_phase) * 0.32;
 	float streak = smoothstep(0.48, 0.94, sin(flow_phase));
+	// Broken glints on the ridges use the campaign clock and stop on pause.
+	patch += smoothstep(0.25, 0.47, bed) * smoothstep(0.76, 0.99, sin(phase.x + phase.y + phase.z + cell * 1.4 + surface_time * 0.6)) * 0.42 * resolved;
 	float sea_current = (1.0 - clamp(UV.y, 0.0, 1.0)) * current_strength * detail;
 	float current_glint = streak * sea_current * smoothstep(0.12, 1.2, depth)
 		* (1.0 - smoothstep(3.0, 7.0, depth));

@@ -4,7 +4,7 @@ extends RefCounted
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Buffer = preload("res://core/multimesh_buffer.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
-enum Form { GRASS, OATS, BLOOM, FERN, FUNGI, FLIGHT }
+enum Form { GRASS, OATS, BLOOM, FERN, FUNGI, FLIGHT, COPSE }
 const LIMIT := 384
 const MAX_FLIGHT := 3
 var surface: RefCounted
@@ -38,10 +38,12 @@ static func drift(p: Array) -> float:
 static func form_for(biome: String, drift_value: float, roll: float) -> int:
 	match biome:
 		"forest", "dense_forest":
+			if drift_value > 0.49 and roll < 0.23: return Form.COPSE
 			if drift_value < 0.4 and roll < 0.13: return Form.FUNGI
 			if roll > 0.65: return Form.FERN
 			if drift_value > 0.76 and roll < 0.3: return Form.BLOOM
 		"grassland", "savanna":
+			if biome == "grassland" and drift_value > 0.64 and roll < 0.105: return Form.COPSE
 			if drift_value > 0.57 and roll < (drift_value - 0.45) * 0.94: return Form.BLOOM
 			if roll > (0.75 if biome == "savanna" else 0.9) and drift_value > 0.24: return Form.OATS
 		"coast":
@@ -100,6 +102,7 @@ func run() -> void:
 		var yaw := rng.randf_range(-PI, PI)
 		var size := rng.randf_range(0.62, 1.26) * lerpf(0.76, 1.15, wave)
 		if kind == Form.FERN: size *= 1.24
+		if kind == Form.GRASS: size *= lerpf(0.96, 1.32, wave)
 		var pose := Transform3D(frame.rotated(up, yaw).scaled(Vector3.ONE * size), point)
 		var warmth := clampf(0.5 + sin(p[0]*0.22 - p[1]*0.32 + p[2]*0.21)*0.43 + rng.randf_range(-0.09,0.09), 0.0, 1.0)
 		var dry := 0.65 if biome in ["savanna", "coast"] else 0.0

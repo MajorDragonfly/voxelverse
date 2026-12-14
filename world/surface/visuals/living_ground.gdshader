@@ -106,13 +106,21 @@ void fragment() {
 	// and rocky palettes and all vertical risers independent.
 	float leafy = smoothstep(0.0, 0.13, COLOR.g - COLOR.r);
 	float meadow = top * max(leafy, grass * 0.82) * (1.0 - snow);
-	vec3 cool = COLOR.rgb * vec3(0.48, 0.93, 1.26) + vec3(0.00, 0.073, 0.098);
-	vec3 light = COLOR.rgb * vec3(1.05, 1.10, 0.91) + vec3(0.025, 0.067, 0.034);
-	float tint = smoothstep(0.18, 0.82, 0.5 + patch * 0.5);
-	base = mix(base, vertex_pigment(mix(cool, light, tint)), meadow);
+	// Small, broken edges on the broad pools of colour. Restrict the
+	// warm moss palette to green worlds, preserving violet, gold etc.
+	float green = smoothstep(0.015, 0.115, COLOR.g - max(COLOR.r, COLOR.b));
+	vec3 cool = COLOR.rgb * vec3(0.53, 0.75, 0.70) + vec3(0.0, 0.012, 0.015);
+	vec3 light = COLOR.rgb * vec3(0.98, 0.93, 0.52) + vec3(0.04, 0.02, 0.0);
+	float tint = smoothstep(0.16, 0.88, 0.50 + patch * 0.55 + mid * 0.10 + fine * 0.055);
+	base = mix(base, vertex_pigment(mix(cool, light, tint)), meadow * green);
 	float grain = fine * (grass * 0.04 + dry * 0.055 + sand * 0.045 + rock * 0.07 + snow * 0.025);
 	grain += mid * (grass * 0.035 + dry * 0.05 + sand * 0.035 + rock * 0.05 + snow * 0.025);
 	grain += patch * (grass * 0.115 + dry * 0.09 + sand * 0.085 + rock * 0.085 + snow * 0.035);
+	// Flecks of short grass between the raised tufts. The same 12.5 cm
+	// cells pick out chips and recessed seams on the exposed banks.
+	float fleck = smoothstep(0.44, 0.91, abs(fine)) * sign(fine);
+	grain += (fleck * 0.105 + mid * 0.035) * meadow;
+	grain += (fleck * 0.095 + mid * 0.07) * (1.0 - top);
 	// Wind-shaped ripples on sand and pale drifts in snow. Integer wave
 	// counts make all phases periodic at the same 128 m as the origin.
 	// Use a low-frequency crosswind to bend the crests. The derivative
@@ -138,7 +146,7 @@ void fragment() {
 	float wall = (1.0 - top) * (1.0 - side_rock);
 	float turf = wall * leafy * smoothstep(0.7, 2.2, surface_altitude);
 	float phase = surface_altitude * 2.0;
-	float band = 0.22 + 0.10 * mid + 0.05 * fine;
+	float band = 0.28 + 0.10 * mid + 0.11 * fine;
 	float width = max(0.0001, fwidth(phase));
 	float half_width = 0.5 * width;
 	float low = fract(phase) - half_width;
@@ -146,7 +154,7 @@ void fragment() {
 	float lip = ((floor(high) - floor(low)) * band +
 		max(fract(high) - (1.0 - band), 0.0) - max(fract(low) - (1.0 - band), 0.0)) / width;
 	lip = clamp(lip, 0.0, 1.0);
-	vec3 rim = mix(base * 1.17, grass_color, 0.21);
+	vec3 rim = mix(base, grass_color, 0.52) * vec3(0.82, 0.94, 0.68);
 	base = mix(mix(base, side, 0.68) * (1.0 + strata), base, top);
 	base = mix(base, rim, turf * lip);
 	// Keep the shadowed soil readable while retaining a distinct step.

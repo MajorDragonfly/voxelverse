@@ -37,6 +37,13 @@ var _max_us := 0
 var _worker_us := 0
 var _published := 0
 var _stale := 0
+var _street: Node3D
+
+func street_cover(street: Node3D, installed: bool) -> void:
+	if not installed and street != _street: return
+	_street = street if installed else null
+	for mat: ShaderMaterial in [_green, _flight]:
+		mat.set_shader_parameter("home_clearance", 11.5 if installed else 4.0)
 
 func configure(surface: RefCounted, actor: CharacterBody3D, nest: Node3D, sun: DirectionalLight3D) -> void:
 	_surface = surface
@@ -47,6 +54,7 @@ func configure(surface: RefCounted, actor: CharacterBody3D, nest: Node3D, sun: D
 	_job = Scatter.new(_terrain.surface.body)
 
 func _ready() -> void:
+	add_to_group(&"home_meadow")
 	process_priority = 114
 	_state = get_node("/root/GameState")
 	_last = _player.global_position
@@ -209,7 +217,8 @@ func _publish() -> void:
 		geometry.buffer = values
 		var visual := MultiMeshInstance3D.new()
 		visual.multimesh = geometry
-		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if kind != Scatter.Form.COPSE:
+			visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		visual.extra_cull_margin = 3.2 if kind == Scatter.Form.FLIGHT else 0.9
 		visual.material_override = _flight if kind == Scatter.Form.FLIGHT else _green
 		holder.add_child(visual)

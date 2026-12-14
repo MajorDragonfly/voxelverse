@@ -169,6 +169,12 @@ func _check_streets(scene: Node3D, nav: RefCounted) -> void:
 	meadow.street_cover(streets, false)
 	meadow._trim_edges()
 	_expect(meadow._covered.is_empty(), "Grass was not restored when the street disappeared.")
+	# Measure the edge of a single half-metre paving stone in the street
+	# frame. At a diagonal corner only the wider leaf canopy reaches it.
+	var corner := streets.to_global(Vector3(0.55, 0, 0.55))
+	streets._laid = {Vector2i.ZERO: 0.0}
+	_expect(not streets.covers_plant(corner, 0.40) and streets.covers_plant(corner, 0.45), "Verge lost the diagonal kerb distance.")
+	_expect(streets.covers_plant(streets.to_global(Vector3(0.8, 0, 0)), 0.59), "Wide canopy crosses a second paving cell.")
 	meadow.free()
 	var homes := preload("res://world/tribe/village_shelters.gd").new()
 	scene.add_child(homes)

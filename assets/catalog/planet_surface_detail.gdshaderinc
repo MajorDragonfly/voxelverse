@@ -46,7 +46,7 @@ vec3 planet_palette_color(vec2 atlas_uv) {
 	} else if (slot == 21.0) {
 		color = mix(color, planet_slot(20.0, atlas_uv.y), 0.15);
 	} else if (slot == 2.0 || slot == 3.0) {
-		color = mix(color, planet_slot(1.0, atlas_uv.y), slot == 3.0 ? 0.30 : 0.22);
+		color = mix(color, planet_slot(1.0, atlas_uv.y), slot == 3.0 ? 0.40 : 0.28);
 	} else if (slot == 6.0) {
 		color = mix(color, planet_slot(5.0, atlas_uv.y), 0.28);
 	} else if (slot == 14.0) {
@@ -58,7 +58,7 @@ vec3 planet_palette_color(vec2 atlas_uv) {
 		// Keep each planet's hue and painted face variation while tempering
 		// the bright atlas preview into a quieter, denser crown pigment.
 		float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
-		vec3 pigment = mix(vec3(luminance), color, 0.90) * 0.62;
+		vec3 pigment = mix(vec3(luminance), color, 0.94) * 0.73;
 		color = mix(color, pigment, foliage_pigment_strength);
 	}
 	return color;
@@ -73,14 +73,22 @@ vec3 planet_surface_color(vec2 atlas_uv, vec3 surface_position) {
 	if (slot >= 4.0 && slot <= 6.0) {
 		// Longitudinal bark instead of horizontal zebra rings. All sampling is
 		// in authored space, shared by settled flora and the scenery handoff.
-		grain = planet_cell_grain(surface_position, vec3(11.0, 1.6, 11.0)) * 0.13;
-		grain += planet_cell_grain(surface_position, vec3(25.0, 4.0, 25.0)) * 0.045;
+		grain = planet_cell_grain(surface_position, vec3(8.0, 1.6, 8.0)) * 0.24;
+		grain += planet_cell_grain(surface_position, vec3(19.0, 4.0, 19.0)) * 0.105;
 	} else if ((slot >= 0.0 && slot <= 3.0) || (slot >= 20.0 && slot <= 22.0)) {
-		grain = planet_cell_grain(surface_position, vec3(3.0)) * 0.065;
-		grain += planet_cell_grain(surface_position, vec3(10.0)) * 0.04;
+		// Treat neighbouring leaf voxels as a spray. Warmer tips break up
+		// the outline, while inner leaves keep their deep species colour.
+		// Both LOD shaders use the same local coordinates before bending.
+		float spray = planet_cell_grain(surface_position, vec3(1.8, 2.4, 1.8));
+		float fleck = planet_cell_grain(surface_position, vec3(8.0));
+		float tip = (slot == 0.0 || slot == 21.0) ? 0.87 : (slot == 1.0 || slot == 20.0) ? 0.48 : 0.12;
+		float green = smoothstep(0.008, 0.085, color.g - max(color.r, color.b));
+		float warmth = clamp(tip + spray * 0.42 + fleck * 0.16, 0.0, 1.0) * green * foliage_pigment_strength;
+		color += vec3(color.g * 0.45, color.g * 0.17, -color.b * 0.51) * warmth;
+		grain = (spray * 0.29 + fleck * 0.16) * foliage_pigment_strength;
 	} else if (slot >= 12.0 && slot <= 14.0) {
-		grain = planet_cell_grain(surface_position, vec3(4.0, 7.0, 4.0)) * 0.11;
-		grain += planet_cell_grain(surface_position, vec3(17.0)) * 0.045;
+		grain = planet_cell_grain(surface_position, vec3(3.0, 6.0, 3.0)) * 0.18;
+		grain += planet_cell_grain(surface_position, vec3(13.0)) * 0.09;
 	}
 	return color * (1.0 + grain);
 }

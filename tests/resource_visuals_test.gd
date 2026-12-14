@@ -193,6 +193,18 @@ class VergeChecks extends RefCounted:
 			var mesh := Forms.new().build(kind)
 			_check(mesh.get_surface_count() == 1 and mesh.get_aabb().size.length() > 0.2, "Empty verge silhouette")
 			_check(mesh.surface_get_array_len(0) < 720, "Form exceeds the small detail budget")
+			if kind in [Scatter.Form.GRASS, Scatter.Form.COPSE]:
+				var bounds := mesh.get_aabb()
+				var limit := 0.34 if kind == Scatter.Form.GRASS else 0.92
+				_check(bounds.position.y <= 0.0 and bounds.end.y < limit, "Ground cover is floating or too tall")
+				var data := mesh.surface_get_arrays(0)
+				var levels := {}
+				for v: Vector3 in data[Mesh.ARRAY_VERTEX]:
+					if v.y > 0.0: levels[roundi(v.y * 100)] = true
+				_check(levels.size() >= 4 and mesh.surface_get_array_index_len(0) > 0, "Missing stepped, indexed ground cover")
+		_check(Scatter.form_for("forest", 0.84, 0.1) == Scatter.Form.COPSE, "No understorey in a forest drift")
+		_check(Scatter.form_for("grassland", 0.24, 0.1) == Scatter.Form.GRASS, "Tall cover leaked onto the open meadow")
+		_check(Scatter.form_for("coast", 0.84, 0.1) != Scatter.Form.COPSE, "Shrubs displaced the reeds")
 		for biome: String in ["snow", "rocky_highlands", "ocean", "desert"]:
 			_check(Scatter.form_for(biome, 0.7, 0.2) == -1, "Temperate meadow leaked onto " + biome)
 		_check(Scatter.form_for("forest",0.15,0.07) == Scatter.Form.FUNGI, "Forest floor lost its fungi")

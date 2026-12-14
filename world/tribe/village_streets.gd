@@ -33,14 +33,22 @@ func _exit_tree() -> void:
 	if not _laid.is_empty():
 		get_tree().call_group(&"home_meadow", &"street_cover", self, false)
 
-func covers_plant(world: Vector3) -> bool:
+func covers_plant(world: Vector3, radius: float = 0.15) -> bool:
 	var p := to_local(world)
 	var at := Plan.cell(p)
 	if _laid.has(at): return true
-	# Leave a narrow verge outside the kerb so only overhanging tufts go.
-	var d := p - Plan.point(at)
-	if absf(d.x) > 0.10 and _laid.has(at + Vector2i(int(signf(d.x)), 0)): return true
-	return absf(d.z) > 0.10 and _laid.has(at + Vector2i(0, int(signf(d.z))))
+	# Test actual distance to the nearest paving edge, including corners.
+	# Only the small neighbourhood touched by this plant needs a lookup.
+	var reach := ceili(radius / Plan.HALF)
+	for z in range(-reach, reach + 1):
+		for x in range(-reach, reach + 1):
+			var other := at + Vector2i(x, z)
+			if not _laid.has(other): continue
+			var d := (p - Plan.point(other)).abs()
+			var dx := maxf(d.x - Plan.HALF * 0.5, 0.0)
+			var dz := maxf(d.z - Plan.HALF * 0.5, 0.0)
+			if dx*dx + dz*dz < radius*radius: return true
+	return false
 
 func sync(data: Dictionary, phase: int) -> void:
 	var center := Home.vector(data.anchor)

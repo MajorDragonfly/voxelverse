@@ -2,20 +2,100 @@ extends RefCounted
 ## Small, shared silhouettes. UV.x selects the petals or the articulated wings.
 ## All forms use a single opaque surface. Tips have real width in profile.
 const Scatter = preload("res://world/surface/visuals/verge_scatter.gd")
+const Voxels = preload("res://world/visuals/scenery/resource_voxel_mesh.gd")
 const V := Vector3.UP
+# Height in half steps. The gaps leave small pools of visible soil between
+# the two fans, rather than giving every clump the same round silhouette.
+const SEDGE := [
+	[0, 0, 1, 0, 0, 0, 0],
+	[1, 2, 4, 3, 0, 1, 0],
+	[0, 3, 5, 2, 1, 3, 2],
+	[0, 1, 2, 0, 3, 4, 1],
+	[0, 0, 0, 0, 1, 2, 0],
+]
+const EDGES := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 var _tool: SurfaceTool
 
 func build(kind: int) -> ArrayMesh:
+	if kind == Scatter.Form.COPSE: return _copse()
 	_tool = SurfaceTool.new()
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	match kind:
-		Scatter.Form.GRASS: _tuft(12)
+		Scatter.Form.GRASS: sward(_tool)
 		Scatter.Form.OATS: _oats()
 		Scatter.Form.BLOOM: _flowers()
 		Scatter.Form.FERN: _fern()
 		Scatter.Form.FUNGI: _mushrooms()
 		Scatter.Form.FLIGHT: _insect()
+	_tool.index()
 	return _tool.commit()
+
+# Shared with the home meadow. A single top per stalk, with sides only
+# above its neighbour. The short, shaded roots flex with the existing wind.
+static func sward(tool: SurfaceTool, span: float = 0.122) -> void:
+	tool.set_uv(Vector2.ZERO)
+	var half := span * 0.5
+	for z in SEDGE.size():
+		for x: int in SEDGE[z].size():
+			var level: int = SEDGE[z][x]
+			if level == 0: continue
+			var top := Vector3((x - 3) * span, level * span * 0.21, (z - 2) * span)
+			var sun := Color("34541e").lerp(Color("739330"), level * 0.16 + ((x + 3*z) % 4) * 0.056)
+			var shade := Color("1b3821").lerp(sun, 0.22)
+			var a := Vector3(half, 0, half)
+			var b := Vector3(half, 0, -half)
+			tool.set_normal(V)
+			tool.set_color(sun)
+			for offset: Vector3 in [-a, b, a, -a, a, -b]:
+				tool.add_vertex(top + offset)
+			for edge: Vector2i in EDGES:
+				var cell := Vector2i(x, z) + edge
+				var low := 0
+				if cell.y >= 0 and cell.y < SEDGE.size() and cell.x >= 0 and cell.x < SEDGE[cell.y].size():
+					low = SEDGE[cell.y][cell.x]
+				if low >= level: continue
+				var side := Vector3(edge.x, 0, edge.y)
+				var tangent := side.cross(V) * half
+				var lip := top + side * half
+				var foot := Vector3(lip.x, low * span * 0.21 if low else -0.035, lip.z)
+				tool.set_normal((side + V * 0.72).normalized())
+				for point: Vector3 in [lip-tangent, foot-tangent, foot+tangent, lip-tangent, foot+tangent, lip+tangent]:
+					tool.set_color(shade if point.y < lip.y else sun.darkened(0.13))
+					tool.add_vertex(point)
+			# Short, square-ended blades above the connected sod. Stagger
+			# the two planes so they read as leaves from the side and above.
+			var lift: float = span * (0.32 + level * 0.16 + ((3*x + z) % 5) * 0.11)
+			var tip := sun.lerp(Color("9cab40"), 0.33)
+			for axis: Vector3 in [Vector3.RIGHT, Vector3.BACK]:
+				var across := axis * span * 0.21
+				var outward := V.cross(axis) * (-1.0 if (x + z) % 2 else 1.0)
+				var root := top + outward * span * 0.14 - V * 0.01
+				var end: Vector3 = root + outward * span * 0.30 + V * lift
+				tool.set_normal((V - outward * 0.4).normalized())
+				for point: Vector3 in [root-across, root+across, end+across, end+across, end-across, root-across]:
+					tool.set_color(shade if point.y < top.y else tip)
+					tool.add_vertex(point)
+				lift *= 0.68
+
+# A low, forked shrub. Occupied cells remove hidden faces across all
+# three leaf clusters. One mesh per layer, never a scene node per plant.
+static func _copse() -> ArrayMesh:
+	var cells := {}
+	var size := Vector3(0.158, 0.134, 0.158)
+	for root: Vector3i in [Vector3i(0, 4, 0), Vector3i(-2, 2, 1), Vector3i(2, 3, -1)]:
+		Voxels.line(cells, Vector3.ZERO, Vector3(root) * size, size, Color("604228"))
+		for x in range(-1, 2):
+			for z in range(-1, 2):
+				var crown := root + Vector3i(x, 0, z)
+				var distance := absi(x) + absi(z)
+				if distance == 2 and x == z: continue
+				cells[crown] = Color("315222") if x else Color("48671c")
+				if distance < 2:
+					cells[crown + Vector3i.DOWN] = Color("1f3a20")
+					cells[crown + Vector3i.UP] = Color("547526") if z else Color("688629")
+		cells[root + Vector3i.UP * 2] = Color("7c932e")
+		cells[root + Vector3i(0, 2, -1)] = Color("668324")
+	return Voxels.build(cells, size)
 
 func _corner(point: Vector3, normal: Vector3, tint: Color, marker: float = 0.0) -> void:
 	_tool.set_normal(normal)

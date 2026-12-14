@@ -4,6 +4,7 @@ render_mode cull_disabled, diffuse_lambert;
 uniform vec3 walker;
 uniform vec3 wake;
 uniform vec3 home;
+uniform float home_clearance = 4.0;
 uniform float wind_strength = 0.0;
 uniform float wind_speed = 0.0;
 uniform float motion_time = 0.0;
@@ -34,7 +35,7 @@ void vertex() {
 	// Keep the low corridor of the existing home meadow open. Close to
 	// inhabited bowls the detailed rim owns the silhouette.
 	float home_dist = distance(root, home);
-	cover *= smoothstep(4.0, 14.0, home_dist);
+	cover *= smoothstep(home_clearance, 15.0, home_dist);
 	for (int i = 0; i < 8; i++) {
 		if (clearings[i].w <= 0.0) { break; }
 		float d = distance(root, clearings[i].xyz);
