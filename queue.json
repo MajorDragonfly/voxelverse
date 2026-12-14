@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 630,
+  "revision": 631,
   "paused": false,
   "intake_since_utc": "2026-12-14T19:10:02.614Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T21:00:45.926Z",
+      "updated_at": "2026-12-14T21:04:33.969Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8704,10 +8704,10 @@
         "remote_basis": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
         "basis_tree": "3ce6769b2b13deab46b310436bf04eeba31456ad",
         "status": "in_progress",
-        "updated_at": "2026-12-14T21:00:45.926Z",
-        "head_sha": "88706fead730bc8eedd4709a081e4bae50511566",
-        "tree": "185b8d9991bb1273f24af595ce392982f5d2608b",
-        "local_sha": "eb16d33b9c0dd749d7c6521d0975c9b2da392141",
+        "updated_at": "2026-12-14T21:04:33.969Z",
+        "head_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
+        "tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
+        "local_sha": "372335f0962800bc9338c8741a620e85cc942d82",
         "checkpoint": "22 gezielte Fälle in zwei Schritten und 3 Wiederholungen, 8 Exportprüfungen, 4 zusätzliche Werkstattfälle und 5 Bilder bestanden. 72 identische Geometrieproben. Auf je 3 × 150 m über 25 ms zuvor 48, jetzt 29, über 50 ms zuvor 8, jetzt 6. Längstes Bild jetzt 124,8 ms. Auf 400 m keine Bodenwartezeit. Windows mit Grafik offen. Neue Windows-Testfassung Voxelverse-2026-12-14-Bildzeiten-Win64.zip (SHA-256 a91a93adc364b0a37c349e9203c756663f311fe378ba20fec15e85134df95196), Archiv und Dateien geprüft. Die Geländeaktualisierung im Hauptthread lag am 99. Perzentil bei 1,74 statt 2,75 ms. In der zusätzlichen 400-m-Prüfung 139 Übergaben mit sichtbarem Bewuchs. 2 noch im Aufbau befindliche Grasflächen innerhalb von 25 m. PR #334 offen und CI gestartet. Beim Vorgänger #333 gab es Probleme in Renderprüfungen. Vergleich der Werkstattklassen auf #334 lokal repariert und per Mesa geprüft.",
         "pr": 334,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/334",
@@ -8741,12 +8741,12 @@
             "tools/int30_scenery_collision_probe.gd"
           ],
           "status": "in_progress",
-          "updated_at": "2026-12-14T21:00:45.926Z",
+          "updated_at": "2026-12-14T21:04:33.969Z",
           "ci_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113914",
-          "checkpoint": "Laufstrecke auf #334 fortgesetzt. Export Win64/Linux mit gleichem PCK, Gelände/Wasser/Kollisionsdaten über 72 Kacheln gegen cc0ed849 identisch. 120 Aufnahmen im Vulkan-Vorlauf mit manueller Viewportsteuerung in 248 s vollständig. Finale native, Export- und Bildzeitenprüfungen laufen.",
-          "head_sha": "88706fead730bc8eedd4709a081e4bae50511566",
-          "tree": "185b8d9991bb1273f24af595ce392982f5d2608b",
-          "local_sha": "eb16d33b9c0dd749d7c6521d0975c9b2da392141",
+          "checkpoint": "Referenz 88706fead7 mit 120 Bildern/4 Familien im echten Software-Vulkan-Kollisionslauf bestanden. Stufen-Kamera entdeckte Anbieter ohne sample_environment. Korrektur nur im Adapter auf 7d43a9b255, Stufen und Kugel-Wasser-Audio grün. Finale Exportdaten auf Linux und Windows identisch, 72 Kacheln einschließlich Wasser und Kollision unverändert. Ziel-PC und weitere CI offen.",
+          "head_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
+          "tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
+          "local_sha": "372335f0962800bc9338c8741a620e85cc942d82",
           "pr": 334,
           "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/334"
         }
@@ -8805,7 +8805,7 @@
     "resume_on_new_request": true,
     "owner": "lauf14-takt-20261214-2040",
     "last_handoff_at": "2026-12-14T20:23:57.171Z",
-    "updated_at": "2026-12-14T21:00:45.926Z",
+    "updated_at": "2026-12-14T21:04:33.969Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8976,7 +8976,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T21:00:45.926Z",
+  "updated_at": "2026-12-14T21:04:33.969Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
