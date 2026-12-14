@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 615,
+  "revision": 616,
   "paused": false,
-  "intake_since_utc": "2026-12-14T16:29:16.473Z",
+  "intake_since_utc": "2026-12-14T18:16:06.168Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T17:07:47.690Z",
+      "updated_at": "2026-12-14T18:17:29.614Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8612,6 +8612,19 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49343442531",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49343442456"
         ]
+      },
+      "playtest_creature": {
+        "id": "PLAY-14-KREATUR",
+        "source_comment_id": 7709222587,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7709222587",
+        "goal": "Lars’ Windows-Playtest bis #331 überarbeiten. Nester von Steinen freihalten, Vegetation weiter und ohne Hochpoppen anzeigen, Beerenbüsche erkennbar und durchlässig gestalten. Blickkontakt bei Nähe und Gruß, deutsche Rückmeldungen unten, flüssiger Gang, Reaktionen auf Biss, Anfreunden und Beerenessen mit Ton. Werkstatt an Menü und Buch angleichen, Farbe und Fell an einem Ort bündeln, Achsen erhalten. Ladefuchs durchgehend bewegen.",
+        "acceptance": "Gelände und alte Nester prüfen, Sichtweite und Detailübergang bei Bewegung, sammelbare passierbare Beeren, Blickrichtung und Aktionsanimationen beider Seiten, Futterfehler und Kampfmeldungen unten auf Deutsch, einheitliche übersichtliche Werkstatt, bewegter Fuchs während der Ladephasen. Änderungen gemeinsam testen.",
+        "branch": "feature/spieltest-kreaturen-20261214",
+        "basis_sha": "fcf0569c1bd0de69d761373c64b6ff6bf73c4fe1",
+        "basis_tree": "569f5932fe5e7dd79075dc9ed462e042e438a931",
+        "status": "in_progress",
+        "updated_at": "2026-12-14T18:17:29.614Z"
       }
     }
   ],
@@ -8663,11 +8676,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "play14-kreatur-20261214-1816",
     "last_handoff_at": "2026-12-14T17:07:47.690Z",
-    "updated_at": "2026-12-14T17:07:47.690Z",
+    "updated_at": "2026-12-14T18:17:29.614Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8727,7 +8740,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T17:07:48.634Z",
+  "updated_at": "2026-12-14T18:17:29.614Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
