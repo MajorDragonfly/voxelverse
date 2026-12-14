@@ -24,8 +24,9 @@ void vertex() {
 	shade = INSTANCE_CUSTOM.r > 0.0 ? INSTANCE_CUSTOM.r : 1.0;
 	float cell = round(INSTANCE_CUSTOM.b * 2048.0);
 	nearby_coverage = detailed_patch ? patch_coverage : texture(nearby_ownership, vec2((cell + 0.5) / 2048.0, 0.5)).r;
-	if (!detailed_patch && nearby_coverage >= 1.0) {
-		// Collapse the entire instance only after the detailed patch is published.
+	if (!detailed_patch && (nearby_coverage >= 1.0 || distance_to_observer >= 256.0)) {
+		// The worker retains a travel margin. Roots outside the existing
+		// zero-coverage boundary need no triangles during this draw.
 		VERTEX = vec3(0.0);
 	} else {
 		float slot = floor(UV.x * 32.0);

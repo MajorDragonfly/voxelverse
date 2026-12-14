@@ -208,12 +208,25 @@ func _zoom_contract(patch: Dictionary, batches: Array) -> void:
 	var tree: MultiMeshInstance3D = patch.node.get_child(0)
 	var grass: MultiMeshInstance3D = patch.node.get_child(2)
 	var transforms := tree.multimesh.buffer
+	var plants := grass.multimesh.buffer
+	_expect(patch.has("plant_bounds"), "No bounds for published ground cover")
+	for pose: Transform3D in batches[2].transforms:
+		_expect(Ecosystem._plant_distance(patch.plant_bounds, pose.origin) == 0.0, "Cropped a plant near the cell edge")
+	_expect(Ecosystem._plant_tier(35.0, 1) == 0 and Ecosystem._plant_tier(45.0, 0) == 1
+		and Ecosystem._plant_tier(40.0, 0) == 0 and Ecosystem._plant_tier(40.0, 1) == 1, "Unstable walking detail band")
 	var layer: int = patch.node.collision_layer
 	var close_tree := tree.multimesh.mesh
 	var close_grass := grass.multimesh.mesh
 	var mid_tree := Assets.get_mesh(batches[0].asset_id, 1, batches[0].species.geometry_variant)
 	var mid_grass := Assets.get_mesh(batches[2].asset_id, 1, batches[2].species.geometry_variant)
 	var far_grass := Assets.get_mesh(batches[2].asset_id, 2, batches[2].species.geometry_variant)
+	patch.ground_tier = 1
+	eco._apply_view(patch)
+	_expect(grass.multimesh.mesh == mid_grass and tree.multimesh.mesh == close_tree
+		and grass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		and grass.multimesh.buffer == plants and patch.node.collision_layer == layer, "Ground detail changed placements or physics")
+	patch.ground_tier = 0
+	eco._apply_view(patch)
 	camera.size = 32.0
 	eco._update_view(camera)
 	_expect(tree.multimesh.mesh == close_tree and grass.multimesh.mesh == mid_grass, "Zoom lost crowns too early")

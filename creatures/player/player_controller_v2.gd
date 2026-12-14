@@ -128,7 +128,7 @@ func _try_primary_action() -> void:
 		return
 	if global_position.distance_to(collision_point) > interaction_range:
 		return
-	if Space.sample(self, collision_point).water:
+	if Space.environment(self, collision_point).water:
 		_try_drink_water(collision_point)
 		return
 	var target: Node = _resolve_interaction_target(interaction_ray.get_collider())

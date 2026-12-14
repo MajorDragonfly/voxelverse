@@ -272,7 +272,7 @@ func _prepare_surface_movement(desired: Vector3, delta: float) -> Vector3:
 
 
 func _update_water_movement(delta: float) -> void:
-	var surface: Dictionary = Space.sample(self, global_position)
+	var surface: Dictionary = Space.environment(self, global_position)
 	var water: float = surface.water_level
 	var depth: float = water - float(surface.height)
 	var immersion: float = water - float(surface.altitude)
@@ -349,7 +349,7 @@ func _try_primary_action() -> void:
 		return
 	if global_position.distance_to(collision_point) > interaction_range:
 		return
-	if Space.sample(self, collision_point).water:
+	if Space.environment(self, collision_point).water:
 		_try_drink_water(collision_point)
 		return
 	var collider: Object = interaction_ray.get_collider()
@@ -405,7 +405,7 @@ func _try_drink_water(point: Vector3 = Vector3.INF) -> void:
 
 func reachable_drink_source(point: Vector3) -> Dictionary:
 	if Space.adapter(self) == null:
-		return {"point": point} if global_position.distance_to(point) <= interaction_range and Space.sample(self, point).water else {}
+		return {"point": point} if global_position.distance_to(point) <= interaction_range and Space.environment(self, point).water else {}
 	var water: Node = get_tree().current_scene.get_node_or_null("Water")
 	if water == null:
 		return {}

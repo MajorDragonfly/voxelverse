@@ -14,7 +14,7 @@ func reset() -> void:
 static func protection(actor: Node3D, sample: Dictionary) -> Dictionary:
 	var up: Vector3 = Space.up(actor, actor.global_position)
 	var point: Vector3 = actor.global_position + up * 0.45
-	var terrain: Dictionary = Space.sample(actor, point)
+	var terrain: Dictionary = Space.environment(actor, point)
 	if bool(terrain.get("water", false)) and float(terrain.altitude) < float(terrain.water_level):
 		return {"protected": true, "reason": "underwater", "rays": 0}
 	var excluded: Array[RID] = []
@@ -34,7 +34,7 @@ static func protection(actor: Node3D, sample: Dictionary) -> Dictionary:
 static func local_sample(owner: Node, actor: Node3D, body: Dictionary, clock: float) -> Dictionary:
 	var adapter: RefCounted = Space.adapter(owner)
 	if adapter == null: return {}
-	var terrain: Dictionary = Space.sample(owner, actor.global_position)
+	var terrain: Dictionary = Space.environment(owner, actor.global_position)
 	if body.has(Climate.FIELD): terrain[Climate.FIELD] = body[Climate.FIELD]
 	terrain.atmosphere = adapter.terrain.surface.body.get("atmosphere", "temperate")
 	return Regional.sample(body.id, body.seed, clock, Space.address(owner, actor.global_position),

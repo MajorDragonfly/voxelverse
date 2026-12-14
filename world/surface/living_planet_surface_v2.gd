@@ -7,21 +7,35 @@ const LakeWater = preload("res://world/surface/living_lake_water.gd")
 var _lakes: Dictionary = {}
 var _neighborhoods: Dictionary = {}
 var _water_basins: Dictionary = {}
+var _cell_count: int
+var _cell_step: float
+var _last_cell := Vector3i(-1, -1, -1)
+var _nearby_lakes: Array = []
+
+
+func _init(descriptor: Dictionary) -> void:
+	super(descriptor)
+	_cell_count = 1 << ceili(log(body.radius * 2.0 / 256.0) / log(2.0))
+	_cell_step = 2.0 / _cell_count
+
 
 func _feature(d: Array, reach: float = 22.0) -> Dictionary:
-	var center: Dictionary = Cube.from_cartesian(body.id, [d[0] * body.radius, d[1] * body.radius, d[2] * body.radius], body.radius)
-	var level: int = ceili(log(body.radius * 2.0 / 256.0) / log(2.0))
-	var count: int = 1 << level
-	var step: float = 2.0 / count
-	var cx: int = clampi(floori((center.u + 1.0) / step), 0, count - 1)
-	var cy: int = clampi(floori((center.v + 1.0) / step), 0, count - 1)
-	var key: String = "%d:%d:%d" % [center.face, cx, cy]
-	if not _neighborhoods.has(key):
-		if _neighborhoods.size() >= 32: _neighborhoods.erase(_neighborhoods.keys()[0])
-		_neighborhoods[key] = _candidates(center.face, cx, cy, count, step)
+	# Same face and double coordinates as from_cartesian. The cell only
+	# selects candidates. The metric distance is evaluated at every point.
+	var radius: float = body.radius
+	var center: Dictionary = Cube.from_direction(body.id, [d[0] * radius, d[1] * radius, d[2] * radius])
+	var cx: int = clampi(floori((center.u + 1.0) / _cell_step), 0, _cell_count - 1)
+	var cy: int = clampi(floori((center.v + 1.0) / _cell_step), 0, _cell_count - 1)
+	var cell := Vector3i(center.face, cx, cy)
+	if cell != _last_cell:
+		if not _neighborhoods.has(cell):
+			if _neighborhoods.size() >= 32: _neighborhoods.erase(_neighborhoods.keys()[0])
+			_neighborhoods[cell] = _candidates(center.face, cx, cy, _cell_count, _cell_step)
+		_last_cell = cell
+		_nearby_lakes = _neighborhoods[cell]
 	var closest: Dictionary = {}
 	var nearest: float = reach
-	for lake: Dictionary in _neighborhoods[key]:
+	for lake: Dictionary in _nearby_lakes:
 		var delta := Vector3((d[0] - lake.direction[0]) * body.radius, (d[1] - lake.direction[1]) * body.radius, (d[2] - lake.direction[2]) * body.radius)
 		var distance: float = delta.length()
 		if distance < nearest:
@@ -85,8 +99,8 @@ func reuse_nearby_basins(source: RefCounted, focus: Vector3) -> void:
 			_remember_basin(key, basin)
 
 
-func _sample(d: Array) -> Dictionary:
-	var result: Dictionary = super._sample(d)
+func _environment(d: Array) -> Dictionary:
+	var result: Dictionary = super._environment(d)
 	var level: float = water_level_precise(d)
 	result.water_level = level
 	result.water = result.height < level - 0.08

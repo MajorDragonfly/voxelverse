@@ -15,9 +15,10 @@ static func address(node: Node, point: Vector3) -> Dictionary:
 		Cube.global_position(point, surface.terrain.origin), surface.terrain.surface.body.radius)
 
 static func up(node: Node, point: Vector3) -> Vector3:
-	if adapter(node) == null: return Vector3.UP
-	var place: Dictionary = address(node, point)
-	return Cube.vector(Cube.direction(place.face, place.u, place.v))
+	var surface: RefCounted = adapter(node)
+	if surface == null: return Vector3.UP
+	# Normalize in scalar doubles before returning the local radial vector.
+	return Cube.vector(Cube.normalized(Cube.global_position(point, surface.terrain.origin)))
 
 static func frame(node: Node, point: Vector3, forward: Vector3 = Vector3.FORWARD) -> Basis:
 	return Cube.frame(up(node, point), forward)
@@ -78,6 +79,13 @@ static func orient(node: Node3D) -> void:
 	if adapter(node) == null: return
 	node.global_basis = frame(node, node.global_position, -node.global_basis.z)
 	if node is CharacterBody3D: node.up_direction = node.global_basis.y
+
+static func environment(node: Node, point: Vector3) -> Dictionary:
+	var surface: RefCounted = adapter(node)
+	if surface != null and surface.has_method("environment_at"):
+		return surface.environment_at(point)
+	return sample(node, point)
+
 
 static func sample(node: Node, point: Vector3) -> Dictionary:
 	var surface: RefCounted = adapter(node)

@@ -15,6 +15,11 @@ const Fauna = preload("res://world/surface/living_fauna_archive.gd")
 const SceneryShader = preload("res://world/surface/visuals/surface_scenery.gdshader")
 const SCENERY_FADE_SECONDS: float = 0.35
 const WOODLAND_RANGE: float = 24.0
+const GROUND_ASSETS := ["grass_tuft_v2", "flower_cluster_v2", "fern_cluster_v2"]
+# Only the authored small-plant mesh changes. Density, shadows, occupancy
+# masks and the continuous meadow / distant-scenery ranges are independent.
+const GROUND_DETAIL_IN := 36.0
+const GROUND_DETAIL_OUT := 44.0
 # Vertical world span in the settlement's orthographic projection. Keep the
 # normal walk/low orbit path and stagger small and large silhouette changes.
 const ZOOM_OUT := [30.0, 40.0, 56.0]
@@ -192,9 +197,37 @@ func _update_distance(data: Dictionary) -> void:
 	var layer := 2 if distance < 90.0 else 0
 	if data.node.collision_layer != layer: data.node.collision_layer = layer
 	var tier := 0 if distance < 80.0 else 1
-	if data.get("walk_tier", -1) != tier:
-		data.walk_tier = tier
+	var ground: int = tier
+	if tier == 0 and data.has("plant_bounds"):
+		# Origins are cell-local even across rebases. The nearest point on
+		# their box is conservative for irregular or off-centre batches.
+		var eye: Vector3 = player.position
+		var camera := get_viewport().get_camera_3d()
+		if camera != null: eye = camera.get_camera_transform().origin
+		var closest := minf(_plant_distance(data.plant_bounds, player.position - data.node.position),
+			_plant_distance(data.plant_bounds, eye - data.node.global_position))
+		ground = _plant_tier(closest, data.get("ground_tier", 0))
+	var initial := not data.has("walk_tier")
+	if not initial and data.walk_tier == tier and data.get("ground_tier", -1) == ground: return
+	data.walk_tier = tier
+	data.ground_tier = ground
+	if initial:
 		_apply_view(data)
+	else:
+		# A cell crossing can change several batches at once. Consume them
+		# through the same bounded queue as a camera zoom.
+		data.view_level = -1
+		_view_pending = true
+
+
+static func _plant_distance(bounds: AABB, local: Vector3) -> float:
+	return local.distance_to(local.clamp(bounds.position, bounds.end))
+
+
+static func _plant_tier(distance: float, previous: int) -> int:
+	if distance < GROUND_DETAIL_IN: return 0
+	if distance > GROUND_DETAIL_OUT: return 1
+	return previous
 
 
 func _update_view(camera: Camera3D) -> void:
@@ -226,7 +259,8 @@ func _apply_view(data: Dictionary) -> void:
 		var tier: int = data.walk_tier
 		# Keep crowns, rock outlines and their shadows at medium even in
 		# the widest plan view. The distant model is for ground cover only.
-		var ground := asset in ["grass_tuft_v2", "flower_cluster_v2", "fern_cluster_v2"]
+		var ground := asset in GROUND_ASSETS
+		if ground: tier = data.get("ground_tier", tier)
 		if _view_level >= 2 or (ground and _view_level >= 1): tier = 1
 		if ground and _view_level == 3: tier = 2
 		if ground:
@@ -371,10 +405,14 @@ func _step_publication() -> void:
 			var colors: Array[Color] = []
 			var origin: Vector3 = adapter.to_local(_publication.center)
 			var exclusions: Array[Dictionary] = _campaign_exclusions()
+			var ground: bool = batch.asset_id in GROUND_ASSETS
 			for index in range(batch.transforms.size()):
 				var transform: Transform3D = batch.transforms[index]
 				var point: Vector3 = origin + transform.origin
 				if Job.reserved(point, batch.get("secondary", false), exclusions): continue
+				if ground:
+					if not data.has("plant_bounds"): data.plant_bounds = AABB(transform.origin, Vector3.ZERO)
+					data.plant_bounds = data.plant_bounds.expand(transform.origin)
 				transforms.append(transform)
 				colors.append(batch.custom[index])
 			batch.transforms = transforms

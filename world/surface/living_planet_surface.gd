@@ -10,6 +10,13 @@ const Grammar = preload("res://world/generation/biome_grammar_v9.gd")
 # Tile workers own their surface. Prepare the material palette once on its
 # creating thread instead of constructing a Dictionary for every vertex.
 var _pigments: Dictionary
+var _land_cell := ValueField.Cell.new()
+var _region_cell := ValueField.Cell.new()
+var _ridge_cell := ValueField.Cell.new()
+var _hills_cell := ValueField.Cell.new()
+var _detail_cell := ValueField.Cell.new()
+var _moisture_cell := ValueField.Cell.new()
+var _canopy_cell := ValueField.Cell.new()
 
 func _init(descriptor: Dictionary) -> void:
 	super(descriptor)
@@ -26,20 +33,20 @@ func _init(descriptor: Dictionary) -> void:
 
 func height_precise(d: Array) -> float:
 	var p: Array = [d[0] * body.radius, d[1] * body.radius, d[2] * body.radius]
-	var land: float = ValueField.sample(d, 0.38, body.seed) * 100.0
-	var region: float = ValueField.sample(p, 1800.0, body.seed + 733)
-	var ridge: float = 1.0 - absf(ValueField.sample(p, 520.0, body.seed + 937))
-	var hills: float = ValueField.sample(p, 160.0, body.seed + 1973) * 9.0
+	var land: float = ValueField.sample(d, 0.38, body.seed, _land_cell) * 100.0
+	var region: float = ValueField.sample(p, 1800.0, body.seed + 733, _region_cell)
+	var ridge: float = 1.0 - absf(ValueField.sample(p, 520.0, body.seed + 937, _ridge_cell))
+	var hills: float = ValueField.sample(p, 160.0, body.seed + 1973, _hills_cell) * 9.0
 	var mountains: float = smoothstep(0.1, 0.8, region) * ridge * ridge * 150.0
 	return land + region * 38.0 + mountains + hills \
-		+ ValueField.sample(p, 32.0, body.seed + 2777) * 1.1
+		+ ValueField.sample(p, 32.0, body.seed + 2777, _detail_cell) * 1.1
 
 
 func fields(d: Array, height: float) -> Dictionary:
 	var p: Array = [d[0] * body.radius, d[1] * body.radius, d[2] * body.radius]
 	var climate: Dictionary = terrain.climate
-	var wet: float = clampf(0.5 + ValueField.sample(p, 900.0, body.seed + 3119) * 0.5 + climate.moisture_bias * 0.12, 0.0, 1.0)
-	var canopy: float = 0.5 + ValueField.sample(p, 125.0, body.seed + 4111) * 0.5
+	var wet: float = clampf(0.5 + ValueField.sample(p, 900.0, body.seed + 3119, _moisture_cell) * 0.5 + climate.moisture_bias * 0.12, 0.0, 1.0)
+	var canopy: float = 0.5 + ValueField.sample(p, 125.0, body.seed + 4111, _canopy_cell) * 0.5
 	var temperature: float = clampf(1.0 - absf(d[1]) * 0.85 - maxf(height, 0.0) / 260.0 + climate.temperature_bias * 0.12, 0.0, 1.0)
 	var forest: float = smoothstep(0.3, 0.65, wet) * smoothstep(0.3, 0.7, canopy)
 	var weights: Dictionary = {"grassland": 1.0}
@@ -67,11 +74,11 @@ func _blend(weights: Dictionary, key: String, amount: float) -> void:
 	weights[key] = amount
 
 
-func _sample(d: Array) -> Dictionary:
+func _environment(d: Array) -> Dictionary:
 	var height: float = height_precise(d)
 	var field: Dictionary = fields(d, height)
 	return {"height": height, "water_level": 0.0, "water": height < -0.08,
-		"normal": normal_precise(d), "biome": field.biome, "temperature": field.temperature,
+		"biome": field.biome, "temperature": field.temperature,
 		"moisture": field.moisture, "biome_weights": field.weights, "canopy": field.canopy, "blocked": false}
 
 
