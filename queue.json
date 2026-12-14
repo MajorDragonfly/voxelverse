@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 570,
+  "revision": 571,
   "paused": false,
   "intake_since_utc": "2026-12-14T08:04:49.800Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-dorfwege-20261214",
       "basis_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
-      "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
-      "pr": 325,
-      "checkpoint": "Farbenkorrektur aus #325 in #326 enthalten. Die 11 Landschaftsdateien sind gegenüber e7f3dcff unverändert. Teilprüfungen, Vergleichsansichten und gemeinsame CI laufen.",
+      "head_sha": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+      "pr": 326,
+      "checkpoint": "PR #326 auf 2ef6ef76. Vier Ansichten aus demselben Spielstand. Acht Wege, sechs Laternen und zwei am Boden ausgerichtete Häuser in beiden Aufnahmen. Sechs Landschaftstests auf 3d77b448 und vier Nachprüfungen auf e7f3dcff bestanden. Auf dem gemeinsamen Stand 2ef6ef76 haben Dorfwege und Kreatureneditor ihre beiden Godot-Tests bestanden. Der direkte Vergleich mit den 220 gespeicherten Modell- und Farbreferenzen für Flossen, Ohren und Mundformen ergab keine Abweichung. Auf 76c447a7 bestanden alle fünf geprüften Fälle für Editor, Schwanz, Flossen, Mund und Ohren. Nach Zeitüberschreitungen unter Last bestanden Flossen, Mund und Ohren nacheinander mit unveränderten Testgrenzen. Die abgebrochenen Läufe sind im Protokoll enthalten.",
       "blocker": null,
-      "updated_at": "2026-12-14T09:01:11.953Z",
+      "updated_at": "2026-12-14T09:01:32.164Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Gebäude sichtbar verbinden, die Siedlung beleben und Kreaturen der neuen Architektur gestalterisch angleichen. HUD erhalten.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472983",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472816",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472785"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263405",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263640",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263474",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263358"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Prüfungen beider getrennt geprüfter Stände und des gemeinsamen Merge-Standes nachführen.",
+      "next_step": "Pflichtprüfungen und Reviews für #321 bis #326 in Reihenfolge am jeweiligen aktuellen Stand prüfen. Frühere Fehler am Flussmarkt und bei ResidentName klären. Nach Integration der Vorgänger jeweils den neuen Merge-Tree prüfen. Zielrechner und langer Spielverlauf bleiben offen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -7375,7 +7375,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-14T07:58:11.520Z",
+      "checks_observed_at": "2026-12-14T09:01:27.486Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8009,10 +8009,10 @@
           "CI, Reviews, aktueller gemeinsamer Tree #323"
         ]
       },
-      "tree_sha": "d2f2776825759a17871e8a1541cd986b20c6fd02",
+      "tree_sha": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
-      "candidate_tree": "d2f2776825759a17871e8a1541cd986b20c6fd02",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/325",
+      "candidate_tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/326",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8132,24 +8132,25 @@
           324,
           325
         ],
-        "status": "in_progress",
-        "checkpoint": "PR #326 auf 2ef6ef76. Vier Ansichten aus demselben Spielstand. Acht Wege, sechs Laternen und zwei am Boden ausgerichtete Häuser in beiden Aufnahmen. Sechs Landschaftstests auf 3d77b448 und vier Nachprüfungen auf e7f3dcff bestanden. Auf dem gemeinsamen Stand 2ef6ef76 haben Dorfwege und Kreatureneditor ihre beiden Godot-Tests bestanden. Der direkte Vergleich mit den 220 gespeicherten Modell- und Farbreferenzen für Flossen, Ohren und Mundformen ergab keine Abweichung.",
-        "updated_at": "2026-12-14T09:01:11.953Z",
+        "status": "waiting_ci",
+        "checkpoint": "PR #326 auf 2ef6ef76. Vier Ansichten aus demselben Spielstand. Acht Wege, sechs Laternen und zwei am Boden ausgerichtete Häuser in beiden Aufnahmen. Sechs Landschaftstests auf 3d77b448 und vier Nachprüfungen auf e7f3dcff bestanden. Auf dem gemeinsamen Stand 2ef6ef76 haben Dorfwege und Kreatureneditor ihre beiden Godot-Tests bestanden. Der direkte Vergleich mit den 220 gespeicherten Modell- und Farbreferenzen für Flossen, Ohren und Mundformen ergab keine Abweichung. Auf 76c447a7 bestanden alle fünf geprüften Fälle für Editor, Schwanz, Flossen, Mund und Ohren. Nach Zeitüberschreitungen unter Last bestanden Flossen, Mund und Ohren nacheinander mit unveränderten Testgrenzen. Die abgebrochenen Läufe sind im Protokoll enthalten.",
+        "updated_at": "2026-12-14T09:01:32.164Z",
         "tree_sha": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
-        "validation_command": "python3 tools/validate_godot.py --skip-main --tests resource_visuals_test village_navigation_budget_test living_surface_materials_test water_flow_visual_test world_motion_visual_test surface_population_budget_test",
-        "next_step": "Godot-Fälle und Kampagnenvergleich prüfen, PR und CI nachführen.",
+        "validation_command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/landCombined\" --tests village_navigation_budget_test creature_studio_test",
+        "next_step": "Pflichtprüfungen und Reviews für #321 bis #326 in Reihenfolge am jeweiligen aktuellen Stand prüfen. Frühere Fehler am Flussmarkt und bei ResidentName klären. Nach Integration der Vorgänger jeweils den neuen Merge-Tree prüfen. Zielrechner und langer Spielverlauf bleiben offen.",
         "pr": 326,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/326",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263405",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263358",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263640",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263474"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263474",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263358"
         ],
-        "checks_observed_at": "2026-12-14T08:33:43.508Z",
+        "checks_observed_at": "2026-12-14T09:01:27.486Z",
         "comparison_basis": "bd4967d84d29b5bd127d155195296183aa6911c2",
         "comparison_head": "e7f3dcff06513e5ddba28d47bbba960a3de092ea",
-        "native_evidence_dir": "history/USER-0007/m8-land-2ef6ef76"
+        "native_evidence_dir": "history/USER-0007/m8-land-2ef6ef76",
+        "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/a79bf8e84057f49c3cc415f6c60fa6859fd6bc89/history/USER-0007/m8-land-2ef6ef76/tests.json"
       }
     }
   ],
@@ -8201,11 +8202,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "land-20261214-htu88rmd",
-    "last_handoff_at": "2026-12-14T07:58:24.646Z",
-    "updated_at": "2026-12-14T08:33:43.962Z",
+    "last_handoff_at": "2026-12-14T09:01:32.164Z",
+    "updated_at": "2026-12-14T09:01:32.164Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8216,9 +8217,9 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-14T07:58:24.646Z",
+      "at": "2026-12-14T09:01:32.164Z",
       "task_id": "USER-0007",
-      "next_step": "Auf #324 sind alle 79 Prüfungen erfolgreich. Auf #325 den vollständigen Lauf einschließlich der 327 ausgewählten Fälle verfolgen und die sichtbare Pflasterfuge an der Mine bei der nächsten Geländeprüfung berücksichtigen. Vor der Übernahme den Marktweg beim Händler auf #321 bis #323 und die deutsche Anzeige von ResidentName bei 800 × 600 auf #323 anhand der betroffenen Protokolle prüfen. Vorgänger #321 → #322 → #323 → #324, danach #325. Jeweils aktuelle Basis, Abhängigkeiten, vier Pflichtprüfungen, übrige Jobs, Reviews und Merge-Tree bestätigen. Keine pauschalen Wiederholungen. Durchgehende Partie ab Kreatur sowie Ziel-PC-Abnahme bleiben offen.",
+      "next_step": "Pflichtprüfungen und Reviews für #321 bis #326 in Reihenfolge am jeweiligen aktuellen Stand prüfen. Frühere Fehler am Flussmarkt und bei ResidentName klären. Nach Integration der Vorgänger jeweils den neuen Merge-Tree prüfen. Zielrechner und langer Spielverlauf bleiben offen.",
       "main": "0489bb2a62e48ab57793370c8929240917943907",
       "verified_merge": {
         "pr": 320,
@@ -8256,7 +8257,8 @@
         322,
         323,
         324,
-        325
+        325,
+        326
       ],
       "prs": {
         "319": {
@@ -8299,7 +8301,7 @@
           ],
           "checks_total": 50,
           "checks_passed": 48,
-          "observed_at": "2026-12-14T07:14:00.122Z",
+          "observed_at": "2026-12-14T08:12:51.362Z",
           "open_failures": [
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506/job/151449320780",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506/job/151424622990"
@@ -8318,7 +8320,7 @@
           ],
           "checks_total": 53,
           "checks_passed": 51,
-          "observed_at": "2026-12-14T07:13:59.064Z",
+          "observed_at": "2026-12-14T08:12:53.189Z",
           "open_failures": [
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381926/job/151445907171",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381926/job/151426248725"
@@ -8337,7 +8339,7 @@
           ],
           "checks_total": 75,
           "checks_passed": 72,
-          "observed_at": "2026-12-14T07:40:29.799Z",
+          "observed_at": "2026-12-14T08:12:54.910Z",
           "open_failures": [
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49223489912/job/151461398901",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49223489912/job/151442865911",
@@ -8358,7 +8360,7 @@
           ],
           "checks_total": 79,
           "checks_passed": 79,
-          "observed_at": "2026-12-14T07:40:30.954Z",
+          "observed_at": "2026-12-14T08:12:57.003Z",
           "open_failures": []
         },
         "325": {
@@ -8368,48 +8370,65 @@
           "merge_candidate": "cab3042fffcabfe4607099caa0f261359b58bbd9",
           "checks": [
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014280",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014264",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014422",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014328"
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014328",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014264"
           ],
-          "checks_total": 58,
-          "checks_passed": 0,
-          "observed_at": "2026-12-14T08:32:40.804Z",
+          "checks_total": 80,
+          "checks_passed": 68,
+          "observed_at": "2026-12-14T09:01:26.140Z",
+          "open_failures": []
+        },
+        "326": {
+          "head": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+          "tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+          "base": "0489bb2a62e48ab57793370c8929240917943907",
+          "merge_candidate": "335d3bac6cdf19165da6af16c257c5d06a2a60fd",
+          "checks": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263405",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263640",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263474",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263358"
+          ],
+          "checks_total": 83,
+          "checks_passed": 62,
+          "observed_at": "2026-12-14T09:01:27.486Z",
           "open_failures": []
         }
       },
       "combined_source": {
-        "head": "bd4967d84d29b5bd127d155195296183aa6911c2",
-        "tree": "d2f2776825759a17871e8a1541cd986b20c6fd02",
+        "head": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+        "tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
         "parents": [
           "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
           "b21d329f54d1a3842218d3833c1502bc0f5197a0",
           "ee1e422cdad736d6580888e5f150f26094b8744a",
-          "e37d5a049f1281ff30c778a48cc21f34cecaa151"
+          "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+          "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc"
         ],
-        "scope": "PR #325 auf bd4967d8. Kampagnenspielstand mit acht von acht Zielen, sechs Laternen, zwei am Boden ausgerichteten Haustüren und 49 ausgeblendeten Zierpflanzen. Acht Godot-Fälle auf e93dfc9b bestanden, erweiterter Wegetest und geladene Kugelkampagne auf dem letzten Tree bestanden. 17 Ansichten und Prüfnachweis. Gesamtprüfung läuft."
+        "scope": "PR #326 auf 2ef6ef76. Vier Ansichten aus demselben Spielstand. Acht Wege, sechs Laternen und zwei am Boden ausgerichtete Häuser in beiden Aufnahmen. Sechs Landschaftstests auf 3d77b448 und vier Nachprüfungen auf e7f3dcff bestanden. Auf dem gemeinsamen Stand 2ef6ef76 haben Dorfwege und Kreatureneditor ihre beiden Godot-Tests bestanden. Der direkte Vergleich mit den 220 gespeicherten Modell- und Farbreferenzen für Flossen, Ohren und Mundformen ergab keine Abweichung. Auf 76c447a7 bestanden alle fünf geprüften Fälle für Editor, Schwanz, Flossen, Mund und Ohren. Nach Zeitüberschreitungen unter Last bestanden Flossen, Mund und Ohren nacheinander mit unveränderten Testgrenzen. Die abgebrochenen Läufe sind im Protokoll enthalten."
       },
-      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/tests.json",
-      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/06-Dorf.png",
+      "measurements": "https://github.com/MajorDragonfly/voxelverse/blob/a79bf8e84057f49c3cc415f6c60fa6859fd6bc89/history/USER-0007/m8-land-2ef6ef76/tests.json",
+      "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/a79bf8e84057f49c3cc415f6c60fa6859fd6bc89/history/USER-0007/m8-land-2ef6ef76/02-Lichtung.png",
       "market_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
       "map_scene": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
       "workshop_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/schmiede.png",
       "building_catalog": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/vorlagen.jpg",
       "priority": {
-        "id": "M8-ORT-01",
-        "goal": "Gebäude sichtbar verbinden, die Siedlung beleben und Kreaturen der neuen Architektur gestalterisch angleichen. HUD erhalten.",
-        "test": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten."
+        "id": "M8-LAND-01",
+        "goal": "Lars’ Bildvorgaben zu Lay of the Land vom 27. Juli in der Landschaft von Voxelverse umsetzen.",
+        "test": "Vergleichbare Spielszenen, lesbare Figuren und Wege, gezielte Prüfungen."
       },
       "workshop_integration": "https://github.com/MajorDragonfly/voxelverse/blob/1a5241de156e38b937d4ef50b46623e7e00b3f1a/history/USER-0007/m7-bau-b21d329f/integration.json",
       "research_view": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/06-Entwicklung.png",
-      "notes": "PR #325 auf bd4967d8. Kampagnenspielstand mit acht von acht Zielen, sechs Laternen, zwei am Boden ausgerichteten Haustüren und 49 ausgeblendeten Zierpflanzen. Acht Godot-Fälle auf e93dfc9b bestanden, erweiterter Wegetest und geladene Kugelkampagne auf dem letzten Tree bestanden. 17 Ansichten und Prüfnachweis. Gesamtprüfung läuft.",
+      "notes": "PR #326 auf 2ef6ef76. Vier Ansichten aus demselben Spielstand. Acht Wege, sechs Laternen und zwei am Boden ausgerichtete Häuser in beiden Aufnahmen. Sechs Landschaftstests auf 3d77b448 und vier Nachprüfungen auf e7f3dcff bestanden. Auf dem gemeinsamen Stand 2ef6ef76 haben Dorfwege und Kreatureneditor ihre beiden Godot-Tests bestanden. Der direkte Vergleich mit den 220 gespeicherten Modell- und Farbreferenzen für Flossen, Ohren und Mundformen ergab keine Abweichung. Auf 76c447a7 bestanden alle fünf geprüften Fälle für Editor, Schwanz, Flossen, Mund und Ohren. Nach Zeitüberschreitungen unter Last bestanden Flossen, Mund und Ohren nacheinander mit unveränderten Testgrenzen. Die abgebrochenen Läufe sind im Protokoll enthalten.",
       "commit": "68ca3bcc15d8700c1ed595b347a54bd3aec50770",
       "title_scene": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/02-Menue.png",
       "epoch_housing": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/09-Haeuser.png",
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T09:01:11.953Z",
+  "updated_at": "2026-12-14T09:01:32.164Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
