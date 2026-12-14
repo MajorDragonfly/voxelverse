@@ -1,8 +1,11 @@
 extends "res://tests/neighbor_barter_contract_test.gd"
 const Council = Neighbor.Barter.Council
+const Neighbors = preload("res://world/tribe/neighbors/neighbor_runtime.gd")
 const SaveSections = preload("res://core/persistence/save_participants.gd")
 
 func _run() -> void:
+	_counter_inventory()
+	await _trader_clearance()
 	var fixture := _friendly()
 	var campaign: Dictionary = fixture.campaign
 	var village: Dictionary = fixture.village
@@ -61,6 +64,75 @@ func _run() -> void:
 	_expect(Council.record(data.barter) == Council.record(allied.barter), "Manual trip rewrote the council")
 	print(JSON.stringify({"test":"river_council", "checks":checks, "passed":failures.is_empty(), "failures":failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _trader_clearance() -> void:
+	var actor := CharacterBody3D.new()
+	actor.collision_mask = 1 | 2
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.42
+	capsule.height = 1.35
+	var shape := CollisionShape3D.new()
+	shape.shape = capsule
+	shape.position.y = 0.68
+	actor.add_child(shape)
+	var visual := Node3D.new()
+	visual.name = "CreatureRuntimeVisual"
+	actor.add_child(visual)
+	root.add_child(actor)
+	actor.position = Vector3(-3, 0, 1.5)
+	var beam := StaticBody3D.new()
+	var obstruction := CollisionShape3D.new()
+	var block := BoxShape3D.new()
+	block.size = Vector3(1, 0.2, 0.25)
+	obstruction.shape = block
+	beam.add_child(obstruction)
+	beam.collision_layer = 2
+	beam.position = Vector3(-3, 1.75, 0.5)
+	root.add_child(beam)
+	await physics_frame
+	await physics_frame
+	var at := actor.global_transform
+	var high := PackedVector3Array([Vector3(-3, 0.06, 1.5), Vector3(-3, 0.06, 0.5)])
+	var free := PackedVector3Array([high[0], Vector3(-3, 0.06, 2.5)])
+	_expect(not actor.test_move(at, Vector3.FORWARD) and not Neighbors._aisle_clear(actor, high, Vector3.ZERO, Basis.IDENTITY, -1.0), "Trader missed obstruction at step height")
+	_expect(Neighbors._aisle_clear(actor, free, Vector3.ZERO, Basis.IDENTITY, -1.0), "Trader rejected an open path")
+	_expect(not Neighbors._aisle_clear(actor, free, Vector3.ZERO, Basis.IDENTITY, 1.0), "Trader crossed the counter")
+	Neighbors._face(actor, actor.position + Vector3.RIGHT, 0.3)
+	var facing := visual.rotation.y
+	Neighbors._face(actor, actor.position - Vector3.RIGHT, 0.0)
+	_expect(facing < -0.5 and is_equal_approx(facing, visual.rotation.y) and actor.global_transform == at, "Greeting moved the body or continued during pause")
+	actor.free()
+	beam.free()
+
+func _counter_inventory() -> void:
+	var market := preload("res://world/tribe/neighbors/river_market.gd").new()
+	var host := Node3D.new()
+	root.add_child(host)
+	market.dress(Vector3.ZERO, Vector3.ZERO)
+	market.dress_alliance(Vector3.ZERO)
+	var stall := market.open_counter(host, Vector3.ZERO, {"food": 3, "wood": 1})
+	market.lanterns(stall, Vector3.ZERO)
+	var batch := stall.multimesh
+	var lamp := stall.get_child(0)
+	var fixed := batch.visible_instance_count - 9
+	_expect(fixed > 0 and market._delivery == 0.0, "Opening a market replayed a delivery")
+	market.restock({"food": 2, "wood": 2})
+	_expect(batch.visible_instance_count == fixed + 10 and market._parts == 3, "Timber delivery lost its stack")
+	market.advance(0.1)
+	var pending := market._delivery
+	market.advance(0.0)
+	market.restock({"food": 2, "wood": 2})
+	_expect(pending > 0.0 and market._delivery == pending, "Pause or refresh advanced a handover")
+	market.restock({"food": 3, "wood": 1})
+	_expect(market._parts == 2 and market._slot == fixed + 4, "Reverse trade pointed at the wrong tray")
+	market.advance(1.0)
+	_expect(market._delivery == 0.0, "Arrival never settled")
+	market.restock({"food": 0, "wood": 0})
+	_expect(batch.visible_instance_count == fixed and market._delivery == 0.0, "Empty counter kept goods")
+	market.restock({"food": 7, "wood": 11})
+	_expect(batch.visible_instance_count == batch.instance_count and batch.instance_count == fixed + 20, "Counter exceeded its display limit")
+	_expect(host.get_child_count() == 1 and stall.multimesh == batch and stall.get_child(0) == lamp, "Restocking recreated the stall")
+	host.free()
 
 func _trip(data: Dictionary, village: Dictionary, campaign: Dictionary, carrier: Dictionary) -> void:
 	var count: int = Neighbor.progress(data).trade.exchanges

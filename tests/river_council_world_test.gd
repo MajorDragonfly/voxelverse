@@ -99,6 +99,7 @@ func _first_market() -> void:
 	await _until(func() -> bool: return not Neighbor.Barter.active(tribe.neighbors.data()), 650)
 	_expect(tribe.neighbors.data().stock == before.stock and not Council.facts(tribe.neighbors.data().barter).food and tribe.member_record(courier).cargo == "", "Real outbound recall failed")
 	if not failures.is_empty(): return
+	var counter: int = tribe.neighbors.props.get_node("RiverMarket").get_instance_id()
 	for reverse in [false, true]:
 		panel = await _open()
 		if not failures.is_empty(): return
@@ -116,6 +117,7 @@ func _first_market() -> void:
 		_expect(Council.facts(data.barter)["wood" if reverse else "food"] and tribe.member_record(courier).cargo == "", "Real order stalled " + str(data.barter))
 		if not failures.is_empty(): return
 		_check_stalls()
+		_expect(tribe.neighbors.props.get_node("RiverMarket").get_instance_id() == counter, "Trade rebuilt the counter")
 		print("COUNCIL_WORLD delivered ", data.stock)
 	_reject_save("ally", 0, "")
 	if not failures.is_empty(): return
