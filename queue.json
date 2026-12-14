@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 590,
+  "revision": 591,
   "paused": false,
   "intake_since_utc": "2026-12-14T11:03:40.983Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "head_sha": "4a592e86884c35aba129557c9ac3822c40d726d9",
       "pr": 329,
-      "checkpoint": "Fehler in river_council_world_test auf 3d82d214 identifiziert, bei Position (-2.749, -0.305, 1.095) blockiert.",
+      "checkpoint": "Auf #321 b82e666b haben beide Händler den blockierten Stand im alten Testspielstand ohne Versetzen wieder verlassen und den Rückweg erreicht. 480 beobachtete Physikschritte, 4 Übergaben, kein blockierter Händler, gleicher Stand. Physik- und Handelstests erweitert.",
       "blocker": null,
-      "updated_at": "2026-12-14T11:03:57.572Z",
+      "updated_at": "2026-12-14T11:19:29.110Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Marktbewegung und Kontakt auf dem Kampagnenboden prüfen, Fehler im Spiel korrigieren und die sichtbare Übergabe testen.",
+      "next_step": "Handel, Flussrat, Wiederaufnahme und kombinierte Voxelansicht mit #329 prüfen. Pflichtläufe beobachten.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -7634,25 +7634,25 @@
       },
       "river_council": {
         "id": "M8-RAT-01",
-        "status": "waiting_ci",
+        "status": "in_progress",
         "branch": "feature/m8-flussrat-handelsbund-20261213",
         "basis_sha": "0489bb2a62e48ab57793370c8929240917943907",
-        "head_sha": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
+        "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
         "goal": "Rat am Fluss. Bilaterale Lieferaufträge mit geschützten Vorräten, handelnden Bewohnern, Bund nach Gegenseitigkeit und sichtbaren Zeichen am Markt.",
         "scope": "Uferbund, Warenübergabe und Abkommen, Stammesmenü, Marktmodell, Sprachkatalog und Tests. Gestapelt auf #319. #320 bleibt eigener Auftragsteil.",
         "acceptance": "Genaue Bestände und Schutz vor leeren Lagern, Heimkehr statt bloßem Tausch, Abbruch, Auftrag ohne versteckten Folgeauftrag, Savefehler, Neustart, Sprachwechsel, echter Handel, unangetastete Alt- und Zukunftsstände. Keine neue Epoche vorzeitig öffnen.",
         "snapshot": "M8-RAT-01-20261213T2128",
-        "updated_at": "2026-12-14T06:03:59.813Z",
-        "phase": "waiting_ci",
-        "checkpoint": "PR #321 auf main nach #320 aktualisiert. Aktueller Head 3d82d214, gemeinsamer Tree 43f52b83. Prüfungen laufen.",
-        "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "tree_sha": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
-        "local_commit": "8ce9c5ff85788f971be149e21ebcd2c38ab30ee8",
+        "updated_at": "2026-12-14T11:19:29.110Z",
+        "phase": "validation",
+        "checkpoint": "Auf #321 b82e666b haben beide Händler den blockierten Stand im alten Testspielstand ohne Versetzen wieder verlassen und den Rückweg erreicht. 480 beobachtete Physikschritte, 4 Übergaben, kein blockierter Händler, gleicher Stand. Physik- und Handelstests erweitert.",
+        "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
+        "tree_sha": "5197284d7779db69c546b52e5a3579fa2e71fafd",
+        "local_commit": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
         "previous_basis_sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
-        "next_step": "Am aktuellen Head alle vier Pflichtprüfungen und Reviews, aktuellen Hauptzweig sowie Merge-Tree prüfen. Nach Freigabe vor #322 und #323 übernehmen.",
+        "next_step": "Handel, Flussrat, Wiederaufnahme und kombinierte Voxelansicht mit #329 prüfen. Pflichtläufe beobachten.",
         "evidence_path": "history/USER-0007/m8-rat-e7131aac",
-        "previous_head_sha": "2315737d5bdbe69640af61ab0506ffc656ee2421",
-        "previous_tree_sha": "2f8c4c03bb427fd312c23d95aaec2f09b7d91ed8",
+        "previous_head_sha": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
+        "previous_tree_sha": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
         "ui_evidence": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/",
         "pr": 321,
         "tests": "Abschlusstests 5/5, davon 121 Vertragsprüfungen im Ratslauf. Zwei Lager, zwei Aufträge, Rückruf, Reisekette, Savefehler, Cold-Resume 2/3, Laufwege, beide Sprachen, 150 % und 800×600. Vor dem Sichtfix 12/12 + 3/3 in der Kombination. Endstände #320+#321 nativ mit 10→12 Rückkehrbuchungen grün.",
@@ -7665,60 +7665,48 @@
         },
         "current_official_runs": [
           {
-            "id": 49220210533,
-            "name": "Environment render validation",
-            "head": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-            "base": "0489bb2a62e48ab57793370c8929240917943907",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 49220210459,
-            "name": "Desktop export validation",
-            "head": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-            "base": "0489bb2a62e48ab57793370c8929240917943907",
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "id": 49220210506,
             "name": "Godot validation",
-            "head": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-            "base": "0489bb2a62e48ab57793370c8929240917943907",
+            "id": 49274217308,
+            "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
             "status": "queued",
-            "conclusion": null
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217308"
           },
           {
-            "id": 49220210530,
-            "name": "Project dashboard",
-            "head": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-            "base": "0489bb2a62e48ab57793370c8929240917943907",
-            "status": "completed",
-            "conclusion": "success"
+            "name": "Environment render validation",
+            "id": 49274217330,
+            "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217330"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 49274217284,
+            "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217284"
           }
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210533",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210459",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210530"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217308",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217330",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217284"
         ],
-        "checks_observed_at": "2026-12-14T06:03:32.083Z",
+        "checks_observed_at": "2026-12-14T11:19:28.672Z",
         "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/endstand.json",
         "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/99924285658b718655242d1510d856af3b63446a/history/USER-0007/m8-rat-e7131aac/Uferbund.png",
         "combined_map": "https://github.com/MajorDragonfly/voxelverse/blob/11a0cf14b451e59bf07e15d3cf5c8d9ccdd08717/history/USER-0007/m8-rat-e7131aac/Lieferweg-Endstand.png",
         "acceptance_scene": "https://github.com/MajorDragonfly/voxelverse/blob/1521b795382bb8a6750b5076bbeb18b1916dfb59/history/USER-0007/m8-rat-2315737d/05-Flussbund.png",
         "integrated_source": {
-          "head": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-          "tree": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
-          "local": "077a38ee9834c471220e840d8538123bddbc5787",
-          "branch": "feature/m8-flussrat-handelsbund-20261213",
-          "parent": "e7131aacdaa6897cde4de0d4ced0e2ae90f0a4ad",
-          "extraParents": [
-            "0489bb2a62e48ab57793370c8929240917943907"
-          ]
+          "head": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+          "parent": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
+          "tree": "5197284d7779db69c546b52e5a3579fa2e71fafd",
+          "local": "e4638bc3d01ecbb0223028a2d08d1962700e6b4a",
+          "branch": "feature/m8-flussrat-handelsbund-20261213"
         },
-        "candidate_tree": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
+        "candidate_tree": "5197284d7779db69c546b52e5a3579fa2e71fafd",
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/321",
         "ci_snapshot": {
           "base": "0489bb2a62e48ab57793370c8929240917943907",
@@ -8282,15 +8270,50 @@
         "acceptance": "Beide Händler bleiben bei Barter erreichbar auf ihrer Seite. Echte Lieferung, Pause, Mehrfachauftrag und Kaltstart mit physischer Route testen.",
         "branch": "feature/m8-flussrat-handelsbund-20261213",
         "basis_sha": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-        "head_sha": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
-        "tree_sha": "43f52b8380a3a05dffdf70d2071d71e3ce4a6def",
+        "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+        "tree_sha": "5197284d7779db69c546b52e5a3579fa2e71fafd",
         "pr": 321,
         "status": "in_progress",
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/321",
         "failure_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506/job/151424622990",
-        "checkpoint": "Fehler in river_council_world_test auf 3d82d214 identifiziert, bei Position (-2.749, -0.305, 1.095) blockiert.",
-        "next_step": "Marktbewegung und Kontakt auf dem Kampagnenboden prüfen, Fehler im Spiel korrigieren und die sichtbare Übergabe testen.",
-        "updated_at": "2026-12-14T11:03:57.572Z"
+        "checkpoint": "Auf #321 b82e666b haben beide Händler den blockierten Stand im alten Testspielstand ohne Versetzen wieder verlassen und den Rückweg erreicht. 480 beobachtete Physikschritte, 4 Übergaben, kein blockierter Händler, gleicher Stand. Physik- und Handelstests erweitert.",
+        "next_step": "Handel, Flussrat, Wiederaufnahme und kombinierte Voxelansicht mit #329 prüfen. Pflichtläufe beobachten.",
+        "updated_at": "2026-12-14T11:19:29.110Z",
+        "phase": "validation",
+        "current_official_runs": [
+          {
+            "name": "Godot validation",
+            "id": 49274217308,
+            "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217308"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 49274217330,
+            "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217330"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 49274217284,
+            "head_sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217284"
+          }
+        ],
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217308",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217330",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49274217284"
+        ],
+        "checks_observed_at": "2026-12-14T11:19:28.672Z",
+        "native_evidence_dir": "history/USER-0007/m8-markt-b82e666b",
+        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests river_council_contract_test neighbor_barter_contract_test river_council_world_test regional_market_world_test --output ../../ort/nTests"
       }
     }
   ],
@@ -8626,7 +8649,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T11:03:57.572Z",
+  "updated_at": "2026-12-14T11:19:29.110Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
