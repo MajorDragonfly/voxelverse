@@ -1,0 +1,101 @@
+{
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "source": {
+    "available": true,
+    "commit": "6acfa27b498bebe6bed55be35a70a8b8b0352c47",
+    "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "64288f6a5cb38cd2694d9ec644a779dc4d063feee309d9ea7d65b942a811cfb3",
+    "source_sha256": "5ad849f02aa8ed38999501b9cb8171a5872728fd60e494c8edc9b7539e57fc89",
+    "complete": true,
+    "file_count": 10213,
+    "bytes": 923172729,
+    "bytes_hashed": 923172729,
+    "seconds": 1.8119
+  },
+  "passed": true,
+  "selected_tests": [
+    "construction_runtime_test",
+    "body_travel_test",
+    "building_workshop_test",
+    "regional_atlas_test",
+    "river_council_contract_test"
+  ],
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "kind": "source_contract",
+      "seconds": 0.217,
+      "exit_code": 0
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "kind": "editor_import",
+      "seconds": 9.966,
+      "exit_code": 0
+    },
+    {
+      "name": "art_sources",
+      "passed": true,
+      "kind": "source_contract",
+      "seconds": 6.153,
+      "exit_code": 0
+    },
+    {
+      "name": "construction_runtime_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 85.726,
+      "exit_code": 0
+    },
+    {
+      "name": "body_travel_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 166.851,
+      "exit_code": 0
+    },
+    {
+      "name": "building_workshop_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 10,
+      "exit_code": 0
+    },
+    {
+      "name": "regional_atlas_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 111.937,
+      "exit_code": 0
+    },
+    {
+      "name": "river_council_contract_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 2.957,
+      "exit_code": 0
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "kind": "source_provenance",
+      "status": "stable",
+      "reusable_source": true
+    }
+  ],
+  "github": {
+    "head": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+    "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+    "local": "6acfa27b498bebe6bed55be35a70a8b8b0352c47",
+    "branch": "feature/m7-gebaeudewerkstatt-20261213",
+    "parent": "5bd59845e44302db09ac04b14e382e013727cd72",
+    "extraParents": [
+      "3d82d214d912403dfeedca88b23a0d9dd2fca03a"
+    ]
+  },
+  "command": "python3 -u tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --output <isolated> --tests construction_runtime_test body_travel_test building_workshop_test regional_atlas_test river_council_contract_test",
+  "scope": "Linux, isolierte Daten je Fall. Erster Wiederaufbaufehler auf früherem Einzelstand nicht reproduziert. Ursache offen."
+}

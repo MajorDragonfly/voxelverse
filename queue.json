@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 542,
+  "revision": 543,
   "paused": false,
   "intake_since_utc": "2026-12-14T05:29:42.811Z",
   "next_task_number": 8,
@@ -35,12 +35,12 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "feature/m7-m8-epochenpfad-20261213",
-      "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-      "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+      "basis_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+      "head_sha": "18780c5010e14c1b52fa5ae3c17fb88905440e84",
       "pr": null,
-      "checkpoint": "Regionskarte #320 mit 64/64 integriert. #321 auf 0489bb2 aktualisiert. Kombinierte Bauwerkstatt im Prüflauf. Epochenpfad in Arbeit.",
+      "checkpoint": "Epochenpfad auf #322 veröffentlicht. 67 Prüfungen im gerenderten Fall mit zwei vorbereiteten Siedlungen, Bestätigung, Abbruch, Speicherfehler, beiden Schwerpunkten und Neustart bestanden. Isolierte direkte Verbraucher und gemeinsame Integration offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T05:33:44.866Z",
+      "updated_at": "2026-12-14T05:49:18.557Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Neuzeit für bestehende Siedlungen mit erfüllten Voraussetzungen, bestätigter Übernahme, geschützten Saves und Produktionsvorteil verbinden.",
+      "next_step": "Direkte Verbraucher isoliert testen und Epochen-PR nach #321 und #322 mit ihren jeweiligen Prüfungen integrieren.",
       "stage_test_case": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "stage_testcase": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "common_integration": {
@@ -7729,14 +7729,14 @@
         "scope": "Gebäudeeditor, Bauteile, Vorlagen und Bauplanverwendung, Texte und direkte Tests. #320 und #321 bleiben eigene Prüfungen.",
         "snapshot": "2026-12-13T22:10:15+00:00",
         "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "head_sha": "5bd59845e44302db09ac04b14e382e013727cd72",
+        "head_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
         "branch": "feature/m7-gebaeudewerkstatt-20261213",
         "status": "waiting_ci",
-        "checkpoint": "Gebäudeeditor #322 auf 5bd59845 veröffentlicht. Je 2 neue Vorlagen für 8 Nutzungsarten, 3 Originale erhalten. Freies Setzen von Einzelblöcken aus 8 Materialien in 3 Größen, Auswahl und Ziehen im Modell, Leerstart, Mindestteile, Kopien- und Speicherschutz. 13 gezielte Godot-Tests und native Bauwerkstatt mit 240 Einzelprüfungen erfolgreich. Gemeinsame Prüfung mit #320 und #321 erfolgreich. Gesamtintegration und Referenz-PC offen.",
-        "next_step": "Vor neuem Epochenfortschritt den Gebäudeauftrag bis zur Übernahme führen. #320 nach erfolgreichem Neulauf und vier aktuellen Gates samt Reviews prüfen und übernehmen. #321 danach ohne Force mit main aktualisieren und nach Freigabe übernehmen, dann #322 auf den aktuellen Hauptzweig bringen. Alle vier Gates, offene Reviews und gemeinsamen Tree für den jeweiligen Stand prüfen. Lokal kombinierter Tree 29bca484 für die drei Pakete. Keine vorgezogene Phasenfreigabe.",
-        "updated_at": "2026-12-13T22:40:21.545Z",
-        "tree_sha": "fdcb07e6aee07c67aff26789d74be2e2bf735d9b",
-        "local_commit": "b39a4f68d2192e21340a1baafab2d5247d77c9f6",
+        "checkpoint": "Auf #321 aktualisiert. Der identische gemeinsame Tree 29bca484 hat die fünf gezielten Tests einschließlich Wiederaufbau und Körperwechsel bestanden. Der Fehler des Einzelstands wurde nicht reproduziert. CI läuft.",
+        "next_step": "Nach #321 main ohne Force nachziehen und aktuelle Prüfungen, Reviews und Tree für #322 verifizieren.",
+        "updated_at": "2026-12-14T05:49:18.557Z",
+        "tree_sha": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+        "local_commit": "6acfa27b498bebe6bed55be35a70a8b8b0352c47",
         "evidence_path": "history/USER-0007/m7-bau-5bd59845/tests.json",
         "current_official_runs": [
           {
@@ -7782,7 +7782,7 @@
         "pr": 322,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/322",
         "phase": "Gebäude vor Epochenfortschritt",
-        "main_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
+        "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
         "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/tests.json",
         "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/hafen.png",
         "ui_evidence": "https://github.com/MajorDragonfly/voxelverse/blob/98422c7b4ed9f7bdba6da53e02c8d18c7ec3e1d1/history/USER-0007/m7-bau-5bd59845/schmiede.png",
@@ -7823,6 +7823,23 @@
           "job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563919/job/151269754890",
           "reason": "Wiederaufbau nach realer Rücklieferung abgelehnt. Wiederholung auf dem gemeinsamen Stand mit Region und Rat.",
           "gates_passed": true
+        },
+        "previous_head_sha": "5bd59845e44302db09ac04b14e382e013727cd72",
+        "integration_dependencies": [
+          321
+        ],
+        "combined_validation": {
+          "head": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+          "tree": "29bca484106f575f4eaae06ce3600e7f716ec19e",
+          "path": "history/USER-0007/m7-bau-b21d329f/integration.json",
+          "passed": true,
+          "tests": [
+            "construction_runtime_test",
+            "body_travel_test",
+            "building_workshop_test",
+            "regional_atlas_test",
+            "river_council_contract_test"
+          ]
         }
       },
       "epoch_path": {
@@ -7833,12 +7850,21 @@
         "goal": "Stamm, Antike/Mittelalter und Neuzeit über sichtbare Forschung und bewusste Epochenwechsel verbinden.",
         "acceptance": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
         "branch": "feature/m7-m8-epochenpfad-20261213",
-        "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "updated_at": "2026-12-14T05:30:20.406Z",
+        "basis_sha": "b21d329f54d1a3842218d3833c1502bc0f5197a0",
+        "head_sha": "18780c5010e14c1b52fa5ae3c17fb88905440e84",
+        "updated_at": "2026-12-14T05:49:18.557Z",
         "status": "in_progress",
-        "checkpoint": "Epochenpfad auf 5009fabd wiederaufgenommen. #320 und #321 erfolgreich geprüft. #322 Zusatzprüfung Bauplatz gesondert untersuchen."
-      }
+        "checkpoint": "Epochenpfad auf #322 veröffentlicht. 67 Prüfungen im gerenderten Fall mit zwei vorbereiteten Siedlungen, Bestätigung, Abbruch, Speicherfehler, beiden Schwerpunkten und Neustart bestanden. Isolierte direkte Verbraucher und gemeinsame Integration offen.",
+        "tree_sha": "67de87bd8d01f766fb909a28415eea43ea425dbc",
+        "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
+        "integration_dependencies": [
+          321,
+          322
+        ],
+        "evidence_path": "history/USER-0007/m7-m8-epo-18780c50/tests.json"
+      },
+      "tree_sha": "67de87bd8d01f766fb909a28415eea43ea425dbc",
+      "main_sha": "0489bb2a62e48ab57793370c8929240917943907"
     }
   ],
   "last_reported_revision": 432,
@@ -8002,7 +8028,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T05:33:44.866Z",
+  "updated_at": "2026-12-14T05:49:18.557Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
