@@ -1,0 +1,776 @@
+{
+  "version": 1,
+  "package": "M8-STIL-01",
+  "pr": 324,
+  "branch": "feature/m8-voxelstil-20261214",
+  "basis": "ee1e422cdad736d6580888e5f150f26094b8744a",
+  "head": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+  "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+  "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+  "clean": true,
+  "observed_at": "2026-12-14T06:41:21.949Z",
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "scope": "Gezielte lokale Prüfungen auf dem veröffentlichten Spielstand unter Linux. ROOT ist der übergeordnete Arbeitsordner, GODOT das Godot-Programm. Jeder Aufruf erfolgt im Projektverzeichnis. Lediglich die erste Gruppe führte Import und Quellenprüfung der Kunst aus.",
+  "native": {
+    "method": "X11 mit Mesa llvmpipe im Kompatibilitätsrenderer. Vorbereitete Kugelkampagne mit zwei Siedlungen im Menü geladen, über das Entwicklungsbuch per Maus zur Neuzeit, Elektrometallurgie gewählt, drei Bewohner und Arbeitsplätze geprüft, gespeichert. Für weitere Tageslichtaufnahmen wurde die Uhr des isolierten Spielstands anschließend vorgestellt.",
+    "result": "LIVE_EPOCH_PASSED",
+    "screenshots": 18,
+    "details": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/visuals.json"
+  },
+  "additional_checks": [
+    "git diff --check ee1e422cdad736d6580888e5f150f26094b8744a..e37d5a049f1281ff30c778a48cc21f34cecaa151",
+    "python3 tools/check_validation_contracts.py",
+    "python3 tools/localization/catalog.py --check",
+    "python3 tools/work_packet.py handoff M8-STIL-01 --base ee1e422cdad736d6580888e5f150f26094b8744a"
+  ],
+  "groups": {
+    "books": {
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-main --output \"$ROOT/look/books\" --tests int30_menu_audio_book_test r32_13_book_test development_path_test epoch_research_test behavior_skill_tree_test skills_localization_test journal_localization_test ui_design_preview_test ui_visual_refresh_test discovery_journal_test owned_animal_localization_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+        "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "3c8b37256db22abe4b07854ab2b6e8ee33ae345f9a3ff3b8e77b1ae122ee391b",
+        "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+        "complete": true,
+        "file_count": 10229,
+        "bytes": 923266496,
+        "bytes_hashed": 923266496,
+        "seconds": 4.2332
+      },
+      "passed": true,
+      "selected_tests": [
+        "int30_menu_audio_book_test",
+        "r32_13_book_test",
+        "development_path_test",
+        "epoch_research_test",
+        "behavior_skill_tree_test",
+        "skills_localization_test",
+        "journal_localization_test",
+        "ui_design_preview_test",
+        "ui_visual_refresh_test",
+        "discovery_journal_test",
+        "owned_animal_localization_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.216,
+          "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 8.959,
+          "log_sha256": "52224de136933027b727daea8660dea5b8810836123adb31f1e9edff92e57b93",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 8.415,
+          "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "int30_menu_audio_book_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 89.144,
+          "log_sha256": "fd23d9c529211e6a57a05c428afbd4cf88b7a35121bfde502a1cf16564aef788",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r32_13_book_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 22.744,
+          "log_sha256": "2f54046520fd84806f5c5cdd2276de0f850c4f87428c94fbdb2350f507afff7d",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "development_path_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 11.362,
+          "log_sha256": "a9faf110435ad903d2a0831b7f573119f880ec2fb9520c4e22ddc04ea0fe6801",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "epoch_research_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 9.999,
+          "log_sha256": "f9de89b38515722898a450257a3c22b623a27e9d2311cdb6f55caec2557d01e1",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "behavior_skill_tree_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 7.178,
+          "log_sha256": "92d8b0aa856cb69ac3138632f56ad4c445fe8a6f0b37fde3eb327468d3b712e4",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "skills_localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 39.715,
+          "log_sha256": "03387e800fef032f26417ff5c58c8a51762ef76f7588c8abf3813ab66cf6d787",
+          "contract": "home_progression",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "journal_localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 19.229,
+          "log_sha256": "0f9737c653d972584baeaff4c9ccbb59cb3205eaff24d88dbd42d9df7ccaa815",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "ui_design_preview_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.304,
+          "log_sha256": "5be40efb4b6a36f3a337545f7bc9066841c5d6abc87403990db90ddb442ab00a",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "ui_visual_refresh_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 13.456,
+          "log_sha256": "d5be30ff80e2dc0c1ae057abd0bb691243f38785767232ede365eb108f52585c",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "discovery_journal_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 11.561,
+          "log_sha256": "232303e7e0729f9915dc3d38f7b79dd2f5a1e35456bcf73673cd7966d0237796",
+          "contract": "discovery_map",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "owned_animal_localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 11.003,
+          "log_sha256": "5bee99a16c32ccae63d5c87a9ef11f40eb0815ce65f8a43c10cbea49cc2f63e1",
+          "contract": "discovery_map",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    "town": {
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/look/town\" --tests tribal_shelter_labels_test tribal_building_preview_test modern_energy_test tribal_age_housing_recovery_test int30_village_view_test world_motion_visual_test tribal_camera_test tribe_localization_test settlement_runtime_test tribal_building_preview_world_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+        "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "3c8b37256db22abe4b07854ab2b6e8ee33ae345f9a3ff3b8e77b1ae122ee391b",
+        "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+        "complete": true,
+        "file_count": 10229,
+        "bytes": 923266496,
+        "bytes_hashed": 923266496,
+        "seconds": 1.7343
+      },
+      "passed": true,
+      "selected_tests": [
+        "tribal_shelter_labels_test",
+        "tribal_building_preview_test",
+        "modern_energy_test",
+        "tribal_age_housing_recovery_test",
+        "int30_village_view_test",
+        "world_motion_visual_test",
+        "tribal_camera_test",
+        "tribe_localization_test",
+        "settlement_runtime_test",
+        "tribal_building_preview_world_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.224,
+          "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_shelter_labels_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.841,
+          "log_sha256": "b6589bd06b2d9c446f5e3da9f90a11247fdf25359748806490466457c9970551",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_building_preview_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 14.363,
+          "log_sha256": "fdf3861d3aa82196286c07a60e201b7cd6d2019f764a398a77d546a074b6991a",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "modern_energy_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 8.381,
+          "log_sha256": "f67ff032e5c74616428c3c586f1a0b0157bc2b591a3b7b7a1ae9eed537f0a055",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_age_housing_recovery_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 12.11,
+          "log_sha256": "f205fdb64e391c3b6ef956161f6d3c1bf1c15878d5c0a9a9bd8c9a6c18661ce6",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "int30_village_view_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.132,
+          "log_sha256": "d200fd4121e9c86e24c353dab8164e46f8a3b1619e398055b26007571cb27ad5",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "world_motion_visual_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 3.61,
+          "log_sha256": "12a033101099a7697119aa4f916fbef24c82992f11247f41a9f44c9d7d56a912",
+          "contract": "terrain_art",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_camera_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 9.225,
+          "log_sha256": "c266544f80bc92c31db0700c57ac6fe9786095ae65f1519d7c899015b46c9323",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribe_localization_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 38.67,
+          "log_sha256": "11ae164f8d1f43aed6927183f8ad3c300fd4a59ee47136d673170f6a262655e5",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "settlement_runtime_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 195.518,
+          "log_sha256": "3a3883aeaf8b68b0701f2dec310263fa93b1c46bb74e3f2904b39d5b365a0aa8",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "tribal_building_preview_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 39.173,
+          "log_sha256": "d1ceac819f3f8ff5fe839b4b5d81d95060ce5531d24b42fa12535a5e39a02081",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    "hud": {
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/look/hud\" --tests hud_layout_test r32_14_tribe_layout_test minimap_test weather_forecast_ui_test r32_19_resident_ui_test graphics_settings_test menu_input_test menu_rebinding_test r32_15_settings_navigation_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+        "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "3c8b37256db22abe4b07854ab2b6e8ee33ae345f9a3ff3b8e77b1ae122ee391b",
+        "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+        "complete": true,
+        "file_count": 10229,
+        "bytes": 923266496,
+        "bytes_hashed": 923266496,
+        "seconds": 1.7504
+      },
+      "passed": true,
+      "selected_tests": [
+        "hud_layout_test",
+        "r32_14_tribe_layout_test",
+        "minimap_test",
+        "weather_forecast_ui_test",
+        "r32_19_resident_ui_test",
+        "graphics_settings_test",
+        "menu_input_test",
+        "menu_rebinding_test",
+        "r32_15_settings_navigation_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.218,
+          "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "hud_layout_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 45.032,
+          "log_sha256": "7de4469b9fb782590372b3f024f43121a089831ba86492e97e2b937321773358",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r32_14_tribe_layout_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 62.982,
+          "log_sha256": "8feff8df815836429df9859b84826cd1660961934b25cd162c1aa06afc3908ff",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "minimap_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 6.197,
+          "log_sha256": "6ea3a3ed3e3da937a4d622a6ed52c78358b23bb7ccc5dac63be9c288bff25461",
+          "contract": "discovery_map",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "weather_forecast_ui_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.19,
+          "log_sha256": "418df57f2bcfb6b582b8f42c8fd27e31f1e846009c03bc1c291dca92a9fbf806",
+          "contract": "weather",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r32_19_resident_ui_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 46.462,
+          "log_sha256": "f578fd29341adf0277ce8d019131c8082486ee7dce91495b95ff94c1b17ece66",
+          "contract": "village",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "graphics_settings_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 91.884,
+          "log_sha256": "a597db04f0aa8dcad674c0e5b1566d47f05a329573bf14f631a001f7dd51f1b1",
+          "contract": "terrain_art",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "menu_input_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 33.858,
+          "log_sha256": "f4086931e5e29790788bf067bed2cb9b83660616bc79fe03d338a70dfcacc457",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "menu_rebinding_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 9.92,
+          "log_sha256": "2959043caa58a1319d9a7b6b0a32ef7ff0e77b7c5ea4a1d80c629fd72238b2b6",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r32_15_settings_navigation_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.454,
+          "log_sha256": "b0e51d8b55b717d44919b10a672f231b4817219c3772b213ee0c6bbb755c40cd",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    "flow": {
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/look/flow\" --tests frontend_test pause_menu_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+        "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "3c8b37256db22abe4b07854ab2b6e8ee33ae345f9a3ff3b8e77b1ae122ee391b",
+        "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+        "complete": true,
+        "file_count": 10229,
+        "bytes": 923266496,
+        "bytes_hashed": 923266496,
+        "seconds": 1.7949
+      },
+      "passed": true,
+      "selected_tests": [
+        "frontend_test",
+        "pause_menu_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.216,
+          "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "frontend_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 127.515,
+          "log_sha256": "609d0702cdd59f283239b10d59714d644800b585f687b75b2a62cd5445741fe5",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "pause_menu_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 65.805,
+          "log_sha256": "cd6d2d728498fcf1b9aa908d9879c83bf3f78d7fd704d110736393dccc9dc6e7",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    "sphere": {
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/look/sphere\" --tests r32_14_hud_world_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+        "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "3c8b37256db22abe4b07854ab2b6e8ee33ae345f9a3ff3b8e77b1ae122ee391b",
+        "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+        "complete": true,
+        "file_count": 10229,
+        "bytes": 923266496,
+        "bytes_hashed": 923266496,
+        "seconds": 1.8473
+      },
+      "passed": true,
+      "selected_tests": [
+        "r32_14_hud_world_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.166,
+          "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "r32_14_hud_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 182.745,
+          "log_sha256": "1838453ff9878d1c8e92e74b75f7d9020d1c84c693955152d2f435cb71b59d59",
+          "contract": "frontend_locale",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    },
+    "extra": {
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/look/extra\" --tests river_council_world_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "available": true,
+        "commit": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+        "tree": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "tracked_worktree_dirty": false,
+        "index_sha256": "3c8b37256db22abe4b07854ab2b6e8ee33ae345f9a3ff3b8e77b1ae122ee391b",
+        "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+        "complete": true,
+        "file_count": 10229,
+        "bytes": 923266496,
+        "bytes_hashed": 923266496,
+        "seconds": 1.665
+      },
+      "passed": true,
+      "selected_tests": [
+        "river_council_world_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.166,
+          "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "river_council_world_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 138.74,
+          "log_sha256": "a7fc5fd49264027c28f49503dd653417fadc89d973b60b187f0e05ffe0fb729f",
+          "contract": "neighbors",
+          "process_passed": true,
+          "source_sha256": "5b44b4b0d1af9f033cf66c7b618825f2935d6663c205621ea94d65d392d8b50a",
+          "source_status": "unchanged"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true,
+          "status": "stable",
+          "reusable_source": true
+        }
+      ]
+    }
+  },
+  "remote_at_observation": [
+    {
+      "name": "Desktop export validation",
+      "id": 49228672173,
+      "head_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49228672173"
+    },
+    {
+      "name": "Project dashboard",
+      "id": 49228672113,
+      "head_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49228672113"
+    },
+    {
+      "name": "Godot validation",
+      "id": 49228672118,
+      "head_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49228672118"
+    },
+    {
+      "name": "Environment render validation",
+      "id": 49228672174,
+      "head_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49228672174"
+    }
+  ],
+  "limits": [
+    "Gezielte Auswahl. Der konservative Änderungsplan umfasst 327 Tests und den Hauptstart. Keine lokale Vollprüfung, kein Export oder Test auf dem Windows-Zielrechner und keine ununterbrochene Partie ab Kreatur.",
+    "Der Markttest auf diesem Stand meldet RIVER_COUNCIL_PASSED und RIVER_MARKET_PASSED. Die älteren CI-Befunde für den Weg am Markttresen auf #321 und #322 sind damit nicht geklärt.",
+    "#321 vor #322 vor #323 vor #324. Vor der Übernahme jeweils Abhängigkeiten, Reviews, aktuelle Jobs und Merge-Tree prüfen."
+  ],
+  "prior_failures": [
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220210506/job/151424622990",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49220381926/job/151426248725"
+  ],
+  "passed_distinct_tests": 34
+}
