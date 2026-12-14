@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 619,
+  "revision": 620,
   "paused": false,
-  "intake_since_utc": "2026-12-14T18:16:06.168Z",
+  "intake_since_utc": "2026-12-14T19:10:02.614Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T18:47:10.629Z",
+      "updated_at": "2026-12-14T19:10:02.614Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8647,6 +8647,20 @@
         "windows_zip_sha256": "7f09e587b9119aa99b92034532018490ba8828a60b39302c8a09433dcb2b521f",
         "pack_sha256": "d9de8a9390658d61f044da4f0e8fc341ca005aa3b2781dfe87ed8ffec1cb26a3",
         "checks_observed_at": "2026-12-14T18:47:10.629Z"
+      },
+      "stream_run": {
+        "id": "RUN-14-STREAM",
+        "source_comment_id": 7710714750,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7710714750",
+        "goal": "Ruckler beim Geradeauslaufen und Nachladen auf dem #332-Stand untersuchen und beseitigen. Bei Bedarf Lasten umstrukturieren.",
+        "acceptance": "Vergleichbare echte Wegstrecken, Framezeiten und Wartephasen belegen, Sichtweite und Kollisionen erhalten, Spielabläufe und Export prüfen. Windows-Abnahme getrennt.",
+        "branch": "feature/laufstrecke-streaming-20261214",
+        "basis_sha": "fc7d4d065d91056e110e004619ca4d0b06092a31",
+        "basis_tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
+        "remote_basis": "dae0cd847c9098a992e4ea30f106536633e74575",
+        "status": "in_progress",
+        "updated_at": "2026-12-14T19:10:02.614Z"
       }
     }
   ],
@@ -8698,11 +8712,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "lauf14-stream-20261214-1908",
     "last_handoff_at": "2026-12-14T18:47:10.629Z",
-    "updated_at": "2026-12-14T18:47:10.629Z",
+    "updated_at": "2026-12-14T19:10:02.614Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8797,7 +8811,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T18:47:10.629Z",
+  "updated_at": "2026-12-14T19:10:02.614Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
