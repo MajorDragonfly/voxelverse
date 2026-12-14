@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 540,
+  "revision": 541,
   "paused": false,
-  "intake_since_utc": "2026-12-13T22:46:38.923Z",
+  "intake_since_utc": "2026-12-14T05:29:42.811Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,15 +38,15 @@
       "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
       "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
       "pr": null,
-      "checkpoint": "Anschluss nach der Bauwerkstatt, reale Übergänge und Voraussetzungen prüfen.",
+      "checkpoint": "Epochenpfad auf 5009fabd wiederaufgenommen. #320 und #321 erfolgreich geprüft. #322 Zusatzprüfung Bauplatz gesondert untersuchen.",
       "blocker": null,
-      "updated_at": "2026-12-13T22:46:55.427Z",
+      "updated_at": "2026-12-14T05:30:20.406Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Vor weiterem Epochenfortschritt die Gebäude vertiefen. Je Gebäudetyp fertige bearbeitbare Vorlagen und leeren Start ermöglichen.",
+      "stage_goal": "Stamm, Antike/Mittelalter und Neuzeit über sichtbare Forschung und bewusste Epochenwechsel verbinden.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563932",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49173563949",
@@ -1890,9 +1890,9 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Epochenwege und Technologie-Fortschritt mit dem produktiven Spielstand verbinden.",
-      "stage_test_case": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
-      "stage_testcase": "Freie Gestaltung, nur Mindestanforderungen je Typ. Wohnhaus mit Tür, Schmiede mit Schornstein. Speichern und Wiederöffnen eigener Gebäude, Erhalt vorhandener Baupläne.",
+      "next_step": "Geprüfte Vorgänger in Reihenfolge verbinden. Fortschritt und bestätigten Übergang der bestehenden Zivilisation implementieren.",
+      "stage_test_case": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
+      "stage_testcase": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -7776,9 +7776,9 @@
         "branch": "feature/m7-m8-epochenpfad-20261213",
         "basis_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
         "head_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
-        "updated_at": "2026-12-13T22:46:55.427Z",
+        "updated_at": "2026-12-14T05:30:20.406Z",
         "status": "in_progress",
-        "checkpoint": "Anschluss nach der Bauwerkstatt, reale Übergänge und Voraussetzungen prüfen."
+        "checkpoint": "Epochenpfad auf 5009fabd wiederaufgenommen. #320 und #321 erfolgreich geprüft. #322 Zusatzprüfung Bauplatz gesondert untersuchen."
       }
     }
   ],
@@ -7943,7 +7943,7 @@
       }
     }
   },
-  "updated_at": "2026-12-13T22:46:56.669Z",
+  "updated_at": "2026-12-14T05:30:20.406Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
