@@ -405,6 +405,7 @@ func _activate() -> void:
 	camera.make_current()
 	_visuals = Visuals.new()
 	_visuals.screen_labels = true
+	_visuals.street_navigation = navigation
 	get_parent().get_parent().add_child(_visuals)
 	_visuals.rebuild(village())
 	_shelters = Shelters.new()
@@ -1167,6 +1168,7 @@ func _physics_process(delta: float) -> void:
 			player.current_thirst = player.maximum_thirst * float(member["hydration"]) / 100.0
 	_update_selection()
 	_shelters.clear_entrances(actors)
+	_shelters.hearth_step(simulation_delta)
 	if is_instance_valid(_visuals): _visuals.industry_step(simulation_delta, _smelting_now)
 	husbandry.tick(simulation_delta)
 	_grow_residents(simulation_delta)

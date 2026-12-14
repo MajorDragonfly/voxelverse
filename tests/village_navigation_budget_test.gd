@@ -33,6 +33,7 @@ func _run() -> void:
 	_expect(not navigation.pending and navigation.graph.get_point_count() > 100, "Incremental physical graph did not finish.")
 	_expect(navigation.route(Vector3(-5, 100, 0), Vector3(-3, 100, 0)).size() > 0, "Clear local ground was disconnected.")
 	_expect(navigation.route(Vector3(-5, 100, 0), Vector3(5, 100, 0)).is_empty(), "A complete wall produced a traversable path.")
+	_check_streets(scene, navigation)
 	var previous_graph: AStar3D = navigation.graph
 	var previous_route: PackedVector3Array = navigation.route(Vector3(-5, 100, 0), Vector3(-3, 100, 0))
 	_box(scene, Vector3(0.5, 6, 50), Vector3(-4, 102, 0))
@@ -70,6 +71,47 @@ func _run() -> void:
 	for failure in failures: push_error(failure)
 	if failures.is_empty(): print("NAVIGATION_BUDGET_PASSED: real floor/walls, bounded slices, retained complete routes during soft retries, atomic replacement, rebase and canceled body generation.")
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_streets(scene: Node3D, nav: RefCounted) -> void:
+	var streets := preload("res://world/tribe/village_streets.gd").new()
+	scene.add_child(streets)
+	var data := {"anchor": [-5, 100, 0],
+		"housing": {"homes": [{"kind": "hut", "position": [-6, 100, 5], "entrance": [-6, 100, 7]}]},
+		"husbandry": {"pens": []}, "project": {},
+		"deposits": {"food": {"position": [-9, 100, -4], "remaining": 10}},
+		"economy": {"stations": {"mine": {"position": [5, 100, 3]}, "wind_generator": {"position": [-11, 100, 3]}}}}
+	var original := data.duplicate(true)
+	var graph: AStar3D = nav.graph
+	var node_count := graph.get_point_count()
+	var past: Node
+	for phase in [1, 2, 3]:
+		streets.sync(data, phase)
+		var frames := 0
+		while streets._plan != null and frames < 500:
+			streets.advance(nav)
+			frames += 1
+		var ground: MultiMeshInstance3D = streets.get_node_or_null("Ground")
+		_expect(ground != null and ground != past and frames > 2 and frames < 500, "Missing, unsliced or stale streets.")
+		_expect(streets.connections == 3, "The mine behind the solid wall must stay disconnected, three other paths expected.")
+		if ground == null: continue
+		var found_door := false
+		var buffer := ground.multimesh.buffer
+		for i in ground.multimesh.instance_count:
+			var p := Vector3(buffer[16 * i + 3], buffer[16 * i + 7], buffer[16 * i + 11])
+			_expect(streets.to_global(p).x < -1.0, "Street crossed the real wall.")
+			if p.distance_to(Vector3(-1, 0, 7)) < 0.1: found_door = true
+		_expect(found_door, "Paving missed the dwelling entrance.")
+		_expect(streets.has_node("Lanterns") == (phase >= 2), "Lighting did not follow the age.")
+		_expect(streets.find_children("*", "CollisionObject3D", true, false).is_empty(), "Decoration blocks movement.")
+		past = ground
+	_expect(data == original and graph == nav.graph and graph.get_point_count() == node_count, "Street drawing mutated village or navigation.")
+	data.deposits.food.remaining -= 1
+	streets.sync(data, 3)
+	_expect(streets._plan == null and streets.get_node_or_null("Ground") == past, "Stock churn rebuilt streets.")
+	data.housing.homes.clear()
+	streets.sync(data, 3)
+	_expect(streets._plan != null, "Removing a home did not invalidate its path.")
+	streets.free()
 
 func _box(parent: Node3D, size: Vector3, position: Vector3) -> void:
 	var body := StaticBody3D.new()

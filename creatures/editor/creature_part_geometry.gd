@@ -85,6 +85,7 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 			root.set_meta("part_articulation", MouthGeometry.articulation(id, revision))
 			if revision == 2:
 				var coat := Surface.coat_strength(blueprint) if id == "mouth_grazer" else 0.0
+				if id == "mouth_grazer" and Surface.river_coat(blueprint): coat = Blueprint.get_paint_intensity(blueprint)
 				var muzzle := skin.lerp(SkinStyle.color(blueprint, "belly_color", skin.lightened(0.4)), 0.95 * coat)
 				var surfaces: Array[ArrayMesh] = MouthGeometry.SurfaceV2.meshes(id, muzzle, accent, horn,
 						Blueprint.get_part_shape(placement), float(root.get_meta("creature_part_side", 1.0)), coat)
@@ -120,6 +121,9 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 			var shape := Blueprint.get_part_shape(placement)
 			var brush := smoothstep(1.0, 1.8, shape.x / shape.z) * coat
 			for piece: Dictionary in TailGeometry.recipe(id, skin, accent, horn, revision):
+				if id == "tail_balance" and Surface.river_coat(blueprint):
+					if piece.name == "TailTip": piece.color = accent
+					elif piece.name == "TailPoint": piece.color = Color("ffdfa0")
 				if piece.name == "TailPoint" and brush > 0.0:
 					piece.color = skin.lerp(SkinStyle.color(blueprint, "belly_color", horn), coat)
 					piece.width *= 1.0 + brush * 0.7
@@ -134,7 +138,7 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 					tuft.quaternion = Quaternion(Vector3.BACK, (end - start).normalized())
 					var width: float = piece.width * minf(shape.x, shape.z) * (1.0 + brush * 1.40)
 					tuft.mesh = Surface.Voxels.primitive(Vector3(width, width, start.distance_to(end) + 0.12 * shape.z))
-					tuft.material_override = Surface.material(skin.lerp(horn, brush * 0.10), true, blueprint)
+					tuft.material_override = Surface.material(skin.lerp(accent, brush * 0.86), true, blueprint)
 					root.add_child(tuft)
 					continue
 				match piece.kind:
@@ -179,12 +183,15 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 
 
 static func _eye(root: Node3D, position: Vector3, size: Vector3, blueprint: Dictionary, prefix: String) -> void:
-	var iris: Color = SkinStyle.color(blueprint, "eye_color", Surface.colors(blueprint)[1].lightened(0.15))
+	var palette := Surface.colors(blueprint)
+	var natural := Surface.river_coat(blueprint)
+	var iris: Color = SkinStyle.color(blueprint, "eye_color", Color("e68d27") if natural else palette[1].lightened(0.15))
 	_piece(root, prefix + "Sclera", position, size, Color("f4eedf"))
 	_piece(root, prefix + "Iris", position + Vector3(0, 0, -size.z * 0.43), size * Vector3(0.67, 0.71, 0.27), iris)
-	_piece(root, prefix + "Pupil", position + Vector3(0, 0, -size.z * 0.54), size * Vector3(0.32, 0.44, 0.14), Color("0e1b22"))
-	_piece(root, prefix + "Glint", position + Vector3(-size.x * 0.08, size.y * 0.12, -size.z * 0.59), size * 0.12, Color.WHITE)
-	preload("res://creatures/runtime/creature_eye_expression.gd").prepare(root, prefix, Surface.colors(blueprint)[0], blueprint)
+	_piece(root, prefix + "Pupil", position + Vector3(0, 0, -size.z * 0.54), size * Vector3(0.43, 0.53, 0.14), Color("141729"))
+	_piece(root, prefix + "Glint", position + Vector3(-size.x * 0.105, size.y * 0.15, -size.z * 0.63), size * 0.175, Color.WHITE)
+	var lining := palette[0].darkened(0.22).lerp(palette[1], 1.0 if natural else Surface.coat_strength(blueprint))
+	preload("res://creatures/runtime/creature_eye_expression.gd").prepare(root, prefix, lining, blueprint)
 
 
 static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Dictionary) -> void:
@@ -203,7 +210,9 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	var upper: MeshInstance3D = Surface.bone(root, "UpperLimb", Vector3.ZERO, knee.position, width, skin)
 	var lower: MeshInstance3D = Surface.bone(knee, "LowerLimb", Vector3.ZERO, ankle - knee.position, width * 0.82, skin.darkened(0.05))
 	upper.material_override = Surface.material(skin, true, blueprint)
-	lower.material_override = Surface.material(skin.darkened(0.05), true, blueprint)
+	var socks := Blueprint.get_paint_intensity(blueprint) if Surface.river_coat(blueprint) else Surface.coat_strength(blueprint)
+	var boot := skin.darkened(0.05).lerp(Surface.colors(blueprint)[1], socks)
+	lower.material_override = Surface.material(boot, true, blueprint)
 	var joint: MeshInstance3D = Surface.ellipsoid(root, "Joint", knee.position, Vector3.ONE * width * 1.16, skin)
 	joint.material_override = Surface.material(skin, true, blueprint)
 	var socket := Node3D.new()
@@ -219,7 +228,7 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	if not resolved.is_empty():
 		socket.set_meta("geometry_id", resolved.geometry_id)
 		socket.set_meta("geometry_revision", resolved.geometry_revision)
-		_terminal(socket, resolved.geometry_id, skin, SkinStyle.color(blueprint, "horn_color", Color("d7cba9")), resolved.geometry_revision)
+		_terminal(socket, resolved.geometry_id, boot if socks > 0.0 else skin, SkinStyle.color(blueprint, "horn_color", Color("d7cba9")), resolved.geometry_revision)
 	var rotation: Vector3 = Blueprint._as_vector3(placement.get("end_rotation", Vector3.ZERO)) * Vector3(1, float(root.get_meta("creature_part_side", 1.0)), float(root.get_meta("creature_part_side", 1.0)))
 	Rig.configure(root, upper, lower, knee, joint, socket, width, rotation * PI / 180.0)
 	root.set_meta("joint_reference_length", layout["reference_length"])

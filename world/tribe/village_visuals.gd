@@ -18,7 +18,8 @@ var screen_labels := false
 var _workshop: MultiMeshInstance3D
 var _industry: Node3D
 var _dressing: RefCounted
-var _paths: MultiMeshInstance3D
+var street_navigation: RefCounted
+var _paths: Node3D
 var _layout_key: Array = []
 var rebuild_count: int = 0
 var stockpiles: Node3D
@@ -60,6 +61,7 @@ func show_work(actor: Node3D, kind: String) -> void:
 
 func industry_step(delta: float, working: bool) -> void:
 	if _industry != null: _industry.advance(delta, working)
+	if street_navigation != null and is_instance_valid(_paths): _paths.advance(street_navigation)
 
 func update_stock(data: Dictionary) -> void:
 	if Space.adapter(self) != null:
@@ -82,7 +84,7 @@ func rebuild(data: Dictionary) -> void:
 		"stations": data.economy.stations, "incoming": data.economy.incoming,
 		"garden": data.garden, "project": data.project, "tools": data.tools,
 		"soil": Field.work(data).map(func(seconds: float) -> int: return floori(seconds / Field.WORK_SECONDS * 4.0)),
-		"pens": data.husbandry.pens, "records": data.husbandry.records}
+		"homes": data.get("housing", {}).get("homes", []), "pens": data.husbandry.pens, "records": data.husbandry.records}
 	if _drawn_state == view and get_child_count() > 0:
 		return
 	_drawn_state = view.duplicate(true)
@@ -100,7 +102,15 @@ func rebuild(data: Dictionary) -> void:
 	var layout_key: Array = [data.id, data.anchor]
 	for key in ["wood", "stone", "food"]:
 		layout_key.append(data.deposits.get(key, {}).get("position"))
-	if layout_key != _layout_key:
+	if street_navigation != null:
+		if not is_instance_valid(_paths):
+			_paths = preload("res://world/tribe/village_streets.gd").new()
+			_paths.name = "VillageTrails"
+			add_child(_paths)
+		_paths.sync(data, phase)
+	elif layout_key != _layout_key:
+		# Distant sites have no resident graph. Keep their short, sampled
+		# resource trails until the active settlement changes.
 		_layout_key = layout_key.duplicate(true)
 		if is_instance_valid(_paths):
 			remove_child(_paths)

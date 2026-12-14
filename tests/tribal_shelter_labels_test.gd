@@ -51,6 +51,13 @@ func _check_ages(shelters: Node3D, data: Dictionary) -> void:
 		_check(caption.position.y > previous_height + 2.0, "Age change retained a hut-sized roof.")
 		if phase > 1:
 			_check(previous != house and house.has_node("AmberWindows"), "Age failed to rebuild an existing home.")
+		_check(house.has_node("ChimneySmoke") == (phase == 3), "Smoke requires a finished townhouse chimney.")
+		if phase == 3:
+			var smoke: MultiMeshInstance3D = house.get_node("ChimneySmoke")
+			shelters.hearth_step(0.1)
+			var before := smoke.multimesh.buffer
+			shelters.hearth_step(0.0)
+			_check(smoke.visible and before == smoke.multimesh.buffer, "Hearth advanced during pause.")
 		var ghost := Node3D.new()
 		shelters.add_model(ghost, "hut", false, phase)
 		_check(ghost.find_children("*", "CollisionShape3D", true, false).is_empty(), "House preview gained collision.")

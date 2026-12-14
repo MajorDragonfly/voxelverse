@@ -15,6 +15,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_check_voxel_contract()
+	_check_coat()
 	var blueprint: Dictionary = Assembly.create_default()
 	Anatomy.reset_all_anchors(blueprint)
 	var ids: Array = blueprint["parts"].map(func(p: Dictionary) -> String: return str(p["uid"]))
@@ -144,6 +145,39 @@ func _run() -> void:
 		print("Creature studio test passed: cubic exposed faces, voxel picking, knot constraints, persistence, identities, skin/anchors, motion, undo/redo and safe drops. Geometry nodes: ", geometry)
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if _failures.is_empty() else 1)
 
+
+func _check_coat() -> void:
+	var original := Assembly.create_default()
+	var copy := original.duplicate(true)
+	var input := Surface.capture_skin(original)
+	_expect(input.pattern == "river" and original == copy, "Natural coat changed the saved design.")
+	var custom := original.duplicate(true)
+	custom.appearance["base_color"] = "407d97"
+	var painted := Surface.capture_skin(custom)
+	_expect(painted.pattern == "plain" and painted.palette[0].is_equal_approx(Color("407d97")), "Custom dye was replaced.")
+	var plain := Surface.skin_data(painted)
+	var decorated := Surface.skin_data(input)
+	_expect(plain.vertices == decorated.vertices and plain.normals == decorated.normals and plain.indices == decorated.indices, "Coat displaced a socket or changed the body mesh.")
+	_expect(plain.colors != decorated.colors, "Default coat not applied.")
+	for paint in ["paint_forest_spots", "paint_sand_stripes", "paint_warning_marks", "paint_crystal_bloom"]:
+		var wild := original.duplicate(true)
+		Assembly.BaseBlueprint.set_paint_part(wild, paint)
+		var pattern := Surface.capture_skin(wild)
+		var full := Surface.skin_data(pattern)
+		pattern.paint_intensity = 0.0
+		var bare := Surface.skin_data(pattern)
+		_expect(full.colors != bare.colors and full.vertices == bare.vertices, "Colour strength changed geometry or failed on " + paint)
+	var starter := preload("res://assembly/exchange/creature_start_templates.gd").standard_form()
+	var resident := preload("res://world/home_group/home_companion.gd").new()
+	var holder := Node3D.new()
+	root.add_child(holder)
+	holder.add_child(resident)
+	resident.setup(holder, {"id":"check", "name":"Test", "position":[0,0,0]}, starter, 0)
+	resident.set_physics_process(false)
+	var preview := resident.get_node("CreatureRuntimeVisual/BlueprintCreatureVisual") as Node3D
+	var sole := preview.position.y + float(preview.get_meta("ground_y")) * preview.scale.y
+	_expect(absf(sole - 0.015) < 0.001, "Companion feet are offset from the same-species floor.")
+	holder.free()
 
 func _check_voxel_contract() -> void:
 	var adjacent: Dictionary = {Vector3i.ZERO: Color.WHITE, Vector3i.RIGHT: Color.RED}

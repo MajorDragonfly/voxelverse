@@ -58,6 +58,7 @@ static func dress(parent: Node3D, phase: int, tent: bool, variant: int) -> void:
 		glass.box(Vector3(0, 1.24, -0.91), Vector3(0.67, 0.73, 0.08), LIGHT)
 		model.box(Vector3(0, 1.24, -0.85), Vector3(0.06, 0.77, 0.05), DARK)
 		model.box(Vector3(0, 1.24, -0.85), Vector3(0.7, 0.06, 0.05), DARK)
+	if not tent: _garden(model, phase, variant)
 	model.finish(parent, "Architecture")
 	var panes := glass.finish(parent, "AmberWindows", false)
 	if panes:
@@ -65,6 +66,32 @@ static func dress(parent: Node3D, phase: int, tent: bool, variant: int) -> void:
 		material.emission_enabled = true
 		material.emission = Color("fb8f2f")
 		material.emission_energy_multiplier = 0.62
+
+# Keep the entire walking opening clear. The short rails sit beside the
+# landing under the eaves and share its existing static draw call.
+static func _garden(m: RefCounted, phase: int, variant: int) -> void:
+	for s in [-1, 1]:
+		var at := Vector3(s * 1.06, 0, 1.58)
+		var pot := WOOD if phase == 1 else OAK if phase == 2 else BRICK
+		m.box(at + Vector3.UP * 0.075, Vector3(0.44, 0.27, 0.73), pot)
+		m.box(at + Vector3.UP * 0.235, Vector3(0.49, 0.08, 0.78), ASHLAR if phase < 3 else TRIM)
+		m.box(at + Vector3.UP * 0.28, Vector3(0.41, 0.04, 0.69), DARK)
+		var petals: Color = [LIGHT, Color("f86949"), Color("ffe6af")][posmod(variant + s, 3)]
+		for i in 3:
+			var leaf := at + Vector3(0.055 if i == 1 else -0.035, 0.35, (i - 1) * 0.215)
+			m.box(leaf, Vector3(0.28, 0.18 + i * 0.027, 0.24), Color("39704a") if i == 1 else Color("66933b"))
+			m.box(leaf + Vector3(0.05, 0.12, 0), Vector3(0.14, 0.12, 0.14), petals)
+		if phase <= 1: continue
+		var stain := OAK if phase == 2 else IRON
+		for i in 3:
+			var post := at + Vector3(s * 0.30, 0.30, i * 0.32 - 0.32)
+			m.box(post, Vector3(0.085, 0.64, 0.09), stain)
+			m.box(post + Vector3.UP * 0.32, Vector3(0.115, 0.08, 0.115), OCHRE)
+		for y in [0.19, 0.47]:
+			m.box(at + Vector3(s * 0.30, y, 0), Vector3(0.083, 0.069, 0.77), stain)
+
+static func flue(variant: int) -> Vector3:
+	return Vector3(0.91 if variant % 2 else -0.91, 7.71, -0.7)
 
 static func _thatch(m: RefCounted, tent: bool) -> void:
 	var straw := [Color("aa652a"), Color("c78339"), Color("de9f41"), Color("e6ad58")]
@@ -185,7 +212,7 @@ static func _mansard(m: RefCounted, glass: RefCounted, accent: Color, variant: i
 		m.box(Vector3(0, 7.73, s * 1.42), Vector3(1.2, 0.15, 0.73), SLATE)
 		glass.box(Vector3(0, 7.38, s * 1.72), Vector3(0.62, 0.4, 0.04), LIGHT)
 		m.box(Vector3(0, 7.38, s * 1.76), Vector3(0.08, 0.44, 0.08), IRON)
-	var flue := Vector3(0.91 if variant % 2 else -0.91, 7.71, -0.7)
-	m.box(flue, Vector3(0.51, 1.27, 0.48), BRICK)
-	m.box(flue + Vector3.UP * 0.60, Vector3(0.67, 0.2, 0.62), STONE)
-	m.box(flue + Vector3.UP * 0.71, Vector3(0.36, 0.04, 0.38), DARK)
+	var vent := flue(variant)
+	m.box(vent, Vector3(0.51, 1.27, 0.48), BRICK)
+	m.box(vent + Vector3.UP * 0.60, Vector3(0.67, 0.2, 0.62), STONE)
+	m.box(vent + Vector3.UP * 0.71, Vector3(0.36, 0.04, 0.38), DARK)

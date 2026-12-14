@@ -1,11 +1,14 @@
 extends Node3D
 ## Stable house sites with a silhouette for each age.
 const Architecture = preload("res://world/tribe/settlement_architecture.gd")
+const Forms = preload("res://world/tribe/village_dressing.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 var screen_labels := false
+var _plumes: Array[MultiMeshInstance3D] = []
+var _smoke_time := 0.0
 var _signature: String = ""
 var _waiting_clear: Dictionary = {}
 const LABEL_HIDE_DISTANCE: float = 70.0
@@ -34,6 +37,11 @@ func _process(delta: float) -> void:
 		if label.visible and distance > LABEL_HIDE_DISTANCE: label.hide()
 		elif not label.visible and distance < LABEL_SHOW_DISTANCE: label.show()
 
+func hearth_step(delta: float) -> void:
+	if delta <= 0.0 or _plumes.is_empty(): return
+	_smoke_time += delta
+	for i in _plumes.size(): Forms.drift(_plumes[i], _smoke_time + 2.31 * i, 0.82)
+
 func sync(data: Dictionary, actors: Dictionary) -> void:
 	if Space.adapter(self) != null:
 		global_position = Space.resolve(self, data.anchor)
@@ -46,6 +54,7 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 		return
 	_signature = signature
 	_waiting_clear.clear()
+	_plumes.clear()
 	_captions.clear()
 	for child: Node in get_children():
 		remove_child(child)
@@ -65,6 +74,9 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 			_waiting_clear[building] = shelter
 		add_model(building, shelter["kind"], true, phase, _captions.size())
 		var tent: bool = shelter["kind"] == "tent"
+		if phase >= 3 and not tent:
+			var chimney: Vector3 = Architecture.flue(_captions.size()) + Vector3.UP * 0.73
+			_plumes.append(Forms.new().chimney(building, chimney))
 		var label := Label3D.new()
 		if screen_labels: label.layers = 0
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

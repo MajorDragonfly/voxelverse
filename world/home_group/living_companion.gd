@@ -42,6 +42,9 @@ static func individual_coat(blueprint: Dictionary, guardian: bool) -> Dictionary
 	var coat := palette[0].lerp(Color("643342"), 0.40) if guardian else palette[0].lerp(Color("ffc86e"), 0.48)
 	var trim := palette[1].lerp(Color("281d39"), 0.58) if guardian else palette[1].lerp(Color("ac482e"), 0.55)
 	if not appearance.has("appearance"): appearance["appearance"] = {}
+	# Only the disposable companion copy needs to retain its species markings
+	# after the individual tint is applied.
+	if sculpt.river_coat(blueprint): appearance.appearance.river_companion = true
 	appearance.appearance.base_color = coat.to_html(false)
 	appearance.appearance.accent_color = trim.to_html(false)
 	appearance.paint.intensity = float(appearance.paint.get("intensity", 1.0)) * (0.95 if guardian else 0.74)
@@ -54,8 +57,10 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	super.setup(owner_node, member, appearance, index)
 	_preview = _visual.get_node("BlueprintCreatureVisual")
 	var build := 1.06 if personality == "guardian" else 0.94
+	var above_origin := name_height - _preview.position.y
 	_preview.scale *= build
-	name_height = _preview.position.y + (name_height - _preview.position.y) * build
+	_ground_preview(_preview)
+	name_height = _preview.position.y + above_origin * build
 	current_health = float(member.get("health", maximum_health))
 	_recovering = current_health <= 30.0
 	_play_cooldown += float(posmod(individual_seed, 7))

@@ -12,12 +12,25 @@ const BODY_CELL_SIZE: float = 0.035
 const MAX_BODY_AXIS_CELLS: float = 128.0
 
 
+# Natural colours of the original unpainted species. Never stamp these
+# markings over an authored palette, another body or a selected skin.
+static func river_coat(blueprint: Dictionary) -> bool:
+	var a: Dictionary = blueprint.get("appearance", {})
+	return Blueprint.get_body_part_id(blueprint) == "body_balanced_core" \
+		and Blueprint.get_paint_part_id(blueprint) == "paint_plain" \
+		and a.get("skin_type", "smooth") == "smooth" \
+		and (a.get("river_companion", false) or (not a.has("base_color") and not a.has("accent_color") and not a.has("belly_color")))
+
+
 static func colors(blueprint: Dictionary) -> Array[Color]:
 	var body: Dictionary = Parts.get_part(Blueprint.get_body_part_id(blueprint))
 	var paint: Dictionary = Parts.get_part(Blueprint.get_paint_part_id(blueprint))
 	var base: Color = body.get("color", Color("73b696")) * paint.get("base_tint", Color.WHITE)
 	var accent: Color = paint.get("accent", Color("254d48"))
 	var appearance: Dictionary = blueprint.get("appearance", {})
+	if river_coat(blueprint):
+		base = Color("c66231")
+		accent = Color("39263a")
 	if appearance.has("base_color"):
 		base = Color.from_string(str(appearance["base_color"]), base)
 	if appearance.has("accent_color"):
@@ -58,7 +71,10 @@ static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	var belly_color: Color = SkinStyle.color(blueprint, "belly_color", palette[0].lightened(0.26))
 	var paint_intensity: float = Blueprint.get_paint_intensity(blueprint)
 	var coat := coat_strength(blueprint)
-	if coat > 0.0:
+	if river_coat(blueprint):
+		pattern = "river"
+		belly_color = Color("ffdfa0")
+	elif coat > 0.0:
 		pattern = "mantle"
 		paint_intensity = coat
 	var scale: float = Blueprint.get_body_scale(blueprint)
@@ -66,6 +82,84 @@ static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	var length: float = shape.z * Spine.get_body_length_scale(blueprint)
 	return {"palette": palette, "pattern": pattern, "belly_color": belly_color, "paint_intensity": paint_intensity,
 		"shape": shape, "length": length, "scale": scale, "segments": Spine.get_segments(blueprint).duplicate(true)}
+
+
+# Draw in spine coordinates, in broad steps that survive the overhead camera.
+# The stripe folds over the spine. Both cheeks use the same local coordinates.
+static func _river(t: float, y: float, side: float, base: Color, ink: Color, cream: Color) -> Color:
+	var u := floori(t * 32.0)
+	var v := roundi(y * 10.0)
+	var w := roundi(side * 10.0)
+	if u < 8:
+		if (v < 2 and u < 4) or v < -2 or (v <= 0 and u < 6): return cream
+		if w >= 3 and v >= 2 and v < 9 and u < 5 - absi(v - 5) / 2: return ink
+		if v >= 8 and w >= 3 and u < 4: return cream
+		if v > 4 and w <= 1 and u <= 3: return cream
+		if u in [4, 5] and v in [2, 3]: return Color("ffb448")
+		if u >= 6 and v < 4: return base.darkened(0.13)
+		return base.lightened(0.10)
+	if v < -4 or (u < 12 and v < -2): return cream
+	var fold := u + maxi(v, 0) / 3
+	if fold == 11 or (fold == 12 and v > 0): return cream
+	if fold == 10 or fold == 13: return ink.lerp(base, 0.28)
+	if u > 28: return ink.lerp(base, 0.30)
+	if v < 5:
+		if absi(u - 20) + absi(v - 1) <= 2 or (u in [24, 25] and v in [2, 3]): return cream
+		if v < 0: return base.lerp(cream, 0.27)
+	if v >= 3 and (fold in [19, 20, 26, 27] or (v >= 7 and fold in [18, 25])):
+		return ink.lerp(base, 0.31)
+	return base.lightened(0.13) if v >= 8 else base
+
+
+# The chest, swept eye patches, shoulder ruff and rump flecks are painted
+# into the fur. No extra shell clips through attachments on bent spines.
+static func _mantle(t: float, y: float, side: float, base: Color, trim: Color, cream: Color) -> Color:
+	var u := floori(t * 36.0)
+	var v := roundi(y * 10.0)
+	var w := roundi(side * 10.0)
+	if u <= 8:
+		if v < -2 or (v <= 0 and u < 5): return cream
+		if w >= 3 and v >= 1 and v <= 7 and u <= 5 - absi(v - 4): return trim
+		if w >= 3 and v >= 7 and v <= 8 and u <= 4: return cream
+		if w < 2 and u <= 4 and v > 1: return cream
+		if v in [0, 1] and u in [5, 6]: return cream
+	if v < -4: return cream
+	var fold := u + maxi(v, 0) / 3
+	if fold in [12, 13] or (v < 0 and u in [10, 11]): return cream
+	if fold in [11, 14]: return trim.lerp(base, 0.24)
+	if v > 1 and (fold in [23, 24, 29, 30] or (v > 6 and fold in [22, 28])): return trim
+	if v < 5 and (absi(u - 19) + absi(v) <= 2 or (u in [23, 24] and v in [-1, 0])): return cream
+	return base
+
+
+# Pattern atlas in integer spine coordinates. Positive values mix the
+# chosen trim, negative ones pick out the pale inset. No per-animal RNG.
+static func _mark(pattern: String, u: int, v: int) -> float:
+	if v < -3: return 0.0
+	if u < 7:
+		if v >= 2 and v < 8 and u <= 5 - absi(v - 5): return 0.79
+		if v < 1 or (u < 4 and v > 9): return -0.85
+		return 0.0
+	var row := (v + 3) / 7
+	var dx := absi((u + row * 4) % 9 - 4)
+	var dy := absi((v + 3) % 7 - 3)
+	match pattern:
+		"spots":
+			var d := dx * dx + dy * dy
+			if d <= 1: return -0.8
+			if d <= 8: return 0.96
+		"stripes":
+			var stripe := posmod(u + v / 3, 7)
+			if stripe == 0: return -0.66
+			if stripe <= (3 if v > 5 else 2): return 0.97
+		"warning":
+			var band := posmod(u + absi(v - 4) / 2, 9)
+			if band < 3: return 1.0
+			if band == 3: return -0.96
+		"crystal":
+			if dx + dy == 3: return 0.95
+			if dx + dy < 3: return -0.87 if dx < dy else 0.46
+	return 0.0
 
 
 static func skin_data(input: Dictionary) -> Dictionary:
@@ -131,28 +225,22 @@ static func skin_data(input: Dictionary) -> Dictionary:
 				continue
 			surface_cells.append(cell)
 			var color: Color = row_color
-			var angle: float = atan2(radial_y, absf((float(x) + 0.5) * step / radius.x))
-			var mask: bool = false
+			var side := absf((float(x) + 0.5) * step / radius.x)
 			match pattern:
+				"river":
+					color = row_color.lerp(_river(t, radial_y, side, palette[0], palette[1], belly_color), paint_intensity)
 				"mantle":
-					# The pale ruff follows the neck. Two tapered markings fold
-					# over the back with the spine, including edited silhouettes.
-					var fold := t + cos(angle) * 0.052
-					if radial_y < -0.28 or absf(fold - 0.34) < 0.045:
-						color = color.lerp(belly_color, 0.82 * paint_intensity)
-					elif angle > 0.06 and absf(fold - 0.27) < 0.028:
-						color = color.lerp(palette[1], 0.50 * paint_intensity)
-					elif angle > 0.25 and (absf(fold - 0.64) < 0.032 or absf(fold - 0.79) < 0.041):
-						color = color.lerp(palette[1], 0.70 * paint_intensity)
-					elif angle > 0 and t < 0.12:
-						color = color.lerp(palette[1], 0.36 * paint_intensity)
-				"spots": mask = sin(t * 53.0 + cos(angle * 5.0)) * cos(angle * 7.0) > 0.60
-				"stripes": mask = sin(t * 47.0 + sin(angle * 3.0)) > 0.30
-				"warning": mask = sin(t * 36.0 + angle * 2.0) > 0.30
-				"crystal": mask = cos(t * 50.0) * sin(angle * 8.0) > 0.45
-			if mask and radial_y > -0.25:
-				color = color.lerp(palette[1], 0.86 * paint_intensity)
-			var variation: float = Voxels.shade(cell)
+					color = row_color.lerp(_mantle(t, radial_y, side, palette[0], palette[1], belly_color), paint_intensity)
+				"spots", "stripes", "warning", "crystal":
+					var v := roundi(atan2(radial_y, side) * 8.0)
+					var mark := _mark(pattern, floori(t * 40.0), v)
+					var accent := palette[1] if mark >= 0.0 else belly_color
+					color = row_color.lerp(accent, absf(mark) * paint_intensity)
+			# A small set of value bands replaces noisy speckles at game scale.
+			if radial_y < -0.62: color = color.darkened(0.14)
+			elif radial_y < -0.12: color = color.darkened(0.07)
+			elif radial_y > 0.78: color = color.lightened(0.065)
+			var variation: float = Voxels.shade(cell) * 0.52
 			cells[cell] = color.lightened(variation) if variation > 0.0 else color.darkened(-variation)
 	return Voxels.surface_data(cells, step, true, surface_cells)
 

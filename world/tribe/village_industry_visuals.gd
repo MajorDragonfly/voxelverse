@@ -16,6 +16,8 @@ const ASH := Color("646471")
 const LINEN := Color("ffe6ac")
 var rotor: MultiMeshInstance3D
 var coals: MultiMeshInstance3D
+var _smoke: MultiMeshInstance3D
+var _smoke_time := 0.0
 var _speed := 0.0
 var _phase := 0.0
 var _heat := 0.0
@@ -36,6 +38,7 @@ func sync(stations: Dictionary, phase: int = 0) -> void:
 	_layout = layout.duplicate(true)
 	rotor = null
 	coals = null
+	_smoke = null
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -43,7 +46,10 @@ func sync(stations: Dictionary, phase: int = 0) -> void:
 	if not mill.is_empty(): _tower(frame, Home.vector(mill.position), city)
 	if not kiln.is_empty():
 		_furnace(frame, Home.vector(kiln.position))
-		if city: Works.foundry(frame, Home.vector(kiln.position))
+		if city:
+			var at := Home.vector(kiln.position)
+			Works.foundry(frame, at)
+			_smoke = Forms.new().chimney(self, at + Works.STACK_OFFSET + Vector3.UP * Works.STACK_HEIGHT)
 	frame.finish(self, "MasonryAndTimber")
 
 func advance(delta: float, working: bool) -> void:
@@ -55,6 +61,9 @@ func advance(delta: float, working: bool) -> void:
 		rotor.rotation.z = _phase
 	if coals == null or (not working and _heat == 0.0): return
 	_heat = move_toward(_heat, 1.0 if working else 0.0, delta * (4.0 if working else 1.5))
+	if _smoke != null:
+		_smoke_time += delta
+		Forms.drift(_smoke, _smoke_time, _heat)
 	coals.visible = _heat > 0.0
 	coals.scale.y = maxf(0.01, _heat)
 	var material: StandardMaterial3D = coals.material_override

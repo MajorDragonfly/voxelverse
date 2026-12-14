@@ -13,6 +13,7 @@ const MILL_EXTENSION := 4.65
 const HUB_HEIGHT := 2.58 + MILL_EXTENSION
 const WHEEL_SCALE := 1.68
 const STACK_HEIGHT := 8.32
+const STACK_OFFSET := Vector3(0.42, 0, -0.39)
 
 static func pylon(m: RefCounted, at: Vector3) -> void:
 	for s in [-1, 1]:
@@ -61,7 +62,7 @@ static func foundry(m: RefCounted, at: Vector3) -> void:
 			var z := 1.12 - 0.91 * tooth - step * 0.21
 			m.box(at + Vector3(0, 4.35 + step * 0.13, z), Vector3(3.01, 0.2, 0.27), ROOF)
 		m.box(at + Vector3(0, 4.42, 0.43 - tooth * 0.91), Vector3(2.8, 0.53, 0.12), SAND)
-	var base := at + Vector3(0.42, 0, -0.39)
+	var base := at + STACK_OFFSET
 	for i in 14:
 		var span := 1.06 - 0.022 * i
 		m.box(base + Vector3.UP * (4.72 + i * 0.25), Vector3(span, 0.255, span), SAND if i in [8, 9, 12] else BRICK if i % 2 else Color("8c3d32"))
