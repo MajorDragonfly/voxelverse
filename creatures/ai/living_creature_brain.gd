@@ -15,6 +15,8 @@ var _alarm_cooldown: float = 0.0
 var _alarm_attacker: int = 0
 var _recovering: bool = false
 var _recovery_tick: float = 0.0
+var _noticed_visitor := false
+var _visitor_offset := Vector3.ZERO
 var _watch_left := 0.0
 var _watch_quiet := 0.0
 var _watch_distance := INF
@@ -30,6 +32,7 @@ func _ready() -> void:
 	get_node("/root/SaveGameService").game_loaded.connect(_reset_vigilance)
 
 func _reset_vigilance(_path: String) -> void:
+	_noticed_visitor = false
 	_watch_left = 0.0
 	_watch_quiet = 0.0
 	_watch_distance = INF
@@ -85,10 +88,19 @@ func _physics_process(delta: float) -> void:
 	_update_attention(dt)
 
 func _update_attention(dt: float) -> void:
-	if is_dead or ai_state in ["unloaded", "social"]:
+	if is_dead or ai_state == "unloaded":
 		_scan_time = 0.0
 		return
 	var yaw: float = _visual_root.rotation.y
+	# controls_movement already checked the exact actor, range, threat and
+	# physical sightline this tick. Never follow the nearest herd member.
+	if ai_state == "social":
+		_scan_time = 0.0
+		var social := get_node("SocialBehavior")
+		var visitor := social.get("attention_actor") as Node3D
+		if social.attention_remaining > 0.0 and is_instance_valid(visitor):
+			_turn_toward(visitor.global_position, 6.8, dt)
+		return
 	if GameState.current_phase == 0 and _intent == "search" and _memory > 0.0 and _flat_distance(global_position, _last_seen) < 0.8:
 		# Sweep around the arrival heading. The next ordinary field-of-view
 		# test can rediscover a target, but the sweep has no live target input.
@@ -100,9 +112,14 @@ func _update_attention(dt: float) -> void:
 	_scan_time = 0.0
 	if _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
 		var point := _goal if _intent == "watch" else _last_seen
-		var facing: Vector3 = global_basis.inverse() * (point - global_position)
-		var rate := 3.8 if _intent == "watch" else 7.0
-		_visual_root.rotation.y = lerp_angle(yaw, atan2(-facing.x, -facing.z), 1.0 - exp(-rate * dt))
+		_turn_toward(point, 5.2 if _intent == "watch" else 7.0, dt)
+	elif ai_state == "rest" and _noticed_visitor and is_instance_valid(_player):
+		_turn_toward(global_position + _visitor_offset, 3.0, dt)
+
+func _turn_toward(point: Vector3, rate: float, dt: float) -> void:
+	var local := global_basis.inverse() * (point - global_position)
+	if local.x * local.x + local.z * local.z < 0.001: return
+	_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, atan2(-local.x, -local.z), 1.0 - exp(-rate * dt))
 
 func _movement_speed(delta: float) -> float:
 	var target := 1.0
@@ -115,6 +132,11 @@ func _movement_speed(delta: float) -> float:
 	return _move_speed * _pace
 
 func _sense() -> void:
+	_noticed_visitor = GameState.current_phase == 0 and not is_dead and is_instance_valid(_player) \
+		and _player.get("is_dead") != true and not _player.is_queued_for_deletion() \
+		and _threat_timer <= 0.0 and _memory <= 0.0 and _intent in ["rest", "wander", "herd"] \
+		and can_perceive(_player, minf(sight_range, 7.5))
+	if _noticed_visitor: _visitor_offset = _player.global_position - global_position
 	if is_instance_valid(_target) and (not _target.is_inside_tree() or _target.is_queued_for_deletion()
 		or _target.get("is_dead") == true or (_target.has_method("is_combat_target") and not _target.is_combat_target())):
 		if _threat == _target:
@@ -222,6 +244,10 @@ func get_expression_context() -> Dictionary:
 		var local: Vector3 = _visual_root.global_basis.inverse() * (_goal - global_position)
 		context.look_yaw = atan2(-local.x, -local.z)
 		context.approachable = _approachable
+	elif _noticed_visitor and ai_state in ["rest", "wander", "herd"] and _threat_timer <= 0.0 and is_instance_valid(_player):
+		var face := _visual_root.global_basis.inverse() * _visitor_offset
+		context.look_yaw = atan2(-face.x, -face.z)
+		context.attention = true
 	elif _scan_time > 0.0 and _intent == "search":
 		context.look_yaw = _side * 0.28 * cos(_scan_time * SCAN_RATE)
 	context.windup = _bite_target != null

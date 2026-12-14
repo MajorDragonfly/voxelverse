@@ -68,22 +68,40 @@ static func forage(seed_value: int, span: float, tall: float, count: int, voxel:
 					if distance > 0.70 and random.randf() < gap: continue
 					leaves[key] = low.lerp(high, clampf(point.y/tall*0.8+random.randf_range(-0.06,0.12), 0.0, 1.0))
 	cells.merge(leaves, true)
-	var candidates: Array[Vector3] = []
-	for key: Vector3i in leaves:
-		var point: Vector3 = Vector3(key) * cell
-		var outward: Vector3 = Vector3(point.x,0,point.z).normalized()
-		if not cells.has(key + Vector3i((outward*1.5).round())):
-			candidates.append(point + outward * cell.x * 0.85)
+	# Pick an exposed rim for each cluster, alternating shoulder and crown.
+	# A high-contrast fruit, a sunlit tip and a small calyx read at walk zoom.
 	var fruit: Dictionary = {}
-	var fruit_cell: Vector3 = cell * 0.65
-	var fruit_palette: Array[Color] = [Color("ba455d"), Color("dda34b"), Color("657fb7"), Color("db7544"), Color("9f599e")]
+	var fruit_cell: Vector3 = cell * 0.94
+	var fruit_palette: Array[Color] = [Color("ed384d"), Color("ff972f"), Color("7384ed"), Color("fa5530"), Color("d64aab")]
 	var fruit_color: Color = fruit_palette[posmod(int(style.species_seed / 7), fruit_palette.size())]
-	for i in range(mini(count, candidates.size())):
-		var selected: int = random.randi_range(0, candidates.size()-1)
-		var point: Vector3 = candidates[selected]
-		candidates.remove_at(selected)
-		for offset in [Vector3.ZERO, Vector3(0.6,-0.8,0.1), Vector3(-0.6,-0.8,-0.1), Vector3(0,-1.6,0)]:
-			fruit[Vector3i(((point + offset*fruit_cell)/fruit_cell).round())] = fruit_color.lightened(random.randf_range(-0.06,0.16))
+	var phase := random.randf() * TAU
+	var occupied: Array[Vector3] = []
+	for i in range(maxi(count, 7)):
+		var angle := phase + float(i) * 2.399963
+		var outward := Vector3(cos(angle), 0.0, sin(angle))
+		var direction := outward + Vector3.UP * (0.32 if i % 2 == 0 else 1.15)
+		var best := -INF
+		var tip := Vector3.ZERO
+		for key: Vector3i in leaves:
+			var point := Vector3(key) * cell
+			var score := direction.dot(point)
+			if score <= best or point.y < cell.y * 1.6: continue
+			var free := true
+			for previous in occupied:
+				if point.distance_squared_to(previous) < 5.0 * cell.x * cell.x:
+					free = false
+					break
+			if free:
+				best = score
+				tip = point
+		if best == -INF: continue
+		occupied.append(tip)
+		var center := Vector3i(((tip + outward * cell.x * 1.05 + Vector3.UP * cell.y * 0.65) / fruit_cell).round())
+		var side := Vector3i.RIGHT if absf(outward.z) > absf(outward.x) else Vector3i.BACK
+		fruit[center] = fruit_color.lightened(0.26)
+		fruit[center + side] = fruit_color
+		fruit[center + Vector3i.DOWN] = fruit_color.darkened(0.16)
+		fruit[center + Vector3i.UP] = high.lightened(0.22)
 	return {"foliage": Voxels.build(cells, cell), "fruit": Voxels.build(fruit, fruit_cell),
 		"form": FORMS[form], "species_id": style.species_id, "occupied_cells": cells.size()}
 

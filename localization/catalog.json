@@ -14968,6 +14968,81 @@
       "en": "You are already hydrated."
     },
     {
+      "key": "MEAL_UNSUITABLE",
+      "de": "Diese Nahrung verträgst du mit deinem Maul nicht.",
+      "en": "Your mouth cannot digest this food well."
+    },
+    {
+      "key": "MEAL_FULL",
+      "de": "Du bist schon satt.",
+      "en": "Not hungry."
+    },
+    {
+      "key": "MEAL_BERRIES",
+      "de": "Beeren gefressen",
+      "en": "Ate berries"
+    },
+    {
+      "key": "MEAL_NUTRITION",
+      "de": "Gefressen · +%d Sättigung",
+      "en": "Ate food · +%d satiety"
+    },
+    {
+      "key": "MEAL_REMAINDER",
+      "de": "Noch %d Nahrung übrig",
+      "en": "Carcass remaining: %d"
+    },
+    {
+      "key": "MEAL_FINISHED",
+      "de": "Kadaver aufgefressen.",
+      "en": "Carcass consumed."
+    },
+    {
+      "key": "ENCOUNTER_HIT",
+      "de": "Treffer · %d Schaden · %d/%d Leben",
+      "en": "Bite hit · %d damage · %d/%d health"
+    },
+    {
+      "key": "ENCOUNTER_ATTACKED",
+      "de": "Raubtierangriff · −%d Leben",
+      "en": "A predator hit you for %d."
+    },
+    {
+      "key": "ENCOUNTER_VICTORY",
+      "de": "Kreatur besiegt.",
+      "en": "Creature defeated."
+    },
+    {
+      "key": "ENCOUNTER_COMBAT",
+      "de": "Im Kampf",
+      "en": "In combat"
+    },
+    {
+      "key": "ENCOUNTER_DEFEATED",
+      "de": "Besiegt",
+      "en": "Defeated"
+    },
+    {
+      "key": "ENCOUNTER_HEALTH",
+      "de": "%d / %d Leben",
+      "en": "%d / %d health"
+    },
+    {
+      "key": "ENCOUNTER_NO_BITE",
+      "de": "In dieser Phase kannst du nicht beißen.",
+      "en": "Bite is not available in this phase."
+    },
+    {
+      "key": "ENCOUNTER_RANGE",
+      "de": "Keine Kreatur in Beißreichweite.",
+      "en": "No creature in bite range."
+    },
+    {
+      "key": "ENCOUNTER_INVALID",
+      "de": "Du kannst diese Kreatur nicht beißen.",
+      "en": "That creature cannot be bitten."
+    },
+    {
       "key": "DRINK_SUCCESS",
       "de": "Süßwasser getrunken.",
       "en": "Drank fresh water."

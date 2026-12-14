@@ -9,6 +9,11 @@ const RECIPES: Array = [
 	["ancient_oak_v2", 8], ["tall_pine_v2", 5],
 	["dense_bush_v2", 7], ["layered_rock_v2", 4],
 	["grass_tuft_v2", 22], ["fern_cluster_v2", 9], ["flower_cluster_v2", 9]]
+# Population records are centred on the same land cell, including nests
+# saved before the sparse-colony rule. Reserve a bowl even when the animal
+# pages have not loaded. Both distance publishers use this CPU result.
+const BOWL_RADIUS := 2.2
+const ROCK_CLEARANCE := 5.2
 var body: Dictionary
 var cell: Dictionary
 var result: Dictionary = {}
@@ -97,6 +102,10 @@ func run() -> void:
 	# identities identical, including the early stop in the distant job.
 	if body.get("surface_generation") == "living_planet_v2" and not batches.is_empty():
 		instances += Groups.new().populate(surface, cell, anchor, composition, biome, placement_seed, batches)
+	# Cull after all RNG draws and secondary stands. Preserve every other
+	# transform and the matching material data, regardless of load order.
+	var normal := Cube.vector(Cube.direction(center.face, center.u, center.v))
+	instances -= clear_bowl(batches, normal)
 	var actor: Dictionary = {}
 	if not scenery_only and center.height > 2.0 and center.height < 95.0 and composition.fauna_weights.grazer > 0.1:
 		center.height += 1.1
@@ -104,6 +113,22 @@ func run() -> void:
 			"role": "grazer" if composition.fauna_weights.grazer > composition.fauna_weights.forager else "forager"}
 	result = {"cell": cell, "anchor": anchor, "center": center, "batches": batches, "instances": instances, "actor": actor}
 	elapsed_usec = Time.get_ticks_usec() - started
+
+
+static func clear_bowl(batches: Array[Dictionary], normal: Vector3) -> int:
+	var removed := 0
+	for batch_index in range(batches.size() - 1, -1, -1):
+		var batch := batches[batch_index]
+		var solid: bool = batch.asset_id in ["layered_rock_v2", "tall_pine_v2", "ancient_oak_v2", "dense_bush_v2"]
+		var radius := ROCK_CLEARANCE if solid else BOWL_RADIUS
+		for i in range(batch.transforms.size() - 1, -1, -1):
+			var pose: Transform3D = batch.transforms[i]
+			if pose.origin.slide(normal).length_squared() >= radius * radius: continue
+			batch.transforms.remove_at(i)
+			batch.custom.remove_at(i)
+			removed += 1
+		if batch.transforms.is_empty(): batches.remove_at(batch_index)
+	return removed
 
 
 ## Both publishers use the same clearing for a given tree. Extra stands keep

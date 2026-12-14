@@ -280,7 +280,7 @@ func receive_creature_attack(damage: float, attacker: Node = null) -> void:
 	if attacker != null:
 		_show_actor_message(
 			attacker,
-			"Bite hit · %d damage · %d/%d health" % [
+			tr("ENCOUNTER_HIT") % [
 				roundi(damage),
 				roundi(current_health),
 				roundi(maximum_health),
@@ -339,7 +339,7 @@ func _try_predator_attack(target: Node) -> void:
 	if is_instance_valid(_preview): _preview.play_part_action("bite")
 	_show_actor_message(
 		target,
-		"A predator hit you for %d." % roundi(predator_attack_damage)
+		tr("ENCOUNTER_ATTACKED") % roundi(predator_attack_damage)
 	)
 
 
@@ -354,7 +354,7 @@ func _die(killer: Node = null) -> void:
 	_wander_direction = Vector3.ZERO
 	_register_ecology_death()
 	if killer != null:
-		_show_actor_message(killer, "Creature defeated · carcass can be eaten.")
+		_show_actor_message(killer, tr("ENCOUNTER_VICTORY"))
 
 
 func _process_carcass(delta: float) -> void:
@@ -390,12 +390,12 @@ func _try_feed_actor_from_carcass(actor: Node) -> void:
 		_show_actor_message(actor, "Speichern fehlgeschlagen. Nahrung wurde zurückgesetzt.")
 		return
 	if carcass_food_remaining <= 0.01:
-		_show_actor_message(actor, "Carcass consumed.")
+		_show_actor_message(actor, tr("MEAL_FINISHED"))
 		queue_free()
 	else:
 		_show_actor_message(
 			actor,
-			"Carcass remaining: %d" % roundi(carcass_food_remaining)
+			tr("MEAL_REMAINDER") % roundi(carcass_food_remaining)
 		)
 
 

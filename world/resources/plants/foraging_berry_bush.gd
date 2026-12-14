@@ -70,7 +70,7 @@ func has_food_available() -> bool:
 	return get_food_remaining() > 0.0
 
 func feeding_distance() -> float:
-	# Leave room for the existing 1.1 m obstacle probe and the animal's body.
+	# Keep the approach radius stable even though the shrub is permeable.
 	if bush_collision.shape is BoxShape3D:
 		return maxf(bush_collision.shape.size.x * absf(global_basis.get_scale().x), bush_collision.shape.size.z * absf(global_basis.get_scale().z)) * 0.5 + 1.35
 	return 2.5
@@ -105,3 +105,4 @@ func interact(actor: Node) -> void:
 	var amount: float = consume_food(actor, hunger_restore)
 	if amount > 0.0:
 		actor.restore_hunger(amount)
+		if actor.has_method("berry_meal"): actor.berry_meal(self, amount)

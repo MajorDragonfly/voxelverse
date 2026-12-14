@@ -94,6 +94,10 @@ func _stand_limits() -> void:
 				var shapes := 0
 				var total := 0
 				for batch: Dictionary in job.result.batches:
+					if batch.asset_id == "layered_rock_v2":
+						var normal := Vector3(job.result.anchor[0],job.result.anchor[1],job.result.anchor[2]).normalized()
+						for rock: Transform3D in batch.transforms:
+							_expect(rock.origin.slide(normal).length() >= 5.19, "Rock inside colony clearing")
 					var count: int = batch.transforms.size()
 					total += count
 					_expect(count == batch.custom.size(), "Stand tint count diverged")

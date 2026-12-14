@@ -8979,6 +8979,51 @@ msgstr "Du kannst gerade nicht trinken."
 msgid "DRINK_ALREADY_FULL"
 msgstr "Du hast keinen Durst."
 
+msgid "MEAL_UNSUITABLE"
+msgstr "Diese Nahrung verträgst du mit deinem Maul nicht."
+
+msgid "MEAL_FULL"
+msgstr "Du bist schon satt."
+
+msgid "MEAL_BERRIES"
+msgstr "Beeren gefressen"
+
+msgid "MEAL_NUTRITION"
+msgstr "Gefressen · +%d Sättigung"
+
+msgid "MEAL_REMAINDER"
+msgstr "Noch %d Nahrung übrig"
+
+msgid "MEAL_FINISHED"
+msgstr "Kadaver aufgefressen."
+
+msgid "ENCOUNTER_HIT"
+msgstr "Treffer · %d Schaden · %d/%d Leben"
+
+msgid "ENCOUNTER_ATTACKED"
+msgstr "Raubtierangriff · −%d Leben"
+
+msgid "ENCOUNTER_VICTORY"
+msgstr "Kreatur besiegt."
+
+msgid "ENCOUNTER_COMBAT"
+msgstr "Im Kampf"
+
+msgid "ENCOUNTER_DEFEATED"
+msgstr "Besiegt"
+
+msgid "ENCOUNTER_HEALTH"
+msgstr "%d / %d Leben"
+
+msgid "ENCOUNTER_NO_BITE"
+msgstr "In dieser Phase kannst du nicht beißen."
+
+msgid "ENCOUNTER_RANGE"
+msgstr "Keine Kreatur in Beißreichweite."
+
+msgid "ENCOUNTER_INVALID"
+msgstr "Du kannst diese Kreatur nicht beißen."
+
 msgid "DRINK_SUCCESS"
 msgstr "Süßwasser getrunken."
 

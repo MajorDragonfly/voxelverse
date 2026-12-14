@@ -6,12 +6,12 @@ const Assets = preload("res://world/visuals/scenery/authored_environment_assets.
 const Scatter = preload("res://world/surface/visuals/verge_scatter.gd")
 const Forms = preload("res://world/surface/visuals/verge_forms.gd")
 const Shade = preload("res://world/surface/visuals/verge.gdshader")
-const MAX_PAGES := 24
-const RADIUS := 45.0
+const MAX_PAGES := Scatter.PAGE_COUNT
+const RADIUS := 90.0
 const EDGE := 0.3
-# verge.gdshader reaches zero at 31 m from each individual root. Keep an
+# verge.gdshader reaches zero at 68 m from each individual root. Keep an
 # extra metre for rounding and retain all instances for a fast zoom back.
-const ROOT_FADE_END := 31.0
+const ROOT_FADE_END := 68.0
 
 var trail: MultiMeshInstance3D
 var _surface: RefCounted
@@ -24,7 +24,7 @@ var _state: Node
 var _job: RefCounted
 var _task := -1
 var _pending := ""
-var _pending_shape: Shape3D
+var _pending_node: Node3D
 var _wanted := {}
 var _pages := {}
 var _meshes := {}
@@ -143,7 +143,7 @@ func _clearings() -> void:
 	var index := 0
 	for nest: Node3D in get_tree().get_nodes_in_group(&"wildlife_nest"):
 		if index == clear.size(): break
-		if nest.global_position.distance_squared_to(_last) > 33.0 * 33.0: continue
+		if nest.global_position.distance_squared_to(_last) > RADIUS * RADIUS: continue
 		var p := nest.global_position
 		clear[index] = Vector4(p.x, p.y, p.z, 1.82)
 		index += 1
@@ -153,12 +153,15 @@ func _clearings() -> void:
 func _focus() -> void:
 	_wanted.clear()
 	var priorities := {}
-	for id: String in _terrain.active:
+	# Published terrain has CPU triangles before acquiring one of the
+	# 24 physics slots. Stream flora independently, using the same node
+	# across the shape transition to avoid a second publication.
+	for id: String in _terrain.leaves:
 		var tile: Dictionary = _terrain.leaves.get(id, {})
-		if not tile.has("shape") or not tile.has("node"): continue
+		if not tile.has("node") or not (tile.has("shape") or tile.has("collision_faces")): continue
 		var distance: float = tile.node.global_position.distance_squared_to(_last)
 		if distance > RADIUS * RADIUS: continue
-		_wanted[id] = tile.shape
+		_wanted[id] = tile.node
 		priorities[id] = distance
 	# When the active cover is larger than our budget, do not let an old
 	# far page starve the next near one. Small bias prevents boundary churn.
@@ -166,7 +169,7 @@ func _focus() -> void:
 		_trim(priorities)
 	for id: String in _pages.keys():
 		var page: Dictionary = _pages[id]
-		if _wanted.get(id) == page.shape: continue
+		if _wanted.get(id) == page.tile: continue
 		page.root.queue_free()
 		_slots[page.slot] = 0.0
 		_pages.erase(id)
@@ -185,20 +188,20 @@ func _stream() -> void:
 		_task = -1
 		_worker_us = maxi(_worker_us, _job.elapsed_us)
 		var tile: Dictionary = _terrain.leaves.get(_pending, {})
-		if not _terrain.active.has(_pending) or _wanted.get(_pending) != _pending_shape or tile.get("shape") != _pending_shape:
+		if not is_instance_valid(_pending_node) or _wanted.get(_pending) != _pending_node or tile.get("node") != _pending_node:
 			_stale += 1
 		else:
 			_publish()
-		_pending_shape = null
+		_pending_node = null
 		_pending = ""
 		return
 	if _pages.size() >= MAX_PAGES: return
 	var id := ""
 	var nearest := RADIUS * RADIUS
 	for key: String in _wanted:
-		if _pages.has(key) or not _terrain.active.has(key): continue
+		if _pages.has(key): continue
 		var tile: Dictionary = _terrain.leaves.get(key, {})
-		if tile.get("shape") != _wanted[key]: continue
+		if not is_instance_valid(tile.get("node")) or tile.node != _wanted[key]: continue
 		var distance: float = tile.node.global_position.distance_squared_to(_last)
 		if distance < nearest:
 			nearest = distance
@@ -207,12 +210,13 @@ func _stream() -> void:
 	var chosen: Dictionary = _terrain.leaves[id]
 	# Snapshot collision faces once. No GPU readback, rays or shared live arrays.
 	_pending = id
-	_pending_shape = chosen.shape
+	_pending_node = chosen.node
 	var used := {}
 	for page: Dictionary in _pages.values(): used[page.slot] = true
 	_job.page = 0
 	while used.has(_job.page): _job.page += 1
-	_job.prepare(id, chosen.anchor, chosen.shape.get_faces(), chosen.get("water") != null)
+	var faces: PackedVector3Array = chosen.collision_faces if chosen.has("collision_faces") else chosen.shape.get_faces()
+	_job.prepare(id, chosen.anchor, faces, chosen.get("water") != null)
 	_task = WorkerThreadPool.add_task(_job.run, false, "Meadow silhouettes")
 
 func _publish() -> void:
@@ -236,7 +240,7 @@ func _publish() -> void:
 		visual.extra_cull_margin = 3.2 if kind == Scatter.Form.FLIGHT else 0.9
 		visual.material_override = _flight if kind == Scatter.Form.FLIGHT else _green
 		holder.add_child(visual)
-	_pages[_pending] = {"root": holder, "anchor": _job.anchor, "shape": _pending_shape,
+	_pages[_pending] = {"root": holder, "anchor": _job.anchor, "tile": _pending_node,
 		"reach_squared": page_reach_squared(_job.root_radius_squared),
 		"count": _job.count, "slot": _job.page}
 	_published += 1

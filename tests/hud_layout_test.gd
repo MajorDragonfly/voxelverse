@@ -94,6 +94,8 @@ func _run() -> void:
 				await _frames(4)
 				var message: Control = player.find_child("GameplayMessage", true, false)
 				var discovery: Control = player.find_child("DiscoveryNotification", true, false)
+				_expect(_physical(message).get_center().y > screen.size.y * 0.5 and _physical(target._panel).end.y <= _physical(message).position.y, "Combat and feedback must stack in the lower HUD")
+				_expect(not _physical(message).intersects(vital_rect), "Action feedback obscures vitals")
 				_expect(not _physical(message).intersects(_physical(discovery)), "Gameplay and discovery messages overlap: " + str(dimensions) + " / " + str(scaling) + str(_physical(message)) + str(_physical(discovery)))
 				_expect(not _physical(target._panel).intersects(_physical(progression)), "Combat header overlaps progression shortcuts.")
 				player.get_node("ProgressionHUD")._on_behavior_rewarded({"outcome": "helped", "amount": 2, "track": "social"})

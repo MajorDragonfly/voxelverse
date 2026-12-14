@@ -74,7 +74,7 @@ fov = 66.0
 
 [node name="InteractionRay" type="RayCast3D" parent="CameraPivot/SpringArm3D/Camera3D" unique_id=1411619374]
 target_position = Vector3(0, 0, -3.2)
-collision_mask = 5
+collision_mask = 21
 collide_with_areas = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=311428190]

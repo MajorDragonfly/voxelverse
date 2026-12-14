@@ -176,8 +176,39 @@ func _friendly_window() -> void:
 	var chosen: Node = behavior.find_target()
 	_expect(chosen == grazer, "Lost focus when cover cleared")
 	if chosen == null: return
+	# Approach was already facing the player. Simulate a turn before the
+	# accepted gesture so a frozen, sideways animal cannot satisfy this test.
+	grazer._visual_root.rotation.y = PI * 0.5
 	var result: Dictionary = chosen.get_node("SocialBehavior").befriend(visitor)
 	_expect(result.ok and social.entry().trust == 35.0, "Real observation failed during calm window: " + str(result))
 	_expect(neighbor.get_node("SocialBehavior").entry().trust == 0.0, "Greeting affected the wrong herd member")
 	await _frames(4)
 	_expect(grazer.ai_state == "social", "Curiosity retained movement control during friendship")
+	_expect(visitor.get_node("AdaptiveLocomotionAnimator")._gesture == "greet", "Visitor did not greet")
+	await _frames(24)
+	var line := (visitor.global_position - grazer.global_position).normalized()
+	_expect(-grazer._visual_root.global_basis.z.dot(line) > 0.95, "The greeted animal did not turn to make eye contact")
+	_expect(grazer._preview._motion.expression_pose.state == "playful", "No visible answer to first successful greeting")
+	# A real harvest drives exactly one sound and chewing gesture. Failed
+	# repeats and a mouth that cannot handle meat must not consume anything.
+	var bush: Node3D = load("res://world/resources/plants/berry_bush.tscn").instantiate()
+	bush.snap_to_terrain = false
+	bush.position = visitor.position + Vector3.RIGHT * 1.15
+	scene.add_child(bush)
+	visitor.current_hunger = 30.0
+	await _frames(4)
+	var sounds: Array[StringName] = []
+	var audio := root.get_node("AudioManager")
+	var capture := func(event: StringName, source: int) -> void:
+		if source == visitor.get_instance_id(): sounds.append(event)
+	audio.actions.action_played.connect(capture)
+	bush.interact(visitor)
+	bush.interact(visitor)
+	_expect(sounds == [&"eat"] and bush.is_depleted and visitor.current_hunger > 50.0, "Harvest sound or quantity incorrect " + str(sounds))
+	audio.actions.action_played.disconnect(capture)
+	var animation := visitor.get_node("AdaptiveLocomotionAnimator")
+	_expect(animation._gesture == "eat", "Eating berries did not animate the player")
+	var before: float = visitor.current_hunger
+	visitor.diet_meat = 0.0
+	_expect(not visitor.consume_food("meat", 12.0) and visitor.current_hunger == before, "Wrong mouth changed hunger")
+	_expect(visitor._message_label.text == visitor.tr("MEAL_UNSUITABLE") and "Your mouth" not in visitor._message_label.text, "Untranslated food notice")

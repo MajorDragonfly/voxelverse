@@ -68,6 +68,12 @@ func _run() -> void:
 	holder.add_child(bush)
 	await process_frame
 	await process_frame
+	await physics_frame
+	var ray := PhysicsRayQueryParameters3D.create(Vector3.LEFT * 2 + Vector3.UP * 0.2, Vector3.RIGHT * 2 + Vector3.UP * 0.2, 1 | 2 | 4)
+	var space := bush.get_world_3d().direct_space_state
+	check(space.intersect_ray(ray).is_empty() and bush.collision_mask == 0, "A bush blocked movement")
+	ray.collision_mask |= 16
+	check(space.intersect_ray(ray).get("collider") == bush, "Passable bush lost interaction")
 	var original_mesh: ArrayMesh = bush.bush_mesh.mesh
 	var original_collision: Shape3D = bush.bush_collision.shape
 	var original_fruit: ArrayMesh = bush.fruit_mesh.mesh
@@ -182,7 +188,7 @@ class VergeChecks extends RefCounted:
 					_check(values.slice(i+12,i+16) == PackedFloat32Array([1,1,1,1]), "Missing vertex tint multiplier")
 			_check(is_equal_approx(radius_squared, job.root_radius_squared), "Page bounds missed an outer root")
 			var reach := sqrt(Verge.page_reach_squared(job.root_radius_squared))
-			_check(reach >= sqrt(radius_squared) + 31.0 and reach < sqrt(radius_squared) + 33.0, "Invalid fade margin")
+			_check(Verge.ROOT_FADE_END >= 65.0 and is_equal_approx(reach, sqrt(radius_squared) + Verge.ROOT_FADE_END + 1.0), "Invalid fade margin")
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches == original, "Regrowing the same tile changed the meadow")
@@ -274,10 +280,10 @@ class VergeChecks extends RefCounted:
 		layer._wanted["close"] = true
 		layer._wanted["border"] = true
 		priorities["close"] = 4.0
-		priorities["border"] = 470.0
+		priorities["border"] = pow(Verge.MAX_PAGES - 2, 2.0) - 14.0
 		layer._trim(priorities)
 		_check(layer._wanted.size() == Verge.MAX_PAGES and layer._wanted.has("close"), "A distant tile blocked the player")
-		_check(not layer._wanted.has("border") and layer._wanted.has("22"), "Boundary hysteresis failed")
+		_check(not layer._wanted.has("border") and layer._wanted.has(str(Verge.MAX_PAGES - 2)), "Boundary hysteresis failed")
 		layer.free()
 
 	func _marks() -> void:

@@ -361,19 +361,19 @@ func _try_bite_action() -> void:
 	if _bite_cooldown_timer > 0.0:
 		return
 	if not can_perform_action(&"bite"):
-		show_gameplay_message("Bite is not available in this phase.")
+		show_gameplay_message(tr("ENCOUNTER_NO_BITE"))
 		return
 	interaction_ray.force_raycast_update()
 	if not interaction_ray.is_colliding():
-		show_gameplay_message("Nothing in bite range.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_RANGE"), 1.2)
 		return
 	var collision_point: Vector3 = interaction_ray.get_collision_point()
 	if global_position.distance_to(collision_point) > interaction_range:
-		show_gameplay_message("Target is too far away.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_RANGE"), 1.2)
 		return
 	var collider := interaction_ray.get_collider() as Node
 	if collider == null or not collider.has_method("receive_creature_attack"):
-		show_gameplay_message("That cannot be bitten.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_INVALID"), 1.2)
 		return
 	_bite_cooldown_timer = bite_cooldown
 	var damage: float = clampf(attack_power * bite_damage_scale, 2.0, 80.0)
@@ -477,18 +477,18 @@ func consume_food(food_type: String, base_nutrition: float) -> bool:
 		return false
 	var affinity: float = get_diet_affinity(food_type)
 	if affinity <= 0.05:
-		show_gameplay_message("Your mouth cannot digest this food well.")
+		show_gameplay_message(tr("MEAL_UNSUITABLE"))
 		return false
 	if current_hunger >= maximum_hunger - 0.01:
-		show_gameplay_message("Not hungry.")
+		show_gameplay_message(tr("MEAL_FULL"))
 		return false
 	var efficiency: float = clampf(0.35 + affinity * 0.25, 0.35, 1.25)
-	var nutrition: float = base_nutrition * efficiency
+	var nutrition: float = minf(base_nutrition * efficiency, maximum_hunger - current_hunger)
 	restore_hunger(nutrition)
 	if affinity >= 2.0:
 		heal(base_nutrition * 0.04)
 	show_gameplay_message(
-		"Ate %s food · +%d hunger" % [food_type, roundi(nutrition)]
+		tr("MEAL_NUTRITION") % roundi(nutrition)
 	)
 	return true
 
@@ -627,11 +627,11 @@ func _update_hud() -> void:
 func _create_message_label() -> void:
 	_message_label = Label.new()
 	_message_label.name = "GameplayMessage"
-	_message_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_message_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_message_label.offset_left = -320.0
-	_message_label.offset_top = 52.0
+	_message_label.offset_top = -126.0
 	_message_label.offset_right = 320.0
-	_message_label.offset_bottom = 92.0
+	_message_label.offset_bottom = -86.0
 	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message_label.add_theme_font_size_override("font_size", 18)
@@ -639,6 +639,12 @@ func _create_message_label() -> void:
 	_message_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
 	_message_label.add_theme_constant_override("shadow_offset_x", 2)
 	_message_label.add_theme_constant_override("shadow_offset_y", 2)
+	var background := preload("res://ui/hud_layout.gd").surface(0)
+	background.content_margin_top = 6.0
+	background.content_margin_bottom = 6.0
+	background.content_margin_left = 10.0
+	background.content_margin_right = 10.0
+	_message_label.add_theme_stylebox_override("normal", background)
 	_message_label.visible = false
 	hud.add_child(_message_label)
 

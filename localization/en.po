@@ -8979,6 +8979,51 @@ msgstr "You cannot drink right now."
 msgid "DRINK_ALREADY_FULL"
 msgstr "You are already hydrated."
 
+msgid "MEAL_UNSUITABLE"
+msgstr "Your mouth cannot digest this food well."
+
+msgid "MEAL_FULL"
+msgstr "Not hungry."
+
+msgid "MEAL_BERRIES"
+msgstr "Ate berries"
+
+msgid "MEAL_NUTRITION"
+msgstr "Ate food · +%d satiety"
+
+msgid "MEAL_REMAINDER"
+msgstr "Carcass remaining: %d"
+
+msgid "MEAL_FINISHED"
+msgstr "Carcass consumed."
+
+msgid "ENCOUNTER_HIT"
+msgstr "Bite hit · %d damage · %d/%d health"
+
+msgid "ENCOUNTER_ATTACKED"
+msgstr "A predator hit you for %d."
+
+msgid "ENCOUNTER_VICTORY"
+msgstr "Creature defeated."
+
+msgid "ENCOUNTER_COMBAT"
+msgstr "In combat"
+
+msgid "ENCOUNTER_DEFEATED"
+msgstr "Defeated"
+
+msgid "ENCOUNTER_HEALTH"
+msgstr "%d / %d health"
+
+msgid "ENCOUNTER_NO_BITE"
+msgstr "Bite is not available in this phase."
+
+msgid "ENCOUNTER_RANGE"
+msgstr "No creature in bite range."
+
+msgid "ENCOUNTER_INVALID"
+msgstr "That creature cannot be bitten."
+
 msgid "DRINK_SUCCESS"
 msgstr "Drank fresh water."
 

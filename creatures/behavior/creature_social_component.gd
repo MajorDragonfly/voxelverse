@@ -155,6 +155,7 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false) -> Diction
 	attention_actor = actor as Node3D
 	presentation_relation = str(data["relation"])
 	attention_remaining = 2.5
+	if actor.has_method("return_greeting"): actor.return_greeting(creature)
 	if completed:
 		creature._threat_timer = 0.0
 		creature.react_expression("friend")
@@ -164,7 +165,8 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false) -> Diction
 		# Individual temperament changes the observation interval; Offenheit
 		# shortens it without changing the number of meaningful actions.
 		response_remaining = response
-		if step == 1: creature.react_expression("greet")
+		creature.react_expression("greet")
+		creature.audio_event.emit(&"contact")
 		actor.show_gameplay_message("%s · Tier %s · Reaktion abwarten (%d/3)." % [status.action, status.temperament, step + 1])
 	return {"ok": true, "completed": completed, "trust": data["trust"], "step": step + 1}
 
@@ -225,6 +227,7 @@ func greet(actor: Node) -> Dictionary:
 		return _failure(Text.text("EXPRESSION_GREET_UNAVAILABLE"))
 	greet_cooldown = 3.0
 	attention_remaining = 1.4
+	if actor.has_method("return_greeting"): actor.return_greeting(creature)
 	attention_actor = actor as Node3D
 	creature.react_expression("greet")
 	creature.audio_event.emit(&"friend")

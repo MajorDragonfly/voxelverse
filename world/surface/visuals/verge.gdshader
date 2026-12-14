@@ -12,7 +12,8 @@ uniform vec2 wind_direction = vec2(1.0, 0.0);
 uniform float dusk = 0.0;
 uniform float flight = 0.0;
 uniform bool insects = false;
-uniform float growth[24];
+uniform float growth[64];
+varying flat float coverage;
 uniform vec4 clearings[8];
 
 varying vec3 pigment;
@@ -26,7 +27,12 @@ vec3 palette(vec3 color) {
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
 	float distance_to_view = distance(root, CAMERA_POSITION_WORLD);
-	float cover = (1.0 - smoothstep(19.0, 31.0, distance_to_view)) * growth[clamp(int(INSTANCE_CUSTOM.w * 24.0 + 0.5), 0, 23)];
+	// Full-height silhouettes. Thin the stand one clump at a time
+	// across the outer band, instead of scaling blades out of the soil.
+	float edge = 44.0 + 16.0 * INSTANCE_CUSTOM.x;
+	coverage = (1.0 - smoothstep(edge, edge + 8.0, distance_to_view))
+		* growth[clamp(int(INSTANCE_CUSTOM.w * 64.0 + 0.5), 0, 63)];
+	float cover = 1.0;
 	float phase = INSTANCE_CUSTOM.x * TAU;
 	float mix_color = INSTANCE_CUSTOM.y;
 	vec3 tint = COLOR.rgb;
@@ -107,6 +113,11 @@ void vertex() {
 }
 
 void fragment() {
+	if (coverage < 1.0) {
+		ivec2 pixel = ivec2(FRAGCOORD.xy) % 4;
+		const float bayer[16] = float[16](0.0,8.0,2.0,10.0,12.0,4.0,14.0,6.0,3.0,11.0,1.0,9.0,15.0,7.0,13.0,5.0);
+		if (coverage * 16.0 <= bayer[pixel.y * 4 + pixel.x] + 0.5) { discard; }
+	}
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
 	ALBEDO = pigment;
 	EMISSION = pigment * light;

@@ -5,6 +5,7 @@ const Cube = preload("res://world/space/cube_sphere.gd")
 const Buffer = preload("res://core/multimesh_buffer.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
 enum Form { GRASS, OATS, BLOOM, FERN, FUNGI, FLIGHT, COPSE, WINDFALL, SCREE, REEDS, LEDGE }
+const PAGE_COUNT := 64
 const MAX_LEDGES := 14
 const LIMIT := 384
 const MAX_FLIGHT := 3
@@ -137,10 +138,10 @@ func run() -> void:
 		var warmth := clampf(0.5 + sin(p[0]*0.22 - p[1]*0.32 + p[2]*0.21)*0.43 + rng.randf_range(-0.09,0.09), 0.0, 1.0)
 		var dry := 0.65 if biome in ["savanna", "coast"] else 0.0
 		if kind == Form.REEDS: dry = 0.0
-		_add(groups, kind, pose, Color(rng.randf(), warmth, dry, page / 24.0))
+		_add(groups, kind, pose, Color(rng.randf(), warmth, dry, page / float(PAGE_COUNT)))
 		count += 1
 		if visitors < MAX_FLIGHT and kind == Form.BLOOM and rng.randf() < 0.11:
-			_add(groups, Form.FLIGHT, pose, Color(rng.randf(), warmth, rng.randf(), page / 24.0))
+			_add(groups, Form.FLIGHT, pose, Color(rng.randf(), warmth, rng.randf(), page / float(PAGE_COUNT)))
 			visitors += 1
 	for kind: int in groups:
 		var pair: Array = groups[kind]
@@ -174,7 +175,7 @@ func _ledge(groups: Dictionary, i: int, a: Vector3, b: Vector3, up: Vector3, nor
 	var width := maxf(absf(a.dot(along)), maxf(absf(b.dot(along)), absf((a - b).dot(along))))
 	var scale := Vector3(minf(width * (0.39 + 0.28 * wave), 1.42), minf(span * wave, 1.7), 0.72 + wave * 0.5)
 	var pose := Transform3D(basis.scaled_local(scale), point - normal * 0.035)
-	_add(groups, Form.LEDGE, pose, Color(wave, 1.0 - wave, 0.0, page / 24.0))
+	_add(groups, Form.LEDGE, pose, Color(wave, 1.0 - wave, 0.0, page / float(PAGE_COUNT)))
 	return true
 
 

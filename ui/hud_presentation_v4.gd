@@ -15,16 +15,25 @@ var _critical: bool = false
 
 func _ready() -> void:
 	add_to_group(&"hud_top_dock")
+	add_to_group(&"hud_bottom_dock")
 	super._ready()
 
 func hud_top_rects() -> Array[Rect2]:
 	var rects: Array[Rect2] = []
 	if not is_instance_valid(_hud): return rects
-	for path: String in ["ProgressionDock", "CombatTargetPanel", "GameplayMessage", "DiscoveryNotification"]:
+	for path: String in ["ProgressionDock", "DiscoveryNotification"]:
 		var control := _hud.get_node_or_null(path) as Control
 		if control != null and control.is_visible_in_tree():
 			rects.append(Layout.physical_rect(control))
 	return rects
+
+func hud_bottom_rects() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	if not is_instance_valid(_hud): return result
+	for id: String in ["GameplayMessage", "CombatTargetPanel"]:
+		var panel := _hud.get_node_or_null(id) as Control
+		if panel != null and panel.is_visible_in_tree(): result.append(Layout.physical_rect(panel))
+	return result
 
 func _process(delta: float) -> void:
 	_tick -= delta
@@ -135,24 +144,35 @@ func _layout() -> void:
 		Layout.scale_fonts(dock, font_scale)
 		var dock_width := maxf(270.0 if screen.x >= 1000 else 230.0, dock.get_combined_minimum_size().x)
 		Layout.place(dock, Rect2(Vector2.ONE * Layout.MARGIN, Vector2(dock_width, dock.get_combined_minimum_size().y)))
+	# Discoveries stay by the journal. Stack short action receipts and
+	# combat just above the actual encounter strip, leaving the aim clear.
+	var discovery := _hud.get_node_or_null("DiscoveryNotification") as Label
+	var message := _hud.get_node_or_null("GameplayMessage") as Label
 	var target := _hud.get_node_or_null("CombatTargetPanel") as Control
-	if target != null:
-		var combat_width := 300.0 if screen.x >= 1000 else 240.0
-		var combat_x := (screen.x - combat_width) / 2.0
-		if dock != null and dock.visible: combat_x = maxf(combat_x, dock.position.x / Layout.canvas_scale(self) + dock.size.x + Layout.GAP)
-		Layout.place(target, Rect2(Vector2(combat_x, 16), Vector2(combat_width, target.get_combined_minimum_size().y)))
-	# The combat header, gameplay message and discovery receipt get separate rows.
-	var top := maxf(108.0, target.size.y + 26.0) if target != null and target.visible else 108.0
-	for node_name: String in ["GameplayMessage", "DiscoveryNotification"]:
-		var label := _hud.get_node_or_null(node_name) as Label
+	var actions := _hud.get_node_or_null("BehaviorActions") as Control
+	var bottom := screen.y - 62.0 * font_scale
+	if actions != null and actions.is_visible_in_tree():
+		bottom = minf(bottom, Layout.physical_rect(actions).position.y - Layout.GAP)
+	var lane := screen.x - 2.0 * Layout.MARGIN
+	if bottom > screen.y - height - Layout.MARGIN:
+		lane = maxf(218.0, screen.x - 2.0 * (width + Layout.GAP + Layout.MARGIN))
+	for label: Label in [discovery, message]:
 		if label == null or not label.visible: continue
 		Layout.scale_fonts(label, font_scale)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if not label.minimum_size_changed.is_connected(_request_layout):
 			label.minimum_size_changed.connect(_request_layout)
-		var message_width := minf(520.0, screen.x - 2.0 * Layout.MARGIN)
-		Layout.place(label, Rect2(Vector2((screen.x - message_width) / 2.0, top), Vector2(message_width, 0)))
-		top += label.size.y + 10.0
+		var upper := label == discovery
+		var span := minf(520.0, screen.x - 2.0 * Layout.MARGIN if upper else lane)
+		Layout.place(label, Rect2((screen.x - span) / 2.0, 108.0 if upper else bottom, span, 0))
+		if not upper:
+			bottom -= label.size.y
+			label.position.y = bottom * Layout.canvas_scale(self)
+			bottom -= Layout.GAP
+	if target != null and target.visible:
+		var combat_width := minf(lane, 300.0 if screen.x >= 1000 else 240.0)
+		var h := target.get_combined_minimum_size().y
+		Layout.place(target, Rect2((screen.x - combat_width) * 0.5, bottom - h, combat_width, h))
 
 func _request_layout() -> void:
 	call_deferred("_layout")

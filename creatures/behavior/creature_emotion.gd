@@ -126,12 +126,18 @@ func pose() -> Dictionary:
 		+ float(_weights.get("affectionate", 0.0)) * -0.12 \
 		+ float(_weights.get("afraid", 0.0)) * 0.22 \
 		+ feeding * (0.10 if drinking else 0.18)
-	return {"state": state, "head_pitch": (values[0] + 0.12 * _watch - 0.15 * _brace) * expressiveness,
+	# A brief delayed response, independent of the ambient tail oscillator.
+	var answer := 0.0
+	if _remaining > 0.0 and state in ["affectionate", "playful"]:
+		var elapsed := (2.6 if state == "affectionate" else 2.2) - _remaining
+		var t := clampf((elapsed - 0.16) / 0.85, 0.0, 1.0)
+		answer = pow(sin(PI * t), 2.0) * sin(2.0 * PI * t)
+	return {"state": state, "head_pitch": (values[0] - 0.26 * answer + 0.12 * _watch - 0.15 * _brace) * expressiveness,
 		"head_roll": values[1] * sin(clock * 1.7 + phase) * expressiveness,
 		"body_drop": (values[2] + 0.055 * _brace) * expressiveness,
-		"body_pitch": values[3] + 0.065 * _watch - 0.10 * _brace,
+		"body_pitch": values[3] - 0.18 * answer + 0.065 * _watch - 0.10 * _brace,
 		"tail_pitch": values[4] * expressiveness,
-		"tail_yaw": tail_yaw * expressiveness * (1.0 - 0.8 * _watch),
+		"tail_yaw": 0.29 * answer + tail_yaw * expressiveness * (1.0 - 0.8 * _watch),
 		"eye_open": clampf(values[7] * (1.0 - blink), 0.0, 1.0), "look_yaw": _look,
 		"breath": breath * 0.012 * expressiveness, "arm_pitch": arms * expressiveness,
-		"mouth_open": maxf(mouth, 0.52 * _brace)}
+		"mouth_open": maxf(maxf(mouth, 0.52 * _brace), 0.48 * maxf(0.0, answer))}
