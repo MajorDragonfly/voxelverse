@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 549,
+  "revision": 550,
   "paused": false,
   "intake_since_utc": "2026-12-14T06:13:47.679Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m8-voxelstil-20261214",
       "basis_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
-      "head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
+      "head_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
       "pr": null,
-      "checkpoint": "Auftrag zu Gestaltung und Maßstab auf #323 aufgenommen.",
+      "checkpoint": "Voxelmenü, Bücher, HUD und Epochenmodelle im Fachbranch gesichert. Vergleichsbilder in Arbeit, gezielte Prüfungen auf dem verifizierten Spieltree laufen.",
       "blocker": null,
-      "updated_at": "2026-12-14T06:13:58.276Z",
+      "updated_at": "2026-12-14T06:34:44.359Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Vergleichbare Spielansichten vor und nach der Änderung, HUD und Menüs lesbar und bedienbar, Maßstab für Bewohner, Epochen sichtbar verschieden, Kampagne erhalten.",
+      "next_step": "Prüfungen und native Aufnahmen auf dem exakten Stand abschließen, PR auf Basis von #323 mit Belegen übergeben.",
       "stage_test_case": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "stage_testcase": "Voraussetzungen, Wirkungen und Fortschritte verständlich zeigen, beide Wechsel ausdrücklich bestätigen lassen, gespeicherte Identitäten und errungene Fortschritte erhalten.",
       "common_integration": {
@@ -8009,7 +8009,7 @@
           "CI, Reviews, aktueller gemeinsamer Tree #323"
         ]
       },
-      "tree_sha": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
+      "tree_sha": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
       "candidate_tree": "8cf445b97ab048ff2bf81a5b880549fa801bf10d",
       "pr_url": null,
@@ -8020,17 +8020,19 @@
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7689499010",
         "goal": "Eine eigene Voxelgestaltung für HUD, Entwicklungsbuch und Menüs. Bebauung der Neuzeit gegenüber Stammeshütten glaubwürdig vergrößern und detaillieren.",
         "acceptance": "Vergleichbare Spielansichten vor und nach der Änderung, HUD und Menüs lesbar und bedienbar, Maßstab für Bewohner, Epochen sichtbar verschieden, Kampagne erhalten.",
-        "scope": "ui, world/tribe und gezielte visuelle Prüfungen",
+        "scope": "HUD, Bücher, Haupt-/Pause-/Einstellungsmenü, Beschriftungen DE/EN, Wohn- und Industriebau, Vorschau, zugehörige UI- und Gebäudetests",
         "branch": "feature/m8-voxelstil-20261214",
         "basis_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
-        "head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
+        "head_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
         "status": "in_progress",
         "integration_dependencies": [
           321,
           322,
           323
         ],
-        "updated_at": "2026-12-14T06:13:58.276Z"
+        "updated_at": "2026-12-14T06:34:44.359Z",
+        "tree_sha": "4a4bf1a68454504c9b9a1094c64c79d69cf1c1d5",
+        "checkpoint": "Voxelmenü, Bücher, HUD und Epochenmodelle im Fachbranch gesichert. Vergleichsbilder in Arbeit, gezielte Prüfungen auf dem verifizierten Spieltree laufen."
       }
     }
   ],
@@ -8241,7 +8243,7 @@
       "commit": "8e9ffe41a810d8b895c2e82cf3e86e83fa91625a"
     }
   },
-  "updated_at": "2026-12-14T06:13:58.276Z",
+  "updated_at": "2026-12-14T06:34:44.359Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
