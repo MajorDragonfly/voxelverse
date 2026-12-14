@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 557,
+  "revision": 558,
   "paused": false,
   "intake_since_utc": "2026-12-14T06:57:21.202Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 325,
       "checkpoint": "PR #325 offen. 19 geänderte Dateien ab #324. Die Vergleichsaufnahmen und Prüfungen auf dem Lieferstand werden ergänzt.",
       "blocker": null,
-      "updated_at": "2026-12-14T07:15:04.758Z",
+      "updated_at": "2026-12-14T07:25:15.503Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8063,27 +8063,27 @@
         "scope": "Darstellung von Wegen, Ortsdetails, Bewohnern und Kreaturen sowie zugehörige Tests",
         "branch": "feature/m8-dorfwege-20261214",
         "basis_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
-        "head_sha": "f4091e34d7910bc0625f5376ccd3fc35dae89e8b",
+        "head_sha": "e93dfc9ba1cd8108095f46dcaafa9827b757935b",
         "integration_dependencies": [
           321,
           322,
           323,
           324
         ],
-        "updated_at": "2026-12-14T07:15:04.758Z",
+        "updated_at": "2026-12-14T07:25:15.503Z",
         "status": "in_progress",
-        "checkpoint": "PR #325 offen. 19 geänderte Dateien ab #324. Die Vergleichsaufnahmen und Prüfungen auf dem Lieferstand werden ergänzt.",
-        "tree_sha": "be05ec6f60215e69286ead0dca01f638cdceeac0",
+        "checkpoint": "Ein Probelauf auf f4091e34 ergab beim geladenen Dorf keine Wege. Abgleich der Haustüren und des Bodens korrigiert, zusätzlicher Fall mit 1,75 m Höhenversatz. Erneute Kampagnenprüfung und Bilder laufen.",
+        "tree_sha": "b93face9e0590a55337fb50747928951ff644ea9",
         "validation_command": "python3 tools/validate_godot.py --tests village_navigation_budget_test tribal_shelter_labels_test creature_studio_test creature_eye_expression_test --skip-main",
         "pr": 325,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/325",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49233585259",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49233585095",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49233585071",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49233585093"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49234938772",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49234939115",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49234939087",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49234938830"
         ],
-        "checks_observed_at": "2026-12-14T07:15:04.341Z"
+        "checks_observed_at": "2026-12-14T07:25:08.135Z"
       }
     }
   ],
@@ -8318,7 +8318,7 @@
       "epoch_housing": "https://github.com/MajorDragonfly/voxelverse/blob/291342288d0547a555949c62a5be22ab36dba0aa/history/USER-0007/m8-stil-e37d5a04/09-Haeuser.png"
     }
   },
-  "updated_at": "2026-12-14T07:15:04.758Z",
+  "updated_at": "2026-12-14T07:25:15.503Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
