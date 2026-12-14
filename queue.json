@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 596,
+  "revision": 597,
   "paused": false,
   "intake_since_utc": "2026-12-14T11:03:40.983Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "head_sha": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
       "pr": 329,
-      "checkpoint": "Auf #329 edd66632 ist die Flussratkorrektur von #321 über den gemeinsamen Tree 87218724 enthalten. Das Fernmodell erhält die warme Blattfarbe und die gemalten Eckschatten über den vorhandenen UV2-Kanal. Vier Godot-Tests, Import und Quellprüfungen erfolgreich. Beide nativen GL-Fernvergleiche lokal unter 0,004, 7 bzw. 8 auf jeweils 4 Zeichenaufrufe. Keine neuen Polygone.",
+      "checkpoint": "In einer ergänzenden Kampagnenprobe ab einem zuvor blockierten Testspielstand liefen zwei Fahrten je Handelsrichtung und ein Dreierauftrag durch. In der zweiten Rückfahrt wurde mit Fracht gespeichert und ein neuer Godot-Prozess gestartet. Der abschließende Spielstand enthält 8 Holz und 18 Nahrung statt vorher 11 und 15, beim Nachbarn 4 Holz und 0 Nahrung. Beide Händler sind frei. Der längere Lauf ab dem ersten Dorfkontakt auf #321 traf lokal auf ein Zeitlimit.",
       "blocker": null,
-      "updated_at": "2026-12-14T11:43:50.913Z",
+      "updated_at": "2026-12-14T11:46:33.572Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Zusatzlauf für den Neustart bei der zweiten von drei Lieferungen auswerten. Pflichtläufe und Folgepakete prüfen. Die lokale Messung ersetzt die GitHub-Renderer und den Ziel-PC nicht.",
+      "next_step": "Prüfstatus und Abhängigkeiten aktualisieren. Frühere Zeitüberschreitung und abschließende CI separat dokumentieren.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8305,7 +8305,10 @@
           "other": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
           "combined_tree": "87218724b1f172993ac1279d416bf5a1aa08d981",
           "integrated_in": "b1e360204adfbf1bad1d8fd625c2d04be9eed83c",
-          "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf"
+          "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
+          "probe": "passed",
+          "result": "In einer ergänzenden Kampagnenprobe ab einem zuvor blockierten Testspielstand liefen zwei Fahrten je Handelsrichtung und ein Dreierauftrag durch. In der zweiten Rückfahrt wurde mit Fracht gespeichert und ein neuer Godot-Prozess gestartet. Der abschließende Spielstand enthält 8 Holz und 18 Nahrung statt vorher 11 und 15, beim Nachbarn 4 Holz und 0 Nahrung. Beide Händler sind frei. Der längere Lauf ab dem ersten Dorfkontakt auf #321 traf lokal auf ein Zeitlimit.",
+          "probe_path": "history/USER-0007/m8-fernsicht-edd66632/lieferungen.json"
         },
         "current_official_runs": [
           {
@@ -8440,7 +8443,13 @@
         },
         "evidence_path": "history/USER-0007/m8-markt-b82e666b",
         "tests": "Die 133 Prüfungen zum Rat, die 115 Tauschprüfungen und der Regionalmarkt inklusive Neustart mit Holz auf dem Heimweg haben bestanden. Der Flussratlauf erreichte beim ersten Versuch das Ladelimit und bei der isolierten Wiederholung nach der ersten Doppellieferung das unveränderte Zeitlimit von 420 Sekunden. Der vollständige Ablauf ist dadurch lokal noch offen.",
-        "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/f6837e2f83fd51e31fa9ed1bedc2d3861b808abb/history/USER-0007/m8-markt-b82e666b/02-Flussmarkt.png"
+        "world_scene": "https://github.com/MajorDragonfly/voxelverse/blob/f6837e2f83fd51e31fa9ed1bedc2d3861b808abb/history/USER-0007/m8-markt-b82e666b/02-Flussmarkt.png",
+        "combined_restart": {
+          "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
+          "tree": "c89f142a5cb6b9567617ed8435fff2c311bb69bc",
+          "probe": "passed",
+          "result": "In einer ergänzenden Kampagnenprobe ab einem zuvor blockierten Testspielstand liefen zwei Fahrten je Handelsrichtung und ein Dreierauftrag durch. In der zweiten Rückfahrt wurde mit Fracht gespeichert und ein neuer Godot-Prozess gestartet. Der abschließende Spielstand enthält 8 Holz und 18 Nahrung statt vorher 11 und 15, beim Nachbarn 4 Holz und 0 Nahrung. Beide Händler sind frei. Der längere Lauf ab dem ersten Dorfkontakt auf #321 traf lokal auf ein Zeitlimit."
+        }
       },
       "phase": "validation"
     }
@@ -8772,7 +8781,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T11:43:50.913Z",
+  "updated_at": "2026-12-14T11:46:33.572Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

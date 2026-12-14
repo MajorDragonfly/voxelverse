@@ -1,0 +1,59 @@
+{
+  "branch": "feature/m8-kamerazoom-20261214",
+  "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
+  "tree": "c89f142a5cb6b9567617ed8435fff2c311bb69bc",
+  "preparation": "https://github.com/MajorDragonfly/voxelverse/blob/f6837e2f83fd51e31fa9ed1bedc2d3861b808abb/history/USER-0007/m8-markt-b82e666b/market.json",
+  "test": "Supplementary campaign probe from parent save. Direct council commands (no UI) with the actual movement, stall checks, order validation, alliance, deliveries, save service and cold process from river_council_world_test. Separate village setup timeout 600s for this diagnostic. Does not replace the ordinary CI or full UI world test.",
+  "engine": "Godot 4.6.3 headless, Linux",
+  "command": "godot --headless --path . --script \"$DIAGNOSTICS/carrier.gd\" with an isolated copy of the test save and region files identified by the digest in market.json",
+  "log": [
+    "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+    "",
+    "SITE WAIT false 0 true -1",
+    "SITE WAIT false 30002 false 308",
+    "START { \"food\": 3.0, \"wood\": 1.0 }",
+    "ORDER food { \"ok\": true, \"code\": \"neighbor.council_started\", \"params\": {  } }",
+    "DELIVERED food { \"food\": 1.0, \"wood\": 3.0 }",
+    "ORDER wood { \"ok\": true, \"code\": \"neighbor.council_started\", \"params\": {  } }",
+    "DELIVERED wood { \"food\": 3.0, \"wood\": 1.0 }",
+    "THREE 11 15",
+    "PRE_RESTART 9.0 16.0 food carrier.gd",
+    "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+    "",
+    "SITE WAIT false 0 true -1",
+    "SITE WAIT false 30011 false 1265",
+    "COUNCIL_COLD_PASSED",
+    "RIVER_MARKET_PASSED",
+    "",
+    "RIVER_COUNCIL_PASSED",
+    "RIVER_MARKET_PASSED"
+  ],
+  "exit": 0,
+  "village_initial": {
+    "wood": 11,
+    "food": 15
+  },
+  "village_in_transit": {
+    "wood": 9,
+    "food": 16,
+    "cargo": "food"
+  },
+  "disk_after_restart": {
+    "neighbor": {
+      "wood": 4,
+      "food": 0
+    },
+    "leg": "completed",
+    "blocked": [
+      false,
+      false
+    ],
+    "village": {
+      "wood": 8,
+      "food": 18
+    },
+    "sha256": "230ac1685fc20d80f6e9beb644ceaea707f6b35f59b0b792cce5ce219a678726"
+  },
+  "note": "In einer ergänzenden Kampagnenprobe ab einem zuvor blockierten Testspielstand liefen zwei Fahrten je Handelsrichtung und ein Dreierauftrag durch. In der zweiten Rückfahrt wurde mit Fracht gespeichert und ein neuer Godot-Prozess gestartet. Der abschließende Spielstand enthält 8 Holz und 18 Nahrung statt vorher 11 und 15, beim Nachbarn 4 Holz und 0 Nahrung. Beide Händler sind frei. Der längere Lauf ab dem ersten Dorfkontakt auf #321 traf lokal auf ein Zeitlimit.",
+  "driver_source": "extends \"res://tests/river_council_world_test.gd\"\n# Supplemental probe from an isolated test campaign saved by the old build.\nvar scene_keep:PackedScene\nfunc _wait_for_village(confirming: bool) -> bool:\n\tvar start=Time.get_ticks_msec()\n\tvar print_at=start\n\twhile Time.get_ticks_msec() < start+600000:\n\t\ttribe = current_scene.get_node_or_null(\"Nest/Tribe\") if current_scene else null\n\t\tif is_instance_valid(tribe) and not flow.loading and tribe.is_active() and not tribe.navigation.pending:\n\t\t\treturn true\n\t\tif Time.get_ticks_msec()>=print_at:\n\t\t\tprint(\"SITE WAIT \",confirming,\" \",Time.get_ticks_msec()-start,\" \",flow.loading,\" \",tribe.navigation._cursor if tribe else -1)\n\t\t\tprint_at+=30000\n\t\tawait physics_frame\n\t\tawait process_frame\n\t_expect(false,\"Campaign not ready\")\n\treturn false\nfunc _restart_market() -> void:\n\tscene_keep=load(\"res://main/spherical_campaign.tscn\")\n\tawait super._restart_market()\nfunc _first_market() -> void:\n\tscene_keep=load(\"res://main/spherical_campaign.tscn\")\n\tawait flow.load_game(\"user://saves/slot_8190fbdecc563b91a5b754a4.json\")\n\tif not await _wait_for_village(false):return\n\tvar n=tribe.neighbors\n\tvar courier:String=tribe.village().members[1].id\n\tawait _until(func()->bool:return not Neighbor.Barter.active(n.data()),900)\n\tprint(\"START \",n.data().stock)\n\t_expect(n.data().stock.wood==1 and n.data().stock.food==3,\"Did not resume first run\")\n\tif not failures.is_empty():return\n\tvar counter: int=n.props.get_node(\"RiverMarket\").get_instance_id()\n\tfor action in [\"food\",\"wood\"]:\n\t\tvar opened:Dictionary=n.council_result(action,2,courier)\n\t\tprint(\"ORDER \",action,\" \",opened)\n\t\t_expect(opened.ok,\"Cannot open order\")\n\t\tif not failures.is_empty():return\n\t\tawait _until(func()->bool:return Council.facts(n.data().barter).done==1,950)\n\t\t_expect(Council.facts(n.data().barter).done==1,\"Incorrect receipt\")\n\t\tawait _until(func()->bool:return not Neighbor.Barter.active(n.data()),950)\n\t\t_expect(Council.facts(n.data().barter)[action] and tribe.member_record(courier).cargo==\"\",\"Order stalled\")\n\t\t_check_stalls()\n\t\t_expect(n.props.get_node(\"RiverMarket\").get_instance_id()==counter,\"Stand rebuilt\")\n\t\tprint(\"DELIVERED \",action,\" \",n.data().stock)\n\t\tif not failures.is_empty():return\n\t_expect(n.council_result(\"ally\").ok,\"No alliance\")\n\tvar neighbor:Dictionary=n.data()\n\tvar wood:int=tribe.village().stock.wood\n\tvar food:int=tribe.village().stock.food\n\t_expect(n.council_result(\"food\",3,courier).ok,\"3 trips not available\")\n\tprint(\"THREE \",wood,\" \",food)\n\tif not failures.is_empty():return\n\tawait _until(func() -> bool: return neighbor.barter.leg == \"inbound\" and Council.facts(neighbor.barter).done == 1, 1600)\n\tpaused = true\n\t_expect(Council.facts(neighbor.barter).done == 1 and tribe.member_record(courier).cargo == \"food\" and tribe.village().stock.food == food + 1, \"Trip two has no cargo or was paid early\")\n\t_expect(saves.save_now(), \"Cannot save during second trip \" + saves.last_error)\n\t_expect(Atomic.write(EXPECTED, {\"path\":saves.save_path, \"id\":Council.record(neighbor.barter).id, \"wood\":wood, \"food\":food, \"courier\":courier, \"campaign\":state.campaign.data.id}, false) == OK, \"Could not write cold expectation\")\n\tif not failures.is_empty(): return\n\tprint(\"PRE_RESTART \",tribe.village().stock.wood,\" \",tribe.village().stock.food,\" \",tribe.member_record(courier).cargo,\" \",get_script().resource_path)\n\tflow.return_to_title()\n\tawait scene_changed\n\tvar output: Array = []\n\tvar args := PackedStringArray([\"--headless\", \"--path\", ProjectSettings.globalize_path(\"res://\"), \"--script\", get_script().resource_path, \"--\", \"--market-restart\"])\n\tvar exit_code := OS.execute(OS.get_executable_path(), args, output, true)\n\tfor line in output:print(str(line).right(1350))\n\t_expect(exit_code == 0 and str(output).contains(\"COUNCIL_COLD_PASSED\") and not str(output).contains(\"SCRIPT ERROR\"), \"Council cold process \" + str(output))\n\tif failures.is_empty(): print(\"RIVER_COUNCIL_PASSED\")"
+}
