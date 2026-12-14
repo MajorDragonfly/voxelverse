@@ -1,0 +1,30 @@
+M8-LAND-02 · 526095f93c8e6849f29d10179533b43e1201ffcd
+6293ebd7fb596986b06dda5221b3154ba378f6cb
+Godot 4.6.3.stable.official.7d41c59c4 · Linux x86_64 · headless
+Selected lines from the six test logs. Full log hashes follow each case.
+
+surface_population_budget_test · 36.4 s · exit 0
+STAND_LIMITS {"cells":18,"peak_meshes":7,"peak_shapes":23}
+SURFACE_POPULATION_BUDGET_PASSED true
+SHA-256 e65829627ede69588c7ccfd7c53cc45a2a3d972ceb1fa7262b3ae1678f3417f4
+
+int30_scenery_collision_test · 25.025 s · exit 0
+INT30_SCENERY_COLLISION {"cases":148,"failures":0,"passed":true}
+SHA-256 c39c6c77eef486f51c5846a4af75784f12ed42ce4ee1259be22b421e17eaad05
+
+r32_07_scenery_margin_test · 55.589 s · exit 0
+R32_07_SCENERY_MARGIN {"checks":76,"max_cells":1977,"missing":[],"passed":true,"radius":320.0,"routes":[{"cells":424,"direction":-1.0,"instances":1465,"missing":0,"visible":947,"worker_ms":7169.161},{"cells":430,"direction":1.0,"instances":1526,"missing":0,"visible":920,"worker_ms":10832.183}]}
+SHA-256 f7a35fb78a99f35670c750c8cf992692930d044590598c6eba17b8c1e5b49d77
+
+resource_visuals_test · 60.171 s · exit 0
+RESOURCE_VISUALS_PASSED: six forms, twelve identities, cold restart, palette, food lifecycle and radial nest
+SHA-256 12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740
+
+village_navigation_budget_test · 15.971 s · exit 0
+NAVIGATION_BUDGET_PASSED: real floor/walls, bounded slices, retained complete routes during soft retries, atomic replacement, rebase and canceled body generation.
+SHA-256 db17bd56125cf2a67ccb158cd799693c57e86c66c17b338ef4f1b377a94e41cc
+
+surface_distance_test · 96.719 s · exit 0
+SURFACE_DISTANCE {"batches":12,"checks":2384,"distant_instances":382,"instances":1479,"max_cells":1977,"max_top_normal_error":0.0,"near_far_error_m":0.0,"worker_ms":5113.546}
+SURFACE_DISTANCE_PASSED true
+SHA-256 4bf635c0c50b6a88014eec5e93fea86b3fe6a6e3bae9dae34c3f41097bcd1dfa

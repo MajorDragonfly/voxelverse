@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 576,
+  "revision": 577,
   "paused": false,
   "intake_since_utc": "2026-12-14T09:04:21Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 327,
       "checkpoint": "PR #327 auf 526095f9 begrenzt die Verteilung nach dem ersten Physiklauf auf sieben Modellgruppen und 24 Kollisionsformen pro Zelle. Zusätzlicher Test auf 18 Geländeabschnitten. Neuzeit-Aufnahme und Prüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-14T09:37:55.427Z",
+      "updated_at": "2026-12-14T09:51:26.941Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8173,9 +8173,9 @@
           326
         ],
         "status": "in_progress",
-        "checkpoint": "PR #327 auf 526095f9 begrenzt die Verteilung nach dem ersten Physiklauf auf sieben Modellgruppen und 24 Kollisionsformen pro Zelle. Zusätzlicher Test auf 18 Geländeabschnitten. Neuzeit-Aufnahme und Prüfungen laufen.",
+        "checkpoint": "Godot-Aufnahmen und Prüfergebnisse zu 526095f9 hinterlegt.",
         "next_step": "Kollisionsaufnahmen beider Renderer, sechs Gelände- und Wegtests sowie Bilder belegen und an #137 übergeben.",
-        "updated_at": "2026-12-14T09:37:55.427Z",
+        "updated_at": "2026-12-14T09:51:26.941Z",
         "pr": 327,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/327",
         "validation_links": [
@@ -8183,7 +8183,8 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256130875",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256131152",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256130907"
-        ]
+        ],
+        "native_evidence_dir": "history/USER-0007/m8-wald-526095f9"
       }
     }
   ],
@@ -8239,7 +8240,7 @@
     "resume_on_new_request": true,
     "owner": "wald-20261214-89azlfx",
     "last_handoff_at": "2026-12-14T09:01:32.164Z",
-    "updated_at": "2026-12-14T09:37:55.427Z",
+    "updated_at": "2026-12-14T09:51:26.941Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8461,7 +8462,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T09:37:55.427Z",
+  "updated_at": "2026-12-14T09:51:26.941Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
