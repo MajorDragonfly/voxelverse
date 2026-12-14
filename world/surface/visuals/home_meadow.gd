@@ -15,9 +15,41 @@ var _center: Dictionary
 var _cursor: int = 0
 var _cooldown: float = 0.0
 var _probe := PhysicsRayQueryParameters3D.new()
+var _street: Node3D
+var _roots: Array[Transform3D] = []
+var _slots: Array[Vector2i] = []
+var _covered: Dictionary = {}
+var _trim := 0
+
+## Use the same plants after a road moves or disappears. Only the decorative
+## instance changes, without another set of terrain probes or a second meadow.
+func street_cover(street: Node3D, installed: bool) -> void:
+	if not installed and street != _street: return
+	_street = street if installed else null
+	_trim = 0
+
+func _trim_edges() -> void:
+	if _trim == _roots.size(): return
+	if not is_instance_valid(_street) and _covered.is_empty():
+		_trim = _roots.size()
+		return
+	var end := mini(_trim + PER_TICK, _roots.size())
+	for i in range(_trim, end):
+		var pose := _roots[i]
+		var hide_clump: bool = is_instance_valid(_street) and _street.covers_plant(to_global(pose.origin))
+		if _covered.has(i) == hide_clump: continue
+		if hide_clump:
+			_covered[i] = true
+			pose.origin.y -= 2.0
+		else:
+			_covered.erase(i)
+		var slot := _slots[i]
+		_groups[slot.x].set_instance_transform(slot.y, pose)
+	_trim = end
 
 func _ready() -> void:
 	name = "HomeMeadow"
+	add_to_group(&"home_meadow")
 	process_priority = 112 # After campaign weather.
 	_probe.collision_mask = 1
 	_material.shader = preload("res://world/surface/visuals/home_meadow.gdshader")
@@ -31,6 +63,7 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var surface: RefCounted = Space.adapter(self)
 	if surface == null: return
+	_trim_edges()
 	if _cursor == 0 or _cursor == PATCHES:
 		_cooldown -= delta
 		if _cooldown > 0.0: return
@@ -45,6 +78,10 @@ func _physics_process(delta: float) -> void:
 		if field.water or field.height < field.water_level + 0.6 or field.biome not in ["grassland", "savanna", "forest", "dense_forest"]: return
 		_seed = int(surface.terrain.surface.body.seed)
 		if _groups.is_empty(): _setup()
+		_roots.clear()
+		_slots.clear()
+		_covered.clear()
+		_trim = 0
 		for group in _groups: group.visible_instance_count = 0
 		_cursor = 0
 		visible = true
@@ -90,12 +127,15 @@ func _place(world: PhysicsDirectSpaceState3D, index: int) -> void:
 	var pos: Vector3 = to_local(hit.position)
 	if float(_center.height) + pos.y < 0.15: return
 	var flower: bool = rng.randf() < 0.24
-	var group: MultiMesh = _groups[1 + rng.randi_range(0, 3) if flower else 0]
+	var variety := 1 + rng.randi_range(0, 3) if flower else 0
+	var group: MultiMesh = _groups[variety]
 	var slot: int = group.visible_instance_count
 	if slot >= group.instance_count: return
 	var scale_value: float = rng.randf_range(0.64, 1.22)
 	var pose := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * scale_value)
-	group.set_instance_transform(slot, Transform3D(pose, pos))
+	_roots.append(Transform3D(pose, pos))
+	_slots.append(Vector2i(variety, slot))
+	group.set_instance_transform(slot, _roots[-1])
 	group.set_instance_color(slot, Color.WHITE * rng.randf_range(0.85, 1.0))
 	group.set_instance_custom_data(slot, Color(1.0, rng.randf(), 0.0, 1.0))
 	group.visible_instance_count = slot + 1

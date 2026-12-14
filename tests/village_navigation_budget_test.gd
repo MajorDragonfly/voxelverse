@@ -81,14 +81,21 @@ func _check_occupied_square() -> void:
 	for i in 11:
 		graph.add_point(i, Vector3(0.5 * i, -0.85, 1.5))
 		if i: graph.connect_points(i - 1, i)
+	# The mine's near-side stop exists but is cut off from the road.
+	graph.add_point(50, Vector3(-3.5, -0.85, 3.0))
+	for i in range(1, 11):
+		graph.add_point(20 + i, Vector3(-0.5 * i, -0.85, 1.5))
+		graph.connect_points(0 if i == 1 else 19 + i, 20 + i)
 	var planner := preload("res://world/tribe/village_street_plan.gd").new()
 	planner.begin(graph, Transform3D.IDENTITY, [
 		{"kind": "well", "at": Vector3.ZERO},
+		{"kind": "mine", "at": Vector3(-5, 0, 3)},
 		{"kind": "hut", "at": Vector3(5, 0, -0.5), "door": Vector3(5, 0, 1.5)}])
 	for i in 30:
 		if planner.advance(graph, Transform3D.IDENTITY): break
 	var paving := planner.paving(3)
-	_expect(planner.connected.size() == 1 and paving.has(Vector2i(10, 3)), "Well blocked every street in the settlement.")
+	_expect(planner.connected.has(Vector2i(-10, 3)) and not planner.heights.has(Vector2i(-7, 6)), "No reachable alternative at the mine.")
+	_expect(planner.connected.size() == 2 and paving.has(Vector2i(10, 3)), "Well blocked every street in the settlement.")
 	_expect(paving.has(Vector2i(0, 3)) and not paving.has(Vector2i.ZERO) and not paving.has(Vector2i(0, -3)), "Approach cuts through the well or bench.")
 
 func _check_streets(scene: Node3D, nav: RefCounted) -> void:
@@ -151,6 +158,18 @@ func _check_streets(scene: Node3D, nav: RefCounted) -> void:
 			_expect(absf(world.y - 100.0) < 0.09 and world.x < -1.0, "Street floats or crosses wall.")
 			if world.distance_to(Vector3(-6, 100, 7)) < 0.1: reached = true
 		_expect(reached, "Disconnected elevated doorstep.")
+	var meadow := preload("res://world/surface/visuals/home_meadow.gd").new()
+	scene.add_child(meadow)
+	meadow._setup()
+	meadow._roots.assign([Transform3D(Basis.IDENTITY, Vector3(-6, 100, 7)), Transform3D(Basis.IDENTITY, Vector3(5, 100, 3))])
+	meadow._slots.assign([Vector2i(0, 0), Vector2i(1, 0)])
+	meadow.street_cover(streets, true)
+	meadow._trim_edges()
+	_expect(meadow._covered.has(0) and not meadow._covered.has(1), "Grass on the doorstep or plants hidden behind the wall.")
+	meadow.street_cover(streets, false)
+	meadow._trim_edges()
+	_expect(meadow._covered.is_empty(), "Grass was not restored when the street disappeared.")
+	meadow.free()
 	var homes := preload("res://world/tribe/village_shelters.gd").new()
 	scene.add_child(homes)
 	original.housing.homes[0]["id"] = "raised"

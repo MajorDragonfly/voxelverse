@@ -27,6 +27,20 @@ var _street: RefCounted
 var _glass: RefCounted
 var _lamps: Array[Vector2i] = []
 var connections := 0
+var _laid: Dictionary = {}
+
+func _exit_tree() -> void:
+	if not _laid.is_empty():
+		get_tree().call_group(&"home_meadow", &"street_cover", self, false)
+
+func covers_plant(world: Vector3) -> bool:
+	var p := to_local(world)
+	var at := Plan.cell(p)
+	if _laid.has(at): return true
+	# Leave a narrow verge outside the kerb so only overhanging tufts go.
+	var d := p - Plan.point(at)
+	if absf(d.x) > 0.10 and _laid.has(at + Vector2i(int(signf(d.x)), 0)): return true
+	return absf(d.z) > 0.10 and _laid.has(at + Vector2i(0, int(signf(d.z))))
 
 func sync(data: Dictionary, phase: int) -> void:
 	var center := Home.vector(data.anchor)
@@ -97,7 +111,9 @@ func advance(nav: RefCounted) -> void:
 	connections = _plan.connected.size()
 	_plan = null
 	_graph = null
-	_floor.clear()
+	_laid = _floor
+	_floor = {}
+	get_tree().call_group(&"home_meadow", &"street_cover", self, true)
 	_targets.clear()
 	_tiles.clear()
 

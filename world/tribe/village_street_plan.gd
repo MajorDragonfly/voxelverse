@@ -14,6 +14,7 @@ var heights: Dictionary = {}
 var blocked: Dictionary = {}
 var connected: Array[Vector2i] = []
 var goals: Dictionary = {}
+var _options: Dictionary = {}
 var _parent: Dictionary = {}
 var _cells: Dictionary = {}
 var _queue := PackedInt64Array()
@@ -55,11 +56,13 @@ func begin(graph: AStar3D, frame: Transform3D, sites: Array) -> void:
 			# Compact plots can put the preferred stop in the neighbour's
 			# footprint. Suppliers can be served from another open side.
 			var turn := Vector2i(-side.y, side.x)
+			var stops: Array[Vector3] = []
 			for approach: Vector2i in [side, turn, -turn, -side]:
 				var stop := at + approach * 3
-				if blocked.has(stop): continue
-				portals.append(point(stop, site.at.y))
-				break
+				if not blocked.has(stop): stops.append(point(stop, site.at.y))
+			if not stops.is_empty():
+				portals.append(stops[0])
+				_options[cell(stops[0])] = stops.slice(1)
 	_root = graph.get_closest_point(frame.origin)
 	var start: Vector3 = inverse * graph.get_point_position(_root)
 	if not _near_ground(start, 1.25) or blocked.has(cell(start)):
@@ -91,8 +94,12 @@ func begin(graph: AStar3D, frame: Transform3D, sites: Array) -> void:
 			var towards := (query - nearest).slide(Vector3.UP).normalized()
 			id = graph.get_closest_point(frame * (query + towards * 0.5))
 			nearest = inverse * graph.get_point_position(id)
+		var at := cell(portal)
 		if _near_ground(nearest - portal, 0.88) and not blocked.has(cell(nearest)):
-			goals[id] = cell(portal)
+			goals[id] = at
+		elif _options.has(at):
+			# The preferred stop might be absent from the graph altogether.
+			goals[-1 - goals.size()] = at
 
 static func _near_ground(offset: Vector3, radius: float) -> bool:
 	return offset.y >= -MAX_DROP and offset.y <= MAX_RISE and Vector2(offset.x, offset.z).length() <= radius
@@ -118,6 +125,19 @@ func advance(graph: AStar3D, inverse: Transform3D) -> bool:
 			_parent[next] = id
 			_queue.append(next)
 		if _head >= limit or Time.get_ticks_usec() >= until: return false
+	# A stop in a gap between buildings may exist but be isolated. Try
+	# other faces against the already explored tree. Never cross a wall,
+	# start a second search, or move a dwelling's entrance to another side.
+	for missing in goals.keys():
+		var at: Vector2i = goals[missing]
+		goals.erase(missing)
+		for stop: Vector3 in _options.get(at, []):
+			var flat := Vector3(stop.x, _cells[_root].y, stop.z)
+			var id := graph.get_closest_point(inverse.affine_inverse() * flat)
+			if not _cells.has(id) or not _near_ground(_cells[id] - stop, 0.88): continue
+			_link(id, cell(stop))
+			break
+		if Time.get_ticks_usec() >= until: return false
 	return true
 
 func _link(id: int, portal: Vector2i) -> void:
