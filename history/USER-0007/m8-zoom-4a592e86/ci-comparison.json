@@ -1,0 +1,178 @@
+{
+  "gl_compatibility": {
+    "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291367/job/151579632023",
+    "artifact": 16741811196,
+    "artifact_sha256": "7cb84d08e969e30025f24f73f3a7f90f56b92203f216fddacd83580a4b7b74ed",
+    "log_sha256": "0eb6c2a2e07b177b5eb290dab0fe83700330700eb77e00dfe45e2e70862109d0",
+    "commit": "4a592e86884c35aba129557c9ac3822c40d726d9",
+    "tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
+    "source_sha256": "28acc29275029718492917e1112ceb3ad90f30dee93f12380ae4919874f803f6",
+    "renderer": "gl_compatibility",
+    "backend": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "engine": "4.6.3-stable (official)",
+    "passed": true,
+    "exit_code": 0,
+    "complete": true,
+    "failures": [],
+    "first_wait": {
+      "diagnostics": {
+        "closed": false,
+        "discarded_results": 0,
+        "generation": 0,
+        "last_publish_units": 1,
+        "max_asset_prepare_ms": 4.1,
+        "max_publish_units": 1,
+        "patches": 25,
+        "prepared": 0,
+        "publication_steps": 380,
+        "staged_patches": 0,
+        "workers": 0
+      },
+      "end": {
+        "elapsed_ms": 42519.347,
+        "physics_frames": 405,
+        "process_frames": 16457,
+        "wall_ms": 48711.32
+      },
+      "milliseconds": 2623,
+      "stage": "near",
+      "start": {
+        "elapsed_ms": 39896.853,
+        "physics_frames": 248,
+        "process_frames": 15994,
+        "wall_ms": 46088.826
+      }
+    },
+    "phase_waits_ms": {
+      "near": 2623,
+      "far": 16410,
+      "return": 4065,
+      "final": 2873
+    },
+    "snapshot": {
+      "bodies": 25,
+      "diagnostics": {
+        "closed": false,
+        "discarded_results": 0,
+        "generation": 0,
+        "last_publish_units": 1,
+        "max_asset_prepare_ms": 4.1,
+        "max_publish_units": 1,
+        "patches": 25,
+        "prepared": 0,
+        "publication_steps": 380,
+        "staged_patches": 0,
+        "workers": 0
+      },
+      "meshes": 124,
+      "shapes": 107,
+      "stage": "near"
+    },
+    "physical_states": 16,
+    "initial_cells": {
+      "dense_bush_v2": "body_f3cb2773afa78ea318d28aa2850c184a:land1:18:0:131071:15728",
+      "layered_rock_v2": "body_f3cb2773afa78ea318d28aa2850c184a:land1:18:0:131072:15728",
+      "tall_pine_v2": "body_f3cb2773afa78ea318d28aa2850c184a:land1:18:0:131072:15729",
+      "ancient_oak_v2": "body_f3cb2773afa78ea318d28aa2850c184a:land1:18:0:131072:15727"
+    },
+    "capture_frames": 120,
+    "median_frame_ms": {
+      "force_draw_ms": 520.53,
+      "physics_wait_ms": 12.444,
+      "png_ms": 119.404,
+      "process_wait_ms": 31.018,
+      "readback_ms": 0.585
+    }
+  },
+  "forward_plus": {
+    "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291367/job/151579632383",
+    "artifact": 16741861770,
+    "artifact_sha256": "20c1481ee399e9f6aac1ad34eaf7ad4fee3d0dfdb612498e32538047a63db787",
+    "log_sha256": "a4659a8a0fb83a25e0152623b075815079415549fb89ce14baeb3495e5443d15",
+    "commit": "4a592e86884c35aba129557c9ac3822c40d726d9",
+    "tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
+    "source_sha256": "28acc29275029718492917e1112ceb3ad90f30dee93f12380ae4919874f803f6",
+    "renderer": "forward_plus",
+    "backend": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "engine": "4.6.3-stable (official)",
+    "passed": false,
+    "exit_code": 124,
+    "complete": false,
+    "failures": [
+      "Normal flora publication exceeded 90 s: { \"workers\": 0, \"prepared\": 0, \"staged_patches\": 1, \"patches\": 3, \"last_publish_units\": 1, \"max_publish_units\": 1, \"publication_steps\": 55, \"generation\": 0, \"discarded_results\": 0, \"max_asset_prepare_ms\": 1041.095, \"closed\": false }",
+      "Canonical seed did not publish all four solid families"
+    ],
+    "first_wait": {
+      "diagnostics": {
+        "closed": false,
+        "discarded_results": 0,
+        "generation": 0,
+        "last_publish_units": 1,
+        "max_asset_prepare_ms": 1041.095,
+        "max_publish_units": 1,
+        "patches": 3,
+        "prepared": 0,
+        "publication_steps": 55,
+        "staged_patches": 1,
+        "workers": 0
+      },
+      "end": {
+        "elapsed_ms": 198332.86,
+        "physics_frames": 1342,
+        "process_frames": 270,
+        "wall_ms": 205019.707
+      },
+      "milliseconds": 91247,
+      "stage": "near",
+      "start": {
+        "elapsed_ms": 107085.907,
+        "physics_frames": 710,
+        "process_frames": 191,
+        "wall_ms": 113772.754
+      },
+      "timed_out": true
+    },
+    "phase_waits_ms": {
+      "near": 91247
+    },
+    "snapshot": {
+      "bodies": 3,
+      "diagnostics": {
+        "closed": false,
+        "discarded_results": 0,
+        "generation": 0,
+        "last_publish_units": 1,
+        "max_asset_prepare_ms": 1041.095,
+        "max_publish_units": 1,
+        "patches": 3,
+        "prepared": 0,
+        "publication_steps": 55,
+        "staged_patches": 1,
+        "workers": 0
+      },
+      "meshes": 16,
+      "shapes": 15,
+      "stage": "near"
+    },
+    "physical_states": 9,
+    "initial_cells": {
+      "dense_bush_v2": "body_7ad16644d45360f92c30d76f4704f49f:land1:18:0:131071:15728",
+      "layered_rock_v2": "body_7ad16644d45360f92c30d76f4704f49f:land1:18:0:131072:15728",
+      "tall_pine_v2": "body_7ad16644d45360f92c30d76f4704f49f:land1:18:0:131072:15729"
+    },
+    "capture_frames": 90,
+    "median_frame_ms": {
+      "force_draw_ms": 734.352,
+      "physics_wait_ms": 16.208,
+      "png_ms": 88.311,
+      "process_wait_ms": 36.522,
+      "readback_ms": 621.19
+    }
+  },
+  "oak_at_forward_target_read": {
+    "cell_suffix": "land1:18:0:131072:15727",
+    "wanted": true,
+    "published": false,
+    "note": "Two independent slots with different body IDs and the same seed. Compare face, level and grid after dropping each body prefix. All three common near targets have matching grid cells."
+  }
+}

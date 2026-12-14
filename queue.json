@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 587,
+  "revision": 588,
   "paused": false,
   "intake_since_utc": "2026-12-14T10:35:22Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 329,
       "checkpoint": "PR #329, sechs gezielte Godot-Tests und beide Quellprüfungen bestanden. 72 m im Neuzeit-Dorf 51,85 % weniger Geometrie, im Wald 79,03 %. In beiden Szenen pixelgleiche Rückkehr bei 18,5 m. Keine FPS-Aussage.",
       "blocker": null,
-      "updated_at": "2026-12-14T10:55:29.273Z",
+      "updated_at": "2026-12-14T10:58:29.182Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8253,7 +8253,7 @@
         "status": "in_progress",
         "checkpoint": "PR #329, sechs gezielte Godot-Tests und beide Quellprüfungen bestanden. 72 m im Neuzeit-Dorf 51,85 % weniger Geometrie, im Wald 79,03 %. In beiden Szenen pixelgleiche Rückkehr bei 18,5 m. Keine FPS-Aussage.",
         "next_step": "Native Belege mit PR verknüpfen, laufende Integrationsprüfungen und Abhängigkeiten übergeben.",
-        "updated_at": "2026-12-14T10:55:29.273Z",
+        "updated_at": "2026-12-14T10:58:29.182Z",
         "pr": 329,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/329",
         "validation_links": [
@@ -8263,7 +8263,14 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607"
         ],
         "native_evidence_dir": "history/USER-0007/m8-zoom-4a592e86",
-        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests surface_population_budget_test resource_visuals_test int30_scenery_collision_test surface_distance_test tribal_camera_test r32_07_scenery_margin_test --output ../ort/zTests"
+        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests surface_population_budget_test resource_visuals_test int30_scenery_collision_test surface_distance_test tribal_camera_test r32_07_scenery_margin_test --output ../ort/zTests",
+        "additional_capture": {
+          "state": "failed_incomplete",
+          "job_url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291367/job/151579632383",
+          "comparison": "history/USER-0007/m8-zoom-4a592e86/ci-comparison.json",
+          "description": "Beim Zugriff auf die Zielzellen 3/25 im zusätzlichen Softwarelauf Forward+. Die Eiche wurde angefordert und stand noch aus. GL vollständig mit 16 physischen Fällen. Keine Änderung der Prüfgrenzen.",
+          "baseline_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399572/job/151566271074"
+        }
       }
     }
   ],
@@ -8579,7 +8586,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:55:29.273Z",
+  "updated_at": "2026-12-14T10:58:29.182Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
