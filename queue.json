@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 601,
+  "revision": 602,
   "paused": false,
   "intake_since_utc": "2026-12-14T15:10:15.372Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
       "head_sha": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
       "pr": 322,
-      "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert. Die Bauwerkstatt #322 wurde konfliktfrei mit diesem Stand zusammengeführt: neuer Head 8ca27d42, Tree c1e33895, Eltern b21d329f und 33d14ea0. Dabei kamen die vier aktuellen Flussrat-/Marktdateien in den Werkstattstand; keine Bauwerkstattdatei wurde überschrieben. Frische CI für den neuen Head ist angefordert und noch nicht sichtbar.",
+      "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T15:14:51.604Z",
+      "updated_at": "2026-12-14T15:20:16.654Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -54,7 +54,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417940",
         "https://github.com/MajorDragonfly/voxelverse/pull/321",
         "https://github.com/MajorDragonfly/voxelverse/commit/33d14ea0a42d06595612049634614a102e4e45a2",
-        "https://github.com/MajorDragonfly/voxelverse/pull/322"
+        "https://github.com/MajorDragonfly/voxelverse/pull/322",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081713",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081703",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081012",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081846"
       ],
       "stages": [
         {
@@ -8534,9 +8538,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261214151015-010idppc",
-    "last_handoff_at": "2026-12-14T11:47:36.115Z",
-    "updated_at": "2026-12-14T15:14:51.604Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-14T15:20:16.654Z",
+    "updated_at": "2026-12-14T15:20:16.654Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8547,19 +8551,38 @@
       "eligible": 0
     },
     "handoff": {
-      "at": "2026-12-14T15:14:51.604Z",
+      "at": "2026-12-14T15:20:16.654Z",
       "task_id": "USER-0007",
-      "next_step": "Frische CI auf PR #322 Head 8ca27d42 übernehmen. Vier Pflichtgates, alle konkreten Fehler und Review-Threads prüfen; Fehler beheben oder bei vollständigem Erfolg exakt diesen Head mergen und main verifizieren.",
+      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen.",
       "main": "33d14ea0a42d06595612049634614a102e4e45a2",
       "active_pr": {
         "pr": 322,
         "head": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
         "tree": "c1e338957fc64ebc03903d05242afa176985889a",
-        "base": "33d14ea0a42d06595612049634614a102e4e45a2"
+        "base": "33d14ea0a42d06595612049634614a102e4e45a2",
+        "ci": {
+          "total": 15,
+          "success": 6,
+          "failures": []
+        }
+      },
+      "prepared_next": {
+        "pr": 323,
+        "head": "ee1e422cdad736d6580888e5f150f26094b8744a",
+        "merge_parent": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
+        "tree": "df938eff59b269af25627787204fb7c4ae9c784e",
+        "tested": false,
+        "remote_updated": false
+      },
+      "forward_plus_329": {
+        "run": 49278417386,
+        "job": 151614590336,
+        "status": "timeout at publication-far-start after 360s",
+        "gl_success": true
       }
     }
   },
-  "updated_at": "2026-12-14T15:14:51.604Z",
+  "updated_at": "2026-12-14T15:20:16.654Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
