@@ -42,7 +42,7 @@ func _run() -> void:
 	var previous_id: String = state.get("campaign").data["id"]
 	state.call("start_world_with_seed", 12345)
 	_expect(previous_id != state.get("campaign").data["id"], "New game retained campaign identity.")
-	_expect(_wallet(0)["earned"] == {"social": 0, "aggression": 0}, "New game retained behavior earnings.")
+	_expect(_wallet(0)["earned"] == {"social": 0, "aggression": 0, "exploration": 0}, "New game retained behavior earnings.")
 	_expect(_behavior_state()["purchased_nodes"].is_empty(), "New game retained purchased skills.")
 	await process_frame
 	_finish()
@@ -104,7 +104,7 @@ func _model_rewards() -> void:
 	for index in range(100):
 		_apply(model, _model_event("social_%d" % index))
 		_apply(model, _model_event("combat_%d" % index, "won"))
-	_expect(model.wallet(0)["earned"] == {"social": 24, "aggression": 24}, "Phase budgets did not stop repeated farming.")
+	_expect(model.wallet(0)["earned"] == {"social": 24, "aggression": 24, "exploration": 0}, "Phase budgets did not stop repeated farming.")
 	_expect(model.export_state()["phases"]["0"]["rewards"].size() <= 48, "Reward ledger grew beyond bounded wallets.")
 	_expect(Behavior.validate_state(model.export_state()).is_empty(), "Partial final reward did not balance the ledger.")
 	var restored := Behavior.new()
@@ -121,12 +121,17 @@ func _model_purchases_and_effects() -> void:
 		_apply(model, _model_event("combat_%d" % index, "won"))
 	_expect(model.purchase("creature.social.legacy", 0).get("reason") == "prerequisite_missing", "Skill prerequisite was skipped.")
 	_expect(model.purchase("creature.social.approach", -1).get("reason") == "future_phase", "Future-phase purchase accepted.")
+	for index in range(3):
+		_apply(model, _model_event("more_social_%d" % index))
+		_apply(model, _model_event("more_combat_%d" % index, "won"))
+	for index in range(6):
+		_expect(model.complete_scan("nest_scan", "site%d" % index, 0).ok, "New nest was ignored.")
 	for node_id in Catalog.NODES:
 		_expect(model.purchase(node_id, 0)["ok"], "Could not purchase valid node " + node_id)
 	var before: Dictionary = model.export_state()
 	_expect(not model.purchase("creature.social.approach", 0)["ok"], "Purchased skill could be bought twice.")
 	_expect(before == model.export_state(), "Rejected purchase mutated balances.")
-	_expect(model.wallet(0)["available"] == {"social": 0, "aggression": 0}, "Mixed build did not use separate point balances.")
+	_expect(model.wallet(0)["available"] == {"social": 1, "aggression": 1, "exploration": 0}, "Mixed build did not use separate point balances.")
 	_expect(is_equal_approx(model.calculate_effect("befriend_efficiency", 0)["value"], 1.15), "Creature social effect is wrong.")
 	_expect(is_equal_approx(model.calculate_effect("attack_efficiency", 0)["value"], 1.1), "Creature attack effect is wrong.")
 	_expect(is_equal_approx(model.calculate_effect("ally_support_efficiency", 0)["value"], 1.15), "Creature support effect is wrong.")
@@ -162,7 +167,7 @@ func _model_validation() -> void:
 	overspent["phases"]["0"]["spent"]["social"] = 3
 	_expect(not model.import_state(overspent), "Spending without a matching purchase accepted.")
 	var future: Dictionary = valid.duplicate(true)
-	future["rules_version"] = 2
+	future["rules_version"] = Catalog.RULES_VERSION + 1
 	_expect(Behavior.has_unsupported_contract(future) and not model.import_state(future), "Unknown balancing rules were silently reinterpreted.")
 	var forged: Dictionary = valid.duplicate(true)
 	forged["purchased_nodes"] = {"creature.social.legacy": true}
@@ -203,7 +208,7 @@ func _migrate_schema_three() -> void:
 	_expect(_json_value(state.get("campaign").export_state()) == _json_value(preload("res://core/campaign/body_registry.gd").upgrade_campaign(legacy["game_state"]["campaign"]).data), "Schema 3 migration replaced IDs, clock or event cursors.")
 	_expect(Creature.load_best_available()["name"] == "M2 retained design", "Migration preferred a loose editor file over the snapshot.")
 	_expect(int(progression.get("discovery_points")) == 1, "Migration changed Insight.")
-	_expect(_wallet(0)["earned"] == {"social": 0, "aggression": 0}, "Old discoveries became retroactive behavior points.")
+	_expect(_wallet(0)["earned"] == {"social": 0, "aggression": 0, "exploration": 0}, "Old discoveries became retroactive behavior points.")
 	var backup: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(TEST_SAVE + ".schema3.backup.json"))
 	_expect(backup.get("legacy_save_text") == old_text, "Schema 3 migration did not preserve exact original bytes.")
 	_expect(backup.get("design_files") == legacy["design_files"], "Migration backup lost bundled editor data.")
@@ -250,7 +255,7 @@ func _service_transactions() -> void:
 		state.call("record_campaign_event", _game_event("conflict_%d" % index, "won"))
 	for node_id in ["creature.social.support", "creature.aggression.hunter", "creature.aggression.endurance", "creature.aggression.legacy"]:
 		_expect(progression.call("purchase_behavior_node", node_id)["ok"], "Service purchase failed: " + node_id)
-	_expect(_wallet(0)["available"] == {"social": 4, "aggression": 0}, "Service mixed-build balances incorrect.")
+	_expect(_wallet(0)["available"] == {"social": 4, "aggression": 0, "exploration": 0}, "Service mixed-build balances incorrect.")
 	_expect(int(progression.get("discovery_points")) == 1, "Behavior spending consumed Insight.")
 	_expect(bool(saves.call("save_now")), "Could not write service checkpoint.")
 
@@ -288,7 +293,7 @@ func _phase_legacy() -> void:
 	for repeat in range(3):
 		_expect(bool(saves.call("load_now")), "Legacy save failed to reload.")
 		_expect(is_equal_approx(progression.call("get_behavior_effect", "group_cooperation", 1)["value"], 1.1), "Reload multiplied inherited bonus.")
-	_expect(_wallet(0)["spent"] == {"social": 9, "aggression": 9}, "Late purchase spent from the wrong phase.")
+	_expect(_wallet(0)["spent"] == {"social": 9, "aggression": 9, "exploration": 0}, "Late purchase spent from the wrong phase.")
 
 
 func _invalid_saves() -> void:

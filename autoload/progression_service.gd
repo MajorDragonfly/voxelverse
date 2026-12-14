@@ -166,6 +166,7 @@ func register_species_scan(species_seed: int, blueprint: Dictionary, world_seed:
 	var entry: Dictionary = discovered_species[result.species_key]
 	if not has_species_scan(species_seed, world_seed):
 		entry["scan"] = {"version": 1, "complete": true}
+		_reward_scan("species_scan", result.species_key)
 		var saves := get_node_or_null("/root/SaveGameService")
 		if saves != null:
 			saves.schedule_autosave(0.2)
@@ -184,9 +185,21 @@ func register_nest_scan(nest_id: String, body_id: String, world_seed: int) -> bo
 	if body.is_empty() or body.get("id") != body_id or body.get("seed") != world_seed: return false
 	if has_nest_scan(nest_id, body_id, world_seed): return true
 	discovered_nests[body_id + ":" + nest_id] = {"id": nest_id, "body_id": body_id, "world_seed": world_seed}
+	_reward_scan("nest_scan", body_id + ":" + nest_id)
 	var saves := get_node_or_null("/root/SaveGameService")
 	if saves != null: saves.schedule_autosave(0.2)
 	return true
+
+
+func _reward_scan(kind: String, identity: String) -> void:
+	var receipt: Dictionary = _behavior.complete_scan(kind, identity, get_node("/root/GameState").current_phase)
+	if receipt.ok:
+		behavior_changed.emit()
+		behavior_rewarded.emit(receipt.duplicate(true))
+
+
+func creature_talent(node_id: String) -> bool:
+	return get_node("/root/GameState").current_phase == 0 and _behavior.has_talent(node_id)
 
 
 func register_region_discovery(

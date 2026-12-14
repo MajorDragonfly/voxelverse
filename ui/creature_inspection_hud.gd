@@ -21,6 +21,7 @@ var _diet_icon: TextureRect
 var _detail: Label
 var _controls: Label
 var _reticle: Control
+var _scents := preload("res://ui/discovery/scent_guide.gd").new()
 var _scan_label: Label
 var _stats: Dictionary = {}
 var _metric_labels: Dictionary = {}
@@ -98,6 +99,7 @@ func _install() -> void:
 	_controls = Style.paragraph(box, "", 13)
 	_controls.add_theme_color_override("font_color", Design.MUTED)
 	_ignore_mouse(_panel)
+	_scents.mount(hud, _player)
 	_reticle = Reticle.new()
 	_reticle.name = "CreatureScanReticle"
 	_reticle.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -137,13 +139,14 @@ func _language_changed(_locale: String) -> void:
 		_show_target(_scanner.target)
 	_layout()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _scanner == null or _panel == null:
 		return
 	var enabled: bool = _scanner.active()
 	var target: Node = _scanner.target if is_instance_valid(_scanner.target) else null
 	var nest: bool = target != null and target.is_in_group(&"wildlife_nest")
 	_panel.visible = enabled and target != null and _scanner.known and not nest
+	_scents.advance(enabled and target == null, delta)
 	_reticle.visible = enabled
 	_scan_label.visible = enabled
 	if not enabled:

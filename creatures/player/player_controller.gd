@@ -63,6 +63,7 @@ var _ground_grace := 0.0
 var _capture_click := false
 var _starvation_damage_timer: float = 0.0
 var _dehydration_damage_timer: float = 0.0
+var _behavior: Node
 var _bite_cooldown_timer: float = 0.0
 var _message_label: Label
 var _message_timer: float = 0.0
@@ -115,9 +116,9 @@ func _ready() -> void:
 	_initialize_hud()
 	_create_message_label()
 	_update_hud()
-	var behavior := preload("res://creatures/behavior/player_behavior_controller.gd").new()
-	behavior.name = "BehaviorController"
-	add_child(behavior)
+	_behavior = preload("res://creatures/behavior/player_behavior_controller.gd").new()
+	_behavior.name = "BehaviorController"
+	add_child(_behavior)
 	recovery = preload("res://creatures/player/player_recovery.gd").new()
 	recovery.name = "Recovery"
 	add_child(recovery)
@@ -200,6 +201,8 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.0:
 		direction = direction.normalized()
 	var desired: Vector3 = direction * move_speed
+	if _behavior.echo_game.tailwind > 0.0 and GameState.current_phase == 0 and not is_swimming:
+		desired *= 1.12
 	desired = _prepare_surface_movement(desired, delta)
 	velocity = desired + up_direction * velocity.dot(up_direction)
 
@@ -304,7 +307,10 @@ func _has_near_step_support() -> bool:
 
 
 func _update_survival(delta: float) -> void:
-	current_hunger = maxf(current_hunger - hunger_loss_per_second * delta, 0.0)
+	var hunger_rate := hunger_loss_per_second
+	if ProgressionService.creature_talent("creature.exploration.forager"):
+		hunger_rate *= 2.0 - get_behavior_multiplier("hunger_saving")
+	current_hunger = maxf(current_hunger - hunger_rate * delta, 0.0)
 	current_thirst = maxf(current_thirst - thirst_loss_per_second * delta, 0.0)
 	if current_hunger <= 0.0:
 		_starvation_damage_timer += delta
@@ -426,6 +432,12 @@ func get_behavior_multiplier(effect_id: String) -> float:
 func get_bite_damage() -> float:
 	# Body attack remains the raw source; purchased effects are never baked into it.
 	return clampf(attack_power * bite_damage_scale, 2.0, 80.0) * get_behavior_multiplier("attack_efficiency")
+
+
+func receive_wildlife_bite(damage: float, attacker: Node3D) -> void:
+	var before := current_health
+	receive_damage(damage * (2.0 - get_behavior_multiplier("bite_resistance")))
+	if current_health < before and not is_dead: _behavior.struck_by(attacker)
 
 
 func receive_damage(damage: float) -> void:

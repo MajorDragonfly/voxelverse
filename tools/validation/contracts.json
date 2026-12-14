@@ -211,6 +211,7 @@
       "work": "M4",
       "tests": [
         "creature_behavior_gameplay_test",
+        "creature_instincts_test",
         "wildlife_ai_test",
         "wildlife_spawn_budget_test",
         "wildlife_ai_world_test",

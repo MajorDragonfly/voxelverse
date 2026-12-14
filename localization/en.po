@@ -1876,25 +1876,25 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_NAME"
 msgstr "Openness"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION"
-msgstr "Befriending becomes 15 % more effective."
+msgstr "Animals respond 15% faster when making friends. Watch their gesture and answer with F or Shift + F."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME"
 msgstr "Solidarity"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_DESCRIPTION"
-msgstr "Supporting allied creatures becomes 15 % more effective."
+msgstr "When helping an injured friend with H you heal 15% more for the same amount of food."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_NAME"
 msgstr "Community spirit"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_DESCRIPTION"
-msgstr "From the tribal phase: 10 % better group coordination."
+msgstr "Helping friends costs 9 food instead of 12. Later your tribe works together 10% more efficiently."
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_NAME"
 msgstr "Hunting instinct"
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_DESCRIPTION"
-msgstr "Attacks become 10 % more effective."
+msgstr "Your bites deal 10% more damage."
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_ENDURANCE_NAME"
 msgstr "Endurance"
@@ -1906,7 +1906,7 @@ msgid "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_NAME"
 msgstr "Defensive spirit"
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_DESCRIPTION"
-msgstr "From the tribal phase: 10 % better shared defence."
+msgstr "You take 10% less damage from animal bites and pass on 10% group defence to your tribe."
 
 msgid "SKILLS_NODE_TRIBE_SOCIAL_TEAMWORK_NAME"
 msgstr "Division of labour"
@@ -2620,7 +2620,7 @@ msgid "HUD_PROGRESS"
 msgstr "{species} species · {parts} parts · {points} DP"
 
 msgid "HUD_BEHAVIOR"
-msgstr "Social {social} · Aggression {aggression}"
+msgstr "Social {social} · Aggressive {aggression} · Exploration {exploration}"
 
 msgid "HUD_MAP"
 msgstr "World map"
@@ -9674,3 +9674,162 @@ msgstr "Your specialization applies to all your settlements. Check the relevant 
 
 msgid "EPOCH_OPEN_RESEARCH"
 msgstr "Open the development path to see your research goals and next steps."
+
+msgid "SKILLS_EXPLORATION"
+msgstr "EXPLORATION"
+
+msgid "SKILLS_EXPLORATION_POINTS"
+msgstr "Exploration points"
+
+msgid "INSTINCT_GAIN_SOCIAL"
+msgstr "Gain 3 points for a new friendship or 2 for fully healing an animal. Each animal counts once."
+
+msgid "INSTINCT_GAIN_AGGRESSION"
+msgstr "Hunt for food or defend yourself. Each eligible victory earns 3 points once."
+
+msgid "INSTINCT_GAIN_EXPLORATION"
+msgstr "Use {key} to scan a new species for 2 points or a new nest for 3."
+
+msgid "INSTINCT_MAP_HINT"
+msgstr "Start in the centre. Follow the paths and combine all three branches."
+
+msgid "INSTINCT_MISSING"
+msgstr "You need {amount} more points to unlock this."
+
+msgid "INSTINCT_BALANCE"
+msgstr "{spent} spent  ·  {earned} of {cap} earned"
+
+msgid "INSTINCT_TO_NODE"
+msgstr "Go to {name}"
+
+msgid "INSTINCT_BOOK"
+msgstr "{track}  /  {amount} of 5"
+
+msgid "INSTINCT_UPGRADE"
+msgstr "Unlock · {cost} pts"
+
+msgid "INSTINCT_ERA"
+msgstr "You need points from the creature phase for this talent."
+
+msgid "INSTINCT_SCAN_SPECIES"
+msgstr "New species studied"
+
+msgid "INSTINCT_SCAN_NEST"
+msgstr "New nest studied"
+
+msgid "ECHO_START"
+msgstr "Start call game"
+
+msgid "ECHO_WAIT"
+msgstr "Listen closely"
+
+msgid "ECHO_REPLY"
+msgstr "Your turn"
+
+msgid "ECHO_PLAY"
+msgstr "High call"
+
+msgid "ECHO_SOFT"
+msgstr "Low call"
+
+msgid "ECHO_MISS"
+msgstr "Almost! Your friend will repeat the sequence."
+
+msgid "ECHO_END"
+msgstr "The call game has ended. Move closer and try again."
+
+msgid "ECHO_WIN"
+msgstr "In harmony!  +12% speed for {time}s"
+
+msgid "ECHO_TAILWIND"
+msgstr "Tailwind · {time}s"
+
+msgid "INSTINCT_COUNTER"
+msgstr "Counter ready · {time}s"
+
+msgid "INSTINCT_CHAIN"
+msgstr "Bite chain · 6 stamina"
+
+msgid "INSTINCT_BERRIES"
+msgstr "Ripe berries"
+
+msgid "INSTINCT_NEST"
+msgstr "Nest trail"
+
+msgid "INSTINCT_JUICE"
+msgstr "Ate berries · +{amount} hydration"
+
+msgid "INSTINCT_GAIN_MAX"
+msgstr "You have earned all 24 points in this branch."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_DUET_NAME"
+msgstr "Duet"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_DUET_DESCRIPTION"
+msgstr "A successful call game grants Tailwind for 50 seconds instead of 25. Press F near a friend to play."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_NAME"
+msgstr "Harmony"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_DESCRIPTION"
+msgstr "During Tailwind your stamina recovers 50% faster. This stacks with Endurance."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_NAME"
+msgstr "Counter"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_DESCRIPTION"
+msgstr "After taking a hit, you have 3 seconds to bite that attacker back for 35% more damage."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_NAME"
+msgstr "Bite chain"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_DESCRIPTION"
+msgstr "Bite the same animal again within 2 seconds. The second bite costs 6 stamina instead of 12, then the chain resets."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME"
+msgstr "Keen nose"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION"
+msgstr "While inspecting, a red scent trail points to the nearest ripe berry bush within 32 metres."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME"
+msgstr "Juicy berries"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_DESCRIPTION"
+msgstr "Eating berries also restores 1 thirst for every 2 points of nutrition."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_NAME"
+msgstr "Thrift"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_DESCRIPTION"
+msgstr "Your hunger drains 20% more slowly. Sharing food still costs the same amount."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME"
+msgstr "Nest trail"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION"
+msgstr "While inspecting, a golden trail points to the nearest unscanned nest up to 64 metres away."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME"
+msgstr "Fieldcraft"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_DESCRIPTION"
+msgstr "Animal and nest scans fill 50% faster. Keep your target in sight."
+
+msgid "SKILLS_INCOME"
+msgstr "HOW TO EARN POINTS"
+
+msgid "INSTINCT_MEAL_SHARE"
+msgstr "You need at least {amount} food to share."
+
+msgid "INSTINCT_HEALED"
+msgstr "Fed · {health}% health · −{cost} food"
+
+msgid "INSTINCT_RECOVERED"
+msgstr "Care complete · −{cost} food"
+
+msgid "INSTINCT_ONE_MISSING"
+msgstr "You need 1 more point to unlock this."
+
+msgid "INSTINCT_INHERITED"
+msgstr "Legacy · active this phase"

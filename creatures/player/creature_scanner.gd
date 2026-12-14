@@ -196,13 +196,16 @@ func _physics_process(delta: float) -> void:
 	if target == null:
 		tracker.reset()
 		return
+	var scan_delta := delta
+	if _progression.creature_talent("creature.exploration.focus"):
+		scan_delta *= float(_player.get_behavior_multiplier("scan_speed"))
 	if target.is_in_group(&"wildlife_nest"):
 		var nest_id: String = str(target.colony.get("id", ""))
 		var body_id: String = str(state.get_current_body_record().get("id", ""))
 		known = _progression.has_nest_scan(nest_id, body_id, _world_seed)
 		if known:
 			tracker.reset()
-		elif tracker.advance(target.get_instance_id(), delta):
+		elif tracker.advance(target.get_instance_id(), scan_delta):
 			known = _progression.register_nest_scan(nest_id, body_id, _world_seed)
 			if known:
 				_player.guidance_action.emit("inspect", 1.0)
@@ -216,7 +219,7 @@ func _physics_process(delta: float) -> void:
 			_progression.register_species_scan(species_seed, target.get("blueprint"), _world_seed)
 		_player.guidance_action.emit("inspect", 1.0)
 		return
-	if tracker.advance(target.get_instance_id(), delta):
+	if tracker.advance(target.get_instance_id(), scan_delta):
 		var result: Dictionary = _progression.register_species_scan(species_seed, target.get("blueprint"), _world_seed)
 		known = _progression.has_species_scan(species_seed, _world_seed)
 		if known:

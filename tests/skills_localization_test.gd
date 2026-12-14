@@ -178,7 +178,10 @@ func _restart() -> void:
 	saves._loaded_once = true
 	_expect(saves.load_now(), "Restart could not load saved purchases")
 	progression = root.get_node("ProgressionService")
-	_expect(progression.get_behavior_nodes(0).all(func(node: Dictionary) -> bool: return node.purchased), "Restart lost purchased creature nodes")
+	var bought := ["creature.social.approach", "creature.social.support", "creature.social.legacy",
+		"creature.aggression.hunter", "creature.aggression.endurance", "creature.aggression.legacy"]
+	for node: Dictionary in progression.get_behavior_nodes(0):
+		_expect(node.purchased == bought.has(node.id), "Incorrect purchase after restart " + node.id)
 	root.get_node("LocaleManager")._apply("en")
 	_expect(Presentation.node_text("creature.social.approach", "name") == "Openness", "Restart did not load English catalog")
 	if failures.is_empty(): print("SKILLS_RESTART_OK")

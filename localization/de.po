@@ -1876,25 +1876,25 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_NAME"
 msgstr "Offenheit"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION"
-msgstr "Befreunden wird um 15 % wirksamer."
+msgstr "Tiere antworten beim Anfreunden 15 % schneller. Beobachte ihre Geste und antworte mit F oder Umschalt + F."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME"
 msgstr "Zusammenhalt"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_DESCRIPTION"
-msgstr "Unterstützung verbündeter Kreaturen wird um 15 % wirksamer."
+msgstr "Wenn du einen verletzten Freund mit H versorgst, heilst du 15 % mehr für dieselbe Menge Futter."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_NAME"
 msgstr "Gemeinsinn"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_DESCRIPTION"
-msgstr "Ab der Stammesphase: 10 % bessere Gruppenkoordination."
+msgstr "Freunden helfen kostet 9 statt 12 Sättigung. Später arbeitet dein Stamm 10 % besser zusammen."
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_NAME"
 msgstr "Jagdinstinkt"
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_DESCRIPTION"
-msgstr "Angriffe werden um 10 % wirksamer."
+msgstr "Deine Bisse verursachen 10 % mehr Schaden."
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_ENDURANCE_NAME"
 msgstr "Ausdauer"
@@ -1906,7 +1906,7 @@ msgid "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_NAME"
 msgstr "Wehrhaftigkeit"
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_DESCRIPTION"
-msgstr "Ab der Stammesphase: 10 % bessere gemeinsame Verteidigung."
+msgstr "Tierbisse richten bei dir 10 % weniger Schaden an. Du vererbst deinem Stamm 10 % Gruppenverteidigung."
 
 msgid "SKILLS_NODE_TRIBE_SOCIAL_TEAMWORK_NAME"
 msgstr "Arbeitsteilung"
@@ -2620,7 +2620,7 @@ msgid "HUD_PROGRESS"
 msgstr "{species} Arten · {parts} Teile · {points} EP"
 
 msgid "HUD_BEHAVIOR"
-msgstr "Sozial {social} · Aggressiv {aggression}"
+msgstr "Sozial {social} · Aggressiv {aggression} · Erkundung {exploration}"
 
 msgid "HUD_MAP"
 msgstr "Weltkarte"
@@ -9674,3 +9674,162 @@ msgstr "Dein Schwerpunkt gilt in allen eigenen Siedlungen. Zeige auf den Auftrag
 
 msgid "EPOCH_OPEN_RESEARCH"
 msgstr "Öffne den Entwicklungspfad, um deine Forschungsziele und die nächsten Schritte zu sehen."
+
+msgid "SKILLS_EXPLORATION"
+msgstr "ERKUNDUNG"
+
+msgid "SKILLS_EXPLORATION_POINTS"
+msgstr "Erkundungspunkte"
+
+msgid "INSTINCT_GAIN_SOCIAL"
+msgstr "Eine neue Freundschaft bringt 3 Punkte. Vollständige Hilfe bringt 2. Jedes Tier zählt einmal."
+
+msgid "INSTINCT_GAIN_AGGRESSION"
+msgstr "Gewinne eine Jagd oder verteidige dich. Jeder berechtigte Sieg bringt einmalig 3 Punkte."
+
+msgid "INSTINCT_GAIN_EXPLORATION"
+msgstr "Scanne mit {key} eine neue Art für 2 Punkte oder ein neues Nest für 3 Punkte."
+
+msgid "INSTINCT_MAP_HINT"
+msgstr "Beginne in der Mitte. Folge den Linien und kombiniere alle drei Wege."
+
+msgid "INSTINCT_MISSING"
+msgstr "Noch {amount} Punkte bis zur Freischaltung."
+
+msgid "INSTINCT_BALANCE"
+msgstr "{spent} eingesetzt  ·  {earned} von {cap} verdient"
+
+msgid "INSTINCT_TO_NODE"
+msgstr "Zu {name}"
+
+msgid "INSTINCT_BOOK"
+msgstr "{track}  /  {amount} von 5"
+
+msgid "INSTINCT_UPGRADE"
+msgstr "Freischalten · {cost} Pkt."
+
+msgid "INSTINCT_ERA"
+msgstr "Für dieses Talent brauchst du Punkte aus der Kreaturenphase."
+
+msgid "INSTINCT_SCAN_SPECIES"
+msgstr "Neue Art erforscht"
+
+msgid "INSTINCT_SCAN_NEST"
+msgstr "Neues Nest erforscht"
+
+msgid "ECHO_START"
+msgstr "Rufspiel beginnen"
+
+msgid "ECHO_WAIT"
+msgstr "Hör gut zu"
+
+msgid "ECHO_REPLY"
+msgstr "Jetzt bist du dran"
+
+msgid "ECHO_PLAY"
+msgstr "Hoch rufen"
+
+msgid "ECHO_SOFT"
+msgstr "Tief rufen"
+
+msgid "ECHO_MISS"
+msgstr "Fast! Dein Freund spielt dir die Folge noch einmal vor."
+
+msgid "ECHO_END"
+msgstr "Das Rufspiel ist vorbei. Geh näher heran und versuche es noch einmal."
+
+msgid "ECHO_WIN"
+msgstr "Im Einklang!  +12 % Tempo für {time} s"
+
+msgid "ECHO_TAILWIND"
+msgstr "Rückenwind · {time} s"
+
+msgid "INSTINCT_COUNTER"
+msgstr "Konter bereit · {time} s"
+
+msgid "INSTINCT_CHAIN"
+msgstr "Bissfolge · 6 Ausdauer"
+
+msgid "INSTINCT_BERRIES"
+msgstr "Reife Beeren"
+
+msgid "INSTINCT_NEST"
+msgstr "Nestspur"
+
+msgid "INSTINCT_JUICE"
+msgstr "Beeren gefressen · +{amount} Flüssigkeit"
+
+msgid "INSTINCT_GAIN_MAX"
+msgstr "Du hast in dieser Richtung alle 24 Punkte verdient."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_DUET_NAME"
+msgstr "Duett"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_DUET_DESCRIPTION"
+msgstr "Ein gelungenes Rufspiel gibt dir 50 statt 25 Sekunden Rückenwind. Mit F lädst du einen Freund zum Spielen ein."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_NAME"
+msgstr "Gleichklang"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_DESCRIPTION"
+msgstr "Mit Rückenwind erholt sich deine Ausdauer 50 % schneller. Das wirkt zusätzlich zu Ausdauer."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_NAME"
+msgstr "Konter"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_DESCRIPTION"
+msgstr "Nach einem Treffer hast du 3 Sekunden Zeit. Dein nächster Biss gegen genau diesen Angreifer verursacht 35 % mehr Schaden."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_NAME"
+msgstr "Bissfolge"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_DESCRIPTION"
+msgstr "Beiß dasselbe Tier innerhalb von 2 Sekunden erneut. Der zweite Biss kostet nur 6 statt 12 Ausdauer. Dann beginnt die Folge neu."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME"
+msgstr "Witterung"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION"
+msgstr "Beim Untersuchen weist eine rote Duftspur zum nächsten reifen Beerenbusch im Umkreis von 32 Metern."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME"
+msgstr "Saftbeeren"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_DESCRIPTION"
+msgstr "Wenn du Beeren frisst, stillt jeder zweite Punkt Sättigung auch einen Punkt Durst."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_NAME"
+msgstr "Genügsamkeit"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_DESCRIPTION"
+msgstr "Deine Sättigung sinkt auf Streifzügen 20 % langsamer. Futter, das du teilst, kostet weiterhin gleich viel."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME"
+msgstr "Nestspur"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION"
+msgstr "Beim Untersuchen führt dich eine goldene Spur zum nächsten unerforschten Nest in bis zu 64 Metern Entfernung."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME"
+msgstr "Feldkunde"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_DESCRIPTION"
+msgstr "Beim Scannen von Tieren und Nestern füllt sich der Kreis 50 % schneller. Halte das Ziel weiter im Blick."
+
+msgid "SKILLS_INCOME"
+msgstr "SO VERDIENST DU PUNKTE"
+
+msgid "INSTINCT_MEAL_SHARE"
+msgstr "Zum Teilen brauchst du mindestens {amount} Sättigung."
+
+msgid "INSTINCT_HEALED"
+msgstr "Versorgt · {health} % Gesundheit · −{cost} Sättigung"
+
+msgid "INSTINCT_RECOVERED"
+msgstr "Hilfe abgeschlossen · −{cost} Sättigung"
+
+msgid "INSTINCT_ONE_MISSING"
+msgstr "Noch 1 Punkt bis zur Freischaltung."
+
+msgid "INSTINCT_INHERITED"
+msgstr "Vermächtnis · in dieser Phase aktiv"

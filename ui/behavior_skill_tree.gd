@@ -40,7 +40,6 @@ var _view_phase: int = 0
 var _phase_selection: Dictionary = {0: "creature.social.approach", 1: "tribe.social.teamwork"}
 var _tree_heading: Label
 var _wallet_context: Label
-var _availability: Label
 var _planned_earning: Dictionary = {}
 var _index := ScrollContainer.new()
 var _development: VBoxContainer
@@ -61,6 +60,13 @@ var _phase_navigation: VBoxContainer
 var _phase_strip: HBoxContainer
 var _phase_buttons: Array[Button] = []
 var _era_hint: Label
+var _instincts := preload("res://ui/instinct_map.gd").new()
+var _gain: VBoxContainer
+var _gain_label: Label
+var _account: Label
+var _save_hint: Label
+var _branch_title: Label
+var _previous_node: Button
 
 
 func _ready() -> void:
@@ -286,14 +292,13 @@ func _build() -> void:
 	tree_area.add_child(_tree_heading)
 	_wallet_context = _label("", 12, Style.MUTED)
 	tree_area.add_child(_wallet_context)
+	tree_area.add_child(_instincts)
+	_instincts.mount(get_node("/root/ProgressionService").get_behavior_nodes(0), _cards, _select)
 	_branches = BoxContainer.new()
 	_branches.add_theme_constant_override("separation", 10)
 	tree_area.add_child(_branches)
 	for track in ["social", "aggression"]:
 		_build_branch(track)
-	_availability = _label("SKILLS_EARNING_COMPACT", 12, Style.MUTED)
-	_availability.name = "GameplayAvailability"
-	tree_area.add_child(_availability)
 	_era_panel = PanelContainer.new()
 	_era_panel.add_theme_stylebox_override("panel", Trim.frame("paper", 18))
 	tree_area.add_child(_era_panel)
@@ -312,7 +317,7 @@ func _build() -> void:
 	detail_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	detail_panel.add_theme_stylebox_override("panel", Trim.frame("paper", 17))
 	_body.add_child(detail_panel)
-	_details = Style.column(detail_panel, 10)
+	_details = Style.column(detail_panel, 8)
 	var detail_heading := HBoxContainer.new()
 	detail_heading.add_theme_constant_override("separation", 10)
 	_details.add_child(detail_heading)
@@ -320,7 +325,8 @@ func _build() -> void:
 	_detail_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	detail_heading.add_child(_detail_icon)
 	var detail_titles := Style.column(detail_heading, 2)
-	detail_titles.add_child(_label("SKILLS_DETAIL", 11, Trim.OXIDE))
+	_branch_title = _label("", 12, Trim.OXIDE)
+	detail_titles.add_child(_branch_title)
 	_title = _label("", 21, Trim.INK)
 	detail_titles.add_child(_title)
 	_description = _label("", 15, Trim.INK)
@@ -335,7 +341,18 @@ func _build() -> void:
 	_purchase.pressed.connect(_buy_selected)
 	Trim.button(_purchase, "jade")
 	_details.add_child(_purchase)
-	_details.add_child(_label("SKILLS_SAVE_HINT", 11, Trim.INK))
+	_previous_node = _button("")
+	_previous_node.pressed.connect(_show_parent)
+	Trim.button(_previous_node, "ink")
+	_details.add_child(_previous_node)
+	_gain = Style.column(_details, 4)
+	_gain.add_child(_label("SKILLS_INCOME", 11, Trim.OXIDE))
+	_gain_label = _label("", 14, Trim.INK)
+	_gain.add_child(_gain_label)
+	_account = _label("", 12, Trim.SEA)
+	_gain.add_child(_account)
+	_save_hint = _label("SKILLS_SAVE_HINT", 11, Trim.INK)
+	_details.add_child(_save_hint)
 	_development = Development.new()
 	pages.add_child(_development)
 	_development.mount_index(_index, _scroll)
@@ -362,7 +379,7 @@ func _build_branch(track: String) -> void:
 	_wallet_labels[track] = balance
 	var progression := get_node("/root/ProgressionService")
 	var definitions: Array[Dictionary] = []
-	for phase in range(PHASES.size()):
+	for phase in range(1, PHASES.size()):
 		definitions.append_array(progression.get_behavior_nodes(phase))
 	for definition: Dictionary in definitions:
 		if definition["track"] != track:
@@ -439,9 +456,15 @@ func refresh(refresh_development: bool = true) -> void:
 		_wallet_context.text = Text.text("EPOCH_OPEN_RESEARCH")
 	_wallet_context.tooltip_text = Text.text("SKILLS_WALLET_CONTEXT") % Presentation.phase_name(_view_phase)
 	if _view_phase > 0: _wallet_context.tooltip_text += Text.text("SKILLS_OLD_POINTS")
-	_availability.visible = _view_phase == 0
+	_tree_heading.visible = _view_phase != 0
+	_wallet_context.visible = _view_phase != 0
+	_instincts.visible = _view_phase == 0
+	_gain.visible = _view_phase == 0
+	_save_hint.visible = _view_phase != 0
+	_purchase.tooltip_text = Text.text("SKILLS_SAVE_HINT")
+	_era_hint.text = Text.text("INSTINCT_MAP_HINT" if _view_phase == 0 else "SKILLS_ERA_HINT")
 	_details.get_parent().visible = not definitions.is_empty()
-	_branches.visible = not definitions.is_empty()
+	_branches.visible = _view_phase != 0 and not definitions.is_empty()
 	for card in _cards.values():
 		card["button"].visible = int(card["phase"]) == _view_phase
 		card["container"].visible = int(card["phase"]) == _view_phase
@@ -458,7 +481,7 @@ func refresh(refresh_development: bool = true) -> void:
 	for definition: Dictionary in definitions:
 		var id: String = definition["id"]
 		_nodes[id] = definition
-		if not _cards.has(id):
+		if _view_phase == 0 or not _cards.has(id):
 			continue
 		var status: Dictionary = definition["purchase_status"]
 		_cards[id]["name"].text = Presentation.node_text(id, "name")
@@ -469,6 +492,8 @@ func refresh(refresh_development: bool = true) -> void:
 		_cards[id]["status"].add_theme_color_override("font_color", color if status["ok"] or definition["purchased"] else Style.MUTED)
 		_cards[id]["container"].queue_redraw()
 		Trim.button(_cards[id]["button"], "jade" if id == _selected else "pine" if definition["purchased"] else "ink", 12, 10)
+	if _view_phase == 0:
+		_instincts.update_tree(_nodes, wallet, _selected)
 	_update_details()
 	_refresh_phase_preview()
 	_era_panel.visible = _view_phase > 0
@@ -489,12 +514,48 @@ func _select(id: String) -> void:
 		_scroll.ensure_control_visible.call_deferred(_details.get_parent())
 
 
+func _show_parent() -> void:
+	var parents: Array = _nodes.get(_selected, {}).get("requires", [])
+	if parents.is_empty(): return
+	_select(str(parents[0]))
+	_cards[_selected].button.grab_focus()
+
+
+func _creature_details(d: Dictionary, phase: int) -> void:
+	var wallet: Dictionary = get_node("/root/ProgressionService").get_behavior_wallet(0)
+	var track: String = d.track
+	var count := 0
+	for other: Dictionary in _nodes.values():
+		if other.track == track and other.purchased: count += 1
+	_branch_title.text = Text.format_text("INSTINCT_BOOK", {"track": Text.text("SKILLS_" + track.to_upper()), "amount": count})
+	_account.text = Text.format_text("INSTINCT_BALANCE", {"earned": wallet.earned[track], "spent": wallet.spent[track], "cap": wallet.earning_cap})
+	_gain_label.text = Text.format_text("INSTINCT_GAIN_" + track.to_upper(), {"key": Keys.binding_label("inspection_mode")})
+	if phase > 0: _gain_label.text = Text.text("INSTINCT_ERA")
+	elif wallet.earned[track] == wallet.earning_cap: _gain_label.text = Text.text("INSTINCT_GAIN_MAX")
+	_effect.visible = not d.legacy.is_empty() or phase > 0
+	if phase > 0 and not d.legacy.is_empty() and d.purchased:
+		_effect.text = Text.text("INSTINCT_INHERITED")
+	if _effect.visible and phase == 0:
+		_effect.text = Text.text("SKILLS_LEGACY_CAPTION")
+	_previous_node.visible = d.purchase_status.get("reason", "") == "prerequisite_missing"
+	if _previous_node.visible:
+		_previous_node.text = Text.format_text("INSTINCT_TO_NODE", {"name": Presentation.node_text(d.requires[0], "name")})
+	if not d.purchased:
+		_purchase.text = Text.format_text("INSTINCT_UPGRADE", {"cost": d.cost})
+		var missing: int = d.cost - int(wallet.available[track])
+		if missing > 0:
+			_purchase.text = Text.text("INSTINCT_ONE_MISSING") if missing == 1 else Text.format_text("INSTINCT_MISSING", {"amount": missing})
+
+
 func _update_details() -> void:
+	_previous_node.hide()
+	_effect.show()
+	_branch_title.text = Text.text("SKILLS_DETAIL")
 	var definition: Dictionary = _nodes.get(_selected, {})
 	if definition.is_empty():
 		_purchase.disabled = true
 		return
-	_detail_icon.texture = Plates.skill(_selected.get_slice(".", 2))
+	_detail_icon.texture = Plates.talent(_selected)
 	_title.text = Presentation.node_text(_selected, "name")
 	_description.text = Presentation.node_text(_selected, "description")
 	var names: PackedStringArray = []
@@ -511,7 +572,9 @@ func _update_details() -> void:
 	var status: Dictionary = definition["purchase_status"]
 	_purchase.disabled = not status["ok"] or _purchase_active
 	_purchase.text = Text.text("SKILLS_UNLOCKED") if definition["purchased"] else Text.text("SKILLS_UNLOCK") % [int(definition["cost"]), Text.text("SKILLS_SOCIAL_POINTS") if definition["track"] == "social" else Text.text("SKILLS_AGGRESSION_POINTS")]
-	if not status["ok"] and not definition["purchased"]:
+	if _view_phase == 0:
+		_creature_details(definition, phase)
+	elif not status["ok"] and not definition["purchased"]:
 		_requirements.text += "\n" + _reason(str(status.get("reason", "")))
 
 
@@ -627,7 +690,7 @@ func _layout() -> void:
 	_font_scale = clampf(float(get_node("/root/DisplaySettings").ui_scale), 1.0, 1.5)
 	var inset := 12.0 if viewport_size.x < 1000 else 24.0
 	var book_size := _book_size(viewport_size, inset)
-	_panel.position = (viewport_size - book_size) * 0.5
+	_panel.position = (viewport_size - book_size * _panel.scale) * 0.5
 	_panel.size = book_size
 	var width: float = book_size.x - 40
 	_apply_fonts(_panel)
@@ -644,7 +707,9 @@ func _layout() -> void:
 		var font := tab.get_theme_font("font")
 		var font_size := tab.get_theme_font_size("font_size")
 		tab.custom_minimum_size.x = minf(width - 32, font.get_string_size(tab.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 64)
+	_instincts.set_scale_factor(_font_scale)
 	for card: Dictionary in _cards.values():
+		if card.phase == 0: continue
 		card.button.custom_minimum_size.y = 72 * _font_scale
 		card.icon.custom_minimum_size = Vector2.ONE * 40 * _font_scale
 	_detail_icon.custom_minimum_size = Vector2.ONE * 56 * _font_scale
@@ -655,6 +720,14 @@ func _layout() -> void:
 
 func _book_size(viewport_size: Vector2, inset: float) -> Vector2:
 	var wanted := Vector2((920 * minf(_font_scale, 1.15)) if _development.visible else (1180 * _font_scale), (590 * minf(_font_scale, 1.1)) if _development.visible else (680 * _font_scale))
+	_panel.scale = Vector2.ONE
+	if not _development.visible:
+		# Native 720p windows can have a 1920-wide logical canvas. Compensate
+		# for that downscale once for type, symbols, hit targets and spacing.
+		var screen_ratio := Vector2(get_window().size) / viewport_size
+		var units := clampf(1.0 / maxf(minf(screen_ratio.x, screen_ratio.y), 0.01), 1.0, 2.4)
+		_panel.scale = Vector2.ONE * units
+		viewport_size /= units
 	if _development.visible:
 		# Preserve readable book space when a large design canvas is downscaled.
 		var window_size := Vector2(get_window().size)
@@ -672,7 +745,7 @@ func _fit_window() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	var inset := 12.0 if viewport_size.x < 1000 else 24.0
 	_panel.size = _book_size(viewport_size, inset)
-	_panel.position = (viewport_size - _panel.size) * 0.5
+	_panel.position = (viewport_size - _panel.size * _panel.scale) * 0.5
 
 
 func _binding(spread: HBoxContainer) -> void:
@@ -777,7 +850,7 @@ func _refresh_static(node: Node) -> void:
 func _apply_fonts(node: Node) -> void:
 	if node.has_meta("skills_font_size"):
 		var pixels_per_unit := float(get_window().size.x) / maxf(get_viewport().get_visible_rect().size.x, 1.0)
-		var readable_size := ceili(12.0 / maxf(pixels_per_unit, 0.001))
+		var readable_size := ceili(12.0 / maxf(pixels_per_unit * _panel.scale.x, 0.001))
 		node.add_theme_font_size_override("font_size", maxi(readable_size, roundi(float(node.get_meta("skills_font_size")) * _font_scale)))
 		if node is Button and not node.has_meta("skill_card"): node.custom_minimum_size.y = 36 * _font_scale
 	for child in node.get_children(): _apply_fonts(child)

@@ -3129,8 +3129,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION",
-      "de": "Befreunden wird um 15 % wirksamer.",
-      "en": "Befriending becomes 15 % more effective."
+      "de": "Tiere antworten beim Anfreunden 15 % schneller. Beobachte ihre Geste und antworte mit F oder Umschalt + F.",
+      "en": "Animals respond 15% faster when making friends. Watch their gesture and answer with F or Shift + F."
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME",
@@ -3139,8 +3139,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_DESCRIPTION",
-      "de": "Unterstützung verbündeter Kreaturen wird um 15 % wirksamer.",
-      "en": "Supporting allied creatures becomes 15 % more effective."
+      "de": "Wenn du einen verletzten Freund mit H versorgst, heilst du 15 % mehr für dieselbe Menge Futter.",
+      "en": "When helping an injured friend with H you heal 15% more for the same amount of food."
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_NAME",
@@ -3149,8 +3149,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_DESCRIPTION",
-      "de": "Ab der Stammesphase: 10 % bessere Gruppenkoordination.",
-      "en": "From the tribal phase: 10 % better group coordination."
+      "de": "Freunden helfen kostet 9 statt 12 Sättigung. Später arbeitet dein Stamm 10 % besser zusammen.",
+      "en": "Helping friends costs 9 food instead of 12. Later your tribe works together 10% more efficiently."
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_NAME",
@@ -3159,8 +3159,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_DESCRIPTION",
-      "de": "Angriffe werden um 10 % wirksamer.",
-      "en": "Attacks become 10 % more effective."
+      "de": "Deine Bisse verursachen 10 % mehr Schaden.",
+      "en": "Your bites deal 10% more damage."
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_ENDURANCE_NAME",
@@ -3179,8 +3179,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_DESCRIPTION",
-      "de": "Ab der Stammesphase: 10 % bessere gemeinsame Verteidigung.",
-      "en": "From the tribal phase: 10 % better shared defence."
+      "de": "Tierbisse richten bei dir 10 % weniger Schaden an. Du vererbst deinem Stamm 10 % Gruppenverteidigung.",
+      "en": "You take 10% less damage from animal bites and pass on 10% group defence to your tribe."
     },
     {
       "key": "SKILLS_NODE_TRIBE_SOCIAL_TEAMWORK_NAME",
@@ -4369,8 +4369,8 @@
     },
     {
       "key": "HUD_BEHAVIOR",
-      "de": "Sozial {social} · Aggressiv {aggression}",
-      "en": "Social {social} · Aggression {aggression}"
+      "de": "Sozial {social} · Aggressiv {aggression} · Erkundung {exploration}",
+      "en": "Social {social} · Aggressive {aggression} · Exploration {exploration}"
     },
     {
       "key": "HUD_MAP",
@@ -16126,6 +16126,271 @@
       "key": "EPOCH_OPEN_RESEARCH",
       "de": "Öffne den Entwicklungspfad, um deine Forschungsziele und die nächsten Schritte zu sehen.",
       "en": "Open the development path to see your research goals and next steps."
+    },
+    {
+      "key": "SKILLS_EXPLORATION",
+      "de": "ERKUNDUNG",
+      "en": "EXPLORATION"
+    },
+    {
+      "key": "SKILLS_EXPLORATION_POINTS",
+      "de": "Erkundungspunkte",
+      "en": "Exploration points"
+    },
+    {
+      "key": "INSTINCT_GAIN_SOCIAL",
+      "de": "Eine neue Freundschaft bringt 3 Punkte. Vollständige Hilfe bringt 2. Jedes Tier zählt einmal.",
+      "en": "Gain 3 points for a new friendship or 2 for fully healing an animal. Each animal counts once."
+    },
+    {
+      "key": "INSTINCT_GAIN_AGGRESSION",
+      "de": "Gewinne eine Jagd oder verteidige dich. Jeder berechtigte Sieg bringt einmalig 3 Punkte.",
+      "en": "Hunt for food or defend yourself. Each eligible victory earns 3 points once."
+    },
+    {
+      "key": "INSTINCT_GAIN_EXPLORATION",
+      "de": "Scanne mit {key} eine neue Art für 2 Punkte oder ein neues Nest für 3 Punkte.",
+      "en": "Use {key} to scan a new species for 2 points or a new nest for 3."
+    },
+    {
+      "key": "INSTINCT_MAP_HINT",
+      "de": "Beginne in der Mitte. Folge den Linien und kombiniere alle drei Wege.",
+      "en": "Start in the centre. Follow the paths and combine all three branches."
+    },
+    {
+      "key": "INSTINCT_MISSING",
+      "de": "Noch {amount} Punkte bis zur Freischaltung.",
+      "en": "You need {amount} more points to unlock this."
+    },
+    {
+      "key": "INSTINCT_BALANCE",
+      "de": "{spent} eingesetzt  ·  {earned} von {cap} verdient",
+      "en": "{spent} spent  ·  {earned} of {cap} earned"
+    },
+    {
+      "key": "INSTINCT_TO_NODE",
+      "de": "Zu {name}",
+      "en": "Go to {name}"
+    },
+    {
+      "key": "INSTINCT_BOOK",
+      "de": "{track}  /  {amount} von 5",
+      "en": "{track}  /  {amount} of 5"
+    },
+    {
+      "key": "INSTINCT_UPGRADE",
+      "de": "Freischalten · {cost} Pkt.",
+      "en": "Unlock · {cost} pts"
+    },
+    {
+      "key": "INSTINCT_ERA",
+      "de": "Für dieses Talent brauchst du Punkte aus der Kreaturenphase.",
+      "en": "You need points from the creature phase for this talent."
+    },
+    {
+      "key": "INSTINCT_SCAN_SPECIES",
+      "de": "Neue Art erforscht",
+      "en": "New species studied"
+    },
+    {
+      "key": "INSTINCT_SCAN_NEST",
+      "de": "Neues Nest erforscht",
+      "en": "New nest studied"
+    },
+    {
+      "key": "ECHO_START",
+      "de": "Rufspiel beginnen",
+      "en": "Start call game"
+    },
+    {
+      "key": "ECHO_WAIT",
+      "de": "Hör gut zu",
+      "en": "Listen closely"
+    },
+    {
+      "key": "ECHO_REPLY",
+      "de": "Jetzt bist du dran",
+      "en": "Your turn"
+    },
+    {
+      "key": "ECHO_PLAY",
+      "de": "Hoch rufen",
+      "en": "High call"
+    },
+    {
+      "key": "ECHO_SOFT",
+      "de": "Tief rufen",
+      "en": "Low call"
+    },
+    {
+      "key": "ECHO_MISS",
+      "de": "Fast! Dein Freund spielt dir die Folge noch einmal vor.",
+      "en": "Almost! Your friend will repeat the sequence."
+    },
+    {
+      "key": "ECHO_END",
+      "de": "Das Rufspiel ist vorbei. Geh näher heran und versuche es noch einmal.",
+      "en": "The call game has ended. Move closer and try again."
+    },
+    {
+      "key": "ECHO_WIN",
+      "de": "Im Einklang!  +12 % Tempo für {time} s",
+      "en": "In harmony!  +12% speed for {time}s"
+    },
+    {
+      "key": "ECHO_TAILWIND",
+      "de": "Rückenwind · {time} s",
+      "en": "Tailwind · {time}s"
+    },
+    {
+      "key": "INSTINCT_COUNTER",
+      "de": "Konter bereit · {time} s",
+      "en": "Counter ready · {time}s"
+    },
+    {
+      "key": "INSTINCT_CHAIN",
+      "de": "Bissfolge · 6 Ausdauer",
+      "en": "Bite chain · 6 stamina"
+    },
+    {
+      "key": "INSTINCT_BERRIES",
+      "de": "Reife Beeren",
+      "en": "Ripe berries"
+    },
+    {
+      "key": "INSTINCT_NEST",
+      "de": "Nestspur",
+      "en": "Nest trail"
+    },
+    {
+      "key": "INSTINCT_JUICE",
+      "de": "Beeren gefressen · +{amount} Flüssigkeit",
+      "en": "Ate berries · +{amount} hydration"
+    },
+    {
+      "key": "INSTINCT_GAIN_MAX",
+      "de": "Du hast in dieser Richtung alle 24 Punkte verdient.",
+      "en": "You have earned all 24 points in this branch."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_DUET_NAME",
+      "de": "Duett",
+      "en": "Duet"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_DUET_DESCRIPTION",
+      "de": "Ein gelungenes Rufspiel gibt dir 50 statt 25 Sekunden Rückenwind. Mit F lädst du einen Freund zum Spielen ein.",
+      "en": "A successful call game grants Tailwind for 50 seconds instead of 25. Press F near a friend to play."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_NAME",
+      "de": "Gleichklang",
+      "en": "Harmony"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_DESCRIPTION",
+      "de": "Mit Rückenwind erholt sich deine Ausdauer 50 % schneller. Das wirkt zusätzlich zu Ausdauer.",
+      "en": "During Tailwind your stamina recovers 50% faster. This stacks with Endurance."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_NAME",
+      "de": "Konter",
+      "en": "Counter"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_DESCRIPTION",
+      "de": "Nach einem Treffer hast du 3 Sekunden Zeit. Dein nächster Biss gegen genau diesen Angreifer verursacht 35 % mehr Schaden.",
+      "en": "After taking a hit, you have 3 seconds to bite that attacker back for 35% more damage."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_NAME",
+      "de": "Bissfolge",
+      "en": "Bite chain"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_DESCRIPTION",
+      "de": "Beiß dasselbe Tier innerhalb von 2 Sekunden erneut. Der zweite Biss kostet nur 6 statt 12 Ausdauer. Dann beginnt die Folge neu.",
+      "en": "Bite the same animal again within 2 seconds. The second bite costs 6 stamina instead of 12, then the chain resets."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME",
+      "de": "Witterung",
+      "en": "Keen nose"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION",
+      "de": "Beim Untersuchen weist eine rote Duftspur zum nächsten reifen Beerenbusch im Umkreis von 32 Metern.",
+      "en": "While inspecting, a red scent trail points to the nearest ripe berry bush within 32 metres."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME",
+      "de": "Saftbeeren",
+      "en": "Juicy berries"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_DESCRIPTION",
+      "de": "Wenn du Beeren frisst, stillt jeder zweite Punkt Sättigung auch einen Punkt Durst.",
+      "en": "Eating berries also restores 1 thirst for every 2 points of nutrition."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_NAME",
+      "de": "Genügsamkeit",
+      "en": "Thrift"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_DESCRIPTION",
+      "de": "Deine Sättigung sinkt auf Streifzügen 20 % langsamer. Futter, das du teilst, kostet weiterhin gleich viel.",
+      "en": "Your hunger drains 20% more slowly. Sharing food still costs the same amount."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME",
+      "de": "Nestspur",
+      "en": "Nest trail"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION",
+      "de": "Beim Untersuchen führt dich eine goldene Spur zum nächsten unerforschten Nest in bis zu 64 Metern Entfernung.",
+      "en": "While inspecting, a golden trail points to the nearest unscanned nest up to 64 metres away."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME",
+      "de": "Feldkunde",
+      "en": "Fieldcraft"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_DESCRIPTION",
+      "de": "Beim Scannen von Tieren und Nestern füllt sich der Kreis 50 % schneller. Halte das Ziel weiter im Blick.",
+      "en": "Animal and nest scans fill 50% faster. Keep your target in sight."
+    },
+    {
+      "key": "SKILLS_INCOME",
+      "de": "SO VERDIENST DU PUNKTE",
+      "en": "HOW TO EARN POINTS"
+    },
+    {
+      "key": "INSTINCT_MEAL_SHARE",
+      "de": "Zum Teilen brauchst du mindestens {amount} Sättigung.",
+      "en": "You need at least {amount} food to share."
+    },
+    {
+      "key": "INSTINCT_HEALED",
+      "de": "Versorgt · {health} % Gesundheit · −{cost} Sättigung",
+      "en": "Fed · {health}% health · −{cost} food"
+    },
+    {
+      "key": "INSTINCT_RECOVERED",
+      "de": "Hilfe abgeschlossen · −{cost} Sättigung",
+      "en": "Care complete · −{cost} food"
+    },
+    {
+      "key": "INSTINCT_ONE_MISSING",
+      "de": "Noch 1 Punkt bis zur Freischaltung.",
+      "en": "You need 1 more point to unlock this."
+    },
+    {
+      "key": "INSTINCT_INHERITED",
+      "de": "Vermächtnis · in dieser Phase aktiv",
+      "en": "Legacy · active this phase"
     }
   ]
 }

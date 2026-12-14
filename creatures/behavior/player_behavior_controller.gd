@@ -5,9 +5,16 @@ const BITE_COST: float = 12.0
 const RECOVERY_PER_SECOND: float = 15.0
 const RECOVERY_DELAY: float = 0.8
 
+const Text = preload("res://core/localization/ui_text.gd")
+var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
+var _attacker := 0
+var _counter_left := 0.0
+var _previous_bite := 0
+var _chain_left := 0.0
 var player: Node3D
 var stamina: float = MAX_STAMINA
 var recovery_delay: float = 0.0
+var _signs := preload("res://ui/friend_call_signs.gd").new()
 var _target: Node
 var _hud: Control
 var _hud_timer: float = 0.0
@@ -20,8 +27,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	player = get_parent()
 	player.respawned.connect(reset_stamina)
-	player.died.connect(func() -> void: _target = null)
+	player.died.connect(clear_outing)
+	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: clear_outing())
 	_hud = preload("res://ui/encounter_prompt.gd").new()
+	player.get_node("HUD").add_child(_signs)
+	echo_game.note_played.connect(_signs.call_at)
 	player.get_node("HUD").add_child(_hud)
 	_refresh_hud()
 
@@ -35,14 +45,11 @@ func _active() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _active() or not event is InputEventKey or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
+	if player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	if key == KEY_F and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
 		if event.pressed:
-			_target = find_target()
-			if _target != null:
-				var result: Dictionary = _target.get_node("SocialBehavior").befriend(player, 0.1, event.shift_pressed)
-				if not result.get("ok", false):
-					player.show_gameplay_message(result.get("message", "Befreunden nicht möglich."))
+			friend_action(event.shift_pressed)
 		get_viewport().set_input_as_handled()
 	elif key == KEY_H and event.pressed and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
 		var target: Node = find_target()
@@ -55,9 +62,37 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func friend_action(playful: bool) -> void:
+	if not _active() or player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
+	_hud_timer = 0.0
+	if echo_game.playing():
+		echo_game.reply(player, playful)
+		return
+	_target = find_target()
+	if _target == null: return
+	var social := _target.get_node("SocialBehavior")
+	if social.entry().get("relation") == "ally":
+		if not echo_game.begin(player, _target):
+			player.show_gameplay_message(Text.text("EXPRESSION_GREET_UNAVAILABLE"))
+		return
+	var result: Dictionary = social.befriend(player, 0.1, playful)
+	if not result.ok: player.show_gameplay_message(result.message)
+
+
 func _process(delta: float) -> void:
 	var active := _active()
-	if active: advance_recovery(delta)
+	if active:
+		var dt: float = get_node("/root/GameState").simulation_delta(delta)
+		if player.inspection_mode_enabled and echo_game.playing():
+			echo_game.finish()
+			_signs.reset()
+		_signs.advance(dt)
+		echo_game.advance(player, dt)
+		_counter_left = maxf(0.0, _counter_left - dt)
+		_chain_left = maxf(0.0, _chain_left - dt)
+		advance_recovery(dt)
+	elif not get_tree().paused:
+		clear_outing()
 	if not active or player.inspection_mode_enabled:
 		_hud.hide()
 		_hud_timer = 0.0
@@ -80,13 +115,53 @@ func find_target() -> Node:
 	return target
 
 
-func spend_bite() -> bool:
+func clear_outing() -> void:
+	_target = null
+	echo_game.clear()
+	if is_instance_valid(_signs): _signs.reset()
+	_counter_left = 0.0
+	_chain_left = 0.0
+	_attacker = 0
+	_previous_bite = 0
+
+
+func struck_by(animal: Node3D) -> void:
+	echo_game.finish()
+	if is_instance_valid(animal) and get_node("/root/ProgressionService").creature_talent("creature.aggression.counter"):
+		_attacker = animal.get_instance_id()
+		_counter_left = 3.0
+		_hud_timer = 0.0
+
+
+func _matches(target: Node, instance: int, remaining: float) -> bool:
+	return remaining > 0.0 and is_instance_valid(target) and instance == target.get_instance_id()
+
+
+func damage_factor(target: Node) -> float:
+	return player.get_behavior_multiplier("counter_damage") if _matches(target, _attacker, _counter_left) else 1.0
+
+
+func bite_landed(target: Node) -> void:
+	echo_game.finish()
+	if _matches(target, _attacker, _counter_left): _counter_left = 0.0
+	if _matches(target, _previous_bite, _chain_left):
+		_chain_left = 0.0
+	elif is_instance_valid(target) and get_node("/root/ProgressionService").creature_talent("creature.aggression.combo"):
+		_previous_bite = target.get_instance_id()
+		_chain_left = 2.0
+	_hud_timer = 0.0
+
+
+func spend_bite(target: Node = null) -> bool:
 	if get_node("/root/GameState").current_phase != 0:
 		return true
-	if stamina < BITE_COST:
+	var cost := BITE_COST
+	if _matches(target, _previous_bite, _chain_left):
+		cost *= 2.0 - float(player.get_behavior_multiplier("chain_saving"))
+	if stamina < cost:
 		player.show_gameplay_message("Zu wenig Ausdauer · kurz erholen lassen.")
 		return false
-	stamina -= BITE_COST
+	stamina -= cost
 	recovery_delay = RECOVERY_DELAY
 	return true
 
@@ -96,10 +171,14 @@ func advance_recovery(delta: float) -> void:
 		return
 	var recovered_time: float = maxf(delta - recovery_delay, 0.0)
 	recovery_delay = maxf(recovery_delay - delta, 0.0)
-	stamina = minf(stamina + recovered_time * RECOVERY_PER_SECOND * player.get_behavior_multiplier("stamina_recovery"), MAX_STAMINA)
+	if stamina >= MAX_STAMINA or recovered_time <= 0.0: return
+	var boost: float = player.get_behavior_multiplier("stamina_recovery")
+	if echo_game.tailwind > 0.0: boost += player.get_behavior_multiplier("echo_recovery") - 1.0
+	stamina = minf(stamina + recovered_time * RECOVERY_PER_SECOND * boost, MAX_STAMINA)
 
 
 func reset_stamina() -> void:
+	clear_outing()
 	stamina = MAX_STAMINA
 	recovery_delay = 0.0
 	_target = null
@@ -118,9 +197,16 @@ func import_state(data: Dictionary) -> void:
 func _refresh_hud() -> void:
 	if _hud == null:
 		return
-	var target: Node = find_target()
-	if target == null:
-		_hud.present(stamina)
+	var target: Node = echo_game.partner if echo_game.playing() else find_target()
+	var effect := ""
+	if echo_game.tailwind > 0.0:
+		effect = Text.format_text("ECHO_TAILWIND", {"time": ceili(echo_game.tailwind)})
+	if _matches(target, _attacker, _counter_left):
+		effect = Text.format_text("INSTINCT_COUNTER", {"time": ceili(_counter_left)})
+	elif _matches(target, _previous_bite, _chain_left):
+		effect = Text.text("INSTINCT_CHAIN")
+	if not is_instance_valid(target):
+		_hud.present(stamina, {}, {}, {"effect": effect})
 		return
 	var social: Node = target.get_node("SocialBehavior")
 	var data: Dictionary = social.entry()
@@ -128,8 +214,9 @@ func _refresh_hud() -> void:
 		_hud.present(stamina)
 		return
 	var context := {
+		"echo": echo_game.prompt(), "effect": effect,
 		"far": target.global_position.distance_squared_to(player.global_position) > 3.6 * 3.6,
-		"hungry": player.current_hunger < social.HELP_COST + 10.0,
+		"hungry": player.current_hunger < social.sharing_cost(player, data.relation) + 10.0,
 		"healing": social.help_cooldown > 0.0,
 		"greeting": social.greet_cooldown > 0.0,
 		"threat": target._threat_timer > 0.0,

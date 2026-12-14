@@ -152,7 +152,7 @@ func _refresh_summary() -> void:
 		"parts": progression.get_unlocked_count(), "points": progression.discovery_points})
 	var wallet: Dictionary = progression.get_behavior_wallet(0)
 	_progress_label.text += "\n" + Text.format_text("HUD_BEHAVIOR", {
-		"social": wallet.available.social, "aggression": wallet.available.aggression})
+		"social": wallet.available.social, "aggression": wallet.available.aggression, "exploration": wallet.available.exploration})
 	for key: String in _shortcut_buttons:
 		_shortcut_buttons[key].tooltip_text = _progress_label.text
 
@@ -180,6 +180,11 @@ func _on_points_changed(_points: int) -> void:
 
 
 func _on_behavior_rewarded(receipt: Dictionary) -> void:
+	if receipt.get("outcome") == "species_scan" and _notification_timer > 0 and _notification_receipt.get("kind") == "species":
+		_notification_receipt["exploration"] = int(receipt.amount)
+		_render_receipt()
+		_refresh_summary()
+		return
 	_show_receipt({"kind": "behavior", "outcome": str(receipt.get("outcome", "")), "amount": int(receipt.get("amount", 0)), "track": str(receipt.get("track", ""))})
 	_refresh_summary()
 
@@ -209,6 +214,12 @@ func _render_receipt() -> void:
 			_notification_label.text = Text.format_text("HUD_RECEIPT_SPECIES", {"species": receipt.species})
 			if not receipt.part.is_empty(): _notification_label.text += Text.format_text("HUD_RECEIPT_SCAN_PART", {"part": JournalText.part(receipt.part)})
 			_notification_label.text += Text.format_text("HUD_RECEIPT_JOURNAL", {"key": Keys.binding_label("open_journal")})
+			if receipt.has("exploration"):
+				_notification_label.text += "  ·  +%d %s" % [receipt.exploration, Text.text("SKILLS_EXPLORATION_POINTS")]
 		"behavior":
+			if receipt.track == "exploration":
+				var title := Text.text("INSTINCT_SCAN_SPECIES" if receipt.outcome == "species_scan" else "INSTINCT_SCAN_NEST")
+				_notification_label.text = Text.format_text("HUD_RECEIPT_BEHAVIOR", {"outcome": title, "amount": receipt.amount, "track": Text.text("SKILLS_EXPLORATION_POINTS")})
+				return
 			var outcome: String = {"befriended": "HUD_RECEIPT_FRIEND", "helped": "HUD_RECEIPT_HELP", "won": "HUD_RECEIPT_WIN"}.get(receipt.outcome, "HUD_RECEIPT_DONE")
 			_notification_label.text = Text.format_text("HUD_RECEIPT_BEHAVIOR", {"outcome": Text.text(outcome), "amount": receipt.amount, "track": Text.text("Sozialpunkte" if receipt.track == "social" else "Aggressionspunkte")})

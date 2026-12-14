@@ -177,15 +177,16 @@ func perform_bite_on_target(target: Node) -> bool:
 
 	var behavior := get_node("BehaviorController")
 	var before_stamina: Dictionary = behavior.export_state()
-	if not behavior.spend_bite():
+	if not behavior.spend_bite(target):
 		return false
-	var damage: float = get_bite_damage()
+	var damage: float = get_bite_damage() * behavior.damage_factor(target)
 	if target.has_node("SocialBehavior") and GameState.current_phase == 0:
 		if not target.get_node("SocialBehavior").receive_player_attack(damage, self):
 			behavior.import_state(before_stamina)
 			return false
 	else:
 		target.call("receive_creature_attack", damage, self)
+	behavior.bite_landed(target)
 	recovery.end_protection()
 	_bite_cooldown_timer = bite_cooldown
 	_trigger_bite_animation(target as Node3D)
@@ -425,7 +426,11 @@ func consume_food(food_type: String, base_nutrition: float) -> bool:
 func berry_meal(bush: Node3D, amount: float) -> void:
 	if amount <= 0.0 or is_dead: return
 	_meal_feedback(bush)
-	show_gameplay_message(tr("MEAL_BERRIES"), 1.65)
+	var before := current_thirst
+	restore_thirst(amount * (get_behavior_multiplier("berry_juice") - 1.0))
+	var gain := roundi(current_thirst - before)
+	var message: String = tr("INSTINCT_JUICE").format({"amount": gain}) if gain > 0 else tr("MEAL_BERRIES")
+	show_gameplay_message(message, 1.65)
 
 
 func _meal_feedback(source: Node3D) -> void:

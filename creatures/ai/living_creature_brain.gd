@@ -70,6 +70,8 @@ func _physics_process(delta: float) -> void:
 				_attack_timer = predator_attack_cooldown
 				if target.has_method("receive_creature_attack"):
 					target.receive_creature_attack(predator_attack_damage, self)
+				elif target.has_method("receive_wildlife_bite"):
+					target.receive_wildlife_bite(predator_attack_damage, self)
 				elif target.has_method("receive_damage"):
 					target.receive_damage(predator_attack_damage)
 				if is_instance_valid(_preview): _preview.play_part_action("bite")
