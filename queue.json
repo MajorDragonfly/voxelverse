@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 614,
+  "revision": 615,
   "paused": false,
   "intake_since_utc": "2026-12-14T16:29:16.473Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T17:07:24.160Z",
+      "updated_at": "2026-12-14T17:07:47.690Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8557,7 +8557,7 @@
         "branch": "feature/kreaturenbau-direkt-20261214",
         "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
         "status": "waiting_ci",
-        "updated_at": "2026-12-14T17:07:24.160Z",
+        "updated_at": "2026-12-14T17:07:47.690Z",
         "head_sha": "a817e29a100082211adaba31ef918dc01221dcaf",
         "checkpoint": "PR #331 bereit und beim Abruf konfliktfrei gegen main 33d14ea0. GitHub-Tree identisch mit lokalem Teststand. 38/38 lokale Fälle und 13/13 Renderansichten bestanden. Pflichtprüfungen gestartet, keine offenen Review-Threads beim Abruf. Natives Auto-Merge deaktiviert.",
         "next_step": "PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren.",
@@ -8666,8 +8666,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-14T15:54:47.590Z",
-    "updated_at": "2026-12-14T15:54:47.590Z",
+    "last_handoff_at": "2026-12-14T17:07:47.690Z",
+    "updated_at": "2026-12-14T17:07:47.690Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8678,9 +8678,9 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-14T15:54:47.590Z",
+      "at": "2026-12-14T17:07:47.690Z",
       "task_id": "USER-0007",
-      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren.",
+      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren. Zusätzlich CREATURE-STUDIO-02, PR #331 auf a817e29a erhalten. PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren.",
       "main": "33d14ea0a42d06595612049634614a102e4e45a2",
       "active_pr": {
         "pr": 322,
@@ -8727,7 +8727,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T17:07:25.083Z",
+  "updated_at": "2026-12-14T17:07:48.634Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
