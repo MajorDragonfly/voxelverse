@@ -92,7 +92,8 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 				if id == "mouth_grazer" and natural: coat = Blueprint.get_paint_intensity(blueprint)
 				var muzzle := skin.lerp(SkinStyle.color(blueprint, "belly_color", skin.lightened(0.4)), 0.95 * coat)
 				var surfaces: Array[ArrayMesh] = MouthGeometry.SurfaceV2.meshes(id, muzzle, accent, horn,
-						Blueprint.get_part_shape(placement), float(root.get_meta("creature_part_side", 1.0)), coat)
+						Blueprint.get_part_shape(placement), float(root.get_meta("creature_part_side", 1.0)), coat,
+						bool(root.get_meta("catalog_thumbnail", false)))
 				for index in range(surfaces.size()):
 					var surface := MeshInstance3D.new()
 					surface.name = "UpperJawSurface" if index == 0 else "LowerJawSurface"

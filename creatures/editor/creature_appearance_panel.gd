@@ -37,6 +37,12 @@ func _ready() -> void:
 	_label("APPEARANCE_COSMETIC", 12)
 	reset_button = _button("APPEARANCE_RESET", func() -> void: _send({"reset": true}))
 	reset_button.name = "ResetAppearance"
+	_label("EDITOR_SKIN_TYPE", 13)
+	skin_choice = OptionButton.new()
+	skin_choice.name = "AppearanceSkinType"
+	for kind: String in SkinStyle.TYPES: Text.add_option(skin_choice, "EDITOR_SKIN_" + kind.to_upper())
+	skin_choice.item_selected.connect(func(index: int) -> void: _send({"skin_type": SkinStyle.TYPES.keys()[index]}))
+	add_child(skin_choice)
 	palette_status = _label("", 12)
 	palette = OptionButton.new()
 	palette.name = "AppearancePalette"
@@ -107,12 +113,6 @@ func _ready() -> void:
 		button.add_theme_stylebox_override("hover", hover)
 		button.pressed.connect(func() -> void: _send({Edits.COLORS[target.selected]: hex}))
 		swatches.add_child(button)
-	_label("EDITOR_SKIN_TYPE", 13)
-	skin_choice = OptionButton.new()
-	skin_choice.name = "AppearanceSkinType"
-	for kind: String in SkinStyle.TYPES: Text.add_option(skin_choice, "EDITOR_SKIN_" + kind.to_upper())
-	skin_choice.item_selected.connect(func(index: int) -> void: _send({"skin_type": SkinStyle.TYPES.keys()[index]}))
-	add_child(skin_choice)
 	_range("skin_strength", "APPEARANCE_STRENGTH", 0.0, 100.0, 5.0)
 	_range("pattern_size", "APPEARANCE_PATTERN_SIZE", 0.4, 2.5, 0.05)
 	_range("pattern_strength", "EDITOR_PATTERN_STRENGTH", 0.0, 100.0, 5.0)

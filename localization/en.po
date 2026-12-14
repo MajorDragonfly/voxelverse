@@ -2740,7 +2740,7 @@ msgid "EDITOR_TITLE"
 msgstr "VOXELVERSE  /  CREATURES"
 
 msgid "EDITOR_WELCOME"
-msgstr "Your creature. Your shape."
+msgstr "Right drag to orbit   ·   Alt + wheel to zoom   ·   Ctrl + wheel for body length"
 
 msgid "EDITOR_TAB_BODY"
 msgstr "01  Shape"
@@ -2928,6 +2928,27 @@ msgstr "Walk"
 msgid "EDITOR_MOTION_RUN"
 msgstr "Run"
 
+msgid "EDITOR_FRONT_VIEW"
+msgstr "Front  1"
+
+msgid "EDITOR_SIDE_VIEW"
+msgstr "Side  2"
+
+msgid "EDITOR_ANGLE_VIEW"
+msgstr "Angle  3"
+
+msgid "EDITOR_ONLY_AVAILABLE"
+msgstr "Available parts only"
+
+msgid "EDITOR_NO_AVAILABLE"
+msgstr "You haven’t discovered any parts in this group yet."
+
+msgid "EDITOR_PRESET_COMPANION"
+msgstr "Companion"
+
+msgid "EDITOR_PRESET_RUNNER"
+msgstr "Sprinter"
+
 msgid "EDITOR_PRESET_UPRIGHT"
 msgstr "Upright"
 
@@ -2962,13 +2983,13 @@ msgid "EDITOR_PART"
 msgstr "Part"
 
 msgid "EDITOR_CAPTION_BODY"
-msgstr "Drag, stretch, shape."
+msgstr "Drag the body or a point   ·   Esc to cancel"
 
 msgid "EDITOR_CAPTION_PARTS"
-msgstr "What should your creature do?"
+msgstr "Select and drag a part   ·   Esc to cancel"
 
 msgid "EDITOR_CAPTION_PAINT"
-msgstr "Give it its own character."
+msgstr "Choose a palette or mix your own colors."
 
 msgid "EDITOR_CAPTION_TEST"
 msgstr "A shape comes to life."
@@ -3031,10 +3052,10 @@ msgid "EDITOR_HELP_INITIAL"
 msgstr "Drag the body points. Use the wheel to make the selected point thicker or thinner."
 
 msgid "EDITOR_HELP_BODY"
-msgstr "Drag a point: shape the body.\nWheel: thicker / thinner.\nCtrl + wheel: body length."
+msgstr "Drag the body to shape it. Wheel to resize. Hold Shift for finer edits."
 
 msgid "EDITOR_HELP_PARTS"
-msgstr "Drag parts onto the body.\nWheel: size · Alt + drag: rotate.\nRight drag: orbit the view."
+msgstr "Drag a part onto the body. Wheel to resize, Alt + drag to rotate."
 
 msgid "EDITOR_HELP_PAINT"
 msgstr "Choose a skin color, accent and pattern. Preview every change immediately."
@@ -6038,6 +6059,12 @@ msgstr "Wandering"
 
 msgid "WILDLIFE_STATE_REST"
 msgstr "Resting"
+
+msgid "WILDLIFE_STATE_WATCH"
+msgstr "Alert · hold still briefly"
+
+msgid "WILDLIFE_STATE_APPROACH"
+msgstr "Calm · approach now"
 
 msgid "WILDLIFE_STATE_HERD"
 msgstr "Seeking the herd"

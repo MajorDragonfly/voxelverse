@@ -324,7 +324,8 @@ func _get_camera_wildlife_target(maximum_distance_from_player: float) -> Node:
 func _find_wildlife_target(
 	maximum_distance: float,
 	cone_degrees: float,
-	require_line_of_sight: bool
+	require_line_of_sight: bool,
+	focused: Node = null
 ) -> Node:
 	var origin: Vector3 = global_position + up_direction * target_center_height
 	var forward: Vector3 = -global_transform.basis.z
@@ -340,7 +341,9 @@ func _find_wildlife_target(
 	var nearest_close_target: Node = null
 	var nearest_close_distance: float = INF
 
-	for value in get_tree().get_nodes_in_group(&"wildlife"):
+	# Camera focus narrows the candidates, never the reach or sight checks.
+	var candidates: Array = [focused] if focused != null else get_tree().get_nodes_in_group(&"wildlife")
+	for value in candidates:
 		var creature := value as Node3D
 		if creature == null or not is_instance_valid(creature):
 			continue

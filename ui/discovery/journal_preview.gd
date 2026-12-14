@@ -84,7 +84,7 @@ func _fit_model() -> void:
 	_update_rendering()
 
 
-func show_part(part_id: String, unlocked: bool = true) -> void:
+func show_part(part_id: String, unlocked: bool = true, thumbnail: bool = false) -> void:
 	const Parts = preload("res://creatures/editor/creature_part_library.gd")
 	const Blueprint = preload("res://creatures/editor/creature_blueprint.gd")
 	const Geometry = preload("res://creatures/editor/creature_part_geometry.gd")
@@ -112,6 +112,7 @@ func show_part(part_id: String, unlocked: bool = true) -> void:
 	else:
 		_model = Node3D.new()
 		_model.set_meta("skin_blueprint", blueprint)
+		if thumbnail: _model.set_meta("catalog_thumbnail", true)
 		_pivot.add_child(_model)
 		if category in ["feet", "hands"]:
 			Geometry._terminal(_model, part_id, Surface.colors(blueprint)[0], Color("e3d5b0"))

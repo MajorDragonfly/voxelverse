@@ -4569,8 +4569,8 @@
     },
     {
       "key": "EDITOR_WELCOME",
-      "de": "Deine Kreatur. Deine Form.",
-      "en": "Your creature. Your shape."
+      "de": "Rechte Maustaste zum Drehen   ·   Alt + Mausrad zum Zoomen   ·   Strg + Mausrad für die Körperlänge",
+      "en": "Right drag to orbit   ·   Alt + wheel to zoom   ·   Ctrl + wheel for body length"
     },
     {
       "key": "EDITOR_TAB_BODY",
@@ -4883,6 +4883,41 @@
       "en": "Run"
     },
     {
+      "key": "EDITOR_FRONT_VIEW",
+      "de": "Vorne  1",
+      "en": "Front  1"
+    },
+    {
+      "key": "EDITOR_SIDE_VIEW",
+      "de": "Seite  2",
+      "en": "Side  2"
+    },
+    {
+      "key": "EDITOR_ANGLE_VIEW",
+      "de": "Schräg  3",
+      "en": "Angle  3"
+    },
+    {
+      "key": "EDITOR_ONLY_AVAILABLE",
+      "de": "Nur verfügbare Teile",
+      "en": "Available parts only"
+    },
+    {
+      "key": "EDITOR_NO_AVAILABLE",
+      "de": "In dieser Gruppe hast du noch keine Teile entdeckt.",
+      "en": "You haven’t discovered any parts in this group yet."
+    },
+    {
+      "key": "EDITOR_PRESET_COMPANION",
+      "de": "Begleiter",
+      "en": "Companion"
+    },
+    {
+      "key": "EDITOR_PRESET_RUNNER",
+      "de": "Sprinter",
+      "en": "Sprinter"
+    },
+    {
       "key": "EDITOR_PRESET_UPRIGHT",
       "de": "Aufrecht",
       "en": "Upright"
@@ -4939,18 +4974,18 @@
     },
     {
       "key": "EDITOR_CAPTION_BODY",
-      "de": "Ziehen, strecken, formen.",
-      "en": "Drag, stretch, shape."
+      "de": "Körper oder Punkt ziehen   ·   Esc zum Abbrechen",
+      "en": "Drag the body or a point   ·   Esc to cancel"
     },
     {
       "key": "EDITOR_CAPTION_PARTS",
-      "de": "Was soll deine Kreatur können?",
-      "en": "What should your creature do?"
+      "de": "Teil anklicken und ziehen   ·   Esc zum Abbrechen",
+      "en": "Select and drag a part   ·   Esc to cancel"
     },
     {
       "key": "EDITOR_CAPTION_PAINT",
-      "de": "Gib ihr einen eigenen Charakter.",
-      "en": "Give it its own character."
+      "de": "Wähle eine Farbpalette oder mische eigene Farben.",
+      "en": "Choose a palette or mix your own colors."
     },
     {
       "key": "EDITOR_CAPTION_TEST",
@@ -5054,13 +5089,13 @@
     },
     {
       "key": "EDITOR_HELP_BODY",
-      "de": "Punkt ziehen: Körper formen.\nMausrad: Stelle dicker / dünner.\nStrg + Mausrad: Körperlänge.",
-      "en": "Drag a point: shape the body.\nWheel: thicker / thinner.\nCtrl + wheel: body length."
+      "de": "Körper ziehen, mit dem Mausrad formen. Umschalt für Feinarbeit.",
+      "en": "Drag the body to shape it. Wheel to resize. Hold Shift for finer edits."
     },
     {
       "key": "EDITOR_HELP_PARTS",
-      "de": "Teile auf den Körper ziehen.\nMausrad: Größe · Alt + Ziehen: drehen.\nRechts ziehen: Ansicht drehen.",
-      "en": "Drag parts onto the body.\nWheel: size · Alt + drag: rotate.\nRight drag: orbit the view."
+      "de": "Teil auf den Körper ziehen. Mausrad für die Größe, Alt + Ziehen zum Drehen.",
+      "en": "Drag a part onto the body. Wheel to resize, Alt + drag to rotate."
     },
     {
       "key": "EDITOR_HELP_PAINT",
@@ -10066,6 +10101,16 @@
       "key": "WILDLIFE_STATE_REST",
       "de": "Ruht",
       "en": "Resting"
+    },
+    {
+      "key": "WILDLIFE_STATE_WATCH",
+      "de": "Horcht auf · kurz stillhalten",
+      "en": "Alert · hold still briefly"
+    },
+    {
+      "key": "WILDLIFE_STATE_APPROACH",
+      "de": "Ruhig · jetzt annähern",
+      "en": "Calm · approach now"
     },
     {
       "key": "WILDLIFE_STATE_HERD",

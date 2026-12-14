@@ -1,7 +1,8 @@
 extends "res://creatures/editor/creature_editor_v7.gd"
 ## Active creature workshop. V7 remains the persistence/history contract.
 
-const StudioPreview = preload("res://creatures/runtime/creature_runtime_preview.gd")
+const Forms = preload("res://creatures/editor/creature_workshop_forms.gd")
+const StudioPreview = preload("res://creatures/editor/creature_workshop_preview.gd")
 const Surface = preload("res://creatures/editor/creature_sculpt_surface.gd")
 const Voxels = preload("res://creatures/editor/creature_voxel_mesh.gd")
 const PartCard = preload("res://creatures/editor/creature_part_card.gd")
@@ -37,6 +38,12 @@ var _orbiting: bool = false
 var _drag_spine: int = -1
 var _drag_part: bool = false
 var _drag_side: float = 1.0
+var _direct_edit: Dictionary = {}
+var _grab_offset := Vector2.ZERO
+var _drag_cursor := Vector2.ZERO
+var _drag_started := false
+var _wheel_timer := Timer.new()
+var _wheel_target := ""
 var _motion_choice: String = "idle"
 var _last_mode_category: String = "eyes"
 var _part_fields: Dictionary = {}
@@ -60,20 +67,31 @@ var _layout_scale: float = -1.0
 var _layout_queued: bool = false
 var _status_message: Dictionary = {}
 var _fit_frame_key: Array = []
+var _view_tools: HBoxContainer
+var _focus_y := 0.05
+var _shortcuts: GridContainer
+var _category_choice: OptionButton
+var _categories: Array[String] = []
+var _palette_key: Array = []
+var _only_available: CheckButton
 
 
 func _ready() -> void:
+	_wheel_timer.one_shot = true
+	_wheel_timer.timeout.connect(_end_gesture)
+	add_child(_wheel_timer)
 	super._ready()
 	EditorText.bind(_title_label, "text", "EDITOR_TITLE")
 	_studio_mode = "body"
 	current_category = "body"
-	_preview_pivot.rotation_degrees.y = 145.0
+	_preview_pivot.rotation_degrees.y = 132.0
 	_saved_fingerprint = _fingerprint()
 	_saved_revisions[str(blueprint.get("design_id", ""))] = AssemblyV7.get_revision(blueprint)
 	_set_mode("body")
 	_set_builder_status("EDITOR_WELCOME")
 	get_node("/root/LocaleManager").language_changed.connect(_on_workshop_language)
 	get_viewport().size_changed.connect(_queue_workshop_layout)
+	get_window().focus_exited.connect(_end_gesture)
 	_on_workshop_language("")
 	call_deferred("_frame_creature")
 
@@ -238,6 +256,17 @@ func _build_header() -> void:
 	_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_view_tools = HBoxContainer.new()
+	_view_tools.name = "WorkshopViews"
+	top.add_child(_view_tools)
+	for entry in [[1, "EDITOR_FRONT_VIEW"], [2, "EDITOR_SIDE_VIEW"], [3, "EDITOR_ANGLE_VIEW"]]:
+		_button(_view_tools, entry[1], _set_view.bind(entry[0])).name = "View%d" % entry[0]
+	_button(_view_tools, "−", _zoom_camera.bind(0.7)).name = "ZoomOut"
+	_button(_view_tools, "+", _zoom_camera.bind(-0.7)).name = "ZoomIn"
+	_button(_view_tools, "EDITOR_FRAME", _frame_creature).name = "FitView"
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(spacer)
 	_pane_toggle = _button(top, "EDITOR_SHOW_INSPECTOR", _toggle_workshop_pane)
 	_pane_toggle.name = "WorkshopPaneToggle"
 	_button(top, "EDITOR_PLAY", _play_test_placeholder).name = "PlayCreature"
@@ -264,8 +293,32 @@ func _build_palette() -> void:
 	_help_label = _label(column, "", 14)
 	_help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_category_grid = GridContainer.new()
-	_category_grid.columns = 2
+	_category_grid.columns = 3
+	_category_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_child(_category_grid)
+	_button(_category_grid, "‹", _step_category.bind(-1)).custom_minimum_size.x = 34
+	_category_choice = OptionButton.new()
+	_category_choice.name = "PartCategory"
+	_category_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_category_choice.fit_to_longest_item = false
+	# Include the hand and foot sockets alongside the free-standing parts.
+	for id: String in CATEGORY_NAMES:
+		if id in ["body", "paint"]: continue
+		_categories.append(id)
+		EditorText.add_option(_category_choice, CATEGORY_NAMES[id])
+	_category_choice.item_selected.connect(func(i: int) -> void: _on_category_button_pressed(_categories[i]))
+	_category_grid.add_child(_category_choice)
+	_button(_category_grid, "›", _step_category.bind(1)).custom_minimum_size.x = 34
+	_only_available = CheckButton.new()
+	_only_available.name = "AvailableParts"
+	EditorText.bind(_only_available, "text", "EDITOR_ONLY_AVAILABLE")
+	_only_available.toggled.connect(func(_value: bool) -> void: _refresh_part_palette())
+	column.add_child(_only_available)
+	_shortcuts = GridContainer.new()
+	_shortcuts.columns = 2
+	_shortcuts.add_theme_constant_override("h_separation", 6)
+	_shortcuts.add_theme_constant_override("v_separation", 6)
+	column.add_child(_shortcuts)
 	_part_grid = GridContainer.new()
 	_part_grid.name = "PartGrid"
 	_part_grid.columns = 2
@@ -329,8 +382,8 @@ func _build_inspector() -> void:
 	_inspector.add_child(transforms)
 	_button(transforms, "−", _scale_down).name = "PartSmaller"
 	_button(transforms, "+", _scale_up).name = "PartLarger"
-	_button(transforms, "↶", _rotate_negative).name = "PartRotateLeft"
-	_button(transforms, "↷", _rotate_positive).name = "PartRotateRight"
+	_button(transforms, "−15°", _rotate_negative).name = "PartRotateLeft"
+	_button(transforms, "+15°", _rotate_positive).name = "PartRotateRight"
 	_build_part_controls()
 	_appearance_panel = AppearancePanel.new()
 	_appearance_panel.submit_edit = _submit_appearance_edit
@@ -548,6 +601,16 @@ func _change_part_field(value: float, field: String, axis: int) -> void:
 			var limit: Vector3 = AttachmentNormalizerV7._get_maximum_offset(str(part["category"]), body_shape)
 			part["position"] = anchor + (point - anchor).clamp(-limit, limit).limit_length(limit.length() * 0.70)
 			AnatomyV7.capture_manual_offset(blueprint, selected_part_index)
+	_refresh_part_edit(field)
+
+
+func _refresh_part_edit(field: String) -> void:
+	if _gesture and not _editing_terminal and field in ["rotation", "scale", "position"]:
+		if _preview.transform_in_place(selected_part_index):
+			_syncing_ui = true
+			_refresh_design_controls()
+			_syncing_ui = false
+			return
 	_refresh_preview()
 	_refresh_stats_panel()
 
@@ -783,14 +846,12 @@ func _change_skin_value(value: float, field: String) -> void:
 
 
 func _apply_color_palette(index: int) -> void:
-	_record_before_edit("Farbpalette ändern", true)
-	var appearance: Dictionary = blueprint.get("appearance", {})
-	for key: String in SkinStyle.PALETTES[index]:
-		if key != "name":
-			appearance[key] = SkinStyle.PALETTES[index][key]
-	blueprint["appearance"] = appearance
-	_refresh_preview()
-	_refresh_stats_panel()
+	if not AppearanceEdits.can_edit(blueprint): return
+	var command: Dictionary = SkinStyle.PALETTES[index].duplicate()
+	command.erase("name")
+	_appearance_panel.palette.select(index)
+	if not _submit_appearance_edit(command, true):
+		_refresh_stats_panel()
 
 
 func _use_swatch(hex: String) -> void:
@@ -806,6 +867,7 @@ func _build_footer() -> void:
 	row.add_theme_constant_override("h_separation", 8)
 	column.add_child(row)
 	_creature_name_edit = LineEdit.new()
+	_creature_name_edit.select_all_on_focus = true
 	_creature_name_edit.custom_minimum_size = Vector2(210, 40)
 	EditorText.bind(_creature_name_edit, "placeholder_text", "EDITOR_NAME_HINT")
 	_creature_name_edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -865,53 +927,92 @@ func _set_mode(mode: String) -> void:
 	_refresh_all()
 
 
+func _step_category(direction: int) -> void:
+	var index := posmod(_category_choice.selected + direction, _categories.size())
+	_on_category_button_pressed(_categories[index])
+
+
 func _refresh_category_buttons() -> void:
-	if _category_grid == null:
-		return
-	_clear_control_children(_category_grid)
+	if _category_grid == null: return
 	_category_grid.visible = _studio_mode == "parts"
-	if _studio_mode != "parts":
-		return
-	for category in ["mouth", "head", "eyes", "legs", "arms", "feet", "hands", "tail", "horns", "plates", "spikes", "decor"]:
-		var button := _button(_category_grid, CATEGORY_NAMES[category], _on_category_button_pressed.bind(category))
-		button.add_theme_font_size_override("font_size", 12)
-		button.custom_minimum_size = Vector2(78, 34)
-		button.toggle_mode = true
-		button.set_pressed_no_signal(category == current_category)
+	_only_available.visible = _studio_mode == "parts"
+	if _studio_mode == "parts":
+		_category_choice.select(_categories.find(current_category))
+
+
+func _build_quick_choices() -> void:
+	_clear_control_children(_shortcuts)
+	_shortcuts.visible = _studio_mode in ["body", "paint"]
+	if _studio_mode == "body":
+		for id: String in Forms.FORMS:
+			var button := _button(_shortcuts, "EDITOR_PRESET_" + id.to_upper(), _apply_body_preset.bind(id))
+			button.name = "Shape_" + id
+			button.icon = Forms.icon(id)
+			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+			button.add_theme_constant_override("icon_max_width", 67)
+			button.custom_minimum_size.y = 76
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			EditorText.bind(button, "tooltip_text", "EDITOR_PRESET_HINT")
+	elif _studio_mode == "paint":
+		for i in SkinStyle.PALETTES.size():
+			var button := _button(_shortcuts, "EDITOR_COLOR_PALETTE_" + str(i), _apply_color_palette.bind(i))
+			button.name = "ColorPalette%d" % i
+			button.toggle_mode = true
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var icon := Image.create(90, 14, false, Image.FORMAT_RGBA8)
+			for k in AppearanceEdits.COLORS.size():
+				var color := Color(str(SkinStyle.PALETTES[i][AppearanceEdits.COLORS[k]]))
+				icon.fill_rect(Rect2i(k * 18, 0, 18, 14), color)
+			button.icon = ImageTexture.create_from_image(icon)
+			button.add_theme_constant_override("icon_max_width", 90)
+			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+			button.custom_minimum_size.y = 57
 
 
 func _refresh_part_palette() -> void:
-	if _part_grid == null:
-		return
-	_clear_control_children(_part_grid)
+	if _part_grid == null: return
 	_refresh_workshop_copy()
 	_queue_workshop_layout()
-	_part_grid.columns = 1 if _studio_mode == "test" else 2
+	var definitions: Array = PartLibrary.get_parts_for_category(current_category)
+	var progression := get_node_or_null("/root/ProgressionService")
+	var unlocked: Array[String] = []
+	for part: Dictionary in definitions:
+		if PartLibrary.is_terminal(part.id) or progression == null or progression.is_part_unlocked(part.id):
+			unlocked.append(part.id)
+	var filter_locked := _studio_mode == "parts" and _only_available.button_pressed
+	var key := [_studio_mode, current_category, unlocked, filter_locked]
+	# Selection, symmetry and shape edits don't invalidate the 3D portraits.
+	if _studio_mode != "test" and key == _palette_key: return
+	_palette_key = key
+	_clear_control_children(_part_grid)
+	_build_quick_choices()
+	_left_panel.get_child(0).scroll_vertical = 0
+	_part_grid.columns = 1
 	if _studio_mode == "test":
 		for entry in [["idle", "EDITOR_MOTION_IDLE"], ["walk", "EDITOR_MOTION_WALK"], ["run", "EDITOR_MOTION_RUN"]]:
 			var button := _button(_part_grid, entry[1], _choose_motion.bind(entry[0]))
 			button.toggle_mode = true
 			button.set_pressed_no_signal(_motion_choice == entry[0])
 		return
-	for part: Dictionary in PartLibrary.get_parts_for_category(current_category):
-		var card := PartCard.new()
-		var progression := get_node_or_null("/root/ProgressionService")
-		var available: bool = PartLibrary.is_terminal(str(part["id"])) or progression == null or bool(progression.call("is_part_unlocked", str(part["id"])))
-		card.configure(part, current_category, available)
-		card.name = "Card_" + str(part["id"])
-		card.pressed.connect(_on_part_button_pressed.bind(str(part["id"])))
-		_part_grid.add_child(card)
-	if _studio_mode == "paint":
-		for index in range(SkinStyle.PALETTES.size()):
-			_button(_part_grid, "EDITOR_COLOR_PALETTE_" + str(index), _apply_color_palette.bind(index)).name = "ColorPalette%d" % index
-	if _studio_mode == "body":
-		for entry in [["upright", "EDITOR_PRESET_UPRIGHT"], ["grazer", "EDITOR_PRESET_GRAZER"], ["crawler", "EDITOR_PRESET_CRAWLER"], ["round", "EDITOR_PRESET_ROUND"]]:
-			EditorText.bind(_button(_part_grid, entry[1], _apply_body_preset.bind(entry[0])), "tooltip_text", "EDITOR_PRESET_HINT")
+	for available in [true, false]:
+		if not available and filter_locked: break
+		for part: Dictionary in definitions:
+			if unlocked.has(part.id) != available: continue
+			var card := PartCard.new()
+			card.configure(part, current_category, available)
+			card.name = "Card_" + str(part.id)
+			card.pressed.connect(_on_part_button_pressed.bind(str(part.id)))
+			_part_grid.add_child(card)
+	if _part_grid.get_child_count() == 0:
+		_label(_part_grid, "EDITOR_NO_AVAILABLE", 14)
 
 
 func _refresh_preview() -> void:
 	if not is_instance_valid(_preview):
 		return
+	if is_instance_valid(_canvas): _canvas.queue_redraw()
 	AnatomyV7.rebind_all_parts(blueprint)
 	_preview.set("show_center_axis", _studio_mode == "parts")
 	_preview.set("editing_terminal", _editing_terminal)
@@ -950,6 +1051,12 @@ func _refresh_stats_panel() -> void:
 		picker.get_parent().visible = false
 	_appearance_panel.visible = _studio_mode == "paint"
 	_appearance_panel.sync(blueprint)
+	if _studio_mode == "paint":
+		var active := AppearanceEdits.palette_index(AppearanceEdits.read(blueprint))
+		for i in _shortcuts.get_child_count():
+			var choice := _shortcuts.get_child(i) as Button
+			choice.disabled = not AppearanceEdits.can_edit(blueprint)
+			choice.set_pressed_no_signal(i == active)
 	_part_list.visible = _studio_mode != "paint"
 	_inspector.get_node("AttachedPartsTitle").visible = _studio_mode != "paint"
 	_inspector.get_node("PartActions").visible = _studio_mode == "parts"
@@ -979,7 +1086,9 @@ func _on_category_button_pressed(category_id: String) -> void:
 	_last_mode_category = category_id
 	current_category = category_id
 	selected_body_segment = -1
-	_refresh_all()
+	_refresh_category_buttons()
+	_refresh_part_palette()
+	_refresh_stats_panel()
 
 
 func _select_part_by_index(index: int) -> void:
@@ -994,7 +1103,14 @@ func _select_part_by_index(index: int) -> void:
 	selected_part_index = index
 	current_category = str(placement.get("category", "eyes"))
 	_last_mode_category = current_category
-	_refresh_all()
+	_refresh_category_buttons()
+	_refresh_part_palette()
+	_refresh_part_selection()
+	_refresh_stats_panel()
+
+
+func _refresh_part_selection() -> void:
+	_refresh_preview()
 
 
 func _choose_motion(mode: String) -> void:
@@ -1009,13 +1125,49 @@ func _begin_gesture() -> void:
 
 
 func _end_gesture() -> void:
+	var finish_preview: bool = is_instance_valid(_preview) and _preview is StudioPreview and _preview.transient
+	_wheel_timer.stop()
+	_wheel_target = ""
 	_gesture = false
 	_gesture_recorded = false
+	_direct_edit.clear()
+	_grab_offset = Vector2.ZERO
+	_drag_started = false
 	_drag_spine = -1
 	_drag_part = false
 	_orbiting = false
 	_last_edit_label = ""
+	if finish_preview:
+		_refresh_preview()
+		_refresh_stats_panel()
 	_update_builder_toolbar()
+
+
+func _begin_direct_edit(point: Vector2) -> void:
+	_begin_gesture()
+	_drag_cursor = point
+	_direct_edit = {"start": point, "original": blueprint.duplicate(true),
+		"undo": _history._undo_stack.duplicate(), "redo": _history._redo_stack.duplicate()}
+	_drag_started = false
+
+
+func _begin_wheel_edit(target: String) -> void:
+	# A run of notches over one section is a single undoable edit.
+	if target != _wheel_target:
+		_end_gesture()
+		_begin_direct_edit(Vector2.ZERO)
+		_wheel_target = target
+	_wheel_timer.start(0.18)
+
+
+func _cancel_direct_edit() -> void:
+	blueprint = _direct_edit.original
+	_history._undo_stack = _direct_edit.undo
+	_history._redo_stack = _direct_edit.redo
+	_refresh_preview()
+	_refresh_stats_panel()
+	_end_gesture()
+	_set_builder_status("EDITOR_EDIT_CANCELLED")
 
 
 func _record_before_edit(label: String, force_new_entry: bool = false) -> void:
@@ -1053,6 +1205,19 @@ func _change_shape(value: float, field: String) -> void:
 		var segment: Dictionary = SpineProfile.get_segment(blueprint, selected_body_segment)
 		segment[field] = value
 		SpineProfile.set_segment(blueprint, selected_body_segment, segment)
+	_refresh_sculpt_edit()
+
+
+func _refresh_sculpt_edit() -> void:
+	if _gesture and _studio_mode == "body" and not _preview.show_body_attachments:
+		AnatomyV7.rebind_all_parts(blueprint)
+		if _preview.reshape_in_place():
+			var segment: Dictionary = SpineProfile.get_segment(blueprint, selected_body_segment)
+			for field: String in _sliders:
+				var value: float = SpineProfile.get_body_length_scale(blueprint) if field == "length" else float(segment.get(field, 1.0))
+				_sliders[field].set_value_no_signal(value)
+			_canvas.queue_redraw()
+			return
 	_refresh_preview()
 	_refresh_stats_panel()
 
@@ -1068,37 +1233,11 @@ func _change_color(color: Color, field: String) -> void:
 
 
 func _apply_body_preset(preset: String) -> void:
+	if not Forms.FORMS.has(preset): return
+	_end_gesture()
 	_record_before_edit("Körperform " + preset, true)
-	var widths: Array = [0.95, 0.80, 0.78, 1.1, 1.2, 0.9, 0.5]
-	var heights: Array = [1.05, 0.95, 0.9, 1.1, 1.15, 0.9, 0.55]
-	var curves: Array = [0.2, 0.1, 0.0, 0.0, 0.0, -0.05, -0.1]
-	var length: float = 1.0
-	match preset:
-		"upright":
-			widths = [0.95, 0.72, 0.58, 0.8, 1.1, 1.0, 0.5]
-			heights = [1.0, 0.8, 0.65, 1.0, 1.25, 1.0, 0.6]
-			curves = [1.0, 0.85, 0.6, 0.25, -0.05, -0.15, -0.2]
-			length = 0.8
-		"grazer":
-			widths = [0.65, 0.4, 0.38, 0.65, 1.15, 1.05, 0.6]
-			heights = [0.8, 0.55, 0.5, 0.8, 1.3, 1.15, 0.6]
-			curves = [0.8, 0.6, 0.35, 0.1, 0.0, 0.0, -0.1]
-			length = 1.5
-		"crawler":
-			widths = [0.8, 0.65, 0.95, 0.7, 0.9, 0.65, 0.3]
-			heights = [0.65, 0.6, 0.7, 0.6, 0.7, 0.55, 0.25]
-			curves = [0.0, 0.0, 0.04, 0.0, 0.03, 0.0, -0.05]
-			length = 1.7
-		"round":
-			widths = [0.9, 1.25, 1.6, 1.8, 1.6, 1.2, 0.7]
-			heights = [0.9, 1.25, 1.6, 1.8, 1.6, 1.2, 0.7]
-			curves = [0.0, 0.0, 0.05, 0.1, 0.05, 0.0, 0.0]
-			length = 0.8
 	_prepare_surface_anchors()
-	SpineProfile.reset_all(blueprint)
-	for index in range(7):
-		SpineProfile.set_segment(blueprint, index, {"width_scale": widths[index], "height_scale": heights[index], "y_offset": curves[index]})
-	SpineProfile.set_body_length_scale(blueprint, length)
+	Forms.shape(blueprint, preset)
 	AnatomyV7.rebind_all_parts(blueprint)
 	_refresh_all()
 	_frame_creature()
@@ -1108,9 +1247,14 @@ func _apply_body_preset(preset: String) -> void:
 func _input(event: InputEvent) -> void:
 	# Releases must end a drag even when the mouse has crossed a panel. Canvas
 	# presses are handled through GUI routing so buttons never leak into 3D.
-	if event is InputEventMouseButton and not event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
-		_end_gesture()
+	if event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+		if not event.pressed or not _wheel_target.is_empty():
+			_end_gesture()
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		if not _direct_edit.is_empty():
+			_cancel_direct_edit()
+			get_viewport().set_input_as_handled()
+			return
 		_end_gesture()
 
 
@@ -1122,8 +1266,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _handle_key(event: InputEventKey) -> void:
 	if _is_typing_text() or not event.pressed or event.echo:
 		return
+	if _gesture and (event.keycode in [KEY_F, KEY_DELETE] or (event.ctrl_pressed and event.keycode in [KEY_S, KEY_Z, KEY_Y, KEY_D])):
+		_end_gesture()
 	if event.keycode == KEY_F:
 		_frame_creature()
+	elif event.keycode in [KEY_1, KEY_2, KEY_3] and not event.ctrl_pressed and not event.alt_pressed:
+		_set_view(event.keycode - KEY_1 + 1)
 	elif event.ctrl_pressed and event.keycode == KEY_S:
 		_save_blueprint()
 	elif event.ctrl_pressed and event.keycode == KEY_Z:
@@ -1143,22 +1291,25 @@ func handle_canvas_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var position: Vector2 = event.position + _canvas.global_position
 		if not event.pressed:
-			_end_gesture()
+			if event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT]:
+				_end_gesture()
 			return
 		get_viewport().gui_release_focus()
 		if event.button_index in [MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+			if not _direct_edit.is_empty(): return
 			_begin_gesture()
 			_orbiting = true
 			return
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if _studio_mode == "body":
-				var picked: int = _pick_spine_segment(position)
+				var picked: int = _body_point_at(position)
 				if picked >= 0:
 					selected_body_segment = picked
 					selected_part_index = -1
-					_refresh_preview()
+					_preview.selected_body_segment = picked
+					_canvas.queue_redraw()
 					_refresh_stats_panel()
-					_begin_gesture()
+					_begin_direct_edit(position)
 					_drag_spine = picked
 					return
 			if _studio_mode == "parts":
@@ -1168,30 +1319,54 @@ func handle_canvas_input(event: InputEvent) -> void:
 						_select_part_by_index(picked)
 					var hit: Dictionary = _surface_hit(position)
 					_drag_side = signf(hit["position"].x) if not hit.is_empty() and absf(hit["position"].x) > 0.01 else 1.0
-					_begin_gesture()
+					_begin_direct_edit(position)
+					var part: Dictionary = blueprint.parts[picked]
+					var anchor := Blueprint._as_vector3(part.position)
+					if part.get("mirrored", false):
+						var other := Vector3(-anchor.x, anchor.y, anchor.z)
+						if _camera.unproject_position(_preview.to_global(other)).distance_squared_to(position) < _camera.unproject_position(_preview.to_global(anchor)).distance_squared_to(position):
+							anchor = other
+						_drag_side = -1.0 if anchor.x < 0.0 else 1.0
+					_grab_offset = _camera.unproject_position(_preview.to_global(anchor)) - position
 					_drag_part = true
 					return
 			_begin_gesture()
 			_orbiting = true
 			return
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			if _gesture and _wheel_target.is_empty(): return
 			var step: float = 0.08 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -0.08
-			if event.ctrl_pressed:
+			step *= event.factor if event.factor > 0 else 1.0
+			var under := _body_point_at(position) if _studio_mode == "body" else -1
+			if event.alt_pressed:
+				_zoom_camera(-step * 4.0)
+			elif event.ctrl_pressed and _studio_mode == "body":
+				_begin_wheel_edit("length")
 				_change_shape(SpineProfile.get_body_length_scale(blueprint) + step, "length")
-			elif _studio_mode == "body" and selected_body_segment >= 0:
+			elif under >= 0:
+				_begin_wheel_edit("radius_%d" % under)
+				selected_body_segment = under
 				_record_before_edit("Körperradius")
 				_prepare_surface_anchors()
 				SpineProfile.adjust_segment(blueprint, selected_body_segment, step, step if not event.shift_pressed else 0.0, 0.0)
-				_refresh_preview()
-				_refresh_stats_panel()
+				_refresh_sculpt_edit()
 			elif _studio_mode == "parts" and selected_part_index >= 0:
+				_begin_wheel_edit("part_%d" % selected_part_index)
 				_scale_selected_part_from_mouse(step)
 			else:
 				_zoom_camera(-step * 4.0)
 	elif event is InputEventMouseMotion:
+		if not _wheel_target.is_empty(): return
+		if not _direct_edit.is_empty() and not _drag_started:
+			var distance: Vector2 = event.position + _canvas.global_position - Vector2(_direct_edit.start)
+			if distance.length_squared() < 9.0: return
+			_drag_started = true
+			event = event.duplicate()
+			event.relative = distance
 		if _orbiting:
 			_preview_pivot.rotation.y += event.relative.x * 0.008
 			_preview_pivot.rotation.x = clampf(_preview_pivot.rotation.x - event.relative.y * 0.005, -0.5, 0.5)
+			_canvas.queue_redraw()
 		elif _drag_spine >= 0:
 			_drag_body_point(event)
 		elif _drag_part and selected_part_index >= 0:
@@ -1200,12 +1375,31 @@ func handle_canvas_input(event: InputEvent) -> void:
 				var part: Dictionary = blueprint["parts"][selected_part_index]
 				var key: String = "end_rotation" if _editing_terminal else "rotation"
 				var angles: Vector3 = Blueprint._as_vector3(part.get(key, Vector3.ZERO))
-				angles += Vector3(-event.relative.y, event.relative.x * _drag_side, 0.0) * 0.6
+				angles += Vector3(-event.relative.y, event.relative.x * _drag_side, 0.0) * (0.15 if event.shift_pressed else 0.6)
 				part[key] = Vector3(wrapf(angles.x, -180, 180), wrapf(angles.y, -180, 180), wrapf(angles.z, -180, 180))
-				_refresh_preview()
-				_refresh_stats_panel()
+				_refresh_part_edit("rotation")
 			elif not _editing_terminal:
-				_move_part_to_cursor(event.position + _canvas.global_position)
+				_drag_cursor += event.relative * (0.25 if event.shift_pressed else 1.0)
+				var target: Vector2 = _drag_cursor + _grab_offset
+				if AssemblyV7.is_snap_to_surface(blueprint) and _surface_hit(target).is_empty():
+					target = _drag_cursor
+				_move_part_to_cursor(target)
+
+
+func _body_point_at(point: Vector2) -> int:
+	# Clicking the silhouette selects the nearest section of the spine,
+	# even where two screen-space handles overlap in a front view.
+	var handle := _pick_spine_segment(point)
+	if handle >= 0:
+		var node: Node3D = _preview.get_node("BodyV4/SpineHandleV4_%d" % handle)
+		if _camera.unproject_position(node.global_position).distance_to(point) <= 16.0: return handle
+	var hit := _surface_hit(point)
+	if hit.is_empty(): return -1
+	var segments: Array = SpineProfile.get_segments(blueprint)
+	var best := 0
+	for index in range(1, segments.size()):
+		if absf(segments[index].t - hit.t) < absf(segments[best].t - hit.t): best = index
+	return best
 
 
 func _drag_body_point(event: InputEventMouseMotion) -> void:
@@ -1215,6 +1409,7 @@ func _drag_body_point(event: InputEventMouseMotion) -> void:
 	var pixel_scale: float = 2.0 * depth * tan(deg_to_rad(_camera.fov * 0.5)) / get_viewport().get_visible_rect().size.y
 	var world_delta: Vector3 = (_camera.global_basis.x * event.relative.x - _camera.global_basis.y * event.relative.y) * pixel_scale
 	var local_delta: Vector3 = _preview.global_basis.inverse() * world_delta
+	if event.shift_pressed: local_delta *= 0.25
 	var body_scale: float = Blueprint.get_body_scale(blueprint)
 	var base_length: float = Blueprint.get_body_shape(blueprint).z * body_scale
 	var full_length: float = base_length * SpineProfile.get_body_length_scale(blueprint)
@@ -1222,12 +1417,11 @@ func _drag_body_point(event: InputEventMouseMotion) -> void:
 	if _drag_spine == 0 or _drag_spine == 6:
 		var direction: float = -1.0 if _drag_spine == 0 else 1.0
 		SpineProfile.adjust_body_length(blueprint, local_delta.z * 2.0 * direction / base_length)
-	_refresh_preview()
-	_refresh_stats_panel()
+	_refresh_sculpt_edit()
 
 
 func _surface_hit(screen_position: Vector2) -> Dictionary:
-	if _studio_mode == "parts":
+	if _studio_mode == "parts" and not _drag_part:
 		for index in range(7):
 			var socket: Dictionary = _preview.call("center_socket", index)
 			var screen: Vector2 = _camera.unproject_position(_preview.to_global(socket["position"] + Vector3.UP * 0.025))
@@ -1321,6 +1515,8 @@ func _move_part_to_cursor(position: Vector2) -> void:
 	else:
 		var part: Dictionary = blueprint["parts"][selected_part_index]
 		var current: Vector3 = Blueprint._as_vector3(part.get("position", Vector3.ZERO))
+		if _drag_part and part.get("mirrored", false):
+			current.x = absf(current.x) * _drag_side
 		var normal: Vector3 = _camera.global_basis.z
 		var origin: Vector3 = _camera.project_ray_origin(position)
 		var direction: Vector3 = _camera.project_ray_normal(position)
@@ -1340,8 +1536,7 @@ func _move_part_to_cursor(position: Vector2) -> void:
 		_record_before_edit("Teil frei verschieben")
 		part["position"] = anchor + offset
 		AnatomyV7.capture_manual_offset(blueprint, selected_part_index)
-	_refresh_preview()
-	_refresh_stats_panel()
+	_refresh_part_edit("position")
 
 
 func _is_pointer_over_editor_panel(position: Vector2) -> bool:
@@ -1410,6 +1605,22 @@ func _fingerprint() -> String:
 	return JSON.stringify(content).sha256_text()
 
 
+func _set_view(index: int) -> void:
+	_end_gesture()
+	_preview_pivot.rotation_degrees = Vector3(0, [180.0, 90.0, 132.0][index - 1], 0)
+	_canvas.queue_redraw()
+
+
+func _zoom_camera(amount: float) -> void:
+	var focus := Vector3(0, _focus_y, 0)
+	var offset: Vector3 = _camera.position - focus
+	var factor := clampf(offset.length() + amount, 2.8, 24.5) / offset.length()
+	_camera.position = focus + offset * factor
+	_camera.h_offset *= factor
+	_camera.v_offset *= factor
+	_canvas.queue_redraw()
+
+
 func _frame_creature() -> void:
 	if not is_instance_valid(_preview):
 		return
@@ -1418,10 +1629,15 @@ func _frame_creature() -> void:
 	var radius: float = maxf(shape.z * 0.65, maxf(shape.x, shape.y) * 1.5)
 	var available: float = maxf(0.25, (get_viewport().get_visible_rect().size.x - (_left_panel.size.x if _left_panel.visible else 0.0) - (_right_panel.size.x if _right_panel.visible else 0.0)) / get_viewport().get_visible_rect().size.x)
 	var bounds := _geometry_bounds(_preview)
-	var vertical: float = maxf(0.15, _left_panel.size.y / get_viewport().get_visible_rect().size.y)
+	# Reserve space above the head for the profile handles and the hint.
+	# High necks otherwise start underneath the caption.
+	var vertical: float = maxf(0.15, (_left_panel.size.y - 36.0) / get_viewport().get_visible_rect().size.y)
 	var distance: float = maxf(radius / sqrt(available), bounds.size.y * 0.62 / vertical) / tan(deg_to_rad(_camera.fov * 0.5))
-	_camera.position = Vector3(0, 1.3, clampf(distance, 5.6, 24.0))
-	_camera.look_at(Vector3(0, 0.05, 0))
+	_focus_y = bounds.get_center().y + 0.14 if bounds.has_volume() else 0.05
+	_camera.position = Vector3(0, _focus_y + 1.25, clampf(distance, 5.6, 24.0))
+	_camera.look_at(Vector3(0, _focus_y, 0))
+	_center_workshop_camera()
+	if is_instance_valid(_canvas): _canvas.queue_redraw()
 
 
 func _prepare_surface_anchors() -> void:
@@ -1431,6 +1647,9 @@ func _prepare_surface_anchors() -> void:
 	var length: float = Blueprint.get_body_shape(blueprint).z * Blueprint.get_body_scale(blueprint) * SpineProfile.get_body_length_scale(blueprint)
 	for part: Dictionary in blueprint.get("parts", []):
 		if str(part.get("category", "")) in ["mouth", "head", "tail"]:
+			continue
+		# Preserve a hand-positioned part when converting an older blueprint.
+		if not Blueprint._as_vector3(part.get("manual_offset", Vector3.ZERO)).is_zero_approx():
 			continue
 		var point: Vector3 = Blueprint._as_vector3(part.get("position", Vector3.ZERO))
 		var t: float = clampf(point.z / maxf(length, 0.01) + 0.5, 0.035, 0.965)
@@ -1587,10 +1806,12 @@ func _layout_workshop() -> void:
 	var left_width := 300.0 * font_scale
 	var right_width := minf(354.0 * font_scale, maxf(320.0, viewport_size.x - 320.0))
 	_compact_workshop = viewport_size.x < left_width + right_width + 300.0
+	_view_tools.visible = not _compact_workshop
+	_view_tools.get_node("FitView").visible = viewport_size.x >= 1310.0 * font_scale
 	_pane_toggle.visible = _compact_workshop
 	_left_panel.visible = not _compact_workshop or not _inspector_open
 	_right_panel.visible = not _compact_workshop or _inspector_open
-	_part_grid.columns = 1 if _studio_mode == "test" or font_scale > 1.2 else 2
+	_part_grid.columns = 1
 	# Header/footer heights follow wrapping text. Resolve container sorting before
 	# measuring, without changing any controls or the editor's operation history.
 	get_tree().process_frame.connect(_place_workshop_panels, CONNECT_ONE_SHOT)
@@ -1622,9 +1843,17 @@ func _place_workshop_panels() -> void:
 		if frame_key != _fit_frame_key:
 			_fit_frame_key = frame_key
 			_frame_creature()
-		var shift := ((_left_panel.size.x if _left_panel.visible else 0.0) - (_right_panel.size.x if _right_panel.visible else 0.0)) / maxf(viewport_size.x, 1.0)
-		_camera.h_offset = -shift * _camera.position.length() * tan(deg_to_rad(_camera.fov * 0.5)) * viewport_size.x / maxf(viewport_size.y, 1.0)
-		_camera.v_offset = (header_height - footer_height) / maxf(viewport_size.y, 1.0) * _camera.position.length() * tan(deg_to_rad(_camera.fov * 0.5))
+		_center_workshop_camera()
+		_canvas.queue_redraw()
+
+
+func _center_workshop_camera() -> void:
+	if _header == null or _bottom_panel == null: return
+	var unit := _camera.position.length() * tan(deg_to_rad(_camera.fov * 0.5)) / maxf(get_viewport().get_visible_rect().size.y, 1.0)
+	var left := _left_panel.size.x if _left_panel.visible else 0.0
+	var right := _right_panel.size.x if _right_panel.visible else 0.0
+	_camera.h_offset = (right - left) * unit
+	_camera.v_offset = (_header.get_combined_minimum_size().y - _bottom_panel.get_combined_minimum_size().y) * unit
 
 
 func _scale_workshop_fonts(node: Node, font_scale: float) -> void:
