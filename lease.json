@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 60,
-  "owner": "lauf14-stream-20261214-1908",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-14T19:10:02.614Z",
-  "updated_at": "2026-12-14T19:41:20.603Z",
-  "expires_at": "2026-12-14T21:31:21.033Z",
-  "renewed_at": "2026-12-14T19:41:20.603Z",
-  "base_tree_sha": "95851027c8de590b2715c927a8688db7acd94723"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-14T19:42:29.828Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "6933784bb1ff896f3d09b8916c3514174784c60b"
 }
