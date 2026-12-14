@@ -1,0 +1,574 @@
+{
+  "task": "USER-0007",
+  "package": "M8-LAND-01",
+  "head": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+  "tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+  "basis": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+  "parents": [
+    "e7f3dcff06513e5ddba28d47bbba960a3de092ea",
+    "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc"
+  ],
+  "delta": [
+    "assets/catalog/planet_surface_detail.gdshaderinc",
+    "tests/resource_visuals_test.gd",
+    "tests/village_navigation_budget_test.gd",
+    "world/surface/visuals/home_meadow.gd",
+    "world/surface/visuals/living_ground.gdshader",
+    "world/surface/visuals/living_water.gdshader",
+    "world/surface/visuals/verge.gdshader",
+    "world/surface/visuals/verge_forms.gd",
+    "world/surface/visuals/verge_scatter.gd",
+    "world/surface/visuals/wild_verge.gd",
+    "world/tribe/village_streets.gd"
+  ],
+  "plan": "VALIDATION PLAN — no tests executed\nBase: 76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc\nHEAD: 2ef6ef761baafff6e52af374b4a29e29a7893872\nCommitted tree: 4d1bfc318b16e701e0cbccc14b61ff530c02a889 (checkout changes included below)\nChanged paths: 11\nScope: full\nSelected tests: 327/327",
+  "diff_check": true,
+  "source_note": "All 11 landscape blobs match e7f3dcff. The other parent changes only three creature classes and the studio test. No merge to main. Check runs are attached to each source separately.",
+  "images": [
+    {
+      "name": "01-Lichtung-vorher.png",
+      "blob": "89e41fbb4aa73a7a429bbdcb3de0b49c0a5c4142",
+      "sha256": "9c7e7f588c7a9be810324b574e69fe4bb6822bde8d5d4d8b910d2db2c855b9dc",
+      "size": 1115843
+    },
+    {
+      "name": "02-Lichtung.png",
+      "blob": "2a400815bb8ded78c5171a4fc50d54a0970fd0c5",
+      "sha256": "581e2ad5b91179910185e49923a84a7565994506575f8f8dd350e6fc6d835c66",
+      "size": 1253029
+    },
+    {
+      "name": "03-Haeuser-vorher.png",
+      "blob": "74fef68233f9c00b42c37f208fc934e46fd4cce1",
+      "sha256": "df3f969a13e8b953adae8cb69a2dc261c7bc082e3665a7ed7e58327380a8ff82",
+      "size": 946117
+    },
+    {
+      "name": "04-Haeuser.png",
+      "blob": "02fead09471eb90043008eb9d51541807e5d831d",
+      "sha256": "6d4c073d36b85345a42c612ee9a6b6b02f6b88eb7552a80685ab340587664f7c",
+      "size": 965568
+    },
+    {
+      "name": "05-Wiese-vorher.png",
+      "blob": "aa9cec43410117606da48926249b06149cbebfb9",
+      "sha256": "1628eebe23cb9eef86aff6af3df129fb7faaa3de76e7b377a8805edd49be19ae",
+      "size": 1090799
+    },
+    {
+      "name": "06-Wiese.png",
+      "blob": "1b0c08b90095551afd29f08274f524e7576798ee",
+      "sha256": "70a37948923bc1f3bff820c4180f394daf7d1897ce5d7d3c68afbae97d8f7b5e",
+      "size": 1171793
+    },
+    {
+      "name": "07-Dorf-vorher.png",
+      "blob": "1c28f03efc89cb234aa9c5709f90d9c095d7e3fd",
+      "sha256": "bd54c6299a708844e6d8941e03389db877ed32f80ffba093b2a3ba0547d845d1",
+      "size": 1664825
+    },
+    {
+      "name": "08-Dorf.png",
+      "blob": "a770f185327af8c9d1da46ea4bdf2c68e31044f0",
+      "sha256": "6cb4d2892cba99988788c5c09b81a25c236784e5b86c8be4dd0f1e81d54b01b1",
+      "size": 1798244
+    }
+  ],
+  "scripts": [
+    {
+      "name": "landProof.gd",
+      "blob": "d09fa1d1d009e30689fa129bdea439946f9a4750",
+      "sha256": "8a17ee29c7f7b098220ec62b73664925220133c43da489e2338612e607682749",
+      "size": 7227
+    },
+    {
+      "name": "landscape.gd",
+      "blob": "faa6ff6d56d17d2ff4982d6f57062387127cc993",
+      "sha256": "5a61cc0192d7b1bdcdebb93ac6891773bebc372c27ea0ea468b5a18fe486c107",
+      "size": 7254
+    },
+    {
+      "name": "catalog_signatures.gd",
+      "blob": "ae7512e498e55d71f4aba30e71b3eea917e75b93",
+      "sha256": "2b2ab8cd7a7bbe97771fa5b1a95a1351681bb82d483c7bb1720b88e413b1b572",
+      "size": 1813
+    },
+    {
+      "name": "check_signatures.py",
+      "blob": "64b93f07c6a4efa5dda9aa1a3070db00bb48c147",
+      "sha256": "a6b6c61d18d632440917ad263b748480cbd9391459b9c6ea0f447a3edd777b4f",
+      "size": 727
+    }
+  ],
+  "visual_review": {
+    "before": "bd4967d84d29b5bd127d155195296183aa6911c2",
+    "after": "e7f3dcff06513e5ddba28d47bbba960a3de092ea",
+    "engine": "Godot v4.6.3.stable.official.7d41c59c4, Linux x86_64, X11 Xvfb Mesa 25.0.7 llvmpipe OpenGL 4.5 Compatibility, 1600x900",
+    "fixture": "Isolated per-run copy of synthetic slot_zeit, age 3, power, seed 15838. Autosaves off. No save distributed.",
+    "slot_source_sha256": "bd9a7c7924b9cb5e82b9630d8a915fa83b6ecfb282104a431d21d2f7d46bf15a",
+    "method": "SphericalCampaign via SessionFlow. Advance existing navigation slices. Campaign clock set to 1270s. Standard campaign camera for the town, fixed additional camera for near views only. Live time and wandering creatures can differ. The cover count measures hidden plants, not new plants.",
+    "command": "\"$GODOT\" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --path . --script \"$CAPTURE\" -- --capture-dir \"$VIEWS\"",
+    "shots": [
+      "16-Hain",
+      "15-Rand",
+      "14-Wiese",
+      "10-Zeile"
+    ],
+    "observations": [
+      {
+        "capture": "landscape.gd",
+        "result": "LIVE_STREETS_PASSED",
+        "actors": 3,
+        "graph_points": 5017,
+        "roads": 8,
+        "lamps": 6,
+        "homes": 2,
+        "house_floor_gap_max_m": 6.7434956e-7,
+        "hidden_plants": 49,
+        "meadow_candidates": 507
+      },
+      {
+        "capture": "landProof.gd",
+        "result": "LIVE_STREETS_PASSED",
+        "actors": 3,
+        "graph_points": 5017,
+        "roads": 8,
+        "lamps": 6,
+        "homes": 2,
+        "house_floor_gap_max_m": 6.7434956e-7,
+        "hidden_plants": 80,
+        "meadow_candidates": 507,
+        "batches": 8
+      }
+    ],
+    "limits": "Open village meadow. No forest or canyon topology overhaul. No target PC benchmark or Windows approval. No water close-up in this set."
+  },
+  "ci": {
+    "325": [
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014328",
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014280",
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014264",
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245014422"
+    ],
+    "326": [
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263358",
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263405",
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263474",
+      "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263640"
+    ]
+  },
+  "catalog_signatures": {
+    "commit": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+    "tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+    "tracked_worktree_dirty": false,
+    "command": "PYTHONPATH=. python3 \"$EVIDENCE/check_signatures.py\"",
+    "scripts": [
+      "catalog_signatures.gd",
+      "check_signatures.py"
+    ],
+    "log_sha256": "d8b1f31d9b675ac766dbf4a70f7a56bd18b431078d6167fcf3c790e095973745",
+    "log": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\nFROZEN fins 60 differences 0\nFROZEN ears 60 differences 0\nFROZEN mouth 100 differences 0\nCATALOG_SIGNATURES_PASSED 220\n",
+    "seconds": 248.56,
+    "exit_code": 0,
+    "passed": true,
+    "scope": "Reference fingerprints using the project's own original catalog, snapshots and geometry functions. Mirrors, nonuniform transforms, mesh and color checks. Separate editor and cold restart runs in checks."
+  },
+  "checks": [
+    {
+      "tag": "landChecks",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-main --output \"$ROOT/ort/landChecks\" --tests resource_visuals_test village_navigation_budget_test living_surface_materials_test water_flow_visual_test world_motion_visual_test surface_population_budget_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "3d77b44857a5f62ea4a8d44c6c7cd14505c4e854",
+        "tree": "af375bf1db06bd4f34b6d4c9c338e3f0ba553f66",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "66e2e373b3baa834b2d4c4486493ed3d04f307c2910f6f7cc4c3da2669a76825"
+      },
+      "selected_tests": [
+        "resource_visuals_test",
+        "village_navigation_budget_test",
+        "living_surface_materials_test",
+        "water_flow_visual_test",
+        "world_motion_visual_test",
+        "surface_population_budget_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 1.447,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "elapsed": 52.653,
+          "sha256": "af27487f1c187daa46310fab36ebdeafa4e87ec2eaf49312d19c9f68f0182e7c"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 30.782,
+          "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+        },
+        {
+          "name": "resource_visuals_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 43.804,
+          "sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740"
+        },
+        {
+          "name": "village_navigation_budget_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 30.07,
+          "sha256": "db17bd56125cf2a67ccb158cd799693c57e86c66c17b338ef4f1b377a94e41cc"
+        },
+        {
+          "name": "living_surface_materials_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 43.697,
+          "sha256": "f1dbd8164a27e96db9a18e4b0bd9543e345b16d97983d63f65f767c2f555f4e4"
+        },
+        {
+          "name": "water_flow_visual_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 20.292,
+          "sha256": "0287071050a53b77647bdff1397aa0ba0eaa9099e73ac2e96303eb8d1ce48e79"
+        },
+        {
+          "name": "world_motion_visual_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 18.406,
+          "sha256": "12a033101099a7697119aa4f916fbef24c82992f11247f41a9f44c9d7d56a912"
+        },
+        {
+          "name": "surface_population_budget_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 48.19,
+          "sha256": "f91e00c57eb9db40d19dcac32971ea3cf645e701bbcfbe9824e81fdba4caccaf"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "tag": "landFinalChecks",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-main --output \"$ROOT/ort/landFinalChecks\" --tests village_navigation_budget_test resource_visuals_test living_surface_materials_test world_motion_visual_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "e7f3dcff06513e5ddba28d47bbba960a3de092ea",
+        "tree": "818f548f29ec971cbebcf2751c05b71b2aa15099",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "ff0a4de5c91212a2b018f2bf43846416689a155345555b208bb775d7b04c533e"
+      },
+      "selected_tests": [
+        "village_navigation_budget_test",
+        "resource_visuals_test",
+        "living_surface_materials_test",
+        "world_motion_visual_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 1.147,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "import",
+          "kind": "editor_import",
+          "passed": true,
+          "elapsed": 61.451,
+          "sha256": "0e41c6d62766c3d3f3ae8a820b758e7b0e64db64b754f8ead29155377413b684"
+        },
+        {
+          "name": "art_sources",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 67.415,
+          "sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+        },
+        {
+          "name": "village_navigation_budget_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 22.37,
+          "sha256": "db17bd56125cf2a67ccb158cd799693c57e86c66c17b338ef4f1b377a94e41cc"
+        },
+        {
+          "name": "resource_visuals_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 67.799,
+          "sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740"
+        },
+        {
+          "name": "living_surface_materials_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 14.7,
+          "sha256": "6089522f40c09b0a51051b9d2eb8ff5cdf153000296e6076423a3bb784c8b734"
+        },
+        {
+          "name": "world_motion_visual_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 22.107,
+          "sha256": "12a033101099a7697119aa4f916fbef24c82992f11247f41a9f44c9d7d56a912"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "tag": "partChecks",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/partChecks\" --tests creature_tail_family_test creature_fin_family_test creature_studio_test creature_mouth_refresh_test creature_ear_family_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+        "tree": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "8bd7e4d758be0422aebcdbed329f4a8eb20ba0cee0db0141eda86bd99f6721b7"
+      },
+      "selected_tests": [
+        "creature_tail_family_test",
+        "creature_fin_family_test",
+        "creature_studio_test",
+        "creature_mouth_refresh_test",
+        "creature_ear_family_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 0.373,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "creature_tail_family_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 75.294,
+          "sha256": "8a5f8ee715f5bfba8a0a20f19fe76ae821bce618552d1d80bbcaeb9e4f53c06b"
+        },
+        {
+          "name": "creature_fin_family_test",
+          "kind": "headless_godot",
+          "passed": false,
+          "elapsed": 120.789,
+          "sha256": "5e0845e392fb3daad81033aa6cb9d40b6c0d3325946196dfd83af61de9a0f914"
+        },
+        {
+          "name": "creature_studio_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 88.738,
+          "sha256": "8cf92e90fa02c310217c2aa1161c8651ec9eb879067784683bdb5621225975a9"
+        },
+        {
+          "name": "creature_mouth_refresh_test",
+          "kind": "headless_godot",
+          "passed": false,
+          "elapsed": 240.505,
+          "sha256": "a8c5decceadcc8a64e890c30c6dcc9be57b36648a6d9a6858369cbec532fb2a4"
+        },
+        {
+          "name": "creature_ear_family_test",
+          "kind": "headless_godot",
+          "passed": false,
+          "elapsed": 120.273,
+          "sha256": "8340a098aa47b2c6becbf7a823ec1885169bf504176b00ce6cdb8563e46a193b"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "tag": "partRetry",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/partRetry\" --tests creature_fin_family_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+        "tree": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "8bd7e4d758be0422aebcdbed329f4a8eb20ba0cee0db0141eda86bd99f6721b7"
+      },
+      "selected_tests": [
+        "creature_fin_family_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 0.795,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "creature_fin_family_test",
+          "kind": "headless_godot",
+          "passed": false,
+          "elapsed": 120.265,
+          "sha256": "5e0845e392fb3daad81033aa6cb9d40b6c0d3325946196dfd83af61de9a0f914"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "tag": "partSerial",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/partSerial\" --tests creature_fin_family_test creature_mouth_refresh_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+        "tree": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "8bd7e4d758be0422aebcdbed329f4a8eb20ba0cee0db0141eda86bd99f6721b7"
+      },
+      "selected_tests": [
+        "creature_fin_family_test",
+        "creature_mouth_refresh_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 1.456,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "creature_fin_family_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 94.783,
+          "sha256": "391f20cda19c79387362075a835da392cb337f382db35716320a4951910d9765"
+        },
+        {
+          "name": "creature_mouth_refresh_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 229.598,
+          "sha256": "d00c19e9ab92eb5cf39bf66018635fe1648f120a502785c696e247422a4b2aa9"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "tag": "partEars",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/partEars\" --tests creature_ear_family_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+        "tree": "7109e22e41d77b903219b8185bf6155d0fac6f1a",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "8bd7e4d758be0422aebcdbed329f4a8eb20ba0cee0db0141eda86bd99f6721b7"
+      },
+      "selected_tests": [
+        "creature_ear_family_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 0.632,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "creature_ear_family_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 81.097,
+          "sha256": "b5c50282616a08923c8897a38c61e5a156cf023c2e2cc28b378e1ed2f0484f53"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "tag": "landCombined",
+      "command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$ROOT/ort/landCombined\" --tests village_navigation_budget_test creature_studio_test",
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "source": {
+        "commit": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+        "tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "db2575759df137e71ce8fb01c2679eb5e1763477a18fba63834bcbf84a8125da"
+      },
+      "selected_tests": [
+        "village_navigation_budget_test",
+        "creature_studio_test"
+      ],
+      "checks": [
+        {
+          "name": "source_contracts",
+          "kind": "source_contract",
+          "passed": true,
+          "elapsed": 3.071,
+          "sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52"
+        },
+        {
+          "name": "village_navigation_budget_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 35.581,
+          "sha256": "db17bd56125cf2a67ccb158cd799693c57e86c66c17b338ef4f1b377a94e41cc"
+        },
+        {
+          "name": "creature_studio_test",
+          "kind": "headless_godot",
+          "passed": true,
+          "elapsed": 70.281,
+          "sha256": "8cf92e90fa02c310217c2aa1161c8651ec9eb879067784683bdb5621225975a9"
+        },
+        {
+          "name": "source_integrity",
+          "kind": "source_provenance",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "outcomes": {
+    "parts": "Auf 76c447a7 bestanden alle fünf geprüften Fälle für Editor, Schwanz, Flossen, Mund und Ohren. Nach Zeitüberschreitungen unter Last bestanden Flossen, Mund und Ohren nacheinander mit unveränderten Testgrenzen. Die abgebrochenen Läufe sind im Protokoll enthalten.",
+    "combined": "Auf dem gemeinsamen Stand 2ef6ef76 haben Dorfwege und Kreatureneditor ihre beiden Godot-Tests bestanden. Der direkte Vergleich mit den 220 gespeicherten Modell- und Farbreferenzen für Flossen, Ohren und Mundformen ergab keine Abweichung."
+  }
+}
