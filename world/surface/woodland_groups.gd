@@ -73,7 +73,8 @@ func _groves(trees: Array[Transform3D], cover: float, highland: float) -> void:
 
 func _outcrops(rocks: Array[Transform3D], highland: float) -> void:
 	# A common fault direction joins separate stones. Each outcrop has a
-	# steep broken face and a lower shelf of scree on the opposite side.
+	# broken face and a low shelf. Reserve the upright cut for isolated
+	# crests rather than repeating the same two needles at every stone.
 	var strike := _rng.randf_range(-PI, PI)
 	for rock in rocks:
 		if _full(): return
@@ -81,8 +82,9 @@ func _outcrops(rocks: Array[Transform3D], highland: float) -> void:
 		var angle := strike + _rng.randf_range(-0.4, 0.4)
 		var span := rock.basis.x.length()
 		if highland > 0.32:
-			_place(rock, angle, 1.35 * span, ROCK, 1, _rng.randf_range(1.02, 1.52), 0.86)
-			_place(rock, angle + 0.58, 2.65 * span, ROCK, 1, _rng.randf_range(0.57, 0.92), 0.86)
+			var crest := 1 if _rng.randf() < 0.62 else 2
+			_place(rock, angle, 1.35 * span, ROCK, crest, _rng.randf_range(1.05, 1.47), 0.86)
+			_place(rock, angle + 0.58, 2.65 * span, ROCK, 2, _rng.randf_range(0.67, 1.03), 0.86)
 		_place(rock, angle + PI, 1.78 * span, ROCK, 2, _rng.randf_range(0.54, 0.94), 0.9)
 		if highland > 0.32:
 			_place(rock, angle + PI - 0.5, 2.9 * span, ROCK, 2, _rng.randf_range(0.34, 0.55), 0.75)
@@ -116,7 +118,13 @@ func _place(parent: Transform3D, angle: float, radius: float, asset: String, var
 	var root := Cube.local_position(Cube.cartesian(address, _surface.body.radius), _anchor)
 	if absf((root - parent.origin).dot(up)) > radius * 0.32 + 0.25: return
 	var yaw := -angle + _rng.randf_range(-0.28, 0.28) if asset == ROCK else _rng.randf() * TAU
-	var basis := Cube.frame(up).rotated(up, yaw).scaled_local(Vector3.ONE * scale_value)
+	var dimensions := Vector3.ONE * scale_value
+	if asset == ROCK and variant == 1:
+		# The catalogue hull is scaled in the same local axes as the mesh.
+		# Broaden the foot along the strike, varying the height independently.
+		var height := _rng.randf_range(0.52, 0.93)
+		dimensions *= Vector3(1.93 - height * 0.43, height, 1.34)
+	var basis := Cube.frame(up).rotated(up, yaw).scaled_local(dimensions)
 	var key := asset + str(variant)
 	if not _groups.has(key):
 		var species := Flora.create_species_variant(_surface.terrain, _biome, asset, variant)

@@ -117,14 +117,14 @@ static func _debris(wood: bool) -> ArrayMesh:
 		for dx in range(-2, 3):
 			for dz in range(-1, 2):
 				if absi(dx - dz) >= 3: continue
-				cells[Vector3i(dx, 0, dz)] = Color("685a50") if dz != 1 else Color("8a7762")
+				cells[Vector3i(dx, 0, dz)] = Color("555252") if dz != 1 else Color("716963")
 				if dx + dz < 1:
-					cells[Vector3i(dx, 1, dz)] = Color("968572") if dx else Color("aa9577")
-		cells[Vector3i(-1, 2, 0)] = Color("bba685")
-		cells[Vector3i(-2, 2, -1)] = Color("bba685")
-		cells[Vector3i(-3, 0, 2)] = Color("ad997e")
-		cells[Vector3i(2, 0, -2)] = Color("756659")
-		cells[Vector3i(3, 0, -2)] = Color("9b876e")
+					cells[Vector3i(dx, 1, dz)] = Color("766f69") if dx else Color("85796a")
+		cells[Vector3i(-1, 2, 0)] = Color("988a74")
+		cells[Vector3i(-2, 2, -1)] = Color("988a74")
+		cells[Vector3i(-3, 0, 2)] = Color("857a6b")
+		cells[Vector3i(2, 0, -2)] = Color("5f5958")
+		cells[Vector3i(3, 0, -2)] = Color("736b64")
 	var arrays := Voxels.surface_data(cells, size)
 	var uv := PackedVector2Array()
 	uv.resize(arrays[Mesh.ARRAY_VERTEX].size())

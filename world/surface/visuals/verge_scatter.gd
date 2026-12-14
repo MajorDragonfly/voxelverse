@@ -101,7 +101,7 @@ func run() -> void:
 		var kind := form_for(biome, wave, roll)
 		# Loose chips follow the published terrace tops. The scree remains
 		# separate from the meadow rules, including on bare alpine patches.
-		if biome in ["rocky_highlands", "alpine"] and wave > 0.39 and roll < (wave - 0.32) * 0.74:
+		if biome in ["rocky_highlands", "alpine"] and wave > 0.39 and roll < (wave - 0.32) * 0.49:
 			kind = Form.SCREE
 		if kind < 0: continue
 		if biome == "coast" and rng.randf() > 0.22: continue

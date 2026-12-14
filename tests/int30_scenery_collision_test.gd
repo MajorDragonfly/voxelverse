@@ -37,10 +37,15 @@ func _run() -> void:
 			for point: Vector3 in PROBES[asset][variant]:
 				if "oak" in asset or "pine" in asset:
 					_expect(_has_visible_bark(mesh, point), "Fixture point is not inside authored bark: %s/%d %s" % [asset, variant, point])
-			for size in [0.8, 1.0, 1.2]:
+			var scales := [0.8, 1.0, 1.2]
+			if asset == "layered_rock_v2" and variant == 1: scales.append(1.47)
+			for size in scales:
 				for up in [Vector3.UP, Vector3.RIGHT, Vector3.FORWARD, Vector3(1, 1, 1).normalized()]:
 					var frame: Basis = Cube.frame(up).rotated(up, 0.37)
-					var transform := Transform3D(frame.scaled_local(Vector3.ONE * size), Vector3(0, 80, 0))
+					var dimensions: Vector3 = Vector3.ONE * size
+					# Broadest low crest, including the radial faces where world Y is horizontal.
+					if size == 1.47: dimensions *= Vector3(1.93 - 0.52 * 0.43, 0.52, 1.34)
+					var transform := Transform3D(frame.scaled_local(dimensions), Vector3(0, 80, 0))
 					var body := Obstacles.new()
 					body.collision_layer = 2
 					fixture.add_child(body)
