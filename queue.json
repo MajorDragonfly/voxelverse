@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 585,
+  "revision": 586,
   "paused": false,
   "intake_since_utc": "2026-12-14T10:35:22Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m8-kamerazoom-20261214",
       "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-      "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-      "pr": null,
-      "checkpoint": "Basis und Zuständigkeit nach #328 geprüft.",
+      "head_sha": "4a592e86884c35aba129557c9ac3822c40d726d9",
+      "pr": 329,
+      "checkpoint": "Kameraabhängige Pflanzen und Felsen, ausgeschwenkte Grasgruppen und Rückkehrtests in PR #329 veröffentlicht. Neuzeitvergleich und lokale Prüfung aktiv.",
       "blocker": null,
-      "updated_at": "2026-12-14T10:35:39.828Z",
+      "updated_at": "2026-12-14T10:46:01.583Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Detaildichte erhalten, Kameraübersicht späterer Phasen günstiger machen.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399584",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399628"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291555",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607"
       ],
       "stages": [
         {
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Messszene und Gegenprobe mit derselben Stammeskamera, danach Übergänge optimieren.",
+      "next_step": "Messwerte und Vergleichsansichten je Zoomstufe prüfen und vor der Integration sichern.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8009,10 +8009,10 @@
           "CI, Reviews, aktueller gemeinsamer Tree #323"
         ]
       },
-      "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
+      "tree_sha": "41e19d4ef4b5419a96d67402599164f86c486ff2",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
-      "candidate_tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
-      "pr_url": null,
+      "candidate_tree": "41e19d4ef4b5419a96d67402599164f86c486ff2",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/329",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8238,8 +8238,8 @@
         "scope": "Auswahl und Sichtbarkeit von Vegetation nach Kamerazoom. Keine Sprache oder Weltstufe wechseln.",
         "branch": "feature/m8-kamerazoom-20261214",
         "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-        "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-        "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
+        "head_sha": "4a592e86884c35aba129557c9ac3822c40d726d9",
+        "tree_sha": "41e19d4ef4b5419a96d67402599164f86c486ff2",
         "integration_dependencies": [
           321,
           322,
@@ -8251,9 +8251,19 @@
           328
         ],
         "status": "in_progress",
-        "checkpoint": "Basis und Zuständigkeit nach #328 geprüft.",
-        "next_step": "Messszene und Gegenprobe mit derselben Stammeskamera, danach Übergänge optimieren.",
-        "updated_at": "2026-12-14T10:35:39.828Z"
+        "checkpoint": "Kameraabhängige Pflanzen und Felsen, ausgeschwenkte Grasgruppen und Rückkehrtests in PR #329 veröffentlicht. Neuzeitvergleich und lokale Prüfung aktiv.",
+        "next_step": "Messwerte und Vergleichsansichten je Zoomstufe prüfen und vor der Integration sichern.",
+        "updated_at": "2026-12-14T10:46:01.583Z",
+        "pr": 329,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/329",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291555",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291607"
+        ],
+        "native_evidence_dir": "history/USER-0007/m8-zoom-4a592e86",
+        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests surface_population_budget_test resource_visuals_test int30_scenery_collision_test surface_distance_test tribal_camera_test r32_07_scenery_margin_test --output ../ort/zTests"
       }
     }
   ],
@@ -8569,7 +8579,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:35:39.828Z",
+  "updated_at": "2026-12-14T10:46:01.583Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
