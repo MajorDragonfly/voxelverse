@@ -1,0 +1,14 @@
+{
+  "source": {
+    "sha": "4b0d7bbe67393ab4e6fb7db9f9db3e48e8e7a56c",
+    "tree": "e6fa4e750a83b57cbe4af25ba73b7a6f9f33093a",
+    "local": "4eb5c4ec26392b3987678e59979fdd2469c23bd3",
+    "parent_sha": "33d14ea0a42d06595612049634614a102e4e45a2"
+  },
+  "baseline": "33d14ea0a42d06595612049634614a102e4e45a2",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "render": "Mesa 25.0.7 llvmpipe GL Compatibility Xvfb 960×540",
+  "command": "CAPTURE_DIR=... FULL=1 godot --audio-driver Dummy --rendering-method gl_compatibility --display-driver x11 --fixed-fps 30 --disable-vsync --resolution 960x540 --path . --script /path/to/capture.gd",
+  "examples": "before, final — 0-035, 0-070: grazer watching vs leaving. 1-110 and 1-150: predator at last known position looking both ways. Fixed player cues, no edits to reactions, no target-PC data.",
+  "sphere": "Isolated test slots, seed 15838, SessionFlow, observer staged in front of streamed animals. First world missed selection, second reached 5.52 m and earned trust 35.0 using the actual social action. Preserve both traces."
+}

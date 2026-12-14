@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 605,
+  "revision": 606,
   "paused": false,
   "intake_since_utc": "2026-12-14T15:25:35.419Z",
   "next_task_number": 8,
@@ -8496,13 +8496,14 @@
         "branch": "feature/kreaturen-wachsamkeit-20261214",
         "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
         "status": "in_progress",
-        "updated_at": "2026-12-14T15:38:10.452Z",
-        "checkpoint": "Veröffentlicht, Tree identisch mit lokalem Commit. Sichtkontakt, ruhiges Beobachten vor der ersten Freundschaftsaktion, Flucht bei schneller Annäherung, Nestmitglieder, Suchbewegung, Gangwechsel und Beißvorbereitung. wildlife_vigilance_test grün. Weitere Prüfungen und Sichtvergleich laufen.",
+        "updated_at": "2026-12-14T15:42:42.851Z",
+        "checkpoint": "Sieben lokale Godot-Tests auf identischem Tree grün, darunter 1129 Ausdrucksprüfungen. Vorher/Nachher in OpenGL. Erste Kugelroute ohne erfolgreiche Zielauswahl. Zweite Route mit echtem Wildtier, Pause, Hinlaufen, Freundschaft und gemeinsamem Speichervorgang positiv.",
         "head_sha": "4b0d7bbe67393ab4e6fb7db9f9db3e48e8e7a56c",
         "tree_sha": "e6fa4e750a83b57cbe4af25ba73b7a6f9f33093a",
         "local_commit": "4eb5c4ec26392b3987678e59979fdd2469c23bd3",
         "validation_command": "python3 tools/validate_godot.py --skip-main --skip-import --tests wildlife_vigilance_test living_creature_ai_test creature_expression_test wildlife_ai_test creature_animation_continuity_test wildlife_hunting_test wildlife_social_play_test",
-        "next_step": "Laufende lokale Fachprüfungen, Bildvergleich, Abnahme im Kugelspiel und eigener PR mit vollständiger Integrations-CI. Anschluss an #322–329 beachten."
+        "next_step": "Laufende lokale Fachprüfungen, Bildvergleich, Abnahme im Kugelspiel und eigener PR mit vollständiger Integrations-CI. Anschluss an #322–329 beachten.",
+        "evidence_path": "history/USER-0007/creature-life-4b0d7bbe"
       }
     }
   ],
@@ -8609,7 +8610,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T15:38:11.258Z",
+  "updated_at": "2026-12-14T15:42:43.782Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

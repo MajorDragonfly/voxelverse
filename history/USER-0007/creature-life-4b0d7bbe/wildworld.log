@@ -1,0 +1,29 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SPHERE_LOAD {"error":"","loading":false,"milliseconds":40271,"scene":"res://main/spherical_campaign.tscn","startup":{"context":{"body_id":"body_d72313d16d2dab4693173775991615bb","resource_cached":false,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":39.805,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":2.639,"phase":"state_settle","start_ms":39.805},{"completed":true,"duration_ms":3787.887,"phase":"threaded_load","start_ms":42.444},{"completed":true,"duration_ms":0.586,"phase":"scene_instantiation","start_ms":3830.331},{"completed":true,"duration_ms":33819.867,"phase":"scene_ready","start_ms":3830.917},{"completed":true,"duration_ms":2587.799,"phase":"start_terrain","start_ms":37650.784},{"completed":true,"duration_ms":0.309,"phase":"arrival","start_ms":40238.583}],"sequence":1,"status":"ready","total_ms":40238.892}}
+CANDIDATE object_853e566c0f5d45a46084d25810161efe wander
+NOTICE Horcht auf · kurz stillhalten d=8.07435035705566 0.0
+CALM Ruhig · jetzt annähern d=8.07435035705566 old_trust=0.0
+REACHED d=5.46754932403564 aimed=false state=watch trust=0.0
+CANDIDATE object_4d267373d73c174fc34ac9e95ecb7d72 herd
+NOTICE Horcht auf · kurz stillhalten d=7.89901542663574 0.0
+CALM Ruhig · jetzt annähern d=7.89901542663574 old_trust=0.0
+REACHED d=5.49435186386108 aimed=false state=watch trust=0.0
+CANDIDATE object_b45d324d2b922d28f505bd8a1aa34ae6 rest
+NOTICE Horcht auf · kurz stillhalten d=8.17543029785156 0.0
+CALM Ruhig · jetzt annähern d=8.17543029785156 old_trust=0.0
+REACHED d=5.473228931427 aimed=false state=watch trust=0.0
+CANDIDATE object_f41eb4cd813eb7acb05d0000660f42e0 herd
+CANDIDATE object_05b24590dbc80a0c92e6a1ee313720dc herd
+CANDIDATE object_7bbb1e8cb42259ac1fa11834ba94b632 herd
+NOTICE Horcht auf · kurz stillhalten d=7.69457912445068 0.0
+CALM Ruhig · jetzt annähern d=7.69457912445068 old_trust=0.0
+REACHED d=5.49236059188843 aimed=false state=watch trust=0.0
+CANDIDATE object_da9c896502255b25602ecf5b8c4c0ca3 herd
+NOTICE Horcht auf · kurz stillhalten d=8.15000534057617 0.0
+SPHERE_WATCH {"done":false,"errors":["No wild grazer completed a real observation in this route"],"live":12,"tested":7}
+ERROR: No wild grazer completed a real observation in this route
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _complete (/workspace/scratch/76364c07db3a/world_probe.gd:79)
+       [1] _run (/workspace/scratch/76364c07db3a/world_probe.gd:76)
