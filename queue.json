@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 602,
+  "revision": 603,
   "paused": false,
   "intake_since_utc": "2026-12-14T15:10:15.372Z",
   "next_task_number": 8,
@@ -8582,7 +8582,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T15:20:16.654Z",
+  "updated_at": "2026-12-14T15:25:21.556Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
