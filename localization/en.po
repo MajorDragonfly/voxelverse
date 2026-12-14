@@ -8304,6 +8304,18 @@ msgstr "Country"
 msgid "MINIMAP_PROFILE_PLANET_SURFACE"
 msgstr "Planet surface"
 
+msgid "VILLAGE_WORLD_TENT"
+msgstr "Tent · 1 bed"
+
+msgid "VILLAGE_WORLD_HUT"
+msgstr "Hut · 2 beds"
+
+msgid "VILLAGE_WORLD_TIMBER"
+msgstr "Timber house · 2 beds"
+
+msgid "VILLAGE_WORLD_TOWNHOUSE"
+msgstr "Townhouse · 2 beds"
+
 msgid "VILLAGE_WORLD_CENTER"
 msgstr "Village square · Storage & workbench"
 

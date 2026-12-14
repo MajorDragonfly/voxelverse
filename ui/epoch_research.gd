@@ -1,6 +1,7 @@
 extends VBoxContainer
 ## Interactive view of earned evidence. No second wallet and no save writes.
 const Text = preload("res://core/localization/ui_text.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Icons = preload("res://ui/design/game_symbols.gd")
@@ -62,7 +63,7 @@ func setup(target: int) -> void:
 
 func _draw_fork() -> void:
 	var w := _joint.size.x
-	var ink := Design.ACCENT if not selected_focus.is_empty() else Design.EDGE
+	var ink := Trim.SEA if not selected_focus.is_empty() else Trim.OXIDE
 	_joint.draw_line(Vector2(w * 0.5, 0), Vector2(w * 0.5, 8), ink, 2)
 	_joint.draw_line(Vector2(w * 0.25, 8), Vector2(w * 0.75, 8), ink, 2)
 	for x: float in [0.25, 0.75]:
@@ -76,17 +77,13 @@ func _make_button(id: String, parent: Control) -> Button:
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.custom_minimum_size.y = 46
 	b.add_theme_font_size_override("font_size", 14)
-	b.add_theme_stylebox_override("hover", Style.box(Design.HOVER, Design.ACCENT, 8))
-	b.add_theme_stylebox_override("pressed", Style.box(Design.PRESSED, Design.ACCENT, 8))
-	b.add_theme_stylebox_override("disabled", Style.box(Design.INK, Design.EDGE, 8))
 	parent.add_child(b)
 	return b
 
 func _paint(b: Button, id: String, selected: bool, met: bool) -> void:
-	var color := Design.SOCIAL if met else Design.ACCENT if selected else Design.MUTED
+	var color := Trim.INK if selected or not met else Color("a6f6bf")
 	b.icon = Icons.texture("check" if met else MARKS[id], color, 22)
-	b.add_theme_stylebox_override("normal", Style.box(Design.HOVER if selected else Design.INK, Design.ACCENT if selected else Design.EDGE, 8))
-	b.add_theme_color_override("font_color", color if met or selected else Design.TEXT)
+	Trim.button(b, "sun" if selected else "jade" if met else "linen", 9)
 
 func render(epoch: Dictionary, phase: int, committed: String) -> void:
 	var earned := 0
@@ -160,7 +157,7 @@ func _refresh_choices() -> void:
 
 func fit(scale_factor: float, minimum: int, width: float) -> void:
 	var px := maxi(roundi(14 * scale_factor), minimum)
-	var cols := 3 if width >= px * 45 else 2 if width >= px * 29 else 1
+	var cols := 3 if width >= px * 39 else 2 if width >= px * 29 else 1
 	_nodes.columns = cols
 	if _choices: _choices.vertical = cols == 1
 	for b: Button in _buttons.values() + _options.values():

@@ -1,5 +1,6 @@
 extends Node3D
 ## Visual-only placement aid. Never owns collision, stock, IDs or save data.
+const Architecture = preload("res://world/tribe/settlement_architecture.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
 const Shelters = preload("res://world/tribe/village_shelters.gd")
@@ -10,6 +11,7 @@ var controller: Node
 var result: Dictionary = {}
 var check_count: int = 0
 var _kind: String = ""
+var _phase := 0
 var _model: Node3D
 var _caption: Label3D
 var _material: StandardMaterial3D
@@ -78,7 +80,7 @@ func show_at(target: Vector3) -> void:
 	check_count += 1
 	_checked_point = controller.navigation.snap(target)
 	_elapsed = 0.0
-	if _kind != kind:
+	if _kind != kind or _phase != Architecture.era(self):
 		_build(kind)
 	global_position = result.position
 	global_basis = Space.frame(self, global_position)
@@ -94,12 +96,25 @@ func _build(kind: String) -> void:
 		remove_child(_model)
 		_model.queue_free()
 	_kind = kind
+	_phase = Architecture.era(self)
+	_caption.position.y = 4.0
 	_model = Node3D.new()
 	add_child(_model)
 	if kind in Housing.KINDS:
 		var source := Shelters.new()
-		source.add_model(_model, kind, false)
+		source.add_model(_model, kind, false, _phase, controller.village().housing.homes.size())
+		_caption.position.y = Architecture.roof_height(_phase, kind == "tent") + 0.72
 		source.free()
+	elif kind in ["wind_generator", "smelter"]:
+		var works := preload("res://world/tribe/village_industry_visuals.gd").new()
+		_model.add_child(works)
+		works.sync({kind: {"id": "preview", "position": [0.0, 0.0, 0.0]}}, _phase)
+		_caption.position.y = (10.47 if kind == "wind_generator" else 8.82) if _phase >= 3 else 4.9
+	elif kind == "mine" and _phase >= 3:
+		var frame := preload("res://world/tribe/village_dressing.gd").new()
+		preload("res://world/tribe/industrial_architecture.gd").headframe(frame, Vector3.ZERO)
+		frame.finish(_model, "Headframe")
+		_caption.position.y = 5.42
 	elif kind in Housing.ANIMAL_SITES:
 		if kind == "laying_site":
 			_box(Vector3(0, 0.08, -0.3), Vector3(1.3, 0.16, 1.3))
@@ -123,7 +138,7 @@ func _build(kind: String) -> void:
 		_box(Vector3(0, 0.10, side * 1.3), Vector3(2.6, 0.06, 0.06))
 	if kind in Housing.BUILDS:
 		_box(Vector3(0, 0.10, 1.8), Vector3(1.3, 0.06, 1.0))
-	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+	for mesh: GeometryInstance3D in _model.find_children("*", "GeometryInstance3D", true, false):
 		mesh.material_override = _material
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

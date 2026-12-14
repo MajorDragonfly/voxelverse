@@ -11,6 +11,8 @@ const GLYPHS := {
 		["         hhh"," hh     hwhh"," hwhh  hwhho"," hhhho hhooo","  ooho hoos ","   oos oss  ","      o     ","   hhhho    ","  hhhhoo    ","  hooos     ","  oss o     ","      s     "]],
 	"wood": ["ce7643","8d4835","f2b15d","ffe4a3",
 		["       hhh  ","     hhhhho ","   hhhhohoos","  hhooooosss"," ooosssoooos"," hhhhoooosss","hwwwhoossss ","hwsswhoss   ","hwshwhs     ","hwowwh      "," hhhh       "]],
+	"metal": ["b4d2e3","48567a","85a5bc","fff7ce",
+		["            ","    wwwwwwo ","   whhhhhow ","  whhhhhoow "," wwwwwwosss "," ooooohsss  "," hhhhhssss  ","    wwwwwwo ","   wohhooos ","  wwwwwsss  ","  oooohss   ","  hhhhhs    "]],
 	"stone": ["9bb1c4","5f7696","c4d6e4","f3fbff",
 		["     hhh    ","   hwwwho   ","  hhhhhooo  "," ohhhhoooos "," oohhooooos ","oosooooossss","ooosssssssss","ooossssssss "," oossssss   ","  ossss     "]],
 	"creature": ["e36939","933846","ffbc59","fff2bd",

@@ -572,14 +572,8 @@ func _prepare_overlay() -> void:
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.add_child(center)
 	var panel := PanelContainer.new()
-	var frame := Style.box(Color("081a2bf2"), Color("547285"), 25)
-	frame.content_margin_top = 22
-	frame.content_margin_bottom = 19
-	frame.shadow_color = Color("020e1a58")
-	frame.shadow_size = 12
-	frame.shadow_offset = Vector2(0, 7)
-	frame.set_corner_radius_all(9)
-	panel.add_theme_stylebox_override("panel", frame)
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	panel.add_theme_stylebox_override("panel", Style.Trim.frame("leather", 25, "normal", 21))
 	center.add_child(panel)
 	_overlay_scroll = ScrollContainer.new()
 	_overlay_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

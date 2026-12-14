@@ -13843,6 +13843,26 @@
       "en": "Planet surface"
     },
     {
+      "key": "VILLAGE_WORLD_TENT",
+      "de": "Zelt · 1 Schlafplatz",
+      "en": "Tent · 1 bed"
+    },
+    {
+      "key": "VILLAGE_WORLD_HUT",
+      "de": "Hütte · 2 Schlafplätze",
+      "en": "Hut · 2 beds"
+    },
+    {
+      "key": "VILLAGE_WORLD_TIMBER",
+      "de": "Fachwerkhaus · 2 Schlafplätze",
+      "en": "Timber house · 2 beds"
+    },
+    {
+      "key": "VILLAGE_WORLD_TOWNHOUSE",
+      "de": "Stadthaus · 2 Schlafplätze",
+      "en": "Townhouse · 2 beds"
+    },
+    {
       "key": "VILLAGE_WORLD_CENTER",
       "de": "Dorfplatz · Lager & Werkbank",
       "en": "Village square · Storage & workbench"

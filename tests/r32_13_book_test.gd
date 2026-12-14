@@ -67,9 +67,9 @@ class BookProbe:
 						var nav_visible := true
 						var clipped_navigation: Array[String] = []
 						for nav: Button in ui._development._chapter_buttons.values():
-							nav_visible = nav_visible and ui._scroll.get_global_rect().encloses(nav.get_global_rect())
+							nav_visible = nav_visible and ui._index.get_global_rect().encloses(nav.get_global_rect())
 							var style: StyleBox = nav.get_theme_stylebox("normal")
-							var available: float = nav.size.x - style.get_minimum_size().x
+							var available: float = nav.size.x - style.get_minimum_size().x - nav.get_theme_constant("icon_max_width") - nav.get_theme_constant("h_separation")
 							var text_width := nav.get_theme_font("font").get_multiline_string_size(nav.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nav.get_theme_font_size("font_size")).x
 							if text_width > available: clipped_navigation.append(str(nav.name))
 						var record := {"language": language, "size": [dimensions.x, dimensions.y], "ui_scale": scaling,
@@ -87,6 +87,7 @@ class BookProbe:
 						_expect(not _labels(ui._development).contains("PATH_"), "Untranslated chapter")
 						if strict:
 							_expect(ui._phase_label.get_theme_font_size("font_size") * scale_pixels >= 12.0, "Shared book caption below 12 physical pixels")
+							_expect(ui._index.get_v_scroll_bar().max_value <= ui._index.get_v_scroll_bar().page + 1.0, "Compulsory chapter scroll: " + str(record))
 							_expect(nav_visible, "Compulsory navigation scroll: " + str(record))
 							_expect(record.title_visible_at_top, "Selected chapter starts below viewport: " + str(record))
 							_expect(clipped_navigation.is_empty(), "Chapter status ellipsized: " + str(record))

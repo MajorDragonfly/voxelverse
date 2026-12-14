@@ -1,4 +1,6 @@
 extends CanvasLayer
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Focus = preload("res://core/progression/modern_focus.gd")
 const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
@@ -138,7 +140,7 @@ func _build() -> void:
 	_top_bar = PanelContainer.new()
 	_top_bar.name = "TribeResourceBar"
 	_top_bar.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_top_bar.add_theme_stylebox_override("panel", Layout.surface(8))
+	Layout.dock(_top_bar, 11)
 	add_child(_top_bar)
 	var top_column := Style.column(_top_bar, 3)
 	var top_header := HBoxContainer.new()
@@ -148,6 +150,7 @@ func _build() -> void:
 	_stock_header = top_header
 	_stock = Style.label("", 15, Layout.MINT)
 	_stock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top_header.add_child(Plates.view("save", 24))
 	top_header.add_child(_stock)
 	_speed_pause = Style.button("")
 	_speed_pause.name = "TribePause"
@@ -183,7 +186,7 @@ func _build() -> void:
 	_hud = PanelContainer.new()
 	_hud.resized.connect(_place_hud)
 	_hud.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_hud.add_theme_stylebox_override("panel", Layout.surface(8))
+	Layout.dock(_hud, 11)
 	add_child(_hud)
 	var column := Style.column(_hud, 4)
 	var header := HBoxContainer.new()
@@ -199,6 +202,7 @@ func _build() -> void:
 	_compact_title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_compact_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_compact_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	header.add_child(Plates.view("tribe", 24))
 	header.add_child(action_title)
 	var all := _local_button("TRIBE_SELECT_ALL")
 	_select_all = all
@@ -411,7 +415,8 @@ func _build() -> void:
 	_shade.add_child(_center)
 	_dialog = PanelContainer.new()
 	_dialog.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
-	_dialog.add_theme_stylebox_override("panel", Style.box(Color("081927f2"), Color("57747b"), 28))
+	_dialog.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_dialog.add_theme_stylebox_override("panel", Trim.frame("leather", 28))
 	_center.add_child(_dialog)
 	var content := Style.column(_dialog, 12)
 	var title := _local_label("TRIBE_AGE_TITLE", 28, Color("ffcb76"))
@@ -425,22 +430,15 @@ func _build() -> void:
 	_dialog_content.add_child(_detail)
 	confirm = _local_button("TRIBE_AGE_CONFIRM")
 	confirm.name = "ConfirmTribalAge"
-	confirm.icon = Icons.icon("tribe", 24)
-	confirm.add_theme_color_override("icon_normal_color", Color("344051"))
-	confirm.add_theme_color_override("icon_focus_color", Color("344051"))
-	confirm.add_theme_color_override("icon_hover_color", Color("344051"))
-	confirm.add_theme_stylebox_override("normal", Style.box(Color("ffc76c"), Color("f6ae57"), 10))
-	confirm.add_theme_stylebox_override("hover", Style.box(Color("ffe39d"), Color("ffe6aa"), 10))
-	confirm.add_theme_stylebox_override("pressed", Style.box(Color("edac55"), Color("ffd181"), 10))
-	confirm.add_theme_stylebox_override("focus", Style.box(Color.TRANSPARENT, Color("fff7de"), 10))
-	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
-		confirm.add_theme_color_override(state, Color("152737"))
+	confirm.icon = Plates.icon("tribe")
+	confirm.expand_icon = true
+	confirm.add_theme_constant_override("icon_max_width", 32)
+	Trim.button(confirm, "sun", 12, 10)
 	content.add_child(confirm)
 	confirm.pressed.connect(_confirm)
 	cancel = _local_button("TRIBE_AGE_CANCEL")
 	cancel.name = "CancelTribalAge"
-	cancel.add_theme_stylebox_override("normal", Style.box(Color("163043"), Color("4a727b"), 10))
-	cancel.add_theme_stylebox_override("hover", Style.box(Color("275365"), Color("71b1ba"), 10))
+	Trim.button(cancel, "pine", 12, 10)
 	content.add_child(cancel)
 	cancel.pressed.connect(cancel_confirmation)
 	_selection = Panel.new()

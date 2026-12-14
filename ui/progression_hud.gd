@@ -1,6 +1,6 @@
 extends Node
 
-const Icons = preload("res://ui/design/field_icons.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const SkillTree = preload("res://ui/behavior_skill_tree.gd")
 const Style = preload("res://ui/progression_style.gd")
@@ -101,7 +101,9 @@ func _install() -> void:
 		_shortcut_buttons[entry[0]] = button
 		button.name = entry[1]
 		Layout.action(button, 33, 13)
-		button.icon = Icons.icon("creature" if entry[3] == "development" else "journal", 19)
+		button.icon = Plates.icon("creature" if entry[3] == "development" else "journal")
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", 22)
 		button.add_theme_constant_override("h_separation", 6)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(entry[2])

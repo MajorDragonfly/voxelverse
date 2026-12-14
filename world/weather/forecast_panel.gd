@@ -35,7 +35,7 @@ func _ready() -> void:
 	_panel.name = "ForecastPanel"
 	_panel.theme = Design.theme()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_theme_stylebox_override("panel", Layout.surface())
+	Layout.dock(_panel, 10)
 	add_child(_panel)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "ForecastScroll"
@@ -88,6 +88,7 @@ func _ready() -> void:
 	var daylight := StyleBoxFlat.new()
 	daylight.bg_color = Design.ACCENT
 	_day_bar.add_theme_stylebox_override("fill", daylight)
+	Layout.divisions(_day_bar, 12)
 	column.add_child(_day_bar)
 	var strip := HBoxContainer.new()
 	strip.name = "WeatherTimeline"

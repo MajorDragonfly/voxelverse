@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 			row.value.add_theme_color_override("font_color", Design.DANGER if low else Design.TEXT)
 	if _panel != null and critical != _critical:
 		_critical = critical
-		_panel.get_theme_stylebox("panel").border_color = Design.DANGER if critical else Layout.EDGE
+		Layout.dock(_panel, 10, critical)
 	_layout()
 
 func _install_hud_presentation() -> void:
@@ -71,7 +71,7 @@ func _style_status_panel() -> void:
 	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_panel.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_theme_stylebox_override("panel", Layout.surface())
+	Layout.dock(_panel, 10)
 	_hud.add_child(_panel)
 	var column := Style.column(_panel, 3)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -97,15 +97,16 @@ func _style_status_panel() -> void:
 		bar.show_percentage = false
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		bar.custom_minimum_size = Vector2(38, 9)
+		bar.custom_minimum_size = Vector2(38, 11)
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bar.add_theme_stylebox_override("background", Layout.pill(Color("081d24")))
 		var ink := Layout.pill(item[3])
-		ink.set_corner_radius_all(2)
+		ink.set_corner_radius_all(0)
 		ink.border_width_top = 1
 		ink.border_width_bottom = 2
 		ink.border_color = item[3].darkened(0.18)
 		bar.add_theme_stylebox_override("fill", ink)
+		Layout.divisions(bar, 8)
 		row.add_child(bar)
 		var value := Style.label("", 12)
 		value.autowrap_mode = TextServer.AUTOWRAP_OFF

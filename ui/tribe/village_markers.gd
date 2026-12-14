@@ -8,7 +8,7 @@ const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
 const DURATION := 2.4
 const RECEIPT_DURATION := 1.65
-const INK := Color("0a2132e8")
+const INK := Color("192735ee")
 const PAPER := Color("f6fff4")
 var controller: Node
 var route_ids: Array[String] = []
@@ -26,12 +26,12 @@ func _ready() -> void:
 	name = "VillageMarkers"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_priority = 125
-	_highlight.set_corner_radius_all(9)
+	_highlight.set_corner_radius_all(2)
 	_highlight.set_border_width_all(2)
 	_highlight.border_color = Layout.MINT
-	_card.set_corner_radius_all(9)
+	_card.set_corner_radius_all(2)
 	_card.set_border_width_all(1)
-	_card.border_color = Color("93bece70")
+	_card.border_color = Color("bc8857bc")
 	controller.order_resolved.connect(_on_order)
 	controller.community_event.connect(_on_community)
 
@@ -152,6 +152,22 @@ func _draw() -> void:
 			_tag(point - Vector2(0, 12 + reach), caption, member.cargo, Layout.RESOURCE_COLORS.get(member.cargo, Layout.MINT), true)
 		else:
 			_tag(point - Vector2(0, 12 + reach), member.name, "", Layout.MINT, true)
+
+	# Residents, commands and their feedback take precedence over architecture.
+	var homes: Node3D = controller._shelters
+	if is_instance_valid(homes) and homes.screen_labels:
+		for label: Label3D in homes._captions.values():
+			if not label.visible or _camera.is_position_behind(label.global_position): continue
+			var anchor := _at(label.global_position)
+			if _camera.size > 24.0 and anchor.distance_to(get_local_mouse_position()) > 60.0: continue
+			_tag(anchor - Vector2(0, 9), label.text, "house", Color("ffe4a8"), true)
+	if not is_instance_valid(controller.settlements): return
+	for other: Dictionary in controller.settlements.far_visuals.values():
+		var props: Node3D = other.props
+		if not is_instance_valid(props) or not is_instance_valid(props._workshop): continue
+		var point: Vector3 = props._workshop.global_position + props.global_basis.y * 3.5
+		if _camera.is_position_behind(point) or _camera.global_position.distance_squared_to(point) > 4900.0: continue
+		_tag(_at(point), Text.text(other.caption), "tribe", Color("efc77e"))
 
 func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bool = false, hotspot: bool = false) -> void:
 	var font: Font = get_theme_default_font()

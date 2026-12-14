@@ -8304,6 +8304,18 @@ msgstr "Land"
 msgid "MINIMAP_PROFILE_PLANET_SURFACE"
 msgstr "Planetenoberfläche"
 
+msgid "VILLAGE_WORLD_TENT"
+msgstr "Zelt · 1 Schlafplatz"
+
+msgid "VILLAGE_WORLD_HUT"
+msgstr "Hütte · 2 Schlafplätze"
+
+msgid "VILLAGE_WORLD_TIMBER"
+msgstr "Fachwerkhaus · 2 Schlafplätze"
+
+msgid "VILLAGE_WORLD_TOWNHOUSE"
+msgstr "Stadthaus · 2 Schlafplätze"
+
 msgid "VILLAGE_WORLD_CENTER"
 msgstr "Dorfplatz · Lager & Werkbank"
 

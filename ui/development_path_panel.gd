@@ -1,9 +1,10 @@
 extends VBoxContainer
 
 ## Chapters read live evidence. The active village and SaveGameService authorize changes.
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Research = preload("res://ui/epoch_research.gd")
 const Text = preload("res://core/localization/ui_text.gd")
-const Symbols = preload("res://ui/catalog/development_symbols.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Presentation = preload("res://ui/skills_presentation.gd")
 const Design = preload("res://ui/design/design_system.gd")
@@ -32,9 +33,8 @@ var _epochs: Dictionary = {}
 var _future: BoxContainer
 var _chapter_buttons: Dictionary = {}
 var _chapter_details: Dictionary = {}
-var _summary: Label
-var _heading: Label
-var _future_heading: Label
+var _index := VBoxContainer.new()
+var _page_scroll: ScrollContainer
 var _selected: String = "creature"
 var _initialized_selection: bool = false
 var _epoch_dialog: ConfirmationDialog
@@ -51,26 +51,20 @@ func _ready() -> void:
 	add_to_group(&"medieval_phase_confirmation")
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 8)
-	_heading = Style.label("", 19)
-	add_child(_heading)
-	_summary = Style.label("", 13, Style.MUTED)
-	add_child(_summary)
-	_stages = BoxContainer.new()
-	_stages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_stages.add_theme_constant_override("separation", 6)
-	add_child(_stages)
-	_future_heading = Style.label("", 12, Style.MUTED)
-	add_child(_future_heading)
-	_future = BoxContainer.new()
-	_future.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_future.add_theme_constant_override("separation", 6)
-	add_child(_future)
+	_index.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_index.add_theme_constant_override("separation", 6)
+	add_child(_index)
+	_stages = VBoxContainer.new()
+	_future = VBoxContainer.new()
+	for section: BoxContainer in [_stages, _future]:
+		section.add_theme_constant_override("separation", 6)
+		_index.add_child(section)
 	for stage_id: String in CHAPTERS:
 		var parent: BoxContainer = _stages if stage_id in ["creature", "nest_group", "tribe"] else _future
 		var button := Style.button("")
 		button.name = "Chapter_" + stage_id
 		button.custom_minimum_size.y = 58
-		button.icon = Symbols.texture(stage_id, false)
+		button.icon = Plates.icon(stage_id)
 		button.expand_icon = true
 		button.add_theme_constant_override("icon_max_width", 32)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -82,22 +76,22 @@ func _ready() -> void:
 		_chapter_buttons[stage_id] = button
 		var chapter_panel := PanelContainer.new()
 		chapter_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		chapter_panel.add_theme_stylebox_override("panel", Style.box(Design.PANEL, Design.EDGE, 12))
+		chapter_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 		add_child(chapter_panel)
 		var detail := Style.column(chapter_panel, 6)
 		_chapter_details[stage_id] = chapter_panel
 		var title_row := HBoxContainer.new()
 		title_row.add_theme_constant_override("separation", 8)
 		detail.add_child(title_row)
-		var icon := Symbols.view(stage_id, false, 36)
-		icon.custom_minimum_size = Vector2(36, 36)
-		icon.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		var titles := Style.column(title_row, 0)
+		var title := Style.label("", 23, Trim.INK)
+		titles.add_child(title)
+		var status := Style.label("", 13, Trim.SEA)
+		titles.add_child(status)
+		var icon := Plates.view(stage_id, 36)
+		icon.texture = Plates.panorama(stage_id)
+		icon.custom_minimum_size = Vector2(288, 84)
 		title_row.add_child(icon)
-		var title := Style.label("", 22, Design.TEXT)
-		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		title_row.add_child(title)
-		var status := Style.label("", 13, Style.MUTED)
-		detail.add_child(status)
 		var control := Style.label("", 14)
 		detail.add_child(control)
 		var description := Style.label("", 13, Style.MUTED)
@@ -116,6 +110,7 @@ func _ready() -> void:
 			GameSymbols.apply(_goals_toggle, "research", 20)
 			_goals_toggle.toggled.connect(func(expanded: bool) -> void:
 				_goals.visible = expanded)
+			Trim.button(_goals_toggle, "jade")
 			detail.add_child(_goals_toggle)
 			_goals = VBoxContainer.new()
 			_goals.add_theme_constant_override("separation", 7)
@@ -144,11 +139,13 @@ func _ready() -> void:
 			action.pressed.connect(_open_epoch_confirmation.bind(target))
 			action.custom_minimum_size.y = 38
 			action.add_theme_font_size_override("font_size", 13)
+			Trim.button(action, "sun", 14)
 			detail.add_child(action)
 			var toggle := Style.button("")
 			toggle.toggle_mode = true
 			toggle.custom_minimum_size.y = 34
 			toggle.add_theme_font_size_override("font_size", 13)
+			Trim.button(toggle, "linen")
 			detail.add_child(toggle)
 			var goals := Style.label("", 13, Style.MUTED)
 			detail.add_child(goals)
@@ -166,6 +163,23 @@ func _ready() -> void:
 	refresh()
 
 
+## The ribbon index stays put when reading long entries or inspecting goals.
+func mount_index(scroll: ScrollContainer, pages: ScrollContainer) -> void:
+	_index.reparent(scroll, false)
+	scroll.resized.connect(_fit_ribbons)
+	_page_scroll = pages
+	_layout()
+
+
+func _fit_ribbons() -> void:
+	if not _page_scroll: return
+	var rail := _index.get_parent() as ScrollContainer
+	var row_height := floorf((rail.size.y - 5 * 6.0) / 6.0)
+	for button: Button in _chapter_buttons.values():
+		var requested := float(button.get_meta("row_height", 58.0))
+		_set_minimum_height(button, clampf(row_height, 36, requested))
+
+
 func _reset_epoch_selection(_path: String) -> void:
 	_close_epoch_confirmation()
 	_initialized_selection = false
@@ -178,16 +192,14 @@ func select_chapter(id: String) -> void:
 		return
 	_selected = id
 	_update_selection()
+	if _page_scroll: _page_scroll.scroll_vertical = 0
 
 
 func _update_selection() -> void:
 	for id: String in CHAPTERS:
 		_chapter_details[id].visible = id == _selected
 		var active: bool = id == _selected
-		_chapter_buttons[id].add_theme_stylebox_override("normal",
-			Style.box(Design.HOVER if active else Design.INK,
-				Design.ACCENT if active else Design.EDGE, 10))
-		_chapter_buttons[id].add_theme_color_override("font_color", Style.TEXT if active else Style.MUTED)
+		Trim.button(_chapter_buttons[id], "jade" if active else "ink", 10, 4)
 
 
 func refresh() -> void:
@@ -200,11 +212,6 @@ func refresh() -> void:
 	if not _initialized_selection:
 		_selected = current_stage
 		_initialized_selection = true
-	_heading.text = Text.text("PATH_TITLE")
-	_future_heading.text = Text.text("PATH_FUTURE")
-	_summary.text = Text.format_text("PATH_SUMMARY", {
-		"stage": Text.text("PATH_" + current_stage.to_upper() + "_NAME"),
-		"phase": Presentation.phase_name(clampi(phase, 0, 5))})
 	for stage_id: String in CHAPTERS:
 		var labels: Dictionary = _stage_labels[stage_id]
 		var title_key := "PATH_" + stage_id.to_upper() + "_NAME"
@@ -226,10 +233,7 @@ func refresh() -> void:
 		labels["status"].text = Text.text("SKILLS_LOCKED") + " · " + status if future else status
 		labels["control"].text = Text.text("PATH_" + stage_id.to_upper() + "_CONTROL")
 		labels["description"].text = Text.text("PATH_" + stage_id.to_upper() + "_DETAIL")
-		var reached: bool = stage_id == "creature" or stage_id == "nest_group" and data["home"]["status"] == "saved" or stage_id in ["tribe", "medieval", "modern"] and phase >= stage_number
-		labels["icon"].texture = Symbols.texture(stage_id, reached)
-		_chapter_buttons[stage_id].icon = Symbols.texture(stage_id, reached)
-		labels["status"].add_theme_color_override("font_color", Design.SOCIAL if stage_id == current_stage else Design.MUTED)
+		labels["status"].add_theme_color_override("font_color", Trim.SEA if stage_id == current_stage else Trim.OXIDE)
 	var home: Dictionary = data["home"]
 	_home.text = Text.format_text("PATH_HOME_MEMBERS", {"count": int(home["member_count"])}) if home["status"] == "saved" else Text.text("PATH_HOME_" + str(home["status"]).to_upper())
 	if not home["runtime_available"] and phase == 0:
@@ -252,7 +256,7 @@ func refresh() -> void:
 		var goal_row := HBoxContainer.new()
 		goal_row.add_theme_constant_override("separation", 8)
 		_goals.add_child(goal_row)
-		goal_row.add_child(GameSymbols.view("check" if goal["completed"] else "research", 20, Design.SOCIAL if goal["completed"] else Design.MUTED))
+		goal_row.add_child(GameSymbols.view("check" if goal["completed"] else "research", 20, Trim.SEA if goal["completed"] else Trim.OXIDE))
 		var caption := Style.label(goal_name, 13, Design.TEXT if goal["completed"] else Design.MUTED)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		goal_row.add_child(caption)
@@ -302,8 +306,7 @@ func _layout() -> void:
 	var visible_size := get_viewport().get_visible_rect().size
 	var window_size := Vector2(get_window().size)
 	var pixel_scale := maxf(0.01, minf(window_size.x / visible_size.x, window_size.y / visible_size.y))
-	_stages.vertical = width < 780 * scale
-	_future.vertical = width < 780 * scale
+	var index_width := 0.0
 	for button: Button in _chapter_buttons.values():
 		_set_font_size(button, maxi(roundi(13 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
 		# Ellipsis removes the text's minimum width. Reserve each whole line's
@@ -313,13 +316,25 @@ func _layout() -> void:
 		var margin := 0.0
 		for state: String in ["normal", "hover", "pressed", "disabled"]:
 			margin = maxf(margin, button.get_theme_stylebox(state).get_minimum_size().x)
-		var minimum_width: float = ceili(text_width + margin + 44 * scale)
+		var minimum_width: float = ceili(text_width + margin + 36 * scale + button.get_theme_constant("h_separation") + 3)
 		if not is_equal_approx(button.custom_minimum_size.x, minimum_width):
 			button.custom_minimum_size.x = minimum_width
-		_set_minimum_height(button, maxf(58 * scale, 44.0 / pixel_scale))
-		button.add_theme_constant_override("icon_max_width", roundi(32 * scale))
+		index_width = maxf(index_width, minimum_width)
+		button.set_meta("row_height", maxf(58 * scale, 44.0 / pixel_scale))
+		button.add_theme_constant_override("icon_max_width", roundi(36 * scale))
+	if _page_scroll:
+		var parent := _index.get_parent() as ScrollContainer
+		parent.custom_minimum_size.x = index_width + 1
+		_fit_ribbons()
+	var page_width := minf(width - 48, 920 * minf(scale, 1.15) / minf(pixel_scale, 1.0)) - index_width - 114
+	for labels: Dictionary in _stage_labels.values():
+		var plate_width := clampi(int((page_width - 210 * scale) / 96.0), 1, 3)
+		labels.icon.visible = page_width >= 390 * scale
+		var extent := Vector2(96, 28) * plate_width
+		if labels.icon.custom_minimum_size != extent: labels.icon.custom_minimum_size = extent
+
 	for epoch: Dictionary in _epochs.values():
-		epoch.research.fit(scale, ceili(MIN_TEXT_PIXELS / pixel_scale), minf(width - 92, 850 * minf(scale, 1.15)))
+		epoch.research.fit(scale, ceili(MIN_TEXT_PIXELS / pixel_scale), page_width)
 		_set_font_size(epoch.toggle, maxi(roundi(13 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
 		var action: Button = epoch["action"]
 		_set_font_size(action, maxi(roundi(13 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
@@ -334,6 +349,12 @@ func _scale_labels(node: Node, scale: float, minimum_font: int) -> void:
 	if node is Label:
 		if not node.has_meta("path_font_size"):
 			node.set_meta("path_font_size", node.get_theme_font_size("font_size"))
+			var tone: Color = node.get_theme_color("font_color")
+			if tone == Design.SOCIAL: tone = Trim.SEA
+			elif tone == Design.ACCENT: tone = Trim.OXIDE
+			elif tone == Design.MUTED: tone = Color("664434")
+			elif tone == Design.TEXT: tone = Trim.INK
+			node.add_theme_color_override("font_color", tone)
 		_set_font_size(node, maxi(roundi(int(node.get_meta("path_font_size")) * scale), minimum_font))
 	for child: Node in node.get_children():
 		_scale_labels(child, scale, minimum_font)
@@ -383,7 +404,7 @@ func _open_epoch_confirmation(target: int = 2) -> void:
 		_epoch_shade.layer = 96
 		add_child(_epoch_shade)
 		var shade := ColorRect.new()
-		shade.color = Color(0.01, 0.045, 0.08, 0.91)
+		shade.color = Color("070f1cc2")
 		_epoch_shade.add_child(shade)
 		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_epoch_dialog = ConfirmationDialog.new()
@@ -395,6 +416,8 @@ func _open_epoch_confirmation(target: int = 2) -> void:
 		# embedded window otherwise grows to fit many temporary short lines.
 		_epoch_dialog.size = Vector2i(660, 300)
 		add_child(_epoch_dialog)
+		Trim.button(_epoch_dialog.get_ok_button(), "sun", 15, 9)
+		Trim.button(_epoch_dialog.get_cancel_button(), "pine", 15, 9)
 		_epoch_dialog.confirmed.connect(_confirm_epoch)
 		_epoch_dialog.canceled.connect(_close_epoch_confirmation)
 	var prefix := "EPOCH_MEDIEVAL_" if target == 2 else "EPOCH_MODERN_"

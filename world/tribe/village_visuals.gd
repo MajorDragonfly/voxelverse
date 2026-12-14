@@ -1,6 +1,8 @@
 extends Node3D
 ## Repo-native voxel props. Deposits are village salvage/forage patches, separate
 ## from wildlife feeding and its bush stock. Housing has a separate stable owner.
+const Architecture = preload("res://world/tribe/settlement_architecture.gd")
+const Works = preload("res://world/tribe/industrial_architecture.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
@@ -74,7 +76,9 @@ func rebuild(data: Dictionary) -> void:
 	update_stock(data)
 	# Orders, resident movement and hunger do not change these props. Keep the
 	# existing meshes/materials when the actual visual inputs are unchanged.
-	var view := {"id": data.id, "anchor": data.anchor, "deposits": data.deposits,
+	var phase := Architecture.era(self)
+	var city := phase >= 3
+	var view := {"phase": phase, "id": data.id, "anchor": data.anchor, "deposits": data.deposits,
 		"stations": data.economy.stations, "incoming": data.economy.incoming,
 		"garden": data.garden, "project": data.project, "tools": data.tools,
 		"soil": Field.work(data).map(func(seconds: float) -> int: return floori(seconds / Field.WORK_SECONDS * 4.0)),
@@ -147,6 +151,7 @@ func rebuild(data: Dictionary) -> void:
 				var offset := Vector3((i % 3 - 1) * 0.35, 0.22 + (i / 3) * 0.22, (i % 2) * 0.4)
 				var size := Vector3(0.47, 0.38 + 0.09 * (i % 3), 0.45)
 				_box(location + offset, size, Color("a7bcca" if i % 2 else "8096a7") if kind == "stone" else Color("765d4a") if kind == "ore" else Color("60bde8") if kind == "water" else Color("b8bf67") if kind == "fiber" else Color("ab7857"))
+		var label_height := 2.1
 		var title: Dictionary = {"key": SOURCE_TITLES[kind]}
 		if kind == "food" and int(data["garden"]) == 1:
 			title = {"key": "VILLAGE_WORLD_GARDEN_READY"}
@@ -160,18 +165,21 @@ func rebuild(data: Dictionary) -> void:
 					_box(location + Vector3(0, 0.2, 0), Vector3(1.2, 0.15, 1.2), Color("438fa9"))
 				else:
 					_box(location + Vector3(0, 0.08, 0), Vector3(2.1, 0.16, 2.1), Color("6b5b45"))
-		_label(location + Vector3(0, 2.1, 0), {"key": "VILLAGE_WORLD_COUNT", "values": {"name": title, "count": amount}}, Color("c6dec7"), kind)
+					if station_type == "mine" and city:
+						Works.headframe(_dressing, location)
+						label_height = 5.42
+		_label(location + Vector3(0, label_height, 0), {"key": "VILLAGE_WORLD_COUNT", "values": {"name": title, "count": amount}}, Color("c6dec7"), kind)
 	var stations: Dictionary = data.economy.stations
 	if stations.has("smelter") or stations.has("wind_generator"):
 		if _industry == null:
 			_industry = preload("res://world/tribe/village_industry_visuals.gd").new()
 			_industry.name = "VillageIndustry"
 			add_child(_industry)
-		_industry.sync(stations)
+		_industry.sync(stations, phase)
 		if stations.has("smelter"):
-			_label(Home.vector(stations.smelter.position) + Vector3.UP * 3.36, {"key": "TRIBE_PROJECT_SMELTER"}, Color("ffe6ac"), "tools")
+			_label(Home.vector(stations.smelter.position) + Vector3.UP * (Works.STACK_HEIGHT + 0.5 if city else 3.36), {"key": "TRIBE_PROJECT_SMELTER"}, Color("ffe6ac"), "tools")
 		if stations.has("wind_generator"):
-			_label(Home.vector(stations.wind_generator.position) + Vector3.UP * 4.65, {"key": "TRIBE_PROJECT_WIND_GENERATOR"}, Color("dff3f5"), "route")
+			_label(Home.vector(stations.wind_generator.position) + Vector3.UP * (Works.HUB_HEIGHT + 3.24 if city else 4.65), {"key": "TRIBE_PROJECT_WIND_GENERATOR"}, Color("dff3f5"), "route")
 	elif _industry != null:
 		remove_child(_industry)
 		_industry.queue_free()

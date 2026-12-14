@@ -162,9 +162,11 @@ func _compact_checks() -> void:
 				_expect(ui._panel.size.x <= 1059 and ui._panel.size.y <= 650, "Development view lost its compact size.")
 				_expect(root.get_visible_rect().encloses(ui._panel.get_global_rect()), "Development view leaves the viewport.")
 				_expect(ui._close.get_global_rect().end.x <= size_value.x, "Close control is clipped at %s / panel %s / viewport %s." % [ui._close.get_global_rect(), ui._panel.get_global_rect(), size_value])
+				_expect(ui._index.visible and ui._index.get_global_rect().end.x <= ui._scroll.get_global_rect().position.x, "Chapter index overlaps the open page.")
 				_expect(ui._scroll.size.y >= 80, "Development view has no usable detail viewport.")
 				for chapter: String in ui._development.CHAPTERS:
 					var button: Button = ui._development._chapter_buttons[chapter]
+					_expect(button.icon != null and button.size.x >= button.custom_minimum_size.x - 1, "Illustrated chapter does not fit: " + chapter)
 					_expect(not button.text.contains("PATH_"), "Untranslated chapter: " + chapter)
 				ui._development.select_chapter("creature")
 				ui._development._chapter_buttons["creature"].grab_focus()

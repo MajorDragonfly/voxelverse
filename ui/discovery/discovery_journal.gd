@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## Shared discovery book, installed once by ProgressionHUD for shortcuts and the skilltree.
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Keys = preload("res://core/input_preferences.gd")
 const Text = preload("res://ui/discovery/journal_presentation.gd")
 const Records = preload("res://core/discovery/discovery_records.gd")
@@ -41,6 +43,7 @@ var _compare_button: Button
 var _comparison_mode: bool = false
 var _title: Label
 var _description: Label
+var _empty_plate: TextureRect
 var _parts_label: Label
 var _page_label: Label
 var _previous_page: Button
@@ -264,7 +267,7 @@ func _build() -> void:
 	_surface.theme = _theme()
 	add_child(_surface)
 	var shade := ColorRect.new()
-	shade.color = Color(Design.INK, 0.96)
+	shade.color = Color("070f1cc2")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_surface.add_child(shade)
 	var panel := PanelContainer.new()
@@ -274,7 +277,8 @@ func _build() -> void:
 	panel.offset_top = 24
 	panel.offset_right = -28
 	panel.offset_bottom = -24
-	panel.add_theme_stylebox_override("panel", _box(Design.INK, 24))
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	panel.add_theme_stylebox_override("panel", Trim.frame("leather", 24))
 	_surface.add_child(panel)
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 12)
@@ -283,7 +287,7 @@ func _build() -> void:
 	_heading = heading
 	layout.add_child(heading)
 	heading.add_theme_constant_override("separation", 14)
-	heading.add_child(GameSymbols.view("journal", 42, Design.ACCENT))
+	heading.add_child(Plates.view("journal", 48))
 	var heading_text := _label("Entdeckungsbuch", 32)
 	_heading_title = heading_text
 	heading_text.name = "JournalHeading"
@@ -296,6 +300,7 @@ func _build() -> void:
 	_close = _button("Zurück zum Spiel  ·  Esc", close_journal)
 	_close.name = "CloseJournal"
 	GameSymbols.apply(_close, "close", 20)
+	Trim.button(_close, "ink")
 	_close.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_child(_close)
 	_summary = _label("", 14)
@@ -305,6 +310,9 @@ func _build() -> void:
 	layout.add_child(_summary)
 	_tabs = TabBar.new()
 	_tabs.name = "JournalTabs"
+	_tabs.add_theme_stylebox_override("tab_selected", Trim.frame("jade", 12, "normal", 8))
+	_tabs.add_theme_stylebox_override("tab_unselected", Trim.frame("ink", 12, "normal", 8))
+	_tabs.add_theme_stylebox_override("tab_hovered", Trim.frame("pine", 12, "hover", 8))
 	for index in TAB_TITLES.size():
 		_tabs.add_tab(Text.text(TAB_TITLES[index]), _navigation_icon(TAB_SYMBOLS[index]))
 	_tabs.tab_changed.connect(_on_tab_changed)
@@ -398,6 +406,7 @@ func _build() -> void:
 	_detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_detail_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_detail_scroll.add_theme_stylebox_override("panel", Trim.frame("paper", 16))
 	content.add_child(_detail_scroll)
 	_detail = VBoxContainer.new()
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -405,6 +414,7 @@ func _build() -> void:
 	_detail_scroll.add_child(_detail)
 	_title = _label("", 26)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.add_theme_color_override("font_color", Trim.INK)
 	_detail.add_child(_title)
 	_owned_register = OwnedRegister.new()
 	_owned_register.name = "OwnedAnimalRegister"
@@ -419,10 +429,11 @@ func _build() -> void:
 	_animal_roles.name = "AnimalSuitability"
 	_animal_roles.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_animal_roles.hide()
+	_animal_roles.add_theme_color_override("font_color", Trim.INK)
 	_detail.add_child(_animal_roles)
 	_status_badge = _label("", 14)
 	_status_badge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_status_badge.add_theme_color_override("font_color", Design.SOCIAL)
+	_status_badge.add_theme_color_override("font_color", Trim.SEA)
 	_detail.add_child(_status_badge)
 	_compare_button = _button("Mit meiner Kreatur vergleichen", _toggle_comparison)
 	_compare_button.name = "CompareSpecies"
@@ -439,7 +450,7 @@ func _build() -> void:
 	_preview.name = "SpeciesPreview"
 	_detail.add_child(_preview)
 	_description = _label("", 16)
-	_description.add_theme_color_override("font_color", Design.MUTED)
+	_description.add_theme_color_override("font_color", Trim.INK)
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.add_child(_description)
 	_goal_progress = ProgressBar.new()
@@ -456,7 +467,7 @@ func _build() -> void:
 	GameSymbols.apply(_wish, "star", 22)
 	_detail.add_child(_wish)
 	_parts_label = _label("", 13)
-	_parts_label.add_theme_color_override("font_color", Design.ACCENT)
+	_parts_label.add_theme_color_override("font_color", Trim.OXIDE)
 	_parts_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.add_child(_parts_label)
 	_parts_grid = GridContainer.new()
@@ -467,6 +478,7 @@ func _build() -> void:
 	_guide = _label("", 16)
 	_guide.name = "JournalGuide"
 	_guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_guide.add_theme_color_override("font_color", Trim.SEA)
 	_detail.add_child(_guide)
 	# The saved subject is the visual anchor; related actions share one strip.
 	var actions := HFlowContainer.new()
@@ -488,6 +500,11 @@ func _build() -> void:
 	# and descriptions; the same real button must be reachable at scroll top.
 	_detail.move_child(_roles_toggle, 1)
 	_detail.move_child(_animal_roles, 2)
+	_empty_plate = Plates.view("creature", 1)
+	_empty_plate.texture = Plates.panorama("creature")
+	_empty_plate.custom_minimum_size.y = 112
+	_detail.add_child(_empty_plate)
+	_empty_plate.hide()
 	_action_message = _label("", 15)
 	_action_message.name = "ResearchSaveMessage"
 	_action_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -532,7 +549,7 @@ func _layout() -> void:
 	var panel_margin := 12 if compact else 24
 	if _panel_margin != panel_margin:
 		_panel_margin = panel_margin
-		_panel.add_theme_stylebox_override("panel", _box(Design.INK, panel_margin))
+		_panel.add_theme_stylebox_override("panel", Trim.frame("leather", panel_margin))
 	_summary.visible = extent.y >= 600 and not (animal_scale > 1.0 and extent.y < 720)
 	_panel.get_child(0).add_theme_constant_override("separation", 6 if narrow else 12)
 	_tabs.visible = not narrow
@@ -726,6 +743,7 @@ func _apply_filters() -> void:
 
 
 func _select_entry(index: int) -> void:
+	_empty_plate.hide()
 	var absolute: int = _entry_index(index)
 	if absolute < 0 or absolute >= _rows.size(): return
 	var row: Dictionary = _rows[absolute]
@@ -760,6 +778,8 @@ func _select_entry(index: int) -> void:
 			if _comparison_mode and not own.is_empty():
 				_list.get_parent().hide()
 				_search.get_parent().hide()
+				_detail_scroll.add_theme_stylebox_override("panel", Trim.frame("map", 16))
+				_title.add_theme_color_override("font_color", Trim.IVORY)
 				_comparison.show()
 				_comparison.call("present", own, blueprint, _state)
 				_description.hide()
@@ -817,7 +837,7 @@ func _render_entry_text() -> void:
 		_description.text = Text.text("JOURNAL_REGION_DETAIL") % [Text.location(row), Records.saved_integer(row.get("x", "?")), Records.saved_integer(row.get("z", "?"))]
 	else:
 		_status_badge.text = Text.text("FREIGESCHALTET" if row.unlocked else "GESPERRT · SILHOUETTE") + "  /  " + Text.text(Records.CATEGORIES.get(row.category, "Teil"))
-		_status_badge.add_theme_color_override("font_color", Design.SOCIAL if row.unlocked else Design.MUTED)
+		_status_badge.add_theme_color_override("font_color", Trim.SEA if row.unlocked else Trim.OXIDE)
 		var description := Text.text("Dieses gespeicherte Teil ist im aktuellen Teilekatalog nicht verfügbar.") if row.category == "missing" else Text.part(row.id, "description")
 		_description.text = description + "\n\n" + Text.source(row.id, _state)
 		if row.unlocked and row.category != "missing": _parts_label.text = Text.text("Im Kreatureneditor verfügbar · Buch schließen und F2 drücken.")
@@ -847,6 +867,7 @@ func _row_tooltip(row: Dictionary) -> String:
 
 
 func _render_empty() -> void:
+	_empty_plate.visible = _tabs.current_tab in [0, 2]
 	_status_badge.hide()
 	_parts_label.hide()
 	if _tabs.current_tab == 3:
@@ -884,6 +905,8 @@ func _toggle_comparison() -> void:
 
 
 func _clear_comparison() -> void:
+	_detail_scroll.add_theme_stylebox_override("panel", Trim.frame("paper", 16))
+	_title.add_theme_color_override("font_color", Trim.INK)
 	_compare_button.hide()
 	_comparison.call("clear")
 	_comparison.hide()
@@ -1018,12 +1041,9 @@ func _button(text: String, action: Callable) -> Button:
 	if not text.is_empty(): Text.bind(button, "text", text)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.custom_minimum_size.y = 40
+	Trim.button(button, "pine", 10)
 	button.pressed.connect(action)
 	return button
-
-
-func _box(color: Color, margin: int = 12) -> StyleBoxFlat:
-	return Design.box(color, Design.EDGE, margin)
 
 
 func _theme() -> Theme:

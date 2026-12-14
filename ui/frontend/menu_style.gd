@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Design := preload("res://ui/design/design_system.gd")
 const Symbols := preload("res://ui/design/game_symbols.gd")
 const INK := Design.INK
@@ -54,16 +56,13 @@ static func button(parent: Node, text: String, action: Callable, id: String = ""
 	var symbol: String = str(BUTTON_SYMBOLS.get(id, ""))
 	if not symbol.is_empty():
 		Symbols.apply(node, symbol, 24)
-	if primary:
-		node.add_theme_stylebox_override("normal", box(ACCENT, ACCENT))
-		node.add_theme_stylebox_override("hover", box(Color("ffe19d"), ACCENT))
-		node.add_theme_stylebox_override("pressed", box(Color("f0a553"), ACCENT))
-		node.add_theme_color_override("font_color", INK)
-		node.add_theme_color_override("font_focus_color", INK)
-		node.add_theme_color_override("font_hover_color", INK)
-		node.add_theme_color_override("font_pressed_color", INK)
-		if not symbol.is_empty():
-			node.icon = Symbols.texture(symbol, INK, 48)
+	Trim.button(node, "sun" if primary else "pine", 16, 10)
+	if Plates.PLATES.has(symbol):
+		node.icon = Plates.icon(symbol)
+		node.expand_icon = true
+		node.add_theme_constant_override("icon_max_width", 32)
+	elif primary and not symbol.is_empty():
+		node.icon = Symbols.texture(symbol, INK, 48)
 	node.pressed.connect(action)
 	parent.add_child(node)
 	return node

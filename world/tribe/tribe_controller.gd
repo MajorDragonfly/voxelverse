@@ -408,6 +408,7 @@ func _activate() -> void:
 	get_parent().get_parent().add_child(_visuals)
 	_visuals.rebuild(village())
 	_shelters = Shelters.new()
+	_shelters.screen_labels = true
 	get_parent().get_parent().add_child(_shelters)
 	_shelters.sync(village(), actors)
 	_previous_time_scale = Engine.time_scale

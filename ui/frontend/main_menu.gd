@@ -1,5 +1,7 @@
 extends Control
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 const Lettering = preload("res://ui/frontend/title_mark.gd")
 const Planet = preload("res://ui/frontend/menu_planet.gd")
@@ -139,41 +141,20 @@ func _action(parent: Node, text: String, action: Callable, id: String, symbol: S
 	button.custom_minimum_size.y = 42 if small else 52
 	button.add_theme_font_size_override("font_size", 16 if small else 21)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	Symbols.apply(button, symbol, 20 if small else 24)
-	if primary:
-		button.icon = Symbols.texture(symbol, Style.INK)
-		# Keep text wrapping stable while the pointer moves over the action.
-		button.add_theme_stylebox_override("normal", Style.box(Color("ffca6c"), Style.ACCENT, 14))
-		button.add_theme_stylebox_override("hover", Style.box(Color("ffe19d"), Style.ACCENT, 14))
-		button.add_theme_stylebox_override("pressed", Style.box(Color("f0a553"), Style.ACCENT, 14))
-	elif _page != "home":
-		for state in ["normal", "hover", "pressed"]:
-			var fill := Color("152f46") if state == "normal" else Color("285366")
-			button.add_theme_stylebox_override(state, Style.box(fill, Color("58737f"), 14))
-	if _page == "home":
-		var auxiliary := id in ["TribalPlaytest", "FleetTrial"]
+	var auxiliary := id in ["TribalPlaytest", "FleetTrial"]
+	var on_title := _page == "home"
+	var extent := 24 if auxiliary else (40 if primary else 32) if on_title else 24
+	if Plates.PLATES.has(symbol):
+		button.icon = Plates.icon(symbol)
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", extent)
+	else:
+		Symbols.apply(button, symbol, 20 if small else 24)
+	if on_title:
 		button.custom_minimum_size.y = 48 if auxiliary else (70 if primary else 56)
 		button.add_theme_font_size_override("font_size", 17 if auxiliary else (26 if primary else 23))
-		button.add_theme_constant_override("h_separation", 16)
-		for state in ["normal", "hover", "pressed", "focus"]:
-			var bg := Color("ffca6c") if primary else Color.TRANSPARENT
-			var edge := Color.TRANSPARENT
-			if state == "hover" or state == "pressed":
-				bg = Color("ffe3a2") if primary else Color("31647a99")
-			if state == "focus":
-				bg = Color.TRANSPARENT
-				edge = Color("fff2c2")
-			var frame := Style.box(bg, edge, 8 if auxiliary else 18)
-			frame.set_corner_radius_all(3)
-			if state == "focus": frame.set_border_width_all(2)
-			if primary and state == "normal":
-				frame.shadow_color = Color("be623c")
-				frame.shadow_offset = Vector2(0, 4)
-				frame.shadow_size = 1
-			button.add_theme_stylebox_override(state, frame)
-		if not primary:
-			button.icon = Symbols.texture(symbol, Color("9cdcd8") if auxiliary else Color("ffcb79"), 48)
-			button.add_theme_color_override("font_color", Color("9cdcd8") if auxiliary else Color("fff2d6"))
+		button.add_theme_constant_override("h_separation", 10 if auxiliary else 18)
+	Trim.button(button, "sun" if primary else "ink" if auxiliary else "pine", 9 if auxiliary else 18, 8)
 	return button
 
 func _clear(page: String) -> void:
@@ -199,12 +180,12 @@ func _show_home() -> void:
 	_latest_phase = null
 	var last: Dictionary = _flow.latest_slot()
 	_latest = last
-	_body.add_theme_constant_override("separation", 6)
+	_body.add_theme_constant_override("separation", 9)
 	var resume_parent: Node = _body
 	if not last.is_empty():
 		var card := PanelContainer.new()
 		card.name = "LatestAdventure"
-		card.add_theme_stylebox_override("panel", Style.box(Color("152d40ca"), Color("396274"), 16))
+		card.add_theme_stylebox_override("panel", Trim.frame("map", 16))
 		_body.add_child(card)
 		var content := VBoxContainer.new()
 		content.add_theme_constant_override("separation", 14)
@@ -212,7 +193,7 @@ func _show_home() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		content.add_child(row)
-		row.add_child(Symbols.view("globe", 40, Style.ACCENT))
+		row.add_child(Plates.view("space", 48))
 		var summary := VBoxContainer.new()
 		summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		summary.add_theme_constant_override("separation", 4)
