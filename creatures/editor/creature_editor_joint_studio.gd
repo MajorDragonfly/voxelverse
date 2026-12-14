@@ -110,7 +110,8 @@ func _refresh_design_controls() -> void:
 
 
 func _choose_tool(mode: String) -> void:
-	if mode == "joint" and (current_category not in ["legs", "arms"] or _editing_terminal):
+	var part: Dictionary = Blueprint.get_part_placement(blueprint, selected_part_index)
+	if mode == "joint" and (part.get("category", "") not in ["legs", "arms"] or _editing_terminal):
 		return
 	if mode == "move" and _editing_terminal:
 		return
@@ -136,6 +137,17 @@ func _select_part_by_index(index: int) -> void:
 		if _gizmo != null:
 			_gizmo.set("mode", "move")
 	super._select_part_by_index(index)
+
+
+func _refresh_part_selection() -> void:
+	# The screen-space gizmo reads its target from the editor on each frame.
+	# Selecting another part needs no rebuild of the mesh, rig or colliders.
+	if _gizmo == null or _studio_mode != "parts":
+		super._refresh_part_selection()
+		return
+	_preview.selected_part_index = selected_part_index
+	_preview.editing_terminal = _editing_terminal
+	_gizmo.queue_redraw()
 
 
 func _change_joint_field(value: float, field: String, axis: int) -> void:
@@ -224,6 +236,8 @@ func _apply_gizmo_drag(data: Dictionary, amount: float, delta: Vector2) -> void:
 		local_axis[axis] = 1.0
 		var rotation: Basis = Basis(context["local_basis"]) * Basis(local_axis, deg_to_rad(amount))
 		part["end_rotation" if _editing_terminal else "rotation"] = rotation.get_euler() * 180.0 / PI * Vector3(1, context["side"], context["side"])
+		_refresh_part_edit("rotation")
+		return
 	else:
 		var joint: Dictionary = JointProfile.read(original.get("joint", {}))
 		var world_delta: Vector3 = (_camera.global_basis.x * delta.x - _camera.global_basis.y * delta.y) * float(data["unit"])

@@ -44,6 +44,27 @@ static func create_default() -> Dictionary:
 	return blueprint
 
 
+# Only used for a new player creature. Workshop imports, old designs and
+# generated species keep their own shapes, unlocks, palettes and revisions.
+static func create_starter() -> Dictionary:
+	var design := create_default()
+	design.name = "Fenn"
+	preload("res://creatures/editor/creature_workshop_forms.gd").shape(design, "companion")
+	design.appearance = {"base_color": "cc663b", "accent_color": "522d3b", "belly_color": "ffe2ad",
+		"eye_color": "62c5b9", "horn_color": "ffeac0", "skin_type": "fur", "skin_strength": 0.45, "skin_scale": 0.70}
+	for part: Dictionary in design.parts:
+		match part.category:
+			"eyes":
+				part.shape_scale = Vector3(1.24, 1.20, 0.82)
+				part.rotation = Vector3(0, -12, 0)
+			"mouth": part.shape_scale = Vector3(0.77, 0.85, 0.82)
+			"legs": part.shape_scale = Vector3(1.32, 0.95, 1.12)
+			"tail": part.shape_scale = Vector3(1.85, 1.70, 1.32)
+	preload("res://creatures/editor/creature_anatomy.gd").reset_all_anchors(design)
+	design.assembly.sculpt_surface_bindings = 1
+	return design
+
+
 static func normalize(blueprint: Dictionary) -> Dictionary:
 	if not Contract.version_error(blueprint, "creature").is_empty(): return blueprint
 	if blueprint.is_empty():
@@ -352,7 +373,7 @@ static func load_best_available() -> Dictionary:
 		if not blueprint.is_empty():
 			SpineProfile.load_profile(blueprint)
 	if blueprint.is_empty():
-		return create_default()
+		return create_starter()
 	Ids.ensure_design(blueprint, LEGACY_V5_PATH if not Store.read_text(LEGACY_V5_PATH).is_empty() else LEGACY_BASE_PATH)
 	normalize(blueprint)
 	return blueprint

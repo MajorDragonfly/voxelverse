@@ -2740,7 +2740,7 @@ msgid "EDITOR_TITLE"
 msgstr "VOXELVERSE  /  KREATUREN"
 
 msgid "EDITOR_WELCOME"
-msgstr "Deine Kreatur. Deine Form."
+msgstr "Rechte Maustaste zum Drehen   ·   Alt + Mausrad zum Zoomen   ·   Strg + Mausrad für die Körperlänge"
 
 msgid "EDITOR_TAB_BODY"
 msgstr "01  Formen"
@@ -2928,6 +2928,27 @@ msgstr "Gehen"
 msgid "EDITOR_MOTION_RUN"
 msgstr "Laufen"
 
+msgid "EDITOR_FRONT_VIEW"
+msgstr "Vorne  1"
+
+msgid "EDITOR_SIDE_VIEW"
+msgstr "Seite  2"
+
+msgid "EDITOR_ANGLE_VIEW"
+msgstr "Schräg  3"
+
+msgid "EDITOR_ONLY_AVAILABLE"
+msgstr "Nur verfügbare Teile"
+
+msgid "EDITOR_NO_AVAILABLE"
+msgstr "In dieser Gruppe hast du noch keine Teile entdeckt."
+
+msgid "EDITOR_PRESET_COMPANION"
+msgstr "Begleiter"
+
+msgid "EDITOR_PRESET_RUNNER"
+msgstr "Sprinter"
+
 msgid "EDITOR_PRESET_UPRIGHT"
 msgstr "Aufrecht"
 
@@ -2962,13 +2983,13 @@ msgid "EDITOR_PART"
 msgstr "Teil"
 
 msgid "EDITOR_CAPTION_BODY"
-msgstr "Ziehen, strecken, formen."
+msgstr "Körper oder Punkt ziehen   ·   Esc zum Abbrechen"
 
 msgid "EDITOR_CAPTION_PARTS"
-msgstr "Was soll deine Kreatur können?"
+msgstr "Teil anklicken und ziehen   ·   Esc zum Abbrechen"
 
 msgid "EDITOR_CAPTION_PAINT"
-msgstr "Gib ihr einen eigenen Charakter."
+msgstr "Wähle eine Farbpalette oder mische eigene Farben."
 
 msgid "EDITOR_CAPTION_TEST"
 msgstr "Eine Form wird lebendig."
@@ -3031,10 +3052,10 @@ msgid "EDITOR_HELP_INITIAL"
 msgstr "Ziehe an den Körperpunkten. Das Mausrad macht die gewählte Stelle dicker oder dünner."
 
 msgid "EDITOR_HELP_BODY"
-msgstr "Punkt ziehen: Körper formen.\nMausrad: Stelle dicker / dünner.\nStrg + Mausrad: Körperlänge."
+msgstr "Körper ziehen, mit dem Mausrad formen. Umschalt für Feinarbeit."
 
 msgid "EDITOR_HELP_PARTS"
-msgstr "Teile auf den Körper ziehen.\nMausrad: Größe · Alt + Ziehen: drehen.\nRechts ziehen: Ansicht drehen."
+msgstr "Teil auf den Körper ziehen. Mausrad für die Größe, Alt + Ziehen zum Drehen."
 
 msgid "EDITOR_HELP_PAINT"
 msgstr "Wähle Hautfarbe, Akzent und ein Muster. Alle Änderungen siehst du sofort."

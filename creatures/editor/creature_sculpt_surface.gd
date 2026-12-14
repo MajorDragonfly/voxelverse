@@ -88,7 +88,11 @@ static func skin_data(input: Dictionary) -> Dictionary:
 		top = maxf(top, center + height)
 	# Equal-sized cubes in all three axes. Extreme designs coarsen within a
 	# bounded grid rather than stretching the cells into rectangular slices.
-	var step: float = maxf(BODY_CELL_SIZE * scale, maxf(length, maxf(width, top - bottom)) / MAX_BODY_AXIS_CELLS)
+	var extent_limit := maxf(length, maxf(width, top - bottom))
+	var step: float = maxf(BODY_CELL_SIZE * scale, extent_limit / MAX_BODY_AXIS_CELLS)
+	# Only the editor's transient drag mesh uses the coarser cubic lattice.
+	if input.get("drag_preview", false):
+		step = maxf(0.078 * scale, extent_limit / 52.0)
 	# An elliptical cross-section consists of symmetric, solid X rows. Their
 	# extents reveal the boundary without six lookups for every interior cell.
 	var rows: Dictionary = {}

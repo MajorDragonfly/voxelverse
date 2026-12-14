@@ -58,6 +58,7 @@ func _run() -> void:
 	preview.set_motion("edit")
 	_expect(JSON.stringify(loaded) == before, "Motion preview mutated the design.")
 	preview.free()
+	_check_starter()
 	for pair_count: int in [2, 3]:
 		var many: Dictionary = Assembly.create_default()
 		for index in range(pair_count - 1):
@@ -88,6 +89,7 @@ func _run() -> void:
 	_expect(str(editor.get("_studio_mode")) == "parts", "The Parts tab is not clickable through the GUI.")
 	await _click(editor.get("_mode_buttons")["body"].get_global_rect().get_center())
 	_expect(str(editor.get("_studio_mode")) == "body", "The Body tab is not clickable through the GUI.")
+	await _check_direct_sculpt(editor)
 	editor.call("_apply_body_preset", "grazer")
 	var shaped: Dictionary = editor.get("blueprint").duplicate(true)
 	_expect(float(shaped["body"]["spine_length_scale"]) > 1.3, "Long-neck preset did not shape the body.")
@@ -231,18 +233,130 @@ func _click(position: Vector2) -> void:
 	motion.position = position
 	root.push_input(motion, true)
 	for pressed: bool in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.position = position
-		event.global_position = position
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = pressed
-		event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
-		# Coordinates come from the logical viewport, which can be scaled by
-		# DisplaySettings. Mark them local instead of applying scaling twice.
-		root.push_input(event, true)
+		_pointer(position, pressed)
 		await process_frame
+
+
+func _pointer(position: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.position = position
+	event.global_position = position
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	# Coordinates are already local, even with display scaling.
+	root.push_input(event, true)
 
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		_failures.append(message)
+
+
+func _check_starter() -> void:
+	var fresh := Assembly.create_starter()
+	var plain := Assembly.create_default()
+	_expect(fresh.appearance.skin_type == "fur" and Surface.capture_skin(fresh) != Surface.capture_skin(plain), "Starter coat and profile missing.")
+	_expect(Assembly.save_to_file(fresh, "user://studio_starter.json") == OK, "Starter save failed.")
+	var restored := Assembly.load_from_file("user://studio_starter.json")
+	_expect(restored.appearance == fresh.appearance and restored.parts.size() == plain.parts.size(), "Starter lost its coat or added parts.")
+	for i in plain.parts.size():
+		var part: Dictionary = restored.parts[i]
+		_expect(part.part_id == plain.parts[i].part_id, "New design bypassed progression.")
+		_expect(Assembly.BaseBlueprint.get_part_shape(part).is_equal_approx(Assembly.BaseBlueprint.get_part_shape(fresh.parts[i])), "Starter proportions lost on reload.")
+		_expect(Assembly.BaseBlueprint._as_vector3(part.position).is_equal_approx(Anatomy.get_anchor_position(restored, part)), "Starter has a detached part.")
+	var mouths := preload("res://creatures/editor/creature_mouth_surface_v2.gd")
+	var card := mouths.meshes("mouth_grazer", Color.WHITE, Color.BLACK, Color.WHITE, Vector3.ONE, 1, 0, true)
+	var full := mouths.meshes("mouth_grazer", Color.WHITE, Color.BLACK, Color.WHITE)
+	_expect(card[0].get_meta("voxel_size") > full[0].get_meta("voxel_size"), "Palette resolution leaked into the actual mouth.")
+
+
+func _check_direct_sculpt(editor: Node) -> void:
+	var before_view := JSON.stringify(editor.blueprint)
+	var camera: Camera3D = editor._camera
+	var preview: Node3D = editor._preview
+	editor._set_view(2)
+	var distance := camera.position.length()
+	editor._zoom_camera(-0.4)
+	_expect(camera.position.length() < distance, "Zoom did not move the camera.")
+	editor._frame_creature()
+	_expect(JSON.stringify(editor.blueprint) == before_view, "Changing the camera edited the design.")
+	_expect(editor._shortcuts.get_child_count() == 6, "Missing body silhouettes.")
+	var point := camera.unproject_position(preview.to_global(Surface.section(editor.blueprint, 0.5).center))
+	_expect(not editor._surface_hit(point).is_empty() and editor._pick_spine_segment(point) < 0, "Test must start on skin away from the handles.")
+	var depth: int = editor._history._undo_stack.size()
+	var full_size: float = preview.get_node("BodyV4/SculptedSkin").mesh.get_meta("voxel_size")
+	_pointer(point, true)
+	_motion(point, Vector2(1, -1))
+	_expect(editor._drag_spine >= 0 and not preview.transient and editor._history._undo_stack.size() == depth, "Click jitter moved the spine.")
+	_motion(point + Vector2(1, -1), Vector2(0, -23))
+	_expect(preview.transient and preview.get_node("BodyV4/SculptedSkin").mesh.get_meta("voxel_size") > full_size, "Dragging the skin did not use the light preview.")
+	_motion(point + Vector2(1, -24), Vector2(0, -8))
+	_pointer(point + Vector2(1, -32), false)
+	var shaped: Array = Spine.get_segments(editor.blueprint).duplicate(true)
+	_expect(not preview.transient and editor._history._undo_stack.size() == depth + 1, "Release did not commit exactly one gesture.")
+	_expect(is_equal_approx(preview.get_node("BodyV4/SculptedSkin").mesh.get_meta("voxel_size"), full_size), "Release kept coarse geometry.")
+	editor._undo_edit()
+	var reverted := JSON.stringify(editor.blueprint)
+	_expect(Spine.get_segments(editor.blueprint) != shaped, "Undo did not reverse the skin drag.")
+	_pointer(point, true)
+	_motion(point, Vector2(0, 30))
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	root.push_input(escape, true)
+	_pointer(point + Vector2(0, 30), false)
+	_expect(not preview.transient and JSON.stringify(editor.blueprint) == reverted and editor._history.can_redo(), "Cancel changed the design or discarded redo.")
+	editor._redo_edit()
+	_expect(Spine.get_segments(editor.blueprint) == shaped, "Redo after Esc did not restore the committed gesture.")
+	editor._undo_edit()
+	for i in 3:
+		var wheel := InputEventMouseButton.new()
+		wheel.position = point
+		wheel.global_position = point
+		wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+		wheel.pressed = true
+		root.push_input(wheel, true)
+		wheel.pressed = false
+		root.push_input(wheel, true)
+	_expect(preview.transient and editor._history._undo_stack.size() == depth + 1, "Each wheel tick committed a separate drag.")
+	await create_timer(0.25).timeout
+	_expect(not preview.transient and editor._wheel_target.is_empty(), "Wheel left a draft on screen.")
+	editor._undo_edit()
+	_expect(JSON.stringify(editor.blueprint) == reverted, "Undo did not reverse the wheel stroke.")
+	editor._set_mode("parts")
+	for category in ["ears", "wings", "fins", "hands", "feet"]:
+		_expect(editor._categories.has(category), "Missing palette category " + category)
+	editor._select_part_by_index(0)
+	editor._only_available.button_pressed = true
+	var first: Node = editor._part_grid.get_child(0)
+	for card in editor._part_grid.get_children():
+		_expect(card is Button and not card.disabled, "Locked part appeared under available parts.")
+	editor._begin_gesture()
+	editor._change_part_field(17.0, "rotation", 1)
+	_expect(preview.transient, "Part rotation rebuilt the entire preview.")
+	for child in preview.get_children():
+		if child.get_meta("creature_part_index", -1) == 0:
+			_expect(is_equal_approx(child.rotation_degrees.y, 17.0 * float(child.get_meta("creature_part_side"))), "Only one side followed the rotation.")
+	editor._end_gesture()
+	_expect(not preview.transient and editor._part_grid.get_child(0) == first, "A rotation discarded the palette or left a draft.")
+	editor._undo_edit()
+	editor._only_available.button_pressed = false
+	editor._set_mode("paint")
+	var palette_depth: int = editor._history._undo_stack.size()
+	editor._apply_color_palette(2)
+	editor._apply_color_palette(2)
+	_expect(editor._history._undo_stack.size() == palette_depth + 1 and editor._shortcuts.get_child(2).button_pressed, "Choosing the same swatch twice added an undo step.")
+	editor._undo_edit()
+	editor._set_mode("body")
+	editor._set_view(3)
+	await process_frame
+
+
+func _motion(start: Vector2, delta: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = start + delta
+	event.global_position = event.position
+	event.relative = delta
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT
+	root.push_input(event, true)

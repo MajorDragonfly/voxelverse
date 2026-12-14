@@ -32,18 +32,22 @@ static func articulation(id: String) -> Array[Dictionary]:
 		"degrees": -25.0 if id != "mouth_octopus_beak" else -18.0}]
 
 
-static func meshes(id: String, skin: Color, accent: Color, horn: Color, shape: Vector3 = Vector3.ONE, side: float = 1.0, coat: float = 0.0) -> Array[ArrayMesh]:
+static func meshes(id: String, skin: Color, accent: Color, horn: Color, shape: Vector3 = Vector3.ONE, side: float = 1.0, coat: float = 0.0, thumbnail: bool = false) -> Array[ArrayMesh]:
 	var p: Dictionary = profile(id)
 	if p.is_empty() or not shape.is_finite() or shape.x < 0.4 or shape.y < 0.4 or shape.z < 0.4 or shape.x > 2.5 or shape.y > 2.5 or shape.z > 2.5: return []
 	var reflected: bool = side < 0
 	var key: String = "%s:%s:%s:%s:%s:%s:%s" % [id, skin, accent, horn, shape, reflected, coat]
+	if thumbnail: key += ":thumbnail"
 	if coat > 0.0 and id == "mouth_grazer": p.nose_color = skin.lerp(Color("211f2b"), coat)
 	if _cache.has(key): return _cache[key]
 	var low := Vector3(-p.width * 0.58, -0.35, -p.length - 0.08) * shape
 	var high := Vector3(p.width * 0.58, p.height + 0.12, 0.15) * shape
 	var step: float = minf((high - low).length() / 66.0, 0.020 * minf(shape.x, minf(shape.y, shape.z)))
 	var extent: Vector3 = high - low
-	step = maxf(step, pow(extent.x * extent.y * extent.z / TARGET_SAMPLES, 1.0 / 3.0))
+	# Cards are 84 by 74 pixels. Keep their sampling budget and cache key
+	# separate from the actual jaws used by editor, journal and runtime.
+	var samples := 4800 if thumbnail else TARGET_SAMPLES
+	step = maxf(step, pow(extent.x * extent.y * extent.z / samples, 1.0 / 3.0))
 	var result: Array[ArrayMesh] = []
 	for jaw in range(2):
 		var cells: Dictionary = {}

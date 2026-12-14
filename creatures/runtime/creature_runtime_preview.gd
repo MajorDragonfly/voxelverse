@@ -192,6 +192,10 @@ func set_locomotion_speed(speed: float, reference_speed: float) -> void:
 	_locomotion_speed_ratio = clampf(speed / maxf(reference_speed, 0.1), 0.0, 1.0)
 
 
+func _body_mesh() -> ArrayMesh:
+	return _species_skin(blueprint)
+
+
 func _create_body() -> void:
 	if not sculpted_surface:
 		super._create_body()
@@ -201,7 +205,7 @@ func _create_body() -> void:
 	add_child(root)
 	var skin := MeshInstance3D.new()
 	skin.name = "SculptedSkin"
-	skin.mesh = _species_skin(blueprint)
+	skin.mesh = _body_mesh()
 	skin.material_override = SculptSurface.material(Color.WHITE, true, blueprint)
 	root.add_child(skin)
 	if show_center_axis:
