@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 598,
+  "revision": 599,
   "paused": false,
-  "intake_since_utc": "2026-12-14T11:03:40.983Z",
+  "intake_since_utc": "2026-12-14T15:10:15.372Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -8531,17 +8531,17 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261214151015-010idppc",
     "last_handoff_at": "2026-12-14T11:47:36.115Z",
-    "updated_at": "2026-12-14T11:47:36.115Z",
+    "updated_at": "2026-12-14T15:10:15.372Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-14T10:35:22Z",
+      "started": "2026-12-14T15:10:15.372Z",
       "pages": 1,
-      "changed": 4,
-      "eligible": 2
+      "changed": 2,
+      "eligible": 0
     },
     "handoff": {
       "at": "2026-12-14T11:47:36.115Z",
@@ -8811,7 +8811,7 @@
       "council_resume": "https://github.com/MajorDragonfly/voxelverse/blob/32b91ff39fc8b65013eae80883f16ca22bc0571e/history/USER-0007/m8-fernsicht-edd66632/lieferungen.json"
     }
   },
-  "updated_at": "2026-12-14T11:47:36.115Z",
+  "updated_at": "2026-12-14T15:10:15.372Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
