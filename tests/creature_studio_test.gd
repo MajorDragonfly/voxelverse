@@ -151,6 +151,18 @@ func _check_coat() -> void:
 	var copy := original.duplicate(true)
 	var input := Surface.capture_skin(original)
 	_expect(input.pattern == "river" and original == copy, "Natural coat changed the saved design.")
+	# A fixed catalog part picks up the coat only when worn on the body.
+	var catalog := Node3D.new()
+	var worn := Node3D.new()
+	var part := {"category": "tail", "part_revision": 1}
+	Preview.PartGeometry.build(catalog, {"id": "tail_balance"}, part, original)
+	Preview.PartGeometry.build(worn, {"id": "tail_balance"}, part, original, true)
+	var tip: MeshInstance3D = worn.get_node("TailPoint")
+	var plain_tip: MeshInstance3D = catalog.get_node("TailPoint")
+	_expect(tip.material_override.albedo_color.is_equal_approx(Color("ffdfa0")), "Assembled tail lost the natural tip.")
+	_expect(plain_tip.material_override.albedo_color != tip.material_override.albedo_color and original == copy, "Natural coat escaped into the catalog.")
+	worn.free()
+	catalog.free()
 	var custom := original.duplicate(true)
 	custom.appearance["base_color"] = "407d97"
 	var painted := Surface.capture_skin(custom)

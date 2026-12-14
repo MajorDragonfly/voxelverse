@@ -282,7 +282,7 @@ func _create_single_part_side(placement: Dictionary, definition: Dictionary, cat
 	root.set_meta("creature_part_id", str(definition["id"]))
 	root.set_meta("creature_part_uid", str(placement.get("uid", "")))
 	add_child(root)
-	PartGeometry.build(root, definition, placement, blueprint)
+	PartGeometry.build(root, definition, placement, blueprint, true)
 	if selected:
 		var target: Node3D = root
 		if editing_terminal and root.has_meta("sculpt_limb_rig"):
