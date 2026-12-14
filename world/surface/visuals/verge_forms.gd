@@ -32,6 +32,8 @@ var _tool: SurfaceTool
 
 func build(kind: int) -> ArrayMesh:
 	if kind == Scatter.Form.COPSE: return _copse()
+	if kind == Scatter.Form.WINDFALL: return _debris(true)
+	if kind == Scatter.Form.SCREE: return _debris(false)
 	_tool = SurfaceTool.new()
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	match kind:
@@ -92,6 +94,43 @@ static func sward(tool: SurfaceTool, span: float = 0.122, shape: Array = SEDGE) 
 					tool.set_color(shade if point.y < top.y else tip)
 					tool.add_vertex(point)
 				lift *= 0.68
+
+# The broken branch and flaked stone share the solid ground channel.
+# UV.y distinguishes them from flexible grass and flowers in the wind.
+static func _debris(wood: bool) -> ArrayMesh:
+	var cells := {}
+	var size := Vector3(0.13, 0.081, 0.112)
+	if wood:
+		for x in range(-4, 5):
+			var z := 0 if x < 2 else -1
+			cells[Vector3i(x, 0, z)] = Color("513526")
+			cells[Vector3i(x, 1, z)] = Color("c38a50") if absi(x) == 4 else Color("754928")
+			if x in [-3, -2, 0, 1, 2]: cells[Vector3i(x, 2, z)] = Color("718039") if x else Color("925d32")
+		for i in 3:
+			cells[Vector3i(i-1, 0, i+1)] = Color("73482d")
+		cells[Vector3i(0, 1, 2)] = Color("965e34")
+		cells[Vector3i(-2, 1, -1)] = Color("e6bb73")
+		cells[Vector3i(-3, 0, 2)] = Color("ad692c")
+		cells[Vector3i(3, 0, 1)] = Color("ab8039")
+	else:
+		# Low broken slab, a dark seam, and two individual slivers.
+		for dx in range(-2, 3):
+			for dz in range(-1, 2):
+				if absi(dx - dz) >= 3: continue
+				cells[Vector3i(dx, 0, dz)] = Color("685a50") if dz != 1 else Color("8a7762")
+				if dx + dz < 1:
+					cells[Vector3i(dx, 1, dz)] = Color("968572") if dx else Color("aa9577")
+		cells[Vector3i(-1, 2, 0)] = Color("bba685")
+		cells[Vector3i(-2, 2, -1)] = Color("bba685")
+		cells[Vector3i(-3, 0, 2)] = Color("ad997e")
+		cells[Vector3i(2, 0, -2)] = Color("756659")
+		cells[Vector3i(3, 0, -2)] = Color("9b876e")
+	var arrays := Voxels.surface_data(cells, size)
+	var uv := PackedVector2Array()
+	uv.resize(arrays[Mesh.ARRAY_VERTEX].size())
+	uv.fill(Vector2(0, 1))
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	return Voxels.materialize(arrays)
 
 # A low, forked shrub. Occupied cells remove hidden faces across all
 # three leaf clusters. One mesh per layer, never a scene node per plant.

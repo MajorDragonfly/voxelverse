@@ -24,6 +24,7 @@ var wildlife_enabled: bool = true
 var adapter: RefCounted
 var player: CharacterBody3D
 var spawn: Dictionary
+var _arrival: Dictionary = {}
 var patches: Dictionary = {}
 var animals: Dictionary = {}
 var fauna: RefCounted
@@ -55,6 +56,9 @@ var _scenery_frame: int = -1
 
 
 func _ready() -> void:
+	# A saved player may be far from the original spawning point. Take this
+	# address once so that a clearing never travels around with the camera.
+	_arrival = adapter.location(player)
 	RenderingServer.frame_pre_draw.connect(_sync_transition_motion)
 	_refresh()
 
@@ -302,11 +306,7 @@ func _step_publication() -> void:
 			for index in range(batch.transforms.size()):
 				var transform: Transform3D = batch.transforms[index]
 				var point: Vector3 = origin + transform.origin
-				if point.distance_to(adapter.to_local(spawn)) < 8.0: continue
-				var reserved: bool = false
-				for place: Dictionary in exclusions:
-					if point.distance_to(place.point) < place.radius: reserved = true; break
-				if reserved: continue
+				if Job.reserved(point, batch.get("secondary", false), exclusions): continue
 				transforms.append(transform)
 				colors.append(batch.custom[index])
 			batch.transforms = transforms
@@ -361,7 +361,9 @@ func streaming_diagnostics() -> Dictionary:
 		"discarded_results": discarded_results, "max_asset_prepare_ms": max_asset_prepare_ms, "closed": _closed}
 
 func _campaign_exclusions() -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
+	var result: Array[Dictionary] = [{"point": adapter.to_local(spawn), "radius": 8.0}]
+	if not _arrival.is_empty():
+		result.append({"point": adapter.to_local(_arrival), "radius": 0.0, "secondary_radius": 3.5})
 	if preload("res://world/surface/gameplay_space.gd").adapter(self) == null: return result
 	var body: Dictionary = get_node("/root/GameState").get_current_body_record()
 	if body.has("home_group"): result.append({"point": adapter.to_local(body.home_group.anchor), "radius": 4.0})

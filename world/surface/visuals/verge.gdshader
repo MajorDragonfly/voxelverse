@@ -79,6 +79,10 @@ void vertex() {
 		VERTEX += vec3(-0.069, 0.565, 0.15) + vec3(sin(yaw) * 0.66,
 			0.54 + 0.28 * sin(t * 3.2), cos(yaw) * sin(t) * 0.85) * air;
 		VERTEX.y += startle * 0.66;
+	} else if (UV.y > 0.5) {
+		// Stones and fallen branches stay at rest in wind and underfoot.
+		VERTEX *= cover;
+		tint *= mix(vec3(0.73, 0.78, 0.84), vec3(1.02, 0.98, 0.89), mix_color);
 	} else {
 		float stem = smoothstep(0.0, 0.49, VERTEX.y);
 		float gust = sin(phase + motion_time * wind_speed * 1.65) + 0.25 * sin(phase * 2.0 + motion_time * wind_speed * 3.2);

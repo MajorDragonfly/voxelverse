@@ -55,6 +55,11 @@ func run() -> void:
 		result = {"error": "Scenery cell budget exceeded", "cells": cells.size()}
 		return
 	var anchor: Array = Cube.cartesian(focus, body.radius)
+	var clearings: Array[Dictionary] = []
+	for exclusion: Dictionary in exclusions:
+		var local := exclusion.duplicate()
+		local.point = Cube.local_position(exclusion.point, anchor)
+		clearings.append(local)
 	var batches: Dictionary = {}
 	var ids: Array = cells.keys()
 	ids.sort()
@@ -75,12 +80,7 @@ func run() -> void:
 				var transform: Transform3D = batch.transforms[i]
 				transform.origin += offset
 				if transform.origin.length() > RADIUS: continue
-				var reserved: bool = false
-				for exclusion: Dictionary in exclusions:
-					if transform.origin.distance_to(Cube.local_position(exclusion.point, anchor)) < exclusion.radius:
-						reserved = true
-						break
-				if reserved: continue
+				if Placement.reserved(transform.origin, batch.get("secondary", false), clearings): continue
 				var shade: Color = batch.custom[i]
 				# Blue selects a canonical cell in the published ownership texture.
 				batches[key].transforms.append(transform)

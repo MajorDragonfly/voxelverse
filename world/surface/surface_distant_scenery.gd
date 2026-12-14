@@ -70,9 +70,9 @@ func _process(_delta: float) -> void:
 		_job = Job.new()
 		_job.body = adapter.terrain.surface.body.duplicate(true)
 		_job.focus = here.duplicate(true)
-		_job.exclusions.append({"point": Cube.cartesian(nearby.spawn, _job.body.radius), "radius": 8.0})
 		for place: Dictionary in nearby._campaign_exclusions():
-			_job.exclusions.append({"point": Cube.global_position(place.point, adapter.terrain.origin), "radius": place.radius})
+			place.point = Cube.global_position(place.point, adapter.terrain.origin)
+			_job.exclusions.append(place)
 		_job.prepare()
 		_task = WorkerThreadPool.add_task(_job.run, false, "Spherical distant scenery")
 

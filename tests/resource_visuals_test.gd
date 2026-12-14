@@ -146,8 +146,9 @@ class VergeChecks extends RefCounted:
 	class Plateau extends RefCounted:
 		var body := {"radius": 6371000.0, "seed": 15838}
 		var level := 0.0
+		var biome := "grassland"
 		func fields(_direction: Array, _height: float) -> Dictionary:
-			return {"biome": "grassland"}
+			return {"biome": biome}
 		func water_level_precise(_direction: Array) -> float: return level
 
 	func run() -> Array[String]:
@@ -184,7 +185,15 @@ class VergeChecks extends RefCounted:
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches.is_empty(), "Grass was placed in a lake")
+			field.biome = "rocky_highlands"
+			job.prepare("scree", anchor, land, true)
+			job.run()
+			_check(job.batches.is_empty(), "Scree in a lake")
 			field.level = 0.0
+			job.prepare("scree", anchor, land, true)
+			job.run()
+			_check(job.batches.keys() == [Scatter.Form.SCREE] and job.count <= Scatter.LIMIT, "Missing or unbounded scree")
+			field.biome = "grassland"
 			var wall := PackedVector3Array([Vector3.ZERO, frame.x, up])
 			job.prepare("wall", anchor, wall, false)
 			job.run()
@@ -193,6 +202,10 @@ class VergeChecks extends RefCounted:
 			var mesh := Forms.new().build(kind)
 			_check(mesh.get_surface_count() == 1 and mesh.get_aabb().size.length() > 0.2, "Empty verge silhouette")
 			_check(mesh.surface_get_array_len(0) < 720, "Form exceeds the small detail budget")
+			if kind in [Scatter.Form.WINDFALL, Scatter.Form.SCREE]:
+				var marker: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+				_check(marker.size() == mesh.surface_get_array_len(0) and marker[0].y == 1.0, "Debris bends with grass")
+				_check(mesh.get_aabb().position.y <= 0.0 and mesh.get_aabb().end.y < 0.32, "Debris left the ground")
 			if kind in [Scatter.Form.GRASS, Scatter.Form.COPSE]:
 				var bounds := mesh.get_aabb()
 				var limit := 0.34 if kind == Scatter.Form.GRASS else 0.92
@@ -207,6 +220,7 @@ class VergeChecks extends RefCounted:
 		_check(Scatter.form_for("coast", 0.84, 0.1) != Scatter.Form.COPSE, "Shrubs displaced the reeds")
 		for biome: String in ["snow", "rocky_highlands", "ocean", "desert"]:
 			_check(Scatter.form_for(biome, 0.7, 0.2) == -1, "Temperate meadow leaked onto " + biome)
+		_check(Scatter.form_for("forest", 0.3, 0.97) == Scatter.Form.WINDFALL, "Missing fallen branches")
 		_check(Scatter.form_for("forest",0.15,0.07) == Scatter.Form.FUNGI, "Forest floor lost its fungi")
 		_check(Scatter.form_for("savanna",0.44,0.99) == Scatter.Form.OATS, "Dry grass lost its seed heads")
 		_check(Verge.flight_activity({"precipitation": 0.8}) == 0.0 and Verge.flight_activity({"wind_mps": 17.0}) == 0.0, "Visitors fly during storms")

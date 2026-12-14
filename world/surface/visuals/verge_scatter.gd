@@ -4,7 +4,7 @@ extends RefCounted
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Buffer = preload("res://core/multimesh_buffer.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
-enum Form { GRASS, OATS, BLOOM, FERN, FUNGI, FLIGHT, COPSE }
+enum Form { GRASS, OATS, BLOOM, FERN, FUNGI, FLIGHT, COPSE, WINDFALL, SCREE }
 const LIMIT := 384
 const MAX_FLIGHT := 3
 var surface: RefCounted
@@ -40,6 +40,7 @@ static func form_for(biome: String, drift_value: float, roll: float) -> int:
 		"forest", "dense_forest":
 			if drift_value > 0.49 and roll < 0.23: return Form.COPSE
 			if drift_value < 0.4 and roll < 0.13: return Form.FUNGI
+			if drift_value < 0.63 and roll > 0.88: return Form.WINDFALL
 			if roll > 0.65: return Form.FERN
 			if drift_value > 0.76 and roll < 0.3: return Form.BLOOM
 		"grassland", "savanna":
@@ -96,12 +97,18 @@ func run() -> void:
 		if not regions.has(region):
 			regions[region] = surface.fields(direction, height).biome
 		var biome: String = regions[region]
-		var kind := form_for(biome, wave, rng.randf())
+		var roll := rng.randf()
+		var kind := form_for(biome, wave, roll)
+		# Loose chips follow the published terrace tops. The scree remains
+		# separate from the meadow rules, including on bare alpine patches.
+		if biome in ["rocky_highlands", "alpine"] and wave > 0.39 and roll < (wave - 0.32) * 0.74:
+			kind = Form.SCREE
 		if kind < 0: continue
 		if biome == "coast" and rng.randf() > 0.22: continue
 		var yaw := rng.randf_range(-PI, PI)
 		var size := rng.randf_range(0.62, 1.26) * lerpf(0.76, 1.15, wave)
 		if kind == Form.FERN: size *= 1.24
+		if kind == Form.SCREE: size *= 1.12
 		if kind == Form.GRASS: size *= lerpf(0.96, 1.32, wave)
 		var pose := Transform3D(frame.rotated(up, yaw).scaled(Vector3.ONE * size), point)
 		var warmth := clampf(0.5 + sin(p[0]*0.22 - p[1]*0.32 + p[2]*0.21)*0.43 + rng.randf_range(-0.09,0.09), 0.0, 1.0)

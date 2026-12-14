@@ -4,6 +4,7 @@ extends RefCounted
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
 const Flora = preload("res://world/visuals/scenery/flora_species_factory_v9.gd")
+const Groups = preload("res://world/surface/woodland_groups.gd")
 const RECIPES: Array = [
 	["ancient_oak_v2", 8], ["tall_pine_v2", 5],
 	["dense_bush_v2", 7], ["layered_rock_v2", 4],
@@ -51,7 +52,8 @@ func run() -> void:
 	var composition: Dictionary = surface.composition(center)
 	var biome: String = surface.sample(center).biome
 	var random := RandomNumberGenerator.new()
-	random.seed = body.seed + cell.x * 73856093 + cell.y * 19349663 + cell.face * 83492791
+	var placement_seed: int = body.seed + cell.x * 73856093 + cell.y * 19349663 + cell.face * 83492791
+	random.seed = placement_seed
 	var batches: Array[Dictionary] = []
 	var trees: Array[Vector3] = []
 	var instances: int = 0
@@ -90,6 +92,10 @@ func run() -> void:
 				trees.append(position)
 		if not batch.transforms.is_empty():
 			batches.append(batch)
+	# Append after the original stream. This keeps old transforms and animal
+	# identities identical, including the early stop in the distant job.
+	if body.get("surface_generation") == "living_planet_v2" and not batches.is_empty():
+		instances += Groups.new().populate(surface, cell, anchor, composition, biome, placement_seed, batches)
 	var actor: Dictionary = {}
 	if not scenery_only and center.height > 2.0 and center.height < 95.0 and composition.fauna_weights.grazer > 0.1:
 		center.height += 1.1
@@ -97,3 +103,12 @@ func run() -> void:
 			"role": "grazer" if composition.fauna_weights.grazer > composition.fauna_weights.forager else "forager"}
 	result = {"cell": cell, "anchor": anchor, "center": center, "batches": batches, "instances": instances, "actor": actor}
 	elapsed_usec = Time.get_ticks_usec() - started
+
+
+## Both publishers use the same clearing for a given tree. Extra stands keep
+## well outside the settlement footprint, including the routes to the doors.
+static func reserved(point: Vector3, secondary: bool, exclusions: Array[Dictionary]) -> bool:
+	for zone: Dictionary in exclusions:
+		var radius: float = zone.get("secondary_radius", maxf(zone.radius, Groups.CLEARANCE)) if secondary else zone.radius
+		if point.distance_squared_to(zone.point) < radius * radius: return true
+	return false

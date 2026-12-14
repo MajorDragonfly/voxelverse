@@ -59,6 +59,10 @@ vec3 planet_palette_color(vec2 atlas_uv) {
 		// the bright atlas preview into a quieter, denser crown pigment.
 		float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
 		vec3 pigment = mix(vec3(luminance), color, 0.94) * 0.73;
+		// Deeper evergreen shadows even on sun-facing voxel tops. Keep this
+		// tint in the shared palette so the merged horizon agrees with it.
+		float leaf = smoothstep(0.008, 0.085, pigment.g - max(pigment.r, pigment.b));
+		pigment *= mix(vec3(1.0), vec3(0.73, 0.81, 0.95), leaf);
 		color = mix(color, pigment, foliage_pigment_strength);
 	}
 	return color;
@@ -84,11 +88,19 @@ vec3 planet_surface_color(vec2 atlas_uv, vec3 surface_position) {
 		float tip = (slot == 0.0 || slot == 21.0) ? 0.87 : (slot == 1.0 || slot == 20.0) ? 0.48 : 0.12;
 		float green = smoothstep(0.008, 0.085, color.g - max(color.r, color.b));
 		float warmth = clamp(tip + spray * 0.42 + fleck * 0.16, 0.0, 1.0) * green * foliage_pigment_strength;
-		color += vec3(color.g * 0.35, color.g * 0.11, -color.b * 0.47) * warmth;
+		color += vec3(color.g * 0.17, color.g * 0.04, -color.b * 0.29) * warmth;
 		grain = (spray * 0.29 + fleck * 0.16) * foliage_pigment_strength;
 	} else if (slot >= 12.0 && slot <= 14.0) {
-		grain = planet_cell_grain(surface_position, vec3(3.0, 6.0, 3.0)) * 0.18;
-		grain += planet_cell_grain(surface_position, vec3(13.0)) * 0.09;
+		// Strata follow the stone through its ledges. Break the seam into
+		// short runs and fade its frequency before it reaches the horizon.
+		float seam = planet_cell_grain(surface_position, vec3(2.1, 4.0, 2.1));
+		float chip = planet_cell_grain(surface_position, vec3(13.0));
+		float phase = dot(surface_position, vec3(2.6, 21.0, -0.75)) + seam * 1.4;
+		float layer = smoothstep(0.42, 0.99, sin(phase)) * planet_detail_weight(phase);
+		grain = seam * 0.21 + chip * 0.13 - layer * (0.13 + seam * 0.09);
+		float moss = (1.0 - smoothstep(0.01, 0.52, surface_position.y + seam * 0.39))
+			* smoothstep(-0.3, 0.55, chip - seam);
+		color = mix(color, planet_slot(2.0, atlas_uv.y), moss * 0.44 * foliage_pigment_strength);
 	}
 	return color * (1.0 + grain);
 }
