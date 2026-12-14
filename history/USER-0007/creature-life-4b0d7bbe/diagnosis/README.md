@@ -1,0 +1,3 @@
+# Eingrenzung der Zielwahl
+
+Die Zusatzläufe zu Nachbarsystemen, das erneute Laden und die erste Sichtprüfung gehören zum Stand 4b0d7bbe67393ab4e6fb7db9f9db3e48e8e7a56c. Bei der Sichtprüfung blockiert einmal ein statischer Körper die Sicht. Beim zweiten erreichbaren Tier wird im Suchkegel ein anderes ausgewählt. Der Test in aimred ergänzt auf demselben Spielcode zwei Tiere und ein niedriges Hindernis. Er schlägt bei freier Sicht zweimal fehl. Der zugehörige Testpatch ist mit der Endfassung abgebildet. Der abschließende Test prüft die Aktion am gewählten Tier und schließt außerdem einen Ersatzkontakt bei versperrter Sicht aus.

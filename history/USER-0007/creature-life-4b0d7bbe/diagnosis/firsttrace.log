@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SPHERE_LOAD {"error":"","loading":false,"milliseconds":54452,"scene":"res://main/spherical_campaign.tscn","startup":{"context":{"body_id":"body_d72313d16d2dab4693173775991615bb","resource_cached":false,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":171.719,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":10.829,"phase":"state_settle","start_ms":171.719},{"completed":true,"duration_ms":3484.613,"phase":"threaded_load","start_ms":182.548},{"completed":true,"duration_ms":2.635,"phase":"scene_instantiation","start_ms":3667.161},{"completed":true,"duration_ms":47128.865,"phase":"scene_ready","start_ms":3669.796},{"completed":true,"duration_ms":3613.691,"phase":"start_terrain","start_ms":50798.661},{"completed":true,"duration_ms":0.417,"phase":"arrival","start_ms":54412.352}],"sequence":1,"status":"ready","total_ms":54412.769}}
+CANDIDATE object_7bbb1e8cb42259ac1fa11834ba94b632 wander
+NOTICE Horcht auf · kurz stillhalten d=8.36320972442627 0.0
+CALM Ruhig · jetzt annähern d=8.36307907104492 old_trust=0.0
+TRACE Player:<CharacterBody3D#479023074972> cone=0.99585652351379 hit=/root/SphericalCampaign/@Node3D@1694/@StaticBody3D@1697 picks=/root/SphericalCampaign/@CharacterBody3D@1830 target=/root/SphericalCampaign/@CharacterBody3D@1853 sight=false reachable=false origin=(-1.181491, -2.123688, 1.541928) point=(-4.316838, -5.760047, 4.294599)
+AIM_ADJUSTED false
+REACHED d=5.53450059890747 aimed=false state=watch trust=0.0
+CANDIDATE object_4d267373d73c174fc34ac9e95ecb7d72 wander
+NOTICE Horcht auf · kurz stillhalten d=7.89225482940674 0.0
+CALM Ruhig · jetzt annähern d=7.89310312271118 old_trust=0.0
+TRACE Player:<CharacterBody3D#479023074972> cone=0.98749339580536 hit=/root/SphericalCampaign/@CharacterBody3D@1924 picks=/root/SphericalCampaign/@CharacterBody3D@2046 target=/root/SphericalCampaign/@CharacterBody3D@1924 sight=true reachable=true origin=(0.914745, 0.3115, -2.261691) point=(2.669418, 1.542984, -7.314604)
+AIM_ADJUSTED false
+REACHED d=5.48883962631226 aimed=false state=watch trust=0.0
+CANDIDATE object_853e566c0f5d45a46084d25810161efe wander
+SPHERE_WATCH {"done":false,"errors":["No wild grazer completed a real observation in this route"],"live":12,"tested":3}
+ERROR: No wild grazer completed a real observation in this route
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _complete (/workspace/scratch/76364c07db3a/world_probe.gd:93)
+       [1] _run (/workspace/scratch/76364c07db3a/world_probe.gd:90)

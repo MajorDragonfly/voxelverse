@@ -1,0 +1,35 @@
+diff --git a/tests/wildlife_vigilance_test.gd b/tests/wildlife_vigilance_test.gd
+index 0765370..ac5602e 100644
+--- a/tests/wildlife_vigilance_test.gd
++++ b/tests/wildlife_vigilance_test.gd
+@@ -156,8 +156,28 @@ func _friendly_window() -> void:
+ 	_expect(grazer.get_ai_debug_state().approachable and social.entry().trust == 0.0, "Quiet visitor not tolerated or passively rewarded")
+ 	visitor.position.z = 5.25
+ 	await _frames(17)
+-	_expect(grazer.ai_state == "watch" and visitor.get_node("BehaviorController").find_target() == grazer, "Could not reach the animal during the calm window")
+-	var result: Dictionary = social.befriend(visitor)
++	var behavior: Node = visitor.get_node("BehaviorController")
++	_expect(grazer.ai_state == "watch" and behavior.find_target() == grazer, "Could not reach the animal during the calm window")
++	# A nearer animal passes beside the sightline. Explicit aim must win,
++	# while a third-person camera above a low ledge grants no physical reach.
++	var neighbor := _resting("grazer", Vector3(0.95, 100.05, 2.85))
++	neighbor.set_physics_process(false)
++	var camera: Camera3D = visitor.get_node("CameraPivot/SpringArm3D/Camera3D")
++	await _frames(2)
++	camera.look_at(grazer.get_node("CollisionShape3D").global_position)
++	_expect(visitor._get_camera_wildlife_target(6.0) == grazer and visitor._find_wildlife_target(6.0, 65.0, true) == neighbor, "Group fixture did not separate direct aim from proximity")
++	_expect(behavior.find_target() == grazer, "A closer neighbor stole the aimed greeting")
++	var ledge := _box(Vector3(0.6, 1.0, 0.18), Vector3(0, 100.5, 2.6))
++	await _frames(2)
++	_expect(visitor._get_camera_wildlife_target(6.0) == grazer and not social.can_reach(visitor), "Ledge should block only the player sightline")
++	_expect(behavior.find_target() == null, "Blocked greeting went through cover or switched animals")
++	ledge.queue_free()
++	await _frames(2)
++	var chosen: Node = behavior.find_target()
++	_expect(chosen == grazer, "Lost focus when cover cleared")
++	if chosen == null: return
++	var result: Dictionary = chosen.get_node("SocialBehavior").befriend(visitor)
+ 	_expect(result.ok and social.entry().trust == 35.0, "Real observation failed during calm window: " + str(result))
++	_expect(neighbor.get_node("SocialBehavior").entry().trust == 0.0, "Greeting affected the wrong herd member")
+ 	await _frames(4)
+ 	_expect(grazer.ai_state == "social", "Curiosity retained movement control during friendship")

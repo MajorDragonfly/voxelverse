@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SPHERE_LOAD {"error":"","loading":false,"milliseconds":50974,"scene":"res://main/spherical_campaign.tscn","startup":{"context":{"body_id":"body_d72313d16d2dab4693173775991615bb","resource_cached":false,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":200.067,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":12.816,"phase":"state_settle","start_ms":200.067},{"completed":true,"duration_ms":3500.422,"phase":"threaded_load","start_ms":212.883},{"completed":true,"duration_ms":0.461,"phase":"scene_instantiation","start_ms":3713.305},{"completed":true,"duration_ms":44303.167,"phase":"scene_ready","start_ms":3713.766},{"completed":true,"duration_ms":2851.375,"phase":"start_terrain","start_ms":48016.933},{"completed":true,"duration_ms":0.35,"phase":"arrival","start_ms":50868.308}],"sequence":1,"status":"ready","total_ms":50868.658}}
+CANDIDATE object_da9c896502255b25602ecf5b8c4c0ca3 rest
+NOTICE Horcht auf · kurz stillhalten d=8.15001487731934 0.0
+CALM Ruhig · jetzt annähern d=8.15001487731934 old_trust=0.0
+TRACE Player:<CharacterBody3D#829650117233> cone=0.99815338850021 hit=/root/SphericalCampaign/@CharacterBody3D@1813 picks=/root/SphericalCampaign/@CharacterBody3D@1813 target=/root/SphericalCampaign/@CharacterBody3D@1813 sight=true reachable=true origin=(0.406886, -0.359909, 2.622731) point=(0.396096, -0.348567, 8.15)
+REACHED d=5.52728986740112 aimed=true state=watch trust=0.0
+FRIEND {"completed":false,"ok":true,"step":1,"trust":35.0}
+SPHERE_WATCH {"done":true,"errors":[],"live":12,"tested":1}
