@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 617,
+  "revision": 618,
   "paused": false,
   "intake_since_utc": "2026-12-14T18:16:06.168Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T18:28:39.901Z",
+      "updated_at": "2026-12-14T18:44:59.672Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8624,11 +8624,13 @@
         "basis_sha": "fcf0569c1bd0de69d761373c64b6ff6bf73c4fe1",
         "basis_tree": "569f5932fe5e7dd79075dc9ed462e042e438a931",
         "status": "in_progress",
-        "updated_at": "2026-12-14T18:28:39.901Z",
-        "head_sha": "df4a39e6082eb61f8e25994575a4e3eee17d1867",
-        "tree": "8feedf94b77f41977fcb1aacc6b9b93bee4b259c",
+        "updated_at": "2026-12-14T18:44:59.672Z",
+        "head_sha": "dae0cd847c9098a992e4ea30f106536633e74575",
+        "tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
         "remote_basis": "21fc5786bdc0c6322e5e37a0647c245176fbefd1",
-        "checkpoint": "Teilstand, fokussierte Prüfungen laufen. Anschließend Werkstatt und Ladepfad, erneuter Test auf gemeinsamem Stand."
+        "checkpoint": "25 gezielte Prüfungen am Spielcode, nach Korrektur des Diagnoseskripts 8 Paketprüfungen einschließlich der neuen Ladeprüfung. Windows- und Linux-PCK identisch. Noch offen sind PR, Pflichtprüfungen und Ziel-PC.",
+        "local_sha": "fc7d4d065d91056e110e004619ca4d0b06092a31",
+        "proof_file": "history/USER-0007/playtest-dae0cd84/checks.json"
       }
     }
   ],
@@ -8684,7 +8686,7 @@
     "resume_on_new_request": true,
     "owner": "play14-kreatur-20261214-1816",
     "last_handoff_at": "2026-12-14T17:07:47.690Z",
-    "updated_at": "2026-12-14T18:28:39.901Z",
+    "updated_at": "2026-12-14T18:44:59.672Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8744,7 +8746,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T18:28:39.901Z",
+  "updated_at": "2026-12-14T18:44:59.672Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

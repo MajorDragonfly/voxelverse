@@ -1,0 +1,281 @@
+{
+  "stage": "PLAY-14-KREATUR",
+  "date": "2026-12-14",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "environment": "Linux x86_64 · isolated user data · headless + X11 Mesa llvmpipe Compatibility",
+  "source": {
+    "sha": "dae0cd847c9098a992e4ea30f106536633e74575",
+    "tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
+    "local": "fc7d4d065d91056e110e004619ca4d0b06092a31"
+  },
+  "base": "21fc5786bdc0c6322e5e37a0647c245176fbefd1",
+  "focus_source": {
+    "sha": "45b9349fc6071453f6ad3cf5899931d13bda8283",
+    "tree": "194cca97894e9f7ff6119089620c6f2f6951123f",
+    "local": "3e5729306ff7d03a03cd310c6c75707c460c561e"
+  },
+  "focus_command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-main --skip-import --tests <group>",
+  "focused": {
+    "vxeditor": [
+      {
+        "name": "int30_creature_appearance_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 13.296,
+        "log_sha256": "2cfab01f5952cab1c2b3198a96d6ad425ea93d0f64f86351a95521264066945c"
+      },
+      {
+        "name": "creature_studio_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 7.549,
+        "log_sha256": "8cf92e90fa02c310217c2aa1161c8651ec9eb879067784683bdb5621225975a9"
+      },
+      {
+        "name": "editor_localization_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 20.631,
+        "log_sha256": "71846bae44acc856ae8e6edff731d303f2076648da76fc965bcfd641b86428b6"
+      },
+      {
+        "name": "creature_parts_studio_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 14.428,
+        "log_sha256": "a6f7bdc5d1adff8123759aa0a97126482ed07b952c8e08c8b8a33476c2612808"
+      },
+      {
+        "name": "creature_joint_studio_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.593,
+        "log_sha256": "9f4cf51959d9bfebf5e1640db92b5d7dc0a497baa3fde3f088ad72756d028f11"
+      },
+      {
+        "name": "r32_14_creature_layout_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 10.137,
+        "log_sha256": "d7c25bcf090fdf7848efc879d6438dacd2b8276782e8ef4ca5adcbf974be86a7"
+      }
+    ],
+    "vxactors": [
+      {
+        "name": "wildlife_vigilance_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 20.766,
+        "log_sha256": "bcbe3468c9b5f244bfe04837bd4d2d9a7358bf81faf541c97a43597743f939b4"
+      },
+      {
+        "name": "creature_expression_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 11.302,
+        "log_sha256": "259ddbab82cb5bc85ceb85387b90d10127659eceedccc43b6e9cf405077ed392"
+      },
+      {
+        "name": "creature_behavior_gameplay_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 11.651,
+        "log_sha256": "4050520da25841fd2885ddaddbc8af59e115acc3b4d0c770684e7b48dbf33e83"
+      },
+      {
+        "name": "creature_animation_continuity_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 11.135,
+        "log_sha256": "5e1b897a81c95d197ce7c30edf54aefaeeb2834ff528d0d630c6c3532b55fd42"
+      },
+      {
+        "name": "living_creature_ai_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 19.996,
+        "log_sha256": "58d660c5c5194f5ccef9708f128c1a10c9857349f0aa929497a64af6ebd3f944"
+      },
+      {
+        "name": "creature_part_articulation_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 8.276,
+        "log_sha256": "2803e1f47f28de8f3914b0ac7dd398b3702a29b41b2203bbe01ac7629a6dac79"
+      },
+      {
+        "name": "wildlife_ai_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 26.735,
+        "log_sha256": "713d174c3ddcff3fc262e816a3c1976eb6ab7ba63942b2694795baf6ed3883aa"
+      }
+    ],
+    "vxworld": [
+      {
+        "name": "resource_visuals_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 8.597,
+        "log_sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740"
+      },
+      {
+        "name": "surface_population_budget_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 4.673,
+        "log_sha256": "0a3e761cc87e5db30485231e061031e7bc73eae3aa89c5b2a8d192ce2067f2a8"
+      },
+      {
+        "name": "wildlife_foraging_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 23.876,
+        "log_sha256": "71fc34a7617d7e2a23ff6685e32d4660181a8e9558bd4df18684b60cb904ec42"
+      },
+      {
+        "name": "wildlife_colony_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 6.164,
+        "log_sha256": "2447622fcc966f4c3417c4037242ab270428b424543a913b85d98b965abe1d49"
+      },
+      {
+        "name": "surface_distance_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 17.947,
+        "log_sha256": "8be61c48701b12560d6d0146872cbfa4687f772d5416dc34a67ac3e51b6291b2"
+      },
+      {
+        "name": "int30_scenery_collision_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.542,
+        "log_sha256": "c39c6c77eef486f51c5846a4af75784f12ed42ce4ee1259be22b421e17eaad05"
+      }
+    ],
+    "vxui": [
+      {
+        "name": "hud_layout_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 41.363,
+        "log_sha256": "3b09c49d1ca67c2d5b3c9e17d70f206267e214debb6adcaac8795e0d3830f304"
+      },
+      {
+        "name": "creature_scan_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 5.071,
+        "log_sha256": "e789c1be282eeb6817cf8ed9820b58250f967c30090f0ff1ebc535feb2bff127"
+      },
+      {
+        "name": "startup_trace_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 2.426,
+        "log_sha256": "ff51b5d6f740d333bdb7e441341656d4cf2c1c01229af889233afe5754e3345e"
+      },
+      {
+        "name": "audio/audio_expansion_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 33.477,
+        "log_sha256": "4d21f0d369c38d6fa1131fd72d24b0a47eec7095da9d8700cefea5034e149beb"
+      },
+      {
+        "name": "creature_eye_expression_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 2.975,
+        "log_sha256": "22b079191ee51a86d5223240ad59c1cee4d58543dd78255e98f50488c5db7385"
+      },
+      {
+        "name": "creature_body_fit_test",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 8.044,
+        "log_sha256": "c1d732c86ca7da34b7dcf3c9822335276fafaaffed9389c45590bad65a5eb1ef"
+      }
+    ]
+  },
+  "focused_to_export_change": "Only local variable rename in core/diagnostics/spherical_campaign_probe.gd (scene to landing_scene) following a parse error in that new check. The corrected probe was run with the exported game.",
+  "package": {
+    "creature": {
+      "marker": "SPHERICAL_CREATURE_PASSED",
+      "passed": true,
+      "seconds": 53.94,
+      "code": 0,
+      "log_sha256": "fc0d22409b61371c224d36c3e3f52f8d82ae287f64c569c1e9ce1556b34e41ce"
+    },
+    "creature_joint_studio_test": {
+      "marker": null,
+      "passed": true,
+      "seconds": 4.37,
+      "code": 0,
+      "log_sha256": "f56e6cae546b351ee3a147e67891a2dcecb7d65ba1b1613c60672431c2115d8f"
+    },
+    "creature_parts_studio_test": {
+      "marker": null,
+      "passed": true,
+      "seconds": 11.51,
+      "code": 0,
+      "log_sha256": "6f61539f73b5c01e1dd60c07fffe4b41e5abfcd5ae82af86b5bd2d456821fcb2"
+    },
+    "creature_studio_test": {
+      "marker": null,
+      "passed": true,
+      "seconds": 5.41,
+      "code": 0,
+      "log_sha256": "14c3194c4c350f022fd0c502991fb1e3e8ce43af5b6c27f6649a768c35109223"
+    },
+    "frontend": {
+      "marker": "FRONTEND_PASSED",
+      "passed": true,
+      "seconds": 93.91,
+      "code": 0,
+      "log_sha256": "3c63ed94c422592b4c7feed94d550a05db829dda7e93ba5da2bcafc15f206e4b"
+    },
+    "menu": {
+      "marker": "MENU_INPUT_PASSED",
+      "passed": true,
+      "seconds": 23.62,
+      "code": 0,
+      "log_sha256": "7e01ac419722e9e20048ed84b54672f2c4eee5bf67559394b54082fee68280bb"
+    },
+    "save_slots_test": {
+      "marker": null,
+      "passed": true,
+      "seconds": 2.12,
+      "code": 0,
+      "log_sha256": "542bc899a354c71471311412f28612bd2951f538488320ed1e4b527602877a40"
+    },
+    "sphere": {
+      "marker": "SPHERICAL_CAMPAIGN_RUNTIME_PASSED",
+      "passed": true,
+      "seconds": 85.8,
+      "code": 0,
+      "log_sha256": "3f0483530856ff9a43877afc3f6b4081002c01ce343393c30f3d16047b7d9533"
+    }
+  },
+  "static_checks": [
+    "project hygiene",
+    "localization catalog (3222 entries)",
+    "work packet references",
+    "git diff --check"
+  ],
+  "observed": {
+    "workshop": "1600x900 + 1280x720, 7 actual captures",
+    "arrival": "seed 15838, new game from main menu, 848 distinct runner frames including 737 during initial terrain streaming, 25 foliage pages and 6392 clumps 18 frames after entry. Includes display of a test-triggered German meal rejection at the bottom.",
+    "limits": "Software OpenGL. Early scene/UI construction up to 384 ms between observations, first live 3D frame 1795 ms on this host. Timing includes concurrent CPU tests. No guarantee of stutter-free rendering on target hardware.",
+    "game_log_sha256": "1658bcc3a4785691806c9d8baac0579738cad2d001bf10448fd7bab328c8b592",
+    "workshop_log_sha256": "4ff6b5ef27ffe588acc78ffc2708e33ff772c6e27c4641ebc53a5b4538e0af97"
+  },
+  "identical_win_linux_pack": true,
+  "windows_exe_sha256": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+  "windows_pck_sha256": "d9de8a9390658d61f044da4f0e8fc341ca005aa3b2781dfe87ed8ffec1cb26a3",
+  "native_windows_tested": false,
+  "full_suite_run_locally": false,
+  "target_pc_acceptance": false
+}
