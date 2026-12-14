@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 611,
+  "revision": 612,
   "paused": false,
   "intake_since_utc": "2026-12-14T16:29:16.473Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T16:52:34.328Z",
+      "updated_at": "2026-12-14T16:59:12.651Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8557,13 +8557,13 @@
         "branch": "feature/kreaturenbau-direkt-20261214",
         "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
         "status": "in_progress",
-        "updated_at": "2026-12-14T16:52:34.328Z",
-        "head_sha": "2f56912531ee9d5c3a69dbb4cabb7af2eb5267c7",
-        "checkpoint": "Editor, Vorschau, Körperprofile und vorhandenen Studio-Test erweitert und als Arbeitsstand gesichert. Einzelproben liefen, der vollständige Nachweis für den veröffentlichten Tree steht noch aus.",
-        "next_step": "Godot 4.6.3, vollständigen Körpervertrag und direkte Verbraucher am gesicherten Tree prüfen. Vergleich mit gleicher Vorlage und echte Werkstattansichten sichern, dann PR an main.",
-        "tree_sha": "184d310d7a706df01b419b46fe385de56bf555a5",
-        "local_commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
-        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --contracts creature_body\npython3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --tests editor_localization_test creature_design_library_test creature_library_ui_test creature_library_favorites_test blueprint_contract_test discovery_journal_test modular_assembly_framework_test\npython3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests creature_expedition_world_test spherical_creature_test creature_expression_test creature_behavior_gameplay_test\npython3 tools/review_creature_studio.py --godot \"$GODOT\" --output ../studioreview"
+        "updated_at": "2026-12-14T16:59:12.651Z",
+        "head_sha": "a817e29a100082211adaba31ef918dc01221dcaf",
+        "checkpoint": "Erste Ansichten und 13 Werkstatt-Renderings sowie Expeditionsrückkehr erfolgreich. Nach Profilvergleich nur Fenns Augenwinkel und -tiefe korrigiert, keine Änderung an alten Entwürfen. Finaler Tree gesichert.",
+        "next_step": "Finalen Tree inklusive aller 27 Fälle aus creature_body, Werkstatt, Spielwelt und neuer Profilaufnahme prüfen und mit Vorheransichten an main liefern.",
+        "tree_sha": "021280b4e8c10454b17eecc4dbbd0c77681e6951",
+        "local_commit": "04e17961eca72b8e3b18c4b96d90f7d74abad743",
+        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests creature_mouth_refresh_test creature_animal_feet_test creature_animation_continuity_test creature_body_contract_test creature_body_fit_test creature_builder_v7_test creature_editor_v7_runtime_test creature_eye_expression_test creature_foot_provider_test creature_hand_provider_test creature_joint_studio_test creature_mouth_provider_test\npython3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests creature_ear_family_test creature_fin_family_test creature_ornament_families_test creature_part_articulation_test creature_part_revisions_test creature_parts_studio_test creature_seat_fit_test creature_snout_family_test creature_studio_test creature_tail_family_test creature_trunk_provider_test creature_v5_smoke_test creature_wing_family_test int30_creature_appearance_test runtime_geometry_batch_test\npython3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests editor_localization_test creature_design_library_test creature_library_ui_test creature_library_favorites_test blueprint_contract_test discovery_journal_test modular_assembly_framework_test\npython3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests creature_expedition_world_test spherical_creature_test creature_expression_test creature_behavior_gameplay_test\npython3 tools/review_creature_studio.py --godot \"$GODOT\" --output ../verifiedStudio"
       }
     }
   ],
@@ -8671,15 +8671,15 @@
       "creature_studio": {
         "id": "CREATURE-STUDIO-02",
         "branch": "feature/kreaturenbau-direkt-20261214",
-        "head": "2f56912531ee9d5c3a69dbb4cabb7af2eb5267c7",
-        "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+        "head": "a817e29a100082211adaba31ef918dc01221dcaf",
+        "tree": "021280b4e8c10454b17eecc4dbbd0c77681e6951",
         "pr": null,
         "status": "in_progress",
-        "next_step": "Godot 4.6.3, vollständigen Körpervertrag und direkte Verbraucher am gesicherten Tree prüfen. Vergleich mit gleicher Vorlage und echte Werkstattansichten sichern, dann PR an main."
+        "next_step": "Finalen Tree inklusive aller 27 Fälle aus creature_body, Werkstatt, Spielwelt und neuer Profilaufnahme prüfen und mit Vorheransichten an main liefern."
       }
     }
   },
-  "updated_at": "2026-12-14T16:52:35.168Z",
+  "updated_at": "2026-12-14T16:59:13.415Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
