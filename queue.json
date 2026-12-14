@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 568,
+  "revision": 569,
   "paused": false,
   "intake_since_utc": "2026-12-14T08:04:49.800Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
       "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
       "pr": 325,
-      "checkpoint": "Sechs Godot-Fälle und Kampagnenvergleich bestanden auf 3d77b448. Aus der Dorfperspektive zu regelmäßige Grasflecken weiter variiert. Letzter Bildvergleich und Folgeprüfungen in Arbeit.",
+      "checkpoint": "Farbenkorrektur aus #325 in #326 enthalten. Die 11 Landschaftsdateien sind gegenüber e7f3dcff unverändert. Teilprüfungen, Vergleichsansichten und gemeinsame CI laufen.",
       "blocker": null,
-      "updated_at": "2026-12-14T08:32:41.500Z",
+      "updated_at": "2026-12-14T08:33:43.962Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Fix für Teilefarben auf #325 prüfen und vor Übergabe in #326 einbeziehen.",
+      "next_step": "Prüfungen beider getrennt geprüfter Stände und des gemeinsamen Merge-Standes nachführen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8122,8 +8122,8 @@
         "acceptance": "Vergleichbare Spielszenen, lesbare Figuren und Wege, gezielte Prüfungen.",
         "scope": "Feiner Voxelmaßstab in Bewuchs, Baumkronen und Bodenübergängen. HUD und Spiellogik erhalten.",
         "branch": "feature/m8-landschaft-20261214",
-        "basis_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
-        "head_sha": "e7f3dcff06513e5ddba28d47bbba960a3de092ea",
+        "basis_sha": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+        "head_sha": "2ef6ef761baafff6e52af374b4a29e29a7893872",
         "integration_dependencies": [
           321,
           322,
@@ -8132,20 +8132,22 @@
           325
         ],
         "status": "in_progress",
-        "checkpoint": "Sechs Godot-Fälle und Kampagnenvergleich bestanden auf 3d77b448. Aus der Dorfperspektive zu regelmäßige Grasflecken weiter variiert. Letzter Bildvergleich und Folgeprüfungen in Arbeit.",
-        "updated_at": "2026-12-14T08:28:48.915Z",
-        "tree_sha": "818f548f29ec971cbebcf2751c05b71b2aa15099",
+        "checkpoint": "Farbenkorrektur aus #325 in #326 enthalten. Die 11 Landschaftsdateien sind gegenüber e7f3dcff unverändert. Teilprüfungen, Vergleichsansichten und gemeinsame CI laufen.",
+        "updated_at": "2026-12-14T08:33:43.962Z",
+        "tree_sha": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
         "validation_command": "python3 tools/validate_godot.py --skip-main --tests resource_visuals_test village_navigation_budget_test living_surface_materials_test water_flow_visual_test world_motion_visual_test surface_population_budget_test",
         "next_step": "Godot-Fälle und Kampagnenvergleich prüfen, PR und CI nachführen.",
         "pr": 326,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/326",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244438838",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244439115",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244438842",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244438731"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263405",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263358",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263640",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49245263474"
         ],
-        "checks_observed_at": "2026-12-14T08:28:41.660Z"
+        "checks_observed_at": "2026-12-14T08:33:43.508Z",
+        "comparison_basis": "bd4967d84d29b5bd127d155195296183aa6911c2",
+        "comparison_head": "e7f3dcff06513e5ddba28d47bbba960a3de092ea"
       }
     }
   ],
@@ -8201,7 +8203,7 @@
     "resume_on_new_request": true,
     "owner": "land-20261214-htu88rmd",
     "last_handoff_at": "2026-12-14T07:58:24.646Z",
-    "updated_at": "2026-12-14T08:32:41.500Z",
+    "updated_at": "2026-12-14T08:33:43.962Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8405,7 +8407,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T08:32:41.500Z",
+  "updated_at": "2026-12-14T08:33:43.962Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
