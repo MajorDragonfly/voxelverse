@@ -2,6 +2,12 @@ extends RefCounted
 ## Translation belongs here; faction names and command parameters remain literal.
 const Text = preload("res://core/localization/ui_text.gd")
 const RESULT_KEYS := {
+	"neighbor.council_allied": "COUNCIL_ALLIED",
+	"neighbor.council_required": "COUNCIL_REQUIRED",
+	"neighbor.council_stock": "COUNCIL_STOCK",
+	"neighbor.council_started": "COUNCIL_STARTED",
+	"neighbor.council_completed": "COUNCIL_COMPLETED",
+	"neighbor.council_stopped": "COUNCIL_STOPPED",
 	"neighbor.market_exists": "NEIGHBOR_MARKET_EXISTS",
 	"neighbor.market_required": "NEIGHBOR_MARKET_REQUIRED",
 	"neighbor.market_signed": "NEIGHBOR_MARKET_SIGNED",

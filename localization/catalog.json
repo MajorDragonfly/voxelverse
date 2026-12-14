@@ -1475,6 +1475,216 @@
       "en": "The market is open. You can now trade both ways."
     },
     {
+      "key": "COUNCIL_OPEN",
+      "de": "Flussrat einberufen",
+      "en": "Convene river council"
+    },
+    {
+      "key": "COUNCIL_TITLE",
+      "de": "Flussrat",
+      "en": "River council"
+    },
+    {
+      "key": "COUNCIL_PACT",
+      "de": "Marktpakt",
+      "en": "Market pact"
+    },
+    {
+      "key": "COUNCIL_UNION",
+      "de": "Flussbund",
+      "en": "River alliance"
+    },
+    {
+      "key": "COUNCIL_JOIN",
+      "de": "Flussbund schließen",
+      "en": "Form river alliance"
+    },
+    {
+      "key": "COUNCIL_PROOF",
+      "de": "Schließe für jede Ware einen Auftrag ab. Sobald beide Siegel da sind, könnt ihr euch verbünden.",
+      "en": "Complete one order for each resource. Earn both seals to form an alliance."
+    },
+    {
+      "key": "COUNCIL_REWARD",
+      "de": "Der Uferbund bietet drei Reisen pro Auftrag an und gibt bei Bedarf seine letzte Einheit ab.",
+      "en": "The Uferbund offers three trips per order and will trade its last unit if needed."
+    },
+    {
+      "key": "COUNCIL_FOOD",
+      "de": "Nahrung holen",
+      "en": "Bring food"
+    },
+    {
+      "key": "COUNCIL_WOOD",
+      "de": "Holz holen",
+      "en": "Bring wood"
+    },
+    {
+      "key": "COUNCIL_JOURNEY",
+      "de": "Auftrag planen",
+      "en": "Plan an order"
+    },
+    {
+      "key": "COUNCIL_COUNT",
+      "de": "Reisen",
+      "en": "Trips"
+    },
+    {
+      "key": "COUNCIL_COURIER",
+      "de": "Bote",
+      "en": "Courier"
+    },
+    {
+      "key": "COUNCIL_EMPTY",
+      "de": "Lass einen freien Bewohner zu Hause warten.",
+      "en": "Have a free resident wait at home."
+    },
+    {
+      "key": "COUNCIL_LOCAL",
+      "de": "Dein Dorf",
+      "en": "Your village"
+    },
+    {
+      "key": "COUNCIL_FLOOR",
+      "de": "Pro Reise eine Einheit gegen eine. Beide Seiten behalten eine Einheit in Reserve.",
+      "en": "One unit for one per trip. Both sides keep one unit in reserve."
+    },
+    {
+      "key": "COUNCIL_HOME_ONLY",
+      "de": "Pro Reise eine Einheit gegen eine. Dein Dorf behält eine Einheit in Reserve.",
+      "en": "One unit for one per trip. Your village keeps one unit in reserve."
+    },
+    {
+      "key": "COUNCIL_SEND",
+      "de": "Auftrag erteilen",
+      "en": "Send courier"
+    },
+    {
+      "key": "COUNCIL_PROGRESS",
+      "de": "{done} von {amount} Lieferungen zu Hause",
+      "en": "{done} of {amount} deliveries home"
+    },
+    {
+      "key": "COUNCIL_RECALL",
+      "de": "Auftrag beenden und Boten zurückrufen",
+      "en": "End order and recall courier"
+    },
+    {
+      "key": "COUNCIL_RETURN",
+      "de": "Der Bote bringt die Ladung nach Hause. Danach endet der Auftrag.",
+      "en": "The courier is bringing the cargo home. The order ends upon arrival."
+    },
+    {
+      "key": "COUNCIL_SINGLE",
+      "de": "Einzelreise",
+      "en": "Single trip"
+    },
+    {
+      "key": "COUNCIL_STOCK",
+      "de": "Für diesen Auftrag fehlen Vorräte oder Lagerplatz. Prüfe auch die Reserve.",
+      "en": "Insufficient goods or storage. Check the reserve for this order."
+    },
+    {
+      "key": "COUNCIL_STARTED",
+      "de": "Der Bote ist zur ersten Lieferung aufgebrochen.",
+      "en": "The courier has left on the first trip."
+    },
+    {
+      "key": "COUNCIL_COMPLETED",
+      "de": "Alle Lieferungen sind eingetroffen.",
+      "en": "All deliveries have arrived."
+    },
+    {
+      "key": "COUNCIL_STOPPED",
+      "de": "Der Auftrag ist beendet. Die Ladung ist wieder im Dorf.",
+      "en": "Order stopped. The cargo is back in the village."
+    },
+    {
+      "key": "COUNCIL_REQUIRED",
+      "de": "Für den Flussbund brauchst du beide Siegel.",
+      "en": "You need both seals to form the river alliance."
+    },
+    {
+      "key": "COUNCIL_ALLIED",
+      "de": "Flussbund geschlossen. Du kannst jetzt bis zu drei Reisen vereinbaren.",
+      "en": "Alliance formed. You can now agree on up to three trips."
+    },
+    {
+      "key": "COUNCIL_SEAL",
+      "de": "{item} · {state}",
+      "en": "{item} · {state}"
+    },
+    {
+      "key": "COUNCIL_EARNED",
+      "de": "besiegelt",
+      "en": "sealed"
+    },
+    {
+      "key": "COUNCIL_MISSING",
+      "de": "offen",
+      "en": "pending"
+    },
+    {
+      "key": "COUNCIL_SENT",
+      "de": "Unterwegs mit {item}",
+      "en": "Carrying {item}"
+    },
+    {
+      "key": "COUNCIL_PREDICT",
+      "de": "Bei Abschluss",
+      "en": "On completion"
+    },
+    {
+      "key": "COUNCIL_FIND",
+      "de": "Boten zeigen",
+      "en": "Locate courier"
+    },
+    {
+      "key": "COUNCIL_ROUTE",
+      "de": "{name} · Reise {current}/{amount}",
+      "en": "{name} · Trip {current}/{amount}"
+    },
+    {
+      "key": "COUNCIL_GOODS",
+      "de": "{count} × {offer} gegen {count} × {purchase}",
+      "en": "{count} × {offer} for {count} × {purchase}"
+    },
+    {
+      "key": "COUNCIL_SHIP",
+      "de": "Auftrag ansehen",
+      "en": "View order"
+    },
+    {
+      "key": "COUNCIL_INVENTORY",
+      "de": "Dein Dorf kann nichts abgeben, ohne die letzte Einheit zu verbrauchen.",
+      "en": "Your village needs to keep the last unit."
+    },
+    {
+      "key": "COUNCIL_SCARCE",
+      "de": "Der Uferbund behält seine letzte Einheit. Tausche zuerst in die andere Richtung.",
+      "en": "The Uferbund keeps its last unit. Trade the other way first."
+    },
+    {
+      "key": "COUNCIL_RACK_EMPTY",
+      "de": "Beim Uferbund ist diese Ware ausverkauft. Tausche zuerst in die andere Richtung.",
+      "en": "The Uferbund is out of this resource. Trade the other way first."
+    },
+    {
+      "key": "COUNCIL_FULL",
+      "de": "Für diese Ware ist kein Lagerplatz frei. Unterwegs befindliche Lieferungen zählen mit.",
+      "en": "No storage space remains for this resource. Incoming deliveries count towards capacity."
+    },
+    {
+      "key": "COUNCIL_PACT_READY",
+      "de": "Beide Siegel sind da. Im Flussrat kannst du jetzt den Bund schließen.",
+      "en": "You have both seals. You can now form an alliance in the river council."
+    },
+    {
+      "key": "COUNCIL_ACTIVE",
+      "de": "Im Flussbund sind bis zu drei Reisen pro Auftrag möglich.",
+      "en": "The river alliance allows up to three trips per order."
+    },
+    {
       "key": "NEIGHBOR_MARKET_ACTIVE",
       "de": "Marktpakt geschlossen · Beide Tauschrichtungen sind offen.",
       "en": "Market pact signed · Trade is open both ways."

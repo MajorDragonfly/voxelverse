@@ -173,8 +173,8 @@ static func progress(data: Dictionary) -> Dictionary:
 		"received": aid["received"].duplicate(true), "required": COST.duplicate(true),
 		"contributors": aid["carriers"].size(),
 		"shelter_percent": roundi(float(aid["build_seconds"]) / BUILD_SECONDS * 100),
-		"market": market_progress(data),
-		"trade": {"food": int(data.stock.food), "wood": int(data.stock.wood), "leg": str(data.get("barter", {}).get("leg", "idle")), "exchanges": int(data.get("barter", {}).get("exchanges", 0)) + int(data.get("barter", {}).get("market", {}).get("exchanges", 0)),
+		"market": market_progress(data), "council": Barter.Council.facts(data.get("barter", {})),
+		"trade": {"food": int(data.stock.food), "wood": int(data.stock.wood), "leg": str(data.get("barter", {}).get("leg", "idle")), "exchanges": int(data.get("barter", {}).get("food_home", 0)) + int(data.get("barter", {}).get("market", {}).get("wood_home", 0)),
 			"reverse": Barter.reverse(data.get("barter", {})), "active": Barter.active(data)}}
 
 static func market_progress(data: Dictionary) -> Dictionary:
@@ -189,6 +189,19 @@ static func sign_market_result(data: Dictionary, village: Dictionary, campaign: 
 	if has_unsupported_contract(data) or not validate(data, village, campaign).is_empty():
 		return result(false, "neighbor.trade_invalid")
 	return Barter.sign_market(data, village)
+
+static func council_result(data: Dictionary, village: Dictionary, campaign: Dictionary, phase: int, selected: Array, action: String, trips: int = 0) -> Dictionary:
+	if phase != 2 or village.get("faction_id") != campaign.get("player_faction_id") or village.get("species_id") != campaign.get("player_species_id"):
+		return result(false, "neighbor.unavailable")
+	if has_unsupported_contract(data) or not validate(data, village, campaign).is_empty(): return result(false, "neighbor.trade_invalid")
+	if not Barter.signed(data): return result(false, "neighbor.market_required")
+	if Barter.active(data): return result(false, "neighbor.trade_busy")
+	if action == "ally":
+		if trips != 0 or not Barter.Council.ready(data.barter) or Barter.Council.allied(data.barter): return result(false, "neighbor.council_required")
+		data.barter.market.council.allied = true
+		return result(true, "neighbor.council_allied")
+	if action not in ["food", "wood"]: return result(false, "neighbor.trade_invalid")
+	return Barter.send_contract(data, village, selected, action == "wood", trips)
 
 static func begin_trade_result(data: Dictionary, village: Dictionary, selected: Array, buy_wood: bool = false) -> Dictionary:
 	if has_unsupported_contract(data): return result(false, "neighbor.trade_invalid")

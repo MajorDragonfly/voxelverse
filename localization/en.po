@@ -883,6 +883,132 @@ msgstr "Sign market pact"
 msgid "NEIGHBOR_MARKET_SIGNED"
 msgstr "The market is open. You can now trade both ways."
 
+msgid "COUNCIL_OPEN"
+msgstr "Convene river council"
+
+msgid "COUNCIL_TITLE"
+msgstr "River council"
+
+msgid "COUNCIL_PACT"
+msgstr "Market pact"
+
+msgid "COUNCIL_UNION"
+msgstr "River alliance"
+
+msgid "COUNCIL_JOIN"
+msgstr "Form river alliance"
+
+msgid "COUNCIL_PROOF"
+msgstr "Complete one order for each resource. Earn both seals to form an alliance."
+
+msgid "COUNCIL_REWARD"
+msgstr "The Uferbund offers three trips per order and will trade its last unit if needed."
+
+msgid "COUNCIL_FOOD"
+msgstr "Bring food"
+
+msgid "COUNCIL_WOOD"
+msgstr "Bring wood"
+
+msgid "COUNCIL_JOURNEY"
+msgstr "Plan an order"
+
+msgid "COUNCIL_COUNT"
+msgstr "Trips"
+
+msgid "COUNCIL_COURIER"
+msgstr "Courier"
+
+msgid "COUNCIL_EMPTY"
+msgstr "Have a free resident wait at home."
+
+msgid "COUNCIL_LOCAL"
+msgstr "Your village"
+
+msgid "COUNCIL_FLOOR"
+msgstr "One unit for one per trip. Both sides keep one unit in reserve."
+
+msgid "COUNCIL_HOME_ONLY"
+msgstr "One unit for one per trip. Your village keeps one unit in reserve."
+
+msgid "COUNCIL_SEND"
+msgstr "Send courier"
+
+msgid "COUNCIL_PROGRESS"
+msgstr "{done} of {amount} deliveries home"
+
+msgid "COUNCIL_RECALL"
+msgstr "End order and recall courier"
+
+msgid "COUNCIL_RETURN"
+msgstr "The courier is bringing the cargo home. The order ends upon arrival."
+
+msgid "COUNCIL_SINGLE"
+msgstr "Single trip"
+
+msgid "COUNCIL_STOCK"
+msgstr "Insufficient goods or storage. Check the reserve for this order."
+
+msgid "COUNCIL_STARTED"
+msgstr "The courier has left on the first trip."
+
+msgid "COUNCIL_COMPLETED"
+msgstr "All deliveries have arrived."
+
+msgid "COUNCIL_STOPPED"
+msgstr "Order stopped. The cargo is back in the village."
+
+msgid "COUNCIL_REQUIRED"
+msgstr "You need both seals to form the river alliance."
+
+msgid "COUNCIL_ALLIED"
+msgstr "Alliance formed. You can now agree on up to three trips."
+
+msgid "COUNCIL_SEAL"
+msgstr "{item} · {state}"
+
+msgid "COUNCIL_EARNED"
+msgstr "sealed"
+
+msgid "COUNCIL_MISSING"
+msgstr "pending"
+
+msgid "COUNCIL_SENT"
+msgstr "Carrying {item}"
+
+msgid "COUNCIL_PREDICT"
+msgstr "On completion"
+
+msgid "COUNCIL_FIND"
+msgstr "Locate courier"
+
+msgid "COUNCIL_ROUTE"
+msgstr "{name} · Trip {current}/{amount}"
+
+msgid "COUNCIL_GOODS"
+msgstr "{count} × {offer} for {count} × {purchase}"
+
+msgid "COUNCIL_SHIP"
+msgstr "View order"
+
+msgid "COUNCIL_INVENTORY"
+msgstr "Your village needs to keep the last unit."
+
+msgid "COUNCIL_SCARCE"
+msgstr "The Uferbund keeps its last unit. Trade the other way first."
+
+msgid "COUNCIL_RACK_EMPTY"
+msgstr "The Uferbund is out of this resource. Trade the other way first."
+
+msgid "COUNCIL_FULL"
+msgstr "No storage space remains for this resource. Incoming deliveries count towards capacity."
+
+msgid "COUNCIL_PACT_READY"
+msgstr "You have both seals. You can now form an alliance in the river council."
+
+msgid "COUNCIL_ACTIVE"
+msgstr "The river alliance allows up to three trips per order."
+
 msgid "NEIGHBOR_MARKET_ACTIVE"
 msgstr "Market pact signed · Trade is open both ways."
 

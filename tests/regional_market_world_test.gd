@@ -37,7 +37,7 @@ func _wait_for_village(confirming: bool) -> bool:
 	_expect(false, "Timed out waiting for the market village")
 	return false
 
-func _first_market() -> void:
+func _prepare_market() -> void:
 	_expect(Playtest.start(flow), "Sphere village could not start")
 	if not await _wait_for_village(true): return
 	saves.autosave_enabled = false
@@ -88,6 +88,14 @@ func _first_market() -> void:
 	if not failures.is_empty(): return
 	tribe.panel.refresh()
 	_expect(page.market_button.visible and not page.wood_button.visible, "Signed actions appeared before confirming")
+
+func _first_market() -> void:
+	await _prepare_market()
+	if not failures.is_empty(): return
+	var campaign: Dictionary = state.campaign.data
+	var village: Dictionary = tribe.village()
+	var page: Node = tribe.panel._neighbors
+	var courier: String = village.members[1].id
 	var before: Dictionary = tribe.neighbors.data().duplicate(true)
 	var path: String = saves.save_path
 	var disk := FileAccess.get_file_as_string(path)
