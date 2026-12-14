@@ -161,6 +161,12 @@ func _check_streets(scene: Node3D, nav: RefCounted) -> void:
 	var meadow := preload("res://world/surface/visuals/home_meadow.gd").new()
 	scene.add_child(meadow)
 	meadow._setup()
+	var outlines := {}
+	for index in meadow.SHRUB:
+		var turf: Mesh = meadow._groups[index].mesh
+		outlines[turf.get_aabb().size] = true
+		_expect(turf.surface_get_array_len(0) < 720, "Home grass exceeds the wild mesh budget.")
+	_expect(outlines.size() == 3, "The village repeats a single silhouette.")
 	meadow._roots.assign([Transform3D(Basis.IDENTITY, Vector3(-6, 100, 7)), Transform3D(Basis.IDENTITY, Vector3(5, 100, 3))])
 	meadow._slots.assign([Vector2i(0, 0), Vector2i(1, 0)])
 	meadow.street_cover(streets, true)

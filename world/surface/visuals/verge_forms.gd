@@ -13,6 +13,20 @@ const SEDGE := [
 	[0, 1, 2, 0, 3, 4, 1],
 	[0, 0, 0, 0, 1, 2, 0],
 ]
+const FAN := [
+	[0, 0, 2, 0, 1],
+	[0, 2, 5, 3, 0],
+	[2, 3, 4, 2, 1],
+	[0, 0, 2, 0, 0],
+	[0, 2, 0, 0, 0],
+]
+const DRIFT := [
+	[0, 1, 0, 2, 0, 0, 0, 0, 0],
+	[1, 3, 2, 4, 2, 0, 1, 0, 0],
+	[0, 2, 0, 2, 3, 1, 4, 2, 1],
+	[0, 0, 0, 0, 0, 2, 1, 0, 0],
+]
+const TURFS := [SEDGE, FAN, DRIFT]
 const EDGES := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 var _tool: SurfaceTool
 
@@ -32,16 +46,18 @@ func build(kind: int) -> ArrayMesh:
 
 # Shared with the home meadow. A single top per stalk, with sides only
 # above its neighbour. The short, shaded roots flex with the existing wind.
-static func sward(tool: SurfaceTool, span: float = 0.122) -> void:
+static func sward(tool: SurfaceTool, span: float = 0.122, shape: Array = SEDGE) -> void:
 	tool.set_uv(Vector2.ZERO)
 	var half := span * 0.5
-	for z in SEDGE.size():
-		for x: int in SEDGE[z].size():
-			var level: int = SEDGE[z][x]
+	var center := Vector3((shape[0].size() - 1) * half, 0, (shape.size() - 1) * half)
+	var rise := span * 0.135
+	for z in shape.size():
+		for x: int in shape[z].size():
+			var level: int = shape[z][x]
 			if level == 0: continue
-			var top := Vector3((x - 3) * span, level * span * 0.21, (z - 2) * span)
-			var sun := Color("34541e").lerp(Color("739330"), level * 0.16 + ((x + 3*z) % 4) * 0.056)
-			var shade := Color("1b3821").lerp(sun, 0.22)
+			var top := Vector3(x * span, level * rise, z * span) - center
+			var sun := Color("55722b").lerp(Color("8daa43"), level * 0.16 + ((x + 3*z) % 4) * 0.056)
+			var shade := Color("334d28").lerp(sun, 0.25)
 			var a := Vector3(half, 0, half)
 			var b := Vector3(half, 0, -half)
 			tool.set_normal(V)
@@ -51,23 +67,23 @@ static func sward(tool: SurfaceTool, span: float = 0.122) -> void:
 			for edge: Vector2i in EDGES:
 				var cell := Vector2i(x, z) + edge
 				var low := 0
-				if cell.y >= 0 and cell.y < SEDGE.size() and cell.x >= 0 and cell.x < SEDGE[cell.y].size():
-					low = SEDGE[cell.y][cell.x]
+				if cell.y >= 0 and cell.y < shape.size() and cell.x >= 0 and cell.x < shape[cell.y].size():
+					low = shape[cell.y][cell.x]
 				if low >= level: continue
 				var side := Vector3(edge.x, 0, edge.y)
 				var tangent := side.cross(V) * half
 				var lip := top + side * half
-				var foot := Vector3(lip.x, low * span * 0.21 if low else -0.035, lip.z)
+				var foot := Vector3(lip.x, low * rise if low else -0.035, lip.z)
 				tool.set_normal((side + V * 0.72).normalized())
 				for point: Vector3 in [lip-tangent, foot-tangent, foot+tangent, lip-tangent, foot+tangent, lip+tangent]:
 					tool.set_color(shade if point.y < lip.y else sun.darkened(0.13))
 					tool.add_vertex(point)
 			# Short, square-ended blades above the connected sod. Stagger
 			# the two planes so they read as leaves from the side and above.
-			var lift: float = span * (0.32 + level * 0.16 + ((3*x + z) % 5) * 0.11)
-			var tip := sun.lerp(Color("9cab40"), 0.33)
+			var lift: float = span * (0.42 + level * 0.21 + ((3*x + z) % 5) * 0.12)
+			var tip := sun.lerp(Color("c2d25d"), 0.38)
 			for axis: Vector3 in [Vector3.RIGHT, Vector3.BACK]:
-				var across := axis * span * 0.21
+				var across := axis * span * 0.17
 				var outward := V.cross(axis) * (-1.0 if (x + z) % 2 else 1.0)
 				var root := top + outward * span * 0.14 - V * 0.01
 				var end: Vector3 = root + outward * span * 0.30 + V * lift
@@ -95,7 +111,14 @@ static func _copse() -> ArrayMesh:
 					cells[crown + Vector3i.UP] = Color("547526") if z else Color("688629")
 		cells[root + Vector3i.UP * 2] = Color("7c932e")
 		cells[root + Vector3i(0, 2, -1)] = Color("668324")
-	return Voxels.build(cells, size)
+	# Tilt only the vertical leaf normals a little towards the sky so
+	# a small bush still has readable faces against a larger tree's shade.
+	var arrays := Voxels.surface_data(cells, size)
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for i in normals.size():
+		if normals[i].y == 0.0: normals[i] = (normals[i] + V * 0.43).normalized()
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	return Voxels.materialize(arrays)
 
 func _corner(point: Vector3, normal: Vector3, tint: Color, marker: float = 0.0) -> void:
 	_tool.set_normal(normal)

@@ -84,7 +84,7 @@ vec3 planet_surface_color(vec2 atlas_uv, vec3 surface_position) {
 		float tip = (slot == 0.0 || slot == 21.0) ? 0.87 : (slot == 1.0 || slot == 20.0) ? 0.48 : 0.12;
 		float green = smoothstep(0.008, 0.085, color.g - max(color.r, color.b));
 		float warmth = clamp(tip + spray * 0.42 + fleck * 0.16, 0.0, 1.0) * green * foliage_pigment_strength;
-		color += vec3(color.g * 0.45, color.g * 0.17, -color.b * 0.51) * warmth;
+		color += vec3(color.g * 0.35, color.g * 0.11, -color.b * 0.47) * warmth;
 		grain = (spray * 0.29 + fleck * 0.16) * foliage_pigment_strength;
 	} else if (slot >= 12.0 && slot <= 14.0) {
 		grain = planet_cell_grain(surface_position, vec3(3.0, 6.0, 3.0)) * 0.18;

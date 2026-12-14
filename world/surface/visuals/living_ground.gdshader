@@ -108,11 +108,11 @@ void fragment() {
 	float meadow = top * max(leafy, grass * 0.82) * (1.0 - snow);
 	// Small, broken edges on the broad pools of colour. Restrict the
 	// warm moss palette to green worlds, preserving violet, gold etc.
-	float green = smoothstep(0.015, 0.115, COLOR.g - max(COLOR.r, COLOR.b));
-	vec3 cool = COLOR.rgb * vec3(0.53, 0.75, 0.70) + vec3(0.0, 0.012, 0.015);
-	vec3 light = COLOR.rgb * vec3(0.98, 0.93, 0.52) + vec3(0.04, 0.02, 0.0);
+	float green = smoothstep(0.0, 0.085, COLOR.g - max(COLOR.r, COLOR.b));
+	vec3 cool = COLOR.rgb * vec3(0.48, 0.72, 0.63) + vec3(0.0, 0.01, 0.015);
+	vec3 light = COLOR.rgb * vec3(0.81, 0.89, 0.48) + vec3(0.021, 0.02, 0.0);
 	float tint = smoothstep(0.16, 0.88, 0.50 + patch * 0.55 + mid * 0.10 + fine * 0.055);
-	base = mix(base, vertex_pigment(mix(cool, light, tint)), meadow * green);
+	base = mix(base, vertex_pigment(mix(cool, light, tint)), max(meadow, green * top * (1.0 - snow)) * green);
 	float grain = fine * (grass * 0.04 + dry * 0.055 + sand * 0.045 + rock * 0.07 + snow * 0.025);
 	grain += mid * (grass * 0.035 + dry * 0.05 + sand * 0.035 + rock * 0.05 + snow * 0.025);
 	grain += patch * (grass * 0.115 + dry * 0.09 + sand * 0.085 + rock * 0.085 + snow * 0.035);

@@ -9,8 +9,8 @@ const PATCHES := 520
 const PER_TICK := 24
 const RADIUS := 19.0
 const FLOWERS := [Color("ffba35"), Color("fff7da"), Color("b190ff"), Color("ff7754")]
-const SHRUB := 1
-const FIRST_FLOWER := 2
+const SHRUB := 3 # After the three turf outlines.
+const FIRST_FLOWER := SHRUB + 1
 var walker: CharacterBody3D
 var _material := ShaderMaterial.new()
 var _groups: Array[MultiMesh] = []
@@ -109,7 +109,7 @@ func _setup() -> void:
 		var bounds := group.mesh.get_aabb()
 		var extent := bounds.position.abs().max(bounds.end.abs())
 		_radii.append(Vector2(extent.x, extent.z).length())
-		group.instance_count = PATCHES if variety == 0 else PATCHES / 4
+		group.instance_count = PATCHES / 2 if variety < SHRUB else PATCHES / 4
 		group.visible_instance_count = 0
 		var visual := MultiMeshInstance3D.new()
 		visual.multimesh = group
@@ -142,7 +142,7 @@ func _place(world: PhysicsDirectSpaceState3D, index: int) -> void:
 	# flowers in colonies and keep taller cover outside the village core.
 	var growth := Scatter.drift([pos.x, pos.y, pos.z])
 	var roll := rng.randf()
-	var variety := 0
+	var variety := index % SHRUB
 	if radius > 11.0 and growth > 0.51 and roll < 0.32:
 		variety = SHRUB
 	elif roll < 0.032 + 0.24 * smoothstep(0.42, 0.92, growth):
@@ -151,8 +151,10 @@ func _place(world: PhysicsDirectSpaceState3D, index: int) -> void:
 	var slot: int = group.visible_instance_count
 	if slot >= group.instance_count: return
 	var scale_value := rng.randf_range(0.79, 1.18)
-	if variety == 0: scale_value *= lerpf(0.82, 1.6, growth)
+	if variety < SHRUB: scale_value *= lerpf(0.86, 1.72, growth)
 	var pose := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * scale_value)
+	if variety <= SHRUB:
+		pose = pose.scaled_local(Vector3(1.0, rng.randf_range(0.58, 1.06), rng.randf_range(0.73, 1.0)))
 	_roots.append(Transform3D(pose, pos))
 	_slots.append(Vector2i(variety, slot))
 	group.set_instance_transform(slot, _roots[-1])
@@ -161,10 +163,13 @@ func _place(world: PhysicsDirectSpaceState3D, index: int) -> void:
 	group.visible_instance_count = slot + 1
 
 static func _clump(variety: int) -> ArrayMesh:
-	if variety == 0: return Forms.new().build(Scatter.Form.GRASS)
 	if variety == SHRUB: return Forms.new().build(Scatter.Form.COPSE)
 	var mesh := SurfaceTool.new()
 	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if variety < SHRUB:
+		Forms.sward(mesh, 0.126, Forms.TURFS[variety])
+		mesh.index()
+		return mesh.commit()
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE
 	var unit := box.get_mesh_arrays()
