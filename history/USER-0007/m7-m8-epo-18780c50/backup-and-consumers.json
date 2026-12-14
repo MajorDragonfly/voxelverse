@@ -1,0 +1,116 @@
+{
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "source": {
+    "available": true,
+    "commit": "3605f13f69619353ba184a306993693c98b1913d",
+    "tree": "4e3d302cff8989424ead326f0e703f7591badd5c",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "08ce6d716123cdbe8977619e30d67d33703d43fe8afd72314774a09090d2b946",
+    "source_sha256": "8af2583a154e0d3cf796c8bcaef94bec1146a9add51fb71135b59f19e99da786",
+    "complete": true,
+    "file_count": 10221,
+    "bytes": 923225436,
+    "bytes_hashed": 923225436,
+    "seconds": 3.2765
+  },
+  "passed": true,
+  "selected_tests": [
+    "epoch_research_test",
+    "save_schema10_layout_test",
+    "far_simulation_test",
+    "village_work_observation_test",
+    "village_work_snapshot_test",
+    "tribal_neighbors_contract_test",
+    "tribal_economy_current_schema_test",
+    "equipment_workbench_test",
+    "neighbor_localization_test"
+  ],
+  "checks": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "kind": "source_contract",
+      "seconds": 0.215,
+      "exit_code": 0
+    },
+    {
+      "name": "epoch_research_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 9.547,
+      "exit_code": 0
+    },
+    {
+      "name": "save_schema10_layout_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 3.33,
+      "exit_code": 0
+    },
+    {
+      "name": "far_simulation_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 6.293,
+      "exit_code": 0
+    },
+    {
+      "name": "village_work_observation_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 3.278,
+      "exit_code": 0
+    },
+    {
+      "name": "village_work_snapshot_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 6.746,
+      "exit_code": 0
+    },
+    {
+      "name": "tribal_neighbors_contract_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 3.128,
+      "exit_code": 0
+    },
+    {
+      "name": "tribal_economy_current_schema_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 3.237,
+      "exit_code": 0
+    },
+    {
+      "name": "equipment_workbench_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 5.8,
+      "exit_code": 0
+    },
+    {
+      "name": "neighbor_localization_test",
+      "passed": true,
+      "kind": "headless_godot",
+      "seconds": 5.393,
+      "exit_code": 0
+    },
+    {
+      "name": "source_integrity",
+      "passed": true,
+      "kind": "source_provenance",
+      "status": "stable",
+      "reusable_source": true
+    }
+  ],
+  "command": "python3 -u tools/validate_godot.py --godot <Godot 4.6.3> --skip-import --skip-main --output <isolated> --tests epoch_research_test save_schema10_layout_test far_simulation_test village_work_observation_test village_work_snapshot_test tribal_neighbors_contract_test tribal_economy_current_schema_test equipment_workbench_test neighbor_localization_test",
+  "backups": {
+    "total_passed": 39,
+    "command": "GODOT_BINARY=<4.6.3> PLACE_BACKUP_PROJECT=$PWD python3 -m unittest discover -s tests/tooling -p 'region_backup*test.py' -v",
+    "result": "38 successful, pinned Atlas test run separately",
+    "atlas_pin": "57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+    "atlas_command": "GODOT_BINARY=<4.6.3> ATLAS_BACKUP_PROJECT=<pinned> PYTHONPATH=$PWD/tests/tooling python3 -m unittest region_backup_test.GodotAtlasBackupTest -v",
+    "pinned_passed": 1
+  }
+}
