@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 547,
+  "revision": 548,
   "paused": false,
   "intake_since_utc": "2026-12-14T06:03:57.722Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 323,
       "checkpoint": "Flussregion #320 auf main 0489bb2a übernommen. Flussrat #321, Bauwerkstatt #322 und Epochenpfad #323 bauen aufeinander auf. #323 auf ee1e422c verbindet Stamm, gemeinsame Antike/Mittelalter und Einstieg in die Neuzeit mit zwei bestätigten Übergängen und dauerhaftem Industrieschwerpunkt. In der Testreihe 28 verschiedene Godot-Fälle und 39 Backup-Fälle bestanden. Acht gezielte Godot-Fälle und der Klickpfad in der Kugelwelt auf dem letzten Stand erfolgreich. Vollständige CI und Referenz-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T06:03:59.813Z",
+      "updated_at": "2026-12-14T06:04:09.077Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8065,9 +8065,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "epo-weiter-20261214-fo435ct0z6",
+    "owner": null,
     "last_handoff_at": "2026-12-14T06:03:59.813Z",
-    "updated_at": "2026-12-14T06:03:59.813Z",
+    "updated_at": "2026-12-14T06:04:09.077Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8218,10 +8218,11 @@
       },
       "workshop_integration": "https://github.com/MajorDragonfly/voxelverse/blob/1a5241de156e38b937d4ef50b46623e7e00b3f1a/history/USER-0007/m7-bau-b21d329f/integration.json",
       "research_view": "https://github.com/MajorDragonfly/voxelverse/blob/1a5241de156e38b937d4ef50b46623e7e00b3f1a/history/USER-0007/m7-m8-epo-18780c50/06-Forschung-in-der-Welt.png",
-      "notes": "Der zusätzliche Workflow Project live status meldet für das PR-Zielereignis startup_failure. Der Bot hat #137 per Folgeereignis aktualisiert. Keines der vier Gates wird hierdurch ersetzt. Native Auto-Merge-Funktion im Repo deaktiviert."
+      "notes": "Der zusätzliche Workflow Project live status meldet für das PR-Zielereignis startup_failure. Der Bot hat #137 per Folgeereignis aktualisiert. Keines der vier Gates wird hierdurch ersetzt. Native Auto-Merge-Funktion im Repo deaktiviert.",
+      "commit": "8e9ffe41a810d8b895c2e82cf3e86e83fa91625a"
     }
   },
-  "updated_at": "2026-12-14T06:03:59.813Z",
+  "updated_at": "2026-12-14T06:04:09.077Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
