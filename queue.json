@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 637,
+  "revision": 638,
   "paused": false,
   "intake_since_utc": "2026-12-14T19:10:02.614Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m7-gebaeudewerkstatt-20261213",
       "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
       "head_sha": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T22:11:06.832Z",
+      "updated_at": "2026-12-14T22:11:47.804Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8811,8 +8811,8 @@
         "branch": "feature/kreaturen-instinkte-20261214",
         "basis_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
         "basis_tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
-        "status": "in_progress",
-        "updated_at": "2026-12-14T22:11:06.832Z",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-14T22:11:47.804Z",
         "areas": [
           "core/progression",
           "ui/behavior_skill_tree",
@@ -8860,9 +8860,28 @@
         ],
         "pr": 335,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/335",
-        "checkpoint": "23 gezielte Godot-Tests und sechs Paketprüfungen erfolgreich, Forward+ und Spielansichten geprüft. Endkontrolle des Windows-Pakets.",
-        "next_step": "Testberichte, Lauf auf alter Kampagne, Renderansichten und Windows-Paket prüfen. Danach Übergabe und gemeinsamer Prüfstand nach #334.",
-        "proof_path": "history/USER-0007/instincts-2bbad412695a/checks.json"
+        "checkpoint": "CREATURE-INSTINCTS-01 auf 2bbad412 · 15 Talente, Erkundung durch Scans, Rufspiel und Konter. 23 gezielte Tests, beide Desktop-Exporte und sechs Paketprüfungen erfolgreich. Kampagne bis zum ersten Dorfauftrag und Forward+ geprüft. 18/35 Workflows grün bei Übergabe.",
+        "next_step": "CREATURE-INSTINCTS-01 #335 nach #322 bis #334 integrieren. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Rufspiel, Konter und Duftspur sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen.",
+        "proof_path": "history/USER-0007/instincts-2bbad412695a/checks.json",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/335",
+          "https://github.com/MajorDragonfly/voxelverse/blob/09cc6afb350b3889ec7ac92a6e8a9d9107ba250f/history/USER-0007/instincts-2bbad412695a/checks.json",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566729",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566544",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566869",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566817",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566603",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566789",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566642",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566819",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566980",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404567137"
+        ],
+        "package": {
+          "name": "Voxelverse-2026-12-14-Instinkte-Win64.zip",
+          "bytes": 46502631,
+          "sha256": "80ca241e8acdb81ee1745afe67e6308c1eac4f51ced2493590b30812f95ff337"
+        }
       }
     }
   ],
@@ -8914,11 +8933,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "kreatur-instinkt-20261214-2131",
-    "last_handoff_at": "2026-12-14T21:25:47.672Z",
-    "updated_at": "2026-12-14T22:11:06.832Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-14T22:11:47.804Z",
+    "updated_at": "2026-12-14T22:11:47.804Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8929,9 +8948,9 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-14T21:25:47.672Z",
+      "at": "2026-12-14T22:11:47.804Z",
       "task_id": "USER-0007",
-      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren. Zusätzlich CREATURE-STUDIO-02, PR #331 auf a817e29a erhalten. PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren. PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen. RUN-14-STREAM #333 nach #322 bis #332 auf dem dann aktuellen main prüfen. Vier Pflichtprüfungen, vollständige Tests auf dem Merge-Tree und Reviews abwarten. Reale Windows-Bildausgabe auf längerer Laufstrecke und Rückweg messen. Vereinzelte Ausreißer weiter beobachten. RUN-14-PACING #334 nach #322 bis #333 integrieren. Gemeinsamen Stand, vollständige Tests auf dem neuen Merge-Baum, alle vier Pflichtprüfungen und Reviews prüfen. Linux-Exportstart unter Last (ein SIGSEGV, drei Starts grün) und Spitzen ohne markierte Terrainarbeit untersuchen. Windows-Spieltest mit Hin- und Rückweg auf dem Zielgerät offen.",
+      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren. Zusätzlich CREATURE-STUDIO-02, PR #331 auf a817e29a erhalten. PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren. PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen. RUN-14-STREAM #333 nach #322 bis #332 auf dem dann aktuellen main prüfen. Vier Pflichtprüfungen, vollständige Tests auf dem Merge-Tree und Reviews abwarten. Reale Windows-Bildausgabe auf längerer Laufstrecke und Rückweg messen. Vereinzelte Ausreißer weiter beobachten. CREATURE-INSTINCTS-01 #335 nach #322 bis #334 integrieren. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Rufspiel, Konter und Duftspur sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen. Offene Start- und Laufzeitspitzen von #334 gesondert untersuchen.",
       "main": "33d14ea0a42d06595612049634614a102e4e45a2",
       "active_pr": {
         "pr": 322,
@@ -9159,10 +9178,96 @@
             "sha256": "5546426519d9fcbf1199a8cdff9528ef8ab23de57247bf0accff7f8364b234a3"
           }
         }
+      },
+      "instincts": {
+        "source_comment_id": 7714547120,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7714547120",
+        "id": "CREATURE-INSTINCTS-01",
+        "goal": "Mehr Inhalt, Immersion und Spielspaß in der Kreaturenphase. Ein übersichtlicher, komplexerer Talentbaum führt von der Mitte aus zu sozialen, aggressiven und erkundenden Fähigkeiten mit eigenen Symbolen.",
+        "acceptance": [
+          "Begegnungen und Erkundung erhalten neue spielbare Entscheidungen und sichtbare Reaktionen.",
+          "Vom Zentrum in drei Richtungen entwickeln, Kosten, Voraussetzungen, konkrete Wirkungen und Fortschritt lesen, Zweige kombinieren.",
+          "Spielmechanik, vorhandene Spielstände, Sprachfassungen und vergleichbare Ansichten prüfen."
+        ],
+        "branch": "feature/kreaturen-instinkte-20261214",
+        "basis_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
+        "basis_tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-14T22:11:47.804Z",
+        "areas": [
+          "core/progression",
+          "ui/behavior_skill_tree",
+          "creatures/player",
+          "autoload/progression_service",
+          "tests",
+          "localization"
+        ],
+        "head_sha": "2bbad412695a5c93e0c0181ec4cef22846d31fbe",
+        "tree": "fd06ac40c492c609889cd43f26cfa58728403c87",
+        "local_sha": "8dea5e3bb9feef97f791da4734c19ec013d215bf",
+        "changed_files": [
+          "autoload/progression_service.gd",
+          "core/diagnostics/spherical_creature_probe.gd",
+          "core/progression/behavior_catalog.gd",
+          "core/progression/behavior_progression.gd",
+          "creatures/ai/living_creature_brain.gd",
+          "creatures/behavior/creature_social_component.gd",
+          "creatures/behavior/friend_echo.gd",
+          "creatures/behavior/friend_echo.gd.uid",
+          "creatures/behavior/player_behavior_controller.gd",
+          "creatures/player/creature_scanner.gd",
+          "creatures/player/player_controller.gd",
+          "creatures/player/player_controller_v2.gd",
+          "localization/catalog.json",
+          "localization/de.po",
+          "localization/en.po",
+          "tests/behavior_progression_test.gd",
+          "tests/behavior_skill_tree_test.gd",
+          "tests/creature_instincts_test.gd",
+          "tests/creature_instincts_test.gd.uid",
+          "tests/skills_localization_test.gd",
+          "tools/validation/contracts.json",
+          "ui/behavior_skill_tree.gd",
+          "ui/creature_inspection_hud.gd",
+          "ui/design/voxel_plates.gd",
+          "ui/discovery/scent_guide.gd",
+          "ui/discovery/scent_guide.gd.uid",
+          "ui/encounter_prompt.gd",
+          "ui/friend_call_signs.gd",
+          "ui/friend_call_signs.gd.uid",
+          "ui/instinct_map.gd",
+          "ui/instinct_map.gd.uid",
+          "ui/progression_hud.gd"
+        ],
+        "pr": 335,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/335",
+        "checkpoint": "CREATURE-INSTINCTS-01 auf 2bbad412 · 15 Talente, Erkundung durch Scans, Rufspiel und Konter. 23 gezielte Tests, beide Desktop-Exporte und sechs Paketprüfungen erfolgreich. Kampagne bis zum ersten Dorfauftrag und Forward+ geprüft. 18/35 Workflows grün bei Übergabe.",
+        "next_step": "CREATURE-INSTINCTS-01 #335 nach #322 bis #334 integrieren. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Rufspiel, Konter und Duftspur sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen.",
+        "proof_path": "history/USER-0007/instincts-2bbad412695a/checks.json",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/335",
+          "https://github.com/MajorDragonfly/voxelverse/blob/09cc6afb350b3889ec7ac92a6e8a9d9107ba250f/history/USER-0007/instincts-2bbad412695a/checks.json",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566729",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566544",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566869",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566817",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566603",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566789",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566642",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566819",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566980",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404567137"
+        ],
+        "package": {
+          "name": "Voxelverse-2026-12-14-Instinkte-Win64.zip",
+          "bytes": 46502631,
+          "sha256": "80ca241e8acdb81ee1745afe67e6308c1eac4f51ced2493590b30812f95ff337"
+        }
       }
     }
   },
-  "updated_at": "2026-12-14T22:11:06.832Z",
+  "updated_at": "2026-12-14T22:11:47.804Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
