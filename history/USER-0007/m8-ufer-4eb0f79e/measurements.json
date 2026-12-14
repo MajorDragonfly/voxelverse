@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "task": "USER-0007 / M8-LAND-03",
+  "observed": "2026-12-14T10:22:43.674Z",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4, Linux x86_64, GL Compatibility, Mesa llvmpipe 25.0.7, X11, 1440x810",
+  "source": {
+    "previous": "526095f93c8e6849f29d10179533b43e1201ffcd",
+    "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+    "tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
+    "PT12": "95adf7e55331d574ee9e7054fea72182f0d7d91d"
+  },
+  "package": {
+    "zip": "Voxelverse-Spielfluss-Win64.zip",
+    "sha256": "db6839a573d88a4c16f3da8ff9503a8dc4ad3bd1c057042299f4d7e71aa1c288",
+    "compressed": 55134421,
+    "extracted": 128305278,
+    "files": [
+      {
+        "name": "voxelverse.exe",
+        "bytes": 104659456,
+        "packed": 36461427
+      },
+      {
+        "name": "voxelverse.pck",
+        "bytes": 12033944,
+        "packed": 9935833
+      },
+      {
+        "name": "GODOT_NOTICES.txt",
+        "bytes": 105169,
+        "packed": 29415
+      },
+      {
+        "name": "README.txt",
+        "bytes": 3689,
+        "packed": 1774
+      },
+      {
+        "name": "BUILD_INFO.json",
+        "bytes": 6518,
+        "packed": 2600
+      },
+      {
+        "name": "Voxelverse-Spielszenen.html",
+        "bytes": 11496502,
+        "packed": 8702700
+      }
+    ],
+    "pck_sha256": "7a3edd853580561972b892e68b26a52421733d8d76aa43cf35b53337c4fb12e4"
+  },
+  "counts": {
+    "Wald": {
+      "before_groups": [
+        2030,
+        304,
+        295,
+        295
+      ],
+      "before_reuse": [
+        2342,
+        382,
+        373,
+        373
+      ],
+      "after_reuse": [
+        1929,
+        18,
+        353,
+        364
+      ],
+      "equal": true
+    },
+    "Fels": {
+      "before_groups": [
+        773,
+        200,
+        191,
+        191
+      ],
+      "before_reuse": [
+        1149,
+        294,
+        285,
+        285
+      ],
+      "after_reuse": [
+        846,
+        18,
+        276,
+        276
+      ],
+      "equal": true
+    },
+    "Ufer": {
+      "before_groups": [
+        697,
+        181,
+        172,
+        172
+      ],
+      "before_reuse": [
+        857,
+        221,
+        212,
+        212
+      ],
+      "after_reuse": [
+        567,
+        18,
+        173,
+        203
+      ],
+      "equal": true
+    },
+    "See": {
+      "before_groups": [
+        1842,
+        257,
+        248,
+        248
+      ],
+      "before_reuse": [
+        1930,
+        279,
+        270,
+        270
+      ],
+      "after_reuse": [
+        1582,
+        18,
+        231,
+        261
+      ],
+      "equal": true
+    },
+    "Wand": {
+      "before_groups": [
+        613,
+        160,
+        151,
+        151
+      ],
+      "before_reuse": [
+        641,
+        167,
+        158,
+        158
+      ],
+      "after_reuse": [
+        465,
+        18,
+        149,
+        149
+      ],
+      "equal": true
+    },
+    "Bucht": {
+      "before_groups": [
+        741,
+        192,
+        183,
+        183
+      ],
+      "before_reuse": [
+        837,
+        216,
+        207,
+        207
+      ],
+      "after_reuse": [
+        528,
+        18,
+        156,
+        198
+      ],
+      "equal": true
+    }
+  },
+  "job": {
+    "columns": [
+      "height_precise",
+      "fields",
+      "normal_precise",
+      "water_level_precise"
+    ],
+    "body_id": "wald",
+    "seed": 15838,
+    "radius": 6371000,
+    "generation": "living_planet_v2",
+    "terrain_revision": 4,
+    "centers": {
+      "Wald": [
+        2,
+        51980,
+        112750
+      ],
+      "Fels": [
+        0,
+        173639,
+        147850
+      ],
+      "Ufer": [
+        0,
+        90827,
+        54690
+      ],
+      "See": [
+        0,
+        49577,
+        208686
+      ],
+      "Wand": [
+        0,
+        109914,
+        119175
+      ],
+      "Bucht": [
+        0,
+        181963,
+        183193
+      ]
+    },
+    "method": "For each face/x/y run the 3x3 central SurfacePopulationJob cells on a fresh instrumented V2 surface, no exclusions. Count method entries on that surface. before_groups uses the job of 2ef6ef76. before_reuse uses job and groups of 526095f9. equal compares var_to_bytes of all nine complete results from before_reuse and after_reuse. No comparison of timing under highly variable host load.",
+    "totals": {
+      "before_reuse": {
+        "height_precise": 7756,
+        "fields": 1559
+      },
+      "after_reuse": {
+        "height_precise": 5917,
+        "fields": 108
+      }
+    }
+  },
+  "views": [
+    {
+      "place": "Ufer",
+      "pt12": {
+        "draw": 162,
+        "primitives": 3855316,
+        "image": "Ufer2.png",
+        "sha256": "6ea906044d722f035d771c76e689051ae6d46c980ec62237651b79d64d6f80d3"
+      },
+      "land03": {
+        "draw": 241,
+        "primitives": 4930926,
+        "image": "Ufer2.png",
+        "sha256": "fb65dd319b38b877c9e65fd01abc4b87dc74d9e983359b0ed7eabb6c34871a3b"
+      }
+    },
+    {
+      "place": "Waldsee",
+      "pt12": {
+        "draw": 222,
+        "primitives": 5324070,
+        "image": "See2.png",
+        "sha256": "bb6756b6095a0bc0ec298e06b06025fa056734de329ff4c3d6a171f4f7f16947"
+      },
+      "land03": {
+        "draw": 316,
+        "primitives": 6026950,
+        "image": "See2.png",
+        "sha256": "40137651b1e439ea69bd878ac98ebb9a8c8ec5fc9a26594e7b652fc8066ed2b1"
+      }
+    },
+    {
+      "place": "Wald",
+      "pt12": {
+        "draw": 194,
+        "primitives": 10231596,
+        "image": "Wald2.png",
+        "sha256": "c8f93762a31b646b9fea5bd1ecc5a7c9b02e762a57c3bd0ba57ba3056a77e851"
+      },
+      "land03": {
+        "draw": 344,
+        "primitives": 13860589,
+        "image": "Wald2.png",
+        "sha256": "dc5f0a012540babe801caf3acb48a6934c6ba7c1ed2d9bd53924586112b9851d"
+      }
+    },
+    {
+      "place": "Hochland",
+      "pt12": {
+        "draw": 150,
+        "primitives": 2563350,
+        "image": "Fels2.png",
+        "sha256": "d6379c671d6131080560468282742e375c69b7c6b447b549b8ec7b022b90cfa0"
+      },
+      "land03": {
+        "draw": 203,
+        "primitives": 3187892,
+        "image": "Fels2.png",
+        "sha256": "b3b62c81f0853624a767b1e74972d8f9f2bf49ecf3e3234d77610cbf57eb411a"
+      }
+    },
+    {
+      "place": "Steilwand",
+      "pt12": {
+        "draw": 64,
+        "primitives": 74268,
+        "image": "Wand2.png",
+        "sha256": "bb44f6add14a50b57e09eedae551cfda333242eb7396794c389b0d82dbe12c07"
+      },
+      "land03": {
+        "draw": 98,
+        "primitives": 175148,
+        "image": "Wand2.png",
+        "sha256": "aaf6d09890a3aeff837abc2c97b4d536caddd9204c2595261582eca7e7bf5e7e"
+      }
+    }
+  ],
+  "method": "Single fixed game-material studies, native PlanetPatchMesh arrays with LivingWaterDepth, 6x6 max-level patches, canonical population on 3x3 cells at tier 0. No actors or UI. Where present, near verge prepared for anchor distance <36 m from collision faces, no flight, growth 1. Compare Linux Godot --main-pack with the PCK extracted from the PT12 Windows package against the new source. Render server reports total draw calls and primitives in each frame incl. shadows. Not timings or target-PC FPS. The isolated final reed model used in the camera study matches the checked-in bytes. Dry cliff taken before final reed-only edit, no reeds on that cliff.",
+  "camera": {
+    "vertical_fov": 55,
+    "sun_rotation_deg": [
+      -44,
+      50,
+      0
+    ],
+    "sun_energy": 1.15,
+    "fog_depth": [
+      22,
+      56
+    ],
+    "eye_target_local": {
+      "Wald": [
+        [
+          3.2,
+          1.9,
+          10.2
+        ],
+        [
+          -2,
+          2.6,
+          -4
+        ]
+      ],
+      "Fels": [
+        [
+          3.2,
+          1.9,
+          10.2
+        ],
+        [
+          -2,
+          2.6,
+          -4
+        ]
+      ],
+      "Ufer": [
+        [
+          -2,
+          2.4,
+          9
+        ],
+        [
+          2,
+          0.7,
+          -6
+        ]
+      ],
+      "See": [
+        [
+          9,
+          1,
+          -8
+        ],
+        [
+          -1,
+          0,
+          -14
+        ]
+      ],
+      "Wand": [
+        [
+          -12,
+          -4,
+          9.5
+        ],
+        [
+          -1,
+          2,
+          -3
+        ]
+      ]
+    }
+  },
+  "cliff_iterations": {
+    "before_this_change": 165628,
+    "early_candidate": 288028,
+    "after": 175148,
+    "max_panels": 14,
+    "triangles_per_panel": 40
+  },
+  "limitations": "No new simulated rivers. Current V2 water types are oceans and elevated lakes. No target hardware or Forward+ result from these views."
+}

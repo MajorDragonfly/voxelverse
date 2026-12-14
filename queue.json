@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 580,
+  "revision": 581,
   "paused": false,
   "intake_since_utc": "2026-12-14T09:57:16Z",
   "next_task_number": 8,
@@ -36,17 +36,17 @@
       "status": "in_progress",
       "branch": "feature/m8-flussufer-20261214",
       "basis_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
-      "head_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
+      "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "pr": null,
-      "checkpoint": "Basis und Zuständigkeit nach #327 geprüft.",
+      "checkpoint": "Ufer, Schilf und Felswände umgesetzt. Zehn native Kamerabilder über fünf Orte, Messwerte und Vergleich der Platzierungsdaten gesichert. Schilf nach Überschreitung der Meshgrenze vereinfacht.",
       "blocker": null,
-      "updated_at": "2026-12-14T09:57:49.873Z",
+      "updated_at": "2026-12-14T10:22:44.288Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Gebäude sichtbar verbinden, die Siedlung beleben und Kreaturen der neuen Architektur gestalterisch angleichen. HUD erhalten.",
+      "stage_goal": "Flussufer, größere Felswände und natürliche Geländeübergänge in Lars’ Bildrichtung weiterentwickeln.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256131152",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49256130837",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Messroute und Geländebilder vor den Änderungen sichern, Ufer und Felsmaterialien ausarbeiten.",
+      "next_step": "Validierung auf 4eb0f79e abschließen, PR mit Nachweisen anlegen und CI prüfen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8009,9 +8009,9 @@
           "CI, Reviews, aktueller gemeinsamer Tree #323"
         ]
       },
-      "tree_sha": "6293ebd7fb596986b06dda5221b3154ba378f6cb",
+      "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
-      "candidate_tree": "6293ebd7fb596986b06dda5221b3154ba378f6cb",
+      "candidate_tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
       "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
@@ -8199,8 +8199,8 @@
         "scope": "Darstellung der Ufer, Felsflächen und Bodenübergänge, direkte Tests und Vergleichsmessungen.",
         "branch": "feature/m8-flussufer-20261214",
         "basis_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
-        "head_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
-        "tree_sha": "6293ebd7fb596986b06dda5221b3154ba378f6cb",
+        "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+        "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
         "integration_dependencies": [
           321,
           322,
@@ -8211,9 +8211,11 @@
           327
         ],
         "status": "in_progress",
-        "checkpoint": "Basis und Zuständigkeit nach #327 geprüft.",
-        "next_step": "Messroute und Geländebilder vor den Änderungen sichern, Ufer und Felsmaterialien ausarbeiten.",
-        "updated_at": "2026-12-14T09:57:49.873Z"
+        "checkpoint": "Ufer, Schilf und Felswände umgesetzt. Zehn native Kamerabilder über fünf Orte, Messwerte und Vergleich der Platzierungsdaten gesichert. Schilf nach Überschreitung der Meshgrenze vereinfacht.",
+        "next_step": "Validierung auf 4eb0f79e abschließen, PR mit Nachweisen anlegen und CI prüfen.",
+        "updated_at": "2026-12-14T10:22:44.288Z",
+        "native_evidence_dir": "history/USER-0007/m8-ufer-4eb0f79e",
+        "validation_command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --tests resource_visuals_test surface_population_budget_test living_surface_materials_test living_lake_water_test water_flow_visual_test int30_scenery_collision_test surface_distance_test large_planet_geometry_test --output ../ort/uLive"
       }
     }
   ],
@@ -8511,7 +8513,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T09:57:49.873Z",
+  "updated_at": "2026-12-14T10:22:44.288Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
