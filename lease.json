@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 62,
-  "owner": "lauf14-takt-20261214-2040",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-14T20:42:13.603Z",
-  "updated_at": "2026-12-14T21:24:19.144Z",
-  "expires_at": "2026-12-14T23:14:19.468Z",
-  "renewed_at": "2026-12-14T21:24:19.144Z",
-  "base_tree_sha": "c4746bffaa06dcb7189eb4cdfa119e44608c7b97"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-14T21:25:47.672Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "3adff76f94ab91989ed6065b416cc27ff32b06c7"
 }
