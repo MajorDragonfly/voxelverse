@@ -379,9 +379,9 @@ class RegionBackupTest(unittest.TestCase):
         with self.assertRaisesRegex(backup.BackupError, "Duplicate slot"):
             backup.export_bundle([self.slot, self.slot], self.regions, self.root / "duplicate")
 
-    def test_save10_retains_body_id_region_closure_and_exact_slot(self):
+    def test_save11_retains_body_id_region_closure_and_exact_slot(self):
         root, entries = self.tree(count=3)
-        for schema in (9, 10):
+        for schema in (9, 10, 11):
             data = self.snapshot(root)
             data["schema"] = schema
             self.save(data)
@@ -402,7 +402,7 @@ class RegionBackupTest(unittest.TestCase):
         self.save(self.snapshot(root))
         with self.assertRaisesRegex(backup.BackupError, "SHA-256 depth"):
             backup.export_bundle([self.slot], self.regions, self.output)
-        for schema in [2, 11]:
+        for schema in [2, 12]:
             data = self.snapshot("")
             data["schema"] = schema
             self.save(data)
