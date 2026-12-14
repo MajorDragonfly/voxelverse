@@ -98,6 +98,21 @@ func _run() -> void:
 	print("SURFACE_DISTANCE ", JSON.stringify({"checks": checks, "max_cells": max_cells, "instances": job.result.instances,
 		"distant_instances": distant, "batches": job.result.batches.size(), "worker_ms": job.elapsed_usec / 1000.0, "near_far_error_m": maximum_error,
 		"max_top_normal_error": max_top_normal_error}))
+	# Cross a cell boundary with a new clearing. Even the packed GPU bytes
+	# and ownership indices must agree with a full regeneration.
+	var shifted: Dictionary = Cube.from_cartesian(body.id, Cube.global_position(Vector3(38, 0, 29), job.result.anchor), body.radius)
+	var cleared: Array = Cube.global_position(job.result.batches[0].transforms[0].origin, job.result.anchor)
+	var fresh := Job.new()
+	fresh.body = body
+	fresh.focus = shifted
+	fresh.exclusions.append({"point": cleared, "radius": 42.0})
+	fresh.prepare()
+	fresh.run()
+	job.focus = shifted
+	job.exclusions = fresh.exclusions
+	job.run()
+	_expect(job.reused_cells > 0 and job.placements.size() == job.result.cell_ids.size() and job.placements.size() <= Job.MAX_CELLS, "Moving scenery lost or leaked cached cells")
+	_expect(job.result == fresh.result, "Cached scenery changed placement, clearings or render buffers")
 	for failure in failures: push_error(failure)
 	print("SURFACE_DISTANCE_PASSED ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)

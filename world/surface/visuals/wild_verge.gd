@@ -28,6 +28,7 @@ var _pending_node: Node3D
 var _wanted := {}
 var _pages := {}
 var _meshes := {}
+var _next_form := 0
 var _green := ShaderMaterial.new()
 var _flight := ShaderMaterial.new()
 var _slots := PackedFloat32Array()
@@ -83,6 +84,11 @@ func _rebase(shift: Vector3) -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(_player) or not is_instance_valid(_terrain) or not is_instance_valid(_nest): return
 	var start := Time.get_ticks_usec()
+	# Warm at most one shared silhouette per loading frame. A first visit
+	# to a reed bank or scree field then needs only the new instance data.
+	if _next_form < Scatter.Form.size() and get_node("/root/SessionFlow").loading:
+		if not _meshes.has(_next_form): _meshes[_next_form] = Forms.new().build(_next_form)
+		_next_form += 1
 	var dt: float = _state.simulation_delta(delta)
 	var position_now := _player.global_position
 	if position_now.distance_squared_to(_last) > 16.0:
@@ -156,11 +162,11 @@ func _focus() -> void:
 	# Published terrain has CPU triangles before acquiring one of the
 	# 24 physics slots. Stream flora independently, using the same node
 	# across the shape transition to avoid a second publication.
-	for id: String in _terrain.leaves:
-		var tile: Dictionary = _terrain.leaves.get(id, {})
+	for tile: Dictionary in _terrain.tiles:
 		if not tile.has("node") or not (tile.has("shape") or tile.has("collision_faces")): continue
 		var distance: float = tile.node.global_position.distance_squared_to(_last)
 		if distance > RADIUS * RADIUS: continue
+		var id: String = tile.id
 		_wanted[id] = tile.node
 		priorities[id] = distance
 	# When the active cover is larger than our budget, do not let an old

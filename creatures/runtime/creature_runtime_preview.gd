@@ -31,6 +31,7 @@ var _articulation := PartArticulation.new()
 # Runtime-only batching preserves body-slice and attachment roots. Leg meshes
 # remain individual because the adaptive animator reparents them into knee rigs.
 var batch_runtime_boxes: bool = true
+var build_part_pickers: bool = true
 var _pending_boxes: Dictionary = {}
 static var _shared_box: BoxMesh
 static var _shared_box_material: StandardMaterial3D
@@ -252,6 +253,7 @@ func _create_all_parts() -> void:
 			_create_part_instance(parts[index], index)
 	var body: MeshInstance3D = get_node("BodyV4/SculptedSkin")
 	LimbRig.level_legs(self, body.mesh.get_aabb().position.y)
+	if not build_part_pickers: return
 	for child in get_children():
 		if child is Node3D and child.has_meta("creature_part_index"):
 			var box: AABB = LimbRig.bounds(child)

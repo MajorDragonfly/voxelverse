@@ -99,11 +99,29 @@ static func shade(cell: Vector3i) -> float:
 	return float(sample - 3) * 0.008
 
 
+# Only the owner thread looks up or publishes meshes. A wildlife job can
+# collect misses and generate the same packed data as the synchronous editor.
+static func _primitive_key(size: Vector3, kind: String) -> String:
+	return "%s:%s" % [kind, var_to_str(size.max(Vector3.ONE * 0.001))]
+
+
+static func request_primitive(requests: Dictionary, size: Vector3, kind: String = "ellipsoid") -> void:
+	var key := _primitive_key(size, kind)
+	if not _primitive_cache.has(key): requests[key] = {"size": size, "kind": kind}
+
+
 static func primitive(size: Vector3, kind: String = "ellipsoid") -> ArrayMesh:
-	var dimensions: Vector3 = size.max(Vector3.ONE * 0.001)
-	var key: String = "%s:%s" % [kind, var_to_str(dimensions)]
+	var key := _primitive_key(size, kind)
 	if _primitive_cache.has(key):
-		return _primitive_cache[key]
+		var cached: ArrayMesh = _primitive_cache[key]
+		_primitive_cache.erase(key)
+		_primitive_cache[key] = cached
+		return cached
+	return publish_primitive(key, primitive_data(size, kind))
+
+
+static func primitive_data(size: Vector3, kind: String) -> Dictionary:
+	var dimensions: Vector3 = size.max(Vector3.ONE * 0.001)
 	var longest: float = maxf(dimensions.x, maxf(dimensions.y, dimensions.z))
 	var smallest: float = minf(dimensions.x, minf(dimensions.y, dimensions.z))
 	# Fine eyes, pupils, joints and horn tips need smaller cells than the skin.
@@ -134,7 +152,7 @@ static func primitive(size: Vector3, kind: String = "ellipsoid") -> ArrayMesh:
 	# A very thin pupil or plate still needs visible geometry.
 	if cells.is_empty():
 		cells[Vector3i.ZERO] = Color.WHITE
-	var mesh: ArrayMesh = from_cells(cells, step)
+	var data: Dictionary = surface_data(cells, step, false, [])
 	# Compact exact occupancy for optional fitting queries. One byte per grid
 	# cell avoids retaining the much larger color dictionary in the cache.
 	var grid: Vector3i = limit * 2
@@ -143,11 +161,21 @@ static func primitive(size: Vector3, kind: String = "ellipsoid") -> ArrayMesh:
 	for cell: Vector3i in cells:
 		var at: Vector3i = cell + limit
 		occupancy[at.x + grid.x * (at.y + grid.y * at.z)] = 1
-	mesh.set_meta("voxel_grid", grid)
-	mesh.set_meta("voxel_grid_origin", -limit)
-	mesh.set_meta("voxel_occupancy", occupancy)
+	data["grid"] = grid
+	data["origin"] = -limit
+	data["occupancy"] = occupancy
+	return data
+
+
+static func publish_primitive(key: String, data: Dictionary) -> ArrayMesh:
+	if _primitive_cache.has(key): return _primitive_cache[key]
+	var mesh := materialize(data)
+	mesh.set_meta("voxel_grid", data.grid)
+	mesh.set_meta("voxel_grid_origin", data.origin)
+	mesh.set_meta("voxel_occupancy", data.occupancy)
 	if _primitive_cache.size() >= 96:
-		_primitive_cache.clear()
+		# Keep hot eyes, paws and joints when the next species adds a shape.
+		_primitive_cache.erase(_primitive_cache.keys()[0])
 	_primitive_cache[key] = mesh
 	return mesh
 

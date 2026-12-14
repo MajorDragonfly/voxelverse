@@ -366,6 +366,9 @@ func _skin_streaming() -> void:
 	var factory = preload("res://creatures/wildlife/species_assembly_factory_v7.gd")
 	var first: Dictionary = factory.create_species(981371)
 	var other: Dictionary = factory.create_species(981372)
+	SkinJob.Voxels._primitive_cache.clear()
+	var missing := SkinJob.Preview.PartGeometry.missing_primitives(first)
+	_expect(not missing.is_empty() and SkinJob.Voxels._primitive_cache.is_empty(), "Recipe capture rendered parts synchronously")
 	var input := first.duplicate(true)
 	var expected: ArrayMesh = SkinJob.Sculpt.build_skin(first.duplicate(true))
 	_expect(not job.request(input), "A new wildlife surface was built synchronously")
@@ -373,6 +376,15 @@ func _skin_streaming() -> void:
 	input.body.scale = 0.6
 	_expect(not job.request(other) and job._task == task, "Skin job queue exceeded one detached design")
 	_expect(await _receive_geometry(job), "Bounded wildlife skin job did not finish")
+	_expect(SkinJob.Preview.PartGeometry.missing_primitives(first).is_empty(), "Skin was ready before its voxel pieces")
+	for key: String in missing:
+		var part: Dictionary = missing[key]
+		var built: ArrayMesh = SkinJob.Voxels.primitive(part.size, part.kind)
+		SkinJob.Voxels._primitive_cache.erase(key)
+		var direct: ArrayMesh = SkinJob.Voxels.primitive(part.size, part.kind)
+		_expect(built.surface_get_arrays(0) == direct.surface_get_arrays(0), "Prepared part changed its surface")
+		for field: String in ["voxel_grid", "voxel_grid_origin", "voxel_occupancy"]:
+			_expect(built.get_meta(field) == direct.get_meta(field), "Prepared part changed " + field)
 	var actual: ArrayMesh = SkinJob.Preview.cached_skin(first)
 	_expect(actual != null and job.request(first) and job._task == -1, "The original design did not reuse its prepared mesh")
 	if actual != null:

@@ -7,6 +7,8 @@ var body: Dictionary
 var direction: Vector3
 var view_direction := Vector3.ZERO
 var previous_masks: Dictionary = {}
+var previous_grids: Dictionary = {}
+var reused_grids: int = 0
 var available: Dictionary = {}
 var result: Dictionary = {}
 var duration_usec: int = 0
@@ -18,6 +20,9 @@ var _meshing_started: int
 var _selection_task: int = -1
 var _tasks: Array[int] = []
 var _batches: Array[RefCounted] = []
+# The terrain owns at most MAX_WORKERS private samplers. A job borrows
+# them exclusively until its tasks have joined, including cancellation.
+var pool: Array[RefCounted] = []
 
 
 static func variant_key(tile: Dictionary) -> String:
@@ -44,12 +49,24 @@ func advance(blocking: bool = false, receiving_surface: RefCounted = null) -> bo
 		var missing: Array[Dictionary] = []
 		for tile: Dictionary in result.values():
 			if not available.has(variant_key(tile)):
+				if previous_grids.has(tile.id):
+					tile["grid"] = previous_grids[tile.id]
+					reused_grids += 1
 				missing.append(tile)
-		worker_count = mini(missing.size(), clampi(OS.get_processor_count() - 1, 1, MAX_WORKERS))
+		# Leave CPU headroom for physics, foliage and the fauna workers on
+		# a moving surface. First arrival still uses the full worker cohort.
+		var limit: int = MAX_WORKERS if blocking or previous_masks.is_empty() else 2
+		worker_count = mini(missing.size(), clampi(OS.get_processor_count() - 1, 1, limit))
 		for index in range(worker_count):
-			var batch := Batch.new()
-			batch.body = body.duplicate(true)
-			batch.prepare()
+			var batch: RefCounted
+			if index < pool.size() and pool[index].body == body:
+				batch = pool[index]
+			else:
+				batch = Batch.new()
+				batch.body = body.duplicate(true)
+				batch.prepare()
+				if index < pool.size(): pool[index] = batch
+				else: pool.append(batch)
 			for tile_index in range(index, missing.size(), worker_count):
 				batch.tiles.append(missing[tile_index])
 			_batches.append(batch)
@@ -65,7 +82,7 @@ func advance(blocking: bool = false, receiving_surface: RefCounted = null) -> bo
 	_tasks.clear()
 	for batch: RefCounted in _batches:
 		Batch.SurfaceFactory.reuse_nearby_water(receiving_surface, batch.surface, direction)
-	_batches.clear()
+	_release_batches()
 	mesh_usec = Time.get_ticks_usec() - _meshing_started
 	duration_usec = Time.get_ticks_usec() - _started
 	return true
@@ -88,4 +105,10 @@ func join() -> void:
 	for task: int in _tasks:
 		WorkerThreadPool.wait_for_task_completion(task)
 	_tasks.clear()
+	_release_batches()
+
+
+func _release_batches() -> void:
+	for batch: RefCounted in _batches:
+		batch.tiles.clear()
 	_batches.clear()

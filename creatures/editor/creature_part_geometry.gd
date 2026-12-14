@@ -16,6 +16,24 @@ const FootGeometry = preload("res://creatures/editor/creature_foot_geometry.gd")
 const Revisions = preload("res://creatures/catalog/creature_part_revisions.gd")
 
 
+# Walk the same recipes on a detached, owner-thread root. Collect only
+# dimensions for the voxel worker, never scene objects or material resources.
+class PrimitivePlan extends Node3D:
+	var requests: Dictionary = {}
+	func collect(size: Vector3, kind: String = "ellipsoid") -> void:
+		Surface.Voxels.request_primitive(requests, size, kind)
+
+
+static func missing_primitives(blueprint: Dictionary) -> Dictionary:
+	var plan := PrimitivePlan.new()
+	for part: Dictionary in blueprint.get("parts", []):
+		var definition := Surface.Parts.get_part(str(part.get("part_id", "")))
+		build(plan, definition, part, blueprint, true)
+	var requests := plan.requests
+	plan.free()
+	return requests
+
+
 # A standalone catalog part keeps the authored revision palette. The
 # assembled model explicitly opts in to matching the body's natural coat.
 static func build(root: Node3D, definition: Dictionary, placement: Dictionary, blueprint: Dictionary, on_creature: bool = false) -> void:
@@ -28,6 +46,8 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 	root.set_meta("geometry_id", id)
 	root.set_meta("geometry_revision", revision)
 	var category: String = str(placement["category"])
+	if root is PrimitivePlan and (category in ["fins", "ears", "wings"] or not OrnamentGeometry.Catalog.get_profile(id, revision).is_empty() or (category in ["mouth", "head"] and revision == 2)):
+		return
 	var palette := Surface.colors(blueprint, on_creature)
 	var natural := on_creature and Surface.river_coat(blueprint)
 	var skin: Color = palette[0]
@@ -137,12 +157,16 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 					# original parts and the same socket, hit grid and joint.
 					var start := _point(root, piece.start)
 					var end := _point(root, piece.end)
+					var width: float = piece.width * minf(shape.x, shape.z) * (1.0 + brush * 1.40)
+					var tuft_size := Vector3(width, width, start.distance_to(end) + 0.12 * shape.z)
+					if root is PrimitivePlan:
+						root.collect(tuft_size)
+						continue
 					var tuft := MeshInstance3D.new()
 					tuft.name = piece.name
 					tuft.position = (start + end) * 0.5
 					tuft.quaternion = Quaternion(Vector3.BACK, (end - start).normalized())
-					var width: float = piece.width * minf(shape.x, shape.z) * (1.0 + brush * 1.40)
-					tuft.mesh = Surface.Voxels.primitive(Vector3(width, width, start.distance_to(end) + 0.12 * shape.z))
+					tuft.mesh = Surface.Voxels.primitive(tuft_size)
 					tuft.material_override = Surface.material(skin.lerp(accent, brush * 0.86), true, blueprint)
 					root.add_child(tuft)
 					continue
@@ -193,6 +217,7 @@ static func _eye(root: Node3D, position: Vector3, size: Vector3, blueprint: Dict
 	_piece(root, prefix + "Iris", position + Vector3(0, 0, -size.z * 0.43), size * Vector3(0.67, 0.71, 0.27), iris)
 	_piece(root, prefix + "Pupil", position + Vector3(0, 0, -size.z * 0.54), size * Vector3(0.43, 0.53, 0.14), Color("141729"))
 	_piece(root, prefix + "Glint", position + Vector3(-size.x * 0.105, size.y * 0.15, -size.z * 0.63), size * 0.175, Color.WHITE)
+	if root is PrimitivePlan: return
 	var lining := palette[0].darkened(0.22).lerp(palette[1], 1.0 if natural else Surface.coat_strength(blueprint))
 	preload("res://creatures/runtime/creature_eye_expression.gd").prepare(root, prefix, lining, blueprint)
 
@@ -205,6 +230,18 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	var ankle := Vector3((0.36 if id == "legs_spider" else 0.0) * shape.x * float(root.get_meta("creature_part_side", 1.0)), -length, -0.055 * shape.z)
 	var layout: Dictionary = preload("res://creatures/editor/creature_joint_profile.gd").layout(ankle, id, placement.get("joint", {}), float(root.get_meta("creature_part_side", 1.0)))
 	ankle = layout["ankle"]
+	var default_end: String = Revisions.default_terminal(id, str(placement["category"]))
+	var end_id: String = str(placement.get("end_part_id", ""))
+	var resolved: Dictionary = Revisions.resolve(default_end if end_id.is_empty() else end_id, placement, "end_")
+	if root is PrimitivePlan:
+		var middle: Vector3 = layout["knee"]
+		root.collect(Vector3(width, middle.length() + width, width), "capsule")
+		root.collect(Vector3(width * 0.82, ankle.distance_to(middle) + width * 0.82, width * 0.82), "capsule")
+		root.collect(Vector3.ONE * width * 1.16)
+		if not resolved.is_empty():
+			root.set_meta("part_shape", Blueprint.get_part_shape(placement, "end_shape_scale") * float(placement.get("end_scale", 1.0)))
+			_terminal(root, resolved.geometry_id, palette[0], palette[1], resolved.geometry_revision)
+		return
 	var knee := Node3D.new()
 	knee.name = "RuntimeKneePivot"
 	knee.position = layout["knee"]
@@ -225,9 +262,6 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	socket.set_meta("part_shape", Blueprint.get_part_shape(placement, "end_shape_scale") * float(placement.get("end_scale", 1.0)))
 	socket.set_meta("skin_blueprint", blueprint)
 	knee.add_child(socket)
-	var default_end: String = Revisions.default_terminal(id, str(placement["category"]))
-	var end_id: String = str(placement.get("end_part_id", ""))
-	var resolved: Dictionary = Revisions.resolve(default_end if end_id.is_empty() else end_id, placement, "end_")
 	if not resolved.is_empty():
 		socket.set_meta("geometry_id", resolved.geometry_id)
 		socket.set_meta("geometry_revision", resolved.geometry_revision)
@@ -260,10 +294,14 @@ static func _point(root: Node3D, point: Vector3) -> Vector3:
 
 
 static func _piece(root: Node3D, name: String, position: Vector3, size: Vector3, color: Color, skin: bool = false, kind: String = "ellipsoid") -> MeshInstance3D:
+	var dimensions: Vector3 = size * root.get_meta("part_shape", Vector3.ONE)
+	if root is PrimitivePlan:
+		root.collect(dimensions, kind)
+		return null
 	var node := MeshInstance3D.new()
 	node.name = name
 	node.position = _point(root, position)
-	node.mesh = Surface.Voxels.primitive(size * root.get_meta("part_shape", Vector3.ONE), kind)
+	node.mesh = Surface.Voxels.primitive(dimensions, kind)
 	node.material_override = Surface.material(color, true, root.get_meta("skin_blueprint", {}) if skin else {})
 	root.add_child(node)
 	return node
@@ -271,7 +309,13 @@ static func _piece(root: Node3D, name: String, position: Vector3, size: Vector3,
 
 static func _bone(root: Node3D, name: String, start: Vector3, end: Vector3, width: float, color: Color, skin: bool = true) -> void:
 	var shape: Vector3 = root.get_meta("part_shape", Vector3.ONE)
-	var node: MeshInstance3D = Surface.bone(root, name, _point(root, start), _point(root, end), width * minf(shape.x, shape.z), color)
+	var diameter: float = width * minf(shape.x, shape.z)
+	var a := _point(root, start)
+	var b := _point(root, end)
+	if root is PrimitivePlan:
+		root.collect(Vector3(diameter, a.distance_to(b) + diameter, diameter), "capsule")
+		return
+	var node: MeshInstance3D = Surface.bone(root, name, a, b, diameter, color)
 	node.material_override = Surface.material(color, true, root.get_meta("skin_blueprint", {}) if skin else {})
 
 
@@ -279,10 +323,14 @@ static func _cone(root: Node3D, name: String, base: Vector3, tip: Vector3, width
 	var start: Vector3 = _point(root, base)
 	var end: Vector3 = _point(root, tip)
 	var shape: Vector3 = root.get_meta("part_shape", Vector3.ONE)
+	var dimensions := Vector3(width * shape.x, start.distance_to(end), width * shape.z)
+	if root is PrimitivePlan:
+		root.collect(dimensions, "cone")
+		return
 	var node := MeshInstance3D.new()
 	node.name = name
 	node.position = (start + end) * 0.5
 	node.quaternion = Quaternion(Vector3.UP, (end - start).normalized())
-	node.mesh = Surface.Voxels.primitive(Vector3(width * shape.x, start.distance_to(end), width * shape.z), "cone")
+	node.mesh = Surface.Voxels.primitive(dimensions, "cone")
 	node.material_override = Surface.material(color, true)
 	root.add_child(node)

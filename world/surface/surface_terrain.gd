@@ -4,6 +4,7 @@ extends "res://world/planet_lab/adaptive_sphere_tiles.gd"
 signal origin_changed(previous: Array, current: Array)
 var presentation: RefCounted
 var _landing: bool = false
+var heavy_stream_frame: int = -1
 
 
 func begin_landing(direction: Vector3) -> void:
@@ -22,6 +23,7 @@ func configure(descriptor: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	var started := Time.get_ticks_usec()
 	if _landing:
 		# Let cheap patches share the same 4 ms budget until first publication.
 		advance_streaming(delta, 128)
@@ -32,6 +34,8 @@ func _process(delta: float) -> void:
 		super._process(delta)
 	if presentation != null:
 		presentation.advance(delta)
+	if Time.get_ticks_usec() - started >= 1000:
+		heavy_stream_frame = Engine.get_process_frames()
 
 
 func rebase(new_origin: Array) -> void:

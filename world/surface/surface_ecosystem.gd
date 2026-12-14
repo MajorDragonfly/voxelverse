@@ -136,9 +136,14 @@ func _ticket_current(ticket: Dictionary) -> bool:
 
 
 func _refresh() -> void:
-	wanted = Job.nearby(adapter.terrain.surface.body, adapter.location(player))
+	var observer: Dictionary = adapter.location(player)
+	wanted = Job.nearby(adapter.terrain.surface.body, observer)
+	# Sorting by projected distance used to convert the same addresses
+	# hundreds of times per refresh, especially around cell boundaries.
 	var ordered: Array = wanted.keys()
-	ordered.sort_custom(func(a: String, b: String): return _cell_distance(wanted[a]) < _cell_distance(wanted[b]))
+	var distances := {}
+	for id: String in ordered: distances[id] = _cell_distance(wanted[id], observer.height)
+	ordered.sort_custom(func(a: String, b: String): return distances[a] < distances[b])
 	var sorted: Dictionary = {}
 	for id in ordered:
 		sorted[id] = wanted[id]
@@ -303,10 +308,10 @@ func _release_patch(collection: Dictionary, id: String) -> void:
 	collection.erase(id)
 
 
-func _cell_distance(cell: Dictionary) -> float:
+func _cell_distance(cell: Dictionary, height: float) -> float:
 	var location: Dictionary = Cube.address(adapter.terrain.surface.body.id, cell.face,
 		-1.0 + (cell.x + 0.5) * cell.step, -1.0 + (cell.y + 0.5) * cell.step)
-	location.height = adapter.location(player).height
+	location.height = height
 	return adapter.to_local(location).distance_squared_to(player.position)
 
 
