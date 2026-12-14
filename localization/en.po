@@ -2737,7 +2737,7 @@ msgid "SETTLEMENT_DETAIL"
 msgstr "%s · %d residents\nWood %d · Stone %d · Food %d · Water %d\n\n%s"
 
 msgid "EDITOR_TITLE"
-msgstr "VOXELVERSE  /  CREATURES"
+msgstr "Creature workshop"
 
 msgid "EDITOR_WELCOME"
 msgstr "Right drag to orbit   ·   Alt + wheel to zoom   ·   Ctrl + wheel for body length"
@@ -2764,7 +2764,7 @@ msgid "EDITOR_PALETTE_PARTS"
 msgstr "ATTACH PARTS"
 
 msgid "EDITOR_PALETTE_PAINT"
-msgstr "COLOR & PATTERN"
+msgstr "COAT & PATTERN"
 
 msgid "EDITOR_PALETTE_TEST"
 msgstr "BRING IT TO LIFE"
@@ -2869,7 +2869,7 @@ msgid "EDITOR_DEFAULT_END"
 msgstr "Default foot / hand"
 
 msgid "EDITOR_SKIN_TYPE"
-msgstr "Skin type · surface only"
+msgstr "Surface"
 
 msgid "EDITOR_SKIN_STRENGTH"
 msgstr "Texture strength"
@@ -2989,7 +2989,7 @@ msgid "EDITOR_CAPTION_PARTS"
 msgstr "Select and drag a part   ·   Esc to cancel"
 
 msgid "EDITOR_CAPTION_PAINT"
-msgstr "Choose a palette or mix your own colors."
+msgstr "Pick a palette or mix the five colors yourself."
 
 msgid "EDITOR_CAPTION_TEST"
 msgstr "A shape comes to life."
@@ -3067,7 +3067,7 @@ msgid "EDITOR_HELP_END"
 msgstr "Select a leg or arm.\nClick a foot or hand, or drag it onto the limb.\nAdjust size and rotation in Properties."
 
 msgid "EDITOR_HELP_SKIN"
-msgstr "Combine skin type, pattern and five colors. Skin types affect only the surface."
+msgstr "Choose the surface and pattern."
 
 msgid "EDITOR_CATEGORY_BODY"
 msgstr "Body"
@@ -7192,7 +7192,7 @@ msgid "TG_PLACE_TARGET_NEXT"
 msgstr "Move the pointer over loaded ground outside the interface panels and check the build preview."
 
 msgid "APPEARANCE_TITLE"
-msgstr "Colors & skin"
+msgstr "Colors"
 
 msgid "APPEARANCE_COSMETIC"
 msgstr "Changes appearance only."
@@ -7201,7 +7201,7 @@ msgid "APPEARANCE_RESET"
 msgstr "Reset colors & skin"
 
 msgid "APPEARANCE_APPLY_PALETTE"
-msgstr "Apply these five colors"
+msgstr "Apply palette"
 
 msgid "APPEARANCE_CUSTOM"
 msgstr "Current: custom colors"

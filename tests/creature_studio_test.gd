@@ -390,9 +390,10 @@ func _check_direct_sculpt(editor: Node) -> void:
 	editor._only_available.button_pressed = false
 	editor._set_mode("paint")
 	var palette_depth: int = editor._history._undo_stack.size()
+	_expect(editor._left_panel.find_children("ColorPalette*", "", true, false).is_empty() and editor._left_panel.is_ancestor_of(editor._appearance_panel.skin_choice) and editor._right_panel.is_ancestor_of(editor._appearance_panel.palette), "Color and texture tools duplicated across panes")
 	editor._apply_color_palette(2)
 	editor._apply_color_palette(2)
-	_expect(editor._history._undo_stack.size() == palette_depth + 1 and editor._shortcuts.get_child(2).button_pressed, "Choosing the same swatch twice added an undo step.")
+	_expect(editor._history._undo_stack.size() == palette_depth + 1 and editor._appearance_panel.palette.selected == 2 and not editor._shortcuts.visible, "Choosing the same swatch twice added an undo step.")
 	editor._undo_edit()
 	editor._set_mode("body")
 	editor._set_view(3)

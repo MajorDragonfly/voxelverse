@@ -10,10 +10,13 @@ const INK := Color("091829")
 var _sky: ImageTexture
 var _hills: Array[ImageTexture] = []
 var _runner: ImageTexture
+var _started_usec: int
 var _age := 0.0
 var _frame := -1
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_started_usec = Time.get_ticks_usec()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if DisplayServer.get_name() == "headless":
@@ -93,9 +96,9 @@ func _sprite() -> ImageTexture:
 			if row[x] != " ": canvas.set_pixel(x, y, Color(colors[row[x]]))
 	return ImageTexture.create_from_image(canvas)
 
-func _process(delta: float) -> void:
-	_age += minf(delta, 0.1)
-	var next := floori(_age * 16)
+func _process(_delta: float) -> void:
+	_age = (Time.get_ticks_usec() - _started_usec) * 0.000001
+	var next := floori(_age * 32)
 	if next == _frame: return
 	_frame = next
 	queue_redraw()
@@ -110,8 +113,8 @@ func _draw() -> void:
 		var shift := floori(_age * [3, 10, 48][i]) % W
 		draw_texture(_hills[i], Vector2(-shift, 0))
 		draw_texture(_hills[i], Vector2(W - shift, 0))
-	var beat := _frame % 8
-	var bob := 1 if beat in [0, 1, 4, 5] else 0
+	var beat := (_frame % 16) * 0.5
+	var bob := 1 if fmod(beat, 4.0) < 2.0 else 0
 	var x := W / 2 - 14
 	for leg in 4:
 		var phase: float = TAU * (beat + [0, 4, 3, 7][leg]) / 8.0

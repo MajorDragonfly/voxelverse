@@ -174,6 +174,14 @@ func _focus() -> void:
 		_slots[page.slot] = 0.0
 		_pages.erase(id)
 
+func near_cover_ready() -> bool:
+	if _wanted.is_empty(): _focus()
+	for id: String in _wanted:
+		var tile: Node3D = _wanted[id]
+		if not _pages.has(id) and is_instance_valid(tile) and tile.global_position.distance_squared_to(_last) < 40.0 * 40.0:
+			return false
+	return true
+
 func _trim(priorities: Dictionary) -> void:
 	var ids := _wanted.keys()
 	for id: String in ids:
@@ -243,6 +251,11 @@ func _publish() -> void:
 	_pages[_pending] = {"root": holder, "anchor": _job.anchor, "tile": _pending_node,
 		"reach_squared": page_reach_squared(_job.root_radius_squared),
 		"count": _job.count, "slot": _job.page}
+	if get_node("/root/SessionFlow").loading:
+		# Simulation time is paused during arrival. Make prepared plants
+		# fully visible before the very first view of the world.
+		_slots[_job.page] = 1.0
+		for mat: ShaderMaterial in [_green, _flight]: mat.set_shader_parameter("growth", _slots)
 	_published += 1
 
 func report() -> Dictionary:

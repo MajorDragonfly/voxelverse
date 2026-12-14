@@ -22,7 +22,11 @@ func _expect(value: bool, message: String) -> void:
 	if not value: failures.append(message)
 
 func _show(control: Control) -> void:
-	var scroll: ScrollContainer = editor._right_panel.get_child(0)
+	var left: bool = editor._left_panel.is_ancestor_of(control)
+	if editor._compact_workshop and editor._inspector_open == left:
+		editor._toggle_workshop_pane()
+		await _settle()
+	var scroll: ScrollContainer = (editor._left_panel if left else editor._right_panel).get_child(0)
 	scroll.ensure_control_visible(control)
 	await _settle()
 
@@ -203,7 +207,7 @@ func _run() -> void:
 	_expect(root.get_visible_rect().encloses(panel.reset_button.get_global_rect()), "Reset not reachable at 800x600/150%")
 	await _capture("after-en-800x600-150-top")
 	await _show(panel.ranges.pattern_size)
-	_expect(root.get_visible_rect().encloses(panel.ranges.pattern_size.get_global_rect()), "Skin control not reachable at 800x600/150%")
+	_expect(panel.ranges.pattern_size.is_visible_in_tree() and root.get_visible_rect().encloses(panel.ranges.pattern_size.get_global_rect()), "Skin control not reachable at 800x600/150%")
 	await _capture("after-en-800x600-150-skin")
 	print("APPEARANCE_STAGE layout")
 	# Real design persistence and a fresh process using identical isolated userdata.

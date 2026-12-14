@@ -101,8 +101,18 @@ func _run() -> void:
 	_expect(tree.current_scene.find_child("SphericalCampaignChoice", true, false) == null, "Obsolete surface choice is still visible.")
 	tree.current_scene.find_child("Begin", true, false).pressed.emit()
 	var new_start: int = Time.get_ticks_msec()
-	while flow.loading and Time.get_ticks_msec() - new_start < 50000: await tree.process_frame
+	var landing_frames := 0
+	var previous_3d: bool = tree.root.disable_3d
+	while flow.loading and Time.get_ticks_msec() - new_start < 50000:
+		await tree.process_frame
+		var scene: Node = tree.current_scene
+		if scene != null and scene.scene_file_path == Surface.SCENE and scene.terrain != null and scene.terrain._landing:
+			landing_frames += 1
+			if landing_frames == 1:
+				_expect(tree.root.disable_3d and scene.player.process_mode == Node.PROCESS_MODE_DISABLED, "Landing did not hold the player behind the loading sky.")
 	if _expect_world():
+		_expect(landing_frames >= 2, "Landing blocked the loading sky during terrain assembly.")
+		_expect(tree.root.disable_3d == previous_3d, "Arrival changed the viewport 3D setting.")
 		var flora_start: int = Time.get_ticks_msec()
 		while tree.current_scene.flora.instance_count() == 0 and Time.get_ticks_msec() - flora_start < 30000:
 			await tree.process_frame

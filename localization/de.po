@@ -2737,7 +2737,7 @@ msgid "SETTLEMENT_DETAIL"
 msgstr "%s · %d Bewohner\nHolz %d · Stein %d · Nahrung %d · Wasser %d\n\n%s"
 
 msgid "EDITOR_TITLE"
-msgstr "VOXELVERSE  /  KREATUREN"
+msgstr "Kreaturenwerkstatt"
 
 msgid "EDITOR_WELCOME"
 msgstr "Rechte Maustaste zum Drehen   ·   Alt + Mausrad zum Zoomen   ·   Strg + Mausrad für die Körperlänge"
@@ -2764,7 +2764,7 @@ msgid "EDITOR_PALETTE_PARTS"
 msgstr "TEILE ANBAUEN"
 
 msgid "EDITOR_PALETTE_PAINT"
-msgstr "FARBE & MUSTER"
+msgstr "FELL & MUSTER"
 
 msgid "EDITOR_PALETTE_TEST"
 msgstr "LEBENDIG WERDEN"
@@ -2869,7 +2869,7 @@ msgid "EDITOR_DEFAULT_END"
 msgstr "Standard-Fuß / -Hand"
 
 msgid "EDITOR_SKIN_TYPE"
-msgstr "Hauttyp · nur Oberfläche"
+msgstr "Oberfläche"
 
 msgid "EDITOR_SKIN_STRENGTH"
 msgstr "Strukturstärke"
@@ -2989,7 +2989,7 @@ msgid "EDITOR_CAPTION_PARTS"
 msgstr "Teil anklicken und ziehen   ·   Esc zum Abbrechen"
 
 msgid "EDITOR_CAPTION_PAINT"
-msgstr "Wähle eine Farbpalette oder mische eigene Farben."
+msgstr "Wähle eine Palette oder mische die fünf Farben selbst."
 
 msgid "EDITOR_CAPTION_TEST"
 msgstr "Eine Form wird lebendig."
@@ -3067,7 +3067,7 @@ msgid "EDITOR_HELP_END"
 msgstr "Wähle ein Bein oder einen Arm.\nEndstück anklicken oder auf die Gliedmaße ziehen.\nGröße und Drehung rechts einstellen."
 
 msgid "EDITOR_HELP_SKIN"
-msgstr "Hauttyp, Muster und fünf Farben kombinieren. Hauttypen ändern nur die Oberfläche."
+msgstr "Wähle die Oberfläche und das Muster."
 
 msgid "EDITOR_CATEGORY_BODY"
 msgstr "Körper"
@@ -7192,7 +7192,7 @@ msgid "TG_PLACE_TARGET_NEXT"
 msgstr "Bewege den Mauszeiger auf geladenen Boden außerhalb der Bedienfelder und prüfe die Bauvorschau."
 
 msgid "APPEARANCE_TITLE"
-msgstr "Farben & Haut"
+msgstr "FARBEN"
 
 msgid "APPEARANCE_COSMETIC"
 msgstr "Nur das Aussehen ändert sich."
@@ -7201,7 +7201,7 @@ msgid "APPEARANCE_RESET"
 msgstr "Farben & Haut zurücksetzen"
 
 msgid "APPEARANCE_APPLY_PALETTE"
-msgstr "Diese fünf Farben übernehmen"
+msgstr "Palette übernehmen"
 
 msgid "APPEARANCE_CUSTOM"
 msgstr "Aktuell: eigene Farben"

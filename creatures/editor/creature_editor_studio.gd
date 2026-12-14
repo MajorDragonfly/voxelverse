@@ -14,6 +14,8 @@ const CATEGORY_NAMES: Dictionary = {"body": "EDITOR_CATEGORY_BODY", "mouth": "ED
 const EditorText = preload("res://creatures/editor/creature_editor_text.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const MINT := Design.SOCIAL
 const INK := Design.INK
 
@@ -96,11 +98,44 @@ func _ready() -> void:
 	call_deferred("_frame_creature")
 
 
+static func _workshop_horizon() -> Texture2D:
+	var sky := Image.create(512, 288, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 6127
+	for y in range(288):
+		var color := Color("102035").lerp(Color("386275"), smoothstep(25.0, 153.0, y))
+		color = color.lerp(Color("bd7962"), smoothstep(135.0, 191.0, y))
+		sky.fill_rect(Rect2i(0, y, 512, 1), color)
+	for i in 135:
+		sky.set_pixel(rng.randi_range(0, 511), rng.randi_range(14, 122), Color("87a3af"))
+	for layer in 3:
+		var tint: Color = [Color("365369"), Color("213e50"), Color("132c39")][layer]
+		for x in range(0, 512, 2):
+			var ridge := roundi(12.0 * sin(x * 0.045 + layer * 1.8) + 5.0 * sin(x * 0.103) + 2.0 * sin(x * 0.31))
+			var y := 174 + layer * 17 + ridge
+			sky.fill_rect(Rect2i(x, y, 2, 288 - y), tint)
+			if layer > 0 and x % 6 == 0:
+				preload("res://ui/frontend/title_headland.gd").pine(sky, x, y + 3, rng.randi_range(8, 28), tint)
+	return ImageTexture.create_from_image(sky)
+
+
 func _build_editor_room() -> void:
 	var world := WorldEnvironment.new()
 	var environment := Environment.new()
-	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("112c37")
+	# A fixed, low-contrast ridge behind the turntable. The actual creature
+	# and its lighting remain three-dimensional when orbiting.
+	environment.background_mode = Environment.BG_CANVAS
+	environment.background_canvas_max_layer = -1
+	var backdrop := CanvasLayer.new()
+	backdrop.layer = -1
+	add_child(backdrop)
+	var dusk := TextureRect.new()
+	dusk.texture = _workshop_horizon()
+	dusk.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dusk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.add_child(dusk)
+	dusk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("c0d8df")
@@ -141,7 +176,7 @@ func _build_editor_room() -> void:
 		edge.position = Vector3(0, 0, 2.49) if index == 0 else (Vector3(0, 0, -2.49) if index == 1 else Vector3(2.49 if index == 2 else -2.49, 0, 0))
 		if index >= 2:
 			edge.rotation.y = PI * 0.5
-		edge.material_override = Surface.material(Color("80c9b3"))
+		edge.material_override = Surface.material(Color("efb967"))
 		outline.add_child(edge)
 	outline.position.y = -1.215
 	add_child(outline)
@@ -176,6 +211,7 @@ func _build_ui() -> void:
 	_ui_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui_root.theme = _studio_theme()
+	_ui_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	layer.add_child(_ui_root)
 	_canvas = Canvas.new()
 	_canvas.name = "CreatureCanvas"
@@ -220,6 +256,8 @@ func _panel(node_name: String, anchor_left_value: float, anchor_top_value: float
 	panel.offset_top = offsets.y
 	panel.offset_right = offsets.z
 	panel.offset_bottom = offsets.w
+	var finish := "leather" if node_name in ["WorkshopHeader", "BottomBar"] else "map"
+	panel.add_theme_stylebox_override("panel", Trim.frame(finish, 16, "normal", 13))
 	_ui_root.add_child(panel)
 	return panel
 
@@ -240,6 +278,12 @@ func _button(parent: Node, value: Variant, action: Callable) -> Button:
 	button.custom_minimum_size.y = 40
 	var symbol: String = {"EDITOR_PLAY": "play", "EDITOR_SAVE": "save", "EDITOR_LOAD": "import", "EDITOR_TAB_PAINT": "palette", "EDITOR_SHOW_INSPECTOR": "settings", "EDITOR_DELETE": "delete"}.get(str(value), "")
 	if not symbol.is_empty(): Symbols.apply(button, symbol, 20)
+	Trim.button(button, "sun" if str(value) == "EDITOR_PLAY" else "pine", 10, 5)
+	button.add_theme_stylebox_override("pressed", Trim.frame("jade", 10, "normal", 5))
+	button.add_theme_stylebox_override("hover_pressed", Trim.frame("jade", 10, "hover", 5))
+	if str(value) == "EDITOR_PLAY":
+		button.icon = Plates.icon("play")
+		button.add_theme_color_override("font_pressed_color", Trim.IVORY)
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
@@ -251,7 +295,14 @@ func _build_header() -> void:
 	_header.add_child(column)
 	var top := HBoxContainer.new()
 	column.add_child(top)
+	var crest := TextureRect.new()
+	crest.texture = Plates.icon("creature")
+	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest.custom_minimum_size = Vector2(32, 32)
+	top.add_child(crest)
 	_title_label = _label(top, "EDITOR_TITLE", 18)
+	_title_label.add_theme_color_override("font_color", Color("ffcd83"))
 	_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -276,6 +327,14 @@ func _build_header() -> void:
 		var button := _button(row, entry[1], _set_mode.bind(entry[0]))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.toggle_mode = true
+		var tab_icon: String = {"body":"creature", "parts":"settings", "paint":"", "test":"endurance"}[entry[0]]
+		if not tab_icon.is_empty(): button.icon = Plates.icon(tab_icon)
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", 26)
+		button.add_theme_stylebox_override("pressed", Trim.frame("sun", 10, "normal", 5))
+		button.add_theme_stylebox_override("hover_pressed", Trim.frame("sun", 10, "hover", 5))
+		button.add_theme_color_override("font_pressed_color", Trim.INK)
+		button.add_theme_color_override("font_hover_pressed_color", Trim.INK)
 		_mode_buttons[entry[0]] = button
 
 
@@ -290,6 +349,7 @@ func _build_palette() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(column)
 	_palette_title = _label(column, "EDITOR_PALETTE_BODY", 20)
+	_palette_title.add_theme_color_override("font_color", Color("ffcd83"))
 	_help_label = _label(column, "", 14)
 	_help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_category_grid = GridContainer.new()
@@ -338,7 +398,7 @@ func _build_inspector() -> void:
 	_inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_inspector.add_theme_constant_override("separation", 11)
 	scroll.add_child(_inspector)
-	_label(_inspector, "EDITOR_INSPECTOR", 18)
+	_label(_inspector, "EDITOR_INSPECTOR", 18).add_theme_color_override("font_color", Color("ffcd83"))
 	_complexity_bar = ProgressBar.new()
 	_complexity_bar.max_value = Blueprint.COMPLEXITY_LIMIT
 	_complexity_bar.show_percentage = false
@@ -387,8 +447,14 @@ func _build_inspector() -> void:
 	_build_part_controls()
 	_appearance_panel = AppearancePanel.new()
 	_appearance_panel.submit_edit = _submit_appearance_edit
+	_appearance_panel.texture_tools = VBoxContainer.new()
+	_appearance_panel.texture_tools.name = "CoatTools"
+	_appearance_panel.texture_tools.add_theme_constant_override("separation", 6)
+	var column := _part_grid.get_parent()
+	column.add_child(_appearance_panel.texture_tools)
+	column.move_child(_appearance_panel.texture_tools, _part_grid.get_index())
 	_inspector.add_child(_appearance_panel)
-	_button(_inspector, "EDITOR_FRAME", _frame_creature)
+	_button(_inspector, "EDITOR_FRAME", _frame_creature).name = "CompactFitView"
 
 
 func _color_picker(label: String, field: String) -> ColorPickerButton:
@@ -918,6 +984,8 @@ func _clear_control_children(parent: Control) -> void:
 func _set_mode(mode: String) -> void:
 	_end_gesture()
 	_studio_mode = mode
+	_right_panel.get_child(0).scroll_vertical = 0
+	_inspector_open = false
 	selected_body_segment = -1
 	selected_part_index = -1
 	_editing_terminal = false
@@ -942,7 +1010,7 @@ func _refresh_category_buttons() -> void:
 
 func _build_quick_choices() -> void:
 	_clear_control_children(_shortcuts)
-	_shortcuts.visible = _studio_mode in ["body", "paint"]
+	_shortcuts.visible = _studio_mode == "body"
 	if _studio_mode == "body":
 		for id: String in Forms.FORMS:
 			var button := _button(_shortcuts, "EDITOR_PRESET_" + id.to_upper(), _apply_body_preset.bind(id))
@@ -954,21 +1022,6 @@ func _build_quick_choices() -> void:
 			button.custom_minimum_size.y = 76
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			EditorText.bind(button, "tooltip_text", "EDITOR_PRESET_HINT")
-	elif _studio_mode == "paint":
-		for i in SkinStyle.PALETTES.size():
-			var button := _button(_shortcuts, "EDITOR_COLOR_PALETTE_" + str(i), _apply_color_palette.bind(i))
-			button.name = "ColorPalette%d" % i
-			button.toggle_mode = true
-			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var icon := Image.create(90, 14, false, Image.FORMAT_RGBA8)
-			for k in AppearanceEdits.COLORS.size():
-				var color := Color(str(SkinStyle.PALETTES[i][AppearanceEdits.COLORS[k]]))
-				icon.fill_rect(Rect2i(k * 18, 0, 18, 14), color)
-			button.icon = ImageTexture.create_from_image(icon)
-			button.add_theme_constant_override("icon_max_width", 90)
-			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-			button.custom_minimum_size.y = 57
 
 
 func _refresh_part_palette() -> void:
@@ -1051,14 +1104,16 @@ func _refresh_stats_panel() -> void:
 		picker.get_parent().visible = false
 	_appearance_panel.visible = _studio_mode == "paint"
 	_appearance_panel.sync(blueprint)
-	if _studio_mode == "paint":
-		var active := AppearanceEdits.palette_index(AppearanceEdits.read(blueprint))
-		for i in _shortcuts.get_child_count():
-			var choice := _shortcuts.get_child(i) as Button
-			choice.disabled = not AppearanceEdits.can_edit(blueprint)
-			choice.set_pressed_no_signal(i == active)
-	_part_list.visible = _studio_mode != "paint"
-	_inspector.get_node("AttachedPartsTitle").visible = _studio_mode != "paint"
+	var painting := _studio_mode == "paint"
+	_appearance_panel.texture_tools.visible = painting
+	_selection_label.visible = not painting
+	_stats_label.visible = not painting
+	_complexity_bar.visible = not painting
+	_inspector.get_child(0).visible = not painting
+	var library := _part_grid.get_parent().get_node_or_null("OpenBlueprintLibrary")
+	if library != null: library.visible = _studio_mode == "body"
+	_part_list.visible = _studio_mode == "parts"
+	_inspector.get_node("AttachedPartsTitle").visible = _part_list.visible
 	_inspector.get_node("PartActions").visible = _studio_mode == "parts"
 	_inspector.get_node("PartTransforms").visible = _studio_mode == "parts"
 	_part_list.clear()
@@ -1762,7 +1817,9 @@ func _refresh_workshop_copy() -> void:
 	if _builder_status_label != null:
 		_builder_status_label.text = EditorText.render(_status_message) if not _status_message.is_empty() else ""
 	if _pane_toggle != null:
-		EditorText.bind(_pane_toggle, "text", "EDITOR_SHOW_PALETTE" if _inspector_open else "EDITOR_SHOW_INSPECTOR")
+		var toggle_key := "EDITOR_SHOW_PALETTE" if _inspector_open else "EDITOR_SHOW_INSPECTOR"
+		if _studio_mode == "paint": toggle_key = "EDITOR_PALETTE_PAINT" if _inspector_open else "APPEARANCE_TITLE"
+		EditorText.bind(_pane_toggle, "text", toggle_key)
 
 
 func _set_builder_status(status_text: String) -> void:
@@ -1808,6 +1865,9 @@ func _layout_workshop() -> void:
 	_compact_workshop = viewport_size.x < left_width + right_width + 300.0
 	_view_tools.visible = not _compact_workshop
 	_view_tools.get_node("FitView").visible = viewport_size.x >= 1310.0 * font_scale
+	_inspector.get_node("CompactFitView").visible = _compact_workshop or not _view_tools.get_node("FitView").visible
+	for button: Button in _mode_buttons.values():
+		button.add_theme_constant_override("icon_max_width", 0 if _compact_workshop else 26)
 	_pane_toggle.visible = _compact_workshop
 	_left_panel.visible = not _compact_workshop or not _inspector_open
 	_right_panel.visible = not _compact_workshop or _inspector_open

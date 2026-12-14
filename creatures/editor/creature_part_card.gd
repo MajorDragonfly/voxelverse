@@ -43,7 +43,7 @@ func _ready() -> void:
 	# independent theme, rather than a deep copy per entry on every tab switch.
 	_scroll = find_parent("PaletteScroll") as ScrollContainer
 	if _scroll == null: theme = Design.theme()
-	add_theme_stylebox_override("normal", Design.box(Design.PANEL, Design.EDGE, 8))
+	preload("res://ui/design/voxel_trim.gd").button(self, "pine", 9, 6)
 	add_theme_stylebox_override("pressed", Design.box(Design.PANEL.lightened(0.08), Design.ACCENT, 8))
 	var state_mark: TextureRect = Symbols.view("lock" if disabled else "creature", 18, Design.MUTED if disabled else Design.ACCENT)
 	state_mark.position = Vector2(6, 6)

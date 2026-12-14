@@ -4564,8 +4564,8 @@
     },
     {
       "key": "EDITOR_TITLE",
-      "de": "VOXELVERSE  /  KREATUREN",
-      "en": "VOXELVERSE  /  CREATURES"
+      "de": "Kreaturenwerkstatt",
+      "en": "Creature workshop"
     },
     {
       "key": "EDITOR_WELCOME",
@@ -4609,8 +4609,8 @@
     },
     {
       "key": "EDITOR_PALETTE_PAINT",
-      "de": "FARBE & MUSTER",
-      "en": "COLOR & PATTERN"
+      "de": "FELL & MUSTER",
+      "en": "COAT & PATTERN"
     },
     {
       "key": "EDITOR_PALETTE_TEST",
@@ -4784,8 +4784,8 @@
     },
     {
       "key": "EDITOR_SKIN_TYPE",
-      "de": "Hauttyp · nur Oberfläche",
-      "en": "Skin type · surface only"
+      "de": "Oberfläche",
+      "en": "Surface"
     },
     {
       "key": "EDITOR_SKIN_STRENGTH",
@@ -4984,8 +4984,8 @@
     },
     {
       "key": "EDITOR_CAPTION_PAINT",
-      "de": "Wähle eine Farbpalette oder mische eigene Farben.",
-      "en": "Choose a palette or mix your own colors."
+      "de": "Wähle eine Palette oder mische die fünf Farben selbst.",
+      "en": "Pick a palette or mix the five colors yourself."
     },
     {
       "key": "EDITOR_CAPTION_TEST",
@@ -5114,8 +5114,8 @@
     },
     {
       "key": "EDITOR_HELP_SKIN",
-      "de": "Hauttyp, Muster und fünf Farben kombinieren. Hauttypen ändern nur die Oberfläche.",
-      "en": "Combine skin type, pattern and five colors. Skin types affect only the surface."
+      "de": "Wähle die Oberfläche und das Muster.",
+      "en": "Choose the surface and pattern."
     },
     {
       "key": "EDITOR_CATEGORY_BODY",
@@ -11989,8 +11989,8 @@
     },
     {
       "key": "APPEARANCE_TITLE",
-      "de": "Farben & Haut",
-      "en": "Colors & skin"
+      "de": "FARBEN",
+      "en": "Colors"
     },
     {
       "key": "APPEARANCE_COSMETIC",
@@ -12004,8 +12004,8 @@
     },
     {
       "key": "APPEARANCE_APPLY_PALETTE",
-      "de": "Diese fünf Farben übernehmen",
-      "en": "Apply these five colors"
+      "de": "Palette übernehmen",
+      "en": "Apply palette"
     },
     {
       "key": "APPEARANCE_CUSTOM",

@@ -38,6 +38,12 @@ func _process(delta: float) -> void:
 func _install() -> void:
 	if _player == null:
 		return
+	# Keep the journal, map and development tree out of the same frame
+	# in which the player's first voxel mesh is built.
+	var arriving: bool = get_node("/root/SessionFlow").loading
+	if arriving:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
 	_hud = _player.get_node_or_null("HUD") as CanvasLayer
 	if _hud == null:
 		return
@@ -84,9 +90,15 @@ func _install() -> void:
 	_discovery_journal.name = "DiscoveryJournal"
 	_discovery_journal.player = _player
 	add_child(_discovery_journal)
+	if arriving:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
 	var minimap := preload("res://ui/minimap/minimap_hud.gd").new()
 	minimap.player = _player
 	add_child(minimap)
+	if arriving:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
 	_skill_tree = SkillTree.new()
 	_skill_tree.player = _player
 	_skill_tree.journal = _discovery_journal

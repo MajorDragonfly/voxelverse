@@ -215,7 +215,7 @@ func _process(delta: float) -> void:
 	advance_streaming(delta)
 
 
-func advance_streaming(delta: float) -> void:
+func advance_streaming(delta: float, operation_limit: int = BUILDS_PER_FRAME) -> void:
 	last_build_count = 0
 	if not _retired.is_empty():
 		_transition += delta / TRANSITION_SECONDS
@@ -225,13 +225,13 @@ func advance_streaming(delta: float) -> void:
 	# Planning/retirement and handoff retain separate timings. Only actual
 	# upload/preparation work consumes this cooperative publication budget.
 	var started: int = Time.get_ticks_usec()
-	while not _collision_pending.is_empty() and last_build_count < BUILDS_PER_FRAME:
+	while not _collision_pending.is_empty() and last_build_count < operation_limit:
 		var id: String = _collision_pending[-1]
 		if not leaves.has(id) or _prepare_collision(leaves[id]): _collision_pending.pop_back()
 		last_build_count += 1
 		if Time.get_ticks_usec() - started >= BUILD_BUDGET_USEC: break
 	if last_build_count > 0 and _collision_pending.is_empty(): _update_collisions(_requested_direction)
-	while staging_current and not _pending.is_empty() and last_build_count < BUILDS_PER_FRAME and Time.get_ticks_usec() - started < BUILD_BUDGET_USEC:
+	while staging_current and not _pending.is_empty() and last_build_count < operation_limit and Time.get_ticks_usec() - started < BUILD_BUDGET_USEC:
 		_build_next()
 		last_build_count += 1
 	if last_build_count > 0:

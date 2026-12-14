@@ -73,15 +73,15 @@ func _sync_progression_from_creature() -> void:
 func _build_runtime_preview() -> void:
 	if is_instance_valid(_preview):
 		_preview.queue_free()
-	_preview = RuntimePreview.new()
+	# CreaturePreview._ready() builds once. Give it the actual draft before
+	# entering the tree so it never bakes and discards a default animal.
+	var visual := RuntimePreview.new()
+	visual.blueprint = blueprint
+	_preview = visual
 	_preview.name = "BlueprintCreatureVisual"
 	_preview.position = Vector3(0.0, runtime_visual_height, 0.0)
 	_preview.scale = Vector3.ONE * runtime_visual_scale
 	add_child(_preview)
-	if _preview.has_method("set_editor_state"):
-		_preview.call("set_editor_state", blueprint, -1, -1, false)
-	else:
-		_preview.call("set_blueprint", blueprint)
 	if _preview.has_meta("ground_y"):
 		_preview.position.y = -float(_preview.get_meta("ground_y")) * runtime_visual_scale + 0.015
 

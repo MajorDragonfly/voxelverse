@@ -13,6 +13,7 @@ var pickers: Dictionary = {}
 var hex_fields: Dictionary = {}
 var ranges: Dictionary = {}
 var values: Dictionary = {}
+var texture_tools: VBoxContainer
 var palette: OptionButton
 var palette_colors: Array[ColorRect] = []
 var palette_status: Label
@@ -33,20 +34,25 @@ func _ready() -> void:
 	name = "CreatureAppearancePanel"
 	theme = Design.theme()
 	add_theme_constant_override("separation", 8)
-	_label("APPEARANCE_TITLE", 18)
-	_label("APPEARANCE_COSMETIC", 12)
-	reset_button = _button("APPEARANCE_RESET", func() -> void: _send({"reset": true}))
-	reset_button.name = "ResetAppearance"
-	_label("EDITOR_SKIN_TYPE", 13)
+	_label("APPEARANCE_TITLE", 18).add_theme_color_override("font_color", Color("ffcd83"))
+	if texture_tools == null:
+		texture_tools = VBoxContainer.new()
+		add_child(texture_tools)
+	_label("EDITOR_SKIN_TYPE", 13, texture_tools)
 	skin_choice = OptionButton.new()
 	skin_choice.name = "AppearanceSkinType"
 	for kind: String in SkinStyle.TYPES: Text.add_option(skin_choice, "EDITOR_SKIN_" + kind.to_upper())
 	skin_choice.item_selected.connect(func(index: int) -> void: _send({"skin_type": SkinStyle.TYPES.keys()[index]}))
-	add_child(skin_choice)
+	texture_tools.add_child(skin_choice)
 	palette_status = _label("", 12)
 	palette = OptionButton.new()
 	palette.name = "AppearancePalette"
-	for index: int in SkinStyle.PALETTES.size(): Text.add_option(palette, "EDITOR_COLOR_PALETTE_" + str(index))
+	for index: int in SkinStyle.PALETTES.size():
+		Text.add_option(palette, "EDITOR_COLOR_PALETTE_" + str(index))
+		var sample := Image.create(65, 14, false, Image.FORMAT_RGBA8)
+		for k in Edits.COLORS.size():
+			sample.fill_rect(Rect2i(k * 13, 0, 13, 14), Color(SkinStyle.PALETTES[index][Edits.COLORS[k]]))
+		palette.set_item_icon(index, ImageTexture.create_from_image(sample))
 	palette.item_selected.connect(func(_index: int) -> void: _refresh_palette())
 	add_child(palette)
 	var palette_row := HBoxContainer.new()
@@ -116,7 +122,11 @@ func _ready() -> void:
 	_range("skin_strength", "APPEARANCE_STRENGTH", 0.0, 100.0, 5.0)
 	_range("pattern_size", "APPEARANCE_PATTERN_SIZE", 0.4, 2.5, 0.05)
 	_range("pattern_strength", "EDITOR_PATTERN_STRENGTH", 0.0, 100.0, 5.0)
-	hint = _label("APPEARANCE_SIZE_HINT", 12)
+	hint = _label("APPEARANCE_SIZE_HINT", 12, texture_tools)
+	reset_button = _button("APPEARANCE_RESET", func() -> void: _send({"reset": true}))
+	reset_button.name = "ResetAppearance"
+	preload("res://ui/design/voxel_trim.gd").button(apply_button, "jade", 10, 6)
+	preload("res://ui/design/voxel_trim.gd").button(reset_button, "pine", 10, 6)
 	_refresh_palette()
 
 func _label(key: String, font_size: int, parent: Node = null) -> Label:
@@ -138,7 +148,7 @@ func _button(key: String, action: Callable) -> Button:
 
 func _range(field: String, key: String, low: float, high: float, step: float) -> void:
 	var row := HBoxContainer.new()
-	add_child(row)
+	texture_tools.add_child(row)
 	var label: Label = _label(key, 12, row)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var value := Label.new()
@@ -159,7 +169,7 @@ func _range(field: String, key: String, low: float, high: float, step: float) ->
 	slider.drag_ended.connect(func(_changed: bool) -> void: _end())
 	slider.value_changed.connect(func(amount: float) -> void:
 		_send({"skin_scale": 1.0 / amount} if field == "pattern_size" else {field: amount / 100.0}))
-	add_child(slider)
+	texture_tools.add_child(slider)
 	ranges[field] = slider
 
 func sync(blueprint: Dictionary) -> void:
