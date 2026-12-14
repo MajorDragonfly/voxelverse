@@ -331,7 +331,9 @@
         "tribal_neighbors_generated_test",
         "tribal_neighbors_world_test",
         "neighbor_barter_contract_test",
-        "regional_market_world_test"
+        "regional_market_world_test",
+        "river_council_contract_test",
+        "river_council_world_test"
       ]
     },
     {
@@ -357,6 +359,7 @@
         "species_comparison_test",
         "world_map_localization_test",
         "world_map_test",
+        "regional_atlas_test",
         "int30_world_map_model_test",
         "int30_world_map_campaign_test",
         "navigation_state_test",

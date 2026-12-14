@@ -58,6 +58,10 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 			progress.met = facts.institutions
 			progress.trips = mini(progress.trips, progress.required)
 			progress.text = Text.text("NEIGHBOR_MARKET_ACTIVE") if progress.met else Text.format_text("NEIGHBOR_MARKET_PROGRESS", progress)
+			if progress.met:
+				var treaty := Neighbor.Barter.Council.facts(neighbor.barter)
+				if treaty.allied: progress.text = Text.text("COUNCIL_ACTIVE")
+				elif treaty.ready: progress.text = Text.text("COUNCIL_PACT_READY")
 		requirements.append({"id": requirement[0], "text": title, "progress": progress, "supported": bool(requirement[2]) or (requirement[0] == "runtime" and implemented),
 			"met": (bool(requirement[2]) or (requirement[0] == "runtime" and implemented)) and bool(facts.get(requirement[0], false))})
 		if not requirements[-1].met:

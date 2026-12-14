@@ -1,6 +1,7 @@
 extends Control
 ## One screen-space pass. Uses the simulation's route and actual warehouse
 ## receipts. Never calculates paths, moves residents or accepts clicks.
+const Barter = preload("res://world/tribe/neighbors/neighbor_barter.gd")
 const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -33,6 +34,10 @@ func _ready() -> void:
 	_card.border_color = Color("93bece70")
 	controller.order_resolved.connect(_on_order)
 	controller.community_event.connect(_on_community)
+
+func show_route(id: String) -> void:
+	route_ids.assign([id])
+	feedback_time = DURATION
 
 func _on_order(_order: StringName, _command: String, accepted: bool) -> void:
 	if not accepted: return
@@ -122,12 +127,18 @@ func _draw() -> void:
 			_tag(rect.get_center() + Vector2(0, rect.size.y + 5), hint, "", Layout.MINT, true)
 	# Keep the existing resident detail in the dock. A selected or hovered
 	# resident may have a short name above it if no other tag is in the way.
+	# A courier stays identifiable even after the player selects another
+	# resident. Reuse label avoidance and the actual cargo and home receipts.
+	var partner: Dictionary = controller.body().get("tribal_neighbor", {})
+	var trade: Dictionary = partner.get("barter", {})
+	var plan := Barter.Council.order(trade)
+	var courier: String = trade.get("carrier", "") if not plan.is_empty() else ""
 	for id: String in controller.actors:
 		var actor: CharacterBody3D = controller.actors[id]
 		if not is_instance_valid(actor) or _camera.is_position_behind(actor.global_position): continue
 		var pos := _at(actor.global_position)
 		var hover: bool = pos.distance_to(get_local_mouse_position()) < 36.0
-		if not hover and (id not in controller.selected or controller.selected.size() > 3 or actor == controller.player): continue
+		if id != courier and not hover and (id not in controller.selected or controller.selected.size() > 3 or actor == controller.player): continue
 		var member: Dictionary = controller.member_record(id)
 		if member.is_empty(): continue
 		var clearance: float = actor.name_height if actor != controller.player else 2.1
@@ -135,7 +146,12 @@ func _draw() -> void:
 		# A crest or ears can project towards the top edge in the tactical
 		# view. Account for the body's forward extent as well as its height.
 		var reach := absf(_at(actor.global_position + actor.global_basis.z * 0.87).y - pos.y)
-		_tag(point - Vector2(0, 12 + reach), member.name, "", Layout.MINT, true)
+		if id == courier:
+			var current := Barter.Council.receipt(trade, plan.reverse) - int(plan.baseline) + 1
+			var caption := Text.format_text("COUNCIL_ROUTE", {"name":member.name, "current":current, "amount":plan.amount})
+			_tag(point - Vector2(0, 12 + reach), caption, member.cargo, Layout.RESOURCE_COLORS.get(member.cargo, Layout.MINT), true)
+		else:
+			_tag(point - Vector2(0, 12 + reach), member.name, "", Layout.MINT, true)
 
 func _tag(center: Vector2, caption: String, icon: String, tint: Color, small: bool = false, hotspot: bool = false) -> void:
 	var font: Font = get_theme_default_font()

@@ -12,6 +12,9 @@ var controller: Node
 var actors: Dictionary = {}
 var props: Node3D
 var _appearance: String = ""
+var _market_graph: int = 0
+var _stalls: Dictionary = {}
+var _dwell: Dictionary = {}
 # Ephemeral command feedback; never part of a campaign snapshot.
 var last_result: Dictionary = {}
 
@@ -23,6 +26,9 @@ func clear_runtime() -> void:
 	actors.clear()
 	props = null
 	_appearance = ""
+	_market_graph = 0
+	_stalls.clear()
+	_dwell.clear()
 	last_result.clear()
 
 func data() -> Dictionary:
@@ -44,7 +50,8 @@ func refresh() -> void:
 			actor.global_position = Space.resolve(self, member["position"])
 			actors[member["id"]] = actor
 	var market_open := Model.Barter.signed(data())
-	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open)
+	var allied := Model.Barter.Council.allied(data().get("barter", {}))
+	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open) + str(allied)
 	if signature == _appearance:
 		return
 	_appearance = signature
@@ -80,7 +87,9 @@ func refresh() -> void:
 		props._hut(raised + Vector3(0, 0.2, 0))
 		if market != null:
 			market.dress(raised, center, display.stock)
-			market.finish(props, "RiverMarket")
+			if allied: market.dress_alliance(raised)
+			var stand := market.finish(props, "RiverMarket")
+			if allied: market.lanterns(stand, raised)
 			props._dressing = null
 			return
 	else:
@@ -177,13 +186,24 @@ static func record_trade_withdrawal(village: Dictionary, before_stock: Dictionar
 	StorageLedger.observe(village, before_stock)
 
 func sign_market_result() -> Dictionary:
+	return _agreement(false)
+
+func council_result(action: String, trips: int = 0, carrier: String = "") -> Dictionary:
+	if action == "ally" and trips == 0: return _agreement(true)
+	if action not in ["food", "wood"] or trips < 1:
+		return _publish(Model.result(false, "neighbor.trade_invalid"))
+	return _start_trade(action == "wood", [carrier], trips)
+
+func _agreement(ally: bool) -> Dictionary:
 	if get_tree().paused or not controller.is_active() or controller._transaction or data().is_empty():
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	var village: Dictionary = controller.village()
 	if village.id != Settlements.origin_id(controller.body()):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	var previous := data().duplicate(true)
-	var outcome := Model.sign_market_result(data(), village, controller._state.campaign.data, controller._state.current_phase)
+	var campaign: Dictionary = controller._state.campaign.data
+	var phase: int = controller._state.current_phase
+	var outcome := Model.council_result(data(), village, campaign, phase, [], "ally") if ally else Model.sign_market_result(data(), village, campaign, phase)
 	if not outcome.ok: return _publish(outcome)
 	controller._transaction = true
 	var saved: bool = controller._saves.save_now()
@@ -195,19 +215,27 @@ func sign_market_result() -> Dictionary:
 	return _publish(outcome)
 
 func start_trade_result(buy_wood: bool = false) -> Dictionary:
-	if controller._transaction or (buy_wood and controller._state.current_phase != 2):
+	return _start_trade(buy_wood, controller.selected, 0)
+
+func _start_trade(buy_wood: bool, selected: Array, trips: int) -> Dictionary:
+	if controller._transaction or ((buy_wood or trips > 0) and controller._state.current_phase != 2):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if get_tree().paused or not controller.is_active() or (controller.body().has("settlements") and controller.village().id != Settlements.origin_id(controller.body())):
 		return _publish(Model.result(false, "neighbor.unavailable"))
 	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known"))
-	if controller.selected.size() != 1: return _publish(Model.result(false, "neighbor.trade_select_one"))
-	var id: String = str(controller.selected[0])
+	if selected.size() != 1: return _publish(Model.result(false, "neighbor.trade_select_one"))
+	var id: String = str(selected[0])
 	if controller.SiteTransport.bound(controller.body(), id) or not controller.actors.has(id) or not is_instance_valid(controller.actors[id]): return _publish(Model.result(false, "neighbor.carriers_busy"))
 	if controller.actors[id].get("is_dead") == true: return _publish(Model.result(false, "neighbor.carriers_busy"))
 	if controller.navigation.route(controller.actors[id].global_position, controller.anchor()).is_empty() or controller.navigation.route(controller.anchor(), Space.resolve(self, data().anchor)).is_empty(): return _publish(Model.result(false, "neighbor.route_blocked"))
 	var previous := data().duplicate(true)
 	var village_before: Dictionary = controller.village().duplicate(true)
-	var outcome := Model.begin_trade_result(data(), controller.village(), controller.selected, buy_wood)
+	var outcome: Dictionary
+	if trips > 0:
+		outcome = Model.council_result(data(), controller.village(), controller._state.campaign.data,
+			controller._state.current_phase, selected, "wood" if buy_wood else "food", trips)
+	else:
+		outcome = Model.begin_trade_result(data(), controller.village(), selected, buy_wood)
 	if not outcome.ok: return _publish(outcome)
 	record_trade_withdrawal(controller.village(), village_before.stock)
 	controller._transaction = true
@@ -224,7 +252,7 @@ func target(member: Dictionary) -> Vector3:
 	return Space.resolve(self, Model.target(data(), controller.village(), member)) if not data().is_empty() else Vector3.INF
 
 func cancel_trade() -> bool:
-	if get_tree().paused or not controller.is_active():
+	if get_tree().paused or not controller.is_active() or controller._transaction:
 		return _publish(Model.result(false, "neighbor.unavailable")).ok
 	if data().is_empty(): return _publish(Model.result(false, "neighbor.not_known")).ok
 	var previous: Dictionary = data().duplicate(true)
@@ -253,31 +281,81 @@ func work(member: Dictionary) -> bool:
 			var wood := Model.Barter.reverse(data().barter)
 			var code := "neighbor.wood_completed" if wood else "neighbor.trade_completed"
 			if data().barter.leg == "cancelled": code = "neighbor.wood_cancelled" if wood else "neighbor.trade_cancelled"
+			var plan := Model.Barter.Council.order(before.barter)
+			if not plan.is_empty():
+				var delivered := Model.Barter.Council.receipt(data().barter, wood) - int(plan.baseline)
+				code = "neighbor.council_completed" if delivered == int(plan.amount) else "neighbor.council_stopped"
 			_publish(Model.result(true, code))
 		refresh()
 	return handled
+
+## The original construction positions lie inside the awning. Once open,
+## each trader walks a short aisle beside it. Cache grounded addresses until
+## navigation changes, independent of stock redraws and camera rebasing.
+func _market_aisles(partner: Dictionary) -> void:
+	var nav: RefCounted = controller.navigation
+	if not nav.is_ready() or _market_graph == nav.graph.get_instance_id(): return
+	_market_graph = nav.graph.get_instance_id()
+	_stalls.clear()
+	_dwell.clear()
+	var center := Space.resolve(self, partner.anchor)
+	var frame := Space.frame(self, center)
+	for index in partner.members.size():
+		var person: Dictionary = partner.members[index]
+		var side := -1.0 if index == 0 else 1.0
+		var previous := Space.resolve(self, person.position)
+		var stops: Array = []
+		for z: float in [1.0, -1.5, 2.0, -2.0]:
+			var ideal := center + frame * Vector3(side * 3.1, 0, z)
+			var point: Vector3 = nav.snap(ideal)
+			if not point.is_finite() or point.distance_to(ideal) > 1.15: continue
+			if point.distance_to(controller.anchor()) > Model.MEMBER_RADIUS - 1.0: continue
+			if not stops.is_empty() and point.distance_to(previous) < 1.8: continue
+			var path: PackedVector3Array = nav.route(previous, point)
+			if path.is_empty() or path.size() > 8: continue
+			# The initial exit can start under the canopy. Subsequent trips
+			# must stay on the same side even if a rock splits the graph.
+			var clear := true
+			if not stops.is_empty():
+				for step: Vector3 in path:
+					if (step - center).dot(frame.x) * side < 2.35: clear = false
+			if not clear: continue
+			stops.append(Space.encode(self, point))
+			previous = point
+			if stops.size() == 2: break
+		if not stops.is_empty(): _stalls[person.id] = stops
 
 func tick(delta: float, simulation_delta: float) -> void:
 	if data().is_empty():
 		return
 	var before: Dictionary = data().duplicate(true)
+	var market := Model.Barter.signed(before)
+	if market: _market_aisles(before)
 	for member: Dictionary in data()["members"]:
 		var actor: CharacterBody3D = actors[member["id"]]
 		var goal: Vector3 = Space.resolve(self, member["workplace"])
-		if data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
+		var stops: Array = _stalls.get(member.id, []) if market else []
+		if not stops.is_empty():
+			if float(_dwell.get(member.id, 0.0)) > 0.0:
+				_dwell[member.id] -= simulation_delta
+				continue
+			goal = Space.resolve(self, stops[int(member.walk) % stops.size()])
+		elif data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
 			goal = controller.navigation.snap(Space.offset(self, goal, Vector3(0, 0, -2)))
 		elif Model.within_workplace(member):
 			# On the sphere the final graph sample can be over 0.45 m from
 			# the workplace but within actual building reach. Let the usual
 			# grounded movement settle, then recheck the measured position.
 			goal = actor.global_position
-		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member)
+		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member,
+			1.8 if not stops.is_empty() else -1.0, -1.0, false, not stops.is_empty())
 		member["position"] = Space.encode(self, actor.global_position)
 		if arrived:
 			if data()["aid"]["status"] == "building":
 				Model.build(data(), member["id"], simulation_delta)
 			else:
 				member["walk"] = 1 - int(member["walk"])
+				if not stops.is_empty(): _dwell[member.id] = 2.4 if member.walk == 0 else 3.8
 	if before["aid"]["status"] != data()["aid"]["status"]:
 		get_node("/root/ProgressionService").record_neighbor_help(before, controller)
 		controller._saves.schedule_autosave(1.0)
@@ -294,3 +372,13 @@ func focus(own: bool = false) -> void:
 	if controller.is_active() and (own or not data().is_empty()):
 		controller._focus = controller.anchor() if own else Space.resolve(self, data()["anchor"])
 		controller._update_camera()
+
+func focus_carrier() -> bool:
+	if not controller.is_active() or not Model.Barter.active(data()): return false
+	var id: String = data().barter.carrier
+	var actor: CharacterBody3D = controller.actors.get(id)
+	if not is_instance_valid(actor): return false
+	controller._focus = actor.global_position
+	controller._update_camera()
+	controller.panel.get_node("VillageMarkers").show_route(id)
+	return true

@@ -72,3 +72,40 @@ func dress(origin: Vector3, banner: Vector3, stock: Dictionary) -> void:
 		box(pos, Vector3(0.203, 0.19, 0.572), OAK)
 		box(pos + Vector3(0,0,0.29), Vector3(0.17, 0.158, 0.032), CANVAS)
 		box(pos + Vector3(0,0,0.313), Vector3(0.079, 0.063, 0.02), PINE)
+
+## Two streamers and a shared lozenge above the ridge. Same mesh and ground
+## frame as the stall, without collisions or changes to pathfinding.
+func dress_alliance(origin: Vector3) -> void:
+	var ridge := origin + Vector3(0, 3.36, 0.32)
+	box(ridge - Vector3(0, 0.38, 0), Vector3(0.13, 1.49, 0.13), BEAM)
+	box(ridge, Vector3(2.36, 0.11, 0.14), OAK)
+	box(ridge + Vector3(0, 0.36, 0.01), Vector3.ONE * 0.27, BRASS, 0, PI / 4)
+	for side in [-1, 1]:
+		var color := SKY if side < 0 else BRASS
+		var point := ridge + Vector3(side * 0.72, 0, 0)
+		box(point, Vector3(0.83, 0.11, 0.21), CANVAS)
+		for i in 4:
+			box(point + Vector3(0, -0.145 - 0.18 * i, 0.05 * i), Vector3(0.72 - maxf(0, i - 1) * 0.18, 0.184, 0.085), color)
+		box(point + Vector3(0, -0.32, 0.145), Vector3(0.24, 0.24, 0.06), TEAL, 0, PI / 4)
+		box(point + Vector3(0, -0.32, 0.19), Vector3(0.115, 0.115, 0.055), CANVAS, 0, PI / 4)
+		var lamp := origin + Vector3(side * 1.21, 1.27, 1.84)
+		box(lamp, Vector3(0.23, 0.3, 0.23), CANVAS)
+		for dy in [-0.18, 0.18]:
+			box(lamp + Vector3(0, dy, 0), Vector3(0.28, 0.07, 0.28), TEAL)
+		box(lamp + Vector3(0, 0.32, 0), Vector3(0.048, 0.28, 0.048), BEAM)
+
+## One small warm pool beneath the two lanterns. No shadow pass, particles,
+## timer or per-lamp processing. Only the actual allied market has a light.
+func lanterns(stand: MultiMeshInstance3D, origin: Vector3) -> void:
+	var glow := OmniLight3D.new()
+	glow.name = "Lanterns"
+	glow.position = origin + Vector3(0, 1.53, 2.45)
+	glow.light_color = Color("ffc477")
+	glow.light_energy = 2.45
+	glow.omni_range = 4.7
+	glow.omni_attenuation = 1.1
+	glow.shadow_enabled = false
+	glow.distance_fade_enabled = true
+	glow.distance_fade_begin = 33.0
+	glow.distance_fade_length = 12.0
+	stand.add_child(glow)

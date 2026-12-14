@@ -9,6 +9,8 @@ const Ids = Tribe.Ids
 const Economy = Tribe.Economy
 const SCHEMA: int = 1
 const MAX_SETTLEMENTS: int = 2
+const MIN_SITE_DISTANCE: float = 14.0
+const MAX_SITE_DISTANCE: float = 20.0
 
 ## Detached, lossless migration at first founding. The caller installs the copy
 ## only through the existing atomic SaveGameService transaction.
@@ -256,7 +258,7 @@ static func found(body: Dictionary, campaign: Dictionary, member_id: String, anc
 	if member_id in result.get("tribal_neighbor", {}).get("aid", {}).get("carriers", []): return _failure("settlements.founder_busy")
 	if not Home.place_valid(anchor, Home.Cube.MODE, str(body.id)) or anchor.get("radius") != body.surface_context.radius: return _failure("settlements.site")
 	var distance: float = Home.distance(anchor, source.anchor)
-	if distance < 14.0 or distance > 20.0 or Home.distance(founder.position, anchor) > 0.6: return _failure("settlements.site")
+	if distance < MIN_SITE_DISTANCE or distance > MAX_SITE_DISTANCE or Home.distance(founder.position, anchor) > 0.6: return _failure("settlements.site")
 	var id: String = Ids.scoped("settlement", body.id, "outpost:1")
 	var home: Dictionary = result.home_group.duplicate(true)
 	home.anchor = anchor.duplicate(true)
