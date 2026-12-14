@@ -1,0 +1,601 @@
+{
+  "task": "M8-ZOOM-01",
+  "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
+  "tree": "c89f142a5cb6b9567617ed8435fff2c311bb69bc",
+  "local": "0ce6dab090e59c6f2b2d36dd52811fa32ae0b34c",
+  "intermediate_merge": "b1e360204adfbf1bad1d8fd625c2d04be9eed83c",
+  "parents": [
+    "4a592e86884c35aba129557c9ac3822c40d726d9",
+    "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0"
+  ],
+  "merge_tree": "87218724b1f172993ac1279d416bf5a1aa08d981",
+  "merge_base": "3d82d214d912403dfeedca88b23a0d9dd2fca03a",
+  "source": "Local worktree for #329, four shader and builder files above exact merge of #321. Latest game code matches remote tree.",
+  "commands": [
+    "python3 \"$ROOT/display/native_display.py\" --display 497 --width 960 --height 540 -- python3 tools/profile_environment.py --godot \"$ROOT/wald/engine/godot\" --renderer gl_compatibility --output \"$ROOT/ort/mPrior\" --size 960 540 --frames 4 --warmup 4 --fast-setup --cases cluster --seeds 15838",
+    "python3 \"$ROOT/display/native_display.py\" --display 498 --width 960 --height 540 -- python3 tools/profile_environment.py --godot \"$ROOT/wald/engine/godot\" --renderer gl_compatibility --output \"$ROOT/ort/mPost\" --size 960 540 --frames 4 --warmup 4 --fast-setup --cases cluster --seeds 15838 23757"
+  ],
+  "initial_failures": [
+    {
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291528/job/151583539761",
+      "seed": 15838,
+      "renderer": "gl_compatibility",
+      "mean_rgb_error": 0.004196,
+      "limit": 0.004,
+      "adapter": "llvmpipe LLVM 22.1.2 / Mesa 26.2.4-1ubuntu1~26.04.1"
+    },
+    {
+      "name": "source (6, equipment_workbench_test, local_path_model_test, modern_industry_smelting_test, r32_14...",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49268291452/job/151582916988",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "limit": 0.004,
+  "basis": "4a592e86884c35aba129557c9ac3822c40d726d9",
+  "checks": {
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "source": {
+      "available": true,
+      "commit": "0ce6dab090e59c6f2b2d36dd52811fa32ae0b34c",
+      "tree": "c89f142a5cb6b9567617ed8435fff2c311bb69bc",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "7f34fcbd72b99e17af2481c4b7465eec5ea76c2cc5db75311fee11565400928b",
+      "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+      "complete": true,
+      "file_count": 10235,
+      "bytes": 923358127,
+      "bytes_hashed": 923358127,
+      "seconds": 18.9197
+    },
+    "passed": true,
+    "execution": "headless_source_project",
+    "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --tests environment_cluster_test river_council_contract_test resource_visuals_test surface_population_budget_test --output ../ort/mTests",
+    "selected_tests": [
+      "environment_cluster_test",
+      "river_council_contract_test",
+      "resource_visuals_test",
+      "surface_population_budget_test"
+    ],
+    "environment": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "user_data": "isolated_per_check"
+    },
+    "checks": [
+      {
+        "name": "source_contracts",
+        "kind": "source_contract",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 0.371,
+        "log_sha256": "814eec44bdbeb57923e99919ab41f5aa7d44e84d686395c76065e580e4239f52",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "import",
+        "kind": "editor_import",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 25.289,
+        "log_sha256": "6ae2033f1e9891a9a89519fe68b8bc04b056d4c130974b7eb73f940659686c36",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "art_sources",
+        "kind": "source_contract",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 12.51,
+        "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "environment_cluster_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 14.335,
+        "log_sha256": "e9b3801ee0cea6aac2702c76786f42c84d816adde3186158b90bd5bae9ea781d",
+        "contract": "terrain_art",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "river_council_contract_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 10.545,
+        "log_sha256": "9e744e97c23f2d364dfc2352a99eb0fd4b576499ee55f0f2419013998e2aaa04",
+        "contract": "neighbors",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "resource_visuals_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 19.293,
+        "log_sha256": "12d313f3c6074ed0dab33b2006c800acc3a352b8002cc22611b4735144e43740",
+        "contract": "terrain_art",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "surface_population_budget_test",
+        "kind": "headless_godot",
+        "passed": true,
+        "exit_code": 0,
+        "seconds": 10.061,
+        "log_sha256": "fe8919cfcac11dace0c5f87c2283fe8294af38d541997e7c941ea2582d28015f",
+        "contract": "surface",
+        "process_passed": true,
+        "source_sha256": "82450e7f3584f1044ae7dd57af0b2c891bfdd6309a1ce8b092422812ee66be23",
+        "source_status": "unchanged"
+      },
+      {
+        "name": "source_integrity",
+        "kind": "source_provenance",
+        "passed": true,
+        "status": "stable",
+        "reusable_source": true
+      }
+    ]
+  },
+  "market_study": "https://github.com/MajorDragonfly/voxelverse/blob/f6837e2f83fd51e31fa9ed1bedc2d3861b808abb/history/USER-0007/m8-markt-b82e666b/market.json",
+  "market_tests": "https://github.com/MajorDragonfly/voxelverse/blob/926bbc0a3f6e187628778ecceb9c6ea735dee49e/history/USER-0007/m8-markt-b82e666b/tests.json",
+  "pictures": [
+    {
+      "file": "15838-basis-far_batches.png",
+      "sha256": "e9dd6f931f9c712fe5bfdde2eb2ec0a5cff2088d7303d6a1ea817018e3a105e1"
+    },
+    {
+      "file": "15838-basis-far_cluster.png",
+      "sha256": "9a9897eb88d4515ed751e6f4b550d3ef6b6356aa933731ca3c6695019fea3db2"
+    },
+    {
+      "file": "15838-neu-far_batches.png",
+      "sha256": "18179086cdecc44ed1448daf2b0a0787dfc8408aaa550827618d972873c0ca98"
+    },
+    {
+      "file": "15838-neu-far_cluster.png",
+      "sha256": "b464cfa43e1f53ab1dc41bcf31f53a770b711f40d292d532b50f03a8664cd10e"
+    },
+    {
+      "file": "23757-neu-far_batches.png",
+      "sha256": "96e6c3bd3cbeba0875b731c334de70ecdc80a75808c56f24e036b121f7fa65f2"
+    },
+    {
+      "file": "23757-neu-far_cluster.png",
+      "sha256": "30d07d7b15900b60a31889c68fb52a8acc65267e21d02ab66f709dcba4f43d81"
+    }
+  ],
+  "captures": {
+    "mPrior/cluster_15838": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "failures": [],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": [
+        {
+          "details": {
+            "attempts": 499,
+            "batches": 12,
+            "cluster_complete": false,
+            "cluster_fallbacks": {},
+            "cluster_indices": 0,
+            "cluster_instances": 0,
+            "cluster_nodes": 0,
+            "cluster_ready": false,
+            "cluster_vertices": 0,
+            "complete": true,
+            "instances": 80,
+            "max_batch_usec": 21755,
+            "max_cluster_step_usec": 0,
+            "max_cluster_upload_usec": 0,
+            "max_placement_usec": 0,
+            "max_resource_usec": 56782,
+            "max_step_usec": 56782,
+            "nodes": 12,
+            "obstacle_shapes": 8,
+            "placement_worker_usec": 321621,
+            "visible_batches": 5
+          },
+          "draw_calls": {
+            "max": 10,
+            "median": 7,
+            "p95": 10,
+            "p99": 10
+          },
+          "frame_ms": {
+            "max": 358.239,
+            "median": 349.587,
+            "p95": 358.239,
+            "p99": 358.239
+          },
+          "frames": 4,
+          "gpu_timestamps_available": true,
+          "image": "far_batches.png",
+          "label": "far_batches",
+          "render_cpu_ms": {
+            "max": 12094.2048203125,
+            "median": 270.981009033203,
+            "p95": 12094.2048203125,
+            "p99": 12094.2048203125
+          },
+          "render_gpu_ms": {
+            "max": 12040.75,
+            "median": 270.946990966797,
+            "p95": 12040.75,
+            "p99": 12040.75
+          },
+          "rendered_primitives": {
+            "max": 25988,
+            "median": 12836,
+            "p95": 25988,
+            "p99": 25988
+          }
+        },
+        {
+          "details": {
+            "attempts": 499,
+            "batches": 12,
+            "cluster_complete": true,
+            "cluster_fallbacks": {},
+            "cluster_indices": 16524,
+            "cluster_instances": 8,
+            "cluster_nodes": 2,
+            "cluster_ready": true,
+            "cluster_vertices": 11016,
+            "complete": true,
+            "instances": 80,
+            "max_batch_usec": 21755,
+            "max_cluster_step_usec": 2113,
+            "max_cluster_upload_usec": 10397,
+            "max_placement_usec": 0,
+            "max_resource_usec": 56782,
+            "max_step_usec": 56782,
+            "nodes": 14,
+            "obstacle_shapes": 8,
+            "placement_worker_usec": 321621,
+            "visible_batches": 2
+          },
+          "draw_calls": {
+            "max": 4,
+            "median": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "frame_ms": {
+            "max": 253.93,
+            "median": 233.085,
+            "p95": 253.93,
+            "p99": 253.93
+          },
+          "frames": 4,
+          "gpu_timestamps_available": true,
+          "image": "far_cluster.png",
+          "label": "far_cluster",
+          "mean_rgb_error_from_reference": 0.0017383401920439,
+          "render_cpu_ms": {
+            "max": 709.363025390625,
+            "median": 157.697996704102,
+            "p95": 709.363025390625,
+            "p99": 709.363025390625
+          },
+          "render_gpu_ms": {
+            "max": 709.218994140625,
+            "median": 158.789993286133,
+            "p95": 709.218994140625,
+            "p99": 709.218994140625
+          },
+          "rendered_primitives": {
+            "max": 12836,
+            "median": 12836,
+            "p95": 12836,
+            "p99": 12836
+          }
+        }
+      ],
+      "seed": 15838,
+      "software_renderer": true,
+      "target_hardware_acceptance": false
+    },
+    "mPost/cluster_15838": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "failures": [],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": [
+        {
+          "details": {
+            "attempts": 499,
+            "batches": 12,
+            "cluster_complete": false,
+            "cluster_fallbacks": {},
+            "cluster_indices": 0,
+            "cluster_instances": 0,
+            "cluster_nodes": 0,
+            "cluster_ready": false,
+            "cluster_vertices": 0,
+            "complete": true,
+            "instances": 80,
+            "max_batch_usec": 21368,
+            "max_cluster_step_usec": 0,
+            "max_cluster_upload_usec": 0,
+            "max_placement_usec": 0,
+            "max_resource_usec": 117470,
+            "max_step_usec": 117470,
+            "nodes": 12,
+            "obstacle_shapes": 8,
+            "placement_worker_usec": 192461,
+            "visible_batches": 5
+          },
+          "draw_calls": {
+            "max": 10,
+            "median": 7,
+            "p95": 10,
+            "p99": 10
+          },
+          "frame_ms": {
+            "max": 733.404,
+            "median": 611.516,
+            "p95": 733.404,
+            "p99": 733.404
+          },
+          "frames": 4,
+          "gpu_timestamps_available": true,
+          "image": "far_batches.png",
+          "label": "far_batches",
+          "render_cpu_ms": {
+            "max": 19521.34153125,
+            "median": 545.734006835938,
+            "p95": 19521.34153125,
+            "p99": 19521.34153125
+          },
+          "render_gpu_ms": {
+            "max": 19358.775390625,
+            "median": 541.088012695312,
+            "p95": 19358.775390625,
+            "p99": 19358.775390625
+          },
+          "rendered_primitives": {
+            "max": 25988,
+            "median": 12836,
+            "p95": 25988,
+            "p99": 25988
+          }
+        },
+        {
+          "details": {
+            "attempts": 499,
+            "batches": 12,
+            "cluster_complete": true,
+            "cluster_fallbacks": {},
+            "cluster_indices": 16524,
+            "cluster_instances": 8,
+            "cluster_nodes": 2,
+            "cluster_ready": true,
+            "cluster_vertices": 11016,
+            "complete": true,
+            "instances": 80,
+            "max_batch_usec": 21368,
+            "max_cluster_step_usec": 3420,
+            "max_cluster_upload_usec": 4884,
+            "max_placement_usec": 0,
+            "max_resource_usec": 117470,
+            "max_step_usec": 117470,
+            "nodes": 14,
+            "obstacle_shapes": 8,
+            "placement_worker_usec": 192461,
+            "visible_batches": 2
+          },
+          "draw_calls": {
+            "max": 4,
+            "median": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "frame_ms": {
+            "max": 682.055,
+            "median": 490.129,
+            "p95": 682.055,
+            "p99": 682.055
+          },
+          "frames": 4,
+          "gpu_timestamps_available": true,
+          "image": "far_cluster.png",
+          "label": "far_cluster",
+          "mean_rgb_error_from_reference": 0.00159151839748245,
+          "render_cpu_ms": {
+            "max": 946.80202734375,
+            "median": 223.422995727539,
+            "p95": 946.80202734375,
+            "p99": 946.80202734375
+          },
+          "render_gpu_ms": {
+            "max": 946.601989746094,
+            "median": 224.001998901367,
+            "p95": 946.601989746094,
+            "p99": 946.601989746094
+          },
+          "rendered_primitives": {
+            "max": 12836,
+            "median": 12836,
+            "p95": 12836,
+            "p99": 12836
+          }
+        }
+      ],
+      "seed": 15838,
+      "software_renderer": true,
+      "target_hardware_acceptance": false
+    },
+    "mPost/cluster_23757": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "failures": [],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": [
+        {
+          "details": {
+            "attempts": 499,
+            "batches": 13,
+            "cluster_complete": false,
+            "cluster_fallbacks": {},
+            "cluster_indices": 0,
+            "cluster_instances": 0,
+            "cluster_nodes": 0,
+            "cluster_ready": false,
+            "cluster_vertices": 0,
+            "complete": true,
+            "instances": 130,
+            "max_batch_usec": 9889,
+            "max_cluster_step_usec": 0,
+            "max_cluster_upload_usec": 0,
+            "max_placement_usec": 0,
+            "max_resource_usec": 36692,
+            "max_step_usec": 36692,
+            "nodes": 13,
+            "obstacle_shapes": 15,
+            "placement_worker_usec": 489897,
+            "visible_batches": 6
+          },
+          "draw_calls": {
+            "max": 11,
+            "median": 8,
+            "p95": 11,
+            "p99": 11
+          },
+          "frame_ms": {
+            "max": 488.466,
+            "median": 398.604,
+            "p95": 488.466,
+            "p99": 488.466
+          },
+          "frames": 4,
+          "gpu_timestamps_available": true,
+          "image": "far_batches.png",
+          "label": "far_batches",
+          "render_cpu_ms": {
+            "max": 9704.1677421875,
+            "median": 203.860992431641,
+            "p95": 9704.1677421875,
+            "p99": 9704.1677421875
+          },
+          "render_gpu_ms": {
+            "max": 9662.8505859375,
+            "median": 202.455001831055,
+            "p95": 9662.8505859375,
+            "p99": 9662.8505859375
+          },
+          "rendered_primitives": {
+            "max": 20790,
+            "median": 12762,
+            "p95": 20790,
+            "p99": 20790
+          }
+        },
+        {
+          "details": {
+            "attempts": 499,
+            "batches": 13,
+            "cluster_complete": true,
+            "cluster_fallbacks": {},
+            "cluster_indices": 22746,
+            "cluster_instances": 15,
+            "cluster_nodes": 2,
+            "cluster_ready": true,
+            "cluster_vertices": 15164,
+            "complete": true,
+            "instances": 130,
+            "max_batch_usec": 9889,
+            "max_cluster_step_usec": 24595,
+            "max_cluster_upload_usec": 12607,
+            "max_placement_usec": 0,
+            "max_resource_usec": 36692,
+            "max_step_usec": 36692,
+            "nodes": 15,
+            "obstacle_shapes": 15,
+            "placement_worker_usec": 489897,
+            "visible_batches": 2
+          },
+          "draw_calls": {
+            "max": 4,
+            "median": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "frame_ms": {
+            "max": 380.841,
+            "median": 356.943,
+            "p95": 380.841,
+            "p99": 380.841
+          },
+          "frames": 4,
+          "gpu_timestamps_available": true,
+          "image": "far_cluster.png",
+          "label": "far_cluster",
+          "mean_rgb_error_from_reference": 0.00183822016460905,
+          "render_cpu_ms": {
+            "max": 226.388007324219,
+            "median": 177.200005859375,
+            "p95": 226.388007324219,
+            "p99": 226.388007324219
+          },
+          "render_gpu_ms": {
+            "max": 225.569000244141,
+            "median": 186.348999023438,
+            "p95": 225.569000244141,
+            "p99": 225.569000244141
+          },
+          "rendered_primitives": {
+            "max": 12762,
+            "median": 12762,
+            "p95": 12762,
+            "p99": 12762
+          }
+        }
+      ],
+      "seed": 23757,
+      "software_renderer": true,
+      "target_hardware_acceptance": false
+    }
+  },
+  "notes": "Local Mesa 25.0.7 with llvmpipe differs from the failing CI installation. The local baseline passed. No change to fixture, thresholds or sample size. Remaining image error includes changes in the water between frames. The original observation and market study are not a full integration or target PC approval."
+}
