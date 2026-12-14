@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Creature Editor V3 ready. Save path: user://creature_editor_blueprint.json
+Creature Editor V4 ready. Editable spine and body length enabled.
+start size (1600, 900) panel widths (300.0, 783.0) (354.0, 783.0) camera (0.0, 1.342129, 7.242474)
+DEFAULT {"appearance":{"accent_color":"522d3b","base_color":"cc663b","belly_color":"ffe2ad","eye_color":"62c5b9","horn_color":"ffeac0","skin_scale":0.7,"skin_strength":0.45,"skin_type":"fur"},"assembly":{"attachment_schema_version":3,"body_attachments":{"schema":1,"sockets":{"harness.left":{"enabled":true,"offset":[0.0,0.0,0.0],"rotation_degrees":[0.0,0.0,0.0],"t":0.32},"harness.right":{"enabled":true,"offset":[0.0,0.0,0.0],"rotation_degrees":[0.0,0.0,0.0],"t":0.32},"saddle.primary":{"enabled":true,"offset":[0.0,0.0,0.0],"rotation_degrees":[0.0,0.0,0.0],"t":0.52}}},"edit_mode":"body","last_selected_category":"body","revi
+parts size (1600, 900) panel widths (300.0, 783.0) (375.0, 783.0) camera (0.0, 1.342129, 7.242474)
+paint size (1600, 900) panel widths (300.0, 783.0) (374.0, 783.0) camera (0.0, 1.634799, 7.482906)
+test size (1600, 900) panel widths (300.0, 783.0) (354.0, 783.0) camera (0.0, 1.634799, 7.482906)
+small size (1280, 720) panel widths (300.0, 423.0) (354.0, 423.0) camera (0.0, 1.634799, 8.616327)
+upright size (1280, 720) panel widths (300.0, 423.0) (354.0, 423.0) camera (0.0, 1.806734, 8.409516)
+profile size (1280, 720) panel widths (300.0, 423.0) (354.0, 423.0) camera (0.0, 1.342129, 8.409516)

@@ -1,0 +1,73 @@
+{
+	"presets": [
+		{
+			"body_cell_size": 0.035,
+			"body_triangles": 26236,
+			"body_voxels": 70798,
+			"edit_max_ms": 10.918,
+			"edit_median_ms": 10.638,
+			"edit_samples_ms": [
+				10.363,
+				10.494,
+				10.753,
+				10.638,
+				10.918,
+				10.409,
+				10.676
+			],
+			"preset": "round"
+		},
+		{
+			"body_cell_size": 0.035,
+			"body_triangles": 23232,
+			"body_voxels": 45058,
+			"edit_max_ms": 9.84,
+			"edit_median_ms": 9.121,
+			"edit_samples_ms": [
+				9.764,
+				9.84,
+				8.867,
+				9.237,
+				9.042,
+				9.121,
+				9.02
+			],
+			"preset": "grazer"
+		},
+		{
+			"body_cell_size": 0.035,
+			"body_triangles": 18768,
+			"body_voxels": 31654,
+			"edit_max_ms": 7.734,
+			"edit_median_ms": 7.554,
+			"edit_samples_ms": [
+				7.554,
+				7.552,
+				7.734,
+				7.414,
+				7.617,
+				7.621,
+				7.413
+			],
+			"preset": "upright"
+		},
+		{
+			"body_cell_size": 0.035,
+			"body_triangles": 19348,
+			"body_voxels": 32976,
+			"edit_max_ms": 13.385,
+			"edit_median_ms": 6.971,
+			"edit_samples_ms": [
+				7.776,
+				8.402,
+				6.924,
+				6.971,
+				6.641,
+				6.956,
+				13.385
+			],
+			"preset": "crawler"
+		}
+	],
+	"timing": "synchronous editor shape changes, warm part cache; excludes rendering"
+}

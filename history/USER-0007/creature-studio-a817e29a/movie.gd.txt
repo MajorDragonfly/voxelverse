@@ -1,0 +1,113 @@
+extends SceneTree
+# Automated input and capture of the actual editor. No scene assets are modified.
+var out: String
+var ed: Node
+var frames := 0
+
+func _initialize() -> void:
+	call_deferred("_play")
+
+func _save() -> void:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var pic := root.get_texture().get_image()
+	if pic.save_png(out.path_join("f%04d.png" % frames)) != OK:
+		push_error("Image missing")
+	frames += 1
+
+func _hold(count: int) -> void:
+	await _save()
+	frames += count - 1
+
+func _pointer(point: Vector2, down: bool) -> void:
+	var mouse := InputEventMouseButton.new()
+	mouse.position = point
+	mouse.global_position = point
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	mouse.pressed = down
+	mouse.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+	root.push_input(mouse, true)
+
+func _move(point: Vector2, relative: Vector2, down: bool) -> void:
+	var mouse := InputEventMouseMotion.new()
+	mouse.position = point
+	mouse.global_position = point
+	mouse.relative = relative
+	mouse.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+	root.push_input(mouse, true)
+
+func _wait_frames(n: int) -> void:
+	for i in n: await process_frame
+
+func _play() -> void:
+	out=OS.get_environment("CAPTURE_DIR")
+	root.size = Vector2i(1600, 900)
+	root.content_scale_size = Vector2i(1600, 900)
+	ed = load("res://creatures/editor/creature_editor.tscn").instantiate()
+	root.add_child(ed)
+	await _wait_frames(16)
+	# 48 frames of the previous release are supplied by the comparison render.
+	frames=48
+	print("START ",frames)
+	await _hold(15)
+	for i in 48:
+		var t := smoothstep(0.0,1.0,(i+1.0)/48.0)
+		ed._preview_pivot.rotation_degrees.y = lerpf(132.0,114.0,t)
+		ed._canvas.queue_redraw()
+		await _save()
+	await _hold(9)
+	print("DRAG ",frames)
+	var center: Vector3 = ed.Surface.section(ed.blueprint,0.18).center
+	var pos: Vector2 = ed._camera.unproject_position(ed._preview.to_global(center))
+	_move(pos,Vector2.ZERO,false)
+	await _hold(12)
+	_pointer(pos,true)
+	print("SKIN segment ",ed._drag_spine," input ",pos)
+	var prev := pos
+	for i in 44:
+		var p := pos + Vector2(-24,-58)*smoothstep(0.0,1.0,(i+1.0)/44.0)
+		_move(p,p-prev,true)
+		prev=p
+		await _save()
+	print("DRAG changed ",ed._preview.transient)
+	_pointer(prev,false)
+	_move(Vector2(433,618),Vector2.ZERO,false)
+	await _wait_frames(3)
+	await _hold(28)
+	print("PARTS ",frames)
+	ed._set_mode("parts")
+	ed._select_part_by_index(3)
+	ed._choose_tool("rotate")
+	await _wait_frames(12)
+	await _hold(12)
+	ed._begin_gesture()
+	for i in 36:
+		ed._change_part_field(-23.0*smoothstep(0.0,1.0,(i+1.0)/36.0),"rotation",0)
+		await _save()
+	ed._end_gesture()
+	await _wait_frames(2)
+	await _hold(24)
+	print("PAINT ",frames)
+	ed._set_mode("body")
+	ed._apply_body_preset("grazer")
+	ed._set_view(3)
+	ed._set_mode("paint")
+	await _wait_frames(12)
+	await _hold(24)
+	for palette in [0,2]:
+		ed._apply_color_palette(palette)
+		await _wait_frames(4)
+		await _hold(30)
+	print("TEST ",frames)
+	ed._set_mode("test")
+	ed._choose_motion("walk")
+	await _wait_frames(4)
+	for i in 120:
+		var t := (i+1.0)/120.0
+		ed._preview_pivot.rotation_degrees.y = 132.0 - 39.0 * sin(t*PI)*sin(t*PI)
+		if i == 60: ed._choose_motion("run")
+		await _save()
+	print("DONE ",frames)
+	ed.free()
+	await process_frame
+	await preload("res://core/runtime_shutdown.gd").finish(self,0)

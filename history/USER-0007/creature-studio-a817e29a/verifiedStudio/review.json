@@ -1,0 +1,84 @@
+{
+  "renderer": "gl_compatibility",
+  "screenshots": [
+    {
+      "file": "round_body.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "40355d0fca1382b7c5871c7cf325eede98048f62999a73c65b49c14816d116a8"
+    },
+    {
+      "file": "grazer_parts.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9b78c7db0072316940e761c5dd2de34d68a92495505ea5ec028424b9ab8e6de3"
+    },
+    {
+      "file": "upright_paint.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9e51ec3c83f535122a7eb2dedc73ee0735a6e18eac92874f876b0afa53356c65"
+    },
+    {
+      "file": "crawler_test.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e4cd538600cdc75611beae46374b5f9369d543fef78312b5e19a04289a9ad31d"
+    },
+    {
+      "file": "spike_symmetry.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "51540ae4ad8a5f092b1e99879e06afb7e3980582b6e06857efb07e9a0b4e3c23"
+    },
+    {
+      "file": "hand_controls.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f786568238aa6fc3737b8689b87a1b6d870069bba11389b83175aeabf3e89ff3"
+    },
+    {
+      "file": "four_leg_feet.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "55d93e19a8caef32c26adc76e32ee3e871da2181bd761a1a1a64f9ec1311441a"
+    },
+    {
+      "file": "scales_surface.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e497c10f8cccf45499fa6f0eae4fc6459d0560ec0a12309bc7b1ae024e097426"
+    },
+    {
+      "file": "fur_surface.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "5e07123267a4f90e03af5caaba035b48cfb5597ee4321bbdcbfdd2c5e4d80130"
+    },
+    {
+      "file": "rotate_handles.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "974679d63dd4f4b3602493079e96ee87148a030d7d106f8059124ee29c70dc70"
+    },
+    {
+      "file": "joint_controls.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b9d145572d41622cfd3b4dc7d2d86bcc4426e1155bf4c525ff0919263d770a49"
+    },
+    {
+      "file": "slope_walk.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "731593b16d087bbc70f0d162bfd1b51461d4a6e3052e37a6539d74eefe4a222d"
+    },
+    {
+      "file": "steps_run.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9cdf164e75be33c1f9ee5abd481bca71fa08d636082ff14c7de3a636b6cca184"
+    }
+  ],
+  "runtime_errors": 0
+}

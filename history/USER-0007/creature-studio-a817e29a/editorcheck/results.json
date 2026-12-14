@@ -1,0 +1,1422 @@
+{
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "source": {
+    "available": true,
+    "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+    "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+    "tracked_worktree_dirty": false,
+    "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+    "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+    "complete": true,
+    "file_count": 10189,
+    "bytes": 923059173,
+    "bytes_hashed": 923059173,
+    "seconds": 1.6799
+  },
+  "passed": true,
+  "execution": "headless_source_project",
+  "selected_tests": [
+    "editor_localization_test",
+    "creature_design_library_test",
+    "creature_library_ui_test",
+    "creature_library_favorites_test",
+    "blueprint_contract_test",
+    "discovery_journal_test",
+    "modular_assembly_framework_test"
+  ],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "user_data": "isolated_per_check"
+  },
+  "provenance": {
+    "schema": 1,
+    "start": {
+      "available": true,
+      "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+      "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "complete": true,
+      "file_count": 10189,
+      "bytes": 923059173,
+      "bytes_hashed": 923059173,
+      "seconds": 1.6799
+    },
+    "end": {
+      "available": true,
+      "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+      "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+      "tracked_worktree_dirty": false,
+      "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "complete": true,
+      "file_count": 10189,
+      "bytes": 923059173,
+      "bytes_hashed": 923059173,
+      "seconds": 1.5455
+    },
+    "status": "stable",
+    "reusable": true,
+    "manifests": {
+      "start": {
+        "path": "source-files-start.jsonl",
+        "sha256": "24fffd9859d86a11d9b6f80a38197e84c19e4c032d354dc9d2f64a07078527ae"
+      },
+      "end": {
+        "path": "source-files-end.jsonl",
+        "sha256": "24fffd9859d86a11d9b6f80a38197e84c19e4c032d354dc9d2f64a07078527ae"
+      }
+    },
+    "observations": [
+      {
+        "after": "selection",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6955
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "source_contracts",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.621
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "editor_localization_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6879
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "creature_design_library_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.759
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "creature_library_ui_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7759
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "creature_library_favorites_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7185
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "blueprint_contract_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 1.5713
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "discovery_journal_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.8135
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "modular_assembly_framework_test",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6798
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "planet_lab_entry",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7216
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "main_shutdown_45",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6854
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "main_shutdown_150",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7543
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "main",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7291
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_15838_terrain",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6505
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_15838_placement",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.5884
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_15838_resources",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6797
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_15838_complete",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6524
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_15838_cluster_build",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.98
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_15838_cluster_complete",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7341
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_63352_terrain",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6022
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_63352_placement",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.5841
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_63352_resources",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7681
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_63352_complete",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.8357
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_63352_cluster_build",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.8047
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_63352_cluster_complete",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6702
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_23757_terrain",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7575
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_23757_placement",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 1.0161
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_23757_resources",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.7123
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_23757_complete",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6665
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_23757_cluster_build",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6842
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "shutdown_23757_cluster_complete",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.6787
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "streaming_cpu",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 0,
+          "seconds": 0.8117
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      },
+      {
+        "after": "finish",
+        "source": {
+          "available": true,
+          "commit": "1126c1fb1ad99bd7e8bd37e18a5ab43a200784e8",
+          "tree": "184d310d7a706df01b419b46fe385de56bf555a5",
+          "tracked_worktree_dirty": false,
+          "index_sha256": "f6693949356f3a7a79bfb839a3246f0348f541974214a02bc0604aa269f8159a",
+          "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+          "complete": true,
+          "file_count": 10189,
+          "bytes": 923059173,
+          "bytes_hashed": 923059173,
+          "seconds": 1.5455
+        },
+        "changes": [],
+        "git_changes": [],
+        "status": "unchanged"
+      }
+    ],
+    "scope": "Tracked and nonignored untracked repository entries; symlink targets, submodules and ignored/generated caches are not monitored. Boundary observations are not a source lock."
+  },
+  "change_plan": null,
+  "checks": [
+    {
+      "name": "source_contracts",
+      "kind": "source_contract",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.22,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/76364c07db3a/voxelverse/tools/check_validation_contracts.py",
+        "--project",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--output",
+        "/workspace/scratch/76364c07db3a/editorcheck/contracts.json"
+      ],
+      "log_sha256": "06194322fdbce4387ff8c923d1f2e2c6856089fa1338380776baf96283588751",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "editor_localization_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 23.327,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/editor_localization_test.gd"
+      ],
+      "log_sha256": "71846bae44acc856ae8e6edff731d303f2076648da76fc965bcfd641b86428b6",
+      "contract": "frontend_locale",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "creature_design_library_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 7.029,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/creature_design_library_test.gd"
+      ],
+      "log_sha256": "594d47df39554eaaa74c8058e06707801b723340c48e51946c24080c36045d2d",
+      "contract": "blueprints",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "creature_library_ui_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 40.501,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/creature_library_ui_test.gd"
+      ],
+      "log_sha256": "7794964ca9ceea9db43ab0beb1ecd5f71a69200d9bddf70bf388a158aeacd9d3",
+      "contract": "blueprints",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "creature_library_favorites_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 11.326,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/creature_library_favorites_test.gd"
+      ],
+      "log_sha256": "f3efa033c4d365e65ed886f85ee7b31e73fe900016d6a27f7212a70325a87e22",
+      "contract": "blueprints",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "blueprint_contract_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 7.752,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/blueprint_contract_test.gd"
+      ],
+      "log_sha256": "e8936483c59b09ccdb4a9b0677cabe19274203676b5724c4baf544bb3c9ccdbd",
+      "contract": "blueprints",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "discovery_journal_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 12.078,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/discovery_journal_test.gd"
+      ],
+      "log_sha256": "232303e7e0729f9915dc3d38f7b79dd2f5a1e35456bcf73673cd7966d0237796",
+      "contract": "discovery_map",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "modular_assembly_framework_test",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.097,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tests/modular_assembly_framework_test.gd"
+      ],
+      "log_sha256": "f226344c8fbca0c2ad1cee6a6283f866ee093c8949c3b742470990c65b79bd4b",
+      "contract": "blueprints",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "planet_lab_entry",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 10.397,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--",
+        "--planet-lab",
+        "--runtime-exit-frames",
+        "600"
+      ],
+      "log_sha256": "a0f31ec351da72f155c1abcc590646ae8c324248734a677c3c17035e957fa1d8",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "main_shutdown_45",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 7.842,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "res://core/diagnostics/legacy_world.tscn",
+        "--",
+        "--runtime-exit-frames",
+        "45"
+      ],
+      "log_sha256": "056fa3435d9a202b406deb822faabefbb4cd235a0325c41dd0574aaf148546a7",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "main_shutdown_150",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 15.126,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "res://core/diagnostics/legacy_world.tscn",
+        "--",
+        "--runtime-exit-frames",
+        "150"
+      ],
+      "log_sha256": "3fdb9cbd85300dea8a67e58eb972475aba9eca390e2604ddc387bbcbcfe1dbc8",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "main",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 15.951,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "res://core/diagnostics/legacy_world.tscn",
+        "--",
+        "--runtime-exit-frames",
+        "300"
+      ],
+      "log_sha256": "f5735817d00e12367d72ec92ce9462c83754d5122010bc58d38bde56f63a03c6",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_15838_terrain",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 7.127,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "15838",
+        "terrain"
+      ],
+      "log_sha256": "2f49709450fe8e82047561abc4b9da5a3848ddb8552208b563d6b9818f8f512d",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_15838_placement",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 13.968,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "15838",
+        "placement"
+      ],
+      "log_sha256": "9af7b6be55394f1967354f487e6564bb2dcd486eb433ca235dc4c70dcf4cd4af",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_15838_resources",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 14.785,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "15838",
+        "resources"
+      ],
+      "log_sha256": "9d9ca614bd198b4511faea537820212754c0d2d40e9ef785f178534e84d64679",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_15838_complete",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 15.953,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "15838",
+        "complete"
+      ],
+      "log_sha256": "52b2c5eaef546ebd5a4be9d9d41732a2ab1992fddbc3e5e16cb9160ec6ab357b",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_15838_cluster_build",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 25.738,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "15838",
+        "cluster_build"
+      ],
+      "log_sha256": "0df867d1fc8fc2ce92c46ee13515a6e49cc6fa4153d8352ff8b25ff31e7ccab4",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_15838_cluster_complete",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 23.904,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "15838",
+        "cluster_complete"
+      ],
+      "log_sha256": "9dfad89f235e51cb083e535faeb681b5fbaba96d0f9c95501016a05d9be66f32",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_63352_terrain",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 8.223,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "63352",
+        "terrain"
+      ],
+      "log_sha256": "9354cd910f2656e4958cf4fd36e5ac0b6381710592f9eec3b7a8a793100b0622",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_63352_placement",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 14.714,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "63352",
+        "placement"
+      ],
+      "log_sha256": "71c220e159052b8f9e057222ab00d5aa2d619c95452889d6042e9bfb5c02a5f9",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_63352_resources",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 16.632,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "63352",
+        "resources"
+      ],
+      "log_sha256": "05c5be6793abbf129da394f55447ab547697f433b5212f7d4653bcb7edad597e",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_63352_complete",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 15.67,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "63352",
+        "complete"
+      ],
+      "log_sha256": "ab6762224ba0d54211d5a32b4c1a353fca29888d2941015ac1622f1422ae8286",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_63352_cluster_build",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 23.192,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "63352",
+        "cluster_build"
+      ],
+      "log_sha256": "ca72d9330f1122a9981ffec012f3596d443ff3fcd4e3c581af24b99691816b61",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_63352_cluster_complete",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 26.517,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "63352",
+        "cluster_complete"
+      ],
+      "log_sha256": "f15f1014d926769d0d9673514c8b257fb45e5fe244e27a2f292300bcba3e1271",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_23757_terrain",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 8.046,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "23757",
+        "terrain"
+      ],
+      "log_sha256": "404b5bc78a39f22793786375b7c451cfb2d1dc5b6723dafc4efd018dfca21b8b",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_23757_placement",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 19.112,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "23757",
+        "placement"
+      ],
+      "log_sha256": "58443ce0ad9e06a86911c2634ac78ef3e83c6461d4228419c62cc226d4e4683c",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_23757_resources",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 18.599,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "23757",
+        "resources"
+      ],
+      "log_sha256": "f04a4cb4bdf83835472e8aab4613ebacb5ed215909fdebe4f92c405ce22158c2",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_23757_complete",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 17.846,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "23757",
+        "complete"
+      ],
+      "log_sha256": "278d574c7cb7847012aa2fa2c180d76cc2ffba5254de4b6717c7ed8f25f16759",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_23757_cluster_build",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 27.214,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "23757",
+        "cluster_build"
+      ],
+      "log_sha256": "7c05487aa69bb59bd2f67c1b2223ae15aa12b36e6acefa997e7de639bd8b37f2",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "shutdown_23757_cluster_complete",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 24.506,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--verbose",
+        "--script",
+        "res://tools/main_shutdown_probe.gd",
+        "--",
+        "23757",
+        "cluster_complete"
+      ],
+      "log_sha256": "fa0f115257f8cdd2079286cf5fcb8c5dbacddf200cb0c4f2b5469e4004829da8",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "streaming_cpu",
+      "kind": "headless_godot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 9.191,
+      "command": [
+        "/workspace/scratch/76364c07db3a/engine/godot",
+        "--headless",
+        "--verbose",
+        "--path",
+        "/workspace/scratch/76364c07db3a/voxelverse",
+        "--script",
+        "res://tools/benchmark_streaming.gd",
+        "--",
+        "--report",
+        "/workspace/scratch/76364c07db3a/editorcheck/streaming_cpu_measurements.json"
+      ],
+      "log_sha256": "6b4e7a3302ec2db3bc1bb0bb5eeeaf851f0878723ea9357aa58a073b1b603ec7",
+      "process_passed": true,
+      "source_sha256": "d002ebfb825ac023e758bc96df52a7adc235b9072355ef93e341688c5b4b0f40",
+      "source_status": "unchanged"
+    },
+    {
+      "name": "source_integrity",
+      "kind": "source_provenance",
+      "passed": true,
+      "status": "stable",
+      "reusable_source": true
+    }
+  ]
+}

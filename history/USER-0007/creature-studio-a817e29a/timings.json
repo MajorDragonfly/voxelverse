@@ -1,0 +1,36 @@
+{
+  "ref": {
+    "idle_selection": {
+      "median_ms": 33.056,
+      "release_ms": 0.044,
+      "median_first_mouth_selection": 1214.071
+    },
+    "part": {
+      "median_ms": 44.345,
+      "release_ms": 0.021,
+      "median_first_mouth_selection": null
+    },
+    "spine": {
+      "median_ms": 41.502,
+      "release_ms": 0.023,
+      "median_first_mouth_selection": null
+    }
+  },
+  "new": {
+    "idle_selection": {
+      "median_ms": 5.028,
+      "release_ms": 0.049,
+      "median_first_mouth_selection": 7.303
+    },
+    "part": {
+      "median_ms": 0.374,
+      "release_ms": 10.901,
+      "median_first_mouth_selection": null
+    },
+    "spine": {
+      "median_ms": 7.107,
+      "release_ms": 48.332,
+      "median_first_mouth_selection": null
+    }
+  }
+}

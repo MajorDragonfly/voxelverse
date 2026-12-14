@@ -1,0 +1,44 @@
+extends SceneTree
+var out: String
+var ed: Node
+func _initialize() -> void:
+	call_deferred("_sample")
+func _shot(tag: String) -> void:
+	for i in range(12): await process_frame
+	await RenderingServer.frame_post_draw
+	var pic := root.get_texture().get_image()
+	pic.save_png(out.path_join(tag+".png"))
+	print(tag, " size ",root.size," panel widths ",ed._left_panel.size," ",ed._right_panel.size, " camera ",ed._camera.position)
+func _sample() -> void:
+	out=OS.get_environment("CAPTURE_DIR")
+	root.size = Vector2i(1600, 900)
+	root.content_scale_size = Vector2i(1600, 900)
+	ed = load("res://creatures/editor/creature_editor.tscn").instantiate()
+	root.add_child(ed)
+	await _shot("start")
+	print("DEFAULT ", JSON.stringify(ed.blueprint).left(620))
+	ed._set_mode("parts")
+	ed._select_part_by_index(0)
+	await _shot("parts")
+	ed._set_mode("body")
+	ed._apply_body_preset("grazer")
+	ed._set_mode("paint")
+	ed._apply_color_palette(2)
+	await _shot("paint")
+	ed._set_mode("test")
+	await _shot("test")
+	ed._set_mode("body")
+	root.size = Vector2i(1280,720)
+	root.content_scale_size = Vector2i(1280,720)
+	ed._frame_creature()
+	await _shot("small")
+	ed._apply_body_preset("upright")
+	ed._set_view(2)
+	await _shot("upright")
+	ed._set_view(3)
+	ed._apply_body_preset("companion")
+	ed._set_view(2)
+	await _shot("profile")
+	ed.free()
+	await process_frame
+	await preload("res://core/runtime_shutdown.gd").finish(self,0)

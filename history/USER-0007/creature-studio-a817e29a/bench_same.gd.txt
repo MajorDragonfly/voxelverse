@@ -1,0 +1,38 @@
+extends SceneTree
+var ed: Node
+func _initialize() -> void: call_deferred("_bench")
+func _bench() -> void:
+	ed=load("res://creatures/editor/creature_editor.tscn").instantiate()
+	root.add_child(ed)
+	for i in range(5): await process_frame
+	ed._set_mode("body")
+	ed.blueprint = ed.AssemblyV7.create_default()
+	ed.AnatomyV7.reset_all_anchors(ed.blueprint)
+	ed._refresh_all()
+	var timings := {}
+	ed.selected_body_segment = 3
+	var initial := float(ed.SpineProfile.get_segment(ed.blueprint,3).width_scale)
+	for what in ["spine","part","idle_selection"]:
+		var samples := []
+		if what != "spine":
+			ed._set_mode("parts")
+			ed._select_part_by_index(0)
+		ed._begin_gesture()
+		for i in range(15):
+			var begin := Time.get_ticks_usec()
+			match what:
+				"spine": ed._change_shape(initial + (i+1)*0.008, "width_scale")
+				"part": ed._change_part_field((i+1)*1.6,"rotation",1)
+				"idle_selection": ed._select_part_by_index(i%2)
+			samples.append((Time.get_ticks_usec()-begin)/1000.0)
+			await process_frame
+		var start := Time.get_ticks_usec()
+		ed._end_gesture()
+		var end := (Time.get_ticks_usec()-start)/1000.0
+		var sorted := samples.duplicate()
+		sorted.sort()
+		timings[what]={"samples_ms":samples,"median_ms":sorted[7],"release_ms":end}
+	ed.free()
+	await process_frame
+	print("METRICS ", JSON.stringify(timings))
+	await preload("res://core/runtime_shutdown.gd").finish(self,0)

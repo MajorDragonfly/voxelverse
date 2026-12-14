@@ -1,0 +1,5 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Creature Editor V3 ready. Save path: user://creature_editor_blueprint.json
+Creature Editor V4 ready. Editable spine and body length enabled.
+METRICS {"idle_selection":{"median_ms":25.836,"release_ms":0.083,"samples_ms":[19.279,1214.071,17.985,35.841,23.311,36.436,22.983,43.347,25.836,43.429,23.441,34.994,24.446,42.517,21.889]},"part":{"median_ms":42.955,"release_ms":0.023,"samples_ms":[37.174,43.045,40.479,44.304,42.955,43.644,42.544,38.869,44.977,49.955,40.813,41.146,44.319,44.991,41.052]},"spine":{"median_ms":39.629,"release_ms":0.023,"samples_ms":[39.472,40.026,40.395,39.604,38.801,37.071,38.902,41.499,48.225,41.397,45.903,39.293,40.134,39.629,38.399]}}
