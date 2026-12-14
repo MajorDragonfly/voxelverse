@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 625,
+  "revision": 626,
   "paused": false,
   "intake_since_utc": "2026-12-14T19:10:02.614Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 322,
       "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
       "blocker": null,
-      "updated_at": "2026-12-14T20:03:46.086Z",
+      "updated_at": "2026-12-14T20:22:56.347Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8704,11 +8704,11 @@
         "remote_basis": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
         "basis_tree": "3ce6769b2b13deab46b310436bf04eeba31456ad",
         "status": "in_progress",
-        "updated_at": "2026-12-14T20:03:46.086Z",
-        "head_sha": "a1be58895272d222b3abb58cf0b52bec44434961",
-        "tree": "ce8bc09b8bb06089cba06c49000c67befbdcfa4c",
-        "local_sha": "f80fbaed7c717e206251bea74de813d0253edb5f",
-        "checkpoint": "Teilstand 6e24b07 mit 19 gezielten Tests bestanden. Beim aktuellen Stand f80fbae stimmen der Git-Baum und der veröffentlichte Baum überein. Windows- und Linux-Export mit identischen PCK-Daten. 72 Geländeproben für Land, Wasser und Kollision identisch zu #333. Export- und Vergleichsläufe in Arbeit."
+        "updated_at": "2026-12-14T20:22:56.347Z",
+        "head_sha": "cc0ed849b952f35b3e91c74b8b909233f09dbc1d",
+        "tree": "19d5978151e398b4c2c4505270f971dca7f903f2",
+        "local_sha": "be28ab3b31f4a08ed961339c52797aac09368c0d",
+        "checkpoint": "22 gezielte Fälle in zwei Schritten und 3 Wiederholungen, 8 Exportprüfungen, 4 zusätzliche Werkstattfälle und 5 Bilder bestanden. 72 identische Geometrieproben. Auf je 3 × 150 m über 25 ms zuvor 48, jetzt 29, über 50 ms zuvor 8, jetzt 6. Längstes Bild jetzt 124,8 ms. Auf 400 m keine Bodenwartezeit. Windows mit Grafik offen."
       }
     }
   ],
@@ -8764,7 +8764,7 @@
     "resume_on_new_request": true,
     "owner": "lauf14-frame-20261214-1948",
     "last_handoff_at": "2026-12-14T19:42:29.828Z",
-    "updated_at": "2026-12-14T20:03:46.086Z",
+    "updated_at": "2026-12-14T20:22:56.347Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8902,7 +8902,7 @@
       }
     }
   },
-  "updated_at": "2026-12-14T20:03:46.086Z",
+  "updated_at": "2026-12-14T20:22:56.347Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

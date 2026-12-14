@@ -1,0 +1,1282 @@
+{
+  "task": "RUN-14-FRAMES",
+  "date": "2026-12-14",
+  "comparison": {
+    "local": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
+    "sha": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
+    "tree": "3ce6769b2b13deab46b310436bf04eeba31456ad"
+  },
+  "tested_source": {
+    "local": "be28ab3b31f4a08ed961339c52797aac09368c0d",
+    "sha": "cc0ed849b952f35b3e91c74b8b909233f09dbc1d",
+    "tree": "19d5978151e398b4c2c4505270f971dca7f903f2"
+  },
+  "intermediate_source": {
+    "local": "f80fbaed7c717e206251bea74de813d0253edb5f",
+    "sha": "a1be58895272d222b3abb58cf0b52bec44434961",
+    "tree": "ce8bc09b8bb06089cba06c49000c67befbdcfa4c"
+  },
+  "exports": {
+    "command": "Godot 4.6.3 --headless --path . --export-release {Windows Desktop, Linux Desktop} (individually)",
+    "windows_and_linux_pck": "92fabf196000199684f86bb21b869fa2ed402b77af41ad0ff3bfa9092cb54265",
+    "windows_exe": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+    "linux_exe": "2c78919325d7f29fa7607287c7c1eeac367ea4c94e7b8b6f5f4c6b20492f73d0",
+    "previous_win_pck": "9cf00193ff7f61f24876c9cf91512ed698d90872d45317ecf01a0d14feab6399",
+    "exported_tree": "19d5978151e398b4c2c4505270f971dca7f903f2"
+  },
+  "checks": {
+    "planet_streaming_test": {
+      "passed": true,
+      "seconds": 6.994,
+      "log_sha256": "12bcf497c9d2f851dee043c1774c9d4b3f63b572738a8c92f2f9f4dce29b6b9d"
+    },
+    "terrain_lookahead_test": {
+      "passed": true,
+      "seconds": 49.438,
+      "log_sha256": "ec4731d9d89dd104c4e54e3c733907e6cdb5fdb19bd5382bea5a8b3d630f7dc3"
+    },
+    "terrain_frontier_test": {
+      "passed": true,
+      "seconds": 29.449,
+      "log_sha256": "2857567b206bd587ddcb210d465a6f2bd60d337ce932240315c82e5de698b637"
+    },
+    "terrain_transition_test": {
+      "passed": true,
+      "seconds": 4.489,
+      "log_sha256": "9d3569372321fc004d98e41a8a42468ac11504dd63c9742641ae5a056cb34127"
+    },
+    "adaptive_planet_test": {
+      "passed": true,
+      "seconds": 16.596,
+      "log_sha256": "02b035c36cfbb049dea28d541d3c4cf6032629f0ac2a4589c0a7d5c53f939f3f"
+    },
+    "minimap_test": {
+      "passed": true,
+      "seconds": 4.742,
+      "log_sha256": "640899e209c763d4c39e91a3bac8f4250a9a25253c532adcf33cd58dd69c64e9"
+    },
+    "surface_population_budget_test": {
+      "passed": true,
+      "seconds": 4.691,
+      "log_sha256": "68cba23cc4dfce6e17c22b645ddd01a6dc894b0770d02d120f0f2073d9136906"
+    },
+    "surface_distance_test": {
+      "passed": true,
+      "seconds": 7.19,
+      "log_sha256": "bd56b382797fc4fb776f77393fe5ef0524e3ef0933efa8616f9b24684139e1e5"
+    },
+    "surface_distance_world_test": {
+      "passed": true,
+      "seconds": 32.422,
+      "log_sha256": "ce706d8e57c7d99ec118046586300d3ce2fbfe10efea77112c4bb569412db87e"
+    },
+    "int30_scenery_collision_test": {
+      "passed": true,
+      "seconds": 6.026,
+      "log_sha256": "c39c6c77eef486f51c5846a4af75784f12ed42ce4ee1259be22b421e17eaad05"
+    },
+    "r32_07_scenery_margin_test": {
+      "passed": true,
+      "seconds": 6.401,
+      "log_sha256": "5727c58b0d7a9589d4d7e1abe687eff549d4d9080c9054f592df617d21aa5581"
+    },
+    "living_creatures_world_test": {
+      "passed": true,
+      "seconds": 57.899,
+      "log_sha256": "cbdf1c0ca3e4a1966643406f36746861e4e6852bea1a9d33969ed30edaa1b84f"
+    },
+    "wildlife_colony_test": {
+      "passed": true,
+      "seconds": 7.015,
+      "log_sha256": "2447622fcc966f4c3417c4037242ab270428b424543a913b85d98b965abe1d49"
+    },
+    "wildlife_vigilance_test": {
+      "passed": true,
+      "seconds": 20.017,
+      "log_sha256": "bcbe3468c9b5f244bfe04837bd4d2d9a7358bf81faf541c97a43597743f939b4"
+    },
+    "wildlife_foraging_test": {
+      "passed": true,
+      "seconds": 23.509,
+      "log_sha256": "71fc34a7617d7e2a23ff6685e32d4660181a8e9558bd4df18684b60cb904ec42"
+    },
+    "wildlife_spawn_budget_test": {
+      "passed": true,
+      "seconds": 2.879,
+      "log_sha256": "7cc77e9c39d088bdbaba4bf0739e6c43bd59c5c835f63b911bda6b20447b3817"
+    },
+    "wildlife_ai_test": {
+      "passed": true,
+      "seconds": 26.574,
+      "log_sha256": "713d174c3ddcff3fc262e816a3c1976eb6ab7ba63942b2694795baf6ed3883aa"
+    },
+    "background_save_test": {
+      "passed": true,
+      "seconds": 5.134,
+      "log_sha256": "3d198ce295aad52891ec411a879c125f472d69f96922d34ac793164f1ed3d1ed"
+    },
+    "region_store_test": {
+      "passed": true,
+      "seconds": 4.742,
+      "log_sha256": "a5113c68d301d6e9737ea735cff45b0f5c8976716478b1242488cff40d699188"
+    },
+    "resource_visuals_test": {
+      "passed": true,
+      "seconds": 7.388,
+      "log_sha256": "bed7c1d5534e1acd2774dfc6fdbe0ae93d376bd29d0cb8d39d06b23deef8205b"
+    },
+    "int30_scenery_collision_world_test": {
+      "passed": true,
+      "seconds": 44.923,
+      "log_sha256": "e3fc6740b627d8453a715a1ec5223acc3951a7953ed0b2b9db6eed704f5e45a4"
+    },
+    "spherical_campaign_runtime_test": {
+      "passed": true,
+      "seconds": 105.151,
+      "log_sha256": "cc3d1e13315b664ce3541b113597b04580b5c6cc0c206166d465aefdd0ba676d"
+    }
+  },
+  "groups": {
+    "ftgeo": {
+      "local_commit": "6e24b07c0aa7d5bf3a10b230e23f351b126b0add",
+      "tree": "56ab5d5c8731476f9ec1b4c42f0e107de1555633",
+      "clean": true,
+      "tests": [
+        "planet_streaming_test",
+        "terrain_lookahead_test",
+        "terrain_frontier_test",
+        "terrain_transition_test",
+        "adaptive_planet_test",
+        "minimap_test"
+      ],
+      "results_sha256": "0a56e6389f0aa16ce20b3f1e03c0b7194471e295cef9e0853ce96c0dca6284ff",
+      "command": "python3 tools/validate_godot.py --godot $GODOT --output <isolated-output> --skip-main --skip-import --tests planet_streaming_test terrain_lookahead_test terrain_frontier_test terrain_transition_test adaptive_planet_test minimap_test",
+      "logs_sha256": {
+        "planet_streaming_test": "12bcf497c9d2f851dee043c1774c9d4b3f63b572738a8c92f2f9f4dce29b6b9d",
+        "terrain_lookahead_test": "ec4731d9d89dd104c4e54e3c733907e6cdb5fdb19bd5382bea5a8b3d630f7dc3",
+        "terrain_frontier_test": "2857567b206bd587ddcb210d465a6f2bd60d337ce932240315c82e5de698b637",
+        "terrain_transition_test": "9d3569372321fc004d98e41a8a42468ac11504dd63c9742641ae5a056cb34127",
+        "adaptive_planet_test": "02b035c36cfbb049dea28d541d3c4cf6032629f0ac2a4589c0a7d5c53f939f3f",
+        "minimap_test": "640899e209c763d4c39e91a3bac8f4250a9a25253c532adcf33cd58dd69c64e9"
+      }
+    },
+    "ftworld": {
+      "local_commit": "6e24b07c0aa7d5bf3a10b230e23f351b126b0add",
+      "tree": "56ab5d5c8731476f9ec1b4c42f0e107de1555633",
+      "clean": true,
+      "tests": [
+        "surface_population_budget_test",
+        "surface_distance_test",
+        "surface_distance_world_test",
+        "int30_scenery_collision_test",
+        "r32_07_scenery_margin_test"
+      ],
+      "results_sha256": "34b75ab1641de2b1c0173831d02b82b37ee744ccd504b6833810c452b8d1fac7",
+      "command": "python3 tools/validate_godot.py --godot $GODOT --output <isolated-output> --skip-main --skip-import --tests surface_population_budget_test surface_distance_test surface_distance_world_test int30_scenery_collision_test r32_07_scenery_margin_test",
+      "logs_sha256": {
+        "surface_population_budget_test": "2857cd15c5a64a6f81bdcf27d8d6b68b9bfe7ca755737dd975aec69dc8a01676",
+        "surface_distance_test": "bd56b382797fc4fb776f77393fe5ef0524e3ef0933efa8616f9b24684139e1e5",
+        "surface_distance_world_test": "8c200bba7d9a6e7a6a7cb40d11678ed106fc779cf2739a9e49f8e818d80fd6e5",
+        "int30_scenery_collision_test": "c39c6c77eef486f51c5846a4af75784f12ed42ce4ee1259be22b421e17eaad05",
+        "r32_07_scenery_margin_test": "5727c58b0d7a9589d4d7e1abe687eff549d4d9080c9054f592df617d21aa5581"
+      }
+    },
+    "ftfauna": {
+      "local_commit": "6e24b07c0aa7d5bf3a10b230e23f351b126b0add",
+      "tree": "56ab5d5c8731476f9ec1b4c42f0e107de1555633",
+      "clean": true,
+      "tests": [
+        "living_creatures_world_test",
+        "wildlife_colony_test",
+        "wildlife_vigilance_test",
+        "wildlife_foraging_test",
+        "wildlife_spawn_budget_test",
+        "wildlife_ai_test",
+        "background_save_test",
+        "region_store_test"
+      ],
+      "results_sha256": "7ec89537b26f3ea9c314e81801b6650892f42799ac6aa33f16368fd83c7c1afb",
+      "command": "python3 tools/validate_godot.py --godot $GODOT --output <isolated-output> --skip-main --skip-import --tests living_creatures_world_test wildlife_colony_test wildlife_vigilance_test wildlife_foraging_test wildlife_spawn_budget_test wildlife_ai_test background_save_test region_store_test",
+      "logs_sha256": {
+        "living_creatures_world_test": "cbdf1c0ca3e4a1966643406f36746861e4e6852bea1a9d33969ed30edaa1b84f",
+        "wildlife_colony_test": "2447622fcc966f4c3417c4037242ab270428b424543a913b85d98b965abe1d49",
+        "wildlife_vigilance_test": "bcbe3468c9b5f244bfe04837bd4d2d9a7358bf81faf541c97a43597743f939b4",
+        "wildlife_foraging_test": "71fc34a7617d7e2a23ff6685e32d4660181a8e9558bd4df18684b60cb904ec42",
+        "wildlife_spawn_budget_test": "7cc77e9c39d088bdbaba4bf0739e6c43bd59c5c835f63b911bda6b20447b3817",
+        "wildlife_ai_test": "713d174c3ddcff3fc262e816a3c1976eb6ab7ba63942b2694795baf6ed3883aa",
+        "background_save_test": "3d198ce295aad52891ec411a879c125f472d69f96922d34ac793164f1ed3d1ed",
+        "region_store_test": "a5113c68d301d6e9737ea735cff45b0f5c8976716478b1242488cff40d699188"
+      }
+    },
+    "ftmeadow": {
+      "local_commit": "f80fbaed7c717e206251bea74de813d0253edb5f",
+      "tree": "ce8bc09b8bb06089cba06c49000c67befbdcfa4c",
+      "clean": true,
+      "tests": [
+        "resource_visuals_test",
+        "int30_scenery_collision_world_test",
+        "spherical_campaign_runtime_test"
+      ],
+      "results_sha256": "4664712b79c93fb393199ac3067dc97480f0f5923e7d0ed91a4f735ec0ac1891",
+      "command": "python3 tools/validate_godot.py --godot $GODOT --output <isolated-output> --skip-main --skip-import --tests resource_visuals_test int30_scenery_collision_world_test spherical_campaign_runtime_test",
+      "logs_sha256": {
+        "resource_visuals_test": "bed7c1d5534e1acd2774dfc6fdbe0ae93d376bd29d0cb8d39d06b23deef8205b",
+        "int30_scenery_collision_world_test": "e3fc6740b627d8453a715a1ec5223acc3951a7953ed0b2b9db6eed704f5e45a4",
+        "spherical_campaign_runtime_test": "cc3d1e13315b664ce3541b113597b04580b5c6cc0c206166d465aefdd0ba676d"
+      }
+    },
+    "ftstitch": {
+      "local_commit": "be28ab3b31f4a08ed961339c52797aac09368c0d",
+      "tree": "19d5978151e398b4c2c4505270f971dca7f903f2",
+      "clean": true,
+      "tests": [
+        "resource_visuals_test",
+        "surface_distance_world_test",
+        "surface_population_budget_test"
+      ],
+      "results_sha256": "9da108762b172e23f3124ababc5a25ad641909c39e6236d06caf6f501304fa54",
+      "command": "python3 tools/validate_godot.py --godot $GODOT --output <isolated-output> --skip-main --skip-import --tests resource_visuals_test surface_distance_world_test surface_population_budget_test",
+      "logs_sha256": {
+        "resource_visuals_test": "bed7c1d5534e1acd2774dfc6fdbe0ae93d376bd29d0cb8d39d06b23deef8205b",
+        "surface_distance_world_test": "ce706d8e57c7d99ec118046586300d3ce2fbfe10efea77112c4bb569412db87e",
+        "surface_population_budget_test": "68cba23cc4dfce6e17c22b645ddd01a6dc894b0770d02d120f0f2073d9136906"
+      }
+    }
+  },
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "user_data": "isolated_per_check"
+  },
+  "source_sha256": "b126be9d98f1874f15c90fcc0e354884bfccc3902a6ce219be530d28286a791a",
+  "smoke": {
+    "creature": {
+      "seconds": 52.62,
+      "passed": true,
+      "log_sha256": "c51141624c20d9fbaa6dc1a38c5d5bc3901674bc7aacaec5f5a413cc5517196f",
+      "probe": "SPHERICAL_CREATURE_PASSED"
+    },
+    "creature_joint_studio_test": {
+      "seconds": 3.9,
+      "passed": true,
+      "log_sha256": "f56e6cae546b351ee3a147e67891a2dcecb7d65ba1b1613c60672431c2115d8f",
+      "probe": "creature_joint_studio_test.gd"
+    },
+    "creature_parts_studio_test": {
+      "seconds": 11.58,
+      "passed": true,
+      "log_sha256": "6f61539f73b5c01e1dd60c07fffe4b41e5abfcd5ae82af86b5bd2d456821fcb2",
+      "probe": "creature_parts_studio_test.gd"
+    },
+    "creature_studio_test": {
+      "seconds": 6.27,
+      "passed": true,
+      "log_sha256": "14c3194c4c350f022fd0c502991fb1e3e8ce43af5b6c27f6649a768c35109223",
+      "probe": "creature_studio_test.gd"
+    },
+    "frontend": {
+      "seconds": 99,
+      "passed": true,
+      "log_sha256": "127035f388ebdc4984d3059cf91c7e847b55ca818b36dcf0131bef309ff3da84",
+      "probe": "FRONTEND_PASSED"
+    },
+    "menu": {
+      "seconds": 22.28,
+      "passed": true,
+      "log_sha256": "7e01ac419722e9e20048ed84b54672f2c4eee5bf67559394b54082fee68280bb",
+      "probe": "MENU_INPUT_PASSED"
+    },
+    "save_slots_test": {
+      "seconds": 2.6,
+      "passed": true,
+      "log_sha256": "08ebb9676ac932d773a75d2fab8f0b622b5b04b736e89bc322e94824315ab95d",
+      "probe": "save_slots_test.gd"
+    },
+    "sphere": {
+      "seconds": 88.01,
+      "passed": true,
+      "log_sha256": "b3b44c94080d2944e967768d963c1f10f421b3deed4bdae58adb838e8b85ebbd",
+      "probe": "SPHERICAL_CAMPAIGN_RUNTIME_PASSED"
+    }
+  },
+  "release_command": "Linux executable --headless [--input-smoke, --sphere-creature-smoke, --frontend-smoke, --sphere-smoke]. Matching exported pack under Linux Godot --headless --main-pack ... --script <test>. Each probe uses its own profile.",
+  "geometry": {
+    "observed": "MESH_OUTPUT 72 wet 48 8437ce96e46804fb74ffa55bede38c648c86a34a975b4d7408048d18bfc6ede4",
+    "method": "All six cube faces, three depths, four stitch masks. Ordered bytes of land, water and collision faces.",
+    "script_sha256": "6a2d2cb60fc82a2a61a5485bb5f40865d33ef8f244bed3a0aa63011b353cf047"
+  },
+  "static": {
+    "hygiene": "PROJECT_HYGIENE_PASSED: metadata, embedded palettes, import and export boundaries",
+    "packet": "WORK_PACKETS_PASSED: 12 briefs; references valid (no gameplay executed)",
+    "localization": "LOCALIZATION_CATALOG_PASSED: 3222 messages, 2 languages"
+  },
+  "scope": "Focused checks. CI/full integration separate. No Windows runtime or target GPU measurement. Observer brackets can overlap. Headless wall time includes idle, scheduling and probe overhead.",
+  "route": {
+    "method": "Six isolated runs, one per process. The three #333 baseline runs were originally interleaved with an intermediate build. After the final vegetation handoff fix the same probe was repeated three times on the release build. Intermediate new runs are recorded separately and excluded here. Godot 4.6.3 Linux headless, matching Win64 packs, 100fps cap, identical saved world seed 15838, 5s settle, move_forward until 150m. No avoidance turns on the comparison route. Milliseconds between process frames. Nearest-rank p99 pooled over whole runs, no outlier exclusion. Counts >25/50 ms are absolute. Active job = job present at frame boundary. No other game tests running concurrently.",
+    "scripts_sha256": {
+      "metrics.py": "87a21f9ce232d3af66104af2cd923beeea5d17a5c8273dc239f6ef99ca2858ce",
+      "probe": "832bdb22e271bf26234fe5d61a86d3442312c9b10924c79a5ca1dba7260405b9",
+      "probe.gd": "323f2f6445128f37737dcfc4ce2f9b6bbeb9a2611066e59e77f6008e7ed92611",
+      "pairs": "c55e9c8576672388f3916318512569521eda9b801797742d6ece0a23c34290b2",
+      "finalrun": "84eac70f466f26e17b1c55839b9922f48fabf5d679855b645aae37fd6909feb6",
+      "clock.py": "0f97da7f533e48c5f48d4b29d5d0d63324668a648d1ba66c2b8cba049546adf0"
+    },
+    "baseline": {
+      "runs": [
+        {
+          "id": "prev1",
+          "frames_sha256": "2e6f0a8403daff60808750697b709ec68f10e1cb937bb110f5ffafe019407cc9",
+          "stats_sha256": "75add9b7e077c1a47626fd73dd50bac39d4f576e94618b8fb68f5a3f85eb740b",
+          "walk_m": 150.101,
+          "seconds": 23.866,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "max_terrain_builds": 2,
+          "jobs": 19,
+          "publications": 19,
+          "animals": [
+            9,
+            12
+          ],
+          "ground_pages": 55,
+          "sparse_grass_instances": 14952,
+          "restitched": 94,
+          "initial_load_job_ms": 19621,
+          "frames": {
+            "n": 2314,
+            "mean": 10.316,
+            "p50": 9.987,
+            "p95": 16.181,
+            "p99": 24.509,
+            "p999": 41.415,
+            "worst": 46.878,
+            "over16_67": 96,
+            "over25": 21,
+            "over33_33": 5,
+            "over50": 0
+          }
+        },
+        {
+          "id": "prev2",
+          "frames_sha256": "f5cdc2381eb467336b81b5aa1123d91ca5859759d3ae8b696a3997785788dc0c",
+          "stats_sha256": "ebe91731c4d346ea750414464975fba7f577c6f2e16295369e20873b3162ad0c",
+          "walk_m": 150.101,
+          "seconds": 23.87,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "max_terrain_builds": 2,
+          "jobs": 20,
+          "publications": 20,
+          "animals": [
+            9,
+            12
+          ],
+          "ground_pages": 59,
+          "sparse_grass_instances": 16054,
+          "restitched": 107,
+          "initial_load_job_ms": 18848.99,
+          "frames": {
+            "n": 2273,
+            "mean": 10.503,
+            "p50": 9.982,
+            "p95": 16.227,
+            "p99": 22.896,
+            "p999": 105.99,
+            "worst": 170.513,
+            "over16_67": 93,
+            "over25": 19,
+            "over33_33": 11,
+            "over50": 7
+          }
+        },
+        {
+          "id": "prev3",
+          "frames_sha256": "60c0ed76400c165af6861f402d787a3ee3972a08e3bb4529e9b07b948ea9b2c5",
+          "stats_sha256": "aef68bb87473756254366aa98708a639b442102e90aa7d4249d7324e576578c6",
+          "walk_m": 150.101,
+          "seconds": 23.88,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "max_terrain_builds": 2,
+          "jobs": 19,
+          "publications": 19,
+          "animals": [
+            9,
+            12
+          ],
+          "ground_pages": 53,
+          "sparse_grass_instances": 14443,
+          "restitched": 94,
+          "initial_load_job_ms": 20139.95,
+          "frames": {
+            "n": 2349,
+            "mean": 10.169,
+            "p50": 9.87,
+            "p95": 15.478,
+            "p99": 19.037,
+            "p999": 42.605,
+            "worst": 143.025,
+            "over16_67": 69,
+            "over25": 8,
+            "over33_33": 5,
+            "over50": 1
+          }
+        }
+      ],
+      "frames": {
+        "n": 6936,
+        "mean": 10.328,
+        "p50": 9.941,
+        "p95": 16.04,
+        "p99": 22.084,
+        "p999": 55.689,
+        "worst": 170.513,
+        "over16_67": 258,
+        "over25": 48,
+        "over33_33": 21,
+        "over50": 8
+      },
+      "terrain_job_frames": {
+        "n": 1439,
+        "mean": 10.511,
+        "p50": 10.189,
+        "p95": 16.339,
+        "p99": 24.509,
+        "p999": 77.281,
+        "worst": 143.025,
+        "over16_67": 66,
+        "over25": 14,
+        "over33_33": 8,
+        "over50": 2
+      },
+      "terrain_publication_frames": {
+        "n": 928,
+        "mean": 10.29,
+        "p50": 9.764,
+        "p95": 16.143,
+        "p99": 22.216,
+        "p999": 43.758,
+        "worst": 43.758,
+        "over16_67": 41,
+        "over25": 5,
+        "over33_33": 3,
+        "over50": 0
+      },
+      "animal_spawn_frames": {
+        "n": 39,
+        "mean": 17.017,
+        "p50": 16.841,
+        "p95": 24.476,
+        "p99": 26.944,
+        "p999": 26.944,
+        "worst": 26.944,
+        "over16_67": 21,
+        "over25": 1,
+        "over33_33": 0,
+        "over50": 0
+      },
+      "terrain_worker_layout": {
+        "n": 58,
+        "mean": 58.584,
+        "p50": 56.571,
+        "p95": 74.172,
+        "p99": 99.08,
+        "p999": 99.08,
+        "worst": 99.08,
+        "over16_67": 58,
+        "over25": 58,
+        "over33_33": 58,
+        "over50": 45
+      },
+      "terrain_worker_total": {
+        "n": 58,
+        "mean": 220.617,
+        "p50": 106.467,
+        "p95": 647.867,
+        "p99": 714.597,
+        "p999": 714.597,
+        "worst": 714.597,
+        "over16_67": 58,
+        "over25": 58,
+        "over33_33": 58,
+        "over50": 57
+      },
+      "main": {
+        "player": {
+          "n": 6936,
+          "mean": 0.422,
+          "p50": 0.229,
+          "p95": 1.461,
+          "p99": 3.593,
+          "p999": 6.485,
+          "worst": 59.994,
+          "over16_67": 1,
+          "over25": 1,
+          "over33_33": 1,
+          "over50": 1
+        },
+        "player_ph": {
+          "n": 6936,
+          "mean": 0.573,
+          "p50": 0.687,
+          "p95": 1.236,
+          "p99": 2.687,
+          "p999": 5.933,
+          "worst": 56.059,
+          "over16_67": 1,
+          "over25": 1,
+          "over33_33": 1,
+          "over50": 1
+        },
+        "ground": {
+          "n": 6936,
+          "mean": 0.12,
+          "p50": 0.024,
+          "p95": 0.361,
+          "p99": 2.746,
+          "p999": 5.297,
+          "worst": 13.016,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "near": {
+          "n": 6936,
+          "mean": 0.163,
+          "p50": 0.05,
+          "p95": 0.68,
+          "p99": 1.033,
+          "p999": 3.216,
+          "worst": 9.972,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "far": {
+          "n": 6936,
+          "mean": 0.077,
+          "p50": 0.058,
+          "p95": 0.148,
+          "p99": 0.343,
+          "p999": 1.765,
+          "worst": 7.238,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "actors": {
+          "n": 6936,
+          "mean": 0.264,
+          "p50": 0.013,
+          "p95": 2.018,
+          "p99": 5.396,
+          "p999": 10.761,
+          "worst": 18.935,
+          "over16_67": 1,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "grass": {
+          "n": 6936,
+          "mean": 0.255,
+          "p50": 0.165,
+          "p95": 1.235,
+          "p99": 1.618,
+          "p999": 4.103,
+          "worst": 6.581,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "save": {
+          "n": 6936,
+          "mean": 0.018,
+          "p50": 0.009,
+          "p95": 0.015,
+          "p99": 0.06,
+          "p999": 1.106,
+          "worst": 12.757,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "all": {
+          "n": 6936,
+          "mean": 4.442,
+          "p50": 3.835,
+          "p95": 8.022,
+          "p99": 12.932,
+          "p999": 27.049,
+          "worst": 116.325,
+          "over16_67": 29,
+          "over25": 11,
+          "over33_33": 4,
+          "over50": 4
+        },
+        "all_ph": {
+          "n": 6936,
+          "mean": 2.442,
+          "p50": 2.928,
+          "p95": 5.47,
+          "p99": 8.243,
+          "p999": 23.1,
+          "worst": 83.848,
+          "over16_67": 16,
+          "over25": 4,
+          "over33_33": 3,
+          "over50": 2
+        },
+        "ProgressionHUD": {
+          "n": 6936,
+          "mean": 0.243,
+          "p50": 0.069,
+          "p95": 1.186,
+          "p99": 3.295,
+          "p999": 5.464,
+          "worst": 43.662,
+          "over16_67": 1,
+          "over25": 1,
+          "over33_33": 1,
+          "over50": 0
+        },
+        "Weather": {
+          "n": 6936,
+          "mean": 0.445,
+          "p50": 0.395,
+          "p95": 0.691,
+          "p99": 1.085,
+          "p999": 4.488,
+          "worst": 50.98,
+          "over16_67": 1,
+          "over25": 1,
+          "over33_33": 1,
+          "over50": 1
+        }
+      },
+      "floor_wait": 0
+    },
+    "current": {
+      "runs": [
+        {
+          "id": "release1",
+          "frames_sha256": "316e24bc471ea81447cc0dbb98a9ee88143f7b22ffc6b87cb12808a717bd5dac",
+          "stats_sha256": "f56258a584b0521b92c61a6a569be8f68917deb9dada63a72c5e8aa0b5b50b33",
+          "walk_m": 150.101,
+          "seconds": 23.859,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "max_terrain_builds": 2,
+          "jobs": 19,
+          "publications": 19,
+          "animals": [
+            9,
+            12
+          ],
+          "ground_pages": 53,
+          "sparse_grass_instances": 14565,
+          "restitched": 94,
+          "initial_load_job_ms": 21256.66,
+          "frames": {
+            "n": 2354,
+            "mean": 10.136,
+            "p50": 9.799,
+            "p95": 15.479,
+            "p99": 19.86,
+            "p999": 34.611,
+            "worst": 66.264,
+            "over16_67": 68,
+            "over25": 10,
+            "over33_33": 4,
+            "over50": 1
+          }
+        },
+        {
+          "id": "release2",
+          "frames_sha256": "6517c8af408a681862c61020eaa5a54383f03c84accc0f1b5aaf0c5bfadfafe5",
+          "stats_sha256": "2b7c132cfb819fac21e7041912d88ab2843d456c04f4c5f07d76785ba934b53f",
+          "walk_m": 150.101,
+          "seconds": 23.872,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "max_terrain_builds": 2,
+          "jobs": 20,
+          "publications": 20,
+          "animals": [
+            9,
+            12
+          ],
+          "ground_pages": 59,
+          "sparse_grass_instances": 16054,
+          "restitched": 107,
+          "initial_load_job_ms": 18027.09,
+          "frames": {
+            "n": 2340,
+            "mean": 10.202,
+            "p50": 9.992,
+            "p95": 15.538,
+            "p99": 19.746,
+            "p999": 43.26,
+            "worst": 112.821,
+            "over16_67": 62,
+            "over25": 10,
+            "over33_33": 4,
+            "over50": 1
+          }
+        },
+        {
+          "id": "release3",
+          "frames_sha256": "f71a2407f5cb7217443be2cbfef2cbc45da1827a3e48bd5882fb704ef93a3102",
+          "stats_sha256": "bf65f747d5d06df2cceebf2d3c6ec36d271073db5e82e13e56b66363142aa05c",
+          "walk_m": 150.063,
+          "seconds": 23.884,
+          "avoid": 0,
+          "waiting_frames": 0,
+          "max_terrain_builds": 2,
+          "jobs": 19,
+          "publications": 19,
+          "animals": [
+            9,
+            12
+          ],
+          "ground_pages": 54,
+          "sparse_grass_instances": 14827,
+          "restitched": 94,
+          "initial_load_job_ms": 21070.07,
+          "frames": {
+            "n": 2341,
+            "mean": 10.203,
+            "p50": 9.763,
+            "p95": 15.152,
+            "p99": 18.702,
+            "p999": 87.923,
+            "worst": 124.762,
+            "over16_67": 45,
+            "over25": 9,
+            "over33_33": 7,
+            "over50": 4
+          }
+        }
+      ],
+      "frames": {
+        "n": 7035,
+        "mean": 10.18,
+        "p50": 9.851,
+        "p95": 15.4,
+        "p99": 19.35,
+        "p999": 44.633,
+        "worst": 124.762,
+        "over16_67": 175,
+        "over25": 29,
+        "over33_33": 15,
+        "over50": 6
+      },
+      "terrain_job_frames": {
+        "n": 1394,
+        "mean": 10.186,
+        "p50": 10.064,
+        "p95": 15.336,
+        "p99": 18.062,
+        "p999": 38.792,
+        "worst": 66.264,
+        "over16_67": 28,
+        "over25": 4,
+        "over33_33": 2,
+        "over50": 1
+      },
+      "terrain_publication_frames": {
+        "n": 929,
+        "mean": 10.124,
+        "p50": 9.521,
+        "p95": 15.106,
+        "p99": 19.099,
+        "p999": 112.821,
+        "worst": 112.821,
+        "over16_67": 17,
+        "over25": 7,
+        "over33_33": 4,
+        "over50": 2
+      },
+      "animal_spawn_frames": {
+        "n": 39,
+        "mean": 16.516,
+        "p50": 14.222,
+        "p95": 28.039,
+        "p99": 43.26,
+        "p999": 43.26,
+        "worst": 43.26,
+        "over16_67": 15,
+        "over25": 3,
+        "over33_33": 1,
+        "over50": 0
+      },
+      "terrain_worker_layout": {
+        "n": 58,
+        "mean": 52.926,
+        "p50": 50.973,
+        "p95": 68.723,
+        "p99": 74.113,
+        "p999": 74.113,
+        "worst": 74.113,
+        "over16_67": 58,
+        "over25": 58,
+        "over33_33": 58,
+        "over50": 34
+      },
+      "terrain_worker_total": {
+        "n": 58,
+        "mean": 205.6,
+        "p50": 102.716,
+        "p95": 552.774,
+        "p99": 684.903,
+        "p999": 684.903,
+        "worst": 684.903,
+        "over16_67": 58,
+        "over25": 58,
+        "over33_33": 58,
+        "over50": 57
+      },
+      "main": {
+        "player": {
+          "n": 7035,
+          "mean": 0.346,
+          "p50": 0.206,
+          "p95": 1.323,
+          "p99": 2.48,
+          "p999": 5.003,
+          "worst": 7.38,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "player_ph": {
+          "n": 7035,
+          "mean": 0.517,
+          "p50": 0.64,
+          "p95": 1.113,
+          "p99": 1.859,
+          "p999": 4.229,
+          "worst": 52.799,
+          "over16_67": 1,
+          "over25": 1,
+          "over33_33": 1,
+          "over50": 1
+        },
+        "ground": {
+          "n": 7035,
+          "mean": 0.089,
+          "p50": 0.02,
+          "p95": 0.244,
+          "p99": 1.743,
+          "p999": 3.022,
+          "worst": 6.282,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "near": {
+          "n": 7035,
+          "mean": 0.137,
+          "p50": 0.058,
+          "p95": 0.554,
+          "p99": 0.844,
+          "p999": 2.495,
+          "worst": 18.892,
+          "over16_67": 1,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "far": {
+          "n": 7035,
+          "mean": 0.024,
+          "p50": 0.016,
+          "p95": 0.042,
+          "p99": 0.208,
+          "p999": 0.539,
+          "worst": 2.626,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "actors": {
+          "n": 7035,
+          "mean": 0.265,
+          "p50": 0.011,
+          "p95": 1.37,
+          "p99": 5.205,
+          "p999": 9.365,
+          "worst": 23.929,
+          "over16_67": 1,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "grass": {
+          "n": 7035,
+          "mean": 0.168,
+          "p50": 0.12,
+          "p95": 0.375,
+          "p99": 1.364,
+          "p999": 2.842,
+          "worst": 4.433,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "save": {
+          "n": 7035,
+          "mean": 0.015,
+          "p50": 0.008,
+          "p95": 0.014,
+          "p99": 0.048,
+          "p999": 0.421,
+          "worst": 10.547,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "all": {
+          "n": 7035,
+          "mean": 3.862,
+          "p50": 3.385,
+          "p95": 6.718,
+          "p99": 10.831,
+          "p999": 18.987,
+          "worst": 83.27,
+          "over16_67": 12,
+          "over25": 3,
+          "over33_33": 3,
+          "over50": 2
+        },
+        "all_ph": {
+          "n": 7035,
+          "mean": 2.289,
+          "p50": 2.756,
+          "p95": 5.049,
+          "p99": 7.169,
+          "p999": 28.607,
+          "worst": 85.08,
+          "over16_67": 12,
+          "over25": 8,
+          "over33_33": 5,
+          "over50": 4
+        },
+        "ProgressionHUD": {
+          "n": 7035,
+          "mean": 0.188,
+          "p50": 0.059,
+          "p95": 1.114,
+          "p99": 2.062,
+          "p999": 4.376,
+          "worst": 7.235,
+          "over16_67": 0,
+          "over25": 0,
+          "over33_33": 0,
+          "over50": 0
+        },
+        "Weather": {
+          "n": 7035,
+          "mean": 0.407,
+          "p50": 0.344,
+          "p95": 0.629,
+          "p99": 0.995,
+          "p999": 3.496,
+          "worst": 73.445,
+          "over16_67": 2,
+          "over25": 2,
+          "over33_33": 2,
+          "over50": 2
+        }
+      },
+      "floor_wait": 0
+    }
+  },
+  "extended": {
+    "method": "Additional visibility audit of a 400m route. Not used in the comparative timings. On every focus refresh, rerun the previous whole-cover search with the same radius and near-first page cap. Missing/extra = selection vs reference. close_missing = eligible patches not yet built within 40m; hole25 = subset inside 25m. First auto-walk stalled and died at 278.83m, no floor wait. Repeat allows a lateral movement input when blocked. Neither probe changes game or simulation. Third and fourth trails logged mesh owners during edge transitions before and after the fix, respectively. These additional scans include instrumentation and potentially concurrent checks and are only used to verify ground coverage. No timing claims from them.",
+    "first": {
+      "route_m": 278.832,
+      "elapsed_s": 72.716,
+      "terrain_waits": 0,
+      "avoid": 259,
+      "sidesteps": 0,
+      "alive": false,
+      "checks": {
+        "checks": 23671,
+        "close_checks": 7990,
+        "close_missing": 21,
+        "extra": 0,
+        "hole25": 0,
+        "hole40": 0,
+        "min_missing_m": 28.508183960652,
+        "miss": 0,
+        "pages_max": 64,
+        "shortlist_max": 77,
+        "tiles_min": 489,
+        "updates": 397
+      },
+      "script_sha256": "7a2893792a93192d9fe8cabaeea614188019fea83d9ca0323f3d7b844d4d2cc7",
+      "frames_sha256": "9a58ce76d3f028714e59f8308e2c1aa64ca4a069b92373c634132e30c4a37779"
+    },
+    "repeat": {
+      "route_m": 400.096,
+      "elapsed_s": 64.322,
+      "terrain_waits": 0,
+      "avoid": 1,
+      "sidesteps": 0,
+      "alive": true,
+      "checks": {
+        "checks": 21132,
+        "close_checks": 7189,
+        "close_missing": 42,
+        "extra": 0,
+        "hole25": 4,
+        "hole40": 0,
+        "min_missing_m": 9.60570464711351,
+        "miss": 0,
+        "pages_max": 64,
+        "shortlist_max": 77,
+        "tiles_min": 489,
+        "updates": 356
+      },
+      "script_sha256": "bdab16ecb5b51eb3b1de335b0bfaf4de9be0733cea73979a24df71cb7abaa335",
+      "frames_sha256": "6dbafc7a43d256a328a44fa9a0829011a1c70bfe1c49019729e0c56dfecb5406"
+    },
+    "intermediate_repro": {
+      "route_m": 400.099,
+      "elapsed_s": 65.177,
+      "terrain_waits": 0,
+      "avoid": 2,
+      "sidesteps": 0,
+      "alive": true,
+      "checks": {
+        "checks": 21335,
+        "close_checks": 7272,
+        "close_missing": 66,
+        "extra": 0,
+        "hole25": 9,
+        "hole40": 0,
+        "min_missing_m": 8.35612113585075,
+        "miss": 0,
+        "pages_max": 64,
+        "shortlist_max": 77,
+        "tiles_min": 489,
+        "updates": 360
+      },
+      "script_sha256": "e1ea1600d8406e39532d4b5c8365907502a1c3556a95c1497ca577a117197927",
+      "frames_sha256": "7f5fefce98e255ba6b74a7e85a789c4f817410364feccd21588219cdcdeabad7"
+    },
+    "release": {
+      "route_m": 400.327,
+      "elapsed_s": 64.467,
+      "terrain_waits": 0,
+      "avoid": 1,
+      "sidesteps": 0,
+      "alive": true,
+      "checks": {
+        "checks": 20632,
+        "close_checks": 7016,
+        "close_missing": 11,
+        "extra": 0,
+        "hole25": 2,
+        "hole40": 0,
+        "min_missing_m": 21.5743598498238,
+        "miss": 0,
+        "pages_max": 64,
+        "shortlist_max": 76,
+        "tiles_min": 495,
+        "updates": 348
+      },
+      "script_sha256": "e1ea1600d8406e39532d4b5c8365907502a1c3556a95c1497ca577a117197927",
+      "frames_sha256": "893a75c6a65a2766ac35dd9f866b92e9edf0154ff2281c453f34dfba9f63aa1b"
+    }
+  },
+  "coverage": {
+    "checks": 20632,
+    "close_checks": 7016,
+    "close_missing": 11,
+    "extra": 0,
+    "hole25": 2,
+    "hole40": 0,
+    "min_missing_m": 21.5743598498238,
+    "miss": 0,
+    "pages_max": 64,
+    "shortlist_max": 76,
+    "tiles_min": 495,
+    "updates": 348
+  },
+  "final_grass": {
+    "clumps": 16050,
+    "forms": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "max_us": 15106,
+    "pages": 58,
+    "published": 391,
+    "refreshing": 2,
+    "rejected": 0,
+    "replaced": 139,
+    "rings": 0,
+    "steps": 54,
+    "visuals": 284,
+    "worker_us": 45761
+  },
+  "intermediate_route": {
+    "frames": {
+      "n": 7019,
+      "mean": 10.205,
+      "p50": 9.894,
+      "p95": 15.487,
+      "p99": 19.442,
+      "p999": 34.128,
+      "worst": 177.564,
+      "over16_67": 182,
+      "over25": 26,
+      "over33_33": 10,
+      "over50": 5
+    },
+    "runs": [
+      {
+        "id": "current1",
+        "frames_sha256": "964042d2a7aa4167d3be9665739bb9e4cd937b34c5c8aeb7eefe3c09ee10821c",
+        "stats_sha256": "77c326cd084975b39085f0c1a655dfc72da93b35dd3398a73f38b27f5f49f9d4",
+        "walk_m": 150.063,
+        "seconds": 23.86,
+        "avoid": 0,
+        "waiting_frames": 0,
+        "max_terrain_builds": 2,
+        "jobs": 19,
+        "publications": 19,
+        "animals": [
+          9,
+          12
+        ],
+        "ground_pages": 50,
+        "sparse_grass_instances": 13668,
+        "restitched": 94,
+        "initial_load_job_ms": 19377.78,
+        "frames": {
+          "n": 2344,
+          "mean": 10.18,
+          "p50": 9.942,
+          "p95": 15.731,
+          "p99": 19.462,
+          "p999": 32.626,
+          "worst": 71.868,
+          "over16_67": 67,
+          "over25": 8,
+          "over33_33": 2,
+          "over50": 1
+        }
+      },
+      {
+        "id": "current2",
+        "frames_sha256": "2c7c1f774dfabe5ecfe62fe39e4a99dca9f55aa5755bd025561b4749913b58de",
+        "stats_sha256": "0a13c0bdf6ba3fde4b61bd9afbbae289542972c1158f04c5b08f6352edb3298e",
+        "walk_m": 150.101,
+        "seconds": 23.89,
+        "avoid": 0,
+        "waiting_frames": 0,
+        "max_terrain_builds": 2,
+        "jobs": 19,
+        "publications": 19,
+        "animals": [
+          9,
+          12
+        ],
+        "ground_pages": 50,
+        "sparse_grass_instances": 13668,
+        "restitched": 94,
+        "initial_load_job_ms": 19250.97,
+        "frames": {
+          "n": 2327,
+          "mean": 10.266,
+          "p50": 9.838,
+          "p95": 15.529,
+          "p99": 19.558,
+          "p999": 49.682,
+          "worst": 177.564,
+          "over16_67": 61,
+          "over25": 10,
+          "over33_33": 6,
+          "over50": 2
+        }
+      },
+      {
+        "id": "current3",
+        "frames_sha256": "8aa923cee3259789a7a9a98898478ad0af2e79c977dae27a5af532bdd6ec577d",
+        "stats_sha256": "5b606c6c80af8aede50207b12db0ba22d2d0be062d0a3da48cc887e8b403daca",
+        "walk_m": 150.063,
+        "seconds": 23.862,
+        "avoid": 0,
+        "waiting_frames": 0,
+        "max_terrain_builds": 2,
+        "jobs": 19,
+        "publications": 19,
+        "animals": [
+          9,
+          12
+        ],
+        "ground_pages": 49,
+        "sparse_grass_instances": 13399,
+        "restitched": 94,
+        "initial_load_job_ms": 20773.69,
+        "frames": {
+          "n": 2348,
+          "mean": 10.169,
+          "p50": 9.847,
+          "p95": 15.247,
+          "p99": 19.28,
+          "p999": 33.277,
+          "worst": 105.755,
+          "over16_67": 54,
+          "over25": 8,
+          "over33_33": 2,
+          "over50": 2
+        }
+      }
+    ],
+    "pck_sha256": "41ee05a3e3d701af9b5b4ee4ecf42d8fcfe5b96cdc95d218a8e54fcab72d33d2"
+  },
+  "workshop": {
+    "passed": true,
+    "source_commit": "0ab9d20b0f448864c6e104c093b3ce97532e95e5",
+    "applied_owner_tree": "222596e0576c47acccd8d31c97e0bf80d2113d7c",
+    "worker_threads": null,
+    "tests": [
+      "int30_creature_appearance_test",
+      "creature_studio_test",
+      "creature_parts_studio_test",
+      "editor_localization_test"
+    ],
+    "renderer": "GL Compatibility / software Mesa",
+    "images": {
+      "after-en-1280x720.png": "370c7720aeacf9af27668f9cd82eab08e5275cff9f250f31b0482114573de7dc",
+      "before-de-1280x720.png": "05cf8d54f1317526b2c336724f7d577bcf6a69124f6c836392f23bb2d4d9e4fa",
+      "after-de-1280x720.png": "25149349c9fae760d20a37179ddb9155d6b7a4559b4a231859c7921f7f4a5de7",
+      "after-en-800x600-150-top.png": "d07908e061878c3e7f63470bd57f15eb71599760c619f53699e1a25dbfeb7229",
+      "after-en-800x600-150-skin.png": "d07908e061878c3e7f63470bd57f15eb71599760c619f53699e1a25dbfeb7229"
+    },
+    "scope": "cosmetic UI and direct editor consumers with explicit owner attachments; no full integration/target-PC acceptance"
+  }
+}
