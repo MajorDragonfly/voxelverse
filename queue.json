@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 566,
+  "revision": 567,
   "paused": false,
   "intake_since_utc": "2026-12-14T08:04:49.800Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 325,
       "checkpoint": "Sechs Godot-Fälle und Kampagnenvergleich bestanden auf 3d77b448. Aus der Dorfperspektive zu regelmäßige Grasflecken weiter variiert. Letzter Bildvergleich und Folgeprüfungen in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-14T08:28:48.915Z",
+      "updated_at": "2026-12-14T08:30:40.496Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Godot-Fälle und Kampagnenvergleich prüfen, PR und CI nachführen.",
+      "next_step": "Fix für Teilefarben auf #325 prüfen und vor Übergabe in #326 einbeziehen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8089,7 +8089,18 @@
         "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/tests.json",
         "prior_validation_command": "python3 -u tools/validate_godot.py --godot \"$GODOT\" --skip-main --output \"$ROOT/ort/checks\" --tests village_navigation_budget_test tribal_shelter_labels_test creature_eye_expression_test creature_studio_test local_path_model_test local_path_geometry_test tribal_building_preview_test modern_energy_test",
         "prior_validation_head": "e93dfc9ba1cd8108095f46dcaafa9827b757935b",
-        "next_step": "Auf #324 sind alle 79 Prüfungen erfolgreich. Auf #325 den vollständigen Lauf einschließlich der 327 ausgewählten Fälle verfolgen und die sichtbare Pflasterfuge an der Mine bei der nächsten Geländeprüfung berücksichtigen. Vor der Übernahme den Marktweg beim Händler auf #321 bis #323 und die deutsche Anzeige von ResidentName bei 800 × 600 auf #323 anhand der betroffenen Protokolle prüfen. Vorgänger #321 → #322 → #323 → #324, danach #325. Jeweils aktuelle Basis, Abhängigkeiten, vier Pflichtprüfungen, übrige Jobs, Reviews und Merge-Tree bestätigen. Keine pauschalen Wiederholungen. Durchgehende Partie ab Kreatur sowie Ziel-PC-Abnahme bleiben offen."
+        "next_step": "Auf #324 sind alle 79 Prüfungen erfolgreich. Auf #325 den vollständigen Lauf einschließlich der 327 ausgewählten Fälle verfolgen und die sichtbare Pflasterfuge an der Mine bei der nächsten Geländeprüfung berücksichtigen. Vor der Übernahme den Marktweg beim Händler auf #321 bis #323 und die deutsche Anzeige von ResidentName bei 800 × 600 auf #323 anhand der betroffenen Protokolle prüfen. Vorgänger #321 → #322 → #323 → #324, danach #325. Jeweils aktuelle Basis, Abhängigkeiten, vier Pflichtprüfungen, übrige Jobs, Reviews und Merge-Tree bestätigen. Keine pauschalen Wiederholungen. Durchgehende Partie ab Kreatur sowie Ziel-PC-Abnahme bleiben offen.",
+        "ci_followup": {
+          "status": "in_progress",
+          "basis_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
+          "updated_at": "2026-12-14T08:30:40.496Z",
+          "branch": "feature/m8-dorfwege-20261214",
+          "failures": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837/job/151484844352",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49239472837/job/151484844322"
+          ],
+          "goal": "Fell der ganzen Figur von der Referenzfarbe einzelner Katalogteile trennen. Vergleichsdaten erhalten."
+        }
       },
       "landscape": {
         "id": "M8-LAND-01",
@@ -8179,7 +8190,7 @@
     "resume_on_new_request": true,
     "owner": "land-20261214-htu88rmd",
     "last_handoff_at": "2026-12-14T07:58:24.646Z",
-    "updated_at": "2026-12-14T08:28:48.915Z",
+    "updated_at": "2026-12-14T08:30:40.496Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8383,7 +8394,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T08:28:48.915Z",
+  "updated_at": "2026-12-14T08:30:40.496Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
