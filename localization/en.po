@@ -6039,6 +6039,12 @@ msgstr "Wandering"
 msgid "WILDLIFE_STATE_REST"
 msgstr "Resting"
 
+msgid "WILDLIFE_STATE_WATCH"
+msgstr "Alert · hold still briefly"
+
+msgid "WILDLIFE_STATE_APPROACH"
+msgstr "Calm · approach now"
+
 msgid "WILDLIFE_STATE_HERD"
 msgstr "Seeking the herd"
 

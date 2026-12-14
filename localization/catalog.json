@@ -10068,6 +10068,16 @@
       "en": "Resting"
     },
     {
+      "key": "WILDLIFE_STATE_WATCH",
+      "de": "Horcht auf · kurz stillhalten",
+      "en": "Alert · hold still briefly"
+    },
+    {
+      "key": "WILDLIFE_STATE_APPROACH",
+      "de": "Ruhig · jetzt annähern",
+      "en": "Calm · approach now"
+    },
+    {
       "key": "WILDLIFE_STATE_HERD",
       "de": "Sucht Anschluss",
       "en": "Seeking the herd"

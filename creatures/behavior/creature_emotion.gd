@@ -24,6 +24,8 @@ var _reaction: String = ""
 var _remaining: float = 0.0
 var _look: float = 0.0
 var _feeding_intent: String = ""
+var _watch := 0.0
+var _brace := 0.0
 
 
 func configure(seed_value: int) -> void:
@@ -41,6 +43,8 @@ func reset() -> void:
 	_remaining = 0.0
 	_look = 0.0
 	_feeding_intent = ""
+	_watch = 0.0
+	_brace = 0.0
 
 
 func react(event: String) -> void:
@@ -81,12 +85,17 @@ func advance(delta: float, context: Dictionary) -> Dictionary:
 	elif intent == "play_greet": state = "affectionate"
 	elif intent == "play_rest": state = "content"
 	elif intent == "play_approach": state = "curious"
-	elif bool(context.get("attention", false)) or intent in ["social", "search", "forage", "seek_water", "herd"]: state = "curious"
+	elif intent == "watch" and bool(context.get("approachable", false)): state = "content"
+	elif bool(context.get("attention", false)) or intent in ["social", "search", "watch", "forage", "seek_water", "herd"]: state = "curious"
 	elif float(context.get("health", 1.0)) < 0.35: state = "tired"
 	elif bool(context.get("friendly_near", false)): state = "affectionate"
 	elif bool(context.get("sated", false)) and intent == "rest": state = "content"
 	else: state = "calm"
 	var blend: float = 1.0 - exp(-(14.0 if danger or state == "hurt" else 5.0) * delta)
+	# Separate posture from emotion. The 320 ms wind-up can end without a bite.
+	_watch = lerpf(_watch, 1.0 if intent == "watch" and state == "curious" else 0.0, blend)
+	var bracing := state == "angry" and bool(context.get("windup", false))
+	_brace = lerpf(_brace, 1.0 if bracing else 0.0, 1.0 - exp(-15.0 * delta))
 	for id: String in PROFILES:
 		_weights[id] = lerpf(float(_weights.get(id, 0.0)), 1.0 if id == state else 0.0, blend)
 	var target_look: float = float(context.get("look_yaw", 0.0))
@@ -117,11 +126,12 @@ func pose() -> Dictionary:
 		+ float(_weights.get("affectionate", 0.0)) * -0.12 \
 		+ float(_weights.get("afraid", 0.0)) * 0.22 \
 		+ feeding * (0.10 if drinking else 0.18)
-	return {"state": state, "head_pitch": values[0] * expressiveness,
+	return {"state": state, "head_pitch": (values[0] + 0.12 * _watch - 0.15 * _brace) * expressiveness,
 		"head_roll": values[1] * sin(clock * 1.7 + phase) * expressiveness,
-		"body_drop": values[2] * expressiveness, "body_pitch": values[3],
+		"body_drop": (values[2] + 0.055 * _brace) * expressiveness,
+		"body_pitch": values[3] + 0.065 * _watch - 0.10 * _brace,
 		"tail_pitch": values[4] * expressiveness,
-		"tail_yaw": tail_yaw * expressiveness,
+		"tail_yaw": tail_yaw * expressiveness * (1.0 - 0.8 * _watch),
 		"eye_open": clampf(values[7] * (1.0 - blink), 0.0, 1.0), "look_yaw": _look,
 		"breath": breath * 0.012 * expressiveness, "arm_pitch": arms * expressiveness,
-		"mouth_open": mouth}
+		"mouth_open": maxf(mouth, 0.52 * _brace)}

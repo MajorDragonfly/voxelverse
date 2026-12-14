@@ -6,6 +6,7 @@ const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const EmotionCue = preload("res://creatures/behavior/creature_emotion_cue.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const SENSE_INTERVAL: float = 0.20
+const MEMORY_SECONDS: float = 3.5
 const STEER_INTERVAL: float = 0.10
 const NEIGHBOR_LIMIT: int = 32
 const LABELS: Dictionary = {"wander": "WILDLIFE_STATE_WANDER", "rest": "WILDLIFE_STATE_REST", "herd": "WILDLIFE_STATE_HERD", "flee": "WILDLIFE_STATE_FLEE", "alert": "WILDLIFE_STATE_ALERT", "chase": "WILDLIFE_STATE_CHASE", "search": "WILDLIFE_STATE_SEARCH", "return": "WILDLIFE_STATE_RETURN", "social": "WILDLIFE_STATE_SOCIAL", "blocked": "WILDLIFE_STATE_BLOCKED", "unloaded": "WILDLIFE_STATE_UNLOADED"}
@@ -108,6 +109,9 @@ func _physics_process(delta: float) -> void:
 	if not can_move:
 		velocity = Vector3.ZERO
 		_wander_direction = Vector3.ZERO
+		if ai_state != "unloaded" and is_instance_valid(_preview):
+			_preview.set_motion("idle")
+			_preview.set_locomotion_speed(0.0, _move_speed)
 		ai_state = "unloaded"
 		_emotion_cue.reset()
 		_hide_emotion_cue()
@@ -221,7 +225,7 @@ func _sense() -> void:
 		var fresh: bool = _memory <= 0.0 or _target != perceived
 		_target = perceived
 		_last_seen = perceived.global_position
-		_memory = 3.5
+		_memory = MEMORY_SECONDS
 		if ecological_role == "predator" and get_health_ratio() > 0.30:
 			if fresh:
 				_warning = warning_seconds
@@ -268,7 +272,7 @@ func _begin_return() -> void:
 	_chase_time = 0.0
 
 func _desired_heading() -> Vector3:
-	if _intent in ["rest", "alert", "social"]:
+	if _intent in ["rest", "alert", "social", "watch"]:
 		return Vector3.ZERO
 	if _intent == "wander":
 		return _ambient_heading

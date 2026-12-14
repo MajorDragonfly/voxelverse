@@ -129,9 +129,9 @@ func _poses() -> void:
 		var model := Emotion.new()
 		model.configure(42)
 		var node_count: int = preview.find_children("*", "", true, false).size()
-		for intent: String in ["rest", "social", "flee", "alert", "eat"]:
+		for intent: String in ["rest", "social", "flee", "alert", "eat", "watch", "chase"]:
 			var pose: Dictionary
-			for tick in range(60): pose = model.advance(1.0 / 60, {"intent": intent})
+			for tick in range(60): pose = model.advance(1.0 / 60, {"intent": intent, "windup": intent == "chase"})
 			for mode: String in ["idle", "walk", "run"]:
 				preview.set_motion(mode)
 				preview.set_process(false)

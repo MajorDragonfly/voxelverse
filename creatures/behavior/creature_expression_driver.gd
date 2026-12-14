@@ -31,6 +31,10 @@ func _loaded(_path: String) -> void:
 
 func react(event: String) -> void:
 	emotion.react(event)
+	request_sample()
+
+
+func request_sample() -> void:
 	_sample_remaining = 0.0
 	_pose_remaining = 0.0
 
