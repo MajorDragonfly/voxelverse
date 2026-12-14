@@ -71,7 +71,10 @@ func _process(delta: float) -> void:
 func find_target() -> Node:
 	if not player.has_method("_find_wildlife_target"):
 		return null
-	var target: Node = player._find_wildlife_target(6.0, 65.0, true)
+	# HUD, greeting and help must agree. A direct hit commits to that animal,
+	# even when a closer herd member would win the forgiving cone search.
+	var aimed: Node = player._get_camera_wildlife_target(6.0)
+	var target: Node = player._find_wildlife_target(6.0, 65.0, true, aimed)
 	if target == null or not target.has_node("SocialBehavior") or target.is_dead:
 		return null
 	return target
