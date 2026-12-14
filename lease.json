@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 61,
-  "owner": "lauf14-frame-20261214-1948",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-14T19:50:00.205Z",
-  "updated_at": "2026-12-14T20:22:56.347Z",
-  "expires_at": "2026-12-14T22:12:56.929Z",
-  "renewed_at": "2026-12-14T20:22:56.347Z",
-  "base_tree_sha": "6b84d2c8fc937c8900d76acb942e57736c76fa91"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-14T20:23:57.171Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "7d3e7bbb24af1f00923bfab75a1fccae50561f88"
 }
