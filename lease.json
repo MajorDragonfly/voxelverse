@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 62,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-14T21:25:47.672Z",
-  "expires_at": null,
+  "epoch": 63,
+  "owner": "kreatur-instinkt-20261214-2131",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-14T21:31:27.900Z",
+  "updated_at": "2026-12-14T21:31:27.900Z",
+  "expires_at": "2026-12-14T23:21:28.273Z",
   "renewed_at": null,
-  "base_tree_sha": "3adff76f94ab91989ed6065b416cc27ff32b06c7"
+  "base_tree_sha": "8cd486de477b9965cc792ae28ec823b2394c7ec1"
 }
