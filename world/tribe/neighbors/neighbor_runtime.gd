@@ -12,6 +12,12 @@ var controller: Node
 var actors: Dictionary = {}
 var props: Node3D
 var _appearance: String = ""
+const SERVICE_RANGE := 5.2
+const AISLE_CLEARANCE := 2.5
+# A broad arrival radius lets the next diagonal step cut a corner
+# through a shrub even if the surveyed route itself was clear.
+const STALL_ARRIVAL := 0.10
+var _counter: Market
 var _market_graph: int = 0
 var _stalls: Dictionary = {}
 var _dwell: Dictionary = {}
@@ -26,6 +32,7 @@ func clear_runtime() -> void:
 	actors.clear()
 	props = null
 	_appearance = ""
+	_counter = null
 	_market_graph = 0
 	_stalls.clear()
 	_dwell.clear()
@@ -51,9 +58,11 @@ func refresh() -> void:
 			actors[member["id"]] = actor
 	var market_open := Model.Barter.signed(data())
 	var allied := Model.Barter.Council.allied(data().get("barter", {}))
-	var signature: String = str(data()["stock"]) + str(data()["technology"]) + str(market_open) + str(allied)
+	var signature := ("market" if market_open else str(data().stock)) + str(data().technology) + str(allied)
 	if signature == _appearance:
+		if _counter != null: _counter.restock(data().stock)
 		return
+	_counter = null
 	_appearance = signature
 	if is_instance_valid(props):
 		Space.untrack(props)
@@ -86,9 +95,10 @@ func refresh() -> void:
 			props._box(floor_point + Vector3(0, height * 0.5, 0), Vector3(0.24, height, 0.24), Color("785031"))
 		props._hut(raised + Vector3(0, 0.2, 0))
 		if market != null:
-			market.dress(raised, center, display.stock)
+			market.dress(raised, center)
 			if allied: market.dress_alliance(raised)
-			var stand := market.finish(props, "RiverMarket")
+			_counter = market
+			var stand := market.open_counter(props, raised, display.stock)
 			if allied: market.lanterns(stand, raised)
 			props._dressing = null
 			return
@@ -305,61 +315,107 @@ func _market_aisles(partner: Dictionary) -> void:
 		var side := -1.0 if index == 0 else 1.0
 		var previous := Space.resolve(self, person.position)
 		var stops: Array = []
-		for z: float in [1.0, -1.5, 2.0, -2.0]:
+		for z: float in [1.0, -1.5, 2.0, -2.0, 3.0]:
 			var ideal := center + frame * Vector3(side * 3.1, 0, z)
 			var point: Vector3 = nav.snap(ideal)
 			if not point.is_finite() or point.distance_to(ideal) > 1.15: continue
 			if point.distance_to(controller.anchor()) > Model.MEMBER_RADIUS - 1.0: continue
+			if (point - center).dot(frame.x) * side < AISLE_CLEARANCE: continue
 			if not stops.is_empty() and point.distance_to(previous) < 1.8: continue
 			var path: PackedVector3Array = nav.route(previous, point)
 			if path.is_empty() or path.size() > 8: continue
-			# The initial exit can start under the canopy. Subsequent trips
-			# must stay on the same side even if a rock splits the graph.
-			var clear := true
 			if not stops.is_empty():
-				for step: Vector3 in path:
-					if (step - center).dot(frame.x) * side < 2.35: clear = false
-			if not clear: continue
+				# A turn that fits the graph can still catch the raised
+				# capsule under a branch. Test both directions before pacing.
+				var back: PackedVector3Array = nav.route(point, previous)
+				if not _aisle_clear(actors[person.id], path, center, frame, side): continue
+				if not _aisle_clear(actors[person.id], back, center, frame, side): continue
 			stops.append(Space.encode(self, point))
 			previous = point
 			if stops.size() == 2: break
 		if not stops.is_empty(): _stalls[person.id] = stops
 
+## Graph points are 6 cm above the floor. Sweep at the same raised height
+## as HomeGroup.safe_step without moving the real body or changing the graph.
+static func _aisle_clear(actor: CharacterBody3D, path: PackedVector3Array, center: Vector3, frame: Basis, side: float) -> bool:
+	if path.size() < 2 or path.size() > 8: return false
+	for i in path.size():
+		if (path[i] - center).dot(frame.x) * side < AISLE_CLEARANCE: return false
+		if i == 0: continue
+		var pose := Transform3D(frame, path[i - 1] + frame.y * 0.50)
+		var motion := (path[i] - path[i - 1]).slide(frame.y)
+		if actor.test_move(pose, motion): return false
+	return true
+
+func _visitor(partner: Dictionary) -> Node3D:
+	var trade: Dictionary = partner.barter
+	if trade.leg not in ["outbound", "inbound"]: return null
+	var runner: Node3D = controller.actors.get(trade.carrier)
+	if not is_instance_valid(runner): return null
+	var center := Space.resolve(self, partner.anchor)
+	return runner if runner.global_position.distance_squared_to(center) <= SERVICE_RANGE * SERVICE_RANGE else null
+
+## Only turn the visual of a stationary trader. The radial body, collision,
+## goods and timing of the courier's real exchange remain authoritative.
+static func _face(actor: CharacterBody3D, target: Vector3, dt: float) -> void:
+	var visual: Node3D = actor.get_node_or_null("CreatureRuntimeVisual")
+	if visual == null: return
+	var offset := actor.global_basis.inverse() * (target - actor.global_position)
+	if offset.x * offset.x + offset.z * offset.z < 0.01: return
+	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-offset.x, -offset.z), 1.0 - exp(-7.0 * dt))
+
 func tick(delta: float, simulation_delta: float) -> void:
-	if data().is_empty():
-		return
-	var before: Dictionary = data().duplicate(true)
-	var market := Model.Barter.signed(before)
-	if market: _market_aisles(before)
-	for member: Dictionary in data()["members"]:
-		var actor: CharacterBody3D = actors[member["id"]]
-		var goal: Vector3 = Space.resolve(self, member["workplace"])
+	var partner := data()
+	if partner.is_empty() or simulation_delta <= 0.0: return
+	# Only a construction tick can complete aid. Avoid copying the
+	# entire signed ledger and order history every physics tick.
+	var building: bool = partner.aid.status == "building"
+	var before: Dictionary = partner.duplicate(true) if building else {}
+	var market := Model.Barter.signed(partner)
+	var visitor: Node3D
+	if market:
+		_market_aisles(partner)
+		if _counter != null: _counter.advance(simulation_delta)
+		visitor = _visitor(partner)
+	for member: Dictionary in partner.members:
+		var actor: CharacterBody3D = actors[member.id]
+		var goal: Vector3 = Space.resolve(self, member.workplace)
 		var stops: Array = _stalls.get(member.id, []) if market else []
+		var destination := 0
 		if not stops.is_empty():
-			if float(_dwell.get(member.id, 0.0)) > 0.0:
-				_dwell[member.id] -= simulation_delta
+			# Stop 0 serves the counter. When a courier arrives, finish the
+			# walk to it and face them until they leave the trading area.
+			if visitor == null and not member.blocked: destination = int(member.walk) % stops.size()
+			if float(_dwell.get(member.id, 0.0)) > 0.0 and (visitor == null or member.walk == 1):
+				_dwell[member.id] = maxf(0.0, _dwell[member.id] - simulation_delta)
+				_face(actor, visitor.global_position if visitor != null else goal, simulation_delta)
 				continue
-			goal = Space.resolve(self, stops[int(member.walk) % stops.size()])
-		elif data()["aid"]["status"] != "building" and int(member["walk"]) == 1:
+			_dwell.erase(member.id)
+			goal = Space.resolve(self, stops[destination])
+		elif not building and int(member.walk) == 1:
 			goal = controller.navigation.snap(Space.offset(self, goal, Vector3(0, 0, -2)))
 		elif Model.within_workplace(member):
-			# On the sphere the final graph sample can be over 0.45 m from
-			# the workplace but within actual building reach. Let the usual
-			# grounded movement settle, then recheck the measured position.
 			goal = actor.global_position
-		var arrived: bool = controller._walk(actor, member["id"], goal, delta, 100.0, member,
-			1.8 if not stops.is_empty() else -1.0, -1.0, false, not stops.is_empty())
-		member["position"] = Space.encode(self, actor.global_position)
-		if arrived:
-			if data()["aid"]["status"] == "building":
-				Model.build(data(), member["id"], simulation_delta)
-			else:
-				member["walk"] = 1 - int(member["walk"])
-				if not stops.is_empty(): _dwell[member.id] = 2.4 if member.walk == 0 else 3.8
-	if before["aid"]["status"] != data()["aid"]["status"]:
+		var arrived: bool = controller._walk(actor, member.id, goal, delta, 100.0, member,
+			1.8 if not stops.is_empty() else -1.0, STALL_ARRIVAL if not stops.is_empty() else -1.0, false, not stops.is_empty())
+		member.position = Space.encode(self, actor.global_position)
+		# Newly streamed obstacles can close the optional rear aisle.
+		# Fall back to the counter until the next navigation rebuild.
+		# Only a real walk can clear the blocked flag.
+		if member.blocked and destination == 1: stops.resize(1)
+		if not arrived: continue
+		if partner.aid.status == "building":
+			Model.build(partner, member.id, simulation_delta)
+		elif not stops.is_empty():
+			member.walk = 1 - destination
+			_dwell[member.id] = 2.4 if destination == 1 else 3.8
+			_face(actor, visitor.global_position if visitor != null else Space.resolve(self, member.workplace), simulation_delta)
+		else:
+			member.walk = 1 - int(member.walk)
+	if building and partner.aid.status != "building":
 		get_node("/root/ProgressionService").record_neighbor_help(before, controller)
 		controller._saves.schedule_autosave(1.0)
-		_publish(Model.result(true, "neighbor.shelter_completed", {"name": data().name}))
+		_publish(Model.result(true, "neighbor.shelter_completed", {"name": partner.name}))
 		refresh()
 
 func has_blocked() -> bool:
