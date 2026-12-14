@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 584,
+  "revision": 585,
   "paused": false,
-  "intake_since_utc": "2026-12-14T09:57:16Z",
+  "intake_since_utc": "2026-12-14T10:35:22Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m8-flussufer-20261214",
-      "basis_sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
+      "status": "in_progress",
+      "branch": "feature/m8-kamerazoom-20261214",
+      "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
       "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
-      "pr": 328,
-      "checkpoint": "M8-LAND-03 · PR #328 auf 4eb0f79e nach #327. Rohrkolben, ausgewaschene Ufer und Felsbänder an bestehenden Gewässern und Steilhängen. Fünf Bildpaare mit PT12. Wald +35,5 % gezeichnete Geometrie, Ufer +27,9 %, See +13,2 %. Keine FPS-Aussage. Gegenüber #327 bei 54 Zellen 5.917 statt 7.756 Höhenabfragen und 108 statt 1.559 Biomabfragen, identische Platzierungsdaten. 7/8 lokale Tests bestanden, große Kugelgeometrie im Sammellauf nach 120 s unvollständig, separat in 109 s für alle drei Planeten bestanden. https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json · https://github.com/MajorDragonfly/voxelverse/blob/63c71880ea73f27b5c1a1fefbe1b62bbe48e44da/history/USER-0007/m8-ufer-4eb0f79e/large-planet-diagnostic.json",
+      "pr": null,
+      "checkpoint": "Basis und Zuständigkeit nach #328 geprüft.",
       "blocker": null,
-      "updated_at": "2026-12-14T10:29:35.373Z",
+      "updated_at": "2026-12-14T10:35:39.828Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Flussufer, größere Felswände und natürliche Geländeübergänge in Lars’ Bildrichtung weiterentwickeln.",
+      "stage_goal": "Detaildichte erhalten, Kameraübersicht späterer Phasen günstiger machen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399317",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49264399608",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "An #328 die vier Pflichtprüfungen samt großem Geometrietest und nativer Forward+-Prüfung verfolgen. Vor Integration der Kette #321–#328 die offenen Fehler Flussmarkt und ResidentName bei den Vorgängern sowie die unvollständige Forward+-Prüfung aus #327 klären. Grenzwerte beibehalten. Gleiche Szenen auf dem Ziel-PC mit Framezeiten und Nachladespitzen prüfen.",
+      "next_step": "Messszene und Gegenprobe mit derselben Stammeskamera, danach Übergänge optimieren.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8012,7 +8012,7 @@
       "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
       "candidate_tree": "999e7d02dd08bfa850371caf662d0ec3d6654314",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/328",
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8227,6 +8227,33 @@
         "checks_observed_at": "2026-12-14T10:29:34.883Z",
         "test_evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/0e542fc9bd1b4a53eb296311b31ec79e32fb470d/history/USER-0007/m8-ufer-4eb0f79e/tests.json",
         "measurements_url": "https://github.com/MajorDragonfly/voxelverse/blob/2de247458f28067065ac2f0e2b86afb5b2415576/history/USER-0007/m8-ufer-4eb0f79e/measurements.json"
+      },
+      "camera_zoom": {
+        "id": "M8-ZOOM-01",
+        "source_comment_id": 7695697722,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7695697722",
+        "goal": "Detaildichte erhalten, Kameraübersicht späterer Phasen günstiger machen.",
+        "acceptance": "Vergleich Nah- und Übersichtsansicht, Rückkehr, Renderaufwand sowie unveränderte Kollision und Spiellogik.",
+        "scope": "Auswahl und Sichtbarkeit von Vegetation nach Kamerazoom. Keine Sprache oder Weltstufe wechseln.",
+        "branch": "feature/m8-kamerazoom-20261214",
+        "basis_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+        "head_sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+        "tree_sha": "999e7d02dd08bfa850371caf662d0ec3d6654314",
+        "integration_dependencies": [
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328
+        ],
+        "status": "in_progress",
+        "checkpoint": "Basis und Zuständigkeit nach #328 geprüft.",
+        "next_step": "Messszene und Gegenprobe mit derselben Stammeskamera, danach Übergänge optimieren.",
+        "updated_at": "2026-12-14T10:35:39.828Z"
       }
     }
   ],
@@ -8278,16 +8305,16 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "zoom-20261214-qwkxb2",
     "last_handoff_at": "2026-12-14T10:29:35.373Z",
-    "updated_at": "2026-12-14T10:29:35.373Z",
+    "updated_at": "2026-12-14T10:35:39.828Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-14T09:57:16Z",
+      "started": "2026-12-14T10:35:22Z",
       "pages": 1,
       "changed": 4,
       "eligible": 2
@@ -8542,7 +8569,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T10:29:35.373Z",
+  "updated_at": "2026-12-14T10:35:39.828Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

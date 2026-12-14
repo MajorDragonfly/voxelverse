@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 53,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-14T10:29:35.373Z",
-  "expires_at": null,
-  "renewed_at": null,
-  "base_tree_sha": "4a75ed31eac97e9beebe1378f49d3d127335ab9e"
+  "epoch": 54,
+  "owner": "zoom-20261214-qwkxb2",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-14T10:35:39.828Z",
+  "updated_at": "2026-12-14T10:35:39.828Z",
+  "expires_at": "2026-12-14T12:20:39.828Z",
+  "renewed_at": "2026-12-14T10:35:39.828Z",
+  "base_tree_sha": "bd16764aaa85d2f523a2ca0127b7c1bc6dfaa6fc"
 }
