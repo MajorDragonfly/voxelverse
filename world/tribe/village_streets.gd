@@ -61,7 +61,7 @@ func _restart() -> void:
 	_cursor = 0
 
 func advance(nav: RefCounted) -> void:
-	if _plan == null or nav == null or not nav.is_ready() or nav.pending: return
+	if _plan == null or nav == null or not nav.is_ready(): return
 	if _graph != null and _graph != nav.graph: _restart()
 	if _graph == null:
 		_graph = nav.graph
@@ -150,8 +150,8 @@ func _lamp(at: Vector2i, p: Vector3, city: bool) -> void:
 	for near in _lamps:
 		if near.distance_squared_to(at) < 100: return
 	for site: Dictionary in _sites:
-		if site.at.distance_squared_to(p) < 5.3: return
-		if site.has("door") and site.door.distance_squared_to(p) < 1.8: return
+		if (site.at - p).slide(Vector3.UP).length_squared() < 5.3: return
+		if site.has("door") and (site.door - p).slide(Vector3.UP).length_squared() < 1.8: return
 	_lamps.append(at)
 	var color := IRON if city else OAK
 	var h := 1.94 if city else 1.52

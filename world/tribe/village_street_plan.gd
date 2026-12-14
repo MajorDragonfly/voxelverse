@@ -6,6 +6,10 @@ const HALF := 0.5
 const MAX_CELLS := 128
 const BUDGET_USEC := 1250
 const STEP_HEIGHT := 0.52
+# Stored sites can share a construction plane above the feet of residents.
+# Use the same vertical search window as GameplaySpace.floor_hit().
+const MAX_DROP := 2.4
+const MAX_RISE := 1.2
 var heights: Dictionary = {}
 var blocked: Dictionary = {}
 var connected: Array[Vector2i] = []
@@ -37,6 +41,9 @@ func begin(graph: AStar3D, frame: Transform3D, sites: Array) -> void:
 		var at: Vector2i = cell(site.at)
 		if at == Vector2i.ZERO: continue # well on the village square
 		reserve(at, 2)
+	for site: Dictionary in sites:
+		var at: Vector2i = cell(site.at)
+		if at == Vector2i.ZERO: continue
 		if site.has("door"):
 			portals.append(site.door)
 		elif site.kind != "construction":
@@ -45,25 +52,38 @@ func begin(graph: AStar3D, frame: Transform3D, sites: Array) -> void:
 			var side := Vector2i.DOWN
 			if site.kind not in ["smelter", "wind_generator"]:
 				side = Vector2i(-signi(at.x), 0) if absi(at.x) > absi(at.y) else Vector2i(0, -signi(at.y))
-			portals.append(point(at + side * 3, site.at.y))
+			# Compact plots can put the preferred stop in the neighbour's
+			# footprint. Suppliers can be served from another open side.
+			var turn := Vector2i(-side.y, side.x)
+			for approach: Vector2i in [side, turn, -turn, -side]:
+				var stop := at + approach * 3
+				if blocked.has(stop): continue
+				portals.append(point(stop, site.at.y))
+				break
 	_root = graph.get_closest_point(frame.origin)
 	var start: Vector3 = inverse * graph.get_point_position(_root)
-	if start.length() > 1.25 or blocked.has(cell(start)): return
+	if not _near_ground(start, 1.25) or blocked.has(cell(start)): return
 	_cells[_root] = start
 	_parent[_root] = _root
 	_queue.append(_root)
 	heights[cell(start)] = start.y
 	for portal in portals:
-		var id := graph.get_closest_point(frame * portal)
+		# Query in the plane of the graph. The selected point still has to
+		# lie below this entrance, and be reachable over real walkable edges.
+		var query := Vector3(portal.x, start.y, portal.z)
+		var id := graph.get_closest_point(frame * query)
 		var nearest := inverse * graph.get_point_position(id)
 		# On a coarser one-metre graph a supplier's nearest cell can
 		# round into its own footprint. Try the next cell on that approach.
 		if blocked.has(cell(nearest)):
-			var towards := (portal - nearest).normalized()
-			id = graph.get_closest_point(frame * (portal + towards * 0.5))
+			var towards := (query - nearest).slide(Vector3.UP).normalized()
+			id = graph.get_closest_point(frame * (query + towards * 0.5))
 			nearest = inverse * graph.get_point_position(id)
-		if nearest.distance_to(portal) <= 0.88 and not blocked.has(cell(nearest)):
+		if _near_ground(nearest - portal, 0.88) and not blocked.has(cell(nearest)):
 			goals[id] = cell(portal)
+
+static func _near_ground(offset: Vector3, radius: float) -> bool:
+	return offset.y >= -MAX_DROP and offset.y <= MAX_RISE and Vector2(offset.x, offset.z).length() <= radius
 
 ## Called in short slices. Only the complete network is displayed. The
 ## published nav graph can span 20 metres and has both half and full steps.

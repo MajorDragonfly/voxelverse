@@ -65,7 +65,7 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 		building.collision_layer = 1
 		building.collision_mask = 0
 		add_child(building)
-		building.global_position = Space.resolve(self, shelter["position"])
+		building.global_position = Forms.ground_site(self, Space.resolve(self, shelter["position"]))
 		building.global_basis = Space.frame(self, building.global_position)
 		# Older decorative huts could contain a resident or overlap its capsule.
 		# Keep that exact saved position; enable walls once the resident walks out.

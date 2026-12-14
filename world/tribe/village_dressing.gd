@@ -9,6 +9,19 @@ const MARL := Color("d1ac77")
 var _frames: Array[Transform3D] = []
 var _colors: Array[Color] = []
 
+## Older settlements can have an elevated common construction plane.
+## Keep horizontal save coordinates. Lower the scene instance and its
+## children together only when there is a solid, dry tread below it.
+static func ground_site(parent: Node3D, site: Vector3) -> Vector3:
+	if not parent.is_inside_tree(): return site
+	var hit := Space.floor_hit(parent, site, 0.10, 2.4)
+	if hit.is_empty(): return site
+	var up := Space.up(parent, site)
+	var drop := (site - Vector3(hit.position)).dot(up)
+	if drop <= 0.14 or hit.normal.dot(up) < 0.9: return site
+	if Space.adapter(parent) != null and not Space.dry(parent, hit.position): return site
+	return site - up * drop
+
 func box(center: Vector3, extent: Vector3, tint: Color, yaw: float = 0.0, lean: float = 0.0) -> void:
 	var basis := Basis.from_euler(Vector3(0, yaw, lean)).scaled_local(extent)
 	_frames.append(Transform3D(basis, center))

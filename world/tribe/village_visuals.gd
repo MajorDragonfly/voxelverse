@@ -21,6 +21,7 @@ var _dressing: RefCounted
 var street_navigation: RefCounted
 var _paths: Node3D
 var _layout_key: Array = []
+var _ground_sites: Dictionary = {}
 var rebuild_count: int = 0
 var stockpiles: Node3D
 const LABEL_HIDE_DISTANCE: float = 70.0
@@ -73,6 +74,15 @@ func update_stock(data: Dictionary) -> void:
 		add_child(stockpiles)
 	stockpiles.sync(data)
 
+func _site(point: Vector3) -> Vector3:
+	if _ground_sites.has(point): return _ground_sites[point]
+	var placed := Dressing.ground_site(self, to_global(point))
+	var y := to_local(placed).y
+	# Keep exact horizontal coordinates and stable batch keys on stock refresh.
+	var result := Vector3(point.x, y, point.z) if point.y - y > 0.14 else point
+	if Space.ground_ready(self, placed): _ground_sites[point] = result
+	return result
+
 func rebuild(data: Dictionary) -> void:
 	# Stock has an independent persistent pool, including stock-only changes.
 	update_stock(data)
@@ -87,6 +97,8 @@ func rebuild(data: Dictionary) -> void:
 		"homes": data.get("housing", {}).get("homes", []), "pens": data.husbandry.pens, "records": data.husbandry.records}
 	if _drawn_state == view and get_child_count() > 0:
 		return
+	if _drawn_state.get("id") != data.id or _drawn_state.get("anchor") != data.anchor or _ground_sites.size() > 96:
+		_ground_sites.clear()
 	_drawn_state = view.duplicate(true)
 	rebuild_count += 1
 	if Space.adapter(self) != null:
@@ -121,8 +133,8 @@ func rebuild(data: Dictionary) -> void:
 	if not is_instance_valid(_workshop):
 		_workshop = preload("res://world/tribe/village_workshop.gd").new()
 		add_child(_workshop)
-	_workshop.position = center + Vector3(0, 0, -1.55)
-	_label(center + Vector3(0, 3.28, -1.55), {"key": "VILLAGE_WORLD_CENTER"}, Color("ffdb88"), "tribe")
+	_workshop.position = _site(center + Vector3(0, 0, -1.55))
+	_label(_workshop.position + Vector3.UP * 3.28, {"key": "VILLAGE_WORLD_CENTER"}, Color("ffdb88"), "tribe")
 	var sources: Dictionary = data.deposits.duplicate()
 	for key: String in data.economy.stations:
 		if key not in Economy.STATIONS and Economy.station_kind(key) not in Economy.PROCESSORS: sources[key] = data.economy.stations[key]
@@ -131,7 +143,7 @@ func rebuild(data: Dictionary) -> void:
 		if kind in ["water", "fiber"] and not data["economy"]["stations"].has("well" if kind == "water" else "fiberbed"):
 			continue
 		var deposit: Dictionary = sources[source_key]
-		var location: Vector3 = Home.vector(deposit["position"])
+		var location: Vector3 = _site(Home.vector(deposit["position"]))
 		var amount: int = int(deposit["remaining"])
 		# Before a mine exists the campaign parks its empty ore record at
 		# the village origin. There is no deposit to label or collect there.
@@ -185,6 +197,11 @@ func rebuild(data: Dictionary) -> void:
 			_industry = preload("res://world/tribe/village_industry_visuals.gd").new()
 			_industry.name = "VillageIndustry"
 			add_child(_industry)
+		stations = stations.duplicate(true)
+		for key in ["smelter", "wind_generator"]:
+			if not stations.has(key): continue
+			var foot := _site(Home.vector(stations[key].position))
+			stations[key].position = [foot.x, foot.y, foot.z]
 		_industry.sync(stations, phase)
 		if stations.has("smelter"):
 			_label(Home.vector(stations.smelter.position) + Vector3.UP * (Works.STACK_HEIGHT + 0.5 if city else 3.36), {"key": "TRIBE_PROJECT_SMELTER"}, Color("ffe6ac"), "tools")
@@ -242,8 +259,8 @@ func rebuild(data: Dictionary) -> void:
 		_box(Home.vector(p["entrance"]) + Vector3(0, 0.03, 0), Vector3(1.3, 0.06, 0.7), Color("c9b080"))
 		_label(location + Vector3(0, 3, 0), {"key": "VILLAGE_WORLD_SITE", "values": {"name": {"key": "VILLAGE_WORLD_LAYING_SITE" if p.get("kind", "pen") == "laying_site" else "VILLAGE_WORLD_DAIRY_PEN"}, "status": {"key": "VILLAGE_WORLD_FREE" if p["animal_id"] == "" else "VILLAGE_WORLD_OCCUPIED"}}}, Color("ead19a"))
 	if int(data["tools"]) == 1:
-		_box(center + Vector3(0.48, 0.98, -1.3), Vector3(0.18, 0.7, 0.18), Color("b08451"))
-		_box(center + Vector3(0.62, 1.28, -1.3), Vector3(0.5, 0.3, 0.22), Color("b2c0c2"))
+		_box(_workshop.position + Vector3(0.48, 0.98, 0.25), Vector3(0.18, 0.7, 0.18), Color("b08451"))
+		_box(_workshop.position + Vector3(0.62, 1.28, 0.25), Vector3(0.5, 0.3, 0.22), Color("b2c0c2"))
 	_dressing.finish(self, "VillageSupplies")
 	_dressing = null
 	_caption_clock = 0.0

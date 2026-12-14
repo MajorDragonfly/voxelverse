@@ -111,6 +111,34 @@ func _check_streets(scene: Node3D, nav: RefCounted) -> void:
 	data.housing.homes.clear()
 	streets.sync(data, 3)
 	_expect(streets._plan != null, "Removing a home did not invalidate its path.")
+	# A loaded settlement's saved plane may sit above all walkable points.
+	# Paving belongs on the sampled terrain, including the front doorstep.
+	original.anchor[1] += 1.75
+	for entry in original.housing.homes + original.deposits.values() + original.economy.stations.values():
+		entry.position[1] += 1.75
+		if entry.has("entrance"): entry.entrance[1] += 1.75
+	streets.sync(original, 3)
+	for step in 500:
+		if streets._plan == null: break
+		streets.advance(nav)
+	var rebuilt: MultiMeshInstance3D = streets.get_node_or_null("Ground")
+	_expect(streets._plan == null and rebuilt != null and streets.connections == 3, "Lost paths below saved construction plane.")
+	if rebuilt != null:
+		var instances := rebuilt.multimesh.buffer
+		var reached := false
+		for i in rebuilt.multimesh.instance_count:
+			var p := Vector3(instances[16 * i + 3], instances[16 * i + 7], instances[16 * i + 11])
+			var world := streets.to_global(p)
+			_expect(absf(world.y - 100.0) < 0.09 and world.x < -1.0, "Street floats or crosses wall.")
+			if world.distance_to(Vector3(-6, 100, 7)) < 0.1: reached = true
+		_expect(reached, "Disconnected elevated doorstep.")
+	var homes := preload("res://world/tribe/village_shelters.gd").new()
+	scene.add_child(homes)
+	original.housing.homes[0]["id"] = "raised"
+	homes.sync(original, {})
+	_expect(homes.get_child(0).global_position.is_equal_approx(Vector3(-6, 100, 5)), "House floats above the street.")
+	_expect(original.housing.homes[0].position[1] == 101.75, "House grounding changed the save.")
+	homes.free()
 	streets.free()
 
 func _box(parent: Node3D, size: Vector3, position: Vector3) -> void:
