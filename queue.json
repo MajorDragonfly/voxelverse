@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 573,
+  "revision": 574,
   "paused": false,
   "intake_since_utc": "2026-12-14T09:04:21Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m8-waldsaum-20261214",
       "basis_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
-      "head_sha": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+      "head_sha": "95aeaebc63578cd8bbeff27d2f7a9043f623f8a1",
       "pr": 326,
-      "checkpoint": "Basis und Zuständigkeit geprüft. Vergleichsszenen vorbereiten.",
+      "checkpoint": "Waldvarianten, Biotopstreuung und Nah-/Fernübergabe auf 95aeaebc. Im Waldvergleich 50 zu 109 Bäume auf neun Zellen. Die Hochlandansicht zeigt noch zu viele ähnliche Spitzen.",
       "blocker": null,
-      "updated_at": "2026-12-14T09:04:23.643Z",
+      "updated_at": "2026-12-14T09:19:27.589Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1890,7 +1890,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Kontaktflächen, Nah- und Ferndarstellung prüfen, Änderungen in Godot vergleichen.",
+      "next_step": "Breitere Felsstufen prüfen, Dorfszene mit vollständigen Regionsdaten laden, gezielte Tests, PR und Bildvergleich übergeben.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8009,7 +8009,7 @@
           "CI, Reviews, aktueller gemeinsamer Tree #323"
         ]
       },
-      "tree_sha": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+      "tree_sha": "15017d977b1dddb49454de7b4535cabbd5771612",
       "main_sha": "0489bb2a62e48ab57793370c8929240917943907",
       "candidate_tree": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/326",
@@ -8162,8 +8162,8 @@
         "scope": "Darstellung von Wald und Felsen, angrenzende Oberflächen, zugehörige Tests.",
         "branch": "feature/m8-waldsaum-20261214",
         "basis_sha": "2ef6ef761baafff6e52af374b4a29e29a7893872",
-        "head_sha": "2ef6ef761baafff6e52af374b4a29e29a7893872",
-        "tree_sha": "4d1bfc318b16e701e0cbccc14b61ff530c02a889",
+        "head_sha": "95aeaebc63578cd8bbeff27d2f7a9043f623f8a1",
+        "tree_sha": "15017d977b1dddb49454de7b4535cabbd5771612",
         "integration_dependencies": [
           321,
           322,
@@ -8173,9 +8173,9 @@
           326
         ],
         "status": "in_progress",
-        "checkpoint": "Basis und Zuständigkeit geprüft. Vergleichsszenen vorbereiten.",
-        "next_step": "Kontaktflächen, Nah- und Ferndarstellung prüfen, Änderungen in Godot vergleichen.",
-        "updated_at": "2026-12-14T09:04:23.643Z"
+        "checkpoint": "Waldvarianten, Biotopstreuung und Nah-/Fernübergabe auf 95aeaebc. Im Waldvergleich 50 zu 109 Bäume auf neun Zellen. Die Hochlandansicht zeigt noch zu viele ähnliche Spitzen.",
+        "next_step": "Breitere Felsstufen prüfen, Dorfszene mit vollständigen Regionsdaten laden, gezielte Tests, PR und Bildvergleich übergeben.",
+        "updated_at": "2026-12-14T09:19:27.589Z"
       }
     }
   ],
@@ -8231,7 +8231,7 @@
     "resume_on_new_request": true,
     "owner": "wald-20261214-89azlfx",
     "last_handoff_at": "2026-12-14T09:01:32.164Z",
-    "updated_at": "2026-12-14T09:04:23.643Z",
+    "updated_at": "2026-12-14T09:19:27.589Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8453,7 +8453,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T09:04:23.643Z",
+  "updated_at": "2026-12-14T09:19:27.589Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
