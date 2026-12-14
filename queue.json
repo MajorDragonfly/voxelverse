@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 565,
+  "revision": 566,
   "paused": false,
   "intake_since_utc": "2026-12-14T08:04:49.800Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
       "head_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
       "pr": 325,
-      "checkpoint": "PR #326 offen. Vorher-Aufnahmen der sieben Perspektiven auf #325 bestanden. Neue Aufnahmen und Testlauf in Arbeit.",
+      "checkpoint": "Sechs Godot-Fälle und Kampagnenvergleich bestanden auf 3d77b448. Aus der Dorfperspektive zu regelmäßige Grasflecken weiter variiert. Letzter Bildvergleich und Folgeprüfungen in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-14T08:18:00.282Z",
+      "updated_at": "2026-12-14T08:28:48.915Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7312407105",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8101,7 +8101,7 @@
         "scope": "Feiner Voxelmaßstab in Bewuchs, Baumkronen und Bodenübergängen. HUD und Spiellogik erhalten.",
         "branch": "feature/m8-landschaft-20261214",
         "basis_sha": "bd4967d84d29b5bd127d155195296183aa6911c2",
-        "head_sha": "3d77b44857a5f62ea4a8d44c6c7cd14505c4e854",
+        "head_sha": "e7f3dcff06513e5ddba28d47bbba960a3de092ea",
         "integration_dependencies": [
           321,
           322,
@@ -8110,20 +8110,20 @@
           325
         ],
         "status": "in_progress",
-        "checkpoint": "PR #326 offen. Vorher-Aufnahmen der sieben Perspektiven auf #325 bestanden. Neue Aufnahmen und Testlauf in Arbeit.",
-        "updated_at": "2026-12-14T08:18:00.282Z",
-        "tree_sha": "af375bf1db06bd4f34b6d4c9c338e3f0ba553f66",
+        "checkpoint": "Sechs Godot-Fälle und Kampagnenvergleich bestanden auf 3d77b448. Aus der Dorfperspektive zu regelmäßige Grasflecken weiter variiert. Letzter Bildvergleich und Folgeprüfungen in Arbeit.",
+        "updated_at": "2026-12-14T08:28:48.915Z",
+        "tree_sha": "818f548f29ec971cbebcf2751c05b71b2aa15099",
         "validation_command": "python3 tools/validate_godot.py --skip-main --tests resource_visuals_test village_navigation_budget_test living_surface_materials_test water_flow_visual_test world_motion_visual_test surface_population_budget_test",
         "next_step": "Godot-Fälle und Kampagnenvergleich prüfen, PR und CI nachführen.",
         "pr": 326,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/326",
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49242739141",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49242738895",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49242738979",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49242738896"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244438838",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244439115",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244438842",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49244438731"
         ],
-        "checks_observed_at": "2026-12-14T08:17:48.598Z"
+        "checks_observed_at": "2026-12-14T08:28:41.660Z"
       }
     }
   ],
@@ -8179,7 +8179,7 @@
     "resume_on_new_request": true,
     "owner": "land-20261214-htu88rmd",
     "last_handoff_at": "2026-12-14T07:58:24.646Z",
-    "updated_at": "2026-12-14T08:18:00.282Z",
+    "updated_at": "2026-12-14T08:28:48.915Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -8383,7 +8383,7 @@
       "creature": "https://github.com/MajorDragonfly/voxelverse/blob/9f5441248333990309cc35eaf3d64920d3db3c48/history/USER-0007/m8-ort-bd4967d8/02-Fuchs.png"
     }
   },
-  "updated_at": "2026-12-14T08:18:00.282Z",
+  "updated_at": "2026-12-14T08:28:48.915Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
