@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 52,
-  "owner": "wald-20261214-89azlfx",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-14T09:04:23.643Z",
-  "updated_at": "2026-12-14T09:52:15.683Z",
-  "expires_at": "2026-12-14T11:37:15.684Z",
-  "renewed_at": "2026-12-14T09:52:15.683Z",
-  "base_tree_sha": "945c14db2d7ad0438269aafcf9b4ae04dd92da9b"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-14T09:52:20.455Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "432d4d82fe5ca40ad5dd55e0a1187d670c8586ba"
 }
