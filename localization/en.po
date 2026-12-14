@@ -8202,6 +8202,78 @@ msgstr "Sources reachable"
 msgid "GATHER_TARGET_REACHED"
 msgstr "Storage target reached"
 
+msgid "REGION_OPEN"
+msgstr "Region"
+
+msgid "REGION_TITLE"
+msgstr "Settlements & trade"
+
+msgid "REGION_MARKET"
+msgstr "Market pact"
+
+msgid "REGION_FRIEND"
+msgstr "Trading partner"
+
+msgid "REGION_CONTACT"
+msgstr "Neighbors"
+
+msgid "REGION_PEOPLE"
+msgstr "Residents · {count}"
+
+msgid "REGION_DISTANCE"
+msgstr "{distance} from home"
+
+msgid "REGION_STOCK"
+msgstr "Village stocks"
+
+msgid "REGION_COMPARE"
+msgstr "Stocks here  /  {other}"
+
+msgid "REGION_MANAGE"
+msgstr "Manage settlement"
+
+msgid "REGION_DIPLOMACY"
+msgstr "Visit Uferbund"
+
+msgid "REGION_PREPARE"
+msgstr "Plan delivery · {resource}"
+
+msgid "REGION_PREPARE_HINT"
+msgstr "Opens transport from {source} to {target}. Confirm dispatch there."
+
+msgid "REGION_PIN"
+msgstr "Add waypoint as target"
+
+msgid "REGION_TARGET"
+msgstr "Set as target"
+
+msgid "REGION_TRACKING"
+msgstr "Current target"
+
+msgid "REGION_KNOWN"
+msgstr "Explore this location before setting a waypoint."
+
+msgid "REGION_TARGET_HELP"
+msgstr "Uses the existing waypoint or saves a new one for this location."
+
+msgid "REGION_IDLE"
+msgstr "No shipment in transit"
+
+msgid "REGION_DEPOSIT"
+msgstr "Resource site · {resource} · {count} left"
+
+msgid "REGION_FOUND"
+msgstr "A resident can found an outpost on suitable ground inside the golden band."
+
+msgid "REGION_SHELTER"
+msgstr "Food {food}/{food_goal}  ·  Wood {wood}/{wood_goal}\nShelter {percent}%"
+
+msgid "REGION_EXCHANGES"
+msgstr "Completed trades · {count}"
+
+msgid "REGION_TRIPS"
+msgstr "Trips towards the pact · {count}/{goal}"
+
 msgid "ATLAS_INFO"
 msgstr "Legend"
 

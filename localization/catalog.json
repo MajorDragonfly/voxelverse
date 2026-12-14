@@ -13673,6 +13673,126 @@
       "en": "Storage target reached"
     },
     {
+      "key": "REGION_OPEN",
+      "de": "Region",
+      "en": "Region"
+    },
+    {
+      "key": "REGION_TITLE",
+      "de": "Siedlungen & Handel",
+      "en": "Settlements & trade"
+    },
+    {
+      "key": "REGION_MARKET",
+      "de": "Marktpakt",
+      "en": "Market pact"
+    },
+    {
+      "key": "REGION_FRIEND",
+      "de": "Handelspartner",
+      "en": "Trading partner"
+    },
+    {
+      "key": "REGION_CONTACT",
+      "de": "Nachbarn",
+      "en": "Neighbors"
+    },
+    {
+      "key": "REGION_PEOPLE",
+      "de": "Bewohner · {count}",
+      "en": "Residents · {count}"
+    },
+    {
+      "key": "REGION_DISTANCE",
+      "de": "{distance} vom Heimatdorf",
+      "en": "{distance} from home"
+    },
+    {
+      "key": "REGION_STOCK",
+      "de": "Vorräte im Dorf",
+      "en": "Village stocks"
+    },
+    {
+      "key": "REGION_COMPARE",
+      "de": "Vorräte hier  /  {other}",
+      "en": "Stocks here  /  {other}"
+    },
+    {
+      "key": "REGION_MANAGE",
+      "de": "Siedlung verwalten",
+      "en": "Manage settlement"
+    },
+    {
+      "key": "REGION_DIPLOMACY",
+      "de": "Zum Uferbund",
+      "en": "Visit Uferbund"
+    },
+    {
+      "key": "REGION_PREPARE",
+      "de": "Lieferung planen · {resource}",
+      "en": "Plan delivery · {resource}"
+    },
+    {
+      "key": "REGION_PREPARE_HINT",
+      "de": "Öffnet den Transport von {source} nach {target}. Du bestätigst den Versand dort.",
+      "en": "Opens transport from {source} to {target}. Confirm dispatch there."
+    },
+    {
+      "key": "REGION_PIN",
+      "de": "Wegpunkt als Ziel setzen",
+      "en": "Add waypoint as target"
+    },
+    {
+      "key": "REGION_TARGET",
+      "de": "Als Ziel setzen",
+      "en": "Set as target"
+    },
+    {
+      "key": "REGION_TRACKING",
+      "de": "Aktuelles Ziel",
+      "en": "Current target"
+    },
+    {
+      "key": "REGION_KNOWN",
+      "de": "Erkunde zuerst das Gelände an diesem Ort.",
+      "en": "Explore this location before setting a waypoint."
+    },
+    {
+      "key": "REGION_TARGET_HELP",
+      "de": "Nutzt den vorhandenen Wegpunkt oder speichert einen neuen für diesen Ort.",
+      "en": "Uses the existing waypoint or saves a new one for this location."
+    },
+    {
+      "key": "REGION_IDLE",
+      "de": "Keine Lieferung unterwegs",
+      "en": "No shipment in transit"
+    },
+    {
+      "key": "REGION_DEPOSIT",
+      "de": "Vorkommen · {resource} · noch {count}",
+      "en": "Resource site · {resource} · {count} left"
+    },
+    {
+      "key": "REGION_FOUND",
+      "de": "Im goldenen Ring kann ein Bewohner auf geeignetem Boden ein Außenlager gründen.",
+      "en": "A resident can found an outpost on suitable ground inside the golden band."
+    },
+    {
+      "key": "REGION_SHELTER",
+      "de": "Nahrung {food}/{food_goal}  ·  Holz {wood}/{wood_goal}\nUnterkunft {percent} %",
+      "en": "Food {food}/{food_goal}  ·  Wood {wood}/{wood_goal}\nShelter {percent}%"
+    },
+    {
+      "key": "REGION_EXCHANGES",
+      "de": "Abgeschlossene Tauschreisen · {count}",
+      "en": "Completed trades · {count}"
+    },
+    {
+      "key": "REGION_TRIPS",
+      "de": "Reisen für den Marktpakt · {count}/{goal}",
+      "en": "Trips towards the pact · {count}/{goal}"
+    },
+    {
       "key": "ATLAS_INFO",
       "de": "Legende",
       "en": "Legend"

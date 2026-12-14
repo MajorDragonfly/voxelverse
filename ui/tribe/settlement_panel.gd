@@ -82,5 +82,14 @@ func refresh() -> void:
 	_visit.disabled = runtime.busy or active or not runtime.controller.is_active()
 	_found.disabled = not reason.is_empty()
 
+func inspect(id: String, resource: String) -> Control:
+	refresh()
+	var index: int = _ids.find(id)
+	if index < 0: return null
+	_places.select(index)
+	refresh()
+	if not resource.is_empty(): return _freight.prepare(id, resource)
+	return _places
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready(): refresh()
