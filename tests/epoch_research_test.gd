@@ -304,6 +304,7 @@ func _cold() -> void:
 		worker.work = 0.0
 		Work.step(data, worker, 1.0, 1.0, [], {"focus": option})
 		_expect(is_equal_approx(worker.work, 1.5625 if option == "mining" else 1.25), "Extraction specialization")
+	_remote_batch()
 	var future := Atomic.parse_dictionary(FileAccess.get_file_as_string(SLOT))
 	Modern.Focus.entry(future.game_state.campaign, "2:3").version = 2
 	var prior := FileAccess.get_file_as_string(SLOT)
@@ -311,6 +312,34 @@ func _cold() -> void:
 	var newer := FileAccess.get_file_as_string(SLOT)
 	_expect(not saves.load_now(SLOT) and not saves.save_now(SLOT) and newer == FileAccess.get_file_as_string(SLOT) and prior == FileAccess.get_file_as_string(SLOT + ".bak"), "Future receipt fallback changed save")
 	if failures.is_empty(): print("MODERN_COLD_OK")
+
+func _remote_batch() -> void:
+	# A fractional last step in an unattended village must settle once, even
+	# if subtracting two campaign timestamps loses a few decimal places.
+	var remote := Settlements.view(state.get_current_body_record()).duplicate(true)
+	var v: Dictionary = remote.tribe
+	var worker: Dictionary = v.members[2]
+	var start := 100.0
+	remote.village_simulation = Simulation.create(remote.id, start, {}, [], state.campaign.data.player_object_id)
+	var metal: int = v.stock.metal
+	var ore: int = v.stock.ore
+	var energy: float = Industry.Energy.progress(v).powered_seconds
+	v.economy.produced.ore += 12
+	v.stock.ore += 12
+	_expect(Industry.start(v, worker.id).is_empty(), "Remote wind batch")
+	worker.blocked = false
+	worker.position = Industry.target(v).duplicate()
+	var focus: String = state.industrial_focus()
+	for step: int in 38:
+		Simulation.advance(remote, start + 9.6, 1.0, Callable(), false, focus)
+	var early := remote.duplicate(true)
+	Simulation.advance(early, start + 9.59999, 1.0, Callable(), false, focus)
+	_expect(early.tribe.stock.metal == metal and Industry.active(early.tribe), "Early remote metal")
+	Simulation.advance(remote, start + 9.6, 1.0, Callable(), false, focus)
+	_expect(v.stock.metal == metal + 6 and v.stock.ore == ore and not Industry.active(v), "Missing remote metal at 9.6 seconds")
+	_expect(is_equal_approx(Industry.Energy.progress(v).powered_seconds - energy, 9.6), "Incorrect remote energy")
+	var final_stock: Dictionary = v.stock.duplicate()
+	_expect(not Simulation.advance(remote, start + 9.6, 1.0, Callable(), false, focus) and v.stock == final_stock, "Duplicate output while frozen")
 
 func _photo(label: String) -> void:
 	if shots.is_empty(): return

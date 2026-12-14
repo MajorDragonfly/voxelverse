@@ -97,7 +97,9 @@ static func advance(data: Dictionary, member: Dictionary, delta: float, rate: fl
 	var active_seconds := minf(delta, needed)
 	# Completing an already full batch recovers the output without awarding
 	# time again. Clamp the final step exactly even with a fractional rate.
-	batch.progress = WORK_SECONDS if delta >= needed else float(batch.progress) + active_seconds * rate
+	# A scheduler delta is the difference of two (potentially large) clock
+	# readings. Ignore sub-nanosecond cancellation, never bill extra energy.
+	batch.progress = WORK_SECONDS if needed - delta <= 1.0e-9 else float(batch.progress) + active_seconds * rate
 	Energy.observe_powered_work(data, BUILD_KIND, active_seconds)
 	effects.append({"kind": "changed", "smelting_seconds": active_seconds})
 	if float(batch.progress) < WORK_SECONDS: return

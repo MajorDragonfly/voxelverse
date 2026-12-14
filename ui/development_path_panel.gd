@@ -391,6 +391,9 @@ func _open_epoch_confirmation(target: int = 2) -> void:
 		_epoch_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 		_epoch_dialog.exclusive = true
 		_epoch_dialog.dialog_hide_on_ok = false
+		# Measure the first wrapped message using the final width. A new
+		# embedded window otherwise grows to fit many temporary short lines.
+		_epoch_dialog.size = Vector2i(660, 300)
 		add_child(_epoch_dialog)
 		_epoch_dialog.confirmed.connect(_confirm_epoch)
 		_epoch_dialog.canceled.connect(_close_epoch_confirmation)

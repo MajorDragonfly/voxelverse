@@ -86,11 +86,12 @@ func get_current_body() -> Dictionary:
 	return campaign.get_body_by_id(active_body_id)
 
 
-## Runtime services share the campaign's current record. Snapshot callers keep
-## using get_current_body(); physics must not deep-copy all frozen fauna bodies.
 func industrial_focus() -> String:
 	return preload("res://core/progression/modern_focus.gd").read(campaign.data, current_phase)
 
+
+## Runtime services share the campaign's current record. Snapshot callers keep
+## using get_current_body(); physics must not deep-copy all frozen fauna bodies.
 func get_current_body_record() -> Dictionary:
 	return campaign.body_record(active_body_id)
 
