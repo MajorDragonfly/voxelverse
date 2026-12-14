@@ -22,13 +22,13 @@ static func river_coat(blueprint: Dictionary) -> bool:
 		and (a.get("river_companion", false) or (not a.has("base_color") and not a.has("accent_color") and not a.has("belly_color")))
 
 
-static func colors(blueprint: Dictionary) -> Array[Color]:
+static func colors(blueprint: Dictionary, use_natural_coat: bool = true) -> Array[Color]:
 	var body: Dictionary = Parts.get_part(Blueprint.get_body_part_id(blueprint))
 	var paint: Dictionary = Parts.get_part(Blueprint.get_paint_part_id(blueprint))
 	var base: Color = body.get("color", Color("73b696")) * paint.get("base_tint", Color.WHITE)
 	var accent: Color = paint.get("accent", Color("254d48"))
 	var appearance: Dictionary = blueprint.get("appearance", {})
-	if river_coat(blueprint):
+	if use_natural_coat and river_coat(blueprint):
 		base = Color("c66231")
 		accent = Color("39263a")
 	if appearance.has("base_color"):
