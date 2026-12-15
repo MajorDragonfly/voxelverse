@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 658,
+  "revision": 659,
   "paused": false,
-  "intake_since_utc": "2026-12-15T11:44:20.272Z",
+  "intake_since_utc": "2026-12-15T12:14:37.342Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": null,
+      "branch": "feature/m8-epochenversorgung-20261215",
       "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "head_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "pr": null,
-      "checkpoint": "Projektpflege über #339 und #340 abgeschlossen. main d4b171cc, Baum eb8d0493, alle sechs nachgelagerten Prüfläufe samt vier Pflichtprüfungen erfolgreich. 6.593 Altdateien archiviert. 20 ersetzte Einzelvorgänge nach #166 und #203 überführt. 6 Issues und 3 geschützte PRs offen, automatische Anzeige bestätigt. Referenz-PC noch ausstehend. Remote-Branches unverändert erhalten, Vorschau für 90 Kandidaten ohne Löschung.",
+      "checkpoint": "Beide Epochenwechsel aus der Integration #337 mit realer Welt, Siedlungen und Transport prüfen. #189, #246 und #259 bleiben geschützt.",
       "blocker": null,
-      "updated_at": "2026-12-15T11:44:51.589Z",
+      "updated_at": "2026-12-15T12:15:07.188Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -9302,7 +9302,22 @@
         "final_tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
         "final_evidence": "history/USER-0007/cleanup-20261215/final.json",
         "main_workflows": 6,
-        "main_successes": 6
+        "main_successes": 6,
+        "branch_followup": {
+          "checked_at": "2026-12-15T12:15:07.188Z",
+          "absent": 90,
+          "remaining_at_check": 268,
+          "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+          "note": "Lars hat die Pflege ausgeführt. Die 90 freigegebenen Zweige sind nicht mehr unter den Remote-Refs."
+        }
+      },
+      "m8_supply": {
+        "id": "M8-EPOCH-SUPPLY",
+        "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+        "branch": "feature/m8-epochenversorgung-20261215",
+        "started_at": "2026-12-15T12:15:07.188Z",
+        "scope": "Kugelwelt, Aufträge und Bestände über beide bestätigten Wechsel und Kaltstart prüfen, belegte Versorgungslücke schließen.",
+        "acceptance": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen."
       }
     }
   ],
@@ -9356,19 +9371,19 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "m8-epochenversorgung-20261215-1797336876332",
     "last_handoff_at": "2026-12-15T11:44:51.589Z",
-    "updated_at": "2026-12-15T11:44:51.589Z",
+    "updated_at": "2026-12-15T12:15:07.188Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-15T11:44:20.272Z",
+      "started": "2026-12-15T12:14:37.342Z",
       "eligible": 0,
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T11:44:51.589Z",
+      "at": "2026-12-15T12:15:07.188Z",
       "task_id": "USER-0007",
       "next_step": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
       "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
@@ -9379,10 +9394,12 @@
       "integrated_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
       "completed_stage": "PROJECT-CLEANUP-20261215",
       "status": "in_progress",
-      "evidence": "history/USER-0007/cleanup-20261215/final.json"
+      "evidence": "history/USER-0007/cleanup-20261215/final.json",
+      "stage": "M8-EPOCH-SUPPLY",
+      "branch": "feature/m8-epochenversorgung-20261215"
     }
   },
-  "updated_at": "2026-12-15T11:44:51.589Z",
+  "updated_at": "2026-12-15T12:15:07.188Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
