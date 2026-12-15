@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 676,
+  "revision": 677,
   "paused": false,
   "intake_since_utc": "2026-12-15T17:37:13.265Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-erzlieferungen-20261215",
       "basis_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "head_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "pr": null,
-      "checkpoint": "M8 · Mehrteilige Erzversorgung und Rückfracht auf dem Kampagnenstand aus #343 prüfen und vervollständigen.",
+      "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+      "pr": 344,
+      "checkpoint": "Erzversorgung und Rückfracht im lokalen Kampagnentest geprüft. Drei Erzlieferungen, Rückruf, Pause, zwei Neustarts, Ortswechsel, Schmelzauftrag und Rücktransport von vier plus zwei Metall. GitHub-Prüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-15T20:35:12.440Z",
+      "updated_at": "2026-12-15T21:06:38.846Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,12 +48,8 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/pull/343",
-        "https://github.com/MajorDragonfly/voxelverse/pull/343/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594453971/job/152756041505",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454121/job/152749626131",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454172/job/152745810546",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454228/job/152720512194"
+        "https://github.com/MajorDragonfly/voxelverse/pull/344",
+        "https://github.com/MajorDragonfly/voxelverse/pull/344/checks"
       ],
       "stages": [
         {
@@ -2000,7 +1996,7 @@
           ]
         }
       ],
-      "next_step": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #344 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach die nächste spielbare Etappe der Neuzeit planen.",
       "stage_test_case": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "stage_testcase": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "common_integration": {
@@ -8127,10 +8123,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "b502947c99556bc92e658861e710a880e77d3be1",
+      "tree_sha": "46b9599364e2864ac6649b2469fef868fe7a90da",
       "main_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "candidate_tree": null,
-      "pr_url": null,
+      "candidate_tree": "46b9599364e2864ac6649b2469fef868fe7a90da",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/344",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9658,7 +9654,7 @@
           }
         ]
       },
-      "worker_handoff": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
+      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #344 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach die nächste spielbare Etappe der Neuzeit planen.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -9786,9 +9782,15 @@
         "id": "M8-ORE-ROUNDTRIP-20261215",
         "basis_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
         "started_at": "2026-12-15T20:35:12.440Z",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "scope": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
-        "branch": "feature/m8-erzlieferungen-20261215"
+        "branch": "feature/m8-erzlieferungen-20261215",
+        "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+        "tree_sha": "46b9599364e2864ac6649b2469fef868fe7a90da",
+        "pr": 344,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/344",
+        "checks": "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
+        "updated_at": "2026-12-15T21:06:38.846Z"
       }
     }
   ],
@@ -9840,11 +9842,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "ore-delivery-m8-1797366911576",
-    "last_handoff_at": "2026-12-15T17:37:31.178Z",
-    "updated_at": "2026-12-15T20:35:12.440Z",
+    "last_handoff_at": "2026-12-15T21:06:38.846Z",
+    "updated_at": "2026-12-15T21:06:38.846Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9854,20 +9856,20 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T20:35:12.440Z",
+      "at": "2026-12-15T21:06:38.846Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "M8-ORE-ROUNDTRIP-20261215",
-      "next_step": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #344 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach die nächste spielbare Etappe der Neuzeit planen.",
       "main": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "active_pr": null,
+      "active_pr": 344,
       "branch": "feature/m8-erzlieferungen-20261215",
-      "head_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
+      "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
       "last_merged_pr": 343,
       "tree": "b502947c99556bc92e658861e710a880e77d3be1"
     }
   },
-  "updated_at": "2026-12-15T20:35:12.440Z",
+  "updated_at": "2026-12-15T21:06:38.846Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
