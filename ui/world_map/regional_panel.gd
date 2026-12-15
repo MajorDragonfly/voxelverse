@@ -1,14 +1,15 @@
 extends VBoxContainer
+const Plates = preload("res://ui/design/voxel_plates.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Places = preload("res://ui/world_map/regional_places.gd")
 const Chart = preload("res://ui/world_map/regional_chart.gd")
 const Design = preload("res://ui/design/design_system.gd")
-const Symbols = preload("res://ui/design/game_symbols.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Distance = preload("res://ui/world_map/atlas_presentation.gd")
 const NeighborText = preload("res://ui/tribe/neighbor_presentation.gd")
 const ITEMS := ["food", "water", "wood", "stone", "fiber", "milk", "eggs", "flint", "ore", "metal"]
-const TONES := ["ffc279", "86d7ff", "e3af79", "bacedb", "acd686", "ffedd1", "fff0bd", "b8c5e0", "db956b", "c6d9e8"]
 signal manage(place: Dictionary, resource: String)
 signal navigate(place: Dictionary)
 var chart := Chart.new()
@@ -46,6 +47,11 @@ func _ready() -> void:
 		tab.name = "RegionChoice%d" % index
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.toggle_mode = true
+		Trim.button(tab, "pine", 12, 9)
+		tab.add_theme_constant_override("icon_max_width", 24)
+		tab.add_theme_constant_override("h_separation", 7)
+		tab.add_theme_stylebox_override("pressed", Trim.frame("jade", 12, "normal", 9))
+		tab.add_theme_stylebox_override("hover_pressed", Trim.frame("jade", 12, "hover", 9))
 		tab.clip_text = true
 		tab.pressed.connect(select.bind(index))
 		choices.add_child(tab)
@@ -61,7 +67,7 @@ func _ready() -> void:
 		if tabs[index].is_visible_in_tree(): tabs[index].grab_focus())
 	split.add_child(chart)
 	var inset := PanelContainer.new()
-	inset.add_theme_stylebox_override("panel", Style.box(Design.INK, Design.EDGE, 14))
+	inset.add_theme_stylebox_override("panel", Trim.frame("ink", 14, "normal", 12))
 	split.add_child(inset)
 	_scroll.name = "RegionDetails"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -80,8 +86,7 @@ func _ready() -> void:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 9)
 		_column.add_child(line)
-		var symbol: String = "stone" if kind in ["flint", "ore"] else "tools" if kind == "metal" else kind
-		line.add_child(Symbols.view(symbol, 21, Color(TONES[ITEMS.find(kind)])))
+		line.add_child(Icons.view(kind, 22, Design.TEXT))
 		var caption: Label = Style.label(line, "", 17)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -98,6 +103,8 @@ func _ready() -> void:
 	_action = _button("RegionManage", func() -> void: manage.emit(rows[current], ""), true)
 	_supply = _button("RegionSupply", func() -> void: manage.emit(rows[current], _suggested))
 	_waypoint = _button("RegionDestination", func() -> void: navigate.emit(rows[current]))
+	_waypoint.icon = Icons.icon("map", 22)
+	Trim.button(_supply, "jade", 12, 8)
 
 func _line(px: int, color: Color = Design.TEXT) -> Label:
 	var label: Label = Style.label(_column, "", px, color)
@@ -169,9 +176,7 @@ func refresh() -> void:
 		tab.text = Places.title(place)
 		tab.tooltip_text = tab.text
 		tab.set_pressed_no_signal(i == current)
-		var icon: String = {"home": "house", "outpost": "storage", "neighbor": "social"}[place.kind]
-		Symbols.apply(tab, icon, 20)
-		tab.icon = Symbols.texture(icon, Chart.COLORS[place.kind], 40)
+		tab.icon = Plates.icon("social") if place.kind == "neighbor" else Icons.icon("outpost" if place.kind == "outpost" else "tribe", 24)
 	var row: Dictionary = rows[current]
 	var neighbor: bool = row.kind == "neighbor"
 	_heading.text = Places.title(row)
@@ -191,6 +196,7 @@ func refresh() -> void:
 	_action.text = Text.text("REGION_DIPLOMACY" if neighbor else "REGION_MANAGE")
 	_supply.visible = not _suggested.is_empty()
 	if _supply.visible:
+		_supply.icon = Icons.icon(_suggested, 22)
 		_supply.text = Text.format_text("REGION_PREPARE", {"resource": _resource(_suggested)})
 		_supply.tooltip_text = Text.format_text("REGION_PREPARE_HINT", {"source": Places.title(compare), "target": Places.title(row)})
 	var waypoint: String = Places.waypoint(_body, row)

@@ -3,6 +3,7 @@ extends Control
 signal closed
 signal template_chosen(package: Dictionary)
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Library = preload("res://assembly/exchange/creature_design_library.gd")
 const Starter = preload("res://assembly/exchange/creature_start_templates.gd")
 const Package = preload("res://assembly/exchange/creature_blueprint_package.gd")
@@ -200,7 +201,7 @@ func _ready() -> void:
 	_portrait = PanelContainer.new()
 	_portrait.name = "TemplatePortraitFrame"
 	_portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_portrait.add_theme_stylebox_override("panel", Design.box(Design.INK, Design.EDGE, 2))
+	_portrait.add_theme_stylebox_override("panel", Trim.frame("ink", 6))
 	details.add_child(_portrait)
 	_portrait.add_child(_preview)
 	_light_portrait()
@@ -302,7 +303,7 @@ func _build_list() -> void:
 		Symbols.apply(button, "favorite" if entry.key in _favorites else ("creature" if entry.available else "lock"), 28)
 		button.add_theme_font_size_override("font_size", 17)
 		button.custom_minimum_size.y = 96
-		button.add_theme_stylebox_override("pressed", Design.box(Design.PANEL.lightened(0.07), Design.ACCENT, 16))
+		button.add_theme_stylebox_override("pressed", Trim.frame("jade", 16))
 		button.tooltip_text = Presentation.identity(entry.package) + "\n" + str(entry.package.author)
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.toggle_mode = true

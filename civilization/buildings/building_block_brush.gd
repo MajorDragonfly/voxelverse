@@ -1,5 +1,6 @@
 extends VBoxContainer
 ## A cell cursor only. The builder owns every mutation and its undo step.
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Parts = preload("res://civilization/buildings/building_part_library.gd")
 const Placement = preload("res://civilization/buildings/building_placement.gd")
 const Text = preload("res://civilization/buildings/building_editor_text.gd")
@@ -89,7 +90,7 @@ func _choose_edge(size_m: float) -> void:
 	cursor.scale = Vector3.ONE * (edge + .012)
 	for key: float in _sizes:
 		_sizes[key].add_theme_stylebox_override("normal",
-			Design.box(Design.PRESSED if edge == key else Design.INK, Design.SOCIAL if edge == key else Design.EDGE, 4))
+			Trim.frame("jade" if edge == key else "ink", 4))
 
 
 func target(blueprint: Dictionary, camera: Camera3D, pixel: Vector2) -> Dictionary:

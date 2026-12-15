@@ -1,5 +1,7 @@
 extends Node
 
+const FieldLayout = preload("res://ui/hud_layout.gd")
+
 var _player: Node3D
 var _hud: CanvasLayer
 var _world_label: Label
@@ -66,14 +68,7 @@ func _style_status_panel() -> void:
 	background.offset_bottom = 154.0
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.02, 0.045, 0.055, 0.82)
-	panel_style.border_color = Color(0.20, 0.52, 0.52, 0.68)
-	panel_style.set_border_width_all(1)
-	panel_style.set_corner_radius_all(10)
-	panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.38)
-	panel_style.shadow_size = 8
-	background.add_theme_stylebox_override("panel", panel_style)
+	background.add_theme_stylebox_override("panel", FieldLayout.surface(0))
 	_hud.add_child(background)
 	_hud.move_child(background, 0)
 
@@ -91,15 +86,9 @@ func _style_status_panel() -> void:
 		if bar == null:
 			continue
 		bar.custom_minimum_size = Vector2(300.0, 16.0)
-		var background_style := StyleBoxFlat.new()
-		background_style.bg_color = Color(0.04, 0.08, 0.09, 0.95)
-		background_style.set_corner_radius_all(5)
-		bar.add_theme_stylebox_override("background", background_style)
-
-		var fill_style := StyleBoxFlat.new()
-		fill_style.bg_color = _get_bar_color(bar.name)
-		fill_style.set_corner_radius_all(5)
-		bar.add_theme_stylebox_override("fill", fill_style)
+		bar.add_theme_stylebox_override("background", FieldLayout.pill(Color("081a2b")))
+		bar.add_theme_stylebox_override("fill", FieldLayout.pill(_get_bar_color(bar.name)))
+		FieldLayout.divisions(bar, 5)
 
 
 func _get_bar_color(bar_name: StringName) -> Color:

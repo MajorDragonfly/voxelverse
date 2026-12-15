@@ -366,7 +366,7 @@ func _build_settings_menu() -> void:
 	# compact Expedition frames so every category remains directly clickable.
 	var tab_bar := _tabs.get_tab_bar()
 	for state: String in ["tab_selected", "tab_unselected", "tab_hovered", "tab_disabled"]:
-		var frame := tab_bar.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		var frame := tab_bar.get_theme_stylebox(state).duplicate() as StyleBox
 		frame.set_content_margin_all(6)
 		tab_bar.add_theme_stylebox_override(state, frame)
 	tab_bar.add_theme_constant_override("h_separation", 6)

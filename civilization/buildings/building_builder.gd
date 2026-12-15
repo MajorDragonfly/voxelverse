@@ -1,6 +1,7 @@
 extends Node3D
 class_name BuildingBuilder
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const BlockBrush = preload("res://civilization/buildings/building_block_brush.gd")
 const Studio = preload("res://civilization/buildings/building_studio.gd")
 const Placement = preload("res://civilization/buildings/building_placement.gd")
@@ -292,7 +293,7 @@ func _build_ui() -> void:
 	_left_content.add_child(start)
 	var plans := _add_action(start, "BEDITOR_STUDIO", _open_studio)
 	var empty := _add_action(start, "BEDITOR_NEW", _new_building)
-	plans.add_theme_stylebox_override("normal", Design.box(Design.PRESSED, Design.SOCIAL, 5))
+	Trim.button(plans, "jade", 5, 5)
 	for b: Button in [plans, empty]:
 		b.clip_text = true
 		b.custom_minimum_size.x = 0
@@ -493,7 +494,7 @@ func _style_panel(panel: PanelContainer) -> void:
 	var editor_theme: Theme = Design.theme().duplicate() as Theme
 	editor_theme.default_font_size = 16
 	panel.theme = editor_theme
-	panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 12))
+	panel.add_theme_stylebox_override("panel", Trim.frame("map", 12))
 
 
 func _layout_ui() -> void:
@@ -634,7 +635,7 @@ func _refresh_type() -> void:
 func _refresh_palette() -> void:
 	for button: Button in _category_box.get_children():
 		var active: bool = button.name == "Category_" + current_category
-		button.add_theme_stylebox_override("normal", Design.box(Design.PRESSED if active else Design.INK, Design.SOCIAL if active else Design.EDGE, 4))
+		button.add_theme_stylebox_override("normal", Trim.frame("jade" if active else "ink", 4))
 		button.add_theme_color_override("font_color", Design.SOCIAL if active else Design.TEXT)
 	_clear_children(_part_grid)
 	_part_buttons.clear()
@@ -645,7 +646,7 @@ func _refresh_palette() -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.custom_minimum_size.y = 54.0
 		button.add_theme_font_size_override("font_size", 15)
-		button.add_theme_stylebox_override("normal", Design.box(Design.INK, Design.EDGE, 6))
+		button.add_theme_stylebox_override("normal", Trim.frame("ink", 6))
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		Symbols.apply(button, "building", 24)
 		button.clip_text = true
@@ -976,10 +977,7 @@ func _add_action(parent: Control, text_value: String, callback: Callable) -> But
 	# Paired workshop actions share a narrow inspector; reserve the symbol
 	# without the broad menu padding used by the title screen.
 	button.add_theme_constant_override("h_separation", 8)
-	button.add_theme_stylebox_override("normal", Design.box(Design.PANEL, Design.CONTROL, 4))
-	button.add_theme_stylebox_override("hover", Design.box(Design.HOVER, Design.ACCENT, 4))
-	button.add_theme_stylebox_override("pressed", Design.box(Design.PRESSED, Design.ACCENT, 4))
-	button.add_theme_stylebox_override("disabled", Design.box(Design.DISABLED, Design.EDGE, 4))
+	Trim.button(button, "pine", 4, 4)
 	button.pressed.connect(callback)
 	parent.add_child(button)
 	return button
@@ -1092,8 +1090,8 @@ func _refresh_requirements() -> void:
 		button.custom_minimum_size.y = 31
 		button.add_theme_font_size_override("font_size", 14)
 		button.add_theme_color_override("font_color", tint)
-		button.add_theme_stylebox_override("normal", Design.box(Design.INK, Design.EDGE if present else tint, 5))
-		button.add_theme_stylebox_override("hover", Design.box(Design.HOVER, tint, 5))
+		button.add_theme_stylebox_override("normal", Trim.frame("ink" if present else "pine", 5))
+		button.add_theme_stylebox_override("hover", Trim.frame("pine", 5, "hover"))
 		button.text = ("✓  " if present else "+  ") + Text.render("BEDITOR_REQUIRE_" + str(check.rule).to_upper())
 		if present:
 			Text.bind(button, "tooltip_text", Text.message("BEDITOR_STUDIO_SELECT",

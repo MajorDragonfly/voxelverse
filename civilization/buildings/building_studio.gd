@@ -5,6 +5,7 @@ signal chosen(copy: Dictionary)
 signal blank(kind: String)
 signal dismissed
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Blueprint = preload("res://civilization/buildings/building_blueprint.gd")
 const Templates = preload("res://civilization/buildings/templates/building_templates.gd")
 const Text = preload("res://civilization/buildings/building_editor_text.gd")
@@ -61,8 +62,7 @@ func _ready() -> void:
 	_label(column, "BEDITOR_STUDIO_REQUIREMENTS", Design.ACCENT, 14)
 	_requirements = _label(column, "", Design.TEXT)
 	_use = _button(rail, "EditPlan", "BEDITOR_STUDIO_USE", _adopt)
-	_use.add_theme_stylebox_override("normal", Design.box(Design.ACCENT, Design.ACCENT, 7))
-	_use.add_theme_color_override("font_color", Design.INK)
+	Trim.button(_use, "sun", 7, 7)
 	_button(rail, "EmptyPlan", "BEDITOR_NEW", func(): blank.emit(kind))
 	resized.connect(_layout)
 	call_deferred("_layout")
@@ -70,7 +70,7 @@ func _ready() -> void:
 
 func _panel() -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 14))
+	panel.add_theme_stylebox_override("panel", Trim.frame("map", 14))
 	add_child(panel)
 	return panel
 
@@ -104,7 +104,7 @@ func _button(parent: Control, id: String, key: String, action: Callable) -> Butt
 	button.custom_minimum_size.y = 42
 	button.clip_text = true
 	button.add_theme_constant_override("h_separation", 6)
-	button.add_theme_stylebox_override("normal", Design.box(Design.PANEL, Design.CONTROL, 7))
+	Trim.button(button, "pine", 7, 7)
 	if not key.is_empty(): Text.bind(button, "text", key)
 	button.pressed.connect(action)
 	parent.add_child(button)
@@ -112,8 +112,7 @@ func _button(parent: Control, id: String, key: String, action: Callable) -> Butt
 
 
 func _highlight(button: Button, active: bool) -> void:
-	button.add_theme_stylebox_override("normal", Design.box(Design.PRESSED if active else Design.PANEL,
-		Design.SOCIAL if active else Design.EDGE, 9))
+	button.add_theme_stylebox_override("normal", Trim.frame("jade" if active else "pine", 9))
 	button.add_theme_color_override("font_color", Design.SOCIAL if active else Design.TEXT)
 
 

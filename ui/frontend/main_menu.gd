@@ -246,8 +246,8 @@ func _show_new() -> void:
 	_seed_input.text_changed.connect(func(_text: String): _status.text = ""; _status.hide())
 	_body.add_child(_seed_input)
 	for field: LineEdit in [_seed_input, _title_input]:
-		field.add_theme_stylebox_override("normal", Style.box(Color("0b2236"), Color("58737f"), 12))
-		field.add_theme_color_override("font_placeholder_color", Color("98b6c8"))
+		field.add_theme_stylebox_override("normal", Trim.frame("ink", 12))
+		field.add_theme_color_override("font_placeholder_color", Style.MUTED)
 	_template_summary = Style.paragraph(_body, _template_text(), 16)
 	_template_summary.name = "StartingCreatureSummary"
 	var templates := HBoxContainer.new()

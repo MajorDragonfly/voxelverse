@@ -3069,6 +3069,12 @@ msgstr "Wähle ein Bein oder einen Arm.\nEndstück anklicken oder auf die Gliedm
 msgid "EDITOR_HELP_SKIN"
 msgstr "Wähle die Oberfläche und das Muster."
 
+msgid "EDITOR_CATEGORY_ALL"
+msgstr "Alle Teile"
+
+msgid "EDITOR_SHAPE_POINTS"
+msgstr "Formpunkte"
+
 msgid "EDITOR_CATEGORY_BODY"
 msgstr "Körper"
 
@@ -4619,6 +4625,9 @@ msgstr "Erweiterte Licht- und Nebeleffekte sind in deinem aktuellen Grafikmodus 
 
 msgid "SITE_FREIGHT_TITLE"
 msgstr "Warentransport → %s"
+
+msgid "SITE_FREIGHT_DISPATCH"
+msgstr "Senden"
 
 msgid "SITE_FREIGHT_SEND"
 msgstr "Mit ausgewähltem Bewohner versenden"

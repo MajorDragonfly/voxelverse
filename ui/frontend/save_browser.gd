@@ -3,6 +3,7 @@ extends Control
 const Query = preload("res://ui/frontend/slot_browser_query.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 signal back_requested
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Dates = preload("res://ui/frontend/main_menu.gd")
@@ -292,8 +293,9 @@ func _render_page(preferred_path: String = "", force_details: bool = false) -> v
 		button.toggle_mode = true
 		button.set_meta("slot_path", slot.path)
 		button.custom_minimum_size = Vector2(0, 120)
-		button.add_theme_stylebox_override("normal", Style.box(Style.PANEL, Style.EDGE, 0))
-		button.add_theme_stylebox_override("pressed", Style.box(Style.PANEL.lightened(0.08), Style.ACCENT, 0))
+		Trim.button(button, "pine", 0, 0)
+		button.add_theme_stylebox_override("pressed", Trim.frame("jade", 0))
+		button.add_theme_stylebox_override("hover_pressed", Trim.frame("jade", 0, "hover"))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(func(): select_slot(str(slot.path)))
 		_list.add_child(button)
@@ -549,7 +551,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 static func _preview(value: Dictionary, height: int, explain: bool = true) -> Control:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.y = height
-	panel.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Style.EDGE, 0))
+	panel.add_theme_stylebox_override("panel", Trim.frame("ink", 6, "normal", 12))
 	var texture := TextureRect.new()
 	texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

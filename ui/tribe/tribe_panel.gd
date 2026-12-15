@@ -27,6 +27,8 @@ var _path_controls: VBoxContainer
 var _plow_controls: VBoxContainer
 var _neighbors: VBoxContainer
 var _settlement_page: ScrollContainer
+var _regional_action: Control
+var _previous_scroll_height := 0.0
 
 var controller: Node
 var confirmation_open: bool = false
@@ -160,7 +162,8 @@ func _build() -> void:
 	top_header.add_child(_speed_pause)
 	_speed_selector = OptionButton.new()
 	_speed_selector.name = "TribeSpeed"
-	_speed_selector.add_theme_font_size_override("font_size", 14)
+	_speed_selector.theme = Design.theme()
+	Layout.action(_speed_selector, 29, 14)
 	for label: String in ["1×", "2×", "3×"]:
 		_speed_selector.add_item(label)
 	_speed_selector.item_selected.connect(func(index: int) -> void: controller.set_game_speed(float(index + 1)))
@@ -184,6 +187,13 @@ func _build() -> void:
 		item.add_child(amount)
 		_stock_labels[kind] = amount
 	_hud = PanelContainer.new()
+	# The CanvasLayer has no parent Control theme. Compact controls retain
+	# their own dimensions, dropdowns and fields inherit the Expedition skin.
+	_hud.theme = Design.theme()
+	_hud.theme.default_font_size = 14
+	for control_type: String in ["VBoxContainer", "HBoxContainer", "GridContainer"]:
+		for gap: String in ["separation", "h_separation", "v_separation"]:
+			_hud.theme.set_constant(gap, control_type, 4)
 	_hud.resized.connect(_place_hud)
 	_hud.minimum_size_changed.connect(func() -> void: call_deferred("_layout"))
 	Layout.dock(_hud, 11)
@@ -277,9 +287,8 @@ func _build() -> void:
 	_tabs.add_theme_color_override("font_selected_color", Layout.MINT)
 	_tabs.add_theme_color_override("font_unselected_color", Color("c4d6da"))
 	for state: String in ["tab_selected", "tab_unselected", "tab_hovered"]:
-		var surface := Layout.pill(Color("235257") if state == "tab_selected" else Color("1e454b") if state == "tab_hovered" else Color.TRANSPARENT)
-		surface.set_content_margin_all(5)
-		_tabs.add_theme_stylebox_override(state, surface)
+		var finish := "jade" if state == "tab_selected" else "ink"
+		_tabs.add_theme_stylebox_override(state, Trim.frame(finish, 5, "hover" if state == "tab_hovered" else "normal"))
 	_orders_page = VBoxContainer.new()
 	_orders_page.name = "Aufträge"
 	_tabs.add_child(_orders_page)
@@ -335,6 +344,7 @@ func _build() -> void:
 	for order: String in titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
+		if Icons.GLYPHS.has(order): button.icon = Icons.icon(order, 18)
 		button.name = "Order_" + order
 		if order in ["tool", "hut", "tent", "garden"]:
 			builds.add_child(button)
@@ -355,6 +365,7 @@ func _build() -> void:
 	for order: String in station_titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
+		if Icons.GLYPHS.has(order): button.icon = Icons.icon(order, 18)
 		button.name = "Order_" + order
 		button.tooltip_text = Text.text("TRIBE_STATION_HINT") if order in Economy.BUILDINGS else Text.text("TRIBE_TRANSPORT_HINT")
 		workplaces.add_child(button)
@@ -443,7 +454,9 @@ func _build() -> void:
 	cancel.pressed.connect(cancel_confirmation)
 	_selection = Panel.new()
 	_selection.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_selection.add_theme_stylebox_override("panel", Style.box(Color(0.3, 0.8, 0.65, 0.12), Style.SOCIAL, 0))
+	# A translucent drag selection must leave the units underneath visible.
+	var marquee := Design.box(Color(Design.SOCIAL, 0.12), Design.SOCIAL, 0)
+	_selection.add_theme_stylebox_override("panel", marquee)
 	add_child(_selection)
 	_selection.hide()
 	_shade.hide()
@@ -1080,6 +1093,7 @@ func _build_husbandry() -> void:
 	for order: String in ["pen", "laying_site", "tend", "eggs"]:
 		var button := _local_button({"pen": "HUSBANDRY_BUILD_PEN", "laying_site": "HUSBANDRY_BUILD_LAYING"}.get(order, Presentation.ORDERS[order]))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
+		if Icons.GLYPHS.has(order): button.icon = Icons.icon(order, 18)
 		button.name = "Order_" + order
 		commands.add_child(button)
 		button.pressed.connect(func() -> void: controller.issue_order(order))
@@ -1239,11 +1253,13 @@ func open_regional_place(neighbor: bool, settlement_id: String, resource: String
 	var page: Control = _neighbors if neighbor else _settlement_page
 	_tabs.current_tab = _tabs.get_tab_idx_from_control(page)
 	refresh()
+	_regional_action = null
 	if neighbor:
 		_neighbors.refresh()
 		_scroll_to_detail(_neighbors.detail)
 	else:
 		var control: Control = _settlement_page.inspect(settlement_id, resource)
+		if not resource.is_empty(): _regional_action = control
 		if control != null: _scroll_to_detail(control)
 
 func add_settlements(runtime: Node) -> void:
@@ -1254,7 +1270,20 @@ func add_settlements(runtime: Node) -> void:
 	# inside the tab otherwise clips every settlement/freight action.
 	page.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_tabs.add_child(page)
+	_compact_controls(page)
+	# This page is registered after the original controls were styled.
+	# Follow the action on resize only if the player is still looking at it.
+	_scroll.resized.connect(_keep_order_visible)
 	_font_scale = -1.0
+
+func _keep_order_visible() -> void:
+	var previous := _previous_scroll_height
+	_previous_scroll_height = _scroll.size.y
+	if not is_instance_valid(_regional_action) or not _regional_action.is_visible_in_tree(): return
+	var window := _scroll.get_global_rect()
+	var rect := _regional_action.get_global_rect()
+	if rect.end.y > window.end.y and rect.position.y < window.position.y + previous:
+		_scroll_to_detail(_regional_action)
 
 func set_guidance(caption: String, detail: String) -> void:
 	_guidance_help.text = Text.text("GUIDE_TRIBAL_HELP")

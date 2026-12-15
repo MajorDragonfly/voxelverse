@@ -121,12 +121,14 @@ func show_part(part_id: String, unlocked: bool = true, thumbnail: bool = false) 
 	if not unlocked:
 		_silhouette(_model)
 		# Contrast reveals only the outline; no hidden anatomy colors or metrics.
-		_environment.background_color = Design.MUTED.darkened(0.22)
+		_environment.background_color = Design.EDGE if thumbnail else Design.MUTED.darkened(0.22)
 	_fit_model()
 
 
 func _silhouette(node: Node) -> void:
-	if node is MeshInstance3D:
+	# Voxel clusters use MultiMeshInstance3D, single details use MeshInstance3D.
+	# Both must be opaque silhouettes for undiscovered parts.
+	if node is GeometryInstance3D:
 		var material := StandardMaterial3D.new()
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		# Locked anatomy keeps its established flat, non-revealing material.

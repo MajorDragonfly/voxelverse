@@ -98,6 +98,21 @@ class ValidationContractsTest(unittest.TestCase):
         self.assertEqual(report["kind"], "source_contract")
         self.assertEqual(self.snapshot(), before)
 
+    def test_expedition_frames_allow_meters_and_reject_local_panel_overrides(self):
+        screen = self.project / "ui/tribe/market.gd"
+        screen.parent.mkdir(parents=True)
+        screen.write_text(
+            'window.add_theme_stylebox_override("panel", Trim.frame("map", 12))\n'
+            'meter.add_theme_stylebox_override("fill", StyleBoxFlat.new())\n'
+            '# old.add_theme_stylebox_override("normal", Style.box())\n', encoding="utf-8")
+        contracts.check(self.project)
+        for state, style in [("panel", "Design.box()"), ("hover", "StyleBoxFlat.new()")]:
+            with self.subTest(state=state):
+                screen.write_text(f'extends Control\nadd_theme_stylebox_override("{state}",\n'
+                                  f'    {style})\n', encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, r"market\.gd:2"):
+                    contracts.check(self.project)
+
     def test_new_nested_test_requires_contract_registration(self):
         (self.project / "tests/new").mkdir()
         (self.project / "tests/new/feature_test.gd").write_text("extends SceneTree\n")

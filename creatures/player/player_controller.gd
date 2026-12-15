@@ -651,12 +651,7 @@ func _create_message_label() -> void:
 	_message_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
 	_message_label.add_theme_constant_override("shadow_offset_x", 2)
 	_message_label.add_theme_constant_override("shadow_offset_y", 2)
-	var background := preload("res://ui/hud_layout.gd").surface(0)
-	background.content_margin_top = 6.0
-	background.content_margin_bottom = 6.0
-	background.content_margin_left = 10.0
-	background.content_margin_right = 10.0
-	_message_label.add_theme_stylebox_override("normal", background)
+	_message_label.add_theme_stylebox_override("normal", preload("res://ui/hud_layout.gd").surface(10, 6))
 	_message_label.visible = false
 	hud.add_child(_message_label)
 

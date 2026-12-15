@@ -1,4 +1,6 @@
 extends VBoxContainer
+const Icons = preload("res://ui/design/field_icons.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const CouncilPanel = preload("res://ui/tribe/river_council_panel.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Style = preload("res://ui/progression_style.gd")
@@ -40,6 +42,7 @@ func _ready() -> void:
 	trade_button.name = "NeighborBarter"
 	wood_button = Style.button("")
 	wood_button.name = "NeighborBuyWood"
+	wood_button.icon = Icons.icon("wood", 22)
 	return_trade_button = Style.button("")
 	return_trade_button.name = "ReturnNeighborBarter"
 	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, wood_button, return_trade_button]:
@@ -59,12 +62,12 @@ func _build_market() -> void:
 	market_card = PanelContainer.new()
 	market_card.name = "RiverMarket"
 	market_card.visible = false
-	market_card.add_theme_stylebox_override("panel", Style.box(Color("1d3139"), Color("b19258"), 12))
+	market_card.add_theme_stylebox_override("panel", Trim.frame("map", 12))
 	add_child(market_card)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 6)
 	market_card.add_child(content)
-	market_title = Style.label("", 18, Color("ffda8b"))
+	market_title = Style.label("", 18, Style.Design.ACCENT)
 	content.add_child(market_title)
 	var strip := HBoxContainer.new()
 	content.add_child(strip)
@@ -75,10 +78,12 @@ func _build_market() -> void:
 		step.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		strip.add_child(step)
 		market_steps.append(step)
-	market_terms = Style.label("", 16, Color("eef4f1"))
+	market_terms = Style.label("", 16, Style.TEXT)
 	content.add_child(market_terms)
 	market_button = Style.button("")
 	market_button.name = "SignRiverMarket"
+	market_button.theme_type_variation = &"PrimaryAction"
+	Trim.button(market_button, "sun", 12, 12)
 	market_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	market_button.pressed.connect(func() -> void: controller.neighbors.sign_market_result(); controller.panel.refresh())
 	content.add_child(market_button)

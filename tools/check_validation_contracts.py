@@ -94,8 +94,33 @@ def revision(project):
         return {"commit": None, "tracked_worktree_dirty": None}
 
 
+def check_ui_frames(project):
+    """Catch the common local flat frame override before the Godot job starts.
+
+    Only direct panel/button overrides are checked. Bars, selection rectangles,
+    colour swatches and diagnostics can still use their own drawing primitives.
+    """
+    override = re.compile(
+        r"""\badd_theme_stylebox_override\s*\(\s*["'](?:panel|normal|hover|pressed|disabled|hover_pressed)["']\s*,\s*"""
+        r"""(?:StyleBoxFlat\.new|(?:Design|Style|MenuStyle)\.box)\s*\("""
+    )
+    errors = []
+    for folder in ("ui", "creatures/editor", "creatures/player", "civilization", "space", "world/weather"):
+        for path in sorted((project / folder).rglob("*.gd")):
+            source = path.read_text(encoding="utf-8")
+            for match in override.finditer(source):
+                line = source.count("\n", 0, match.start()) + 1
+                prefix = source[source.rfind("\n", 0, match.start()) + 1:match.start()]
+                if "#" not in prefix:
+                    errors.append(f"{path.relative_to(project)}:{line}")
+    if errors:
+        raise ValueError("Use Expedition frames via Layout.dock, Trim.frame or Trim.button "
+                         "(art/UI_DESIGN_CODE.md): " + ", ".join(errors))
+
+
 def check(project):
     data, owners = read_contracts(project)
+    check_ui_frames(project)
     # Run the existing generator in read-only mode, including with --skip-import.
     result = subprocess.run([sys.executable, "-I", str(project / "tools/localization/catalog.py"), "--check"],
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)

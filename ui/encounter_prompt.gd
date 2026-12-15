@@ -89,7 +89,6 @@ func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, con
 	if changed:
 		_view = next
 		_badge.bg_color = _view.tint
-		_background.border_color = Color(_view.tint, 0.47)
 	var last_scale := _scale
 	_fit()
 	if changed or not is_equal_approx(last_scale, _scale): queue_redraw()

@@ -96,17 +96,9 @@ const RESOURCE_COLORS := {
 	"food": Color("b4e980"), "water": Color("70d3ff"),
 }
 
-static func surface(padding: int = 9) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("192735f2")
-	style.border_color = EDGE
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(2)
-	style.set_content_margin_all(padding)
-	style.shadow_color = Color("04142466")
-	style.shadow_offset = Vector2(0, 2)
-	style.shadow_size = 2
-	return style
+static func surface(padding: int = 9, vertical := -1) -> StyleBoxTexture:
+	return Trim.frame("map", padding, "normal", vertical)
+
 
 static func pill(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -118,6 +110,9 @@ static func action(button: Button, height: int = 32, font_size: int = 14) -> voi
 	button.custom_minimum_size.y = height
 	button.add_theme_font_size_override("font_size", font_size)
 	button.add_theme_constant_override("h_separation", 5)
+	if button.theme_type_variation == &"PrimaryAction":
+		Trim.button(button, "sun", 6, 4)
+		return
 	Trim.button(button, "pine", 6, 4)
 	# Toggle controls (the selected residents in particular) also need a
 	# persistent selected state while the pointer is elsewhere.
@@ -134,13 +129,3 @@ static func divisions(bar: ProgressBar, count: int) -> void:
 		for i in range(1, count):
 			var x := floorf(bar.size.x * i / count)
 			bar.draw_rect(Rect2(x, 0, 1, bar.size.y), Color("171625b0")))
-
-static func pennant(tint: Color, padding: int = 10) -> StyleBoxFlat:
-	var style := surface(padding)
-	style.border_color = tint
-	style.set_border_width_all(0)
-	style.border_width_left = 3
-	style.corner_radius_bottom_left = 2
-	style.corner_radius_top_left = 2
-	style.content_margin_left += 4
-	return style

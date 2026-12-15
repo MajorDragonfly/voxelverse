@@ -13,11 +13,7 @@ func _ready() -> void:
 	layer = 4
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.055, 0.065, 0.08, 0.94)
-	style.set_content_margin_all(12.0)
-	style.set_corner_radius_all(5)
-	_panel.add_theme_stylebox_override("panel", style)
+	Layout.dock(_panel, 12, true)
 	_label = Label.new()
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

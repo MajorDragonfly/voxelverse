@@ -1,5 +1,6 @@
 extends Control
 ## Standalone M9.1 authoring scene. No campaign/epoch mutation.
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Ship = preload("res://space/ships/ship_blueprint.gd")
 const History = preload("res://assembly/core/modular_assembly_history.gd")
 const Assembler = preload("res://assembly/runtime/modular_asset_assembler.gd")
@@ -112,8 +113,8 @@ func _build_ui() -> void:
 	theme.default_font_size = 15
 	# Authoring needs dense toolbars while keeping the retained 220px view and
 	# the same labelled actions. These frames belong only to this editor theme.
-	for state: String in ["normal", "hover", "pressed", "disabled"]:
-		var frame := theme.get_stylebox(state, "Button").duplicate() as StyleBoxFlat
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var frame := theme.get_stylebox(state, "Button").duplicate() as StyleBox
 		frame.content_margin_left = 8
 		frame.content_margin_right = 8
 		frame.content_margin_top = 4
@@ -349,7 +350,7 @@ func _sidebar(parent: Node, node_name: String, width: int) -> VBoxContainer:
 	scroll.name = node_name
 	scroll.custom_minimum_size.x = width
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 8))
+	scroll.add_theme_stylebox_override("panel", Trim.frame("map", 8))
 	parent.add_child(scroll)
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL

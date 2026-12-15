@@ -113,13 +113,7 @@ func _build() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
 	panel.custom_minimum_size = Vector2(690, 0)
-	var style := Design.box(Design.PANEL, Design.ACCENT, 26)
-	style.set_border_width_all(2)
-	style.content_margin_left = 26
-	style.content_margin_right = 26
-	style.content_margin_top = 22
-	style.content_margin_bottom = 22
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", Layout.surface(26, 22))
 	center.add_child(panel)
 	var stack := VBoxContainer.new()
 	stack.name = "Stack"

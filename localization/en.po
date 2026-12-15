@@ -3069,6 +3069,12 @@ msgstr "Select a leg or arm.\nClick a foot or hand, or drag it onto the limb.\nA
 msgid "EDITOR_HELP_SKIN"
 msgstr "Choose the surface and pattern."
 
+msgid "EDITOR_CATEGORY_ALL"
+msgstr "All parts"
+
+msgid "EDITOR_SHAPE_POINTS"
+msgstr "Shape points"
+
 msgid "EDITOR_CATEGORY_BODY"
 msgstr "Body"
 
@@ -4619,6 +4625,9 @@ msgstr "Advanced lighting and fog effects are unavailable in your current graphi
 
 msgid "SITE_FREIGHT_TITLE"
 msgstr "Shipment → %s"
+
+msgid "SITE_FREIGHT_DISPATCH"
+msgstr "Send"
 
 msgid "SITE_FREIGHT_SEND"
 msgstr "Send with selected resident"

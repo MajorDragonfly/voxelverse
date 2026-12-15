@@ -1,7 +1,7 @@
 extends Node
+const Icons = preload("res://ui/design/field_icons.gd")
 const KeyHints = preload("res://core/input_preferences.gd")
 const Design = preload("res://ui/design/design_system.gd")
-const GameSymbols = preload("res://ui/design/game_symbols.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 
 var _player: Node3D
@@ -63,13 +63,13 @@ func _install() -> void:
 	_hint_panel.name = "ContextActionHint"
 	_hint_panel.theme = Design.theme()
 	_hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hint_panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 8))
+	Layout.dock(_hint_panel, 8)
 	_hud.add_child(_hint_panel)
 	var content := HBoxContainer.new()
 	content.add_theme_constant_override("separation", 8)
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_panel.add_child(content)
-	_hint_icon = GameSymbols.view("food", 22, Design.ACCENT)
+	_hint_icon = Icons.view("food", 22, Design.ACCENT)
 	_hint_icon.name = "ContextActionSymbol"
 	content.add_child(_hint_icon)
 	_label = Label.new()
@@ -92,7 +92,7 @@ func _hide_context() -> void:
 
 func _show_context(text: String, symbol: String) -> void:
 	_label.text = text
-	_hint_icon.texture = GameSymbols.texture(symbol, Design.ACCENT)
+	_hint_icon.texture = Icons.icon(symbol, 22, Design.ACCENT)
 	_label.show()
 	_hint_panel.show()
 	Layout.scale_fonts(_hint_panel, Layout.text_scale(self))

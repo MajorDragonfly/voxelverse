@@ -5118,6 +5118,16 @@
       "en": "Choose the surface and pattern."
     },
     {
+      "key": "EDITOR_CATEGORY_ALL",
+      "de": "Alle Teile",
+      "en": "All parts"
+    },
+    {
+      "key": "EDITOR_SHAPE_POINTS",
+      "de": "Formpunkte",
+      "en": "Shape points"
+    },
+    {
       "key": "EDITOR_CATEGORY_BODY",
       "de": "Körper",
       "en": "Body"
@@ -7701,6 +7711,11 @@
       "key": "SITE_FREIGHT_TITLE",
       "de": "Warentransport → %s",
       "en": "Shipment → %s"
+    },
+    {
+      "key": "SITE_FREIGHT_DISPATCH",
+      "de": "Senden",
+      "en": "Send"
     },
     {
       "key": "SITE_FREIGHT_SEND",

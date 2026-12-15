@@ -1,5 +1,6 @@
 extends Node
 
+const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const GameSymbols = preload("res://ui/design/game_symbols.gd")
@@ -48,7 +49,7 @@ func _install() -> void:
 	_panel.offset_top = 82
 	_panel.offset_right = -22
 	_panel.offset_bottom = 540
-	_panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 12))
+	Layout.dock(_panel, 12)
 	hud.add_child(_panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -82,7 +83,7 @@ func _install() -> void:
 		{"id": "attack", "label": "Angriff"}, {"id": "defense", "label": "Abwehr"}]:
 		var row := Symbols.label_for(metric)
 		row.get_child(0).custom_minimum_size = Vector2(22, 22)
-		row.get_child(0).texture = GameSymbols.texture(metric.id, Design.ACCENT)
+		row.get_child(0).texture = Icons.icon(metric.id, 22, Design.ACCENT)
 		var label: Label = row.get_child(1)
 		_metric_labels[metric.id] = label
 		label.text = tr(METRIC_KEYS[metric.id])
