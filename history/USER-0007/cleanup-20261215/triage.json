@@ -1,0 +1,260 @@
+{
+  "at": "2026-12-15T09:31:56.992Z",
+  "source": "4ad363c5cc59bd5e88e4015b139128f5a5535d8d",
+  "reference": "6d7a6c38317485618b44f54df3478e04e7210da1",
+  "external_acceptance": "All playtest items remain open in #166 and #203, including the shared #167 route.",
+  "issue_status": [
+    {
+      "n": 137,
+      "state": "open",
+      "reason": null,
+      "updated": "2026-12-15T09:28:22Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/137",
+      "to": "coordination"
+    },
+    {
+      "n": 166,
+      "state": "open",
+      "reason": null,
+      "updated": "2026-12-15T09:29:44Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/166",
+      "to": "checklist"
+    },
+    {
+      "n": 167,
+      "state": "open",
+      "reason": null,
+      "updated": "2026-12-15T09:30:34Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/167",
+      "to": "technical"
+    },
+    {
+      "n": 168,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:11Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/168",
+      "to": 166
+    },
+    {
+      "n": 169,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:14Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/169",
+      "to": 166
+    },
+    {
+      "n": 170,
+      "state": "open",
+      "reason": null,
+      "updated": "2026-12-15T09:30:38Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/170",
+      "to": "technical"
+    },
+    {
+      "n": 171,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:16Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/171",
+      "to": 166
+    },
+    {
+      "n": 172,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:19Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/172",
+      "to": 166
+    },
+    {
+      "n": 173,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:22Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/173",
+      "to": 166
+    },
+    {
+      "n": 174,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:24Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/174",
+      "to": 166
+    },
+    {
+      "n": 175,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:27Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/175",
+      "to": 166
+    },
+    {
+      "n": 176,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:29Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/176",
+      "to": 166
+    },
+    {
+      "n": 177,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:32Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/177",
+      "to": 166
+    },
+    {
+      "n": 178,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:36Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/178",
+      "to": 166
+    },
+    {
+      "n": 179,
+      "state": "open",
+      "reason": null,
+      "updated": "2026-12-15T09:30:40Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/179",
+      "to": "technical"
+    },
+    {
+      "n": 180,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:41Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/180",
+      "to": 166
+    },
+    {
+      "n": 181,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:43Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/181",
+      "to": 166
+    },
+    {
+      "n": 182,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:45Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/182",
+      "to": 166
+    },
+    {
+      "n": 203,
+      "state": "open",
+      "reason": null,
+      "updated": "2026-12-15T09:29:46Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/203",
+      "to": "checklist"
+    },
+    {
+      "n": 204,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:48Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/204",
+      "to": 203
+    },
+    {
+      "n": 205,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:50Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/205",
+      "to": 203
+    },
+    {
+      "n": 206,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:53Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/206",
+      "to": 203
+    },
+    {
+      "n": 207,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:55Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/207",
+      "to": 203
+    },
+    {
+      "n": 208,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:02Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/208",
+      "to": 203
+    },
+    {
+      "n": 209,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:57Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/209",
+      "to": 203
+    },
+    {
+      "n": 210,
+      "state": "closed",
+      "reason": "duplicate",
+      "updated": "2026-12-15T09:30:59Z",
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/210",
+      "to": 203
+    }
+  ],
+  "archived_prs": [
+    {
+      "n": 274,
+      "state": "closed",
+      "merged": false,
+      "head": "63dca21728a7b8018c810d89be9ff1662020ff56",
+      "branch": "agent/r33-08-publication-evidence",
+      "closed": "2026-12-15T09:24:58Z",
+      "reason": "Die Messung gehört zum ungemergt geschlossenen Versuch #273. Sie lieferte keinen eigenständigen Produktfix. Der negative Vulkan-Befund bleibt beim Prüfstand dokumentiert. Die separate Diagnose #246 und die Messaufgabe #167 bleiben offen."
+    },
+    {
+      "n": 276,
+      "state": "closed",
+      "merged": false,
+      "head": "f6deff0f4ce8a3119a23442e9c8e907603aae71b",
+      "branch": "agent/r33-04-camera-diagnosis",
+      "closed": "2026-12-15T09:25:01Z",
+      "reason": "Die Kameraänderung aus #277 ist über #283 in main, die Korrektur des Bodenabstands aus #285 ebenfalls. Dieser zusätzliche Diagnoseweg bleibt ohne Merge archiviert. Sein negativer Forward+-Befund wird durch den GL-Lauf nicht aufgehoben. #179 und #189 bleiben offen."
+    },
+    {
+      "n": 278,
+      "state": "closed",
+      "merged": false,
+      "head": "19c52727c55037ed6a898eed8eba17773cda58da",
+      "branch": "agent/r33-06-equipment-evidence-20261007",
+      "closed": "2026-12-15T09:25:03Z",
+      "reason": "Dieser Entwurf enthält ausschließlich den optionalen Prüfworkflow zur Ausrüstung. Die Produktänderung aus #275 wurde über #283 integriert. Der Nachweis bleibt erhalten, die Abnahme des Bewohnerblatts wird in #203 weitergeführt."
+    },
+    {
+      "n": 279,
+      "state": "closed",
+      "merged": false,
+      "head": "32d5ba3479831dd7ca11a9bf1a532445c2e4c447",
+      "branch": "agent/r33-07-extreme-evidence",
+      "closed": "2026-12-15T09:25:06Z",
+      "reason": "Das Spiel enthält den regulären Sandsturm aus #282 über #283. Dieser separate Prüfaufbau diente den Messungen und wird ohne Merge archiviert. Vorwarnung, Ton und sichtbare Auswirkungen im gemeinsamen Spiel bleiben Teil von #203."
+    }
+  ],
+  "protected": [
+    189,
+    246,
+    259
+  ],
+  "branches_deleted": 0
+}
