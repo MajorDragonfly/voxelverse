@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 660,
+  "revision": 661,
   "paused": false,
   "intake_since_utc": "2026-12-15T12:14:37.342Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m8-epochenversorgung-20261215",
       "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "head_sha": "4c96999f60a5dd8096811959e1d78016cd821017",
-      "pr": null,
-      "checkpoint": "Erz- und Metalltransport, Navigation am Lager und Wechsel in derselben Kugelkampagne auf dem Aufgabenbranch. Gezielte Abnahme läuft.",
+      "pr": 341,
+      "checkpoint": "M8 · https://github.com/MajorDragonfly/voxelverse/pull/341 auf dem Aufgabenbranch. Nach dem Wechsel in die Neuzeit Erz und Metall liefern. Laufende Aufträge bleiben nach Epochenwechseln erhalten. Karte und Formular bei 1280 × 800 geprüft.",
       "blocker": null,
-      "updated_at": "2026-12-15T12:35:32.001Z",
+      "updated_at": "2026-12-15T12:36:43.177Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1896,7 +1896,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Weltlauf, Karte, Fracht, frühere Speicherstände und Produktionskette prüfen. PR mit vier Pflichtprüfungen abnehmen.",
+      "next_step": "Die vier Pflichtprüfungen am aktuellen Stand von PR #341 prüfen, bei Fehlern gezielt nachbessern. Erst nach geprüfter Integration die nächste M8-Etappe beginnen.",
       "stage_test_case": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8026,7 +8026,7 @@
       "tree_sha": "21aa568b5ef3b6d8e4255dc769824c3fbe7d781b",
       "main_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "candidate_tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
-      "pr_url": null,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/341",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9321,7 +9321,10 @@
         "head_sha": "4c96999f60a5dd8096811959e1d78016cd821017",
         "tree": "21aa568b5ef3b6d8e4255dc769824c3fbe7d781b",
         "check_command": "python3 tools/validate_godot.py --godot <Godot-4.6.3> --skip-import --skip-main --tests site_transport_test epoch_research_test modern_industry_metal_tool_test modern_industry_ore_test modern_industry_smelting_test regional_transport_test epoch_supply_world_test regional_atlas_test site_transport_runtime_test --output ../m8-final",
-        "verified": false
+        "verified": false,
+        "pr": 341,
+        "checks": "https://github.com/MajorDragonfly/voxelverse/pull/341/checks",
+        "status": "waiting_ci"
       }
     }
   ],
@@ -9373,11 +9376,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "m8-epochenversorgung-20261215-1797336876332",
-    "last_handoff_at": "2026-12-15T11:44:51.589Z",
-    "updated_at": "2026-12-15T12:35:32.001Z",
+    "last_handoff_at": "2026-12-15T12:36:43.177Z",
+    "updated_at": "2026-12-15T12:36:43.177Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9387,24 +9390,24 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T12:35:32.001Z",
+      "at": "2026-12-15T12:36:43.177Z",
       "task_id": "USER-0007",
-      "next_step": "Weltlauf, Karte, Fracht, frühere Speicherstände und Produktionskette prüfen. PR mit vier Pflichtprüfungen abnehmen.",
+      "next_step": "Die vier Pflichtprüfungen am aktuellen Stand von PR #341 prüfen, bei Fehlern gezielt nachbessern. Erst nach geprüfter Integration die nächste M8-Etappe beginnen.",
       "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-      "active_pr": null,
+      "active_pr": 341,
       "last_merged_pr": 340,
       "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
       "integrated_gameplay_pr": 337,
       "integrated_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
       "completed_stage": "PROJECT-CLEANUP-20261215",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "evidence": "history/USER-0007/cleanup-20261215/final.json",
       "stage": "M8-EPOCH-SUPPLY",
       "branch": "feature/m8-epochenversorgung-20261215",
       "head_sha": "4c96999f60a5dd8096811959e1d78016cd821017"
     }
   },
-  "updated_at": "2026-12-15T12:35:32.001Z",
+  "updated_at": "2026-12-15T12:36:43.177Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
