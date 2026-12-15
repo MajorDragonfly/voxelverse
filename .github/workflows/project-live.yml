@@ -1,11 +1,11 @@
 name: Project live status
 
 on:
+  # Project dashboard already observes all six PR events, including closed.
+  # Use its completion signal only. Run the report from the default branch.
   workflow_run:
-    workflows: [Godot validation, Desktop export validation, Environment render validation]
+    workflows: [Project dashboard, Godot validation, Desktop export validation, Environment render validation]
     types: [completed]
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, closed]
   workflow_dispatch:
 
 permissions:

@@ -364,6 +364,32 @@ func _cluster() -> void:
 		ecosystem.call("set_cluster_enabled", false)
 	ecosystem.call("set_lod_tier", 2)
 	chunk.call("set_lod_tier", 2)
+	# The LOD request starts a timed transition. Until the proxy is visible,
+	# the two captures compare different ground geometry as well as vegetation.
+	var far_ground := chunk.get_node("FarTerrainMesh") as MeshInstance3D
+	var near_ground := chunk.get_node("TerrainMesh") as MeshInstance3D
+	while not far_ground.is_visible_in_tree() and setup_frames < 6000:
+		if Time.get_ticks_usec() - started >= setup_limit:
+			break
+		if not RenderingServer.render_loop_enabled:
+			OS.delay_usec(1000)
+		await process_frame
+		setup_frames += 1
+	elapsed = Time.get_ticks_usec() - started
+	_report["setup_ms"] = elapsed / 1000.0
+	if elapsed > setup_limit or not far_ground.is_visible_in_tree() or near_ground.is_visible_in_tree():
+		_failures.append("Cluster comparison requires a completed terrain transition.")
+		return
+	_report["cluster_setup"]["far_ready_frame"] = setup_frames
+	# Match the fixed wave phase used by the terrain parity fixture. Keep
+	# water visible and never change a material shared with another scene.
+	var water := chunk.get_node("WaterMesh") as MeshInstance3D
+	if water.material_override is ShaderMaterial:
+		var material := water.material_override.duplicate() as ShaderMaterial
+		var frozen := Shader.new()
+		frozen.code = material.shader.code.replace("TIME", "7.0")
+		material.shader = frozen
+		water.material_override = material
 	await _capture("far_batches", ecosystem.call("get_generation_stats"))
 	if ecosystem.has_method("set_cluster_enabled"):
 		ecosystem.call("set_cluster_enabled", true)
@@ -373,6 +399,8 @@ func _cluster() -> void:
 				break
 		if not bool(ecosystem.call("get_generation_stats")["cluster_ready"]):
 			_failures.append("Cluster review fixture failed to create its HLOD.")
+		if not far_ground.is_visible_in_tree() or near_ground.is_visible_in_tree():
+			_failures.append("Terrain changed during the cluster comparison.")
 		await _capture("far_cluster", ecosystem.call("get_generation_stats"))
 
 

@@ -82,8 +82,12 @@ Keine Automation merged ungeprüfte PRs allein anhand ihres Titels oder Labels.
 
 ## Eine Vergabe, automatisch beobachteter Status
 
-`Project live status` aktualisiert genau einen Bot-Kommentar in #137 nach
-PR-Änderungen und nach Abschluss der drei großen Prüfworkflows. Angezeigt werden
+`Project live status` aktualisiert einen Bot-Kommentar in #137 nach Abschluss
+von `Project dashboard`, der Godot-Prüfung, der Grafikprüfung oder der Desktop-Exporte.
+Die Dashboard-Prüfung erfasst auch das Öffnen, Aktualisieren und Schließen von PRs.
+Der Bericht nutzt nur das Abschlussereignis und liest die aktuellen Daten direkt
+bei GitHub. Eine zusätzliche Freigabe für `pull_request_target` ist dafür unnötig.
+Angezeigt werden
 aktueller main-Stand, offene PRs, gestapelte Branches sowie laufende/fehlgeschlagene
 Prüfungen am konkreten PR-Kopf. API-Fehler werden als Fehler sichtbar.
 
