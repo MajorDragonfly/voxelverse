@@ -1,0 +1,87 @@
+{
+  "river_council": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Auf #321 und #329 die vier Pflichtläufe und Reviews am jeweils aktuellen Head prüfen. Für #321 besonders river_council_world_test in Gruppe 4 prüfen. #322 bis #328 nacheinander auf den korrigierten Vorgänger bringen, die Zusammenführung mit #329 berücksichtigt b82e666b bereits. Bei #329 die beiden GL-Vergleiche mit der GitHub-Mesa-Version und den vollständigen Flussratlauf prüfen. Die separate Forward+-Diagnose und der Ziel-PC bleiben offen.",
+    "head_at_handoff": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0"
+  },
+  "building_workshop": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Nach #321 main ohne Force nachziehen und aktuelle Prüfungen, Reviews und Tree für #322 verifizieren. Den früheren Wiederaufbaufehler beobachten.",
+    "head_at_handoff": "b21d329f54d1a3842218d3833c1502bc0f5197a0"
+  },
+  "epoch_path": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Zuerst #321 auf main 0489bb2a anhand des tatsächlichen Stands prüfen. Nach erfolgreicher Übernahme #322 und dann #323 ohne Force mit dem jeweils neuen main abgleichen. Jeweils vier aktuelle Pflichtprüfungen, aktuellen Merge-Tree, Review-Threads und Abhängigkeiten prüfen. Den früheren Wiederaufbaufehler auf #322 beobachten. Keine Gesamtfreigabe durch lokale Teiltests. Danach M8 gemäß Roadmap fortsetzen, insbesondere die reguläre Kette ohne vorbereitete Wirtschaft und die Weltmachtsysteme.",
+    "head_at_handoff": "ee1e422cdad736d6580888e5f150f26094b8744a"
+  },
+  "visual_design": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Zuerst den Weg am Markttresen im river_council_world_test auf #321 und #322 mit den gesicherten CI-Protokollen untersuchen. In Reihenfolge #321, #322, #323, #324 jeweils laufende Prüfungen weiterverfolgen, aktuelle Abhängigkeiten, vier Pflichtprüfungen, übrige Jobs, Reviews und Merge-Tree vor Übernahme abgleichen. Keine pauschale Wiederholung. Abnahme auf Ziel-PC und durchgehende Partie ab Kreatur bleiben offen.",
+    "head_at_handoff": "e37d5a049f1281ff30c778a48cc21f34cecaa151"
+  },
+  "village_art": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Auf #324 sind alle 79 Prüfungen erfolgreich. Auf #325 den vollständigen Lauf einschließlich der 327 ausgewählten Fälle verfolgen und die sichtbare Pflasterfuge an der Mine bei der nächsten Geländeprüfung berücksichtigen. Vor der Übernahme den Marktweg beim Händler auf #321 bis #323 und die deutsche Anzeige von ResidentName bei 800 × 600 auf #323 anhand der betroffenen Protokolle prüfen. Vorgänger #321 → #322 → #323 → #324, danach #325. Jeweils aktuelle Basis, Abhängigkeiten, vier Pflichtprüfungen, übrige Jobs, Reviews und Merge-Tree bestätigen. Keine pauschalen Wiederholungen. Durchgehende Partie ab Kreatur sowie Ziel-PC-Abnahme bleiben offen.",
+    "head_at_handoff": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc"
+  },
+  "landscape": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Pflichtprüfungen und Reviews für #321 bis #326 in Reihenfolge am jeweiligen aktuellen Stand prüfen. Frühere Fehler am Flussmarkt und bei ResidentName klären. Nach Integration der Vorgänger jeweils den neuen Merge-Tree prüfen. Zielrechner und langer Spielverlauf bleiben offen.",
+    "head_at_handoff": "2ef6ef761baafff6e52af374b4a29e29a7893872"
+  },
+  "woodland": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Status der vier Pflichtprüfungen prüfen. Vor Integration die Kette ab #321 samt früheren Fehlern Flussmarkt und ResidentName klären. Bei #327 die native Veröffentlichung der Vegetation unter Forward+ anhand https://github.com/MajorDragonfly/voxelverse/actions/runs/49256131002/job/151538322771 und der früheren Diagnose collision-c5 untersuchen. Bestehende Grenzen beibehalten, Ziel-PC separat prüfen.",
+    "head_at_handoff": "526095f93c8e6849f29d10179533b43e1201ffcd"
+  },
+  "riverbanks": {
+    "previous_status": "waiting_ci",
+    "previous_next": "An #328 die vier Pflichtprüfungen samt großem Geometrietest und nativer Forward+-Prüfung verfolgen. Vor Integration der Kette #321–#328 die offenen Fehler Flussmarkt und ResidentName bei den Vorgängern sowie die unvollständige Forward+-Prüfung aus #327 klären. Grenzwerte beibehalten. Gleiche Szenen auf dem Ziel-PC mit Framezeiten und Nachladespitzen prüfen.",
+    "head_at_handoff": "4eb0f79e9a79f791ef8906885451e28bbafa10b4"
+  },
+  "camera_zoom": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Auf #321 und #329 die vier Pflichtläufe und Reviews am jeweils aktuellen Head prüfen. Für #321 besonders river_council_world_test in Gruppe 4 prüfen. #322 bis #328 nacheinander auf den korrigierten Vorgänger bringen, die Zusammenführung mit #329 berücksichtigt b82e666b bereits. Bei #329 die beiden GL-Vergleiche mit der GitHub-Mesa-Version und den vollständigen Flussratlauf prüfen. Die separate Forward+-Diagnose und der Ziel-PC bleiben offen.",
+    "head_at_handoff": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf"
+  },
+  "market_activity": {
+    "previous_status": "waiting_ci",
+    "previous_next": "Auf #321 und #329 die vier Pflichtläufe und Reviews am jeweils aktuellen Head prüfen. Für #321 besonders river_council_world_test in Gruppe 4 prüfen. #322 bis #328 nacheinander auf den korrigierten Vorgänger bringen, die Zusammenführung mit #329 berücksichtigt b82e666b bereits. Bei #329 die beiden GL-Vergleiche mit der GitHub-Mesa-Version und den vollständigen Flussratlauf prüfen. Die separate Forward+-Diagnose und der Ziel-PC bleiben offen.",
+    "head_at_handoff": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0"
+  },
+  "creature_life": {
+    "previous_status": "waiting_ci",
+    "previous_next": "PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren.",
+    "head_at_handoff": "cc150648a7ee8e762ab10f083f15528ab2f89a3f"
+  },
+  "creature_studio": {
+    "previous_status": "waiting_ci",
+    "previous_next": "PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren.",
+    "head_at_handoff": "a817e29a100082211adaba31ef918dc01221dcaf"
+  },
+  "playtest_creature": {
+    "previous_status": "waiting_ci",
+    "previous_next": "PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen.",
+    "head_at_handoff": "dae0cd847c9098a992e4ea30f106536633e74575"
+  },
+  "stream_run": {
+    "previous_status": "waiting_ci",
+    "previous_next": "RUN-14-STREAM #333 nach #322 bis #332 auf dem dann aktuellen main prüfen. Vier Pflichtprüfungen, vollständige Tests auf dem Merge-Tree und Reviews abwarten. Reale Windows-Bildausgabe auf längerer Laufstrecke und Rückweg messen. Vereinzelte Ausreißer weiter beobachten.",
+    "head_at_handoff": "b6541eaf232f405ae411d3ca60eef2dee0593e91"
+  },
+  "frame_run": {
+    "previous_status": "waiting_ci",
+    "previous_next": "RUN-14-PACING #334 nach #322 bis #333 integrieren. Gemeinsamen Stand, vollständige Tests auf dem neuen Merge-Baum, alle vier Pflichtprüfungen und Reviews prüfen. Linux-Exportstart unter Last (ein SIGSEGV, drei Starts grün) und Spitzen ohne markierte Terrainarbeit untersuchen. Windows-Spieltest mit Hin- und Rückweg auf dem Zielgerät offen.",
+    "head_at_handoff": "7d43a9b255bd813def66eebdb1f83cad8fb36c34"
+  },
+  "instincts": {
+    "previous_status": "waiting_ci",
+    "previous_next": "CREATURE-INSTINCTS-01 #335 nach #322 bis #334 integrieren. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Rufspiel, Konter und Duftspur sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen.",
+    "head_at_handoff": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6"
+  },
+  "pack_travel": {
+    "previous_status": "waiting_ci",
+    "previous_next": "CREATURE-INSTINCTS-02 #336 nach #322 bis #335 integrieren. #335 auf 3ce5b7dd mit korrigierter Altspielstandprüfung berücksichtigen. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Umschalt + H, Witterung, Rufspiel und Kampftiming sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen.",
+    "head_at_handoff": "af2b8edfcfc80cfac9eb64b3aae89996482219a7"
+  }
+}
