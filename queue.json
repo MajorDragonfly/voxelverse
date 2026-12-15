@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 643,
+  "revision": 644,
   "paused": false,
-  "intake_since_utc": "2026-12-14T19:10:02.614Z",
+  "intake_since_utc": "2026-12-15T07:17:36.154Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m7-gebaeudewerkstatt-20261213",
+      "status": "in_progress",
+      "branch": "integration/gesamt-20261215",
       "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
-      "head_sha": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
-      "pr": 322,
-      "checkpoint": "M8-Flussbund #321 ist in main 33d14ea0 integriert und verifiziert. Bauwerkstatt #322 steht aktuell auf 8ca27d42/Tree c1e33895 mit den Eltern b21d329f und main 33d14ea0. Der frühere Händler-Stillstand wurde durch die vier aktuellen Flussrat-/Marktdateien übernommen. Frische CI: 6/15 Workflows erfolgreich, 9 laufen oder warten, keine neue Fehlermeldung. Für #323 ist nur lokal ein konfliktfreier, ungeprüfter Anschlussbaum df938eff vorbereitet; kein Remote-Ref wurde geändert. #329 Forward+ blieb bei publication-far-start nach 360 s unvollständig, GL und seine vier Pflichtgates sind grün; die separate Diagnose bleibt bis zum aktualisierten Stapel offen.",
+      "head_sha": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
+      "pr": null,
+      "checkpoint": "Auftrag aus #137. Alle 15 PR-Köpfe und main 33d14ea0 sind echte Vorfahren oder identisch mit af2b8edf. Gemeinsame Basis für Integration. #336 Godot, Desktop und Dashboard erfolgreich, Environment GL cluster/23757 unvollständig.",
       "blocker": null,
-      "updated_at": "2026-12-15T06:07:34.531Z",
+      "updated_at": "2026-12-15T07:18:43.169Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7–M8 / Bauwerkstatt und Epochenpfad",
-      "stage_goal": "Die freie Bauwerkstatt mit 16 Vorlagen und Mindestteilen auf den integrierten Flussbund bringen und frisch prüfen.",
+      "stage_goal": "Alle 15 Pakete #322–336 gemeinsam prüfen und integrieren.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417736",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417143",
@@ -1897,7 +1897,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Auf #321 und #329 die vier Pflichtläufe und Reviews am jeweils aktuellen Head prüfen. Für #321 besonders river_council_world_test in Gruppe 4 prüfen. #322 bis #328 nacheinander auf den korrigierten Vorgänger bringen, die Zusammenführung mit #329 berücksichtigt b82e666b bereits. Bei #329 die beiden GL-Vergleiche mit der GitHub-Mesa-Version und den vollständigen Flussratlauf prüfen. Die separate Forward+-Diagnose und der Ziel-PC bleiben offen.",
+      "next_step": "Cluster, Händlerpfad und unabhängige Reviewbefunde prüfen und beheben, alle Pflichtprüfungen für den gemeinsamen Tree belegen und freigegebenen Stand nach main übernehmen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8961,6 +8961,19 @@
           "bytes": 46515520,
           "sha256": "90aaf4be0c8fae64cf401a825b4092f895c74147ccfc3561fc44368b6bbfe581"
         }
+      },
+      "integration_322_336": {
+        "id": "INT-322-336",
+        "source_comment_id": 7726966161,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7726966161",
+        "started_at": "2026-12-15T07:18:43.169Z",
+        "from": 322,
+        "to": 336,
+        "base": "33d14ea0a42d06595612049634614a102e4e45a2",
+        "candidate": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
+        "previous_queue_pr": 322,
+        "acceptance": "15 verifizierte PR-Köpfe im gemeinsamen Commit, keine offenen Reviewblocker, vier Pflichtprüfungen und vollständige Integration. Ziel-PC getrennt."
       }
     }
   ],
@@ -9012,19 +9025,18 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "integration-322-336-20261215-7726966161",
     "last_handoff_at": "2026-12-15T06:07:34.531Z",
-    "updated_at": "2026-12-15T06:07:34.531Z",
+    "updated_at": "2026-12-15T07:18:43.169Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-14T15:25:35.419Z",
-      "pages": 1,
-      "changed": 2,
-      "eligible": 1
+      "started": "2026-12-15T07:17:36.154Z",
+      "eligible": 3,
+      "received": 2
     },
     "handoff": {
       "at": "2026-12-15T06:07:34.531Z",
@@ -9425,7 +9437,7 @@
       }
     }
   },
-  "updated_at": "2026-12-15T06:07:34.531Z",
+  "updated_at": "2026-12-15T07:18:43.169Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
