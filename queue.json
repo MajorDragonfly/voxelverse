@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 672,
+  "revision": 673,
   "paused": false,
   "intake_since_utc": "2026-12-15T15:39:59.673Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/hud-kreaturenwerkstatt-20261215",
       "basis_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
-      "head_sha": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
+      "head_sha": "38686bc096110926f838021093206b5b746856cd",
       "pr": 343,
-      "checkpoint": "HUDs und Kreaturenwerkstatt in #343 auf 5e5d813d. Die geänderten Spielquellen haben 23 lokale Godot-Tests bestanden. 246 Werkzeugtests erfolgreich, 7 ausgelassen. Spielaufnahmen in Deutsch und Englisch für Werkstatt, Handel und Fracht verglichen.",
+      "checkpoint": "HUDs und Kreaturenwerkstatt in #343 auf 38686bc0. Die geänderten Spielquellen haben 24 lokale Godot-Tests bestanden. 246 Werkzeugtests erfolgreich, 7 ausgelassen. Spielaufnahmen in Deutsch und Englisch für Werkstatt, Handel und Fracht verglichen.",
       "blocker": null,
-      "updated_at": "2026-12-15T16:44:59.223Z",
+      "updated_at": "2026-12-15T16:50:41.718Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8076,9 +8076,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
+      "tree_sha": "b502947c99556bc92e658861e710a880e77d3be1",
       "main_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
-      "candidate_tree": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
+      "candidate_tree": "b502947c99556bc92e658861e710a880e77d3be1",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/343",
       "visual_design": {
         "id": "M8-STIL-01",
@@ -9638,7 +9638,7 @@
           "verified": "Godot 4.6.3 · site_transport_runtime_test · 206,521 s · bestanden",
           "checks_url": "https://github.com/MajorDragonfly/voxelverse/pull/342/checks"
         },
-        "updated_at": "2026-12-15T16:44:59.223Z",
+        "updated_at": "2026-12-15T16:50:41.718Z",
         "prerequisite_pr": 342,
         "local_tests": {
           "hudpass6": [
@@ -9669,14 +9669,24 @@
             "ui_visual_refresh_test",
             "frontend_test",
             "epoch_supply_world_test"
+          ],
+          "pr343rotate": [
+            "creature_parts_studio_test"
           ]
         },
         "local_candidate": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
         "visual_checks": "Echte Godot-Aufnahmen von Studio, Regionalansicht und Versand, de und en bei 1280×720 und 1920×1080. Linux, Mesa.",
-        "head_sha": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
-        "tree_sha": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
+        "head_sha": "38686bc096110926f838021093206b5b746856cd",
+        "tree_sha": "b502947c99556bc92e658861e710a880e77d3be1",
         "pr": 343,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/343"
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/343",
+        "rotation_probe": {
+          "pr": 343,
+          "previous_head": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
+          "job": 152716111239,
+          "head": "38686bc096110926f838021093206b5b746856cd",
+          "reason": "Der frühere Test hat den eingeklappten Drehknopf direkt angeklickt. Mausklick über das Zahnrad, erreichbarer Knopf, Auswahl und Rotation auf dem korrigierten Teststand lokal bestanden. Spielverhalten unverändert."
+        }
       }
     }
   ],
@@ -9731,8 +9741,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "hud-studio-20261215-1797349219884",
-    "last_handoff_at": "2026-12-15T16:44:59.223Z",
-    "updated_at": "2026-12-15T16:44:59.223Z",
+    "last_handoff_at": "2026-12-15T16:50:41.718Z",
+    "updated_at": "2026-12-15T16:50:41.718Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9742,7 +9752,7 @@
       "received": 2
     },
     "handoff": {
-      "at": "2026-12-15T16:44:59.223Z",
+      "at": "2026-12-15T16:50:41.718Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "HUD-STUDIO-20261215",
@@ -9750,11 +9760,11 @@
       "main": "66aca3650192352ee4577cb0b57931366f4422a5",
       "active_pr": 343,
       "branch": "feature/hud-kreaturenwerkstatt-20261215",
-      "head_sha": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
+      "head_sha": "38686bc096110926f838021093206b5b746856cd",
       "last_merged_pr": 342
     }
   },
-  "updated_at": "2026-12-15T16:44:59.223Z",
+  "updated_at": "2026-12-15T16:50:41.718Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
