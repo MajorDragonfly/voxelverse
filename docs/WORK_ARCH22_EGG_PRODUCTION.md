@@ -32,7 +32,7 @@ Die Produktion prüft `produced = pending + handed_over`. Für angenommene Eier 
 
 ## Prüfungen
 
-Godot `4.6.3.stable.official.7d41c59c4`, Linux, Headless-Quellprojekt mit getrennten Nutzerverzeichnissen. Alle **13 gezielten Tests bestehen**. [Maschinenlesbare Ergebnisse](evidence/arch22/summary.json), SHA-256-Prüfsummen und komprimierte Originalprotokolle stehen unter `docs/evidence/arch22/`.
+Godot `4.6.3.stable.official.7d41c59c4`, Linux, Headless-Quellprojekt mit getrennten Nutzerverzeichnissen. Alle **13 gezielten Tests bestehen**. [Maschinenlesbare Ergebnisse](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch22/summary.json), SHA-256-Prüfsummen und komprimierte Originalprotokolle stehen unter `docs/evidence/arch22/`.
 
 - `egg_production_contract_test`: ausdrücklich konstruierte Altformate, erhaltene Viertelliterzyklen, gemischte Milch-/Eierhaltung, ungeeigneter Platz, 100-Eier-Ausgabe mit 48/52-Aufteilung, volles Lager, pausierte Fracht, fehlende/doppelte Mengen, Tierverlust und alleiniger Simulationsbesitzer. Ein echter neuer Prozess lädt die unterbrochene Fracht, liefert, isst und setzt die offene Ausgabe ohne neuen Zyklus fort. Nah-/Fernproduktion werden über 305 Kampagnensekunden verglichen. Tatsächliche Save-/Backup-Versionssperren werden mit Bytevergleich geprüft.
 - `egg_husbandry_ui_test`: reale Panel- und Platzierungseingaben, Materialtransport, Bauabschluss, Tierfilter und Zuordnung, Umwidmung sowie Rollback bei Schreibfehler. Bediengeometrie und Scroll-Erreichbarkeit bei 1280 × 720 und 800 × 600. Die begrenzte historische Laborumgebung stellt D1/D2 bereit; sie ist keine reguläre Flachweltkampagne und ersetzt nicht die Kugelprobe.

@@ -85,7 +85,7 @@ Damit sind die ersten beiden ARCH-29-Teilpunkte geliefert. Neue Größen-/Baupla
 
 ## Lokale Validierung
 
-Implementierungscommit: **`91a40e9f26a42b34f10e48dedd878e2c0385bb18`**. Die Rohwerte stehen in [`evidence/arch29/results.json`](evidence/arch29/results.json); die einzelnen Godot-Logs und `tooling.log` liegen daneben. Der spätere Übergabecommit ergänzt nur diesen Nachweis. Getrackte Implementierungsdateien waren beim Lauf unverändert.
+Implementierungscommit: **`91a40e9f26a42b34f10e48dedd878e2c0385bb18`**. Die Rohwerte stehen in [`evidence/arch29/results.json`](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch29/results.json); die einzelnen Godot-Logs und `tooling.log` liegen daneben. Der spätere Übergabecommit ergänzt nur diesen Nachweis. Getrackte Implementierungsdateien waren beim Lauf unverändert.
 
 - Godot **4.6.3.stable.official.7d41c59c4**, Linux, Headless. Maßgeblich ist die vollständige Enginekennung im JSON-Bericht.
 - Quellencheck: **127 Tests / 16 Fachverträge**, **233 Nachrichten / DE und EN**; offene Szenarien getrennt ausgewiesen.

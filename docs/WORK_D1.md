@@ -89,10 +89,10 @@ Godot 4.6.3, isolierte Spielstandverzeichnisse, Headless-Linux:
 | Population / Verlust | Limit 3 eingehalten, alle drei Rollen erhalten; bejagte Milchvorkommen bekommen neue IDs nach Ablauf des Timers |
 | Altstände / Versionsschutz | Alte Scans/Beziehungen und IDs erhalten; Besuchsreihenfolge stabil; Zukunftskatalog, -generator und -eignung trotz kompatiblem Backup nicht geladen/überschrieben |
 
-[Zusammenfassung](../validation/d1/summary.json),
-[Planetenwerte](../validation/d1/planet-samples.json),
-[Quell-Hashes](../validation/d1/source-sha256.json),
-[Neustart-Leseprotokoll](../validation/d1/restart-read.log).
+[Zusammenfassung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d1/summary.json),
+[Planetenwerte](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d1/planet-samples.json),
+[Quell-Hashes](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d1/source-sha256.json),
+[Neustart-Leseprotokoll](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d1/restart-read.log).
 Die erwarteten Warnungen im Leseprotokoll stammen von absichtlich manipulierten
 Zukunftsständen. Erstläufe fanden unter anderem Schlüsseltyp-, Inselweg-,
 Spawnradius- und Futterplatzprobleme; die dokumentierten bestandenen Prüfungen

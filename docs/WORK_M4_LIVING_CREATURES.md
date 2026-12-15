@@ -44,7 +44,7 @@ Die Prüfung lief auf dem vor dem Commit unveränderten Arbeitsstand; der Runner
 - `surface_population_budget_test`
 - `home_group_localization_test`
 
-[Maschinenlesbarer Bericht](evidence/m4-living-creatures/results.json) · [Ungekürzte Logs einschließlich Vorläufen](evidence/m4-living-creatures/logs.tar.gz).
+[Maschinenlesbarer Bericht](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m4-living-creatures/results.json) · [Ungekürzte Logs einschließlich Vorläufen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m4-living-creatures/logs.tar.gz).
 
 Befehl (Godot-Pfad an die Umgebung anpassen):
 

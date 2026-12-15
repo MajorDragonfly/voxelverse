@@ -585,5 +585,5 @@ Alle Effekte nutzen den bestehenden 16-Stimmen-Pool. Es gibt keine zusätzlichen
 Player oder Oberflächenabfragen. Pause, Teleport, Spawn und Quellenwechsel
 initialisieren ohne künstlichen Wassereintritt; eine gelöschte Figur beendet ihr
 Wasserambiente sofort. Die eigentliche Klang-/Lautstärkeabnahme auf dem Zielgerät
-bleibt offen. Die [Hörprobe](../docs/evidence/m10-foley/foley-preview.ogg) stellt
+bleibt offen. Die [Hörprobe](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m10-foley/foley-preview.ogg) stellt
 zunächst je Material drei alte und dann drei neue Schritte gegenüber.

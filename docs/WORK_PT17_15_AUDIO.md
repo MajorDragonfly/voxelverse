@@ -37,7 +37,7 @@ hier nicht verändert. Die Audioseite bleibt auf der gemeinsamen Basis bereits
 ## Nachweise
 
 Godot `4.6.3.stable.official.7d41c59c4`, Linux, isolierte Nutzerdaten.
-[Maschinenlesbarer Nachweis](evidence/pt17-15/headless.json) enthält Quellhash,
+[Maschinenlesbarer Nachweis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/pt17-15/headless.json) enthält Quellhash,
 Dateihashes, Befehle, Laufzeiten und Log-Prüfsummen.
 
 - `audio/audio_settings_test`: 282 Kontrollen bestanden. Echte Maus-/Tastatur-
@@ -79,7 +79,7 @@ Window-/Renderzielgröße nicht. Diese Bilder zählen nicht als Nachweis der dre
 Größen. Die Aufnahmeprüfung setzt deshalb zusätzlich die tatsächliche
 `Window.size` und prüft sowohl das Renderziel als auch die PNG-Header gegen die
 angeforderte Größe. Erneuter Fachtest: 285 Kontrollen bestanden;
-[Nachweis](evidence/pt17-15/capture-size-fix.json). Der Produktionscode blieb
+[Nachweis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/pt17-15/capture-size-fix.json). Der Produktionscode blieb
 bytegleich; der korrigierte native Lauf wird im PR separat verlinkt.
 
 ## Übergabegrenzen

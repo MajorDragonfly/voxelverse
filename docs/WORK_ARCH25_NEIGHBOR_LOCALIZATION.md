@@ -25,7 +25,7 @@ Die bekannten Codes stehen vollständig in `NeighborPresentation.RESULT_KEYS`. P
 
 ## Nachweise
 
-[Prüfergebnisse](evidence/arch25/checks.json):
+[Prüfergebnisse](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25/checks.json):
 
 - Import, Quell-Assetprüfung, bestehender Nachbarvertrag und Fernsimulation bestanden.
 - Bestehender Sprachverwaltungs-Test bestanden.
@@ -42,7 +42,7 @@ python tools/validate_godot.py --godot /path/to/godot --skip-main --tests neighb
 xvfb-run -a -s '-screen 0 1920x1080x24' python tools/review_neighbor_localization.py --godot /path/to/godot --output /tmp/arch25-render
 ```
 
-Vier repräsentative Aufnahmen: [Deutsch 1080p](evidence/arch25/neighbor-de-1920x1080-100.png), [Englisch 720p](evidence/arch25/neighbor-en-1280x720-100.png), [Deutsch 800×600/150 %](evidence/arch25/neighbor-de-800x600-150.png), [dieselbe Ansicht zu den Aktionen gescrollt](evidence/arch25/neighbor-de-800x600-150-actions.png). Der zusätzliche Reiter „Fixture“ kennzeichnet ausschließlich den Prüfstand; die Produktansicht bleibt im bestehenden Dorfpanel.
+Vier repräsentative Aufnahmen: [Deutsch 1080p](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25/neighbor-de-1920x1080-100.png), [Englisch 720p](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25/neighbor-en-1280x720-100.png), [Deutsch 800×600/150 %](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25/neighbor-de-800x600-150.png), [dieselbe Ansicht zu den Aktionen gescrollt](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25/neighbor-de-800x600-150-actions.png). Der zusätzliche Reiter „Fixture“ kennzeichnet ausschließlich den Prüfstand; die Produktansicht bleibt im bestehenden Dorfpanel.
 
 ## Weiter offen
 

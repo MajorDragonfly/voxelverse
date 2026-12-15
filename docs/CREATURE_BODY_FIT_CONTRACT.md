@@ -14,7 +14,7 @@ Pro Form und Teil-UID/Seite wird höchstens ein Treffer ausgegeben. Ein Trefferp
 
 ## Bericht
 
-Alle Werte von `inspect` sind JSON-kompatibel. Beispiel und Messergebnisse: [creature-body-fit.json](../validation/creature-body-fit.json).
+Alle Werte von `inspect` sind JSON-kompatibel. Beispiel und Messergebnisse: [creature-body-fit.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/creature-body-fit.json).
 
 | Feld | Bedeutung |
 |---|---|

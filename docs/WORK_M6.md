@@ -52,7 +52,7 @@ python3 tools/check_village_economy.py --godot /pfad/zu/Godot_v4.6.3-stable_linu
 
 Für eine vorhandene Grafiksession kann `tests/tribal_age_economy_test.gd` mit `--rendering-method gl_compatibility -- --capture /absoluter/ausgabepfad` ausgeführt werden. Die neuen Tests und der Runner sind Teil des Branches. Der Format-1-Test wurde an die echte alte Feldmenge angepasst; alte Bewohnerfelder werden unverändert verglichen, neue Felder getrennt geprüft.
 
-Bildnachweise: [Dorfsteuerung bei 1280×720](evidence/m6/economy-desktop.png), [Berufe bei 800×900](evidence/m6/economy-narrow.png), [eingeklappte Steuerung](evidence/m6/economy-collapsed.png). Die strukturierten Ergebnisse liegen in [evidence/m6/results.json](evidence/m6/results.json).
+Bildnachweise: [Dorfsteuerung bei 1280×720](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6/economy-desktop.png), [Berufe bei 800×900](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6/economy-narrow.png), [eingeklappte Steuerung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6/economy-collapsed.png). Die strukturierten Ergebnisse liegen in [evidence/m6/results.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6/results.json).
 
 ## Geänderte Dateien
 

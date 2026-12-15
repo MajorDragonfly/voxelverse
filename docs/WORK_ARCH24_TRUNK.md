@@ -29,8 +29,8 @@ FPS-Abnahme. Die Front- und Seitenansicht zeigen den separat sichtbaren Mund.
 ## Prüfung und Übergabe
 
 Godot `4.6.3.stable.official.7d41c59c4`, Linux, isolierte Nutzerverzeichnisse des
-bestehenden Runners. [Ergebnismanifest](../validation/arch24-trunk/results.json)
-und [vollständige lokale Prüflogs](../validation/arch24-trunk/logs.zip).
+bestehenden Runners. [Ergebnismanifest](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/arch24-trunk/results.json)
+und [vollständige lokale Prüflogs](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/arch24-trunk/logs.zip).
 Der neue Test ist genau einmal im Vertrag `creature_body` registriert.
 
 Der neue Fachtest prüft Freischaltung durch echte Entdeckung, Import alter

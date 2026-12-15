@@ -34,9 +34,9 @@ das Unterwasserambiente bestand hauptsächlich aus tiefem Rauschen. Das Paket
 
 ## Nachweise
 
-[Ergebnisse, genaue Prüfrevisionen und Logs](evidence/m10-foley/results.json).
-[38-Sekunden-Hörprobe](evidence/m10-foley/foley-preview.ogg) und
-[Zeitmarken](evidence/m10-foley/foley-preview.json).
+[Ergebnisse, genaue Prüfrevisionen und Logs](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m10-foley/results.json).
+[38-Sekunden-Hörprobe](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m10-foley/foley-preview.ogg) und
+[Zeitmarken](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m10-foley/foley-preview.json).
 Die Hörprobe ist aus den echten WAV-Dateien zusammengesetzt, kein Spielmitschnitt;
 alte/neue Schritte haben denselben Abspielpegel und keine Einzel-Normalisierung.
 

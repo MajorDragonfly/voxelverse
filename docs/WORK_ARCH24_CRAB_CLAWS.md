@@ -67,7 +67,7 @@ abgeleitet. Die alten Blockrezepte bleiben aus Erhaltungsgründen separat besteh
 ## Prüfungen
 
 Godot 4.6.3, isolierte Spielstände: **5/5 gezielte Prüfungen bestanden**.
-Maschinenlesbare Ergebnisse: [arch24-crab-claws.json](../validation/arch24-crab-claws.json).
+Maschinenlesbare Ergebnisse: [arch24-crab-claws.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/arch24-crab-claws.json).
 
 | Prüfung | Nachweis |
 |---|---|

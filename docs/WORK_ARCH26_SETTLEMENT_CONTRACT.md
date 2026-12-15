@@ -33,7 +33,7 @@ Die kleinen Validatorergänzungen in `village_economy.gd` und `village_simulatio
 
 ## Ausgeführte Prüfungen
 
-Godot **4.6.3.stable.official.7d41c59c4**, Linux, headless, isolierte Nutzer-/Speicherverzeichnisse. [Ergebnisübersicht](evidence/arch26/summary.json). Alle neuen Prüfungen sind im gemeinsamen Vertragsgate registriert.
+Godot **4.6.3.stable.official.7d41c59c4**, Linux, headless, isolierte Nutzer-/Speicherverzeichnisse. [Ergebnisübersicht](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch26/summary.json). Alle neuen Prüfungen sind im gemeinsamen Vertragsgate registriert.
 
 | Prüfung | Ergebnis |
 |---|---|

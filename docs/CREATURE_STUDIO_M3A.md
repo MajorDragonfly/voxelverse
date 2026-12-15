@@ -49,7 +49,7 @@ Eine reine Git-Integrationsprobe gegen PR #11 (`0ad98d9`) führt die Codedateien
 
 ## Prüfung
 
-Historische Prüfung der ersten Werkstatt vor der Voxel-Überarbeitung, Code `09ee6d4`: **51/51 Projektprüfungen**, **6/6 gezielte Werkstattprüfungen** und **12/12 Exportprüfungen je Windows/Linux** bestanden. Die vollständige Umgebungsrenderprüfung ist in **Forward+ und Compatibility** erfolgreich. Die Werkstatt wurde in 1600×900 gerendert und visuell geprüft. Der Standardkörper benötigt 21 Geometrie-Nodes; die zwei Wildtier-Referenzen 40 und 33. CPU-Software-Rendering ist kein Leistungsnachweis für Lars’ Ziel-PC. [Maschinenlesbare Nachweise](../validation/creature-studio.json).
+Historische Prüfung der ersten Werkstatt vor der Voxel-Überarbeitung, Code `09ee6d4`: **51/51 Projektprüfungen**, **6/6 gezielte Werkstattprüfungen** und **12/12 Exportprüfungen je Windows/Linux** bestanden. Die vollständige Umgebungsrenderprüfung ist in **Forward+ und Compatibility** erfolgreich. Die Werkstatt wurde in 1600×900 gerendert und visuell geprüft. Der Standardkörper benötigt 21 Geometrie-Nodes; die zwei Wildtier-Referenzen 40 und 33. CPU-Software-Rendering ist kein Leistungsnachweis für Lars’ Ziel-PC. [Maschinenlesbare Nachweise](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/creature-studio.json).
 
 `tests/creature_studio_test.gd` prüft echte GUI-Klicks durch den skalierten Viewport, gültige/ungültige Drops, Symmetrie, Punktabstände, Speichern/Laden, Farben, Identitäten, anatomische Positionen, zwei-/vier-/sechsbeinige Bewegungsproben und Undo/Redo einschließlich Speichern. Bestehende Kreaturen-, Kampagnen-, Wildtier-, Speicher- und Exportprüfungen bleiben Teil der Projektprüfung.
 

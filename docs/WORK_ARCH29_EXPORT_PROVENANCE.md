@@ -66,4 +66,4 @@ Spielprogramme. Diese Tests beanspruchen daher keinen vollständigen nativen
 Voxelverse-Export. Die Integration führt ihre bestehende native Abnahme auf
 dem tatsächlich zusammengeführten Quellstand aus.
 
-Fachnachweis: [`evidence/arch29-export-provenance/README.md`](evidence/arch29-export-provenance/README.md).
+Fachnachweis: [`evidence/arch29-export-provenance/README.md`](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch29-export-provenance/README.md).

@@ -82,4 +82,4 @@ Headless-Fachprüfungen sind keine Export-, Gesamt- oder FPS-Freigabe.
 
 Abgeschlossen: alle sieben gezielten Tests bestanden, inklusive 42 neuer
 Jagdprüfungen und vollständigem Kugel-Neustartnachweis. Details und unveränderte
-Logs: [evidence/m4-wildlife-hunting](../evidence/m4-wildlife-hunting/README.md).
+Logs: [evidence/m4-wildlife-hunting](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/evidence/m4-wildlife-hunting/README.md).

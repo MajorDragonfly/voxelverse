@@ -12,15 +12,15 @@
 Datierter Planungsstand, keine Live-Fertigquote. Integration und Spieltest-Abnahme werden separat geführt. Aktuelle Arbeit steht in der zentralen Aufgabenliste.
 <!-- PROJECT-DASHBOARD:END -->
 
-Ein Spore-inspiriertes Einzelspielerspiel in Voxelgrafik: eine eigene Kreatur gestalten und die Spezies langfristig über Stamm, Antike/Mittelalter und Weltmacht bis in den Weltraum führen.
+In Voxelverse gestaltest du eine eigene Kreatur und begleitest ihre Spezies über mehrere Epochen. Die Kampagne beginnt auf einem begehbaren Voxelplaneten.
 
-**Entwicklung starten:** [AGENTS.md](AGENTS.md) → [aktueller Projektstand](docs/PROJECT_STATUS.md) → eigener Teilauftrag (`python3 tools/work_packet.py list`). Die [Roadmap](ROADMAP.md) bewahrt Zielbild und Meilensteine; Fachchats lesen nur passende Abschnitte und übergeben Änderungen über ihren PR.
+## Was du spielen kannst
 
-Der integrierte Stand enthält Kreaturensteuerung und Überleben, einen gemeinsamen Entdeckungs-/Entwicklungsbuch-Einstieg, Scans und Körperteilfreischaltungen, einen wirkenden Verhaltens-Skilltree, Heimatgefährten sowie den bestätigten Wechsel in ein erstes spielbares Stammesdorf. Hinzu kommen gestreamte Landschaften, Kreaturen- und Gebäudeeditor, Start-/Pausenmenüs und Audio. Das separate M1/M1b-Planetenlabor ergänzt begehbare Kugeloberflächen bis 12.742 km Durchmesser, ein kleines Testsystem, Doppelsterne und Orbit-/Systemansichten. Mittelalter, Neuzeit und Weltraum sind noch keine freigegebenen Spielphasen. Neue parallele Fachpakete gelten erst nach ihrer Integration als gemeinsamer Stand.
+- **Kreatur** – Scanne Tiere und Nester, schalte Körperteile frei, entwickle Talente und geh mit befreundeten Tieren auf Streifzug.
+- **Stamm** – Weise Bewohnern Aufgaben zu, versorge dein Dorf und halte Tiere. Für Gebäude kannst du eine der 16 Vorlagen anpassen oder selbst bauen.
+- **Antike und Neuzeit** – Entwickle Siedlungen und Warenketten. Du bestätigst beide Epochenwechsel selbst. Der Langzeittest über beide Wechsel und der Ausbau zur Weltmacht stehen noch aus.
 
-M1c ergänzt einen reproduzierbaren Galaxiekatalog: Sektoren und Sternsysteme abfragen, reale Körpergrößen ansehen sowie eigene Namen, Entdeckungen und Notizen speichern. Die Hauptwelt erhält zusammenhängende Baum-Fernmodelle, eine begrenzte Waldvorschau und gemeinsame Nah-/Fernfarben des Geländes. [M1c und Fernlandschaft: Umsetzung und Testpakete](docs/GALAXY_CATALOG_AND_DISTANCE.md).
-
-Die zweite Integrationsrunde ergänzt B1–B3-Körperanschlüsse, D1–D3-Arten/Zähmung/Tierhaltung, erneuerbare Dorfwirtschaft mit Wachstum, Nachbarhilfe, gemeinsame Mini-/Weltkarte und die erste Deutsch-/Englisch-Verwaltung. Die gemeinsame Kugelkampagne unterstützt inzwischen Kreatur, Heimat, Stamm und Tierhaltung. Dauerhafte Körper-IDs, portionierter Wegeaufbau, begrenzte Fernarbeit und gesicherte Planetenwechsel bilden die nächste Skalierungsstufe. Die Kugelwelt ist der einzige reguläre Spielweg; Ziel-PC-Abnahme, globales Speichern und lange Reisen bleiben weitere Arbeiten. [Umsetzung, Messwerte und offene Grenzen](docs/WORK_CAMPAIGN_SCALING.md) · [Umzugsplan](docs/SPHERICAL_CAMPAIGN_MIGRATION.md).
+Die Weltraumexpeditionen sind geplant. Im separaten Planetenlabor kannst du bereits Himmelskörper erkunden und den [Galaxiekatalog](docs/GALAXY_CATALOG_AND_DISTANCE.md) ausprobieren.
 
 ## Projekt starten
 
@@ -36,11 +36,17 @@ Die zweite Integrationsrunde ergänzt B1–B3-Körperanschlüsse, D1–D3-Arten/
 
 **M1c ausprobieren:** Im Planetenlabor **„Galaxiekatalog“** anklicken. Zentrum, Innenarm und Außenrand zeigen verschiedene Sektoren; eigene Sektorkoordinaten sind ebenfalls möglich. Ein System auswählen, Name/Notiz bearbeiten und speichern. Esc führt zum Planeten zurück. Die Einträge bleiben nach Neustart erhalten. Die Referenzgalaxie hat 100.000 Lichtjahre Durchmesser; die Ansicht zeigt ihren Datenkatalog. Galaxiekarte, Systemreisen und Kampagnenintegration folgen in späteren Arbeitspaketen. [Zielmaßstab und offene Nachweise](docs/PLANET_SCALE_AND_GALAXY.md).
 
+## Entwicklung und Prüfnachweise
+
+[Projektstand](docs/PROJECT_STATUS.md) · [Roadmap](ROADMAP.md) · [Zusammenarbeit](AGENTS.md) · [Prüfarchiv](docs/evidence/README.md)
+
+Neue Aufgaben und Zuständigkeiten stehen in [Issue #137](https://github.com/MajorDragonfly/voxelverse/issues/137). Der Befehl `python3 tools/work_packet.py list` zeigt vorbereitete Arbeitspakete.
+
 - [Kreatureneditor](creatures/editor/README.md)
 - [Kreatur im Spiel](creatures/runtime/README.md)
 - [Gemeinsames Bauplansystem und Gebäudeeditor](assembly/README.md)
-- [Letzter Grafik-/Gewässertiefenbericht](art/VOXEL_STYLE_DEPTH_REPORT.md)
+- [Grafik und Gewässertiefe](art/VOXEL_STYLE_DEPTH_REPORT.md)
 - [Umgebungs- und Assetplanung](art/FINAL_PRODUCTION_ROADMAP.md)
-- [Projektbereinigung und sichere parallele Prüfungen](docs/WORK_PROJECT_MAINTENANCE.md)
+- [Projektpflege vom 9. September 2026](docs/WORK_PROJECT_MAINTENANCE.md)
 
 Entwicklung der Kreatur erfolgt über Entdecken und bewusstes Gestalten. Ein Genom-/Mutationsspielsystem ist nicht Teil des aktuellen Projekts. Ältere versionierte Dateien und Berichte können historische Ansätze enthalten; für den aktiven Stand gelten die Szenenreferenzen und die zentrale Roadmap.

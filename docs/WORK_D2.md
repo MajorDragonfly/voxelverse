@@ -97,9 +97,9 @@ Entwicklungszwischenstände werden nicht als bestandene Abnahme gezählt.
 
 Die Weltprüfung maß 22,435 m tatsächliche Heimkehr und 1,423 m Restabstand
 zum Dorfplatz; das Milchtier kostete genau sechs eingelagerte Nahrungseinheiten.
-[Weltprotokoll](../validation/d2/domestication_world_test.log),
-[Kampagnenprotokoll](../validation/d2/domestication_campaign_test.log) und
-[Quell-Hashes](../validation/d2/source-sha256.json) sind abgelegt.
+[Weltprotokoll](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d2/domestication_world_test.log),
+[Kampagnenprotokoll](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d2/domestication_campaign_test.log) und
+[Quell-Hashes](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d2/source-sha256.json) sind abgelegt.
 
 Die Weltprüfung hält die ursprüngliche D1-Spawninstanz während Dorfplatzsuche,
 Nahrungsvorbereitung und Annäherung des Betreuers still, um einen wandernden

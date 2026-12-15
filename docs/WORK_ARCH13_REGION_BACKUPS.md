@@ -143,7 +143,7 @@ ist kein zweiter eigenständig auszuführender `*_test.gd`-Test.
 Die zwölf lokalen Prüfungen bestanden ohne übersprungene Tests. Import,
 Art-Quellenprüfung und der bestehende `region_store_test` bestanden ebenfalls.
 [Ergebnisse](ARCH13_REGION_BACKUP_RESULTS.json) und
-[Rohprotokoll](evidence/arch13/region-backup-tests.log) halten den Nachweis fest.
+[Rohprotokoll](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch13/region-backup-tests.log) halten den Nachweis fest.
 
 | Tatsächlicher Godot-/CLI-Probe | Ergebnis |
 | --- | --- |

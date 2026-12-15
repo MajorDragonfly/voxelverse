@@ -72,8 +72,8 @@ Zusätzlich bestanden Editorimport, Art-Quellenprüfung und Vertragsregistrierun
 (152 Tests, jeweils genau einmal zugeordnet). Das ist keine erneute vollständige
 152-Test-Abnahme und keine Grafik-/Ziel-PC-Messung.
 
-[Evidenz und Dateihashes](evidence/arch06/summary.json),
-[Prüfprotokolle](evidence/arch06/).
+[Evidenz und Dateihashes](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch06/summary.json),
+[Prüfprotokolle](https://github.com/MajorDragonfly/voxelverse/tree/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch06).
 
 Reproduktion:
 

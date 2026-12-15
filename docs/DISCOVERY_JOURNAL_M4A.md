@@ -54,7 +54,7 @@ M4-Tierwelt, echte soziale Aktionen und Anwendung der Skilltree-Boni bleiben eig
 
 Der erste Artenbuchstand hatte zusätzlich einen vollständigen Projektlauf mit 49 Prüfungen bestanden. Für den aktuellen Menüanschluss wurden gezielt seine Daten-, Eingabe-, Grafik- und Exportverträge erneut geprüft.
 
-Nachweise: [validation/discovery-journal.json](../validation/discovery-journal.json), [Arten](../art/review/discovery_journal/species.png), [Regionen](../art/review/discovery_journal/regions.png), [kompakte Darstellung](../art/review/discovery_journal/compact.png).
+Nachweise: [validation/discovery-journal.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/discovery-journal.json), [Arten](../art/review/discovery_journal/species.png), [Regionen](../art/review/discovery_journal/regions.png), [kompakte Darstellung](../art/review/discovery_journal/compact.png).
 
 Der veröffentlichte M4A-Grundstand `73583c0` hat inzwischen auch Windows-/Linux-Export, beide Journal-Renderer, Skilltree-GUI und die allgemeine Godot-Prüfung auf GitHub bestanden. Diese Abnahme gilt für den Grundstand; die neue Forschungserweiterung wird separat geprüft. Lokale Softwaregrafik ersetzt keinen Spieltest auf Lars’ Ziel-PC. Aktuelle CI- und Paketlinks stehen in PR #19.
 

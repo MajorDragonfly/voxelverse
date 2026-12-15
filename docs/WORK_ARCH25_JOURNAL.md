@@ -38,7 +38,7 @@ von der verfügbaren Breite untereinander an.
 
 ## Prüfung
 
-[Prüfnachweise](evidence/arch25-journal/README.md) nennen genaue Quellstände,
+[Prüfnachweise](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25-journal/README.md) nennen genaue Quellstände,
 Engine, Befehle, Ergebnisse und Grenzen. Der neue Test erweitert die bestehende
 Artenvergleichsprüfung mit echten Steuerelementen, beiden Vorschauen, atomarem
 Schreibfehler und Save/Load. Er prüft zusätzlich 206 Arten, zweite Katalogseite,

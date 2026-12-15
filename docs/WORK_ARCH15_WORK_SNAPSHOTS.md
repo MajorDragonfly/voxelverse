@@ -80,7 +80,7 @@ Die bestehenden Laufzeittests ergänzen diese kontrollierten Datenszenarien:
 | `spherical_gameplay_test` | Vollständige radiale Kette einschließlich Bau, Tierpflege, Milchtransport, blockiertem Weg, Speichern und Prozessneustart |
 
 Die Ergebnisse mit Laufzeiten, Rohlogs und SHA-256-Dateinachweisen liegen unter
-[`evidence/arch15`](evidence/arch15). Der dortige Manifesttext unterscheidet den
+[`evidence/arch15`](https://github.com/MajorDragonfly/voxelverse/tree/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch15). Der dortige Manifesttext unterscheidet den
 ersten Prüflauf von der abschließenden erweiterten Testfassung.
 
 Reproduktion mit Godot 4.6.3:

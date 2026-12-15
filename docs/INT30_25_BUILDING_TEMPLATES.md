@@ -43,11 +43,11 @@ Engine `4.6.3.stable.official.7d41c59c4`, Linux, isolierte Nutzerdaten.
 
 | Prüfung | Ergebnis | Nachweis |
 |---|---|---|
-| `int30_building_templates_test` | 464 Kontrollen bestanden; 11,071 s | [Log](evidence/int30-building-templates/headless/int30_building_templates_test.log) |
-| `modular_assembly_framework_test` | bestanden; 7,417 s | [Log](evidence/int30-building-templates/headless/modular_assembly_framework_test.log) |
-| `blueprint_contract_test` | bestanden; 14,480 s | [Log](evidence/int30-building-templates/headless/blueprint_contract_test.log) |
-| Editor-/Renderablauf | 479 Kontrollen, 15 PNGs, bestanden | [Ergebnis](evidence/int30-building-templates/render/results.json) |
-| Zweiter, frischer Prozess | 10 Kontrollen, alle drei bearbeiteten Entwürfe geladen | [Log](evidence/int30-building-templates/render/fresh-process-reload.log) |
+| `int30_building_templates_test` | 464 Kontrollen bestanden; 11,071 s | [Log](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/headless/int30_building_templates_test.log) |
+| `modular_assembly_framework_test` | bestanden; 7,417 s | [Log](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/headless/modular_assembly_framework_test.log) |
+| `blueprint_contract_test` | bestanden; 14,480 s | [Log](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/headless/blueprint_contract_test.log) |
+| Editor-/Renderablauf | 479 Kontrollen, 15 PNGs, bestanden | [Ergebnis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/render/results.json) |
+| Zweiter, frischer Prozess | 10 Kontrollen, alle drei bearbeiteten Entwürfe geladen | [Log](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/render/fresh-process-reload.log) |
 
 Rohdatenvalidierung vor Kompatibilitätsnormalisierung; deterministisches Laden;
 separate Design- und Teilidentitäten; kopierte Positionen, Gradrotationen und
@@ -79,12 +79,12 @@ Positionen (-10,8,-13), (10,8,13), (0,18,0.1); Sonnenrotation (-45,-30,0),
 Energie 1,25 und dieselbe Umgebung. Die Editoransichten benutzen dieselbe
 frontseitige Kamera und zeigen eigene, anschließend bearbeitete Kopien.
 
-[Vergleich: alle drei Richtungen](evidence/int30-building-templates/render/comparison.png)
+[Vergleich: alle drei Richtungen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/render/comparison.png)
 
-![Wohnhaus, Lagerhalle und Werkstatt: Front, Rückseite, Draufsicht](evidence/int30-building-templates/render/comparison.png)
+![Wohnhaus, Lagerhalle und Werkstatt: Front, Rückseite, Draufsicht](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/render/comparison.png)
 
 Die zwei früheren Captureversuche liefen in die unveränderte 150-s-Grenze,
-einer nach der ersten Aufnahme. [Historische Fehlerbelege](evidence/int30-building-templates/failed-attempts/timeouts.json)
+einer nach der ersten Aufnahme. [Historische Fehlerbelege](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/failed-attempts/timeouts.json)
 bleiben erhalten. Die Fixture gibt nach GPU-Readback einen Prozessframe frei,
 bevor sie erneut Editormeshes verändert; der vollständige aktuelle Durchlauf
 und Neustart bestehen bei gleicher Grenze. Ein fehlgeschlagener Wiederholungslauf
@@ -109,7 +109,7 @@ und Neustart bestehen bei gleicher Grenze. Ein fehlgeschlagener Wiederholungslau
   Revision und Herkunft können unverändert durch den Austauschadapter laufen.
   Es wird kein Adapter-/Formatanschluss in fremden Dateien geändert.
 
-Der [konservative Änderungsplan](evidence/int30-building-templates/headless/conservative-plan.txt)
+Der [konservative Änderungsplan](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-building-templates/headless/conservative-plan.txt)
 fordert volle Integration (248 Quelltests plus Main/Runtime), unter anderem
 wegen des separaten Registry-Append. Der gezielte Fachlauf ersetzt diese
 Gesamtprüfung, native Exporte oder Ziel-PC-Abnahme nicht. Diese gemeinsamen

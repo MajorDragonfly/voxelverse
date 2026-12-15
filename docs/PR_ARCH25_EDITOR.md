@@ -26,7 +26,7 @@ OpenGL-Kompatibilität/Mesa llvmpipe, kein Windows-/Ziel-PC-Nachweis.
 Basis: `d378ca0ecd7f03429a5150df6358e0646ec06689`. Abschließender Quelltree:
 `ad2f3d1587abfc4d2ffb87b57e057c13b9e8d0ae`.
 
-[Übergabe](WORK_ARCH25_EDITOR.md) · [genaue Prüfrevisionen, Logs und Bilder](evidence/arch25-editor/README.md)
+[Übergabe](WORK_ARCH25_EDITOR.md) · [genaue Prüfrevisionen, Logs und Bilder](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25-editor/README.md)
 
 ARCH-26 wurde nicht bearbeitet. Änderungen betreffen die aktive Editorvererbung,
 Teilkarte, einen Darstellungshelfer, Sprachkatalog/PO-Dateien und Fachprüfungen.

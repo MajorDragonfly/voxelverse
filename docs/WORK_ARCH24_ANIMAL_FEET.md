@@ -58,7 +58,7 @@ Nachweis für dessen Beleuchtung, FPS oder Ziel-PC-Darstellung.
 ## Prüfungen
 
 Godot 4.6.3, echte Headless-Szenen mit isolierten Spielständen: **5/5 bestanden**.
-[Maschinenlesbare Ergebnisse](../validation/arch24-animal-feet.json).
+[Maschinenlesbare Ergebnisse](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/arch24-animal-feet.json).
 
 | Prüfung | Nachweis |
 |---|---|

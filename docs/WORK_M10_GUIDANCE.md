@@ -72,4 +72,4 @@ Windows-/Export-/FPS-/gerenderte Sichtfreigabe.
 Abgeschlossen: vier gezielte Tests mit vollständigen Abschlussmarkern, einschließlich
 frischem Prozess, plus Import-/Quellenprüfungen. Alle neun Karten wurden in 72
 Sprach-/Auflösungs-/Textgrößenkombinationen geprüft. Befehle, Umgebung, sauberer
-Quell-Tree, unveränderte Logs und Grenzen: [evidence/m10-guidance](../evidence/m10-guidance/README.md).
+Quell-Tree, unveränderte Logs und Grenzen: [evidence/m10-guidance](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/evidence/m10-guidance/README.md).

@@ -58,11 +58,11 @@ Die bisherigen Tests sichern zusätzlich den historischen Teilekatalog und
 30 deterministische Altarten. Der neue Test verwendete im ersten Lauf einen
 nicht vorhandenen Kataloghelfer; die Korrektur nutzt den echten lesenden
 Freischaltanschluss. Unveränderte drei Verbraucherprüfungen wurden anschließend
-wiederverwendet. [Manifest, Dateihashes und Originalprotokolle](evidence/arch24-snouts/results.json).
+wiederverwendet. [Manifest, Dateihashes und Originalprotokolle](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-snouts/results.json).
 
-![Schnauzen von vorn und von der Seite](evidence/arch24-snouts/snouts-detail.png)
+![Schnauzen von vorn und von der Seite](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-snouts/snouts-detail.png)
 
-![Vollständige Körper mit geschlossenem und geöffnetem Kiefer](evidence/arch24-snouts/snouts-bodies.png)
+![Vollständige Körper mit geschlossenem und geöffnetem Kiefer](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-snouts/snouts-bodies.png)
 
 Die Ansichten stammen aus tatsächlichen Godot-Meshdaten und wurden per CPU
 gerendert sowie visuell geprüft. Keine native Spielaufnahme, kein Windows-

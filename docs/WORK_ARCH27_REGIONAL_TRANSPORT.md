@@ -25,7 +25,7 @@ Godot **4.6.3.stable.official.7d41c59c4**, headless im isolierten Testbenutzerda
 - Schreibfehler durch blockierten `.tmp`-Pfad: vorheriger Snapshot mit Quell-/Zielfixture und Ladung bleibt vollständig; Erfolg publiziert Zielbestand und entladene Fracht gemeinsam. Dies prüft die erwartete Besitzergrenze mit Testbeständen, noch keine zwei echten Siedlungen.
 - Ungültige Typen, Zukunftsschema, verbogene Route, falsche Fraktion und rückwärts laufende Zeit abgewiesen, Eingaben unverändert.
 
-Die [Nachweisdaten](evidence/arch27/summary.json) nennen Ausführung, Laufzeiten und geprüfte Dateihashes. Der spätere Dokumentationscommit ändert den geprüften Code nicht.
+Die [Nachweisdaten](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch27/summary.json) nennen Ausführung, Laufzeiten und geprüfte Dateihashes. Der spätere Dokumentationscommit ändert den geprüften Code nicht.
 
 Reproduktion auf einem bestehenden Godot-4.6.3-Checkout:
 

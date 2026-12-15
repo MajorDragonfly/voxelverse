@@ -15,7 +15,7 @@ Gemeinsames `main`: `3a3e0272375e556f3ff65b7370582af79a9d48b5`. Vor Beginn und v
 - Auffällige Ruhelängendehnung je Bein/Teil-UID, gezielte Segmentanpassung mit Prüfung an einer Kopie und weiterhin manueller Gelenkbearbeitung.
 - Undo/Redo sowie Speichern und Laden in einem neuen Godot-Prozess. Ein laufender Test wird für die Momentaufnahme angehalten; alte Markierungen verschwinden beim Weiterlaufen.
 
-Verbindlicher Nachweisvertrag: [CREATURE_BODY_FIT_CONTRACT.md](CREATURE_BODY_FIT_CONTRACT.md). Maschinenlesbare Befunde und Messungen: [creature-body-fit.json](../validation/creature-body-fit.json).
+Verbindlicher Nachweisvertrag: [CREATURE_BODY_FIT_CONTRACT.md](CREATURE_BODY_FIT_CONTRACT.md). Maschinenlesbare Befunde und Messungen: [creature-body-fit.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/creature-body-fit.json).
 
 ## Dateien und Speichervertrag
 

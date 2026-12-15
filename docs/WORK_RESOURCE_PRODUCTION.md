@@ -62,7 +62,7 @@ Godot 4.6.3, Linux, headless; isolierte Nutzerverzeichnisse. Headless-Prüfungen
 - `spherical_developed_migration_test`: bestanden; entwickelte Altstände behalten Heimat, Bewohner, Hütte, Nachbarn, Tierplatz, angebrochene Produktion, offene Milch und Materialfracht nach dem Kopierumzug.
 - `spherical_gameplay_test`: bestanden; gemeinsame radiale Bevölkerung, Dorf, D1→D2→D3, versorgter Tierplatz, echte Milchfracht, blockierter beladener Träger, Ursprungswechsel und frischer Prozess. Abschlussmarker nach 333,9 Sekunden. Das ersetzt keine vollständige M1i-/Ziel-PC-Abnahme.
 
-[Ergebnisse und Rohprotokolle](evidence/arch20/results.json) liegen bei der Übergabe. Neun gezielte Prüfungen sowie der abschließende Editorimport sind bestanden.
+[Ergebnisse und Rohprotokolle](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch20/results.json) liegen bei der Übergabe. Neun gezielte Prüfungen sowie der abschließende Editorimport sind bestanden.
 
 Die neue Testdatei wird vom vorhandenen `godot-validate.yml` automatisch als Source-Test gefunden. Keine weitere CI-Struktur nötig.
 

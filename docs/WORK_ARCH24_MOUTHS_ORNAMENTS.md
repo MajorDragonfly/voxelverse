@@ -80,7 +80,7 @@ Hände und Füße hier nicht durch eine neue Variante ersetzt.
 
 ## Prüfung und Übergabe
 
-[Prüfprotokolle, exakte Quellstände und Modellansichten](evidence/arch24-mouths-ornaments/README.md).
+[Prüfprotokolle, exakte Quellstände und Modellansichten](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-mouths-ornaments/README.md).
 Zwei neue Familientests stehen einmal in `creature_body`. Die passenden direkten
 Verbraucher prüfen historische Geometrie/Arten, neue Modellrevision, Editor-
 Übernahme mit Undo/Redo, Symmetrie, Körperkontakt, Kieferbewegung, tatsächliches

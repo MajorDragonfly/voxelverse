@@ -12,7 +12,7 @@ Geweihen und Kämmen. Auswahl nach der zentralen Runde in Issue #137. Basis:
 | Fledermausflügel | Hautfläche mit vier tragenden Streben und gebuchtetem Rand | `wings_bat_membrane`, Revision 1 |
 | Langer Insektenflügel | Helle, gerundete Fläche mit verzweigten Adern | `wings_long_insect`, Revision 1 |
 
-![Vier Flügelformen](evidence/arch24-wings/wings-models.png)
+![Vier Flügelformen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-wings/wings-models.png)
 
 ## Verhalten
 
@@ -28,8 +28,8 @@ Alte Fortschrittsdaten erhalten ausschließlich abgeleitete Modellfreischaltunge
 Entdeckungen und Punkte bleiben erhalten. Fliegen ist keine neue Fähigkeit dieses
 Pakets. Die Insektenfläche bleibt für den bestehenden Voxelstil und Renderer opak.
 
-![Flügel am Körper](evidence/arch24-wings/wings-bodies.png)
-![Schulterbewegung](evidence/arch24-wings/wings-stretched.png)
+![Flügel am Körper](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-wings/wings-bodies.png)
+![Schulterbewegung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-wings/wings-stretched.png)
 
 Jede Seite hat zwei Meshes: ein festes Schulterstück und eine verbundene bewegliche
 Fläche. Die Bewegung transformiert vorhandene Meshes ohne Neubau. Das Raster hat
@@ -52,7 +52,7 @@ Zusammenhang aller Flächen, Spiegelung, begrenzte Meshgrößen, Schulterkontakt
 Streckung, echte Editoraktionen, radial gedrehte Körper, Speicherung und neue
 Prozesse. Bestehende direkte Verbraucher wurden gezielt geprüft. Befehle,
 Quellstände, Fehlerkorrekturen und vollständige Logs stehen im
-[Prüfnachweis](evidence/arch24-wings/README.md). Keine Ziel-PC-, FPS- oder globale
+[Prüfnachweis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-wings/README.md). Keine Ziel-PC-, FPS- oder globale
 Spielabnahme; die vier Pflichtgates bleiben Voraussetzung für eine Integration.
 
 ## Anschluss an die vorherige Lieferung

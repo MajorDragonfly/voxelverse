@@ -4,7 +4,7 @@
 
 Fachlieferung auf `94de70cacd250337976b8f63031fff4afc72e2bb`; Integration benötigt
 engen Save-/Arbeits-/Register-/Sprachpatch bei R33-01. [Wahl, Ablauf, Schutz,
-Persistenz, Nachweise und offene Grenzen](evidence/r33-07/README.md).
+Persistenz, Nachweise und offene Grenzen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/r33-07/README.md).
 
 Nur gespeichertes ungeschütztes `arid` mit Atmosphäre und **realer** trockener
 sandiger warmer Landfläche erhält einen normalen Sandzyklus: 30–36 min Ruhe →

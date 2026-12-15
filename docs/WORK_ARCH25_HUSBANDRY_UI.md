@@ -53,7 +53,7 @@ Der zweite Befehl bewahrt zusätzlich den vollständigen Ergebnisdatensatz des n
 Tests und Engineprotokolle auf. Ohne `--headless` erzeugt er auf einem Grafiksystem
 zwölf Screenshots der gleichen Prüfung. Alle Spiel-/Einstellungsdaten sind isoliert.
 Prüfstände, Ergebnisse und ursprüngliche korrigierte Befunde stehen in
-[`evidence/arch25-husbandry/README.md`](evidence/arch25-husbandry/README.md).
+[`evidence/arch25-husbandry/README.md`](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch25-husbandry/README.md).
 
 ## Übergabe und Grenzen
 

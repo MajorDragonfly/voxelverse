@@ -78,7 +78,7 @@ Instanzpuffer, erzeugt aber keine Nodes oder Meshes. Unveränderte Posen werden
 übersprungen. Der Vorschauexport liest die tatsächlich eingereichten Puffer,
 da einzelne MultiMesh-Transformgetter im Headless-Renderer Identitäten liefern.
 
-Aktueller Korrekturstand: [Augenprüfung und Nahansichten](evidence/m4-expression/eyes/README.md).
+Aktueller Korrekturstand: [Augenprüfung und Nahansichten](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m4-expression/eyes/README.md).
 
 ## Integration und Grenzen
 
@@ -96,4 +96,4 @@ Streicheln durch Stammesbewohner und dauerhafte emotionale Erinnerungen gehören
 nicht zu dieser Lieferung. Kopfbewegung betrifft die vorhandenen Gesichtsmodule;
 die Haut bekommt keine neue Skelettverformung. Zähmung bleibt Stammesfunktion.
 
-Prüfung und Vorschau: [Nachweise](evidence/m4-expression/README.md).
+Prüfung und Vorschau: [Nachweise](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m4-expression/README.md).

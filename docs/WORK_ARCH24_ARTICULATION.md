@@ -65,7 +65,7 @@ und Backlog-Häkchen bleiben beim Integrationschat.
 
 ## Nachweise und Grenzen
 
-[Ergebnismanifest mit Dateihashes, Befehlen und Prüfgrenzen](evidence/arch24-articulation/results.json).
+[Ergebnismanifest mit Dateihashes, Befehlen und Prüfgrenzen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-articulation/results.json).
 Die Originalprotokolle behalten ihren damaligen Arbeitsstand. Getestete
 Spielcode-Dateien sind bis zum Quellcommit unverändert; fünf bestehende
 Fachnachweise werden nach der Erweiterung der neuen Testassertionen wiederverwendet.
@@ -84,7 +84,7 @@ Der erste neue Testlauf scheiterte an fehlender Angriffsbereitschaft der
 Raubtier-Testfigur. Die korrigierte Vorbereitung nutzt die vorhandenen Regeln;
 der Erstfehler ist im Manifest und Originalprotokoll dokumentiert.
 
-![Vollständige Kreaturen in Ausgangs- und Offenstellung](evidence/arch24-articulation/articulation-bodies.png)
+![Vollständige Kreaturen in Ausgangs- und Offenstellung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-articulation/articulation-bodies.png)
 
 Die Ansicht wurde aus echten Godot-Meshdaten per CPU gerendert und visuell
 geprüft. Das Grafikfenster konnte in dieser Umgebung keinen lokalen Socket

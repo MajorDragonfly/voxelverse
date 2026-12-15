@@ -24,7 +24,7 @@ Der Artenkatalog bekommt Geometrienachweise, tatsächliche Beinrig-/Fußdaten un
 
 Verbindliche Beschreibung: [CREATURE_BODY_CONTRACT.md](CREATURE_BODY_CONTRACT.md).
 Maschinenlesbares Beispiel aus der echten Artenfabrik: [creature-body-contract-example.json](../validation/creature-body-contract-example.json).
-Messwerte/Prüfergebnisse: [creature-body-contract.json](../validation/creature-body-contract.json).
+Messwerte/Prüfergebnisse: [creature-body-contract.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/creature-body-contract.json).
 
 | Pfad | Anschluss / Verantwortung |
 |---|---|

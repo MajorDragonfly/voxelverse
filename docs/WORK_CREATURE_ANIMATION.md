@@ -66,7 +66,7 @@ und sechs Beinen sowie 30/60/144 Hz. Zustandsanforderungen verursachen keine
 sofortige Positionsänderung. Zusätzlich werden Kontaktgeschwindigkeiten,
 Stillstand, unveränderte Baupläne, eine gedrehte Physikfläche und ein
 Ursprungswechsel während der Bewegung geprüft. Messwerte und Ergebnisse:
-[creature-animation-continuity.json](../validation/creature-animation-continuity.json).
+[creature-animation-continuity.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/creature-animation-continuity.json).
 
 210 Bilder einer echten Godot-Vorschau mit Gehen/Rennen/Stoppen und Drehen wurden
 mit OpenGL Compatibility / Mesa llvmpipe gerendert. Aufruf:

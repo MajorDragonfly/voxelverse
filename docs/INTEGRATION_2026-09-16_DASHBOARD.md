@@ -25,7 +25,7 @@ Nachweisdateien ändern den Spielcode nicht. Branch: `agent/integration-dashboar
 | #140 | Wildtierjagd und endliches Aasfressen |
 
 Alle ursprünglichen Branch-, Basis- und Kopfzuordnungen stehen in
-[inputs.json](evidence/integration-20260916/inputs.json). Die Stapel #131 → #134,
+[inputs.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-20260916/inputs.json). Die Stapel #131 → #134,
 #135 → #138 und #128 → #140 sind vollständig enthalten. #122 bleibt die bereits
 in #125 dokumentierte alternative Werkzeugimplementierung. Laufende oder noch
 nicht veröffentlichte Arbeiten, insbesondere weitere Körperteile, Musik und
@@ -60,8 +60,8 @@ Fach-/Anschlusstests** erfolgreich, jedoch keine lokale Vollsuite behauptet.
 167 Python-Fälle ergeben 160 Erfolge und sieben optionale Auslassungen.
 Import, Art-/Quellprüfung und generierte Projektansichten bestehen.
 
-[Quellzuordnung und Ergebnisübersicht](evidence/integration-20260916/results.json) ·
-[unveränderte lokale Berichte und Logs](evidence/integration-20260916/local-evidence.tar.gz).
+[Quellzuordnung und Ergebnisübersicht](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-20260916/results.json) ·
+[unveränderte lokale Berichte und Logs](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-20260916/local-evidence.tar.gz).
 Die Veröffentlichung über die GitHub-Anbindung erhält andere Commit-IDs;
 sämtliche übertragenen Quell-Trees sind identisch verglichen.
 
@@ -113,8 +113,8 @@ Quellstand der Korrektur: `bc8fd6e5bb809359a384d412b2fde49feb01019c`.
 Der veröffentlichte Grafiklauf bleibt der entscheidende Renderer-Nachweis;
 ein Headless-Lauf beansprucht keine Grafik- oder Ziel-PC-Freigabe.
 
-[Diagnoselog](evidence/integration-20260916/settlement-clock-diagnostic.log.gz) ·
-[genaue Instrumentierung](evidence/integration-20260916/settlement-clock-diagnostic.patch.gz).
+[Diagnoselog](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-20260916/settlement-clock-diagnostic.log.gz) ·
+[genaue Instrumentierung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-20260916/settlement-clock-diagnostic.patch.gz).
 
 
 Der gezielt auf 2 FPS gedrosselte Quelltest besteht auf sauberem, unverändertem
@@ -129,4 +129,4 @@ Bauablauf mit zwölf DE/EN-Darstellungen, Materialrückholung, Schreibfehlern un
 Save/Load besteht auf sauberem, unverändertem Quellstand
 `76b4dfee8e83a1c128d30ddae73ed2b306bed761`.
 
-[Beide unveränderten Prüfberichte, Logs und Quellmanifeste](evidence/integration-20260916/settlement-and-construction-regressions.tar.gz).
+[Beide unveränderten Prüfberichte, Logs und Quellmanifeste](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-20260916/settlement-and-construction-regressions.tar.gz).
