@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 654,
+  "revision": 655,
   "paused": false,
   "intake_since_utc": "2026-12-15T10:07:30.521Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "fix/projektstatus-20261215",
       "basis_sha": "82f822eddcb107b804e42009c8476f9609099241",
-      "head_sha": "05290b9c47cdeef9e01826eb4ed60cd23dd6fac2",
+      "head_sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
       "pr": 340,
-      "checkpoint": "Die Projektpflege #339 ist integriert. Der alte Auslöser der Statusanzeige startet auf öffentlichen Repositories nicht. #340 entfernt ihn und nutzt das bestehende Dashboard als zusätzlichen Abschlussauslöser ohne Berechtigungsänderungen.",
+      "checkpoint": "Der separate main-Lauf nach #339 und der erste Lauf von #340 zeigen denselben schwankenden Bildvergleich. Tatsächlicher Wechsel von sichtbarem Nahgelände auf das Fernmodell zwischen Aufnahmen nachgestellt. Zwei GL-Vergleiche mit passendem Gelände und gleichem Wasserzustand positiv. Grenzwerte und Laufzeitcode unverändert. #340 erneut in CI.",
       "blocker": null,
-      "updated_at": "2026-12-15T10:11:21.180Z",
+      "updated_at": "2026-12-15T10:22:09.425Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,12 +49,12 @@
       "stage_goal": "Automatische PR-Anzeige in #137 aktuell halten.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/340/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736858",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736612",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736742",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736837",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736813",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736812"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657572",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657520",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657534",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657515"
       ],
       "stages": [
         {
@@ -8020,7 +8020,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "82dd6b7dda0a60b80fccdec33af84456e222b934",
+      "tree_sha": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
       "main_sha": "82f822eddcb107b804e42009c8476f9609099241",
       "candidate_tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/340",
@@ -9270,8 +9270,8 @@
         "status_refresh": {
           "status": "waiting_ci",
           "base": "82f822eddcb107b804e42009c8476f9609099241",
-          "head": "05290b9c47cdeef9e01826eb4ed60cd23dd6fac2",
-          "tree": "82dd6b7dda0a60b80fccdec33af84456e222b934",
+          "head": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+          "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
           "pr": 340,
           "branch": "fix/projektstatus-20261215",
           "original_runs": [
@@ -9280,13 +9280,14 @@
           ],
           "checks": [
             "https://github.com/MajorDragonfly/voxelverse/pull/340/checks",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736858",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736612",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736742",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736837",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736813",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49515736812"
-          ]
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657572",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657520",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657534",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657515"
+          ],
+          "first_head": "05290b9c47cdeef9e01826eb4ed60cd23dd6fac2"
         }
       }
     }
@@ -9342,8 +9343,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "cleanup-20261215-7729556413",
-    "last_handoff_at": "2026-12-15T10:11:21.180Z",
-    "updated_at": "2026-12-15T10:11:21.180Z",
+    "last_handoff_at": "2026-12-15T10:22:09.425Z",
+    "updated_at": "2026-12-15T10:22:09.425Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9353,18 +9354,18 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T10:11:21.180Z",
+      "at": "2026-12-15T10:22:09.425Z",
       "task_id": "USER-0007",
       "next_step": "#340 nach vollständiger Prüfung übernehmen. Live-Kommentar in #137 am tatsächlichen main und offenen PRs prüfen, dann Roadmap mit dem M8-Nachweis fortsetzen.",
       "main": "82f822eddcb107b804e42009c8476f9609099241",
       "active_pr": 340,
       "last_merged_pr": 339,
-      "tree": "82dd6b7dda0a60b80fccdec33af84456e222b934",
+      "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
       "status": "waiting_ci",
       "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/340/checks"
     }
   },
-  "updated_at": "2026-12-15T10:11:21.180Z",
+  "updated_at": "2026-12-15T10:22:09.425Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

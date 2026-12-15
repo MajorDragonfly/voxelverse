@@ -1,0 +1,104 @@
+{
+  "at": "2026-12-15T10:22:09.425Z",
+  "head": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+  "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
+  "limit": 0.004,
+  "original_jobs": [
+    {
+      "id": 152439278751,
+      "seed": 15838,
+      "error": 0.004086
+    },
+    {
+      "id": 152441920741,
+      "seed": 23757,
+      "error": 0.004105
+    }
+  ],
+  "local": "Godot 4.6.3, llvmpipe GL Compatibility, 960x540, four warmup frames and four samples. Baseline with LOD observations, two corrected runs.",
+  "cases": {
+    "parity-before": [
+      {
+        "seed": 15838,
+        "ready": null,
+        "draws": [
+          10,
+          4
+        ],
+        "error": 0.00323068466069555,
+        "setup": 605.935,
+        "snapshots": [
+          "LOD_SNAPSHOT far_batches blend=0.86923521367521 proxy=false water=true water_shader=true",
+          "LOD_SNAPSHOT far_cluster blend=1.0 proxy=true water=true water_shader=true"
+        ]
+      },
+      {
+        "seed": 23757,
+        "ready": null,
+        "draws": [
+          11,
+          4
+        ],
+        "error": 0.0031202140321149,
+        "setup": 579.864,
+        "snapshots": [
+          "LOD_SNAPSHOT far_batches blend=0.86520205128205 proxy=false water=true water_shader=true",
+          "LOD_SNAPSHOT far_cluster blend=1.0 proxy=true water=true water_shader=true"
+        ]
+      }
+    ],
+    "parity-after": [
+      {
+        "seed": 15838,
+        "ready": 686,
+        "draws": [
+          7,
+          4
+        ],
+        "error": 0.00148239177358186,
+        "setup": 1151.256,
+        "snapshots": []
+      },
+      {
+        "seed": 23757,
+        "ready": 743,
+        "draws": [
+          8,
+          4
+        ],
+        "error": 0.00173769970951344,
+        "setup": 1246.263,
+        "snapshots": []
+      }
+    ],
+    "parity-final": [
+      {
+        "seed": 15838,
+        "ready": 620,
+        "draws": [
+          7,
+          4
+        ],
+        "error": 0.00148239177358186,
+        "setup": 1104.23,
+        "snapshots": []
+      },
+      {
+        "seed": 23757,
+        "ready": 678,
+        "draws": [
+          8,
+          4
+        ],
+        "error": 0.00173769970951344,
+        "setup": 1195.184,
+        "snapshots": []
+      }
+    ]
+  },
+  "tests": [
+    "environment_production_test",
+    "terrain_transition_test"
+  ],
+  "passed": true
+}
