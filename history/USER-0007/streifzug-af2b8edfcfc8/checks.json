@@ -1,0 +1,279 @@
+{
+  "task": "CREATURE-INSTINCTS-02",
+  "date": "2026-12-15",
+  "tested_source": {
+    "sha": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
+    "tree": "71f9487c17aa6d904ace09d2640c03dd7b7f2539",
+    "local": "e9e2b9c6392ad74a7d3ccc96da1a82ddc2d8b604",
+    "branch": "feature/kreaturen-rudel-20261215"
+  },
+  "base": {
+    "sha": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6",
+    "tree": "fb7108c919da130672f4865c86e13b944aa1721a",
+    "local": "2c32e27cf933b2788612e0471931e943ab5015b5",
+    "branch": "feature/kreaturen-instinkte-20261214"
+  },
+  "pr": "https://github.com/MajorDragonfly/voxelverse/pull/336",
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "environment": "Linux x86_64",
+  "source_sha256": "3a0bfaa69a0c1a0491abf1b4716d9560865fd32a674da006fd3e1b3eae058356",
+  "groups": {
+    "walk": {
+      "results_sha256": "76e8e85adbd62231fcc7000c6c59153979d2bd8808530f955affa99e61a7326f",
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$OUT/walk\" --tests creature_walk_test creature_instincts_test creature_behavior_gameplay_test r32_11_friendship_test wildlife_ai_test wildlife_social_play_test wildlife_vigilance_test creature_expression_test"
+    },
+    "book": {
+      "results_sha256": "bf5886eaef247e89a79907dd2897d48f6a38ece5258255c07601f6688393cb70",
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$OUT/book\" --tests behavior_skill_tree_test skills_localization_test behavior_progression_test development_path_test discovery_journal_test hud_layout_test r32_13_book_test menu_rebinding_test"
+    },
+    "sense": {
+      "results_sha256": "b7a4f5803a34fa145b4af761ec71f0e36b65b9fc9efd1bf0ac3a5bbce5face7f",
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$OUT/sense\" --tests creature_scan_test nest_discovery_test scan_circle_test wildlife_foraging_test wildlife_drinking_test wildlife_hunting_test gameplay_acceptance_test"
+    },
+    "trip": {
+      "results_sha256": "81a14b66d7f5c1e96548e963366c98488736b4c73d8c1cfee61808fc0820b11f",
+      "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-import --skip-main --output \"$OUT/trip\" --tests creature_expedition_world_test"
+    }
+  },
+  "checks": {
+    "creature_walk_test": {
+      "passed": true,
+      "seconds": 5.334,
+      "log_sha256": "89613be90896113bfe3e77367a46486cc5473411c197ee7e66f12815ecb45d55"
+    },
+    "creature_instincts_test": {
+      "passed": true,
+      "seconds": 7.714,
+      "log_sha256": "c27051be54938e8101be6ea49a4cb5aaf8810900a41f06721bfff522d8cb1f4b"
+    },
+    "creature_behavior_gameplay_test": {
+      "passed": true,
+      "seconds": 9.866,
+      "log_sha256": "f5258906f93c5fe3f8cdc8156b09233d6e26964fa1c166e89ff64f20ca5debbd"
+    },
+    "r32_11_friendship_test": {
+      "passed": true,
+      "seconds": 10.572,
+      "log_sha256": "139390220b28ce771b17e27ce158e63cc90e27bafb30145a97eaabd153e6dd0d"
+    },
+    "wildlife_ai_test": {
+      "passed": true,
+      "seconds": 27.044,
+      "log_sha256": "713d174c3ddcff3fc262e816a3c1976eb6ab7ba63942b2694795baf6ed3883aa"
+    },
+    "wildlife_social_play_test": {
+      "passed": true,
+      "seconds": 16.314,
+      "log_sha256": "48d1da1d494c3810f6448162b065ca248f918835521afaf2ee76efadce457c33"
+    },
+    "wildlife_vigilance_test": {
+      "passed": true,
+      "seconds": 20.485,
+      "log_sha256": "bcbe3468c9b5f244bfe04837bd4d2d9a7358bf81faf541c97a43597743f939b4"
+    },
+    "creature_expression_test": {
+      "passed": true,
+      "seconds": 10.936,
+      "log_sha256": "168c62ae0f9007fe8d0c74d4644351a081afbcaee003823e6a963c1428ffab6b"
+    },
+    "behavior_skill_tree_test": {
+      "passed": true,
+      "seconds": 5.736,
+      "log_sha256": "e92711c44676ed82625ecd97309a340a527e4a5888baa78e9d4e8c14d1c80bd9"
+    },
+    "skills_localization_test": {
+      "passed": true,
+      "seconds": 34.483,
+      "log_sha256": "f151b9fc40047602157a57d3d50c7488a65647a57559e0b3f6a38fac9ea235f3"
+    },
+    "behavior_progression_test": {
+      "passed": true,
+      "seconds": 5.271,
+      "log_sha256": "ea0de5d030a571395a9156e050d8a79658c33ee42edde4d7b1e1cfd6f4820d51"
+    },
+    "development_path_test": {
+      "passed": true,
+      "seconds": 7.688,
+      "log_sha256": "a9faf110435ad903d2a0831b7f573119f880ec2fb9520c4e22ddc04ea0fe6801"
+    },
+    "discovery_journal_test": {
+      "passed": true,
+      "seconds": 8.583,
+      "log_sha256": "232303e7e0729f9915dc3d38f7b79dd2f5a1e35456bcf73673cd7966d0237796"
+    },
+    "hud_layout_test": {
+      "passed": true,
+      "seconds": 34.784,
+      "log_sha256": "3b09c49d1ca67c2d5b3c9e17d70f206267e214debb6adcaac8795e0d3830f304"
+    },
+    "r32_13_book_test": {
+      "passed": true,
+      "seconds": 20.421,
+      "log_sha256": "2f54046520fd84806f5c5cdd2276de0f850c4f87428c94fbdb2350f507afff7d"
+    },
+    "menu_rebinding_test": {
+      "passed": true,
+      "seconds": 7.101,
+      "log_sha256": "2959043caa58a1319d9a7b6b0a32ef7ff0e77b7c5ea4a1d80c629fd72238b2b6"
+    },
+    "creature_scan_test": {
+      "passed": true,
+      "seconds": 4.577,
+      "log_sha256": "e789c1be282eeb6817cf8ed9820b58250f967c30090f0ff1ebc535feb2bff127"
+    },
+    "nest_discovery_test": {
+      "passed": true,
+      "seconds": 6.444,
+      "log_sha256": "675da48cabfb22e559273b006e739a9d18d409b09cd08b32063152b367815442"
+    },
+    "scan_circle_test": {
+      "passed": true,
+      "seconds": 46.21,
+      "log_sha256": "b9ea2a42acb8e4bf7d4148002c0533d0d3d107e305aef1b2ae427296416c08f0"
+    },
+    "wildlife_foraging_test": {
+      "passed": true,
+      "seconds": 23.802,
+      "log_sha256": "71fc34a7617d7e2a23ff6685e32d4660181a8e9558bd4df18684b60cb904ec42"
+    },
+    "wildlife_drinking_test": {
+      "passed": true,
+      "seconds": 42.48,
+      "log_sha256": "cf918ce05f1e97b6d68239e457f214e78fe6797ae9f8e212019618ce553a3cb7"
+    },
+    "wildlife_hunting_test": {
+      "passed": true,
+      "seconds": 19.361,
+      "log_sha256": "f8ae52a1b87ca1688d41d3bc8c9bdf229999f0d3d6b850feff05205cda9442fa"
+    },
+    "gameplay_acceptance_test": {
+      "passed": true,
+      "seconds": 3.928,
+      "log_sha256": "04c4234c6f63f485661aeb4d8a68bcefcb290740d39d8ae2c22201235759dba1"
+    },
+    "creature_expedition_world_test": {
+      "passed": true,
+      "seconds": 126.775,
+      "log_sha256": "6d138f8a90ec658db0263b39df5ae95d91c74b7d43247e8108e8de91b1f4ccef"
+    }
+  },
+  "exports": {
+    "pck_sha256_both_targets": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+    "windows_exe_sha256": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+    "linux_binary_sha256": "2c78919325d7f29fa7607287c7c1eeac367ea4c94e7b8b6f5f4c6b20492f73d0",
+    "win_export_log_sha256": "3b4f1df927630ad2ffa7c274bd7e9029e2ceff0187670448fc41061dc4e8e60f",
+    "linux_export_log_sha256": "3b4f1df927630ad2ffa7c274bd7e9029e2ceff0187670448fc41061dc4e8e60f"
+  },
+  "smoke": {
+    "menu": {
+      "probe": "menu",
+      "passed": true,
+      "seconds": 23.43,
+      "code": 0,
+      "marker": "MENU_INPUT_PASSED",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "7e01ac419722e9e20048ed84b54672f2c4eee5bf67559394b54082fee68280bb",
+      "runtime": "Linux release"
+    },
+    "creature": {
+      "probe": "creature",
+      "passed": true,
+      "seconds": 39.62,
+      "code": 0,
+      "marker": "SPHERICAL_CREATURE_PASSED",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "7e85a9e32d5df918ef8e4fe79c7401c47ed0e04f8b69afc340fe92a4192089d2",
+      "runtime": "Linux release"
+    },
+    "behavior_skill_tree_test": {
+      "probe": "behavior_skill_tree_test",
+      "passed": true,
+      "seconds": 5.9,
+      "code": 0,
+      "marker": "PROGRESSION_UI_OK",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "29211db701c1d51fcf6aa24425039db0de27a4ead229c6ea8bd279717ab217de",
+      "runtime": "Godot Linux with Windows PCK"
+    },
+    "creature_scan_test": {
+      "probe": "creature_scan_test",
+      "passed": true,
+      "seconds": 5.27,
+      "code": 0,
+      "marker": "CREATURE_SCAN_PASSED",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "cd2755742711798ea6d3fea6a6372c0ab3b38124bcb7d4932233282805b062ee",
+      "runtime": "Godot Linux with Windows PCK"
+    },
+    "development_path_test": {
+      "probe": "development_path_test",
+      "passed": true,
+      "seconds": 8.32,
+      "code": 0,
+      "marker": "DEVELOPMENT_PATH_OK",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "d08422a37d06f2eec7fba940f49c0bea3d11eb934a26d05d4878c0dfba000d69",
+      "runtime": "Godot Linux with Windows PCK"
+    },
+    "nest_discovery_test": {
+      "probe": "nest_discovery_test",
+      "passed": true,
+      "seconds": 6.31,
+      "code": 0,
+      "marker": "\"passed\":true",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "0e2f881505a59fac5a58d93fe17e7201ee6f35d83a0d57f2922c82bc05ef7ba2",
+      "runtime": "Godot Linux with Windows PCK"
+    },
+    "creature_walk_test": {
+      "probe": "creature_walk_test",
+      "passed": true,
+      "seconds": 4.38,
+      "code": 0,
+      "marker": "CREATURE_WALK_OK",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "b0a12fbf7c0686864aa6a30884827d2465dcd677a1ca832d2c9bdb0c11c7a9dd",
+      "runtime": "Godot Linux with Windows PCK"
+    },
+    "export_runtime_probe": {
+      "probe": "export_runtime_probe",
+      "passed": true,
+      "seconds": 12.27,
+      "code": 0,
+      "marker": "EXPORTED_RUNTIME_PROBE",
+      "pack_sha256": "4e30b8ec037dead06c144f78243085ba04b7769f383b51f6d9cda78c614e8bc3",
+      "log_sha256": "c838f6dba8db04019a3534313564e932c77e27bb3d828642d6c4bc7ae9189604",
+      "runtime": "Godot Linux with Windows PCK"
+    }
+  },
+  "graphics": {
+    "resolution": "1440x810",
+    "renderer": "OpenGL Compatibility, Mesa llvmpipe, Xvfb, dummy audio",
+    "log_sha256": "9151becbf4a354bb3a74356e872c19bfb9f24ff743cb13d05a6b10061b68bd6a",
+    "png_sha256": {
+      "english.png": "ac079aa275bff28ae79583d45e7980ac40fad3c2e30c9adc6d7b2b333c7d8b71",
+      "schritt.png": "da0c5c8f0df21cb4cdfb68d89521f59e82d07a6580490fdd592aa6c831b06587",
+      "streifzug.png": "a863e2af071cba3278270b4e91e7824339d953d7eac05237f267c9431d758612",
+      "unterwegs.png": "e05b1650e49024f520120d83d0402c6e613e4e5f7dfa8c2d3516e72a316108b8",
+      "weg0.png": "3fa648e77d6de9f4e191979c6b02ca35a840456a7b3092d947a98bbb6d756ae0",
+      "weg1.png": "342e7308995ffd80bf39ee6ac7317ef2e5b27f73fab851ddcf9ee1a15bfd0430",
+      "weg2.png": "dc2ea0c5dc40d2161570c3c8b2bc9da7158db30d13248f9b9907feb0b7e89e6f",
+      "ziel.png": "9f7fade187ff5af90dc5f4f288c690176197218a0760da60089d1e231338cb3f"
+    },
+    "markers": [
+      "BUILD e9e2b9c6392ad74a7d3ccc96da1a82ddc2d8b604",
+      "\"completed\": true",
+      "OPEN { \"ok\": true",
+      "NOSE { \"ok\": true",
+      "INVITE true ally wander",
+      "GOAL {",
+      "WALK 2",
+      "berry_bush",
+      "JOINED true",
+      "HOME true",
+      "SPHERICAL_CREATURE_PASSED"
+    ],
+    "method": "Instrumented spherical campaign. Staged proximity, advanced cooldowns and awarded scan progress via game systems. Befriended a live creature, learned Offenheit and Witterung, sent Shift+H through input, pinned Feldkunde, checked map and HUD, moved, triggered berry cue and sent friend home. No real-time performance measurement."
+  },
+  "limits": "Selected tests only. No native Windows run, Forward+ device, sound, complete integrated campaign or frame-time acceptance."
+}
