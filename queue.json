@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 650,
+  "revision": 651,
   "paused": false,
   "intake_since_utc": "2026-12-15T09:08:43.006Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 339,
       "checkpoint": "PR #339 ist veröffentlicht. 6.593 Altdateien sind durch den vollständigen Git-Stand 6d7a6c38 gesichert. 213 Eingaben unverändert, 204 bestehende Links umgestellt, neun Verbraucher am Archivstand erfolgreich geprüft. Die gemeinsamen Prüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-15T09:24:02.661Z",
+      "updated_at": "2026-12-15T09:27:02.512Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -9215,7 +9215,15 @@
         "archived_files": 6593,
         "archived_bytes": 823744450,
         "retained_files": 213,
-        "rewritten_links": 204
+        "rewritten_links": 204,
+        "prs_archived": [
+          274,
+          276,
+          278,
+          279
+        ],
+        "ticket_snapshot": "history/USER-0007/cleanup-20261215/issues-before.json",
+        "checkpoint": "Vier reine Diagnoseentwürfe archiviert. Originalzweige und Prüfergebnisse bleiben erhalten. Offene Abnahme in #166 und #203 zusammenführen, einzelne technische Befunde offen lassen."
       }
     }
   ],
@@ -9270,8 +9278,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "cleanup-20261215-7729556413",
-    "last_handoff_at": "2026-12-15T09:24:02.661Z",
-    "updated_at": "2026-12-15T09:24:02.661Z",
+    "last_handoff_at": "2026-12-15T09:27:02.512Z",
+    "updated_at": "2026-12-15T09:27:02.512Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9281,7 +9289,7 @@
       "received": 1
     },
     "handoff": {
-      "at": "2026-12-15T09:24:02.661Z",
+      "at": "2026-12-15T09:27:02.512Z",
       "task_id": "USER-0007",
       "next_step": "Offene Abnahmen und Einzelaufträge im GitHub-Bestand abgleichen. #339 auf demselben Tree nach allen Integrationsprüfungen übernehmen. #286 nach Übernahme der ergänzten Übersicht schließen.",
       "main": "6d7a6c38317485618b44f54df3478e04e7210da1",
@@ -9292,7 +9300,7 @@
       "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/339/checks"
     }
   },
-  "updated_at": "2026-12-15T09:24:02.661Z",
+  "updated_at": "2026-12-15T09:27:02.512Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
