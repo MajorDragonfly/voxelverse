@@ -1,0 +1,333 @@
+{
+  "scope": "INT-322-336",
+  "basis": "33d14ea0a42d06595612049634614a102e4e45a2",
+  "head": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+  "merge": "fb72f1ad0b66a8b8d57d9b063fa58347c763d54c",
+  "tree": "6b36fb0b6403a65f774e0c439fc1aecd579b35a4",
+  "inputs": [
+    {
+      "pr": 322,
+      "head": "8ca27d4237048c6a1b78c3193060cb360e4470e4"
+    },
+    {
+      "pr": 323,
+      "head": "ee1e422cdad736d6580888e5f150f26094b8744a"
+    },
+    {
+      "pr": 324,
+      "head": "e37d5a049f1281ff30c778a48cc21f34cecaa151"
+    },
+    {
+      "pr": 325,
+      "head": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc"
+    },
+    {
+      "pr": 326,
+      "head": "2ef6ef761baafff6e52af374b4a29e29a7893872"
+    },
+    {
+      "pr": 327,
+      "head": "526095f93c8e6849f29d10179533b43e1201ffcd"
+    },
+    {
+      "pr": 328,
+      "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4"
+    },
+    {
+      "pr": 329,
+      "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf"
+    },
+    {
+      "pr": 330,
+      "head": "cc150648a7ee8e762ab10f083f15528ab2f89a3f"
+    },
+    {
+      "pr": 331,
+      "head": "a817e29a100082211adaba31ef918dc01221dcaf"
+    },
+    {
+      "pr": 332,
+      "head": "dae0cd847c9098a992e4ea30f106536633e74575"
+    },
+    {
+      "pr": 333,
+      "head": "b6541eaf232f405ae411d3ca60eef2dee0593e91"
+    },
+    {
+      "pr": 334,
+      "head": "7d43a9b255bd813def66eebdb1f83cad8fb36c34"
+    },
+    {
+      "pr": 335,
+      "head": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6"
+    },
+    {
+      "pr": 336,
+      "head": "af2b8edfcfc80cfac9eb64b3aae89996482219a7"
+    }
+  ],
+  "comparison": "Isolated delay 4000 ms in TerrainBuildJob.run on a separate copy only. Before: 6000 frames, 3660 ms incl fixture, terrain=false, phase=0. After: the same simulated delay with the corrected diagnostic. Does not identify exact worker in original GitHub failure.",
+  "commands": [
+    "tools/validate_godot.py --tests r32_19_resident_ui_test river_council_world_test --skip-main",
+    "tools/validate_godot.py --tests environment_production_test --skip-import --skip-main",
+    "tools/profile_environment.py --renderer gl_compatibility --size 960 540 --frames 4 --warmup 4 --fast-setup --cases cluster --seeds 23757 15838"
+  ],
+  "evidence": {
+    "market-before": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "passed": true,
+      "selected": [
+        "r32_19_resident_ui_test",
+        "river_council_world_test"
+      ],
+      "source": {
+        "commit": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
+        "tree": "71f9487c17aa6d904ace09d2640c03dd7b7f2539",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "3a0bfaa69a0c1a0491abf1b4716d9560865fd32a674da006fd3e1b3eae058356"
+      },
+      "checks": [
+        {
+          "name": "source_contracts",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.165,
+          "log_sha256": "785da66b06787bcf1d3f9e8b8c9e9d2d572dd4acbafb870473eb8e89c9f93a61"
+        },
+        {
+          "name": "import",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 11.917,
+          "log_sha256": "b12aecd1381a4cb8f001f8b7bc64209744e6d51998b06cb9a0be0898ba51a6e7"
+        },
+        {
+          "name": "art_sources",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 5.644,
+          "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80"
+        },
+        {
+          "name": "r32_19_resident_ui_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 39.896,
+          "log_sha256": "6eb1c3ec2399390f99a4e3d3bbb5600b7a3e48d17cd527b49a67e8a7c669f682"
+        },
+        {
+          "name": "river_council_world_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 83.384,
+          "log_sha256": "b4a60d3122967759b2a1a13f338c240777ada686450cd50a63b1916192e69bf2"
+        },
+        {
+          "name": "source_integrity",
+          "passed": true
+        }
+      ]
+    },
+    "env-final": {
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "passed": true,
+      "selected": [
+        "environment_production_test"
+      ],
+      "source": {
+        "commit": "763f4c835b7804aa597805469ffb675b418c2646",
+        "tree": "6b36fb0b6403a65f774e0c439fc1aecd579b35a4",
+        "tracked_worktree_dirty": false,
+        "source_sha256": "f376c42794999c181c92988473ca6be57116cc22e70e54980893b2f44a5a8669"
+      },
+      "checks": [
+        {
+          "name": "source_contracts",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 0.215,
+          "log_sha256": "785da66b06787bcf1d3f9e8b8c9e9d2d572dd4acbafb870473eb8e89c9f93a61"
+        },
+        {
+          "name": "environment_production_test",
+          "passed": true,
+          "exit_code": 0,
+          "seconds": 4.889,
+          "log_sha256": "d1a6d625c2c032dd73ba4eb037c4ac383f616cf1bc24b24aa2cd089b85eae425"
+        },
+        {
+          "name": "source_integrity",
+          "passed": true
+        }
+      ]
+    },
+    "probe-before4/cluster_23757/capture.json": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "failures": [
+        "Cluster fixture did not finish."
+      ],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": false,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "seed": 23757,
+      "software_renderer": true,
+      "target_hardware_acceptance": false,
+      "hashes": {
+        "engine.log": "5a5125a765c1522e2d3b097d4f4442ce4c6350f03650cc22b1c8d60d82a95e78",
+        "capture.json": "43426017676b89d7525447e7e25e56abfd9076868d93d3fd1692d4bc60634f30"
+      },
+      "samples": []
+    },
+    "probe-final4/cluster_23757/capture.json": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "cluster_setup": {
+        "complete": true,
+        "frames": 2469,
+        "phase": 3,
+        "published": 13,
+        "terrain_ready": true
+      },
+      "failures": [],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "seed": 23757,
+      "setup_limit_seconds": 360,
+      "setup_ms": 4579.05,
+      "software_renderer": true,
+      "target_hardware_acceptance": false,
+      "hashes": {
+        "far_batches.png": "7a67942628ef9378855acea0354fba37d601fce5aa29fdcd649fe488593d5f53",
+        "far_cluster.png": "fa68b89b17935ac64966e7515193f38ce4a9591e846f0a31ed4be81b65ac79ad",
+        "engine.log": "943c3daccfa04d49e9ddee21ab2e8fa5c65ce0bd8441d3f6eb15d46379972c84",
+        "capture.json": "fe95a7abd1de289b753e6abdc3e51b8eae8464f48b7c0a70e7480e9875df1109"
+      },
+      "samples": [
+        {
+          "name": "far_batches",
+          "draw_calls": 11,
+          "mean_rgb_error": null,
+          "instances": 130,
+          "cluster_ready": false
+        },
+        {
+          "name": "far_cluster",
+          "draw_calls": 4,
+          "mean_rgb_error": 0.00319522865730654,
+          "instances": 130,
+          "cluster_ready": true
+        }
+      ]
+    },
+    "cluster-final/cluster_15838/capture.json": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "cluster_setup": {
+        "complete": true,
+        "frames": 276,
+        "phase": 3,
+        "published": 12,
+        "terrain_ready": true
+      },
+      "failures": [],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "seed": 15838,
+      "setup_limit_seconds": 360,
+      "setup_ms": 508.968,
+      "software_renderer": true,
+      "target_hardware_acceptance": false,
+      "hashes": {
+        "far_batches.png": "d8d105f75410728ebc095d18309b944cb5b1d9babb8a0190c86336e6ac57aa24",
+        "far_cluster.png": "9c0321a248519b62dae7833fce18fd6148466e52ea56c32d9d73fe4753ffafae",
+        "engine.log": "8ad5a90b807be84df0f246f4b704999d8b5427008f67006e87872c4bff582cda",
+        "capture.json": "2d7ce0bb3115fd87b4aee652e6199365f34166110117b04123cb9b20be71fc0e"
+      },
+      "samples": [
+        {
+          "name": "far_batches",
+          "draw_calls": 10,
+          "mean_rgb_error": null,
+          "instances": 80,
+          "cluster_ready": false
+        },
+        {
+          "name": "far_cluster",
+          "draw_calls": 4,
+          "mean_rgb_error": 0.0028018513475349,
+          "instances": 80,
+          "cluster_ready": true
+        }
+      ]
+    },
+    "cluster-final/cluster_23757/capture.json": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "adapter_api": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+      "case": "cluster",
+      "cluster_setup": {
+        "complete": true,
+        "frames": 319,
+        "phase": 3,
+        "published": 13,
+        "terrain_ready": true
+      },
+      "failures": [],
+      "fast_setup": true,
+      "godot": "4.6.3-stable (official)",
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "resolution": [
+        960,
+        540
+      ],
+      "seed": 23757,
+      "setup_limit_seconds": 360,
+      "setup_ms": 588.989,
+      "software_renderer": true,
+      "target_hardware_acceptance": false,
+      "hashes": {
+        "far_batches.png": "4c77b4de35adf69bcb5478783db565a89efae82af6d82ebbc0c237a583b3ba2f",
+        "far_cluster.png": "d9d074ac012b71e36b0af959497108b1d5d159d44580d340413780516c20dd40",
+        "engine.log": "199b1c3a8dcb0a6c7ab8f5d46214a46b3dc05d90cac8558aa9367af772f321aa",
+        "capture.json": "e74c59140e14a2b7fc3d10f554daf2a0c4dbfed909c85a0e0b0dc606474dbf67"
+      },
+      "samples": [
+        {
+          "name": "far_batches",
+          "draw_calls": 11,
+          "mean_rgb_error": null,
+          "instances": 130,
+          "cluster_ready": false
+        },
+        {
+          "name": "far_cluster",
+          "draw_calls": 4,
+          "mean_rgb_error": 0.00290910443395465,
+          "instances": 130,
+          "cluster_ready": true
+        }
+      ]
+    }
+  }
+}

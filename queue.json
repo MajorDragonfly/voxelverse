@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 644,
+  "revision": 645,
   "paused": false,
   "intake_since_utc": "2026-12-15T07:17:36.154Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "integration/gesamt-20261215",
       "basis_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
-      "head_sha": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
-      "pr": null,
-      "checkpoint": "Auftrag aus #137. Alle 15 PR-Köpfe und main 33d14ea0 sind echte Vorfahren oder identisch mit af2b8edf. Gemeinsame Basis für Integration. #336 Godot, Desktop und Dashboard erfolgreich, Environment GL cluster/23757 unvollständig.",
+      "head_sha": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+      "pr": 337,
+      "checkpoint": "PR #337 enthält alle 15 geprüften PR-Köpfe. Mergetree und lokaler Prüftree 6b36fb0b identisch. Bewohnerdetails und Händlerpfad auf af2b8edf erfolgreich. Einzige Änderung gegenüber #336 ist das entkoppelte Warten auf Gelände und Vegetation im Grafikvergleich. Beide GL-Bildpaare, Produktionsprüfung und verzögerte Kontrollprobe bestanden. 330 Quelltests laut Plan, vollständige CI läuft.",
       "blocker": null,
-      "updated_at": "2026-12-15T07:18:43.169Z",
+      "updated_at": "2026-12-15T07:25:07.856Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,17 +48,11 @@
       "milestone": "M7–M8 / Bauwerkstatt und Epochenpfad",
       "stage_goal": "Alle 15 Pakete #322–336 gemeinsam prüfen und integrieren.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417736",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417143",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417240",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417940",
-        "https://github.com/MajorDragonfly/voxelverse/pull/321",
-        "https://github.com/MajorDragonfly/voxelverse/commit/33d14ea0a42d06595612049634614a102e4e45a2",
-        "https://github.com/MajorDragonfly/voxelverse/pull/322",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081713",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081703",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081012",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49319081846"
+        "https://github.com/MajorDragonfly/voxelverse/pull/337",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632394",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632653",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632586",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632592"
       ],
       "stages": [
         {
@@ -1897,7 +1891,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Cluster, Händlerpfad und unabhängige Reviewbefunde prüfen und beheben, alle Pflichtprüfungen für den gemeinsamen Tree belegen und freigegebenen Stand nach main übernehmen.",
+      "next_step": "PR #337 als gemeinsame Integration #322 bis #336 auf f761291c prüfen. Bei Fehlern Ursache beheben, andernfalls vier offizielle Prüfungen, vollständige Suite, keine offenen Reviews, aktuellen Head und Basis bestätigen. Als Merge-Commit übernehmen und main sowie alle Vorfahren verifizieren. Ältere Reihenfolge durch gemeinsamen Merge mit allen 15 Vorfahren erfüllt. Ziel-PC offen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -5708,36 +5702,28 @@
       "merge_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
       "current_official_runs": [
         {
-          "name": "Godot validation",
-          "id": 49278417736,
-          "head_sha": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
-          "status": "pending",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417736"
-        },
-        {
-          "name": "Desktop export validation",
-          "id": 49278417143,
-          "head_sha": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417143"
-        },
-        {
           "name": "Project dashboard",
-          "id": 49278417240,
-          "head_sha": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417240"
+          "id": 49487632394,
+          "status": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632394"
+        },
+        {
+          "name": "Godot validation",
+          "id": 49487632653,
+          "status": "queued",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632653"
         },
         {
           "name": "Environment render validation",
-          "id": 49278417940,
-          "head_sha": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
+          "id": 49487632586,
           "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49278417940"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632586"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 49487632592,
+          "status": "queued",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632592"
         }
       ],
       "ci_failure_history": [
@@ -8973,7 +8959,102 @@
         "base": "33d14ea0a42d06595612049634614a102e4e45a2",
         "candidate": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
         "previous_queue_pr": 322,
-        "acceptance": "15 verifizierte PR-Köpfe im gemeinsamen Commit, keine offenen Reviewblocker, vier Pflichtprüfungen und vollständige Integration. Ziel-PC getrennt."
+        "acceptance": "15 verifizierte PR-Köpfe im gemeinsamen Commit, keine offenen Reviewblocker, vier Pflichtprüfungen und vollständige Integration. Ziel-PC getrennt.",
+        "status": "waiting_ci",
+        "ancestors": [
+          {
+            "pr": 322,
+            "head": "8ca27d4237048c6a1b78c3193060cb360e4470e4"
+          },
+          {
+            "pr": 323,
+            "head": "ee1e422cdad736d6580888e5f150f26094b8744a"
+          },
+          {
+            "pr": 324,
+            "head": "e37d5a049f1281ff30c778a48cc21f34cecaa151"
+          },
+          {
+            "pr": 325,
+            "head": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc"
+          },
+          {
+            "pr": 326,
+            "head": "2ef6ef761baafff6e52af374b4a29e29a7893872"
+          },
+          {
+            "pr": 327,
+            "head": "526095f93c8e6849f29d10179533b43e1201ffcd"
+          },
+          {
+            "pr": 328,
+            "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4"
+          },
+          {
+            "pr": 329,
+            "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf"
+          },
+          {
+            "pr": 330,
+            "head": "cc150648a7ee8e762ab10f083f15528ab2f89a3f"
+          },
+          {
+            "pr": 331,
+            "head": "a817e29a100082211adaba31ef918dc01221dcaf"
+          },
+          {
+            "pr": 332,
+            "head": "dae0cd847c9098a992e4ea30f106536633e74575"
+          },
+          {
+            "pr": 333,
+            "head": "b6541eaf232f405ae411d3ca60eef2dee0593e91"
+          },
+          {
+            "pr": 334,
+            "head": "7d43a9b255bd813def66eebdb1f83cad8fb36c34"
+          },
+          {
+            "pr": 335,
+            "head": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6"
+          },
+          {
+            "pr": 336,
+            "head": "af2b8edfcfc80cfac9eb64b3aae89996482219a7"
+          }
+        ],
+        "head": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+        "tree": "6b36fb0b6403a65f774e0c439fc1aecd579b35a4",
+        "pr": 337,
+        "merge_test": "fb72f1ad0b66a8b8d57d9b063fa58347c763d54c",
+        "evidence_path": "history/USER-0007/int-322-336-f761291c3c6a/focused.json",
+        "official_runs": [
+          {
+            "name": "Project dashboard",
+            "id": 49487632394,
+            "status": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632394"
+          },
+          {
+            "name": "Godot validation",
+            "id": 49487632653,
+            "status": "queued",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632653"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 49487632586,
+            "status": "queued",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632586"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 49487632592,
+            "status": "queued",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632592"
+          }
+        ],
+        "observed_at": "2026-12-15T07:25:07.856Z"
       }
     }
   ],
@@ -9025,11 +9106,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "integration-322-336-20261215-7726966161",
     "last_handoff_at": "2026-12-15T06:07:34.531Z",
-    "updated_at": "2026-12-15T07:18:43.169Z",
+    "updated_at": "2026-12-15T07:25:07.856Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9039,405 +9120,16 @@
       "received": 2
     },
     "handoff": {
-      "at": "2026-12-15T06:07:34.531Z",
+      "at": "2026-12-15T07:25:07.856Z",
       "task_id": "USER-0007",
-      "next_step": "PR #322 Head 8ca27d42 weiter übernehmen. Bei vollständig erfolgreichen aktuellen Pflichtläufen und leeren Reviews exakt diesen Head mergen und main verifizieren. Bei Fehlern Originaljob sichern und Ursache beheben. Danach #323 vom Head ee1e422c konfliktfrei mit #322 8ca27d42 auf erwarteten Tree df938eff aktualisieren und frisch prüfen. Zusätzlich CREATURE-LIFE-01, PR #330 auf cc150648 erhalten. PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren. Zusätzlich CREATURE-STUDIO-02, PR #331 auf a817e29a erhalten. PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren. PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen. RUN-14-STREAM #333 nach #322 bis #332 auf dem dann aktuellen main prüfen. Vier Pflichtprüfungen, vollständige Tests auf dem Merge-Tree und Reviews abwarten. Reale Windows-Bildausgabe auf längerer Laufstrecke und Rückweg messen. Vereinzelte Ausreißer weiter beobachten. CREATURE-INSTINCTS-02 #336 nach #322 bis #335 integrieren. #335 auf 3ce5b7dd mit korrigierter Altspielstandprüfung berücksichtigen. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Umschalt + H, Witterung, Rufspiel und Kampftiming sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen. Offene Start- und Laufzeitspitzen von #334 gesondert untersuchen.",
+      "next_step": "PR #337 als gemeinsame Integration #322 bis #336 auf f761291c prüfen. Bei Fehlern Ursache beheben, andernfalls vier offizielle Prüfungen, vollständige Suite, keine offenen Reviews, aktuellen Head und Basis bestätigen. Als Merge-Commit übernehmen und main sowie alle Vorfahren verifizieren. Ältere Reihenfolge durch gemeinsamen Merge mit allen 15 Vorfahren erfüllt. Ziel-PC offen.",
       "main": "33d14ea0a42d06595612049634614a102e4e45a2",
-      "active_pr": {
-        "pr": 322,
-        "head": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
-        "tree": "c1e338957fc64ebc03903d05242afa176985889a",
-        "base": "33d14ea0a42d06595612049634614a102e4e45a2",
-        "ci": {
-          "total": 15,
-          "success": 6,
-          "failures": []
-        }
-      },
-      "prepared_next": {
-        "pr": 323,
-        "head": "ee1e422cdad736d6580888e5f150f26094b8744a",
-        "merge_parent": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
-        "tree": "df938eff59b269af25627787204fb7c4ae9c784e",
-        "tested": false,
-        "remote_updated": false
-      },
-      "forward_plus_329": {
-        "run": 49278417386,
-        "job": 151614590336,
-        "status": "timeout at publication-far-start after 360s",
-        "gl_success": true
-      },
-      "creature_life": {
-        "id": "CREATURE-LIFE-01",
-        "branch": "feature/kreaturen-wachsamkeit-20261214",
-        "head": "cc150648a7ee8e762ab10f083f15528ab2f89a3f",
-        "tree": "91b254e275e85eed72243311a721714d5741df35",
-        "pr": 330,
-        "status": "waiting_ci",
-        "next_step": "PR #330 auf aktuellem main mit allen vier Pflichtprüfungen, vollständiger Validierung und Reviews kontrollieren. Bei veränderter Basis erneut auf dem tatsächlichen Integrationstree prüfen. Mit der laufenden Folge #322–329 abstimmen, insbesondere Katalog und wildlife_brain.gd erhalten. Erst unter den geltenden Mergebedingungen integrieren und main verifizieren."
-      },
-      "creature_studio": {
-        "id": "CREATURE-STUDIO-02",
-        "branch": "feature/kreaturenbau-direkt-20261214",
-        "head": "a817e29a100082211adaba31ef918dc01221dcaf",
-        "tree": "021280b4e8c10454b17eecc4dbbd0c77681e6951",
-        "pr": 331,
-        "status": "waiting_ci",
-        "next_step": "PR #331 am dann aktuellen main prüfen. #322–330 berücksichtigen, besonders Körperoberfläche, Teile und Preview aus #325, Lokalisierung und Kreaturenphase #330. Vor Übernahme alle vier Pflichtprüfungen am gültigen Merge-Stand, vollständige Tests und Reviews kontrollieren. Nach Basisänderung erneut prüfen, nur freigegebenen Head übernehmen und main verifizieren."
-      },
-      "playtest_creature": {
-        "id": "PLAY-14-KREATUR",
-        "source_comment_id": 7709222587,
-        "source_index": 0,
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7709222587",
-        "goal": "Lars’ Windows-Playtest bis #331 überarbeiten. Nester von Steinen freihalten, Vegetation weiter und ohne Hochpoppen anzeigen, Beerenbüsche erkennbar und durchlässig gestalten. Blickkontakt bei Nähe und Gruß, deutsche Rückmeldungen unten, flüssiger Gang, Reaktionen auf Biss, Anfreunden und Beerenessen mit Ton. Werkstatt an Menü und Buch angleichen, Farbe und Fell an einem Ort bündeln, Achsen erhalten. Ladefuchs durchgehend bewegen.",
-        "acceptance": "Gelände und alte Nester prüfen, Sichtweite und Detailübergang bei Bewegung, sammelbare passierbare Beeren, Blickrichtung und Aktionsanimationen beider Seiten, Futterfehler und Kampfmeldungen unten auf Deutsch, einheitliche übersichtliche Werkstatt, bewegter Fuchs während der Ladephasen. Änderungen gemeinsam testen.",
-        "branch": "feature/spieltest-kreaturen-20261214",
-        "basis_sha": "fcf0569c1bd0de69d761373c64b6ff6bf73c4fe1",
-        "basis_tree": "569f5932fe5e7dd79075dc9ed462e042e438a931",
-        "status": "waiting_ci",
-        "updated_at": "2026-12-14T18:47:10.629Z",
-        "head_sha": "dae0cd847c9098a992e4ea30f106536633e74575",
-        "tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
-        "remote_basis": "21fc5786bdc0c6322e5e37a0647c245176fbefd1",
-        "checkpoint": "25 gezielte Prüfungen am sauberen Tree 194cca97 bestanden. Danach nur die neue Probe korrigiert, beide Plattformen exportiert und alle 8 Prüfungen mit identischer PCK bestanden, einschließlich Neustart und erstmaligem Hintergrundaufbau. 7 Werkstattaufnahmen und grafischer Start mit 737 verschiedenen Fuchsphasen während des Geländeladens. Einzelne Pausen beim Szenen- und ersten 3D-Bildwechsel unter Mesa llvmpipe bleiben. Windows selbst nicht geprüft. ZIP und Bildvergleich bereitgestellt.",
-        "local_sha": "fc7d4d065d91056e110e004619ca4d0b06092a31",
-        "proof_file": "history/USER-0007/playtest-dae0cd84/checks.json",
-        "pr": 332,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/332",
-        "next_step": "PLAY-14-KREATUR #332 nach #322 bis #331 integrieren. Gemeinsamen Merge-Tree, alle vier Pflichtprüfungen, vollständige Tests und Reviews zuerst prüfen. Windows-Spieltest für Gang, Erstbild, Ton, Fahrt über Wiesen und alte Nester offen.",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/pull/332",
-          "https://github.com/MajorDragonfly/voxelverse/blob/16b964f93e51047076ee2e352033d450c613b594/history/USER-0007/playtest-dae0cd84/checks.json",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364138279",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137736",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137778",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137767",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137581",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49364137529"
-        ],
-        "windows_zip_sha256": "7f09e587b9119aa99b92034532018490ba8828a60b39302c8a09433dcb2b521f",
-        "pack_sha256": "d9de8a9390658d61f044da4f0e8fc341ca005aa3b2781dfe87ed8ffec1cb26a3",
-        "checks_observed_at": "2026-12-14T18:47:10.629Z"
-      },
-      "stream_run": {
-        "id": "RUN-14-STREAM",
-        "source_comment_id": 7710714750,
-        "source_index": 0,
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7710714750",
-        "goal": "Ruckler beim Geradeauslaufen und Nachladen auf dem #332-Stand untersuchen und beseitigen. Bei Bedarf Lasten umstrukturieren.",
-        "acceptance": "Vergleichbare echte Wegstrecken, Framezeiten und Wartephasen belegen, Sichtweite und Kollisionen erhalten, Spielabläufe und Export prüfen. Windows-Abnahme getrennt.",
-        "branch": "feature/laufstrecke-streaming-20261214",
-        "basis_sha": "fc7d4d065d91056e110e004619ca4d0b06092a31",
-        "basis_tree": "8778d32f01297cc26d6c340b6a7310a01ffe22ce",
-        "remote_basis": "dae0cd847c9098a992e4ea30f106536633e74575",
-        "status": "waiting_ci",
-        "updated_at": "2026-12-14T19:42:29.828Z",
-        "head_sha": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
-        "tree": "3ce6769b2b13deab46b310436bf04eeba31456ad",
-        "local_sha": "983cae035f64ac400558cc0702437562f6772ee2",
-        "checkpoint": "PR #333, 23 gezielte Godot-Tests und acht Paketprüfungen erfolgreich, 72 gleiche Geometrieproben. Je dreimal 150 m, p99 27.11 → 20.96 ms, über 25 ms 95 → 36. Separater 400-m-Lauf ohne Bodenwartezeit. Routenmessung nach Diagnosekorrektur geprüft. Headless, keine Windows-Abnahme. Win64-Archiv erstellt.",
-        "pr": 333,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/333",
-        "proof_path": "history/USER-0007/stream-b6541eaf232f/checks.json",
-        "next_step": "RUN-14-STREAM #333 nach #322 bis #332 auf dem dann aktuellen main prüfen. Vier Pflichtprüfungen, vollständige Tests auf dem Merge-Tree und Reviews abwarten. Reale Windows-Bildausgabe auf längerer Laufstrecke und Rückweg messen. Vereinzelte Ausreißer weiter beobachten.",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/pull/333",
-          "https://github.com/MajorDragonfly/voxelverse/blob/eb905d329ab5dd716ec92d254173218ba0e93a15/history/USER-0007/stream-b6541eaf232f/checks.json",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49375034708",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49375034842",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49375035188",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49375034779",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49375034674",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49375034836"
-        ],
-        "artifact": {
-          "filename": "Voxelverse-2026-12-14-Streaming-Win64.zip",
-          "bytes": 46451352,
-          "sha256": "d28d0900ef29e66140fcf92c0b7efdfd8fb6cd36cbf41e382903c4afae16e28c",
-          "entries": 5,
-          "crc": "passed"
-        },
-        "ci_checked_at": "2026-12-14T19:42:29.828Z",
-        "diagnostic_route_steps": "GitHub 49375035188 Job 151957897596 Schritt 6 bestanden. Weitere Prüfungen getrennt auswerten.",
-        "ci_passed": 10,
-        "ci_seen": 35
-      },
-      "frame_run": {
-        "id": "RUN-14-FRAMES",
-        "parent": "RUN-14-STREAM",
-        "source_comment_id": 7710714750,
-        "source_index": 0,
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7710714750",
-        "goal": "Fortsetzung derselben Laufstrecke. Lange Einzelbilder lokalisieren und verringern.",
-        "acceptance": "Vergleich zu #333 mit gleichem Spielstand, Messung einschließlich Spitzen >50 ms. Spielwelt, Sichtweiten und Spielstände bewahren. Windows-Ergebnis separat prüfen.",
-        "branch": "feature/laufstrecke-bildzeiten-20261214",
-        "basis_sha": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
-        "remote_basis": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
-        "basis_tree": "3ce6769b2b13deab46b310436bf04eeba31456ad",
-        "status": "waiting_ci",
-        "updated_at": "2026-12-14T21:25:47.672Z",
-        "head_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
-        "tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
-        "local_sha": "372335f0962800bc9338c8741a620e85cc942d82",
-        "checkpoint": "RUN-14-PACING auf 7d43a9b2 · 20 gezielte Godot-Tests und acht Exportprüfungen bestanden. INT30 mit beiden Renderern lokal und auf GitHub grün. Linux-Export beim ersten parallelen Start der Kreaturenphase einmal SIGSEGV. Ein Einzel- und zwei gleichzeitige Folgestarts erfolgreich. Linux ohne Grafikausgabe mit den Windows-Spielpaketen 3 × 150 m je Stand. Terrainarbeit über 25 ms 25 → 8, insgesamt 48 → 25, über 50 ms insgesamt 4 → 6, keine Wartebilder auf Boden. Auch über 400 m kein Warten auf Boden, drei von 7.245 nahen Vegetationsabfragen bei 33,6 bis 38 m noch offen, keine innerhalb von 25 m. 32/35 Workflows grün bei Übergabe.",
-        "pr": 334,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/334",
-        "next_step": "RUN-14-PACING #334 nach #322 bis #333 integrieren. Gemeinsamen Stand, vollständige Tests auf dem neuen Merge-Baum, alle vier Pflichtprüfungen und Reviews prüfen. Linux-Exportstart unter Last (ein SIGSEGV, drei Starts grün) und Spitzen ohne markierte Terrainarbeit untersuchen. Windows-Spieltest mit Hin- und Rückweg auf dem Zielgerät offen.",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/pull/334",
-          "https://github.com/MajorDragonfly/voxelverse/blob/6585c628b6c6a3a044da360f374f5cb770346cbf/history/USER-0007/pacing-7d43a9b255bd/checks.json",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197937",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197679",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197693",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197738",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197967",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392198250",
-          "https://github.com/MajorDragonfly/voxelverse/blob/3033f847830ec16cf52a68af7e3fb7c706902d94/history/USER-0007/frames-cc0ed849b952/checks.json",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113411",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113397",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113688",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113668",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113914",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384114092",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113445"
-        ],
-        "followup": {
-          "id": "RUN-14-PACING",
-          "source_comment_id": 7710714750,
-          "basis_sha": "cc0ed849b952f35b3e91c74b8b909233f09dbc1d",
-          "basis_tree": "19d5978151e398b4c2c4505270f971dca7f903f2",
-          "branch": "feature/laufstrecke-bildzeiten-20261214",
-          "goal": "Verbleibende Aussetzer beim Durchlaufen der Kugelkampagne weiter verringern. Fehlgeschlagenen Lauf der Forward+-Szenenkollision eingrenzen und die betroffenen Laufzeitsysteme optimieren.",
-          "acceptance": "Gleiche Grafik, echte Kampagne, Welt- und Spielstanddaten erhalten. Prüffristen und Sollwerte bleiben gleich. Gegen #334 auf der vorhandenen Strecke messen. Windows gesondert beurteilen.",
-          "areas": [
-            "world/space",
-            "world/surface",
-            "world/weather",
-            "world/tribe/tribe_camera.gd",
-            "creatures/player",
-            "tests",
-            "tools/int30_scenery_collision_probe.gd"
-          ],
-          "status": "waiting_ci",
-          "updated_at": "2026-12-14T21:25:47.672Z",
-          "ci_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49384113914",
-          "checkpoint": "RUN-14-PACING auf 7d43a9b2 · 20 gezielte Godot-Tests und acht Exportprüfungen bestanden. INT30 mit beiden Renderern lokal und auf GitHub grün. Linux-Export beim ersten parallelen Start der Kreaturenphase einmal SIGSEGV. Ein Einzel- und zwei gleichzeitige Folgestarts erfolgreich. Linux ohne Grafikausgabe mit den Windows-Spielpaketen 3 × 150 m je Stand. Terrainarbeit über 25 ms 25 → 8, insgesamt 48 → 25, über 50 ms insgesamt 4 → 6, keine Wartebilder auf Boden. Auch über 400 m kein Warten auf Boden, drei von 7.245 nahen Vegetationsabfragen bei 33,6 bis 38 m noch offen, keine innerhalb von 25 m. 32/35 Workflows grün bei Übergabe.",
-          "head_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
-          "tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
-          "local_sha": "372335f0962800bc9338c8741a620e85cc942d82",
-          "pr": 334,
-          "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/334",
-          "proof_path": "history/USER-0007/pacing-7d43a9b255bd/checks.json",
-          "next_step": "RUN-14-PACING #334 nach #322 bis #333 integrieren. Gemeinsamen Stand, vollständige Tests auf dem neuen Merge-Baum, alle vier Pflichtprüfungen und Reviews prüfen. Linux-Exportstart unter Last (ein SIGSEGV, drei Starts grün) und Spitzen ohne markierte Terrainarbeit untersuchen. Windows-Spieltest mit Hin- und Rückweg auf dem Zielgerät offen.",
-          "validation_links": [
-            "https://github.com/MajorDragonfly/voxelverse/pull/334",
-            "https://github.com/MajorDragonfly/voxelverse/blob/6585c628b6c6a3a044da360f374f5cb770346cbf/history/USER-0007/pacing-7d43a9b255bd/checks.json",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197937",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197679",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197693",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197738",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392197967",
-            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49392198250"
-          ],
-          "changed_files": [
-            "creatures/player/player_controller.gd",
-            "creatures/player/player_controller_v2.gd",
-            "tests/living_lake_water_test.gd",
-            "tests/surface_population_budget_test.gd",
-            "tests/surface_support_test.gd",
-            "tools/int30_scenery_collision_probe.gd",
-            "world/space/planet_surface.gd",
-            "world/space/scalar_noise.gd",
-            "world/surface/campaign_ecology.gd",
-            "world/surface/campaign_water.gd",
-            "world/surface/gameplay_space.gd",
-            "world/surface/living_planet_surface.gd",
-            "world/surface/living_planet_surface_v2.gd",
-            "world/surface/radial_surface_adapter.gd",
-            "world/surface/surface_ecosystem.gd",
-            "world/surface/visuals/surface_scenery.gdshader",
-            "world/surface/visuals/verge.gdshader",
-            "world/tribe/tribe_camera.gd",
-            "world/weather/campaign_weather.gd",
-            "world/weather/r33_exposure_runtime.gd"
-          ],
-          "package": {
-            "name": "Voxelverse-2026-12-14-Laufkomfort-Win64.zip",
-            "bytes": 46460814,
-            "sha256": "5546426519d9fcbf1199a8cdff9528ef8ab23de57247bf0accff7f8364b234a3"
-          }
-        }
-      },
-      "instincts": {
-        "source_comment_id": 7714547120,
-        "source_index": 0,
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7714547120",
-        "id": "CREATURE-INSTINCTS-01",
-        "goal": "Mehr Inhalt, Immersion und Spielspaß in der Kreaturenphase. Ein übersichtlicher, komplexerer Talentbaum führt von der Mitte aus zu sozialen, aggressiven und erkundenden Fähigkeiten mit eigenen Symbolen.",
-        "acceptance": [
-          "Begegnungen und Erkundung erhalten neue spielbare Entscheidungen und sichtbare Reaktionen.",
-          "Vom Zentrum in drei Richtungen entwickeln, Kosten, Voraussetzungen, konkrete Wirkungen und Fortschritt lesen, Zweige kombinieren.",
-          "Spielmechanik, vorhandene Spielstände, Sprachfassungen und vergleichbare Ansichten prüfen."
-        ],
-        "branch": "feature/kreaturen-instinkte-20261214",
-        "basis_sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
-        "basis_tree": "e13514ccf315cf08be532f3eb5f981e0d826ca42",
-        "status": "waiting_ci",
-        "updated_at": "2026-12-15T05:48:41.632Z",
-        "areas": [
-          "core/progression",
-          "ui/behavior_skill_tree",
-          "creatures/player",
-          "autoload/progression_service",
-          "tests",
-          "localization"
-        ],
-        "head_sha": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6",
-        "tree": "fb7108c919da130672f4865c86e13b944aa1721a",
-        "local_sha": "2c32e27cf933b2788612e0471931e943ab5015b5",
-        "changed_files": [
-          "autoload/progression_service.gd",
-          "core/diagnostics/spherical_creature_probe.gd",
-          "core/progression/behavior_catalog.gd",
-          "core/progression/behavior_progression.gd",
-          "creatures/ai/living_creature_brain.gd",
-          "creatures/behavior/creature_social_component.gd",
-          "creatures/behavior/friend_echo.gd",
-          "creatures/behavior/friend_echo.gd.uid",
-          "creatures/behavior/player_behavior_controller.gd",
-          "creatures/player/creature_scanner.gd",
-          "creatures/player/player_controller.gd",
-          "creatures/player/player_controller_v2.gd",
-          "localization/catalog.json",
-          "localization/de.po",
-          "localization/en.po",
-          "tests/behavior_progression_test.gd",
-          "tests/behavior_skill_tree_test.gd",
-          "tests/creature_instincts_test.gd",
-          "tests/creature_instincts_test.gd.uid",
-          "tests/skills_localization_test.gd",
-          "tools/validation/contracts.json",
-          "ui/behavior_skill_tree.gd",
-          "ui/creature_inspection_hud.gd",
-          "ui/design/voxel_plates.gd",
-          "ui/discovery/scent_guide.gd",
-          "ui/discovery/scent_guide.gd.uid",
-          "ui/encounter_prompt.gd",
-          "ui/friend_call_signs.gd",
-          "ui/friend_call_signs.gd.uid",
-          "ui/instinct_map.gd",
-          "ui/instinct_map.gd.uid",
-          "ui/progression_hud.gd"
-        ],
-        "pr": 335,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/335",
-        "checkpoint": "Ein Test erwartete bei Altdaten noch Regelstand 1. Vergleich auf exakt zwei leere Erkundungsfelder und Regelstand 2 aktualisiert. Die drei lokalen Prüfungen bestanden. Paket und Hauptnachweis vom 14.12. bleiben auf 2bbad412.",
-        "next_step": "CREATURE-INSTINCTS-01 #335 nach #322 bis #334 integrieren. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Rufspiel, Konter und Duftspur sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen.",
-        "proof_path": "history/USER-0007/instincts-2bbad412695a/checks.json",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/pull/335",
-          "https://github.com/MajorDragonfly/voxelverse/blob/09cc6afb350b3889ec7ac92a6e8a9d9107ba250f/history/USER-0007/instincts-2bbad412695a/checks.json",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566729",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566544",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566869",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566817",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566603",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566789",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566642",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566819",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566980",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404567137"
-        ],
-        "package": {
-          "name": "Voxelverse-2026-12-14-Instinkte-Win64.zip",
-          "bytes": 46502631,
-          "sha256": "80ca241e8acdb81ee1745afe67e6308c1eac4f51ced2493590b30812f95ff337"
-        },
-        "migration_proof": "history/USER-0007/instincts-3ce5b7ddbb32/migration.json",
-        "previous_playtest": "2bbad412695a5c93e0c0181ec4cef22846d31fbe"
-      },
-      "pack_travel": {
-        "id": "CREATURE-INSTINCTS-02",
-        "branch": "feature/kreaturen-rudel-20261215",
-        "goal": "Den neuen Talentbaum und das Spielgefühl der Kreaturenphase direkt weiter verbessern.",
-        "acceptance": [
-          "Bestehende Freundschaften beim gemeinsamen Erkunden spielerisch nutzen. Reaktionen, Kontrolle und klare Grenzen prüfen.",
-          "Ein Wunsch-Talent mit nächstem erreichbarem Schritt, Punktekosten und passendem Spielziel übersichtlich verfolgen.",
-          "Bisherige Spielstände, tatsächliche Spielabläufe, Ansicht und beide Sprachfassungen prüfen. Übernahmefehler aus #335 klären."
-        ],
-        "areas": [
-          "creatures/behavior",
-          "creatures/ai",
-          "ui/behavior_skill_tree",
-          "ui/instinct_map",
-          "core/progression",
-          "tests",
-          "localization"
-        ],
-        "source_comment_id": 7724982720,
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7724982720",
-        "source_index": 0,
-        "basis_sha": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6",
-        "basis_tree": "fb7108c919da130672f4865c86e13b944aa1721a",
-        "status": "waiting_ci",
-        "updated_at": "2026-12-15T06:07:34.531Z",
-        "checkpoint": "CREATURE-INSTINCTS-02 auf af2b8edf · Lokale Streifzüge mit Freunden, Beeren- und Nesthinweise, Talentziel und getrennte Konter- und Bisszeiten. 24 gezielte Tests, acht Paketprüfungen und grafischer Kampagnenlauf im Kompatibilitätsmodus erfolgreich. Windows- und Linux-PCK identisch, Windows-EXE nicht gestartet. 4/35 Workflows grün bei Übergabe, übrige Prüfungen offen.",
-        "next_step": "CREATURE-INSTINCTS-02 #336 nach #322 bis #335 integrieren. #335 auf 3ce5b7dd mit korrigierter Altspielstandprüfung berücksichtigen. Gemeinsamen Stand, vollständige Tests auf neuem Baum, alle vier Pflichtprüfungen und Reviews prüfen. Windows-Spieltest mit K, Umschalt + H, Witterung, Rufspiel und Kampftiming sowie alte Spielstände aus einer Kopie auf dem Zielgerät prüfen.",
-        "head_sha": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
-        "tree": "71f9487c17aa6d904ace09d2640c03dd7b7f2539",
-        "local_sha": "e9e2b9c6392ad74a7d3ccc96da1a82ddc2d8b604",
-        "changed_files": [
-          "core/discovery/nearby_trail.gd",
-          "core/discovery/nearby_trail.gd.uid",
-          "core/progression/behavior_catalog.gd",
-          "creatures/ai/living_creature_brain.gd",
-          "creatures/behavior/friend_walk.gd",
-          "creatures/behavior/friend_walk.gd.uid",
-          "creatures/behavior/player_behavior_controller.gd",
-          "localization/catalog.json",
-          "localization/de.po",
-          "localization/en.po",
-          "tests/behavior_skill_tree_test.gd",
-          "tests/creature_instincts_test.gd",
-          "tests/creature_walk_test.gd",
-          "tests/creature_walk_test.gd.uid",
-          "tools/validation/contracts.json",
-          "ui/behavior_skill_tree.gd",
-          "ui/discovery/scent_guide.gd",
-          "ui/encounter_prompt.gd",
-          "ui/friend_call_signs.gd",
-          "ui/instinct_map.gd",
-          "ui/instinct_route.gd",
-          "ui/instinct_route.gd.uid",
-          "ui/progression_hud.gd"
-        ],
-        "pr": 336,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/336",
-        "proof_path": "history/USER-0007/streifzug-af2b8edfcfc8/checks.json",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/pull/336",
-          "https://github.com/MajorDragonfly/voxelverse/blob/4966b3aa869ca6538ffd6938e9ca07784d51d897/history/USER-0007/streifzug-af2b8edfcfc8/checks.json",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783814",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783819",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783559",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783891",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475784082",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783639",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783598",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783902",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49475783584"
-        ],
-        "package": {
-          "name": "Voxelverse-2026-12-15-Streifzug-Win64.zip",
-          "bytes": 46515520,
-          "sha256": "90aaf4be0c8fae64cf401a825b4092f895c74147ccfc3561fc44368b6bbfe581"
-        }
-      }
+      "active_pr": 337,
+      "head": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+      "tree": "6b36fb0b6403a65f774e0c439fc1aecd579b35a4"
     }
   },
-  "updated_at": "2026-12-15T07:18:43.169Z",
+  "updated_at": "2026-12-15T07:25:07.856Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
