@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 69,
-  "owner": "hud-studio-20261215-1797349219884",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-15T15:40:20.974Z",
-  "updated_at": "2026-12-15T17:37:14.859Z",
-  "expires_at": "2026-12-15T19:27:14.859Z",
-  "renewed_at": "2026-12-15T17:37:14.859Z",
-  "base_tree_sha": "45fb60711dc5a7199baaa95ace259e51089d96dd"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-15T17:37:31.178Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "a326d450ce9b8d93f90cdebcd70fb1a7674bc338"
 }
