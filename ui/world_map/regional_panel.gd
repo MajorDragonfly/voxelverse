@@ -213,14 +213,15 @@ func _stock(row: Dictionary, other: Dictionary) -> void:
 		var line: Dictionary = _lines[kind]
 		var count: int = int(row.stock.get(kind, 0))
 		var available: int = int(other.get("stock", {}).get(kind, 0))
+		var needed: int = int(row.get("demand", {}).get(kind, 0))
 		line.row.visible = row.stock.has(kind) and (kind in ["wood", "water", "stone", "food"] or count > 0 or available > 0)
 		if not line.row.visible: continue
-		line.label.text = _resource(kind).capitalize()
+		line.label.text = "%s · %d / %d" % [_resource(kind).capitalize(), Places.Freight.Economy.Industry.INPUT_ORE - needed, Places.Freight.Economy.Industry.INPUT_ORE] if needed > 0 else _resource(kind).capitalize()
 		line.amount.text = str(count)
 		line.amount.add_theme_color_override("font_color", Design.TEXT if count else Design.DANGER)
 		line.other.visible = not other.is_empty()
 		line.other.text = "/  " + str(available)
-		if row.kind == "neighbor" or not row.freight.is_empty() or available <= 0 or count > 0 or not _suggested.is_empty(): continue
+		if row.kind == "neighbor" or not row.freight.is_empty() or available <= 0 or (count > 0 and needed <= 0) or not _suggested.is_empty(): continue
 		# A shortcut to the existing order form. Availability and carrier
 		# requirements are still enforced there and nothing is sent here.
 		if other.get("active", false) and kind in shipping: _suggested = kind

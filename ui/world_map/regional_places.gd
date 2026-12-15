@@ -28,6 +28,7 @@ static func read(body: Dictionary, campaign: Dictionary) -> Array[Dictionary]:
 			if not point.is_empty(): deposits.append({"kind": kind, "address": point, "remaining": int(deposit.remaining)})
 		result.append({"deposits": deposits, "id": id, "manager": id, "kind": "home" if id == origin else "outpost",
 			"address": here, "residents": village.members.size(), "stock": village.stock.duplicate(),
+			"demand": {"ore": Freight.demand(village, "ore")},
 			"active": id == Sites.selected_id(body), "contact": {}, "freight": {}, "courier": {}})
 	var job: Dictionary = Freight.job(body)
 	if ids.size() == 2 and Freight.active(body) and job.source.settlement_id in ids and job.destination.settlement_id in ids:
