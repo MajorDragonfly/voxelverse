@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 669,
+  "revision": 670,
   "paused": false,
   "intake_since_utc": "2026-12-15T15:39:59.673Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/user-0007-m8-ore-plan-20261215",
       "basis_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
-      "head_sha": "d29f1072fefdd484b99ff8681559e50e0a4d000e",
+      "head_sha": "57f16ff48c198e7df9d550de946bd8f77903ec0f",
       "pr": 342,
-      "checkpoint": "PR #342 auf d29f107 bleibt ungeändert und mergebar. Spieler können den Schmelzbedarf in der Regionalansicht als 0/12, 4/12 und 8/12 verfolgen; der Versorgungsknopf bleibt nach der ersten Lieferung erhalten und wählt die nächste begrenzte Ladung vor. Lokal bestanden: Epoch Research 63 mit drei realen 4er-Erzfrachten und Schmelzen 12→6, Site Transport 197 einschließlich Save/Restart und Ledger, Regional Atlas echter Karten-/Lieferpfad sowie beide Lokalisierungsprüfungen. Project dashboard ist erfolgreich; Godot-, Desktop-Export- und Environment-Render-Gates laufen ohne bisher belegten Fehler. Noch nicht integriert.",
+      "checkpoint": "#342 auf 57f16ff. Der Transporttest hat den Wechsel des Rohstoffs vor der Mengenauswahl unvollständig simuliert. Auf d29f107 lokal reproduziert, auf dem neuen Tree fbd27f9 nach Korrektur des Testablaufs und zusätzlichen Prüfungen erfolgreich. Keine Änderung an der Lieferlogik. Eine unabhängige Zugtierprüfung wird erneut beobachtet. HUD und Kreatureneditor werden im eigenen Arbeitszweig geprüft.",
       "blocker": null,
-      "updated_at": "2026-12-15T15:40:20.974Z",
+      "updated_at": "2026-12-15T15:55:12.118Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1923,7 +1923,7 @@
           "validation": "PR #341 in main 004ea6bd. Alle 62 Prüfungen vor Übernahme erfolgreich. Identischer Git-Baum geprüft. Zwei bestätigte Epochenwechsel mit laufender Lieferung, echter Neustart und Metallversand aus der Karte. Lange Wirtschaftsziele für den Test vorbereitet. Nutzerabnahme und weitere M8-Ziele offen."
         }
       ],
-      "next_step": "Bestehende Prüfungen von #342 auf d29f107 abschließen. Währenddessen unabhängige HUDs und Kreatureneditor bearbeiten. Handelsansicht auf integriertem Stand anpassen.",
+      "next_step": "Vier Pflichtprüfungen und Reviews für #342 auf 57f16ff prüfen. Anschließend HUD und Editor mit unverändertem Transportstand separat integrieren.",
       "stage_test_case": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "stage_testcase": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "common_integration": {
@@ -8050,9 +8050,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "dfbae447d50bf20ad96676988b009b6000725de7",
+      "tree_sha": "fbd27f96a02e509143ed7fae015f98b0699145dd",
       "main_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
-      "candidate_tree": "dfbae447d50bf20ad96676988b009b6000725de7",
+      "candidate_tree": "fbd27f96a02e509143ed7fae015f98b0699145dd",
       "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
@@ -9581,7 +9581,7 @@
           }
         ]
       },
-      "worker_handoff": "PR #342 auf exakt d29f107 übernehmen. Project dashboard 49574826208 ist grün; Godot 49574815577, Desktop export 49574815484 und Environment render 49574815499 laufen. Nach vier aktuellen erfolgreichen Pflichtgates, unverändertem Head/Basis und erledigten Review-Threads exakt d29f107 mergen und main prüfen. Danach den echten Kartenpfad nach erster 4er-Erzlieferung samt Neustart als nächste M8-Spielabnahme ausführen.",
+      "worker_handoff": "Vier Pflichtprüfungen und Reviews für #342 auf 57f16ff prüfen. Anschließend HUD und Editor mit unverändertem Transportstand separat integrieren.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "in_progress",
@@ -9601,7 +9601,17 @@
           }
         ],
         "scope": "Bestehende HUDs, Region und Versand im Voxelverse-Stil und bildliche Kreaturenwerkstatt einschließlich echter Spielansichten. Die bestehende Spielmechanik und die Rohstoffplanung aus #342 bleiben erhalten.",
-        "checks": "DE/EN, 1280×720 und 1920×1080, UI-Skalierung, Anklicken, Ziehen, Tastatur, Hinweise, Werte, Rückgängig, Übernahme und Verlassen."
+        "checks": "DE/EN, 1280×720 und 1920×1080, UI-Skalierung, Anklicken, Ziehen, Tastatur, Hinweise, Werte, Rückgängig, Übernahme und Verlassen.",
+        "freight_basis": "57f16ff48c198e7df9d550de946bd8f77903ec0f",
+        "ore_plan_ci_fix": {
+          "pr": 342,
+          "previous_sha": "d29f1072fefdd484b99ff8681559e50e0a4d000e",
+          "job": 152650443841,
+          "sha": "57f16ff48c198e7df9d550de946bd8f77903ec0f",
+          "tree_sha": "fbd27f96a02e509143ed7fae015f98b0699145dd",
+          "verified": "Godot 4.6.3 · site_transport_runtime_test · 206,521 s · bestanden",
+          "checks_url": "https://github.com/MajorDragonfly/voxelverse/pull/342/checks"
+        }
       }
     }
   ],
@@ -9657,7 +9667,7 @@
     "resume_on_new_request": true,
     "owner": "hud-studio-20261215-1797349219884",
     "last_handoff_at": "2026-12-15T15:38:57.496Z",
-    "updated_at": "2026-12-15T15:40:20.974Z",
+    "updated_at": "2026-12-15T15:55:12.118Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9667,18 +9677,18 @@
       "received": 2
     },
     "handoff": {
-      "at": "2026-12-15T15:40:20.974Z",
+      "at": "2026-12-15T15:55:12.118Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M8",
-      "next_step": "Bestehende Prüfungen von #342 auf d29f107 abschließen. Währenddessen unabhängige HUDs und Kreatureneditor bearbeiten. Handelsansicht auf integriertem Stand anpassen.",
+      "next_step": "Vier Pflichtprüfungen und Reviews für #342 auf 57f16ff prüfen. Anschließend HUD und Editor mit unverändertem Transportstand separat integrieren.",
       "main": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
       "active_pr": 342,
       "branch": "agent/user-0007-m8-ore-plan-20261215",
-      "head_sha": "d29f1072fefdd484b99ff8681559e50e0a4d000e"
+      "head_sha": "57f16ff48c198e7df9d550de946bd8f77903ec0f"
     }
   },
-  "updated_at": "2026-12-15T15:40:20.974Z",
+  "updated_at": "2026-12-15T15:55:12.118Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
