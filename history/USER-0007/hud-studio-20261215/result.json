@@ -1,0 +1,122 @@
+{
+  "task": "USER-0007",
+  "id": "HUD-STUDIO-20261215",
+  "status": "done",
+  "basis_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
+  "branch": "feature/hud-kreaturenwerkstatt-20261215",
+  "started_at": "2026-12-15T15:40:20.974Z",
+  "requests": [
+    {
+      "id": 7739531486,
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7739531486",
+      "text": "<!-- voxelverse-task-request:v1 -->\n**Korrektur zu USER-0007 · Handelsansicht und verbindliche Gestaltung**\n\nLars möchte, dass Voxelverse über alle Menüs und Einblendungen hinweg wie aus einem Guss wirkt. Das Handels-HUD aus #341 weicht vom Spielstil ab. Die Handelsansicht an die bestehenden Spieloberflächen angleichen und dauerhaft im Projekt festhalten, wie neue und geänderte Ansichten von Beginn an dieselbe Gestaltung verwenden.\n\nZur Abnahme gehören vergleichbare Spielansichten für die regionale Handelsübersicht und die Versandbedienung, gemeinsame Gestaltungselemente, lesbare und erreichbare Bedienelemente sowie eine wiederverwendbare Prüfung für künftige UI-Änderungen. Die bestehende Lieferlogik und Spielstände erhalten. Diese Korrektur vor der nächsten Erweiterung der Mengenplanung behandeln."
+    },
+    {
+      "id": 7740065883,
+      "url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7740065883",
+      "text": "<!-- voxelverse-task-request:v1 -->\n**Erweiterung der Gestaltung zu USER-0007 · Alle übrigen HUDs und Kreatureneditor**\n\nLars bittet um Umsetzung in Voxelverse. Alle noch abweichenden Spiel-HUDs einschließlich des Handels aus dem [vorigen Auftrag](https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7739531486) prüfen und an den aktuellen gemeinsamen Voxelverse-Stil angleichen. Bestehende stimmige Oberflächen als Referenz nutzen. Gleiche Ressourcen erhalten dieselben Pixelmotive in HUD, Karte und Versand. Richtlinie und wiederverwendbare Prüfung für neue Oberflächen im Projekt verankern.\n\nFür den Kreatureneditor die funktionale Anordnung der von Lars gelieferten Referenz mit eigenen Voxelverse-Grafiken umsetzen. Links eine Leiste mit bildlichen Kategorien und ein dichtes Raster aus echten Teilevorschauen. Die Kreatur in einer großen freien Vorschau in der Mitte und rechts zeigen. Am rechten Rand kompakte Eigenschaftssymbole mit Werten. Sprache erhält über übersetzte Hinweise bei Maus und Fokus Platz für Namen, Kosten und Wirkung. Die Bedienung soll in verschiedenen Sprachen ohne dauerhaft lange Beschriftungen verständlich bleiben.\n\nReale Vergleichsansichten in Deutsch und Englisch, 1280 × 720 und 1920 × 1080 sowie Bedienprüfung für Auswahl, Rückgängig, Übernahme und Verlassen. Bestehende Spielstände und Fachlogik erhalten. Geschützte Zweige und laufende Änderungen respektieren."
+    }
+  ],
+  "scope": "Bestehende HUDs, Region und Versand im Voxelverse-Stil und bildliche Kreaturenwerkstatt einschließlich echter Spielansichten. Die bestehende Spielmechanik und die Rohstoffplanung aus #342 bleiben erhalten.",
+  "checks": "https://github.com/MajorDragonfly/voxelverse/pull/343/checks",
+  "freight_basis": "57f16ff48c198e7df9d550de946bd8f77903ec0f",
+  "ore_plan_ci_fix": {
+    "pr": 342,
+    "previous_sha": "d29f1072fefdd484b99ff8681559e50e0a4d000e",
+    "job": 152650443841,
+    "sha": "57f16ff48c198e7df9d550de946bd8f77903ec0f",
+    "tree_sha": "fbd27f96a02e509143ed7fae015f98b0699145dd",
+    "verified": "Godot 4.6.3 · site_transport_runtime_test · 206,521 s · bestanden",
+    "checks_url": "https://github.com/MajorDragonfly/voxelverse/pull/342/checks"
+  },
+  "updated_at": "2026-12-15T16:50:41.718Z",
+  "prerequisite_pr": 342,
+  "local_tests": {
+    "hudpass6": [
+      "creature_studio_test",
+      "editor_localization_test",
+      "ui_design_preview_test",
+      "neighbor_localization_test",
+      "regional_atlas_test"
+    ],
+    "worldsuite": [
+      "site_transport_runtime_test",
+      "creature_expedition_world_test"
+    ],
+    "finalsuite": [
+      "tribe_localization_test",
+      "world_map_localization_test",
+      "graphics_settings_test",
+      "building_editor_input_test",
+      "building_workshop_test",
+      "int30_building_templates_test",
+      "int30_medieval_technology_test",
+      "shipyard_presentation_test",
+      "r33_06_equipment_ui_test",
+      "home_group_localization_test",
+      "husbandry_localization_test",
+      "journal_localization_test",
+      "hud_layout_test",
+      "ui_visual_refresh_test",
+      "frontend_test",
+      "epoch_supply_world_test"
+    ],
+    "pr343rotate": [
+      "creature_parts_studio_test"
+    ]
+  },
+  "local_candidate": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
+  "visual_checks": "Echte Godot-Aufnahmen von Studio, Regionalansicht und Versand, de und en bei 1280×720 und 1920×1080. Linux, Mesa.",
+  "head_sha": "38686bc096110926f838021093206b5b746856cd",
+  "tree_sha": "b502947c99556bc92e658861e710a880e77d3be1",
+  "pr": 343,
+  "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/343",
+  "rotation_probe": {
+    "pr": 343,
+    "previous_head": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
+    "job": 152716111239,
+    "head": "38686bc096110926f838021093206b5b746856cd",
+    "reason": "Der frühere Test hat den eingeklappten Drehknopf direkt angeklickt. Mausklick über das Zahnrad, erreichbarer Knopf, Auswahl und Rotation auf dem korrigierten Teststand lokal bestanden. Spielverhalten unverändert."
+  },
+  "milestone": "M8",
+  "merge_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
+  "tested_tree": "b502947c99556bc92e658861e710a880e77d3be1",
+  "evidence": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/343",
+    "https://github.com/MajorDragonfly/voxelverse/pull/343/checks",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594453971/job/152756041505",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454121/job/152749626131",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454172/job/152745810546",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454228/job/152720512194"
+  ],
+  "completed_at": "2026-12-15T17:37:13.265Z",
+  "validation": "24 gezielte Godot-Tests, 246 Werkzeugtests erfolgreich und 7 übersprungen. 73 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf demselben Stand, kein offener Review, Merge-Tree verifiziert.",
+  "gates": [
+    {
+      "name": "Godot validation gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594453971/job/152756041505",
+      "sha": "38686bc096110926f838021093206b5b746856cd",
+      "conclusion": "success"
+    },
+    {
+      "name": "Desktop export gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454121/job/152749626131",
+      "sha": "38686bc096110926f838021093206b5b746856cd",
+      "conclusion": "success"
+    },
+    {
+      "name": "Environment render gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454172/job/152745810546",
+      "sha": "38686bc096110926f838021093206b5b746856cd",
+      "conclusion": "success"
+    },
+    {
+      "name": "Project dashboard gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49594454228/job/152720512194",
+      "sha": "38686bc096110926f838021093206b5b746856cd",
+      "conclusion": "success"
+    }
+  ],
+  "result": "Gemeinsame Voxelrahmen, Ressourcenmotive, Regionalhandel und Versand. Werkstatt mit 15 Kategorien und Gesamtansicht, 73 Vorschauen, kompakter Werteleiste und Details per Zahnrad. Lokale Rahmenprüfung und verpflichtender Designcode.",
+  "limits": "Echte Godot-Ansichten in Deutsch und Englisch für Werkstatt, Karte und Versand. Keine vollständige Sichtprüfung aller Nebenansichten, kein Ziel-PC-Spieltest."
+}
