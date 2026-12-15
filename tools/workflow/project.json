@@ -1,20 +1,21 @@
 {
   "schema": 1,
   "repository": "MajorDragonfly/voxelverse",
-  "reviewed_on": "2026-12-02",
+  "reviewed_on": "2026-12-15",
   "scope_version": 1,
   "scope": "Vollständige Singleplayer-Zielvision: Kreatur → Stamm → Antike/Mittelalter → Neuzeit/Weltmacht → Weltraum; gemeinsame Editoren, Community-Vorlagen und ausgereifte Veröffentlichung. Gewichtung und Schätzintervalle sind die anfängliche Planungsbewertung, keine gemessene Fertigquote.",
   "coordination_issue": 137,
   "main": {
     "branch": "main",
-    "sha": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
-    "evidence": "https://github.com/MajorDragonfly/voxelverse/commit/fecb830042b8dec237b54d4b449d0fd00c1c76d7"
+    "sha": "92426a69003f5f6015197472b2a386b8f9756e09",
+    "evidence": "https://github.com/MajorDragonfly/voxelverse/commit/92426a69003f5f6015197472b2a386b8f9756e09"
   },
   "candidate": {
-    "branch": "feature/d4-plow-recovered-20261201",
-    "sha": "2492f0ee5049bb9be015906b9b0076c4dc62325d",
-    "pr": 301,
-    "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/301"
+    "branch": "integration/gesamt-20261215",
+    "sha": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+    "pr": 337,
+    "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/337",
+    "merged_into": "92426a69003f5f6015197472b2a386b8f9756e09"
   },
   "areas": [
     {
@@ -23,9 +24,9 @@
       "weight": 15,
       "low": 70,
       "high": 80,
-      "achieved": "Kugelkampagne, IDs, Archive und begrenzte Simulation",
-      "remaining": "Langzeitbetrieb, Lade-/Darstellungsspitzen und Ziel-PC",
-      "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/d57b1ef385728728b132518a1ea05683888dcae0/docs/PROJECT_STATUS.md"
+      "achieved": "Kugelkampagne mit stabilen IDs, regionalen Spielständen und gestaffeltem Nachladen von Gelände und Tiergruppen",
+      "remaining": "Startzeit und einzelne lange Bilder auf Hin- und Rückwegen auf dem Ziel-PC messen",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/334"
     },
     {
       "id": "creature",
@@ -33,9 +34,9 @@
       "weight": 15,
       "low": 60,
       "high": 70,
-      "achieved": "Scan, Fähigkeiten, Körperbaukasten und Bedürfnis-KI",
-      "remaining": "Weitere Teile, Ökologie, Bewegung und zusammenhängendes Spielgefühl",
-      "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/d57b1ef385728728b132518a1ea05683888dcae0/ROADMAP.md"
+      "achieved": "Körperwerkstatt mit sechs Vorlagen, aufmerksame Wildtiere, 15 Talente, Rufspiele, Duftspuren und gemeinsame Streifzüge",
+      "remaining": "Tierverhalten und Talente im freien Spiel abstimmen und die Wirkung bei längeren Streifzügen prüfen",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/336"
     },
     {
       "id": "tribe",
@@ -43,9 +44,9 @@
       "weight": 15,
       "low": 45,
       "high": 60,
-      "achieved": "Milch/Eier, Berufe, zwei Orte, endliche Feuerstein-Fracht und tatsächliche Werkzeug-Werkbank",
-      "remaining": "Feld-Gesamtintegration, größere Gesellschaft, produktives Pflügen/Reiten und lange Wirtschaftsketten",
-      "evidence": "https://github.com/MajorDragonfly/voxelverse/commit/5651aa0db99063a3397be8ef1e751a8c3737a13b"
+      "achieved": "Tierhaltung, Werkzeuge, Berufe, Felder, Pflug mit Zugtier, mehrere Orte und Warenlieferungen",
+      "remaining": "Reiten, dauerhaft stabile Versorgung und Wachstum größerer Siedlungen",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/301"
     },
     {
       "id": "medieval",
@@ -53,9 +54,9 @@
       "weight": 15,
       "low": 5,
       "high": 10,
-      "achieved": "Gemeinsame Bauplan-/Orts-/Epochenverträge",
-      "remaining": "Spielbare Epoche, Handel, Wege und mehrere entwickelte Siedlungen",
-      "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/d57b1ef385728728b132518a1ea05683888dcae0/ROADMAP.md"
+      "achieved": "Bestätigter Epochenwechsel, Wohnbau, Wege, Lager, regionaler Handel, Flussbund und freie Bauwerkstatt mit 16 Vorlagen",
+      "remaining": "Bau, Versorgung und Handel über mehrere Siedlungen hinweg im Langzeitspiel abstimmen",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/322"
     },
     {
       "id": "modern",
@@ -63,9 +64,9 @@
       "weight": 10,
       "low": 0,
       "high": 5,
-      "achieved": "Gemeinsame technische Grundlagen",
-      "remaining": "Industrie, Energie, Staaten, Diplomatie und globale Spielschleife",
-      "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/d57b1ef385728728b132518a1ea05683888dcae0/ROADMAP.md"
+      "achieved": "Bestätigter Übergang mit Forschung, Erzabbau, Metallwerkzeugen, Windkraft und Wahl eines Industrieschwerpunkts",
+      "remaining": "Überregionale Wirtschaft, Staaten, Diplomatie und globale Entscheidungen ausbauen",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/323"
     },
     {
       "id": "space",
@@ -208,6 +209,146 @@
     {
       "pr": 124,
       "head": "535bf4d7c585d79c9144d1cc7ec3c3c80135ff29"
+    },
+    {
+      "pr": 302,
+      "head": "c37386b6921bd2af7a0c1cad192ad1a1817e49ea"
+    },
+    {
+      "pr": 303,
+      "head": "2674b1edbafa3d85dab6feee55005ef985702e8f"
+    },
+    {
+      "pr": 304,
+      "head": "6cd73c9a8f3e8e4232da99f0de7ff91b8d579792"
+    },
+    {
+      "pr": 305,
+      "head": "f4b559e6b834ea4b35f8b1b7eed4a09516314047"
+    },
+    {
+      "pr": 306,
+      "head": "2202d7efde8d68f927787508068f09d26356aec8"
+    },
+    {
+      "pr": 307,
+      "head": "9191d2a92a756504d116319981cb3cd2701b4fd5"
+    },
+    {
+      "pr": 308,
+      "head": "77079619ff464cb4fce52a3f902a102176070ade"
+    },
+    {
+      "pr": 309,
+      "head": "43d6c1230d5e76096d47121d8f264531ca9632ee"
+    },
+    {
+      "pr": 310,
+      "head": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7"
+    },
+    {
+      "pr": 311,
+      "head": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c"
+    },
+    {
+      "pr": 312,
+      "head": "2bc5e70582c77b680e3a67eaa2a0ed276ba031c4"
+    },
+    {
+      "pr": 313,
+      "head": "6e3caf3811f1b788a46cdf8e85139df986eec71a"
+    },
+    {
+      "pr": 314,
+      "head": "12189aca079d7d40a8e9d32c83fd3b72803df81f"
+    },
+    {
+      "pr": 315,
+      "head": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7"
+    },
+    {
+      "pr": 316,
+      "head": "7301caae82f3ac47472122b309912cf28b96c293"
+    },
+    {
+      "pr": 317,
+      "head": "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0"
+    },
+    {
+      "pr": 318,
+      "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d"
+    },
+    {
+      "pr": 319,
+      "head": "ddaf089048f62d544b41329b9a1eaa8202fb97e3"
+    },
+    {
+      "pr": 320,
+      "head": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37"
+    },
+    {
+      "pr": 321,
+      "head": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0"
+    },
+    {
+      "pr": 322,
+      "head": "8ca27d4237048c6a1b78c3193060cb360e4470e4"
+    },
+    {
+      "pr": 323,
+      "head": "ee1e422cdad736d6580888e5f150f26094b8744a"
+    },
+    {
+      "pr": 324,
+      "head": "e37d5a049f1281ff30c778a48cc21f34cecaa151"
+    },
+    {
+      "pr": 325,
+      "head": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc"
+    },
+    {
+      "pr": 326,
+      "head": "2ef6ef761baafff6e52af374b4a29e29a7893872"
+    },
+    {
+      "pr": 327,
+      "head": "526095f93c8e6849f29d10179533b43e1201ffcd"
+    },
+    {
+      "pr": 328,
+      "head": "4eb0f79e9a79f791ef8906885451e28bbafa10b4"
+    },
+    {
+      "pr": 329,
+      "head": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf"
+    },
+    {
+      "pr": 330,
+      "head": "cc150648a7ee8e762ab10f083f15528ab2f89a3f"
+    },
+    {
+      "pr": 331,
+      "head": "a817e29a100082211adaba31ef918dc01221dcaf"
+    },
+    {
+      "pr": 332,
+      "head": "dae0cd847c9098a992e4ea30f106536633e74575"
+    },
+    {
+      "pr": 333,
+      "head": "b6541eaf232f405ae411d3ca60eef2dee0593e91"
+    },
+    {
+      "pr": 334,
+      "head": "7d43a9b255bd813def66eebdb1f83cad8fb36c34"
+    },
+    {
+      "pr": 335,
+      "head": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6"
+    },
+    {
+      "pr": 336,
+      "head": "af2b8edfcfc80cfac9eb64b3aae89996482219a7"
     }
   ],
   "alternatives": [
@@ -1758,37 +1899,52 @@
       "id": "D4-PLOW-01",
       "title": "Bezahlter Holzpflug mit gehaltenem Zugtier und Bewohner",
       "area": "tribe",
-      "status": "active",
+      "status": "integrated",
       "pr": 301,
-      "head": "2492f0ee5049bb9be015906b9b0076c4dc62325d",
+      "head": "677e2e5553284c30ab867aca7491ff78e6009183",
       "branch": "feature/d4-plow-recovered-20261201",
       "depends_on": [
         "M7-FIELD-01"
       ],
       "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/301",
-      "limits": "Reguläre native Spielkette: 419,42/420 s erfolgreich. Tatsächliche Materialproduktion, bezahlter Pflug aus 4 Holz und 2 Fasern mit 15 Arbeitssekunden, echte D1-Zähmung, gemeinsame physische Teilfurche, Kollision ohne Bodenfortschritt, D2-Rollback, Speichern und nativer Neustart. Acht Zellen im Kaltlauf: 48,15 Physiksekunden / 52,081 Sekunden Laufzeit unter der unveränderten 90-s-Grenze. Zukunftsschutz, erneutes Laden und vier DE/EN-Ansichten in 1920 × 1080 mit je vier frischen Draws. Tatsächlicher unveränderter Field1-Altleser: 4,854/120 s mit vollständigem nativen Profil, gültigem Backup, Schutz des neueren Field2-Hauptstands vor Fallback/Schreiben und unveränderten Bytes. Nachweise exakt für Code-Tree a8ae und Quellenhash 7e963f. Ein Vorgänger mit identischem Code verpasste den Prozessabschluss innerhalb 420 s; negative Originale bleiben erhalten. Finale Gesamt-CI, Reviews und überprüfte Übernahme stehen aus. Sichere Fernpause; produktives Fernpflügen, Reiten, vollständiges D4/M7/M10 und Ziel-PC-Abnahme bleiben offen.",
-      "build_id": "Code-Tree a8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e"
+      "limits": "Reguläre native Spielkette: 419,42/420 s erfolgreich. Tatsächliche Materialproduktion, bezahlter Pflug aus 4 Holz und 2 Fasern mit 15 Arbeitssekunden, echte D1-Zähmung, gemeinsame physische Teilfurche, Kollision ohne Bodenfortschritt, D2-Rollback, Speichern und nativer Neustart. Acht Zellen im Kaltlauf: 48,15 Physiksekunden / 52,081 Sekunden Laufzeit unter der unveränderten 90-s-Grenze. Zukunftsschutz, erneutes Laden und vier DE/EN-Ansichten in 1920 × 1080 mit je vier frischen Draws. Tatsächlicher unveränderter Field1-Altleser: 4,854/120 s mit vollständigem nativen Profil, gültigem Backup, Schutz des neueren Field2-Hauptstands vor Fallback/Schreiben und unveränderten Bytes. Nachweise exakt für Code-Tree a8ae und Quellenhash 7e963f. Ein Vorgänger mit identischem Code verpasste den Prozessabschluss innerhalb 420 s; negative Originale bleiben erhalten. Die Übernahme des späteren Lieferstands 677e2e55 ist bestätigt. Die vollständige Reitnutzung und der Test auf dem Ziel-PC bleiben offen.",
+      "build_id": "Code-Tree a8ae6570dadc063a5bc75f1bf3e7c081e1e93d4e",
+      "integrated_sha": "e8db6d1c9cd598edc8546483f4b1f6c6cf3116fd"
+    },
+    {
+      "id": "INT-322-336",
+      "title": "Bauwerkstatt, Epochenwechsel und gemeinsame Streifzüge",
+      "area": "foundation",
+      "status": "integrated",
+      "pr": 337,
+      "head": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+      "branch": "integration/gesamt-20261215",
+      "depends_on": [
+        "D4-PLOW-01"
+      ],
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/337/checks",
+      "integrated_sha": "92426a69003f5f6015197472b2a386b8f9756e09",
+      "limits": "Der gemeinsame Stand enthält alle 15 Lieferungen von #322 bis #336. Alle 330 Quelltests, beide Grafikpfade und je 41 Exportprüfungen für Windows und Linux sind bestanden. Langzeitspiel, Ton und Bildzeiten auf dem Referenz-PC sind offen."
     }
   ],
   "priorities": [
-    "D4-PLOW-01 nach nativer Spielkette und echtem Altlesertest mit aktuellen vier offiziellen Gates, Reviews und bestätigter Übernahme abschließen.",
-    "M7-LOCAL-PATH-01 als regulären Fußweg-Spielweg mit bezahlten Abschnitten, tatsächlichem Transportnutzen und Speichern/Neustart fertigstellen; getrennte Modell-/Geometriequellen sind noch ungeprüft.",
-    "Zusammenhängende Kampagne mit bestätigten Epochenwechseln, Inhalt, Balancing und Veröffentlichung bis M10 weiter umsetzen.",
-    "Lars tatsächlichen Ziel-PC gesondert prüfen; #167 und geschützte Grafikdiagnose nicht durch Containerwerte ersetzen."
+    "Vom regulären Spielstart mit derselben Spezies beide Epochenwechsel samt Speichern und Neustart im Zusammenhang prüfen.",
+    "Die Versorgung mehrerer Siedlungen in der Neuzeit ausbauen und die gewählte Spezialisierung im Langzeitspiel prüfen.",
+    "Auf dem Windows-Referenz-PC dieselbe Strecke in beide Richtungen messen und Start, Bildzeiten, Ton und Bedienung beurteilen."
   ],
   "blockers": [
-    "D4-PLOW-01 besitzt lokale native und echte Altleserbelege, braucht jedoch aktuelle finale Gesamt-CI, Reviews und bestätigte main-Übernahme.",
-    "Gesonderte Ziel-PC-, Langzeit-FPS-, Sicht-, Hör- und Spielkomfortabnahme bleibt offen; Software-Mesa und CI ersetzen sie nicht."
+    "Der Langzeittest einer durchgehenden Kampagne bis M10 steht aus.",
+    "Die Messung auf dem Windows-Referenz-PC aus #167 bleibt separat offen. Die Schätzintervalle entsprechen der bisherigen Planungsgrundlage."
   ],
-  "campaign_summary": "Stand 02.12.2026: main fecb8300 enthält die technisch überprüften Lieferungen #299 (Werkzeuge, endlicher Feuerstein, konservierte Fracht und persönliche Werkbank) und #300 (gespeicherte Gartenbodenarbeit mit tatsächlichem Steinwerkzeug). #299 bestand 69, #300 bestand 67 aktuelle Checks einschließlich aller vier offiziellen Gates; erwartete PR-Heads, main-Trees und Merge-Eltern wurden verifiziert. D4-PLOW-01 / PR #301 ergänzt einen bezahlten Holzpflug mit echtem gezähmtem Zugtier und physisch gekoppelter Bodenarbeit. Die vollständige native Spielkette bestand 419,42/420 s: Materialproduktion, Herstellung, Zähmung, Teilfurche, Kollisionssperre, atomare Speicherung, Neustart, alle acht Zellen, Zukunftsschutz und Wiederladen samt vier DE/EN-Ansichten. Der Kaltlauf benötigte 52,081 Sekunden unter der unveränderten 90-s-Grenze. Der tatsächliche ältere Field1-Reader bewahrte neuen Hauptstand und gültiges Backup unverändert (4,854/120 s). Diese Belege gelten exakt für Code-Tree a8ae6570; ein vorheriger 420-s-Negativlauf mit identischem Code bleibt gesichert. Finale aktuelle Integrationsgates und Übernahme des Pflugstands stehen aus. M7-Fußwege werden getrennt vorbereitet; Modelle allein sind keine spielbare Lieferung. Produktive Fernarbeit, Reiten, bestätigte Epochenwechsel, durchgängige Kampagne bis M10 und Lars Ziel-PC-Abnahme bleiben offen.",
-  "coordination_note": "USER-0007 bleibt offen; queue.json auf coordination/queue-lease ist die einzige Aufgabenquelle, #137 zeigt die gekürzte Projektion. Root integriert gemeinsame Anschlüsse seriell. Die M7-Fußweg-Teilpatches sind im selben Issue unter Kommentar 7331740392 koordiniert. GFX-REF-02 / PR #290 und fremde Diagnosezweige bleiben bei ihren bisherigen Besitzern. #299 und #300 sind überprüft in main; #301 bleibt bis zur aktuellen technischen Abnahme ein separater Kandidat.",
+  "campaign_summary": "Am 15.12.2026 wurden alle 15 Pakete von #322 bis #336 über [#337](https://github.com/MajorDragonfly/voxelverse/pull/337) in main übernommen. Der geprüfte Stand enthält den freien Gebäudebau mit 16 Vorlagen, beide bestätigten Epochenwechsel bis zur Neuzeit, die überarbeitete Landschaft und das gestaffelte Nachladen. In der Kreaturenphase können Spieler 15 Talente entwickeln, ein Talentziel verfolgen und mit befreundeten Tieren auf Streifzug gehen. Der übernommene Git-Baum stimmt mit dem CI-Prüfstand überein. Alle 330 Quelltests, sämtliche vier Pflichtprüfungen sowie jeweils 41 Exportprüfungen unter Windows und Linux waren erfolgreich.",
+  "coordination_note": "USER-0007 läuft weiter. Die Aufträge stehen in queue.json auf coordination/queue-lease und werden in #137 angezeigt. #337 hat die 15 Fachstände gemeinsam integriert. GFX-REF-02, #290 und fremde Diagnosezweige bleiben bei ihren bisherigen Besitzern.",
   "target_hardware": "Ryzen 7 9800X3D, RTX 4070 Ti, 32 GB / 5200 MT/s",
   "target_goal": "Vorläufiges Ziel: 1920 × 1080 bei 60 FPS. Preset, Treiber und Messwerte gehören in die Abnahme; keine Mindesthardwarefestlegung.",
   "acceptance": {
     "status": "pending",
-    "summary": "Ziel-PC-, Langzeit-FPS-, Sicht-, Hör- und Spielkomfortabnahme bleiben offen. #294, #295, #298, #299 und #300 sind technisch geprüft übernommen. Für D4-PLOW-01 liegen eine erfolgreiche vollständige native Spielkette (419,42/420 s) und ein tatsächlicher unveränderter Altlesertest (4,854/120 s) auf ihrem exakten Quellstand vor; negative Vorgänger bleiben gesichert. Finale Gesamt-CI, Reviews und Übernahme stehen aus. Historische R32/R33-Belege behalten ihren ursprünglichen Umfang. Software-Mesa ist keine Ziel-PC- oder M10-Veröffentlichungsabnahme."
+    "summary": "Der Spieltest auf dem Referenz-PC steht aus. Er umfasst Bildzeiten, Ton, Steuerung und Langzeitstabilität mit älteren und neuen Spielständen."
   },
-  "remaining_summary": "Durchgängige Epochenkette und Roadmap-Abnahmen bis M10: Pflug-Übernahme, Fußwege, vollständige Zugtier-/Reitnutzung, weiterführende Gesellschafts- und Produktionsketten, bestätigte Übergänge, Inhalt/Balancing/Veröffentlichung und Ziel-PC-Abnahme bleiben offen.",
+  "remaining_summary": "Offen bleiben insbesondere die Langzeitprüfung der beiden Epochenwechsel, der Ausbau zur Weltmacht, spielbare Weltraumexpeditionen, Balancing und die Veröffentlichung nach M10.",
   "integration_inputs": [
     {
       "pr": 110,
