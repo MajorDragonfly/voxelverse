@@ -269,7 +269,7 @@ func civilization_progress(body: Dictionary, campaign: Dictionary) -> Dictionary
 		var ledger: Variant = village.get("economy", {}).get("freight")
 		if not FreightLedger.valid(ledger):
 			continue
-		for kind: String in FreightLedger.KINDS:
+		for kind: String in FreightLedger.MODERN_KINDS:
 			delivered += FreightLedger.amount(village, "imports", kind)
 	industry.text = "%d/3 nutzbare Metallwerkzeuge · %d/12 Erz verarbeitet · %d/6 Metall erzeugt." % [mini(int(industry.tools), 3), mini(int(industry.ore_spent), 12), mini(int(industry.metal_produced), 6)]
 	energy.text = Text.format_text("M8_WIND_GOAL", {

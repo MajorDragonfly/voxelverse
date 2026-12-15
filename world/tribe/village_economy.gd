@@ -244,6 +244,9 @@ static func at_target(data: Dictionary, member: Dictionary, kind: String) -> boo
 	return reserve(data, kind) >= limit
 
 static func pending(data: Dictionary, kind: String) -> int:
+	# Output of an active batch already owns its six spaces, even if a
+	# courier arrives while the smelter is still working.
+	if kind == "metal" and Industry.active(data): return Industry.OUTPUT_METAL
 	var total: int = 0
 	for batch: Dictionary in data.economy.incoming:
 		if Batch.resource_id(batch) == kind: total += int(batch.remaining)
@@ -305,7 +308,7 @@ static func has_unsupported_contract(value: Variant) -> bool:
 	if int(value.get("schema", 0)) < 3 and value.get("stations") is Dictionary:
 		for key: Variant in value.stations:
 			if key not in STATIONS: return true
-	if value.get("freight") is Dictionary and value.freight.get("schema") != 1 and value.freight.get("schema") != 2: return true
+	if value.get("freight") is Dictionary and not Freight.supports(value.freight.get("schema")): return true
 	if value.has("technology") and (MedievalTechnology.unsupported(value.technology) or (int(value.get("schema", 0)) < 7 and not MedievalTechnology.empty(value.technology))): return true
 	if value.get("receipts") is Dictionary:
 		for receipt: Variant in value.receipts.values():
@@ -358,7 +361,7 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 		if kind == "flint" and e.schema < 6: continue
 		if kind == "ore" and e.schema < 9: continue
 		if kind == "metal" and e.schema < 10: continue
-		if not integer(data["stock"].get(kind), 0, 48) or reserve(data, kind) > 48:
+		if not integer(data["stock"].get(kind), 0, 48) or reserve(data, kind) + (pending(data, kind) if kind == "metal" else 0) > 48:
 			return "Ungültiger Zusatzvorrat."
 	for kind: String in INTERVALS:
 		if kind == "ore" and e.schema < 9: continue

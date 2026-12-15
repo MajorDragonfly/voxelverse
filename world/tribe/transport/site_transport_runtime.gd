@@ -5,12 +5,20 @@ const Text = preload("res://core/localization/ui_text.gd")
 var controller: Node
 var message: String = ""
 
+func _loading_point() -> Dictionary:
+	var resident: Dictionary = controller.member_record(controller.selected[0])
+	if resident.is_empty() or Model.Home.distance(resident.position, controller.village().anchor) <= 1.0: return {}
+	var access: Vector3 = controller.navigation.snap(controller.anchor())
+	if not access.is_finite(): return {}
+	var point: Dictionary = Space.encode(self, access)
+	return point if Model.Home.distance(point, controller.village().anchor) > 0.1 else {}
+
 func reason(destination: String) -> String:
 	if not controller.is_active() or not controller.navigation.is_ready(): return "SITE_FREIGHT_NOT_READY"
 	var body: Dictionary = controller.body()
 	if body.get("settlements", {}).get("entries", {}).size() != 2 or destination == controller.village().id: return "SITE_FREIGHT_DESTINATION"
 	if Model.active(body): return "SITE_FREIGHT_BUSY"
-	if controller.selected.size() != 1 or not Model.available(body, controller.village().id, controller.selected[0], controller._state.campaign.data.player_object_id): return "SITE_FREIGHT_CARRIER"
+	if controller.selected.size() != 1 or not Model.available(body, controller.village().id, controller.selected[0], controller._state.campaign.data.player_object_id, _loading_point()): return "SITE_FREIGHT_CARRIER"
 	return ""
 
 func send(destination: String, kind: String, amount: int) -> bool:
@@ -32,7 +40,7 @@ func send(destination: String, kind: String, amount: int) -> bool:
 	if network.is_empty(): message = "SITE_FREIGHT_ROUTE"; return false
 	controller.domestication._flush("")
 	var before: Dictionary = body.duplicate(true)
-	var result: Dictionary = Model.reserve(body, controller._state.campaign.data, source, destination, controller.selected[0], kind, amount, network)
+	var result: Dictionary = Model.reserve(body, controller._state.campaign.data, source, destination, controller.selected[0], kind, amount, network, _loading_point())
 	if not result.ok:
 		body.clear(); body.merge(before)
 		message = "SITE_FREIGHT_CAPACITY" if result.code == "capacity" else ("SITE_FREIGHT_STOCK" if result.code == "stock" else "SITE_FREIGHT_ROUTE")

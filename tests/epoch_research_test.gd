@@ -108,6 +108,8 @@ func _run() -> void:
 	body = state.get_current_body_record()
 	origin = Settlements.village(body, Settlements.origin_id(body))
 	_prepare_industry(body, origin)
+	var before_metal := _fingerprint(body)
+	_expect(origin.stock.metal > 0 and _reserve(body, "metal", 1).code == "request" and _fingerprint(body) == before_metal, "Medieval metal shipment leaked through")
 	_valid(body)
 	_expect(saves.save_now(), "Cannot write industrial village " + saves.last_error)
 	if not failures.is_empty(): await _end(); return
@@ -174,7 +176,7 @@ func _run() -> void:
 		_expect(not saves._validate_save(copy).is_empty(), "Foreign receipt")
 		var out: Array = []
 		var code := OS.execute(OS.get_executable_path(), PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--epoch-restart"]), out, true)
-		_expect(code == 0 and str(out).contains("MODERN_COLD_OK"), "Cold restart " + str(out))
+		_expect(code == 0 and str(out).contains("MODERN_COLD_OK") and not str(out).contains("ERROR:"), "Cold restart " + str(out))
 	await _end()
 
 func _populate(body: Dictionary, origin: Dictionary) -> void:
@@ -187,6 +189,9 @@ func _populate(body: Dictionary, origin: Dictionary) -> void:
 	origin.huts = 2
 	for index: int in 2:
 		origin.housing.homes.append(Tribe.Housing.site(origin, "hut", origin.sites[index], index))
+	_grow(body, origin)
+
+func _grow(body: Dictionary, origin: Dictionary) -> void:
 	_expect(Tribe.Housing.tick(origin, 90.0) and not Tribe.Housing.add_resident(origin, origin.anchor, Settlements.next_resident_id(body)).is_empty(), "Growth failed")
 
 func _supply(body: Dictionary, ids: Array) -> void:
@@ -212,6 +217,10 @@ func _establish_contact(body: Dictionary, v: Dictionary) -> void:
 	var site: Dictionary = Home.offset_place(v.anchor, Vector3(-11, 0, 0))
 	var data := Neighbor.create(state.campaign.data, v, site, [Home.offset_place(site, Vector3(1,0,1)), Home.offset_place(site, Vector3(-1,0,1))])
 	body.tribal_neighbor = data
+	_complete_aid(v, data)
+
+func _complete_aid(v: Dictionary, data: Dictionary) -> void:
+	var site: Dictionary = data.anchor
 	_expect(Neighbor.begin_result(data, v, [v.members[0].id, v.members[1].id]).ok, "Aid start")
 	for m: Dictionary in v.members.slice(0, 2):
 		for n: int in 5:
@@ -305,6 +314,12 @@ func _cold() -> void:
 		Work.step(data, worker, 1.0, 1.0, [], {"focus": option})
 		_expect(is_equal_approx(worker.work, 1.5625 if option == "mining" else 1.25), "Extraction specialization")
 	_remote_batch()
+	_expect(saves.load_now(SLOT), "Reload the unmodified slot after council trial")
+	saves.session_active = true
+	_industrial_freight(state.get_current_body_record())
+	if not failures.is_empty(): return
+	_expect(saves.save_now(SLOT) and saves.load_now(SLOT), "Reload the industrial ledgers " + saves.last_error)
+	if not failures.is_empty(): return
 	var future := Atomic.parse_dictionary(FileAccess.get_file_as_string(SLOT))
 	Modern.Focus.entry(future.game_state.campaign, "2:3").version = 2
 	var prior := FileAccess.get_file_as_string(SLOT)
@@ -312,6 +327,72 @@ func _cold() -> void:
 	var newer := FileAccess.get_file_as_string(SLOT)
 	_expect(not saves.load_now(SLOT) and not saves.save_now(SLOT) and newer == FileAccess.get_file_as_string(SLOT) and prior == FileAccess.get_file_as_string(SLOT + ".bak"), "Future receipt fallback changed save")
 	if failures.is_empty(): print("MODERN_COLD_OK")
+
+func _industrial_freight(body: Dictionary) -> void:
+	var source := Settlements.village(body, Settlements.origin_id(body))
+	var target := _other_site(body, source.id)
+	var courier: Dictionary = source.members[1]
+	var original := _fingerprint(body)
+	_expect(not _reserve(body, "ore", 4).ok and _fingerprint(body) == original, "Missing ore changed the legacy ledger")
+	# The receiver has no mine. Smelt the ore delivered by three trips,
+	# then return finished metal to the origin and spend it only once.
+	for cost: String in Tribe.Economy.COSTS.smelter:
+		target.stock[cost] -= Tribe.Economy.COSTS.smelter[cost]
+	var site := Tribe.Economy.station_project(target, "smelter", Home.offset_place(target.anchor, Vector3(7, 0, 0)))
+	Tribe.Economy.complete_station(target, site)
+	for trip: int in 3:
+		for unit: int in 4:
+			Tribe.Economy.tick(source, Tribe.Economy.INTERVALS.ore)
+			courier.position = source.deposits.ore.position.duplicate()
+			courier.order = "ore"
+			Work.step(source, courier, 3.0, 1.0, [])
+			courier.position = source.anchor.duplicate()
+			Work.step(source, courier, 0.25, 1.0, [])
+			courier.order = "wait"
+		var count: int = target.stock.ore
+		_expect(_reserve(body, "ore", 4).ok, "Modern ore shipment")
+		if not failures.is_empty(): return
+		_expect(target.stock.ore == count and source.stock.ore == 0 and Freight.Ledger.amount(target, "held", "ore") == 4, "Ore credited in transit")
+		_expect(Freight.validate(body, state.campaign.data).is_empty(), "Invalid industrial route")
+		if trip == 0:
+			_expect(Freight.cancel(body) and source.stock.ore == 4 and target.stock.ore == 0 and not Freight.cancel(body), "Cancel ore exactly once")
+			_expect(_reserve(body, "ore", 4).ok, "Reserve returned ore")
+		_finish_far(body)
+		_expect(target.stock.ore == count + 4 and not Freight.settle(body), "Arrived ore counted twice")
+		courier.position = source.anchor.duplicate()
+		courier.destination = source.anchor.duplicate()
+	var worker: Dictionary = target.members[0]
+	_batch(target, worker)
+	worker.position = target.anchor.duplicate()
+	_expect(target.stock.ore == 0 and target.stock.metal == 6 and not target.economy.stations.has("mine"), "Imported ore cannot feed a smelter")
+	_expect(Freight.Ledger.amount(target, "imports", "ore") == 12 and Freight.Ledger.amount(target, "imports", "food") == 18, "Migration lost old or new deliveries")
+	var graph := Freight.graph(body, target.id, source.id, [target.anchor, source.anchor])
+	var prior: int = source.stock.metal
+	var result := Freight.reserve(body, state.campaign.data, target.id, source.id, worker.id, "metal", 4, graph)
+	_expect(result.ok, "Return metal " + str(result))
+	if not failures.is_empty(): return
+	_finish_far(body)
+	_expect(target.stock.metal == 2 and source.stock.metal == prior + 4 and not Freight.settle(body), "Metal return balance")
+	_valid(body)
+	_expect(progression._tribal.civilization_progress(body, state.campaign.data).trade.delivered == 46, "Only settled freight counts towards progress")
+	var unconfirmed: Dictionary = state.campaign.data.duplicate(true)
+	Modern.Focus.entry(unconfirmed, "2:3").version = 2
+	_expect(not Freight.validate(body, unconfirmed).is_empty(), "Industrial shipments accepted without a valid transition")
+	# A live batch already owns its six output spaces.
+	var crowded := body.duplicate(true)
+	var receiver := Settlements.village(crowded, target.id)
+	receiver.stock.metal = 42
+	receiver.stock.ore = 12
+	_expect(Industry.start(receiver, worker.id).is_empty(), "Batch did not start in six remaining spaces")
+	var frozen := _fingerprint(crowded)
+	_expect(_reserve(crowded, "metal", 1).code == "capacity" and _fingerprint(crowded) == frozen, "Freight used smelter output space")
+	var invalid := body.duplicate(true)
+	Settlements.village(invalid, target.id).economy.freight.imports.ore -= 1
+	_expect(not Freight.validate(invalid, state.campaign.data).is_empty(), "Unbalanced imports accepted")
+	invalid = body.duplicate(true)
+	Settlements.village(invalid, source.id).economy.freight.schema = 99
+	_expect(Settlements.unsupported(invalid), "Future industrial ledger unsupported guard")
+	print("EPOCH_INDUSTRY ore=12 metal=6 returned=4")
 
 func _remote_batch() -> void:
 	# A fractional last step in an unattended village must settle once, even

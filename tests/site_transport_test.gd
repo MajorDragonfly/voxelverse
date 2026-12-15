@@ -37,6 +37,7 @@ func _run() -> void:
 		_expect(Freight.Economy.MedievalTechnology.acquire(endpoint, 2).ok, "Freight endpoint could not acquire Housing")
 		_expect(Freight.Economy.MedievalTechnology.acquire_storage(endpoint, 2, true).ok, "Freight endpoint could not acquire Storage")
 	_gateway_progress(body)
+	_depot_access(body.duplicate(true))
 	var pristine: Dictionary = body.duplicate(true)
 	# Seven-resource ledgers in existing slots remain readable without granting flint.
 	var legacy: Dictionary = Freight.Ledger.create()
@@ -49,6 +50,9 @@ func _run() -> void:
 	old_counters.imports.wood = 9
 	old_counters.exports.wood = 6
 	old_counters.held.wood = 2
+	var industrial: Dictionary = old_counters.duplicate(true)
+	Freight.Ledger.upgrade(industrial, true)
+	_expect(Freight.Ledger.valid(industrial) and industrial.imports.wood == 9 and industrial.held.wood == 2 and industrial.exports.wood == 6 and industrial.imports.flint == 0 and industrial.held.ore == 0 and industrial.exports.metal == 0, "Industrial freight migration changed historical counters.")
 	Freight.Ledger.upgrade(old_counters)
 	_expect(Freight.Ledger.valid(old_counters) and old_counters.imports.wood == 9 and old_counters.exports.wood == 6 and old_counters.held.wood == 2 and old_counters.imports.flint == 0, "Ledger upgrade changed historical goods or granted flint.")
 	var future_ledger: Dictionary = legacy.duplicate(true)
@@ -253,6 +257,20 @@ func _setup(body: Dictionary, campaign: Dictionary) -> void:
 	origin.members[1].destination = origin.anchor.duplicate(true)
 	for id: String in Settlements.ids(body): _certify(Settlements.view(body, id), campaign)
 
+func _depot_access(body: Dictionary) -> void:
+	var a := Settlements.village(body, Settlements.origin_id(body))
+	var b := _other_site(body, a.id)
+	var who: Dictionary = a.members[1]
+	var player: String = state.campaign.data.player_object_id
+	var entry: Dictionary = Home.offset_place(a.anchor, Vector3(1.5, 0, 0))
+	who.position = Home.offset_place(a.anchor, Vector3(-1.8, 0, 0))
+	_expect(not Freight.available(body, a.id, who.id, player, entry), "Wrong side of depot accepted")
+	who.position = Home.offset_place(a.anchor, Vector3(1.8, 0, 0))
+	_expect(not Freight.available(body, a.id, who.id, player) and Freight.available(body, a.id, who.id, player, entry), "Navigation access not respected")
+	_seed(a, "wood", 1)
+	var graph := Freight.graph(body, a.id, b.id, [a.anchor, b.anchor])
+	_expect(Freight.reserve(body, state.campaign.data, a.id, b.id, who.id, "wood", 1, graph, entry).code == "route", "Unverified access accepted")
+
 func _gateway_progress(body: Dictionary) -> void:
 	body = body.duplicate(true)
 	var progress := TribalProgress.new()
@@ -313,11 +331,16 @@ func _seed(data: Dictionary, kind: String, amount: int) -> void:
 		carrier.order = "wait"
 
 func _reserve(body: Dictionary, kind: String, amount: int) -> Dictionary:
-	var ids: Array = Settlements.ids(body)
-	var a: Dictionary = Freight.village(body, ids[0])
-	var b: Dictionary = Freight.village(body, ids[1])
-	var network: Dictionary = Freight.graph(body, ids[0], ids[1], [a.anchor, Home.offset_place(a.anchor, Vector3(8, 0, 0)), b.anchor])
-	return Freight.reserve(body, state.campaign.data, ids[0], ids[1], a.members[1].id, kind, amount, network)
+	# Saved dictionaries can be reordered. Always use the actual origin.
+	var a := Settlements.village(body, Settlements.origin_id(body))
+	var b := _other_site(body, a.id)
+	var network: Dictionary = Freight.graph(body, a.id, b.id, [a.anchor, Home.offset_place(a.anchor, Vector3(8, 0, 0)), b.anchor])
+	return Freight.reserve(body, state.campaign.data, a.id, b.id, a.members[1].id, kind, amount, network)
+
+func _other_site(body: Dictionary, source_id: String) -> Dictionary:
+	for id: String in Settlements.ids(body):
+		if id != source_id: return Settlements.village(body, id)
+	return {}
 
 func _clocks(body: Dictionary, clock: float) -> void:
 	state.campaign.data.elapsed_seconds = clock

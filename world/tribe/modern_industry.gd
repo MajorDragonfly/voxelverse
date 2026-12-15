@@ -129,7 +129,7 @@ static func validate(data: Dictionary) -> String:
 		var sequence: int = int(industry.next_batch) - 1
 		if batch.get("schema") != SCHEMA or batch.get("id") != Ids.scoped("smelting_batch", data.id, str(sequence)) or batch.get("sequence") != sequence or batch.get("recipe_id") != "smelting.ore_to_metal" or batch.get("recipe_revision") != 1 or batch.get("ore_reserved") != INPUT_ORE or batch.get("metal_output") != OUTPUT_METAL or not _number(batch.get("progress"), 0.0, WORK_SECONDS): return "Ungültiger Schmelzauftrag."
 		if not data.members.any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == str(batch.get("worker_id", ""))): return "Der Schmelzauftrag gehört keinem Bewohner."
-	if int(data.stock.get("metal", 0)) > metal_produced(data): return "Metall wurde vervielfacht."
+	if int(data.stock.get("metal", 0)) > metal_produced(data) + Freight.net(data, "metal"): return "Metall wurde vervielfacht."
 	return ""
 
 static func _number(value: Variant, low: float, high: float) -> bool:

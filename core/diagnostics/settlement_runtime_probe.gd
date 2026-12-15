@@ -119,6 +119,9 @@ func _run() -> void:
 	await _done()
 
 func _candidate(tribe: Node) -> Vector3:
+	return await candidate_for(tribe)
+
+static func candidate_for(tribe: Node) -> Vector3:
 	var tried: int = 0
 	var candidates: Array = []
 	for id: int in tribe.navigation.graph.get_point_ids():
@@ -132,9 +135,9 @@ func _candidate(tribe: Node) -> Vector3:
 		nav.begin(tribe.home, point)
 		while nav.pending:
 			nav.advance()
-			if nav.pending: await tree.physics_frame
+			if nav.pending: await tribe.get_tree().physics_frame
 		var sites: Dictionary = nav.sites()
-		if not sites.is_empty() and tribe.settlements._clear_sites(tribe.body(), Space.encode(self, point), sites): return point
+		if not sites.is_empty() and tribe.settlements._clear_sites(tribe.body(), Space.encode(tribe, point), sites): return point
 		tried += 1
 		if tried >= 20: break
 	return Vector3.INF

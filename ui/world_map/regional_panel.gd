@@ -7,8 +7,8 @@ const Style = preload("res://ui/frontend/menu_style.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Distance = preload("res://ui/world_map/atlas_presentation.gd")
 const NeighborText = preload("res://ui/tribe/neighbor_presentation.gd")
-const ITEMS := ["food", "water", "wood", "stone", "fiber", "milk", "eggs", "flint"]
-const TONES := ["ffc279", "86d7ff", "e3af79", "bacedb", "acd686", "ffedd1", "fff0bd", "b8c5e0"]
+const ITEMS := ["food", "water", "wood", "stone", "fiber", "milk", "eggs", "flint", "ore", "metal"]
+const TONES := ["ffc279", "86d7ff", "e3af79", "bacedb", "acd686", "ffedd1", "fff0bd", "b8c5e0", "db956b", "c6d9e8"]
 signal manage(place: Dictionary, resource: String)
 signal navigate(place: Dictionary)
 var chart := Chart.new()
@@ -80,7 +80,7 @@ func _ready() -> void:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 9)
 		_column.add_child(line)
-		var symbol: String = "stone" if kind == "flint" else kind
+		var symbol: String = "stone" if kind in ["flint", "ore"] else "tools" if kind == "metal" else kind
 		line.add_child(Symbols.view(symbol, 21, Color(TONES[ITEMS.find(kind)])))
 		var caption: Label = Style.label(line, "", 17)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -208,6 +208,7 @@ func _resource(kind: String) -> String:
 func _stock(row: Dictionary, other: Dictionary) -> void:
 	_suggested = ""
 	_comparison.text = Text.text("REGION_STOCK") if other.is_empty() else Text.format_text("REGION_COMPARE", {"other": Places.title(other)})
+	var shipping := Places.Freight.kinds(_body, get_node("/root/GameState").campaign.data)
 	for kind: String in ITEMS:
 		var line: Dictionary = _lines[kind]
 		var count: int = int(row.stock.get(kind, 0))
@@ -222,7 +223,7 @@ func _stock(row: Dictionary, other: Dictionary) -> void:
 		if row.kind == "neighbor" or not row.freight.is_empty() or available <= 0 or count > 0 or not _suggested.is_empty(): continue
 		# A shortcut to the existing order form. Availability and carrier
 		# requirements are still enforced there and nothing is sent here.
-		if other.get("active", false) and kind in Places.Freight.Ledger.KINDS: _suggested = kind
+		if other.get("active", false) and kind in shipping: _suggested = kind
 
 func _connection(row: Dictionary) -> String:
 	if not row.freight.is_empty():
