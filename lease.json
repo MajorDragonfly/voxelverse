@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 64,
-  "owner": "kreatur-rudel-20261215-0545",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-15T05:45:31.455Z",
-  "updated_at": "2026-12-15T06:04:54.164Z",
-  "expires_at": "2026-12-15T07:54:54.527Z",
-  "renewed_at": "2026-12-15T06:04:54.164Z",
-  "base_tree_sha": "0075b61fde44b53973c7b2a4571443feb47842f0"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-15T06:07:34.531Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "78d92b7405114d31360e662c2682abf052ad012c"
 }
