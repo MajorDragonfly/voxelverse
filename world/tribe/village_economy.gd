@@ -247,9 +247,6 @@ static func pending(data: Dictionary, kind: String) -> int:
 	# Output of an active batch already owns its six spaces, even if a
 	# courier arrives while the smelter is still working.
 	if kind == "metal": return Industry.OUTPUT_METAL if Industry.active(data) else 0
-	# Only animal products have delivery records. During save validation
-	# those records have not yet been checked when we verify metal capacity.
-	if not Resources.uses_batches(kind): return 0
 	var total: int = 0
 	for batch: Dictionary in data.economy.incoming:
 		if Batch.resource_id(batch) == kind: total += int(batch.remaining)
