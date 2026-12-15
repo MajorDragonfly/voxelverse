@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 678,
+  "revision": 679,
   "paused": false,
   "intake_since_utc": "2026-12-15T21:40:45.806Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "#344 in main. Drei bestätigte Fahrten mit je vier Erz. Rückruf und Neustart ohne verlorene oder doppelte Ware. Die Schmelzhütte stellt sechs Metall her. Vier und zwei Metall kommen im Heimatdorf an. Der vorherige Metallbestand im Außenlager bleibt vollständig erhalten.",
       "blocker": null,
-      "updated_at": "2026-12-15T21:40:47.592Z",
+      "updated_at": "2026-12-15T21:41:08.162Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -9944,9 +9944,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "ore-delivery-m8-1797366911576",
-    "last_handoff_at": "2026-12-15T21:40:47.592Z",
-    "updated_at": "2026-12-15T21:40:47.592Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-15T21:41:08.162Z",
+    "updated_at": "2026-12-15T21:41:08.162Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9956,7 +9956,7 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T21:40:47.592Z",
+      "at": "2026-12-15T21:41:08.162Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "M8",
@@ -9969,7 +9969,7 @@
       "tree": "46b9599364e2864ac6649b2469fef868fe7a90da"
     }
   },
-  "updated_at": "2026-12-15T21:40:47.592Z",
+  "updated_at": "2026-12-15T21:41:08.162Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 70,
-  "owner": "ore-delivery-m8-1797366911576",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-15T20:35:12.440Z",
-  "updated_at": "2026-12-15T21:40:47.592Z",
-  "expires_at": "2026-12-15T23:30:47.592Z",
-  "renewed_at": "2026-12-15T21:40:47.592Z",
-  "base_tree_sha": "7ae39e8832295ec7e8fbab02d165a407e836d5f1"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-15T21:41:08.162Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "8757c21c59b3a4449e3ab6f818011fae5bd4597a"
 }
