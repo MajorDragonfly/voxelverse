@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 671,
+  "revision": 672,
   "paused": false,
   "intake_since_utc": "2026-12-15T15:39:59.673Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/hud-kreaturenwerkstatt-20261215",
       "basis_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
-      "head_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
-      "pr": null,
-      "checkpoint": "#342 integriert. Die HUD- und Werkstatt-Korrektur ist mit 23 Godot-Tests und echten Spielaufnahmen lokal geprüft.",
+      "head_sha": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
+      "pr": 343,
+      "checkpoint": "HUDs und Kreaturenwerkstatt in #343 auf 5e5d813d. Die geänderten Spielquellen haben 23 lokale Godot-Tests bestanden. 246 Werkzeugtests erfolgreich, 7 ausgelassen. Spielaufnahmen in Deutsch und Englisch für Werkstatt, Handel und Fracht verglichen.",
       "blocker": null,
-      "updated_at": "2026-12-15T16:43:25.387Z",
+      "updated_at": "2026-12-15T16:44:59.223Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,12 +48,8 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Die verbliebenen HUDs im Voxelverse-Stil vereinheitlichen und die Kreaturenwerkstatt mit bildlichem Teilekatalog und freier Modellvorschau ausstatten.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/pull/342",
-        "https://github.com/MajorDragonfly/voxelverse/pull/342/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49582187427/job/152714203260",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49582187172/job/152700164508",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49582187076/job/152690945864",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49582187152/job/152676364660"
+        "https://github.com/MajorDragonfly/voxelverse/pull/343",
+        "https://github.com/MajorDragonfly/voxelverse/pull/343/checks"
       ],
       "stages": [
         {
@@ -1953,7 +1949,7 @@
           ]
         }
       ],
-      "next_step": "HUDs und Kreaturenwerkstatt auf dem integrierten Frachtstand als eigene Änderung veröffentlichen und alle vier Prüfungen abwarten.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #343 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach im M8-Ablauf die mehrteilige Erzversorgung durch die Karte nach dem Neuladen prüfen.",
       "stage_test_case": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "stage_testcase": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "common_integration": {
@@ -8080,10 +8076,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "fbd27f96a02e509143ed7fae015f98b0699145dd",
+      "tree_sha": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
       "main_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
       "candidate_tree": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
-      "pr_url": null,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/343",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9611,10 +9607,10 @@
           }
         ]
       },
-      "worker_handoff": "HUDs und Kreaturenwerkstatt auf dem integrierten Frachtstand als eigene Änderung veröffentlichen und alle vier Prüfungen abwarten.",
+      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #343 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach im M8-Ablauf die mehrteilige Erzversorgung durch die Karte nach dem Neuladen prüfen.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "basis_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
         "branch": "feature/hud-kreaturenwerkstatt-20261215",
         "started_at": "2026-12-15T15:40:20.974Z",
@@ -9631,7 +9627,7 @@
           }
         ],
         "scope": "Bestehende HUDs, Region und Versand im Voxelverse-Stil und bildliche Kreaturenwerkstatt einschließlich echter Spielansichten. Die bestehende Spielmechanik und die Rohstoffplanung aus #342 bleiben erhalten.",
-        "checks": "DE/EN, 1280×720 und 1920×1080, UI-Skalierung, Anklicken, Ziehen, Tastatur, Hinweise, Werte, Rückgängig, Übernahme und Verlassen.",
+        "checks": "https://github.com/MajorDragonfly/voxelverse/pull/343/checks",
         "freight_basis": "57f16ff48c198e7df9d550de946bd8f77903ec0f",
         "ore_plan_ci_fix": {
           "pr": 342,
@@ -9642,7 +9638,7 @@
           "verified": "Godot 4.6.3 · site_transport_runtime_test · 206,521 s · bestanden",
           "checks_url": "https://github.com/MajorDragonfly/voxelverse/pull/342/checks"
         },
-        "updated_at": "2026-12-15T16:43:25.387Z",
+        "updated_at": "2026-12-15T16:44:59.223Z",
         "prerequisite_pr": 342,
         "local_tests": {
           "hudpass6": [
@@ -9676,7 +9672,11 @@
           ]
         },
         "local_candidate": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
-        "visual_checks": "Echte Godot-Aufnahmen von Studio, Regionalansicht und Versand, de und en bei 1280×720 und 1920×1080. Linux, Mesa."
+        "visual_checks": "Echte Godot-Aufnahmen von Studio, Regionalansicht und Versand, de und en bei 1280×720 und 1920×1080. Linux, Mesa.",
+        "head_sha": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
+        "tree_sha": "0371ca4358435eb5d2d7ee4347a7098e0945f72a",
+        "pr": 343,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/343"
       }
     }
   ],
@@ -9728,11 +9728,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "hud-studio-20261215-1797349219884",
-    "last_handoff_at": "2026-12-15T16:43:25.387Z",
-    "updated_at": "2026-12-15T16:43:25.387Z",
+    "last_handoff_at": "2026-12-15T16:44:59.223Z",
+    "updated_at": "2026-12-15T16:44:59.223Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9742,19 +9742,19 @@
       "received": 2
     },
     "handoff": {
-      "at": "2026-12-15T16:43:25.387Z",
+      "at": "2026-12-15T16:44:59.223Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "HUD-STUDIO-20261215",
-      "next_step": "HUDs und Kreaturenwerkstatt auf dem integrierten Frachtstand als eigene Änderung veröffentlichen und alle vier Prüfungen abwarten.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #343 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach im M8-Ablauf die mehrteilige Erzversorgung durch die Karte nach dem Neuladen prüfen.",
       "main": "66aca3650192352ee4577cb0b57931366f4422a5",
-      "active_pr": null,
+      "active_pr": 343,
       "branch": "feature/hud-kreaturenwerkstatt-20261215",
-      "head_sha": "66aca3650192352ee4577cb0b57931366f4422a5",
+      "head_sha": "5e5d813deef64f6873a7c24ef26495b4a354ebde",
       "last_merged_pr": 342
     }
   },
-  "updated_at": "2026-12-15T16:43:25.387Z",
+  "updated_at": "2026-12-15T16:44:59.223Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
