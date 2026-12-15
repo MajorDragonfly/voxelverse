@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 659,
+  "revision": 660,
   "paused": false,
   "intake_since_utc": "2026-12-15T12:14:37.342Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "feature/m8-epochenversorgung-20261215",
       "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-      "head_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+      "head_sha": "4c96999f60a5dd8096811959e1d78016cd821017",
       "pr": null,
-      "checkpoint": "Beide Epochenwechsel aus der Integration #337 mit realer Welt, Siedlungen und Transport prüfen. #189, #246 und #259 bleiben geschützt.",
+      "checkpoint": "Erz- und Metalltransport, Navigation am Lager und Wechsel in derselben Kugelkampagne auf dem Aufgabenbranch. Gezielte Abnahme läuft.",
       "blocker": null,
-      "updated_at": "2026-12-15T12:15:07.188Z",
+      "updated_at": "2026-12-15T12:35:32.001Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1896,7 +1896,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
+      "next_step": "Weltlauf, Karte, Fracht, frühere Speicherstände und Produktionskette prüfen. PR mit vier Pflichtprüfungen abnehmen.",
       "stage_test_case": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8023,7 +8023,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
+      "tree_sha": "21aa568b5ef3b6d8e4255dc769824c3fbe7d781b",
       "main_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "candidate_tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
       "pr_url": null,
@@ -9317,7 +9317,11 @@
         "branch": "feature/m8-epochenversorgung-20261215",
         "started_at": "2026-12-15T12:15:07.188Z",
         "scope": "Kugelwelt, Aufträge und Bestände über beide bestätigten Wechsel und Kaltstart prüfen, belegte Versorgungslücke schließen.",
-        "acceptance": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen."
+        "acceptance": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen.",
+        "head_sha": "4c96999f60a5dd8096811959e1d78016cd821017",
+        "tree": "21aa568b5ef3b6d8e4255dc769824c3fbe7d781b",
+        "check_command": "python3 tools/validate_godot.py --godot <Godot-4.6.3> --skip-import --skip-main --tests site_transport_test epoch_research_test modern_industry_metal_tool_test modern_industry_ore_test modern_industry_smelting_test regional_transport_test epoch_supply_world_test regional_atlas_test site_transport_runtime_test --output ../m8-final",
+        "verified": false
       }
     }
   ],
@@ -9373,7 +9377,7 @@
     "resume_on_new_request": true,
     "owner": "m8-epochenversorgung-20261215-1797336876332",
     "last_handoff_at": "2026-12-15T11:44:51.589Z",
-    "updated_at": "2026-12-15T12:15:07.188Z",
+    "updated_at": "2026-12-15T12:35:32.001Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9383,9 +9387,9 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T12:15:07.188Z",
+      "at": "2026-12-15T12:35:32.001Z",
       "task_id": "USER-0007",
-      "next_step": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
+      "next_step": "Weltlauf, Karte, Fracht, frühere Speicherstände und Produktionskette prüfen. PR mit vier Pflichtprüfungen abnehmen.",
       "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "active_pr": null,
       "last_merged_pr": 340,
@@ -9396,10 +9400,11 @@
       "status": "in_progress",
       "evidence": "history/USER-0007/cleanup-20261215/final.json",
       "stage": "M8-EPOCH-SUPPLY",
-      "branch": "feature/m8-epochenversorgung-20261215"
+      "branch": "feature/m8-epochenversorgung-20261215",
+      "head_sha": "4c96999f60a5dd8096811959e1d78016cd821017"
     }
   },
-  "updated_at": "2026-12-15T12:15:07.188Z",
+  "updated_at": "2026-12-15T12:35:32.001Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
