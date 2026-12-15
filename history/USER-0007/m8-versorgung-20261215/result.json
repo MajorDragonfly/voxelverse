@@ -1,0 +1,231 @@
+{
+  "task": "USER-0007",
+  "id": "M8-EPOCH-SUPPLY",
+  "date": "2026-12-15",
+  "pr": 341,
+  "url": "https://github.com/MajorDragonfly/voxelverse/pull/341",
+  "base": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+  "head": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+  "integration_candidate": "90b9402978bfed0cc27a2358e7f071a4570f32de",
+  "merged": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+  "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
+  "source_verified": true,
+  "verification": "GitHub refs and local Git. Der getestete Merge, der PR-Head und main haben denselben Dateibaum. Beide Parents geprüft, identischer Inhalt, git diff --check sauber.",
+  "at": "2026-12-15T14:14:19.138Z",
+  "review_threads": 0,
+  "tests_before_merge": 62,
+  "passed_before_merge": 62,
+  "gates": [
+    {
+      "name": "Desktop export gate",
+      "id": 152595961394,
+      "app": 15368,
+      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+      "conclusion": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206656/job/152595961394"
+    },
+    {
+      "name": "Godot validation gate",
+      "id": 152588492211,
+      "app": 15368,
+      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+      "conclusion": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206479/job/152588492211"
+    },
+    {
+      "name": "Environment render gate",
+      "id": 152572928645,
+      "app": 15368,
+      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+      "conclusion": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206502/job/152572928645"
+    },
+    {
+      "name": "Project dashboard gate",
+      "id": 152565699427,
+      "app": 15368,
+      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+      "conclusion": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427"
+    }
+  ],
+  "workflow_runs": [
+    [
+      49551206667,
+      "Project dashboard",
+      "completed",
+      "success"
+    ],
+    [
+      49551206635,
+      "Modular assembly validation",
+      "completed",
+      "success"
+    ],
+    [
+      49551206557,
+      "Tribal stockpile visuals",
+      "completed",
+      "success"
+    ],
+    [
+      49551206520,
+      "Player progression UI",
+      "completed",
+      "success"
+    ],
+    [
+      49551206503,
+      "INT30 feature review",
+      "completed",
+      "success"
+    ],
+    [
+      49551206642,
+      "Tribal building preview",
+      "completed",
+      "success"
+    ],
+    [
+      49551206509,
+      "Performance route diagnostics",
+      "completed",
+      "success"
+    ],
+    [
+      49551206574,
+      "Planet diversity V9",
+      "completed",
+      "success"
+    ],
+    [
+      49551206634,
+      "Domestication D2",
+      "completed",
+      "success"
+    ],
+    [
+      49551206522,
+      "Settlement gameplay render",
+      "completed",
+      "success"
+    ],
+    [
+      49551206650,
+      "Tribal camera",
+      "completed",
+      "success"
+    ],
+    [
+      49551206580,
+      "Public campaign regression review",
+      "completed",
+      "success"
+    ],
+    [
+      49551206502,
+      "Environment render validation",
+      "completed",
+      "success"
+    ],
+    [
+      49551206490,
+      "Voxelverse frontend review",
+      "completed",
+      "success"
+    ],
+    [
+      49551206479,
+      "Godot validation",
+      "completed",
+      "success"
+    ],
+    [
+      49551206656,
+      "Desktop export validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "final_tests": [
+    "{\"name\": \"epoch_supply_world_test\", \"kind\": \"headless_godot\", \"passed\": true, \"exit_code\": 0, \"seconds\": 93.358, \"command",
+    "{\"name\": \"river_council_contract_test\", \"kind\": \"headless_godot\", \"passed\": true, \"exit_code\": 0, \"seconds\": 1.769, \"comm",
+    "{\"name\": \"tribal_age_economy_contract_test\", \"kind\": \"headless_godot\", \"passed\": true, \"exit_code\": 0, \"seconds\": 1.918, "
+  ],
+  "local_check": {
+    "passed": true,
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "sha": "1769023f0cc8e0464e36a18b78c8fe5e35fd4913",
+    "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
+    "clean": true,
+    "source_sha256": "1cae2e1689cb38cf6dc0147f69b9aa08b96efb1a5a0410c3b341635377112502",
+    "checks": [
+      [
+        "source_contracts",
+        true,
+        0.165
+      ],
+      [
+        "river_council_contract_test",
+        true,
+        2.724
+      ],
+      [
+        "tribal_age_economy_contract_test",
+        true,
+        3.081
+      ],
+      [
+        "neighbor_barter_contract_test",
+        true,
+        4.932
+      ],
+      [
+        "tribal_neighbors_contract_test",
+        true,
+        2.324
+      ],
+      [
+        "site_transport_test",
+        true,
+        6.234
+      ],
+      [
+        "epoch_research_test",
+        true,
+        7.739
+      ],
+      [
+        "tribal_economy_current_schema_test",
+        true,
+        2.222
+      ],
+      [
+        "modern_industry_smelting_test",
+        true,
+        5.942
+      ],
+      [
+        "egg_production_contract_test",
+        true,
+        4.379
+      ],
+      [
+        "modern_energy_test",
+        true,
+        6.237
+      ],
+      [
+        "source_integrity",
+        true,
+        null
+      ]
+    ]
+  },
+  "command": "python3 tools/validate_godot.py --godot ../engine/godot463 --skip-import --skip-main --tests river_council_contract_test tribal_age_economy_contract_test neighbor_barter_contract_test tribal_neighbors_contract_test site_transport_test epoch_research_test tribal_economy_current_schema_test modern_industry_smelting_test egg_production_contract_test modern_energy_test --output ../m8-river-fix",
+  "changed": "Nach bestätigter Neuzeit Erz und Metall liefern, erreichbaren Zugang am Lager nutzen, aktive Schmelze bei Lagerplatz berücksichtigen, Mengen und Versandknopf im Regionalauftrag zusammen anzeigen.",
+  "checked": "Zwei echte Übergänge in derselben Kugelkampagne mit Wasser und Holz unterwegs, danach Neustart in eigenem Prozess. Metall aus der Regionalansicht versandt. Modelllauf mit drei Lieferungen zu je vier Erz, sechs Metall und vier zurück. Abbruch, Bilanz, Versionsschutz, Speicherrücknahme, reservierte Kapazität und fehlerhafte Listen geprüft. Karten- und Auftragsansicht 1280 × 800 mit Mesa und Godot Compatibility.",
+  "limits": "Vorbedingungen für Wachstum, Versorgung, Nachbarschaft und Industrie im Test beschleunigt. Freier Langzeitdurchlauf, Ziel-PC und Bild-, Ton- und Eingabeabnahme bleiben offen. Separate automatische Push-Prüfungen auf main nach der Integration angelaufen.",
+  "next": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen.",
+  "test": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel."
+}

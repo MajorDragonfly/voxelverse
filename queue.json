@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 663,
+  "revision": 664,
   "paused": false,
-  "intake_since_utc": "2026-12-15T12:14:37.342Z",
+  "intake_since_utc": "2026-12-15T14:13:33.472Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,21 +33,27 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m8-epochenversorgung-20261215",
-      "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
-      "pr": 341,
-      "checkpoint": "M8 · PR #341 auf 33dec667. Nach beiden reproduzierten Fehlern nur Metall getrennt prüfen. Zehn lokale Tests einschließlich beschädigter Liste und 133 Flussratsprüfungen bestanden. Vollständige CI des neuen Stands läuft.",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+      "head_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+      "pr": null,
+      "checkpoint": "PR #341 in main 004ea6bd. Alle 62 Prüfungen vor Übernahme erfolgreich. Identischer Git-Baum geprüft. Zwei bestätigte Epochenwechsel mit laufender Lieferung, echter Neustart und Metallversand aus der Karte. Lange Wirtschaftsziele für den Test vorbereitet. Nutzerabnahme und weitere M8-Ziele offen.",
       "blocker": null,
-      "updated_at": "2026-12-15T13:29:12.300Z",
+      "updated_at": "2026-12-15T14:14:20.358Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M7–M8 / Bauwerkstatt und Epochenpfad",
-      "stage_goal": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
+      "milestone": "M8 / Neuzeit und Weltmacht",
+      "stage_goal": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen.",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/pull/341/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206656/job/152595961394",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206479/job/152588492211",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206502/job/152572928645",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427",
+        "https://github.com/MajorDragonfly/voxelverse/commit/004ea6bd2d743101e7146d96e74cfe4939270d3f",
         "https://github.com/MajorDragonfly/voxelverse/pull/339/checks",
         "https://github.com/MajorDragonfly/voxelverse/pull/340/checks",
         "https://github.com/MajorDragonfly/voxelverse/commit/d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
@@ -1894,11 +1900,25 @@
           "test": "Phase 2, Housing, Storage, Mine, Schmelzhütte und mindestens 6 tatsächlich erzeugte Metall voraussetzen; Werkzeug über reguläre UI fertigen; Metall genau einmal abbuchen; Teilfortschritt speichern und separat neu starten; fertiggestelltes Werkzeug sichtbar ausrüsten und seine begrenzte Wirkung gegenüber demselben Arbeitsweg belegen; zweite Siedlung unverändert; Schreibfehler rollt Metall, Auftrag, Lagerbuch und Bewohner zurück.",
           "blocker": "Der lokale Ausführungsdienst fiel nach der Integration mit HTTP 502 aus. Für M8-INDUSTRY-03 fehlen deshalb in diesem Lauf eine belastbare Quellbasis, tatsächliche Engine-Prüfung und spielbare Umsetzung. Nächster Lauf prüft den Dienst erneut und startet erst dann die Metallwerkzeug-Etappe.",
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
+        },
+        {
+          "id": "M8-EPOCH-SUPPLY",
+          "milestone": "M8",
+          "status": "done",
+          "pr": 341,
+          "branch": "feature/m8-epochenversorgung-20261215",
+          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+          "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+          "merge_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+          "tested_tree": "dfbae447d50bf20ad96676988b009b6000725de7",
+          "evidence": "history/USER-0007/m8-versorgung-20261215/result.json",
+          "completed_at": "2026-12-15T14:14:20.358Z",
+          "validation": "PR #341 in main 004ea6bd. Alle 62 Prüfungen vor Übernahme erfolgreich. Identischer Git-Baum geprüft. Zwei bestätigte Epochenwechsel mit laufender Lieferung, echter Neustart und Metallversand aus der Karte. Lange Wirtschaftsziele für den Test vorbereitet. Nutzerabnahme und weitere M8-Ziele offen."
         }
       ],
-      "next_step": "Die vier Pflichtprüfungen am aktuellen Stand von PR #341 prüfen, bei Fehlern gezielt nachbessern. Erst nach geprüfter Integration die nächste M8-Etappe beginnen.",
-      "stage_test_case": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen.",
-      "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
+      "next_step": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen.",
+      "stage_test_case": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
+      "stage_testcase": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5701,42 +5721,42 @@
       },
       "current_milestone": {
         "id": "M8",
-        "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
-        "test": "Zwei versorgte Siedlungen, echte Fracht, Werkzeuge, Windarbeit und Marktpakt. Beide Schwerpunkte, Abbruch, Speicherfehler, gemeinsamer Spielstand, Wiederanlauf in der Kugelwelt, Schutz alter und künftiger Fassungen."
+        "goal": "Ressourcenketten und Versorgung zwischen eigenen Siedlungen ausbauen.",
+        "test": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel."
       },
-      "merge_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
+      "merge_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
       "current_official_runs": [
         {
-          "name": "Godot validation gate",
-          "id": 152388988762,
+          "name": "Desktop export gate",
+          "id": 152595961394,
           "app": 15368,
-          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840649/job/152388988762"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206656/job/152595961394"
         },
         {
-          "name": "Desktop export gate",
-          "id": 152386503224,
+          "name": "Godot validation gate",
+          "id": 152588492211,
           "app": 15368,
-          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840574/job/152386503224"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206479/job/152588492211"
         },
         {
           "name": "Environment render gate",
-          "id": 152374737241,
+          "id": 152572928645,
           "app": 15368,
-          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840435/job/152374737241"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206502/job/152572928645"
         },
         {
           "name": "Project dashboard gate",
-          "id": 152366799198,
+          "id": 152565699427,
           "app": 15368,
-          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840650/job/152366799198"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427"
         }
       ],
       "ci_failure_history": [
@@ -5810,7 +5830,7 @@
       ],
       "next_playable_step": {
         "id": "M8",
-        "goal": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen."
+        "goal": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
@@ -7379,7 +7399,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-15T08:46:15.355Z",
+      "checks_observed_at": "2026-12-15T14:14:19.138Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8024,9 +8044,9 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "dfbae447d50bf20ad96676988b009b6000725de7",
-      "main_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+      "main_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
       "candidate_tree": "dfbae447d50bf20ad96676988b009b6000725de7",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/341",
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8496,38 +8516,33 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-15T08:46:15.355Z",
-        "head": "497964bd6039249e0f3110397c73bfec16e261c9",
-        "base": "92426a69003f5f6015197472b2a386b8f9756e09",
-        "merge": "35a6dd42e1ee2cdc61713b47e888c8e7d97e85dd",
-        "merged": false,
-        "mergeable": true,
+        "now": "2026-12-15T14:14:19.138Z",
+        "head": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+        "base": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+        "merge": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+        "merged": true,
         "draft": false,
         "threads": 0,
-        "total": 6,
-        "success": 6,
+        "total": 62,
+        "success": 62,
         "in_progress": 0,
         "queued": 0,
         "failed": [],
         "gates": [
           [
-            "Project dashboard",
-            49493840650,
+            "Desktop export gate",
             "success"
           ],
           [
-            "Environment render validation",
-            49493840435,
+            "Godot validation gate",
             "success"
           ],
           [
-            "Desktop export validation",
-            49493840574,
+            "Environment render gate",
             "success"
           ],
           [
-            "Godot validation",
-            49493840649,
+            "Project dashboard gate",
             "success"
           ]
         ]
@@ -9321,10 +9336,10 @@
         "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
         "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
         "check_command": "python3 tools/validate_godot.py --godot <Godot-4.6.3> --skip-import --skip-main --tests site_transport_test epoch_research_test modern_industry_metal_tool_test modern_industry_ore_test modern_industry_smelting_test regional_transport_test epoch_supply_world_test regional_atlas_test site_transport_runtime_test --output ../m8-final",
-        "verified": false,
+        "verified": true,
         "pr": 341,
         "checks": "https://github.com/MajorDragonfly/voxelverse/pull/341/checks",
-        "status": "waiting_ci",
+        "status": "done",
         "fix_command": "python3 tools/validate_godot.py --godot ../engine/godot463 --skip-import --skip-main --tests tribal_age_economy_contract_test epoch_research_test site_transport_test tribal_economy_current_schema_test modern_industry_smelting_test egg_production_contract_test modern_energy_test --output ../m8-save-fix",
         "original_local_checks": {
           "passed": true,
@@ -9447,12 +9462,7 @@
           ]
         },
         "previous_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49541451460/job/152531840543",
-        "pending_runs": [
-          49551206667,
-          49551206479,
-          49551206502,
-          49551206656
-        ],
+        "pending_runs": [],
         "corrected_command": "python3 tools/validate_godot.py --godot ../engine/godot463 --skip-import --skip-main --tests river_council_contract_test tribal_age_economy_contract_test neighbor_barter_contract_test tribal_neighbors_contract_test site_transport_test epoch_research_test tribal_economy_current_schema_test modern_industry_smelting_test egg_production_contract_test modern_energy_test --output ../m8-river-fix",
         "corrected_local_checks": {
           "passed": true,
@@ -9524,7 +9534,45 @@
             ]
           ]
         },
-        "second_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49545693831/job/152548784264"
+        "second_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49545693831/job/152548784264",
+        "merge_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+        "main_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+        "completed_at": "2026-12-15T14:14:20.358Z",
+        "evidence": "history/USER-0007/m8-versorgung-20261215/result.json",
+        "gates": [
+          {
+            "name": "Desktop export gate",
+            "id": 152595961394,
+            "app": 15368,
+            "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206656/job/152595961394"
+          },
+          {
+            "name": "Godot validation gate",
+            "id": 152588492211,
+            "app": 15368,
+            "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206479/job/152588492211"
+          },
+          {
+            "name": "Environment render gate",
+            "id": 152572928645,
+            "app": 15368,
+            "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206502/job/152572928645"
+          },
+          {
+            "name": "Project dashboard gate",
+            "id": 152565699427,
+            "app": 15368,
+            "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427"
+          }
+        ]
       }
     }
   ],
@@ -9576,38 +9624,38 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "m8-epochenversorgung-20261215-1797336876332",
-    "last_handoff_at": "2026-12-15T13:29:12.300Z",
-    "updated_at": "2026-12-15T13:29:12.300Z",
+    "last_handoff_at": "2026-12-15T14:14:20.358Z",
+    "updated_at": "2026-12-15T14:14:20.358Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-15T12:14:37.342Z",
+      "started": "2026-12-15T14:13:33.472Z",
       "eligible": 0,
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T13:29:12.300Z",
+      "at": "2026-12-15T14:14:20.358Z",
       "task_id": "USER-0007",
-      "next_step": "Die vier Pflichtprüfungen am aktuellen Stand von PR #341 prüfen, bei Fehlern gezielt nachbessern. Erst nach geprüfter Integration die nächste M8-Etappe beginnen.",
-      "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-      "active_pr": 341,
-      "last_merged_pr": 340,
-      "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
-      "integrated_gameplay_pr": 337,
-      "integrated_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
-      "completed_stage": "PROJECT-CLEANUP-20261215",
-      "status": "waiting_ci",
-      "evidence": "history/USER-0007/cleanup-20261215/final.json",
-      "stage": "M8-EPOCH-SUPPLY",
-      "branch": "feature/m8-epochenversorgung-20261215",
-      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd"
+      "next_step": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen.",
+      "main": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+      "active_pr": null,
+      "last_merged_pr": 341,
+      "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
+      "integrated_gameplay_pr": 341,
+      "integrated_gameplay": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+      "completed_stage": "M8-EPOCH-SUPPLY",
+      "status": "in_progress",
+      "evidence": "history/USER-0007/m8-versorgung-20261215/result.json",
+      "stage": "M8",
+      "branch": null,
+      "head_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f"
     }
   },
-  "updated_at": "2026-12-15T13:29:12.300Z",
+  "updated_at": "2026-12-15T14:14:20.358Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
