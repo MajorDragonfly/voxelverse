@@ -4560,7 +4560,7 @@
     {
       "key": "SETTLEMENT_DETAIL",
       "de": "%s · %d Bewohner\nHolz %d · Stein %d · Nahrung %d · Wasser %d\n\n%s",
-      "en": "%s · %d residents\nWood %d · Stone %d · Food %d · Water %d\n\n%s"
+      "en": "%s · Residents %d\nWood %d · Stone %d · Food %d · Water %d\n\n%s"
     },
     {
       "key": "EDITOR_TITLE",
@@ -7721,6 +7721,51 @@
       "key": "SITE_FREIGHT_SEND",
       "de": "Mit ausgewähltem Bewohner versenden",
       "en": "Send with selected resident"
+    },
+    {
+      "key": "SITE_FREIGHT_CALL",
+      "de": "Träger rufen",
+      "en": "Call carrier"
+    },
+    {
+      "key": "SITE_FREIGHT_SELECT",
+      "de": "Träger wählen",
+      "en": "Select carrier"
+    },
+    {
+      "key": "SITE_FREIGHT_APPROACH",
+      "de": "Auf dem Weg",
+      "en": "On the way"
+    },
+    {
+      "key": "SITE_FREIGHT_RECALL",
+      "de": "Zurückrufen",
+      "en": "Recall"
+    },
+    {
+      "key": "SITE_FREIGHT_CALL_HINT",
+      "de": "Wählt einen freien Bewohner und ruft ihn bei Bedarf zum Lager. Mit „Senden“ bestätigst du die Lieferung.",
+      "en": "Select an idle resident and call them to the store if needed. Press Send to confirm the shipment."
+    },
+    {
+      "key": "SITE_FREIGHT_ORE_PLAN",
+      "de": "Schmelzhütte · {stock}/{total} Erz im Lager · +{load} · danach fehlen {left}",
+      "en": "Smelter · {stock}/{total} ore in storage · +{load} · {left} still needed"
+    },
+    {
+      "key": "SITE_FREIGHT_ORE_FULL",
+      "de": "Schmelzhütte · {stock}/{total} Erz · Mit {load} weiteren ist die Charge voll",
+      "en": "Smelter · {stock}/{total} ore · {load} more will complete the batch"
+    },
+    {
+      "key": "SITE_FREIGHT_RETURN_LAST",
+      "de": "Rückfracht · {load} Metall · letzte Lieferung",
+      "en": "Return shipment · {load} metal · final delivery"
+    },
+    {
+      "key": "SITE_FREIGHT_RETURN_PLAN",
+      "de": "Rückfracht · {load} Metall · danach noch {left} für den Rückweg",
+      "en": "Return shipment · {load} metal · {left} left to send back"
     },
     {
       "key": "SITE_FREIGHT_CANCEL",
@@ -14326,6 +14371,36 @@
       "key": "REGION_PREPARE",
       "de": "Lieferung planen · {resource}",
       "en": "Plan delivery · {resource}"
+    },
+    {
+      "key": "REGION_RETURN_DUE",
+      "de": "Für den Rückweg · {amount} Metall",
+      "en": "Ready to send back · {amount} metal"
+    },
+    {
+      "key": "REGION_RETURN_METAL",
+      "de": "Rückfracht planen · {amount} Metall",
+      "en": "Plan return shipment · {amount} metal"
+    },
+    {
+      "key": "REGION_ORE_STOCK",
+      "de": "Schmelzhütte · {count} / {total} Erz",
+      "en": "Smelter · {count} / {total} ore"
+    },
+    {
+      "key": "SETTLEMENT_SMELT",
+      "de": "{ore} Erz zu {metal} Metall schmelzen",
+      "en": "Smelt {ore} ore into {metal} metal"
+    },
+    {
+      "key": "REGION_ORE_READY",
+      "de": "Genug Erz für eine Schmelze",
+      "en": "Enough ore for one batch"
+    },
+    {
+      "key": "REGION_SMELTING",
+      "de": "Schmelzauftrag läuft",
+      "en": "Smelting in progress"
     },
     {
       "key": "REGION_PREPARE_HINT",

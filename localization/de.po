@@ -4632,6 +4632,33 @@ msgstr "Senden"
 msgid "SITE_FREIGHT_SEND"
 msgstr "Mit ausgewähltem Bewohner versenden"
 
+msgid "SITE_FREIGHT_CALL"
+msgstr "Träger rufen"
+
+msgid "SITE_FREIGHT_SELECT"
+msgstr "Träger wählen"
+
+msgid "SITE_FREIGHT_APPROACH"
+msgstr "Auf dem Weg"
+
+msgid "SITE_FREIGHT_RECALL"
+msgstr "Zurückrufen"
+
+msgid "SITE_FREIGHT_CALL_HINT"
+msgstr "Wählt einen freien Bewohner und ruft ihn bei Bedarf zum Lager. Mit „Senden“ bestätigst du die Lieferung."
+
+msgid "SITE_FREIGHT_ORE_PLAN"
+msgstr "Schmelzhütte · {stock}/{total} Erz im Lager · +{load} · danach fehlen {left}"
+
+msgid "SITE_FREIGHT_ORE_FULL"
+msgstr "Schmelzhütte · {stock}/{total} Erz · Mit {load} weiteren ist die Charge voll"
+
+msgid "SITE_FREIGHT_RETURN_LAST"
+msgstr "Rückfracht · {load} Metall · letzte Lieferung"
+
+msgid "SITE_FREIGHT_RETURN_PLAN"
+msgstr "Rückfracht · {load} Metall · danach noch {left} für den Rückweg"
+
 msgid "SITE_FREIGHT_CANCEL"
 msgstr "Abbrechen / Ware zurückbringen"
 
@@ -8594,6 +8621,24 @@ msgstr "Zum Uferbund"
 
 msgid "REGION_PREPARE"
 msgstr "Lieferung planen · {resource}"
+
+msgid "REGION_RETURN_DUE"
+msgstr "Für den Rückweg · {amount} Metall"
+
+msgid "REGION_RETURN_METAL"
+msgstr "Rückfracht planen · {amount} Metall"
+
+msgid "REGION_ORE_STOCK"
+msgstr "Schmelzhütte · {count} / {total} Erz"
+
+msgid "SETTLEMENT_SMELT"
+msgstr "{ore} Erz zu {metal} Metall schmelzen"
+
+msgid "REGION_ORE_READY"
+msgstr "Genug Erz für eine Schmelze"
+
+msgid "REGION_SMELTING"
+msgstr "Schmelzauftrag läuft"
 
 msgid "REGION_PREPARE_HINT"
 msgstr "Öffnet den Transport von {source} nach {target}. Du bestätigst den Versand dort."

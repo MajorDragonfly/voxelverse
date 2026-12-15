@@ -75,7 +75,6 @@ func _ready() -> void:
 	inset.add_child(_scroll)
 	_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_column.add_theme_constant_override("separation", 5)
 	_scroll.add_child(_column)
 	_status = _line(15, Design.ACCENT)
 	_heading = _line(28)
@@ -118,6 +117,7 @@ func _button(id: String, action: Callable, primary: bool = false) -> Button:
 	return button
 
 func layout(width: float, zoom: float) -> void:
+	_column.add_theme_constant_override("separation", 3 if get_window().size.y <= 800 else 5)
 	_scroll.custom_minimum_size.x = minf(width * 0.47, 346 * zoom)
 	chart.ui_scale = zoom
 	for tab: Button in tabs:
@@ -198,6 +198,9 @@ func refresh() -> void:
 	if _supply.visible:
 		_supply.icon = Icons.icon(_suggested, 22)
 		_supply.text = Text.format_text("REGION_PREPARE", {"resource": _resource(_suggested)})
+		if _suggested == "metal" and compare.get("backhaul", 0) > 0:
+			_route.text = Text.format_text("REGION_RETURN_DUE", {"amount": compare.backhaul})
+			_supply.text = Text.format_text("REGION_RETURN_METAL", {"amount": Places.Freight.planned_amount(_body, compare.id, row.id, "metal")})
 		_supply.tooltip_text = Text.format_text("REGION_PREPARE_HINT", {"source": Places.title(compare), "target": Places.title(row)})
 	var waypoint: String = Places.waypoint(_body, row)
 	var tracked: bool = not waypoint.is_empty() and Places.Navigation.view(_body).get("target", {}).get("id") == waypoint
@@ -220,23 +223,36 @@ func _stock(row: Dictionary, other: Dictionary) -> void:
 		var count: int = int(row.stock.get(kind, 0))
 		var available: int = int(other.get("stock", {}).get(kind, 0))
 		var needed: int = int(row.get("demand", {}).get(kind, 0))
-		line.row.visible = row.stock.has(kind) and (kind in ["wood", "water", "stone", "food"] or count > 0 or available > 0)
+		var furnace: bool = kind == "ore" and row.get("smelter", false) and "ore" in shipping
+		line.row.visible = row.stock.has(kind) and (kind in ["wood", "water", "stone", "food"] or count > 0 or available > 0 or furnace)
 		if not line.row.visible: continue
-		line.label.text = "%s · %d / %d" % [_resource(kind).capitalize(), Places.Freight.Economy.Industry.INPUT_ORE - needed, Places.Freight.Economy.Industry.INPUT_ORE] if needed > 0 else _resource(kind).capitalize()
+		line.label.text = _resource(kind).capitalize()
 		line.amount.text = str(count)
 		line.amount.add_theme_color_override("font_color", Design.TEXT if count else Design.DANGER)
 		line.other.visible = not other.is_empty()
 		line.other.text = "/  " + str(available)
-		if row.kind == "neighbor" or not row.freight.is_empty() or available <= 0 or (count > 0 and needed <= 0) or not _suggested.is_empty(): continue
-		# A shortcut to the existing order form. Availability and carrier
-		# requirements are still enforced there and nothing is sent here.
-		if other.get("active", false) and kind in shipping: _suggested = kind
+		if row.kind == "neighbor" or not row.freight.is_empty() or available <= 0: continue
+		if not other.get("active", false) or kind not in shipping: continue
+		if Places.Freight.free_space(Places.Sites.village(_body, row.id), kind) < 1: continue
+		# A partial batch and its return trip outrank unrelated empty bins.
+		# Pre-existing metal at the mine must not hide the second return.
+		if kind == "metal" and other.get("backhaul", 0) > 0:
+			_suggested = kind
+		elif needed > 0 or (_suggested.is_empty() and count == 0 and not furnace):
+			_suggested = kind
 
 func _connection(row: Dictionary) -> String:
 	if not row.freight.is_empty():
 		var job: Dictionary = row.freight
 		var target: Dictionary = rows[0] if rows[0].id == job.target else rows[1]
 		return (Text.text("SITE_FREIGHT_DETAIL") % [Text.text(job.status), job.amount, _resource(job.resource)]) + "  →  " + Places.title(target)
+	if row.get("smelting", false): return Text.text("REGION_SMELTING")
+	if row.get("smelter", false):
+		# Held space en route is not usable ore in the smelter's store.
+		var count: int = row.stock.get("ore", 0)
+		var total := Places.Freight.Economy.Industry.INPUT_ORE
+		if count >= total: return Text.text("REGION_ORE_READY")
+		return Text.format_text("REGION_ORE_STOCK", {"count": count, "total": total})
 	if rows.size() > 1 and rows[1].kind == "outpost": return Text.text("REGION_IDLE")
 	return Text.text("REGION_FOUND")
 

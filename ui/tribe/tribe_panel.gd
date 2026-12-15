@@ -16,7 +16,7 @@ const ORDER_SYMBOLS := {
 	"feed": "food", "wait": "pause", "resume": "play", "water": "water",
 	"provision": "food", "drink": "water", "well": "water", "forester": "wood",
 	"quarry": "stone", "fiberbed": "leaf", "fiber": "fiber", "milk": "milk",
-	"ore": "stone", "mine": "stone", "smelter": "tools", "smelt": "tools", "wind_generator": "route",
+	"ore": "ore", "mine": "ore", "smelter": "metal", "smelt": "metal", "wind_generator": "route",
 	"pen": "house", "laying_site": "nest", "tend": "creature", "eggs": "egg",
 }
 const Economy = preload("res://world/tribe/village_economy.gd")
@@ -365,7 +365,8 @@ func _build() -> void:
 	for order: String in station_titles:
 		var button := Style.button(Presentation.order_title(order))
 		Symbols.apply(button, ORDER_SYMBOLS[order], 18)
-		if Icons.GLYPHS.has(order): button.icon = Icons.icon(order, 18)
+		var motif: String = order if Icons.GLYPHS.has(order) else ORDER_SYMBOLS[order]
+		if Icons.GLYPHS.has(motif): button.icon = Icons.icon(motif, 18)
 		button.name = "Order_" + order
 		button.tooltip_text = Text.text("TRIBE_STATION_HINT") if order in Economy.BUILDINGS else Text.text("TRIBE_TRANSPORT_HINT")
 		workplaces.add_child(button)
@@ -472,6 +473,12 @@ func _layout() -> void:
 		_apply_hud_fonts(_hud, font_scale)
 		_apply_hud_fonts(_dialog, font_scale)
 		_apply_hud_fonts(entry, font_scale)
+		if is_instance_valid(_settlement_page):
+			var focus := get_viewport().gui_get_focus_owner()
+			if focus != null and _settlement_page.is_ancestor_of(focus):
+				_scroll_to_detail(focus)
+			elif is_instance_valid(_regional_action) and _regional_action.is_visible_in_tree() and _scroll.get_global_rect().intersects(_regional_action.get_global_rect()):
+				_scroll_to_detail(_regional_action)
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	_scale_factor = viewport_size.x / maxf(float(get_window().size.x), 1.0)
 	transform = Transform2D(0.0, Vector2.ONE * _scale_factor, 0.0, Vector2.ZERO)
@@ -1265,6 +1272,7 @@ func open_regional_place(neighbor: bool, settlement_id: String, resource: String
 func add_settlements(runtime: Node) -> void:
 	var page := preload("res://ui/tribe/settlement_panel.gd").new()
 	_settlement_page = page
+	page.smelt_order = _buttons["smelt"]
 	page.runtime = runtime
 	# The host owns vertical scrolling. A second zero-height scroll viewport
 	# inside the tab otherwise clips every settlement/freight action.
@@ -1274,6 +1282,10 @@ func add_settlements(runtime: Node) -> void:
 	# This page is registered after the original controls were styled.
 	# Follow the action on resize only if the player is still looking at it.
 	_scroll.resized.connect(_keep_order_visible)
+	# The settlement tab has no separate scroll area. Its keyboard focus must
+	# follow the outer viewport, even while large text reflows the controls.
+	get_viewport().gui_focus_changed.connect(func(control: Control) -> void:
+		if page.is_ancestor_of(control): _scroll_to_detail(control))
 	_font_scale = -1.0
 
 func _keep_order_visible() -> void:

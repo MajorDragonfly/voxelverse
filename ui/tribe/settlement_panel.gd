@@ -3,7 +3,12 @@ var _content: VBoxContainer
 const Style = preload("res://ui/progression_style.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Collection = preload("res://world/tribe/settlement_collection.gd")
+const Industry = preload("res://world/tribe/modern_industry.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
 var runtime: Node
+var smelt_order: Button
+var _smelt: Button
 var _help: Label
 var _places: OptionButton
 var _details: Label
@@ -45,6 +50,16 @@ func _ready() -> void:
 		await runtime.found()
 		refresh())
 	_content.add_child(_found)
+	_smelt = Style.button("")
+	_smelt.name = "SmeltDelivery"
+	_smelt.icon = Icons.icon("metal", 20)
+	Trim.button(_smelt, "jade", 10, 6)
+	_smelt.pressed.connect(func() -> void:
+		refresh()
+		if _smelt.visible and not _smelt.disabled:
+			runtime.controller.issue_order("smelt")
+			refresh())
+	_content.add_child(_smelt)
 	_freight = preload("res://ui/tribe/site_transport_panel.gd").new()
 	_freight.runtime = runtime.controller.site_transport
 	_content.add_child(_freight)
@@ -77,10 +92,22 @@ func refresh() -> void:
 	var id: String = _ids[_places.selected]
 	var data: Dictionary = Collection.village(body, id)
 	var active: bool = id == Collection.selected_id(body)
-	var reason: String = runtime.founding_reason()
-	_details.text = Text.text("SETTLEMENT_DETAIL") % [Text.text("SETTLEMENT_NEAR") if active else Text.text("SETTLEMENT_FAR"), data.members.size(), data.stock.wood, data.stock.stone, data.stock.food, data.stock.water, Text.text("SETTLEMENT_ARRIVED") if reason.is_empty() else reason]
+	_found.visible = _ids.size() < Collection.MAX_SETTLEMENTS
+	var note := ""
+	if _found.visible:
+		note = runtime.founding_reason()
+		_found.disabled = not note.is_empty()
+		if note.is_empty(): note = Text.text("SETTLEMENT_ARRIVED")
+	_details.text = (Text.text("SETTLEMENT_DETAIL") % [Text.text("SETTLEMENT_NEAR") if active else Text.text("SETTLEMENT_FAR"), data.members.size(), data.stock.wood, data.stock.stone, data.stock.food, data.stock.water, note]).strip_edges()
+	_visit.visible = not active
 	_visit.disabled = runtime.busy or active or not runtime.controller.is_active()
-	_found.disabled = not reason.is_empty()
+	# Keep the workshop's selection, technology and storage checks authoritative.
+	var running := Industry.active(data)
+	_smelt.visible = active and smelt_order.visible and not Industry.site(data).is_empty() and (running or int(data.stock.ore) >= Industry.INPUT_ORE)
+	if _smelt.visible:
+		_smelt.disabled = runtime.busy or running or smelt_order.disabled or not runtime.controller.is_active()
+		_smelt.tooltip_text = smelt_order.tooltip_text
+		_smelt.text = Text.text("REGION_SMELTING") if running else Text.format_text("SETTLEMENT_SMELT", {"ore": Industry.INPUT_ORE, "metal": Industry.OUTPUT_METAL})
 
 func inspect(id: String, resource: String) -> Control:
 	refresh()
@@ -89,7 +116,7 @@ func inspect(id: String, resource: String) -> Control:
 	_places.select(index)
 	refresh()
 	if not resource.is_empty(): return _freight.prepare(id, resource)
-	return _places
+	return _smelt if _smelt.visible else _places
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready(): refresh()

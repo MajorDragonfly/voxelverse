@@ -16,7 +16,9 @@ func _run() -> void:
 	root.size = Vector2i(1280, 800)
 	change_scene_to_file(flow.TITLE_SCENE)
 	await scene_changed
-	if "--supply-restart" in OS.get_cmdline_user_args():
+	if "--ore-restart" in OS.get_cmdline_user_args():
+		await _restart_supply(true)
+	elif "--supply-restart" in OS.get_cmdline_user_args():
 		await _restart_supply()
 	else:
 		await _campaign()
@@ -88,13 +90,18 @@ func _campaign() -> void:
 	_expect(host.panel._tabs.find_child("SiteFreight", true, false).prepare(destination, "ore") == null, "Industrial freight unlocked in medieval era")
 	if not await _send("wood", 2): return
 	if not await _change(3): return
-	var payload := {"path": saves.save_path, "body": _snapshot(), "species": species, "destination": destination, "carrier": carrier}
+	_checkpoint()
+	for mode: String in ["--supply-restart", "--ore-restart"]:
+		if not failures.is_empty(): return
+		var output: Array = []
+		var args := PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", mode])
+		var code := OS.execute(OS.get_executable_path(), args, output, true)
+		print(str(output))
+		_expect(code == 0 and "EPOCH_SUPPLY_OK" in str(output) and not "ERROR:" in str(output), "Restart failed " + mode)
+
+func _checkpoint() -> void:
+	var payload := {"path": saves.save_path, "body": _snapshot(), "species": state.campaign.data.player_species_id, "destination": destination, "carrier": carrier}
 	_expect(Atomic.write(MANIFEST, payload, false) == OK, "Save restart manifest")
-	var output: Array = []
-	var args := PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--supply-restart"])
-	var code := OS.execute(OS.get_executable_path(), args, output, true)
-	print(str(output))
-	_expect(code == 0 and "EPOCH_SUPPLY_OK" in str(output) and not "ERROR:" in str(output), "Restart failed")
 
 func _grow(_body: Dictionary, origin: Dictionary) -> void:
 	host._grow_residents(90.0)
@@ -161,7 +168,7 @@ func _change(target: int) -> bool:
 		await process_frame
 	return failures.is_empty()
 
-func _restart_supply() -> void:
+func _restart_supply(ore_in_flight: bool = false) -> void:
 	var record := Atomic.parse_dictionary(FileAccess.get_file_as_string(MANIFEST))
 	destination = record.destination
 	carrier = record.carrier
@@ -174,38 +181,181 @@ func _restart_supply() -> void:
 	_expect(_snapshot() == record.body, "Cold load changed order, stocks, held cargo or residents")
 	flow.resume()
 	if not await _ready_village(): return
+	if ore_in_flight:
+		await _finish_ore_route()
+		return
 	if not await _receive("wood", 2): return
 	if not await _return_carrier(): return
-	if not await _order_from_map(): return
+	if not await _order_from_map("metal", 3, 1): return
 	if not await _receive("metal", 3): return
 	_expect(saves.save_now(), "Cannot save completed delivery " + saves.last_error)
+	await _start_ore_route()
 
-func _order_from_map() -> bool:
+# Use pointer input for the route. A signal alone can pass through a clipped
+# panel or a disabled control and would not prove the HUD is usable.
+func _click(button: Button) -> void:
+	for frame in 6: await process_frame
+	if not button.is_visible_in_tree() or button.disabled:
+		_expect(false, "Unavailable control " + str(button.name))
+		return
+	var receipt := {"pressed": false}
+	var receive := func() -> void: receipt.pressed = true
+	button.pressed.connect(receive, CONNECT_ONE_SHOT)
+	var point := button.get_global_transform_with_canvas() * (button.size / 2.0)
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	root.push_input(motion, true)
+	for down: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.global_position = point
+		event.pressed = down
+		root.push_input(event, true)
+	if button.pressed.is_connected(receive): button.pressed.disconnect(receive)
+	_expect(receipt.pressed, "Click missed " + str(button.name))
+
+func _order_from_map(kind: String, amount: int, suggested: int) -> bool:
 	var atlas := get_first_node_in_group(&"world_map")
 	if not await _wait(func() -> bool: return not atlas.tracker.snapshot.is_empty(), "map"): return false
-	var stock: int = host.village().stock.metal
+	var stock: int = host.village().stock[kind]
 	_expect(atlas.open_map(), "Open atlas after restart")
 	if not failures.is_empty(): return false
 	atlas.toggle_region()
 	var region: Node = atlas._region
-	region.select(1)
-	await process_frame
-	_expect(region._lines.metal.row.is_visible_in_tree() and region._suggested == "metal", "Missing metal shortcut " + region._suggested)
+	var index := 0 if destination == Settlements.origin_id(host.body()) else 1
+	region.select(index)
+	for frame in 5: await process_frame
+	var bounds: Rect2 = region._scroll.get_global_rect().grow(1)
+	for button: Button in [region._action, region._supply, region._waypoint]:
+		if button.visible: _expect(bounds.encloses(button.get_global_rect()), "Clipped map action " + str(button.name))
+	_expect(region._lines[kind].row.is_visible_in_tree() and region._suggested == kind, "Missing shortcut " + kind + " got " + region._suggested)
+	if kind == "ore":
+		var received: int = Settlements.village(host.body(), destination).stock.ore
+		_expect(region._route.text.contains("%d / 12" % received), "Incorrect furnace stock")
+	if kind == "metal" and suggested > 1:
+		var remaining := 6 if suggested == 4 else 2
+		_expect(region._route.text.contains(str(remaining)) and region._supply.text.contains(str(suggested)), "Return total and trip amount")
 	if not failures.is_empty(): return false
-	region._supply.pressed.emit()
+	await _click(region._supply)
 	var form: Node = host.panel._settlement_page._freight
-	if not await _wait(func() -> bool: return not paused and form.is_visible_in_tree(), "freight form"): return false
+	if not failures.is_empty() or not await _wait(func() -> bool: return not paused and form.is_visible_in_tree(), "freight form"): return false
 	# Wait for the shared HUD to finish expanding and scrolling.
 	for frame: int in 6: await process_frame
 	var scroll: Control = host.panel._scroll
 	var visible := scroll.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, scroll.size)
-	for control: Control in [form._resource, form._amount, form._send]:
+	for control: Control in [form._resource, form._amount, form._send, form._call, form._plan]:
+		if not control.visible: continue
 		var rect := control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
 		_expect(visible.grow(1.0).encloses(rect), "Clipped freight control " + str(control.name))
-	_expect(form._destination == destination and form._kinds[form._resource.selected] == "metal", "Map prepared wrong shipment")
-	_expect(not Freight.active(host.body()) and host.village().stock.metal == stock, "Opening the map spent stock")
+	_expect(form._destination == destination and form._kinds[form._resource.selected] == kind and int(form._amount.value) == suggested, "Map prepared wrong shipment " + kind)
+	_expect(not host.panel._settlement_page._found.visible, "Already settled both sites")
+	if kind == "ore":
+		_expect(form._plan.visible and not form._plan.text.contains(".0/") and not form._plan.text.ends_with("fehlen 0"), "Unclear batch plan " + form._plan.text)
+	if form._send.disabled:
+		_expect(form._call.visible and not form._call.disabled, "No action to call the waiting carrier")
+		if not failures.is_empty(): return false
+		if kind == "ore" and int(host.village().stock.ore) == 4:
+			var display := root.get_node("DisplaySettings")
+			var scale: float = display.ui_scale
+			display.ui_scale = 1.5
+			host.panel._layout()
+			form._call.grab_focus()
+			for frame in 10: await process_frame
+			_expect(form._call.has_focus() and scroll.get_global_rect().grow(1).encloses(form._call.get_global_rect()), "Large type hides the focused carrier action")
+			display.ui_scale = scale
+			host.panel._layout()
+			for frame in 8: await process_frame
+			form._call.release_focus()
+		await _click(form._call)
+		if not failures.is_empty() or not await _wait(func() -> bool: return not form._send.disabled, "carrier to depot", 45): return false
+	_expect(not Freight.active(host.body()) and host.village().stock[kind] == stock, "Map or carrier call spent stock")
 	if not failures.is_empty(): return false
-	form._amount.value = 3
-	form._send.pressed.emit()
-	_expect(Freight.active(host.body()) and host.village().stock.metal == stock - 3, "Send metal from map " + host.site_transport.message)
+	if amount != suggested: form._amount.value = amount
+	await _click(form._send)
+	_expect(Freight.active(host.body()) and host.village().stock[kind] == stock - amount, "Send from map " + kind + " " + host.site_transport.message + " " + saves.last_error)
+	_expect(Freight.job(host.body()).carrier_id == carrier, "Unexpected carrier")
+	print("EPOCH_WORLD sent ", kind, " ", amount)
 	return failures.is_empty()
+
+# Only the pre-existing mine output and a paid outpost furnace are staged.
+# From the first call for a carrier onward all movement, orders, stock and
+# site changes use the active spherical campaign and its normal save path.
+func _start_ore_route() -> void:
+	root.size = Vector2i(1280, 720)
+	paused = true
+	var source: Dictionary = host.village()
+	var target := Settlements.village(host.body(), destination)
+	for kind: String in Tribe.Economy.COSTS.smelter:
+		target.stock[kind] -= Tribe.Economy.COSTS.smelter[kind]
+	var project := Tribe.Economy.station_project(target, "smelter", Home.offset_place(target.anchor, Vector3(7, 0, 0)))
+	Tribe.Economy.complete_station(target, project)
+	var miner: Dictionary = source.members[0]
+	var place: Dictionary = miner.position.duplicate()
+	for unit: int in Industry.INPUT_ORE:
+		Tribe.Economy.tick(source, Tribe.Economy.INTERVALS.ore)
+		miner.position = source.deposits.ore.position.duplicate()
+		miner.order = "ore"
+		Work.step(source, miner, 3.0, 1.0, [])
+		miner.position = source.anchor.duplicate()
+		Work.step(source, miner, 0.25, 1.0, [])
+		miner.order = "wait"
+	miner.position = place
+	_valid(host.body())
+	_expect(source.stock.ore == 12 and target.stock.ore == 0 and not target.economy.stations.has("mine"), "Ore fixture")
+	paused = false
+	if not failures.is_empty() or not await _order_from_map("ore", 4, 4): return
+	if not await _on_the_road(): return
+	var form: Node = host.panel._settlement_page._freight
+	_expect(form._cancel.is_visible_in_tree() and not form._cancel.disabled, "No return control")
+	await _click(form._cancel)
+	if not await _wait(func() -> bool: return not Freight.active(host.body()), "cancelled trip", 50): return
+	_expect(source.stock.ore == 12 and target.stock.ore == 0 and Freight.Ledger.amount(source, "exports", "ore") == 0, "Cancelled trip changed stock or exports")
+	_expect(Freight.Ledger.amount(target, "held", "ore") == 0 and Freight.Ledger.amount(source, "held", "ore") == 0 and not host.site_transport.cancel(), "Unreleased or repeated return")
+	print("EPOCH_WORLD return settled")
+	if not await _order_from_map("ore", 4, 4) or not await _receive("ore", 4): return
+	if not await _order_from_map("ore", 4, 4) or not await _on_the_road(): return
+	paused = true
+	_expect(saves.save_now(), "Save moving ore " + saves.last_error)
+	var frozen := _snapshot()
+	for frame in 8: await process_frame
+	_expect(_snapshot() == frozen and target.stock.ore == 4 and source.stock.ore == 4 and Freight.Ledger.amount(target, "held", "ore") == 4, "Paused cargo or reservations changed")
+	_checkpoint()
+
+func _on_the_road() -> bool:
+	return await _wait(func() -> bool: return Freight.job(host.body()).status == "moving" and Home.distance(host.member_record(carrier).position, host.village().anchor) > 1.5, "physical ore carrier")
+
+func _finish_ore_route() -> void:
+	root.size = Vector2i(1280, 720)
+	if not await _receive("ore", 4): return
+	var origin: String = host.village().id
+	var previous_carrier := carrier
+	var prior: int = host.village().stock.metal
+	host.select_member(carrier)
+	if not await _order_from_map("ore", 4, 4): return
+	for frame in 5: await physics_frame
+	_expect(Freight.active(host.body()) and await host.settlements.select(destination), "Settlement handoff " + host.status)
+	if not failures.is_empty() or not await _ready_village(): return
+	if not await _receive("ore", 4): return
+	var village: Dictionary = host.village()
+	_expect(not host.actors.has(previous_carrier) and village.stock.ore == 12 and Freight.Ledger.amount(village, "imports", "ore") == 12, "Duplicated carrier or incomplete furnace stock")
+	var initial: int = village.stock.metal
+	carrier = village.members[0].id
+	host.select_member(carrier)
+	host.panel.open_regional_place(false, village.id, "")
+	var page: Node = host.panel._settlement_page
+	if not await _wait(func() -> bool: return page._smelt.is_visible_in_tree() and not page._smelt.disabled, "smelt shortcut"): return
+	await _click(page._smelt)
+	_expect(Industry.active(village) and page._smelt.disabled, "Smelting imported ore " + host.status)
+	if not failures.is_empty() or not await _wait(func() -> bool: return not Industry.active(host.village()), "smelter", 50): return
+	_expect(village.stock.metal == initial + 6 and village.stock.ore == 0, "Incorrect smelting result")
+	print("EPOCH_WORLD smelted 12 ore into 6 metal")
+	destination = origin
+	for amount: int in [4, 2]:
+		if not await _order_from_map("metal", amount, amount) or not await _receive("metal", amount): return
+	var home := Settlements.village(host.body(), origin)
+	_expect(home.stock.metal == prior + 6 and village.stock.metal == initial and Freight.return_metal(village) == 0, "Return shipments consumed unrelated stock")
+	_expect(Freight.Ledger.amount(home, "imports", "metal") == 6 and Freight.Ledger.amount(village, "exports", "metal") == 6, "Metal ledger")
+	_valid(host.body())
+	_expect(saves.save_now(), "Final round trip save " + saves.last_error)
+	print("EPOCH_WORLD returned 6 metal")
