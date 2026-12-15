@@ -1,6 +1,7 @@
 extends RefCounted
 ## One bounded shipment per body, sharing the campaign's villages and snapshot.
 ## The regional reducer owns movement; this adapter commits its stock effects.
+const Focus = preload("res://core/progression/modern_focus.gd")
 const Transport = preload("res://world/tribe/transport/regional_transport.gd")
 const Routes = Transport.Routes
 const Economy = Routes.Economy
@@ -10,6 +11,12 @@ const Ids = Transport.Ids
 const FIELD: String = "site_transport"
 const CAPACITY: int = 4
 const ACTIVE: Array[String] = ["reserved", "moving", "arrived"]
+
+## Read the committed transition, never a preview or a selected UI chapter.
+static func kinds(body: Dictionary, campaign: Dictionary) -> Array[String]:
+	if Focus.entry(campaign, "2:3").get("body_id") == body.get("id") and not Focus.read(campaign, 3).is_empty():
+		return Ledger.MODERN_KINDS
+	return Ledger.KINDS
 
 static func village(body: Dictionary, id: String) -> Dictionary:
 	return body.get("settlements", {}).get("entries", {}).get(id, {}).get("village", {})
@@ -30,7 +37,7 @@ static func member(body: Dictionary) -> Dictionary:
 		if resident.id == shipment.carrier_id: return resident
 	return {}
 
-static func available(body: Dictionary, source: String, carrier: String, player: String) -> bool:
+static func available(body: Dictionary, source: String, carrier: String, player: String, loading_point: Dictionary = {}) -> bool:
 	if Economy.Path.bound(village(body, source), carrier) or active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
 	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == carrier or animal.get("pending", {}).get("actor_id") == carrier: return false
@@ -42,7 +49,12 @@ static func available(body: Dictionary, source: String, carrier: String, player:
 	if trade.get("carrier") == carrier and trade.get("leg") in ["outbound", "inbound", "return_wood", "return_food"]: return false
 	for resident: Dictionary in village(body, source).get("members", []):
 		if resident.id == carrier:
-			return resident.order == "wait" and resident.paused_order == "" and resident.cargo == "" and resident.construction_id == "" and resident.care_pen_id == "" and Home.distance(resident.position, village(body, source).anchor) <= 1.0
+			if resident.order != "wait" or resident.paused_order != "" or resident.cargo != "" or resident.construction_id != "" or resident.care_pen_id != "": return false
+			var anchor: Dictionary = village(body, source).anchor
+			if Home.distance(resident.position, anchor) <= 1.0: return true
+			# The store itself can obstruct a path sample after a rebuild.
+			# Accept only its certified approach, not the whole surrounding area.
+			return not loading_point.is_empty() and Home.distance(loading_point, anchor) <= 1.8 and Home.distance(resident.position, loading_point) <= 0.55
 	return false
 
 ## The caller certifies each segment using loaded navigation before this call.
@@ -60,15 +72,19 @@ static func graph(body: Dictionary, source: String, destination: String, path: A
 			result.edges[edge_id] = {"id": edge_id, "from": id if reverse else "site_gate_%d" % (i - 1), "to": "site_gate_%d" % (i - 1) if reverse else id, "mode": "foot", "seconds": seconds, "capacity": CAPACITY, "revision": 1, "blocked": false}
 	return result if Routes.validate(result).is_empty() else {}
 
-static func reserve(body: Dictionary, campaign: Dictionary, source: String, destination: String, carrier: String, kind: String, amount: int, network: Dictionary) -> Dictionary:
-	if not available(body, source, carrier, campaign.player_object_id): return {"ok": false, "code": "carrier"}
+static func reserve(body: Dictionary, campaign: Dictionary, source: String, destination: String, carrier: String, kind: String, amount: int, network: Dictionary, loading_point: Dictionary = {}) -> Dictionary:
+	if not available(body, source, carrier, campaign.player_object_id, loading_point): return {"ok": false, "code": "carrier"}
 	var a: Dictionary = village(body, source)
 	var b: Dictionary = village(body, destination)
-	if a.is_empty() or b.is_empty() or a.id == b.id or a.faction_id != b.faction_id or kind not in Ledger.KINDS or amount < 1 or amount > CAPACITY: return {"ok": false, "code": "request"}
+	if a.is_empty() or b.is_empty() or a.id == b.id or a.faction_id != b.faction_id or kind not in kinds(body, campaign) or amount < 1 or amount > CAPACITY: return {"ok": false, "code": "request"}
+	for endpoint: Dictionary in [a, b]:
+		if not endpoint.stock.has(kind): return {"ok": false, "code": "request"}
+		if endpoint.economy.has("freight") and not Ledger.valid(endpoint.economy.freight): return {"ok": false, "code": "ledger"}
 	if int(a.stock.get(kind, 0)) < amount: return {"ok": false, "code": "stock"}
 	if Economy.reserve(b, kind) + Economy.pending(b, kind) + amount > 48: return {"ok": false, "code": "capacity"}
 	var plan: Dictionary = Routes.plan(network, "site_gate_0", "site_gate_%d" % (network.get("nodes", {}).size() - 1), amount)
 	if not plan.ok: return {"ok": false, "code": "route"}
+	if not loading_point.is_empty() and (plan.route.nodes.size() < 3 or plan.route.nodes[1].place != loading_point): return {"ok": false, "code": "route"}
 	if plan.route.nodes.front().place != a.anchor or plan.route.nodes.back().place != b.anchor or plan.route.nodes.front().settlement_id != source or plan.route.nodes.back().settlement_id != destination: return {"ok": false, "code": "route"}
 	var sequence: int = int(body.get(FIELD, {}).get("sequence", 0)) + 1
 	if sequence > 1000000000: return {"ok": false, "code": "limit"}
@@ -78,7 +94,7 @@ static func reserve(body: Dictionary, campaign: Dictionary, source: String, dest
 	if Ledger.amount(a, "exports", kind) + amount > 1000000000 or Ledger.amount(b, "imports", kind) + amount > 1000000000: return {"ok": false, "code": "limit"}
 	for data: Dictionary in [a, b]:
 		if not data.economy.has("freight"): data.economy.freight = Ledger.create()
-		else: Ledger.upgrade(data.economy.freight)
+		Ledger.upgrade(data.economy.freight, kind in Ledger.INDUSTRIAL)
 	# Escrow removes spendable stock; source capacity is held for a possible
 	# return, destination capacity for arrival. Neither is a second goods copy.
 	var source_stock: Dictionary = a.stock.duplicate()
@@ -225,10 +241,12 @@ static func validate(body: Dictionary, campaign: Dictionary) -> String:
 	var collection: Variant = body.get("settlements", {})
 	if not collection is Dictionary or not collection.get("entries", {}) is Dictionary: return "site_transport.settlements"
 	var entries: Dictionary = collection.get("entries", {})
+	var allowed := kinds(body, campaign)
 	if not data.is_empty():
 		if not Routes.fields(data, ["schema", "body_id", "sequence", "graph", "job", "cancel_requested"]) or not Economy.integer(data.schema, 1, 1): return "site_transport.schema"
 		if data.body_id != body.id or not Economy.integer(data.sequence, 1, 1000000000) or not data.cancel_requested is bool: return "site_transport.identity"
 		if not Transport.validate(data.job).is_empty(): return "site_transport.job"
+		if data.job.resource_id not in allowed: return "site_transport.resource"
 		if data.job.id != Ids.scoped("site_transport", body.id, str(int(data.sequence))) or data.job.reservation_id != Ids.scoped("reservation", data.job.id, "stock") or data.job.amount > CAPACITY or data.job.status == "lost": return "site_transport.identity"
 		if not data.graph is Dictionary or (not data.graph.is_empty() and not Routes.validate(data.graph).is_empty()): return "site_transport.graph"
 		if data.job.cursor > float(campaign.elapsed_seconds) + 0.000001 or data.job.route.body_id != body.id: return "site_transport.clock"
@@ -239,12 +257,16 @@ static func validate(body: Dictionary, campaign: Dictionary) -> String:
 		if resident.is_empty() or resident.id == campaign.player_object_id: return "site_transport.carrier"
 		if active(body) and (Economy.PlowBinding.bound(village(body, data.job.source.settlement_id), str(resident.id)) or Economy.EquipmentBinding.bound(village(body, data.job.source.settlement_id), str(resident.id))): return "site_transport.carrier_busy"
 		if active(body) and (resident.order != "wait" or resident.cargo != "" or resident.construction_id != "" or resident.care_pen_id != "" or resident.paused_order != ""): return "site_transport.carrier_busy"
-	for kind: String in Ledger.KINDS:
+	for id: String in entries:
+		var place: Dictionary = village(body, id)
+		var ledger: Variant = place.economy.get("freight", {})
+		if not ledger is Dictionary or (not ledger.is_empty() and not Ledger.valid(ledger)): return "site_transport.ledger"
+		if ledger.get("schema") == Ledger.MODERN_SCHEMA:
+			if "ore" not in allowed or place.economy.schema < 10: return "site_transport.era"
+	for kind: String in Ledger.MODERN_KINDS:
 		var balance: int = 0
 		for id: String in entries:
 			var place: Dictionary = village(body, id)
-			var ledger: Variant = place.economy.get("freight", {})
-			if not ledger is Dictionary or (not ledger.is_empty() and not Ledger.valid(ledger)): return "site_transport.ledger"
 			balance += Ledger.amount(place, "exports", kind) - Ledger.amount(place, "imports", kind)
 			var held: int = int(data.job.amount) if active(body) and data.job.resource_id == kind and id in [data.job.source.settlement_id, data.job.destination.settlement_id] else 0
 			if Ledger.amount(place, "held", kind) != held: return "site_transport.reservation"

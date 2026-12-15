@@ -11,6 +11,7 @@ var _cancel: Button
 var _balance: Label
 var _state: Label
 var _destination: String = ""
+var _kinds: Array[String] = []
 
 func _ready() -> void:
 	name = "SiteFreight"
@@ -24,7 +25,6 @@ func _ready() -> void:
 	_resource.name = "FreightResource"
 	_resource.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_resource)
-	for kind: String in Model.Ledger.KINDS: _resource.add_item(Text.text("TRIBE_RESOURCE_" + kind.to_upper()))
 	_resource.item_selected.connect(func(_index: int) -> void: refresh())
 	_amount = SpinBox.new()
 	_amount.name = "FreightAmount"
@@ -40,7 +40,7 @@ func _ready() -> void:
 	_send.name = "SendSiteFreight"
 	_send.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_send.pressed.connect(func() -> void:
-		runtime.send(_destination, Model.Ledger.KINDS[_resource.selected], int(_amount.value))
+		runtime.send(_destination, _kinds[_resource.selected], int(_amount.value))
 		refresh())
 	add_child(_send)
 	_cancel = Style.button("")
@@ -55,11 +55,13 @@ func _ready() -> void:
 
 func prepare(destination: String, resource: String) -> Control:
 	refresh()
-	if destination != _destination or resource not in Model.Ledger.KINDS: return null
-	_resource.select(Model.Ledger.KINDS.find(resource))
+	if destination != _destination or resource not in _kinds: return null
+	_resource.select(_kinds.find(resource))
 	_amount.value = 1
 	refresh()
-	return _resource
+	# Scroll the shared panel far enough to show the action along with
+	# the selector and its balance. No order is placed until confirmation.
+	return _send
 
 func refresh() -> void:
 	if _title == null: return
@@ -74,8 +76,16 @@ func refresh() -> void:
 	_send.text = Text.text("SITE_FREIGHT_SEND")
 	_cancel.text = Text.text("SITE_FREIGHT_CANCEL")
 	_amount.tooltip_text = Text.text("SITE_FREIGHT_AMOUNT")
-	for index: int in Model.Ledger.KINDS.size(): _resource.set_item_text(index, Text.text("TRIBE_RESOURCE_" + Model.Ledger.KINDS[index].to_upper()))
-	var kind: String = Model.Ledger.KINDS[_resource.selected]
+	var next := Model.kinds(body, get_node("/root/GameState").campaign.data)
+	if next != _kinds:
+		var previous := _kinds[_resource.selected] if _resource.selected >= 0 else ""
+		_kinds = next
+		_resource.clear()
+		for item: String in _kinds: _resource.add_item(Text.text("TRIBE_RESOURCE_" + item.to_upper()))
+		_resource.select(maxi(0, _kinds.find(previous)))
+	else:
+		for index: int in _kinds.size(): _resource.set_item_text(index, Text.text("TRIBE_RESOURCE_" + _kinds[index].to_upper()))
+	var kind: String = _kinds[_resource.selected]
 	var origin: Dictionary = runtime.controller.village()
 	var destination: Dictionary = Model.village(body, _destination)
 	var available: int = int(origin.get("stock", {}).get(kind, 0))

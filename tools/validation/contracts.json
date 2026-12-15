@@ -281,6 +281,7 @@
         "settlement_save_test",
         "site_transport_test",
         "site_transport_runtime_test",
+        "epoch_supply_world_test",
         "workplace_instances_test",
         "workplace_runtime_test",
         "construction_control_test",
