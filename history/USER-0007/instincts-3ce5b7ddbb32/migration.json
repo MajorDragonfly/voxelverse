@@ -1,0 +1,16 @@
+{
+  "base": {
+    "sha": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6",
+    "tree": "fb7108c919da130672f4865c86e13b944aa1721a",
+    "local": "2c32e27cf933b2788612e0471931e943ab5015b5",
+    "branch": "feature/kreaturen-instinkte-20261214"
+  },
+  "engine": "Godot 4.6.3, Linux x86_64",
+  "tests": {
+    "egg_species_campaign_test": "5a71a28f54450d0cd326dc85dfb0ce28c8798e02f7b8d0482668b73b40b51b86",
+    "creature_instincts_test": "c27051be54938e8101be6ea49a4cb5aaf8810900a41f06721bfff522d8cb1f4b",
+    "behavior_progression_test": "ea0de5d030a571395a9156e050d8a79658c33ee42edde4d7b1e1cfd6f4820d51"
+  },
+  "command": "python3 tools/validate_godot.py --godot $GODOT --skip-import --skip-main --tests egg_species_campaign_test creature_instincts_test behavior_progression_test",
+  "earlier_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49404566869/job/152069951156"
+}
