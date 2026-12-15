@@ -83,11 +83,18 @@ func _run() -> void:
 	var empty_flint_job: Dictionary = tribe.body().get(Freight.FIELD, {}).duplicate(true)
 	_expect(empty_flint_stock.flint == 0, "Negative UI flint fixture must have no gathered flint.")
 	panel._resource.select(flint_index)
+	panel._resource.item_selected.emit(flint_index)
+	_expect(panel._send.disabled and panel._amount.max_value == 1, "Empty flint must block dispatch and larger quantities.")
+	# Exercise the stock guard too, even if a stale press reaches the command.
 	panel._amount.value = 1
 	panel._send.pressed.emit()
 	_expect(tribe.site_transport.message == "SITE_FREIGHT_STOCK", "Flint UI choice did not reach the real finite-stock command.")
 	_expect(tribe.village().stock == empty_flint_stock and tribe.body().get(Freight.FIELD, {}) == empty_flint_job, "Rejected flint UI command changed goods or freight.")
 	panel._resource.select(Freight.Ledger.KINDS.find("wood"))
+	# OptionButton.select() only changes the index. A real user selection
+	# also emits item_selected and recomputes the allowed load for wood.
+	panel._resource.item_selected.emit(panel._resource.selected)
+	_expect(not panel._send.disabled and panel._amount.max_value == mini(stock, Freight.CAPACITY), "Wood retained flint's stock limit.")
 	panel._amount.value = 2
 	panel._send.pressed.emit()
 	_expect(Freight.active(tribe.body()), "Send control failed: " + tribe.site_transport.message + " / " + saves.last_error)
@@ -212,6 +219,8 @@ func _positive_flint(tribe: Node, path: String, origin: String, second: String, 
 	var panel: Node = tribe.panel._tabs.find_child("SiteFreight", true, false)
 	panel.refresh()
 	panel._resource.select(Freight.Ledger.KINDS.find("flint"))
+	panel._resource.item_selected.emit(panel._resource.selected)
+	_expect(not panel._send.disabled, "Gathered flint must enable dispatch.")
 	panel._amount.value = 1
 	panel._send.pressed.emit()
 	if not Freight.active(tribe.body()):
