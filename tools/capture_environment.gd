@@ -323,10 +323,28 @@ func _cluster() -> void:
 	chunk.set("chunk_coordinates", Vector2i(roundi(spawn.x / width), roundi(spawn.z / width)))
 	_scene.add_child(chunk)
 	var ecosystem: Node = chunk.get_node("ProceduralEcosystemV6")
+	var started := Time.get_ticks_usec()
+	var setup_limit := _setup_limit_usec()
+	var setup_frames := 0
 	for frame in range(6000):
+		# Fast setup runs with drawing disabled and no frame cap. Let the
+		# terrain and placement workers run instead of polling in a tight
+		# loop. Preserve both the frame bound and the real readiness check.
+		if not RenderingServer.render_loop_enabled and (
+				not chunk.generation_complete or ecosystem.get("_placement_task") != -1):
+			OS.delay_usec(1000)
 		await process_frame
-		if bool(ecosystem.get("generation_complete")):
+		setup_frames = frame + 1
+		if bool(ecosystem.get("generation_complete")) or Time.get_ticks_usec() - started > setup_limit:
 			break
+	var elapsed := Time.get_ticks_usec() - started
+	_report["setup_ms"] = elapsed / 1000.0
+	_report["cluster_setup"] = {"frames": setup_frames, "terrain_ready": chunk.generation_complete,
+		"phase": ecosystem.get("_phase"), "published": ecosystem.get("_publish_index"),
+		"complete": ecosystem.get("generation_complete")}
+	if elapsed > setup_limit:
+		_failures.append("Cluster setup exceeded its time limit.")
+		return
 	if not bool(ecosystem.get("generation_complete")):
 		_failures.append("Cluster fixture did not finish.")
 		return
