@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 662,
+  "revision": 663,
   "paused": false,
   "intake_since_utc": "2026-12-15T12:14:37.342Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "feature/m8-epochenversorgung-20261215",
       "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-      "head_sha": "8593e74eebe0e3699c7ead13130af3b968d61d90",
+      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
       "pr": 341,
-      "checkpoint": "M8 · PR #341. Beschädigtes Lieferbuch auf 4c96999f reproduziert. 8593e74e prüft den Platz der Schmelzhütte ohne Zugriff auf Tierbelege. Sieben fokussierte Tests grün. Integrationsprüfung des korrigierten Stands läuft.",
+      "checkpoint": "M8 · PR #341 auf 33dec667. Nach beiden reproduzierten Fehlern nur Metall getrennt prüfen. Zehn lokale Tests einschließlich beschädigter Liste und 133 Flussratsprüfungen bestanden. Vollständige CI des neuen Stands läuft.",
       "blocker": null,
-      "updated_at": "2026-12-15T13:00:23.766Z",
+      "updated_at": "2026-12-15T13:29:12.300Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -8023,9 +8023,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "612c8cb3d4cdee6b066943660b6c79eff4a7aa9a",
+      "tree_sha": "dfbae447d50bf20ad96676988b009b6000725de7",
       "main_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-      "candidate_tree": "612c8cb3d4cdee6b066943660b6c79eff4a7aa9a",
+      "candidate_tree": "dfbae447d50bf20ad96676988b009b6000725de7",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/341",
       "visual_design": {
         "id": "M8-STIL-01",
@@ -9318,8 +9318,8 @@
         "started_at": "2026-12-15T12:15:07.188Z",
         "scope": "Kugelwelt, Aufträge und Bestände über beide bestätigten Wechsel und Kaltstart prüfen, belegte Versorgungslücke schließen.",
         "acceptance": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen.",
-        "head_sha": "8593e74eebe0e3699c7ead13130af3b968d61d90",
-        "tree": "612c8cb3d4cdee6b066943660b6c79eff4a7aa9a",
+        "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+        "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
         "check_command": "python3 tools/validate_godot.py --godot <Godot-4.6.3> --skip-import --skip-main --tests site_transport_test epoch_research_test modern_industry_metal_tool_test modern_industry_ore_test modern_industry_smelting_test regional_transport_test epoch_supply_world_test regional_atlas_test site_transport_runtime_test --output ../m8-final",
         "verified": false,
         "pr": 341,
@@ -9448,11 +9448,83 @@
         },
         "previous_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49541451460/job/152531840543",
         "pending_runs": [
-          49545693866,
-          49545693298,
-          49545693083,
-          49545693831
-        ]
+          49551206667,
+          49551206479,
+          49551206502,
+          49551206656
+        ],
+        "corrected_command": "python3 tools/validate_godot.py --godot ../engine/godot463 --skip-import --skip-main --tests river_council_contract_test tribal_age_economy_contract_test neighbor_barter_contract_test tribal_neighbors_contract_test site_transport_test epoch_research_test tribal_economy_current_schema_test modern_industry_smelting_test egg_production_contract_test modern_energy_test --output ../m8-river-fix",
+        "corrected_local_checks": {
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "sha": "1769023f0cc8e0464e36a18b78c8fe5e35fd4913",
+          "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
+          "clean": true,
+          "source_sha256": "1cae2e1689cb38cf6dc0147f69b9aa08b96efb1a5a0410c3b341635377112502",
+          "checks": [
+            [
+              "source_contracts",
+              true,
+              0.165
+            ],
+            [
+              "river_council_contract_test",
+              true,
+              2.724
+            ],
+            [
+              "tribal_age_economy_contract_test",
+              true,
+              3.081
+            ],
+            [
+              "neighbor_barter_contract_test",
+              true,
+              4.932
+            ],
+            [
+              "tribal_neighbors_contract_test",
+              true,
+              2.324
+            ],
+            [
+              "site_transport_test",
+              true,
+              6.234
+            ],
+            [
+              "epoch_research_test",
+              true,
+              7.739
+            ],
+            [
+              "tribal_economy_current_schema_test",
+              true,
+              2.222
+            ],
+            [
+              "modern_industry_smelting_test",
+              true,
+              5.942
+            ],
+            [
+              "egg_production_contract_test",
+              true,
+              4.379
+            ],
+            [
+              "modern_energy_test",
+              true,
+              6.237
+            ],
+            [
+              "source_integrity",
+              true,
+              null
+            ]
+          ]
+        },
+        "second_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49545693831/job/152548784264"
       }
     }
   ],
@@ -9507,8 +9579,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "m8-epochenversorgung-20261215-1797336876332",
-    "last_handoff_at": "2026-12-15T13:00:23.766Z",
-    "updated_at": "2026-12-15T13:00:23.766Z",
+    "last_handoff_at": "2026-12-15T13:29:12.300Z",
+    "updated_at": "2026-12-15T13:29:12.300Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9518,7 +9590,7 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T13:00:23.766Z",
+      "at": "2026-12-15T13:29:12.300Z",
       "task_id": "USER-0007",
       "next_step": "Die vier Pflichtprüfungen am aktuellen Stand von PR #341 prüfen, bei Fehlern gezielt nachbessern. Erst nach geprüfter Integration die nächste M8-Etappe beginnen.",
       "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
@@ -9532,10 +9604,10 @@
       "evidence": "history/USER-0007/cleanup-20261215/final.json",
       "stage": "M8-EPOCH-SUPPLY",
       "branch": "feature/m8-epochenversorgung-20261215",
-      "head_sha": "8593e74eebe0e3699c7ead13130af3b968d61d90"
+      "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd"
     }
   },
-  "updated_at": "2026-12-15T13:00:23.766Z",
+  "updated_at": "2026-12-15T13:29:12.300Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
