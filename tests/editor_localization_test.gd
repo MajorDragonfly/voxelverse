@@ -85,6 +85,7 @@ func _run() -> void:
 	_expect("Save failed" in editor._builder_status_label.text, "Failed save receipt did not translate")
 	DirAccess.remove_absolute(absolute)
 	DirAccess.rename_absolute(absolute + ".held", absolute)
+	await _check_parts_browser()
 	await _catalogs()
 	# Existing limb/terminal transform controls keep identity and numeric input.
 	editor._set_mode("parts")
@@ -188,6 +189,43 @@ func _language_cycles() -> void:
 		_expect((FileAccess.get_file_as_string(Assembly.SAVE_PATH) if FileAccess.file_exists(Assembly.SAVE_PATH) else "") == file_before, "Language saved gameplay")
 		_expect(editor.find_child("SaveCreature", true, false).text == ("Speichern" if language == "de" else "Save"), "Save action did not translate")
 
+func _check_parts_browser() -> void:
+	await _click(editor._mode_buttons.parts)
+	var snapshot: Dictionary = editor.blueprint.duplicate(true)
+	var all_parts: Array = editor._part_grid.get_children()
+	var count := 0
+	for section: String in editor._categories:
+		count += Parts.get_parts_for_category(section).size()
+	_expect(all_parts.size() == count and count > 10, "The all-parts grid omitted a category")
+	_expect(editor._part_grid.columns == 5 and editor._metrics.visible and not editor._right_panel.visible, "Default browser did not free the stage")
+	_expect(editor._category_grid.get_child_count() == editor._categories.size() + 1, "Missing category pictograms")
+	var icons := {}
+	for tab: Button in editor._category_grid.get_children():
+		_expect(tab.icon != null and not icons.has(tab.icon) and tab.text.is_empty(), "Missing or duplicate category icon " + str(tab.name))
+		_expect(tab.accessibility_name == tab.tooltip_text and not tab.tooltip_text.is_empty(), "Unlabelled category " + str(tab.name))
+		icons[tab.icon] = true
+	await _click(editor._category_grid.get_node("eyes"))
+	_expect(editor._part_grid.get_child_count() == Parts.get_parts_for_category("eyes").size(), "Eye tab included parts from another group")
+	var card: Button = editor._part_grid.get_child(0)
+	card.grab_focus()
+	await _settle()
+	_expect(card._portrait != null and card.category == "eyes", "Actual model preview missing")
+	_expect(editor._part_note.visible and editor._part_note.size.y < editor._left_panel.size.y, "Keyboard part hint does not fit the palette")
+	_expect(Text.part(card.definition) in editor._catalogue_hint.text and Text.part(card.definition, "description") in editor._part_effect.text, "Focus omitted name or effect")
+	await _language_cycles()
+	_expect(editor._hint_target == card and Text.part(card.definition) in editor._catalogue_hint.text, "Focused hint did not follow language")
+	await _click(editor._only_available)
+	for entry: Button in editor._part_grid.get_children():
+		_expect(not entry.disabled, "Locked card under available filter")
+	await _click(editor._only_available)
+	await _click(editor._category_grid.get_node("all_parts"))
+	_expect(editor._part_grid.get_child_count() == count, "All-parts tab did not restore the full catalog")
+	await _click(editor._expand_details)
+	_expect(editor._right_panel.visible and not editor._metrics.visible, "Properties button is unreachable")
+	await _click(editor._collapse_details)
+	_expect(editor._metrics.visible and not editor._right_panel.visible, "Cannot leave properties")
+	_expect(editor.blueprint == snapshot, "Browsing changed the creature")
+
 func _catalogs() -> void:
 	for language: String in ["de", "en"]:
 		root.get_node("LocaleManager")._apply(language)
@@ -203,7 +241,7 @@ func _catalogs() -> void:
 		editor._on_category_button_pressed("mouth")
 		await _settle()
 		for card in editor._part_grid.get_children():
-			_expect(Text.part(card.definition) == card._title.text and Text.part(card.definition, "description") in card.tooltip_text, "Live card not translated")
+			_expect(Text.part(card.definition) == card.accessibility_name and card.tooltip_text.begins_with(card.accessibility_name) and Text.part(card.definition, "description") in card.tooltip_text, "Live card not translated")
 		await _language_cycles()
 
 func _layouts() -> void:
@@ -216,7 +254,16 @@ func _layouts() -> void:
 				for mode: String in ["body", "parts", "paint", "test"]:
 					editor._set_mode(mode)
 					editor._inspector_open = mode in ["parts", "paint"]
-					if mode == "parts": editor._select_part_by_index(0)
+					if mode == "parts":
+						editor._inspector_open = false
+						editor._queue_workshop_layout()
+						await _settle()
+						var tile: Control = editor._part_grid.get_child(0)
+						_expect(editor._catalogue_scroll.get_global_rect().grow(1).encloses(tile.get_global_rect()), "Grid cannot show one complete tile at " + str(size_value))
+						_expect(editor._metrics.visible or editor._pane_toggle.visible, "Missing properties entry")
+						_expect(not editor._metrics.visible or not editor._metrics.get_global_rect().intersects(editor._bottom_panel.get_global_rect()), "Metrics overlap the footer")
+						editor._inspector_open = true
+						editor._select_part_by_index(0)
 					editor._queue_workshop_layout()
 					await _settle()
 					var viewport := Rect2(Vector2.ZERO, Vector2(size_value))

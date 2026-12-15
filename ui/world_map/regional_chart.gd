@@ -1,6 +1,7 @@
 extends Control
 ## Body-fixed inset. North and scale are local to the home village, even across
 ## a cube seam. This uses the same fog and bounded terrain sampler as the atlas.
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Places = preload("res://ui/world_map/regional_places.gd")
 const Raster = preload("res://ui/minimap/minimap_terrain.gd")
 const Design = preload("res://ui/design/design_system.gd")
@@ -288,7 +289,6 @@ func _label(index: int, occupied: Array[Rect2]) -> void:
 	var caption: String = Places.title(row)
 	var extent := Vector2(ceilf(font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 22, px + 15)
 	var point: Vector2 = point_at(row.address)
-	var tone: Color = COLORS[row.kind]
 	for direction: Vector2 in [Vector2.DOWN, Vector2.UP, Vector2.RIGHT, Vector2.LEFT]:
 		var origin: Vector2 = point + direction * (Vector2.ONE * 46 * _scale() + extent * 0.5) - extent * 0.5
 		var rect := Rect2(origin.round(), extent)
@@ -296,7 +296,7 @@ func _label(index: int, occupied: Array[Rect2]) -> void:
 		if occupied.any(func(other: Rect2) -> bool: return rect.intersects(other)): continue
 		_labels[index] = rect
 		occupied.append(rect)
-		draw_rect(rect, tone if selected == index else Color(Design.INK, 0.95))
+		draw_style_box(Trim.frame("sun" if selected == index else "ink", 0), rect)
 		draw_string(font, rect.position + Vector2(0, font.get_ascent(px) + 4), caption, HORIZONTAL_ALIGNMENT_CENTER, extent.x, px, Design.INK if selected == index else Design.TEXT)
 		return
 

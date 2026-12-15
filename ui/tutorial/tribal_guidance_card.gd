@@ -1,5 +1,6 @@
 extends PanelContainer
 ## Context help embedded in the owner's scroll area. UI clicks only reveal text.
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Source = preload("res://ui/tutorial/tribal_context_source.gd")
 const Advice = preload("res://ui/tutorial/tribal_context_guidance.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -21,7 +22,7 @@ func _ready() -> void:
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	add_theme_stylebox_override("panel", Style.box(Design.PANEL, Style.SOCIAL, 8))
+	add_theme_stylebox_override("panel", Trim.frame("ink", 8))
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL

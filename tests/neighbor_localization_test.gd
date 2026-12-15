@@ -6,7 +6,7 @@ const Runtime = preload("res://world/tribe/neighbors/neighbor_runtime.gd")
 const Page = preload("res://ui/tribe/neighbor_panel.gd")
 const Feedback = preload("res://ui/frontend/group_feedback.gd")
 const Presentation = preload("res://ui/tribe/neighbor_presentation.gd")
-const Style = preload("res://ui/progression_style.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
 var failures: Array[String] = []
 var checks: int = 0
 
@@ -72,7 +72,7 @@ func _run() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(background)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", Style.box())
+	frame.add_theme_stylebox_override("panel", Trim.frame("map", 18))
 	root.add_child(frame)
 	var column := VBoxContainer.new()
 	frame.add_child(column)

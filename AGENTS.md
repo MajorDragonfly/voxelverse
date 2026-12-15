@@ -97,6 +97,22 @@ zeigt Kandidaten, keine Reservierungen. Details und wiederverwendbarer Abruf:
   keine Kopien der zentralen Statusdaten; historische Backlogs sind Ziel-/Kontextquellen.
   Historische Messberichte bleiben Nachweise ihres jeweiligen Stands.
 
+## Verbindlicher Spielstil für HUDs, Menüs und Editoren
+
+Vor dem ersten UI-Entwurf [Designcode Expedition](art/UI_DESIGN_CODE.md) lesen und
+eine bestehende Spielansicht als Vergleich wählen. `Design.theme()`, `Layout.dock`,
+`Trim.frame`, `Trim.button` und die gemeinsamen Symbol-IDs sind die Grundlage.
+Auch kleine Fenster, aufklappende Listen, Hinweise und nachgeladene Seiten
+gehören dazu. Fehlende Motive und Zustände zuerst in der gemeinsamen Familie
+ergänzen. Das gilt auch für Prototypen, die im Spiel erreichbar sind.
+
+Bei sichtbaren Änderungen die echte Spielansicht in Deutsch und Englisch bei
+1280 × 720 und 1920 × 1080 vergleichen. Große Schrift, Maus, Tastaturfokus,
+Auswahl, Sperren, Scrollen und Schließen prüfen. Prüfungen und noch offene
+Sichtprüfungen in der Übergabe benennen. `tools/check_validation_contracts.py`
+prüft direkte Rahmenüberschreibungen. Die Godot-Tests `ui_design_preview_test`
+und `editor_localization_test` prüfen gemeinsame Komponenten und die Werkstatt.
+
 ## Einmal gezielt prüfen
 
 - Verwende `tools/validation/contracts.json` als einzige Testzuordnung. Neue

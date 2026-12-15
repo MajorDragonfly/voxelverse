@@ -76,6 +76,7 @@ func _run() -> void:
 		walker._motion.sample("walk", 0.60)
 		_expect(foot.global_position.is_finite() and not foot.global_position.is_equal_approx(first), "Four/six-legged gait did not move its foot.")
 		walker.free()
+	root.size = Vector2i(1280, 720)
 	var scene: PackedScene = load("res://creatures/editor/creature_editor.tscn")
 	var editor: Node = scene.instantiate()
 	root.add_child(editor)
@@ -88,6 +89,8 @@ func _run() -> void:
 	var part_tab: Control = editor.get("_mode_buttons")["parts"]
 	await _click(part_tab.get_global_rect().get_center())
 	_expect(str(editor.get("_studio_mode")) == "parts", "The Parts tab is not clickable through the GUI.")
+	for frame in 6: await process_frame
+	await _check_grid_drag(editor)
 	await _click(editor.get("_mode_buttons")["body"].get_global_rect().get_center())
 	_expect(str(editor.get("_studio_mode")) == "body", "The Body tab is not clickable through the GUI.")
 	await _check_direct_sculpt(editor)
@@ -272,6 +275,45 @@ func _geometry_count(node: Node) -> int:
 	for child in node.get_children():
 		count += _geometry_count(child)
 	return count
+
+
+func _check_grid_drag(editor: Node) -> void:
+	var tile: Button = editor.find_child("Card_eyes_beady", true, false)
+	_expect(is_instance_valid(tile) and tile.is_visible_in_tree() and not tile.disabled, "No available eye in the initial parts grid")
+	if not is_instance_valid(tile): return
+	var original: Dictionary = editor.blueprint.duplicate(true)
+	var start := tile.get_global_rect().get_center()
+	root.warp_mouse(start)
+	var hover := InputEventMouseMotion.new()
+	hover.position = start
+	hover.global_position = start
+	root.push_input(hover, true)
+	for frame in 3: await process_frame
+	_expect(editor._part_note.visible and editor._hint_target == tile, "Pointer did not reveal the actual tile hint")
+	_pointer(start, true)
+	_motion(start, Vector2(32, 0))
+	await process_frame
+	_expect(root.gui_is_dragging() and not editor._part_note.visible, "Part note intercepted a drag")
+	var section: Dictionary = Surface.section(editor.blueprint, 0.5)
+	var target: Vector2 = editor._camera.unproject_position(editor._preview.to_global(section.center))
+	# Drop acceptance reads the window pointer. push_input alone moves only
+	# the hovered Control, so also supply native window coordinates headless.
+	root.warp_mouse(target)
+	var motion := InputEventMouseMotion.new()
+	motion.position = root.get_final_transform() * target
+	motion.global_position = motion.position + Vector2(root.position)
+	motion.relative = root.get_final_transform().basis_xform(target - start - Vector2(32, 0))
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	Input.parse_input_event(motion)
+	await process_frame
+	_motion(target - Vector2.RIGHT, Vector2.RIGHT)
+	await process_frame
+	_pointer(target, false)
+	for frame in 3: await process_frame
+	_expect(not root.gui_is_dragging() and editor.blueprint.parts.size() == original.parts.size() + 1 and editor.blueprint.parts.back().part_id == "eyes_beady", "Grid-to-model drag failed or added the part twice")
+	if editor.blueprint != original:
+		editor._undo_edit()
+		_expect(editor.blueprint == original, "One undo did not restore the pre-drag creature")
 
 
 func _click(position: Vector2) -> void:

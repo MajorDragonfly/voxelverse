@@ -16,6 +16,8 @@ const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Trim = preload("res://ui/design/voxel_trim.gd")
 const Plates = preload("res://ui/design/voxel_plates.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
+const METRICS := {"complexity": "EDITOR_SHAPE_POINTS", "speed": "BP_METRIC_SPEED", "attack": "BP_METRIC_ATTACK", "defense": "BP_METRIC_DEFENSE", "perception": "BP_METRIC_PERCEPTION"}
 const MINT := Design.SOCIAL
 const INK := Design.INK
 
@@ -72,7 +74,17 @@ var _fit_frame_key: Array = []
 var _view_tools: HBoxContainer
 var _focus_y := 0.05
 var _shortcuts: GridContainer
-var _category_choice: OptionButton
+var _catalogue: VBoxContainer
+var _catalogue_scroll: ScrollContainer
+var _part_note: PanelContainer
+var _hint_target: Button
+var _catalogue_hint: Label
+var _part_effect: Label
+var _browse_all := true
+var _metrics: PanelContainer
+var _expand_details: Button
+var _metric_values: Dictionary = {}
+var _collapse_details: Button
 var _categories: Array[String] = []
 var _palette_key: Array = []
 var _only_available: CheckButton
@@ -222,6 +234,7 @@ func _build_ui() -> void:
 	_build_header()
 	_build_palette()
 	_build_inspector()
+	_build_metrics()
 	_build_footer()
 	_stage_caption = Label.new()
 	_stage_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -240,7 +253,7 @@ func _studio_theme() -> Theme:
 	# Text scale belongs to this editor; never mutate the shared theme cache.
 	var result: Theme = Design.theme().duplicate() as Theme
 	result.default_font_size = 16
-	result.set_stylebox("panel", "PanelContainer", Design.box(Design.PANEL, Design.EDGE, 18))
+	result.set_stylebox("panel", "PanelContainer", Trim.frame("map", 18))
 	return result
 
 
@@ -352,28 +365,7 @@ func _build_palette() -> void:
 	_palette_title.add_theme_color_override("font_color", Color("ffcd83"))
 	_help_label = _label(column, "", 14)
 	_help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_category_grid = GridContainer.new()
-	_category_grid.columns = 3
-	_category_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_child(_category_grid)
-	_button(_category_grid, "‹", _step_category.bind(-1)).custom_minimum_size.x = 34
-	_category_choice = OptionButton.new()
-	_category_choice.name = "PartCategory"
-	_category_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_category_choice.fit_to_longest_item = false
-	# Include the hand and foot sockets alongside the free-standing parts.
-	for id: String in CATEGORY_NAMES:
-		if id in ["body", "paint"]: continue
-		_categories.append(id)
-		EditorText.add_option(_category_choice, CATEGORY_NAMES[id])
-	_category_choice.item_selected.connect(func(i: int) -> void: _on_category_button_pressed(_categories[i]))
-	_category_grid.add_child(_category_choice)
-	_button(_category_grid, "›", _step_category.bind(1)).custom_minimum_size.x = 34
-	_only_available = CheckButton.new()
-	_only_available.name = "AvailableParts"
-	EditorText.bind(_only_available, "text", "EDITOR_ONLY_AVAILABLE")
-	_only_available.toggled.connect(func(_value: bool) -> void: _refresh_part_palette())
-	column.add_child(_only_available)
+	_build_catalogue()
 	_shortcuts = GridContainer.new()
 	_shortcuts.columns = 2
 	_shortcuts.add_theme_constant_override("h_separation", 6)
@@ -386,6 +378,165 @@ func _build_palette() -> void:
 	_part_grid.add_theme_constant_override("h_separation", 8)
 	_part_grid.add_theme_constant_override("v_separation", 8)
 	column.add_child(_part_grid)
+
+
+func _build_catalogue() -> void:
+	# Keep filters in reach while the inventory scrolls. The other modes keep
+	# their original scroll container, including the skin and course controls.
+	_catalogue = VBoxContainer.new()
+	_catalogue.name = "PartsBrowser"
+	_catalogue.visible = false
+	_catalogue.add_theme_constant_override("separation", 6)
+	_left_panel.add_child(_catalogue)
+	_category_grid = GridContainer.new()
+	_category_grid.name = "PartCategory"
+	_category_grid.columns = 8
+	_category_grid.add_theme_constant_override("h_separation", 3)
+	_category_grid.add_theme_constant_override("v_separation", 3)
+	_catalogue.add_child(_category_grid)
+	_add_part_tab("all_parts", "EDITOR_CATEGORY_ALL")
+	for id: String in CATEGORY_NAMES:
+		if id in ["body", "paint"]: continue
+		_categories.append(id)
+		_add_part_tab(id, CATEGORY_NAMES[id])
+	_only_available = CheckButton.new()
+	_only_available.name = "AvailableParts"
+	_only_available.add_theme_font_size_override("font_size", 14)
+	_only_available.clip_text = true
+	EditorText.bind(_only_available, "text", "EDITOR_ONLY_AVAILABLE")
+	EditorText.bind(_only_available, "tooltip_text", "EDITOR_ONLY_AVAILABLE")
+	_only_available.toggled.connect(func(_value: bool) -> void: _refresh_part_palette())
+	_catalogue.add_child(_only_available)
+	_catalogue_scroll = ScrollContainer.new()
+	_catalogue_scroll.name = "PartsScroll"
+	_catalogue_scroll.follow_focus = true
+	_catalogue_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_catalogue_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_catalogue.add_child(_catalogue_scroll)
+	_catalogue_scroll.get_v_scroll_bar().value_changed.connect(func(_value: float) -> void: _place_part_hint.call_deferred())
+	# A single non-interactive note for the whole grid. It occupies no
+	# inventory rows and cannot intercept a click or a drag on the next tile.
+	_part_note = PanelContainer.new()
+	_part_note.name = "PartHint"
+	_part_note.visible = false
+	_part_note.minimum_size_changed.connect(_place_part_hint.call_deferred)
+	_part_note.z_index = 1
+	_part_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_part_note.add_theme_stylebox_override("panel", Trim.frame("map", 12))
+	_ui_root.add_child(_part_note)
+	var note := VBoxContainer.new()
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	note.add_theme_constant_override("separation", 3)
+	_part_note.add_child(note)
+	_catalogue_hint = _label(note, "", 16)
+	_catalogue_hint.max_lines_visible = 2
+	_catalogue_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_catalogue_hint.add_theme_color_override("font_color", Design.ACCENT)
+	_part_effect = _label(note, "", 14)
+	_part_effect.max_lines_visible = 5
+	_part_effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_part_effect.add_theme_color_override("font_color", Design.TEXT)
+
+
+func _add_part_tab(id: String, key: String) -> void:
+	var tab := Button.new()
+	tab.name = id
+	tab.toggle_mode = true
+	tab.icon = Icons.icon(id, 24)
+	tab.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tab.expand_icon = true
+	tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tab.custom_minimum_size.y = 40
+	Trim.button(tab, "ink", 5, 5)
+	tab.add_theme_stylebox_override("pressed", Trim.frame("sun", 5))
+	tab.add_theme_stylebox_override("hover_pressed", Trim.frame("sun", 5, "hover"))
+	tab.pressed.connect(_on_category_button_pressed.bind(id))
+	EditorText.bind(tab, "tooltip_text", key)
+	EditorText.bind(tab, "accessibility_name", key)
+	tab.focus_entered.connect(_show_part_hint.bind(tab))
+	tab.focus_exited.connect(_dismiss_part_hint.bind(tab))
+	_category_grid.add_child(tab)
+
+
+func _show_part_hint(target: Button) -> void:
+	if _studio_mode != "parts": return
+	_hint_target = target
+	_catalogue_hint.text = target.tooltip_text.get_slice("\n", 0)
+	_part_effect.visible = target is PartCard
+	if _part_effect.visible:
+		_part_effect.text = target.accessibility_description
+	_place_part_hint.call_deferred()
+
+
+func _dismiss_on_part_press(event: InputEvent, target: Button) -> void:
+	if event is InputEventMouseButton and event.pressed: _dismiss_part_hint(target)
+
+
+func _dismiss_part_hint(target: Button = null) -> void:
+	if target != null and target != _hint_target: return
+	_hint_target = null
+	_part_note.hide()
+
+
+func _place_part_hint() -> void:
+	if not is_instance_valid(_hint_target) or not _hint_target.is_visible_in_tree() or get_viewport().gui_is_dragging():
+		_part_note.hide()
+		return
+	var anchor := _hint_target.get_global_rect()
+	if _hint_target is PartCard and not _catalogue_scroll.get_global_rect().intersects(anchor):
+		_part_note.hide()
+		return
+	var bounds := _left_panel.get_global_rect().grow(-8)
+	var width := minf(340 * _layout_scale, bounds.size.x)
+	# Resolve wrapping at the target width, including the first focused card.
+	for label: Label in [_catalogue_hint, _part_effect]:
+		label.size.x = width - 24
+	_part_note.size = Vector2(width, 0)
+	var pos := Vector2(anchor.position.x, anchor.end.y + 4)
+	if pos.y + _part_note.size.y > bounds.end.y:
+		pos.y = anchor.position.y - _part_note.size.y - 4
+	if pos.y < bounds.position.y:
+		# Large text in short windows can use the space alongside the palette.
+		pos.x = bounds.end.x + 14
+		pos.y = bounds.position.y
+	else:
+		pos.x = minf(pos.x, bounds.end.x - _part_note.size.x)
+	_part_note.position = pos
+	_part_note.show()
+
+
+func _build_metrics() -> void:
+	_metrics = _panel("PartMetrics", 1, 0, 1, 0, Vector4(-128, 104, -16, 104))
+	_metrics.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_metrics.add_theme_stylebox_override("panel", Trim.frame("map", 11))
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 9)
+	_metrics.add_child(column)
+	for key: String in METRICS:
+		var row := HBoxContainer.new()
+		row.name = key
+		row.add_theme_constant_override("separation", 6)
+		column.add_child(row)
+		row.add_child(Icons.view("eyes" if key == "perception" else key, 22, Design.TEXT))
+		var value := _label(row, "", 16)
+		value.autowrap_mode = TextServer.AUTOWRAP_OFF
+		value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		value.add_theme_color_override("font_color", Design.ACCENT if key == "complexity" else Design.TEXT)
+		_metric_values[key] = value
+		EditorText.bind(row, "tooltip_text", METRICS[key])
+	_expand_details = _button(column, "", _toggle_workshop_pane)
+	_expand_details.name = "OpenPartDetails"
+	EditorText.bind(_expand_details, "accessibility_name", "EDITOR_SHOW_INSPECTOR")
+	_expand_details.icon = Plates.icon("settings")
+	_expand_details.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_expand_details.expand_icon = true
+	EditorText.bind(_expand_details, "tooltip_text", "EDITOR_SHOW_INSPECTOR")
+	_collapse_details = _button(_inspector, "EDITOR_SHOW_PALETTE", _toggle_workshop_pane)
+	_collapse_details.name = "ClosePartDetails"
+	_inspector.move_child(_collapse_details, 1)
 
 
 func _build_inspector() -> void:
@@ -984,6 +1135,7 @@ func _clear_control_children(parent: Control) -> void:
 func _set_mode(mode: String) -> void:
 	_end_gesture()
 	_studio_mode = mode
+	_browse_all = mode == "parts"
 	_right_panel.get_child(0).scroll_vertical = 0
 	_inspector_open = false
 	selected_body_segment = -1
@@ -995,17 +1147,24 @@ func _set_mode(mode: String) -> void:
 	_refresh_all()
 
 
-func _step_category(direction: int) -> void:
-	var index := posmod(_category_choice.selected + direction, _categories.size())
-	_on_category_button_pressed(_categories[index])
-
-
 func _refresh_category_buttons() -> void:
-	if _category_grid == null: return
-	_category_grid.visible = _studio_mode == "parts"
-	_only_available.visible = _studio_mode == "parts"
-	if _studio_mode == "parts":
-		_category_choice.select(_categories.find(current_category))
+	if _catalogue == null: return
+	var browsing := _studio_mode == "parts"
+	_left_panel.get_child(0).visible = not browsing
+	_catalogue.visible = browsing
+	if not browsing: return
+	var selected := "all_parts" if _browse_all else current_category
+	for tab: Button in _category_grid.get_children():
+		tab.set_pressed_no_signal(tab.name == selected)
+
+
+func _catalogue_parts() -> Array:
+	if _studio_mode != "parts" or not _browse_all:
+		return PartLibrary.get_parts_for_category(current_category)
+	var parts: Array = []
+	for section: String in _categories:
+		parts.append_array(PartLibrary.get_parts_for_category(section))
+	return parts
 
 
 func _build_quick_choices() -> void:
@@ -1028,21 +1187,25 @@ func _refresh_part_palette() -> void:
 	if _part_grid == null: return
 	_refresh_workshop_copy()
 	_queue_workshop_layout()
-	var definitions: Array = PartLibrary.get_parts_for_category(current_category)
+	var definitions := _catalogue_parts()
 	var progression := get_node_or_null("/root/ProgressionService")
 	var unlocked: Array[String] = []
 	for part: Dictionary in definitions:
 		if PartLibrary.is_terminal(part.id) or progression == null or progression.is_part_unlocked(part.id):
 			unlocked.append(part.id)
 	var filter_locked := _studio_mode == "parts" and _only_available.button_pressed
-	var key := [_studio_mode, current_category, unlocked, filter_locked]
+	var key := [_studio_mode, "all_parts" if _browse_all else current_category, unlocked, filter_locked]
 	# Selection, symmetry and shape edits don't invalidate the 3D portraits.
 	if _studio_mode != "test" and key == _palette_key: return
 	_palette_key = key
+	_dismiss_part_hint()
 	_clear_control_children(_part_grid)
 	_build_quick_choices()
+	var host: Control = _catalogue_scroll if _studio_mode == "parts" else _shortcuts.get_parent()
+	if _part_grid.get_parent() != host: _part_grid.reparent(host)
 	_left_panel.get_child(0).scroll_vertical = 0
-	_part_grid.columns = 1
+	_catalogue_scroll.scroll_vertical = 0
+	_part_grid.columns = 5 if _studio_mode == "parts" else 1
 	if _studio_mode == "test":
 		for entry in [["idle", "EDITOR_MOTION_IDLE"], ["walk", "EDITOR_MOTION_WALK"], ["run", "EDITOR_MOTION_RUN"]]:
 			var button := _button(_part_grid, entry[1], _choose_motion.bind(entry[0]))
@@ -1054,7 +1217,13 @@ func _refresh_part_palette() -> void:
 		for part: Dictionary in definitions:
 			if unlocked.has(part.id) != available: continue
 			var card := PartCard.new()
-			card.configure(part, current_category, available)
+			card.configure(part, str(part.get("category", current_category)), available)
+			if _studio_mode == "parts":
+				card.focus_entered.connect(_show_part_hint.bind(card))
+				card.mouse_entered.connect(_show_part_hint.bind(card))
+				card.gui_input.connect(_dismiss_on_part_press.bind(card))
+				card.mouse_exited.connect(_dismiss_part_hint.bind(card))
+				card.focus_exited.connect(_dismiss_part_hint.bind(card))
 			card.name = "Card_" + str(part.id)
 			card.pressed.connect(_on_part_button_pressed.bind(str(part.id)))
 			_part_grid.add_child(card)
@@ -1110,7 +1279,7 @@ func _refresh_stats_panel() -> void:
 	_stats_label.visible = not painting
 	_complexity_bar.visible = not painting
 	_inspector.get_child(0).visible = not painting
-	var library := _part_grid.get_parent().get_node_or_null("OpenBlueprintLibrary")
+	var library := _shortcuts.get_parent().get_node_or_null("OpenBlueprintLibrary")
 	if library != null: library.visible = _studio_mode == "body"
 	_part_list.visible = _studio_mode == "parts"
 	_inspector.get_node("AttachedPartsTitle").visible = _part_list.visible
@@ -1138,8 +1307,10 @@ func _update_builder_toolbar() -> void:
 
 func _on_category_button_pressed(category_id: String) -> void:
 	_end_gesture()
-	_last_mode_category = category_id
-	current_category = category_id
+	_browse_all = category_id == "all_parts"
+	if not _browse_all:
+		_last_mode_category = category_id
+		current_category = category_id
 	selected_body_segment = -1
 	_refresh_category_buttons()
 	_refresh_part_palette()
@@ -1156,6 +1327,8 @@ func _select_part_by_index(index: int) -> void:
 		_set_mode("parts")
 	_editing_terminal = false
 	selected_part_index = index
+	# Keep the viewport fixed while a selection becomes a drag. The gear
+	# opens the detailed inspector without changing the selected part.
 	current_category = str(placement.get("category", "eyes"))
 	_last_mode_category = current_category
 	_refresh_category_buttons()
@@ -1595,7 +1768,7 @@ func _move_part_to_cursor(position: Vector2) -> void:
 
 
 func _is_pointer_over_editor_panel(position: Vector2) -> bool:
-	for panel: Control in [_left_panel, _right_panel, _bottom_panel, _header]:
+	for panel: Control in [_left_panel, _right_panel, _bottom_panel, _header, _metrics]:
 		if panel != null and panel.is_visible_in_tree() and panel.get_global_rect().has_point(position):
 			return true
 	return false
@@ -1682,7 +1855,7 @@ func _frame_creature() -> void:
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * Blueprint.get_body_scale(blueprint)
 	shape.z *= SpineProfile.get_body_length_scale(blueprint)
 	var radius: float = maxf(shape.z * 0.65, maxf(shape.x, shape.y) * 1.5)
-	var available: float = maxf(0.25, (get_viewport().get_visible_rect().size.x - (_left_panel.size.x if _left_panel.visible else 0.0) - (_right_panel.size.x if _right_panel.visible else 0.0)) / get_viewport().get_visible_rect().size.x)
+	var available: float = maxf(0.25, (get_viewport().get_visible_rect().size.x - (_left_panel.size.x if _left_panel.visible else 0.0) - _right_inset()) / get_viewport().get_visible_rect().size.x)
 	var bounds := _geometry_bounds(_preview)
 	# Reserve space above the head for the profile handles and the hint.
 	# High necks otherwise start underneath the caption.
@@ -1785,9 +1958,11 @@ func _refresh_workshop_copy() -> void:
 	var help_key := "EDITOR_COURSE_HELP" if _studio_mode == "test" else "EDITOR_HELP_" + _studio_mode.to_upper()
 	if _studio_mode == "paint":
 		help_key = "EDITOR_HELP_SKIN"
-	elif _studio_mode == "parts" and current_category in ["feet", "hands"]:
+	elif _studio_mode == "parts" and not _browse_all and current_category in ["feet", "hands"]:
 		help_key = "EDITOR_HELP_END"
 	_help_label.text = EditorText.text(help_key)
+	if _studio_mode == "parts" and is_instance_valid(_hint_target):
+		_show_part_hint(_hint_target)
 	if _stage_caption != null:
 		_stage_caption.text = EditorText.text("EDITOR_CAPTION_" + _studio_mode.to_upper())
 	if _stats_label == null:
@@ -1797,6 +1972,8 @@ func _refresh_workshop_copy() -> void:
 	for field: String in ["speed", "attack", "defense", "perception"]:
 		values[field] = EditorText.Text.number(float(stats.get(field, 0)), 1)
 	_stats_label.text = EditorText.format_text("EDITOR_STATS", values)
+	for key: String in _metric_values:
+		_metric_values[key].text = "%d/%d" % [values.used, values.limit] if key == "complexity" else values[key]
 	_selection_label.text = EditorText.format_text("EDITOR_POINT", {"point": selected_body_segment + 1}) if selected_body_segment >= 0 else EditorText.text("EDITOR_SELECT_POINT")
 	if _studio_mode != "body":
 		_selection_label.text = EditorText.text({"parts": "EDITOR_SELECT_PART", "paint": "EDITOR_YOUR_PALETTE", "test": "EDITOR_MOTION_PREVIEW"}[_studio_mode])
@@ -1837,6 +2014,8 @@ func _set_workshop_status(key: String, values: Dictionary) -> void:
 
 func _toggle_workshop_pane() -> void:
 	_inspector_open = not _inspector_open
+	_dismiss_part_hint()
+	if _inspector_open and _studio_mode == "parts": _right_panel.get_child(0).scroll_vertical = 0
 	_refresh_workshop_copy()
 	_queue_workshop_layout()
 
@@ -1846,6 +2025,11 @@ func _queue_workshop_layout() -> void:
 		return
 	_layout_queued = true
 	call_deferred("_layout_workshop")
+
+
+func _palette_width(width: float, scale_factor: float) -> float:
+	if _studio_mode != "parts": return 300.0 * scale_factor
+	return clampf(roundf(width * 0.34), 324.0, 530.0)
 
 
 func _layout_workshop() -> void:
@@ -1860,9 +2044,9 @@ func _layout_workshop() -> void:
 		_layout_scale = font_scale
 		_ui_root.theme.default_font_size = roundi(16 * font_scale)
 	_scale_workshop_fonts(_ui_root, font_scale)
-	var left_width := 300.0 * font_scale
+	var left_width := _palette_width(viewport_size.x, font_scale)
 	var right_width := minf(354.0 * font_scale, maxf(320.0, viewport_size.x - 320.0))
-	_compact_workshop = viewport_size.x < left_width + right_width + 300.0
+	_compact_workshop = viewport_size.x < left_width + right_width + 300.0 or (_studio_mode == "parts" and viewport_size.y < 530 * font_scale)
 	_view_tools.visible = not _compact_workshop
 	_view_tools.get_node("FitView").visible = viewport_size.x >= 1310.0 * font_scale
 	_inspector.get_node("CompactFitView").visible = _compact_workshop or not _view_tools.get_node("FitView").visible
@@ -1870,8 +2054,15 @@ func _layout_workshop() -> void:
 		button.add_theme_constant_override("icon_max_width", 0 if _compact_workshop else 26)
 	_pane_toggle.visible = _compact_workshop
 	_left_panel.visible = not _compact_workshop or not _inspector_open
-	_right_panel.visible = not _compact_workshop or _inspector_open
+	var browsing := _studio_mode == "parts"
+	_right_panel.visible = _inspector_open or (not browsing and not _compact_workshop)
+	_metrics.visible = browsing and not _inspector_open
+	_expand_details.visible = not _compact_workshop
+	_title_label.visible = viewport_size.x >= 760 * font_scale
+	_collapse_details.visible = browsing and not _compact_workshop
 	_part_grid.columns = 1
+	if browsing and _part_grid.get_child_count() > 0 and _part_grid.get_child(0) is PartCard:
+		_part_grid.columns = 4 if left_width < 390 else 5
 	# Header/footer heights follow wrapping text. Resolve container sorting before
 	# measuring, without changing any controls or the editor's operation history.
 	get_tree().process_frame.connect(_place_workshop_panels, CONNECT_ONE_SHOT)
@@ -1880,7 +2071,7 @@ func _layout_workshop() -> void:
 func _place_workshop_panels() -> void:
 	_layout_queued = false
 	var viewport_size := get_viewport().get_visible_rect().size
-	var left_width := 300.0 * _layout_scale
+	var left_width := _palette_width(viewport_size.x, _layout_scale)
 	var right_width := minf(354.0 * _layout_scale, maxf(320.0, viewport_size.x - 320.0))
 	var header_height := _header.get_combined_minimum_size().y
 	var footer_height := _bottom_panel.get_combined_minimum_size().y
@@ -1892,14 +2083,21 @@ func _place_workshop_panels() -> void:
 	_right_panel.offset_top = 26 + header_height
 	_right_panel.offset_bottom = -26 - footer_height
 	_right_panel.offset_left = -16 - right_width
+	_metrics.offset_top = _left_panel.offset_top
+	var rail_height := _metrics.get_combined_minimum_size().y
+	_metrics.offset_bottom = _metrics.offset_top + rail_height
+	_metrics.visible = _studio_mode == "parts" and not _inspector_open and rail_height <= _left_panel.size.y
+	if is_instance_valid(_hint_target): _place_part_hint.call_deferred()
+	for tab: Button in _category_grid.get_children():
+		tab.custom_minimum_size.y = 32 if _left_panel.size.y < 300 else 42
 	if _stage_caption != null:
 		_stage_caption.visible = not _compact_workshop
 		_stage_caption.offset_left = left_width + 32
-		_stage_caption.offset_right = -right_width - 32
+		_stage_caption.offset_right = -_right_inset() - 32
 		_stage_caption.offset_top = 32 + header_height
 		_stage_caption.offset_bottom = 74 + header_height
 	if _camera != null:
-		var frame_key: Array = [viewport_size, _layout_scale, _compact_workshop, _inspector_open]
+		var frame_key: Array = [viewport_size, _layout_scale, _compact_workshop, _inspector_open, left_width, _right_inset()]
 		if frame_key != _fit_frame_key:
 			_fit_frame_key = frame_key
 			_frame_creature()
@@ -1907,11 +2105,16 @@ func _place_workshop_panels() -> void:
 		_canvas.queue_redraw()
 
 
+func _right_inset() -> float:
+	if _right_panel.visible: return _right_panel.size.x
+	return _metrics.size.x if _metrics.visible else 0.0
+
+
 func _center_workshop_camera() -> void:
 	if _header == null or _bottom_panel == null: return
 	var unit := _camera.position.length() * tan(deg_to_rad(_camera.fov * 0.5)) / maxf(get_viewport().get_visible_rect().size.y, 1.0)
 	var left := _left_panel.size.x if _left_panel.visible else 0.0
-	var right := _right_panel.size.x if _right_panel.visible else 0.0
+	var right := _right_inset()
 	_camera.h_offset = (right - left) * unit
 	_camera.v_offset = (_header.get_combined_minimum_size().y - _bottom_panel.get_combined_minimum_size().y) * unit
 

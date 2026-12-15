@@ -1,7 +1,7 @@
 extends CanvasLayer
+const Icons = preload("res://ui/design/field_icons.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
-const GameSymbols = preload("res://ui/design/game_symbols.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 var panel: PanelContainer
@@ -19,14 +19,14 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	panel.name = "RecoveryCard"
 	panel.theme = Design.theme()
-	panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 16))
+	Layout.dock(panel, 16)
 	add_child(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)
 	var title_row := HBoxContainer.new()
 	title_row.add_theme_constant_override("separation", 10)
 	box.add_child(title_row)
-	_state_icon = GameSymbols.view("recovery", 28, Design.ACCENT)
+	_state_icon = Icons.view("health", 28, Design.ACCENT)
 	_state_icon.name = "RecoveryStateSymbol"
 	title_row.add_child(_state_icon)
 	heading = Style.paragraph(title_row, "", 24)
@@ -36,7 +36,8 @@ func _ready() -> void:
 	bar = ProgressBar.new()
 	bar.custom_minimum_size.y = 6
 	bar.show_percentage = false
-	bar.add_theme_stylebox_override("fill", Design.box(Design.ACCENT, Color.TRANSPARENT, 0))
+	bar.add_theme_stylebox_override("fill", Layout.pill(Design.ACCENT))
+	Layout.divisions(bar, 5)
 	box.add_child(bar)
 	hint = Style.paragraph(box, "", 14)
 	_ignore_mouse(panel)
@@ -57,8 +58,8 @@ func refresh() -> void:
 	var protected: bool = recovery.protected()
 	if protected != _protected_visual:
 		_protected_visual = protected
-		_state_icon.texture = GameSymbols.texture("shield" if protected else "recovery", Design.SOCIAL if protected else Design.ACCENT)
-		bar.add_theme_stylebox_override("fill", Design.box(Design.SOCIAL if protected else Design.ACCENT, Color.TRANSPARENT, 0))
+		_state_icon.texture = Icons.icon("defense" if protected else "health", 28)
+		bar.add_theme_stylebox_override("fill", Layout.pill(Design.SOCIAL if protected else Design.ACCENT))
 	heading.text = Text.text("RECOVERY_SAFE" if protected else "RECOVERY_TITLE")
 	match recovery.stage:
 		"countdown": detail.text = Text.format_text("RECOVERY_COUNTDOWN", {"seconds": ceili(recovery.remaining)})

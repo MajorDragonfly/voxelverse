@@ -1,4 +1,5 @@
 extends PanelContainer
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Design = preload("res://ui/design/design_system.gd")
 ## Presentation only; the HUD host supplies a fresh canonical selection on refresh.
 const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
@@ -36,7 +37,7 @@ func _ready() -> void:
 	theme = Design.theme()
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_theme_stylebox_override("panel", Style.box(Design.PANEL, Design.CONTROL, 9))
+	add_theme_stylebox_override("panel", Trim.frame("map", 9))
 	var content := Style.column(self, 4)
 	resident_name = _label(content, "ResidentName", 18, Style.SOCIAL)
 	health = _label(content, "ResidentHealth", 14, Style.TEXT)

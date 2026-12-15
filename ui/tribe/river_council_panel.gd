@@ -1,5 +1,7 @@
 extends CanvasLayer
 ## One modal visit to the signed market. Only the neighbor runtime commits.
+const Icons = preload("res://ui/design/field_icons.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Barter = preload("res://world/tribe/neighbors/neighbor_barter.gd")
 const Council = Barter.Council
 const Crossing = preload("res://ui/tribe/river_crossing.gd")
@@ -172,7 +174,7 @@ func _build() -> void:
 	_shade.theme = Design.theme()
 	add_child(_shade)
 	_frame = PanelContainer.new()
-	_frame.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 18))
+	_frame.add_theme_stylebox_override("panel", Trim.frame("map", 18))
 	var center := CenterContainer.new()
 	_shade.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -215,7 +217,7 @@ func _build() -> void:
 		ally.disabled = active
 	var inset := PanelContainer.new()
 	inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inset.add_theme_stylebox_override("panel", Design.box(Design.INK, Design.EDGE, 16))
+	inset.add_theme_stylebox_override("panel", Trim.frame("ink", 16))
 	_split.add_child(inset)
 	var right := _column(inset, 9)
 	if active: _journey(right, facts)
@@ -253,9 +255,9 @@ func _plan(parent: Control) -> void:
 	for i in 2:
 		var choice := _button(choices, ["CouncilFood", "CouncilWood"][i], Text.text(["COUNCIL_FOOD", "COUNCIL_WOOD"][i]), _select.bind(i), ["food", "wood"][i])
 		choice.toggle_mode = true
-		choice.add_theme_stylebox_override("hover_pressed", Design.box(Design.PRESSED, Design.ACCENT, 9))
+		choice.add_theme_stylebox_override("hover_pressed", Trim.frame("jade", 9, "hover"))
 		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		choice.add_theme_stylebox_override("pressed", Design.box(Design.PRESSED, Design.SOCIAL, 9))
+		choice.add_theme_stylebox_override("pressed", Trim.frame("jade", 9))
 		_buttons.append(choice)
 	var row := _row(parent)
 	Style.label(row, Text.text("COUNCIL_COUNT"), 18).size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -375,6 +377,7 @@ func _button(parent: Control, id: String, caption: String, action: Callable, sym
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.add_theme_font_size_override("font_size", 17)
 	Symbols.apply(button, symbol, 21)
-	if primary: button.icon = Symbols.texture(symbol, Design.INK, 42)
+	if Icons.GLYPHS.has(symbol): button.icon = Icons.icon(symbol, 21)
+	elif primary: button.icon = Symbols.texture(symbol, Design.INK, 42)
 	if id == "CouncilClose": button.autowrap_mode = TextServer.AUTOWRAP_OFF
 	return button

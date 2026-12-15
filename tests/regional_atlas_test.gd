@@ -153,6 +153,10 @@ class RegionalProbe extends "res://core/diagnostics/settlement_runtime_probe.gd"
 		var form: Node = page._freight
 		_expect(not tree.paused and form.is_visible_in_tree() and form._destination == target and form._resource.selected == Freight.Ledger.KINDS.find("wood"), "Supply form has wrong endpoint or resource")
 		_expect(tribe.village().id == source and tribe.village().stock.wood == stock and not Freight.active(body), "Planning transferred goods without confirmation")
+		var icons = preload("res://ui/design/field_icons.gd")
+		_expect(form._resource.get_item_icon(form._resource.selected) == icons.icon("wood", 20), "Shipment lacks the shared wood symbol")
+		_expect(region._lines.wood.row.get_child(0).texture == icons.icon("wood", 22), "Regional stock uses another wood symbol")
+		_expect(form._send.get_parent() == form._amount.get_parent() and form._send.get_parent() == form._resource.get_parent(), "Shipment controls split across different rows")
 		if not failures.is_empty(): return
 		tribe.panel._scroll.ensure_control_visible(form._send)
 		await _frames(5)

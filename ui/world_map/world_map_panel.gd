@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
 const Keys = preload("res://core/input_preferences.gd")
@@ -125,7 +126,7 @@ func _build() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "WorldMapPanel"
 	_panel.theme = Style.theme()
-	_panel.add_theme_stylebox_override("panel", Style.box(Style.PANEL, Style.EDGE, 16))
+	_panel.add_theme_stylebox_override("panel", Trim.frame("map", 16, "normal", 12))
 	add_child(_panel)
 	_column = VBoxContainer.new()
 	_column.add_theme_constant_override("separation", 12)

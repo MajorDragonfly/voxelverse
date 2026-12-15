@@ -116,10 +116,7 @@ func _build() -> void:
 	_scale_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scale_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var distance := PanelContainer.new()
-	var background := Layout.pill(Color("0a2031eb"))
-	background.content_margin_left = 7
-	background.content_margin_right = 7
-	distance.add_theme_stylebox_override("panel", background)
+	distance.add_theme_stylebox_override("panel", Layout.Trim.frame("ink", 7, "normal", 0))
 	distance.add_child(_scale_label)
 	row.add_child(distance)
 	_plus = _button("+", func() -> void: change_zoom(-1))

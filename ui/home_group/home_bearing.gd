@@ -25,7 +25,6 @@ func _ready() -> void:
 	name = "HomeBearing"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_back.set_corner_radius_all(17)
 	hide()
 
 static func heading(delta: Vector3, up: Vector3, view: Basis) -> Vector2:

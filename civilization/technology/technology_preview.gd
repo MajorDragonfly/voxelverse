@@ -1,6 +1,7 @@
 extends Control
 ## Standalone UI. No GameState, SaveGameService, ProgressionService or book hook.
 signal close_requested
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Model = preload("res://civilization/technology/preview_model.gd")
 const Catalog = preload("res://civilization/technology/technology_catalog.gd")
 const Text = preload("res://civilization/technology/preview_text.gd")
@@ -143,15 +144,15 @@ func _build_theme() -> void:
 	theme.default_font_size = 16
 	# Dense standalone controls retain Expedition colors and states while
 	# reserving a useful reading area in the real 533x400 scaled viewport.
-	for state: String in ["normal", "hover", "pressed", "disabled"]:
-		var frame := theme.get_stylebox(state, "Button").duplicate() as StyleBoxFlat
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var frame := theme.get_stylebox(state, "Button").duplicate() as StyleBox
 		frame.content_margin_left = 8
 		frame.content_margin_right = 8
 		frame.content_margin_top = 4
 		frame.content_margin_bottom = 4
 		theme.set_stylebox(state, "Button", frame)
 	theme.set_constant("h_separation", "Button", 6)
-	theme.set_stylebox("panel", "PanelContainer", Design.box(Design.PANEL, Design.EDGE, 8))
+	theme.set_stylebox("panel", "PanelContainer", Trim.frame("map", 8))
 
 func _label(value: String, font_size: int = 16, color: Color = Design.TEXT) -> Label:
 	var label := Label.new()
@@ -236,7 +237,7 @@ func _refresh() -> void:
 			_sidebar.add_child(button)
 			_cards[id] = button
 		button.text = ("● " if id == selected_id else "") + title + (" ✓" if id in model.marks else "")
-		button.add_theme_stylebox_override("normal", Design.box(Design.PRESSED if id == selected_id else Design.PANEL, Design.ACCENT if id == selected_id else Design.CONTROL, 10))
+		button.add_theme_stylebox_override("normal", Trim.frame("jade" if id == selected_id else "pine", 10))
 		if id == selected_id: _picker_title.text = title
 	var node: Dictionary = Catalog.find(model.catalog, selected_id)
 	var status: Dictionary = model.status(selected_id)

@@ -2,6 +2,7 @@ extends VBoxContainer
 ## A small optional editor selection control; it never saves on its own.
 signal template_chosen(copy: Dictionary)
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Templates = preload("res://civilization/buildings/templates/building_templates.gd")
 const Blueprint = preload("res://civilization/buildings/building_blueprint.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -35,7 +36,7 @@ func _ready() -> void:
 	add_child(options)
 	var portrait_frame := PanelContainer.new()
 	portrait_frame.name = "BuildingTemplatePortrait"
-	portrait_frame.add_theme_stylebox_override("panel", Design.box(Design.INK, Design.EDGE, 2))
+	portrait_frame.add_theme_stylebox_override("panel", Trim.frame("ink", 6))
 	portrait_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(portrait_frame)
 	_preview = Preview.new()

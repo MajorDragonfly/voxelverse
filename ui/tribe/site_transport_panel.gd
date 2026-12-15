@@ -1,4 +1,6 @@
 extends VBoxContainer
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
 const Model = preload("res://world/tribe/transport/site_transport_state.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -17,23 +19,10 @@ var _kinds: Array[String] = []
 func _ready() -> void:
 	name = "SiteFreight"
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_title = Style.label("", 17)
+	add_theme_constant_override("separation", 6)
+	_title = Style.label("", 17, Style.Design.ACCENT)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_title)
-	var row := HBoxContainer.new()
-	add_child(row)
-	_resource = OptionButton.new()
-	_resource.name = "FreightResource"
-	_resource.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(_resource)
-	_resource.item_selected.connect(func(_index: int) -> void: refresh())
-	_amount = SpinBox.new()
-	_amount.name = "FreightAmount"
-	_amount.min_value = 1
-	_amount.max_value = Model.CAPACITY
-	_amount.value = 1
-	_amount.allow_greater = false
-	row.add_child(_amount)
 	_balance = Style.label("", 13, Style.MUTED)
 	_balance.name = "FreightBalance"
 	add_child(_balance)
@@ -41,13 +30,39 @@ func _ready() -> void:
 	_plan.name = "FreightPlan"
 	_plan.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_plan)
+	# Keep resource, quantity and confirmation together when the HUD scrolls.
+	var row := HBoxContainer.new()
+	row.name = "FreightOrder"
+	row.add_theme_constant_override("separation", 6)
+	add_child(row)
+	_resource = OptionButton.new()
+	_resource.name = "FreightResource"
+	_resource.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_resource.fit_to_longest_item = false
+	_resource.clip_text = true
+	_resource.add_theme_constant_override("icon_max_width", 20)
+	row.add_child(_resource)
+	_resource.item_selected.connect(func(_index: int) -> void: refresh())
+	_amount = SpinBox.new()
+	_amount.name = "FreightAmount"
+	_amount.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_amount.get_line_edit().add_theme_constant_override("minimum_character_width", 2)
+	_amount.get_line_edit().add_theme_stylebox_override("normal", Trim.frame("ink", 10, "normal", 5))
+	_amount.min_value = 1
+	_amount.max_value = Model.CAPACITY
+	_amount.value = 1
+	_amount.allow_greater = false
+	row.add_child(_amount)
 	_send = Style.button("")
 	_send.name = "SendSiteFreight"
-	_send.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_send.theme_type_variation = &"PrimaryAction"
+	_send.icon = Icons.icon("shipment", 19)
+	Trim.button(_send, "sun", 8, 6)
+	_send.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_send.pressed.connect(func() -> void:
 		runtime.send(_destination, _kinds[_resource.selected], int(_amount.value))
 		refresh())
-	add_child(_send)
+	row.add_child(_send)
 	_cancel = Style.button("")
 	_cancel.name = "CancelSiteFreight"
 	_cancel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -81,7 +96,9 @@ func refresh() -> void:
 	var collection = runtime.controller.Settlements
 	var target_key: String = "SETTLEMENT_HOME" if _destination == collection.origin_id(body) else "SETTLEMENT_OUTPOST"
 	_title.text = Text.text("SITE_FREIGHT_TITLE") % Text.text(target_key)
-	_send.text = Text.text("SITE_FREIGHT_SEND")
+	_send.text = Text.text("SITE_FREIGHT_DISPATCH")
+	_send.tooltip_text = Text.text("SITE_FREIGHT_SEND")
+	_send.accessibility_name = _send.tooltip_text
 	_cancel.text = Text.text("SITE_FREIGHT_CANCEL")
 	_amount.tooltip_text = Text.text("SITE_FREIGHT_AMOUNT")
 	var next := Model.kinds(body, get_node("/root/GameState").campaign.data)
@@ -89,11 +106,13 @@ func refresh() -> void:
 		var previous := _kinds[_resource.selected] if _resource.selected >= 0 else ""
 		_kinds = next
 		_resource.clear()
-		for item: String in _kinds: _resource.add_item(Text.text("TRIBE_RESOURCE_" + item.to_upper()))
+		for item: String in _kinds:
+			_resource.add_icon_item(Icons.icon(item, 20), Text.text("TRIBE_RESOURCE_" + item.to_upper()))
 		_resource.select(maxi(0, _kinds.find(previous)))
 	else:
 		for index: int in _kinds.size(): _resource.set_item_text(index, Text.text("TRIBE_RESOURCE_" + _kinds[index].to_upper()))
 	var kind: String = _kinds[_resource.selected]
+	_resource.tooltip_text = _resource.get_item_text(_resource.selected)
 	var origin: Dictionary = runtime.controller.village()
 	var destination: Dictionary = Model.village(body, _destination)
 	var available: int = int(origin.get("stock", {}).get(kind, 0))
@@ -108,6 +127,7 @@ func refresh() -> void:
 	_balance.tooltip_text = Text.text("SITE_FREIGHT_BALANCE_HINT")
 	var reason: String = runtime.reason(_destination)
 	_send.disabled = not reason.is_empty() or selectable < 1
+	_cancel.visible = Model.active(body)
 	_cancel.disabled = not runtime.controller.is_active() or not Model.active(body) or body[Model.FIELD].cancel_requested
 	var value: Dictionary = Model.job(body)
 	var detail: String = Text.text(reason if not reason.is_empty() else "SITE_FREIGHT_HELP")

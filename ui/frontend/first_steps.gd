@@ -48,7 +48,7 @@ func _ready() -> void:
 	_panel.name = "FirstStepsCard"
 	_panel.add_to_group(&"hud_world_mask")
 	_panel.theme = Style.theme()
-	_panel.add_theme_stylebox_override("panel", Layout.pennant(Color("ffbe60"), 11))
+	Layout.dock(_panel, 11)
 	add_child(_panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)

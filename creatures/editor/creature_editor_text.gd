@@ -56,7 +56,7 @@ static func add_option(control: OptionButton, key: String) -> void:
 
 static func refresh(node: Node) -> void:
 	# No scene/control rebuilding: focus, gestures, selection and scroll survive.
-	for property: String in ["text", "tooltip_text", "placeholder_text"]:
+	for property: String in ["text", "tooltip_text", "placeholder_text", "accessibility_name"]:
 		var meta := "editor_copy_" + property
 		if node.has_meta(meta):
 			node.set(property, "".join(node.get_meta(meta).map(render)))

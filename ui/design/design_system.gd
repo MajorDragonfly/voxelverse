@@ -2,6 +2,7 @@ extends RefCounted
 ## Expedition: one visual language for campaign, progression and front end.
 ## Blue shadow, warm light and mint accents shared by the field and menus.
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const INK := Color("081a2b")
 const PANEL := Color("122e43")
 const TEXT := Color("fff4de")
@@ -45,11 +46,11 @@ static func theme() -> Theme:
 		result.set_color("font_color", type, TEXT)
 		result.set_color("font_disabled_color", type, DISABLED_TEXT)
 	for type in ["Button", "OptionButton", "CheckBox", "CheckButton", "MenuButton"]:
-		result.set_stylebox("normal", type, _control_box(PANEL, CONTROL))
-		result.set_stylebox("hover", type, _control_box(HOVER, ACCENT))
-		result.set_stylebox("pressed", type, _control_box(PRESSED, ACCENT))
-		result.set_stylebox("hover_pressed", type, _control_box(PRESSED, ACCENT))
-		result.set_stylebox("disabled", type, _control_box(DISABLED, EDGE))
+		result.set_stylebox("normal", type, _control_box("pine"))
+		result.set_stylebox("hover", type, _control_box("pine", "hover"))
+		result.set_stylebox("pressed", type, _control_box("jade"))
+		result.set_stylebox("hover_pressed", type, _control_box("jade", "hover"))
+		result.set_stylebox("disabled", type, _control_box("pine", "disabled"))
 		result.set_stylebox("focus", type, _focus())
 		result.set_color("font_color", type, TEXT)
 		result.set_color("font_hover_color", type, TEXT)
@@ -79,15 +80,15 @@ static func theme() -> Theme:
 		result.set_icon("checked_disabled" + suffix, "CheckButton", _glyph('<rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="%s" cy="12" r="4"/>' % active_x, DISABLED_TEXT))
 		result.set_icon("unchecked_disabled" + suffix, "CheckButton", _glyph('<rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="%s" cy="12" r="4"/>' % inactive_x, DISABLED_TEXT))
 	for type in ["LineEdit", "TextEdit"]:
-		result.set_stylebox("normal", type, _control_box(INK, CONTROL))
+		result.set_stylebox("normal", type, _control_box("ink"))
 		result.set_stylebox("focus", type, _focus())
-		result.set_stylebox("read_only", type, _control_box(DISABLED, EDGE))
+		result.set_stylebox("read_only", type, _control_box("pine", "disabled"))
 		result.set_color("font_placeholder_color", type, MUTED)
 		result.set_color("caret_color", type, ACCENT)
 		result.set_color("selection_color", type, Color("2c6579"))
 		result.set_color("font_selected_color", type, TEXT)
 	for type in ["Panel", "PanelContainer", "PopupPanel", "AcceptDialog", "Window", "PopupMenu"]:
-		result.set_stylebox("panel", type, box(PANEL))
+		result.set_stylebox("panel", type, Trim.frame("map", 16))
 	var window_frame := box(PANEL, ACCENT, 8)
 	window_frame.content_margin_top = 32
 	result.set_stylebox("embedded_border", "Window", window_frame)
@@ -96,7 +97,7 @@ static func theme() -> Theme:
 	result.set_stylebox("embedded_unfocused_border", "Window", unfocused_frame)
 	result.set_color("title_color", "Window", TEXT)
 	result.set_color("title_color", "AcceptDialog", TEXT)
-	result.set_stylebox("hover", "PopupMenu", _control_box(HOVER, ACCENT))
+	result.set_stylebox("hover", "PopupMenu", _control_box("pine", "hover"))
 	result.set_stylebox("separator", "PopupMenu", _rule())
 	result.set_color("font_hover_color", "PopupMenu", TEXT)
 	result.set_constant("v_separation", "PopupMenu", 12)
@@ -123,26 +124,26 @@ static func theme() -> Theme:
 		result.set_stylebox("grabber", type, box(EDGE, EDGE, 3))
 		result.set_stylebox("grabber_highlight", type, box(CONTROL, CONTROL, 3))
 		result.set_stylebox("grabber_pressed", type, box(ACCENT, ACCENT, 3))
-	result.set_stylebox("panel", "Tree", box(INK, EDGE, 10))
-	result.set_stylebox("selected", "Tree", box(HOVER, ACCENT, 4))
-	result.set_stylebox("selected_focus", "Tree", box(HOVER, ACCENT, 4))
+	result.set_stylebox("panel", "Tree", Trim.frame("ink", 10))
+	result.set_stylebox("selected", "Tree", Trim.frame("jade", 4))
+	result.set_stylebox("selected_focus", "Tree", Trim.frame("jade", 4))
 	result.set_stylebox("cursor", "Tree", _focus())
 	result.set_stylebox("cursor_unfocused", "Tree", _focus())
-	result.set_stylebox("title_button_normal", "Tree", _control_box(PANEL, EDGE))
-	result.set_stylebox("title_button_hover", "Tree", _control_box(HOVER, ACCENT))
+	result.set_stylebox("title_button_normal", "Tree", _control_box("pine"))
+	result.set_stylebox("title_button_hover", "Tree", _control_box("pine", "hover"))
 	result.set_color("font_selected_color", "Tree", TEXT)
 	result.set_color("guide_color", "Tree", EDGE)
 	result.set_constant("v_separation", "Tree", 8)
 	result.set_constant("h_separation", "Tree", 10)
-	result.set_stylebox("panel", "ItemList", box(INK, EDGE, 10))
-	result.set_stylebox("selected", "ItemList", box(HOVER, ACCENT, 4))
-	result.set_stylebox("selected_focus", "ItemList", box(HOVER, ACCENT, 4))
-	result.set_stylebox("panel", "TabContainer", box(INK, EDGE, 12))
+	result.set_stylebox("panel", "ItemList", Trim.frame("ink", 10))
+	result.set_stylebox("selected", "ItemList", Trim.frame("jade", 4))
+	result.set_stylebox("selected_focus", "ItemList", Trim.frame("jade", 4))
+	result.set_stylebox("panel", "TabContainer", Trim.frame("ink", 12))
 	for type in ["TabContainer", "TabBar"]:
-		result.set_stylebox("tab_selected", type, _control_box(PANEL, ACCENT))
-		result.set_stylebox("tab_unselected", type, _control_box(INK, EDGE))
-		result.set_stylebox("tab_hovered", type, _control_box(HOVER, ACCENT))
-		result.set_stylebox("tab_disabled", type, _control_box(DISABLED, EDGE))
+		result.set_stylebox("tab_selected", type, _control_box("jade"))
+		result.set_stylebox("tab_unselected", type, _control_box("ink"))
+		result.set_stylebox("tab_hovered", type, _control_box("pine", "hover"))
+		result.set_stylebox("tab_disabled", type, _control_box("pine", "disabled"))
 		result.set_stylebox("tab_focus", type, _focus())
 		result.set_color("font_selected_color", type, TEXT)
 		result.set_color("font_unselected_color", type, MUTED)
@@ -157,18 +158,15 @@ static func theme() -> Theme:
 	result.set_constant("separation", "HBoxContainer", 12)
 	result.set_constant("h_separation", "GridContainer", 12)
 	result.set_constant("v_separation", "GridContainer", 12)
-	result.set_stylebox("panel", "TooltipPanel", box(PANEL, ACCENT, 10))
+	result.set_stylebox("panel", "TooltipPanel", Trim.frame("map", 12))
 	result.set_color("font_color", "TooltipLabel", TEXT)
 	result.set_font_size("font_size", "TooltipLabel", 16)
 	_theme = result
 	return _theme.duplicate(true) as Theme
 
 
-static func _control_box(color: Color, border: Color) -> StyleBoxFlat:
-	var result := box(color, border, 14)
-	result.content_margin_top = 10
-	result.content_margin_bottom = 10
-	return result
+static func _control_box(finish: String, state := "normal") -> StyleBoxTexture:
+	return Trim.frame(finish, 14, state, 10)
 
 
 static func _focus() -> StyleBoxFlat:

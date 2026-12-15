@@ -278,10 +278,17 @@ func _check_editor() -> void:
 	editor.call("_select_part_by_index", 2)
 	for frame in range(3):
 		await process_frame
+	var details: Button = editor.find_child("OpenPartDetails", true, false)
+	_expect(details.is_visible_in_tree(), "Selecting a part lost the compact properties button.")
+	await _click(details.get_global_rect().get_center())
+	for frame in range(3):
+		await process_frame
 	var rotate: Control = editor.find_child("PartRotateRight", true, false)
 	var scroll: ScrollContainer = editor.get("_inspector").get_parent()
 	scroll.ensure_control_visible(rotate)
 	await process_frame
+	_expect(rotate.is_visible_in_tree() and scroll.get_global_rect().encloses(rotate.get_global_rect()), "Rotate is not reachable through the properties button.")
+	_expect(editor.selected_part_index == 2, "Opening details lost the selected leg.")
 	await _click(rotate.get_global_rect().get_center())
 	_expect(is_equal_approx(Blueprint._as_vector3(editor.get("blueprint")["parts"][2]["rotation"]).y, 15), "Native rotate button did not change the selected part.")
 	var spin: SpinBox = editor.find_child("Part_rotation_2", true, false)

@@ -19,10 +19,7 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.add_to_group(&"hud_world_mask")
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var surface := Layout.surface(6)
-	surface.set_content_margin(SIDE_LEFT, 12.0)
-	surface.set_content_margin(SIDE_RIGHT, 12.0)
-	_panel.add_theme_stylebox_override("panel", surface)
+	_panel.add_theme_stylebox_override("panel", Layout.surface(12, 6))
 	add_child(_panel)
 	_label = Label.new()
 	_label.name = "SaveStatus"

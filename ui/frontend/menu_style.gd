@@ -24,13 +24,6 @@ const BUTTON_SYMBOLS := {
 }
 
 
-static func box(color: Color, border: Color = EDGE, padding: int = 20) -> StyleBoxFlat:
-	var style := Design.box(_surface(color), _edge(border), padding)
-	style.content_margin_top = 12
-	style.content_margin_bottom = 12
-	return style
-
-
 static func theme() -> Theme:
 	var result := Design.theme()
 	result.default_font_size = 22
@@ -72,24 +65,3 @@ static func paragraph(parent: Node, text: String, size: int = 20) -> Label:
 	var node := label(parent, text, size, MUTED)
 	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return node
-
-
-static func _surface(color: Color) -> Color:
-	# Exact legacy surface colors only; semantic fills and transparency survive.
-	if color in [Color("081820"), Color("122229"), Color("162630"), Color("101e28")]:
-		return INK
-	if color in [Color("102831"), Color("1c2b34"), Color("15272e"), Color("223740"), Color("213743")]:
-		return PANEL
-	if color in [Color("20444c"), Color("2b4149"), Color("2b414b")]:
-		return Design.HOVER
-	if color in [Color("345747"), Color("304b52")]:
-		return Design.PRESSED
-	return color
-
-
-static func _edge(color: Color) -> Color:
-	if color in [Color("31525a"), Color("354750"), Color("21393f"), Color("365363"), Color("436070"), Color("40535c"), Color("304049")]:
-		return EDGE
-	if color == Color("52706c"):
-		return CONTROL
-	return color

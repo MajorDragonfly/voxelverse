@@ -3,6 +3,7 @@ extends Control
 signal closed
 signal imported(key: String)
 
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const Client = preload("res://assembly/exchange/community_catalog_client.gd")
 const Library = Client.Library
 const Present = preload("res://ui/blueprints/community_gallery_presentation.gd")
@@ -177,7 +178,7 @@ func _ready() -> void:
 	_name.name = "GalleryEntryTitle"
 	_portrait_frame = PanelContainer.new()
 	_portrait_frame.name = "GalleryPortraitFrame"
-	_portrait_frame.add_theme_stylebox_override("panel", Design.box(Design.INK, Design.EDGE, 2))
+	_portrait_frame.add_theme_stylebox_override("panel", Trim.frame("ink", 6))
 	details.add_child(_portrait_frame)
 	_preview = Preview.new()
 	_preview.name = "GalleryCreaturePreview"
@@ -321,7 +322,7 @@ func _build_list() -> void:
 		Symbols.apply(button, "creature", 28)
 		button.add_theme_font_size_override("font_size", 17)
 		button.custom_minimum_size.y = 82
-		button.add_theme_stylebox_override("pressed", Design.box(Design.PANEL.lightened(0.07), Design.ACCENT, 16))
+		button.add_theme_stylebox_override("pressed", Trim.frame("jade", 16))
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.toggle_mode = true
 		button.set_pressed_no_signal(not _selected.is_empty() and Library.key_of(_selected) == key)

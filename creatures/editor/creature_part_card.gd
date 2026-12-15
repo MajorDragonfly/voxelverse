@@ -1,7 +1,7 @@
 extends Button
 ## Sample the real part profiles for the catalogue; locked cards show only the outline.
 ## A cancelled palette drag never changes the creature.
-const Parts = preload("res://creatures/editor/creature_part_library.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const EditorText = preload("res://creatures/editor/creature_editor_text.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
@@ -11,6 +11,7 @@ var _portrait: SubViewportContainer
 var _title: Label
 var _cost: Label
 var _scroll: ScrollContainer
+var _tile := false
 static var _last_portrait_frame := -1
 
 
@@ -18,20 +19,30 @@ func configure(part: Dictionary, category_id: String, available: bool) -> void:
 	definition = part
 	category = category_id
 	disabled = not available
-	custom_minimum_size = Vector2(212, 88)
+	_tile = category not in ["body", "paint"]
+	custom_minimum_size = Vector2(48, 62) if _tile else Vector2(212, 88)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	refresh_translation()
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if available else Control.CURSOR_FORBIDDEN
 
 
 func refresh_translation() -> void:
-	tooltip_text = EditorText.part(definition) + "\n" + EditorText.part(definition, "description") + "\n" + EditorText.text("EDITOR_CARD_UNLOCK" if disabled else "EDITOR_CARD_HINT")
+	accessibility_name = EditorText.part(definition)
+	var price := EditorText.text("EDITOR_CARD_LOCKED") if disabled else EditorText.format_text("EDITOR_CARD_COST", {"count": int(definition.get("complexity", 0))})
+	accessibility_description = EditorText.part(definition, "description") + "\n" + EditorText.text("EDITOR_CARD_UNLOCK" if disabled else "EDITOR_CARD_HINT")
+	tooltip_text = accessibility_name + "   ·   " + price + "\n" + accessibility_description
 	if _title != null:
-		_title.text = EditorText.part(definition)
-		_cost.text = EditorText.text("EDITOR_CARD_LOCKED") if disabled else EditorText.format_text("EDITOR_CARD_COST", {"count": int(definition.get("complexity", 0))})
+		_title.text = accessibility_name
+		_cost.text = price
+
+
+func _get_tooltip(_at_position: Vector2) -> String:
+	# The inventory draws one shared hint on both hover and keyboard focus.
+	return "" if _tile else tooltip_text
 
 
 func set_text_scale(value: float) -> void:
+	if _tile: return
 	custom_minimum_size = Vector2(212, 10 + 82 * value)
 	if _title != null:
 		_title.add_theme_font_size_override("font_size", roundi(15 * value))
@@ -41,13 +52,20 @@ func set_text_scale(value: float) -> void:
 func _ready() -> void:
 	# All cards inherit the workshop theme. Only floating drag ghosts need an
 	# independent theme, rather than a deep copy per entry on every tab switch.
-	_scroll = find_parent("PaletteScroll") as ScrollContainer
+	_scroll = find_parent("PartsScroll" if _tile else "PaletteScroll") as ScrollContainer
 	if _scroll == null: theme = Design.theme()
-	preload("res://ui/design/voxel_trim.gd").button(self, "pine", 9, 6)
-	add_theme_stylebox_override("pressed", Design.box(Design.PANEL.lightened(0.08), Design.ACCENT, 8))
-	var state_mark: TextureRect = Symbols.view("lock" if disabled else "creature", 18, Design.MUTED if disabled else Design.ACCENT)
-	state_mark.position = Vector2(6, 6)
-	add_child(state_mark)
+	Trim.button(self, "ink" if _tile else "pine", 6, 6)
+	if disabled or not _tile:
+		var state_mark: TextureRect = Symbols.view("lock" if disabled else "creature", 16, Design.MUTED if disabled else Design.ACCENT)
+		state_mark.position = Vector2(6, 6)
+		add_child(state_mark)
+	if _tile:
+		if _scroll == null:
+			custom_minimum_size = Vector2(84, 84)
+		else:
+			resized.connect(_fit_tile)
+			_scroll.get_v_scroll_bar().value_changed.connect(_check_visibility, CONNECT_DEFERRED)
+		return
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -72,6 +90,18 @@ func _ready() -> void:
 	refresh_translation()
 
 
+func _fit_tile() -> void:
+	custom_minimum_size.y = clampf(size.x, 52, 94)
+
+
+func _check_visibility(_offset: float) -> void:
+	# A long inventory must not keep one live 3D world per scrolled-past item.
+	if _portrait != null and not _scroll.get_global_rect().grow(100).intersects(get_global_rect()):
+		_portrait.queue_free()
+		_portrait = null
+		set_process(true)
+
+
 func _process(_delta: float) -> void:
 	# Don't voxelize an entire catalogue while the user is picking up a part.
 	# A fresh drag preview is independent of the scrolling palette.
@@ -87,11 +117,14 @@ func _process(_delta: float) -> void:
 	add_child(_portrait)
 	move_child(_portrait, 0)
 	_portrait.custom_minimum_size = Vector2.ZERO
-	_portrait.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	_portrait.offset_left = 5
-	_portrait.offset_right = 89
-	_portrait.offset_top = -37
-	_portrait.offset_bottom = 37
+	if _tile:
+		_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 7)
+	else:
+		_portrait.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+		_portrait.offset_left = 5
+		_portrait.offset_right = 89
+		_portrait.offset_top = -37
+		_portrait.offset_bottom = 37
 	_portrait.call("show_part", str(definition.get("id", "")), not disabled, true)
 
 

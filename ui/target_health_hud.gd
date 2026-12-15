@@ -1,7 +1,8 @@
 extends Node
 
+const Icons = preload("res://ui/design/field_icons.gd")
+const Layout = preload("res://ui/hud_layout.gd")
 const Design = preload("res://ui/design/design_system.gd")
-const GameSymbols = preload("res://ui/design/game_symbols.gd")
 
 @export_range(0.5, 12.0, 0.5) var linger_time: float = 5.0
 
@@ -49,7 +50,7 @@ func _install() -> void:
 	_panel.offset_bottom = -108.0
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.theme = Design.theme()
-	_panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 10))
+	Layout.dock(_panel, 10)
 
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
@@ -60,7 +61,7 @@ func _install() -> void:
 	heading.add_theme_constant_override("separation", 8)
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(heading)
-	var combat_icon := GameSymbols.view("attack", 18, Design.DANGER)
+	var combat_icon := Icons.view("attack", 18, Design.DANGER)
 	combat_icon.name = "CombatTargetSymbol"
 	heading.add_child(combat_icon)
 	_name_label = Label.new()
@@ -74,8 +75,9 @@ func _install() -> void:
 	_health_bar.min_value = 0.0
 	_health_bar.max_value = 100.0
 	_health_bar.show_percentage = false
-	_health_bar.add_theme_stylebox_override("background", Design.box(Design.INK, Color.TRANSPARENT, 0))
-	_health_bar.add_theme_stylebox_override("fill", Design.box(Design.DANGER, Color.TRANSPARENT, 0))
+	_health_bar.add_theme_stylebox_override("background", Layout.pill(Design.INK))
+	_health_bar.add_theme_stylebox_override("fill", Layout.pill(Design.DANGER))
+	Layout.divisions(_health_bar, 5)
 	box.add_child(_health_bar)
 
 	_health_label = Label.new()
