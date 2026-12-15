@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 667,
+  "revision": 668,
   "paused": false,
   "intake_since_utc": "2026-12-15T15:08:59.286Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
       "head_sha": "d29f1072fefdd484b99ff8681559e50e0a4d000e",
       "pr": 342,
-      "checkpoint": "PR #342 auf d29f107. Spieler können den Schmelzbedarf in der Regionalansicht als 0/12, 4/12 und 8/12 verfolgen; der Versorgungsknopf bleibt nach der ersten Lieferung erhalten und wählt die nächste begrenzte Ladung vor. Lokal bestanden: Epoch Research 63 (drei reale 4er-Erzfrachten, Bedarf 12→8→4→0, Schmelzen 12→6), Site Transport 197 einschließlich Save/Restart und Ledger, Regional Atlas echter Karten-/Lieferpfad, World Map Localization 342, Tribe Localization 1187. Noch nicht integriert; vier offizielle PR-Gates laufen.",
+      "checkpoint": "PR #342 auf d29f107 bleibt ungeändert und mergebar. Spieler können den Schmelzbedarf in der Regionalansicht als 0/12, 4/12 und 8/12 verfolgen; der Versorgungsknopf bleibt nach der ersten Lieferung erhalten und wählt die nächste begrenzte Ladung vor. Lokal bestanden: Epoch Research 63 mit drei realen 4er-Erzfrachten und Schmelzen 12→6, Site Transport 197 einschließlich Save/Restart und Ledger, Regional Atlas echter Karten-/Lieferpfad sowie beide Lokalisierungsprüfungen. Project dashboard ist erfolgreich; Godot-, Desktop-Export- und Environment-Render-Gates laufen ohne bisher belegten Fehler. Noch nicht integriert.",
       "blocker": null,
-      "updated_at": "2026-12-15T15:22:12.419Z",
+      "updated_at": "2026-12-15T15:38:57.496Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,6 +48,10 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Die Erzversorgung vom Bergwerk bis zur Schmelzhütte über mehrere physische Regionalfrachten abschließen: Restbedarf 12→8→4→0 anzeigen, je Fahrt höchstens vier verfügbare Einheiten vorwählen, nach Neustart fortsetzen und anschließend 12 Erz zu 6 Metall schmelzen.",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49574826208",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49574815484",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49574815577",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49574815499",
         "https://github.com/MajorDragonfly/voxelverse/pull/342",
         "https://github.com/MajorDragonfly/voxelverse/pull/342/checks",
         "https://github.com/MajorDragonfly/voxelverse/commit/d29f1072fefdd484b99ff8681559e50e0a4d000e",
@@ -9577,7 +9581,7 @@
           }
         ]
       },
-      "worker_handoff": "CI für PR #342 übernehmen. Nach vier aktuellen erfolgreichen Pflichtgates, aktuellem Head/Basis und erledigten Review-Threads exakt d29f107 mergen; main danach prüfen. Anschließend den echten Kartenpfad nach erster 4er-Erzlieferung samt Neustart als nächste M8-Spielabnahme ausführen."
+      "worker_handoff": "PR #342 auf exakt d29f107 übernehmen. Project dashboard 49574826208 ist grün; Godot 49574815577, Desktop export 49574815484 und Environment render 49574815499 laufen. Nach vier aktuellen erfolgreichen Pflichtgates, unverändertem Head/Basis und erledigten Review-Threads exakt d29f107 mergen und main prüfen. Danach den echten Kartenpfad nach erster 4er-Erzlieferung samt Neustart als nächste M8-Spielabnahme ausführen."
     }
   ],
   "last_reported_revision": 432,
@@ -9630,9 +9634,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "codex-20261215150859-n7bh3dyo",
-    "last_handoff_at": "2026-12-15T14:14:40.076Z",
-    "updated_at": "2026-12-15T15:08:59.286Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-15T15:38:57.496Z",
+    "updated_at": "2026-12-15T15:38:57.496Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9642,24 +9646,18 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T14:14:40.076Z",
+      "at": "2026-12-15T15:38:57.496Z",
       "task_id": "USER-0007",
-      "next_step": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen.",
-      "main": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
-      "active_pr": null,
-      "last_merged_pr": 341,
-      "tree": "dfbae447d50bf20ad96676988b009b6000725de7",
-      "integrated_gameplay_pr": 341,
-      "integrated_gameplay": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
-      "completed_stage": "M8-EPOCH-SUPPLY",
-      "status": "in_progress",
-      "evidence": "history/USER-0007/m8-versorgung-20261215/result.json",
+      "status": "waiting_ci",
       "stage": "M8",
-      "branch": null,
-      "head_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f"
+      "next_step": "PR #342 auf exakt d29f107 übernehmen. Project dashboard 49574826208 ist grün; Godot 49574815577, Desktop export 49574815484 und Environment render 49574815499 laufen. Nach vier aktuellen erfolgreichen Pflichtgates, unverändertem Head/Basis und erledigten Review-Threads exakt d29f107 mergen und main prüfen. Danach den echten Kartenpfad nach erster 4er-Erzlieferung samt Neustart als nächste M8-Spielabnahme ausführen.",
+      "main": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+      "active_pr": 342,
+      "branch": "agent/user-0007-m8-ore-plan-20261215",
+      "head_sha": "d29f1072fefdd484b99ff8681559e50e0a4d000e"
     }
   },
-  "updated_at": "2026-12-15T15:08:59.286Z",
+  "updated_at": "2026-12-15T15:38:57.496Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
