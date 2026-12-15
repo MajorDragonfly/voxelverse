@@ -87,7 +87,7 @@ func _book_route(ui: CanvasLayer, phase: String, language: String, dimensions: V
 		var button: Button = ui._development._chapter_buttons[chapter]
 		button.grab_focus()
 		await _frames(5)
-		_expect(ui._scroll.get_global_rect().encloses(button.get_global_rect()), "Chapter focus clipped: " + chapter)
+		_expect(ui._index.get_global_rect().encloses(button.get_global_rect()) and button.has_focus(), "Chapter focus clipped: " + chapter)
 		if chapter in ["creature", "tribe", "modern"]:
 			await _click(button)
 		else:

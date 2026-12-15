@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "design_id": "design_e77e6dcb9672fc10b1a48fade40f8727",
+  "assembly_type": "building",
+  "name": "Spice market",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_0886c7b6fcf7e45772cc299197be7dd8", "part_id": "mass_market_wing", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d71170a56c28f20445810b3db9777f13", "part_id": "roof_gable_red", "position": [0, 2.8, 0], "rotation": [0, 0, 0], "scale": [1.32, 1, 0.71], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_14b6e89d066cd937c023b81027ff4523", "part_id": "decor_frame", "position": [0, 0, -1.25], "rotation": [0, 0, 0], "scale": [1.25, 0.9333333333333332, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_478ceee9626066972d6380877e28d6dd", "part_id": "decor_frame", "position": [0, 0, 1.25], "rotation": [0, 180, 0], "scale": [1.25, 0.9333333333333332, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_478298aabd98394b333ad57e6cbff7e3", "part_id": "opening_window_small", "position": [-2.5, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_0a8212223acca1eccd2d8d7875f5de7f", "part_id": "opening_window_small", "position": [2.5, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1c58eca7eb9a434c928e2f3503981418", "part_id": "decor_awning", "position": [-1.25, 2.28, -1.27], "rotation": [0, 0, 0], "scale": [0.97, 0.97, 0.97], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_23343ebd8d6bd209a34170a1ec5c082f", "part_id": "decor_awning", "position": [1.25, 2.28, -1.27], "rotation": [0, 0, 0], "scale": [0.97, 0.97, 0.97], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a01abfdb5d397705733b3f632244144d", "part_id": "opening_window_wide", "position": [-1.24, 1.44, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_6a8e44621e53a98e055bbbf74921bca8", "part_id": "opening_window_wide", "position": [1.24, 1.44, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_74a7b90444033a07e223dcef401f1494", "part_id": "utility_workbench", "position": [-1.25, 0, -1.74], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_cf5b8aa2f807a48abd166ab63b5d9648", "part_id": "utility_workbench", "position": [1.25, 0, -1.74], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9b88421bf5f19394af1cd6ea1fbf8907", "part_id": "decor_planter", "position": [-1.23, 1, -2.2], "rotation": [0, 0, 0], "scale": [0.65, 0.65, 0.65], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_03d3ae79960751168fb757e339c3b596", "part_id": "decor_planter", "position": [1.23, 1, -2.2], "rotation": [0, 0, 0], "scale": [0.65, 0.65, 0.65], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_4156279a8d0bfa8f8569ce5308f92091", "part_id": "decor_lantern", "position": [0, 1.79, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_beb8a26d53598e8e3502062810acf086", "part_id": "opening_door_wood", "position": [0, 0, 1.25], "rotation": [0, 180, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.spice",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "market",
+    "style_name": "Riverlands"
+  }
+}

@@ -106,13 +106,21 @@ void fragment() {
 	// and rocky palettes and all vertical risers independent.
 	float leafy = smoothstep(0.0, 0.13, COLOR.g - COLOR.r);
 	float meadow = top * max(leafy, grass * 0.82) * (1.0 - snow);
-	vec3 cool = COLOR.rgb * vec3(0.48, 0.93, 1.26) + vec3(0.00, 0.073, 0.098);
-	vec3 light = COLOR.rgb * vec3(1.05, 1.10, 0.91) + vec3(0.025, 0.067, 0.034);
-	float tint = smoothstep(0.18, 0.82, 0.5 + patch * 0.5);
-	base = mix(base, vertex_pigment(mix(cool, light, tint)), meadow);
+	// Small, broken edges on the broad pools of colour. Restrict the
+	// warm moss palette to green worlds, preserving violet, gold etc.
+	float green = smoothstep(0.0, 0.085, COLOR.g - max(COLOR.r, COLOR.b));
+	vec3 cool = COLOR.rgb * vec3(0.48, 0.72, 0.63) + vec3(0.0, 0.01, 0.015);
+	vec3 light = COLOR.rgb * vec3(0.81, 0.89, 0.48) + vec3(0.021, 0.02, 0.0);
+	float tint = smoothstep(0.16, 0.88, 0.50 + patch * 0.55 + mid * 0.10 + fine * 0.055);
+	base = mix(base, vertex_pigment(mix(cool, light, tint)), max(meadow, green * top * (1.0 - snow)) * green);
 	float grain = fine * (grass * 0.04 + dry * 0.055 + sand * 0.045 + rock * 0.07 + snow * 0.025);
 	grain += mid * (grass * 0.035 + dry * 0.05 + sand * 0.035 + rock * 0.05 + snow * 0.025);
 	grain += patch * (grass * 0.115 + dry * 0.09 + sand * 0.085 + rock * 0.085 + snow * 0.035);
+	// Flecks of short grass between the raised tufts. The same 12.5 cm
+	// cells pick out chips and recessed seams on the exposed banks.
+	float fleck = smoothstep(0.44, 0.91, abs(fine)) * sign(fine);
+	grain += (fleck * 0.105 + mid * 0.035) * meadow;
+	grain += (fleck * 0.095 + mid * 0.07) * (1.0 - top);
 	// Wind-shaped ripples on sand and pale drifts in snow. Integer wave
 	// counts make all phases periodic at the same 128 m as the origin.
 	// Use a low-frequency crosswind to bend the crests. The derivative
@@ -131,14 +139,14 @@ void fragment() {
 	base *= mix(vec3(1.0), vec3(1.09,0.93,0.77), sandbed * (0.32 * macro_detail + 0.68 * basin));
 	base *= mix(vec3(1.0), vec3(0.79,0.89,1.015), snow * basin);
 	base *= mix(vec3(1.0), vec3(0.81,0.94,1.08), rock * basin);
-	vec3 side = mix(soil_color, rock_color, smoothstep(38.0, 95.0, surface_altitude));
+	vec3 side = mix(soil_color, rock_color, side_rock);
 	float strata = (filtered_strata(surface_altitude * 2.0) - 0.3) * 0.09 * mid_detail * rock;
 	// A ragged turf lip on the upper part of half-metre lowland risers.
 	// Use a filtered periodic band so distant terraces don't sparkle.
 	float wall = (1.0 - top) * (1.0 - side_rock);
 	float turf = wall * leafy * smoothstep(0.7, 2.2, surface_altitude);
 	float phase = surface_altitude * 2.0;
-	float band = 0.22 + 0.10 * mid + 0.05 * fine;
+	float band = 0.28 + 0.10 * mid + 0.11 * fine;
 	float width = max(0.0001, fwidth(phase));
 	float half_width = 0.5 * width;
 	float low = fract(phase) - half_width;
@@ -146,14 +154,38 @@ void fragment() {
 	float lip = ((floor(high) - floor(low)) * band +
 		max(fract(high) - (1.0 - band), 0.0) - max(fract(low) - (1.0 - band), 0.0)) / width;
 	lip = clamp(lip, 0.0, 1.0);
-	vec3 rim = mix(base * 1.17, grass_color, 0.21);
+	vec3 rim = mix(base, grass_color, 0.52) * vec3(0.82, 0.94, 0.68);
 	base = mix(mix(base, side, 0.68) * (1.0 + strata), base, top);
 	base = mix(base, rim, turf * lip);
+	// A bed crosses multiple half-metre risers and their flat shelves.
+	// Use a low-frequency fold already fixed to the body, with angular
+	// breaks in the same stone as the ledges. Fade joints before aliasing.
+	float cliff = side_rock * (1.0 - snow) * macro_detail;
+	float bedding = surface_altitude * 0.32 + islands * 1.27 + crosswind * 0.23;
+	float joint = filtered_strata(bedding);
+	float block = voxel_hash(grain_position, 0.5);
+	float seam = smoothstep(0.65, 0.96, abs(mid)) * mid_detail;
+	vec3 slate = mix(vec3(0.68,0.83,0.93), vec3(1.31,1.14,0.94), islands);
+	slate *= 0.87 + block * 0.33 + joint * 0.21 - seam * 0.10;
+	base = mix(base, mix(base, rock_color, 0.44) * slate, cliff);
+	// A broken bank of light shingle above a dark, saturated waterline.
+	// Fresh water can be many metres above sea level. The opaque land
+	// colour carries its own local edge from the same wet grid as the lake.
+	float fresh = 1.0 - smoothstep(0.14, 0.99, COLOR.a);
+	float coast = 1.0 - smoothstep(0.6, 3.8, surface_altitude);
+	float shingle = smoothstep(0.13, 0.76, islands + mid * 0.28 + fine * 0.17);
+	float near_water = max(fresh, coast) * macro_detail;
+	float stones = smoothstep(0.35, 0.72, abs(fine) + mid * 0.18);
+	vec3 bank = mix(soil_color, rock_color, 0.34 + stones * 0.51);
+	bank = mix(bank, coast_color, shingle * (1.0 - fresh * 0.62) * 0.55);
+	base = mix(base, bank, near_water * (0.86 - shingle * 0.40));
 	// Keep the shadowed soil readable while retaining a distinct step.
 	vec3 up_view = mat3(VIEW_MATRIX) * normalize(surface_up);
 	NORMAL = normalize(mix(NORMAL, up_view, wall * (0.25 + 0.21 * turf * lip)));
-	float damp = (1.0 - smoothstep(0.1, 1.4, surface_altitude)) * (1.0 - smoothstep(500.0, 1200.0, camera_distance));
-	ALBEDO = clamp(base * (1.0 + grain) * (1.0 - damp * 0.16), vec3(0.0), vec3(1.0));
+	float wet_line = surface_altitude + 0.34 * patch + 0.16 * mid + 0.12 * fine;
+	float damp = max(fresh, 1.0 - smoothstep(0.0, 1.1, wet_line)) * (1.0 - smoothstep(500.0, 1200.0, camera_distance));
+	base *= mix(vec3(1.0), vec3(0.55,0.66,0.70), damp);
+	ALBEDO = clamp(base * (1.0 + grain), vec3(0.0), vec3(1.0));
 	ROUGHNESS = clamp(0.97 - rock * 0.04 - snow * 0.07 - damp * 0.14, 0.78, 0.98);
 	SPECULAR = 0.06;
 }

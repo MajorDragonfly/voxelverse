@@ -51,6 +51,16 @@ func region_loaded(key: String) -> bool:
 	return store.cache.has("r:" + key)
 
 
+# Read a validated resident page without opening cold storage, moving the
+# LRU cursor or acquiring a writer for every animal/landmark scan. Never use
+# an old reference after eviction or replacement of the page at the same key.
+func loaded_region(key: String) -> Dictionary:
+	if not store.last_error.is_empty() or not region_loaded(key): return {}
+	if checked.has(key) and is_same(checked[key], store.cache.get("r:" + key)):
+		return checked[key]
+	return region(key, false)
+
+
 func region(key: String, create: bool = true) -> Dictionary:
 	var value: Dictionary = store.get_value("r:" + key, true)
 	if value.is_empty() and store.last_error.is_empty() and create:

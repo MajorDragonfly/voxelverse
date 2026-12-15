@@ -166,6 +166,7 @@ func register_species_scan(species_seed: int, blueprint: Dictionary, world_seed:
 	var entry: Dictionary = discovered_species[result.species_key]
 	if not has_species_scan(species_seed, world_seed):
 		entry["scan"] = {"version": 1, "complete": true}
+		_reward_scan("species_scan", result.species_key)
 		var saves := get_node_or_null("/root/SaveGameService")
 		if saves != null:
 			saves.schedule_autosave(0.2)
@@ -184,9 +185,21 @@ func register_nest_scan(nest_id: String, body_id: String, world_seed: int) -> bo
 	if body.is_empty() or body.get("id") != body_id or body.get("seed") != world_seed: return false
 	if has_nest_scan(nest_id, body_id, world_seed): return true
 	discovered_nests[body_id + ":" + nest_id] = {"id": nest_id, "body_id": body_id, "world_seed": world_seed}
+	_reward_scan("nest_scan", body_id + ":" + nest_id)
 	var saves := get_node_or_null("/root/SaveGameService")
 	if saves != null: saves.schedule_autosave(0.2)
 	return true
+
+
+func _reward_scan(kind: String, identity: String) -> void:
+	var receipt: Dictionary = _behavior.complete_scan(kind, identity, get_node("/root/GameState").current_phase)
+	if receipt.ok:
+		behavior_changed.emit()
+		behavior_rewarded.emit(receipt.duplicate(true))
+
+
+func creature_talent(node_id: String) -> bool:
+	return get_node("/root/GameState").current_phase == 0 and _behavior.has_talent(node_id)
 
 
 func register_region_discovery(
@@ -434,9 +447,12 @@ func get_development_path() -> Dictionary:
 	result["tribal_goals"] = _tribal.goals()
 	result["tribal_wallet"] = _tribal.wallet()
 	result["epochs"] = []
+	var medieval_runtime: bool = tribe != null and tribe.has_method("medieval_runtime_available") and bool(tribe.medieval_runtime_available())
+	var modern_runtime: bool = medieval_runtime and tribe.has_method("modern_runtime_available") and tribe.modern_runtime_available()
+	var progress := get_tribal_economy_progress()
+	result["focus"] = preload("res://core/progression/modern_focus.gd").read(state.campaign.data, state.current_phase)
 	for target: int in [2, 3]:
-		var medieval_runtime: bool = tribe != null and tribe.has_method("medieval_runtime_available") and bool(tribe.medieval_runtime_available())
-		result["epochs"].append(Civilization.describe(state.campaign.data, str(state.active_body_id), int(state.current_phase), target, get_tribal_economy_progress(), medieval_runtime))
+		result["epochs"].append(Civilization.describe(state.campaign.data, str(state.active_body_id), int(state.current_phase), target, progress, medieval_runtime, modern_runtime))
 	result["factions"] = "Unter Dorf → Nachbarn findest du eine Fraktion deiner Spezies mit eigenem Lager. Gemeinsame Hilfslieferungen verbessern eure Beziehung. Fremde Wildarten bleiben Tiere; Zähmung macht sie nicht zu Bürgern."
 	return result
 
@@ -446,7 +462,7 @@ func get_development_path() -> Dictionary:
 func record_tribal_work(before: Dictionary, actor_id: String, producer: Node) -> void:
 	var state := get_node("/root/GameState")
 	var controller := get_tree().get_first_node_in_group(&"tribe_controller")
-	if controller == null or producer != controller or int(state.current_phase) not in [1, 2] or not controller.is_active() or is_behavior_transaction_active():
+	if controller == null or producer != controller or int(state.current_phase) not in [1, 2, 3] or not controller.is_active() or is_behavior_transaction_active():
 		return
 	var result: Dictionary = _tribal.observe(before, controller.village(), actor_id, controller.village_body(), state.campaign.data, int(state.current_phase))
 	_publish_tribal_result(result)

@@ -131,7 +131,13 @@ func _draw_dial(area: Rect2, origin: Vector2, radius: float) -> void:
 			_rim.append(origin + radius * axis)
 			_uv.append(Vector2.ONE * 0.5 + axis * 0.5)
 	draw_circle(origin + Vector2.DOWN * 2, radius + 8, Color("04142055"), true, -1, true)
-	draw_circle(origin, radius + 6.0, Color("0d2233"), true, -1, true)
+	draw_circle(origin, radius + 7.0, Color("241e31"))
+	draw_arc(origin, radius + 4.0, 0, TAU, 48, Color("864934"), 4.0)
+	for i in 8:
+		var pin := (origin + Vector2.UP.rotated(TAU * i / 8.0) * (radius + 4)).round()
+		draw_rect(Rect2(pin - Vector2(4,4), Vector2(8,8)), Color("321f2a"))
+		draw_rect(Rect2(pin - Vector2(3,3), Vector2(6,6)), Color("df8940"))
+		draw_rect(Rect2(pin - Vector2(2,2), Vector2(3,3)), Color("ffedac"))
 	draw_arc(origin, radius + 5.0, 0, TAU, 96, Color("e2be78"), 1.4, true)
 	draw_polygon(_rim, PackedColorArray([Color.WHITE]), _uv, terrain.texture)
 	draw_circle(origin, radius, Color("0b283c45"))
@@ -144,6 +150,7 @@ func _draw_dial(area: Rect2, origin: Vector2, radius: float) -> void:
 		draw_line(origin + axis * (radius - length), origin + axis * (radius + 2.0),
 			Color("ffdf96") if primary else Color("effcddbc"), 2.5 if primary else 1.0, true)
 	var north := origin + Vector2.UP * radius
-	draw_circle(north, 10.5, Color("0d2233"), true, -1, true)
+	draw_rect(Rect2(north - Vector2(10,10), Vector2(20,20)), Color("ca8048"))
+	draw_rect(Rect2(north - Vector2(9,9), Vector2(18,18)), Color("103743"))
 	draw_colored_polygon(PackedVector2Array([north + Vector2(-4, 8), north + Vector2(4, 8), north + Vector2(0, 14)]), Color("ffce73"))
 	draw_string(get_theme_default_font(), north + Vector2(-10, 4), "N", HORIZONTAL_ALIGNMENT_CENTER, 20, 12, Color("ffdf99"))

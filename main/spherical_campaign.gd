@@ -16,6 +16,9 @@ var flora: Node
 var scenery: Node
 var population: Node
 var world_initialized: bool = false
+var _owns_loading_view: bool = false
+var _arrival_verge: Node
+var _arrival_deadline: int = 0
 var _atmosphere: Node3D
 
 func _ready() -> void:
@@ -64,13 +67,19 @@ func _ready() -> void:
 	player.collision_mask = 1 | 2 | 4
 	player.place(body.surface_context.spawn)
 	get_node("/root/SaveGameService")._apply_pending_runtime_state()
-	# Restore the final saved address before building terrain. Previously both
-	# the default spawn and saved pose forced a complete synchronous load.
-	# The initial floor must publish in one load operation: distributing its
-	# hundreds of patches over rendered frames can exhaust the loading guard.
-	# Normal movement keeps the bounded asynchronous streaming path.
+	# Restore the final saved address before any work on the spawn floor.
+	# During a managed load SessionFlow gates input on world_initialized.
 	player.initial_placement = false
-	terrain.stream_at(player.up_direction, true)
+	var flow := get_node("/root/SessionFlow")
+	if flow.loading:
+		# The opaque loading sky is the only visible scene during assembly.
+		# Keep 2D redraws independent of partial 3D terrain and its shadows.
+		if not get_viewport().disable_3d:
+			get_viewport().disable_3d = true
+			_owns_loading_view = true
+			flow.world_started.connect(_show_world, CONNECT_ONE_SHOT)
+	else:
+		terrain.stream_at(player.up_direction, true)
 	adapter.bind(str(state.campaign.data.player_object_id), player, player.location(), player.forward)
 	player.camera.near = 0.2
 	player.camera.far = 30000.0
@@ -81,6 +90,12 @@ func _ready() -> void:
 	var manager := preload("res://world/surface/campaign_world_manager.gd").new()
 	manager.name = "WorldManager"
 	add_child(manager)
+	# SceneTree can now bind and suspend the restored player. Leave a
+	# redraw between the player, journal and home/tribe panel construction.
+	if flow.loading:
+		for frame in 4:
+			await get_tree().process_frame
+			if not is_inside_tree(): return
 	var nest: Node3D = preload("res://world/resources/nests/nest.tscn").instantiate()
 	nest.name = "Nest"
 	nest.snap_to_terrain = false
@@ -97,6 +112,10 @@ func _ready() -> void:
 		var meadow := preload("res://world/surface/visuals/home_meadow.gd").new()
 		meadow.walker = player
 		nest.add_child(meadow)
+	if flow.loading:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
+		terrain.begin_landing(player.up_direction)
 	flora = preload("res://world/surface/surface_ecosystem.gd").new()
 	flora.adapter = adapter
 	flora.player = player
@@ -118,6 +137,7 @@ func _ready() -> void:
 		verge.name = "WildVerge"
 		verge.configure(adapter, player, nest, _atmosphere.sun)
 		add_child(verge)
+		if _owns_loading_view: _arrival_verge = verge
 	var ecology := preload("res://world/surface/campaign_ecology.gd").new()
 	ecology.population = population
 	add_child(ecology)
@@ -130,8 +150,22 @@ func _ready() -> void:
 		Cube.vector(Cube.direction(anchor.face, anchor.u, anchor.v)), _atmosphere.campaign_sample)
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(player) and not world_initialized:
-		world_initialized = terrain.ground_ready(Cube.global_position(player.position, terrain.origin)) and scenery.generation_complete
+	if world_initialized or not is_instance_valid(scenery): return
+	if not scenery.generation_complete or not terrain.ground_ready(Cube.global_position(player.position, terrain.origin)): return
+	if is_instance_valid(_arrival_verge):
+		# Cosmetic pages can use a short part of the loading screen, but
+		# must never hold up recovery or entry on scarce hardware.
+		var now := Time.get_ticks_msec()
+		if _arrival_deadline == 0: _arrival_deadline = now + 850
+		if now < _arrival_deadline and not _arrival_verge.near_cover_ready(): return
+		_arrival_verge = null
+	world_initialized = true
+
+
+func _show_world() -> void:
+	if _owns_loading_view:
+		get_viewport().disable_3d = false
+		_owns_loading_view = false
 
 func map_snapshot() -> Dictionary:
 	if not world_initialized or not is_instance_valid(player) or get_node("/root/SessionFlow").loading: return {}
@@ -184,6 +218,7 @@ func known_map_places() -> Array[Dictionary]:
 	return places
 
 func _exit_tree() -> void:
+	_show_world()
 	if is_instance_valid(scenery): scenery.close()
 	if is_instance_valid(flora): flora.close()
 	if adapter != null: adapter.close()

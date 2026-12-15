@@ -80,7 +80,7 @@ static func progress(record: Dictionary, village: Dictionary) -> Dictionary:
 	var food: int = _food(village) if supported(village) else 0
 	var water: int = int(village.get("stock", {}).get("water", 0))
 	return {"supply": {"met": supported(village) and _healthy(village) and seconds >= SUPPLY_SECONDS and fed == count and drunk == count and food >= 12 and water >= 6,
-		"seconds": seconds, "text": "%d/180 Spielsekunden · gegessen %d/%d · getrunken %d/%d · Nahrung %d/12 · Wasser %d/6" % [mini(180, floori(seconds + 0.001)), fed, count, drunk, count, food, water]},
+		"seconds": seconds, "fed": fed, "drunk": drunk, "count": count, "food": food, "water": water, "text": "%d/180 Spielsekunden · gegessen %d/%d · getrunken %d/%d · Nahrung %d/12 · Wasser %d/6" % [mini(180, floori(seconds + 0.001)), fed, count, drunk, count, food, water]},
 		"professions": {"met": ready_jobs >= 2 and workers.size() >= 2, "completed": ready_jobs, "text": ", ".join(job_details)}}
 
 static func _food(village: Dictionary) -> int:

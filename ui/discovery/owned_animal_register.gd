@@ -33,6 +33,7 @@ func present(row: Dictionary) -> void:
 
 func _line(text: String) -> void:
 	var label := Label.new()
+	label.add_theme_color_override("font_color", preload("res://ui/design/voxel_trim.gd").INK)
 	label.text = text
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

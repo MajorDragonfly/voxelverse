@@ -106,6 +106,8 @@ func _verify_payload(ecology: Node, group: String, arrays: Array, atlas: Image) 
 				var uv: Vector2 = arrays[Mesh.ARRAY_TEX_UV][offset + index]
 				_expect(is_equal_approx(uv.x, source[Mesh.ARRAY_TEX_UV][index].x) and floori(uv.y * batches.size()) == row, "Cluster changed semantic slots or species rows.")
 				_expect(is_equal_approx(arrays[Mesh.ARRAY_TEX_UV2][offset + index].x, batch["custom"][instance_index].r), "Cluster lost individual shade.")
+				var expected_ao: float = source[Mesh.ARRAY_COLOR][index].a if source[Mesh.ARRAY_COLOR] != null else 1.0
+				_expect(is_equal_approx(arrays[Mesh.ARRAY_TEX_UV2][offset + index].y, expected_ao), "Far cluster lost the source corner shading.")
 			for slot in range(Slots.NAMES.size()):
 				var expected: Color = batch["species"]["palette"][Slots.NAMES[slot]]
 				var actual: Color = atlas.get_pixel(slot, row)

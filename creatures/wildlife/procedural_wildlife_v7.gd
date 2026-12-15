@@ -136,6 +136,8 @@ func _build_species() -> void:
 	# species before entering the tree so it does not first construct and then
 	# discard a full default body in the same spawn frame.
 	_preview.blueprint = blueprint
+	# The animal has its own gameplay capsule. Only editors pick individual parts.
+	_preview.build_part_pickers = false
 	_visual_root.add_child(_preview)
 	if _preview.has_meta("ground_y"):
 		var collision_floor: float = 0.0
@@ -167,6 +169,10 @@ func _build_species() -> void:
 		"swimmer": _move_speed *= 1.05
 
 
+func _movement_speed(_delta: float) -> float:
+	return _move_speed
+
+
 func _physics_process(delta: float) -> void:
 	Space.orient(self)
 	_attack_timer = maxf(_attack_timer - delta, 0.0)
@@ -180,7 +186,12 @@ func _physics_process(delta: float) -> void:
 	if _decision_timer <= 0.0:
 		_choose_wander_state()
 	_update_role_direction()
-	var desired: Vector3 = _wander_direction.slide(up_direction) * _move_speed
+	var travel_speed := _movement_speed(delta)
+	var desired: Vector3 = _wander_direction.slide(up_direction) * travel_speed
+	if travel_speed > _move_speed and _visual_root != null:
+		# On a sudden reversal, turn first instead of sprinting backwards.
+		var alignment := -_visual_root.global_basis.z.dot(_wander_direction)
+		desired *= lerpf(0.18, 1.0, smoothstep(-0.65, 0.8, alignment))
 	velocity = desired + up_direction * velocity.dot(up_direction)
 	var grounded_before_move: bool = is_on_floor()
 	if grounded_before_move:
@@ -190,11 +201,16 @@ func _physics_process(delta: float) -> void:
 	if grounded_before_move:
 		_attempt_step_up(delta)
 	move_and_slide()
-	var pose: String = "walk" if velocity.slide(up_direction).length() > 0.15 else "idle"
+	# Drive the existing continuous gait from actual travel along the surface.
+	# A blocked body must not keep running against a wall.
+	var speed := get_real_velocity().slide(up_direction).length()
+	var pose := "idle"
+	if speed > 0.15:
+		pose = "run" if travel_speed > _move_speed * 1.07 and speed > _move_speed else "walk"
 	if _preview != null and str(_preview.get("motion_mode")) != pose:
 		_preview.call("set_motion", pose)
 	if _preview != null:
-		_preview.call("set_locomotion_speed", velocity.slide(up_direction).length(), _move_speed)
+		_preview.call("set_locomotion_speed", speed, maxf(_move_speed, travel_speed))
 	if is_on_floor():
 		apply_floor_snap()
 	if _visual_root != null and _wander_direction.length_squared() > 0.01:
@@ -203,7 +219,7 @@ func _physics_process(delta: float) -> void:
 		_visual_root.rotation.y = lerp_angle(
 			_visual_root.rotation.y,
 			target_yaw,
-			1.0 - exp(-4.5 * delta)
+			1.0 - exp(-(9.0 if travel_speed > _move_speed else 4.5) * delta)
 		)
 	if get_slide_collision_count() > 0 and is_on_floor():
 		_wander_direction = _wander_direction.rotated(
@@ -266,7 +282,7 @@ func receive_creature_attack(damage: float, attacker: Node = null) -> void:
 	if attacker != null:
 		_show_actor_message(
 			attacker,
-			"Bite hit · %d damage · %d/%d health" % [
+			tr("ENCOUNTER_HIT") % [
 				roundi(damage),
 				roundi(current_health),
 				roundi(maximum_health),
@@ -325,7 +341,7 @@ func _try_predator_attack(target: Node) -> void:
 	if is_instance_valid(_preview): _preview.play_part_action("bite")
 	_show_actor_message(
 		target,
-		"A predator hit you for %d." % roundi(predator_attack_damage)
+		tr("ENCOUNTER_ATTACKED") % roundi(predator_attack_damage)
 	)
 
 
@@ -340,7 +356,7 @@ func _die(killer: Node = null) -> void:
 	_wander_direction = Vector3.ZERO
 	_register_ecology_death()
 	if killer != null:
-		_show_actor_message(killer, "Creature defeated · carcass can be eaten.")
+		_show_actor_message(killer, tr("ENCOUNTER_VICTORY"))
 
 
 func _process_carcass(delta: float) -> void:
@@ -376,12 +392,12 @@ func _try_feed_actor_from_carcass(actor: Node) -> void:
 		_show_actor_message(actor, "Speichern fehlgeschlagen. Nahrung wurde zurückgesetzt.")
 		return
 	if carcass_food_remaining <= 0.01:
-		_show_actor_message(actor, "Carcass consumed.")
+		_show_actor_message(actor, tr("MEAL_FINISHED"))
 		queue_free()
 	else:
 		_show_actor_message(
 			actor,
-			"Carcass remaining: %d" % roundi(carcass_food_remaining)
+			tr("MEAL_REMAINDER") % roundi(carcass_food_remaining)
 		)
 
 

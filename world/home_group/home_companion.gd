@@ -51,6 +51,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	preview.scale = Vector3.ONE * 0.68
 	_visual.add_child(preview)
 	preview.set_editor_state(blueprint.duplicate(true), -1, -1, false)
+	_ground_preview(preview)
 	var bounds := preload("res://creatures/runtime/creature_limb_rig.gd").bounds(preview)
 	name_height = maxf(1.0, preview.position.y + bounds.end.y * preview.scale.y + 0.18)
 	_disable_collisions(preview)
@@ -69,6 +70,11 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(_label)
 	Space.track(self, member_id)
+
+func _ground_preview(preview: Node3D) -> void:
+	# Match CreatureRuntimeVisual, including after individual size changes.
+	if preview.has_meta("ground_y"):
+		preview.position.y = -float(preview.get_meta("ground_y")) * preview.scale.y + 0.015
 
 func _disable_collisions(node: Node) -> void:
 	if node is CollisionObject3D:

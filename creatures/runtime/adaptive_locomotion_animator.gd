@@ -6,7 +6,7 @@ const Gait = preload("res://creatures/runtime/creature_gait_profile.gd")
 @export_category("Adaptive Gait")
 @export_range(0.0, 55.0, 0.5) var stride_degrees: float = 27.0
 @export_range(0.0, 70.0, 0.5) var knee_bend_degrees: float = 32.0
-@export_range(0.5, 16.0, 0.1) var maximum_cadence: float = 9.5
+@export_range(0.5, 16.0, 0.1) var maximum_cadence: float = 14.0
 @export_range(0.0, 0.25, 0.005) var body_bob_strength: float = 0.065
 @export_range(0.0, 18.0, 0.25) var spine_wave_degrees: float = 4.5
 @export_range(0.0, 45.0, 0.5) var tail_swing_degrees: float = 20.0
@@ -69,14 +69,20 @@ func _physics_process(delta: float) -> void:
 	if not _validate_or_rebind():
 		return
 
-	var horizontal_speed: float = _player.velocity.slide(_player.up_direction).length()
+	var horizontal_speed: float = _player.get_real_velocity().slide(_player.up_direction).length()
 	var maximum_speed: float = maxf(float(_player.get("move_speed")), 0.1)
 	var target_blend: float = clampf(horizontal_speed / maximum_speed, 0.0, 1.0)
 	# Use the difference between requested and planted pace as a short
 	# takeoff/braking cue. The collision body still responds immediately.
 	_push = lerpf(_push, target_blend - _movement_blend, 1.0 - exp(-20.0 * delta))
 	_movement_blend = lerpf(_movement_blend, target_blend, 1.0 - exp(-10.0 * delta))
-	var cadence: float = minf(maximum_cadence, float(_gait_settings()["cadence"])) * _movement_blend
+	# Cadence is in radians per second. Advance by distance over the
+	# physical stance length, with a ceiling for short-legged designs.
+	var gait := _gait_settings()
+	var stance: float = 2.0 * gait.stride * _preview.global_basis.z.length()
+	var pace := maximum_speed * _movement_blend
+	var cadence := minf(maximum_cadence, TAU * float(gait.duty) * pace / maxf(stance, 0.16))
+	cadence *= smoothstep(0.0, 0.19, _movement_blend)
 	_phase = fmod(_phase + delta * cadence, TAU)
 	_idle_time += delta
 
@@ -404,6 +410,9 @@ func _gait_settings() -> Dictionary:
 
 func _animate_adaptive_legs() -> void:
 	var settings: Dictionary = _gait_settings()
+	var turn := _motion_basis().inverse() * _player.get_real_velocity().slide(_player.up_direction)
+	var travel := Vector3(turn.x, 0, turn.z).normalized()
+	if travel.is_zero_approx(): travel = Vector3.FORWARD
 	for record in _leg_records:
 		var leg: Node3D = _get_valid_node3d(record, "root")
 		if leg == null:
@@ -425,7 +434,8 @@ func _animate_adaptive_legs() -> void:
 			if step["swing"]: record["await_contact"] = true
 			record["swing_progress"] = clampf((float(step["u"]) - float(settings["duty"])) / (1.0 - float(settings["duty"])), 0, 1)
 			record["step_height"] = float(settings["lift"]) * _preview.global_basis.y.length()
-			var point: Vector3 = record["rest_contact_preview"] + step["offset"]
+			var offset: Vector3 = step.offset
+			var point: Vector3 = record["rest_contact_preview"] + Vector3.UP * offset.y - travel * offset.z
 			var frame: Transform3D = _ground_frame()
 			LimbRig.plant(record, frame * point, frame.basis.y.normalized(), frame.basis)
 			continue
@@ -462,6 +472,7 @@ func _solve_ground_contact(delta: float) -> void:
 	if world == null:
 		return
 	var space_state: PhysicsDirectSpaceState3D = world.direct_space_state
+	var settings := _gait_settings()
 	var offsets: Array[float] = []
 	var support_normals := Vector3.ZERO
 	var support_count: int = 0
@@ -503,8 +514,12 @@ func _solve_ground_contact(delta: float) -> void:
 				record.erase("swing_offset")
 				var planted: Vector3 = record.get("planted_world", hit_position)
 				var distance: Vector3 = (planted - hit_position).slide(up)
-				if distance.length() > maxf(0.3, float(_gait_profile.get("stride", 0.2)) * 2.5 * frame.basis.y.length()):
-					planted = planted.lerp(hit_position, 1.0 - exp(-ground_follow_speed * delta))
+				# Ease out of the lock before the knee is overextended. At
+				# rest allow a foot to settle back under its hip after braking.
+				var limit := maxf(0.12, float(settings.stride) * 0.86 * frame.basis.y.length())
+				var follow := smoothstep(limit * 0.36, limit, distance.length())
+				follow = maxf(follow, 1.0 - smoothstep(0.0, 0.22, _movement_blend))
+				planted = planted.lerp(hit_position, 1.0 - exp(-ground_follow_speed * follow * delta))
 				record["planted_world"] = planted
 				query.from = planted + up * ground_probe_up
 				query.to = planted - up * ground_probe_down

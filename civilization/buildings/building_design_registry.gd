@@ -1,6 +1,7 @@
 extends RefCounted
 class_name BuildingDesignRegistry
 
+const Templates = preload("res://civilization/buildings/templates/building_templates.gd")
 const Blueprint = preload(
 	"res://civilization/buildings/building_blueprint.gd"
 )
@@ -15,7 +16,7 @@ static func load_all_designs() -> Array[Dictionary]:
 		var design: Dictionary = Blueprint.load_from_file(
 			Blueprint.get_design_path(filename)
 		)
-		if design.is_empty():
+		if design.is_empty() or not Blueprint.validate(design).is_empty():
 			continue
 		design["_design_filename"] = filename
 		result.append(design)
@@ -36,11 +37,9 @@ static func choose_design(
 ) -> Dictionary:
 	var designs: Array[Dictionary] = get_designs_for_type(type_name)
 	if designs.is_empty():
-		var fallback: Dictionary = Blueprint.create_default()
-		Blueprint.set_building_type(fallback, type_name)
-		fallback["design_id"] = Blueprint.Ids.scoped("design", "building-prototype-v1", type_name)
-		fallback["name"] = "%s Prototype" % type_name.capitalize()
-		return fallback
+		var presets: Array[Dictionary] = Templates.studio_entries(type_name)
+		if presets.is_empty(): return {}
+		return Templates.load_template(presets[posmod(selection_seed, presets.size())].id)
 	var index: int = posmod(selection_seed, designs.size())
 	return designs[index].duplicate(true)
 

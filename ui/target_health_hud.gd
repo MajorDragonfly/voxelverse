@@ -42,11 +42,11 @@ func _install() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.name = "CombatTargetPanel"
-	_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_panel.offset_left = -150.0
-	_panel.offset_top = 22.0
+	_panel.offset_top = -180.0
 	_panel.offset_right = 150.0
-	_panel.offset_bottom = 94.0
+	_panel.offset_bottom = -108.0
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.theme = Design.theme()
 	_panel.add_theme_stylebox_override("panel", Design.box(Design.PANEL, Design.EDGE, 10))
@@ -133,13 +133,13 @@ func _refresh_target() -> void:
 		}
 	var maximum: float = maxf(float(data.get("maximum_health", 1.0)), 1.0)
 	var current: float = clampf(float(data.get("current_health", 0.0)), 0.0, maximum)
-	_name_label.text = "Im Kampf" # Identity is shown only by the E scanner.
+	_name_label.text = tr("ENCOUNTER_COMBAT") # Identity is shown only by the E scanner.
 	_health_bar.max_value = maximum
 	_health_bar.value = current
 	var dead: bool = bool(data.get("dead", false))
-	_health_label.text = "Besiegt" if dead else "%d / %d Leben" % [roundi(current), roundi(maximum)]
+	_health_label.text = tr("ENCOUNTER_DEFEATED") if dead else tr("ENCOUNTER_HEALTH") % [roundi(current), roundi(maximum)]
 	if dead:
-		_timer = maxf(_timer, 2.2)
+		_timer = minf(_timer, 2.2)
 
 
 func _hide_target() -> void:

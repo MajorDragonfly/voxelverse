@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "design_id": "design_5d82a9daf0bf6660245a2540acecd121",
+  "assembly_type": "building",
+  "name": "Granary",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_0c57cd5ce750bf6a71a5e7aa05ddbaeb", "part_id": "mass_tall_block", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1adfb6a55321e821101650ef31a2423e", "part_id": "roof_pyramid", "position": [0, 5.6, 0], "rotation": [0, 0, 0], "scale": [0.98, 1.15, 0.98], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d6dd79b9ed79fba34e2c4ed204accb93", "part_id": "decor_frame", "position": [0, 0, -1.75], "rotation": [0, 0, 0], "scale": [0.875, 1.8666666666666665, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7efe26b7681afb6f7644266491a9e4fe", "part_id": "decor_frame", "position": [0, 0, 1.75], "rotation": [0, 180, 0], "scale": [0.875, 1.8666666666666665, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_5e32f642f7f58af9f33e91e7d31655e0", "part_id": "opening_window_small", "position": [-1.75, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_49436b27e47490b85c929ede855e4419", "part_id": "opening_window_small", "position": [1.75, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_be2a9847c64d0239c3a52a326b18232b", "part_id": "opening_gate", "position": [0, 0, -1.75], "rotation": [0, 0, 0], "scale": [0.82, 0.82, 0.82], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_05da730831635d8adf59bc63b62caa21", "part_id": "opening_door_wood", "position": [-0.45, 0, -1.79], "rotation": [0, 0, 0], "scale": [0.72, 1.2, 1.1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_ea8a45f2c06cb0a157e0e960092a12b1", "part_id": "opening_door_wood", "position": [0.45, 0, -1.79], "rotation": [0, 0, 0], "scale": [0.72, 1.2, 1.1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1d0a1e55ad781bb0f523c1872a481da5", "part_id": "opening_door_wood", "position": [0, 3.1, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_c3cdc506da9a52cd414e7371f461530f", "part_id": "balcony_wood", "position": [0, 3, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9896b3db83562c742b75fd5d9815f6cc", "part_id": "decor_banner", "position": [-1.22, 3.34, -1.77], "rotation": [0, 0, 0], "scale": [0.87, 0.87, 0.87], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9e6b8b4160497835b36a83a27fa04843", "part_id": "decor_banner", "position": [1.22, 3.34, -1.77], "rotation": [0, 0, 0], "scale": [0.87, 0.87, 0.87], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1be50ef291e04dc895da5abaed10d3e2", "part_id": "decor_crate", "position": [1.48, 0, -2.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2ae3826f9f0360329f0e6e12085d5d14", "part_id": "decor_crate", "position": [1.48, 0.84, -2.25], "rotation": [0, 90, 0], "scale": [0.78, 0.78, 0.78], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a6338b08136ba3bf92ad731f05706c12", "part_id": "opening_window_small", "position": [-1.75, 4.2, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_26d6195addde84a677a65042d3bd3483", "part_id": "opening_window_small", "position": [1.75, 4.2, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.grain",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "commercial",
+    "style_name": "Riverlands"
+  }
+}

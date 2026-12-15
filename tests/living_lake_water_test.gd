@@ -47,6 +47,11 @@ func _run() -> void:
 			var frame: Basis = Cube.frame(Cube.vector(center))
 			var stage: float = surface.water_level_precise(center)
 			_check_reuse(surface, lake, frame, stage)
+			for shore in [0.0, 7.999, 8.001, 21.999, 22.001, Basin.REACH]:
+				var place := Cube.from_direction(body.id, _offset(center, frame.x * shore, body.radius))
+				var full := surface.sample(place)
+				full.erase("normal")
+				_expect(surface.sample_environment(place) == full, "Scalar query changed lake or shore")
 			drained += int(stage < float(lake.level) - 0.01)
 			_expect(stage <= lake.level, "Drainage raised a saved lake above its source head")
 			for angle in range(48):

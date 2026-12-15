@@ -51,6 +51,7 @@ func _verify_cover(layout: RefCounted, leaves: Dictionary) -> void:
 	var areas: Array[float] = [0, 0, 0, 0, 0, 0]
 	for tile: Dictionary in leaves.values():
 		areas[tile.face] += tile.width * tile.width
+		_expect(tile.mask == layout.edge_mask(tile, leaves), "Indexed seam mask differs from canonical neighbor sampling.")
 		var parent_level: int = tile.level - 1
 		while parent_level >= Layout.ROOT_LEVEL:
 			var shift: int = tile.level - parent_level

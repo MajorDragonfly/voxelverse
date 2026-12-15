@@ -124,6 +124,15 @@ func _check_legacy_progression(before: Dictionary) -> void:
 	# Preserve the exact comparison for every pre-existing progression field.
 	_expect(not old_progression.has("discovered_nests") and new_progression.get("discovered_nests") == {}, "Legacy upgrade changed nest discoveries")
 	old_progression["discovered_nests"] = {}
+	# Instincts rules 2 add only a zeroed exploration balance in phase zero.
+	# Build the expected result independently of the importer. Keep every
+	# other balance, receipt and old discovery in the exact comparison below.
+	var old_behavior: Dictionary = old_progression.behavior
+	var wallet: Dictionary = old_behavior.phases["0"]
+	_expect(old_behavior.rules_version == 1 and not wallet.earned.has("exploration") and not wallet.spent.has("exploration"), "Expected the original rules-1 campaign")
+	old_behavior.rules_version = 2
+	wallet.earned.exploration = 0
+	wallet.spent.exploration = 0
 	# ARCH-21 advances the tribal snapshot envelope without changing its
 	# progression payload. Keep every award, purchase and wallet field under
 	# the exact comparison below while accepting that schema-only migration.

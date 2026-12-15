@@ -9,6 +9,19 @@ const MARL := Color("d1ac77")
 var _frames: Array[Transform3D] = []
 var _colors: Array[Color] = []
 
+## Older settlements can have an elevated common construction plane.
+## Keep horizontal save coordinates. Lower the scene instance and its
+## children together only when there is a solid, dry tread below it.
+static func ground_site(parent: Node3D, site: Vector3) -> Vector3:
+	if not parent.is_inside_tree(): return site
+	var hit := Space.floor_hit(parent, site, 0.10, 2.4)
+	if hit.is_empty(): return site
+	var up := Space.up(parent, site)
+	var drop := (site - Vector3(hit.position)).dot(up)
+	if drop <= 0.14 or hit.normal.dot(up) < 0.9: return site
+	if Space.adapter(parent) != null and not Space.dry(parent, hit.position): return site
+	return site - up * drop
+
 func box(center: Vector3, extent: Vector3, tint: Color, yaw: float = 0.0, lean: float = 0.0) -> void:
 	var basis := Basis.from_euler(Vector3(0, yaw, lean)).scaled_local(extent)
 	_frames.append(Transform3D(basis, center))
@@ -141,3 +154,22 @@ func footpaths(parent: Node3D, center: Vector3, deposits: Dictionary) -> void:
 			for k in range(2):
 				var dust := side * (0.4 + k * 0.09) * (1 if (k+j) % 2 else -1)
 				box(floor_point + dust + Vector3.UP * 0.01, Vector3(0.10, 0.037, 0.13 + 0.05 * cos(j)), MARL if k else SAND, yaw)
+
+# A few drifting ash voxels, advanced only with the owning settlement clock.
+func chimney(parent: Node3D, at: Vector3) -> MultiMeshInstance3D:
+	for i in 5: box(Vector3.ZERO, Vector3.ONE, Color("dbdfdf") if i % 2 else Color("bfc7cc"))
+	var plume := finish(parent, "ChimneySmoke", false)
+	plume.position = at
+	plume.visible = false
+	plume.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	plume.material_override.albedo_color = Color(1, 1, 1, 0.56)
+	return plume
+
+static func drift(plume: MultiMeshInstance3D, clock: float, heat: float) -> void:
+	plume.visible = heat > 0.01
+	if not plume.visible: return
+	for i in 5:
+		var t := fposmod(clock * 0.36 + i * 0.2, 1.0)
+		var w := (0.17 + 0.18 * sin(PI * t)) * (1.0 - smoothstep(0.70, 1.0, t)) * heat
+		var pos := Vector3(1.13 * t * t + 0.065 * sin(t * TAU + i), 2.45 * t + 0.09, 0.12 * sin(i * 5.0 + t))
+		plume.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * maxf(w, 0.001)), pos))

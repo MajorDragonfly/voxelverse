@@ -17,6 +17,13 @@ var layout: RefCounted
 var _minimum_ground_level: int
 var leaves: Dictionary = {}
 var _staging: Dictionary = {}
+# Published sample data stays read-only from selection through the last
+# mesh task. Only a successful handoff can replace this snapshot.
+var _masks: Dictionary = {}
+var _grids: Dictionary = {}
+var _next_masks: Dictionary = {}
+var _next_arrivals: Array[String] = []
+var _next_retirements: Array[String] = []
 ## Meshes owned only by staging; reused live leaves are counted by leaves.
 ## Updated on cache transfer/upload and reset when staging publishes/discards.
 var _staging_mesh_count: int = 0
@@ -47,6 +54,7 @@ var max_build_usec: int = 0
 var updates: int = 0
 var last_build_count: int = 0
 var _job: RefCounted
+var _mesh_pool: Array[RefCounted] = []
 var max_worker_usec: int = 0
 var max_publish_usec: int = 0
 var max_initial_publish_usec: int = 0
@@ -166,14 +174,17 @@ func _request(direction: Vector3) -> void:
 	_staging = {}
 	_pending.clear()
 	_job = PatchJob.new()
+	_job.pool = _mesh_pool
 	_job.body = surface.body.duplicate(true)
 	_job.direction = direction
 	_job.view_direction = view_direction
 	_job_generation = _generation
 	_job_body_id = str(surface.body.id)
-	for id: String in leaves:
-		_job.previous_masks[id] = leaves[id].mask
-		_job.available[PatchJob.variant_key(leaves[id])] = true
+	# Only same-body, currently published grids can cross into a new job.
+	# Retired mesh variants do not retain CPU sampling data.
+	var same_body: bool = not _mesh_pool.is_empty() and _mesh_pool[0].body == _job.body
+	_job.previous_masks = _masks
+	if same_body: _job.previous_grids = _grids
 	for key: String in _cache:
 		_job.available[key] = true
 	_job.start()
@@ -188,20 +199,21 @@ func _collect_job() -> void:
 	last_worker_seconds = _job.duration_usec / 1000000.0
 	max_worker_usec = maxi(max_worker_usec, _job.duration_usec)
 	if job_samples.size() < 256:
-		job_samples.append({"worker_ms": _job.duration_usec / 1000.0, "selection_ms": _job.selection_usec / 1000.0, "mesh_ms": _job.mesh_usec / 1000.0, "workers": _job.worker_count, "tiles": _staging.size()})
+		job_samples.append({"worker_ms": _job.duration_usec / 1000.0, "selection_ms": _job.selection_usec / 1000.0, "mesh_ms": _job.mesh_usec / 1000.0, "workers": _job.worker_count, "tiles": _staging.size(), "restitched": _job.reused_grids})
+	_next_masks = _job.masks
+	_next_arrivals = _job.arriving
+	_next_retirements = _job.retiring
+	for id: String in _job.retained: _staging[id] = leaves[id]
 	_job = null
-	for id: String in _staging:
+	for id: String in _next_arrivals:
 		var tile: Dictionary = _staging[id]
-		if leaves.has(id) and leaves[id].mask == tile.mask:
-			_staging[id] = leaves[id]
-		else:
-			var key: String = PatchJob.variant_key(tile)
-			if _cache.has(key):
-				tile.merge(_cache[key])
-				_cache.erase(key)
-				_staging_mesh_count += 1
-				cache_hits += 1
-			_pending.append(id)
+		var key: String = PatchJob.variant_key(tile)
+		if _cache.has(key):
+			tile.merge(_cache[key])
+			_cache.erase(key)
+			_staging_mesh_count += 1
+			cache_hits += 1
+		_pending.append(id)
 	_queue_near_preparation()
 	_trim_cache()
 	_pending.sort_custom(func(a: String, b: String): return _staging[a].direction.distance_squared_to(_last_direction) > _staging[b].direction.distance_squared_to(_last_direction))
@@ -215,7 +227,7 @@ func _process(delta: float) -> void:
 	advance_streaming(delta)
 
 
-func advance_streaming(delta: float) -> void:
+func advance_streaming(delta: float, operation_limit: int = BUILDS_PER_FRAME) -> void:
 	last_build_count = 0
 	if not _retired.is_empty():
 		_transition += delta / TRANSITION_SECONDS
@@ -225,13 +237,13 @@ func advance_streaming(delta: float) -> void:
 	# Planning/retirement and handoff retain separate timings. Only actual
 	# upload/preparation work consumes this cooperative publication budget.
 	var started: int = Time.get_ticks_usec()
-	while not _collision_pending.is_empty() and last_build_count < BUILDS_PER_FRAME:
+	while not _collision_pending.is_empty() and last_build_count < operation_limit:
 		var id: String = _collision_pending[-1]
 		if not leaves.has(id) or _prepare_collision(leaves[id]): _collision_pending.pop_back()
 		last_build_count += 1
 		if Time.get_ticks_usec() - started >= BUILD_BUDGET_USEC: break
 	if last_build_count > 0 and _collision_pending.is_empty(): _update_collisions(_requested_direction)
-	while staging_current and not _pending.is_empty() and last_build_count < BUILDS_PER_FRAME and Time.get_ticks_usec() - started < BUILD_BUDGET_USEC:
+	while staging_current and not _pending.is_empty() and last_build_count < operation_limit and Time.get_ticks_usec() - started < BUILD_BUDGET_USEC:
 		_build_next()
 		last_build_count += 1
 	if last_build_count > 0:
@@ -335,9 +347,23 @@ func _record_operation(operation: String, started: int) -> void:
 
 
 func _nearest(cover: Dictionary, direction: Vector3) -> Array:
-	var sorted: Array = cover.keys()
-	sorted.sort_custom(func(a: String, b: String): return cover[a].direction.distance_squared_to(direction) < cover[b].direction.distance_squared_to(direction))
-	return sorted.slice(0, MAX_NEAR)
+	# Keep only the nearest physics owners. Each distance is evaluated once,
+	# instead of sorting the entire planet with a scripted comparator.
+	var owners: Array = []
+	var distances := PackedFloat64Array()
+	var limit := INF
+	for id: String in cover:
+		var center: Vector3 = cover[id].direction
+		var distance := center.distance_squared_to(direction)
+		if distance >= limit: continue
+		var index := distances.bsearch(distance, false)
+		distances.insert(index, distance)
+		owners.insert(index, id)
+		if owners.size() > MAX_NEAR:
+			owners.pop_back()
+			distances.resize(MAX_NEAR)
+		if owners.size() == MAX_NEAR: limit = distances[MAX_NEAR - 1]
+	return owners
 
 
 func _queue_near_preparation() -> void:
@@ -347,7 +373,7 @@ func _queue_near_preparation() -> void:
 	# A changing observer may no longer need a previously prepared collider.
 	# Bound dormant physics bodies to the 24 nearest staging owners.
 	for id: String in _staging:
-		if id not in _prepared_near and _staging[id].has("collider") and active.get(id) != _staging[id].collider:
+		if _staging[id].has("collider") and id not in _prepared_near and active.get(id) != _staging[id].collider:
 			_drop_collider(_staging[id])
 
 
@@ -386,12 +412,12 @@ func _publish() -> void:
 	if not _pending.is_empty(): return
 	var started: int = Time.get_ticks_usec()
 	var retired: Array[Dictionary] = []
-	for tile: Dictionary in leaves.values():
-		if not _staging.has(tile.id) or _staging[tile.id].node != tile.node:
-			retired.append(tile)
-	for tile: Dictionary in _staging.values():
-		if tile.node.visible:
-			continue
+	for id: String in _next_retirements:
+		retired.append(leaves[id])
+		_grids.erase(id)
+	for id: String in _next_arrivals:
+		var tile: Dictionary = _staging[id]
+		if tile.has("grid"): _grids[id] = tile.grid
 		tile.node.visible = true
 		if not retired.is_empty():
 			_arriving.append(tile)
@@ -400,12 +426,15 @@ func _publish() -> void:
 			_drop_collider(leaves[id])
 			active.erase(id)
 	leaves = _staging
+	_masks = _next_masks
+	_reset_delta()
 	_published_generation = _staging_generation
 	_staging = {}
 	_staging_mesh_count = 0
 	tiles.assign(leaves.values())
-	_collision_pending.clear()
-	_update_collisions(_requested_direction)
+	# _queue_near_preparation used the exact current walker direction
+	# immediately above. Publish those same owners, including tie order.
+	_update_collisions(_requested_direction, _prepared_near)
 	_blocked_floor.clear()
 	_retired = retired
 	_transition = 0.0
@@ -427,16 +456,16 @@ func _staging_has_fine_floor(address: Dictionary) -> bool:
 	return not owner.is_empty() and Support.cell_width(owner.width, surface.body.radius) <= Support.MAX_GROUND_CELL_METERS
 
 
-func _update_collisions(direction: Vector3) -> void:
+func _update_collisions(direction: Vector3, prepared: Array = []) -> void:
 	if leaves.is_empty(): return
 	_collision_direction = direction
-	var wanted: Array = _nearest(leaves, direction)
+	var wanted: Array = _nearest(leaves, direction) if prepared.is_empty() else prepared
 	_collision_pending.clear()
 	for id: String in wanted:
 		if not leaves[id].has("collider"): _collision_pending.append(id)
 	# Keep the current physical cover until the next neighbourhood is ready.
 	for id: String in leaves:
-		if id not in wanted and not active.has(id): _drop_collider(leaves[id])
+		if leaves[id].has("collider") and not active.has(id) and id not in wanted: _drop_collider(leaves[id])
 	if not _collision_pending.is_empty(): return
 	for id: String in active.keys():
 		if id not in wanted:
@@ -510,7 +539,14 @@ func _trim_cache() -> void:
 	peak_resident_meshes = maxi(peak_resident_meshes, resident + _cache.size())
 
 
+func _reset_delta() -> void:
+	_next_masks = {}
+	_next_arrivals = []
+	_next_retirements = []
+
+
 func _discard_staging() -> void:
+	_reset_delta()
 	for tile: Dictionary in _staging.values():
 		if tile.has("node") and (not leaves.has(tile.id) or leaves[tile.id].node != tile.node):
 			remove_child(tile.node)
@@ -547,6 +583,7 @@ func _exit_tree() -> void:
 	if _job != null:
 		_job.join()
 	_job = null
+	_mesh_pool.clear()
 	_staging.clear()
 	_staging_mesh_count = 0
 	_pending.clear()

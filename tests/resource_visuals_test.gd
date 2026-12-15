@@ -68,6 +68,12 @@ func _run() -> void:
 	holder.add_child(bush)
 	await process_frame
 	await process_frame
+	await physics_frame
+	var ray := PhysicsRayQueryParameters3D.create(Vector3.LEFT * 2 + Vector3.UP * 0.2, Vector3.RIGHT * 2 + Vector3.UP * 0.2, 1 | 2 | 4)
+	var space := bush.get_world_3d().direct_space_state
+	check(space.intersect_ray(ray).is_empty() and bush.collision_mask == 0, "A bush blocked movement")
+	ray.collision_mask |= 16
+	check(space.intersect_ray(ray).get("collider") == bush, "Passable bush lost interaction")
 	var original_mesh: ArrayMesh = bush.bush_mesh.mesh
 	var original_collision: Shape3D = bush.bush_collision.shape
 	var original_fruit: ArrayMesh = bush.fruit_mesh.mesh
@@ -146,8 +152,9 @@ class VergeChecks extends RefCounted:
 	class Plateau extends RefCounted:
 		var body := {"radius": 6371000.0, "seed": 15838}
 		var level := 0.0
+		var biome := "grassland"
 		func fields(_direction: Array, _height: float) -> Dictionary:
-			return {"biome": "grassland"}
+			return {"biome": biome}
 		func water_level_precise(_direction: Array) -> float: return level
 
 	func run() -> Array[String]:
@@ -169,37 +176,97 @@ class VergeChecks extends RefCounted:
 			job.run()
 			var original: Dictionary = job.batches
 			_check(job.count > 30 and job.count <= Scatter.LIMIT, "Empty or unbounded meadow on a solid tile")
+			var radius_squared := 0.0
 			for kind: int in original:
 				var values: PackedFloat32Array = original[kind]
 				_check(values.size() % 20 == 0, "Malformed multimesh stride")
 				if kind == Scatter.Form.FLIGHT: _check(values.size() <= 20 * Scatter.MAX_FLIGHT, "Too many pollinators")
 				for i in range(0,values.size(),20):
 					var local := Vector3(values[i+3],values[i+7],values[i+11])
+					radius_squared = maxf(radius_squared, local.length_squared())
 					_check(absf(up.dot(local)) < 0.001, "Grass left its supporting triangle")
 					_check(values.slice(i+12,i+16) == PackedFloat32Array([1,1,1,1]), "Missing vertex tint multiplier")
+			_check(is_equal_approx(radius_squared, job.root_radius_squared), "Page bounds missed an outer root")
+			var reach := sqrt(Verge.page_reach_squared(job.root_radius_squared))
+			_check(Verge.ROOT_FADE_END >= 65.0 and is_equal_approx(reach, sqrt(radius_squared) + Verge.ROOT_FADE_END + 1.0), "Invalid fade margin")
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches == original, "Regrowing the same tile changed the meadow")
+			field.level = 5.5
+			job.prepare("bank", anchor, land, true)
+			job.run()
+			_check(job.batches.has(Scatter.Form.REEDS) and job.batches.has(Scatter.Form.SCREE), "Missing raised shore")
+			_check(job.count <= Scatter.LIMIT, "Unbounded shoreline")
+			var bank: Dictionary = job.batches
+			job.prepare("bank", anchor, land, true)
+			job.run()
+			_check(job.batches == bank, "Shore changed after reloading")
 			field.level = 7.0
 			job.prepare("meadow", anchor, land, true)
 			job.run()
 			_check(job.batches.is_empty(), "Grass was placed in a lake")
+			_check(job.root_radius_squared == 0.0, "A new page kept the previous tile radius")
+			field.biome = "rocky_highlands"
+			job.prepare("scree", anchor, land, true)
+			job.run()
+			_check(job.batches.is_empty(), "Scree in a lake")
 			field.level = 0.0
+			job.prepare("scree", anchor, land, true)
+			job.run()
+			_check(job.batches.keys() == [Scatter.Form.SCREE] and job.count <= Scatter.LIMIT, "Missing or unbounded scree")
+			field.biome = "grassland"
 			var wall := PackedVector3Array([Vector3.ZERO, frame.x, up])
 			job.prepare("wall", anchor, wall, false)
 			job.run()
 			_check(job.batches.is_empty(), "A vertical riser sprouted grass")
+			# Steep walls receive a thin facing only. The art follows local
+			# gravity on each cube face and never gets a separate collider.
+			var cliff := PackedVector3Array()
+			for x in range(-10, 10):
+				for y in range(-4, 4):
+					var a := frame * Vector3(x, y, 0)
+					var b := a + up
+					cliff.append_array(PackedVector3Array([a, b, b + frame.x, a, b + frame.x, a + frame.x]))
+			job.prepare("slate", [apex[0] * 6371100.0, apex[1] * 6371100.0, apex[2] * 6371100.0], cliff, false)
+			job.run()
+			_check(job.batches.keys() == [Scatter.Form.LEDGE] and job.count <= Scatter.MAX_LEDGES, "Missing or unbounded cliff relief")
+			var ledges: PackedFloat32Array = job.batches.get(Scatter.Form.LEDGE, PackedFloat32Array())
+			for i in range(0, ledges.size(), 20):
+				var root := Vector3(ledges[i + 3], ledges[i + 7], ledges[i + 11])
+				_check(absf(root.dot(frame.z) + 0.035) < 0.001, "Relief detached from the parent wall")
 		for kind: int in Scatter.Form.values():
 			var mesh := Forms.new().build(kind)
 			_check(mesh.get_surface_count() == 1 and mesh.get_aabb().size.length() > 0.2, "Empty verge silhouette")
 			_check(mesh.surface_get_array_len(0) < 720, "Form exceeds the small detail budget")
+			if kind == Scatter.Form.LEDGE:
+				_check(mesh.surface_get_array_index_len(0) <= 120, "Cliff panel exceeds forty triangles")
+				var marker: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+				_check(marker[0].y == 1.0, "Cliff panels move in wind")
+			if kind in [Scatter.Form.WINDFALL, Scatter.Form.SCREE]:
+				var marker: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+				_check(marker.size() == mesh.surface_get_array_len(0) and marker[0].y == 1.0, "Debris bends with grass")
+				_check(mesh.get_aabb().position.y <= 0.0 and mesh.get_aabb().end.y < 0.32, "Debris left the ground")
+			if kind in [Scatter.Form.GRASS, Scatter.Form.COPSE]:
+				var bounds := mesh.get_aabb()
+				var limit := 0.34 if kind == Scatter.Form.GRASS else 0.92
+				_check(bounds.position.y <= 0.0 and bounds.end.y < limit, "Ground cover is floating or too tall")
+				var data := mesh.surface_get_arrays(0)
+				var levels := {}
+				for v: Vector3 in data[Mesh.ARRAY_VERTEX]:
+					if v.y > 0.0: levels[roundi(v.y * 100)] = true
+				_check(levels.size() >= 4 and mesh.surface_get_array_index_len(0) > 0, "Missing stepped, indexed ground cover")
+		_check(Scatter.form_for("forest", 0.84, 0.1) == Scatter.Form.COPSE, "No understorey in a forest drift")
+		_check(Scatter.form_for("grassland", 0.24, 0.1) == Scatter.Form.GRASS, "Tall cover leaked onto the open meadow")
+		_check(Scatter.form_for("coast", 0.84, 0.1) != Scatter.Form.COPSE, "Shrubs displaced the reeds")
 		for biome: String in ["snow", "rocky_highlands", "ocean", "desert"]:
 			_check(Scatter.form_for(biome, 0.7, 0.2) == -1, "Temperate meadow leaked onto " + biome)
+		_check(Scatter.form_for("forest", 0.3, 0.97) == Scatter.Form.WINDFALL, "Missing fallen branches")
 		_check(Scatter.form_for("forest",0.15,0.07) == Scatter.Form.FUNGI, "Forest floor lost its fungi")
 		_check(Scatter.form_for("savanna",0.44,0.99) == Scatter.Form.OATS, "Dry grass lost its seed heads")
 		_check(Verge.flight_activity({"precipitation": 0.8}) == 0.0 and Verge.flight_activity({"wind_mps": 17.0}) == 0.0, "Visitors fly during storms")
 		_check(Verge.flight_activity({"atmosphere_present": false}) == 0.0 and Verge.flight_activity({"wind_mps": 3.0}) == 1.0, "Invalid visitor climate")
 		_window()
+		_moving_window()
 		_marks()
 		return failures
 
@@ -214,11 +281,52 @@ class VergeChecks extends RefCounted:
 		layer._wanted["close"] = true
 		layer._wanted["border"] = true
 		priorities["close"] = 4.0
-		priorities["border"] = 470.0
+		priorities["border"] = pow(Verge.MAX_PAGES - 2, 2.0) - 14.0
 		layer._trim(priorities)
 		_check(layer._wanted.size() == Verge.MAX_PAGES and layer._wanted.has("close"), "A distant tile blocked the player")
-		_check(not layer._wanted.has("border") and layer._wanted.has("22"), "Boundary hysteresis failed")
+		_check(not layer._wanted.has("border") and layer._wanted.has(str(Verge.MAX_PAGES - 2)), "Boundary hysteresis failed")
 		layer.free()
+
+	func _moving_window() -> void:
+		var layer := Verge.new()
+		var cover := preload("res://world/surface/surface_terrain.gd").new()
+		Engine.get_main_loop().root.add_child(cover)
+		layer._terrain = cover
+		for x in [0, 89, 92, 103, 570]:
+			var patch := Node3D.new()
+			cover.add_child(patch)
+			patch.position.x = x
+			cover.leaves[str(x)] = {"id":str(x), "node":patch, "collision_faces":[]}
+		for x in [0, 3, 10, 14, 510, 0]:
+			layer._last.x = x
+			layer._focus()
+			for id: String in cover.leaves:
+				_check(layer._wanted.has(id) == (absi(int(id) - x) <= Verge.RADIUS), "Meadow shortlist changed the visible radius")
+		var replacement := Node3D.new()
+		cover.add_child(replacement)
+		cover.leaves["570"].node = replacement
+		cover.updates += 1
+		layer._focus()
+		_check(layer._wanted.get("570") == replacement, "A new cover inherited the previous meadow shortlist")
+		# A stitch change must retain the old visible holder and shader slot,
+		# then release both if the observer leaves before the replacement.
+		var old_root := Node3D.new()
+		cover.add_child(old_root)
+		layer._slots.resize(Verge.MAX_PAGES)
+		layer._slots[7] = 1.0
+		layer._pages["0"] = {"tile":cover.leaves["0"].node, "root":old_root, "anchor":[0.0,0.0,0.0], "slot":7}
+		var stitched := Node3D.new()
+		cover.add_child(stitched)
+		cover.leaves["0"].node = stitched
+		cover.leaves["0"].anchor = [0.0,0.0,0.0]
+		cover.updates += 1
+		layer._focus()
+		_check(layer._restitch.has("0") and not old_root.is_queued_for_deletion() and layer._slots[7] == 1.0, "Restitch exposed an empty meadow")
+		layer._last.x = 900
+		layer._focus()
+		_check(layer._restitch.is_empty() and layer._pages.is_empty() and old_root.is_queued_for_deletion() and layer._slots[7] == 0.0, "Retired meadow leaked a replacement slot")
+		layer.free()
+		cover.free()
 
 	func _marks() -> void:
 		var actor := CharacterBody3D.new()

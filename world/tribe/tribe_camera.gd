@@ -206,11 +206,11 @@ func update_camera() -> void:
 		for step in range(1, 6):
 			var fraction: float = float(step) / 6.0
 			var sample_point: Vector3 = aim.lerp(eye, fraction)
-			var sample: Dictionary = Space.sample(controller, sample_point)
+			var sample: Dictionary = Space.environment(controller, sample_point)
 			var minimum: float = maxf(float(sample.height), float(sample.water_level)) + 1.2
 			if float(sample.altitude) < minimum:
 				eye += Space.up(controller, eye) * ((minimum - float(sample.altitude)) / fraction)
-	var clearance: Dictionary = Space.sample(controller, eye)
+	var clearance: Dictionary = Space.environment(controller, eye)
 	var required: float = maxf(float(clearance.height), float(clearance.water_level)) + 2.0
 	if float(clearance.altitude) < required:
 		eye += Space.up(controller, eye) * (required - float(clearance.altitude))
@@ -222,7 +222,7 @@ func update_camera() -> void:
 			eye = hit.position - (eye - aim).normalized() * 0.5
 			# Shortening the orbit can lower the eye again after its first ground
 			# check. Preserve the same 2 m clearance at the actual stopped eye.
-			clearance = Space.sample(controller, eye)
+			clearance = Space.environment(controller, eye)
 			required = maxf(float(clearance.height), float(clearance.water_level)) + 2.0
 			if float(clearance.altitude) < required:
 				eye += Space.up(controller, eye) * (required - float(clearance.altitude))
@@ -276,7 +276,7 @@ func _clear_near_plane(camera: Camera3D, aim: Vector3, up: Vector3) -> void:
 		for x: float in [0.0, 0.5, 1.0]:
 			for y: float in [0.0, 0.5, 1.0]:
 				var origin: Vector3 = camera.project_position(Vector2(size.x * x, size.y * y), camera.near)
-				var sample: Dictionary = Space.sample(controller, origin)
+				var sample: Dictionary = Space.environment(controller, origin)
 				deficit = maxf(deficit, maxf(float(sample.height), float(sample.water_level)) + 1.0 - float(sample.altitude))
 		if deficit <= 0.0: return
 		camera.global_position += Space.up(controller, camera.global_position) * (deficit + 0.5)

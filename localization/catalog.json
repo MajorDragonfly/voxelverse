@@ -2539,8 +2539,8 @@
     },
     {
       "key": "PATH_FUTURE",
-      "de": "SPÄTERE ZEITALTER · VORSCHAU",
-      "en": "FUTURE ERAS · PREVIEW"
+      "de": "ZEITALTER & FORSCHUNG",
+      "en": "AGES & RESEARCH"
     },
     {
       "key": "PATH_CURRENT",
@@ -2614,8 +2614,8 @@
     },
     {
       "key": "PATH_MEDIEVAL_NAME",
-      "de": "Mittelalter",
-      "en": "Medieval era"
+      "de": "Antike / Mittelalter",
+      "en": "Antiquity / Middle Ages"
     },
     {
       "key": "PATH_MEDIEVAL_CONTROL",
@@ -2624,8 +2624,8 @@
     },
     {
       "key": "PATH_MEDIEVAL_DETAIL",
-      "de": "Voraussetzungen sind sichtbar; der Spielablauf und die sichere Übergabe werden noch entwickelt.",
-      "en": "Requirements are visible; the playable loop and safe transition are still in development."
+      "de": "Entwickle den Wohnbau im Dorf und gründe eine zweite Siedlung. Das Lagerbuch öffnet den Weg zu Bergbau und Windkraft.",
+      "en": "Develop housing in the village and found a second settlement. The storage ledger opens up mining and wind power."
     },
     {
       "key": "PATH_MODERN_NAME",
@@ -2639,8 +2639,8 @@
     },
     {
       "key": "PATH_MODERN_DETAIL",
-      "de": "Diese Epoche ist eine Vorschau und noch nicht spielbar.",
-      "en": "This era is a preview and is not yet playable."
+      "de": "Verbinde deine Siedlungen, fertige Metallwerkzeuge und schließe den Marktpakt. Beim Aufstieg wählst du einen Schwerpunkt für alle Siedlungen.",
+      "en": "Connect your settlements, make metal tools and sign the market pact. Pick one specialization for all settlements as you advance."
     },
     {
       "key": "PATH_SPACE_NAME",
@@ -2849,8 +2849,8 @@
     },
     {
       "key": "PATH_REQUIREMENT_MODERN_INSTITUTIONS",
-      "de": "Regionaler Vertrag oder Verteidigungsziel",
-      "en": "Regional treaty or defense goal"
+      "de": "Marktpakt mit dem Uferbund abschließen",
+      "en": "Sign the market pact with the River Union"
     },
     {
       "key": "PATH_REQUIREMENT_MODERN_RUNTIME",
@@ -3129,8 +3129,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION",
-      "de": "Befreunden wird um 15 % wirksamer.",
-      "en": "Befriending becomes 15 % more effective."
+      "de": "Tiere antworten beim Anfreunden 15 % schneller. Mit Umschalt + H lädst du einen Freund zum Streifzug ein.",
+      "en": "Animals respond 15% faster when making friends. Use Shift + H to invite a friend to explore with you."
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME",
@@ -3139,8 +3139,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_DESCRIPTION",
-      "de": "Unterstützung verbündeter Kreaturen wird um 15 % wirksamer.",
-      "en": "Supporting allied creatures becomes 15 % more effective."
+      "de": "Wenn du einen verletzten Freund mit H versorgst, heilst du 15 % mehr für dieselbe Menge Futter.",
+      "en": "When helping an injured friend with H you heal 15% more for the same amount of food."
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_NAME",
@@ -3149,8 +3149,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_DESCRIPTION",
-      "de": "Ab der Stammesphase: 10 % bessere Gruppenkoordination.",
-      "en": "From the tribal phase: 10 % better group coordination."
+      "de": "Freunden helfen kostet 9 statt 12 Sättigung. Später arbeitet dein Stamm 10 % besser zusammen.",
+      "en": "Helping friends costs 9 food instead of 12. Later your tribe works together 10% more efficiently."
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_NAME",
@@ -3159,8 +3159,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_DESCRIPTION",
-      "de": "Angriffe werden um 10 % wirksamer.",
-      "en": "Attacks become 10 % more effective."
+      "de": "Deine Bisse verursachen 10 % mehr Schaden.",
+      "en": "Your bites deal 10% more damage."
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_ENDURANCE_NAME",
@@ -3179,8 +3179,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_DESCRIPTION",
-      "de": "Ab der Stammesphase: 10 % bessere gemeinsame Verteidigung.",
-      "en": "From the tribal phase: 10 % better shared defence."
+      "de": "Tierbisse richten bei dir 10 % weniger Schaden an. Du vererbst deinem Stamm 10 % Gruppenverteidigung.",
+      "en": "You take 10% less damage from animal bites and pass on 10% group defence to your tribe."
     },
     {
       "key": "SKILLS_NODE_TRIBE_SOCIAL_TEAMWORK_NAME",
@@ -3349,33 +3349,33 @@
     },
     {
       "key": "SKILLS_PHASE_3_NAME",
-      "de": "Neuzeit / Weltmacht",
-      "en": "Modern age / World power"
+      "de": "Neuzeit",
+      "en": "Modern era"
     },
     {
       "key": "SKILLS_PHASE_3_SCOPE",
-      "de": "Staat und internationaler Konflikt",
-      "en": "State and international conflict"
+      "de": "Industrie und regionale Zusammenarbeit",
+      "en": "Industry and regional cooperation"
     },
     {
       "key": "SKILLS_PHASE_3_CONTROL",
-      "de": "Du führst einen Staat und lenkst Wirtschaft, Diplomatie und Verteidigung.",
-      "en": "You lead a state and direct its economy, diplomacy and defence."
+      "de": "Du spezialisierst die Betriebe deiner Siedlungen.",
+      "en": "Choose a specialization for production across your settlements."
     },
     {
       "key": "SKILLS_PHASE_3_LOOP_0",
-      "de": "Industrie entwickeln",
-      "en": "Develop industry"
+      "de": "Erz fördern",
+      "en": "Extract ore"
     },
     {
       "key": "SKILLS_PHASE_3_LOOP_1",
-      "de": "Internationale Beziehungen gestalten",
-      "en": "Shape international relations"
+      "de": "Mit Windkraft schmelzen",
+      "en": "Smelt with wind power"
     },
     {
       "key": "SKILLS_PHASE_3_LOOP_2",
-      "de": "Den Schritt ins All vorbereiten",
-      "en": "Prepare the journey into space"
+      "de": "Metallwerkzeuge verteilen",
+      "en": "Distribute metal tools"
     },
     {
       "key": "SKILLS_PHASE_3_SOCIAL",
@@ -3389,8 +3389,8 @@
     },
     {
       "key": "SKILLS_PHASE_3_NEXT",
-      "de": "Wirtschaftsverbünde und strategische Logistik für die Weltraumphase vorbereiten.",
-      "en": "Prepare economic alliances and strategic logistics for the space phase."
+      "de": "Versorge deine Siedlungen und vertiefe den Handel mit dem Uferbund. Der Weg ins All ist noch gesperrt.",
+      "en": "Supply your settlements and expand trade with the River League. Space travel is still locked."
     },
     {
       "key": "SKILLS_PHASE_4_NAME",
@@ -4369,8 +4369,8 @@
     },
     {
       "key": "HUD_BEHAVIOR",
-      "de": "Sozial {social} · Aggressiv {aggression}",
-      "en": "Social {social} · Aggression {aggression}"
+      "de": "Sozial {social} · Aggressiv {aggression} · Erkundung {exploration}",
+      "en": "Social {social} · Aggressive {aggression} · Exploration {exploration}"
     },
     {
       "key": "HUD_MAP",
@@ -4564,13 +4564,13 @@
     },
     {
       "key": "EDITOR_TITLE",
-      "de": "VOXELVERSE  /  KREATUREN",
-      "en": "VOXELVERSE  /  CREATURES"
+      "de": "Kreaturenwerkstatt",
+      "en": "Creature workshop"
     },
     {
       "key": "EDITOR_WELCOME",
-      "de": "Deine Kreatur. Deine Form.",
-      "en": "Your creature. Your shape."
+      "de": "Rechte Maustaste zum Drehen   ·   Alt + Mausrad zum Zoomen   ·   Strg + Mausrad für die Körperlänge",
+      "en": "Right drag to orbit   ·   Alt + wheel to zoom   ·   Ctrl + wheel for body length"
     },
     {
       "key": "EDITOR_TAB_BODY",
@@ -4609,8 +4609,8 @@
     },
     {
       "key": "EDITOR_PALETTE_PAINT",
-      "de": "FARBE & MUSTER",
-      "en": "COLOR & PATTERN"
+      "de": "FELL & MUSTER",
+      "en": "COAT & PATTERN"
     },
     {
       "key": "EDITOR_PALETTE_TEST",
@@ -4784,8 +4784,8 @@
     },
     {
       "key": "EDITOR_SKIN_TYPE",
-      "de": "Hauttyp · nur Oberfläche",
-      "en": "Skin type · surface only"
+      "de": "Oberfläche",
+      "en": "Surface"
     },
     {
       "key": "EDITOR_SKIN_STRENGTH",
@@ -4883,6 +4883,41 @@
       "en": "Run"
     },
     {
+      "key": "EDITOR_FRONT_VIEW",
+      "de": "Vorne  1",
+      "en": "Front  1"
+    },
+    {
+      "key": "EDITOR_SIDE_VIEW",
+      "de": "Seite  2",
+      "en": "Side  2"
+    },
+    {
+      "key": "EDITOR_ANGLE_VIEW",
+      "de": "Schräg  3",
+      "en": "Angle  3"
+    },
+    {
+      "key": "EDITOR_ONLY_AVAILABLE",
+      "de": "Nur verfügbare Teile",
+      "en": "Available parts only"
+    },
+    {
+      "key": "EDITOR_NO_AVAILABLE",
+      "de": "In dieser Gruppe hast du noch keine Teile entdeckt.",
+      "en": "You haven’t discovered any parts in this group yet."
+    },
+    {
+      "key": "EDITOR_PRESET_COMPANION",
+      "de": "Begleiter",
+      "en": "Companion"
+    },
+    {
+      "key": "EDITOR_PRESET_RUNNER",
+      "de": "Sprinter",
+      "en": "Sprinter"
+    },
+    {
       "key": "EDITOR_PRESET_UPRIGHT",
       "de": "Aufrecht",
       "en": "Upright"
@@ -4939,18 +4974,18 @@
     },
     {
       "key": "EDITOR_CAPTION_BODY",
-      "de": "Ziehen, strecken, formen.",
-      "en": "Drag, stretch, shape."
+      "de": "Körper oder Punkt ziehen   ·   Esc zum Abbrechen",
+      "en": "Drag the body or a point   ·   Esc to cancel"
     },
     {
       "key": "EDITOR_CAPTION_PARTS",
-      "de": "Was soll deine Kreatur können?",
-      "en": "What should your creature do?"
+      "de": "Teil anklicken und ziehen   ·   Esc zum Abbrechen",
+      "en": "Select and drag a part   ·   Esc to cancel"
     },
     {
       "key": "EDITOR_CAPTION_PAINT",
-      "de": "Gib ihr einen eigenen Charakter.",
-      "en": "Give it its own character."
+      "de": "Wähle eine Palette oder mische die fünf Farben selbst.",
+      "en": "Pick a palette or mix the five colors yourself."
     },
     {
       "key": "EDITOR_CAPTION_TEST",
@@ -5054,13 +5089,13 @@
     },
     {
       "key": "EDITOR_HELP_BODY",
-      "de": "Punkt ziehen: Körper formen.\nMausrad: Stelle dicker / dünner.\nStrg + Mausrad: Körperlänge.",
-      "en": "Drag a point: shape the body.\nWheel: thicker / thinner.\nCtrl + wheel: body length."
+      "de": "Körper ziehen, mit dem Mausrad formen. Umschalt für Feinarbeit.",
+      "en": "Drag the body to shape it. Wheel to resize. Hold Shift for finer edits."
     },
     {
       "key": "EDITOR_HELP_PARTS",
-      "de": "Teile auf den Körper ziehen.\nMausrad: Größe · Alt + Ziehen: drehen.\nRechts ziehen: Ansicht drehen.",
-      "en": "Drag parts onto the body.\nWheel: size · Alt + drag: rotate.\nRight drag: orbit the view."
+      "de": "Teil auf den Körper ziehen. Mausrad für die Größe, Alt + Ziehen zum Drehen.",
+      "en": "Drag a part onto the body. Wheel to resize, Alt + drag to rotate."
     },
     {
       "key": "EDITOR_HELP_PAINT",
@@ -5079,8 +5114,8 @@
     },
     {
       "key": "EDITOR_HELP_SKIN",
-      "de": "Hauttyp, Muster und fünf Farben kombinieren. Hauttypen ändern nur die Oberfläche.",
-      "en": "Combine skin type, pattern and five colors. Skin types affect only the surface."
+      "de": "Wähle die Oberfläche und das Muster.",
+      "en": "Choose the surface and pattern."
     },
     {
       "key": "EDITOR_CATEGORY_BODY",
@@ -10068,6 +10103,16 @@
       "en": "Resting"
     },
     {
+      "key": "WILDLIFE_STATE_WATCH",
+      "de": "Horcht auf · kurz stillhalten",
+      "en": "Alert · hold still briefly"
+    },
+    {
+      "key": "WILDLIFE_STATE_APPROACH",
+      "de": "Ruhig · jetzt annähern",
+      "en": "Calm · approach now"
+    },
+    {
       "key": "WILDLIFE_STATE_HERD",
       "de": "Sucht Anschluss",
       "en": "Seeking the herd"
@@ -11944,8 +11989,8 @@
     },
     {
       "key": "APPEARANCE_TITLE",
-      "de": "Farben & Haut",
-      "en": "Colors & skin"
+      "de": "FARBEN",
+      "en": "Colors"
     },
     {
       "key": "APPEARANCE_COSMETIC",
@@ -11959,8 +12004,8 @@
     },
     {
       "key": "APPEARANCE_APPLY_PALETTE",
-      "de": "Diese fünf Farben übernehmen",
-      "en": "Apply these five colors"
+      "de": "Palette übernehmen",
+      "en": "Apply palette"
     },
     {
       "key": "APPEARANCE_CUSTOM",
@@ -12614,8 +12659,8 @@
     },
     {
       "key": "BEDITOR_SUBTITLE",
-      "de": "Eigene Architektur entwerfen · Gebäudeeditor ab der Mittelalterphase",
-      "en": "Design your own architecture · Building editor from the medieval age"
+      "de": "Ziehen zum Verschieben   ·   Umschalt + Ziehen für die Höhe   ·   F zentriert die Ansicht",
+      "en": "Drag to move   ·   Shift + drag for height   ·   F centers the view"
     },
     {
       "key": "BEDITOR_NAME",
@@ -12654,8 +12699,8 @@
     },
     {
       "key": "BEDITOR_SELECT_HINT",
-      "de": "Wähle ein Bauteil aus der Liste.",
-      "en": "Choose a part from the list."
+      "de": "Wähle ein Bauteil im Modell oder in der Liste.",
+      "en": "Pick a part in the model or the list."
     },
     {
       "key": "BEDITOR_POSITION",
@@ -12739,13 +12784,13 @@
     },
     {
       "key": "BEDITOR_SAVE",
-      "de": "Entwurf speichern",
-      "en": "Save design"
+      "de": "Gebäude speichern",
+      "en": "Save building"
     },
     {
       "key": "BEDITOR_NEW",
-      "de": "Neuer Entwurf",
-      "en": "New design"
+      "de": "Leer starten",
+      "en": "Start empty"
     },
     {
       "key": "BEDITOR_AUTOSAVE",
@@ -12893,34 +12938,549 @@
       "en": "Change building type"
     },
     {
+      "key": "BUILDING_TEMPLATE_ROSE",
+      "de": "Rosenkate",
+      "en": "Rose cottage"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_ROSE_DETAIL",
+      "de": "Blumenkästen unter den Fenstern und ein rotes Ziegeldach.",
+      "en": "Window boxes beneath a red tiled roof."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LOFT",
+      "de": "Giebelhaus",
+      "en": "Gable house"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LOFT_DETAIL",
+      "de": "Zwei Geschosse mit Fachwerk und einem Holzbalkon.",
+      "en": "Two floors with timber framing and a wooden balcony."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SALT",
+      "de": "Salzspeicher",
+      "en": "Salt warehouse"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SALT_DETAIL",
+      "de": "Breites Ladetor und Kisten unter einem Schieferdach.",
+      "en": "Wide loading bay and crates under a slate roof."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GRAIN",
+      "de": "Kornspeicher",
+      "en": "Granary"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GRAIN_DETAIL",
+      "de": "Schmaler Speicher mit Ladeluke im Obergeschoss.",
+      "en": "A slim storehouse with an upper loading bay."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_JOINER",
+      "de": "Tischlerei",
+      "en": "Joinery"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_JOINER_DETAIL",
+      "de": "Eine offene Werkbank unter einer gestreiften Markise.",
+      "en": "An open workbench beneath a striped awning."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_POTTER",
+      "de": "Töpferei",
+      "en": "Pottery"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_POTTER_DETAIL",
+      "de": "Brennofen im Hof und eine überdachte Arbeitsfläche.",
+      "en": "A yard kiln and a sheltered work surface."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_ALDER",
+      "de": "Rat der Auen",
+      "en": "Lowland council"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_ALDER_DETAIL",
+      "de": "Säulenhalle mit Kuppel und den Farben des Ortes.",
+      "en": "A colonnaded hall with a dome and town banners."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GUILD",
+      "de": "Gildenhaus",
+      "en": "Guildhall"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GUILD_DETAIL",
+      "de": "Ein steinerner Balkon über dem Eingangsbogen.",
+      "en": "A stone balcony over the entrance arch."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_BEACON",
+      "de": "Hochwacht",
+      "en": "Hill watch"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_BEACON_DETAIL",
+      "de": "Aussichtsplattform mit Spitzdach und Laternen.",
+      "en": "A lookout with a pointed roof and lanterns."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GATEHOUSE",
+      "de": "Torwache",
+      "en": "Gate lodge"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_GATEHOUSE_DETAIL",
+      "de": "Zwei Türme flankieren einen niedrigen Torbogen.",
+      "en": "Twin towers flank a low gateway."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_WHARF",
+      "de": "Lotsenhaus",
+      "en": "Pilots’ house"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_WHARF_DETAIL",
+      "de": "Ein kurzer Steg führt zur Tür unter dem Dachgiebel.",
+      "en": "A short jetty leads to the gabled entrance."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LIGHT",
+      "de": "Leuchtstation",
+      "en": "Light station"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_LIGHT_DETAIL",
+      "de": "Hoher Signalturm mit eigenem Bootssteg.",
+      "en": "A tall signal tower with its own landing stage."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SPICE",
+      "de": "Gewürzmarkt",
+      "en": "Spice market"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_SPICE_DETAIL",
+      "de": "Zwei bunte Verkaufsstände unter einem gemeinsamen Dach.",
+      "en": "Two colorful stalls share a single roof."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_CLOTH",
+      "de": "Tuchbörse",
+      "en": "Cloth exchange"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_CLOTH_DETAIL",
+      "de": "Arkaden und ein begrüntes Dach über dem Markt.",
+      "en": "Arcades and a rooftop garden above the market."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_EMBER",
+      "de": "Gluthof",
+      "en": "Ember yard"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_EMBER_DETAIL",
+      "de": "Offene Esse, Werkbank und ein gemauerter Schornstein.",
+      "en": "An open hearth, workbench and brick chimney."
+    },
+    {
+      "key": "BUILDING_TEMPLATE_COPPER",
+      "de": "Kupferhof",
+      "en": "Copper court"
+    },
+    {
+      "key": "BUILDING_TEMPLATE_COPPER_DETAIL",
+      "de": "Zwei Essen, hohe Schornsteine und ein Vordach aus Holz.",
+      "en": "Twin hearths, tall chimneys and a timber canopy."
+    },
+    {
+      "key": "BEDITOR_PART_SUPPORT_PIER_NAME",
+      "de": "Anlegesteg",
+      "en": "Landing stage"
+    },
+    {
+      "key": "BEDITOR_PART_SUPPORT_PIER_DESCRIPTION",
+      "de": "Planken, Poller und Pfosten für den Zugang vom Wasser.",
+      "en": "A planked walkway with mooring posts."
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_WORKBENCH_NAME",
+      "de": "Werkbank",
+      "en": "Workbench"
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_WORKBENCH_DESCRIPTION",
+      "de": "Bohlenplatte mit Ablage und kleinen Werkzeugen.",
+      "en": "Plank worktop with a shelf and tools."
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_HEARTH_NAME",
+      "de": "Schmiedefeuer",
+      "en": "Forge hearth"
+    },
+    {
+      "key": "BEDITOR_PART_UTILITY_HEARTH_DESCRIPTION",
+      "de": "Glühende Kohlen in einem gemauerten Herd.",
+      "en": "Banked coals inside a brick hearth."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_LANTERN_NAME",
+      "de": "Wandlaterne",
+      "en": "Wall lantern"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_LANTERN_DESCRIPTION",
+      "de": "Warmes Glas an einem eisernen Wandarm.",
+      "en": "Amber glass on an iron bracket."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_PLANTER_NAME",
+      "de": "Blumenkasten",
+      "en": "Flower box"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_PLANTER_DESCRIPTION",
+      "de": "Ein Holzkasten mit Blattwerk und Blüten.",
+      "en": "A timber trough with foliage and flowers."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_CRATE_NAME",
+      "de": "Frachtkiste",
+      "en": "Cargo crate"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_CRATE_DESCRIPTION",
+      "de": "Holzkiste mit zwei dunklen Eisenbändern.",
+      "en": "Timber crate held by two iron bands."
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_FRAME_NAME",
+      "de": "Fachwerk",
+      "en": "Timber framing"
+    },
+    {
+      "key": "BEDITOR_PART_DECOR_FRAME_DESCRIPTION",
+      "de": "Dunkle Eckbalken und Gesims für eine ganze Fassade.",
+      "en": "Dark corner beams and a cornice for one facade."
+    },
+    {
+      "key": "BEDITOR_TYPE_MARKET",
+      "de": "Markthalle",
+      "en": "Market hall"
+    },
+    {
+      "key": "BEDITOR_TYPE_SMITHY",
+      "de": "Schmiede",
+      "en": "Smithy"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_BODY",
+      "de": "Baukörper",
+      "en": "Structure"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_DOOR",
+      "de": "Haustür",
+      "en": "Entrance door"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_DELIVERY",
+      "de": "Tor oder Tür",
+      "en": "Gate or door"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_ENTRANCE",
+      "de": "Tür oder Tor",
+      "en": "Door or gate"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_WORK",
+      "de": "Werkbank oder Schornstein",
+      "en": "Bench or chimney"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_LANDING",
+      "de": "Steg oder Tür",
+      "en": "Pier or door"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_STALL",
+      "de": "Markise oder Schild",
+      "en": "Awning or sign"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_CHIMNEY",
+      "de": "Schornstein",
+      "en": "Chimney"
+    },
+    {
+      "key": "BEDITOR_REQUIRE_TOWER",
+      "de": "Turm",
+      "en": "Tower"
+    },
+    {
+      "key": "BEDITOR_STUDIO",
+      "de": "Bauvorlagen",
+      "en": "Building plans"
+    },
+    {
+      "key": "BEDITOR_BLOCKS",
+      "de": "Einzelblöcke",
+      "en": "Individual blocks"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_DONE",
+      "de": "Zurück zu Bauteilen",
+      "en": "Back to parts"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_HELP",
+      "de": "Links setzen   ·   Rechts Block entfernen   ·   Esc beendet den Blockbau",
+      "en": "Left click to place   ·   Right click to remove a block   ·   Esc exits block mode"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_TIP",
+      "de": "Setze Blöcke auf den Boden oder direkt an eine Fläche.",
+      "en": "Place blocks on the ground or against a face."
+    },
+    {
+      "key": "BEDITOR_BLOCKS_MATERIAL",
+      "de": "Baustoff wählen",
+      "en": "Choose material"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_SIZE",
+      "de": "Kantenlänge",
+      "en": "Block size"
+    },
+    {
+      "key": "BEDITOR_BLOCKS_HERE",
+      "de": "Hier steht schon ein Block.",
+      "en": "A block is already here."
+    },
+    {
+      "key": "BEDITOR_BLOCKS_ONLY",
+      "de": "Nur Einzelblöcke lassen sich so entfernen.",
+      "en": "Only individual blocks can be removed this way."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_TIMBER_NAME",
+      "de": "Eiche",
+      "en": "Oak"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_TIMBER_DESCRIPTION",
+      "de": "Einzelblock aus Eiche.",
+      "en": "Single oak block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_PLASTER_NAME",
+      "de": "Putz",
+      "en": "Plaster"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_PLASTER_DESCRIPTION",
+      "de": "Einzelblock aus Putz.",
+      "en": "Single plaster block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SLATE_NAME",
+      "de": "Schiefer",
+      "en": "Slate"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SLATE_DESCRIPTION",
+      "de": "Einzelblock aus Schiefer.",
+      "en": "Single slate block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BRICK_NAME",
+      "de": "Ziegel",
+      "en": "Brick"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BRICK_DESCRIPTION",
+      "de": "Einzelblock aus Ziegel.",
+      "en": "Single brick block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SANDSTONE_NAME",
+      "de": "Sandstein",
+      "en": "Sandstone"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_SANDSTONE_DESCRIPTION",
+      "de": "Einzelblock aus Sandstein.",
+      "en": "Single sandstone block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_GLASS_NAME",
+      "de": "Glas",
+      "en": "Glass"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_GLASS_DESCRIPTION",
+      "de": "Einzelblock aus Glas.",
+      "en": "Single glass block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_MOSS_NAME",
+      "de": "Moos",
+      "en": "Moss"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_MOSS_DESCRIPTION",
+      "de": "Einzelblock aus Moos.",
+      "en": "Single moss block."
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BASALT_NAME",
+      "de": "Basalt",
+      "en": "Basalt"
+    },
+    {
+      "key": "BEDITOR_PART_BLOCK_BASALT_DESCRIPTION",
+      "de": "Einzelblock aus Basalt.",
+      "en": "Single basalt block."
+    },
+    {
+      "key": "BEDITOR_STUDIO_HEADER",
+      "de": "VOXELVERSE · BAUVORLAGEN",
+      "en": "VOXELVERSE · BUILDING PLANS"
+    },
+    {
+      "key": "BEDITOR_STUDIO_HINT",
+      "de": "Wähle einen Gebäudetyp und sieh dir beide Entwürfe von allen Seiten an.",
+      "en": "Choose a building type and inspect either design from every angle."
+    },
+    {
+      "key": "BEDITOR_STUDIO_NAME",
+      "de": "{type} · {id}",
+      "en": "{type} · {id}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_USE",
+      "de": "Vorlage bearbeiten",
+      "en": "Edit this plan"
+    },
+    {
+      "key": "BEDITOR_STUDIO_BACK",
+      "de": "Zum Entwurf",
+      "en": "Back to design"
+    },
+    {
+      "key": "BEDITOR_STUDIO_KIND",
+      "de": "GEBÄUDETYP",
+      "en": "BUILDING TYPE"
+    },
+    {
+      "key": "BEDITOR_STUDIO_VARIANTS",
+      "de": "VORLAGEN",
+      "en": "PLANS"
+    },
+    {
+      "key": "BEDITOR_STUDIO_METRICS",
+      "de": "{count} Bauteile   ·   Kosten {cost}",
+      "en": "{count} parts   ·   Cost {cost}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_REQUIREMENTS",
+      "de": "MINDESTANFORDERUNGEN",
+      "en": "REQUIREMENTS"
+    },
+    {
+      "key": "BEDITOR_STUDIO_VIEW",
+      "de": "Ziehen zum Drehen   ·   Mausrad zum Zoomen",
+      "en": "Drag to rotate   ·   Scroll to zoom"
+    },
+    {
+      "key": "BEDITOR_STUDIO_ADDED",
+      "de": "Eigene Kopie erstellt. Du kannst jedes Teil verändern.",
+      "en": "Your own copy is ready. You can change any part."
+    },
+    {
+      "key": "BEDITOR_STUDIO_PROGRESS",
+      "de": "Pflichtteile   {count} / {total}",
+      "en": "Required parts   {count} / {total}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_READY",
+      "de": "Alle Pflichtteile vorhanden",
+      "en": "All requirements met"
+    },
+    {
+      "key": "BEDITOR_STUDIO_MISSING",
+      "de": "Noch offen · {items}",
+      "en": "Still needed · {items}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_ADD",
+      "de": "{name} einsetzen",
+      "en": "Add {name}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_SELECT",
+      "de": "{name} auswählen",
+      "en": "Select {name}"
+    },
+    {
+      "key": "BEDITOR_STUDIO_START",
+      "de": "Klicke auf ein fehlendes Pflichtteil oder wähle links ein Bauteil aus.",
+      "en": "Click a missing requirement or choose a part on the left."
+    },
+    {
+      "key": "BEDITOR_STUDIO_FIT",
+      "de": "Ansicht zentrieren",
+      "en": "Frame design"
+    },
+    {
+      "key": "BEDITOR_STUDIO_SAVE_AS",
+      "de": "Dieser Name gehört zu einem anderen Gebäude. Wähle einen neuen Namen.",
+      "en": "Another building uses this name. Choose a different name."
+    },
+    {
+      "key": "BEDITOR_STUDIO_DRAFT",
+      "de": "Dein Zwischenstand bleibt auch ohne alle Pflichtteile erhalten.",
+      "en": "You can keep a draft even with missing parts."
+    },
+    {
+      "key": "BEDITOR_STUDIO_EDIT_HINT",
+      "de": "Bauteil anklicken   ·   Mittlere Maustaste zum Drehen   ·   Mausrad zum Zoomen",
+      "en": "Click a part   ·   Middle mouse to rotate   ·   Scroll to zoom"
+    },
+    {
       "key": "BEDITOR_TYPE_RESIDENTIAL",
-      "de": "Wohnen",
-      "en": "Residential"
+      "de": "Wohnhaus",
+      "en": "House"
     },
     {
       "key": "BEDITOR_TYPE_COMMERCIAL",
-      "de": "Handel",
-      "en": "Commercial"
+      "de": "Lagerhaus",
+      "en": "Warehouse"
     },
     {
       "key": "BEDITOR_TYPE_INDUSTRIAL",
-      "de": "Industrie",
-      "en": "Industrial"
+      "de": "Werkstatt",
+      "en": "Workshop"
     },
     {
       "key": "BEDITOR_TYPE_CIVIC",
-      "de": "Öffentlich",
-      "en": "Civic"
+      "de": "Rathaus",
+      "en": "Town hall"
     },
     {
       "key": "BEDITOR_TYPE_MILITARY",
-      "de": "Militär",
-      "en": "Military"
+      "de": "Wachturm",
+      "en": "Watchtower"
     },
     {
       "key": "BEDITOR_TYPE_HARBOR",
-      "de": "Hafen",
-      "en": "Harbor"
+      "de": "Hafenhaus",
+      "en": "Harbor house"
     },
     {
       "key": "BEDITOR_CATEGORY_MASS",
@@ -12939,8 +13499,8 @@
     },
     {
       "key": "BEDITOR_CATEGORY_OPENING",
-      "de": "Türen / Fenster",
-      "en": "Doors / Windows"
+      "de": "Öffnungen",
+      "en": "Openings"
     },
     {
       "key": "BEDITOR_CATEGORY_BALCONY",
@@ -13326,6 +13886,26 @@
       "key": "MINIMAP_PROFILE_PLANET_SURFACE",
       "de": "Planetenoberfläche",
       "en": "Planet surface"
+    },
+    {
+      "key": "VILLAGE_WORLD_TENT",
+      "de": "Zelt · 1 Schlafplatz",
+      "en": "Tent · 1 bed"
+    },
+    {
+      "key": "VILLAGE_WORLD_HUT",
+      "de": "Hütte · 2 Schlafplätze",
+      "en": "Hut · 2 beds"
+    },
+    {
+      "key": "VILLAGE_WORLD_TIMBER",
+      "de": "Fachwerkhaus · 2 Schlafplätze",
+      "en": "Timber house · 2 beds"
+    },
+    {
+      "key": "VILLAGE_WORLD_TOWNHOUSE",
+      "de": "Stadthaus · 2 Schlafplätze",
+      "en": "Townhouse · 2 beds"
     },
     {
       "key": "VILLAGE_WORLD_CENTER",
@@ -14388,6 +14968,81 @@
       "en": "You are already hydrated."
     },
     {
+      "key": "MEAL_UNSUITABLE",
+      "de": "Diese Nahrung verträgst du mit deinem Maul nicht.",
+      "en": "Your mouth cannot digest this food well."
+    },
+    {
+      "key": "MEAL_FULL",
+      "de": "Du bist schon satt.",
+      "en": "Not hungry."
+    },
+    {
+      "key": "MEAL_BERRIES",
+      "de": "Beeren gefressen",
+      "en": "Ate berries"
+    },
+    {
+      "key": "MEAL_NUTRITION",
+      "de": "Gefressen · +%d Sättigung",
+      "en": "Ate food · +%d satiety"
+    },
+    {
+      "key": "MEAL_REMAINDER",
+      "de": "Noch %d Nahrung übrig",
+      "en": "Carcass remaining: %d"
+    },
+    {
+      "key": "MEAL_FINISHED",
+      "de": "Kadaver aufgefressen.",
+      "en": "Carcass consumed."
+    },
+    {
+      "key": "ENCOUNTER_HIT",
+      "de": "Treffer · %d Schaden · %d/%d Leben",
+      "en": "Bite hit · %d damage · %d/%d health"
+    },
+    {
+      "key": "ENCOUNTER_ATTACKED",
+      "de": "Raubtierangriff · −%d Leben",
+      "en": "A predator hit you for %d."
+    },
+    {
+      "key": "ENCOUNTER_VICTORY",
+      "de": "Kreatur besiegt.",
+      "en": "Creature defeated."
+    },
+    {
+      "key": "ENCOUNTER_COMBAT",
+      "de": "Im Kampf",
+      "en": "In combat"
+    },
+    {
+      "key": "ENCOUNTER_DEFEATED",
+      "de": "Besiegt",
+      "en": "Defeated"
+    },
+    {
+      "key": "ENCOUNTER_HEALTH",
+      "de": "%d / %d Leben",
+      "en": "%d / %d health"
+    },
+    {
+      "key": "ENCOUNTER_NO_BITE",
+      "de": "In dieser Phase kannst du nicht beißen.",
+      "en": "Bite is not available in this phase."
+    },
+    {
+      "key": "ENCOUNTER_RANGE",
+      "de": "Keine Kreatur in Beißreichweite.",
+      "en": "No creature in bite range."
+    },
+    {
+      "key": "ENCOUNTER_INVALID",
+      "de": "Du kannst diese Kreatur nicht beißen.",
+      "en": "That creature cannot be bitten."
+    },
+    {
       "key": "DRINK_SUCCESS",
       "de": "Süßwasser getrunken.",
       "en": "Drank fresh water."
@@ -15004,8 +15659,8 @@
     },
     {
       "key": "EPOCH_MEDIEVAL_ENTER",
-      "de": "Mittelalter …",
-      "en": "Medieval age …"
+      "de": "Ins Mittelalter aufsteigen …",
+      "en": "Advance to the medieval age …"
     },
     {
       "key": "EPOCH_MEDIEVAL_ACTIVE",
@@ -15019,8 +15674,8 @@
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM_DETAIL",
-      "de": "Deine Spezies, Bewohner, Siedlungen, Vorräte, Aufträge und Tiere bleiben erhalten. Der Wechsel wird gemeinsam gespeichert. Die Neuzeit bleibt gesperrt.",
-      "en": "Your species, residents, settlements, stock, orders and animals are retained. The transition is saved together. The modern age remains locked."
+      "de": "Du behältst deine Spezies, Bewohner, Siedlungen, Tiere, Vorräte und Aufträge. Im Mittelalter kannst du Wohnbau und Lagertechnik entwickeln. Der Wechsel wird sofort gespeichert.",
+      "en": "Your species, residents, settlements, animals, stock and orders carry over. The medieval age unlocks housing and storage research. Advancing saves the game immediately."
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM",
@@ -15054,8 +15709,8 @@
     },
     {
       "key": "MEDIEVAL_HOUSING_EDITOR",
-      "de": "Wohnhaus entwerfen",
-      "en": "Design residence"
+      "de": "Gebäude entwerfen",
+      "en": "Design buildings"
     },
     {
       "key": "MEDIEVAL_STORAGE_OWNED",
@@ -15246,6 +15901,631 @@
       "key": "FLOW_SAVE_FAILED",
       "de": "Speichern fehlgeschlagen",
       "en": "Save failed"
+    },
+    {
+      "key": "EPOCH_MODERN_ENTER",
+      "de": "In die Neuzeit aufsteigen …",
+      "en": "Advance to the modern age …"
+    },
+    {
+      "key": "EPOCH_MODERN_ACTIVE",
+      "de": "Neuzeit aktiv",
+      "en": "Modern age reached"
+    },
+    {
+      "key": "EPOCH_MODERN_CONFIRM_TITLE",
+      "de": "In die Neuzeit aufsteigen?",
+      "en": "Advance to the modern age?"
+    },
+    {
+      "key": "EPOCH_MODERN_CONFIRM_DETAIL",
+      "de": "Beide Siedlungen, deine Bewohner, Tiere, Vorräte und Aufträge bleiben erhalten. Dein Schwerpunkt gilt dauerhaft für alle eigenen Siedlungen. Mit der Bestätigung speicherst du den Wechsel.",
+      "en": "Both settlements, residents, animals, stock and orders carry over. Your choice is permanent for all your settlements. Confirm to advance and save."
+    },
+    {
+      "key": "EPOCH_MODERN_CONFIRM",
+      "de": "Neuzeit beginnen",
+      "en": "Enter modern age"
+    },
+    {
+      "key": "EPOCH_MODERN_SEQUENCE",
+      "de": "Wechsle zuerst mit deiner ursprünglichen Siedlung ins Mittelalter.",
+      "en": "Advance to the medieval age with your original settlement first."
+    },
+    {
+      "key": "EPOCH_MODERN_RETURN",
+      "de": "Kehre für den Aufstieg zu deinen Siedlungen zurück und warte, bis Dorfwege und Karte bereit sind.",
+      "en": "Return to your settlements and wait for the village paths and map to be ready before advancing."
+    },
+    {
+      "key": "EPOCH_READY",
+      "de": "Aufstieg möglich",
+      "en": "Ready to advance"
+    },
+    {
+      "key": "EPOCH_DEVELOPING",
+      "de": "In Entwicklung",
+      "en": "In progress"
+    },
+    {
+      "key": "EPOCH_DETAILS",
+      "de": "Alle Voraussetzungen anzeigen",
+      "en": "Show all requirements"
+    },
+    {
+      "key": "EPOCH_PROGRESS",
+      "de": "Forschungsziele   {done} / {total}",
+      "en": "Research goals   {done} / {total}"
+    },
+    {
+      "key": "EPOCH_REACHED",
+      "de": "Zeitalter erreicht · Aktueller Stand",
+      "en": "Age reached · Current progress"
+    },
+    {
+      "key": "EPOCH_FOCUS_CHOOSE",
+      "de": "Schwerpunkt wählen",
+      "en": "Choose a specialization"
+    },
+    {
+      "key": "EPOCH_FOCUS_ACTIVE",
+      "de": "Dein Forschungsschwerpunkt",
+      "en": "Your specialization"
+    },
+    {
+      "key": "EPOCH_FOCUS_PREVIEW",
+      "de": "Im Mittelalter kannst du beide Wege vergleichen. Erst beim Aufstieg legst du dich fest.",
+      "en": "Compare both paths in the medieval age. Your choice becomes final when you advance."
+    },
+    {
+      "key": "EPOCH_NODE_MINING",
+      "de": "Fördertechnik",
+      "en": "Mining machinery"
+    },
+    {
+      "key": "EPOCH_NODE_POWER",
+      "de": "Elektrometallurgie",
+      "en": "Electrometallurgy"
+    },
+    {
+      "key": "EPOCH_HELP_MINING",
+      "de": "Fördertechnik erhöht das Arbeitstempo beim Erzabbau in deinen Minen um 25 %. Der Transport dauert genauso lange wie bisher.",
+      "en": "Mining machinery increases ore extraction speed at your mines by 25 %. Transport time stays the same."
+    },
+    {
+      "key": "EPOCH_HELP_POWER",
+      "de": "Elektrometallurgie erhöht das Schmelztempo in Siedlungen mit Windgenerator um 25 %. Der Erzbedarf bleibt gleich.",
+      "en": "Electrometallurgy increases smelting speed by 25 % in settlements with a wind generator. Ore costs stay the same."
+    },
+    {
+      "key": "EPOCH_NODE_HOUSING",
+      "de": "Hütten",
+      "en": "Huts"
+    },
+    {
+      "key": "EPOCH_NODE_CRAFT",
+      "de": "Steinwerkzeug",
+      "en": "Stone tool"
+    },
+    {
+      "key": "EPOCH_NODE_FARMING",
+      "de": "Anbau",
+      "en": "Farming"
+    },
+    {
+      "key": "EPOCH_NODE_SUPPLY",
+      "de": "Versorgung",
+      "en": "Supply"
+    },
+    {
+      "key": "EPOCH_NODE_PROFESSIONS",
+      "de": "Berufe",
+      "en": "Professions"
+    },
+    {
+      "key": "EPOCH_NODE_NEIGHBORS",
+      "de": "Nachbarn",
+      "en": "Neighbors"
+    },
+    {
+      "key": "EPOCH_NODE_SETTLEMENTS",
+      "de": "Siedlungen",
+      "en": "Settlements"
+    },
+    {
+      "key": "EPOCH_NODE_TRADE",
+      "de": "Lieferungen",
+      "en": "Freight"
+    },
+    {
+      "key": "EPOCH_NODE_INDUSTRY",
+      "de": "Werkzeuge",
+      "en": "Tools"
+    },
+    {
+      "key": "EPOCH_NODE_ENERGY",
+      "de": "Windkraft",
+      "en": "Wind power"
+    },
+    {
+      "key": "EPOCH_NODE_INSTITUTIONS",
+      "de": "Marktpakt",
+      "en": "Market pact"
+    },
+    {
+      "key": "EPOCH_HELP_HOUSING",
+      "de": "Baue am Heimatort zwei Hütten für deine ersten drei Bewohner.",
+      "en": "Build two huts at home for your first three residents."
+    },
+    {
+      "key": "EPOCH_HELP_CRAFT",
+      "de": "Lass die Bewohner ein Steinwerkzeug fertigstellen. Es wird für die Feldarbeit gebraucht.",
+      "en": "Have residents finish a stone tool so they can work the fields."
+    },
+    {
+      "key": "EPOCH_HELP_FARMING",
+      "de": "Lege einen Wurzelgarten an und warte, bis dort Nahrung nachgewachsen ist.",
+      "en": "Plant a root garden and let it regrow food."
+    },
+    {
+      "key": "EPOCH_HELP_SUPPLY",
+      "de": "Versorge alle Bewohner 180 Spielsekunden lang mit erneuerbarer Nahrung und Wasser.",
+      "en": "Supply all residents with renewable food and water for 180 seconds of play."
+    },
+    {
+      "key": "EPOCH_HELP_PROFESSIONS",
+      "de": "Verteile zwei Berufe auf mindestens zwei Bewohner. Schließt je Beruf drei erneuerbare Arbeits- und Lieferzyklen ab.",
+      "en": "Assign two trades to at least two residents. Complete three renewable work and delivery cycles per trade."
+    },
+    {
+      "key": "EPOCH_HELP_NEIGHBORS",
+      "de": "Liefere mit mindestens zwei Bewohnern 6 Nahrung und 4 Holz. Warte, bis die Nachbarn ihre Unterkunft gebaut haben.",
+      "en": "Send at least two residents with 6 food and 4 wood. Wait for the neighbors to build their shelter."
+    },
+    {
+      "key": "EPOCH_HELP_SETTLEMENTS",
+      "de": "Entwickle in beiden Siedlungen den Wohnbau und sichere dort jeweils 180 Sekunden die Versorgung.",
+      "en": "Develop housing in both settlements and maintain supplies for 180 seconds in each."
+    },
+    {
+      "key": "EPOCH_HELP_TRADE",
+      "de": "Lass 30 Waren über den Lieferweg einlagern. Nur am Ziel angenommene Waren zählen.",
+      "en": "Send 30 goods along the freight route. Only goods stored at the destination count."
+    },
+    {
+      "key": "EPOCH_HELP_INDUSTRY",
+      "de": "Baue nach der Lagertechnik eine Mine und eine Schmelzhütte. Rüste drei Bewohner derselben Siedlung mit Metallwerkzeugen aus.",
+      "en": "After storage research, build a mine and a smelter. Equip three residents in the same settlement with metal tools."
+    },
+    {
+      "key": "EPOCH_HELP_ENERGY",
+      "de": "Betreibe eine Schmelzhütte in derselben Siedlung 30 Sekunden mit Windkraft. Nur aktive Arbeit zählt.",
+      "en": "Power one settlement’s smelter with wind for 30 seconds. Only active work counts."
+    },
+    {
+      "key": "EPOCH_HELP_INSTITUTIONS",
+      "de": "Kehre von drei Tauschreisen heim. Öffne im Dorf den Reiter Nachbarn und schließe den Marktpakt.",
+      "en": "Return from three barter trips. Open Neighbors in your village and sign the market pact."
+    },
+    {
+      "key": "EPOCH_CHAIN",
+      "de": "{ore} Erz verarbeitet · {metal} Metall erzeugt · {tools}/3 ausgerüstet",
+      "en": "{ore} ore processed · {metal} metal made · {tools}/3 equipped"
+    },
+    {
+      "key": "EPOCH_SUPPLY",
+      "de": "Mahlzeiten {fed}/{count} · Wasser getrunken {drunk}/{count} · Lager {food}/12 Nahrung und {water}/6 Wasser",
+      "en": "Meals {fed}/{count} · Drinks {drunk}/{count} · Stock {food}/12 food and {water}/6 water"
+    },
+    {
+      "key": "EPOCH_MODERN_LIVE",
+      "de": "Dein Schwerpunkt gilt in allen eigenen Siedlungen. Zeige auf den Auftrag für Erzabbau oder Schmelzen, um den Bonus zu sehen.",
+      "en": "Your specialization applies to all your settlements. Check the relevant work order for its effect."
+    },
+    {
+      "key": "EPOCH_OPEN_RESEARCH",
+      "de": "Öffne den Entwicklungspfad, um deine Forschungsziele und die nächsten Schritte zu sehen.",
+      "en": "Open the development path to see your research goals and next steps."
+    },
+    {
+      "key": "SKILLS_EXPLORATION",
+      "de": "ERKUNDUNG",
+      "en": "EXPLORATION"
+    },
+    {
+      "key": "SKILLS_EXPLORATION_POINTS",
+      "de": "Erkundungspunkte",
+      "en": "Exploration points"
+    },
+    {
+      "key": "INSTINCT_GAIN_SOCIAL",
+      "de": "Eine neue Freundschaft bringt 3 Punkte. Vollständige Hilfe bringt 2. Jedes Tier zählt einmal.",
+      "en": "Gain 3 points for a new friendship or 2 for fully healing an animal. Each animal counts once."
+    },
+    {
+      "key": "INSTINCT_GAIN_AGGRESSION",
+      "de": "Gewinne eine Jagd oder verteidige dich. Jeder berechtigte Sieg bringt einmalig 3 Punkte.",
+      "en": "Hunt for food or defend yourself. Each eligible victory earns 3 points once."
+    },
+    {
+      "key": "INSTINCT_GAIN_EXPLORATION",
+      "de": "Scanne mit {key} eine neue Art für 2 Punkte oder ein neues Nest für 3 Punkte.",
+      "en": "Use {key} to scan a new species for 2 points or a new nest for 3."
+    },
+    {
+      "key": "INSTINCT_MAP_HINT",
+      "de": "Beginne in der Mitte. Folge den Linien und kombiniere alle drei Wege.",
+      "en": "Start in the centre. Follow the paths and combine all three branches."
+    },
+    {
+      "key": "INSTINCT_MISSING",
+      "de": "Noch {amount} Punkte bis zur Freischaltung.",
+      "en": "You need {amount} more points to unlock this."
+    },
+    {
+      "key": "INSTINCT_BALANCE",
+      "de": "{spent} eingesetzt  ·  {earned} von {cap} verdient",
+      "en": "{spent} spent  ·  {earned} of {cap} earned"
+    },
+    {
+      "key": "INSTINCT_TO_NODE",
+      "de": "Zu {name}",
+      "en": "Go to {name}"
+    },
+    {
+      "key": "INSTINCT_BOOK",
+      "de": "{track}  /  {amount} von 5",
+      "en": "{track}  /  {amount} of 5"
+    },
+    {
+      "key": "INSTINCT_UPGRADE",
+      "de": "Freischalten · {cost} Pkt.",
+      "en": "Unlock · {cost} pts"
+    },
+    {
+      "key": "INSTINCT_ERA",
+      "de": "Für dieses Talent brauchst du Punkte aus der Kreaturenphase.",
+      "en": "You need points from the creature phase for this talent."
+    },
+    {
+      "key": "INSTINCT_SCAN_SPECIES",
+      "de": "Neue Art erforscht",
+      "en": "New species studied"
+    },
+    {
+      "key": "INSTINCT_SCAN_NEST",
+      "de": "Neues Nest erforscht",
+      "en": "New nest studied"
+    },
+    {
+      "key": "ECHO_START",
+      "de": "Rufspiel beginnen",
+      "en": "Start call game"
+    },
+    {
+      "key": "ECHO_WAIT",
+      "de": "Hör gut zu",
+      "en": "Listen closely"
+    },
+    {
+      "key": "ECHO_REPLY",
+      "de": "Jetzt bist du dran",
+      "en": "Your turn"
+    },
+    {
+      "key": "ECHO_PLAY",
+      "de": "Hoch rufen",
+      "en": "High call"
+    },
+    {
+      "key": "ECHO_SOFT",
+      "de": "Tief rufen",
+      "en": "Low call"
+    },
+    {
+      "key": "ECHO_MISS",
+      "de": "Fast! Dein Freund spielt dir die Folge noch einmal vor.",
+      "en": "Almost! Your friend will repeat the sequence."
+    },
+    {
+      "key": "ECHO_END",
+      "de": "Das Rufspiel ist vorbei. Geh näher heran und versuche es noch einmal.",
+      "en": "The call game has ended. Move closer and try again."
+    },
+    {
+      "key": "ECHO_WIN",
+      "de": "Im Einklang!  +12 % Tempo für {time} s",
+      "en": "In harmony!  +12% speed for {time}s"
+    },
+    {
+      "key": "ECHO_TAILWIND",
+      "de": "Rückenwind · {time} s",
+      "en": "Tailwind · {time}s"
+    },
+    {
+      "key": "INSTINCT_COUNTER",
+      "de": "Konter bereit · {time} s",
+      "en": "Counter ready · {time}s"
+    },
+    {
+      "key": "INSTINCT_CHAIN",
+      "de": "Bissfolge · 6 Ausdauer",
+      "en": "Bite chain · 6 stamina"
+    },
+    {
+      "key": "INSTINCT_BERRIES",
+      "de": "Reife Beeren",
+      "en": "Ripe berries"
+    },
+    {
+      "key": "INSTINCT_NEST",
+      "de": "Nestspur",
+      "en": "Nest trail"
+    },
+    {
+      "key": "INSTINCT_JUICE",
+      "de": "Beeren gefressen · +{amount} Flüssigkeit",
+      "en": "Ate berries · +{amount} hydration"
+    },
+    {
+      "key": "INSTINCT_GAIN_MAX",
+      "de": "Du hast in dieser Richtung alle 24 Punkte verdient.",
+      "en": "You have earned all 24 points in this branch."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_DUET_NAME",
+      "de": "Duett",
+      "en": "Duet"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_DUET_DESCRIPTION",
+      "de": "Ein gelungenes Rufspiel gibt dir 50 statt 25 Sekunden Rückenwind. Mit F lädst du einen Freund zum Spielen ein.",
+      "en": "A successful call game grants Tailwind for 50 seconds instead of 25. Press F near a friend to play."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_NAME",
+      "de": "Gleichklang",
+      "en": "Harmony"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_DESCRIPTION",
+      "de": "Mit Rückenwind erholt sich deine Ausdauer 50 % schneller. Das wirkt zusätzlich zu Ausdauer.",
+      "en": "During Tailwind your stamina recovers 50% faster. This stacks with Endurance."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_NAME",
+      "de": "Konter",
+      "en": "Counter"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_DESCRIPTION",
+      "de": "Nach einem Treffer hast du 3 Sekunden Zeit. Dein nächster Biss gegen genau diesen Angreifer verursacht 35 % mehr Schaden.",
+      "en": "After taking a hit, you have 3 seconds to bite that attacker back for 35% more damage."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_NAME",
+      "de": "Bissfolge",
+      "en": "Bite chain"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_DESCRIPTION",
+      "de": "Beiß dasselbe Tier innerhalb von 2 Sekunden erneut. Der zweite Biss kostet nur 6 statt 12 Ausdauer. Dann beginnt die Folge neu.",
+      "en": "Bite the same animal again within 2 seconds. The second bite costs 6 stamina instead of 12, then the chain resets."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME",
+      "de": "Witterung",
+      "en": "Keen nose"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION",
+      "de": "Beim Untersuchen weist eine rote Duftspur zum nächsten reifen Beerenbusch im Umkreis von 32 Metern.",
+      "en": "While inspecting, a red scent trail points to the nearest ripe berry bush within 32 metres."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME",
+      "de": "Saftbeeren",
+      "en": "Juicy berries"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_DESCRIPTION",
+      "de": "Wenn du Beeren frisst, stillt jeder zweite Punkt Sättigung auch einen Punkt Durst.",
+      "en": "Eating berries also restores 1 thirst for every 2 points of nutrition."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_NAME",
+      "de": "Genügsamkeit",
+      "en": "Thrift"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_DESCRIPTION",
+      "de": "Deine Sättigung sinkt auf Streifzügen 20 % langsamer. Futter, das du teilst, kostet weiterhin gleich viel.",
+      "en": "Your hunger drains 20% more slowly. Sharing food still costs the same amount."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME",
+      "de": "Nestspur",
+      "en": "Nest trail"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION",
+      "de": "Beim Untersuchen führt dich eine goldene Spur zum nächsten unerforschten Nest in bis zu 64 Metern Entfernung.",
+      "en": "While inspecting, a golden trail points to the nearest unscanned nest up to 64 metres away."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME",
+      "de": "Feldkunde",
+      "en": "Fieldcraft"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_DESCRIPTION",
+      "de": "Beim Scannen von Tieren und Nestern füllt sich der Kreis 50 % schneller. Halte das Ziel weiter im Blick.",
+      "en": "Animal and nest scans fill 50% faster. Keep your target in sight."
+    },
+    {
+      "key": "SKILLS_INCOME",
+      "de": "SO VERDIENST DU PUNKTE",
+      "en": "HOW TO EARN POINTS"
+    },
+    {
+      "key": "INSTINCT_MEAL_SHARE",
+      "de": "Zum Teilen brauchst du mindestens {amount} Sättigung.",
+      "en": "You need at least {amount} food to share."
+    },
+    {
+      "key": "INSTINCT_HEALED",
+      "de": "Versorgt · {health} % Gesundheit · −{cost} Sättigung",
+      "en": "Fed · {health}% health · −{cost} food"
+    },
+    {
+      "key": "INSTINCT_RECOVERED",
+      "de": "Hilfe abgeschlossen · −{cost} Sättigung",
+      "en": "Care complete · −{cost} food"
+    },
+    {
+      "key": "INSTINCT_ONE_MISSING",
+      "de": "Noch 1 Punkt bis zur Freischaltung.",
+      "en": "You need 1 more point to unlock this."
+    },
+    {
+      "key": "INSTINCT_INHERITED",
+      "de": "Vermächtnis · in dieser Phase aktiv",
+      "en": "Legacy · active this phase"
+    },
+    {
+      "key": "WALK_NEAR",
+      "de": "Geh näher an einen Freund heran und schau ihn an.",
+      "en": "Move closer to a friend and face them."
+    },
+    {
+      "key": "WALK_LOCKED",
+      "de": "Lerne zuerst Offenheit im Entwicklungsbuch.",
+      "en": "Learn Openness in the development book first."
+    },
+    {
+      "key": "WALK_BUSY",
+      "de": "Dein Freund braucht gerade Zeit für sich.",
+      "en": "Your friend needs some time alone."
+    },
+    {
+      "key": "WALK_HELLO",
+      "de": "Dein Freund kommt mit. Bleibt in der Nähe seines Nests.",
+      "en": "Your friend is coming along. Stay close to their nest."
+    },
+    {
+      "key": "WALK_LOST",
+      "de": "Ihr habt euch aus den Augen verloren.",
+      "en": "You lost sight of each other."
+    },
+    {
+      "key": "WALK_HOME",
+      "de": "Hier endet das Revier. Dein Freund kehrt zurück.",
+      "en": "This is the edge of their territory. Your friend is heading home."
+    },
+    {
+      "key": "WALK_BYE",
+      "de": "Dein Freund verabschiedet sich.",
+      "en": "Your friend is heading home."
+    },
+    {
+      "key": "WALK_NEST",
+      "de": "Dein Freund zeigt dir ein neues Nest. Scanne es!",
+      "en": "Your friend spotted a new nest. Scan it!"
+    },
+    {
+      "key": "WALK_BERRIES",
+      "de": "Dein Freund hat reife Beeren entdeckt.",
+      "en": "Your friend found ripe berries."
+    },
+    {
+      "key": "WALK_INVITE",
+      "de": "Zusammen losziehen",
+      "en": "Explore together"
+    },
+    {
+      "key": "WALK_BACK",
+      "de": "Zurück zum Nest schicken",
+      "en": "Send friend home"
+    },
+    {
+      "key": "WALK_NEED",
+      "de": "Benötigt Offenheit",
+      "en": "Openness needed"
+    },
+    {
+      "key": "ROUTE_PIN",
+      "de": "Ziel setzen",
+      "en": "Set goal"
+    },
+    {
+      "key": "ROUTE_UNPIN",
+      "de": "Ziel lösen",
+      "en": "Clear goal"
+    },
+    {
+      "key": "ROUTE_READY",
+      "de": "Bereit",
+      "en": "Ready"
+    },
+    {
+      "key": "ROUTE_TOTAL",
+      "de": "Pfad · {cost} Punkte",
+      "en": "Path · {cost} points"
+    },
+    {
+      "key": "ROUTE_EXPLAIN",
+      "de": "Zeigt den nächsten Schritt bis zum erneuten Laden. Du kaufst jedes Talent selbst.",
+      "en": "Show the next step until you reload. Choose each purchase yourself."
+    },
+    {
+      "key": "ROUTE_BANNER",
+      "de": "Ziel  ·  {goal}      Nächster Schritt  ·  {next}      Noch nötig  ·  {amount}",
+      "en": "Goal  ·  {goal}      Next step  ·  {next}      Still needed  ·  {amount}"
+    },
+    {
+      "key": "WALK_COUNTER_BONUS",
+      "de": "Konter · +35 %",
+      "en": "Counter · +35%"
+    },
+    {
+      "key": "WALK_KEYS",
+      "de": "Umschalt + H",
+      "en": "Shift + H"
+    },
+    {
+      "key": "ROUTE_AFFORD",
+      "de": "Deine Punkte reichen für den ganzen Pfad.",
+      "en": "You can afford the entire path."
+    },
+    {
+      "key": "ROUTE_EXAMPLE",
+      "de": "Zum Beispiel · {actions}",
+      "en": "For example · {actions}"
+    },
+    {
+      "key": "ROUTE_SPECIES",
+      "de": "neue Art",
+      "en": "new species"
+    },
+    {
+      "key": "ROUTE_HELP",
+      "de": "helfen",
+      "en": "help"
+    },
+    {
+      "key": "ROUTE_NEST",
+      "de": "neues Nest",
+      "en": "new nest"
+    },
+    {
+      "key": "ROUTE_FRIEND",
+      "de": "neue Freundschaft",
+      "en": "new friendship"
+    },
+    {
+      "key": "ROUTE_WIN",
+      "de": "Sieg",
+      "en": "win"
     }
   ]
 }

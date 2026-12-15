@@ -150,7 +150,12 @@ func _ready_world() -> bool:
 	return false
 
 func _is_world() -> bool:
-	return current_scene != null and current_scene.scene_file_path == Surface.SCENE and is_instance_valid(current_scene.player)
+	# SessionFlow yields after attaching the player, before constructing
+	# the streamers. Keep recording frame and process counters across that
+	# boundary, but only sample world data once its owners exist.
+	return current_scene != null and current_scene.scene_file_path == Surface.SCENE \
+		and is_instance_valid(current_scene.player) and is_instance_valid(current_scene.terrain) \
+		and is_instance_valid(current_scene.flora) and is_instance_valid(current_scene.population)
 
 func _walk_outward(player: CharacterBody3D) -> void:
 	if config.has("fixed_route"):

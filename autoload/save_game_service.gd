@@ -20,6 +20,7 @@ const Designs = preload("res://core/persistence/design_store.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Campaign = preload("res://core/campaign/campaign_state.gd")
 const GameEvent = preload("res://core/campaign/game_event.gd")
+const Modern = preload("res://world/tribe/modern_phase_handoff.gd")
 const PhaseHandoff = preload("res://core/campaign/phase_handoff.gd")
 const DEFAULT_SAVE_PATH: String = "user://voxelverse_save.json"
 const SLOT_DIRECTORY: String = "user://saves"
@@ -868,10 +869,12 @@ static func _validate_save(data: Dictionary) -> String:
 				matched = Migration.fingerprint(body.get("surface_context", {})) == mapping.target_context_sha256
 		if not matched: return "Migrated body differs from its verified surface mapping."
 	if active.get("surface_mode") == Surface.Cube.MODE:
-		if int(state.phase) not in [0, 1, 2]: return "Für dieses radiale Zeitalter fehlt die Laufzeit."
+		if int(state.phase) not in [0, 1, 2, 3]: return "Für dieses radiale Zeitalter fehlt die Laufzeit."
 		# Radial phase 2 first shipped in envelope 10; layout 9 stays historical.
 		if int(state.phase) == 2 and schema < 10: return "Das radiale Mittelalter benötigt Spielstandversion 10."
 		if int(state.phase) == 2 and not preload("res://world/tribe/medieval_phase_handoff.gd").has_committed_handoff(campaign): return "Dem radialen Mittelalter fehlt seine bestätigte Bestandsübernahme."
+		if int(state.phase) == 3 and (schema < 11 or not Modern.has_committed_handoff(campaign)): return "Der Neuzeit fehlt die bestätigte Übernahme der Siedlungen."
+		if int(state.phase) < 3 and not Modern.Focus.entry(campaign, "2:3").is_empty(): return "Die bestätigte Neuzeit widerspricht dem gespeicherten Zeitalter."
 		var player_problem: String = Surface.player_problem(data.player, active)
 		if not player_problem.is_empty(): return player_problem
 		for field in ["object_id", "species_id", "faction_id"]:
@@ -1155,7 +1158,7 @@ func prepare_body_target(system_seed: int, planet_index: int, world_seed: int, b
 		while pending.get("owner") == "far" and float(pending.cursor) + 0.000001 < float(state.campaign.data.elapsed_seconds):
 			var started: int = Time.get_ticks_usec()
 			for index in range(32):
-				if not VillageSimulation.advance(instance, float(state.campaign.data.elapsed_seconds), float(get_node("/root/ProgressionService").get_behavior_effect("group_cooperation", 1).value), get_node("/root/ProgressionService").record_far_work.bind(state)): break
+				if not VillageSimulation.advance(instance, float(state.campaign.data.elapsed_seconds), float(get_node("/root/ProgressionService").get_behavior_effect("group_cooperation", 1).value), get_node("/root/ProgressionService").record_far_work.bind(state), false, state.industrial_focus()): break
 				if Settlements.SiteTransport.active(target): Settlements.SiteTransport.advance(target, float(state.campaign.data.elapsed_seconds))
 				if Time.get_ticks_usec() - started >= 2000: break
 			await get_tree().process_frame
@@ -1324,6 +1327,7 @@ static func _has_unsupported_contract(data: Dictionary) -> bool:
 	var campaign: Variant = imported_state.get("campaign", {})
 	if not campaign is Dictionary:
 		return false
+	if Modern.unsupported(campaign): return true
 	if float(campaign.get("schema", 0)) > Campaign.SCHEMA:
 		return true
 	if campaign.has("surface_policy") and campaign.surface_policy not in [Surface.LEGACY, Surface.Cube.MODE]: return true

@@ -83,7 +83,7 @@ func _run() -> void:
 	_expect(not model.economy_progress(village)["supply"]["met"], "Previous-window consumption counted after a shortage")
 	var description: Dictionary = Epoch.describe(campaign, "15838", 1, 2, {"supply": {"met": true, "text": ""}, "professions": {"met": true, "text": ""}})
 	_expect(not description["available"] and not description["implemented"], "All economy goals bypassed the missing medieval runtime")
-	_expect(PhasePlan.phase(2).implemented and not PhasePlan.phase(3).implemented, "Playable medieval phase or planned modern phase is mislabeled")
+	_expect(PhasePlan.phase(2).implemented and PhasePlan.phase(3).implemented and not PhasePlan.phase(4).implemented, "Playable eras or locked space age mislabeled")
 	var gateway: Dictionary = {"settlements": {"met": true, "text": "2/2"}, "trade": {"met": false, "text": "29/30"}}
 	var modern: Dictionary = Epoch.describe(campaign, "15838", 2, 3, gateway, false)
 	_expect(not modern.available and not modern.implemented and modern.requirements[0].supported and modern.requirements[0].met and modern.requirements[1].supported and not modern.requirements[1].met, "M8 gateway did not expose the two supported M7 prerequisites")

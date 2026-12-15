@@ -1,0 +1,78 @@
+extends Control
+## A short rising, spatial answer. The sound and the sign share the same
+## event, even with muted audio. The note shape distinguishes the two calls.
+const INK := Color("102035")
+const DURATION := 0.79
+const Plates = preload("res://ui/design/voxel_plates.gd")
+var _notes: Array[Dictionary] = []
+
+func _ready() -> void:
+	name = "FriendCallSigns"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	texture_filter = TEXTURE_FILTER_NEAREST
+	hide()
+
+func call_at(source: Node3D, high: bool) -> void:
+	if _notes.size() == 4: _notes.pop_front()
+	_notes.append({"actor": weakref(source), "high": high, "elapsed": 0.0})
+	show()
+	queue_redraw()
+
+func find_at(source: Node3D, icon: String) -> void:
+	call_at(source, true)
+	_notes.back()["icon"] = icon
+
+func advance(seconds: float) -> void:
+	if _notes.is_empty(): return
+	for i in range(_notes.size()-1, -1, -1):
+		_notes[i].elapsed += seconds
+		if _notes[i].elapsed >= (2.6 if _notes[i].has("icon") else DURATION) or not is_instance_valid(_notes[i].actor.get_ref()):
+			_notes.remove_at(i)
+	visible = not _notes.is_empty()
+	queue_redraw()
+
+func reset() -> void:
+	_notes.clear()
+	hide()
+
+func _draw() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null: return
+	var local := get_global_transform_with_canvas().affine_inverse()
+	for note: Dictionary in _notes:
+		var animal: Node3D = note.actor.get_ref()
+		if not is_instance_valid(animal) or not animal.is_inside_tree() or not animal.is_visible_in_tree(): continue
+		var point: Vector3 = animal.global_position + animal.up_direction * 1.65
+		if camera.is_position_behind(point): continue
+		var pos := local * camera.unproject_position(point)
+		if note.has("icon"):
+			var age: float = note.elapsed / 2.6
+			var opacity := 1.0 - smoothstep(0.74, 1.0, age)
+			var ring := Color("ffce79") if note.icon == "trail" else Color("ff8c76")
+			pos.y -= 24.0 + 25.0 * smoothstep(0.0, 0.17, age) + sin(age * TAU * 2.0) * 4.0
+			draw_circle(pos, 24.0, Color(INK, 0.93 * opacity))
+			draw_arc(pos, 23.0, 0, TAU, 28, Color(ring, opacity), 2.5, true)
+			draw_texture_rect(Plates.icon(note.icon), Rect2(pos-Vector2(17,17),Vector2(34,34)), false, Color(1,1,1,opacity))
+			continue
+		var t: float = note.elapsed / DURATION
+		var lift := (1.0 - pow(1.0 - t, 2)) * (49.0 if note.high else 27.0)
+		var side := 1.0 if note.high else -1.0
+		pos += Vector2(side * (14.0 + 13.0 * sin(t*PI)), -lift)
+		var tint := Color("ffdd7d") if note.high else Color("83ffdf")
+		var alpha := 1.0 - smoothstep(0.65, 1.0, t)
+		var radius := 19.0 + 4.0*sin(t*PI)
+		draw_circle(pos, radius, Color(INK, 0.91 * alpha))
+		draw_arc(pos, radius, 0, TAU, 28, Color(tint, alpha), 2.0, true)
+		# A high call has two linked notes. A low call has one.
+		for i in range(2 if note.high else 1):
+			var x := (-8.0 + i*11.0) if note.high else -3.0
+			var foot := pos + Vector2(x, 6-i*2)
+			draw_circle(foot, 4.5, Color(tint, alpha))
+			var stem := foot + Vector2(3, -15)
+			draw_line(foot + Vector2(3,0), stem, Color(tint, alpha), 3)
+			if i == 0: draw_line(stem, stem + (Vector2(12,-2) if note.high else Vector2(6,4)), Color(tint, alpha), 4)
+		for i in range(2):
+			var r := radius + 6 + 9*i + t*8
+			var angle := 0.0 if i == 0 else PI
+			draw_arc(pos, r, angle-0.42, angle+0.42, 10, Color(tint, alpha*0.85), 2.5, true)

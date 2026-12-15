@@ -22,7 +22,7 @@ const BLUEPRINT: Dictionary = {
 	"name": ["text", 120], "grid_snap": "bool", "grid_size": ["num", 0.03125, 4],
 	"parts": ["list", PART, MAX_PARTS],
 	"building": {"schema": ["int", 1, 1], "type": ["enum", "residential", "commercial",
-		"industrial", "civic", "military", "harbor"], "style_name": ["text", 120]},
+		"industrial", "civic", "military", "harbor", "market", "smithy"], "style_name": ["text", 120]},
 }
 const PACKAGE: Dictionary = {
 	"schema": ["int", 1, 1], "kind": ["enum", "building"], "catalog_revision": ["int", 1, 1],

@@ -3,6 +3,15 @@ extends "res://world/planet_lab/adaptive_sphere_tiles.gd"
 ## All attached objects share the terrain's body-fixed floating origin.
 signal origin_changed(previous: Array, current: Array)
 var presentation: RefCounted
+var _landing: bool = false
+var heavy_stream_frame: int = -1
+
+
+func begin_landing(direction: Vector3) -> void:
+	# SessionFlow holds the player still and keeps its sky visible. Use the
+	# worker normally, without joining it on the first frame.
+	_landing = true
+	stream_at(direction)
 
 
 func configure(descriptor: Dictionary) -> void:
@@ -14,9 +23,19 @@ func configure(descriptor: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
-	super._process(delta)
+	var started := Time.get_ticks_usec()
+	if _landing:
+		# Let cheap patches share the same 4 ms budget until first publication.
+		advance_streaming(delta, 128)
+		if not leaves.is_empty():
+			_finish_transition()
+			_landing = false
+	else:
+		super._process(delta)
 	if presentation != null:
 		presentation.advance(delta)
+	if Time.get_ticks_usec() - started >= 1000:
+		heavy_stream_frame = Engine.get_process_frames()
 
 
 func rebase(new_origin: Array) -> void:

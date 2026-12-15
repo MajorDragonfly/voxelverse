@@ -1,5 +1,6 @@
 extends RefCounted
 ## Bounded, render-only scenery using the exact canonical nearby placements.
+const Buffer = preload("res://core/multimesh_buffer.gd")
 const Placement = preload("res://world/surface/surface_population_job.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
@@ -16,6 +17,11 @@ var exclusions: Array[Dictionary] = []
 var surface: RefCounted
 var result: Dictionary = {}
 var elapsed_usec: int = 0
+# Ownership moves between the main thread and its single scenery worker.
+# Retain only the current ring of unfiltered, cell-local placements. View
+# offsets, home exclusions and ownership indices belong to each new frame.
+var placements: Dictionary = {}
+var reused_cells: int = 0
 
 
 func prepare() -> void:
@@ -54,20 +60,36 @@ func run() -> void:
 	if cells.size() > MAX_CELLS:
 		result = {"error": "Scenery cell budget exceeded", "cells": cells.size()}
 		return
+	reused_cells = 0
+	for id: String in placements.keys():
+		if not cells.has(id): placements.erase(id)
 	var anchor: Array = Cube.cartesian(focus, body.radius)
+	var clearings: Array[Dictionary] = []
+	for exclusion: Dictionary in exclusions:
+		var local := exclusion.duplicate()
+		local.point = Cube.local_position(exclusion.point, anchor)
+		clearings.append(local)
 	var batches: Dictionary = {}
 	var ids: Array = cells.keys()
 	ids.sort()
+	var slots: Dictionary = {}
 	var instances: int = 0
 	for index in range(ids.size()):
-		var job := Placement.new()
-		job.body = body
-		job.cell = cells[ids[index]]
-		job.surface = surface
-		job.scenery_only = true
-		job.run()
-		var offset: Vector3 = Cube.local_position(job.result.anchor, anchor)
-		for batch: Dictionary in job.result.batches:
+		var id: String = ids[index]
+		slots[id] = index
+		if not placements.has(id):
+			var job := Placement.new()
+			job.body = body
+			job.cell = cells[id]
+			job.surface = surface
+			job.scenery_only = true
+			job.run()
+			placements[id] = {"anchor": job.result.anchor, "batches": job.result.batches}
+		else:
+			reused_cells += 1
+		var placement: Dictionary = placements[id]
+		var offset: Vector3 = Cube.local_position(placement.anchor, anchor)
+		for batch: Dictionary in placement.batches:
 			var key: String = batch.species.species_id
 			if not batches.has(key):
 				batches[key] = {"asset_id": batch.asset_id, "species": batch.species, "transforms": [], "custom": []}
@@ -75,12 +97,7 @@ func run() -> void:
 				var transform: Transform3D = batch.transforms[i]
 				transform.origin += offset
 				if transform.origin.length() > RADIUS: continue
-				var reserved: bool = false
-				for exclusion: Dictionary in exclusions:
-					if transform.origin.distance_to(Cube.local_position(exclusion.point, anchor)) < exclusion.radius:
-						reserved = true
-						break
-				if reserved: continue
+				if Placement.reserved(transform.origin, batch.get("secondary", false), clearings): continue
 				var shade: Color = batch.custom[i]
 				# Blue selects a canonical cell in the published ownership texture.
 				batches[key].transforms.append(transform)
@@ -88,5 +105,7 @@ func run() -> void:
 				# Add the texel-centre offset in the shader, after decoding.
 				batches[key].custom.append(Color(shade.r, shade.g, float(index) / MAX_CELLS, 1.0))
 				instances += 1
-	result = {"focus": focus, "anchor": anchor, "cell_ids": ids, "batches": batches.values(), "instances": instances}
+	for batch: Dictionary in batches.values():
+		batch["buffer"] = Buffer.pack(batch.transforms, batch.custom)
+	result = {"focus": focus, "anchor": anchor, "cell_ids": ids, "slots": slots, "batches": batches.values(), "instances": instances}
 	elapsed_usec = Time.get_ticks_usec() - started

@@ -93,13 +93,13 @@ static func status(village: Dictionary, phase: int) -> Dictionary:
 	var affordable: bool = problem.is_empty()
 	for kind: String in Costs.HUT:
 		affordable = affordable and int(village.get("stock", {}).get(kind, 0)) >= int(Costs.HUT[kind])
-	return {"id": HOUSING, "implemented": true, "unlocked": owned, "available": phase == 2 and not owned and affordable,
+	return {"id": HOUSING, "implemented": true, "unlocked": owned, "available": phase in [2, 3] and not owned and affordable,
 		"cost": Costs.HUT.duplicate(), "template_id": RESIDENCE, "problem": problem}
 
 static func acquire(village: Dictionary, phase: int) -> Dictionary:
 	var current: Dictionary = status(village, phase)
 	if not current.problem.is_empty(): return {"ok": false, "code": "invalid_contract"}
-	if phase != 2: return {"ok": false, "code": "wrong_phase"}
+	if phase not in [2, 3]: return {"ok": false, "code": "wrong_phase"}
 	if current.unlocked: return {"ok": false, "code": "already_unlocked"}
 	if not current.available: return {"ok": false, "code": "insufficient_materials"}
 	for kind: String in Costs.HUT: village.stock[kind] -= int(Costs.HUT[kind])
@@ -114,14 +114,14 @@ static func storage_status(village: Dictionary, phase: int, supply_ready: bool) 
 	var owned: bool = problem.is_empty() and unlocked(village, STORAGE)
 	var housing: bool = problem.is_empty() and unlocked(village, HOUSING)
 	return {"id": STORAGE, "implemented": true, "unlocked": owned,
-		"available": phase == 2 and housing and supply_ready and not owned,
+		"available": phase in [2, 3] and housing and supply_ready and not owned,
 		"housing": housing, "supply": supply_ready, "problem": problem,
 		"ledger": StorageLedger.totals(village)}
 
 static func acquire_storage(village: Dictionary, phase: int, supply_ready: bool) -> Dictionary:
 	var current: Dictionary = storage_status(village, phase, supply_ready)
 	if not current.problem.is_empty(): return {"ok": false, "code": "invalid_contract"}
-	if phase != 2: return {"ok": false, "code": "wrong_phase"}
+	if phase not in [2, 3]: return {"ok": false, "code": "wrong_phase"}
 	if current.unlocked: return {"ok": false, "code": "already_unlocked"}
 	if not current.housing: return {"ok": false, "code": "housing_required"}
 	if not current.supply: return {"ok": false, "code": "supply_required"}

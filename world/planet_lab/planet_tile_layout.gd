@@ -36,8 +36,14 @@ func choose(direction: Vector3, previous_masks: Dictionary = {}, view_direction:
 	for id: String in previous_masks:
 		var parts: PackedStringArray = id.split("/")
 		var level: int = int(parts[1])
-		for ancestor in range(level):
-			retained[key(int(parts[0]), ancestor, int(parts[2]) >> (level - ancestor), int(parts[3]) >> (level - ancestor))] = true
+		var face := int(parts[0])
+		var x := int(parts[2])
+		var y := int(parts[3])
+		# Siblings share the full path above their first known ancestor.
+		for ancestor in range(level - 1, root_level - 1, -1):
+			var parent := key(face, ancestor, x >> (level - ancestor), y >> (level - ancestor))
+			if retained.has(parent): break
+			retained[parent] = true
 	# Bound memory independently of planet size. If necessary reduce the finest
 	# depth, never truncate a covering set or return an unbalanced hierarchy.
 	for depth in range(max_level, root_level - 1, -1):
@@ -51,8 +57,6 @@ func choose(direction: Vector3, previous_masks: Dictionary = {}, view_direction:
 						_select(patch(face, root_level, x, y), focus, depth, leaves, history)
 			_balance(leaves)
 			if leaves.size() <= MAX_LEAVES:
-				for tile: Dictionary in leaves.values():
-					tile["mask"] = edge_mask(tile, leaves)
 				return leaves
 	return {}
 
@@ -151,20 +155,68 @@ func neighbor(tile: Dictionary, edge: int, t: float, leaves: Dictionary) -> Dict
 	return find_at(tile.face, u, v, leaves)
 
 
+# 24 bits per coordinate cover MAX_LEVEL. This index exists only during
+# selection. Public patch IDs, save addresses and cache keys stay unchanged.
+static func _slot(face: int, level: int, x: int, y: int) -> int:
+	return (((face << 5) | level) << 48) | (x << 24) | y
+
+
+func _coarser(tile: Dictionary, edge: int, leaves: Dictionary, index: Dictionary) -> Dictionary:
+	var level: int = tile.level
+	if level == root_level: return {}
+	var x: int = tile.x
+	var y: int = tile.y
+	# A sibling (possibly subdivided) can never be coarser.
+	match edge:
+		0:
+			if y & 1: return {}
+			y -= 1
+		1:
+			if not (x & 1): return {}
+			x += 1
+		2:
+			if not (y & 1): return {}
+			y += 1
+		3:
+			if x & 1: return {}
+			x -= 1
+	var side := 1 << level
+	# Only a cube seam needs the projection and axis rotation.
+	if x < 0 or y < 0 or x >= side or y >= side:
+		return neighbor(tile, edge, 0.5, leaves)
+	var face: int = tile.face
+	if index.has(_slot(face, level, x, y)): return {}
+	while level > root_level:
+		x >>= 1
+		y >>= 1
+		level -= 1
+		var candidate: int = _slot(face, level, x, y)
+		if index.has(candidate): return index[candidate]
+	return {}
+
+
 func _balance(leaves: Dictionary) -> void:
+	var index: Dictionary = {}
+	for tile: Dictionary in leaves.values():
+		index[_slot(tile.face, tile.level, tile.x, tile.y)] = tile
 	for iteration in range(max_level + 1):
 		var split: Dictionary = {}
 		for tile: Dictionary in leaves.values():
+			var mask := 0
 			for edge in range(4):
-				var adjacent: Dictionary = neighbor(tile, edge, 0.5, leaves)
-				if not adjacent.is_empty() and tile.level > adjacent.level + 1:
-					split[adjacent.id] = adjacent
-		if split.is_empty():
-			return
+				var adjacent: Dictionary = _coarser(tile, edge, leaves, index)
+				if adjacent.is_empty() or adjacent.level >= tile.level: continue
+				mask |= 1 << edge
+				if tile.level > adjacent.level + 1: split[adjacent.id] = adjacent
+			# The final pass already visits every seam. No second sweep.
+			tile["mask"] = mask
+		if split.is_empty(): return
 		for tile: Dictionary in split.values():
 			leaves.erase(tile.id)
+			index.erase(_slot(tile.face, tile.level, tile.x, tile.y))
 			for child: Dictionary in children(tile):
 				leaves[child.id] = child
+				index[_slot(child.face, child.level, child.x, child.y)] = child
 
 
 func edge_mask(tile: Dictionary, leaves: Dictionary) -> int:

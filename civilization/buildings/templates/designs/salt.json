@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "design_id": "design_47ed24eee6aa76f7a363f2032f14ea1d",
+  "assembly_type": "building",
+  "name": "Salt warehouse",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_9e0cb0d387a310532c1309b80116cc4b", "part_id": "mass_long_hall", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_432cbf377f23493021a63e8f653b8ca4", "part_id": "roof_gable_dark", "position": [0, 3.2, 0], "rotation": [0, 0, 0], "scale": [1.72, 1.22, 0.93], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_665fec5851c7948e409aa9ad3e821f58", "part_id": "decor_frame", "position": [0, 0, -1.75], "rotation": [0, 0, 0], "scale": [1.75, 1.0666666666666667, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9c664bafa6142c9e1c33d443a4671905", "part_id": "decor_frame", "position": [0, 0, 1.75], "rotation": [0, 180, 0], "scale": [1.75, 1.0666666666666667, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_e34c0d35c91a2303e62d286a2f1d5981", "part_id": "opening_window_small", "position": [-3.5, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_42e2788d5dac83cc7cd1041576fcb42f", "part_id": "opening_window_small", "position": [3.5, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_4ae57a6fd9894692376c1de45b81346a", "part_id": "opening_gate", "position": [0, 0, -1.9], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_3a47eca836bbb2da28e0df629f8254d6", "part_id": "opening_door_wood", "position": [-0.52, 0, -1.8], "rotation": [0, 0, 0], "scale": [0.9, 1.45, 1.25], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_af3ac9683a66ad63d4bf30ce7d1c1598", "part_id": "opening_door_wood", "position": [0.52, 0, -1.8], "rotation": [0, 0, 0], "scale": [0.9, 1.45, 1.25], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_0b0632fc180cbdf7c965cc9beef137fc", "part_id": "opening_window_small", "position": [-2.21, 1.85, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2e76b72130a15b1c0398afa0550513a4", "part_id": "opening_window_small", "position": [2.21, 1.85, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_60ded10f8d001da46ddbcb5f772bd995", "part_id": "decor_crate", "position": [-2.3, 0, -2.28], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a07f5e5f6beaf482730eb225bf940ffc", "part_id": "decor_crate", "position": [-2.3, 0.84, -2.28], "rotation": [0, 90, 0], "scale": [0.78, 0.78, 0.78], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_c84ab23a5759f8aca10e5015ced9a334", "part_id": "decor_crate", "position": [2.5, 0, -2.26], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1ef0cd232a62c0e739a906e2c2db008f", "part_id": "decor_lantern", "position": [-1.54, 2.25, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_4df8214893589340af32765091116e7d", "part_id": "decor_lantern", "position": [1.54, 2.25, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.salt",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "commercial",
+    "style_name": "Riverlands"
+  }
+}

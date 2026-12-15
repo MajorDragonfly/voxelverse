@@ -30,7 +30,7 @@ func record_at(point: Vector3) -> Dictionary:
 	if region.is_empty(): return {}
 	if not region.has("ecology"): region.ecology = {}
 	if region.ecology.is_empty():
-		var sample: Dictionary = Space.sample(self, point)
+		var sample: Dictionary = Space.environment(self, point)
 		var species: Array = []
 		for animal: Dictionary in region.objects.values():
 			species.append({"slot": species.size(), "species_seed": animal.species_seed, "role": animal.role, "population": 1.0, "carrying_capacity": 3.0})

@@ -96,7 +96,7 @@ func select(id: String) -> bool:
 	while target.village_simulation.get("owner") == "far" and float(target.village_simulation.cursor) + 0.000001 < float(controller._state.campaign.data.elapsed_seconds):
 		var started: int = Time.get_ticks_usec()
 		for index in range(32):
-			if not Collection.Simulation.advance(target, float(controller._state.campaign.data.elapsed_seconds), float(progression.get_behavior_effect("group_cooperation", 1).value), progression.record_far_work.bind(controller._state), true): break
+			if not Collection.Simulation.advance(target, float(controller._state.campaign.data.elapsed_seconds), float(progression.get_behavior_effect("group_cooperation", 1).value), progression.record_far_work.bind(controller._state), true, controller._state.industrial_focus()): break
 			if Collection.SiteTransport.active(body): Collection.SiteTransport.advance(body, float(controller._state.campaign.data.elapsed_seconds))
 			if Time.get_ticks_usec() - started >= 2000: break
 		await get_tree().process_frame
@@ -192,9 +192,14 @@ func refresh_visuals() -> void:
 		if not far_visuals.has(id):
 			var props := Visuals.new()
 			var buildings := Shelters.new()
+			# One settlement name in the tactical overlay instead of a second
+			# clickable-looking set of local stock counts projecting through it.
+			props.screen_labels = true
+			buildings.screen_labels = true
 			get_tree().current_scene.add_child(props)
 			get_tree().current_scene.add_child(buildings)
-			far_visuals[id] = {"props": props, "buildings": buildings, "signature": ""}
+			far_visuals[id] = {"props": props, "buildings": buildings, "signature": "",
+				"caption": "SETTLEMENT_HOME" if id == Collection.origin_id(body) else "SETTLEMENT_OUTPOST"}
 		var visible: Dictionary = far_visuals[id]
 		var stations: Array = []
 		for key: String in data.economy.stations:
@@ -203,7 +208,7 @@ func refresh_visuals() -> void:
 			stations.append([site.id, site.position, ready])
 		# Partial production clocks are not visible geometry. Only publish changes
 		# to location, identity or the actual ready amount for either instance.
-		var signature: String = JSON.stringify([data.stock, data.project, stations, data.housing.homes, data.husbandry.pens])
+		var signature: String = JSON.stringify([controller._state.current_phase, data.stock, data.project, stations, data.housing.homes, data.husbandry.pens])
 		if signature != visible.signature:
 			visible.signature = signature
 			visible.props.rebuild(data)

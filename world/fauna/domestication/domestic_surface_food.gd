@@ -45,4 +45,8 @@ func consume_food(actor: Node, amount: float) -> float:
 
 func interact(actor: Node) -> void:
 	if actor == null or not actor.has_method("can_perform_action") or not actor.can_perform_action(required_ability) or not actor.has_method("restore_hunger"): return
-	actor.restore_hunger(consume_food(actor, hunger_restore))
+	if actor.has_method("get_hunger_ratio") and actor.get_hunger_ratio() >= 0.999: return
+	var eaten := consume_food(actor, hunger_restore)
+	if eaten <= 0.0: return
+	actor.restore_hunger(eaten)
+	if actor.has_method("berry_meal"): actor.berry_meal(self, eaten)

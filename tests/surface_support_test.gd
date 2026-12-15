@@ -18,6 +18,7 @@ func _initialize() -> void:
 func _run() -> void:
 	root.get_node("SaveGameService").autosave_enabled = false
 	_admission()
+	_noise_reuse()
 	for radius in [Support.MIN_TEST_RADIUS, 512.0, 50000.0, 6371000.0, Support.MAX_RADIUS]:
 		await _physical_floor(radius)
 	for message in failures: push_error(message)
@@ -78,6 +79,35 @@ func _admission() -> void:
 				_expect(leaves.size() <= Layout.MAX_LEAVES and not owner.is_empty(), "Bounded layout lost coverage")
 				if not owner.is_empty():
 					_expect(Support.cell_width(owner.width, radius) <= Support.MAX_GROUND_CELL_METERS, "Leaf budget coarsened the walkable floor")
+
+func _noise_reuse() -> void:
+	const Field = preload("res://world/space/scalar_noise.gd")
+	var cell := Field.Cell.new()
+	for spacing in [0.38, 32.0, 1800.0]:
+		for x in [-6371000.00001, -1.00001, -1.0, -0.75, -0.00001, 0.0, 0.125, 0.99999, 1.0, 6371000.01]:
+			for y in [-0.5, 0.25, 0.75]:
+				for z in [-1.25, 0.125, 1.0]:
+					for world_seed in [0, 15838, 15838, -931]:
+						for offset in [0.0, 0.000001]:
+							var point := [x * spacing + offset, y * spacing, z * spacing]
+							_expect(Field.sample(point, spacing, world_seed, cell) == Field.sample(point, spacing, world_seed),
+								"Noise cell changed the double-precision value")
+
+
+func _environment(adapter: RefCounted, point: Vector3) -> void:
+	var surface: RefCounted = adapter.terrain.surface
+	var place := Cube.from_cartesian(surface.body.id, Cube.global_position(point, adapter.terrain.origin), surface.body.radius)
+	var expected: Dictionary = adapter.sample(place)
+	var direction := Cube.direction(place.face, place.u, place.v)
+	_expect(expected.normal == surface.normal_precise(direction), "Reused height changed a normal")
+	expected.erase("normal")
+	expected.altitude = place.height
+	var sample: Dictionary = adapter.environment_at(point)
+	_expect(sample == expected, "Scalar sample changed on a seam, rebase or sub-centimetre move")
+	sample.altitude = INF
+	if sample.has("biome_weights"): sample.biome_weights.clear()
+	_expect(adapter.environment_at(point) == expected, "Environment cache shared mutable fields")
+
 
 func _physical_floor(radius: float) -> void:
 	var body: Dictionary = Profile.create("arch05:" + str(int(radius)), "moon" if radius < 50000.0 else "planet", 15838, radius)
@@ -146,7 +176,19 @@ func _physical_floor(radius: float) -> void:
 	var node := Node3D.new()
 	root.add_child(node)
 	adapter.bind("probe", node, place)
+	_environment(adapter, Vector3.ZERO)
+	_environment(adapter, Vector3(0.0, 0.001, 0.0))
+	for i in range(24): _environment(adapter, Vector3(i, 0, 0))
+	_expect(adapter._environments.size() == Adapter.ENVIRONMENT_LIMIT, "Environment cache lost its bound")
 	terrain.rebase([absolute[0] + 64.0, absolute[1] - 23.0, absolute[2] + 11.0])
+	_expect(adapter._environments.is_empty(), "Rebase retained a local eye position")
+	_environment(adapter, Vector3.ZERO)
+	_environment(adapter, node.global_position)
+	# We may resume from physics before this frame's process notification.
+	var sampled_frame := Engine.get_process_frames()
+	while Engine.get_process_frames() == sampled_frame: await process_frame
+	_environment(adapter, node.global_position)
+	_expect(adapter._environments.size() == 1, "Environment cache survived a frame")
 	var restored: Dictionary = adapter.location(node)
 	var error: float = Cube.local_position(Cube.cartesian(restored, radius), absolute).length()
 	_expect(error < 0.0001 and adapter.collision_ready(restored), "Rebase lost address or collision")

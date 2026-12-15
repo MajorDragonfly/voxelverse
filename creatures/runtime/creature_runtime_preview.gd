@@ -31,6 +31,7 @@ var _articulation := PartArticulation.new()
 # Runtime-only batching preserves body-slice and attachment roots. Leg meshes
 # remain individual because the adaptive animator reparents them into knee rigs.
 var batch_runtime_boxes: bool = true
+var build_part_pickers: bool = true
 var _pending_boxes: Dictionary = {}
 static var _shared_box: BoxMesh
 static var _shared_box_material: StandardMaterial3D
@@ -192,6 +193,10 @@ func set_locomotion_speed(speed: float, reference_speed: float) -> void:
 	_locomotion_speed_ratio = clampf(speed / maxf(reference_speed, 0.1), 0.0, 1.0)
 
 
+func _body_mesh() -> ArrayMesh:
+	return _species_skin(blueprint)
+
+
 func _create_body() -> void:
 	if not sculpted_surface:
 		super._create_body()
@@ -201,7 +206,7 @@ func _create_body() -> void:
 	add_child(root)
 	var skin := MeshInstance3D.new()
 	skin.name = "SculptedSkin"
-	skin.mesh = _species_skin(blueprint)
+	skin.mesh = _body_mesh()
 	skin.material_override = SculptSurface.material(Color.WHITE, true, blueprint)
 	root.add_child(skin)
 	if show_center_axis:
@@ -248,6 +253,7 @@ func _create_all_parts() -> void:
 			_create_part_instance(parts[index], index)
 	var body: MeshInstance3D = get_node("BodyV4/SculptedSkin")
 	LimbRig.level_legs(self, body.mesh.get_aabb().position.y)
+	if not build_part_pickers: return
 	for child in get_children():
 		if child is Node3D and child.has_meta("creature_part_index"):
 			var box: AABB = LimbRig.bounds(child)
@@ -282,7 +288,7 @@ func _create_single_part_side(placement: Dictionary, definition: Dictionary, cat
 	root.set_meta("creature_part_id", str(definition["id"]))
 	root.set_meta("creature_part_uid", str(placement.get("uid", "")))
 	add_child(root)
-	PartGeometry.build(root, definition, placement, blueprint)
+	PartGeometry.build(root, definition, placement, blueprint, true)
 	if selected:
 		var target: Node3D = root
 		if editing_terminal and root.has_meta("sculpt_limb_rig"):

@@ -249,16 +249,8 @@ func _build_settings_menu() -> void:
 	_menu_layer.add_child(center)
 	center.add_child(_menu_panel)
 
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(Design.PANEL, 0.98)
-	panel_style.border_color = Design.EDGE
-	panel_style.set_border_width_all(1)
-	panel_style.set_corner_radius_all(4)
-	panel_style.content_margin_left = 26.0
-	panel_style.content_margin_right = 26.0
-	panel_style.content_margin_top = 22.0
-	panel_style.content_margin_bottom = 22.0
-	_menu_panel.add_theme_stylebox_override("panel", panel_style)
+	_menu_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_menu_panel.add_theme_stylebox_override("panel", preload("res://ui/design/voxel_trim.gd").frame("leather", 26, "normal", 22))
 
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 14)

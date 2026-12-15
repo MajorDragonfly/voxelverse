@@ -401,7 +401,7 @@ func _reset_selected_transform() -> void:
 
 func _reset_blueprint() -> void:
 	_record_before_edit("New creature", true)
-	blueprint = AssemblyV7.create_default()
+	blueprint = AssemblyV7.create_starter()
 	AttachmentNormalizerV7.normalize(blueprint, true)
 	AnatomyV7.ensure_anchors(blueprint, true)
 	AnatomyV7.rebind_all_parts(blueprint)

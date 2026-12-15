@@ -33,7 +33,7 @@ func _ready() -> void:
 	# 3.2 m long, so it ended before it even reached the creature being played.
 	# Keep a long camera ray for observation and use a player-centred cone for
 	# close combat.
-	interaction_ray.collision_mask = 5
+	interaction_ray.collision_mask = 1 | 4 | 16 # Food is queryable, never a movement obstacle.
 	interaction_ray.collide_with_bodies = true
 	interaction_ray.collide_with_areas = true
 	interaction_ray.target_position = Vector3(
@@ -108,13 +108,7 @@ func _try_primary_action() -> void:
 	# Observation is intentionally more forgiving than physical interaction.
 	# A creature can be observed from inspection range even if the camera ray
 	# passes just above a small procedural body.
-	var wildlife_target: Node = _get_camera_wildlife_target(inspection_radius)
-	if wildlife_target == null:
-		wildlife_target = _find_wildlife_target(
-			inspection_radius,
-			inspection_cone_degrees,
-			false
-		)
+	var wildlife_target: Node = get_interaction_target()
 	if wildlife_target != null and wildlife_target.has_method("interact"):
 		wildlife_target.call("interact", self)
 		return
@@ -134,7 +128,7 @@ func _try_primary_action() -> void:
 		return
 	if global_position.distance_to(collision_point) > interaction_range:
 		return
-	if Space.sample(self, collision_point).water:
+	if Space.environment(self, collision_point).water:
 		_try_drink_water(collision_point)
 		return
 	var target: Node = _resolve_interaction_target(interaction_ray.get_collider())
@@ -146,7 +140,7 @@ func _try_bite_action() -> void:
 	if _bite_cooldown_timer > 0.0:
 		return
 	if not can_perform_action(&"bite"):
-		show_gameplay_message("Bite is not available in this phase.")
+		show_gameplay_message(tr("ENCOUNTER_NO_BITE"))
 		return
 
 	var target: Node = _get_camera_wildlife_target(bite_reach)
@@ -157,10 +151,10 @@ func _try_bite_action() -> void:
 			true
 		)
 	if target == null:
-		show_gameplay_message("No creature in bite range.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_RANGE"), 1.2)
 		return
 	if not perform_bite_on_target(target):
-		show_gameplay_message("That creature cannot be bitten.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_INVALID"), 1.2)
 
 
 func perform_bite_on_target(target: Node) -> bool:
@@ -183,23 +177,31 @@ func perform_bite_on_target(target: Node) -> bool:
 
 	var behavior := get_node("BehaviorController")
 	var before_stamina: Dictionary = behavior.export_state()
-	if not behavior.spend_bite():
+	if not behavior.spend_bite(target):
 		return false
-	var damage: float = get_bite_damage()
+	var damage: float = get_bite_damage() * behavior.damage_factor(target)
 	if target.has_node("SocialBehavior") and GameState.current_phase == 0:
 		if not target.get_node("SocialBehavior").receive_player_attack(damage, self):
 			behavior.import_state(before_stamina)
 			return false
 	else:
 		target.call("receive_creature_attack", damage, self)
+	behavior.bite_landed(target)
 	recovery.end_protection()
 	_bite_cooldown_timer = bite_cooldown
-	_trigger_bite_animation()
+	_trigger_bite_animation(target as Node3D)
 	creature_attacked.emit(target, damage)
 	return true
 
 
 func get_interaction_target() -> Node:
+	# The food under the reticle wins over an off-axis animal. Scanning
+	# and attack queries still use their own range and sightline.
+	if not is_swimming and not inspection_mode_enabled and interaction_ray != null:
+		interaction_ray.force_raycast_update()
+		var hit := interaction_ray.get_collider() as Node
+		if hit != null and hit.is_in_group(&"berry_bush") and global_position.distance_to(interaction_ray.get_collision_point()) <= interaction_range:
+			return hit
 	var target: Node = _get_camera_wildlife_target(inspection_radius)
 	if target != null:
 		return target
@@ -324,7 +326,8 @@ func _get_camera_wildlife_target(maximum_distance_from_player: float) -> Node:
 func _find_wildlife_target(
 	maximum_distance: float,
 	cone_degrees: float,
-	require_line_of_sight: bool
+	require_line_of_sight: bool,
+	focused: Node = null
 ) -> Node:
 	var origin: Vector3 = global_position + up_direction * target_center_height
 	var forward: Vector3 = -global_transform.basis.z
@@ -340,7 +343,9 @@ func _find_wildlife_target(
 	var nearest_close_target: Node = null
 	var nearest_close_distance: float = INF
 
-	for value in get_tree().get_nodes_in_group(&"wildlife"):
+	# Camera focus narrows the candidates, never the reach or sight checks.
+	var candidates: Array = [focused] if focused != null else get_tree().get_nodes_in_group(&"wildlife")
+	for value in candidates:
 		var creature := value as Node3D
 		if creature == null or not is_instance_valid(creature):
 			continue
@@ -414,17 +419,35 @@ func _resolve_interaction_target(collider_value: Variant) -> Node:
 
 func consume_food(food_type: String, base_nutrition: float) -> bool:
 	var consumed: bool = super.consume_food(food_type, base_nutrition)
-	if consumed:
-		var visual := get_node_or_null("CreatureRuntimeVisual/BlueprintCreatureVisual")
-		if visual != null and visual.has_method("play_part_action"):
-			visual.play_part_action("eat")
+	if consumed: _meal_feedback(null)
 	return consumed
 
 
-func _trigger_bite_animation() -> void:
+func berry_meal(bush: Node3D, amount: float) -> void:
+	if amount <= 0.0 or is_dead: return
+	_meal_feedback(bush)
+	var before := current_thirst
+	restore_thirst(amount * (get_behavior_multiplier("berry_juice") - 1.0))
+	var gain := roundi(current_thirst - before)
+	var message: String = tr("INSTINCT_JUICE").format({"amount": gain}) if gain > 0 else tr("MEAL_BERRIES")
+	show_gameplay_message(message, 1.65)
+
+
+func _meal_feedback(source: Node3D) -> void:
+	var animator := get_node_or_null("AdaptiveLocomotionAnimator")
+	if animator != null: animator.trigger_gesture("eat", source)
+	get_node("/root/AudioManager").play_action(&"eat", self)
+
+
+func return_greeting(animal: Node3D) -> void:
+	var animator := get_node_or_null("AdaptiveLocomotionAnimator")
+	if animator != null: animator.trigger_gesture("greet", animal)
+
+
+func _trigger_bite_animation(target: Node3D = null) -> void:
 	var animator := get_node_or_null("AdaptiveLocomotionAnimator")
 	if animator != null and animator.has_method("trigger_bite"):
-		animator.call("trigger_bite")
+		animator.call("trigger_bite", target)
 
 
 func _die() -> void:

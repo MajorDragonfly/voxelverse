@@ -2,20 +2,207 @@ extends RefCounted
 ## Small, shared silhouettes. UV.x selects the petals or the articulated wings.
 ## All forms use a single opaque surface. Tips have real width in profile.
 const Scatter = preload("res://world/surface/visuals/verge_scatter.gd")
+const Voxels = preload("res://world/visuals/scenery/resource_voxel_mesh.gd")
 const V := Vector3.UP
+# Height in half steps. The gaps leave small pools of visible soil between
+# the two fans, rather than giving every clump the same round silhouette.
+const SEDGE := [
+	[0, 0, 1, 0, 0, 0, 0],
+	[1, 2, 4, 3, 0, 1, 0],
+	[0, 3, 5, 2, 1, 3, 2],
+	[0, 1, 2, 0, 3, 4, 1],
+	[0, 0, 0, 0, 1, 2, 0],
+]
+const FAN := [
+	[0, 0, 2, 0, 1],
+	[0, 2, 5, 3, 0],
+	[2, 3, 4, 2, 1],
+	[0, 0, 2, 0, 0],
+	[0, 2, 0, 0, 0],
+]
+const DRIFT := [
+	[0, 1, 0, 2, 0, 0, 0, 0, 0],
+	[1, 3, 2, 4, 2, 0, 1, 0, 0],
+	[0, 2, 0, 2, 3, 1, 4, 2, 1],
+	[0, 0, 0, 0, 0, 2, 1, 0, 0],
+]
+const TURFS := [SEDGE, FAN, DRIFT]
+const EDGES := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 var _tool: SurfaceTool
 
 func build(kind: int) -> ArrayMesh:
+	if kind == Scatter.Form.REEDS: return _reeds()
+	if kind == Scatter.Form.LEDGE: return _ledge()
+	if kind == Scatter.Form.COPSE: return _copse()
+	if kind == Scatter.Form.WINDFALL: return _debris(true)
+	if kind == Scatter.Form.SCREE: return _debris(false)
 	_tool = SurfaceTool.new()
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	match kind:
-		Scatter.Form.GRASS: _tuft(12)
+		Scatter.Form.GRASS: sward(_tool)
 		Scatter.Form.OATS: _oats()
 		Scatter.Form.BLOOM: _flowers()
 		Scatter.Form.FERN: _fern()
 		Scatter.Form.FUNGI: _mushrooms()
 		Scatter.Form.FLIGHT: _insect()
+	_tool.index()
 	return _tool.commit()
+
+# Shared with the home meadow. A single top per stalk, with sides only
+# above its neighbour. The short, shaded roots flex with the existing wind.
+static func sward(tool: SurfaceTool, span: float = 0.122, shape: Array = SEDGE) -> void:
+	tool.set_uv(Vector2.ZERO)
+	var half := span * 0.5
+	var center := Vector3((shape[0].size() - 1) * half, 0, (shape.size() - 1) * half)
+	var rise := span * 0.135
+	for z in shape.size():
+		for x: int in shape[z].size():
+			var level: int = shape[z][x]
+			if level == 0: continue
+			var top := Vector3(x * span, level * rise, z * span) - center
+			var sun := Color("55722b").lerp(Color("8daa43"), level * 0.16 + ((x + 3*z) % 4) * 0.056)
+			var shade := Color("334d28").lerp(sun, 0.25)
+			var a := Vector3(half, 0, half)
+			var b := Vector3(half, 0, -half)
+			tool.set_normal(V)
+			tool.set_color(sun)
+			for offset: Vector3 in [-a, b, a, -a, a, -b]:
+				tool.add_vertex(top + offset)
+			for edge: Vector2i in EDGES:
+				var cell := Vector2i(x, z) + edge
+				var low := 0
+				if cell.y >= 0 and cell.y < shape.size() and cell.x >= 0 and cell.x < shape[cell.y].size():
+					low = shape[cell.y][cell.x]
+				if low >= level: continue
+				var side := Vector3(edge.x, 0, edge.y)
+				var tangent := side.cross(V) * half
+				var lip := top + side * half
+				var foot := Vector3(lip.x, low * rise if low else -0.035, lip.z)
+				tool.set_normal((side + V * 0.72).normalized())
+				for point: Vector3 in [lip-tangent, foot-tangent, foot+tangent, lip-tangent, foot+tangent, lip+tangent]:
+					tool.set_color(shade if point.y < lip.y else sun.darkened(0.13))
+					tool.add_vertex(point)
+			# Short, square-ended blades above the connected sod. Stagger
+			# the two planes so they read as leaves from the side and above.
+			var lift: float = span * (0.42 + level * 0.21 + ((3*x + z) % 5) * 0.12)
+			var tip := sun.lerp(Color("c2d25d"), 0.38)
+			for axis: Vector3 in [Vector3.RIGHT, Vector3.BACK]:
+				var across := axis * span * 0.17
+				var outward := V.cross(axis) * (-1.0 if (x + z) % 2 else 1.0)
+				var root := top + outward * span * 0.14 - V * 0.01
+				var end: Vector3 = root + outward * span * 0.30 + V * lift
+				tool.set_normal((V - outward * 0.4).normalized())
+				for point: Vector3 in [root-across, root+across, end+across, end+across, end-across, root-across]:
+					tool.set_color(shade if point.y < top.y else tip)
+					tool.add_vertex(point)
+				lift *= 0.68
+
+# The broken branch and flaked stone share the solid ground channel.
+# UV.y distinguishes them from flexible grass and flowers in the wind.
+# Two dark seed heads, a pale tip and a fan of short, broken leaves. The
+# lowest half voxel sinks into the actual terrace, including on an incline.
+static func _reeds() -> ArrayMesh:
+	var cells := {}
+	for stalk: Vector3i in [Vector3i(-2, 7, 0), Vector3i(2, 6, 1)]:
+		for y in range(stalk.y):
+			var pigment := Color("637637") if y < 3 else Color("98a14c")
+			if y >= stalk.y - 2: pigment = Color("7f4326") if y < stalk.y - 1 else Color("d6994c")
+			cells[Vector3i(stalk.x, y, stalk.z)] = pigment
+	# Join leaves at the two stem bases. Shared voxels eliminate hidden
+	# side faces, and the elbow keeps each stepped tip attached.
+	for blade: Vector3i in [Vector3i(-3, 3, 0), Vector3i(-1, 4, 0), Vector3i(1, 3, 1),
+			Vector3i(3, 4, 1), Vector3i(-2, 4, -1), Vector3i(2, 3, 0)]:
+		for y in blade.y:
+			var x := blade.x + (signi(blade.x) if y >= blade.y - 2 else 0)
+			var tint := Color("425b35").lerp(Color("b2be54"), float(y) / blade.y)
+			cells[Vector3i(x, y, blade.z)] = tint
+			if y == blade.y - 2: cells[Vector3i(blade.x, y, blade.z)] = tint
+	return Voxels.materialize(Voxels.surface_data(cells, Vector3(0.065, 0.14, 0.06)))
+
+
+# One quad per exposed panel, no buried back faces. Four stepped blocks
+# share the same 11 cm grid. Z points out of the parent wall.
+static func _ledge() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for slab: Array in [
+		[Vector3(-4, 0, 0), Vector3(10, 4, 3), Color("79736b")],
+		[Vector3(4, -1, 0), Vector3(6, 4, 2), Color("716f6d")],
+		[Vector3(-1, 2.5, 0), Vector3(8, 1, 2), Color("89827a")],
+		[Vector3(7, 1, 0), Vector3(4, 2, 1), Color("625e5a")],
+	]:
+		for side in 5: # +X, -X, +Y, -Y, +Z
+			tool.set_normal(Vector3(Voxels.DIRECTIONS[side]))
+			tool.set_color(slab[2])
+			tool.set_uv(Vector2(0, 1))
+			for index in [0, 2, 1, 0, 3, 2]:
+				var unit: Vector3 = slab[0] + Voxels.CORNERS[side][index] * slab[1] * 0.5
+				tool.add_vertex(unit * 0.11)
+	tool.index()
+	return tool.commit()
+
+
+static func _debris(wood: bool) -> ArrayMesh:
+	var cells := {}
+	var size := Vector3(0.13, 0.081, 0.112)
+	if wood:
+		for x in range(-4, 5):
+			var z := 0 if x < 2 else -1
+			cells[Vector3i(x, 0, z)] = Color("513526")
+			cells[Vector3i(x, 1, z)] = Color("c38a50") if absi(x) == 4 else Color("754928")
+			if x in [-3, -2, 0, 1, 2]: cells[Vector3i(x, 2, z)] = Color("718039") if x else Color("925d32")
+		for i in 3:
+			cells[Vector3i(i-1, 0, i+1)] = Color("73482d")
+		cells[Vector3i(0, 1, 2)] = Color("965e34")
+		cells[Vector3i(-2, 1, -1)] = Color("e6bb73")
+		cells[Vector3i(-3, 0, 2)] = Color("ad692c")
+		cells[Vector3i(3, 0, 1)] = Color("ab8039")
+	else:
+		# Low broken slab, a dark seam, and two individual slivers.
+		for dx in range(-2, 3):
+			for dz in range(-1, 2):
+				if absi(dx - dz) >= 3: continue
+				cells[Vector3i(dx, 0, dz)] = Color("555252") if dz != 1 else Color("716963")
+				if dx + dz < 1:
+					cells[Vector3i(dx, 1, dz)] = Color("766f69") if dx else Color("85796a")
+		cells[Vector3i(-1, 2, 0)] = Color("988a74")
+		cells[Vector3i(-2, 2, -1)] = Color("988a74")
+		cells[Vector3i(-3, 0, 2)] = Color("857a6b")
+		cells[Vector3i(2, 0, -2)] = Color("5f5958")
+		cells[Vector3i(3, 0, -2)] = Color("736b64")
+	var arrays := Voxels.surface_data(cells, size)
+	var uv := PackedVector2Array()
+	uv.resize(arrays[Mesh.ARRAY_VERTEX].size())
+	uv.fill(Vector2(0, 1))
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	return Voxels.materialize(arrays)
+
+# A low, forked shrub. Occupied cells remove hidden faces across all
+# three leaf clusters. One mesh per layer, never a scene node per plant.
+static func _copse() -> ArrayMesh:
+	var cells := {}
+	var size := Vector3(0.158, 0.134, 0.158)
+	for root: Vector3i in [Vector3i(0, 4, 0), Vector3i(-2, 2, 1), Vector3i(2, 3, -1)]:
+		Voxels.line(cells, Vector3.ZERO, Vector3(root) * size, size, Color("604228"))
+		for x in range(-1, 2):
+			for z in range(-1, 2):
+				var crown := root + Vector3i(x, 0, z)
+				var distance := absi(x) + absi(z)
+				if distance == 2 and x == z: continue
+				cells[crown] = Color("315222") if x else Color("48671c")
+				if distance < 2:
+					cells[crown + Vector3i.DOWN] = Color("1f3a20")
+					cells[crown + Vector3i.UP] = Color("547526") if z else Color("688629")
+		cells[root + Vector3i.UP * 2] = Color("7c932e")
+		cells[root + Vector3i(0, 2, -1)] = Color("668324")
+	# Tilt only the vertical leaf normals a little towards the sky so
+	# a small bush still has readable faces against a larger tree's shade.
+	var arrays := Voxels.surface_data(cells, size)
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for i in normals.size():
+		if normals[i].y == 0.0: normals[i] = (normals[i] + V * 0.43).normalized()
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	return Voxels.materialize(arrays)
 
 func _corner(point: Vector3, normal: Vector3, tint: Color, marker: float = 0.0) -> void:
 	_tool.set_normal(normal)

@@ -25,7 +25,8 @@ const ACTIVE_DISTANCE: float = 82.0
 # Failed floor/shape checks are work too. Rotate blocked candidates instead
 # of scanning every stored individual in the same quarter-second update.
 const MAX_SPAWN_ATTEMPTS: int = 2
-const GENERATION_FRAME_BUDGET_USEC: int = 4000
+const GENERATION_FRAME_BUDGET_USEC: int = 1200
+const MAX_TERRAIN_DEFERRALS: int = 2
 # One point per existing spawn attempt: saved point, then two nearby rings.
 const RESTORE_POINTS: int = 17
 var _spawn_offsets: Dictionary = {}
@@ -43,6 +44,26 @@ var planner: RefCounted
 var _timer: float = 0.0
 var _generation_cursor: int = 0
 var _spawn_after_generation: bool = false
+var _nest_pass_due: bool = false
+var _terrain_deferrals: int = 0
+var _resident: ResidentPlan
+
+# At most one deterministic design is in flight. Only the main thread touches
+# the pinned store, contacts, terrain, or scene. An uncommitted cell remains
+# ungenerated in a concurrent autosave and can be visited again after load.
+class ResidentPlan extends RefCounted:
+	var task := -1
+	var cell: Dictionary
+	var point: Dictionary
+	var role: String
+	var seed_value: int
+	var blueprint: Dictionary
+	func build() -> void:
+		blueprint = Encoding.encode(Species.create_species(seed_value, Vector2i.ZERO, role))
+	func join() -> void:
+		if task >= 0: WorkerThreadPool.wait_for_task_completion(task)
+		task = -1
+
 var peak_animals: int = 0
 var max_frame_work_ms: float = 0.0
 var storage := preload("res://world/surface/campaign_region_storage.gd").new()
@@ -107,15 +128,33 @@ func _process(delta: float) -> void:
 	if Engine.get_process_frames() == _checkpoint_frame:
 		_timer = maxf(0.0, _timer - delta)
 		return
+	# A terrain handoff has priority. Bound deferrals even on a slow system
+	# so new regions, models and scans cannot starve while travelling.
+	if _terrain_deferrals < MAX_TERRAIN_DEFERRALS and adapter.terrain.heavy_stream_frame == Engine.get_process_frames():
+		_terrain_deferrals += 1
+		_timer = maxf(0.0, _timer - delta)
+		return
+	_terrain_deferrals = 0
+	if _nest_pass_due:
+		# Only carry a flag across frames. Re-evaluate the current observer,
+		# loaded pages and floor after a turn, teleport or origin change.
+		_nest_pass_due = false
+		_timer = maxf(0.0, _timer - delta)
+		_sync_nests(Model.Cells.nearby(descriptor, player.location()))
+		_record_tick_stage("nests", started)
+		if not storage.store.last_error.is_empty(): _storage_failed()
+		max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
+		return
 	# Keep the upload apart from actor construction. Re-evaluate the ordinary
 	# candidates next frame, including animal movement, ownership and floor.
 	var skin_ready: bool = _skin_job != null and _skin_job.receive()
-	if skin_ready or (_nest_job != null and _nest_job.receive()):
+	var skin_upload: bool = skin_ready or (_skin_job != null and _skin_job.published_part)
+	if skin_upload or (_nest_job != null and _nest_job.receive()):
 		var elapsed := (Time.get_ticks_usec() - started) / 1000.0
-		if skin_ready: max_skin_publish_ms = maxf(max_skin_publish_ms, elapsed)
+		if skin_upload: max_skin_publish_ms = maxf(max_skin_publish_ms, elapsed)
 		else: max_nest_publish_ms = maxf(max_nest_publish_ms, elapsed)
 		max_frame_work_ms = maxf(max_frame_work_ms, elapsed)
-		_timer = 0.0
+		if not skin_upload or skin_ready: _timer = 0.0
 		return
 	if planner != null and body().fauna_catalog.habitat_status == "pending": planner.step(body().fauna_catalog)
 	_timer -= delta
@@ -126,7 +165,8 @@ func _process(delta: float) -> void:
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
 
 func _tick() -> void:
-	var stage_started: int = Time.get_ticks_usec()
+	var started := Time.get_ticks_usec()
+	var stage_started: int = started
 	var observer: Dictionary = player.location()
 	var wanted: Dictionary = Model.Cells.nearby(descriptor, observer)
 	var active_keys: Array = wanted.keys()
@@ -154,9 +194,18 @@ func _tick() -> void:
 		var food_id: String = id + ":food"
 		storage.put({"id": food_id, "location": _place_value(habitat.food_position), "food_key": food_id}, true)
 	stage_started = _record_tick_stage("pin_habitats", stage_started)
+	var admission_pass: bool = _spawn_after_generation
 	_stream_regions(wanted, observer)
 	var generation_usec: int = Time.get_ticks_usec() - stage_started
 	stage_started = _record_tick_stage("generation", stage_started)
+	# After opening a cold page, yield *before* sorting or admitting actors.
+	# Recompute the observer and ownership next frame, skipping generation
+	# once so another new page cannot displace this admission pass.
+	if generation_usec > GENERATION_FRAME_BUDGET_USEC and not admission_pass:
+		last_spawn_attempts = 0
+		_spawn_after_generation = true
+		_timer = 0.0
+		return
 	for id in animals.keys():
 		if not is_instance_valid(animals[id]): animals.erase(id); continue
 		if animals[id].global_position.distance_to(player.global_position) > ACTIVE_DISTANCE + 12.0 or _reserved(id):
@@ -169,18 +218,22 @@ func _tick() -> void:
 	var candidates: Array[Dictionary] = []
 	var plant_candidates: Array[Dictionary] = []
 	var distances: Dictionary = {}
+	var full: bool = animals.size() >= MAX_ANIMALS
+	var owned: Dictionary = body().get("domesticated_animals", {}).get("registry", {}).get("animals", {})
 	for key in wanted:
-		var region: Dictionary = storage.region(key, false)
+		var region: Dictionary = storage.loaded_region(key)
 		if region.is_empty(): continue
 		for record: Dictionary in region.objects.values():
-			if animals.has(record.id) or _reserved(record.id): continue
-			var distance: float = Space.resolve(self, record.location).distance_squared_to(player.global_position)
+			# Only missing catalog species can replace an active actor at capacity.
+			if full and not record.has("catalog_species_id"): continue
+			if animals.has(record.id) or owned.has(record.id): continue
+			var distance: float = adapter.to_local(record.location).distance_squared_to(player.global_position)
 			if distance < ACTIVE_DISTANCE * ACTIVE_DISTANCE:
 				candidates.append(record)
 				distances[record.id] = distance
 		for record: Dictionary in region.plants.values():
 			if plants.has(record.id) or plants.size() >= MAX_PLANTS: continue
-			var distance: float = Space.resolve(self, record.location).distance_squared_to(player.global_position)
+			var distance: float = adapter.to_local(record.location).distance_squared_to(player.global_position)
 			if distance < ACTIVE_DISTANCE * ACTIVE_DISTANCE:
 				plant_candidates.append(record)
 				distances[record.id] = distance
@@ -189,24 +242,23 @@ func _tick() -> void:
 	stage_started = _record_tick_stage("prioritize", stage_started)
 	plant_candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return distances[a.id] < distances[b.id])
-	if generation_usec > GENERATION_FRAME_BUDGET_USEC and (not candidates.is_empty() or not plant_candidates.is_empty()):
-		# A freshly generated colony can take tens of milliseconds. Give the
-		# next process frame to its actor/plant instead of stacking both costs.
-		last_spawn_attempts = 0
-		_spawn_after_generation = true
-		_timer = 0.0
-	else:
-		_spawn_candidates(candidates, plant_candidates)
+	_spawn_candidates(candidates, plant_candidates)
 	stage_started = _record_tick_stage("spawn", stage_started)
-	_sync_nests(wanted)
-	_record_tick_stage("nests", stage_started)
+	_nest_pass_due = last_spawn_attempts > 0 or stage_started - started >= GENERATION_FRAME_BUDGET_USEC
+	if not _nest_pass_due:
+		_sync_nests(wanted)
+		_record_tick_stage("nests", stage_started)
 	peak_animals = maxi(peak_animals, animals.size())
 
 # Keep the full ring pinned, but only open one pending population page per
 # update. On a return trip even a read-only probe can decode an entire family.
 func _stream_regions(wanted: Dictionary, observer: Dictionary) -> void:
 	if not _spawn_after_generation and not wanted.is_empty():
-		_generate(_generation_cell(wanted, observer))
+		if _resident != null:
+			_receive_resident(wanted)
+		else:
+			_generate(_generation_cell(wanted, observer), true)
+	if _resident != null: _timer = minf(_timer, 0.06)
 	_spawn_after_generation = false
 	# Neither the actor nor the landmark pass may implicitly open the rest.
 	for key: String in wanted.keys():
@@ -222,7 +274,7 @@ func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
 	var central: Dictionary = Model.cell(descriptor, observer)
 	var pending: Array[Dictionary] = []
 	for cell: Dictionary in wanted.values():
-		if not storage.region_loaded(cell.id) or not storage.region(cell.id, false).get("generated", false):
+		if not storage.loaded_region(cell.id).get("generated", false):
 			if cell.id == central.id: return cell
 			pending.append(cell)
 	if not pending.is_empty():
@@ -361,7 +413,25 @@ func _place_value(point: Dictionary) -> Dictionary:
 	result["radius"] = descriptor.radius
 	return result
 
-func _generate(cell: Dictionary) -> void:
+func _receive_resident(wanted: Dictionary) -> void:
+	if not WorkerThreadPool.is_task_completed(_resident.task): return
+	var plan: ResidentPlan = _resident
+	_resident = null
+	plan.join()
+	# Crossing a border, loading a slot or upgrading the page can make
+	# an otherwise valid design obsolete. Never re-open a retired page.
+	if not wanted.has(plan.cell.id) or not storage.region_loaded(plan.cell.id): return
+	var region: Dictionary = storage.region(plan.cell.id, false)
+	if not region.is_empty() and not region.generated: _commit_resident(plan, region)
+
+
+func _cancel_resident() -> void:
+	if _resident != null: _resident.join()
+	_resident = null
+	_terrain_deferrals = 0
+
+
+func _generate(cell: Dictionary, background: bool = false) -> void:
 	var region: Dictionary = storage.region(cell.id)
 	if region.is_empty(): return
 	if region.generated:
@@ -371,25 +441,44 @@ func _generate(cell: Dictionary) -> void:
 			var original_id: String = Ids.scoped("object", Habitat.region_id(descriptor.id, center), cell.id + ":resident")
 			Colony.ensure(self, region, storage.record(original_id))
 		return
-	region.generated = true
 	var point: Dictionary = Cube.address(descriptor.id, cell.face, -1.0 + (cell.x + 0.5) * cell.step, -1.0 + (cell.y + 0.5) * cell.step)
 	point.height = adapter.sample(point).height
-	if not Planner.dry(adapter.terrain.surface, point): return
-	point = _place_value(point)
+	if not Planner.dry(adapter.terrain.surface, point):
+		region.generated = true
+		return
 	var seed_value: int = maxi(1, int((cell.id + ":species:" + str(descriptor.seed)).sha256_text().left(7).hex_to_int()))
-	var individual: int = int((cell.id + ":animal").sha256_text().left(7).hex_to_int())
 	var role: String = "grazer" if posmod(seed_value, 4) != 0 else "predator"
 	# Only newly generated regions receive this minority role. Existing records,
 	# frozen bodies and species identities remain the authoritative population.
 	if posmod(seed_value, 16) == 1: role = "scavenger"
-	var blueprint: Dictionary = Species.create_species(seed_value, Vector2i.ZERO, role)
+	var plan := ResidentPlan.new()
+	plan.cell = cell.duplicate()
+	plan.point = _place_value(point)
+	plan.seed_value = seed_value
+	plan.role = role
+	if background:
+		plan.task = WorkerThreadPool.add_task(plan.build, false, "Wildlife resident design")
+		if plan.task >= 0:
+			_resident = plan
+			return
+	plan.build()
+	_commit_resident(plan, region)
+
+
+func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
+	var cell := plan.cell
+	var point := plan.point
+	var seed_value := plan.seed_value
+	var blueprint := plan.blueprint
+	var individual: int = int((cell.id + ":animal").sha256_text().left(7).hex_to_int())
+	region.generated = true
 	var region_id: String = Habitat.region_id(descriptor.id, point)
 	var id: String = Ids.scoped("object", region_id, cell.id + ":resident")
 	var identity := {"object_id": id, "species_id": Ids.scoped("species", descriptor.id, str(seed_value)), "body_id": descriptor.id,
 		"region_id": region_id, "habitat_cell": cell.id.sha256_text().left(32), "species_seed": seed_value,
 		"design_ref": {"design_id": blueprint.get("design_id", ""), "revision": 0}}
 	storage.put({"id": id, "identity": identity, "location": point, "home": point.duplicate(true),
-		"species_seed": seed_value, "individual_seed": individual, "role": role, "blueprint": Encoding.encode(blueprint)})
+		"species_seed": seed_value, "individual_seed": individual, "role": plan.role, "blueprint": blueprint})
 	if Colony.nest_site(cell, int(descriptor.seed)):
 		Colony.ensure(self, region, storage.record(id))
 	var food: Dictionary = adapter.offset(point, adapter.frame_at(point).x * 5.0)
@@ -488,7 +577,7 @@ func _spawn_position(saved: Vector3, species: Dictionary = {}, diagnostic: Dicti
 	shape.height = geometry.height
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
-	query.collision_mask = 1 | 2 | 4 | 8
+	query.collision_mask = 1 | 2 | 4 | 8 | 16 # Keep spawn sites clear even of passable food.
 	query.transform = Transform3D(Space.frame(self, floor_point), floor_point + up * float(geometry.center))
 	var collisions: Array[Dictionary] = player.get_world_3d().direct_space_state.intersect_shape(query, 4 if inspect else 1)
 	if inspect: diagnostic.obstacles = collisions.map(func(value: Dictionary) -> String: return str(value.collider.get_path()))
@@ -528,11 +617,13 @@ func _remove(collection: Dictionary, id: String) -> void:
 	records.erase(id)
 
 func _loaded(_path: String) -> void:
+	_cancel_resident()
 	if _skin_job != null: _skin_job.close()
 	if _nest_job != null: _nest_job.close()
 	_awaiting_skin = false
 	_checkpoint_frame = -1
 	_spawn_after_generation = false
+	_nest_pass_due = false
 	_animal_cursor = 0
 	_spawn_offsets.clear()
 	_spawn_origins.clear()
@@ -570,6 +661,7 @@ func _upgrade_catalog() -> bool:
 	return true
 
 func _exit_tree() -> void:
+	_cancel_resident()
 	if _skin_job != null: _skin_job.close()
 	if _nest_job != null: _nest_job.close()
 	# The scene owns these siblings and is already removing them. Only detach
@@ -611,7 +703,7 @@ func _sync_nests(wanted: Dictionary) -> void:
 	var retained := {}
 	var eye := player.global_position
 	for key: String in wanted:
-		var colony: Dictionary = storage.region(key, false).get("colony", {})
+		var colony: Dictionary = storage.loaded_region(key).get("colony", {})
 		if colony.is_empty(): continue
 		var point: Vector3 = adapter.to_local(colony.anchor)
 		var distance: float = point.distance_squared_to(eye)

@@ -15,6 +15,18 @@ const Fauna = preload("res://world/surface/living_fauna_archive.gd")
 const SceneryShader = preload("res://world/surface/visuals/surface_scenery.gdshader")
 const SCENERY_FADE_SECONDS: float = 0.35
 const WOODLAND_RANGE: float = 24.0
+const GROUND_ASSETS := ["grass_tuft_v2", "flower_cluster_v2", "fern_cluster_v2"]
+# Only the authored small-plant mesh changes. Density, shadows, occupancy
+# masks and the continuous meadow / distant-scenery ranges are independent.
+const GROUND_DETAIL_IN := 36.0
+const GROUND_DETAIL_OUT := 44.0
+# Vertical world span in the settlement's orthographic projection. Keep the
+# normal walk/low orbit path and stagger small and large silhouette changes.
+const ZOOM_OUT := [30.0, 40.0, 56.0]
+const ZOOM_IN := [26.0, 36.0, 50.0]
+const VIEW_PATCHES_PER_FRAME := 4
+var _view_level := 0
+var _view_pending := false
 var scenery_transitions_enabled: bool = false
 # Retiring visuals have no collisions, workers or simulation. At most one
 # previous near set survives a teleport; normal movement retires a narrow row.
@@ -24,6 +36,7 @@ var wildlife_enabled: bool = true
 var adapter: RefCounted
 var player: CharacterBody3D
 var spawn: Dictionary
+var _arrival: Dictionary = {}
 var patches: Dictionary = {}
 var animals: Dictionary = {}
 var fauna: RefCounted
@@ -55,6 +68,9 @@ var _scenery_frame: int = -1
 
 
 func _ready() -> void:
+	# A saved player may be far from the original spawning point. Take this
+	# address once so that a clearing never travels around with the camera.
+	_arrival = adapter.location(player)
 	RenderingServer.frame_pre_draw.connect(_sync_transition_motion)
 	_refresh()
 
@@ -62,11 +78,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	last_publish_units = 0
 	if _closed: return
-	_advance_scenery_transitions(delta)
-	if _scenery_frame == Engine.get_process_frames(): return
 	var started: int = Time.get_ticks_usec()
-	_tick(delta)
-	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
+	_advance_scenery_transitions(delta)
+	_update_view(get_viewport().get_camera_3d())
+	if _scenery_frame != Engine.get_process_frames(): _tick(delta)
+	var elapsed := Time.get_ticks_usec() - started
+	max_frame_work_ms = maxf(max_frame_work_ms, elapsed / 1000.0)
+	# Actor admission shares the existing bounded terrain deferral.
+	if elapsed >= 1000 and "heavy_stream_frame" in adapter.terrain:
+		adapter.terrain.heavy_stream_frame = Engine.get_process_frames()
 
 
 func reserve_scenery_frame() -> void:
@@ -79,11 +99,12 @@ func _tick(delta: float) -> void:
 	_timer += delta
 	if _timer > 0.25:
 		_timer = 0.0
+		var started := Time.get_ticks_usec()
 		_refresh()
 		_update_animals()
 		# Creature meshes share the main thread with flora publication.
 		# Never submit both kinds in the same streaming step.
-		if last_publish_units > 0: return
+		if last_publish_units > 0 or Time.get_ticks_usec() - started >= 1000: return
 	if _task >= 0:
 		if not WorkerThreadPool.is_task_completed(_task):
 			return
@@ -125,17 +146,25 @@ func _ticket_current(ticket: Dictionary) -> bool:
 
 
 func _refresh() -> void:
-	wanted = Job.nearby(adapter.terrain.surface.body, adapter.location(player))
+	var observer: Dictionary = adapter.location(player)
+	wanted = Job.nearby(adapter.terrain.surface.body, observer)
+	# Sorting by projected distance used to convert the same addresses
+	# hundreds of times per refresh, especially around cell boundaries.
 	var ordered: Array = wanted.keys()
-	ordered.sort_custom(func(a: String, b: String): return _cell_distance(wanted[a]) < _cell_distance(wanted[b]))
+	var distances := {}
+	for id: String in ordered: distances[id] = _cell_distance(wanted[id], observer.height)
+	ordered.sort_custom(func(a: String, b: String): return distances[a] < distances[b])
 	var sorted: Dictionary = {}
 	for id in ordered:
 		sorted[id] = wanted[id]
 	wanted = sorted
+	var changed := false
 	for id: String in _retiring_patches.keys():
 		if wanted.has(id):
+			changed = true
 			# Reversal resumes the same canonical patch and the current blend.
 			patches[id] = _retiring_patches[id]
+			if patches[id].view_level != _view_level: _view_pending = true
 			_retiring_patches.erase(id)
 	# Invalidate when leaving the requested region, including A -> B -> A
 	# while its worker is still running. Re-entry cannot revive the old job.
@@ -155,12 +184,89 @@ func _refresh() -> void:
 				_release_patch(patches, id)
 			patches.erase(id)
 			unloaded += 1
-			patches_changed.emit()
+			changed = true
 	for data: Dictionary in patches.values():
-		var distance: float = data.node.position.distance_to(player.position)
-		data.node.collision_layer = 2 if distance < 90.0 else 0
-		for visual: MultiMeshInstance3D in data.node.get_children():
-			visual.multimesh.mesh = Assets.get_mesh(visual.get_meta("asset"), 0 if distance < 80.0 else 1, visual.get_meta("variant", 0))
+		_update_distance(data)
+	if changed: patches_changed.emit()
+
+
+func _update_distance(data: Dictionary) -> void:
+	# Player distance still owns physics, loading and the walk LOD. Camera
+	# motion cannot create a path through a tree or move a wildlife cell.
+	var distance: float = data.node.position.distance_to(player.position)
+	var layer := 2 if distance < 90.0 else 0
+	if data.node.collision_layer != layer: data.node.collision_layer = layer
+	var tier := 0 if distance < 80.0 else 1
+	var ground: int = tier
+	if tier == 0 and data.has("plant_bounds"):
+		# Origins are cell-local even across rebases. The nearest point on
+		# their box is conservative for irregular or off-centre batches.
+		var eye: Vector3 = player.position
+		var camera := get_viewport().get_camera_3d()
+		if camera != null: eye = camera.get_camera_transform().origin
+		var closest := minf(_plant_distance(data.plant_bounds, player.position - data.node.position),
+			_plant_distance(data.plant_bounds, eye - data.node.global_position))
+		ground = _plant_tier(closest, data.get("ground_tier", 0))
+	var initial := not data.has("walk_tier")
+	if not initial and data.walk_tier == tier and data.get("ground_tier", -1) == ground: return
+	data.walk_tier = tier
+	data.ground_tier = ground
+	if initial:
+		_apply_view(data)
+	else:
+		# A cell crossing can change several batches at once. Consume them
+		# through the same bounded queue as a camera zoom.
+		data.view_level = -1
+		_view_pending = true
+
+
+static func _plant_distance(bounds: AABB, local: Vector3) -> float:
+	return local.distance_to(local.clamp(bounds.position, bounds.end))
+
+
+static func _plant_tier(distance: float, previous: int) -> int:
+	if distance < GROUND_DETAIL_IN: return 0
+	if distance > GROUND_DETAIL_OUT: return 1
+	return previous
+
+
+func _update_view(camera: Camera3D) -> void:
+	var span := 0.0
+	if camera != null and camera.projection == Camera3D.PROJECTION_ORTHOGONAL:
+		span = camera.size
+	var previous := _view_level
+	while _view_level < ZOOM_OUT.size() and span >= ZOOM_OUT[_view_level]:
+		_view_level += 1
+	while _view_level > 0 and span <= ZOOM_IN[_view_level - 1]:
+		_view_level -= 1
+	if previous != _view_level: _view_pending = true
+	if not _view_pending: return
+	# A reversal always reads the latest level. No queued node references
+	# survive retirement, teleportation or a camera handoff.
+	var remaining := VIEW_PATCHES_PER_FRAME
+	for data: Dictionary in patches.values():
+		if data.get("view_level", -1) == _view_level: continue
+		_apply_view(data)
+		remaining -= 1
+		if remaining == 0: return
+	_view_pending = false
+
+
+func _apply_view(data: Dictionary) -> void:
+	data.view_level = _view_level
+	for visual: MultiMeshInstance3D in data.node.get_children():
+		var asset: String = visual.get_meta("asset")
+		var tier: int = data.walk_tier
+		# Keep crowns, rock outlines and their shadows at medium even in
+		# the widest plan view. The distant model is for ground cover only.
+		var ground := asset in GROUND_ASSETS
+		if ground: tier = data.get("ground_tier", tier)
+		if _view_level >= 2 or (ground and _view_level >= 1): tier = 1
+		if ground and _view_level == 3: tier = 2
+		if ground:
+			visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier == 2 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		var mesh := Assets.get_mesh(asset, tier, visual.get_meta("variant", 0))
+		if visual.multimesh.mesh != mesh: visual.multimesh.mesh = mesh
 
 
 func has_woodland_at(point: Vector3) -> bool:
@@ -245,10 +351,10 @@ func _release_patch(collection: Dictionary, id: String) -> void:
 	collection.erase(id)
 
 
-func _cell_distance(cell: Dictionary) -> float:
+func _cell_distance(cell: Dictionary, height: float) -> float:
 	var location: Dictionary = Cube.address(adapter.terrain.surface.body.id, cell.face,
 		-1.0 + (cell.x + 0.5) * cell.step, -1.0 + (cell.y + 0.5) * cell.step)
-	location.height = adapter.location(player).height
+	location.height = height
 	return adapter.to_local(location).distance_squared_to(player.position)
 
 
@@ -278,8 +384,8 @@ func _step_publication() -> void:
 		get_parent().add_child(patch_root)
 		adapter.bind(data.cell.id, patch_root, _publication.center)
 		patch_root.basis = Basis.IDENTITY
-		patch_root.collision_layer = 2 if patch_root.position.distance_to(player.position) < 90.0 else 0
 		data.node = patch_root
+		_update_distance(data)
 		if scenery_transitions_enabled:
 			data.coverage = 0.0
 			_set_patch_coverage(data, 0.0)
@@ -299,14 +405,14 @@ func _step_publication() -> void:
 			var colors: Array[Color] = []
 			var origin: Vector3 = adapter.to_local(_publication.center)
 			var exclusions: Array[Dictionary] = _campaign_exclusions()
+			var ground: bool = batch.asset_id in GROUND_ASSETS
 			for index in range(batch.transforms.size()):
 				var transform: Transform3D = batch.transforms[index]
 				var point: Vector3 = origin + transform.origin
-				if point.distance_to(adapter.to_local(spawn)) < 8.0: continue
-				var reserved: bool = false
-				for place: Dictionary in exclusions:
-					if point.distance_to(place.point) < place.radius: reserved = true; break
-				if reserved: continue
+				if Job.reserved(point, batch.get("secondary", false), exclusions): continue
+				if ground:
+					if not data.has("plant_bounds"): data.plant_bounds = AABB(transform.origin, Vector3.ZERO)
+					data.plant_bounds = data.plant_bounds.expand(transform.origin)
 				transforms.append(transform)
 				colors.append(batch.custom[index])
 			batch.transforms = transforms
@@ -361,7 +467,9 @@ func streaming_diagnostics() -> Dictionary:
 		"discarded_results": discarded_results, "max_asset_prepare_ms": max_asset_prepare_ms, "closed": _closed}
 
 func _campaign_exclusions() -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
+	var result: Array[Dictionary] = [{"point": adapter.to_local(spawn), "radius": 8.0}]
+	if not _arrival.is_empty():
+		result.append({"point": adapter.to_local(_arrival), "radius": 0.0, "secondary_radius": 3.5})
 	if preload("res://world/surface/gameplay_space.gd").adapter(self) == null: return result
 	var body: Dictionary = get_node("/root/GameState").get_current_body_record()
 	if body.has("home_group"): result.append({"point": adapter.to_local(body.home_group.anchor), "radius": 4.0})

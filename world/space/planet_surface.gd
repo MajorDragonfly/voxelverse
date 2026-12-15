@@ -52,7 +52,9 @@ func height_precise(d: Array) -> float:
 		+ ValueField.sample(p, 48.0, seed_value + 1973) * 2.0
 
 
-func normal_precise(d: Array, span: float = 2.0) -> Vector3:
+# Placement already knows this direction's exact (unsnapped) height.
+# Reuse it for the centre of the finite difference, including at a lake.
+func normal_precise(d: Array, span: float = 2.0, center_height: float = NAN) -> Vector3:
 	if body.get("terrain_revision", 1) < 3:
 		return normal_at(Cube.vector(d))
 	var up: Vector3 = Cube.vector(d)
@@ -60,7 +62,7 @@ func normal_precise(d: Array, span: float = 2.0) -> Vector3:
 	var epsilon: float = span / float(body.radius)
 	var a: Array = Cube.normalized([d[0] + frame.x.x * epsilon, d[1] + frame.x.y * epsilon, d[2] + frame.x.z * epsilon])
 	var b: Array = Cube.normalized([d[0] + frame.z.x * epsilon, d[1] + frame.z.y * epsilon, d[2] + frame.z.z * epsilon])
-	var r: float = float(body.radius) + height_precise(d)
+	var r: float = float(body.radius) + (height_precise(d) if is_nan(center_height) else center_height)
 	var ra: float = float(body.radius) + height_precise(a)
 	var rb: float = float(body.radius) + height_precise(b)
 	var center: Array = [d[0] * r, d[1] * r, d[2] * r]
@@ -84,7 +86,19 @@ func water_level_precise(_direction: Array) -> float:
 	return 0.0
 
 
+# Weather, sound, immersion and cameras only need scalar fields. Skip
+# the tangent probes without changing the full placement / physics query.
+func sample_environment(location: Dictionary) -> Dictionary:
+	return _environment(Cube.direction(int(location.face), location.u, location.v))
+
+
 func _sample(d: Array) -> Dictionary:
+	var result := _environment(d)
+	result.normal = normal_precise(d, 2.0, result.height)
+	return result
+
+
+func _environment(d: Array) -> Dictionary:
 	var h: float = height_precise(d)
 	var lapse_height: float = 9000.0 if body.get("terrain_revision", 1) >= 3 else 100.0
 	var temperature: float = clampf(1.0 - absf(d[1]) - maxf(h, 0.0) / lapse_height, 0.0, 1.0)
@@ -92,7 +106,7 @@ func _sample(d: Array) -> Dictionary:
 	var water: bool = body.kind == "planet" and h < 0.0
 	var biome: String = "ocean" if water else ("ice" if temperature < 0.25 else ("forest" if moisture > 0.5 else "grass"))
 	return {"height": h, "water_level": 0.0, "water": water, "temperature": temperature,
-		"moisture": moisture, "biome": biome, "normal": normal_precise(d), "blocked": false}
+		"moisture": moisture, "biome": biome, "blocked": false}
 
 
 func normal_at(d: Vector3) -> Vector3:

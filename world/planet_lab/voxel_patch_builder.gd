@@ -14,16 +14,12 @@ var colors: PackedColorArray
 var indices := PackedInt32Array()
 
 
-func build(tile: Dictionary, surface: RefCounted, seam_arrays: Array) -> Array:
-	# Keep the canonical boundary samples addressable for seam checks; render
-	# indices below refer only to the real column tops/walls, never an overlay.
-	vertices = (seam_arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
-	normals = (seam_arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
-	colors = (seam_arrays[Mesh.ARRAY_COLOR] as PackedColorArray).duplicate()
-	var tops: Array[PackedVector3Array] = []
-	var heights: Array[float] = []
-	var pigments: Array[Color] = []
-	var directions: Array[Vector3] = []
+# Column samples are independent of edge stitching. Keep these small
+# packed arrays with the unmodified grid of an active near patch.
+static func sample_columns(tile: Dictionary, surface: RefCounted) -> Dictionary:
+	var heights := PackedFloat64Array()
+	var pigments := PackedColorArray()
+	var directions := PackedVector3Array()
 	for y in range(CELLS):
 		for x in range(CELLS):
 			var center_u: float = float(tile.uv.x) + (x + 0.5) * (float(tile.width) / CELLS)
@@ -34,19 +30,54 @@ func build(tile: Dictionary, surface: RefCounted, seam_arrays: Array) -> Array:
 			var pigment: Color = surface.color_at(direction, height)
 			var hash_value: int = absi((tile.x * CELLS + x) * 73856093 ^ (tile.y * CELLS + y) * 19349663 ^ tile.face * 83492791)
 			pigment = pigment.darkened(float(hash_value % 5) * 0.012)
+			heights.append(height)
+			pigments.append(pigment)
+			directions.append(direction)
+	return {"heights": heights, "pigments": pigments, "directions": directions}
+
+
+func build(tile: Dictionary, surface: RefCounted, seam_arrays: Array, columns: Dictionary, lake_edge: bool = false) -> Array:
+	# Keep the canonical boundary samples addressable for seam checks; render
+	# indices below refer only to the real column tops/walls, never an overlay.
+	vertices = (seam_arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+	normals = (seam_arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
+	colors = (seam_arrays[Mesh.ARRAY_COLOR] as PackedColorArray).duplicate()
+	var tops: Array[PackedVector3Array] = []
+	var heights: PackedFloat64Array = columns.heights
+	var directions: PackedVector3Array = columns.directions
+	var pigments: PackedColorArray = columns.pigments
+	if lake_edge: pigments = pigments.duplicate()
+	# Four columns meet at each interior vertex. Project its canonical ray
+	# once in doubles, even if the columns have different terraced heights.
+	var rays: Array[Array] = []
+	rays.resize(STRIDE * STRIDE)
+	for y in range(1, CELLS):
+		for x in range(1, CELLS):
+			var u: float = float(tile.uv.x) + x * (float(tile.width) / CELLS)
+			var v: float = float(tile.uv.y) + y * (float(tile.width) / CELLS)
+			var address: Dictionary = Cube.address(surface.body.id, tile.face, u, v)
+			rays[y * STRIDE + x] = Cube.direction(address.face, address.u, address.v)
+	for y in range(CELLS):
+		for x in range(CELLS):
+			var index := y * CELLS + x
+			var height := heights[index]
+			var direction := directions[index]
+			var pigment := pigments[index]
+			if lake_edge:
+				# Carry the four corner samples onto the terraced column and
+				# its risers. No extra basin probes or vertex attributes.
+				var a := y * STRIDE + x
+				pigment.a = (colors[a].a + colors[a + 1].a + colors[a + STRIDE].a + colors[a + STRIDE + 1].a) * 0.25
 			var top := PackedVector3Array()
 			for corner: Vector2i in [Vector2i(x, y), Vector2i(x + 1, y), Vector2i(x + 1, y + 1), Vector2i(x, y + 1)]:
 				if corner.x == 0 or corner.y == 0 or corner.x == CELLS or corner.y == CELLS:
 					top.append(vertices[corner.y * STRIDE + corner.x])
 				else:
-					var u: float = float(tile.uv.x) + corner.x * (float(tile.width) / CELLS)
-					var v: float = float(tile.uv.y) + corner.y * (float(tile.width) / CELLS)
-					var address: Dictionary = Cube.address(surface.body.id, tile.face, u, v, height)
-					top.append(Cube.local_position(Cube.cartesian(address, surface.body.radius), tile.anchor))
+					var ray: Array = rays[corner.y * STRIDE + corner.x]
+					var r: float = float(surface.body.radius) + height
+					top.append(Vector3(ray[0] * r - tile.anchor[0], ray[1] * r - tile.anchor[1], ray[2] * r - tile.anchor[2]))
 			tops.append(top)
-			heights.append(height)
-			pigments.append(pigment)
-			directions.append(direction)
+			if lake_edge: pigments[index] = pigment
 			# The stitched perimeter bends to the neighbouring LOD. It is still
 			# the top of this column, not a new slope/material. Lighting it with
 			# that artificial ramp normal drew a bright grid around every patch.

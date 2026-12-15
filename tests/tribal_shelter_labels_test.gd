@@ -29,10 +29,51 @@ func _run() -> void:
 	camera.global_position = Vector3(0, 20, 20)
 	await create_timer(0.35).timeout
 	_check(label.visible, "Shelter caption did not return on approach.")
+	_check_ages(shelters, data)
 	for message in failures: push_error(message)
 	print(JSON.stringify({"test": "tribal_shelter_labels", "passed": failures.is_empty(), "failures": failures}))
 	stage.queue_free()
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_ages(shelters: Node3D, data: Dictionary) -> void:
+	var state := root.get_node("GameState")
+	var original: int = state.current_phase
+	var saved := data.duplicate(true)
+	var previous_height := 0.0
+	var previous: Node3D
+	for phase in [1, 2, 3]:
+		state.current_phase = phase
+		shelters.sync(data, {})
+		var house: Node3D = shelters.get_child(0)
+		var caption: Label3D = house.get_child(-1)
+		var architecture := house.get_node("Architecture") as MultiMeshInstance3D
+		_check(architecture != null and architecture.multimesh.instance_count >= 40, "House lost its static detail batch.")
+		_check(caption.position.y > previous_height + 2.0, "Age change retained a hut-sized roof.")
+		if phase > 1:
+			_check(previous != house and house.has_node("AmberWindows"), "Age failed to rebuild an existing home.")
+		_check(house.has_node("ChimneySmoke") == (phase == 3), "Smoke requires a finished townhouse chimney.")
+		if phase == 3:
+			var smoke: MultiMeshInstance3D = house.get_node("ChimneySmoke")
+			shelters.hearth_step(0.1)
+			var before := smoke.multimesh.buffer
+			shelters.hearth_step(0.0)
+			_check(smoke.visible and before == smoke.multimesh.buffer, "Hearth advanced during pause.")
+		var ghost := Node3D.new()
+		shelters.add_model(ghost, "hut", false, phase)
+		_check(ghost.find_children("*", "CollisionShape3D", true, false).is_empty(), "House preview gained collision.")
+		_check(ghost.get_node("Architecture").multimesh.instance_count == architecture.multimesh.instance_count, "House and preview disagree.")
+		ghost.free()
+		for collider: CollisionShape3D in house.find_children("*", "CollisionShape3D", true, false):
+			var half: Vector3 = collider.shape.size * 0.5
+			if collider.position.y - half.y < 1.8 and collider.position.z + half.z > 0.0:
+				_check(absf(collider.position.x) - half.x >= 0.79, "A facade blocks the old entrance.")
+		shelters.sync(data, {})
+		_check(shelters.get_child(0) == house, "Unchanged age recreated a home.")
+		previous = house
+		previous_height = caption.position.y
+	_check(previous_height > 8.5 and data == saved, "Townhouse scale or saved site changed.")
+	state.current_phase = original
+
 
 func _check(ok: bool, message: String) -> void:
 	if not ok: failures.append(message)

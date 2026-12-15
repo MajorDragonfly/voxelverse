@@ -10,6 +10,13 @@ var terrain: Node3D
 var attached: Dictionary = {}
 var max_rebase_error_m: float = 0.0
 
+# Only this adapter observes both the local coordinate and its origin.
+# No rounding: eye, waterline and contact point may be millimetres apart.
+const ENVIRONMENT_LIMIT: int = 12
+var _environment_frame: int = -1
+var _environment_id: int = -1
+var _environments: Dictionary = {}
+
 
 func _init(value: Node3D) -> void:
 	terrain = value
@@ -19,6 +26,30 @@ func _init(value: Node3D) -> void:
 func sample(address: Dictionary) -> Dictionary:
 	assert(Cube.valid(address, terrain.surface.body.id))
 	return terrain.surface.sample(address)
+
+
+func environment_at(point: Vector3) -> Dictionary:
+	var frame := Engine.get_process_frames()
+	var source: RefCounted = terrain.surface
+	if frame != _environment_frame or _environment_id != source.get_instance_id():
+		_environments.clear()
+		_environment_frame = frame
+		_environment_id = source.get_instance_id()
+	if _environments.has(point):
+		return _environments[point].duplicate(true)
+	var place := Cube.from_cartesian(source.body.id, Cube.global_position(point, terrain.origin), source.body.radius)
+	# Adapters also accept providers with only the original sample contract.
+	# Their water may change within a frame, so always read it live.
+	if not source.has_method(&"sample_environment"):
+		var full := sample(place)
+		full.altitude = place.height
+		full.water_level = float(full.get("water_level", 0.0))
+		return full
+	var result: Dictionary = source.sample_environment(place)
+	result.altitude = place.height
+	if _environments.size() < ENVIRONMENT_LIMIT:
+		_environments[point] = result.duplicate(true)
+	return result
 
 
 func query(address: Dictionary, capability: String = "sample") -> Dictionary:
@@ -111,6 +142,7 @@ func attempt_step(body: CharacterBody3D, motion: Vector3) -> void:
 
 
 func _on_origin_changed(previous: Array, current: Array) -> void:
+	_environments.clear()
 	for node: Node3D in attached.values():
 		var point: Array = Cube.global_position(node.global_position, previous)
 		node.global_position = Cube.local_position(point, current)
@@ -125,4 +157,5 @@ func _on_origin_changed(previous: Array, current: Array) -> void:
 func close() -> void:
 	if is_instance_valid(terrain) and terrain.origin_changed.is_connected(_on_origin_changed):
 		terrain.origin_changed.disconnect(_on_origin_changed)
+	_environments.clear()
 	attached.clear()

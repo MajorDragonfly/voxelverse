@@ -7,6 +7,7 @@ const Adapter = preload("res://world/surface/radial_surface_adapter.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const SkinJob = preload("res://world/surface/wildlife_skin_job.gd")
 const Job = preload("res://world/surface/surface_population_job.gd")
+const Groups = preload("res://world/surface/woodland_groups.gd")
 const Flora = preload("res://world/visuals/scenery/flora_species_factory_v9.gd")
 const Assets = preload("res://world/visuals/scenery/authored_environment_assets.gd")
 
@@ -36,6 +37,7 @@ func _initialize() -> void: call_deferred("_run")
 func _run() -> void:
 	root.get_node("SaveGameService").autosave_enabled = false
 	_setup()
+	_stand_limits()
 	await _publication_contract()
 	await _cancel_and_reenter()
 	await _worker_pause_and_close()
@@ -52,6 +54,62 @@ func _run() -> void:
 	for message in failures: push_error(message)
 	print("SURFACE_POPULATION_BUDGET_PASSED ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _stand_limits() -> void:
+	var record := descriptor.duplicate(true)
+	record.surface_generation = "living_planet_v2"
+	record.seed = 15838
+	record.radius = 6371000.0
+	var surface := Factory.create(record)
+	var level := Job.level_for(record.radius)
+	var step := 2.0 / (1 << level)
+	# Verify the fast dry-ground path against full climate samples at the
+	# coast, a raised lake, a cliff, a grove and a highland outcrop.
+	var accepted := 0
+	var rejected := 0
+	for site in [[0, 90827, 54690], [0, 49577, 208686], [0, 109914, 119175], [2, 51980, 112750], [0, 173639, 147850]]:
+		for f in [0.1, 0.5, 0.9]:
+			var d := Cube.direction(site[0], -1.0 + (site[1] + f) * step, -1.0 + (site[2] + f) * step)
+			var up := Cube.vector(d)
+			var sample: Dictionary = surface._sample(d)
+			for slope in [0.87, 0.9]:
+				var actual := Groups.root_height(surface, d, up, slope)
+				if sample.water or sample.height < sample.water_level + 0.6 or sample.normal.dot(up) < slope:
+					rejected += 1
+					_expect(is_nan(actual), "Wet or steep scenery root accepted")
+				else:
+					accepted += 1
+					_expect(actual == snappedf(sample.height, 0.5) - 0.1, "Scenery left its original terrace")
+	_expect(accepted > 0 and rejected > 0, "Missing wet or dry placement cases")
+	var peak_meshes := 0
+	var peak_shapes := 0
+	for site in [[2, 51980, 112750], [0, 173639, 147850]]:
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				var job := Job.new()
+				job.body = record
+				job.surface = surface
+				job.cell = {"id": "stand", "face": site[0], "x": site[1]+dx, "y": site[2]+dy, "level": level, "step": step}
+				job.run()
+				var shapes := 0
+				var total := 0
+				for batch: Dictionary in job.result.batches:
+					if batch.asset_id == "layered_rock_v2":
+						var normal := Vector3(job.result.anchor[0],job.result.anchor[1],job.result.anchor[2]).normalized()
+						for rock: Transform3D in batch.transforms:
+							_expect(rock.origin.slide(normal).length() >= 5.19, "Rock inside colony clearing")
+					var count: int = batch.transforms.size()
+					total += count
+					_expect(count == batch.custom.size(), "Stand tint count diverged")
+					if batch.asset_id in ["ancient_oak_v2", "tall_pine_v2", "dense_bush_v2", "layered_rock_v2"]:
+						shapes += count
+				peak_meshes = maxi(peak_meshes, job.result.batches.size())
+				peak_shapes = maxi(peak_shapes, shapes)
+				_expect(job.result.instances == total, "Stand packing lost or duplicated roots")
+				_expect(shapes <= 24 and job.result.batches.size() <= 7, "Compound scenery exceeded its cell budget")
+	_expect(peak_meshes == 7 and peak_shapes > 12, "Stand budget cases did not exercise dense cells")
+	print("STAND_LIMITS ", JSON.stringify({"cells": 18, "peak_meshes": peak_meshes, "peak_shapes": peak_shapes}))
+
 
 func _setup() -> void:
 	host = Node3D.new()
@@ -140,7 +198,87 @@ func _publication_contract() -> void:
 	_expect(patch.node.position.distance_to(adapter.to_local(center)) < 0.001, "Published patch lost origin tracking")
 	_expect(eco.has_woodland_at(adapter.to_local(center)), "Published woodland stayed at an obsolete floating origin")
 	print("SURFACE_PUBLICATION_CONTRACT ", JSON.stringify({"steps":steps,"instances":patch.instances,"shapes":patch.node.shape_count,"diagnostics":eco.streaming_diagnostics()}))
+	_zoom_contract(patch, expected.batches)
 	_remove_patch(data.cell.id)
+	_zoom_budget()
+
+func _zoom_contract(patch: Dictionary, batches: Array) -> void:
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	var tree: MultiMeshInstance3D = patch.node.get_child(0)
+	var grass: MultiMeshInstance3D = patch.node.get_child(2)
+	var transforms := tree.multimesh.buffer
+	var plants := grass.multimesh.buffer
+	_expect(patch.has("plant_bounds"), "No bounds for published ground cover")
+	for pose: Transform3D in batches[2].transforms:
+		_expect(Ecosystem._plant_distance(patch.plant_bounds, pose.origin) == 0.0, "Cropped a plant near the cell edge")
+	_expect(Ecosystem._plant_tier(35.0, 1) == 0 and Ecosystem._plant_tier(45.0, 0) == 1
+		and Ecosystem._plant_tier(40.0, 0) == 0 and Ecosystem._plant_tier(40.0, 1) == 1, "Unstable walking detail band")
+	var layer: int = patch.node.collision_layer
+	var close_tree := tree.multimesh.mesh
+	var close_grass := grass.multimesh.mesh
+	var mid_tree := Assets.get_mesh(batches[0].asset_id, 1, batches[0].species.geometry_variant)
+	var mid_grass := Assets.get_mesh(batches[2].asset_id, 1, batches[2].species.geometry_variant)
+	var far_grass := Assets.get_mesh(batches[2].asset_id, 2, batches[2].species.geometry_variant)
+	patch.ground_tier = 1
+	eco._apply_view(patch)
+	_expect(grass.multimesh.mesh == mid_grass and tree.multimesh.mesh == close_tree
+		and grass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		and grass.multimesh.buffer == plants and patch.node.collision_layer == layer, "Ground detail changed placements or physics")
+	patch.ground_tier = 0
+	eco._apply_view(patch)
+	camera.size = 32.0
+	eco._update_view(camera)
+	_expect(tree.multimesh.mesh == close_tree and grass.multimesh.mesh == mid_grass, "Zoom lost crowns too early")
+	camera.size = 72.0
+	eco._update_view(camera)
+	_expect(tree.multimesh.mesh == mid_tree and grass.multimesh.mesh == far_grass, "Plan view kept excessive detail")
+	_expect(grass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Plan view kept tiny shadows")
+	_expect(tree.multimesh.buffer == transforms and patch.node.collision_layer == layer and patch.node.shape_count == 6,
+		"Changing the lens changed placement or physics")
+	camera.size = 52.0
+	eco._update_view(camera)
+	_expect(grass.multimesh.mesh == far_grass, "Oscillation near a zoom threshold")
+	camera.size = 49.0
+	eco._update_view(camera)
+	_expect(grass.multimesh.mesh == mid_grass and tree.multimesh.mesh == mid_tree, "Return to medium failed")
+	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	eco._update_view(camera)
+	_expect(tree.multimesh.mesh == close_tree and grass.multimesh.mesh == close_grass
+		and grass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "Walk camera kept simplified assets")
+	# A reversing walk can reclaim a retiring patch after the zoom has settled.
+	var id: String = patch.cell.id
+	eco._retiring_patches[id] = patch
+	eco.patches.erase(id)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 72.0
+	eco._update_view(camera)
+	eco._refresh()
+	eco._update_view(camera)
+	_expect(eco.patches.has(id) and tree.multimesh.mesh == mid_tree, "Reclaimed a stale level of detail")
+	eco._update_view(null)
+	_expect(tree.multimesh.mesh == close_tree, "Lost camera stranded a simplified patch")
+	camera.free()
+
+func _zoom_budget() -> void:
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 72.0
+	for i in range(Ecosystem.MAX_PATCHES):
+		eco.patches[str(i)] = {"node": Node3D.new(), "view_level": 0, "walk_tier": 0}
+	eco._update_view(camera)
+	var changed := 0
+	for data: Dictionary in eco.patches.values():
+		if data.view_level == 3: changed += 1
+	_expect(changed == Ecosystem.VIEW_PATCHES_PER_FRAME, "Zoom exceeded or stalled its patch budget")
+	camera.size = 18.5
+	eco._update_view(camera)
+	for data: Dictionary in eco.patches.values():
+		_expect(data.view_level == 0, "Zoom reversal committed stale work")
+		data.node.free()
+	eco.patches.clear()
+	eco._update_view(null)
+	camera.free()
 
 func _cancel_and_reenter() -> void:
 	var data: Dictionary = _payload()
@@ -241,6 +379,9 @@ func _skin_streaming() -> void:
 	var factory = preload("res://creatures/wildlife/species_assembly_factory_v7.gd")
 	var first: Dictionary = factory.create_species(981371)
 	var other: Dictionary = factory.create_species(981372)
+	SkinJob.Voxels._primitive_cache.clear()
+	var missing := SkinJob.Preview.PartGeometry.missing_primitives(first)
+	_expect(not missing.is_empty() and SkinJob.Voxels._primitive_cache.is_empty(), "Recipe capture rendered parts synchronously")
 	var input := first.duplicate(true)
 	var expected: ArrayMesh = SkinJob.Sculpt.build_skin(first.duplicate(true))
 	_expect(not job.request(input), "A new wildlife surface was built synchronously")
@@ -248,6 +389,15 @@ func _skin_streaming() -> void:
 	input.body.scale = 0.6
 	_expect(not job.request(other) and job._task == task, "Skin job queue exceeded one detached design")
 	_expect(await _receive_geometry(job), "Bounded wildlife skin job did not finish")
+	_expect(SkinJob.Preview.PartGeometry.missing_primitives(first).is_empty(), "Skin was ready before its voxel pieces")
+	for key: String in missing:
+		var part: Dictionary = missing[key]
+		var built: ArrayMesh = SkinJob.Voxels.primitive(part.size, part.kind)
+		SkinJob.Voxels._primitive_cache.erase(key)
+		var direct: ArrayMesh = SkinJob.Voxels.primitive(part.size, part.kind)
+		_expect(built.surface_get_arrays(0) == direct.surface_get_arrays(0), "Prepared part changed its surface")
+		for field: String in ["voxel_grid", "voxel_grid_origin", "voxel_occupancy"]:
+			_expect(built.get_meta(field) == direct.get_meta(field), "Prepared part changed " + field)
 	var actual: ArrayMesh = SkinJob.Preview.cached_skin(first)
 	_expect(actual != null and job.request(first) and job._task == -1, "The original design did not reuse its prepared mesh")
 	if actual != null:

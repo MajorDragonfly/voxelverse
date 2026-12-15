@@ -13,27 +13,28 @@ const SAVE_VERSION: int = 1
 const DESIGN_DIR: String = "user://building_designs"
 const AUTOSAVE_PATH: String = "user://building_builder_autosave.json"
 
-const BUILDING_TYPES: Array[String] = [
-	"residential",
-	"commercial",
-	"industrial",
-	"civic",
-	"military",
-	"harbor",
-]
+const Requirements = preload("res://civilization/buildings/building_requirements.gd")
+const BUILDING_TYPES = Requirements.TYPES
 
 
-static func create_default() -> Dictionary:
-	var blueprint: Dictionary = Assembly.create("building", "New Building")
+static func create_empty(type_name: String, title: String = "New Building") -> Dictionary:
+	if type_name not in BUILDING_TYPES: return {}
+	var blueprint: Dictionary = Assembly.create("building", title)
 	blueprint["building"] = {
 		"schema": SAVE_VERSION,
-		"type": "residential",
+		"type": type_name,
 		"style_name": "Player Architecture",
 	}
 	Assembly.set_grid_size(blueprint, 0.25)
+	normalize(blueprint)
+	return blueprint
+
+
+static func create_default() -> Dictionary:
+	var blueprint: Dictionary = create_empty("residential")
 	Assembly.add_part(blueprint, "mass_house_core", Vector3.ZERO)
-	Assembly.add_part(blueprint, "roof_gable_red", Vector3(0, 3.45, 0))
-	Assembly.add_part(blueprint, "opening_door_wood", Vector3(0, 0.35, -2.12))
+	Assembly.add_part(blueprint, "roof_gable_red", Vector3(0, 3.0, 0))
+	Assembly.add_part(blueprint, "opening_door_wood", Vector3(0, 0, -2.0))
 	Assembly.add_part(blueprint, "opening_window_small", Vector3(-1.15, 1.65, -2.12))
 	Assembly.add_part(blueprint, "opening_window_small", Vector3(1.15, 1.65, -2.12))
 	normalize(blueprint)
@@ -101,16 +102,34 @@ static func load_autosave() -> Dictionary:
 	return blueprint
 
 
+## Protect other named buildings, including legacy names in the loose-file
+## store when a campaign snapshot is authoritative.
+static func name_available(blueprint: Dictionary) -> bool:
+	var path := get_design_path(_slugify(str(blueprint.get("name", ""))) + ".json")
+	var texts: Array[String] = [Store.read_text(path)]
+	if FileAccess.file_exists(path): texts.append(FileAccess.get_file_as_string(path))
+	for text: String in texts:
+		if text.is_empty(): continue
+		if not Contract.inspect_text(text, "building").ok: return false
+		var previous: Dictionary = JSON.parse_string(text)
+		Ids.ensure_design(previous, path)
+		if previous.design_id != blueprint.get("design_id"): return false
+	return true
+
+
 static func save_design(
 	blueprint: Dictionary,
 	design_name: String = ""
 ) -> String:
 	if not Contract.inspect(blueprint, "building").ok: return ""
+	if not validate(blueprint).is_empty(): return ""
 	var safe_name: String = design_name.strip_edges()
 	if safe_name.is_empty():
 		safe_name = str(blueprint.get("name", "building"))
 	var candidate: Dictionary = blueprint.duplicate(true)
 	candidate["name"] = safe_name
+	if not name_available(candidate): return ""
+	if candidate.has("metadata"): candidate.metadata.erase("suggested_name")
 	_ensure_design_directory()
 	var filename: String = _slugify(safe_name) + ".json"
 	var path: String = "%s/%s" % [DESIGN_DIR, filename]
@@ -130,6 +149,7 @@ static func save_to_file(
 	var candidate: Dictionary = blueprint.duplicate(true)
 	normalize(candidate)
 	if increment_revision:
+		if not validate(candidate).is_empty(): return ERR_INVALID_DATA
 		var previous: Dictionary = Store.Atomic.parse_dictionary(Store.read_text(path))
 		if previous is Dictionary and previous.get("design_id") == candidate.get("design_id") and Contract.inspect(previous, "building").ok:
 			candidate["revision"] = maxi(int(candidate.get("revision", 0)), int(previous.get("revision", 0)))
@@ -170,16 +190,12 @@ static func validate(blueprint: Dictionary) -> Array[String]:
 	var errors: Array[String] = Assembly.validate(blueprint, Parts.get_all_parts())
 	if blueprint.get("parts", []).is_empty():
 		errors.append("Building contains no parts.")
-	var has_structure: bool = false
-	for part_value in blueprint.get("parts", []):
-		if not (part_value is Dictionary):
-			continue
-		var definition: Dictionary = Parts.get_part(str(part_value.get("part_id", "")))
-		if str(definition.get("category", "")) == Parts.CATEGORY_MASS:
-			has_structure = true
-			break
-	if not has_structure:
-		errors.append("Building needs at least one structural mass.")
+	if not errors.is_empty() and not Contract.inspect(blueprint, "building").ok: return errors
+	if get_building_type(blueprint) not in BUILDING_TYPES:
+		errors.append("Assembly type is missing.")
+	for check: Dictionary in Requirements.checklist(blueprint):
+		if check.index < 0:
+			errors.append("BEDITOR_REQUIRE_" + str(check.rule).to_upper())
 	return errors
 
 

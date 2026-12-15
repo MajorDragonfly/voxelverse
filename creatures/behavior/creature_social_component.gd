@@ -155,6 +155,7 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false) -> Diction
 	attention_actor = actor as Node3D
 	presentation_relation = str(data["relation"])
 	attention_remaining = 2.5
+	if actor.has_method("return_greeting"): actor.return_greeting(creature)
 	if completed:
 		creature._threat_timer = 0.0
 		creature.react_expression("friend")
@@ -164,13 +165,19 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false) -> Diction
 		# Individual temperament changes the observation interval; Offenheit
 		# shortens it without changing the number of meaningful actions.
 		response_remaining = response
-		if step == 1: creature.react_expression("greet")
+		creature.react_expression("greet")
+		creature.audio_event.emit(&"contact")
 		actor.show_gameplay_message("%s · Tier %s · Reaktion abwarten (%d/3)." % [status.action, status.temperament, step + 1])
 	return {"ok": true, "completed": completed, "trust": data["trust"], "step": step + 1}
 
 
 func _campaign_seconds() -> float:
 	return float(get_node("/root/GameState").campaign.data.get("elapsed_seconds", 0.0))
+
+
+func sharing_cost(actor: Node, relation: String) -> float:
+	if relation != "ally": return HELP_COST
+	return HELP_COST * (2.0 - float(actor.get_behavior_multiplier("sharing_saving")))
 
 
 func help(actor: Node) -> Dictionary:
@@ -184,8 +191,9 @@ func help(actor: Node) -> Dictionary:
 		return _failure("Selbst verursachte Not bringt keine Hilfe-Belohnung.")
 	if float(data["health_ratio"]) >= 1.0 or data["need_origin"] not in ["environment", "third_party"]:
 		return _failure("Diese Kreatur benötigt gerade keine Hilfe.")
-	if actor.current_hunger < HELP_COST + 10.0:
-		return _failure("Zum Teilen brauchst du mindestens 22 Sättigung.")
+	var cost := sharing_cost(actor, data.relation)
+	if actor.current_hunger < cost + 10.0:
+		return _failure(Text.format_text("INSTINCT_MEAL_SHARE", {"amount": roundi(cost + 10.0)}))
 	var multiplier: float = actor.get_behavior_multiplier("ally_support_efficiency") if data["relation"] == "ally" else 1.0
 	data["health_ratio"] = minf(float(data["health_ratio"]) + HELP_HEALTH * multiplier, 1.0)
 	var context := {"target_relation": data["relation"], "need_origin": data["need_origin"]}
@@ -193,7 +201,7 @@ func help(actor: Node) -> Dictionary:
 	if completed:
 		data["need_origin"] = "none"
 	var before_hunger: float = actor.current_hunger
-	actor.current_hunger -= HELP_COST
+	actor.current_hunger -= cost
 	var result: Dictionary = get_node("/root/ProgressionService").store_creature_encounter(
 		data, true, "helped" if completed else "", context)
 	if not result["ok"]:
@@ -205,7 +213,8 @@ func help(actor: Node) -> Dictionary:
 	attention_actor = actor as Node3D
 	creature.react_expression("help")
 	actor._update_hud()
-	actor.show_gameplay_message("Versorgt · %d %% Gesundheit · −12 Sättigung%s" % [roundi(float(data["health_ratio"]) * 100.0), " · Hilfe abgeschlossen" if completed else ""])
+	actor.show_gameplay_message(Text.format_text("INSTINCT_RECOVERED" if completed else "INSTINCT_HEALED",
+		{"health": roundi(float(data.health_ratio) * 100.0), "cost": roundi(cost)}))
 	return {"ok": true, "completed": completed, "health_ratio": data["health_ratio"]}
 
 
@@ -225,6 +234,7 @@ func greet(actor: Node) -> Dictionary:
 		return _failure(Text.text("EXPRESSION_GREET_UNAVAILABLE"))
 	greet_cooldown = 3.0
 	attention_remaining = 1.4
+	if actor.has_method("return_greeting"): actor.return_greeting(creature)
 	attention_actor = actor as Node3D
 	creature.react_expression("greet")
 	creature.audio_event.emit(&"friend")

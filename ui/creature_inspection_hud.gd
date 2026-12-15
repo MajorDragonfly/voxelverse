@@ -8,6 +8,7 @@ const ProgressStyle = preload("res://ui/progression_style.gd")
 const KeyHints = preload("res://core/input_preferences.gd")
 const Style = preload("res://ui/frontend/menu_style.gd")
 const Reticle = preload("res://ui/discovery/scan_reticle.gd")
+const ScentGuide = preload("res://ui/discovery/scent_guide.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const METRIC_KEYS := {"health": "BP_METRIC_HEALTH", "speed": "BP_METRIC_SPEED", "attack": "BP_METRIC_ATTACK", "defense": "BP_METRIC_DEFENSE"}
 # Retained scene property for compatibility with existing player scenes.
@@ -21,6 +22,7 @@ var _diet_icon: TextureRect
 var _detail: Label
 var _controls: Label
 var _reticle: Control
+var _scents: ScentGuide
 var _scan_label: Label
 var _stats: Dictionary = {}
 var _metric_labels: Dictionary = {}
@@ -98,6 +100,8 @@ func _install() -> void:
 	_controls = Style.paragraph(box, "", 13)
 	_controls.add_theme_color_override("font_color", Design.MUTED)
 	_ignore_mouse(_panel)
+	_scents = ScentGuide.new()
+	_scents.mount(hud, _player)
 	_reticle = Reticle.new()
 	_reticle.name = "CreatureScanReticle"
 	_reticle.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -137,13 +141,14 @@ func _language_changed(_locale: String) -> void:
 		_show_target(_scanner.target)
 	_layout()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _scanner == null or _panel == null:
 		return
 	var enabled: bool = _scanner.active()
 	var target: Node = _scanner.target if is_instance_valid(_scanner.target) else null
 	var nest: bool = target != null and target.is_in_group(&"wildlife_nest")
 	_panel.visible = enabled and target != null and _scanner.known and not nest
+	_scents.advance(enabled and target == null, delta)
 	_reticle.visible = enabled
 	_scan_label.visible = enabled
 	if not enabled:

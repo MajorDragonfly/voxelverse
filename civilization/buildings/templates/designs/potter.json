@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "design_id": "design_3d928e30897cff377e5229fe025d7c9e",
+  "assembly_type": "building",
+  "name": "Pottery",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_78546ca2e15b69121758d445e74286c9", "part_id": "mass_house_core", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9807f25028db7ad3c2e026dbdb389958", "part_id": "roof_gable_red", "position": [0, 3, 0], "rotation": [0, 0, 0], "scale": [1.1, 1.1, 1.04], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_20ab7692dd2e0c4bf12fce4b37cc64bc", "part_id": "decor_frame", "position": [0, 0, -2], "rotation": [0, 0, 0], "scale": [1.0, 1.0, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_20ae430db5f0d6dd4955c7d1d4c21c36", "part_id": "decor_frame", "position": [0, 0, 2], "rotation": [0, 180, 0], "scale": [1.0, 1.0, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d5bfaa988641892895e5981416954385", "part_id": "opening_window_small", "position": [-2, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_039d253e0e904b3fdf380bdbb088dbcd", "part_id": "opening_window_small", "position": [2, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d515134effc2ca84292571fb4c0b81a5", "part_id": "opening_door_wood", "position": [-1.08, 0, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2f49e7ab70c0535344327fb3c457d7b9", "part_id": "opening_window_wide", "position": [0.82, 1.53, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a998f0158061b190f38aff7caabc5760", "part_id": "decor_awning", "position": [0.76, 2.53, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_c26fde17f4de32894b92c0e1ce991367", "part_id": "utility_workbench", "position": [0.78, 0, -2.54], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_6b8ce071937be82bcd960811394220cf", "part_id": "decor_lantern", "position": [-0.25, 2.08, -2], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_636c497095f3e5ef0b96cee380e46e89", "part_id": "decor_sign", "position": [-1.14, 1.72, -2], "rotation": [0, 0.0, 0], "scale": [0.72, 0.72, 0.72], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_166a3f8ce35092f6209c4545087efc68", "part_id": "utility_hearth", "position": [2.8, 0, -1.34], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_863c5cdf901f8e4bceac2e70cc4810a9", "part_id": "utility_chimney", "position": [2.79, 1.58, -0.8], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_11824e2a5ac2903ffc637c835917fca6", "part_id": "decor_crate", "position": [-2.23, 0, -1.3], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.potter",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "industrial",
+    "style_name": "Riverlands"
+  }
+}

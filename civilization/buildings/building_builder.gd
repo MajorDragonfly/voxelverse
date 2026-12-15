@@ -1,6 +1,10 @@
 extends Node3D
 class_name BuildingBuilder
 
+const BlockBrush = preload("res://civilization/buildings/building_block_brush.gd")
+const Studio = preload("res://civilization/buildings/building_studio.gd")
+const Placement = preload("res://civilization/buildings/building_placement.gd")
+const TemplateSelection = preload("res://civilization/buildings/templates/building_template_selection.gd")
 const Text = preload("res://civilization/buildings/building_editor_text.gd")
 const TransformField = preload("res://civilization/buildings/building_transform_field.gd")
 const UiText = preload("res://core/localization/ui_text.gd")
@@ -30,14 +34,25 @@ var _history: RefCounted = History.new()
 var _visual: Node3D
 var _camera: Camera3D
 var _camera_target := Vector3(0.0, 2.0, 0.0)
-var _camera_yaw: float = deg_to_rad(35.0)
-var _camera_pitch: float = deg_to_rad(-18.0)
+var _camera_yaw: float = deg_to_rad(147.0)
+var _camera_pitch: float = deg_to_rad(-21.0)
 var _camera_distance: float = 15.0
 var _orbit_dragging: bool = false
 
 var _name_edit: LineEdit
 var _type_option: OptionButton
-var _category_box: VBoxContainer
+var _studio: Studio
+var _block_toggle: Button
+var _brush: BlockBrush
+var _modules: VBoxContainer
+var _requirements: VBoxContainer
+var _save_button: Button
+var _transforms: VBoxContainer
+var _overview: Label
+var _export_button: Button
+var _view_before_preview: Dictionary
+var _drag: Dictionary = {}
+var _category_box: GridContainer
 var _part_grid: GridContainer
 var _assembly_list: VBoxContainer
 var _stats_label: Label
@@ -68,6 +83,8 @@ func _ready() -> void:
 	if saves != null:
 		saves.call("load_if_present")
 	blueprint = Blueprint.load_autosave()
+	if Blueprint.Store.read_text(Blueprint.AUTOSAVE_PATH).is_empty():
+		_name_blank_design("residential")
 	Blueprint.normalize(blueprint)
 	_build_world()
 	_build_ui()
@@ -77,6 +94,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout_ui)
 	call_deferred("_layout_ui")
 	call_deferred("_translate_navigation")
+	call_deferred("_fit_view")
 
 
 func _process(_delta: float) -> void:
@@ -85,7 +103,20 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_MIDDLE:
+		if _brush.visible and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+			_block_click(event)
+			get_viewport().set_input_as_handled()
+			return
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not _studio.visible:
+			var hit: Dictionary = Placement.pick(blueprint, _camera, event.position)
+			if not hit.is_empty():
+				get_viewport().gui_release_focus()
+				_select_part(hit.index)
+				_drag = {"index": hit.index, "hit": hit.point, "mouse": event.position,
+					"start": blueprint.parts[hit.index].position, "vertical": event.shift_pressed}
+				get_viewport().set_input_as_handled()
+			return
+		if event.button_index == MOUSE_BUTTON_MIDDLE or (event.button_index == MOUSE_BUTTON_LEFT and _studio.visible):
 			_orbit_dragging = event.pressed
 			get_viewport().set_input_as_handled()
 			return
@@ -93,7 +124,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_camera_distance = maxf(_camera_distance - 1.0, 5.0)
 			return
 		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			_camera_distance = minf(_camera_distance + 1.0, 35.0)
+			_camera_distance = minf(_camera_distance + 1.0, 140.0)
 			return
 	if event is InputEventMouseMotion and _orbit_dragging:
 		_camera_yaw -= event.relative.x * 0.008
@@ -103,8 +134,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			deg_to_rad(25.0)
 		)
 		return
+	if _brush.visible and event is InputEventMouseMotion:
+		_brush.point_at(blueprint, _camera, event.position)
+		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
+	if event.is_action_pressed("ui_cancel") and _cancel_tool():
+		get_viewport().set_input_as_handled()
+		return
+	if _studio.visible:
+		get_viewport().set_input_as_handled()
+		return
+	if not _drag.is_empty(): return
 	# Name and numeric drafts own their keys, including editor shortcuts.
 	var focus: Control = get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit:
@@ -116,6 +157,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_redo()
 		return
 	match event.keycode:
+		KEY_F:
+			_fit_view()
 		KEY_TAB:
 			_cycle_selection()
 		KEY_DELETE:
@@ -155,30 +198,37 @@ func _build_world() -> void:
 	environment.name = "BuilderEnvironment"
 	var environment_resource := Environment.new()
 	environment_resource.background_mode = Environment.BG_COLOR
-	environment_resource.background_color = Color(0.055, 0.075, 0.09, 1.0)
+	environment_resource.background_color = Color("142f40")
 	environment_resource.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment_resource.ambient_light_color = Color(0.56, 0.63, 0.68, 1.0)
-	environment_resource.ambient_light_energy = 0.65
-	environment_resource.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment_resource.ambient_light_color = Color("c4d9ef")
+	environment_resource.ambient_light_energy = 0.61
+	environment_resource.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	environment.environment = environment_resource
 	add_child(environment)
 
 	var sun := DirectionalLight3D.new()
 	sun.name = "BuilderSun"
-	sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
-	sun.light_energy = 1.35
+	sun.rotation_degrees = Vector3(-50.0, 141.0, 0.0)
+	sun.light_energy = 1.04
+	sun.light_color = Color("ffe6c1")
 	sun.shadow_enabled = true
 	add_child(sun)
+
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-26, -36, 0)
+	rim.light_color = Color("b0d7ff")
+	rim.light_energy = .41
+	add_child(rim)
 
 	var floor_mesh := MeshInstance3D.new()
 	floor_mesh.name = "BuilderFloor"
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(38.0, 38.0)
+	plane.size = Vector2(1200.0, 1200.0)
 	floor_mesh.mesh = plane
-	var floor_material := StandardMaterial3D.new()
-	floor_material.albedo_color = Color(0.09, 0.115, 0.125, 1.0)
-	floor_material.roughness = 1.0
+	var floor_material := ShaderMaterial.new()
+	floor_material.shader = preload("res://civilization/buildings/workshop_floor.gdshader")
 	floor_mesh.material_override = floor_material
+	floor_mesh.position.y = -.015
 	add_child(floor_mesh)
 
 	_visual = BuildingVisual.new()
@@ -238,23 +288,49 @@ func _build_ui() -> void:
 		_type_option.set_item_metadata(_type_option.item_count - 1, type_name)
 	_type_option.item_selected.connect(_on_type_selected)
 	_left_content.add_child(_type_option)
+	var start := HBoxContainer.new()
+	_left_content.add_child(start)
+	var plans := _add_action(start, "BEDITOR_STUDIO", _open_studio)
+	var empty := _add_action(start, "BEDITOR_NEW", _new_building)
+	plans.add_theme_stylebox_override("normal", Design.box(Design.PRESSED, Design.SOCIAL, 5))
+	for b: Button in [plans, empty]:
+		b.clip_text = true
+		b.custom_minimum_size.x = 0
+		b.add_theme_font_size_override("font_size", 14)
+	_requirements = VBoxContainer.new()
+	_requirements.name = "Requirements"
+	_left_content.add_child(_requirements)
 
-	_add_section_label(_left_content, "BEDITOR_CATEGORIES")
-	_category_box = VBoxContainer.new()
-	_left_content.add_child(_category_box)
+	_block_toggle = _add_action(_left_content, "BEDITOR_BLOCKS", func(): _set_blocks(not _brush.visible))
+	_block_toggle.clip_text = true
+	_brush = BlockBrush.new()
+	_left_content.add_child(_brush)
+	_brush.install(self)
+	_modules = VBoxContainer.new()
+	_modules.add_theme_constant_override("separation", 6)
+	_left_content.add_child(_modules)
+	_add_section_label(_modules, "BEDITOR_CATEGORIES")
+	_category_box = GridContainer.new()
+	_category_box.columns = 2
+	_modules.add_child(_category_box)
 	for category in Parts.get_categories():
 		var button := Button.new()
 		var id: String = str(category.id)
 		button.name = "Category_" + id
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 31
+		button.add_theme_font_size_override("font_size", 14)
+		button.clip_text = true
+		Text.bind(button, "tooltip_text", "BEDITOR_CATEGORY_" + id.to_upper())
 		Text.bind(button, "text", "BEDITOR_CATEGORY_" + id.to_upper())
 		button.pressed.connect(Callable(self, "_select_category").bind(id))
 		_category_box.add_child(button)
-	_add_section_label(_left_content, "BEDITOR_PARTS")
+	_add_section_label(_modules, "BEDITOR_PARTS")
 	_part_grid = GridContainer.new()
 	_part_grid.columns = 1
 	_part_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_part_grid.add_theme_constant_override("v_separation", 6)
-	_left_content.add_child(_part_grid)
+	_modules.add_child(_part_grid)
 
 	_right_panel = PanelContainer.new()
 	_right_panel.name = "InspectorPanel"
@@ -272,6 +348,11 @@ func _build_ui() -> void:
 	_right_content.add_theme_constant_override("separation", 8)
 	right_scroll.add_child(_right_content)
 
+	_save_button = _add_action(_right_content, "BEDITOR_SAVE", _save_design)
+	_overview = Label.new()
+	_overview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_overview.add_theme_color_override("font_color", Design.SOCIAL)
+	_right_content.add_child(_overview)
 	_add_section_label(_right_content, "BEDITOR_SELECTED")
 	_selection_label = Label.new()
 	_selection_label.name = "SelectedPart"
@@ -283,13 +364,16 @@ func _build_ui() -> void:
 	_identity_label.add_theme_font_size_override("font_size", 12)
 	_identity_label.add_theme_color_override("font_color", Design.MUTED)
 	_right_content.add_child(_identity_label)
+	_transforms = VBoxContainer.new()
+	_transforms.add_theme_constant_override("separation", 6)
+	_right_content.add_child(_transforms)
 	for field: String in ["position", "rotation", "scale"]:
 		_add_transform_row(field)
 	_snap_button = _add_action(_right_content, "BEDITOR_SNAP", _toggle_grid_snap)
 	_snap_button.name = "GridSnap"
 	var selection_actions := GridContainer.new()
 	selection_actions.columns = 2
-	_right_content.add_child(selection_actions)
+	_transforms.add_child(selection_actions)
 	_selection_actions.append(_add_action(selection_actions, "BEDITOR_DUPLICATE", _duplicate_selected))
 	_selection_actions.append(_add_action(selection_actions, "BEDITOR_DELETE", _delete_selected))
 
@@ -324,11 +408,9 @@ func _build_ui() -> void:
 	file_actions.columns = 1
 	_right_content.add_child(file_actions)
 	_add_action(file_actions, "BEDITOR_LOAD", _load_selected_design)
-	_add_action(file_actions, "BEDITOR_SAVE", _save_design)
-	_add_action(file_actions, "BEDITOR_NEW", _new_building)
 	_add_action(file_actions, "BEDITOR_AUTOSAVE", _save_autosave)
 	_add_action(file_actions, "BEDITOR_EXCHANGE_IMPORT", func(): _show_exchange_dialog(false))
-	_add_action(file_actions, "BEDITOR_EXCHANGE_EXPORT", func(): _show_exchange_dialog(true))
+	_export_button = _add_action(file_actions, "BEDITOR_EXCHANGE_EXPORT", func(): _show_exchange_dialog(true))
 	var templates := preload("res://civilization/buildings/templates/building_template_picker.gd").new()
 	templates.name = "TemplatePicker"
 	var state := get_node_or_null("/root/GameState")
@@ -336,15 +418,17 @@ func _build_ui() -> void:
 	if state != null and saves != null and bool(saves.get("session_active")):
 		templates.entitlement_filter_enabled = true
 		var village: Dictionary = Settlements.village(state.get_current_body_record())
-		templates.allowed_template_ids = MedievalTechnology.entitlements(village) if int(state.current_phase) == 2 else []
+		templates.allowed_template_ids = MedievalTechnology.entitlements(village) if int(state.current_phase) in [2, 3] else []
 	templates.template_chosen.connect(func(copy: Dictionary):
-		preload("res://civilization/buildings/templates/building_template_selection.gd").apply_to_editor(self, copy)
+		if _brush.visible: _set_blocks(false)
+		if TemplateSelection.apply_to_editor(self, copy): _fit_view()
 	)
 	_right_content.add_child(templates)
 	_add_section_label(_right_content, "BEDITOR_STATS")
 	_stats_label = Label.new()
 	_stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_right_content.add_child(_stats_label)
+	_add_action(_right_content, "BEDITOR_STUDIO_FIT", _fit_view)
 
 	_status_label = Label.new()
 	_status_label.name = "Status"
@@ -360,6 +444,15 @@ func _build_ui() -> void:
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status_label.add_theme_color_override("font_color", Design.SOCIAL)
 	_ui_canvas.add_child(_status_label)
+	_studio = Studio.new()
+	_studio.name = "PlanGallery"
+	_studio.hide()
+	_studio.preview.connect(_preview_plan)
+	_studio.dismissed.connect(_close_studio)
+	_studio.chosen.connect(_adopt_plan)
+	_studio.blank.connect(_start_empty)
+	_ui_canvas.add_child(_studio)
+	_set_status("BEDITOR_STUDIO_EDIT_HINT")
 	_exchange_dialog = FileDialog.new()
 	_exchange_dialog.name = "BuildingExchangeDialog"
 	_exchange_dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -374,10 +467,10 @@ func _build_ui() -> void:
 
 
 func _add_transform_row(field: String) -> void:
-	_add_section_label(_right_content, "BEDITOR_" + field.to_upper())
+	_add_section_label(_transforms, "BEDITOR_" + field.to_upper())
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
-	_right_content.add_child(row)
+	_transforms.add_child(row)
 	for axis in range(3):
 		var column := VBoxContainer.new()
 		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -441,6 +534,8 @@ func _on_language_changed(_locale: String) -> void:
 		}))
 	_refresh_stats()
 	_refresh_toolbar()
+	_refresh_requirements()
+	_studio.refresh_requirements()
 	if _exchange_dialog.visible:
 		_exchange_dialog.title = Text.render("BEDITOR_EXCHANGE_EXPORT" if _exchange_dialog.file_mode == FileDialog.FILE_MODE_SAVE_FILE else "BEDITOR_EXCHANGE_IMPORT")
 	if _exchange_confirmation.visible: _refresh_exchange_confirmation()
@@ -449,6 +544,8 @@ func _on_language_changed(_locale: String) -> void:
 func _refresh_inspector() -> void:
 	var placement: Dictionary = Assembly.get_part(blueprint, selected_part_index)
 	var enabled: bool = not placement.is_empty()
+	_transforms.visible = enabled
+	_identity_label.visible = not enabled
 	if enabled:
 		Text.bind(_selection_label, "text", Text.message("BEDITOR_SELECTION", {
 			"name": Text.part(str(placement.part_id)),
@@ -457,7 +554,12 @@ func _refresh_inspector() -> void:
 		Text.bind(_identity_label, "text", Text.message("BEDITOR_IDENTITY", {
 			"id": placement.part_id, "uid": placement.uid,
 		}))
+		Text.bind(_selection_label, "tooltip_text", Text.message("BEDITOR_IDENTITY", {
+			"id": placement.part_id, "uid": placement.uid,
+		}))
 	else:
+		_selection_label.remove_meta("building_copy_tooltip_text")
+		_selection_label.tooltip_text = ""
 		Text.bind(_selection_label, "text", "BEDITOR_NO_SELECTION")
 		Text.bind(_identity_label, "text", "BEDITOR_SELECT_HINT")
 	for field: String in ["position", "rotation", "scale"]:
@@ -508,6 +610,7 @@ func _refresh_all() -> void:
 	if _name_edit.text != str(blueprint.get("name", "")):
 		_name_edit.text = str(blueprint.get("name", ""))
 	_refresh_type()
+	_refresh_requirements()
 	_refresh_palette()
 	_refresh_assembly_list()
 	_refresh_inspector()
@@ -516,7 +619,8 @@ func _refresh_all() -> void:
 	_refresh_designs()
 	if _visual != null:
 		_visual.call("set_blueprint", blueprint, selected_part_index)
-	Blueprint.save_autosave(blueprint)
+	var error: Error = Blueprint.save_autosave(blueprint)
+	if error != OK: _set_status(Text.message("BEDITOR_AUTOSAVE_FAILED", {"error": error}))
 
 
 func _refresh_type() -> void:
@@ -528,6 +632,10 @@ func _refresh_type() -> void:
 
 
 func _refresh_palette() -> void:
+	for button: Button in _category_box.get_children():
+		var active: bool = button.name == "Category_" + current_category
+		button.add_theme_stylebox_override("normal", Design.box(Design.PRESSED if active else Design.INK, Design.SOCIAL if active else Design.EDGE, 4))
+		button.add_theme_color_override("font_color", Design.SOCIAL if active else Design.TEXT)
 	_clear_children(_part_grid)
 	_part_buttons.clear()
 	for definition in Parts.get_parts_for_category(current_category):
@@ -535,7 +643,9 @@ func _refresh_palette() -> void:
 		var id: String = str(definition.id)
 		button.name = "Part_" + id
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.custom_minimum_size.y = 64.0
+		button.custom_minimum_size.y = 54.0
+		button.add_theme_font_size_override("font_size", 15)
+		button.add_theme_stylebox_override("normal", Design.box(Design.INK, Design.EDGE, 6))
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		Symbols.apply(button, "building", 24)
 		button.clip_text = true
@@ -573,6 +683,9 @@ func _refresh_assembly_list() -> void:
 
 func _refresh_stats() -> void:
 	var stats: Dictionary = Blueprint.calculate_stats(blueprint)
+	Text.bind(_overview, "text", Text.message("BEDITOR_STUDIO_METRICS", {
+		"count": blueprint.parts.size(), "cost": int(stats.cost),
+	}))
 	var text_value: String = Text.render(Text.message("BEDITOR_STATS_HEADER", {
 		"type": Text.message("BEDITOR_TYPE_" + Blueprint.get_building_type(blueprint).to_upper()),
 		"revision": blueprint.get("revision", 0), "count": blueprint.get("parts", []).size(),
@@ -607,12 +720,13 @@ func _refresh_designs() -> void:
 
 
 func _add_part(part_id: String) -> void:
+	if _brush.visible: _set_blocks(false)
 	var definition: Dictionary = Parts.get_part(part_id)
 	if definition.is_empty():
 		return
 	var candidate: Dictionary = blueprint.duplicate(true)
-	var position: Vector3 = _suggest_position(str(definition.get("category", "")))
-	var added: int = Assembly.add_part(candidate, part_id, position)
+	var placement: Dictionary = Placement.suggest(candidate, selected_part_index, part_id)
+	var added: int = Assembly.add_part(candidate, part_id, placement.position, placement.rotation)
 	if added < 0:
 		_set_status("BEDITOR_PART_LIMIT")
 		return
@@ -623,27 +737,13 @@ func _add_part(part_id: String) -> void:
 	_refresh_all()
 
 
-func _suggest_position(category: String) -> Vector3:
-	var aabb: AABB = _visual.call("get_combined_aabb") if _visual != null else AABB()
-	match category:
-		Parts.CATEGORY_ROOF:
-			return Vector3(0, maxf(aabb.end.y, 3.5), 0)
-		Parts.CATEGORY_OPENING:
-			return Vector3(0, maxf(aabb.size.y * 0.45, 1.0), aabb.position.z - 0.15)
-		Parts.CATEGORY_BALCONY:
-			return Vector3(0, maxf(aabb.size.y * 0.55, 1.5), aabb.position.z - 0.2)
-		Parts.CATEGORY_UTILITY:
-			return Vector3(0, maxf(aabb.end.y, 3.0), 0)
-		_:
-			return Vector3.ZERO
-
-
 func _select_category(category_id: String) -> void:
 	current_category = category_id
 	_refresh_palette()
 
 
 func _select_part(index: int) -> void:
+	if _brush.visible: _set_blocks(false)
 	selected_part_index = index
 	_refresh_assembly_list()
 	_refresh_inspector()
@@ -665,7 +765,9 @@ func _move_selected(direction: Vector3) -> void:
 		return
 	_record("BEDITOR_POSITION")
 	var step: float = float(blueprint.get("grid_size", Assembly.DEFAULT_GRID_SIZE)) * MOVE_STEP_MULTIPLIER
-	Assembly.transform_part(blueprint, selected_part_index, direction * step)
+	# Relative grid moves preserve intentional offsets on a fitted facade.
+	var part: Dictionary = Assembly.get_part(blueprint, selected_part_index)
+	part.position += direction * step
 	_refresh_all()
 
 
@@ -749,18 +851,32 @@ func _redo() -> void:
 
 
 func _new_building() -> void:
+	_start_empty(Blueprint.get_building_type(blueprint))
+
+
+func _start_empty(kind: String) -> void:
+	if _brush.visible: _set_blocks(false)
+	if kind not in Blueprint.BUILDING_TYPES: return
+	if _studio.visible: _close_studio()
 	_record("BEDITOR_NEW")
-	blueprint = Blueprint.create_default()
+	blueprint = Blueprint.create_empty(kind)
+	_name_blank_design(kind)
+	current_category = Parts.CATEGORY_TOWER if kind == "military" else Parts.CATEGORY_MASS
 	selected_part_index = -1
-	_name_edit.text = str(blueprint.get("name", "New Building"))
-	_set_status("BEDITOR_NEW_STARTED")
+	_name_edit.text = blueprint.name
+	_set_status("BEDITOR_STUDIO_START")
 	_refresh_all()
+	_fit_view()
 
 
 func _save_design() -> void:
+	var issues: Array[String] = Blueprint.validate(blueprint)
+	if not issues.is_empty():
+		_set_status(Text.message("BEDITOR_STUDIO_MISSING", {"items": Text.validation(issues)}))
+		return
 	blueprint["name"] = _name_edit.text.strip_edges()
-	if not _copy_save_target_available():
-		_set_status("BEDITOR_EXCHANGE_COPY_COLLISION")
+	if not Blueprint.name_available(blueprint):
+		_set_status("BEDITOR_STUDIO_SAVE_AS")
 		return
 	var path: String = Blueprint.save_design(blueprint)
 	if path.is_empty():
@@ -771,6 +887,10 @@ func _save_design() -> void:
 		return
 	_set_status(Text.message("BEDITOR_SAVED", {"file": path.get_file()}))
 	_refresh_all()
+	for index in _design_option.item_count:
+		if _design_option.get_item_metadata(index) == path.get_file():
+			_design_option.select(index)
+			break
 
 
 func _save_autosave() -> void:
@@ -782,6 +902,7 @@ func _save_autosave() -> void:
 
 
 func _load_selected_design() -> void:
+	if _brush.visible: _set_blocks(false)
 	if _design_option.selected < 0:
 		_set_status("BEDITOR_LOAD_NONE")
 		return
@@ -796,17 +917,21 @@ func _load_selected_design() -> void:
 	_name_edit.text = str(blueprint.get("name", "Building"))
 	_set_status(Text.message("BEDITOR_LOADED", {"file": filename}))
 	_refresh_all()
+	_fit_view()
 	_show_compatibility_warnings()
 
 
 func _on_name_changed(new_text: String) -> void:
 	blueprint["name"] = new_text
+	blueprint.metadata.erase("suggested_name")
 
 
 func _on_type_selected(index: int) -> void:
 	var type_name: String = str(_type_option.get_item_metadata(index))
 	_record("BEDITOR_TYPE_CHANGE")
 	Blueprint.set_building_type(blueprint, type_name)
+	if blueprint.revision == 0 and blueprint.metadata.get("suggested_name") == blueprint.name:
+		_name_blank_design(type_name)
 	_refresh_all()
 
 
@@ -827,11 +952,8 @@ func _update_camera() -> void:
 
 
 func _stats_summary(stats: Dictionary) -> String:
-	var values: Array[String] = []
-	for key: String in ["housing", "commerce", "industry", "defense", "prestige"]:
-		if absf(float(stats.get(key, 0.0))) > 0.01:
-			values.append(Text.render("BEDITOR_STAT_" + key.to_upper()) + " " + UiText.number(float(stats[key]), 0))
-	return " · ".join(values) if not values.is_empty() else Text.render("BEDITOR_VISUAL")
+	if not stats.has("cost"): return Text.render("BEDITOR_VISUAL")
+	return Text.render("BEDITOR_STAT_COST") + " " + UiText.number(float(stats.cost), 0)
 
 
 func _add_section_label(parent: Control, text_value: String) -> Label:
@@ -940,6 +1062,7 @@ func _refresh_exchange_confirmation() -> void:
 
 
 func _adopt_exchange_copy() -> void:
+	if _brush.visible: _set_blocks(false)
 	var result: Dictionary = prepare_exchange_editor_copy(_pending_exchange_package)
 	_pending_exchange_package.clear()
 	if not result.ok:
@@ -949,19 +1072,220 @@ func _adopt_exchange_copy() -> void:
 	blueprint = result.blueprint
 	selected_part_index = -1
 	_refresh_all()
+	_fit_view()
 	_set_status("BEDITOR_EXCHANGE_ADOPTED")
 
 
-func _copy_save_target_available() -> bool:
-	var received: bool = blueprint.get("extensions", {}).has(ExchangePackage.ORIGIN_KEY)
-	var template: bool = blueprint.get("metadata", {}).has("source_template")
-	if not received and not template: return true
-	var path: String = Blueprint.get_design_path(Blueprint._slugify(str(blueprint.get("name", ""))) + ".json")
-	var texts: Array[String] = [Blueprint.Store.read_text(path)]
-	if FileAccess.file_exists(path): texts.append(FileAccess.get_file_as_string(path))
-	for text: String in texts:
-		if text.is_empty(): continue
-		if not Blueprint.Contract.inspect_text(text, "building").ok: return false
-		var previous: Dictionary = JSON.parse_string(text)
-		if str(previous.get("design_id", "")) != str(blueprint.get("design_id", "")): return false
-	return true
+func _refresh_requirements() -> void:
+	_clear_children(_requirements)
+	var checks := Blueprint.Requirements.checklist(blueprint)
+	var done := 0
+	var rows := VBoxContainer.new()
+	for check: Dictionary in checks:
+		var button := Button.new()
+		button.name = "Need_" + str(check.rule)
+		var present: bool = check.index >= 0
+		if present: done += 1
+		var tint := Design.SOCIAL if present else Design.ACCENT
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size.y = 31
+		button.add_theme_font_size_override("font_size", 14)
+		button.add_theme_color_override("font_color", tint)
+		button.add_theme_stylebox_override("normal", Design.box(Design.INK, Design.EDGE if present else tint, 5))
+		button.add_theme_stylebox_override("hover", Design.box(Design.HOVER, tint, 5))
+		button.text = ("✓  " if present else "+  ") + Text.render("BEDITOR_REQUIRE_" + str(check.rule).to_upper())
+		if present:
+			Text.bind(button, "tooltip_text", Text.message("BEDITOR_STUDIO_SELECT",
+				{"name": Text.part(blueprint.parts[check.index].part_id)}))
+			button.pressed.connect(_select_part.bind(check.index))
+		else:
+			Text.bind(button, "tooltip_text", Text.message("BEDITOR_STUDIO_ADD", {"name": Text.part(check.suggestion)}))
+			button.pressed.connect(_add_part.bind(check.suggestion))
+		rows.add_child(button)
+	var ready: bool = done == checks.size() and Blueprint.validate(blueprint).is_empty()
+	var title := Label.new()
+	title.name = "Progress"
+	title.add_theme_color_override("font_color", Design.SOCIAL if ready else Design.ACCENT)
+	title.add_theme_font_size_override("font_size", 14)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.text = Text.render("BEDITOR_STUDIO_READY" if ready else Text.message("BEDITOR_STUDIO_PROGRESS",
+		{"count": done, "total": checks.size()}))
+	_requirements.add_child(title)
+	_requirements.add_child(rows)
+	for action: Button in [_save_button, _export_button]:
+		action.disabled = not ready
+		action.tooltip_text = "" if ready else Text.render("BEDITOR_STUDIO_DRAFT")
+
+
+func _open_studio() -> void:
+	if _brush.visible: _set_blocks(false)
+	if _studio.visible: return
+	get_viewport().gui_release_focus()
+	_view_before_preview = {"yaw": _camera_yaw, "pitch": _camera_pitch,
+		"distance": _camera_distance, "target": _camera_target}
+	for control in [_left_panel, _right_panel, _title, _subtitle, _status_label, _ui_canvas.get_node("BackToWorld")]:
+		control.hide()
+	_studio.show()
+	_studio.browse(Blueprint.get_building_type(blueprint))
+
+
+func _preview_plan(design: Dictionary) -> void:
+	if design.is_empty(): design = Blueprint.create_empty(_studio.kind)
+	_visual.call("set_blueprint", design, -1)
+	_fit_view()
+
+
+func _close_studio() -> void:
+	if not _studio.visible: return
+	_studio.hide()
+	_orbit_dragging = false
+	for control in [_left_panel, _right_panel, _title, _subtitle, _status_label, _ui_canvas.get_node("BackToWorld")]:
+		control.show()
+	_camera_yaw = _view_before_preview.yaw
+	_camera_pitch = _view_before_preview.pitch
+	_camera_distance = _view_before_preview.distance
+	_camera_target = _view_before_preview.target
+	_visual.call("set_blueprint", blueprint, selected_part_index)
+
+
+func _name_blank_design(kind: String) -> void:
+	blueprint.name = _available_name(Text.render("BEDITOR_TYPE_" + kind.to_upper()))
+	blueprint.metadata.suggested_name = blueprint.name
+
+
+func _available_name(base: String) -> String:
+	var name_candidate := base
+	var number := 1
+	var filenames := Blueprint.list_designs()
+	while Blueprint._slugify(name_candidate) + ".json" in filenames:
+		number += 1
+		name_candidate = Text.render(Text.message("BEDITOR_STUDIO_NAME", {"type": base, "id": number}))
+	return name_candidate
+
+
+func _adopt_plan(copy: Dictionary) -> void:
+	_close_studio()
+	copy.name = _available_name(copy.name)
+	if TemplateSelection.apply_to_editor(self, copy):
+		_fit_view()
+		_set_status("BEDITOR_STUDIO_ADDED")
+
+
+func _fit_view() -> void:
+	var box: AABB = _visual.call("get_combined_aabb")
+	var screen: Vector2 = get_viewport().get_visible_rect().size
+	_camera_yaw = deg_to_rad(149.0)
+	_camera_pitch = deg_to_rad(-22.0)
+	_camera_target = box.get_center() if box.has_volume() else Vector3(0, 1.5, 0)
+	_camera_distance = 13.0
+	if not box.has_volume(): return
+	# Fit the projected corners in the space between the actual rails.
+	var rail: float = maxf(_left_panel.size.x, _right_panel.size.x)
+	if _studio.visible: rail = _studio.rail_width()
+	var margin_x: float = maxf(78, screen.x * .5 - rail - 42)
+	var margin_y: float = maxf(72, screen.y * .5 - 125)
+	var focal: float = screen.y / (2 * tan(deg_to_rad(_camera.fov) * .5))
+	_update_camera()
+	var distance := 5.0
+	for i in 8:
+		var corner: Vector3 = _camera.basis.inverse() * (box.get_endpoint(i) - _camera_target)
+		distance = maxf(distance, corner.z + focal * maxf(absf(corner.x) / margin_x, absf(corner.y) / margin_y))
+	_camera_distance = distance
+	_update_camera()
+
+
+func _input(event: InputEvent) -> void:
+	# Continue a gesture across the side panels. A click has no history entry,
+	# and a drag writes a single undo step and a single autosave on release.
+	if event is InputEventMouseButton and not event.pressed:
+		if event.button_index in [MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_LEFT]: _orbit_dragging = false
+	if _brush != null and _brush.visible and event is InputEventMouseMotion:
+		_brush.cursor.hide()
+	if _drag.is_empty(): return
+	if event is InputEventMouseMotion:
+		_drag_part(event.position)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		var index: int = _drag.index
+		var target: Vector3 = _drag.get("target", _drag.start)
+		var changed: bool = not target.is_equal_approx(_drag.start)
+		var previewed: bool = _drag.has("target")
+		_drag.clear()
+		if changed:
+			_record("BEDITOR_POSITION")
+			blueprint.parts[index].position = target
+			_refresh_all()
+		elif previewed:
+			_visual.call("set_blueprint", blueprint, selected_part_index)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
+		_drag.clear()
+		_visual.call("set_blueprint", blueprint, selected_part_index)
+		get_viewport().set_input_as_handled()
+
+
+func _drag_part(pixel: Vector2) -> void:
+	var start: Vector2 = _drag.mouse
+	var anchor: Vector3 = _drag.hit
+	var normal := Vector3.UP
+	if _drag.vertical: normal = _camera.basis.z
+	var plane := Plane(normal, anchor)
+	var point: Variant = plane.intersects_ray(_camera.project_ray_origin(pixel), _camera.project_ray_normal(pixel))
+	if point == null: return
+	var offset: Vector3 = point - anchor
+	if _drag.vertical: offset = Vector3.UP * offset.y
+	if start.distance_to(pixel) < 3: offset = Vector3.ZERO
+	if blueprint.grid_snap: offset = Assembly.snap_position(offset, blueprint.grid_size)
+	var target: Vector3 = _drag.start + offset
+	if target.is_equal_approx(_drag.get("target", _drag.start)): return
+	var candidate: Dictionary = blueprint.duplicate(true)
+	candidate.parts[_drag.index].position = target
+	if not Blueprint.Contract.inspect(candidate, "building").ok: return
+	_drag.target = target
+	_visual.call("set_blueprint", candidate, _drag.index)
+
+
+func _set_blocks(enabled: bool) -> void:
+	_brush.visible = enabled
+	_brush.cursor.hide()
+	_modules.visible = not enabled
+	Text.bind(_block_toggle, "text", "BEDITOR_BLOCKS_DONE" if enabled else "BEDITOR_BLOCKS")
+	_set_status("BEDITOR_BLOCKS_HELP" if enabled else "BEDITOR_STUDIO_EDIT_HINT")
+
+
+func _cancel_tool() -> bool:
+	if _studio.visible:
+		_close_studio()
+		return true
+	if _brush.visible:
+		_set_blocks(false)
+		return true
+	return false
+
+
+func _block_click(event: InputEventMouseButton) -> void:
+	var cell: Dictionary = _brush.target(blueprint, _camera, event.position)
+	if cell.is_empty(): return
+	if event.button_index == MOUSE_BUTTON_RIGHT:
+		var hit: int = cell.hit
+		if hit < 0 or not str(blueprint.parts[hit].part_id).begins_with("block_"):
+			_set_status("BEDITOR_BLOCKS_ONLY")
+			return
+		selected_part_index = hit
+		_delete_selected()
+	else:
+		if _brush.occupied(blueprint, cell.position):
+			_set_status("BEDITOR_BLOCKS_HERE")
+			return
+		var candidate: Dictionary = blueprint.duplicate(true)
+		var index: int = Assembly.add_part(candidate, _brush.material_id, cell.position, Vector3.ZERO, Vector3.ONE * _brush.edge)
+		if index < 0 or not Blueprint.Contract.inspect(candidate, "building").ok:
+			_set_status("BEDITOR_PART_LIMIT")
+			return
+		_record("BEDITOR_BLOCKS")
+		blueprint = candidate
+		selected_part_index = index
+		_refresh_all()
+	_brush.cursor.hide()
+	_set_status("BEDITOR_BLOCKS_HELP")

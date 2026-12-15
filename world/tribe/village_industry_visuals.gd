@@ -1,6 +1,8 @@
 extends Node3D
 ## Presentation of the two installed workplaces. All shapes use the local
 ## village frame. One static batch, one moving wheel and one bed of embers.
+const Works = preload("res://world/tribe/industrial_architecture.gd")
+const Architecture = preload("res://world/tribe/settlement_architecture.gd")
 const Forms = preload("res://world/tribe/village_dressing.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Energy = preload("res://world/tribe/modern_energy.gd")
@@ -14,15 +16,19 @@ const ASH := Color("646471")
 const LINEN := Color("ffe6ac")
 var rotor: MultiMeshInstance3D
 var coals: MultiMeshInstance3D
+var _smoke: MultiMeshInstance3D
+var _smoke_time := 0.0
 var _speed := 0.0
 var _phase := 0.0
 var _heat := 0.0
 var _layout: Array = []
 
-func sync(stations: Dictionary) -> void:
+func sync(stations: Dictionary, phase: int = 0) -> void:
+	if phase == 0: phase = Architecture.era(self)
+	var city := phase >= 3
 	var mill: Dictionary = stations.get(Energy.SOURCE, {})
 	var kiln: Dictionary = stations.get(Energy.WORKPLACE, {})
-	var layout := [mill.get("id"), mill.get("position"), kiln.get("id"), kiln.get("position")]
+	var layout := [mill.get("id"), mill.get("position"), kiln.get("id"), kiln.get("position"), city]
 	if layout == _layout: return
 	# A different settlement must not inherit heat or momentum.
 	if _layout.is_empty() or _layout[0] != layout[0]:
@@ -32,12 +38,18 @@ func sync(stations: Dictionary) -> void:
 	_layout = layout.duplicate(true)
 	rotor = null
 	coals = null
+	_smoke = null
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 	var frame := Forms.new()
-	if not mill.is_empty(): _tower(frame, Home.vector(mill.position))
-	if not kiln.is_empty(): _furnace(frame, Home.vector(kiln.position))
+	if not mill.is_empty(): _tower(frame, Home.vector(mill.position), city)
+	if not kiln.is_empty():
+		_furnace(frame, Home.vector(kiln.position))
+		if city:
+			var at := Home.vector(kiln.position)
+			Works.foundry(frame, at)
+			_smoke = Forms.new().chimney(self, at + Works.STACK_OFFSET + Vector3.UP * Works.STACK_HEIGHT)
 	frame.finish(self, "MasonryAndTimber")
 
 func advance(delta: float, working: bool) -> void:
@@ -49,12 +61,15 @@ func advance(delta: float, working: bool) -> void:
 		rotor.rotation.z = _phase
 	if coals == null or (not working and _heat == 0.0): return
 	_heat = move_toward(_heat, 1.0 if working else 0.0, delta * (4.0 if working else 1.5))
+	if _smoke != null:
+		_smoke_time += delta
+		Forms.drift(_smoke, _smoke_time, _heat)
 	coals.visible = _heat > 0.0
 	coals.scale.y = maxf(0.01, _heat)
 	var material: StandardMaterial3D = coals.material_override
 	material.emission_energy_multiplier = 0.3 + 1.4 * _heat
 
-func _tower(frame: RefCounted, at: Vector3) -> void:
+func _tower(frame: RefCounted, at: Vector3, city: bool) -> void:
 	frame.box(at + Vector3.UP * 0.1, Vector3(1.71, 0.2, 1.35), ASH)
 	frame.box(at + Vector3.UP * 0.25, Vector3(1.46, 0.13, 1.17), IRON)
 	for side: float in [-1.0, 1.0]:
@@ -70,6 +85,9 @@ func _tower(frame: RefCounted, at: Vector3) -> void:
 		frame.box(at + Vector3(-0.25 + 0.125 * i, 0.66, 0.56), Vector3(0.072, 0.42, 0.35), BRASS if i % 2 else Color("b65826"))
 	for x in [-0.23, 0.23]:
 		frame.box(at + Vector3(x, 0.97, 0.56), Vector3(0.09, 0.14, 0.11), TEAL)
+	if city:
+		Works.pylon(frame, at)
+		at += Vector3.UP * Works.MILL_EXTENSION
 	frame.box(at + Vector3(0, 2.58, 0), Vector3(0.58, 0.44, 1.03), IRON)
 	frame.box(at + Vector3(0, 2.83, 0), Vector3(0.67, 0.1, 1.15), TEAL)
 	frame.box(at + Vector3(0, 2.58, -0.75), Vector3(0.14, 0.12, 0.76), OAK)
@@ -89,7 +107,8 @@ func _tower(frame: RefCounted, at: Vector3) -> void:
 	wheel.box(Vector3(0, 0, 0.13), Vector3(0.26, 0.26, 0.17), BRASS)
 	wheel.box(Vector3(0, 0, 0.24), Vector3(0.12, 0.12, 0.08), IRON)
 	rotor = wheel.finish(self, "WindWheel")
-	rotor.position = at + Vector3(0, 2.58, 0.84)
+	if city: rotor.scale = Vector3.ONE * Works.WHEEL_SCALE
+	rotor.position = at + Vector3(0, 2.58, 0.93 if city else 0.84)
 	rotor.rotation.z = _phase
 
 func _furnace(frame: RefCounted, at: Vector3) -> void:

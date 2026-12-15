@@ -63,6 +63,7 @@ var _ground_grace := 0.0
 var _capture_click := false
 var _starvation_damage_timer: float = 0.0
 var _dehydration_damage_timer: float = 0.0
+var _behavior: Node
 var _bite_cooldown_timer: float = 0.0
 var _message_label: Label
 var _message_timer: float = 0.0
@@ -115,9 +116,9 @@ func _ready() -> void:
 	_initialize_hud()
 	_create_message_label()
 	_update_hud()
-	var behavior := preload("res://creatures/behavior/player_behavior_controller.gd").new()
-	behavior.name = "BehaviorController"
-	add_child(behavior)
+	_behavior = preload("res://creatures/behavior/player_behavior_controller.gd").new()
+	_behavior.name = "BehaviorController"
+	add_child(_behavior)
 	recovery = preload("res://creatures/player/player_recovery.gd").new()
 	recovery.name = "Recovery"
 	add_child(recovery)
@@ -200,6 +201,8 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.0:
 		direction = direction.normalized()
 	var desired: Vector3 = direction * move_speed
+	if _behavior.echo_game.tailwind > 0.0 and GameState.current_phase == 0 and not is_swimming:
+		desired *= 1.12
 	desired = _prepare_surface_movement(desired, delta)
 	velocity = desired + up_direction * velocity.dot(up_direction)
 
@@ -272,7 +275,7 @@ func _prepare_surface_movement(desired: Vector3, delta: float) -> Vector3:
 
 
 func _update_water_movement(delta: float) -> void:
-	var surface: Dictionary = Space.sample(self, global_position)
+	var surface: Dictionary = Space.environment(self, global_position)
 	var water: float = surface.water_level
 	var depth: float = water - float(surface.height)
 	var immersion: float = water - float(surface.altitude)
@@ -304,7 +307,10 @@ func _has_near_step_support() -> bool:
 
 
 func _update_survival(delta: float) -> void:
-	current_hunger = maxf(current_hunger - hunger_loss_per_second * delta, 0.0)
+	var hunger_rate := hunger_loss_per_second
+	if ProgressionService.creature_talent("creature.exploration.forager"):
+		hunger_rate *= 2.0 - get_behavior_multiplier("hunger_saving")
+	current_hunger = maxf(current_hunger - hunger_rate * delta, 0.0)
 	current_thirst = maxf(current_thirst - thirst_loss_per_second * delta, 0.0)
 	if current_hunger <= 0.0:
 		_starvation_damage_timer += delta
@@ -349,7 +355,7 @@ func _try_primary_action() -> void:
 		return
 	if global_position.distance_to(collision_point) > interaction_range:
 		return
-	if Space.sample(self, collision_point).water:
+	if Space.environment(self, collision_point).water:
 		_try_drink_water(collision_point)
 		return
 	var collider: Object = interaction_ray.get_collider()
@@ -361,19 +367,19 @@ func _try_bite_action() -> void:
 	if _bite_cooldown_timer > 0.0:
 		return
 	if not can_perform_action(&"bite"):
-		show_gameplay_message("Bite is not available in this phase.")
+		show_gameplay_message(tr("ENCOUNTER_NO_BITE"))
 		return
 	interaction_ray.force_raycast_update()
 	if not interaction_ray.is_colliding():
-		show_gameplay_message("Nothing in bite range.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_RANGE"), 1.2)
 		return
 	var collision_point: Vector3 = interaction_ray.get_collision_point()
 	if global_position.distance_to(collision_point) > interaction_range:
-		show_gameplay_message("Target is too far away.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_RANGE"), 1.2)
 		return
 	var collider := interaction_ray.get_collider() as Node
 	if collider == null or not collider.has_method("receive_creature_attack"):
-		show_gameplay_message("That cannot be bitten.", 1.2)
+		show_gameplay_message(tr("ENCOUNTER_INVALID"), 1.2)
 		return
 	_bite_cooldown_timer = bite_cooldown
 	var damage: float = clampf(attack_power * bite_damage_scale, 2.0, 80.0)
@@ -405,7 +411,7 @@ func _try_drink_water(point: Vector3 = Vector3.INF) -> void:
 
 func reachable_drink_source(point: Vector3) -> Dictionary:
 	if Space.adapter(self) == null:
-		return {"point": point} if global_position.distance_to(point) <= interaction_range and Space.sample(self, point).water else {}
+		return {"point": point} if global_position.distance_to(point) <= interaction_range and Space.environment(self, point).water else {}
 	var water: Node = get_tree().current_scene.get_node_or_null("Water")
 	if water == null:
 		return {}
@@ -426,6 +432,12 @@ func get_behavior_multiplier(effect_id: String) -> float:
 func get_bite_damage() -> float:
 	# Body attack remains the raw source; purchased effects are never baked into it.
 	return clampf(attack_power * bite_damage_scale, 2.0, 80.0) * get_behavior_multiplier("attack_efficiency")
+
+
+func receive_wildlife_bite(damage: float, attacker: Node3D) -> void:
+	var before := current_health
+	receive_damage(damage * (2.0 - get_behavior_multiplier("bite_resistance")))
+	if current_health < before and not is_dead: _behavior.struck_by(attacker)
 
 
 func receive_damage(damage: float) -> void:
@@ -477,18 +489,18 @@ func consume_food(food_type: String, base_nutrition: float) -> bool:
 		return false
 	var affinity: float = get_diet_affinity(food_type)
 	if affinity <= 0.05:
-		show_gameplay_message("Your mouth cannot digest this food well.")
+		show_gameplay_message(tr("MEAL_UNSUITABLE"))
 		return false
 	if current_hunger >= maximum_hunger - 0.01:
-		show_gameplay_message("Not hungry.")
+		show_gameplay_message(tr("MEAL_FULL"))
 		return false
 	var efficiency: float = clampf(0.35 + affinity * 0.25, 0.35, 1.25)
-	var nutrition: float = base_nutrition * efficiency
+	var nutrition: float = minf(base_nutrition * efficiency, maximum_hunger - current_hunger)
 	restore_hunger(nutrition)
 	if affinity >= 2.0:
 		heal(base_nutrition * 0.04)
 	show_gameplay_message(
-		"Ate %s food · +%d hunger" % [food_type, roundi(nutrition)]
+		tr("MEAL_NUTRITION") % roundi(nutrition)
 	)
 	return true
 
@@ -627,11 +639,11 @@ func _update_hud() -> void:
 func _create_message_label() -> void:
 	_message_label = Label.new()
 	_message_label.name = "GameplayMessage"
-	_message_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_message_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_message_label.offset_left = -320.0
-	_message_label.offset_top = 52.0
+	_message_label.offset_top = -126.0
 	_message_label.offset_right = 320.0
-	_message_label.offset_bottom = 92.0
+	_message_label.offset_bottom = -86.0
 	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message_label.add_theme_font_size_override("font_size", 18)
@@ -639,6 +651,12 @@ func _create_message_label() -> void:
 	_message_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
 	_message_label.add_theme_constant_override("shadow_offset_x", 2)
 	_message_label.add_theme_constant_override("shadow_offset_y", 2)
+	var background := preload("res://ui/hud_layout.gd").surface(0)
+	background.content_margin_top = 6.0
+	background.content_margin_bottom = 6.0
+	background.content_margin_left = 10.0
+	background.content_margin_right = 10.0
+	_message_label.add_theme_stylebox_override("normal", background)
 	_message_label.visible = false
 	hud.add_child(_message_label)
 

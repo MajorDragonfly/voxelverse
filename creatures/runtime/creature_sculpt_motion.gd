@@ -101,7 +101,12 @@ func advance(mode: String, time: float, delta: float, speed_ratio: float = -1.0)
 	_live_blend = lerpf(_live_blend, target, 1.0 - exp(-8.0 * delta))
 	_live_run = lerpf(_live_run, 1.0 if mode == "run" else 0.0, 1.0 - exp(-6.0 * delta))
 	var settings: Dictionary = Gait.blended_parameters(_profile, _live_run)
-	_live_phase += delta * float(settings["cadence"]) * _live_blend
+	var cadence: float = settings.cadence
+	if speed_ratio >= 0.0:
+		# Live wildlife crosses ground faster than the stationary workshop
+		# walk. Keep the clock continuous when crossing the run threshold.
+		cadence = minf(13.5, cadence * 1.48)
+	_live_phase += delta * cadence * _live_blend
 	_pose(time, _live_blend, settings, _live_phase, delta)
 
 

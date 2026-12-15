@@ -14,6 +14,7 @@ func _run() -> void:
 	var campaign: Dictionary = Context.create({"id": "distance-fixture", "seed": 15838})
 	var body: Dictionary = Context.descriptor(campaign)
 	var surface: RefCounted = Factory.create(body)
+	_check_stands(body, surface)
 	var max_top_normal_error: float = 0.0
 	for face in range(6):
 		var level: int = Layout.new(body.radius).max_level - 2
@@ -67,6 +68,9 @@ func _run() -> void:
 	job.prepare()
 	job.run()
 	_expect(not job.result.has("error") and job.result.instances > 40, "Real starting landscape has no distant scenery")
+	_expect(job.result.slots.size() == job.result.cell_ids.size(), "Missing distant ownership slots")
+	for slot in job.result.cell_ids.size():
+		_expect(job.result.slots.get(job.result.cell_ids[slot], -1) == slot, "Worker and shader disagree on coverage slot")
 	var distant: int = 0
 	var maximum_error: float = 0.0
 	var cells: Dictionary = Job.cells_within(body, job.focus)
@@ -87,7 +91,7 @@ func _run() -> void:
 			var data: Dictionary = exact[id]
 			var nearest: float = INF
 			for near: Dictionary in data.batches:
-				if near.asset_id != batch.asset_id: continue
+				if near.asset_id != batch.asset_id or near.species.species_id != batch.species.species_id: continue
 				for transform: Transform3D in near.transforms:
 					var error: float = far.origin.distance_to(transform.origin + Cube.local_position(data.anchor, job.result.anchor))
 					if error < nearest and transform.basis.is_equal_approx(far.basis): nearest = error
@@ -97,9 +101,68 @@ func _run() -> void:
 	print("SURFACE_DISTANCE ", JSON.stringify({"checks": checks, "max_cells": max_cells, "instances": job.result.instances,
 		"distant_instances": distant, "batches": job.result.batches.size(), "worker_ms": job.elapsed_usec / 1000.0, "near_far_error_m": maximum_error,
 		"max_top_normal_error": max_top_normal_error}))
+	# Cross a cell boundary with a new clearing. Even the packed GPU bytes
+	# and ownership indices must agree with a full regeneration.
+	var shifted: Dictionary = Cube.from_cartesian(body.id, Cube.global_position(Vector3(38, 0, 29), job.result.anchor), body.radius)
+	var cleared: Array = Cube.global_position(job.result.batches[0].transforms[0].origin, job.result.anchor)
+	var fresh := Job.new()
+	fresh.body = body
+	fresh.focus = shifted
+	fresh.exclusions.append({"point": cleared, "radius": 42.0})
+	fresh.prepare()
+	fresh.run()
+	job.focus = shifted
+	job.exclusions = fresh.exclusions
+	job.run()
+	_expect(job.reused_cells > 0 and job.placements.size() == job.result.cell_ids.size() and job.placements.size() <= Job.MAX_CELLS, "Moving scenery lost or leaked cached cells")
+	_expect(job.result == fresh.result, "Cached scenery changed placement, clearings or render buffers")
 	for failure in failures: push_error(failure)
 	print("SURFACE_DISTANCE_PASSED ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_stands(body: Dictionary, surface: RefCounted) -> void:
+	var zones: Array[Dictionary] = [{"point": Vector3.ZERO, "radius": 4.0}]
+	_expect(Job.Placement.reserved(Vector3(11, 0, 0), true, zones), "Secondary growth blocks a settlement")
+	_expect(not Job.Placement.reserved(Vector3(11, 0, 0), false, zones), "Old settlement border moved")
+	_expect(not Job.Placement.reserved(Vector3(19, 0, 0), true, zones), "Clearing spread past the settlement")
+	zones[0] = {"point": Vector3.ZERO, "radius": 0.0, "secondary_radius": 3.5}
+	_expect(Job.Placement.reserved(Vector3.RIGHT, true, zones) and not Job.Placement.reserved(Vector3.ZERO, false, zones),
+		"Resume protection should only exclude extra solids")
+	var level := Job.Placement.level_for(body.radius)
+	var step := 2.0 / (1 << level)
+	# Real dense forest and highland on different faces of this seed.
+	for site in [[2, 51980, 112750, "ancient_oak_v2"], [0, 173639, 147850, "layered_rock_v2"]]:
+		var expected := {}
+		var total := 0
+		var found := false
+		for distant in [false, true]:
+			var job := Job.Placement.new()
+			job.body = body
+			job.cell = {"id": "fixture", "level": level, "face": site[0], "x": site[1], "y": site[2], "step": step}
+			job.scenery_only = distant
+			job.surface = surface
+			job.run()
+			for batch: Dictionary in job.result.batches:
+				if not batch.get("secondary", false): continue
+				var key: String = batch.species.species_id
+				if distant:
+					_expect(expected.get(key) == batch, "Skipping cover changed secondary transforms or pigment")
+					expected.erase(key)
+					continue
+				expected[key] = batch
+				total += batch.transforms.size()
+				found = found or batch.asset_id == site[3]
+				_expect(batch.species.geometry_variant in [1, 2], "A group repeats the parent silhouette")
+				for pose: Transform3D in batch.transforms:
+					var absolute := Cube.global_position(pose.origin, job.result.anchor)
+					var point := Cube.from_cartesian(body.id, absolute, body.radius)
+					var ground: Dictionary = surface.sample(point)
+					_expect(point.face == site[0] and floori((point.u + 1.0) / step) == site[1]
+						and floori((point.v + 1.0) / step) == site[2], "Stand crossed its owning cell")
+					_expect(not ground.water and absf(point.height - snappedf(ground.height, 0.5) + 0.1) < 0.002,
+						"New geometry missed its dry terrace")
+		_expect(found and total <= Job.Placement.Groups.MAX_ADDITIONS, "Missing or unbounded biome detail")
+		_expect(expected.is_empty(), "A secondary group disappeared at distance")
 
 func _cell_id(body: Dictionary, address: Dictionary) -> String:
 	var level: int = Job.Placement.level_for(body.radius)

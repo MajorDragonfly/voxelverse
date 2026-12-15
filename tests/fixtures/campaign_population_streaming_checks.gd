@@ -43,9 +43,12 @@ func run(tree: SceneTree) -> Array[String]:
 	var wanted: Dictionary = Model.Cells.nearby(population.descriptor, observer)
 	var central: Dictionary = Model.cell(population.descriptor, observer)
 	_expect(population._generation_cell(wanted, observer).id == central.id, "Observer cell lost first-generation priority")
+	_expect(storage.loaded_region(central.id).is_empty() and storage.reads == 0, "A visibility scan paged in cold terrain")
 	var first_window := wanted.duplicate()
 	population._stream_regions(first_window, observer)
 	_expect(storage.reads == 1 and first_window.keys() == [central.id], "Cold load opened multiple saved regions")
+	storage.checked[central.id] = {"generated":false}
+	_expect(storage.loaded_region(central.id).generated, "Read an evicted page through a stale validated reference")
 	population._spawn_after_generation = true
 	var spare_window := wanted.duplicate()
 	population._stream_regions(spare_window, observer)

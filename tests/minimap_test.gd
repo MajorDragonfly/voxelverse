@@ -27,6 +27,7 @@ func _run() -> void:
 	_test_profiles()
 	_test_projection()
 	_test_raster()
+	_test_shifted_raster()
 	scene = Node3D.new()
 	root.add_child(scene)
 	current_scene = scene
@@ -232,6 +233,21 @@ func _test_raster() -> void:
 		raster.request(Vector2(x * 150, 0), 64, _sample_offset)
 		while not raster.completed: raster.step_work()
 	_expect(raster._cache.size() == Raster.CACHE_LIMIT and raster._cache_order.size() == Raster.CACHE_LIMIT, "Exploration cache grew beyond its fixed limit.")
+
+func _test_shifted_raster() -> void:
+	var paint := func(offset: Vector2) -> Color:
+		return Color8(posmod(floori(offset.x), 251), posmod(floori(offset.y), 239), 97)
+	var moving := Raster.new()
+	# One metre cells make negative directions and the row/column boundary exact.
+	for point: Vector2 in [Vector2.ZERO, Vector2(3, -2), Vector2(-4, 1), Vector2(-4, -2), Vector2(-51, 45), Vector2(-50, 44), Vector2(98, -65), Vector2.ZERO]:
+		moving.request(point, 24.0, paint)
+		if point == Vector2(3, -2):
+			_expect(moving._queue.size() == 5 * Raster.GRID - 6, "Diagonal strips duplicated or missed a corner.")
+		while not moving.completed: moving.step_work()
+		var cold := Raster.new()
+		cold.request(point, 24.0, paint)
+		while not cold.completed: cold.step_work()
+		_expect(moving.image.get_data() == cold.image.get_data(), "Shifted map at %s differs from a fresh raster." % point)
 
 func _test_real_raster(generator: Node) -> void:
 	for radius in [64.0, 160.0]:

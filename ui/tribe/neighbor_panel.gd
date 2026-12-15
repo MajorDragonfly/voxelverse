@@ -97,7 +97,7 @@ func _open_council() -> void:
 	council.open()
 
 func _refresh_market(facts: Dictionary) -> void:
-	var medieval := int(get_node("/root/GameState").current_phase) == 2
+	var medieval := int(get_node("/root/GameState").current_phase) in [2, 3]
 	market_card.visible = medieval and facts.met
 	wood_button.visible = market_card.visible and facts.market.met
 	wood_button.disabled = trade_button.disabled or not wood_button.visible

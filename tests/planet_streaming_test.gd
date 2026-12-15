@@ -22,6 +22,15 @@ func _run() -> void:
 	terrain.rebase([start.x * body.radius, start.y * body.radius, start.z * body.radius])
 	terrain.stream_at(start, true)
 	var target: Vector3 = Cube.vector(Cube.direction(0, 0.3 + 96.0 / body.radius, 0.2))
+	var distances: Array[float] = []
+	for tile: Dictionary in terrain.leaves.values(): distances.append(tile.direction.distance_squared_to(target))
+	distances.sort()
+	var nearest: Array = terrain._nearest(terrain.leaves, target)
+	_expect(nearest.size() == Tiles.MAX_NEAR, "Incorrect number of nearest floor owners.")
+	for index in nearest.size():
+		var owner: Dictionary = terrain.leaves[nearest[index]]
+		_expect(owner.direction.distance_squared_to(target) == distances[index], "Bounded floor selection skipped a nearer patch.")
+	var samplers: Array = terrain._mesh_pool.duplicate()
 	terrain.stream_at(target)
 	var rebased: bool = false
 	var began: int = Time.get_ticks_msec()
@@ -38,6 +47,10 @@ func _run() -> void:
 			rebased = true
 		await process_frame
 	_expect(rebased and not terrain._retired.is_empty() and not terrain._arriving.is_empty(), "The moving terrain never prepared and published a transition.")
+	_expect(terrain.job_samples.back().workers <= 2, "Walking exhausted the initial arrival worker budget.")
+	_expect(not samplers.is_empty() and samplers == terrain._mesh_pool, "Moving terrain rebuilt its private samplers.")
+	for batch: RefCounted in samplers:
+		_expect(batch.tiles.is_empty(), "A completed worker retained old mesh inputs.")
 	if not terrain._retired.is_empty():
 		for tile: Dictionary in terrain._retired:
 			for child: Node in tile.node.get_children():
@@ -49,6 +62,15 @@ func _run() -> void:
 	var hits_before: int = terrain.cache_hits
 	for u in [0.3 - 180.0 / body.radius, 0.3 + 96.0 / body.radius, 0.3]:
 		terrain.stream_at(Cube.vector(Cube.direction(0, u, 0.2)), true)
+		_expect(terrain._masks.size() == terrain.leaves.size(), "Published cover and worker mask snapshot diverged.")
+		var grids := 0
+		for id: String in terrain.leaves:
+			var leaf: Dictionary = terrain.leaves[id]
+			_expect(terrain._masks.get(id, -1) == leaf.mask, "Worker retained an obsolete seam mask.")
+			if leaf.has("grid"):
+				grids += 1
+				_expect(is_same(terrain._grids.get(id), leaf.grid), "Worker snapshot lost a published sample grid.")
+		_expect(grids == terrain._grids.size(), "Obsolete terrain grids survived publication.")
 		_expect(terrain._cache.size() <= 256 and terrain.peak_resident_meshes <= 1536 and terrain.active.size() == 24, "Backtracking retained unbounded meshes or colliders.")
 		await process_frame
 	_expect(terrain.cache_hits > hits_before, "Backtracking never reused an evicted mesh variant.")
@@ -57,6 +79,13 @@ func _run() -> void:
 		if tile.level < terrain.layout.max_level - 1:
 			continue
 		var rebuilt: Dictionary = Patch.build_arrays(tile, terrain.surface)
+		var grid := Patch.sample_grid(tile, terrain.surface)
+		var other := tile.duplicate()
+		for mask in [15, 5, 10, 0]:
+			other.mask = mask
+			var fresh := Patch.build_arrays(other, terrain.surface)
+			var reused := Patch.build_arrays(other, terrain.surface, grid)
+			_expect(reused == fresh, "Re-stitching modified the original grid or water seam.")
 		var actual: PackedVector3Array = tile.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 		var expected: PackedVector3Array = rebuilt.land_arrays[Mesh.ARRAY_VERTEX]
 		_expect(actual == expected, "Reused mesh differs from a fresh tile with the same body, address and seam mask.")

@@ -39,9 +39,25 @@ func _run() -> void:
 	_check_density()
 	var nearby: Dictionary = Model.Cells.nearby(host.descriptor, start)
 	host.storage.pin(nearby.keys())
+	var discarded := false
 	for cell: Dictionary in nearby.values():
-		host._generate(cell)
+		host._generate(cell, true)
 		var region: Dictionary = host.storage.region(cell.id)
+		if host._resident != null:
+			_expect(not region.generated, "An incomplete worker result leaked into the region")
+			if not discarded:
+				while host._resident != null:
+					host._receive_resident({})
+					await process_frame
+				_expect(not region.generated and region.objects.is_empty(), "Retired cell received a late family")
+				discarded = true
+				host._generate(cell, true)
+			var plan = host._resident
+			while host._resident != null:
+				host._receive_resident(nearby)
+				await process_frame
+			var expected = host.Encoding.encode(host.Species.create_species(plan.seed_value, Vector2i.ZERO, plan.role))
+			_expect(region.generated and plan.blueprint == expected, "Detached generation changed the frozen species")
 		if region.has("colony") and region.colony.members.size() >= 3:
 			colony_key = cell.id
 		if not Colonies.nest_site(cell, int(host.descriptor.seed)) and not region.objects.is_empty():

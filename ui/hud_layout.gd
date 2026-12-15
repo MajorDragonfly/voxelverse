@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shared physical-pixel measurements for the gameplay HUD and minimap.
 ## Menu canvases keep their own scaling and ownership.
+const Trim = preload("res://ui/design/voxel_trim.gd")
 const MARGIN := 16.0
 const GAP := 10.0
 
@@ -89,7 +90,7 @@ static func place(control: Control, rect: Rect2) -> void:
 # Only gameplay surfaces share this palette. Input, translated captions and
 # the menu theme remain owned by their respective controls.
 const MINT := Color("93eacc")
-const EDGE := Color("668b9675")
+const EDGE := Color("bb864dcf")
 const RESOURCE_COLORS := {
 	"wood": Color("ffc586"), "stone": Color("cee0ef"),
 	"food": Color("b4e980"), "water": Color("70d3ff"),
@@ -97,10 +98,10 @@ const RESOURCE_COLORS := {
 
 static func surface(padding: int = 9) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("0a2132ed")
+	style.bg_color = Color("192735f2")
 	style.border_color = EDGE
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(8)
+	style.set_corner_radius_all(2)
 	style.set_content_margin_all(padding)
 	style.shadow_color = Color("04142466")
 	style.shadow_offset = Vector2(0, 2)
@@ -110,30 +111,29 @@ static func surface(padding: int = 9) -> StyleBoxFlat:
 static func pill(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = color
-	style.set_corner_radius_all(5)
+	style.set_corner_radius_all(2)
 	return style
 
 static func action(button: Button, height: int = 32, font_size: int = 14) -> void:
 	button.custom_minimum_size.y = height
 	button.add_theme_font_size_override("font_size", font_size)
-	button.add_theme_color_override("font_color", Color("fff5df"))
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_pressed_color", Color.WHITE)
 	button.add_theme_constant_override("h_separation", 5)
-	var fills := {"normal": "112e42f5", "hover": "275364", "pressed": "17615c", "disabled": "122535e5"}
-	for state: String in fills:
-		var style := pill(Color(fills[state]))
-		style.border_color = MINT if state in ["hover", "pressed"] else Color("73969f80") if state == "normal" else Color("364d59")
-		style.set_border_width_all(1)
-		style.set_corner_radius_all(8)
-		style.set_content_margin_all(4)
-		style.content_margin_left = 6
-		style.content_margin_right = 6
-		button.add_theme_stylebox_override(state, style)
-	var focus := pill(Color.TRANSPARENT)
-	focus.border_color = Color("ffd481")
-	focus.set_border_width_all(2)
-	button.add_theme_stylebox_override("focus", focus)
+	Trim.button(button, "pine", 6, 4)
+	# Toggle controls (the selected residents in particular) also need a
+	# persistent selected state while the pointer is elsewhere.
+	button.add_theme_stylebox_override("pressed", Trim.frame("jade", 6, "normal", 4))
+	button.add_theme_stylebox_override("hover_pressed", Trim.frame("jade", 6, "hover", 4))
+
+static func dock(panel: PanelContainer, padding: int, critical := false) -> void:
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	panel.add_theme_stylebox_override("panel", Trim.frame("alarm" if critical else "map", padding))
+
+static func divisions(bar: ProgressBar, count: int) -> void:
+	# Draw only when the bar itself changes. The value remains continuous.
+	bar.draw.connect(func() -> void:
+		for i in range(1, count):
+			var x := floorf(bar.size.x * i / count)
+			bar.draw_rect(Rect2(x, 0, 1, bar.size.y), Color("171625b0")))
 
 static func pennant(tint: Color, padding: int = 10) -> StyleBoxFlat:
 	var style := surface(padding)

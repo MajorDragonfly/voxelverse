@@ -12,7 +12,17 @@ func _run() -> void:
 	await _open(path)
 	if not _expect_world(): await _finish(); return
 	var scene: Node3D = tree.current_scene
-	await _until(func() -> bool: return scene.population.animals.size() >= 2, 25000)
+	# Terrain readiness can precede the first animal by many rendered frames.
+	# Software Forward+ may spend the entire headless budget compiling shaders.
+	# Observe regular streaming, without spawning actors or advancing it by hand.
+	var capture := "--capture" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless"
+	var started := Time.get_ticks_msec()
+	await _until(func() -> bool: return scene.population.animals.size() >= 2, 120000 if capture else 25000)
+	print("SPHERE_WILDLIFE ", JSON.stringify({"actors": scene.population.animals.size(), "wait_ms": Time.get_ticks_msec() - started}))
+	if scene.population.animals.is_empty():
+		_expect(false, "No wildlife streamed before the camera check.")
+		await _finish()
+		return
 	var player: CharacterBody3D = scene.player
 	var scanner: Node = player.get_node("CreatureScanner")
 	var progression: Node = tree.root.get_node("ProgressionService")
@@ -23,10 +33,12 @@ func _run() -> void:
 	_expect(aimed != null, "Shared radial camera could not aim at actual wildlife.")
 	if aimed != null:
 		var points: int = progression.discovery_points
+		var survey: int = progression.get_behavior_wallet(0).earned.exploration
 		for i in range(30): scanner._physics_process(0.1)
 		_expect(scanner.known and progression.has_species_scan(aimed.species_seed), "Radial aimed scan did not finish.")
 		for i in range(30): scanner._physics_process(0.1)
 		_expect(progression.discovery_points == points + progression.SPECIES_DISCOVERY_POINTS, "Radial scan paid twice or lost its reward.")
+		_expect(progression.get_behavior_wallet(0).earned.exploration == survey + 2, "Radial species scan must grant exploration exactly once.")
 	player.toggle_inspection_mode()
 	await _capture("creature-and-wildlife")
 	# Home/editor acceptance keeps its original, known buildable site after
@@ -84,16 +96,19 @@ func _run() -> void:
 	await _finish()
 
 func _aim_at_wildlife(scene: Node3D, candidates: Array = []) -> Node3D:
-	# Budgeted loading does not promise that the first two animals are inside
-	# the player's 20 m scan radius. Stage the observer near real wildlife;
-	# keep the normal range, collision query and first-hit visibility checks.
+	# A live population can change while the ground settles. Try the current
+	# view first. After each move, reacquire real actors in the loaded ring.
+	# Explicit reward candidates belong to the expedition fixture and must
+	# never be replaced with an unrelated species.
 	var player: CharacterBody3D = scene.player
-	if candidates.is_empty(): candidates = scene.population.animals.values().slice(0, 2)
-	for animal: Node3D in candidates:
-		if not is_instance_valid(animal): continue
-		var collision: CollisionShape3D = animal.get_node_or_null("CollisionShape3D")
-		if collision == null: continue
+	var staged: Array = scene.population.animals.values() if candidates.is_empty() else candidates
+	var aimed := _visible_subject(player, staged)
+	if aimed != null: return aimed
+	var moves := 0
+	for animal in staged:
+		if not is_instance_valid(animal) or animal.is_dead: continue
 		for index in range(4):
+			if not is_instance_valid(animal) or animal.is_dead or animal.is_queued_for_deletion(): break
 			var location: Dictionary = Space.address(self, animal.global_position)
 			var angle: float = index * TAU / 4.0
 			var offset: Vector3 = scene.adapter.frame_at(location) * Vector3(cos(angle) * 6.0, 0, sin(angle) * 6.0)
@@ -102,13 +117,35 @@ func _aim_at_wildlife(scene: Node3D, candidates: Array = []) -> Node3D:
 			if ground.water: continue
 			place.height = ground.height + 0.1
 			player.place(place, -offset)
+			moves += 1
 			await tree.physics_frame
 			await tree.physics_frame
 			await _until(func() -> bool: return Space.ground_ready(self, player.global_position) and player.is_on_floor(), 10000)
-			if not is_instance_valid(animal): break
-			player.camera.look_at(collision.global_position, player.up_direction)
+			if player.is_on_floor() and Space.ground_ready(self, player.global_position):
+				var live: Array = scene.population.animals.values() if candidates.is_empty() else candidates
+				aimed = _visible_subject(player, live)
+				if aimed != null: return aimed
+			if moves >= 4 * (2 if candidates.is_empty() else candidates.size()): return null
+	return null
+
+
+func _visible_subject(player: CharacterBody3D, candidates: Array) -> Node3D:
+	var scanner := player.get_node("CreatureScanner")
+	for animal in candidates:
+		if not is_instance_valid(animal) or animal.is_queued_for_deletion() or animal.is_dead: continue
+		if player.global_position.distance_to(animal.global_position) > player.inspection_radius: continue
+		var collision: CollisionShape3D = animal.get_node_or_null("CollisionShape3D")
+		if collision == null: continue
+		# The movement capsule can point through empty space on a long-legged
+		# animal. The real scanner still proves visibility on the actual mesh.
+		var bounds: AABB = scanner.silhouette.world_bounds(animal)
+		if bounds.size == Vector3.ZERO: continue
+		for focus: Vector3 in [bounds.get_center(), collision.global_position]:
+			if player.camera.global_position.is_equal_approx(focus): continue
+			player.camera.look_at(focus, player.up_direction)
 			if player.get_scan_target() == animal: return animal
 	return null
+
 
 func _water(scene: Node3D) -> void:
 	var surface: RefCounted = scene.terrain.surface

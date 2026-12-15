@@ -72,11 +72,12 @@ func request(position: Vector2, extent: float, sample: Callable) -> void:
 	var snapped := Vector2i((position / step).floor())
 	var request_key := Vector3i(snapped.x, snapped.y, roundi(extent * 100.0))
 	if _key == request_key: return
-	# Carry unfinished preview pixels to the same world location when the
-	# player crosses a grid line. Cached real samples always win below.
-	var reuse := not completed and _key.z == request_key.z and resolution == GRID
+	# Shift the bitmap once. When the overlap is already exact, only the
+	# exposed strips need cache lookups, even if old samples were evicted.
+	var shift := Vector2i(_key.x - snapped.x, _key.y - snapped.y)
+	var reuse := _key.z == request_key.z and radius == extent and (completed or resolution == GRID) \
+			and absi(shift.x) < resolution and absi(shift.y) < resolution
 	if reuse:
-		var shift := Vector2i(_key.x - snapped.x, _key.y - snapped.y)
 		var previous := image.duplicate()
 		image.fill(UNKNOWN)
 		image.blit_rect(previous, Rect2i(Vector2i.ZERO, image.get_size()), shift)
@@ -88,16 +89,30 @@ func request(position: Vector2, extent: float, sample: Callable) -> void:
 	center = Vector2(snapped) * cell
 	_queue.clear()
 	_cursor = 0
-	for pixel in _pixel_order:
-		var key: Vector3i = _pixel_key(pixel)
-		if _cache.has(key): image.set_pixelv(pixel, _cache[key])
-		else: _queue.append(pixel)
+	if reuse and completed:
+		# Two disjoint rectangles, including diagonal pans.
+		var top := maxi(0, shift.y)
+		var bottom := resolution + mini(0, shift.y)
+		for y in range(0 if shift.y > 0 else bottom, top if shift.y > 0 else resolution):
+			for x in range(resolution): _restore_or_queue(Vector2i(x, y))
+		var start := 0 if shift.x > 0 else resolution + shift.x
+		for y in range(top, bottom):
+			for x in range(start, start + absi(shift.x)): _restore_or_queue(Vector2i(x, y))
+	else:
+		# Preview blocks are approximate. Restore exact samples first and
+		# keep every unfinished pixel in the original center-out order.
+		for pixel in _pixel_order: _restore_or_queue(pixel)
 	# Only approximate a completely new viewport. A pan must never overwrite
 	# detailed cached samples. Only real full-resolution samples enter cache.
 	_coarse = _queue.size() == resolution * resolution
 	completed = _queue.is_empty()
 	texture.update(image)
 	revision += 1
+
+func _restore_or_queue(pixel: Vector2i) -> void:
+	var key := _pixel_key(pixel)
+	if _cache.has(key): image.set_pixelv(pixel, _cache[key])
+	else: _queue.append(pixel)
 
 func step_work() -> void:
 	last_samples = 0

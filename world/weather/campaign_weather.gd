@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 		_probe_elapsed = 1.0
 		_forecast_elapsed = 1.0
 		_covered = true
-		_climate_sample = Space.sample(self, camera.global_position)
+		_climate_sample = Space.environment(self, camera.global_position)
 	if camera != _last_camera:
 		_last_camera = camera
 		_probe_elapsed = 1.0
@@ -166,8 +166,9 @@ func _physics_process(delta: float) -> void:
 		var tribe: Node = get_tree().get_first_node_in_group(&"tribe_controller")
 		_exposure.tick(self, body, state.campaign.data, affected, actual,
 			bool(_snapshot.get("preview", false)), tribe != null and tribe.is_active())
-	_view.position_at(camera.global_position, Space.up(self, camera.global_position))
-	var water: Dictionary = Space.sample(self, camera.global_position)
+	var up: Vector3 = Space.up(self, camera.global_position)
+	_view.position_at(camera.global_position, up)
+	var water: Dictionary = Space.environment(self, camera.global_position)
 	_climate_sample = water
 	_underwater = bool(water.water) and float(water.altitude) < float(water.water_level)
 	_probe_elapsed += delta
@@ -177,7 +178,7 @@ func _physics_process(delta: float) -> void:
 	var player: Node = get_parent().get("player")
 	if player is CollisionObject3D: excluded.append(player.get_rid())
 	var query := PhysicsRayQueryParameters3D.create(camera.global_position,
-		camera.global_position + Space.up(self, camera.global_position) * 22.0, 1 | 2 | 4)
+		camera.global_position + up * 22.0, 1 | 2 | 4)
 	query.exclude = excluded
 	_covered = not camera.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	if not _underwater and not _covered and maxf(float(_snapshot.precipitation), float(_snapshot.get("storm_particle_intensity", 0.0))) > 0.0:

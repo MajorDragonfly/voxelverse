@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "design_id": "design_7167bc5be233b81f347eeb1584e1ab10",
+  "assembly_type": "building",
+  "name": "Light station",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_567ac8ff5c85222d34159b536bc1152d", "part_id": "tower_roundish", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_e8ee749dc69cae709f1f3220a8e1d8d4", "part_id": "opening_door_wood", "position": [0, 0, -1.4], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9aebc3e22e89de1e0e9f4ba3fd165e4b", "part_id": "support_pier", "position": [0, 0, -1.4], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_197f5635cfbe6467b9dbc217bf737f16", "part_id": "roof_pyramid", "position": [0, 5.28, 0], "rotation": [0, 0, 0], "scale": [0.86, 0.8, 0.86], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_63c3774d8a18b7c21cb4aebaf3e11c31", "part_id": "opening_window_wide", "position": [0, 4.11, -1.4], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a82e442c3f9b77b2fbf388c031f3f8df", "part_id": "decor_lantern", "position": [-0.93, 3.87, -1.4], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a10c660b167249b585677ffed9d21a2c", "part_id": "decor_lantern", "position": [0.93, 3.87, -1.4], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_0f68fcb6b2a8a12089524ab1841c0cea", "part_id": "opening_window_small", "position": [-1.4, 4.09, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_bfcc56f69f6d7c0e112e61acc7de62b6", "part_id": "opening_window_small", "position": [1.4, 4.09, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_9fc143a3d40973154762f508500d47ea", "part_id": "decor_banner", "position": [1.4, 1.23, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7d87f1410933192a93161350529938f9", "part_id": "decor_crate", "position": [0.39, 0.41, -2.52], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.light",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "harbor",
+    "style_name": "Riverlands"
+  }
+}

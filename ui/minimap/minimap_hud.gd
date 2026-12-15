@@ -189,10 +189,7 @@ func _mount_zoom(button: Button, corner: Vector2) -> void:
 	button.offset_bottom = 32 * (1.0 - corner.y)
 	button.grow_horizontal = Control.GROW_DIRECTION_BEGIN if corner.x else Control.GROW_DIRECTION_END
 	button.grow_vertical = Control.GROW_DIRECTION_BEGIN if corner.y else Control.GROW_DIRECTION_END
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var shape := button.get_theme_stylebox(state) as StyleBoxFlat
-		shape.set_corner_radius_all(16)
-		shape.set_content_margin_all(0)
+	Layout.Trim.button(button, "pine", 0, 0)
 
 func _button(text: String, action: Callable) -> Button:
 	var button := Style.button(text)

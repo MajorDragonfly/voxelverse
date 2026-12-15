@@ -10,7 +10,7 @@ var _pending: StandardMaterial3D
 
 func _ready() -> void:
 	_paid = StandardMaterial3D.new()
-	_paid.albedo_color = Color(0.36, 0.31, 0.23)
+	_paid.albedo_color = Color("985935")
 	_paid.roughness = 1.0
 	_pending = StandardMaterial3D.new()
 	_pending.albedo_color = Color(0.55, 0.48, 0.30, 0.35)
@@ -48,7 +48,8 @@ func refresh(data: Dictionary, force: bool = false) -> void:
 		var offset: Vector3 = finish - start
 		var middle: Vector3 = (start + finish) * 0.5
 		var up: Vector3 = Space.up(self, middle)
-		piece.mesh.global_position = middle + up * 0.012
+		# Preserve the visible certified strip over purely decorative paving.
+		piece.mesh.global_position = middle + up * 0.05
 		piece.mesh.global_basis = Basis.looking_at(offset.normalized(), up)
 		piece.mesh.mesh.size = Vector3(piece.width, piece.height, offset.length())
 

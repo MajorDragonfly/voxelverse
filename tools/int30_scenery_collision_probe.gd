@@ -8,6 +8,7 @@ const MAX_CAPTURE_FRAMES: int = 120
 const PROGRESS_PATH: String = "user://int30-collision-progress.json"
 var evidence: Dictionary = {}
 var capture: bool = false
+var _manual_viewport: bool = false
 var actor: CharacterBody3D
 var observer: Camera3D
 var label: Label
@@ -21,6 +22,13 @@ var _last_failure_checkpoint: int = -CHECKPOINT_INTERVAL_MS
 func _run() -> void:
 	_diagnostic_started_usec = Time.get_ticks_usec()
 	capture = "--capture" in OS.get_cmdline_user_args()
+	# Even with --disable-render-loop, Godot 4.6 can draw while Vulkan
+	# retires resources. Those unrequested draws repeat the entire world
+	# during upload, simulation and readback. Let the device drain normally,
+	# and submit the root viewport once per requested evidence frame.
+	_manual_viewport = capture and not RenderingServer.is_render_loop_enabled()
+	if _manual_viewport:
+		RenderingServer.viewport_set_update_mode(tree.root.get_viewport_rid(), RenderingServer.VIEWPORT_UPDATE_DISABLED)
 	evidence = {"schema": 2, "complete": false, "passed": false, "status": "incomplete",
 		"seed": 15838, "engine": Engine.get_version_info().string, "renderer": RenderingServer.get_current_rendering_method(),
 		"cpu": OS.get_processor_name(), "adapter": RenderingServer.get_video_adapter_name(), "targets": [], "snapshots": [],
@@ -254,18 +262,24 @@ func _sweep(scene: Node3D, asset: String, target: Dictionary, stage: String, rec
 			var process_wait_ms: float = (Time.get_ticks_usec() - began) / 1000.0
 			_capture_trace(asset, stage, step, "force-draw-start")
 			began = Time.get_ticks_usec()
+			var viewport := tree.root.get_viewport_rid()
+			if _manual_viewport:
+				RenderingServer.viewport_set_update_mode(viewport, RenderingServer.VIEWPORT_UPDATE_ONCE)
 			RenderingServer.force_draw(false)
 			var force_draw_ms: float = (Time.get_ticks_usec() - began) / 1000.0
 			_capture_trace(asset, stage, step, "readback-start")
 			began = Time.get_ticks_usec()
 			var image: Image = tree.root.get_texture().get_image()
 			var readback_ms: float = (Time.get_ticks_usec() - began) / 1000.0
+			var primitives := RenderingServer.viewport_get_render_info(viewport, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE,
+				RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME)
+			_expect(primitives > 0 and not image.is_empty(), "Requested collision view was not drawn")
 			_capture_trace(asset, stage, step, "png-start")
 			began = Time.get_ticks_usec()
 			var saved: Error = image.save_png("user://int30-collision-%s-%03d.png" % [asset, step])
 			var png_ms: float = (Time.get_ticks_usec() - began) / 1000.0
 			_expect(saved == OK, "Capture write failed")
-			var timing: Dictionary = {"asset": asset, "stage": stage, "step": step, "start": frame_started, "end": _stamp(),
+			var timing: Dictionary = {"asset": asset, "stage": stage, "step": step, "primitives": primitives, "start": frame_started, "end": _stamp(),
 				"physics_wait_ms": physics_wait_ms, "process_wait_ms": process_wait_ms, "force_draw_ms": force_draw_ms,
 				"readback_ms": readback_ms, "png_ms": png_ms, "png_error": saved}
 			if evidence.capture_frames.size() < MAX_CAPTURE_FRAMES: evidence.capture_frames.append(timing)
@@ -367,6 +381,10 @@ func _expect(condition: bool, message: String) -> void:
 
 func _finish() -> void:
 	tree.paused = false
+	if _manual_viewport:
+		RenderingServer.viewport_set_update_mode(tree.root.get_viewport_rid(), RenderingServer.VIEWPORT_UPDATE_ALWAYS)
+	if capture and _route_complete:
+		_expect(evidence.capture_frames.size() == MAX_CAPTURE_FRAMES, "Missing collision frames")
 	_phase("shutdown-start")
 	# The shared shutdown releases audio before requesting exit. Its coroutine
 	# returns in the same callback; commit final bytes synchronously afterward.

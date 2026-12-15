@@ -47,7 +47,7 @@ func _run() -> void:
 func _test_templates() -> void:
 	var before: Dictionary = Blueprint.Store.capture()
 	var entries: Array[Dictionary] = Templates.list_templates()
-	_expect(entries.size() == 3, "Exactly three valid templates are required")
+	_expect(entries.size() == 3 + 2 * Blueprint.BUILDING_TYPES.size(), "Original templates and both styles per use are required")
 	_expect(Templates.load_template("missing").is_empty(), "Unknown template must fail closed")
 	_expect(Templates.create_copy("../../outside").is_empty(), "Path input must not become a template")
 	_expect(Blueprint.Store.capture() == before, "Browsing modified campaign designs")
@@ -138,6 +138,15 @@ func _check_geometry(raw: Dictionary, design: Dictionary) -> void:
 	var mesh: ArrayMesh = MeshBuilder.build_mesh(design, Parts.get_all_parts())
 	_expect(mesh.get_surface_count() == 1, "Template must use the existing merged mesh path")
 	_expect(mesh.get_aabb().position.is_equal_approx(bounds.position) and mesh.get_aabb().size.is_equal_approx(bounds.size), "Rendered bounds disagree with transformed catalog geometry")
+	var surface: Array = mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array = surface[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = surface[Mesh.ARRAY_NORMAL]
+	var outward := true
+	for i in range(0, vertices.size(), 3):
+		if (vertices[i + 2] - vertices[i]).cross(vertices[i + 1] - vertices[i]).dot(normals[i]) <= 0.0:
+			outward = false
+			break
+	_expect(outward, "Clockwise faces disagree with outward normals for " + str(design.name))
 	var reached: Dictionary = {0: true}
 	var pending: Array[int] = [0]
 	while not pending.is_empty():
@@ -161,7 +170,7 @@ func _test_editor(entry: Dictionary, source: Dictionary) -> Dictionary:
 	var builder: Node3D = scene.instantiate()
 	root.add_child(builder)
 	await process_frame
-	# Same front-facing authoring camera for all three template captures.
+	# Same front-facing authoring camera for all template captures.
 	builder.set("_camera_yaw", deg_to_rad(-145.0))
 	var original: Dictionary = builder.get("blueprint").duplicate(true)
 	var picker := Picker.new()
@@ -242,7 +251,7 @@ func _test_editor(entry: Dictionary, source: Dictionary) -> Dictionary:
 
 func _test_restart() -> void:
 	var records: Variant = JSON.parse_string(FileAccess.get_file_as_string(TEST_DIR + "/restart.json"))
-	_expect(records is Array and records.size() == 3, "Restart fixture must contain three designs")
+	_expect(records is Array and records.size() == Templates.list_templates().size(), "Restart fixture must include every design")
 	if not records is Array:
 		return
 	for record in records:

@@ -170,6 +170,7 @@
         "modular_assembly_framework_test",
         "int30_design_library_picker_test",
         "building_editor_input_test",
+        "building_workshop_test",
         "int30_community_gallery_test",
         "building_design_exchange_test",
         "int30_building_templates_test"
@@ -210,6 +211,8 @@
       "work": "M4",
       "tests": [
         "creature_behavior_gameplay_test",
+        "creature_instincts_test",
+        "creature_walk_test",
         "wildlife_ai_test",
         "wildlife_spawn_budget_test",
         "wildlife_ai_world_test",
@@ -222,6 +225,7 @@
         "wildlife_hunting_test",
         "wildlife_hunting_world_test",
         "living_creature_ai_test",
+        "wildlife_vigilance_test",
         "wildlife_colony_test",
         "nest_discovery_test",
         "living_creatures_world_test",
@@ -237,6 +241,7 @@
         "behavior_progression_test",
         "behavior_skill_tree_test",
         "development_path_test",
+        "epoch_research_test",
         "gameplay_acceptance_test",
         "home_group_localization_test",
         "home_group_test",

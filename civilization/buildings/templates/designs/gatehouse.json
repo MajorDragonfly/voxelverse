@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "design_id": "design_6550e1ce5d3a117441f88efb07964ac2",
+  "assembly_type": "building",
+  "name": "Gate lodge",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_66815d1140daeba006e17e6ae65ae80d", "part_id": "tower_square", "position": [-2.37, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_5f07647a38295661ff75032d11cb0d27", "part_id": "tower_square", "position": [2.37, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_1dd16df659440c3d466229bd96f6f5e1", "part_id": "opening_gate", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_564959be09b64612168f4af91914c762", "part_id": "roof_pyramid", "position": [-2.37, 5.77, 0], "rotation": [0, 0, 0], "scale": [0.84, 0.98, 0.84], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_761db86799f3ce344ed8376bea779026", "part_id": "roof_pyramid", "position": [2.37, 5.77, 0], "rotation": [0, 0, 0], "scale": [0.84, 0.98, 0.84], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_0e58f9cb696073fcc543f50d5e0133e1", "part_id": "opening_window_small", "position": [-2.37, 4.4, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_af5ef8c1fda7e8915abeb79a43615ef4", "part_id": "opening_window_small", "position": [2.37, 4.4, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7e3ec1c2c7e536d0260ddb4b353c628a", "part_id": "decor_banner", "position": [-2.37, 1.75, -1.27], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_cdabeaa1fb8844126ca39a4d0e87e263", "part_id": "decor_banner", "position": [2.37, 1.75, -1.27], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a2ca2960594997443f11cd15c454257c", "part_id": "decor_lantern", "position": [-1.56, 1.45, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_6c6c0364392924c1db20eba83dd42d5b", "part_id": "decor_lantern", "position": [1.56, 1.45, -1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_66084ab4cd2e46496c88571dad1a5b8c", "part_id": "opening_door_wood", "position": [-2.37, 0, 1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_e9d8fe7e10059468a5158a298ac97e9c", "part_id": "opening_door_wood", "position": [2.37, 0, 1.25], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.gatehouse",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "military",
+    "style_name": "Riverlands"
+  }
+}

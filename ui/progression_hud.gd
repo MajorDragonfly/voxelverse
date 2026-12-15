@@ -1,8 +1,9 @@
 extends Node
 
-const Icons = preload("res://ui/design/field_icons.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const SkillTree = preload("res://ui/behavior_skill_tree.gd")
+const TalentNames = preload("res://ui/skills_presentation.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const GameSymbols = preload("res://ui/design/game_symbols.gd")
@@ -20,6 +21,7 @@ var _shortcut_buttons: Dictionary = {}
 var _skill_tree: CanvasLayer
 var _discovery_journal: CanvasLayer
 var _notification_receipt: Dictionary = {}
+var _goal: Button
 
 
 func _ready() -> void:
@@ -38,6 +40,12 @@ func _process(delta: float) -> void:
 func _install() -> void:
 	if _player == null:
 		return
+	# Keep the journal, map and development tree out of the same frame
+	# in which the player's first voxel mesh is built.
+	var arriving: bool = get_node("/root/SessionFlow").loading
+	if arriving:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
 	_hud = _player.get_node_or_null("HUD") as CanvasLayer
 	if _hud == null:
 		return
@@ -84,9 +92,15 @@ func _install() -> void:
 	_discovery_journal.name = "DiscoveryJournal"
 	_discovery_journal.player = _player
 	add_child(_discovery_journal)
+	if arriving:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
 	var minimap := preload("res://ui/minimap/minimap_hud.gd").new()
 	minimap.player = _player
 	add_child(minimap)
+	if arriving:
+		await get_tree().process_frame
+		if not is_inside_tree(): return
 	_skill_tree = SkillTree.new()
 	_skill_tree.player = _player
 	_skill_tree.journal = _discovery_journal
@@ -101,11 +115,24 @@ func _install() -> void:
 		_shortcut_buttons[entry[0]] = button
 		button.name = entry[1]
 		Layout.action(button, 33, 13)
-		button.icon = Icons.icon("creature" if entry[3] == "development" else "journal", 19)
+		button.icon = Plates.icon("creature" if entry[3] == "development" else "journal")
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", 22)
 		button.add_theme_constant_override("h_separation", 6)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(entry[2])
 		shortcuts.add_child(button)
+	_goal = Style.button("")
+	_goal.name = "NextTalent"
+	_goal.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_goal.expand_icon = true
+	_goal.clip_text = true
+	_goal.add_theme_constant_override("icon_max_width", 24)
+	Layout.action(_goal, 36, 13)
+	_goal.pressed.connect(_skill_tree.open_panel)
+	_goal.hide()
+	column.add_child(_goal)
+	_skill_tree.goal_changed.connect(_refresh_goal)
 	get_node("/root/DisplaySettings").input_preferences.bindings_changed.connect(_refresh_summary)
 	get_node("/root/LocaleManager").language_changed.connect(func(_locale: String) -> void:
 		_refresh_summary()
@@ -126,6 +153,7 @@ func _install() -> void:
 
 
 func _refresh_summary() -> void:
+	_refresh_goal()
 	for key: String in _shortcut_buttons: _shortcut_buttons[key].text = Keys.hint(key)
 	if _progress_label == null:
 		return
@@ -138,9 +166,22 @@ func _refresh_summary() -> void:
 		"parts": progression.get_unlocked_count(), "points": progression.discovery_points})
 	var wallet: Dictionary = progression.get_behavior_wallet(0)
 	_progress_label.text += "\n" + Text.format_text("HUD_BEHAVIOR", {
-		"social": wallet.available.social, "aggression": wallet.available.aggression})
+		"social": wallet.available.social, "aggression": wallet.available.aggression, "exploration": wallet.available.exploration})
 	for key: String in _shortcut_buttons:
 		_shortcut_buttons[key].tooltip_text = _progress_label.text
+
+
+func _refresh_goal() -> void:
+	if not is_instance_valid(_goal): return
+	var plan: Dictionary = _skill_tree.goal
+	_goal.visible = not plan.is_empty() and get_node("/root/GameState").current_phase == 0
+	if not _goal.visible: return
+	var step := TalentNames.node_text(plan.next, "name")
+	_goal.icon = Plates.talent(plan.next)
+	_goal.text = step + "   " + (Text.text("ROUTE_READY") if plan.ready else "%d / %d" % [plan.available, plan.next_cost])
+	_goal.tooltip_text = Text.format_text("ROUTE_BANNER", {"goal": TalentNames.node_text(plan.id, "name"),
+		"next": step, "amount": plan.missing})
+	preload("res://ui/design/voxel_trim.gd").button(_goal, "jade" if plan.ready else "pine", 6, 4)
 
 
 
@@ -166,6 +207,11 @@ func _on_points_changed(_points: int) -> void:
 
 
 func _on_behavior_rewarded(receipt: Dictionary) -> void:
+	if receipt.get("outcome") == "species_scan" and _notification_timer > 0 and _notification_receipt.get("kind") == "species":
+		_notification_receipt["exploration"] = int(receipt.amount)
+		_render_receipt()
+		_refresh_summary()
+		return
 	_show_receipt({"kind": "behavior", "outcome": str(receipt.get("outcome", "")), "amount": int(receipt.get("amount", 0)), "track": str(receipt.get("track", ""))})
 	_refresh_summary()
 
@@ -195,6 +241,12 @@ func _render_receipt() -> void:
 			_notification_label.text = Text.format_text("HUD_RECEIPT_SPECIES", {"species": receipt.species})
 			if not receipt.part.is_empty(): _notification_label.text += Text.format_text("HUD_RECEIPT_SCAN_PART", {"part": JournalText.part(receipt.part)})
 			_notification_label.text += Text.format_text("HUD_RECEIPT_JOURNAL", {"key": Keys.binding_label("open_journal")})
+			if receipt.has("exploration"):
+				_notification_label.text += "  ·  +%d %s" % [receipt.exploration, Text.text("SKILLS_EXPLORATION_POINTS")]
 		"behavior":
+			if receipt.track == "exploration":
+				var title := Text.text("INSTINCT_SCAN_SPECIES" if receipt.outcome == "species_scan" else "INSTINCT_SCAN_NEST")
+				_notification_label.text = Text.format_text("HUD_RECEIPT_BEHAVIOR", {"outcome": title, "amount": receipt.amount, "track": Text.text("SKILLS_EXPLORATION_POINTS")})
+				return
 			var outcome: String = {"befriended": "HUD_RECEIPT_FRIEND", "helped": "HUD_RECEIPT_HELP", "won": "HUD_RECEIPT_WIN"}.get(receipt.outcome, "HUD_RECEIPT_DONE")
 			_notification_label.text = Text.format_text("HUD_RECEIPT_BEHAVIOR", {"outcome": Text.text(outcome), "amount": receipt.amount, "track": Text.text("Sozialpunkte" if receipt.track == "social" else "Aggressionspunkte")})

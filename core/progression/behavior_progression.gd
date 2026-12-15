@@ -16,8 +16,13 @@ func reset() -> void:
 	_state = {"schema": SCHEMA, "rules_version": Catalog.RULES_VERSION,
 		"phases": {}, "purchased_nodes": {}}
 	for phase in range(Catalog.PHASE_COUNT):
-		_state["phases"][str(phase)] = {"earned": {"social": 0, "aggression": 0},
-			"spent": {"social": 0, "aggression": 0}, "rewards": {}}
+		_state.phases[str(phase)] = {"earned": _empty(phase), "spent": _empty(phase), "rewards": {}}
+
+
+static func _empty(phase: int, original: bool = false) -> Dictionary:
+	var counts := {"social": 0, "aggression": 0}
+	if phase == 0 and not original: counts["exploration"] = 0
+	return counts
 
 
 func export_state() -> Dictionary:
@@ -28,11 +33,15 @@ func import_state(value: Dictionary) -> bool:
 	if not validate_state(value).is_empty():
 		return false
 	_state = value.duplicate(true)
+	# Validated v1 saves keep their original receipts. Old scans never pay twice.
+	if _state.rules_version == 1:
+		_state.phases["0"].earned["exploration"] = 0
+		_state.phases["0"].spent["exploration"] = 0
 	# JSON numbers arrive as floats; the public point contract stays integer-only.
 	_state["schema"] = SCHEMA
 	_state["rules_version"] = Catalog.RULES_VERSION
 	for phase_state in _state["phases"].values():
-		for track in Catalog.TRACKS:
+		for track in phase_state.earned:
 			phase_state["earned"][track] = int(phase_state["earned"][track])
 			phase_state["spent"][track] = int(phase_state["spent"][track])
 		for reward in phase_state["rewards"].values():
@@ -46,7 +55,7 @@ func wallet(phase: int) -> Dictionary:
 	var result: Dictionary = _state["phases"][str(phase)].duplicate(true)
 	result.erase("rewards")
 	result["available"] = {}
-	for track in Catalog.TRACKS:
+	for track in result.earned:
 		result["available"][track] = int(result["earned"][track]) - int(result["spent"][track])
 	result["earning_cap"] = Catalog.PHASE_POINT_CAP
 	return result
@@ -66,9 +75,22 @@ func apply_event(event: GameEvent, campaign_id: String, player_id: String, curre
 	var reward: Dictionary = _reward_rule(event)
 	if reward.is_empty():
 		return _rejected("not_rewardable")
+	return _grant(current_phase, event.target_id, event.encounter_id, event.outcome, reward)
+
+
+## Only completed, previously unknown scans reach this boundary. Discovery
+## points, automatic sightings, region visits and partial scans are independent.
+func complete_scan(kind: String, identity: String, current_phase: int) -> Dictionary:
+	if current_phase != 0 or identity.is_empty() or not Catalog.SCAN_REWARDS.has(kind):
+		return _rejected("invalid_scan")
+	var key := kind + ":" + identity
+	return _grant(0, key, key, kind, {"track": "exploration", "amount": Catalog.SCAN_REWARDS[kind]})
+
+
+func _grant(current_phase: int, target: String, encounter: String, outcome: String, reward: Dictionary) -> Dictionary:
 	var phase_state: Dictionary = _state["phases"][str(current_phase)]
-	var target_key: String = event.target_id.sha256_text()
-	var encounter_key: String = event.encounter_id.sha256_text()
+	var target_key: String = target.sha256_text()
+	var encounter_key: String = encounter.sha256_text()
 	var rewards: Dictionary = phase_state["rewards"]
 	if rewards.has(target_key):
 		return _rejected("target_already_rewarded")
@@ -80,11 +102,11 @@ func apply_event(event: GameEvent, campaign_id: String, player_id: String, curre
 	if amount <= 0:
 		return _rejected("phase_earning_cap")
 	phase_state["earned"][track] = int(phase_state["earned"][track]) + amount
-	# Never evict paid targets. Two capped wallets bound this ledger to 48 entries.
+	# Keep all paid identities. Per-track caps bound the ledger.
 	rewards[target_key] = {"encounter": encounter_key, "track": track,
-		"amount": amount, "outcome": event.outcome}
+		"amount": amount, "outcome": outcome}
 	return {"ok": true, "phase": current_phase, "track": track, "amount": amount,
-		"outcome": event.outcome, "available": wallet(current_phase)["available"][track]}
+		"outcome": outcome, "available": wallet(current_phase)["available"][track]}
 
 
 static func _reward_rule(event: GameEvent) -> Dictionary:
@@ -97,6 +119,10 @@ static func _reward_rule(event: GameEvent) -> Dictionary:
 	if event.kind == GameEvent.Kind.CONFLICT_RESULT and event.outcome == "won" and relation in ["prey", "hostile"] and event.behavior_context.get("conflict_reason", "") in ["hunt", "territory", "self_defense"]:
 		return {"track": "aggression", "amount": 3}
 	return {}
+
+
+func has_talent(node_id: String) -> bool:
+	return _state.purchased_nodes.has(node_id)
 
 
 func can_purchase(node_id: String, current_phase: int) -> Dictionary:
@@ -169,18 +195,21 @@ static func has_unsupported_contract(value: Variant) -> bool:
 
 
 static func validate_state(value: Variant) -> String:
-	if not value is Dictionary or not Catalog.is_integer(value.get("schema"), SCHEMA, SCHEMA) or not Catalog.is_integer(value.get("rules_version"), Catalog.RULES_VERSION, Catalog.RULES_VERSION):
+	if not value is Dictionary or not Catalog.is_integer(value.get("schema"), SCHEMA, SCHEMA) or not Catalog.is_integer(value.get("rules_version"), 1, Catalog.RULES_VERSION):
 		return "Unsupported behavior schema or rules version."
 	if not value.get("phases") is Dictionary or value["phases"].size() != Catalog.PHASE_COUNT or not value.get("purchased_nodes") is Dictionary:
 		return "Invalid behavior wallets or purchases."
+	var original: bool = value.rules_version == 1
 	var purchases: Dictionary = value["purchased_nodes"]
 	if purchases.size() > Catalog.NODES.size():
 		return "Too many purchased nodes."
 	var expected_spent: Dictionary = {}
 	for phase in range(Catalog.PHASE_COUNT):
-		expected_spent[str(phase)] = {"social": 0, "aggression": 0}
+		expected_spent[str(phase)] = _empty(phase, original)
 	for node_id in purchases:
 		var definition: Dictionary = Catalog.node(str(node_id))
+		if original and (not node_id is String or node_id.get_slice(".", 2) not in ["approach", "support", "legacy", "hunter", "endurance"]):
+			return "Talent unavailable under original rules."
 		if definition.is_empty() or not purchases[node_id] is bool or not purchases[node_id]:
 			return "Unknown or invalid purchased node."
 		for required in definition["requires"]:
@@ -188,12 +217,13 @@ static func validate_state(value: Variant) -> String:
 				return "Purchased node lacks its prerequisite."
 		expected_spent[str(definition["phase"])][definition["track"]] += int(definition["cost"])
 	for phase in range(Catalog.PHASE_COUNT):
+		var tracks := Catalog.ORIGINAL_TRACKS if original or phase != 0 else Catalog.TRACKS
 		var state: Variant = value["phases"].get(str(phase))
 		if not state is Dictionary or not state.get("earned") is Dictionary or not state.get("spent") is Dictionary or not state.get("rewards") is Dictionary:
 			return "Invalid phase wallet."
-		if state["earned"].size() != 2 or state["spent"].size() != 2 or state["rewards"].size() > Catalog.PHASE_POINT_CAP * 2:
+		if state["earned"].size() != tracks.size() or state["spent"].size() != tracks.size() or state["rewards"].size() > Catalog.PHASE_POINT_CAP * tracks.size():
 			return "Invalid wallet size or reward history limit."
-		var totals: Dictionary = {"social": 0, "aggression": 0}
+		var totals: Dictionary = _empty(phase, original)
 		var encounters: Dictionary = {}
 		for target_key in state["rewards"]:
 			var reward: Variant = state["rewards"][target_key]
@@ -201,15 +231,23 @@ static func validate_state(value: Variant) -> String:
 				return "Invalid reward identity."
 			var track: Variant = reward.get("track")
 			var outcome: Variant = reward.get("outcome")
-			if phase != 0 or track not in Catalog.TRACKS or outcome not in ["befriended", "helped", "won"]:
+			if phase != 0 or track not in tracks or not outcome is String:
 				return "Unsupported behavior reward."
-			if (track == "aggression") != (outcome == "won") or not Catalog.is_integer(reward.get("amount"), 1, 2 if outcome == "helped" else 3):
+			var maximum := 0
+			match track:
+				"social":
+					maximum = 3 if outcome == "befriended" else 2 if outcome == "helped" else 0
+				"aggression":
+					if outcome == "won": maximum = 3
+				"exploration":
+					if target_key == reward.encounter: maximum = Catalog.SCAN_REWARDS.get(outcome, 0)
+			if not Catalog.is_integer(reward.get("amount"), 1, maximum):
 				return "Invalid behavior reward amount/type."
 			if encounters.has(reward["encounter"]):
 				return "Encounter paid more than once."
 			encounters[reward["encounter"]] = true
 			totals[track] += int(reward["amount"])
-		for track in Catalog.TRACKS:
+		for track in tracks:
 			if not Catalog.is_integer(state["earned"].get(track), 0, Catalog.PHASE_POINT_CAP) or not Catalog.is_integer(state["spent"].get(track), 0, Catalog.PHASE_POINT_CAP):
 				return "Invalid point balance."
 			if int(state["earned"][track]) != totals[track] or int(state["spent"][track]) != expected_spent[str(phase)][track] or int(state["spent"][track]) > int(state["earned"][track]):

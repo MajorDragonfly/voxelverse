@@ -1522,7 +1522,7 @@ msgid "PATH_SUMMARY"
 msgstr "Now: {stage} · {phase}"
 
 msgid "PATH_FUTURE"
-msgstr "FUTURE ERAS · PREVIEW"
+msgstr "AGES & RESEARCH"
 
 msgid "PATH_CURRENT"
 msgstr "Current"
@@ -1567,13 +1567,13 @@ msgid "PATH_TRIBE_DETAIL"
 msgstr "The transition requires explicit confirmation in the game. Points alone do not trigger it."
 
 msgid "PATH_MEDIEVAL_NAME"
-msgstr "Medieval era"
+msgstr "Antiquity / Middle Ages"
 
 msgid "PATH_MEDIEVAL_CONTROL"
 msgstr "Settlements, crafting and trade."
 
 msgid "PATH_MEDIEVAL_DETAIL"
-msgstr "Requirements are visible; the playable loop and safe transition are still in development."
+msgstr "Develop housing in the village and found a second settlement. The storage ledger opens up mining and wind power."
 
 msgid "PATH_MODERN_NAME"
 msgstr "Modern era"
@@ -1582,7 +1582,7 @@ msgid "PATH_MODERN_CONTROL"
 msgstr "Industry, energy and regional relations."
 
 msgid "PATH_MODERN_DETAIL"
-msgstr "This era is a preview and is not yet playable."
+msgstr "Connect your settlements, make metal tools and sign the market pact. Pick one specialization for all settlements as you advance."
 
 msgid "PATH_SPACE_NAME"
 msgstr "Space age"
@@ -1708,7 +1708,7 @@ msgid "PATH_REQUIREMENT_MODERN_ENERGY"
 msgstr "Energy source for a workplace"
 
 msgid "PATH_REQUIREMENT_MODERN_INSTITUTIONS"
-msgstr "Regional treaty or defense goal"
+msgstr "Sign the market pact with the River Union"
 
 msgid "PATH_REQUIREMENT_MODERN_RUNTIME"
 msgstr "Playable modern era with safe save/load"
@@ -1876,25 +1876,25 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_NAME"
 msgstr "Openness"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION"
-msgstr "Befriending becomes 15 % more effective."
+msgstr "Animals respond 15% faster when making friends. Use Shift + H to invite a friend to explore with you."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME"
 msgstr "Solidarity"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_DESCRIPTION"
-msgstr "Supporting allied creatures becomes 15 % more effective."
+msgstr "When helping an injured friend with H you heal 15% more for the same amount of food."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_NAME"
 msgstr "Community spirit"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LEGACY_DESCRIPTION"
-msgstr "From the tribal phase: 10 % better group coordination."
+msgstr "Helping friends costs 9 food instead of 12. Later your tribe works together 10% more efficiently."
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_NAME"
 msgstr "Hunting instinct"
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_HUNTER_DESCRIPTION"
-msgstr "Attacks become 10 % more effective."
+msgstr "Your bites deal 10% more damage."
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_ENDURANCE_NAME"
 msgstr "Endurance"
@@ -1906,7 +1906,7 @@ msgid "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_NAME"
 msgstr "Defensive spirit"
 
 msgid "SKILLS_NODE_CREATURE_AGGRESSION_LEGACY_DESCRIPTION"
-msgstr "From the tribal phase: 10 % better shared defence."
+msgstr "You take 10% less damage from animal bites and pass on 10% group defence to your tribe."
 
 msgid "SKILLS_NODE_TRIBE_SOCIAL_TEAMWORK_NAME"
 msgstr "Division of labour"
@@ -2008,22 +2008,22 @@ msgid "SKILLS_PHASE_2_NEXT"
 msgstr "Supply two of your own settlements and deliver 30 goods along their walkable connection. Industry, energy and institutions for the modern age come next."
 
 msgid "SKILLS_PHASE_3_NAME"
-msgstr "Modern age / World power"
+msgstr "Modern era"
 
 msgid "SKILLS_PHASE_3_SCOPE"
-msgstr "State and international conflict"
+msgstr "Industry and regional cooperation"
 
 msgid "SKILLS_PHASE_3_CONTROL"
-msgstr "You lead a state and direct its economy, diplomacy and defence."
+msgstr "Choose a specialization for production across your settlements."
 
 msgid "SKILLS_PHASE_3_LOOP_0"
-msgstr "Develop industry"
+msgstr "Extract ore"
 
 msgid "SKILLS_PHASE_3_LOOP_1"
-msgstr "Shape international relations"
+msgstr "Smelt with wind power"
 
 msgid "SKILLS_PHASE_3_LOOP_2"
-msgstr "Prepare the journey into space"
+msgstr "Distribute metal tools"
 
 msgid "SKILLS_PHASE_3_SOCIAL"
 msgstr "Complete cooperation, humanitarian aid and joint research."
@@ -2032,7 +2032,7 @@ msgid "SKILLS_PHASE_3_AGGRESSION"
 msgstr "Achieve strategic conflict objectives and protect your territory."
 
 msgid "SKILLS_PHASE_3_NEXT"
-msgstr "Prepare economic alliances and strategic logistics for the space phase."
+msgstr "Supply your settlements and expand trade with the River League. Space travel is still locked."
 
 msgid "SKILLS_PHASE_4_NAME"
 msgstr "Space"
@@ -2620,7 +2620,7 @@ msgid "HUD_PROGRESS"
 msgstr "{species} species · {parts} parts · {points} DP"
 
 msgid "HUD_BEHAVIOR"
-msgstr "Social {social} · Aggression {aggression}"
+msgstr "Social {social} · Aggressive {aggression} · Exploration {exploration}"
 
 msgid "HUD_MAP"
 msgstr "World map"
@@ -2737,10 +2737,10 @@ msgid "SETTLEMENT_DETAIL"
 msgstr "%s · %d residents\nWood %d · Stone %d · Food %d · Water %d\n\n%s"
 
 msgid "EDITOR_TITLE"
-msgstr "VOXELVERSE  /  CREATURES"
+msgstr "Creature workshop"
 
 msgid "EDITOR_WELCOME"
-msgstr "Your creature. Your shape."
+msgstr "Right drag to orbit   ·   Alt + wheel to zoom   ·   Ctrl + wheel for body length"
 
 msgid "EDITOR_TAB_BODY"
 msgstr "01  Shape"
@@ -2764,7 +2764,7 @@ msgid "EDITOR_PALETTE_PARTS"
 msgstr "ATTACH PARTS"
 
 msgid "EDITOR_PALETTE_PAINT"
-msgstr "COLOR & PATTERN"
+msgstr "COAT & PATTERN"
 
 msgid "EDITOR_PALETTE_TEST"
 msgstr "BRING IT TO LIFE"
@@ -2869,7 +2869,7 @@ msgid "EDITOR_DEFAULT_END"
 msgstr "Default foot / hand"
 
 msgid "EDITOR_SKIN_TYPE"
-msgstr "Skin type · surface only"
+msgstr "Surface"
 
 msgid "EDITOR_SKIN_STRENGTH"
 msgstr "Texture strength"
@@ -2928,6 +2928,27 @@ msgstr "Walk"
 msgid "EDITOR_MOTION_RUN"
 msgstr "Run"
 
+msgid "EDITOR_FRONT_VIEW"
+msgstr "Front  1"
+
+msgid "EDITOR_SIDE_VIEW"
+msgstr "Side  2"
+
+msgid "EDITOR_ANGLE_VIEW"
+msgstr "Angle  3"
+
+msgid "EDITOR_ONLY_AVAILABLE"
+msgstr "Available parts only"
+
+msgid "EDITOR_NO_AVAILABLE"
+msgstr "You haven’t discovered any parts in this group yet."
+
+msgid "EDITOR_PRESET_COMPANION"
+msgstr "Companion"
+
+msgid "EDITOR_PRESET_RUNNER"
+msgstr "Sprinter"
+
 msgid "EDITOR_PRESET_UPRIGHT"
 msgstr "Upright"
 
@@ -2962,13 +2983,13 @@ msgid "EDITOR_PART"
 msgstr "Part"
 
 msgid "EDITOR_CAPTION_BODY"
-msgstr "Drag, stretch, shape."
+msgstr "Drag the body or a point   ·   Esc to cancel"
 
 msgid "EDITOR_CAPTION_PARTS"
-msgstr "What should your creature do?"
+msgstr "Select and drag a part   ·   Esc to cancel"
 
 msgid "EDITOR_CAPTION_PAINT"
-msgstr "Give it its own character."
+msgstr "Pick a palette or mix the five colors yourself."
 
 msgid "EDITOR_CAPTION_TEST"
 msgstr "A shape comes to life."
@@ -3031,10 +3052,10 @@ msgid "EDITOR_HELP_INITIAL"
 msgstr "Drag the body points. Use the wheel to make the selected point thicker or thinner."
 
 msgid "EDITOR_HELP_BODY"
-msgstr "Drag a point: shape the body.\nWheel: thicker / thinner.\nCtrl + wheel: body length."
+msgstr "Drag the body to shape it. Wheel to resize. Hold Shift for finer edits."
 
 msgid "EDITOR_HELP_PARTS"
-msgstr "Drag parts onto the body.\nWheel: size · Alt + drag: rotate.\nRight drag: orbit the view."
+msgstr "Drag a part onto the body. Wheel to resize, Alt + drag to rotate."
 
 msgid "EDITOR_HELP_PAINT"
 msgstr "Choose a skin color, accent and pattern. Preview every change immediately."
@@ -3046,7 +3067,7 @@ msgid "EDITOR_HELP_END"
 msgstr "Select a leg or arm.\nClick a foot or hand, or drag it onto the limb.\nAdjust size and rotation in Properties."
 
 msgid "EDITOR_HELP_SKIN"
-msgstr "Combine skin type, pattern and five colors. Skin types affect only the surface."
+msgstr "Choose the surface and pattern."
 
 msgid "EDITOR_CATEGORY_BODY"
 msgstr "Body"
@@ -6039,6 +6060,12 @@ msgstr "Wandering"
 msgid "WILDLIFE_STATE_REST"
 msgstr "Resting"
 
+msgid "WILDLIFE_STATE_WATCH"
+msgstr "Alert · hold still briefly"
+
+msgid "WILDLIFE_STATE_APPROACH"
+msgstr "Calm · approach now"
+
 msgid "WILDLIFE_STATE_HERD"
 msgstr "Seeking the herd"
 
@@ -7165,7 +7192,7 @@ msgid "TG_PLACE_TARGET_NEXT"
 msgstr "Move the pointer over loaded ground outside the interface panels and check the build preview."
 
 msgid "APPEARANCE_TITLE"
-msgstr "Colors & skin"
+msgstr "Colors"
 
 msgid "APPEARANCE_COSMETIC"
 msgstr "Changes appearance only."
@@ -7174,7 +7201,7 @@ msgid "APPEARANCE_RESET"
 msgstr "Reset colors & skin"
 
 msgid "APPEARANCE_APPLY_PALETTE"
-msgstr "Apply these five colors"
+msgstr "Apply palette"
 
 msgid "APPEARANCE_CUSTOM"
 msgstr "Current: custom colors"
@@ -7567,7 +7594,7 @@ msgid "BEDITOR_TITLE"
 msgstr "VOXELVERSE · BUILDING EDITOR"
 
 msgid "BEDITOR_SUBTITLE"
-msgstr "Design your own architecture · Building editor from the medieval age"
+msgstr "Drag to move   ·   Shift + drag for height   ·   F centers the view"
 
 msgid "BEDITOR_NAME"
 msgstr "Building design name"
@@ -7591,7 +7618,7 @@ msgid "BEDITOR_NO_SELECTION"
 msgstr "No part selected"
 
 msgid "BEDITOR_SELECT_HINT"
-msgstr "Choose a part from the list."
+msgstr "Pick a part in the model or the list."
 
 msgid "BEDITOR_POSITION"
 msgstr "Position (m)"
@@ -7642,10 +7669,10 @@ msgid "BEDITOR_LOAD"
 msgstr "Load design"
 
 msgid "BEDITOR_SAVE"
-msgstr "Save design"
+msgstr "Save building"
 
 msgid "BEDITOR_NEW"
-msgstr "New design"
+msgstr "Start empty"
 
 msgid "BEDITOR_AUTOSAVE"
 msgstr "Autosave"
@@ -7734,23 +7761,332 @@ msgstr "Loaded {file}."
 msgid "BEDITOR_TYPE_CHANGE"
 msgstr "Change building type"
 
+msgid "BUILDING_TEMPLATE_ROSE"
+msgstr "Rose cottage"
+
+msgid "BUILDING_TEMPLATE_ROSE_DETAIL"
+msgstr "Window boxes beneath a red tiled roof."
+
+msgid "BUILDING_TEMPLATE_LOFT"
+msgstr "Gable house"
+
+msgid "BUILDING_TEMPLATE_LOFT_DETAIL"
+msgstr "Two floors with timber framing and a wooden balcony."
+
+msgid "BUILDING_TEMPLATE_SALT"
+msgstr "Salt warehouse"
+
+msgid "BUILDING_TEMPLATE_SALT_DETAIL"
+msgstr "Wide loading bay and crates under a slate roof."
+
+msgid "BUILDING_TEMPLATE_GRAIN"
+msgstr "Granary"
+
+msgid "BUILDING_TEMPLATE_GRAIN_DETAIL"
+msgstr "A slim storehouse with an upper loading bay."
+
+msgid "BUILDING_TEMPLATE_JOINER"
+msgstr "Joinery"
+
+msgid "BUILDING_TEMPLATE_JOINER_DETAIL"
+msgstr "An open workbench beneath a striped awning."
+
+msgid "BUILDING_TEMPLATE_POTTER"
+msgstr "Pottery"
+
+msgid "BUILDING_TEMPLATE_POTTER_DETAIL"
+msgstr "A yard kiln and a sheltered work surface."
+
+msgid "BUILDING_TEMPLATE_ALDER"
+msgstr "Lowland council"
+
+msgid "BUILDING_TEMPLATE_ALDER_DETAIL"
+msgstr "A colonnaded hall with a dome and town banners."
+
+msgid "BUILDING_TEMPLATE_GUILD"
+msgstr "Guildhall"
+
+msgid "BUILDING_TEMPLATE_GUILD_DETAIL"
+msgstr "A stone balcony over the entrance arch."
+
+msgid "BUILDING_TEMPLATE_BEACON"
+msgstr "Hill watch"
+
+msgid "BUILDING_TEMPLATE_BEACON_DETAIL"
+msgstr "A lookout with a pointed roof and lanterns."
+
+msgid "BUILDING_TEMPLATE_GATEHOUSE"
+msgstr "Gate lodge"
+
+msgid "BUILDING_TEMPLATE_GATEHOUSE_DETAIL"
+msgstr "Twin towers flank a low gateway."
+
+msgid "BUILDING_TEMPLATE_WHARF"
+msgstr "Pilots’ house"
+
+msgid "BUILDING_TEMPLATE_WHARF_DETAIL"
+msgstr "A short jetty leads to the gabled entrance."
+
+msgid "BUILDING_TEMPLATE_LIGHT"
+msgstr "Light station"
+
+msgid "BUILDING_TEMPLATE_LIGHT_DETAIL"
+msgstr "A tall signal tower with its own landing stage."
+
+msgid "BUILDING_TEMPLATE_SPICE"
+msgstr "Spice market"
+
+msgid "BUILDING_TEMPLATE_SPICE_DETAIL"
+msgstr "Two colorful stalls share a single roof."
+
+msgid "BUILDING_TEMPLATE_CLOTH"
+msgstr "Cloth exchange"
+
+msgid "BUILDING_TEMPLATE_CLOTH_DETAIL"
+msgstr "Arcades and a rooftop garden above the market."
+
+msgid "BUILDING_TEMPLATE_EMBER"
+msgstr "Ember yard"
+
+msgid "BUILDING_TEMPLATE_EMBER_DETAIL"
+msgstr "An open hearth, workbench and brick chimney."
+
+msgid "BUILDING_TEMPLATE_COPPER"
+msgstr "Copper court"
+
+msgid "BUILDING_TEMPLATE_COPPER_DETAIL"
+msgstr "Twin hearths, tall chimneys and a timber canopy."
+
+msgid "BEDITOR_PART_SUPPORT_PIER_NAME"
+msgstr "Landing stage"
+
+msgid "BEDITOR_PART_SUPPORT_PIER_DESCRIPTION"
+msgstr "A planked walkway with mooring posts."
+
+msgid "BEDITOR_PART_UTILITY_WORKBENCH_NAME"
+msgstr "Workbench"
+
+msgid "BEDITOR_PART_UTILITY_WORKBENCH_DESCRIPTION"
+msgstr "Plank worktop with a shelf and tools."
+
+msgid "BEDITOR_PART_UTILITY_HEARTH_NAME"
+msgstr "Forge hearth"
+
+msgid "BEDITOR_PART_UTILITY_HEARTH_DESCRIPTION"
+msgstr "Banked coals inside a brick hearth."
+
+msgid "BEDITOR_PART_DECOR_LANTERN_NAME"
+msgstr "Wall lantern"
+
+msgid "BEDITOR_PART_DECOR_LANTERN_DESCRIPTION"
+msgstr "Amber glass on an iron bracket."
+
+msgid "BEDITOR_PART_DECOR_PLANTER_NAME"
+msgstr "Flower box"
+
+msgid "BEDITOR_PART_DECOR_PLANTER_DESCRIPTION"
+msgstr "A timber trough with foliage and flowers."
+
+msgid "BEDITOR_PART_DECOR_CRATE_NAME"
+msgstr "Cargo crate"
+
+msgid "BEDITOR_PART_DECOR_CRATE_DESCRIPTION"
+msgstr "Timber crate held by two iron bands."
+
+msgid "BEDITOR_PART_DECOR_FRAME_NAME"
+msgstr "Timber framing"
+
+msgid "BEDITOR_PART_DECOR_FRAME_DESCRIPTION"
+msgstr "Dark corner beams and a cornice for one facade."
+
+msgid "BEDITOR_TYPE_MARKET"
+msgstr "Market hall"
+
+msgid "BEDITOR_TYPE_SMITHY"
+msgstr "Smithy"
+
+msgid "BEDITOR_REQUIRE_BODY"
+msgstr "Structure"
+
+msgid "BEDITOR_REQUIRE_DOOR"
+msgstr "Entrance door"
+
+msgid "BEDITOR_REQUIRE_DELIVERY"
+msgstr "Gate or door"
+
+msgid "BEDITOR_REQUIRE_ENTRANCE"
+msgstr "Door or gate"
+
+msgid "BEDITOR_REQUIRE_WORK"
+msgstr "Bench or chimney"
+
+msgid "BEDITOR_REQUIRE_LANDING"
+msgstr "Pier or door"
+
+msgid "BEDITOR_REQUIRE_STALL"
+msgstr "Awning or sign"
+
+msgid "BEDITOR_REQUIRE_CHIMNEY"
+msgstr "Chimney"
+
+msgid "BEDITOR_REQUIRE_TOWER"
+msgstr "Tower"
+
+msgid "BEDITOR_STUDIO"
+msgstr "Building plans"
+
+msgid "BEDITOR_BLOCKS"
+msgstr "Individual blocks"
+
+msgid "BEDITOR_BLOCKS_DONE"
+msgstr "Back to parts"
+
+msgid "BEDITOR_BLOCKS_HELP"
+msgstr "Left click to place   ·   Right click to remove a block   ·   Esc exits block mode"
+
+msgid "BEDITOR_BLOCKS_TIP"
+msgstr "Place blocks on the ground or against a face."
+
+msgid "BEDITOR_BLOCKS_MATERIAL"
+msgstr "Choose material"
+
+msgid "BEDITOR_BLOCKS_SIZE"
+msgstr "Block size"
+
+msgid "BEDITOR_BLOCKS_HERE"
+msgstr "A block is already here."
+
+msgid "BEDITOR_BLOCKS_ONLY"
+msgstr "Only individual blocks can be removed this way."
+
+msgid "BEDITOR_PART_BLOCK_TIMBER_NAME"
+msgstr "Oak"
+
+msgid "BEDITOR_PART_BLOCK_TIMBER_DESCRIPTION"
+msgstr "Single oak block."
+
+msgid "BEDITOR_PART_BLOCK_PLASTER_NAME"
+msgstr "Plaster"
+
+msgid "BEDITOR_PART_BLOCK_PLASTER_DESCRIPTION"
+msgstr "Single plaster block."
+
+msgid "BEDITOR_PART_BLOCK_SLATE_NAME"
+msgstr "Slate"
+
+msgid "BEDITOR_PART_BLOCK_SLATE_DESCRIPTION"
+msgstr "Single slate block."
+
+msgid "BEDITOR_PART_BLOCK_BRICK_NAME"
+msgstr "Brick"
+
+msgid "BEDITOR_PART_BLOCK_BRICK_DESCRIPTION"
+msgstr "Single brick block."
+
+msgid "BEDITOR_PART_BLOCK_SANDSTONE_NAME"
+msgstr "Sandstone"
+
+msgid "BEDITOR_PART_BLOCK_SANDSTONE_DESCRIPTION"
+msgstr "Single sandstone block."
+
+msgid "BEDITOR_PART_BLOCK_GLASS_NAME"
+msgstr "Glass"
+
+msgid "BEDITOR_PART_BLOCK_GLASS_DESCRIPTION"
+msgstr "Single glass block."
+
+msgid "BEDITOR_PART_BLOCK_MOSS_NAME"
+msgstr "Moss"
+
+msgid "BEDITOR_PART_BLOCK_MOSS_DESCRIPTION"
+msgstr "Single moss block."
+
+msgid "BEDITOR_PART_BLOCK_BASALT_NAME"
+msgstr "Basalt"
+
+msgid "BEDITOR_PART_BLOCK_BASALT_DESCRIPTION"
+msgstr "Single basalt block."
+
+msgid "BEDITOR_STUDIO_HEADER"
+msgstr "VOXELVERSE · BUILDING PLANS"
+
+msgid "BEDITOR_STUDIO_HINT"
+msgstr "Choose a building type and inspect either design from every angle."
+
+msgid "BEDITOR_STUDIO_NAME"
+msgstr "{type} · {id}"
+
+msgid "BEDITOR_STUDIO_USE"
+msgstr "Edit this plan"
+
+msgid "BEDITOR_STUDIO_BACK"
+msgstr "Back to design"
+
+msgid "BEDITOR_STUDIO_KIND"
+msgstr "BUILDING TYPE"
+
+msgid "BEDITOR_STUDIO_VARIANTS"
+msgstr "PLANS"
+
+msgid "BEDITOR_STUDIO_METRICS"
+msgstr "{count} parts   ·   Cost {cost}"
+
+msgid "BEDITOR_STUDIO_REQUIREMENTS"
+msgstr "REQUIREMENTS"
+
+msgid "BEDITOR_STUDIO_VIEW"
+msgstr "Drag to rotate   ·   Scroll to zoom"
+
+msgid "BEDITOR_STUDIO_ADDED"
+msgstr "Your own copy is ready. You can change any part."
+
+msgid "BEDITOR_STUDIO_PROGRESS"
+msgstr "Required parts   {count} / {total}"
+
+msgid "BEDITOR_STUDIO_READY"
+msgstr "All requirements met"
+
+msgid "BEDITOR_STUDIO_MISSING"
+msgstr "Still needed · {items}"
+
+msgid "BEDITOR_STUDIO_ADD"
+msgstr "Add {name}"
+
+msgid "BEDITOR_STUDIO_SELECT"
+msgstr "Select {name}"
+
+msgid "BEDITOR_STUDIO_START"
+msgstr "Click a missing requirement or choose a part on the left."
+
+msgid "BEDITOR_STUDIO_FIT"
+msgstr "Frame design"
+
+msgid "BEDITOR_STUDIO_SAVE_AS"
+msgstr "Another building uses this name. Choose a different name."
+
+msgid "BEDITOR_STUDIO_DRAFT"
+msgstr "You can keep a draft even with missing parts."
+
+msgid "BEDITOR_STUDIO_EDIT_HINT"
+msgstr "Click a part   ·   Middle mouse to rotate   ·   Scroll to zoom"
+
 msgid "BEDITOR_TYPE_RESIDENTIAL"
-msgstr "Residential"
+msgstr "House"
 
 msgid "BEDITOR_TYPE_COMMERCIAL"
-msgstr "Commercial"
+msgstr "Warehouse"
 
 msgid "BEDITOR_TYPE_INDUSTRIAL"
-msgstr "Industrial"
+msgstr "Workshop"
 
 msgid "BEDITOR_TYPE_CIVIC"
-msgstr "Civic"
+msgstr "Town hall"
 
 msgid "BEDITOR_TYPE_MILITARY"
-msgstr "Military"
+msgstr "Watchtower"
 
 msgid "BEDITOR_TYPE_HARBOR"
-msgstr "Harbor"
+msgstr "Harbor house"
 
 msgid "BEDITOR_CATEGORY_MASS"
 msgstr "Structure"
@@ -7762,7 +8098,7 @@ msgid "BEDITOR_CATEGORY_TOWER"
 msgstr "Towers"
 
 msgid "BEDITOR_CATEGORY_OPENING"
-msgstr "Doors / Windows"
+msgstr "Openings"
 
 msgid "BEDITOR_CATEGORY_BALCONY"
 msgstr "Balconies"
@@ -7994,6 +8330,18 @@ msgstr "Country"
 
 msgid "MINIMAP_PROFILE_PLANET_SURFACE"
 msgstr "Planet surface"
+
+msgid "VILLAGE_WORLD_TENT"
+msgstr "Tent · 1 bed"
+
+msgid "VILLAGE_WORLD_HUT"
+msgstr "Hut · 2 beds"
+
+msgid "VILLAGE_WORLD_TIMBER"
+msgstr "Timber house · 2 beds"
+
+msgid "VILLAGE_WORLD_TOWNHOUSE"
+msgstr "Townhouse · 2 beds"
 
 msgid "VILLAGE_WORLD_CENTER"
 msgstr "Village square · Storage & workbench"
@@ -8631,6 +8979,51 @@ msgstr "You cannot drink right now."
 msgid "DRINK_ALREADY_FULL"
 msgstr "You are already hydrated."
 
+msgid "MEAL_UNSUITABLE"
+msgstr "Your mouth cannot digest this food well."
+
+msgid "MEAL_FULL"
+msgstr "Not hungry."
+
+msgid "MEAL_BERRIES"
+msgstr "Ate berries"
+
+msgid "MEAL_NUTRITION"
+msgstr "Ate food · +%d satiety"
+
+msgid "MEAL_REMAINDER"
+msgstr "Carcass remaining: %d"
+
+msgid "MEAL_FINISHED"
+msgstr "Carcass consumed."
+
+msgid "ENCOUNTER_HIT"
+msgstr "Bite hit · %d damage · %d/%d health"
+
+msgid "ENCOUNTER_ATTACKED"
+msgstr "A predator hit you for %d."
+
+msgid "ENCOUNTER_VICTORY"
+msgstr "Creature defeated."
+
+msgid "ENCOUNTER_COMBAT"
+msgstr "In combat"
+
+msgid "ENCOUNTER_DEFEATED"
+msgstr "Defeated"
+
+msgid "ENCOUNTER_HEALTH"
+msgstr "%d / %d health"
+
+msgid "ENCOUNTER_NO_BITE"
+msgstr "Bite is not available in this phase."
+
+msgid "ENCOUNTER_RANGE"
+msgstr "No creature in bite range."
+
+msgid "ENCOUNTER_INVALID"
+msgstr "That creature cannot be bitten."
+
 msgid "DRINK_SUCCESS"
 msgstr "Drank fresh water."
 
@@ -9001,7 +9394,7 @@ msgid "PATH_MISSING"
 msgstr "This path task does not match the current village state."
 
 msgid "EPOCH_MEDIEVAL_ENTER"
-msgstr "Medieval age …"
+msgstr "Advance to the medieval age …"
 
 msgid "EPOCH_MEDIEVAL_ACTIVE"
 msgstr "Medieval age active"
@@ -9010,7 +9403,7 @@ msgid "EPOCH_MEDIEVAL_CONFIRM_TITLE"
 msgstr "Enter the medieval age?"
 
 msgid "EPOCH_MEDIEVAL_CONFIRM_DETAIL"
-msgstr "Your species, residents, settlements, stock, orders and animals are retained. The transition is saved together. The modern age remains locked."
+msgstr "Your species, residents, settlements, animals, stock and orders carry over. The medieval age unlocks housing and storage research. Advancing saves the game immediately."
 
 msgid "EPOCH_MEDIEVAL_CONFIRM"
 msgstr "Enter medieval age"
@@ -9031,7 +9424,7 @@ msgid "MEDIEVAL_HOUSING_ACQUIRE"
 msgstr "Develop housing"
 
 msgid "MEDIEVAL_HOUSING_EDITOR"
-msgstr "Design residence"
+msgstr "Design buildings"
 
 msgid "MEDIEVAL_STORAGE_OWNED"
 msgstr "Storage ledger active · {deliveries} deliveries and {withdrawals} withdrawals recorded."
@@ -9146,3 +9539,378 @@ msgstr "Saved"
 
 msgid "FLOW_SAVE_FAILED"
 msgstr "Save failed"
+
+msgid "EPOCH_MODERN_ENTER"
+msgstr "Advance to the modern age …"
+
+msgid "EPOCH_MODERN_ACTIVE"
+msgstr "Modern age reached"
+
+msgid "EPOCH_MODERN_CONFIRM_TITLE"
+msgstr "Advance to the modern age?"
+
+msgid "EPOCH_MODERN_CONFIRM_DETAIL"
+msgstr "Both settlements, residents, animals, stock and orders carry over. Your choice is permanent for all your settlements. Confirm to advance and save."
+
+msgid "EPOCH_MODERN_CONFIRM"
+msgstr "Enter modern age"
+
+msgid "EPOCH_MODERN_SEQUENCE"
+msgstr "Advance to the medieval age with your original settlement first."
+
+msgid "EPOCH_MODERN_RETURN"
+msgstr "Return to your settlements and wait for the village paths and map to be ready before advancing."
+
+msgid "EPOCH_READY"
+msgstr "Ready to advance"
+
+msgid "EPOCH_DEVELOPING"
+msgstr "In progress"
+
+msgid "EPOCH_DETAILS"
+msgstr "Show all requirements"
+
+msgid "EPOCH_PROGRESS"
+msgstr "Research goals   {done} / {total}"
+
+msgid "EPOCH_REACHED"
+msgstr "Age reached · Current progress"
+
+msgid "EPOCH_FOCUS_CHOOSE"
+msgstr "Choose a specialization"
+
+msgid "EPOCH_FOCUS_ACTIVE"
+msgstr "Your specialization"
+
+msgid "EPOCH_FOCUS_PREVIEW"
+msgstr "Compare both paths in the medieval age. Your choice becomes final when you advance."
+
+msgid "EPOCH_NODE_MINING"
+msgstr "Mining machinery"
+
+msgid "EPOCH_NODE_POWER"
+msgstr "Electrometallurgy"
+
+msgid "EPOCH_HELP_MINING"
+msgstr "Mining machinery increases ore extraction speed at your mines by 25 %. Transport time stays the same."
+
+msgid "EPOCH_HELP_POWER"
+msgstr "Electrometallurgy increases smelting speed by 25 % in settlements with a wind generator. Ore costs stay the same."
+
+msgid "EPOCH_NODE_HOUSING"
+msgstr "Huts"
+
+msgid "EPOCH_NODE_CRAFT"
+msgstr "Stone tool"
+
+msgid "EPOCH_NODE_FARMING"
+msgstr "Farming"
+
+msgid "EPOCH_NODE_SUPPLY"
+msgstr "Supply"
+
+msgid "EPOCH_NODE_PROFESSIONS"
+msgstr "Professions"
+
+msgid "EPOCH_NODE_NEIGHBORS"
+msgstr "Neighbors"
+
+msgid "EPOCH_NODE_SETTLEMENTS"
+msgstr "Settlements"
+
+msgid "EPOCH_NODE_TRADE"
+msgstr "Freight"
+
+msgid "EPOCH_NODE_INDUSTRY"
+msgstr "Tools"
+
+msgid "EPOCH_NODE_ENERGY"
+msgstr "Wind power"
+
+msgid "EPOCH_NODE_INSTITUTIONS"
+msgstr "Market pact"
+
+msgid "EPOCH_HELP_HOUSING"
+msgstr "Build two huts at home for your first three residents."
+
+msgid "EPOCH_HELP_CRAFT"
+msgstr "Have residents finish a stone tool so they can work the fields."
+
+msgid "EPOCH_HELP_FARMING"
+msgstr "Plant a root garden and let it regrow food."
+
+msgid "EPOCH_HELP_SUPPLY"
+msgstr "Supply all residents with renewable food and water for 180 seconds of play."
+
+msgid "EPOCH_HELP_PROFESSIONS"
+msgstr "Assign two trades to at least two residents. Complete three renewable work and delivery cycles per trade."
+
+msgid "EPOCH_HELP_NEIGHBORS"
+msgstr "Send at least two residents with 6 food and 4 wood. Wait for the neighbors to build their shelter."
+
+msgid "EPOCH_HELP_SETTLEMENTS"
+msgstr "Develop housing in both settlements and maintain supplies for 180 seconds in each."
+
+msgid "EPOCH_HELP_TRADE"
+msgstr "Send 30 goods along the freight route. Only goods stored at the destination count."
+
+msgid "EPOCH_HELP_INDUSTRY"
+msgstr "After storage research, build a mine and a smelter. Equip three residents in the same settlement with metal tools."
+
+msgid "EPOCH_HELP_ENERGY"
+msgstr "Power one settlement’s smelter with wind for 30 seconds. Only active work counts."
+
+msgid "EPOCH_HELP_INSTITUTIONS"
+msgstr "Return from three barter trips. Open Neighbors in your village and sign the market pact."
+
+msgid "EPOCH_CHAIN"
+msgstr "{ore} ore processed · {metal} metal made · {tools}/3 equipped"
+
+msgid "EPOCH_SUPPLY"
+msgstr "Meals {fed}/{count} · Drinks {drunk}/{count} · Stock {food}/12 food and {water}/6 water"
+
+msgid "EPOCH_MODERN_LIVE"
+msgstr "Your specialization applies to all your settlements. Check the relevant work order for its effect."
+
+msgid "EPOCH_OPEN_RESEARCH"
+msgstr "Open the development path to see your research goals and next steps."
+
+msgid "SKILLS_EXPLORATION"
+msgstr "EXPLORATION"
+
+msgid "SKILLS_EXPLORATION_POINTS"
+msgstr "Exploration points"
+
+msgid "INSTINCT_GAIN_SOCIAL"
+msgstr "Gain 3 points for a new friendship or 2 for fully healing an animal. Each animal counts once."
+
+msgid "INSTINCT_GAIN_AGGRESSION"
+msgstr "Hunt for food or defend yourself. Each eligible victory earns 3 points once."
+
+msgid "INSTINCT_GAIN_EXPLORATION"
+msgstr "Use {key} to scan a new species for 2 points or a new nest for 3."
+
+msgid "INSTINCT_MAP_HINT"
+msgstr "Start in the centre. Follow the paths and combine all three branches."
+
+msgid "INSTINCT_MISSING"
+msgstr "You need {amount} more points to unlock this."
+
+msgid "INSTINCT_BALANCE"
+msgstr "{spent} spent  ·  {earned} of {cap} earned"
+
+msgid "INSTINCT_TO_NODE"
+msgstr "Go to {name}"
+
+msgid "INSTINCT_BOOK"
+msgstr "{track}  /  {amount} of 5"
+
+msgid "INSTINCT_UPGRADE"
+msgstr "Unlock · {cost} pts"
+
+msgid "INSTINCT_ERA"
+msgstr "You need points from the creature phase for this talent."
+
+msgid "INSTINCT_SCAN_SPECIES"
+msgstr "New species studied"
+
+msgid "INSTINCT_SCAN_NEST"
+msgstr "New nest studied"
+
+msgid "ECHO_START"
+msgstr "Start call game"
+
+msgid "ECHO_WAIT"
+msgstr "Listen closely"
+
+msgid "ECHO_REPLY"
+msgstr "Your turn"
+
+msgid "ECHO_PLAY"
+msgstr "High call"
+
+msgid "ECHO_SOFT"
+msgstr "Low call"
+
+msgid "ECHO_MISS"
+msgstr "Almost! Your friend will repeat the sequence."
+
+msgid "ECHO_END"
+msgstr "The call game has ended. Move closer and try again."
+
+msgid "ECHO_WIN"
+msgstr "In harmony!  +12% speed for {time}s"
+
+msgid "ECHO_TAILWIND"
+msgstr "Tailwind · {time}s"
+
+msgid "INSTINCT_COUNTER"
+msgstr "Counter ready · {time}s"
+
+msgid "INSTINCT_CHAIN"
+msgstr "Bite chain · 6 stamina"
+
+msgid "INSTINCT_BERRIES"
+msgstr "Ripe berries"
+
+msgid "INSTINCT_NEST"
+msgstr "Nest trail"
+
+msgid "INSTINCT_JUICE"
+msgstr "Ate berries · +{amount} hydration"
+
+msgid "INSTINCT_GAIN_MAX"
+msgstr "You have earned all 24 points in this branch."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_DUET_NAME"
+msgstr "Duet"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_DUET_DESCRIPTION"
+msgstr "A successful call game grants Tailwind for 50 seconds instead of 25. Press F near a friend to play."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_NAME"
+msgstr "Harmony"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_HARMONY_DESCRIPTION"
+msgstr "During Tailwind your stamina recovers 50% faster. This stacks with Endurance."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_NAME"
+msgstr "Counter"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COUNTER_DESCRIPTION"
+msgstr "After taking a hit, you have 3 seconds to bite that attacker back for 35% more damage."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_NAME"
+msgstr "Bite chain"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_COMBO_DESCRIPTION"
+msgstr "Bite the same animal again within 2 seconds. The second bite costs 6 stamina instead of 12, then the chain resets."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME"
+msgstr "Keen nose"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION"
+msgstr "While inspecting, a red scent trail points to the nearest ripe berry bush within 32 metres."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME"
+msgstr "Juicy berries"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_DESCRIPTION"
+msgstr "Eating berries also restores 1 thirst for every 2 points of nutrition."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_NAME"
+msgstr "Thrift"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FORAGER_DESCRIPTION"
+msgstr "Your hunger drains 20% more slowly. Sharing food still costs the same amount."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME"
+msgstr "Nest trail"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION"
+msgstr "While inspecting, a golden trail points to the nearest unscanned nest up to 64 metres away."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME"
+msgstr "Fieldcraft"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_DESCRIPTION"
+msgstr "Animal and nest scans fill 50% faster. Keep your target in sight."
+
+msgid "SKILLS_INCOME"
+msgstr "HOW TO EARN POINTS"
+
+msgid "INSTINCT_MEAL_SHARE"
+msgstr "You need at least {amount} food to share."
+
+msgid "INSTINCT_HEALED"
+msgstr "Fed · {health}% health · −{cost} food"
+
+msgid "INSTINCT_RECOVERED"
+msgstr "Care complete · −{cost} food"
+
+msgid "INSTINCT_ONE_MISSING"
+msgstr "You need 1 more point to unlock this."
+
+msgid "INSTINCT_INHERITED"
+msgstr "Legacy · active this phase"
+
+msgid "WALK_NEAR"
+msgstr "Move closer to a friend and face them."
+
+msgid "WALK_LOCKED"
+msgstr "Learn Openness in the development book first."
+
+msgid "WALK_BUSY"
+msgstr "Your friend needs some time alone."
+
+msgid "WALK_HELLO"
+msgstr "Your friend is coming along. Stay close to their nest."
+
+msgid "WALK_LOST"
+msgstr "You lost sight of each other."
+
+msgid "WALK_HOME"
+msgstr "This is the edge of their territory. Your friend is heading home."
+
+msgid "WALK_BYE"
+msgstr "Your friend is heading home."
+
+msgid "WALK_NEST"
+msgstr "Your friend spotted a new nest. Scan it!"
+
+msgid "WALK_BERRIES"
+msgstr "Your friend found ripe berries."
+
+msgid "WALK_INVITE"
+msgstr "Explore together"
+
+msgid "WALK_BACK"
+msgstr "Send friend home"
+
+msgid "WALK_NEED"
+msgstr "Openness needed"
+
+msgid "ROUTE_PIN"
+msgstr "Set goal"
+
+msgid "ROUTE_UNPIN"
+msgstr "Clear goal"
+
+msgid "ROUTE_READY"
+msgstr "Ready"
+
+msgid "ROUTE_TOTAL"
+msgstr "Path · {cost} points"
+
+msgid "ROUTE_EXPLAIN"
+msgstr "Show the next step until you reload. Choose each purchase yourself."
+
+msgid "ROUTE_BANNER"
+msgstr "Goal  ·  {goal}      Next step  ·  {next}      Still needed  ·  {amount}"
+
+msgid "WALK_COUNTER_BONUS"
+msgstr "Counter · +35%"
+
+msgid "WALK_KEYS"
+msgstr "Shift + H"
+
+msgid "ROUTE_AFFORD"
+msgstr "You can afford the entire path."
+
+msgid "ROUTE_EXAMPLE"
+msgstr "For example · {actions}"
+
+msgid "ROUTE_SPECIES"
+msgstr "new species"
+
+msgid "ROUTE_HELP"
+msgstr "help"
+
+msgid "ROUTE_NEST"
+msgstr "new nest"
+
+msgid "ROUTE_FRIEND"
+msgstr "new friendship"
+
+msgid "ROUTE_WIN"
+msgstr "win"

@@ -147,7 +147,7 @@ func _update_context() -> void:
 		return
 	var collider := _resolve_parent_target(_ray.get_collider())
 	var point: Vector3 = _ray.get_collision_point()
-	if collider != null and collider.is_in_group(&"berry_bush"):
+	if collider != null and collider.is_in_group(&"berry_bush") and _player.global_position.distance_to(point) <= _player.interaction_range:
 		var depleted: bool = bool(collider.get("is_depleted"))
 		_show_context("Beerenstrauch · abgeerntet" if depleted else "Beeren · %s fressen" % KeyHints.binding_label("primary_action"), "berries")
 		return

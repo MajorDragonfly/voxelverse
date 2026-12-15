@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "design_id": "design_f88e98bebbd4d4e92278324ae2cbd8fd",
+  "assembly_type": "building",
+  "name": "Guildhall",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_074e4c96011c296cc721000bc796c6d9", "part_id": "mass_tall_block", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_655b8fdbf3a85e6a294241907a50c25f", "part_id": "roof_gable_red", "position": [0, 5.6, 0], "rotation": [0, 0, 0], "scale": [0.95, 1.26, 0.9], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_02a855854347300d57216a9284708d38", "part_id": "decor_frame", "position": [0, 0, -1.75], "rotation": [0, 0, 0], "scale": [0.875, 1.8666666666666665, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_24c6c6ff2dfa785eb88405c09070331c", "part_id": "decor_frame", "position": [0, 0, 1.75], "rotation": [0, 180, 0], "scale": [0.875, 1.8666666666666665, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_5146f68c3856114248721ff2d9b17d23", "part_id": "opening_window_small", "position": [-1.75, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_0a9031dc3fd1a7ac81c2528a26e2e189", "part_id": "opening_window_small", "position": [1.75, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d74093143ca699eae0bc9c059029428d", "part_id": "support_arch", "position": [0, 0, -1.96], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a737ef6b31e14952e84430a1a3e02a21", "part_id": "opening_door_wood", "position": [0, 0, -1.81], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_a55de090f967839567397b24c014c503", "part_id": "balcony_stone", "position": [0, 3.24, -1.76], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_7b479ca37c2f286a0e17847e0c1c1aff", "part_id": "opening_door_wood", "position": [0, 3.13, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_8ea8af25b9676dfc9882f77519e9bb8f", "part_id": "decor_banner", "position": [-1.15, 3.4, -1.76], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_36108a2a850a8ee6f939043c60b87ba6", "part_id": "decor_banner", "position": [1.15, 3.4, -1.76], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_ca38bacc2bacfe16dba1b2718bc50035", "part_id": "decor_lantern", "position": [-1, 1.94, -2.21], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2b9626f82026612b8f4417bd25abdd64", "part_id": "decor_lantern", "position": [1, 1.94, -2.21], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_79592596d4dfc755dd3d3f125829d2dd", "part_id": "opening_window_small", "position": [-1.75, 4.24, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_be040dd5438d78c790374f51b2ace632", "part_id": "opening_window_small", "position": [1.75, 4.24, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.guild",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "civic",
+    "style_name": "Riverlands"
+  }
+}

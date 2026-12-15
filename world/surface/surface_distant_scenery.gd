@@ -4,7 +4,6 @@ const Job = preload("res://world/surface/surface_scenery_job.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Assets = preload("res://world/visuals/scenery/authored_environment_assets.gd")
 const Slots = preload("res://assets/catalog/planet_material_slots.gd")
-const Buffer = preload("res://core/multimesh_buffer.gd")
 const SceneryShader = preload("res://world/surface/visuals/surface_scenery.gdshader")
 const RECENTER_METERS: float = 32.0
 var adapter: RefCounted
@@ -21,6 +20,9 @@ var _active: Dictionary = {}
 var _staging: Dictionary = {}
 var _center: Array = []
 var _closed: bool = false
+var _placements: Dictionary = {}
+var _placement_body: Dictionary = {}
+var reused_cells: int = 0
 
 
 func _ready() -> void:
@@ -34,7 +36,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	last_publish_units = 0
 	if _closed: return
-	_update_ownership(_active)
 	var here: Dictionary = adapter.location(player)
 	var absolute: Array = Cube.cartesian(here, adapter.terrain.surface.body.radius)
 	if _task >= 0:
@@ -42,6 +43,11 @@ func _process(_delta: float) -> void:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
 		max_worker_ms = maxf(max_worker_ms, _job.elapsed_usec / 1000.0)
+		# Even when an observer has outrun the result, its canonical raw
+		# cells can still serve the next request. Never publish stale buffers.
+		_placements = _job.placements
+		_placement_body = _job.body
+		reused_cells += _job.reused_cells
 		var result: Dictionary = _job.result
 		var prepared_surface: RefCounted = _job.surface
 		_job = null
@@ -69,10 +75,12 @@ func _process(_delta: float) -> void:
 		_center = absolute
 		_job = Job.new()
 		_job.body = adapter.terrain.surface.body.duplicate(true)
+		if _placement_body == _job.body: _job.placements = _placements
+		_placements = {}
 		_job.focus = here.duplicate(true)
-		_job.exclusions.append({"point": Cube.cartesian(nearby.spawn, _job.body.radius), "radius": 8.0})
 		for place: Dictionary in nearby._campaign_exclusions():
-			_job.exclusions.append({"point": Cube.global_position(place.point, adapter.terrain.origin), "radius": place.radius})
+			place.point = Cube.global_position(place.point, adapter.terrain.origin)
+			_job.exclusions.append(place)
 		_job.prepare()
 		_task = WorkerThreadPool.add_task(_job.run, false, "Spherical distant scenery")
 
@@ -103,7 +111,8 @@ func _publish_step() -> void:
 		mesh.use_custom_data = true
 		mesh.mesh = Assets.get_mesh(batch.asset_id, 2, batch.species.geometry_variant)
 		mesh.instance_count = batch.transforms.size()
-		mesh.buffer = Buffer.pack(batch.transforms, batch.custom)
+		mesh.buffer = batch.buffer
+		batch.erase("buffer")
 		var visual := MultiMeshInstance3D.new()
 		visual.multimesh = mesh
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -133,9 +142,12 @@ func _update_ownership(data: Dictionary, force: bool = false) -> void:
 	var coverage: Dictionary = nearby.scenery_coverage()
 	if not force and data.near_coverage == coverage: return
 	data.near_coverage = coverage
+	# A zeroed row also clears retired cells. Touch only the near patches
+	# in this cover, even while the next distant set is being prepared.
 	var image := Image.create(Job.MAX_CELLS, 1, false, Image.FORMAT_R8)
-	for index in range(data.cell_ids.size()):
-		image.set_pixel(index, 0, Color(float(coverage.get(data.cell_ids[index], 0.0)), 0.0, 0.0))
+	for id: String in coverage:
+		var slot: int = data.slots.get(id, -1)
+		if slot >= 0: image.set_pixel(slot, 0, Color(float(coverage[id]), 0.0, 0.0))
 	data["ownership_image"] = image
 	data.ownership.update(image)
 
@@ -171,6 +183,8 @@ func close() -> void:
 	_job = null
 	_discard(_active)
 	_discard(_staging)
+	_placements = {}
+	_placement_body = {}
 	_active = {}
 	_staging = {}
 	if adapter.origin_shifted.is_connected(_rebase): adapter.origin_shifted.disconnect(_rebase)

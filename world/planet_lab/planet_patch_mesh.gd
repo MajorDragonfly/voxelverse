@@ -11,13 +11,16 @@ static func build(tile: Dictionary, surface: RefCounted) -> Dictionary:
 	return upload(build_arrays(tile, surface))
 
 
-static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
+# Retained only by the active cover. Never store a render or physics
+# object in a grid, and never write edge collapses back to its samples.
+static func sample_grid(tile: Dictionary, surface: RefCounted) -> Dictionary:
 	var vertices := PackedVector3Array()
 	var ocean := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var colors := PackedColorArray()
-	var indices := PackedInt32Array()
 	var has_water: bool = false
+	var has_lake_edge := false
+	var freshwater: bool = surface.body.get("surface_generation", "") == "living_planet_v2"
 	for y in range(STRIDE):
 		for x in range(STRIDE):
 			# Scalar doubles retain individual cells even near the upper radius
@@ -32,7 +35,13 @@ static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
 			ocean.append(local_point(precise, surface.body.radius + water_level, tile.anchor))
 			vertices.append(local_point(precise, surface.body.radius + height, tile.anchor))
 			normals.append(d if surface.body.get("terrain_revision", 1) >= 3 else surface.normal_at(d))
-			colors.append(surface.color_at(d, height))
+			var pigment: Color = surface.color_at(d, height)
+			# The opaque ground shader can carry a freshwater edge in the
+			# existing colour alpha. A buried, inactive lake stays dry.
+			if freshwater and water_level > 0.0 and height < water_level + 0.35:
+				pigment.a = smoothstep(-0.28, 0.35, height - water_level)
+				has_lake_edge = true
+			colors.append(pigment)
 			has_water = has_water or height < water_level + 1.0
 	if surface.body.get("terrain_revision", 1) >= 3:
 		# Derive render normals from already sampled local geometry. Repeating
@@ -44,6 +53,25 @@ static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
 				# UV axes point around the outside of every cube face. The reverse
 				# cross product lit distant slopes from inside the planet.
 				normals[y * STRIDE + x] = dx.cross(dz).normalized()
+	var grid := {"vertices": vertices, "normals": normals, "colors": colors, "ocean": ocean,
+		"has_water": has_water, "has_lake_edge": has_lake_edge}
+	if surface.body.get("terrain_revision", 1) >= 2 and float(tile.width) * float(surface.body.radius) / CELLS <= Voxels.MAX_CELL_WIDTH:
+		grid["columns"] = Voxels.sample_columns(tile, surface)
+	return grid
+
+
+static func build_arrays(tile: Dictionary, surface: RefCounted, grid: Dictionary = {}) -> Dictionary:
+	if grid.is_empty(): grid = sample_grid(tile, surface)
+	var vertices: PackedVector3Array = grid.vertices
+	var normals: PackedVector3Array = grid.normals
+	var colors: PackedColorArray = grid.colors
+	var ocean: PackedVector3Array = grid.ocean
+	if tile.mask != 0:
+		vertices = vertices.duplicate()
+		normals = normals.duplicate()
+		colors = colors.duplicate()
+		ocean = ocean.duplicate()
+	var indices := PackedInt32Array()
 	# Fine boundary vertices collapse onto the coarse neighbor's actual straight
 	# segments. Even samples are shared exactly, including across cube faces.
 	for edge in range(4):
@@ -68,10 +96,10 @@ static func build_arrays(tile: Dictionary, surface: RefCounted) -> Dictionary:
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var land: Array = arrays.duplicate()
-	if surface.body.get("terrain_revision", 1) >= 2 and float(tile.width) * float(surface.body.radius) / CELLS <= Voxels.MAX_CELL_WIDTH:
-		land = Voxels.new().build(tile, surface, land)
+	if grid.has("columns"):
+		land = Voxels.new().build(tile, surface, land, grid.columns, grid.has_lake_edge)
 	var water: Array = []
-	if has_water and surface.body.kind == "planet":
+	if grid.has_water and surface.body.kind == "planet":
 		arrays[Mesh.ARRAY_VERTEX] = ocean
 		arrays[Mesh.ARRAY_COLOR] = null
 		var water_normals := PackedVector3Array()

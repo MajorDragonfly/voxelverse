@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "design_id": "design_b7e1f5b0d6a3ea0c7dc8b10d76ede4dc",
+  "assembly_type": "building",
+  "name": "Cloth exchange",
+  "revision": 1,
+  "grid_snap": true,
+  "grid_size": 0.25,
+  "parts": [
+    {"uid": "part_23258724ba8f8b73fdd6307c6dfcf724", "part_id": "mass_long_hall", "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_4560d0529b9ed6ad04c86f846bb88ad4", "part_id": "roof_flat_garden", "position": [0, 3.2, 0], "rotation": [0, 0, 0], "scale": [1.74, 1, 1.23], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_d6b19fb1ab87298242ac4e511d17e66e", "part_id": "decor_frame", "position": [0, 0, -1.75], "rotation": [0, 0, 0], "scale": [1.75, 1.0666666666666667, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_868a99d83eefe5bb773e4eebabcc0f2b", "part_id": "decor_frame", "position": [0, 0, 1.75], "rotation": [0, 180, 0], "scale": [1.75, 1.0666666666666667, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_02603cd2e73b7d2df9c0f5322fa8c6bd", "part_id": "opening_window_small", "position": [-3.5, 1.5, 0], "rotation": [0, 90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_493d608bd7a09891db0a17405f1e69bd", "part_id": "opening_window_small", "position": [3.5, 1.5, 0], "rotation": [0, -90, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_eb98457f6ad95712abfb4d3b0d41870e", "part_id": "support_arch", "position": [-2.1, 0, -1.99], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_bd22e391e6eb7310e5dba9572715e74e", "part_id": "support_arch", "position": [2.1, 0, -1.99], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_6dbf3877b8ea312be2efe8c27bf089f2", "part_id": "opening_window_wide", "position": [-2.1, 1.44, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_f432f3329d77ca58d2e1f8331f174805", "part_id": "opening_window_wide", "position": [2.1, 1.44, -1.75], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_2922d8923e55273b2b9ebce8a7829c1f", "part_id": "opening_door_wood", "position": [0, 0, -1.8], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_f495c223a3868e0956cdabc4bd8e28a3", "part_id": "decor_sign", "position": [0, 1.8, -1.92], "rotation": [0, 0, 0], "scale": [0.8, 0.8, 0.8], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_415476f97597e717f26a1f0443e431e5", "part_id": "decor_planter", "position": [-2.1, 0.7, -1.9], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_779f37e0f42a9378b914708667dcf444", "part_id": "decor_planter", "position": [2.1, 0.7, -1.9], "rotation": [0, 0, 0], "scale": [1, 1, 1], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_99a0a0b531eec819efcbd4a88207ee31", "part_id": "decor_banner", "position": [3.5, 0.9, 0.98], "rotation": [0, -90, 0], "scale": [0.7, 0.7, 0.7], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_82eb39b798bb0e2af542403fb0b958d8", "part_id": "decor_banner", "position": [-3.5, 0.9, 0.98], "rotation": [0, 90, 0], "scale": [0.7, 0.7, 0.7], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_210623740d67581492f7a77ff691d2e1", "part_id": "decor_awning", "position": [-2.1, 2.33, -2.07], "rotation": [0, 0, 0], "scale": [0.72, 0.72, 0.72], "mirror_group": "", "socket_id": "", "tags": []},
+    {"uid": "part_93edac375c97bf6d9f56e45c9ede5d7b", "part_id": "decor_awning", "position": [2.1, 2.33, -2.07], "rotation": [0, 0, 0], "scale": [0.72, 0.72, 0.72], "mirror_group": "", "socket_id": "", "tags": []}
+  ],
+  "metadata": {
+    "template": {
+      "id": "building.template.cloth",
+      "revision": 1,
+      "source": "voxelverse-built-in",
+      "author": "Voxelverse"
+    }
+  },
+  "building": {
+    "schema": 1,
+    "type": "market",
+    "style_name": "Riverlands"
+  }
+}

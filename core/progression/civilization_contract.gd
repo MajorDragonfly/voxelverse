@@ -26,7 +26,7 @@ const PHASES: Dictionary = {
 		]},
 }
 
-static func describe(campaign: Dictionary, body_key: String, current_phase: int, target: int, economy_progress: Dictionary = {}, runtime_available: bool = false) -> Dictionary:
+static func describe(campaign: Dictionary, body_key: String, current_phase: int, target: int, economy_progress: Dictionary = {}, runtime_available: bool = false, modern_runtime: bool = false) -> Dictionary:
 	var rules: Dictionary = PHASES.get(target, {})
 	if rules.is_empty():
 		return {}
@@ -45,13 +45,18 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 	facts["neighbors"] = owned and not neighbor.is_empty() and Neighbor.validate(neighbor, village, campaign).is_empty() and Neighbor.progress(neighbor)["met"]
 	var market := Neighbor.market_progress(neighbor if facts.neighbors else {})
 	facts["institutions"] = current_phase >= 2 and facts.neighbors and market.met
-	facts["runtime"] = target == 2 and owned and runtime_available
-	var implemented: bool = target == 2 and runtime_available
+	var implemented: bool = (target == 2 and runtime_available) or (target == 3 and modern_runtime)
+	facts["runtime"] = implemented and owned
 	var blockers: Array[String] = []
 	var requirements: Array[Dictionary] = []
 	for requirement: Array in rules["requirements"]:
 		var progress: Dictionary = economy_progress.get(requirement[0], {}).duplicate(true)
 		var title := str(requirement[1])
+		if requirement[0] in ["housing", "craft", "farming", "neighbors"]:
+			var counts := {"housing": [village.get("huts", 0), 2], "craft": [village.get("tools", 0), 1],
+				"farming": [village.get("grown", 0), 1], "neighbors": [int(facts.neighbors), 1]}
+			var pair: Array = counts[requirement[0]]
+			progress = {"count": mini(int(pair[0]), int(pair[1])) if owned else 0, "required": pair[1]}
 		if requirement[0] == "institutions":
 			title = Text.text("NEIGHBOR_MARKET_OBJECTIVE")
 			progress = market.duplicate(true)
