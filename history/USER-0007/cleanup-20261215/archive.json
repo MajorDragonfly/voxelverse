@@ -1,0 +1,314 @@
+{
+  "id": "PROJECT-CLEANUP-20261215",
+  "source_comment_id": 7729556413,
+  "source_index": 0,
+  "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7729556413",
+  "status": "waiting_ci",
+  "started_at": "2026-12-15T09:09:14.694Z",
+  "base": "6d7a6c38317485618b44f54df3478e04e7210da1",
+  "branch": "integration/projektpflege-20261215",
+  "initial": {
+    "issues": 26,
+    "prs": 8,
+    "heads": 356
+  },
+  "acceptance": "Erledigte und überholte Vorgänge abgrenzen, ausstehende Abnahmen erhalten, Altlasten aus dem aktiven Projekt entfernen, Belege und Spielstände bewahren.",
+  "pr": 339,
+  "head": "c457fa7b52379bfd03fdbaad881677359650bb4a",
+  "tree": "fa075931b74404d1b3c0adf542d5dfe5d034e857",
+  "checks": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/339/checks",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151002",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151051",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151100",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151065",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151160",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151460",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151054",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151003",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151042"
+  ],
+  "history": "history/USER-0007/cleanup-20261215",
+  "archived_files": 6593,
+  "archived_bytes": 823744450,
+  "retained_files": 213,
+  "rewritten_links": 204,
+  "archive_tree": "e9f622a67d5f9597967ab8595c614aac61cc12e8",
+  "linux_godot": "4.6.3.stable.official.7d41c59c4",
+  "archive_tests": [
+    {
+      "name": "source_contracts",
+      "passed": true,
+      "seconds": 0.266,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "785da66b06787bcf1d3f9e8b8c9e9d2d572dd4acbafb870473eb8e89c9f93a61"
+    },
+    {
+      "name": "int30_building_templates_test",
+      "passed": true,
+      "seconds": 12.274,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "38a7a7ca0c56dde2a6adb3188dda110d16d8024be682925b9e918b063ea75576"
+    },
+    {
+      "name": "int30_community_gallery_test",
+      "passed": true,
+      "seconds": 5.888,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "9ab9a69bc42ad5b1e9882883143e7abb77ccf238c0b4c0ed45ff11a89336dd5d"
+    },
+    {
+      "name": "int30_design_library_picker_test",
+      "passed": true,
+      "seconds": 7.821,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "96676abb6db9385fae3e906990a78adf6c21ae3ecb9009bd5cbbf6bf3b3a6987"
+    },
+    {
+      "name": "int30_tribal_guidance_test",
+      "passed": true,
+      "seconds": 2.327,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "5473bb89cacb57874449d0281def1265a192f87b90b30a86d4d0374ad6ddca09"
+    },
+    {
+      "name": "int30_tribal_guidance_ui_test",
+      "passed": true,
+      "seconds": 4.679,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "9041755e48557551eb5a9e6bc6b86611d25c801f557b0cf25d19d4f81263c611"
+    },
+    {
+      "name": "int30_tribal_guidance_world_test",
+      "passed": true,
+      "seconds": 89.597,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "2d1bff0405b2cef7bde6b858df3edc3fdb684520eb9883a18678453b33763256"
+    },
+    {
+      "name": "int30_world_map_campaign_test",
+      "passed": true,
+      "seconds": 73.592,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "879e39469cbf9abe944f7988eea7e54b2d944eab4fc16237479ba92fd08abfef"
+    },
+    {
+      "name": "navigation_world_test",
+      "passed": true,
+      "seconds": 65.926,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "32fa158b9b639a364e2370044aa8a3b528624ddae1c91d31068d43a36c430464"
+    },
+    {
+      "name": "r32_19_resident_ui_test",
+      "passed": true,
+      "seconds": 41.198,
+      "source_sha256": "66b1235f6847a8ae68057c4f1723906a1edeb7c817c841970a65b126f8de4e57",
+      "log_sha256": "d92886bf3e87d625236d8d85d71316e7be5f1e7899aac24fb49228db6996c3f9"
+    },
+    {
+      "name": "source_integrity",
+      "passed": true
+    }
+  ],
+  "source_history": "https://github.com/MajorDragonfly/voxelverse/tree/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence",
+  "original_source_branch": "integration/projektpflege-20261215",
+  "dashboard_from": 286,
+  "retained_region_blobs_verified": 159,
+  "tools": {
+    "ran": 252,
+    "skipped": 7,
+    "additional_r32": 4,
+    "after_dashboard": 18
+  },
+  "initial_issues": [
+    {
+      "n": 137,
+      "title": "Voxelverse: zentrale Chat-Koordination und Integrationsrunde",
+      "updated": "2026-12-15T08:58:35Z"
+    },
+    {
+      "n": 166,
+      "title": "Spieltest 17.09.2026: priorisierte Nacharbeiten für Darstellung, Bedienung und lebendige Welt",
+      "updated": "2026-10-01T16:24:51Z"
+    },
+    {
+      "n": 167,
+      "title": "[P1][PT17-01] Bewegungsruckler messen und belegte Engpässe beheben",
+      "updated": "2026-10-02T06:29:31Z"
+    },
+    {
+      "n": 168,
+      "title": "[P1][PT17-02] Überbelichtung und unnatürliche Helligkeit reduzieren",
+      "updated": "2026-10-02T08:49:35Z"
+    },
+    {
+      "n": 169,
+      "title": "[P1][PT17-03] Glaubwürdige Fernlandschaft und saubere Gelände-/Waldübergänge",
+      "updated": "2026-10-02T07:30:11Z"
+    },
+    {
+      "n": 171,
+      "title": "[P1][PT17-05] Kamerasprünge beim Übersteigen einer Voxelstufe beheben",
+      "updated": "2026-10-02T08:15:45Z"
+    },
+    {
+      "n": 170,
+      "title": "[P2][PT17-04] Bodenmaterialien mit mehr Struktur und Biomeigenheit",
+      "updated": "2026-10-02T08:29:43Z"
+    },
+    {
+      "n": 172,
+      "title": "[P1][PT17-06] Scanner: gesamten Kreis als Erfassungsfläche nutzen",
+      "updated": "2026-10-02T10:11:39Z"
+    },
+    {
+      "n": 173,
+      "title": "[P2][PT17-07] Nester erst nach Scan identifizieren; Grazer-Alttext entfernen",
+      "updated": "2026-10-02T10:11:40Z"
+    },
+    {
+      "n": 174,
+      "title": "[P2][PT17-08] Tierzustände über Symbole und erkennbare Emotionen vermitteln",
+      "updated": "2026-10-02T07:04:58Z"
+    },
+    {
+      "n": 175,
+      "title": "[P2][PT17-09] Befreunden zu einer abwechslungsreichen Interaktion ausbauen",
+      "updated": "2026-10-02T06:32:44Z"
+    },
+    {
+      "n": 176,
+      "title": "[P2][PT17-10] Kreaturen durch Körperanimationen und Reaktionen beleben",
+      "updated": "2026-10-02T08:30:46Z"
+    },
+    {
+      "n": 177,
+      "title": "[P1][PT17-11] Entwicklungsbuch kompakt und über alle Zeitalter übersichtlich gestalten",
+      "updated": "2026-10-02T08:42:32Z"
+    },
+    {
+      "n": 178,
+      "title": "[P1][PT17-12] HUD in Kreaturen- und Stammesphase vereinfachen",
+      "updated": "2026-10-01T16:23:35Z"
+    },
+    {
+      "n": 180,
+      "title": "[P1][PT17-14] Esc-Menü neu ordnen und Grafik-/Einstellungszugang im Spiel herstellen",
+      "updated": "2026-10-01T16:23:55Z"
+    },
+    {
+      "n": 179,
+      "title": "[P1][PT17-13] Stammeskamera beschleunigen und freie Augenhöhe samt Minimap-Steuerung ermöglichen",
+      "updated": "2026-10-01T16:23:49Z"
+    },
+    {
+      "n": 181,
+      "title": "[P1][PT17-15] Vollständige Audioeinstellungen im Esc-Menü nutzbar machen",
+      "updated": "2026-10-02T07:20:58Z"
+    },
+    {
+      "n": 182,
+      "title": "[P2][PT17-16] Umgebung und Dorf mit begrenzten Animationen lebendiger machen",
+      "updated": "2026-10-02T09:18:43Z"
+    },
+    {
+      "n": 203,
+      "title": "Spieltest 29.09.2026: Wasser, Sichtfeld, Streaming, Wetter und Stammesbedienung",
+      "updated": "2026-10-01T16:23:13Z"
+    },
+    {
+      "n": 204,
+      "title": "[P1][PT18-03] Holz, Blätter und Stein: Materialtiefe und Eigenverschattung",
+      "updated": "2026-10-02T09:50:02Z"
+    },
+    {
+      "n": 205,
+      "title": "[P2][PT18-04] Tageszeit- und Wetterleiste mit echter Sturmwarnung",
+      "updated": "2026-10-02T07:52:20Z"
+    },
+    {
+      "n": 206,
+      "title": "[P2][PT18-05] Bewohner auswählen und ein ehrliches Detailblatt zeigen",
+      "updated": "2026-10-02T07:35:18Z"
+    },
+    {
+      "n": 207,
+      "title": "[P2][PT18-07] Baustellenklick mit Materialbedarf und Lieferstatus",
+      "updated": "2026-10-02T06:55:15Z"
+    },
+    {
+      "n": 208,
+      "title": "[P2][PT18-06] Ressourcenstellen und zuweisbare Sammelgebiete",
+      "updated": "2026-10-01T16:23:11Z"
+    },
+    {
+      "n": 209,
+      "title": "[P2][PT18-08] Stammesleisten für Vorräte, Zeit, Aktionen und Spieltempo",
+      "updated": "2026-10-01T16:23:13Z"
+    },
+    {
+      "n": 210,
+      "title": "[P1][PT18-01] Trinkkontext und Stammeskamera nach Spieltest korrigieren",
+      "updated": "2026-10-01T16:23:15Z"
+    }
+  ],
+  "initial_prs": [
+    {
+      "n": 286,
+      "head": "86651771c5c6d3d86541939f1c77daad87985a26",
+      "ref": "agent/completion-status-20261009-d4c5",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "n": 279,
+      "head": "32d5ba3479831dd7ca11a9bf1a532445c2e4c447",
+      "ref": "agent/r33-07-extreme-evidence",
+      "base": "agent/integration-r33-20261007",
+      "draft": true
+    },
+    {
+      "n": 278,
+      "head": "19c52727c55037ed6a898eed8eba17773cda58da",
+      "ref": "agent/r33-06-equipment-evidence-20261007",
+      "base": "agent/integration-r33-20261007",
+      "draft": true
+    },
+    {
+      "n": 276,
+      "head": "f6deff0f4ce8a3119a23442e9c8e907603aae71b",
+      "ref": "agent/r33-04-camera-diagnosis",
+      "base": "agent/integration-r33-20261007",
+      "draft": true
+    },
+    {
+      "n": 274,
+      "head": "63dca21728a7b8018c810d89be9ff1662020ff56",
+      "ref": "agent/r33-08-publication-evidence",
+      "base": "agent/r33-08-forward-publication",
+      "draft": true
+    },
+    {
+      "n": 259,
+      "head": "56235292896c123d0030cab3c89ab635d03eedb1",
+      "ref": "agent/r32-12-animation-evidence",
+      "base": "agent/integration-r32-20261002",
+      "draft": true
+    },
+    {
+      "n": 246,
+      "head": "d5610eaafe43eb6246fc2a99676d064ba035bc78",
+      "ref": "agent/int30-collision-publication-trace-20261001",
+      "base": "agent/integration-int30-20261001",
+      "draft": true
+    },
+    {
+      "n": 189,
+      "head": "ed68295fce162e2495920edd61afcf38717bf5e0",
+      "ref": "agent/pt17-13-tribe-camera-minimap-20260929",
+      "base": "main",
+      "draft": false
+    }
+  ]
+}

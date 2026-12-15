@@ -1,0 +1,1428 @@
+{
+  "base": "6d7a6c38317485618b44f54df3478e04e7210da1",
+  "recorded_at": "2026-12-15T09:24:02.661Z",
+  "source": "git ls-remote --heads origin and git rev-list 6d7a6c38317485618b44f54df3478e04e7210da1",
+  "action": "Inventory only. No deletion. Recheck active PRs, owners, protected refs and exact tips before any change.",
+  "refs": [
+    {
+      "branch": "agent/arch-17-fauna-budget",
+      "sha": "f99ae15db7048c4b9c9a630e4504a5aeb963cba1",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch-17-publish-2026-09-15",
+      "sha": "f67853c110b705d5e7b7ecb0af86e8959de1b7e6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch02-developed-route-20260915",
+      "sha": "58e31d5a29c1751d971b83d958ed5ddb35422d90",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch02-spherical-performance-2026-09-10",
+      "sha": "ed529a2cc19fd6daece1a65e3e64fb611d6b8629",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch05-surface-contract-2026-09-10",
+      "sha": "d6db9050f12a35d7ed1eeabdc181d5ff3e6ddbf6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch06-coordinate-precision-2026-09-10",
+      "sha": "cff4a6928bbac312ea4849e19b9d47bd3fd9d887",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch07-save-participants-2026-09-10",
+      "sha": "6693a51d941ccd2dd236db07f78ba736ce9d9534",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch13-atlas-backups-2026-09-10",
+      "sha": "d2dbc9af16c54fad7e93dc7edebce3db4d9d173e",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch13-full-userdata-backups-2026-09-10",
+      "sha": "0be9d47b3f3dd7f3d6aa5283a79a09b35a56a3ce",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch13-global-manifest-2026-09-15",
+      "sha": "bc7ab45c4bd0a41bc67101d61200f5d3ac38e57f",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch13-place-backups-2026-09-10",
+      "sha": "a3915a9a2bc55f5b90bbc60173ef09a5dae6a12e",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch13-region-backups-2026-09-10",
+      "sha": "2e400ce850fce22d76c2b902f60a1955ce67e533",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch13-retention-lifecycle-20260915",
+      "sha": "69eed2823fb3aa7276547552b01938545446374f",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch14-atlas-search-20260916",
+      "sha": "f51bdd023b1d239d392fa6d9bc38340d49ab406b",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch14-encounters-20260915",
+      "sha": "c0b49ecd17e981a5f01881830727fa9f580d333e",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch14-journal-paging-2026-09-15",
+      "sha": "9bbf4e8369c7ac5c969e35a84c808a5890bd4fb6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch14-lab-population-20260915",
+      "sha": "5c675ec56dc3eabe2dfb3ee1022133792243f98b",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch14-population-registers-2026-09-10",
+      "sha": "034316fcfe1bd4078671582dcd880209a1c8ad3c",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch15-targeted-work-snapshots-2026-09-10",
+      "sha": "47677b8d6cf2a40f8455f13b2ee2294178deee4a",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch15-work-observation-2026-09-10",
+      "sha": "cef4a9a686c275038d00fad24fba07824d4f887d",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch17-audio-budget-20260915",
+      "sha": "a89860bd1f96ae7c55c1949f74ec06fcca68e0f6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch17-publish-tail-20260915",
+      "sha": "122a7eb380d87fdaab07a9d1ec849906f2999ce9",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch17-terrain-lookahead-2026-09-10",
+      "sha": "a09f44ad7b3faa42e82ac428073bbb4e11cac280",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch18-animal-travel-2026-09-10",
+      "sha": "930324b3f97678b91369d39d601aded5c9aa6e6d",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch20-production-contract-2026-09-10",
+      "sha": "9705508da21ea1e2494aefc6afab71aba25dfdab",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch21-egg-species-2026-09-10",
+      "sha": "6ea9f55ba665ca17d3288419041acad328284c9d",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch22-egg-production-2026-09-10",
+      "sha": "f2b2ee90838719d8dd2fbb619babeb9e1078e938",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch23-blueprint-contract-2026-09-10",
+      "sha": "e6378087b46fae8758a7dc7a75185a5df3dc037f",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-animal-feet-2026-09-10",
+      "sha": "4a3c805287787eabfcca35d4dde94dc8476c74fd",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-articulation-20260915",
+      "sha": "5d3d6321425f2072daafcb70b3b9c0b968252daf",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-crab-claws-2026-09-10",
+      "sha": "29961b382354c3b5f34b13d96c6684282d27c4ab",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-fins-ears-20260917",
+      "sha": "c027c943e813e656c5ec44784e06d30d91c9d5a6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-mouth-models-2026-09-10",
+      "sha": "3930b019b9fb3126cf5b0f285f2178c682c83e30",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-mouths-antlers-crests-20260916",
+      "sha": "1db2d4e43963e7c2250c6e31a13330325245a258",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-part-geometry-2026-09-10",
+      "sha": "0200bbbdab82fd1008254412837d62a7e2aee56e",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-part-revisions-20260915",
+      "sha": "9b502ef121a49bcdf2e7c0d0995b8075b61469c9",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-snouts-20260915",
+      "sha": "1442aa13a5681cbd1eb3e42ee218a1a2c85e47f6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-tail-families-20260915",
+      "sha": "aed0f9a24cb78dceedbe536aa0d2686bc8669e76",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-trunk",
+      "sha": "3846da5d55b59d91b99b95c985a31bf952371049",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch24-wing-families-20260916",
+      "sha": "724d475bfac1d1f4e5d575ddffb99d9ad12eec81",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-editor-20260915",
+      "sha": "38c1687655e2edaf5c4ea436ab4000ef5aa251b6",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-home-group-localization-2026-09-10",
+      "sha": "25c5b07a80d8d551b473882a8ef1c1cb0bf0223d",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-husbandry-ui-20260915",
+      "sha": "cc25427d028e92435de989b06c48cd8150d05afa",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-journal-20260915",
+      "sha": "1e850040e7384ac4a077fbb5e253979bf7408421",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-neighbor-localization-2026-09-10",
+      "sha": "bc3455bfbdd3921df46b63b686de6898403a57d0",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-owned-animals-localization-2026-09-10",
+      "sha": "670e6e7ffea86fa2be47de7676d1bc93591ab1a7",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-skills-localization-2026-09-10",
+      "sha": "15c6f1fbd6c1766aeafcffe490050cea78fb5f07",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-tribal-playtest-20260915",
+      "sha": "77eb3c0d99180615056c10e74e06f6b8a3b3fc9c",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-tribe-ui-2026-09-15",
+      "sha": "c77be299bb3d3aa4cedb31e1873905a4395a25d5",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch25-world-map-localization-2026-09-10",
+      "sha": "a89634129bf708af7b1464f4362a4e70ca3a6c2d",
+      "keep": true
+    },
+    {
+      "branch": "agent/arch26-construction-control-20260916",
+      "sha": "71fb50582f7783484fb34966b788a863d6d4d5c0",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch26-second-site-20260915",
+      "sha": "816fa73d8abdc6fd342486ad0950714dbabb07a5",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch26-settlement-contract-2026-09-10",
+      "sha": "17d3377fc4acc11f8c5b8056203535a0e67f4566",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch26-workplace-instances-20260915",
+      "sha": "4385501d05491da8f514a3397738dadd65082ef0",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch27-regional-transport-2026-09-10",
+      "sha": "83766c071c420e2a36826912ab9931af4369de1c",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch27-site-transport-20260915",
+      "sha": "faf6b5d53be052bb36cdb0bff582b967a7140b2a",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch28-phase-handoff-2026-09-10",
+      "sha": "95ab56c4f6f3624a26e79da5dc446b3ad528cae0",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch29-check-plan-20260915",
+      "sha": "0012e49a549b15523b87cd9314ec526181645457",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch29-contract-validation-2026-09-10",
+      "sha": "840cf17b50c7fbc3c755e63f0f1d19c7a466afa3",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch29-export-provenance-3e3efb2408e2",
+      "sha": "535bf4d7c585d79c9144d1cc7ec3c3c80135ff29",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch29-run-provenance-20260915",
+      "sha": "365c402d4e5635c024e96f4299e8b85561c35cd0",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch30-expedition-contract-2026-09-10",
+      "sha": "5da2fe5c62deb665ab030453eee672c3d41d85ee",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch30-ship-instances-20260916",
+      "sha": "9b7164fea92832fcf152b448a0f4eef5e15f40e8",
+      "keep": false
+    },
+    {
+      "branch": "agent/arch30-shipyard-20260915",
+      "sha": "70e135a17053d11f7a57e516950b06f2211e5703",
+      "keep": false
+    },
+    {
+      "branch": "agent/architecture-scalability-audit",
+      "sha": "01eaf865e73948a3ece4a8fa1462210100631868",
+      "keep": false
+    },
+    {
+      "branch": "agent/atmosphere-settings-detail-20260916",
+      "sha": "97adbc1e875ca4dbd3c8b4bcfd03d9383e897319",
+      "keep": false
+    },
+    {
+      "branch": "agent/atmosphere-shaders-20260915",
+      "sha": "bf1afe856a2eff56a7d881f15f7bba50098ce21d",
+      "keep": false
+    },
+    {
+      "branch": "agent/audio-foundation",
+      "sha": "9bdbe2e27d5faa72e7d40b1eeabb22b454680236",
+      "keep": false
+    },
+    {
+      "branch": "agent/campaign-scaling-2026-09-09",
+      "sha": "a1a13dcbcb74e76597901f953da8f94aa3e064a4",
+      "keep": false
+    },
+    {
+      "branch": "agent/community-blueprint-contract-2026-09-10",
+      "sha": "ec422710f7a4a468390ae1e8806b9788443a1ea4",
+      "keep": false
+    },
+    {
+      "branch": "agent/community-blueprint-library-2026-09-10",
+      "sha": "5b0159e15f6739601039c30813d387274132456a",
+      "keep": false
+    },
+    {
+      "branch": "agent/community-library-favorites-20260916",
+      "sha": "13ad4f33e9e93ca6a698aede54996c714c860e3e",
+      "keep": false
+    },
+    {
+      "branch": "agent/community-service-contract-20260917",
+      "sha": "2fe6cd051ccea75f43dba8c3208ebe5c13013608",
+      "keep": false
+    },
+    {
+      "branch": "agent/completion-20261008",
+      "sha": "ca3352d62363b2a2c5c3ff75d1f5eafe07ac6a67",
+      "keep": false
+    },
+    {
+      "branch": "agent/completion-camera-floor-20261008",
+      "sha": "39228e74cdb6604e6e835b4df7f9a28de0202623",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-animation-fluidity",
+      "sha": "f7da7921b0b25303e9141c81a00c1d1062a774b3",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-behavior-gameplay",
+      "sha": "15479d8b2b0f5e78e483b806dede879eceda50e3",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-body-contract",
+      "sha": "004d5a62b4010b147a1975ccafa604bada7c5295",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-body-fit",
+      "sha": "e2132d6e38bb4c546d6e1a434575caf7ec3b0ee5",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-editor-spore",
+      "sha": "21696481423579e1b98f28b2ab15ce4c4fd149fe",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-lab-v5-runtime-bridge",
+      "sha": "9f89e1a153e71764160fc2a313ca105a78fb3b8d",
+      "keep": false
+    },
+    {
+      "branch": "agent/creature-seat-fit",
+      "sha": "e34574ac91d6203f035914b8a73b3492e46a8fc2",
+      "keep": false
+    },
+    {
+      "branch": "agent/d1-planet-fauna",
+      "sha": "17b23f568dabbec9f3903217238650f0c9178d04",
+      "keep": false
+    },
+    {
+      "branch": "agent/d11-fauna-body-evidence",
+      "sha": "3ee18b1077a54c9b1a117580ac8d31c650221b30",
+      "keep": false
+    },
+    {
+      "branch": "agent/d12-spherical-fauna",
+      "sha": "a629fcee005958be2c3cf6a76190564c2082b36b",
+      "keep": false
+    },
+    {
+      "branch": "agent/d2-domestication",
+      "sha": "38d6177a27a228fdf0ea8418062f710ab90b558e",
+      "keep": false
+    },
+    {
+      "branch": "agent/d3-village-husbandry",
+      "sha": "b2a7432e5dea6bff3607809a5135295dcef08242",
+      "keep": false
+    },
+    {
+      "branch": "agent/dashboard-refresh-20260929",
+      "sha": "862dbed90a23df903f7589f6001fd9dbeee4edf3",
+      "keep": false
+    },
+    {
+      "branch": "agent/demo-02-movement-20261201",
+      "sha": "74131ad9c4e70d767eb464939290d32159a3c9fa",
+      "keep": false
+    },
+    {
+      "branch": "agent/demo-03-guided-expedition-20261201",
+      "sha": "f91000362c19bc6567e7dfd2b7e4f0bfedbb8ea8",
+      "keep": false
+    },
+    {
+      "branch": "agent/development-book-compact-20260916",
+      "sha": "d876906bf5b4255c3fbfbe2962e15fd359bc6ffe",
+      "keep": false
+    },
+    {
+      "branch": "agent/development-workflow-20260916",
+      "sha": "fa8fc59733e36d51d500bbf31887043f8f25a2c5",
+      "keep": false
+    },
+    {
+      "branch": "agent/discovery-journal",
+      "sha": "5e026624fa822dacff61c032eaaa1d2e4eba5f1e",
+      "keep": false
+    },
+    {
+      "branch": "agent/efficient-parallel-work-2026-09-15",
+      "sha": "931c43c8a374e48ba8426748d45904f6f554b2b8",
+      "keep": false
+    },
+    {
+      "branch": "agent/exploration-navigation-20261019",
+      "sha": "dfd84452362880ef4dba4dea0e9f812040866fd6",
+      "keep": false
+    },
+    {
+      "branch": "agent/export-reliability-2026-09-09",
+      "sha": "4dd9c7ad373cdaf314bd315b8ed29cdb84a7a8e1",
+      "keep": false
+    },
+    {
+      "branch": "agent/galaxy-catalog",
+      "sha": "63fb400c4dec5a8a3490f1a5e6e5fa9e283ece72",
+      "keep": false
+    },
+    {
+      "branch": "agent/game-menus",
+      "sha": "6a502e80d612811790e16bdeb141c16ed6cb7caf",
+      "keep": false
+    },
+    {
+      "branch": "agent/graphics-ground-pass-20261022",
+      "sha": "70b42cfb11868f47c4ffe94a581b54a62f7b2eb9",
+      "keep": true
+    },
+    {
+      "branch": "agent/graphics-reference-pass-03-20261023",
+      "sha": "7eddc208d3554be6fceaead1dc15915b3d311429",
+      "keep": false
+    },
+    {
+      "branch": "agent/graphics-reference-pass-04-20261023",
+      "sha": "a6fe4a600552a74335242689c542a7d622b48cc4",
+      "keep": false
+    },
+    {
+      "branch": "agent/graphics-reference-pass-20261022",
+      "sha": "e1e3c5e1a5058ebd05a9c48ba40e62b22af2cbd7",
+      "keep": false
+    },
+    {
+      "branch": "agent/home-group",
+      "sha": "6ca5e484ea93870d4aab62bb0dec746846d00d0a",
+      "keep": false
+    },
+    {
+      "branch": "agent/hud-redesign-20260915",
+      "sha": "bb42e7485a380edd85b7da1ac1bd889549a84989",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-02-performance",
+      "sha": "6a0881d95df682e6675c6ee19cbe5d4bb3fedd50",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-03-materials-distance",
+      "sha": "f8742c4eeade9fd4a34e68d4d815900b539085df",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-04-camera-drink",
+      "sha": "298ef65c284c61b033e3aaa3b4e08e94210b0878",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-05-scanner-nests",
+      "sha": "a3c31235e9c0d0deb98603838e89b1f147e82f9d",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-06-tribe-controls",
+      "sha": "52f1a499ecdcd4c3a796bc48e8a77ec57be41e16",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-07-creatures",
+      "sha": "76bcadc6d985c81bee33463c2a82907648000b19",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-08-weather-water",
+      "sha": "c41d75fbe59599a7d64f93ff72167be95825d778",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-09-menu-audio-book",
+      "sha": "fa32e58436a78db9bf592d940d7e6f233c969077",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-10-village-save",
+      "sha": "6b9b31084197806054fbe7a4b6658c4083a2cceb",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-11-world-map",
+      "sha": "a3cc0a85c5a39ca419a703005d2e372ea928f249",
+      "keep": true
+    },
+    {
+      "branch": "agent/int30-12-design-library-20260930",
+      "sha": "9c65be2d9ccf142520f9f3244582f7e6e854a12b",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-13-owned-animals-20260930",
+      "sha": "ddb09045fe4b148326c37e40ab007b1392dd094b",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-14-building-editor",
+      "sha": "93411209f42b2913a6aa0e4c5712b8b9a35409a5",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-15-shipyard-20260930",
+      "sha": "12656d6b374a5c257495c1abc8291512a22182d3",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-16-community-gallery-20260930",
+      "sha": "47cd7b39a6f353f95a9f70efd8d196c625dc8db7",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-17-building-exchange-20260930",
+      "sha": "7a198173d0ead2a82e6b245e9b055c02e40295a0",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-18-ship-exchange",
+      "sha": "2c5826c02f2ba140a1108611394ee315d7b69e17",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-19-tribal-guidance",
+      "sha": "726b96dcfa8dfb5a23cdafedbfa6c3b94454f58e",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-20-scenery-collision-20260930",
+      "sha": "b5f98110ade47ac3e8cb1fe0c05d3d81f4a1fdb4",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-21-underwater-audio",
+      "sha": "9251dcca52edc59d59954e0cbb58ed12fefcb074",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-22-creature-appearance",
+      "sha": "0a02afba0661dbc46f4d35421e9f74497bef3d67",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-23-medieval-tech-prototype",
+      "sha": "42dcba8dfa0304e8dbe01434abbc7562eea23ef8",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-24-galaxy-browser",
+      "sha": "142ff1d4f987dcbd85cf9af24762f7153856f58d",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-25-building-templates",
+      "sha": "d931d7edf141d890fa81d809150b146d7fca4c4d",
+      "keep": false
+    },
+    {
+      "branch": "agent/int30-building-editor-800-layout",
+      "sha": "952eaac7cd5f705d25a05196c9b711235558100f",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-2026-09-09",
+      "sha": "ed15713f9833c3743d71f52f20227c458c5569ae",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-2026-09-10",
+      "sha": "50fc33eaa440f00e50980ed1fa995e2f95575138",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-dashboard-20260916",
+      "sha": "40f4fdc4d36a1723a061a22d62988b6108e42d04",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-int30-20261001",
+      "sha": "fdf014d4b39943daa8b2224a86ddbbfc4d9e847d",
+      "keep": true
+    },
+    {
+      "branch": "agent/integration-playtest-20260917",
+      "sha": "7fdd58919272ad354d4348777105a88dbe1b5b45",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-pt19-20260930",
+      "sha": "0ab9d20b0f448864c6e104c093b3ce97532e95e5",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-r32-20261002",
+      "sha": "726aa3e21c822b7e812efd257267308df1fa4007",
+      "keep": true
+    },
+    {
+      "branch": "agent/integration-r33-20261007",
+      "sha": "ac2567bda31bdfa6ed8dc974cec7df3d1f8bc0ad",
+      "keep": true
+    },
+    {
+      "branch": "agent/integration-sphere-acceptance-2026-09-11",
+      "sha": "00c04d0ddbf3f11bfc3d794f66b618dbd5814b59",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-spherical-2026-09-09",
+      "sha": "add3cc8d3b96c47325ec28e2c5e0cd31215b17b3",
+      "keep": false
+    },
+    {
+      "branch": "agent/integration-vegetation-nest-20260915",
+      "sha": "1d6573d9551c3f24bf1dd6fa64e5c301583a26c8",
+      "keep": false
+    },
+    {
+      "branch": "agent/interface-audio-task7",
+      "sha": "7d6a5be3dc90e47509f3251340ad27ed1e9aa17b",
+      "keep": false
+    },
+    {
+      "branch": "agent/layered-world-creature-builder-v7",
+      "sha": "dd8cc306378d9b2924dc3c09efbe28b3b99fdcc5",
+      "keep": false
+    },
+    {
+      "branch": "agent/m10-foley-20260915",
+      "sha": "51d4b95ed426569ec7810ae273aec6816a883a7e",
+      "keep": false
+    },
+    {
+      "branch": "agent/m10-guidance-20260916",
+      "sha": "ea14f5a704b4bf5b862d7fff7a1d5c506d15d0b4",
+      "keep": false
+    },
+    {
+      "branch": "agent/m10-tribe-tutorial-20260917",
+      "sha": "7edf64e694dd149b5aa4fc526540164dc64703f6",
+      "keep": false
+    },
+    {
+      "branch": "agent/m1d-surface-adapter",
+      "sha": "a18536c35a995c652a289f015fd55c2a7b29f173",
+      "keep": false
+    },
+    {
+      "branch": "agent/m1e-spherical-campaign-2026-09-09",
+      "sha": "675a0b5bb42164811b66ae4efd764802d39f065e",
+      "keep": false
+    },
+    {
+      "branch": "agent/m2-behavior-skilltree",
+      "sha": "f01532416674cc2202aca1a6a99c45cd91d559e0",
+      "keep": false
+    },
+    {
+      "branch": "agent/m4-animal-expression-20260915",
+      "sha": "943be0a232c2d1ff3ec161b84698986d1a31892f",
+      "keep": false
+    },
+    {
+      "branch": "agent/m4-living-creatures-20260917",
+      "sha": "41f805ce1f4d85d08c32c40364314e42cdbc6905",
+      "keep": false
+    },
+    {
+      "branch": "agent/m4-recovery-20260916",
+      "sha": "1aa1609602cededc80856c3bdc7f7ecf4b8b11ee",
+      "keep": false
+    },
+    {
+      "branch": "agent/m4-social-play-20260916",
+      "sha": "df3aab820a92fa0f62ae52ccf557a6c70e6f1851",
+      "keep": false
+    },
+    {
+      "branch": "agent/m4-wildlife-hunting-20260916",
+      "sha": "ad3648312ad8b33bacb872ac453bcdca906aaea1",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-order-latency-followup-20260929",
+      "sha": "d1f11efa7c24245cb1767c98df808dd22bb03fc2",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-orders-first-20260916",
+      "sha": "0190ca599746ccf9984bb83deb0012459a9973f6",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-planet-shelter-labels-20260929",
+      "sha": "446093ee8ebb155b5a33d1db31fc9cbfe0d468cf",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-planet-stockpile-ground-20260929",
+      "sha": "15c2d1d44fd576fa085b00127e70e8390ff2b7f5",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-stockpile-visuals-20260916",
+      "sha": "e7d6ec7e612fc84d75586995dcd0815e61b653d9",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-tribe-camera-20260917",
+      "sha": "84841dd9b7b4e09bb500c5de704883606ddc4934",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-village-economy",
+      "sha": "a1b3d7cad8e2ec4661675d14b6e59974b27141fe",
+      "keep": false
+    },
+    {
+      "branch": "agent/m6-village-growth",
+      "sha": "09b3b4621930bbe8008c6deca893beaabf5b7d1a",
+      "keep": false
+    },
+    {
+      "branch": "agent/maintenance-c31-20261001",
+      "sha": "a5f30fe06c75d918aa459dfb4456f57964130da3",
+      "keep": false
+    },
+    {
+      "branch": "agent/meta-runtime-v8",
+      "sha": "6e5c6d2d1db0de40d676c4ea85efb02c3cb5d4ae",
+      "keep": false
+    },
+    {
+      "branch": "agent/nav02-living-targets-20261021",
+      "sha": "952906ae73bbb8a13daf73c9006eb36efc187c23",
+      "keep": false
+    },
+    {
+      "branch": "agent/neighbor-barter-20261201",
+      "sha": "716939c36d4f7674b5e08e917d05c945d9fc5164",
+      "keep": false
+    },
+    {
+      "branch": "agent/perf-cold-start-20260916",
+      "sha": "7d1fad4b23e22e33a50c0583dd4f3df10ad81c18",
+      "keep": false
+    },
+    {
+      "branch": "agent/performance-validation-2026-09-09",
+      "sha": "5ef5028128407ad3db25f2ad2dda89d7e0b91bd0",
+      "keep": false
+    },
+    {
+      "branch": "agent/planet-lod-menu",
+      "sha": "0ad98d93aa10b42a55e18dde0a2180c1d3155b1f",
+      "keep": false
+    },
+    {
+      "branch": "agent/planet-real-scale",
+      "sha": "b870bb6ac7129225d811205a05cf88516a1996b5",
+      "keep": false
+    },
+    {
+      "branch": "agent/planet-streaming-visits",
+      "sha": "1832ce4be564625e5d4a2ed9c657f5b195e492cc",
+      "keep": false
+    },
+    {
+      "branch": "agent/player-progression-ui",
+      "sha": "60f61e018e61a98824846d2bb020a0d6c1c18cb9",
+      "keep": false
+    },
+    {
+      "branch": "agent/playtest-integration-2026-09-15",
+      "sha": "59d73d7822b85445f48fbb9bb4fba738cfb3d5aa",
+      "keep": false
+    },
+    {
+      "branch": "agent/playtest-latest-20260915",
+      "sha": "d57b1ef385728728b132518a1ea05683888dcae0",
+      "keep": false
+    },
+    {
+      "branch": "agent/project-cleanup-20260916",
+      "sha": "5d8e14070b484064ef70b6f3d3d20c18f3f0713c",
+      "keep": false
+    },
+    {
+      "branch": "agent/project-dashboard-20260916",
+      "sha": "d7b1c04c63e9e68142cf04df89c5db8e0e3d9b16",
+      "keep": false
+    },
+    {
+      "branch": "agent/project-maintenance-2026-09-09",
+      "sha": "714a96b50bc89f84bb348d52121e0a302193ab39",
+      "keep": false
+    },
+    {
+      "branch": "agent/pt17-01-motion-stutter-20260929",
+      "sha": "7c6c747c45f5f1b9ef91e36c9486b0267ceb5509",
+      "keep": false
+    },
+    {
+      "branch": "agent/pt17-integration-preview-20260929",
+      "sha": "52989bf76c6b881fbdad6ebd466b32969ef96ed4",
+      "keep": false
+    },
+    {
+      "branch": "agent/pt18-playtest-critical-20260929",
+      "sha": "6cdba84450de3ee036fe6c2d5111b5bad29d9fd5",
+      "keep": false
+    },
+    {
+      "branch": "agent/pt18-resource-work-20260929",
+      "sha": "01099946a66e82ba15ee20ba822998c25116d1c4",
+      "keep": false
+    },
+    {
+      "branch": "agent/pt18-ui-ci-followup-20260930",
+      "sha": "2b1ac023db4074c2ce6b7db8fbab09ab929a8435",
+      "keep": false
+    },
+    {
+      "branch": "agent/pt18-weather-timeline-20260929",
+      "sha": "026a05cc611667048135c0a7a653da17a3057ab0",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-02-performance",
+      "sha": "d57875b63042c92c560c4804fd931702f6970a9d",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-03-step-camera-20261002",
+      "sha": "fef0ab8ffdda17ba1459209188981ac6145f9087",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-04-tribe-camera-drink",
+      "sha": "9fe9689ada8908babaff58aff33cc4131ebc2b1e",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-05-scanner-nests",
+      "sha": "49fc442c77d801d001cf8161c76ff4bcaaa5173f",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-06-light-20261002",
+      "sha": "0ca85d21ae0097450157dff410eaba2626e4f0be",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-07-distant-scenery-20261002",
+      "sha": "31c21010fd2f0c5ecee9cb6d1f93d31e01944b12",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-08-ground",
+      "sha": "7ad67dd75e30e038487decdd9f54074a1bb5467a",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-09-materials-20261002",
+      "sha": "f938f3173db3c4e2ca2df38aef595606be21cab7",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-10-state-signs",
+      "sha": "95997e5054ac44da2ef276f2108feb7e39974971",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-11-social-encounters",
+      "sha": "a5e914af8a000d670178bf8ac0b4fbd31899a6c1",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-12-body-animation",
+      "sha": "3502a69b7e2e4c2d2bf7433e471e593d1dcb991c",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-13-development-book",
+      "sha": "b82abee7eb5f737ccf6fe29843ca0773c87b25df",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-14-hud-tempo",
+      "sha": "4c18548e00d5396d47cf90590e3c11ce9e50c75b",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-15-escape-graphics",
+      "sha": "7a3c013036ec89a6d05fa273f038bcedb5e3842e",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-16-audio",
+      "sha": "1afaef7fc47d5438b98ef47121764c97af9ae889",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-17-world-motion",
+      "sha": "c17748782ec2f6c437abca019dde3e888ea18405",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-18-regular-storm",
+      "sha": "c59f7a35a3b346f6edd5e2bc505f651b7262f45d",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-19-resident-details",
+      "sha": "211b4d32e11dd3cf31ef64902246f8f233d5f4c0",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-20-construction-details",
+      "sha": "7fa7b58a9d43651f3e7675301383eab8f20679f3",
+      "keep": false
+    },
+    {
+      "branch": "agent/r32-21-gathering-areas",
+      "sha": "59cff8265b7fd9229c92006d48728f515794f074",
+      "keep": false
+    },
+    {
+      "branch": "agent/r33-04-camera",
+      "sha": "7587489e8b08f3e00d6d8f0cae6fe2618d29f309",
+      "keep": false
+    },
+    {
+      "branch": "agent/r33-05-resource-sources",
+      "sha": "cc12aeba46169023dbdb370577b604372cc7318c",
+      "keep": false
+    },
+    {
+      "branch": "agent/r33-06-resident-equipment",
+      "sha": "ba1db78b2314b9ff0a1493c05daf142c1dd11d56",
+      "keep": false
+    },
+    {
+      "branch": "agent/r33-07-extreme-weather",
+      "sha": "fe736eec83e0ba562063ea86ec5c2345826da679",
+      "keep": false
+    },
+    {
+      "branch": "agent/roadmap-eggs-animal-parts-2026-09-09",
+      "sha": "61ccebb2c6eec5d6f5826867cc91205265dd7667",
+      "keep": false
+    },
+    {
+      "branch": "agent/roadmap-flint-20261201",
+      "sha": "724a9cf3eb3c11d400e0303c393b860fb756519f",
+      "keep": false
+    },
+    {
+      "branch": "agent/roadmap-flint-tools-20261201",
+      "sha": "4f4e5b5f1b9608ba148ae0737adf16219d7eb906",
+      "keep": false
+    },
+    {
+      "branch": "agent/roadmap-freight-balance-20261201",
+      "sha": "1625fa7c584709c5b561020aefcfbb57967c8538",
+      "keep": false
+    },
+    {
+      "branch": "agent/run8-local-path-model-20261202-imr21y6",
+      "sha": "86fc26cada4c60e1d3efcddf203ce676640f1a1a",
+      "keep": false
+    },
+    {
+      "branch": "agent/save-browser-search-20260916",
+      "sha": "7f2d4ebbf8da1af84b0ae48f93de34e817290277",
+      "keep": false
+    },
+    {
+      "branch": "agent/sequential-task-queue-20261022",
+      "sha": "2f9d1e4d2223e6321ee29320166e518a259be954",
+      "keep": false
+    },
+    {
+      "branch": "agent/slot-browse-budget-20260916",
+      "sha": "75b2656078ec80f0babbf526e41ab59a889895ca",
+      "keep": false
+    },
+    {
+      "branch": "agent/species-development-path",
+      "sha": "1ac88eb2e1b90a307cb821048d2be46f1a8ac2dc",
+      "keep": false
+    },
+    {
+      "branch": "agent/sphere-only-gameplay-2026-09-10",
+      "sha": "8537b116ebb2cbc1e5ab750b5b351e6bfda93aac",
+      "keep": false
+    },
+    {
+      "branch": "agent/spherical-gameplay-migration-2026-09-09",
+      "sha": "90723326a681dcf6502471b1ae8cdd1ddd8a3c5e",
+      "keep": false
+    },
+    {
+      "branch": "agent/tribal-age",
+      "sha": "bb2c237ab3fed52c5fff17beae9faf9a42f3594e",
+      "keep": false
+    },
+    {
+      "branch": "agent/tribal-neighbors",
+      "sha": "25c1b77f30da7f1e96f8f420ca5023017c897486",
+      "keep": false
+    },
+    {
+      "branch": "agent/tribal-playtest-roadmap-20260916",
+      "sha": "129ed576c0951fdba5800982ac75e3376cd0784c",
+      "keep": false
+    },
+    {
+      "branch": "agent/tribal-progression",
+      "sha": "ff841110690a6a98d1d37b22bbdab541c9207d66",
+      "keep": false
+    },
+    {
+      "branch": "agent/ui-design-language-20261007",
+      "sha": "2ec14bbd2e1dbc01e7f50f5e9b41c8cae35c8132",
+      "keep": false
+    },
+    {
+      "branch": "agent/ui-menu-rebind-20260916",
+      "sha": "002a63fe88c251b9acb7f86e9fb01cab672ad1bd",
+      "keep": false
+    },
+    {
+      "branch": "agent/underwater-voxel-planets",
+      "sha": "4b14d116c216ad90781b9a50c6115659ae23b964",
+      "keep": false
+    },
+    {
+      "branch": "agent/voxelverse-skill-workflow-20260917",
+      "sha": "14dfa43840e9b0da91ae4c98f15d506995144dad",
+      "keep": false
+    },
+    {
+      "branch": "agent/water-shore-flow-fix",
+      "sha": "e14fa7c020394333d8a0e82ab9b03bcb93f263c5",
+      "keep": false
+    },
+    {
+      "branch": "agent/weather-foundation-20260915",
+      "sha": "fec14052265223b08caf9f28187bf23a231ea61d",
+      "keep": false
+    },
+    {
+      "branch": "agent/weather02-planet-climates-20260916",
+      "sha": "1ce00d33705b83643ec90ef26385a912541cd273",
+      "keep": false
+    },
+    {
+      "branch": "agent/weather03-storm-preview-20260916",
+      "sha": "e3a4ca14af9a80622e5be408ee128ac4c9d91549",
+      "keep": false
+    },
+    {
+      "branch": "agent/wildlife-ai",
+      "sha": "ccf49369713d2dc2dd3a152daa4072db4ff9fd1c",
+      "keep": false
+    },
+    {
+      "branch": "agent/wildlife-drinking",
+      "sha": "b8c26960d9115a5466e6e531b4d94cb31e90a8dd",
+      "keep": false
+    },
+    {
+      "branch": "agent/wildlife-foraging",
+      "sha": "d3b485d93968cb187b3fa616413e73bb292d36f9",
+      "keep": false
+    },
+    {
+      "branch": "agent/world-evolution-v2-finalize",
+      "sha": "f3237a3cb65ac151b4fba25aff228bc82b4510f9",
+      "keep": false
+    },
+    {
+      "branch": "agent/world-runtime-v3",
+      "sha": "2a8d02500b9fb815aa12e8064002a864b0832e1c",
+      "keep": false
+    },
+    {
+      "branch": "agent/world-runtime-v4",
+      "sha": "b9ee6ce3b84d26f4f79c727ad41c6bb523b2fe06",
+      "keep": false
+    },
+    {
+      "branch": "agent/world-runtime-v5",
+      "sha": "13c716b6dec339ee63b62f80faae719dbbf8a62b",
+      "keep": false
+    },
+    {
+      "branch": "agent/world-runtime-v6",
+      "sha": "19204835d787f932df2d9b35df2a190fe8539cfe",
+      "keep": false
+    },
+    {
+      "branch": "feature/arch-01-module-contracts",
+      "sha": "383fd5a7d044aebd3236eb7b20d0e859d1f36885",
+      "keep": false
+    },
+    {
+      "branch": "feature/arch-14-atlas-paging",
+      "sha": "57a330fc5e064ea0cda221e2f8e86140e8685f8f",
+      "keep": false
+    },
+    {
+      "branch": "feature/arch-14-place-register",
+      "sha": "75d4c4cf0d1868c8f8f8adf20b423ac745542579",
+      "keep": false
+    },
+    {
+      "branch": "feature/d4-plow-recovered-20261201",
+      "sha": "677e2e5553284c30ab867aca7491ff78e6009183",
+      "keep": false
+    },
+    {
+      "branch": "feature/kreaturen-instinkte-20261214",
+      "sha": "3ce5b7ddbb3259e3a77f8c9f1473aff43efb27f6",
+      "keep": false
+    },
+    {
+      "branch": "feature/kreaturen-rudel-20261215",
+      "sha": "af2b8edfcfc80cfac9eb64b3aae89996482219a7",
+      "keep": false
+    },
+    {
+      "branch": "feature/kreaturen-wachsamkeit-20261214",
+      "sha": "cc150648a7ee8e762ab10f083f15528ab2f89a3f",
+      "keep": false
+    },
+    {
+      "branch": "feature/kreaturenbau-direkt-20261214",
+      "sha": "a817e29a100082211adaba31ef918dc01221dcaf",
+      "keep": false
+    },
+    {
+      "branch": "feature/laufstrecke-bildzeiten-20261214",
+      "sha": "7d43a9b255bd813def66eebdb1f83cad8fb36c34",
+      "keep": false
+    },
+    {
+      "branch": "feature/laufstrecke-streaming-20261214",
+      "sha": "b6541eaf232f405ae411d3ca60eef2dee0593e91",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-epoch-entry-20261202",
+      "sha": "2674b1edbafa3d85dab6feee55005ef985702e8f",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-field-01",
+      "sha": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-gebaeudewerkstatt-20261213",
+      "sha": "8ca27d4237048c6a1b78c3193060cb360e4470e4",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-m8-epochenpfad-20261213",
+      "sha": "ee1e422cdad736d6580888e5f150f26094b8744a",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-m8-gateway-20261206",
+      "sha": "2202d7efde8d68f927787508068f09d26356aec8",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-medtech-housing-20261202",
+      "sha": "6cd73c9a8f3e8e4232da99f0de7ff91b8d579792",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-medtech-storage-20261202",
+      "sha": "f4b559e6b834ea4b35f8b1b7eed4a09516314047",
+      "keep": false
+    },
+    {
+      "branch": "feature/m7-paid-quarry-footpath-20261202",
+      "sha": "c37386b6921bd2af7a0c1cad192ad1a1817e49ea",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-dorfwege-20261214",
+      "sha": "76c447a79aa87fe6c63d2ef6c1364a8d31a9c1bc",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-energy-01-20261212",
+      "sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-flussrat-handelsbund-20261213",
+      "sha": "b82e666bbc8bc271f67e95fe3eb335fa7b3afda0",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-flussufer-20261214",
+      "sha": "4eb0f79e9a79f791ef8906885451e28bbafa10b4",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-industry-03-metal-tool-20261212",
+      "sha": "43d6c1230d5e76096d47121d8f264531ca9632ee",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-industry-04-series-tools-20261212",
+      "sha": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-industry-ore-20261208",
+      "sha": "9191d2a92a756504d116319981cb3cd2701b4fd5",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-industry-smelting-20261211",
+      "sha": "77079619ff464cb4fce52a3f902a102176070ade",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-kamerazoom-20261214",
+      "sha": "edd66632ced79e0a5ca342dd8cdde9dbd69558bf",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-landschaft-20261214",
+      "sha": "2ef6ef761baafff6e52af374b4a29e29a7893872",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-orte-und-handel-20261213",
+      "sha": "bfeafb44d234a88f5a6d1786cdb6c3bed97e1a37",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-uferbund-marktpakt-20261213",
+      "sha": "ddaf089048f62d544b41329b9a1eaa8202fb97e3",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-voxelstil-20261214",
+      "sha": "e37d5a049f1281ff30c778a48cc21f34cecaa151",
+      "keep": false
+    },
+    {
+      "branch": "feature/m8-waldsaum-20261214",
+      "sha": "526095f93c8e6849f29d10179533b43e1201ffcd",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt12-save-hud-20261212",
+      "sha": "c18b24bd2c25eab9fc4d9a3b3ffbab1a17afa87c",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt12-weltbild-20261212",
+      "sha": "6e3caf3811f1b788a46cdf8e85139df986eec71a",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt12-world-motion-20261212",
+      "sha": "2bc5e70582c77b680e3a67eaa2a0ed276ba031c4",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt13-nestbewegung-20261213",
+      "sha": "12189aca079d7d40a8e9d32c83fd3b72803df81f",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt14-wildnester-20261213",
+      "sha": "f17f4cdee74533e9ef723a1b8f7aef00de9bdad7",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt15-wetteranzeige-20261213",
+      "sha": "7301caae82f3ac47472122b309912cf28b96c293",
+      "keep": false
+    },
+    {
+      "branch": "feature/pt16-lebendige-wildnis-20261213",
+      "sha": "3807ec70e5d1d5c6f73efccb43fb2a445ff346d0",
+      "keep": false
+    },
+    {
+      "branch": "feature/spieltest-kreaturen-20261214",
+      "sha": "dae0cd847c9098a992e4ea30f106536633e74575",
+      "keep": false
+    },
+    {
+      "branch": "fix/creature-comparison-layout",
+      "sha": "b7c214bf9af62fe068e9f704cd61edc3a84beb4d",
+      "keep": false
+    },
+    {
+      "branch": "fix/creature-preview-stable-rotation-20260916",
+      "sha": "6da3d8fe72a02b8a466adaebdca43ba5e04177f7",
+      "keep": false
+    },
+    {
+      "branch": "fix/integration-ci-2026-09-10",
+      "sha": "22a7ac684d0233ff920bbb5b5ff57cfbb1679753",
+      "keep": false
+    },
+    {
+      "branch": "fix/issue91-hud-modal-visibility-20260916",
+      "sha": "ae264de4696b5efccecd85ad7eba48d1aa9744ab",
+      "keep": false
+    },
+    {
+      "branch": "fix/surface-distance-visibility",
+      "sha": "c3cf494b3dd5bf72464264c355d32cd295ab543e",
+      "keep": false
+    },
+    {
+      "branch": "integration/gesamt-20261215",
+      "sha": "f761291c3c6a983a8b25e123f6a85bfa5034442c",
+      "keep": false
+    },
+    {
+      "branch": "integration/stand-337-20261215",
+      "sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+      "keep": false
+    }
+  ]
+}

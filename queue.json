@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 649,
+  "revision": 650,
   "paused": false,
   "intake_since_utc": "2026-12-15T09:08:43.006Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "integration/projektpflege-20261215",
       "basis_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
-      "head_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
-      "pr": null,
-      "checkpoint": "26 offene Issues, 8 offene Pull Requests und 356 Remote-Branches ermittelt. Aktuelle Basis 6d7a6c38.",
+      "head_sha": "c457fa7b52379bfd03fdbaad881677359650bb4a",
+      "pr": 339,
+      "checkpoint": "PR #339 ist veröffentlicht. 6.593 Altdateien sind durch den vollständigen Git-Stand 6d7a6c38 gesichert. 213 Eingaben unverändert, 204 bestehende Links umgestellt, neun Verbraucher am Archivstand erfolgreich geprüft. Die gemeinsamen Prüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-15T09:09:14.694Z",
+      "updated_at": "2026-12-15T09:24:02.661Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,24 +48,16 @@
       "milestone": "M7–M8 / Bauwerkstatt und Epochenpfad",
       "stage_goal": "GitHub-Vorgänge und Projektdateien nach #337 und #338 bereinigen.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/commit/6d7a6c38317485618b44f54df3478e04e7210da1",
-        "https://github.com/MajorDragonfly/voxelverse/commit/92426a69003f5f6015197472b2a386b8f9756e09",
-        "https://github.com/MajorDragonfly/voxelverse/blob/6994c306b4ca2ae503ffbab822614bc7d232cae9/history/USER-0007/int-322-336-f761291c3c6a/integrated.json",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840649/job/152388988762",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840574/job/152386503224",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840435/job/152374737241",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840650/job/152366799198",
-        "https://github.com/MajorDragonfly/voxelverse/pull/337",
-        "https://github.com/MajorDragonfly/voxelverse/blob/82c3873d976ddf35962795ead4b46be199499b58/history/USER-0007/int-322-336-f761291c3c6a/focused.json",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632653/job/152364396743",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632592/job/152364219433",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632586/job/152358452346",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632394/job/152346160813",
-        "https://github.com/MajorDragonfly/voxelverse/pull/338",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840649",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840435",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840574",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840650"
+        "https://github.com/MajorDragonfly/voxelverse/pull/339/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151002",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151051",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151100",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151065",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151160",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151460",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151054",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151003",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151042"
       ],
       "stages": [
         {
@@ -1904,7 +1896,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Abnahmebedingungen mit main und Belegen abgleichen, tatsächliche Altlasten entfernen und den verbleibenden Umfang prüfen.",
+      "next_step": "Offene Abnahmen und Einzelaufträge im GitHub-Bestand abgleichen. #339 auf demselben Tree nach allen Integrationsprüfungen übernehmen. #286 nach Übernahme der ergänzten Übersicht schließen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8031,10 +8023,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "0620a187154f24bb3976cb5ab97d6196a4518863",
+      "tree_sha": "fa075931b74404d1b3c0adf542d5dfe5d034e857",
       "main_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
       "candidate_tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/338",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/339",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9194,7 +9186,7 @@
         "source_comment_id": 7729556413,
         "source_index": 0,
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7729556413",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "started_at": "2026-12-15T09:09:14.694Z",
         "base": "6d7a6c38317485618b44f54df3478e04e7210da1",
         "branch": "integration/projektpflege-20261215",
@@ -9203,7 +9195,27 @@
           "prs": 8,
           "heads": 356
         },
-        "acceptance": "Erledigte und überholte Vorgänge abgrenzen, ausstehende Abnahmen erhalten, Altlasten aus dem aktiven Projekt entfernen, Belege und Spielstände bewahren."
+        "acceptance": "Erledigte und überholte Vorgänge abgrenzen, ausstehende Abnahmen erhalten, Altlasten aus dem aktiven Projekt entfernen, Belege und Spielstände bewahren.",
+        "pr": 339,
+        "head": "c457fa7b52379bfd03fdbaad881677359650bb4a",
+        "tree": "fa075931b74404d1b3c0adf542d5dfe5d034e857",
+        "checks": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/339/checks",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151002",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151051",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151100",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151065",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151160",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151460",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151054",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151003",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49507151042"
+        ],
+        "history": "history/USER-0007/cleanup-20261215",
+        "archived_files": 6593,
+        "archived_bytes": 823744450,
+        "retained_files": 213,
+        "rewritten_links": 204
       }
     }
   ],
@@ -9255,11 +9267,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "cleanup-20261215-7729556413",
-    "last_handoff_at": "2026-12-15T08:47:10.955Z",
-    "updated_at": "2026-12-15T09:09:14.694Z",
+    "last_handoff_at": "2026-12-15T09:24:02.661Z",
+    "updated_at": "2026-12-15T09:24:02.661Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9269,21 +9281,18 @@
       "received": 1
     },
     "handoff": {
-      "at": "2026-12-15T08:47:10.955Z",
+      "at": "2026-12-15T09:24:02.661Z",
       "task_id": "USER-0007",
-      "next_step": "Die Integration #322 bis #338 ist erledigt. Am aktuellen main die nächste offene M8-Abnahmelücke gemäß USER-0007 auswählen. Den normalen Spielweg und die Übernahme derselben Spezies, Siedlungen und Lieferungen über die bestätigten Epochenwechsel berücksichtigen. Keine unveränderte Vollprüfung wiederholen. Physische Windows-Abnahme der Bildzeiten, des Tons und der Bedienung bleibt getrennt offen.",
+      "next_step": "Offene Abnahmen und Einzelaufträge im GitHub-Bestand abgleichen. #339 auf demselben Tree nach allen Integrationsprüfungen übernehmen. #286 nach Übernahme der ergänzten Übersicht schließen.",
       "main": "6d7a6c38317485618b44f54df3478e04e7210da1",
-      "active_pr": null,
+      "active_pr": 339,
       "last_merged_pr": 338,
-      "tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
-      "integrated_gameplay_pr": 337,
-      "integrated_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
-      "completed_stage": "INT-322-336",
-      "status": "roadmap",
-      "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/6994c306b4ca2ae503ffbab822614bc7d232cae9/history/USER-0007/int-322-336-f761291c3c6a/integrated.json"
+      "tree": "fa075931b74404d1b3c0adf542d5dfe5d034e857",
+      "status": "waiting_ci",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/339/checks"
     }
   },
-  "updated_at": "2026-12-15T09:09:14.694Z",
+  "updated_at": "2026-12-15T09:24:02.661Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
