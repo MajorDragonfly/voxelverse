@@ -102,11 +102,11 @@ Die erste Umsetzung baute einen zweiten Prüfkörper; das wurde nach gemessenen
 Ladespitzen entfernt. B1 kann jetzt das bereits vorhandene Hautmesh verwenden.
 Für reine Datentests wird weiterhin ein eigener realer Prüfkörper aufgebaut.
 
-Nachweise: [summary.json](../validation/d11/summary.json),
-[body-measurements.json](../validation/d11/body-measurements.json),
-[habitat-recovery.json](../validation/d11/habitat-recovery.json),
-[runtime.json](../validation/d11/runtime.json),
-[source-sha256.json](../validation/d11/source-sha256.json).
+Nachweise: [summary.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d11/summary.json),
+[body-measurements.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d11/body-measurements.json),
+[habitat-recovery.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d11/habitat-recovery.json),
+[runtime.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d11/runtime.json),
+[source-sha256.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d11/source-sha256.json).
 Die Neustartprotokolle enthalten erwartete Warnungen der absichtlich erzeugten
 Zukunftsstände. Der zuvor an HTTP 500 beim Engine-Download gescheiterte
 ursprüngliche D1-CI-Lauf ist nach Wiederholung ebenfalls erfolgreich:

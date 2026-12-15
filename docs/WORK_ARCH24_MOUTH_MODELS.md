@@ -67,7 +67,7 @@ keine weiteren Belohnungen oder doppelten Einträge.
 
 Godot **4.6.3.stable.official.7d41c59c4**, isolierte Nutzerverzeichnisse:
 **8/8 gezielte Godot-Prüfungen bestanden**, zusätzlich Vertrags-/Sprachgate.
-[Ergebnisse, Quellprüfsummen und anfänglicher Zählerfehler](../validation/arch24-mouth-models/results.json).
+[Ergebnisse, Quellprüfsummen und anfänglicher Zählerfehler](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/arch24-mouth-models/results.json).
 
 | Prüfung | Nachweis |
 |---|---|

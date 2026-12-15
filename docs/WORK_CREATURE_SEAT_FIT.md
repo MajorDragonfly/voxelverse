@@ -10,7 +10,7 @@ Gemeinsames `main` vor Beginn erneut geprüft: `3a3e0272375e556f3ff65b7370582af7
 
 Sattelauflage und schwebender beziehungsweise einsinkender Reiter werden geometrisch gemessen. Reitergröße, Beinabstand und Sitzhöhe lassen sich speichern. Ein Sitzvorschlag verbindet passende Auflage und Freiraum mit einer ausdrücklich übernehmbaren Änderung. Laufen/Rennen werden auf Ebene, Rampe und Stufen an einer isolierten Kopie geprüft; Treffer lassen sich im Testlauf ansehen. Fußkontakt und zusätzliche Beindehnung werden je Strecke ausgegeben.
 
-Vertrag: [CREATURE_SEAT_FIT_CONTRACT.md](CREATURE_SEAT_FIT_CONTRACT.md). Messwerte: [creature-seat-fit.json](../validation/creature-seat-fit.json).
+Vertrag: [CREATURE_SEAT_FIT_CONTRACT.md](CREATURE_SEAT_FIT_CONTRACT.md). Messwerte: [creature-seat-fit.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/creature-seat-fit.json).
 
 ## Grenzen und Eigentümer
 

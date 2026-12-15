@@ -50,7 +50,7 @@ sowie die vollständige Spielerabnahme folgen in einzelnen Modellpaketen.
 ## Nachweise
 
 Godot `4.6.3.stable.official.7d41c59c4`, echte Headless-Szenenläufe;
-[maschinenlesbares Ergebnis](../validation/arch24-parts.json).
+[maschinenlesbares Ergebnis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/arch24-parts.json).
 Die geprüften Laufzeitdateien entsprechen dem oben genannten Implementierungscommit.
 
 | Prüfung | Ergebnis | Aussage |

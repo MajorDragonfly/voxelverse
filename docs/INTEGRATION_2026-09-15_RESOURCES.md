@@ -111,7 +111,7 @@ erspart manuelles Nachlesen der Testzuordnung, ohne eine Testfreigabe vorzutäus
 
 Quell-/Werkzeugstand dieser Abnahme: `4648ae9a0f3f3f418889da57e806cffba1f24c7d`.
 Sie endet mit Übergabecommit `b9ffcaa`. Alle Ergebnisse und Quelländerungen stehen in
-[der Abnahme](evidence/integration-resources-20260915/README.md).
+[der Abnahme](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-resources-20260915/README.md).
 
 - Alle **179 registrierten Godot-Tests** ausgeführt, nach dokumentierten
   Integrationskorrekturen erfolgreich; zusätzliche Nachprüfungen für die
@@ -155,7 +155,7 @@ Zehn direkte Fach-/Anschlusstests und drei Import-/Quellgates bestanden am saube
 Mergecommit. Enthalten sind Sprachwechsel, Paging, Tierregister, Forschung,
 Speicherfehler/Neustarts, HUD, Werkstatt und Ressourcen. Der frühere volle Lauf
 wird nicht als Vollprüfung dieses neuen Merge-Trees ausgegeben. Details unter
-[Nachtrag #109](evidence/integration-journal-109/README.md).
+[Nachtrag #109](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-journal-109/README.md).
 
 Eine lokale Git-Abhängigkeit von einem inzwischen entfernten fremden Checkout
 wurde aus den unveränderten GitHub-Objekten wiederhergestellt und auf eigenständige
@@ -177,7 +177,7 @@ lokalen Testreferenzen und Rohprotokolle bleiben unverändert.
 | `4648ae9a0f3f3f418889da57e806cffba1f24c7d` – korrigierte Ressourcen/PCK | `a295bcd573ff2e5aa152523e5aa355f6c482447e` |
 | `d1f92fec1a1c4945bff0dc1481ab0aeb3a5074ae` – Nachtrag #109 | `753a15d07d660df9a297baf4ed1cb9704dae2dab` |
 
-Vollständige Zuordnung: [Veröffentlichungsnachweis](evidence/integration-publication-20260915.json).
+Vollständige Zuordnung: [Veröffentlichungsnachweis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/integration-publication-20260915.json).
 Danach folgt ausschließlich dieser Veröffentlichungsvermerk. Die historischen
 Hinweise auf den damals noch blockierten Upload beschreiben den jeweiligen
 Nachweiszeitpunkt. Die Freigabe umfasst Branch und PR; ein Merge auf `main` ist

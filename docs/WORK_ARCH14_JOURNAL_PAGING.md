@@ -56,7 +56,7 @@ Die Mengenbudgets sind keine garantierte Framezeit auf dem Ziel-PC.
 
 Godot `4.6.3.stable.official.7d41c59c4`, isolierte Nutzerdaten, strikte Prüfung auf
 Skript-/Enginefehler und geleakte Objekte. Maschinenlesbare Ergebnisse und
-SHA-256 der geprüften Quelldateien: [journal-paging-results.json](evidence/arch14/journal-paging-results.json).
+SHA-256 der geprüften Quelldateien: [journal-paging-results.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch14/journal-paging-results.json).
 
 - `journal_paging_test`: 10.005 Arten und 10.005 Regionen; alle 101 Artenseiten
   vollständig und ohne doppelte IDs, Suchtreffer am Ende der Sammlung,

@@ -131,4 +131,4 @@ keine visuelle Spielroute und kein Ziel-PC-/FPS-Nachweis.
 
 Die konkreten Quellenrevisionen und Rohwerte stehen in
 [ARCH13_ATLAS_BACKUP_RESULTS.json](ARCH13_ATLAS_BACKUP_RESULTS.json) und dem
-[Prüfprotokoll](evidence/arch13/atlas-backup-tests.log).
+[Prüfprotokoll](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch13/atlas-backup-tests.log).

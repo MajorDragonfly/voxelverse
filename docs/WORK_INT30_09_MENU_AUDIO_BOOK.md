@@ -27,8 +27,8 @@ Engine: Godot `4.6.3.stable.official.7d41c59c4`, Linux, Xvfb/OpenGL-Kompatibilit
 
 Die JSON-Dateien enthalten geprüfte Quellcommits/Trees, Engine/Befehle, saubere Anfangs-/Endstände und Log-/Bildhashes. Vollständige Bilder, Rohprotokolle und Quellmanifeste stehen im beigefügten `voxelverse_V30-09_Nachweise.zip`. Vorher/nachher unten vergleichen die tatsächliche Buchschrift; die Aufnahmehintergründe und Kampagnen-Fixtures unterscheiden sich. `font-diagnosis.json` vergleicht die physische Schriftgröße unter identischen Fenster-/Canvasbedingungen.
 
-![Buch vor der Korrektur, 800×600 / 130 %](evidence/int30-09/book-before-800x600.png)
-![Buch nach der Korrektur, 800×600 / 130 %](evidence/int30-09/book-after-800x600.png)
+![Buch vor der Korrektur, 800×600 / 130 %](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-09/book-before-800x600.png)
+![Buch nach der Korrektur, 800×600 / 130 %](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-09/book-after-800x600.png)
 
 Neuere Wiederholungen des öffentlichen Weltstarts sind fehlgeschlagen, auch der letzte kombinierte Headless-Lauf. Sie werden **nicht** als bestandene Abnahme gezählt. Der native vollständige kombinierte Bildlauf mit 96 geplanten Bildern bleibt offen. Die gemeinsame Umgebung erreichte währenddessen ca. 8 GiB/8 GiB Speicher; die Ursache der verzögerten Weltstarts ist damit nicht abschließend isoliert. Vorhandene 90-/60-Sekunden-Watchdogs wurden nicht verlängert und fremde Prozesse nicht beendet. Ein Versuch, schon den Ladevorgang ohne laufendes Rendering aufzunehmen, wurde zurückgenommen. Der frühere erfolgreiche 1.207-Prüfungen-Lauf bleibt ein Nachweis seines exakten Trees.
 

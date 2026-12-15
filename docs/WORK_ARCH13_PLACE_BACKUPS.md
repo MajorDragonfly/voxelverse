@@ -124,7 +124,7 @@ läuft weiterhin gegen ihren unveränderten Referenzstand aus PR #59.
 
 Die konkreten Ergebnisse, Quellenrevisionen und Rohprotokolle werden in
 [ARCH13_PLACE_BACKUP_RESULTS.json](ARCH13_PLACE_BACKUP_RESULTS.json) und
-[place-backup-tests.log](evidence/arch13/place-backup-tests.log) festgehalten.
+[place-backup-tests.log](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch13/place-backup-tests.log) festgehalten.
 Die erzeugten Adressen und Orte sind synthetische Speichertestdaten. Es werden
 keine visuelle Spielroute, Ziel-PC-Leistung oder vollständige Integrationsabnahme
 behauptet.

@@ -83,7 +83,7 @@ werden auch die bisherigen einzelnen Beobachter-Callbacks mitgemessen. Zeit für
 Audiomixer, Darstellung und übriges Spiel ist nicht eingeschlossen.
 
 Genaue Quell-/Tree-IDs, Ergebnisse und Protokolle stehen in
-[evidence/arch17-audio/results.json](evidence/arch17-audio/results.json).
+[evidence/arch17-audio/results.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch17-audio/results.json).
 Die Fachlieferung beansprucht keinen Gesamtspiel-, Windows-Export-, Hör- oder
 Ziel-PC-FPS-Nachweis. ARCH-17 bleibt insgesamt offen.
 

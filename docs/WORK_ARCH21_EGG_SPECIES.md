@@ -59,7 +59,7 @@ python tools/validate_godot.py --godot /pfad/zu/godot-4.6.3 --skip-main \
 
 Die Altkataloge und der alte Kampagnenstand wurden mit dem unveränderten D1-/Kampagnencode im lokalen ARCH-02-Lieferstand `905e524003c5f782f7b7daab09f0e23a1b632756` erzeugt. Dessen GitHub-Abbild ist `ed529a2cc19fd6daece1a65e3e64fb611d6b8629` aus PR #58 (identischer vollständiger Dateibaum). Die betroffenen Fachquellen entsprechen `main ea900f2`; beide Revisionen sind in den Fixtures getrennt als `source` und `gameplay_base` angegeben. Es handelt sich um synthetische Ausgangsstände, nicht um einen privaten Nutzerspielstand.
 
-[Native Vergleichsansicht](evidence/arch21/egg-species-preview.png): vorhandene Arbeitsart und neue Eierart, Godot/OpenGL unter Linux mit Software-Renderer. Dient der Körper-/Darstellungskontrolle, ist keine Ziel-PC-/GPU-/FPS-Abnahme. Nach dem geprüften Nachtrag `2821ee1` werden ausschließlich Dokumentation und Nachweise ergänzt; Spielcode und Tests bleiben unverändert.
+[Native Vergleichsansicht](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch21/egg-species-preview.png): vorhandene Arbeitsart und neue Eierart, Godot/OpenGL unter Linux mit Software-Renderer. Dient der Körper-/Darstellungskontrolle, ist keine Ziel-PC-/GPU-/FPS-Abnahme. Nach dem geprüften Nachtrag `2821ee1` werden ausschließlich Dokumentation und Nachweise ergänzt; Spielcode und Tests bleiben unverändert.
 
 ## Integration
 

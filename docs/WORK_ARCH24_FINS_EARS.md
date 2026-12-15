@@ -61,9 +61,9 @@ python3 tools/validate_godot.py --godot /path/to/Godot_v4.6.3-stable_linux.x86_6
 
 Die acht Ansichten in `docs/evidence/arch24-fins-ears/` zeigen die echten Godot-Meshdaten in konstantem Maßstab, einzeln und am Körper. Prüfergebnis: sechs unterscheidbare Flossenkonturen, sechs Ohrformen, geschlossene Ansätze; ein anfänglicher Querstreifen der Elefantenohr-Innenfarbe wurde vor dem Prüflauf korrigiert. Die Exporter geben zusätzlich die maximale Bewegungspose aus; die Tests prüfen Anschluss und Rückkehr in die Ruhepose.
 
-![Seitenflossen](evidence/arch24-fins-ears/fins-models-1.png)
-![Rückenflossen](evidence/arch24-fins-ears/fins-models-2.png)
-![Ohren: Katze, Bär, Hase](evidence/arch24-fins-ears/ears-models-1.png)
-![Ohren: Hund, Elefant, Fledermaus](evidence/arch24-fins-ears/ears-models-2.png)
+![Seitenflossen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-fins-ears/fins-models-1.png)
+![Rückenflossen](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-fins-ears/fins-models-2.png)
+![Ohren: Katze, Bär, Hase](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-fins-ears/ears-models-1.png)
+![Ohren: Hund, Elefant, Fledermaus](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch24-fins-ears/ears-models-2.png)
 
 CPU-Meshansichten und gezielte Vertragsprüfungen sind keine Ziel-PC-, FPS- oder vollständige Gameplay-Abnahme. Die vier vorgeschriebenen CI-Gates gelten weiterhin für den aktuellen Integrationsstand; kein vorzeitiger Merge.

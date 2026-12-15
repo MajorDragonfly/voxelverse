@@ -17,3 +17,11 @@ __pycache__/
 # Reproducible desktop exports and downloaded engine toolchains
 /builds/
 /godot-toolchain/
+
+# Generated measurement bundles belong in the run artifacts, not the test inputs.
+/docs/evidence/**/*.zip
+/docs/evidence/**/*.bundle
+/docs/evidence/**/*.mp4
+/docs/evidence/**/*.jsonl.gz
+/validation/**/*.zip
+/evidence/**/*.jsonl.gz

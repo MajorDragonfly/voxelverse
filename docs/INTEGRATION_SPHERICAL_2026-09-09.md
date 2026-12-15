@@ -34,7 +34,7 @@ Die Quellhistorien wurden durch echte Merge-Commits erhalten. Bei doppelten D1-/
 
 ## Prüfstand
 
-**114/114 Quelltests und 28/28 Linux-Paketprüfungen bestanden**, mit Godot `4.6.3.stable.official.7d41c59c4`. Der [maschinenlesbare Nachweis](../validation/integration-spherical-2026-09-09/results.json) enthält sämtliche Ergebnisse, Herkunft und Grenzen.
+**114/114 Quelltests und 28/28 Linux-Paketprüfungen bestanden**, mit Godot `4.6.3.stable.official.7d41c59c4`. Der [maschinenlesbare Nachweis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/integration-spherical-2026-09-09/results.json) enthält sämtliche Ergebnisse, Herkunft und Grenzen.
 
 Der Gesamtlauf umfasste alle 114 Quelltests. Vier zunächst fehlgeschlagene Prüfungen wurden nach Korrektur gezielt erneut ausgeführt: D2-Weltnavigation, Forschungsmenü, Hauseingangsbewegung und gemeinsamer Mahlzeitenfortschritt. Beim letzten Punkt versorgt die Probe nun tatsächlich sämtliche Bewohner; drei Mahlzeiten insgesamt hatten wegen der automatischen Essenspausen noch nicht drei versorgte Bewohner nachgewiesen. Die Belohnungsregel und ihre strenge Punkteprüfung bleiben erhalten. Zusätzlich wurden D2-Kampagnenkopie, Spielstandverwaltung und radiale D1.2-Laufzeit erneut geprüft. Es handelt sich um einen Gesamtlauf während der Integration plus gezielte Nachprüfungen, nicht um einen einzigen unveränderten grünen Lauf am Schlusscommit.
 

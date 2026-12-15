@@ -1814,6 +1814,40 @@
       "limits": "Über #283 in main 9ecc8a7b integriert; vollständiger Tree ba479d78 mit 294/294 Quelltests, Runtime 27/27, Produktions-/Reisekette, Linux/Windows jeweils 42/42 und vier tatsächlich ausgeführten Pflichtgates technisch abgenommen. Ziel-PC-/Sicht-/Hör-/Spielkomfortabnahme und Fachissues bleiben offen; Originalnachweise erhalten."
     },
     {
+      "id": "UI-DESIGN-01",
+      "title": "Gemeinsames UI-Design mit fünf Fachmodul-Anschlüssen",
+      "area": "release",
+      "status": "integrated",
+      "pr": 284,
+      "head": "ca3352d62363b2a2c5c3ff75d1f5eafe07ac6a67",
+      "branch": "agent/completion-20261008",
+      "depends_on": [
+        "INT30-11-WORLD-MAP",
+        "R33-04",
+        "R33-05",
+        "R33-06",
+        "R33-07"
+      ],
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/284",
+      "integrated_sha": "93154055bcb3315b62a4ba89f57fb21666f414a7",
+      "limits": "Die Integration umfasst Kartenbeschriftungen, Wetteranzeige, HUD, Minikarte und Scrollen im Stammesmenü. Die damaligen 295 Quelltests und die Exporte für Windows und Linux bestanden. Die früheren Probleme bei Ton, Fokus und Windows-Anzeige aus #283 bleiben dokumentiert. Die Sicht- und Hörprüfung am Referenz-PC steht aus."
+    },
+    {
+      "id": "R33-04-CAMERA-FLOOR",
+      "title": "Stammeskamera: Bodenabstand unter Dach und am Hindernisstopp",
+      "area": "tribe",
+      "status": "integrated",
+      "pr": 285,
+      "head": "39228e74cdb6604e6e835b4df7f9a28de0202623",
+      "branch": "agent/completion-camera-floor-20261008",
+      "depends_on": [
+        "R33-04"
+      ],
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/285",
+      "integrated_sha": "d4c5d3894bcdf6f49264200f33518e4e328c1eeb",
+      "limits": "Der Korrektur für den Bodenabstand an Hängen und unter Dächern folgten 296 bestandene Quelltests und beide Desktop-Exporte. Der flache Blickwinkel aus #189, die Überlagerung von Weltbeschriftungen und der Kamerakomfort am Referenz-PC bleiben gesondert zu prüfen."
+    },
+    {
       "id": "VV-DEMO-02-TECH",
       "title": "Technische Bewegungs-Voraussetzung",
       "area": "foundation",
@@ -1937,7 +1971,7 @@
     "Die Messung auf dem Windows-Referenz-PC aus #167 bleibt separat offen. Die Schätzintervalle entsprechen der bisherigen Planungsgrundlage."
   ],
   "campaign_summary": "Am 15.12.2026 wurden alle 15 Pakete von #322 bis #336 über [#337](https://github.com/MajorDragonfly/voxelverse/pull/337) in main übernommen. Der geprüfte Stand enthält den freien Gebäudebau mit 16 Vorlagen, beide bestätigten Epochenwechsel bis zur Neuzeit, die überarbeitete Landschaft und das gestaffelte Nachladen. In der Kreaturenphase können Spieler 15 Talente entwickeln, ein Talentziel verfolgen und mit befreundeten Tieren auf Streifzug gehen. Der übernommene Git-Baum stimmt mit dem CI-Prüfstand überein. Alle 330 Quelltests, sämtliche vier Pflichtprüfungen sowie jeweils 41 Exportprüfungen unter Windows und Linux waren erfolgreich.",
-  "coordination_note": "USER-0007 läuft weiter. Die Aufträge stehen in queue.json auf coordination/queue-lease und werden in #137 angezeigt. #337 hat die 15 Fachstände gemeinsam integriert. GFX-REF-02, #290 und fremde Diagnosezweige bleiben bei ihren bisherigen Besitzern.",
+  "coordination_note": "USER-0007 läuft weiter. Die Aufträge stehen in queue.json auf coordination/queue-lease und werden in #137 angezeigt. #337 hat die 15 Fachstände gemeinsam integriert. GFX-REF-02, #290 und fremde Diagnosezweige bleiben bei ihren bisherigen Besitzern. Die Oberfläche aus #284 ersetzt #281. Der Kamera-Fix aus #285 ist integriert. Die verworfenen Versuche #272 und #273 sowie die separaten Diagnosen #189, #246 und #259 bleiben als Nachweise erhalten.",
   "target_hardware": "Ryzen 7 9800X3D, RTX 4070 Ti, 32 GB / 5200 MT/s",
   "target_goal": "Vorläufiges Ziel: 1920 × 1080 bei 60 FPS. Preset, Treiber und Messwerte gehören in die Abnahme; keine Mindesthardwarefestlegung.",
   "acceptance": {

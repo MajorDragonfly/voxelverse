@@ -76,6 +76,6 @@ DE/EN sowie 800×600, 1280×720 und 1920×1080 bei Skalierung 1/1,5 prüfen die
 erreichbaren Controls. Die bestehende Sprachprüfung wartet jetzt auf die bewusst
 schrittweise Filterabfrage, bevor sie Fokus und Scrollposition vergleicht.
 
-[Abschlussnachweise, genaue Quellstände und ursprüngliche Befunde](evidence/arch14-atlas-search/README.md).
+[Abschlussnachweise, genaue Quellstände und ursprüngliche Befunde](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch14-atlas-search/README.md).
 Native optische Abnahme, Windows-Export und Ziel-PC-Framezeiten bleiben bei der
 Integration. ARCH-14 insgesamt wird durch diesen Teilauftrag nicht abgeschlossen.

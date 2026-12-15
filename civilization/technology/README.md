@@ -90,7 +90,7 @@ Patch wird hier nicht auf gemeinsame Dateien angewandt.
 
 ## Späterer Produktionsanschluss
 
-Siehe die getrennte [Übergabe](../../docs/evidence/int30-23-medieval-tech/HANDOFF.md).
+Siehe die getrennte [Übergabe](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/int30-23-medieval-tech/HANDOFF.md).
 Entwicklungsbuch bleibt bei Chat 9. Eine spätere lesende Projektion muss echte
 Nachweise aus `Civilization.describe(...)` verwenden, den gemeinsamen SaveService,
 stabile Fraktions-/Design-IDs und sichere bestätigte Epochenübergabe erhalten.

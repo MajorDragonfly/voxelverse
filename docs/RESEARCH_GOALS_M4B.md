@@ -63,6 +63,6 @@ Der Exporttest übergibt auch diesem zweiten Prozess die tatsächlich exportiert
 
 Die gezielten Forschungs-, Journal-, Skilltree-, Verhaltens-, Kampagnen- und Meta-Prüfungen bestehen. Import und Art-Quellen sind geprüft. Der Linux-Release besteht 13 Prüfungen. Vier neue Compatibility-Aufnahmen (Forschungsziel, angepinnter HUD-Hinweis, Merkliste, kleine Auflösung) wurden visuell kontrolliert. Die bestehenden Journal-Ansichten werden ebenfalls erneut aufgenommen.
 
-Aktuelle Nachweise: [validation/research-goals.json](../validation/research-goals.json). Der Workflow `journal-validate.yml` prüft Journal und Forschung mit Compatibility und Forward+. `validate_export.py` prüft Forschung einschließlich separatem Ladeprozess auch unter Windows.
+Aktuelle Nachweise: [validation/research-goals.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/research-goals.json). Der Workflow `journal-validate.yml` prüft Journal und Forschung mit Compatibility und Forward+. `validate_export.py` prüft Forschung einschließlich separatem Ladeprozess auch unter Windows.
 
 Die GitHub-Prüfungen der neuen Erweiterung und der manuelle Ziel-PC-Spieltest werden im Draft-PR getrennt vom zuvor abgenommenen Grundstand geführt.

@@ -94,7 +94,7 @@ Abschluss als Fehler. Ein gezielter Nachlauf mit vollständiger positiver
 Ergebnismeldung bestand; die Ursache des ersten unvollständigen Protokolls wurde
 nicht reproduziert. Originalbericht und Log bleiben unverändert erhalten.
 Die Übergabe prüft die tatsächlich vorhandenen Abschlussmeldungen zusätzlich
-zum Runnerstatus, siehe [acceptance.json](evidence/arch17-publication-tail/acceptance.json).
+zum Runnerstatus, siehe [acceptance.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch17-publication-tail/acceptance.json).
 
 Prüfstände, jeweils ohne getrackte Änderungen während der Ausführung:
 
@@ -131,8 +131,8 @@ Er wurde über `validation_support.isolated_env()` und `validation_editor()`
 mit getrennten Benutzerdaten gestartet; der exakt ausgeführte Python-Runner
 liegt als Nachweis bei (seine ursprünglichen lokalen Pfade bei Wiederholung anpassen).
 
-[Alle Rohberichte, Befehle und Quellenhashes](evidence/arch17-publication-tail/README.md)
-· [Maschinenlesbarer Vergleich](evidence/arch17-publication-tail/comparison.json).
+[Alle Rohberichte, Befehle und Quellenhashes](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch17-publication-tail/README.md)
+· [Maschinenlesbarer Vergleich](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch17-publication-tail/comparison.json).
 
 Zur Integration werden drei Quelldateien und diese paketbezogene Übergabe
 übernommen. Zentrale Statusseiten bleiben beim Integrationschat. Die Grenze

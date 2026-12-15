@@ -114,14 +114,14 @@ mit der gewählten Vorlage verglichen.
 
 Native Aufnahmen mit Godot 4.6.3, OpenGL-Kompatibilitätsrenderer und Mesa llvmpipe:
 
-- [Editor, 1280 × 720](evidence/community-blueprint-library/editor-templates-de.png)
-- [Desktop, 1920 × 1080](evidence/community-blueprint-library/desktop-1920-de.png)
-- [Breitbild, 2560 × 1080](evidence/community-blueprint-library/desktop-2560-de.png)
-- [Lokale Variante, Englisch](evidence/community-blueprint-library/local-variant-en.png)
-- [Liste, 800 × 600 bei 150 %](evidence/community-blueprint-library/narrow-list-en-150.png)
-- [Detail, 800 × 600 bei 150 %](evidence/community-blueprint-library/narrow-detail-en-150.png)
-- [Fehlerhafte Importdatei](evidence/community-blueprint-library/invalid-import-de.png)
-- [Ausgewählte Startkreatur](evidence/community-blueprint-library/new-game-selected-de.png)
+- [Editor, 1280 × 720](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/editor-templates-de.png)
+- [Desktop, 1920 × 1080](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/desktop-1920-de.png)
+- [Breitbild, 2560 × 1080](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/desktop-2560-de.png)
+- [Lokale Variante, Englisch](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/local-variant-en.png)
+- [Liste, 800 × 600 bei 150 %](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/narrow-list-en-150.png)
+- [Detail, 800 × 600 bei 150 %](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/narrow-detail-en-150.png)
+- [Fehlerhafte Importdatei](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/invalid-import-de.png)
+- [Ausgewählte Startkreatur](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-blueprint-library/new-game-selected-de.png)
 
 Die Aufnahmen sind eine Darstellungs- und Bedienungsprüfung, keine Messung des
 60-FPS-Ziels auf einem Gaming-PC. Windows- und Zielhardware-Abnahmen stehen aus.

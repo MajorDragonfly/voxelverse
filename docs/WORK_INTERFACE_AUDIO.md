@@ -161,7 +161,7 @@ Anschlüsse übernehmen und dessen neue Versorgungslogik erhalten.
 
 Godot `4.6.3.stable.official.7d41c59c4`: Import, Kunstquellenprüfung und sechs gezielte
 Testläufe bestanden. Ergebnisse und Protokolle unter
-[`validation/interface-task7/`](../validation/interface-task7/).
+[`validation/interface-task7/`](https://github.com/MajorDragonfly/voxelverse/tree/6d7a6c38317485618b44f54df3478e04e7210da1/validation/interface-task7).
 
 - Buch mit echter Speicherung und Neustart, Forschung und Vergleich unverändert nutzbar.
 - Bestätigter Stammeswechsel, Transporte, Bauaufträge, fehlgeschlagene Speicherung,
@@ -205,7 +205,7 @@ Echte Gruppenbefehle in der vorhandenen Stammesprüfszene:
 
 ## Prüfung der D2-Fortsetzung
 
-Nachweise unter [`validation/interface-task7-d2/`](../validation/interface-task7-d2/).
+Nachweise unter [`validation/interface-task7-d2/`](https://github.com/MajorDragonfly/voxelverse/tree/6d7a6c38317485618b44f54df3478e04e7210da1/validation/interface-task7-d2).
 Godot 4.6.3: Import/Quellen und fünf betroffene Testläufe ohne D2 bestanden;
 der neue Test meldet dabei ausdrücklich `d2_checked: false`. Zusätzlich besteht
 derselbe Test mit dem echten D2-Paket (`d2_checked: true`) in einem getrennten
@@ -303,7 +303,7 @@ Tieraktion aus, pollt keine Aktionsrückgaben und schreibt keine Daten.
 
 ### Prüfung der Tierrückmeldung
 
-Nachweise: [`validation/interface-task7-animal-feedback/`](../validation/interface-task7-animal-feedback/).
+Nachweise: [`validation/interface-task7-animal-feedback/`](https://github.com/MajorDragonfly/voxelverse/tree/6d7a6c38317485618b44f54df3478e04e7210da1/validation/interface-task7-animal-feedback).
 Godot 4.6.3: Import/Artquellen sowie vier betroffene Tests ohne D2 bestanden.
 Zusätzlich verwendet `tests/audio/animal_action_feedback_test.gd` den unveränderten
 D2-Prüfauszug am Commit `da6dbd62f505a688aba439cefe42ac8f029da4d4`:
@@ -349,7 +349,7 @@ vorbereiteten Beobachtungen der Readerprüfung und den echten D1-Laufzeitdaten.
 Geprüft wurde der abgeschlossene D1-Stand
 `17b23f568dabbec9f3903217238650f0c9178d04` in einem isolierten Projektauszug.
 Die 15 dafür benötigten D1-Dateien wurden bytegleich übernommen und mit SHA-256 in
-[`validation/interface-task7-d1-runtime/results.json`](../validation/interface-task7-d1-runtime/results.json)
+[`validation/interface-task7-d1-runtime/results.json`](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/interface-task7-d1-runtime/results.json)
 belegt. Im Auftrag-7-Branch liegen weiterhin keine Kopien dieser D1-Implementierung.
 
 Die normale `main/main.tscn` erzeugt zunächst über ihren unveränderten Spawner je

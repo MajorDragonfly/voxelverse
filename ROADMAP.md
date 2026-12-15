@@ -1,54 +1,12 @@
 # Voxelverse – gemeinsame Entwicklungsroadmap
 
-Aktueller Lieferstand und feste Basis: [PROJECT_STATUS](docs/PROJECT_STATUS.md).
-Gewichteter Fortschritt, Folgepakete und Prioritäten: [Dashboard](docs/PROJECT_DASHBOARD.md).
-Diese Statusansichten entstehen aus einer gemeinsamen Datei; historische Abschnitte unten sind keine Live-Belegung.
-Die Lieferungen #78–89 sind über PR #90 in `main` enthalten. Für Fachchats gilt
-[AGENTS.md](AGENTS.md); die Roadmap wird nach Bedarf abschnittsweise gelesen.
-Der Integrationschat aktualisiert gemeinsame Lieferstände einmal je Runde.
-Historische Berichte belegen ihren damaligen Commit, keine heutige Abnahme.
+[Aktueller Spielstand](docs/PROJECT_STATUS.md) · [Dashboard](docs/PROJECT_DASHBOARD.md) · [Offene Aufgaben](https://github.com/MajorDragonfly/voxelverse/issues) · [Prüfarchiv](docs/evidence/README.md)
 
-## Spieltest vom 16. September: Stammesphase bedienbar machen
+## Nächster Meilenstein
 
-Lars bewertet die Stammesphase positiv, meldet aber lange Wartezeiten beim
-Zuweisen, eine zu große und unübersichtliche Oberfläche, fehlende sichtbare
-Lagermengen sowie unverständliche Zuweisungen und eine stark begrenzte Kamera.
-Die Draufsicht soll außerdem besser zur Kugellandschaft passen. Diese Rückmeldung
-ist eine offene M6-/M10-Abnahme; vorhandene Fachtests schließen sie nicht ab.
+Die Kampagne enthält den Wechsel vom Stamm in die Antike und den weiteren Schritt in die Neuzeit. Der nächste durchgängige Test führt dieselbe Spezies mit ihren Siedlungen und Warenlieferungen über beide Übergänge. Dabei müssen Welt, Aufträge und Bestände auch nach Speichern und Laden zusammenpassen. Danach folgen der Ausbau zur Weltmacht, Weltraumexpeditionen und die Abnahme bis M10.
 
-| Reihenfolge | Paket | Geplantes Ergebnis |
-|---|---|---|
-| P0, zuerst | M6-ORDER-LATENCY | Eingabe, Routen, Speichern und Darstellung getrennt messen; Aufträge ohne blockierende Wartezeiten und mit sicherem Speicherabschluss zuweisen. |
-| P1 | M6-TRIBE-HUD | Kompakte Vorratsleiste, Bewohnerauswahl und kontextbezogene Befehle; Details nur bei Bedarf, deutlich mehr freie Spielfläche. |
-| P1 | M6-TRIBE-CAMERA | Drehung, Neigung, Zoom, Geschwindigkeit und Dorfzentrierung; größere, oberflächengebundene Bewegung unabhängig vom Arbeitsradius. |
-| P1 | M6-STOCKPILE-VISUALS | Echte eingelagerte Ressourcen als wachsende/schrumpfende Holz-, Stein- und Vorratsgruppen; Reservierungen und Fracht eindeutig unterscheiden. |
-| P1, nach Bedienkonzept | M10-TRIBE-TUTORIAL | Optionale Schrittfolge für Auswahl, Einzel-/Gruppenaufträge, Berufe, Transport, Versorgung, Bauen und Kamera; über Esc erneut aufrufbar. |
-| P2, nach Kamera | M6-PLANET-PRESENTATION | Dorf, Ressourcen, Beschriftungen und Nah-/Fernlandschaft aus mehreren Kamerawinkeln stimmig zur Kugeloberfläche darstellen. |
-
-[Codebefunde, Abhängigkeiten und konkrete Abnahmekriterien](docs/TRIBAL_PLAYTEST_PLAN_2026-09-16.md).
-Alle sechs Pakete sind **geplant**, auch im Katalog `tools/workflow/packets.json`;
-eine Aufnahme ist weder Implementierung noch Reservierung eines Fachchats.
-Gemeinsame Controller-/UI-/Speicherbereiche nacheinander zuweisen. Die laufende
-M4-Navigation und ihre Besitzer bleiben berücksichtigt; diese Planung ändert
-keinen Spielcode, keinen Spielstand und keinen Fortschrittsprozentsatz.
-
-## Zweite Integration am 15. September
-
-Der gemeinsame Kandidat auf `agent/integration-vegetation-nest-20260915` vereinigt
-#93–109: Terrain-/Audioarbeit, Archive, neue Teile/Gelenke, DE/EN-Werkstatt, Dorf und Entdeckungsbuch,
-HUD, zwei eigene Siedlungen, Schiffseditor und bessere Fachtestauswahl. Hinzu kommen
-sechs prozedurale Beerenformen und ein neu aufgebautes Voxelzweignest mit stabiler
-Identität. [Lieferliste, Korrekturen und Abnahme](docs/INTEGRATION_2026-09-15_RESOURCES.md).
-Schiffsflug, weitere Epochen, automatische Archivbereinigung und Ziel-PC-FPS
-bleiben eigenständige Folgeziele. Ältere Abschnitte behalten ihren datierten Kontext.
-
-## Lieferhistorie: 10. September
-
-Bauplan-/Originalschutz, lokale Kreaturenvorlagen mit Startauswahl, gemeinsame Ressourcenproduktion, optimierte Dorfarbeit, erhaltene Tierhaltung und Milchfracht bei Planetenreisen sind zusammengeführt. Kartenkacheln und bekannte Orte werden dauerhaft mit begrenztem Cache gespeichert und vollständig archiviert. Die vierte Nutztierspezies besitzt Eier-Eignung; die eigentliche Eierproduktionskette folgt in ARCH-22.
-
-Katzenpfoten, Bärentatzen, Pferdehufe und Krebsscheren ergänzen den gemeinsamen Körperteilkatalog. DE/EN gilt zusätzlich für Nachbarstämme, Weltkarte, Heimat/Gruppe und eigene Tiere. Die gemeinsame Prüfung enthält 151 Godot-Tests in 17 Fachverträgen und einen konsistenten Katalog mit 436 Nachrichten je Sprache. Oberflächen-/Streamingverbesserungen und der Schiffs-Datenentwurf sind enthalten; spätere Epochen, Onlinekatalog und vollständige Langzeit-/Ziel-PC-Abnahme bleiben offen.
-
-Die abgeschlossenen Teilpakete nicht erneut beginnen. Die [aktuelle Arbeitsverteilung](docs/NEXT_PARALLEL_WORK.md) ersetzt die historischen direkten ARCH-01/03-Aufträge.
+Die [Rückmeldung zur Stammesbedienung](docs/TRIBAL_PLAYTEST_PLAN_2026-09-16.md) bleibt Grundlage für die Spieltests. Der [frühere Lieferstand vom September](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/ROADMAP.md) enthält die damalige Reihenfolge und die Integrationsberichte. Für die aktuelle Aufgabenverteilung gilt [Issue #137](https://github.com/MajorDragonfly/voxelverse/issues/137).
 
 ## Gemeinsame Kugelkampagne
 
@@ -56,7 +14,7 @@ Der gemeinsame Anschluss von Kreaturenphase, Heimat, Stamm, D1/D2/D3, entwickelt
 
 **ARCH-20 – Ressourcenproduktion (integriert):** Milch und die inzwischen integrierte Eierkette verwenden gemeinsame Ressourcenbatches mit versioniertem Rezept-/Ressourcenbezug. Alte Milchbelege, Bruchteile und laufende Fracht bleiben erhalten. Vertrag und Prüfnachweise: [WORK_RESOURCE_PRODUCTION.md](docs/WORK_RESOURCE_PRODUCTION.md).
 
-## Architekturprüfung und nächste verbindliche Arbeitsschritte
+## Architekturprüfung und frühere Arbeitsschritte im September 2026
 
 **ARCH-01 geliefert am 10. September (im Integrationsstand enthalten, [PR #49](https://github.com/MajorDragonfly/voxelverse/pull/49)):** [Datenbesitzer und Modulanschlüsse](docs/MODULE_CONTRACTS.md) erfassen die Basis `ea900f2e09946660694a9e59399b4680a5655a85` und die neuen gemeinsamen Verträge: IDs/Versionen, Lese- und Befehlswege, Save-/Ladeanschlüsse, Lebenszyklen und gemeinsame Transaktionen. Für Folgepakete zuerst dort den vorhandenen Anschluss wählen. [Prüfumfang](docs/WORK_ARCH01_MODULE_CONTRACTS.md); reine Dokumentation, keine zusätzliche Spiel- oder Leistungsfreigabe.
 
@@ -273,8 +231,8 @@ Die folgende Gliederung bewahrt Ziele und bisherige Teillieferungen; sie ist kei
 | D3-EIER | **Integriert über #90:** Eier sammeln, transportieren und als Nahrung nutzen | D1-EIER, D2, gemeinsame D3-Haltungs-/Produktionsbasis und Dorfaufträge | Versorgung → Legestelle → Sammelauftrag → Lager → Verbrauch; genau ein Produktionsbesitzer, Save/Load und unterbrochener Transport ohne Verlust/Dopplung |
 | D4 | **Neu:** Reiten und Pflügen | D2, M2B, Feld-/Routenmodell | Passender Reitsitz, sichere Auf-/Abstiege; Zugtier mit Pflug bearbeitet reale Felder, Arbeitsfortschritt speicherbar |
 | M6 | Erneuerbare Wirtschaft, Berufe, Hütten/Zelte, sechs Bewohner, Tierhaltung und erste Nachbarhilfe auf der Kugel; weiterer Gesellschaftsausbau offen | M5, D1–D4 schrittweise | Erneuerbare Versorgung, Wasser, weitere Rohstoffe, Berufe, Wachstum, frei gebaute Häuser, Tiere und Nachbargruppen |
-| M7 | **Geplant:** Antike/Mittelalter | Belastbares M6 | Landwirtschaft, Handwerk, Lager/Transport/Handel, Wege und mehrere Siedlungen; eigene Spezies bleibt Träger aller Fraktionen; bestätigter Wechsel |
-| M8 | **Geplant:** Neuzeit/Weltmacht | M7, globale Orte/Simulation | Industrie/Energie, Ressourcenketten, Staaten, Diplomatie/Armeen, globale Karte; Tiere/Bestände werden übernommen; bestätigter Wechsel |
+| M7 | Antike/Mittelalter integriert, Langzeitprüfung offen | Belastbares M6 | Landwirtschaft, Handwerk, Lager/Transport/Handel, Wege und mehrere Siedlungen; eigene Spezies bleibt Träger aller Fraktionen; bestätigter Wechsel |
+| M8 | Übergang zur Neuzeit integriert, Ausbau zur Weltmacht offen | M7, globale Orte/Simulation | Industrie/Energie, Ressourcenketten, Staaten, Diplomatie/Armeen, globale Karte; Tiere/Bestände werden übernommen; bestätigter Wechsel |
 | M9 | **Geplant:** Weltraum mit modularer Expeditionsbasis und Beibooten | M8, vollständige Kugelkampagne auf M1b/M1c/M1d und Folgeadaptern | Großes Schiff steuern → Beiboot abdocken → Planetenanflug/Landung/Ausstieg → untersuchen → zurückkehren/andocken → Schiff ausbauen; danach weitere Systeme und versorgte Kolonien |
 | M9.1 | **Teilweise:** Schiffvertrag und modularer Editor im Kandidaten #125; Schiffsinstanzen als Fachlieferung #129. Produktiver Bau-/Wirtschaftsanschluss offen | Bauplanfundament, Weltadressen, M8-Wirtschaft | Zwei eigene Entwürfe mit wirkenden Modulen, Größen-/Kapazitätsprüfung, Hangareignung und Save/Load |
 | M9.2 | **Geplant:** vollständige erste Expedition in einem System | M9.1, Flug/Kollision/Übergaben, Kugelkampagne | Beide Schiffe direkt steuern; abdocken, landen, aussteigen, untersuchen und zur mobilen Basis zurückkehren |

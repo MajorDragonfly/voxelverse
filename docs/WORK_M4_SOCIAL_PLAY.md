@@ -76,7 +76,7 @@ python3 tools/validate_godot.py --godot /pfad/zu/godot --skip-main \
 
 Die lokale Prüfung erfolgt mit Godot 4.6.3 unter Linux/headless, isolierten
 synthetischen Nutzerdaten und Quellenbeobachtung. [Protokolle und genaue
-Quellzuordnung](evidence/m4-social-play/README.md). Headless-Bewegungs- und
+Quellzuordnung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m4-social-play/README.md). Headless-Bewegungs- und
 Posenprüfungen ersetzen keine optische/Hörabnahme im nativen Windows-Spiel
 oder FPS-Messung auf dem Ziel-PC.
 

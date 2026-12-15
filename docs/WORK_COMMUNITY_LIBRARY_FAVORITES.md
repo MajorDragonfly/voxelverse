@@ -70,6 +70,6 @@ Gemeinsame Schreibstellen: bestehende Bibliothek und Picker, acht neue
 Testregistry-Eintrag. ARCH-24-Geometrie, Editorimplementierung, Wetter, Flotte,
 Dorfwirtschaft und zentrale Statusseiten sind nicht Teil dieses Pakets.
 
-[Exakte Quellstände, Abschlussbericht und ursprüngliche Befunde](evidence/community-library-favorites/README.md).
+[Exakte Quellstände, Abschlussbericht und ursprüngliche Befunde](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/community-library-favorites/README.md).
 Native optische Abnahme und Windows-/Ziel-PC-Prüfung bleiben offen. Das Paket
 liefert lokale Favoriten; Online-Veröffentlichung/Galerie bleiben eigene Folgearbeit.

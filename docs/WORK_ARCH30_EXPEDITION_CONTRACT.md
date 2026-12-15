@@ -54,7 +54,7 @@ Hosts/Bays, Selbstbelegung/Zyklen, zweimal belegte Bays, gedrehte Passung,
 duplizierte Probenreferenzen, Sitz-/Frachtgrenzen, Energiebilanz, Bauplan-Pinning,
 alte Vorschläge, unveränderte Alt-Saves und Schutz unbekannter Entwurfsquellen.
 
-Die [Rohprotokolle und Ergebnisse](evidence/arch30/results.json) belegen diesen
+Die [Rohprotokolle und Ergebnisse](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/arch30/results.json) belegen diesen
 Prüfstand. Sie sind keine Flug-, Export-, Grafik- oder Ziel-PC-Abnahme. Die
 Neustarts verwenden eine isolierte vollständige Testdatei und beweisen noch
 keine Speicherteilnahme einer realen M9-Kampagne.

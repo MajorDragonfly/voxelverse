@@ -18,7 +18,7 @@ Bewertet am 2026-12-15. Basis und veröffentlichte Lieferungen: [Projektübersic
 
 ## Abgegrenzte Zuweisung
 
-Die verbindliche Runde wird in [Issue #137](https://github.com/MajorDragonfly/voxelverse/issues/137) geführt. USER-0007 läuft weiter. Die Aufträge stehen in queue.json auf coordination/queue-lease und werden in #137 angezeigt. #337 hat die 15 Fachstände gemeinsam integriert. GFX-REF-02, #290 und fremde Diagnosezweige bleiben bei ihren bisherigen Besitzern.
+Die verbindliche Runde wird in [Issue #137](https://github.com/MajorDragonfly/voxelverse/issues/137) geführt. USER-0007 läuft weiter. Die Aufträge stehen in queue.json auf coordination/queue-lease und werden in #137 angezeigt. #337 hat die 15 Fachstände gemeinsam integriert. GFX-REF-02, #290 und fremde Diagnosezweige bleiben bei ihren bisherigen Besitzern. Die Oberfläche aus #284 ersetzt #281. Der Kamera-Fix aus #285 ist integriert. Die verworfenen Versuche #272 und #273 sowie die separaten Diagnosen #189, #246 und #259 bleiben als Nachweise erhalten.
 
 `python3 tools/work_packet.py list` zeigt den aktuellen ausführbaren Katalog; `show PAKET-ID` oder `start PAKET-ID --owner CHAT` liefert Dateien, Grenzen und Prüfverträge. Der Integrationsbesitzer ergänzt neue kleine Briefe und prüft `conflicts` vor paralleler Zuweisung.
 

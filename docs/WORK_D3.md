@@ -23,7 +23,7 @@ Stand: 9. September 2026. Branch `agent/d3-village-husbandry`, Ausgangspunkt `09
 
 ## Prüfungen und Nachweise
 
-Godot 4.6.3. [Strukturierte Resultate](evidence/d3/results.json) und [Produktionsnachweis](evidence/d3/production.json) enthalten die Ergebnisse. Die Daten-/Laufzeitprüfungen erkennen auch Skriptfehler bei einem nominell erfolgreichen Prozessende. Warnungen bei absichtlich fehlgeschlagenen Schreibvorgängen sind erwartete Testfälle.
+Godot 4.6.3. [Strukturierte Resultate](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/d3/results.json) und [Produktionsnachweis](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/d3/production.json) enthalten die Ergebnisse. Die Daten-/Laufzeitprüfungen erkennen auch Skriptfehler bei einem nominell erfolgreichen Prozessende. Warnungen bei absichtlich fehlgeschlagenen Schreibvorgängen sind erwartete Testfälle.
 
 | Prüfung | Inhalt |
 |---|---|
@@ -36,7 +36,7 @@ Godot 4.6.3. [Strukturierte Resultate](evidence/d3/results.json) und [Produktion
 
 Im D3-Lauf kam exakt ein Standard-Milchzyklus mit zwei Litern im Lager an. Futter- und Wasserdaten, Rücklieferungen und angefangener nächster Zyklus stehen im Produktionsnachweis. D2s vollständiges Testregister blieb unverändert. Die reine Modellprüfung bestätigt zusätzlich, dass große und gebrochene D1-Erträge den Mengenvertrag einhalten.
 
-Bildnachweise: [Tierhaltung](evidence/d3/husbandry-desktop.png), [schmales Fenster](evidence/d3/husbandry-narrow.png), [Tierplatz in der Welt](evidence/d3/husbandry-world.png).
+Bildnachweise: [Tierhaltung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/d3/husbandry-desktop.png), [schmales Fenster](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/d3/husbandry-narrow.png), [Tierplatz in der Welt](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/d3/husbandry-world.png).
 
 ```sh
 # Vollständige Dorfprüfung einschließlich D3, je Testgruppe isolierte Spielstände:

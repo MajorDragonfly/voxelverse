@@ -38,9 +38,9 @@ Godot 4.6.3, gezielte Daten- und Laufzeitprüfungen ohne Skript-/Parserfehler. F
 
 Im Wachstumslauf: vier Unterkünfte mit sechs Schlafplätzen, sechs Bewohner, 64 abgeschlossene Lagertransporte, je 24 Nahrung/Wasser und zwei durch den sechsten Bewohner angelieferte Milch. Die gesamte Prüfung lief auch mit echter OpenGL-Darstellung. Der Terrainlauf errichtete seine Hütte bei `(68.8528, 2.309877, -115.6899)` und lieferte danach drei weitere Einheiten zum Lager. Diese Position ist ein Testnachweis für Seed 15838, kein fest vorgegebener Bauplatz.
 
-Strukturierte Resultate: [results.json](evidence/m6-growth/results.json). Die Nachweise enthalten getrennte Funktions- und Neustartläufe. Die finalen Bilder zeigen den neu geladenen Stand; dabei laufen die gespeicherten Berufe wieder und dürfen Vorräte verbrauchen.
+Strukturierte Resultate: [results.json](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6-growth/results.json). Die Nachweise enthalten getrennte Funktions- und Neustartläufe. Die finalen Bilder zeigen den neu geladenen Stand; dabei laufen die gespeicherten Berufe wieder und dürfen Vorräte verbrauchen.
 
-Bildnachweise: [Desktop](evidence/m6-growth/growth-desktop.png), [schmales Fenster](evidence/m6-growth/growth-narrow.png), [eingeklappte Steuerung](evidence/m6-growth/growth-collapsed.png).
+Bildnachweise: [Desktop](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6-growth/growth-desktop.png), [schmales Fenster](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6-growth/growth-narrow.png), [eingeklappte Steuerung](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/docs/evidence/m6-growth/growth-collapsed.png).
 
 Reproduzierbarer Gesamtprüflauf:
 

@@ -101,7 +101,7 @@ Autoloads, globale Kampagnenschemata, D2-Besitz, Dorf, UI und B2 bleiben unberü
 ## Nachweise
 
 Godot `4.6.3.stable.official.7d41c59c4`, Linux, Jolt, ohne Grafikfenster.
-[Prüfübersicht](../validation/d12/summary.json) und Einzelprotokolle liegen unter
+[Prüfübersicht](https://github.com/MajorDragonfly/voxelverse/blob/6d7a6c38317485618b44f54df3478e04e7210da1/validation/d12/summary.json) und Einzelprotokolle liegen unter
 `validation/d12/`. **13 abschließende Prüfungen bestanden:** Import, Kunstquellen,
 D1-Vertrag, ursprünglicher D1-Katalog, Kugelkatalog, Kugellaufzeit, vorhandener
 Menüeinstieg, Oberflächenvertrag, vollständiger M1d-Landschaftstest und jeweils
