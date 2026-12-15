@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 646,
+  "revision": 647,
   "paused": false,
   "intake_since_utc": "2026-12-15T07:17:36.154Z",
   "next_task_number": 8,
@@ -33,21 +33,28 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "integration/stand-337-20261215",
       "basis_sha": "92426a69003f5f6015197472b2a386b8f9756e09",
       "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
       "pr": 338,
-      "checkpoint": "Die 15 Lieferungen #322 bis #336 sind alle in main 92426a69 und von GitHub als gemergt bestätigt. #337 hat 90/90 Checks, vier offizielle Prüfungen, 330/330 Quelltests und je 41 Exportprüfungen bestanden. Hauptzweig und geprüfter Tree identisch. Nur Projektübersicht und ihre fünf erzeugten Ansichten in #338. Keine Änderung am Spielcode.",
+      "checkpoint": "INT-322-336 abgeschlossen. Alle 15 ursprünglichen PRs von GitHub als gemergt bestätigt. #337 lieferte das Spiel in 92426a69 mit 90/90 Checks, 330 verschiedenen bestandenen Quelltests, 23 Laufzeitfällen, beiden Grafikpfaden und je 41 Exportprüfungen für Windows und Linux. #338 aktualisierte nur die Statusquelle und fünf erzeugte Ansichten, geprüft mit 28/28 Checks und vollständiger Suite. main 6d7a6c38 stimmt mit dem geprüften Baum 0620a187 überein. Alle 15 Eingänge sind exakte Vorfahren des endgültigen Hauptzweigs. Keine Integrationsprüfung dieser Runde offen.",
       "blocker": null,
-      "updated_at": "2026-12-15T08:05:25.185Z",
+      "updated_at": "2026-12-15T08:47:05.119Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7–M8 / Bauwerkstatt und Epochenpfad",
-      "stage_goal": "Projektübersicht nach der abgeschlossenen Integration #337 mit den echten PR-Köpfen und Abnahmegrenzen aktualisieren.",
+      "stage_goal": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/commit/6d7a6c38317485618b44f54df3478e04e7210da1",
+        "https://github.com/MajorDragonfly/voxelverse/commit/92426a69003f5f6015197472b2a386b8f9756e09",
+        "https://github.com/MajorDragonfly/voxelverse/blob/6994c306b4ca2ae503ffbab822614bc7d232cae9/history/USER-0007/int-322-336-f761291c3c6a/integrated.json",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840649/job/152388988762",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840574/job/152386503224",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840435/job/152374737241",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840650/job/152366799198",
         "https://github.com/MajorDragonfly/voxelverse/pull/337",
         "https://github.com/MajorDragonfly/voxelverse/blob/82c3873d976ddf35962795ead4b46be199499b58/history/USER-0007/int-322-336-f761291c3c6a/focused.json",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49487632653/job/152364396743",
@@ -1897,7 +1904,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Projektübersicht #338 auf 497964bd prüfen und bei vier aktuellen Gates und erledigten Reviews übernehmen. #337 und Vorgänger sind erledigt. Danach USER-0007 gemäß Roadmap vom verifizierten Stand fortsetzen.",
+      "next_step": "Die Integration #322 bis #338 ist erledigt. Am aktuellen main die nächste offene M8-Abnahmelücke gemäß USER-0007 auswählen. Den normalen Spielweg und die Übernahme derselben Spezies, Siedlungen und Lieferungen über die bestätigten Epochenwechsel berücksichtigen. Keine unveränderte Vollprüfung wiederholen. Physische Windows-Abnahme der Bildzeiten, des Tons und der Bedienung bleibt getrennt offen.",
       "stage_test_case": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -5705,31 +5712,39 @@
         "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
         "test": "Zwei versorgte Siedlungen, echte Fracht, Werkzeuge, Windarbeit und Marktpakt. Beide Schwerpunkte, Abbruch, Speicherfehler, gemeinsamer Spielstand, Wiederanlauf in der Kugelwelt, Schutz alter und künftiger Fassungen."
       },
-      "merge_sha": "92426a69003f5f6015197472b2a386b8f9756e09",
+      "merge_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
       "current_official_runs": [
         {
-          "name": "Godot validation",
-          "id": 49493840649,
-          "status": "queued",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840649"
+          "name": "Godot validation gate",
+          "id": 152388988762,
+          "app": 15368,
+          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840649/job/152388988762"
         },
         {
-          "name": "Environment render validation",
-          "id": 49493840435,
-          "status": "in_progress",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840435"
+          "name": "Desktop export gate",
+          "id": 152386503224,
+          "app": 15368,
+          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840574/job/152386503224"
         },
         {
-          "name": "Desktop export validation",
-          "id": 49493840574,
-          "status": "in_progress",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840574"
+          "name": "Environment render gate",
+          "id": 152374737241,
+          "app": 15368,
+          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840435/job/152374737241"
         },
         {
-          "name": "Project dashboard",
-          "id": 49493840650,
-          "status": "queued",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840650"
+          "name": "Project dashboard gate",
+          "id": 152366799198,
+          "app": 15368,
+          "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49493840650/job/152366799198"
         }
       ],
       "ci_failure_history": [
@@ -7372,7 +7387,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-15T08:04:59.199Z",
+      "checks_observed_at": "2026-12-15T08:46:15.355Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8017,7 +8032,7 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "0620a187154f24bb3976cb5ab97d6196a4518863",
-      "main_sha": "92426a69003f5f6015197472b2a386b8f9756e09",
+      "main_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
       "candidate_tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/338",
       "visual_design": {
@@ -8487,9 +8502,9 @@
         "integrated_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
         "integrated_via": 321
       },
-      "phase": "waiting_ci",
+      "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-15T08:04:59.199Z",
+        "now": "2026-12-15T08:46:15.355Z",
         "head": "497964bd6039249e0f3110397c73bfec16e261c9",
         "base": "92426a69003f5f6015197472b2a386b8f9756e09",
         "merge": "35a6dd42e1ee2cdc61713b47e888c8e7d97e85dd",
@@ -8498,30 +8513,30 @@
         "draft": false,
         "threads": 0,
         "total": 6,
-        "success": 0,
-        "in_progress": 3,
-        "queued": 3,
+        "success": 6,
+        "in_progress": 0,
+        "queued": 0,
         "failed": [],
         "gates": [
           [
-            "Godot validation",
-            49493840649,
-            "queued"
+            "Project dashboard",
+            49493840650,
+            "success"
           ],
           [
             "Environment render validation",
             49493840435,
-            "in_progress"
+            "success"
           ],
           [
             "Desktop export validation",
             49493840574,
-            "in_progress"
+            "success"
           ],
           [
-            "Project dashboard",
-            49493840650,
-            "queued"
+            "Godot validation",
+            49493840649,
+            "success"
           ]
         ]
       },
@@ -9145,7 +9160,10 @@
         "tests_passed": 330,
         "windows_export_checks": 41,
         "linux_export_checks": 41,
-        "target_pc": "pending"
+        "target_pc": "pending",
+        "final_main": "6d7a6c38317485618b44f54df3478e04e7210da1",
+        "verified_all_ancestors": true,
+        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/6994c306b4ca2ae503ffbab822614bc7d232cae9/history/USER-0007/int-322-336-f761291c3c6a/integrated.json"
       },
       "dashboard_337": {
         "local": "f972bd9a669d02821e50001af0758a56efb9adbe",
@@ -9163,9 +9181,13 @@
         ],
         "pr": 338,
         "head_sha": "497964bd6039249e0f3110397c73bfec16e261c9",
-        "status": "waiting_ci",
+        "status": "done",
         "reviewed_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
-        "tooling_tests": 18
+        "tooling_tests": 18,
+        "integrated_sha": "6d7a6c38317485618b44f54df3478e04e7210da1",
+        "merged_at": "2026-12-15T08:46:20Z",
+        "evidence_path": "history/USER-0007/int-322-336-f761291c3c6a/dashboard.json",
+        "checks_passed": 28
       }
     }
   ],
@@ -9217,11 +9239,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "integration-322-336-20261215-7726966161",
-    "last_handoff_at": "2026-12-15T06:07:34.531Z",
-    "updated_at": "2026-12-15T08:05:25.185Z",
+    "last_handoff_at": "2026-12-15T08:47:05.119Z",
+    "updated_at": "2026-12-15T08:47:05.119Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9231,16 +9253,21 @@
       "received": 2
     },
     "handoff": {
-      "at": "2026-12-15T08:05:25.185Z",
+      "at": "2026-12-15T08:47:05.119Z",
       "task_id": "USER-0007",
-      "next_step": "Projektübersicht #338 auf 497964bd prüfen und bei vier aktuellen Gates und erledigten Reviews übernehmen. #337 und Vorgänger sind erledigt. Danach USER-0007 gemäß Roadmap vom verifizierten Stand fortsetzen.",
-      "main": "92426a69003f5f6015197472b2a386b8f9756e09",
-      "active_pr": 338,
-      "head": "497964bd6039249e0f3110397c73bfec16e261c9",
-      "tree": "0620a187154f24bb3976cb5ab97d6196a4518863"
+      "next_step": "Die Integration #322 bis #338 ist erledigt. Am aktuellen main die nächste offene M8-Abnahmelücke gemäß USER-0007 auswählen. Den normalen Spielweg und die Übernahme derselben Spezies, Siedlungen und Lieferungen über die bestätigten Epochenwechsel berücksichtigen. Keine unveränderte Vollprüfung wiederholen. Physische Windows-Abnahme der Bildzeiten, des Tons und der Bedienung bleibt getrennt offen.",
+      "main": "6d7a6c38317485618b44f54df3478e04e7210da1",
+      "active_pr": null,
+      "last_merged_pr": 338,
+      "tree": "0620a187154f24bb3976cb5ab97d6196a4518863",
+      "integrated_gameplay_pr": 337,
+      "integrated_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
+      "completed_stage": "INT-322-336",
+      "status": "roadmap",
+      "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/6994c306b4ca2ae503ffbab822614bc7d232cae9/history/USER-0007/int-322-336-f761291c3c6a/integrated.json"
     }
   },
-  "updated_at": "2026-12-15T08:05:25.185Z",
+  "updated_at": "2026-12-15T08:47:05.119Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
