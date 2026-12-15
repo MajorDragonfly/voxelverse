@@ -12,7 +12,7 @@ const NODES: Dictionary = {
 	"creature.social.approach": {
 		"name": "Offenheit", "phase": 0, "track": "social", "cost": 2,
 		"requires": [], "effects": {"befriend_efficiency": 0.15}, "legacy": {},
-		"description": "Tiere antworten beim Anfreunden 15 % schneller. Beobachte ihre Geste und antworte mit F oder Umschalt + F.",
+		"description": "Tiere antworten beim Anfreunden 15 % schneller. Mit Umschalt + H lädst du einen Freund zum Streifzug ein.",
 	},
 	"creature.social.support": {
 		"name": "Zusammenhalt", "phase": 0, "track": "social", "cost": 3,

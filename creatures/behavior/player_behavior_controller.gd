@@ -2,12 +2,15 @@ extends Node
 
 const MAX_STAMINA: float = 100.0
 const BITE_COST: float = 12.0
+const COUNTER_SECONDS := 3.0
+const CHAIN_SECONDS := 2.0
 const RECOVERY_PER_SECOND: float = 15.0
 const RECOVERY_DELAY: float = 0.8
 
 const Text = preload("res://core/localization/ui_text.gd")
 const FriendCallSigns = preload("res://ui/friend_call_signs.gd")
 var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
+var outing := preload("res://creatures/behavior/friend_walk.gd").new()
 var _attacker := 0
 var _counter_left := 0.0
 var _previous_bite := 0
@@ -34,8 +37,13 @@ func _ready() -> void:
 	_signs = FriendCallSigns.new()
 	player.get_node("HUD").add_child(_signs)
 	echo_game.note_played.connect(_signs.call_at)
+	outing.found.connect(_signs.find_at)
 	player.get_node("HUD").add_child(_hud)
 	_refresh_hud()
+
+
+func _exit_tree() -> void:
+	outing.finish()
 
 
 func _active() -> bool:
@@ -54,6 +62,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			friend_action(event.shift_pressed)
 		get_viewport().set_input_as_handled()
 	elif key == KEY_H and event.pressed and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
+		if event.shift_pressed:
+			walk_action()
+			get_viewport().set_input_as_handled()
+			return
 		var target: Node = find_target()
 		if target != null:
 			var result: Dictionary = target.get_node("SocialBehavior").help(player)
@@ -62,6 +74,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			player.show_gameplay_message("Keine Kreatur in Sichtweite.")
 		get_viewport().set_input_as_handled()
+
+
+func walk_action() -> void:
+	if not _active() or player.inspection_mode_enabled or echo_game.playing() or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
+	_hud_timer = 0.0
+	if outing.active():
+		outing.finish("WALK_BYE", true)
+	else:
+		player.show_gameplay_message(Text.text(outing.invite(player, find_target())), 2.4)
 
 
 func friend_action(playful: bool) -> void:
@@ -90,8 +111,11 @@ func _process(delta: float) -> void:
 			_signs.reset()
 		_signs.advance(dt)
 		echo_game.advance(player, dt)
+		outing.advance(dt, echo_game.playing())
 		_counter_left = maxf(0.0, _counter_left - dt)
 		_chain_left = maxf(0.0, _chain_left - dt)
+		if not player.inspection_mode_enabled and _hud.visible:
+			_hud.advance_windows(_counter_left / COUNTER_SECONDS, _chain_left / CHAIN_SECONDS)
 		advance_recovery(dt)
 	elif not get_tree().paused:
 		clear_outing()
@@ -119,6 +143,7 @@ func find_target() -> Node:
 
 func clear_outing() -> void:
 	_target = null
+	outing.finish()
 	echo_game.clear()
 	if is_instance_valid(_signs): _signs.reset()
 	_counter_left = 0.0
@@ -128,10 +153,11 @@ func clear_outing() -> void:
 
 
 func struck_by(animal: Node3D) -> void:
+	outing.finish()
 	echo_game.finish()
 	if is_instance_valid(animal) and get_node("/root/ProgressionService").creature_talent("creature.aggression.counter"):
 		_attacker = animal.get_instance_id()
-		_counter_left = 3.0
+		_counter_left = COUNTER_SECONDS
 		_hud_timer = 0.0
 
 
@@ -150,7 +176,7 @@ func bite_landed(target: Node) -> void:
 		_chain_left = 0.0
 	elif is_instance_valid(target) and get_node("/root/ProgressionService").creature_talent("creature.aggression.combo"):
 		_previous_bite = target.get_instance_id()
-		_chain_left = 2.0
+		_chain_left = CHAIN_SECONDS
 	_hud_timer = 0.0
 
 
@@ -196,19 +222,26 @@ func import_state(data: Dictionary) -> void:
 	_target = null
 
 
+func attack_windows(target: Node) -> Dictionary:
+	var windows := {}
+	if not is_instance_valid(target) or target.is_queued_for_deletion() or target.get("is_dead") == true: return windows
+	if _matches(target, _attacker, _counter_left): windows["counter"] = _counter_left / COUNTER_SECONDS
+	if _matches(target, _previous_bite, _chain_left): windows["combo"] = _chain_left / CHAIN_SECONDS
+	return windows
+
+
 func _refresh_hud() -> void:
 	if _hud == null:
 		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
+	var walk_hint := ""
+	if outing.active() and not echo_game.playing():
+		walk_hint = Text.text("WALK_BACK")
 	var effect := ""
 	if echo_game.tailwind > 0.0:
 		effect = Text.format_text("ECHO_TAILWIND", {"time": ceili(echo_game.tailwind)})
-	if _matches(target, _attacker, _counter_left):
-		effect = Text.format_text("INSTINCT_COUNTER", {"time": ceili(_counter_left)})
-	elif _matches(target, _previous_bite, _chain_left):
-		effect = Text.text("INSTINCT_CHAIN")
 	if not is_instance_valid(target):
-		_hud.present(stamina, {}, {}, {"effect": effect})
+		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint})
 		return
 	var social: Node = target.get_node("SocialBehavior")
 	var data: Dictionary = social.entry()
@@ -217,6 +250,7 @@ func _refresh_hud() -> void:
 		return
 	var context := {
 		"echo": echo_game.prompt(), "effect": effect,
+		"windows": attack_windows(target),
 		"far": target.global_position.distance_squared_to(player.global_position) > 3.6 * 3.6,
 		"hungry": player.current_hunger < social.sharing_cost(player, data.relation) + 10.0,
 		"healing": social.help_cooldown > 0.0,
@@ -225,4 +259,7 @@ func _refresh_hud() -> void:
 	}
 	if data.relation == "ally" and target.has_method("get_expression_context"):
 		context.threat = context.threat or target.get_expression_context().get("intent","rest") in ["flee","alert","chase"]
+		if not outing.active() and not context.far and not context.threat and not echo_game.playing() and target.has_method("can_join_walk") and target.can_join_walk():
+			walk_hint = Text.text("WALK_INVITE" if get_node("/root/ProgressionService").creature_talent(outing.WELCOME) else "WALK_NEED")
+	context.walk = walk_hint
 	_hud.present(stamina, data, social.social_status(data), context)

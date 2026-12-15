@@ -3129,8 +3129,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION",
-      "de": "Tiere antworten beim Anfreunden 15 % schneller. Beobachte ihre Geste und antworte mit F oder Umschalt + F.",
-      "en": "Animals respond 15% faster when making friends. Watch their gesture and answer with F or Shift + F."
+      "de": "Tiere antworten beim Anfreunden 15 % schneller. Mit Umschalt + H lädst du einen Freund zum Streifzug ein.",
+      "en": "Animals respond 15% faster when making friends. Use Shift + H to invite a friend to explore with you."
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME",
@@ -16391,6 +16391,141 @@
       "key": "INSTINCT_INHERITED",
       "de": "Vermächtnis · in dieser Phase aktiv",
       "en": "Legacy · active this phase"
+    },
+    {
+      "key": "WALK_NEAR",
+      "de": "Geh näher an einen Freund heran und schau ihn an.",
+      "en": "Move closer to a friend and face them."
+    },
+    {
+      "key": "WALK_LOCKED",
+      "de": "Lerne zuerst Offenheit im Entwicklungsbuch.",
+      "en": "Learn Openness in the development book first."
+    },
+    {
+      "key": "WALK_BUSY",
+      "de": "Dein Freund braucht gerade Zeit für sich.",
+      "en": "Your friend needs some time alone."
+    },
+    {
+      "key": "WALK_HELLO",
+      "de": "Dein Freund kommt mit. Bleibt in der Nähe seines Nests.",
+      "en": "Your friend is coming along. Stay close to their nest."
+    },
+    {
+      "key": "WALK_LOST",
+      "de": "Ihr habt euch aus den Augen verloren.",
+      "en": "You lost sight of each other."
+    },
+    {
+      "key": "WALK_HOME",
+      "de": "Hier endet das Revier. Dein Freund kehrt zurück.",
+      "en": "This is the edge of their territory. Your friend is heading home."
+    },
+    {
+      "key": "WALK_BYE",
+      "de": "Dein Freund verabschiedet sich.",
+      "en": "Your friend is heading home."
+    },
+    {
+      "key": "WALK_NEST",
+      "de": "Dein Freund zeigt dir ein neues Nest. Scanne es!",
+      "en": "Your friend spotted a new nest. Scan it!"
+    },
+    {
+      "key": "WALK_BERRIES",
+      "de": "Dein Freund hat reife Beeren entdeckt.",
+      "en": "Your friend found ripe berries."
+    },
+    {
+      "key": "WALK_INVITE",
+      "de": "Zusammen losziehen",
+      "en": "Explore together"
+    },
+    {
+      "key": "WALK_BACK",
+      "de": "Zurück zum Nest schicken",
+      "en": "Send friend home"
+    },
+    {
+      "key": "WALK_NEED",
+      "de": "Benötigt Offenheit",
+      "en": "Openness needed"
+    },
+    {
+      "key": "ROUTE_PIN",
+      "de": "Ziel setzen",
+      "en": "Set goal"
+    },
+    {
+      "key": "ROUTE_UNPIN",
+      "de": "Ziel lösen",
+      "en": "Clear goal"
+    },
+    {
+      "key": "ROUTE_READY",
+      "de": "Bereit",
+      "en": "Ready"
+    },
+    {
+      "key": "ROUTE_TOTAL",
+      "de": "Pfad · {cost} Punkte",
+      "en": "Path · {cost} points"
+    },
+    {
+      "key": "ROUTE_EXPLAIN",
+      "de": "Zeigt den nächsten Schritt bis zum erneuten Laden. Du kaufst jedes Talent selbst.",
+      "en": "Show the next step until you reload. Choose each purchase yourself."
+    },
+    {
+      "key": "ROUTE_BANNER",
+      "de": "Ziel  ·  {goal}      Nächster Schritt  ·  {next}      Noch nötig  ·  {amount}",
+      "en": "Goal  ·  {goal}      Next step  ·  {next}      Still needed  ·  {amount}"
+    },
+    {
+      "key": "WALK_COUNTER_BONUS",
+      "de": "Konter · +35 %",
+      "en": "Counter · +35%"
+    },
+    {
+      "key": "WALK_KEYS",
+      "de": "Umschalt + H",
+      "en": "Shift + H"
+    },
+    {
+      "key": "ROUTE_AFFORD",
+      "de": "Deine Punkte reichen für den ganzen Pfad.",
+      "en": "You can afford the entire path."
+    },
+    {
+      "key": "ROUTE_EXAMPLE",
+      "de": "Zum Beispiel · {actions}",
+      "en": "For example · {actions}"
+    },
+    {
+      "key": "ROUTE_SPECIES",
+      "de": "neue Art",
+      "en": "new species"
+    },
+    {
+      "key": "ROUTE_HELP",
+      "de": "helfen",
+      "en": "help"
+    },
+    {
+      "key": "ROUTE_NEST",
+      "de": "neues Nest",
+      "en": "new nest"
+    },
+    {
+      "key": "ROUTE_FRIEND",
+      "de": "neue Freundschaft",
+      "en": "new friendship"
+    },
+    {
+      "key": "ROUTE_WIN",
+      "de": "Sieg",
+      "en": "win"
     }
   ]
 }

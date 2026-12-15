@@ -3,6 +3,7 @@ extends Control
 ## with the player and animal. Unknown species are never identified here.
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
+const Plates = preload("res://ui/design/voxel_plates.gd")
 const InputPrefs = preload("res://core/input_preferences.gd")
 const MOODS := {"vorsichtig": "CAUTIOUS", "neugierig": "CURIOUS", "zurückhaltend": "SHY"}
 const ACTIONS := ["OBSERVE", "APPROACH", "ANSWER"]
@@ -28,6 +29,8 @@ static func _caption(id: String) -> String:
 static func describe(data: Dictionary, status: Dictionary, context: Dictionary) -> Dictionary:
 	var view := {"label": "", "action": "", "key": "", "extra": "", "tint": Layout.MINT, "trust": -1}
 	view["effect"] = context.get("effect", "")
+	view["walk"] = context.get("walk", "")
+	view["windows"] = context.get("windows", {})
 	view["extra_key"] = "Shift + F"
 	view["echo"] = context.get("echo", {})
 	if data.is_empty(): return view
@@ -75,7 +78,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	return view
 
 func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, context: Dictionary = {}) -> void:
-	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty():
+	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty():
 		hide()
 		return
 	var next := describe(data,status,context)
@@ -95,9 +98,12 @@ func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, con
 func _fit() -> void:
 	var screen := Layout.screen_size(self)
 	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
+	if _view.walk: height += 25.0 if height else 34.0
+	height += 25.0 * _view.windows.size()
 	if _view.effect: height += 23.0 if height else 33.0
 	if _view.stamina < 100: height += 23.0 if height else 33.0
 	var width := 220.0 if _view.trust < 0 else 320.0
+	if _view.walk: width = 320.0
 	var desired := Layout.text_scale(self)
 	var bottom := screen.y - 62.0 * desired
 	var left := Layout.MARGIN
@@ -138,6 +144,26 @@ func _action(key: String, caption: String, y: float) -> void:
 		start = 23.0 + extent
 	_line(caption,start,y,15,INK,306.0-start)
 
+func advance_windows(counter: float, chain: float) -> void:
+	if _view.is_empty() or _view.windows.is_empty(): return
+	# These are the controller's remaining fractions. Do not run a separate
+	# animation clock that can drift during pause or a simulation speed change.
+	if _view.windows.has("counter"): _view.windows.counter = counter
+	if _view.windows.has("combo"): _view.windows.combo = chain
+	queue_redraw()
+
+func _window(id: String, y: float) -> void:
+	var ratio: float = _view.windows[id]
+	if ratio <= 0.0: return
+	var color := CORAL if id == "counter" else GOLD
+	var title := Text.text("WALK_COUNTER_BONUS" if id == "counter" else "INSTINCT_CHAIN")
+	draw_texture_rect(Plates.talent("creature.aggression." + id), Rect2(Vector2(12,y-11)*_scale,Vector2.ONE*22*_scale),false)
+	_line(title,40,y,13,color,157)
+	var bar := Rect2(Vector2(202,y-4)*_scale,Vector2(103,8)*_scale)
+	draw_rect(bar,REST)
+	bar.size.x *= clampf(ratio,0.0,1.0)
+	draw_rect(bar, color)
+
 func _draw() -> void:
 	if _view.is_empty(): return
 	draw_style_box(_background,Rect2(Vector2.ZERO,size))
@@ -161,6 +187,12 @@ func _draw() -> void:
 				previous = edge
 		_action(_view.key,_view.action,46)
 		if _view.extra: _action(_view.extra_key,_view.extra,71)
+	if _view.walk:
+		_action(Text.text("WALK_KEYS"), _view.walk, 17 if _view.trust < 0 else (96 if _view.extra else 71))
+	var top := (96.0 if _view.extra else 71.0) + (25.0 if _view.walk else 0.0)
+	for id: String in _view.windows:
+		_window(id,top)
+		top += 25.0
 	if _view.effect:
 		var y := size.y / _scale - (39.0 if _view.stamina < 100 else 16.0)
 		_line(_view.effect,14,y,13,GOLD,size.x/_scale-28,HORIZONTAL_ALIGNMENT_CENTER)

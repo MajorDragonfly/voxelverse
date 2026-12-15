@@ -1876,7 +1876,7 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_NAME"
 msgstr "Offenheit"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION"
-msgstr "Tiere antworten beim Anfreunden 15 % schneller. Beobachte ihre Geste und antworte mit F oder Umschalt + F."
+msgstr "Tiere antworten beim Anfreunden 15 % schneller. Mit Umschalt + H lädst du einen Freund zum Streifzug ein."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME"
 msgstr "Zusammenhalt"
@@ -9833,3 +9833,84 @@ msgstr "Noch 1 Punkt bis zur Freischaltung."
 
 msgid "INSTINCT_INHERITED"
 msgstr "Vermächtnis · in dieser Phase aktiv"
+
+msgid "WALK_NEAR"
+msgstr "Geh näher an einen Freund heran und schau ihn an."
+
+msgid "WALK_LOCKED"
+msgstr "Lerne zuerst Offenheit im Entwicklungsbuch."
+
+msgid "WALK_BUSY"
+msgstr "Dein Freund braucht gerade Zeit für sich."
+
+msgid "WALK_HELLO"
+msgstr "Dein Freund kommt mit. Bleibt in der Nähe seines Nests."
+
+msgid "WALK_LOST"
+msgstr "Ihr habt euch aus den Augen verloren."
+
+msgid "WALK_HOME"
+msgstr "Hier endet das Revier. Dein Freund kehrt zurück."
+
+msgid "WALK_BYE"
+msgstr "Dein Freund verabschiedet sich."
+
+msgid "WALK_NEST"
+msgstr "Dein Freund zeigt dir ein neues Nest. Scanne es!"
+
+msgid "WALK_BERRIES"
+msgstr "Dein Freund hat reife Beeren entdeckt."
+
+msgid "WALK_INVITE"
+msgstr "Zusammen losziehen"
+
+msgid "WALK_BACK"
+msgstr "Zurück zum Nest schicken"
+
+msgid "WALK_NEED"
+msgstr "Benötigt Offenheit"
+
+msgid "ROUTE_PIN"
+msgstr "Ziel setzen"
+
+msgid "ROUTE_UNPIN"
+msgstr "Ziel lösen"
+
+msgid "ROUTE_READY"
+msgstr "Bereit"
+
+msgid "ROUTE_TOTAL"
+msgstr "Pfad · {cost} Punkte"
+
+msgid "ROUTE_EXPLAIN"
+msgstr "Zeigt den nächsten Schritt bis zum erneuten Laden. Du kaufst jedes Talent selbst."
+
+msgid "ROUTE_BANNER"
+msgstr "Ziel  ·  {goal}      Nächster Schritt  ·  {next}      Noch nötig  ·  {amount}"
+
+msgid "WALK_COUNTER_BONUS"
+msgstr "Konter · +35 %"
+
+msgid "WALK_KEYS"
+msgstr "Umschalt + H"
+
+msgid "ROUTE_AFFORD"
+msgstr "Deine Punkte reichen für den ganzen Pfad."
+
+msgid "ROUTE_EXAMPLE"
+msgstr "Zum Beispiel · {actions}"
+
+msgid "ROUTE_SPECIES"
+msgstr "neue Art"
+
+msgid "ROUTE_HELP"
+msgstr "helfen"
+
+msgid "ROUTE_NEST"
+msgstr "neues Nest"
+
+msgid "ROUTE_FRIEND"
+msgstr "neue Freundschaft"
+
+msgid "ROUTE_WIN"
+msgstr "Sieg"

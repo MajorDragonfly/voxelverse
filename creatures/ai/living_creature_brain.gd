@@ -26,12 +26,35 @@ var _approachable := false
 var _scan_time := 0.0
 var _scan_center := 0.0
 var _pace := 1.0
+var walk: RefCounted
+
+func can_join_walk() -> bool:
+	return not is_dead and GameState.current_phase == 0 and not _recovering and not _returning \
+		and _threat_timer <= 0.0 and _memory <= 0.0 and _bite_target == null \
+		and _intent in ["rest", "wander", "watch", "herd", "social"] and get_health_ratio() > 0.30
+
+func outside_walk_range(point: Vector3) -> bool:
+	return _anchor_ready and _flat_distance(point, _anchor) > territory_radius + (0.0 if ecological_role == "predator" else 6.0)
+
+func begin_walk(outing: RefCounted) -> void:
+	walk = outing
+	_sense_remaining = 0.0
+	_steer_remaining = 0.0
+
+func leave_walk() -> void:
+	if _anchor_ready and _flat_distance(global_position, _anchor) > 2.5:
+		_begin_return()
+	_steer_remaining = 0.0
+
+func play_available() -> bool:
+	return walk == null and super.play_available()
 
 func _ready() -> void:
 	super._ready()
 	get_node("/root/SaveGameService").game_loaded.connect(_reset_vigilance)
 
 func _reset_vigilance(_path: String) -> void:
+	if walk != null: walk.finish()
 	_noticed_visitor = false
 	_watch_left = 0.0
 	_watch_quiet = 0.0
@@ -112,7 +135,10 @@ func _update_attention(dt: float) -> void:
 		_visual_root.rotation.y = lerp_angle(yaw, sweep, 1.0 - exp(-7.0 * dt))
 		return
 	_scan_time = 0.0
-	if _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
+	if walk != null and can_join_walk():
+		var interest: Node3D = walk.looking_at()
+		if is_instance_valid(interest): _turn_toward(interest.global_position, 4.2, dt)
+	elif _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
 		var point := _goal if _intent == "watch" else _last_seen
 		_turn_toward(point, 5.2 if _intent == "watch" else 7.0, dt)
 	elif ai_state == "rest" and _noticed_visitor and is_instance_valid(_player):
@@ -130,7 +156,8 @@ func _movement_speed(delta: float) -> float:
 			"wander": target = 0.78
 			"flee": target = 1.0 + 0.26 * smoothstep(0.4, 1.8, _memory)
 			"hunt", "chase": target = 1.18
-	_pace = move_toward(_pace, target, delta * 2.2)
+	if walk != null and can_join_walk(): target = walk.pace
+	_pace = move_toward(_pace, target, delta * (3.8 if walk != null else 2.2))
 	return _move_speed * _pace
 
 func _sense() -> void:
@@ -288,6 +315,9 @@ func _cancel_bite() -> void:
 func _desired_heading() -> Vector3:
 	# Plant feet while preparing the bite; stepping away cancels it.
 	if _bite_target != null: return Vector3.ZERO
+	# Never override hunger, thirst, a predator response or the home leash.
+	# The normal separation, floor and obstacle tests still steer this heading.
+	if walk != null and can_join_walk(): return walk.heading()
 	return super._desired_heading()
 
 func _call_nest(attacker: Node3D) -> void:

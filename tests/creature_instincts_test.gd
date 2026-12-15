@@ -153,15 +153,26 @@ func _defend() -> void:
 	player.receive_wildlife_bite(2.0, wildlife)
 	_expect(taken > 0.0 and absf(after-player.current_health-taken*0.9) < 0.001, "Wildlife bite resistance incorrect")
 	_expect(is_equal_approx(behavior.damage_factor(wildlife), 1.35) and behavior.damage_factor(player) == 1.0, "Counter applied to wrong creature")
+	_expect(behavior.attack_windows(wildlife) == {"counter": 1.0} and behavior.attack_windows(player).is_empty(), "Counter indicator did not follow its actual attacker")
+	paused = true
+	behavior._process(2.0)
+	paused = false
+	_expect(behavior.attack_windows(wildlife) == {"counter": 1.0}, "Pause drained attack window")
+	behavior._process(1.5)
+	_expect(is_equal_approx(behavior.attack_windows(wildlife).counter, 0.5), "Counter display and remaining duration diverged")
 	behavior.stamina = 18.0
 	player._bite_cooldown_timer = 0.0
 	var hp: float = wildlife.current_health
 	var base: float = player.get_bite_damage()
 	_expect(player.perform_bite_on_target(wildlife) and is_equal_approx(hp-wildlife.current_health, base*1.35), "Counter failed in actual bite")
 	_expect(behavior.damage_factor(wildlife) == 1.0 and behavior.stamina == 6.0, "Counter was reusable")
+	_expect(behavior.attack_windows(wildlife) == {"combo": 1.0}, "First bite did not replace counter with follow-up")
+	behavior.struck_by(wildlife)
+	_expect(behavior.attack_windows(wildlife).size() == 2, "Overlapping windows suppressed each other")
 	_expect(not behavior.spend_bite(player), "Wrong animal received combo discount")
 	player._bite_cooldown_timer = 0.0
 	_expect(player.perform_bite_on_target(wildlife) and behavior.stamina == 0.0, "Second bite did not cost 6")
+	_expect(behavior.attack_windows(wildlife).is_empty(), "Used attacks left an active window")
 	behavior.stamina = 6.0
 	_expect(not behavior.spend_bite(wildlife), "Third bite still discounted")
 	behavior.struck_by(wildlife)

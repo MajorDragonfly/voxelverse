@@ -1876,7 +1876,7 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_NAME"
 msgstr "Openness"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_APPROACH_DESCRIPTION"
-msgstr "Animals respond 15% faster when making friends. Watch their gesture and answer with F or Shift + F."
+msgstr "Animals respond 15% faster when making friends. Use Shift + H to invite a friend to explore with you."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_SUPPORT_NAME"
 msgstr "Solidarity"
@@ -9833,3 +9833,84 @@ msgstr "You need 1 more point to unlock this."
 
 msgid "INSTINCT_INHERITED"
 msgstr "Legacy · active this phase"
+
+msgid "WALK_NEAR"
+msgstr "Move closer to a friend and face them."
+
+msgid "WALK_LOCKED"
+msgstr "Learn Openness in the development book first."
+
+msgid "WALK_BUSY"
+msgstr "Your friend needs some time alone."
+
+msgid "WALK_HELLO"
+msgstr "Your friend is coming along. Stay close to their nest."
+
+msgid "WALK_LOST"
+msgstr "You lost sight of each other."
+
+msgid "WALK_HOME"
+msgstr "This is the edge of their territory. Your friend is heading home."
+
+msgid "WALK_BYE"
+msgstr "Your friend is heading home."
+
+msgid "WALK_NEST"
+msgstr "Your friend spotted a new nest. Scan it!"
+
+msgid "WALK_BERRIES"
+msgstr "Your friend found ripe berries."
+
+msgid "WALK_INVITE"
+msgstr "Explore together"
+
+msgid "WALK_BACK"
+msgstr "Send friend home"
+
+msgid "WALK_NEED"
+msgstr "Openness needed"
+
+msgid "ROUTE_PIN"
+msgstr "Set goal"
+
+msgid "ROUTE_UNPIN"
+msgstr "Clear goal"
+
+msgid "ROUTE_READY"
+msgstr "Ready"
+
+msgid "ROUTE_TOTAL"
+msgstr "Path · {cost} points"
+
+msgid "ROUTE_EXPLAIN"
+msgstr "Show the next step until you reload. Choose each purchase yourself."
+
+msgid "ROUTE_BANNER"
+msgstr "Goal  ·  {goal}      Next step  ·  {next}      Still needed  ·  {amount}"
+
+msgid "WALK_COUNTER_BONUS"
+msgstr "Counter · +35%"
+
+msgid "WALK_KEYS"
+msgstr "Shift + H"
+
+msgid "ROUTE_AFFORD"
+msgstr "You can afford the entire path."
+
+msgid "ROUTE_EXAMPLE"
+msgstr "For example · {actions}"
+
+msgid "ROUTE_SPECIES"
+msgstr "new species"
+
+msgid "ROUTE_HELP"
+msgstr "help"
+
+msgid "ROUTE_NEST"
+msgstr "new nest"
+
+msgid "ROUTE_FRIEND"
+msgstr "new friendship"
+
+msgid "ROUTE_WIN"
+msgstr "win"

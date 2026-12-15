@@ -33,6 +33,7 @@ var nodes := {}
 var selected := ""
 var balance := {}
 var route := {}
+var goal := {}
 var factor := 1.0
 var _panel := Trim.frame("map", 12)
 
@@ -66,7 +67,8 @@ func set_scale_factor(value: float) -> void:
 	custom_minimum_size = Vector2(0, roundf(391 * value))
 	_arrange()
 
-func update_tree(data: Dictionary, wallet: Dictionary, choice: String) -> void:
+func update_tree(data: Dictionary, wallet: Dictionary, choice: String, pinned: Dictionary = {}) -> void:
+	goal = pinned
 	nodes = data.duplicate()
 	balance = wallet.available
 	selected = choice
@@ -146,8 +148,16 @@ func _node(id: String, b: Button) -> void:
 	elif picked or ready_now: fill = INK.lerp(tint, 0.20)
 	_bezel(b, c, 22, rim, fill)
 	var side := roundf(32 * factor)
-	var bright: bool = d.purchased or ready_now or picked or highlight
+	var bright: bool = d.purchased or ready_now or picked or highlight or goal.get("id","") == id
 	b.draw_texture_rect(Plates.talent(id), Rect2(c - Vector2.ONE * side * 0.5, Vector2.ONE * side), false, Color.WHITE if bright else Color("a6b0bd"))
+	if goal.get("id", "") == id:
+		# Keep the pin distinct from the learned check and point price.
+		var pin := c + Vector2(-18,-16)*factor
+		b.draw_circle(pin, 12*factor, INK)
+		var star := PackedVector2Array()
+		for i in 10:
+			star.append(pin + Vector2.UP.rotated(i*PI/5.0) * (10.0 if i%2 == 0 else 4.7) * factor)
+		b.draw_colored_polygon(star, GOLD)
 	var badge := c + Vector2(20, 17) * factor
 	b.draw_circle(badge, 11 * factor, INK)
 	b.draw_circle(badge, 9 * factor, tint if d.purchased or ready_now else Color("3c5664"))
@@ -182,8 +192,9 @@ func _draw() -> void:
 		var tint: Color = TINT[d.track]
 		var start := center if d.requires.is_empty() else _at(d.requires[0])
 		var end := _at(id)
-		var active: bool = route.has(id) or d.purchased
-		var color := GOLD if route.has(id) else tint if d.purchased else Color("547185")
+		var tracked: bool = id in goal.get("path", [])
+		var active: bool = route.has(id) or d.purchased or tracked
+		var color := GOLD if tracked or (goal.is_empty() and route.has(id)) else tint if d.purchased or route.has(id) else Color("547185")
 		draw_line(start, end, INK, 7*factor, true)
 		draw_line(start, end, color, (3 if active else 2)*factor, true)
 		var tip := start.lerp(end, 0.55)

@@ -3,6 +3,7 @@ extends Node
 const Plates = preload("res://ui/design/voxel_plates.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const SkillTree = preload("res://ui/behavior_skill_tree.gd")
+const TalentNames = preload("res://ui/skills_presentation.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const GameSymbols = preload("res://ui/design/game_symbols.gd")
@@ -20,6 +21,7 @@ var _shortcut_buttons: Dictionary = {}
 var _skill_tree: CanvasLayer
 var _discovery_journal: CanvasLayer
 var _notification_receipt: Dictionary = {}
+var _goal: Button
 
 
 func _ready() -> void:
@@ -120,6 +122,17 @@ func _install() -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(entry[2])
 		shortcuts.add_child(button)
+	_goal = Style.button("")
+	_goal.name = "NextTalent"
+	_goal.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_goal.expand_icon = true
+	_goal.clip_text = true
+	_goal.add_theme_constant_override("icon_max_width", 24)
+	Layout.action(_goal, 36, 13)
+	_goal.pressed.connect(_skill_tree.open_panel)
+	_goal.hide()
+	column.add_child(_goal)
+	_skill_tree.goal_changed.connect(_refresh_goal)
 	get_node("/root/DisplaySettings").input_preferences.bindings_changed.connect(_refresh_summary)
 	get_node("/root/LocaleManager").language_changed.connect(func(_locale: String) -> void:
 		_refresh_summary()
@@ -140,6 +153,7 @@ func _install() -> void:
 
 
 func _refresh_summary() -> void:
+	_refresh_goal()
 	for key: String in _shortcut_buttons: _shortcut_buttons[key].text = Keys.hint(key)
 	if _progress_label == null:
 		return
@@ -155,6 +169,19 @@ func _refresh_summary() -> void:
 		"social": wallet.available.social, "aggression": wallet.available.aggression, "exploration": wallet.available.exploration})
 	for key: String in _shortcut_buttons:
 		_shortcut_buttons[key].tooltip_text = _progress_label.text
+
+
+func _refresh_goal() -> void:
+	if not is_instance_valid(_goal): return
+	var plan: Dictionary = _skill_tree.goal
+	_goal.visible = not plan.is_empty() and get_node("/root/GameState").current_phase == 0
+	if not _goal.visible: return
+	var step := TalentNames.node_text(plan.next, "name")
+	_goal.icon = Plates.talent(plan.next)
+	_goal.text = step + "   " + (Text.text("ROUTE_READY") if plan.ready else "%d / %d" % [plan.available, plan.next_cost])
+	_goal.tooltip_text = Text.format_text("ROUTE_BANNER", {"goal": TalentNames.node_text(plan.id, "name"),
+		"next": step, "amount": plan.missing})
+	preload("res://ui/design/voxel_trim.gd").button(_goal, "jade" if plan.ready else "pine", 6, 4)
 
 
 

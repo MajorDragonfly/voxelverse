@@ -1,5 +1,11 @@
 extends CanvasLayer
 
+signal goal_changed
+const Route = preload("res://ui/instinct_route.gd")
+var goal: Dictionary = {}
+var _pin: Button
+var _example: Label
+
 const Trim = preload("res://ui/design/voxel_trim.gd")
 const Plates = preload("res://ui/design/voxel_plates.gd")
 const Keys = preload("res://core/input_preferences.gd")
@@ -84,7 +90,10 @@ func _ready() -> void:
 	progression.region_discovered.connect(func(_key: String) -> void: _refresh_journal())
 	progression.part_unlocked.connect(func(_id: String, _reason: String) -> void: _refresh_journal())
 	get_node("/root/GameState").phase_changed.connect(func(_phase: int) -> void: refresh())
-	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: refresh(); _refresh_journal())
+	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void:
+		_set_goal({})
+		refresh()
+		_refresh_journal())
 	get_node("/root/DisplaySettings").input_preferences.bindings_changed.connect(func() -> void: _refresh_static(_panel))
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -102,6 +111,8 @@ func open_panel() -> bool:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	visible = true
 	_clear_message()
+	if not goal.is_empty():
+		_phase_selection[0] = goal.next
 	_select_phase(clampi(int(get_node("/root/GameState").current_phase), 0, PHASES.size() - 1))
 	_layout()
 	_refresh_journal()
@@ -343,7 +354,15 @@ func _build() -> void:
 	GameSymbols.apply(_purchase, "research")
 	_purchase.pressed.connect(_buy_selected)
 	Trim.button(_purchase, "jade")
-	_details.add_child(_purchase)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	_details.add_child(actions)
+	_purchase.size_flags_stretch_ratio = 1.65
+	actions.add_child(_purchase)
+	_pin = _button("")
+	_pin.name = "PinTalent"
+	_pin.pressed.connect(_toggle_goal)
+	actions.add_child(_pin)
 	_previous_node = _button("")
 	_previous_node.pressed.connect(_show_parent)
 	Trim.button(_previous_node, "ink")
@@ -352,6 +371,8 @@ func _build() -> void:
 	_gain.add_child(_label("SKILLS_INCOME", 11, Trim.OXIDE))
 	_gain_label = _label("", 14, Trim.INK)
 	_gain.add_child(_gain_label)
+	_example = _label("", 13, Trim.SEA)
+	_gain.add_child(_example)
 	_account = _label("", 12, Trim.SEA)
 	_gain.add_child(_account)
 	_save_hint = _label("SKILLS_SAVE_HINT", 11, Trim.INK)
@@ -495,8 +516,14 @@ func refresh(refresh_development: bool = true) -> void:
 		_cards[id]["status"].add_theme_color_override("font_color", color if status["ok"] or definition["purchased"] else Style.MUTED)
 		_cards[id]["container"].queue_redraw()
 		Trim.button(_cards[id]["button"], "jade" if id == _selected else "pine" if definition["purchased"] else "ink", 12, 10)
+	if get_node("/root/GameState").current_phase != 0:
+		_set_goal({})
 	if _view_phase == 0:
-		_instincts.update_tree(_nodes, wallet, _selected)
+		if not goal.is_empty(): _set_goal(Route.plan(_nodes, wallet, goal.id))
+		if not goal.is_empty():
+			_era_hint.text = Text.format_text("ROUTE_BANNER", {"goal": Presentation.node_text(goal.id,"name"),
+				"next": Presentation.node_text(goal.next,"name"), "amount": goal.missing})
+		_instincts.update_tree(_nodes, wallet, _selected, goal)
 	_update_details()
 	_refresh_phase_preview()
 	_era_panel.visible = _view_phase > 0
@@ -517,10 +544,24 @@ func _select(id: String) -> void:
 		_scroll.ensure_control_visible.call_deferred(_details.get_parent())
 
 
+func _set_goal(value: Dictionary) -> void:
+	if goal == value: return
+	goal = value
+	goal_changed.emit()
+
+
+func _toggle_goal() -> void:
+	if not visible or _view_phase != 0 or not _pin.visible or get_node("/root/GameState").current_phase != 0: return
+	var wallet: Dictionary = get_node("/root/ProgressionService").get_behavior_wallet(0)
+	_set_goal({} if goal.get("id","") == _selected else Route.plan(_nodes, wallet, _selected))
+	refresh(false)
+
+
 func _show_parent() -> void:
-	var parents: Array = _nodes.get(_selected, {}).get("requires", [])
-	if parents.is_empty(): return
-	_select(str(parents[0]))
+	var wallet: Dictionary = get_node("/root/ProgressionService").get_behavior_wallet(0)
+	var plan := Route.plan(_nodes, wallet, _selected)
+	if plan.is_empty() or plan.next == _selected: return
+	_select(plan.next)
 	_cards[_selected].button.grab_focus()
 
 
@@ -541,8 +582,22 @@ func _creature_details(d: Dictionary, phase: int) -> void:
 	if _effect.visible and phase == 0:
 		_effect.text = Text.text("SKILLS_LEGACY_CAPTION")
 	_previous_node.visible = d.purchase_status.get("reason", "") == "prerequisite_missing"
+	var plan := Route.plan(_nodes, wallet, _selected)
+	_pin.visible = phase == 0 and not plan.is_empty()
+	_example.visible = _selected in goal.get("path", [])
+	if _example.visible: _example.text = Route.example(goal.track, goal.missing)
+	if _pin.visible:
+		var pinned: bool = goal.get("id", "") == _selected
+		_pin.text = Text.text("ROUTE_UNPIN" if pinned else "ROUTE_PIN")
+		_pin.tooltip_text = Text.text("ROUTE_EXPLAIN")
+		Trim.button(_pin, "jade" if pinned else "sun", 8, 8)
 	if _previous_node.visible:
-		_previous_node.text = Text.format_text("INSTINCT_TO_NODE", {"name": Presentation.node_text(d.requires[0], "name")})
+		var steps: PackedStringArray = []
+		for step: String in plan.path: steps.append(Presentation.node_text(step, "name"))
+		_requirements.text = "  →  ".join(steps)
+		_previous_node.text = Text.format_text("INSTINCT_TO_NODE", {"name": Presentation.node_text(plan.next, "name")})
+		_purchase.text = Text.format_text("ROUTE_TOTAL", {"cost": plan.cost})
+		return
 	if not d.purchased:
 		_purchase.text = Text.format_text("INSTINCT_UPGRADE", {"cost": d.cost})
 		var missing: int = d.cost - int(wallet.available[track])
@@ -551,6 +606,7 @@ func _creature_details(d: Dictionary, phase: int) -> void:
 
 
 func _update_details() -> void:
+	if _view_phase != 0: _pin.hide()
 	_previous_node.hide()
 	_effect.show()
 	_branch_title.text = Text.text("SKILLS_DETAIL")

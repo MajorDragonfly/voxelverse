@@ -40,20 +40,8 @@ func advance(enabled: bool, delta: float) -> void:
 	if visible: queue_redraw()
 
 func _pick(group: String, progression: Node) -> void:
-	var nearest: float = RANGE[group] * RANGE[group]
-	var state := get_node("/root/GameState")
-	var body_id := str(state.get_current_body_record().get("id", ""))
-	for candidate: Node in get_tree().get_nodes_in_group(group):
-		if not candidate is Node3D or candidate.is_queued_for_deletion() or not candidate.is_visible_in_tree(): continue
-		var distance := player.global_position.distance_squared_to(candidate.global_position)
-		if distance > nearest or candidate.get_world_3d() != player.get_world_3d(): continue
-		if group == "wildlife_nest":
-			var id := str(candidate.colony.get("id", ""))
-			if id.is_empty() or progression.has_nest_scan(id, body_id, state.get_world_seed()): continue
-		elif not candidate.has_method("has_food_available") or not candidate.has_food_available():
-			continue
-		nearest = distance
-		targets[group] = candidate
+	var target := preload("res://core/discovery/nearby_trail.gd").nearest(player, group, progression, RANGE[group])
+	if target != null: targets[group] = target
 
 func _draw() -> void:
 	var camera := get_viewport().get_camera_3d()

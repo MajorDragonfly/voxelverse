@@ -3,6 +3,7 @@ extends Control
 ## event, even with muted audio. The note shape distinguishes the two calls.
 const INK := Color("102035")
 const DURATION := 0.79
+const Plates = preload("res://ui/design/voxel_plates.gd")
 var _notes: Array[Dictionary] = []
 
 func _ready() -> void:
@@ -18,11 +19,15 @@ func call_at(source: Node3D, high: bool) -> void:
 	show()
 	queue_redraw()
 
+func find_at(source: Node3D, icon: String) -> void:
+	call_at(source, true)
+	_notes.back()["icon"] = icon
+
 func advance(seconds: float) -> void:
 	if _notes.is_empty(): return
 	for i in range(_notes.size()-1, -1, -1):
 		_notes[i].elapsed += seconds
-		if _notes[i].elapsed >= DURATION or not is_instance_valid(_notes[i].actor.get_ref()):
+		if _notes[i].elapsed >= (2.6 if _notes[i].has("icon") else DURATION) or not is_instance_valid(_notes[i].actor.get_ref()):
 			_notes.remove_at(i)
 	visible = not _notes.is_empty()
 	queue_redraw()
@@ -41,6 +46,15 @@ func _draw() -> void:
 		var point: Vector3 = animal.global_position + animal.up_direction * 1.65
 		if camera.is_position_behind(point): continue
 		var pos := local * camera.unproject_position(point)
+		if note.has("icon"):
+			var age: float = note.elapsed / 2.6
+			var opacity := 1.0 - smoothstep(0.74, 1.0, age)
+			var ring := Color("ffce79") if note.icon == "trail" else Color("ff8c76")
+			pos.y -= 24.0 + 25.0 * smoothstep(0.0, 0.17, age) + sin(age * TAU * 2.0) * 4.0
+			draw_circle(pos, 24.0, Color(INK, 0.93 * opacity))
+			draw_arc(pos, 23.0, 0, TAU, 28, Color(ring, opacity), 2.5, true)
+			draw_texture_rect(Plates.icon(note.icon), Rect2(pos-Vector2(17,17),Vector2(34,34)), false, Color(1,1,1,opacity))
+			continue
 		var t: float = note.elapsed / DURATION
 		var lift := (1.0 - pow(1.0 - t, 2)) * (49.0 if note.high else 27.0)
 		var side := 1.0 if note.high else -1.0
