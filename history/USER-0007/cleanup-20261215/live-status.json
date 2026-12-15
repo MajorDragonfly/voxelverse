@@ -1,0 +1,523 @@
+{
+  "at": "2026-12-15T11:06:10.628Z",
+  "commit": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+  "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
+  "parents": [
+    "82f822eddcb107b804e42009c8476f9609099241",
+    "b51f77927490240e6daf294c1b4185bbfac1c4cb"
+  ],
+  "base": "82f822eddcb107b804e42009c8476f9609099241",
+  "pr": 340,
+  "head": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+  "ci": {
+    "at": "2026-12-15T11:04:44.444Z",
+    "base": "82f822eddcb107b804e42009c8476f9609099241",
+    "head": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+    "pr": 340,
+    "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
+    "preview": "4ea294ef754a836d95d8f359eee72f5204733a68",
+    "results": {
+      "sources": [
+        {
+          "job": 152449162913,
+          "count": 41,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162804,
+          "count": 42,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162792,
+          "count": 41,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162788,
+          "count": 42,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162765,
+          "count": 41,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162717,
+          "count": 42,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162702,
+          "count": 42,
+          "pass": true,
+          "integrity": true
+        },
+        {
+          "job": 152449162673,
+          "count": 39,
+          "pass": true,
+          "integrity": true
+        }
+      ],
+      "total": 330,
+      "unique": 330,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "windows": 41,
+    "linux": 41,
+    "runtime": 23,
+    "checks": [
+      {
+        "n": "Desktop export gate",
+        "id": 152475163806,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657520/job/152475163806"
+      },
+      {
+        "n": "Godot validation gate",
+        "id": 152470001107,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152470001107"
+      },
+      {
+        "n": "Environment render gate",
+        "id": 152457296336,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152457296336"
+      },
+      {
+        "n": "source (1, building_workshop_test, equipment_workbench_world_test, local_path_world_test, navigat...",
+        "id": 152449162913,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162913"
+      },
+      {
+        "n": "source (5, cultivated_field_test, int30_world_map_campaign_test, modern_energy_test, r32_10_state...",
+        "id": 152449162804,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162804"
+      },
+      {
+        "n": "source (2, creature_expedition_world_test, field_plow_test, medieval_housing_technology_test, nav...",
+        "id": 152449162792,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162792"
+      },
+      {
+        "n": "source (4, creature_walk_test, flint_tool_test, medieval_storage_technology_test, r32_07_scenery_...",
+        "id": 152449162788,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162788"
+      },
+      {
+        "n": "source (7, epoch_research_test, local_path_geometry_test, modern_industry_ore_test, r32_13_book_t...",
+        "id": 152449162765,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162765"
+      },
+      {
+        "n": "source (3, creature_instincts_test, field_plow_world_test, medieval_phase_handoff_test, neighbor_...",
+        "id": 152449162717,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162717"
+      },
+      {
+        "n": "source (6, cultivated_field_world_test, int30_world_map_model_test, modern_industry_metal_tool_te...",
+        "id": 152449162702,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162702"
+      },
+      {
+        "n": "source (0, background_save_test, equipment_workbench_test, local_path_model_test, modern_industry...",
+        "id": 152449162673,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162673"
+      },
+      {
+        "n": "runtime",
+        "id": 152449162217,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152449162217"
+      },
+      {
+        "n": "export (ubuntu-latest, linux, Godot_v4.6.3-stable_linux.x86_64, 60)",
+        "id": 152448901254,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657520/job/152448901254"
+      },
+      {
+        "n": "export (windows-latest, windows, Godot_v4.6.3-stable_win64_console.exe, 60)",
+        "id": 152448901225,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657520/job/152448901225"
+      },
+      {
+        "n": "capture (forward_plus, resources)",
+        "id": 152448816282,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816282"
+      },
+      {
+        "n": "capture (gl_compatibility, environment)",
+        "id": 152448816134,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816134"
+      },
+      {
+        "n": "capture (gl_compatibility, resources)",
+        "id": 152448816105,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816105"
+      },
+      {
+        "n": "capture (forward_plus, spherical_campaign)",
+        "id": 152448816090,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816090"
+      },
+      {
+        "n": "capture (forward_plus, planets)",
+        "id": 152448816073,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816073"
+      },
+      {
+        "n": "capture (gl_compatibility, spherical_campaign)",
+        "id": 152448816062,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816062"
+      },
+      {
+        "n": "capture (gl_compatibility, planets)",
+        "id": 152448816049,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816049"
+      },
+      {
+        "n": "capture (forward_plus, environment)",
+        "id": 152448816045,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448816045"
+      },
+      {
+        "n": "contracts",
+        "id": 152448711001,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657541/job/152448711001"
+      },
+      {
+        "n": "plan",
+        "id": 152448703777,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657520/job/152448703777"
+      },
+      {
+        "n": "plan",
+        "id": 152448702126,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657573/job/152448702126"
+      },
+      {
+        "n": "diversity",
+        "id": 152448477803,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657515/job/152448477803"
+      },
+      {
+        "n": "assembly",
+        "id": 152448476413,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657572/job/152448476413"
+      },
+      {
+        "n": "Project dashboard gate",
+        "id": 152448476102,
+        "s": "completed",
+        "c": "success",
+        "a": 15368,
+        "sha": "b51f77927490240e6daf294c1b4185bbfac1c4cb",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49517657534/job/152448476102"
+      }
+    ],
+    "runs": [
+      {
+        "name": "Project dashboard",
+        "id": 49517657534,
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "Modular assembly validation",
+        "id": 49517657572,
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "Planet diversity V9",
+        "id": 49517657515,
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "Environment render validation",
+        "id": 49517657573,
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "Godot validation",
+        "id": 49517657541,
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "Desktop export validation",
+        "id": 49517657520,
+        "conclusion": "success",
+        "status": "completed"
+      }
+    ],
+    "threads": 0
+  },
+  "links": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/340/checks",
+    "https://github.com/MajorDragonfly/voxelverse/commit/d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+    "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-5699656572",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390260",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390131",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390088",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390072",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525389907",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525389778"
+  ],
+  "verified_main": true,
+  "runtime_changed": false,
+  "github": {
+    "pr_heads": [
+      [
+        259,
+        true
+      ],
+      [
+        246,
+        true
+      ],
+      [
+        189,
+        true
+      ]
+    ],
+    "issues": [
+      [
+        203,
+        8,
+        "open"
+      ],
+      [
+        179,
+        3,
+        "open"
+      ],
+      [
+        170,
+        3,
+        "open"
+      ],
+      [
+        167,
+        4,
+        "open"
+      ],
+      [
+        166,
+        16,
+        "open"
+      ],
+      [
+        137,
+        0,
+        "open"
+      ]
+    ],
+    "at": "2026-12-15T11:05:44.707Z",
+    "summary_updated": "2026-12-15T11:05:28Z",
+    "head": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+    "checks": [
+      [
+        "Project live status",
+        49525457188,
+        "workflow_run",
+        "success"
+      ],
+      [
+        "Project live status",
+        49525436360,
+        "workflow_run",
+        "success"
+      ],
+      [
+        "Desktop export validation",
+        49525390260,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Project dashboard",
+        49525390131,
+        "push",
+        "success"
+      ],
+      [
+        "Godot validation",
+        49525390088,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Planet diversity V9",
+        49525390072,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Environment render validation",
+        49525389907,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Modular assembly validation",
+        49525389778,
+        "push",
+        "success"
+      ]
+    ]
+  },
+  "live_refresh": [
+    [
+      "Project live status",
+      49525457188,
+      "workflow_run",
+      "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+      "success"
+    ],
+    [
+      "Project live status",
+      49525436360,
+      "workflow_run",
+      "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+      "success"
+    ]
+  ],
+  "source_files": 3667,
+  "bytes": 99853192,
+  "original_files": 10259,
+  "original_bytes": 923574793,
+  "live_prs_verified": true,
+  "review_history": "f9ca19922a95cc0fc28a5d4782d946f1e01669fd",
+  "first_head": "05290b9c47cdeef9e01826eb4ed60cd23dd6fac2",
+  "initial_failed_jobs": [
+    152439278751,
+    152441920741
+  ],
+  "branches": {
+    "initial": 356,
+    "final": 358,
+    "added": [
+      "integration/projektpflege-20261215",
+      "fix/projektstatus-20261215"
+    ],
+    "deleted": 0
+  },
+  "next_step": "Lauf auf main abschließend prüfen, danach USER-0007 mit dem bereits festgelegten M8-Nachweis fortsetzen."
+}
