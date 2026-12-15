@@ -1,0 +1,195 @@
+{
+  "completed": "2026-12-15T11:44:45.755Z",
+  "head": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+  "tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
+  "checkpoint": "Projektpflege über #339 und #340 abgeschlossen. main d4b171cc, Baum eb8d0493, alle sechs nachgelagerten Prüfläufe samt vier Pflichtprüfungen erfolgreich. 6.593 Altdateien archiviert. 20 ersetzte Einzelvorgänge nach #166 und #203 überführt. 6 Issues und 3 geschützte PRs offen, automatische Anzeige bestätigt. Referenz-PC noch ausstehend. Remote-Branches unverändert erhalten, Vorschau für 90 Kandidaten ohne Löschung.",
+  "main_verification": {
+    "at": "2026-12-15T11:44:20.272Z",
+    "live_updated": "2026-12-15T11:44:08Z",
+    "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+    "gates": [
+      {
+        "job": 152498984767,
+        "name": "Desktop export gate",
+        "result": "success",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390260/job/152498984767"
+      },
+      {
+        "job": 152491489543,
+        "name": "Godot validation gate",
+        "result": "success",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390088/job/152491489543"
+      },
+      {
+        "job": 152484796207,
+        "name": "Environment render gate",
+        "result": "success",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525389907/job/152484796207"
+      },
+      {
+        "job": 152475487161,
+        "name": "Project dashboard gate",
+        "result": "success",
+        "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390131/job/152475487161"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "name": "Desktop export validation",
+      "id": 49525390260,
+      "s": "completed",
+      "c": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390260"
+    },
+    {
+      "name": "Project dashboard",
+      "id": 49525390131,
+      "s": "completed",
+      "c": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390131"
+    },
+    {
+      "name": "Godot validation",
+      "id": 49525390088,
+      "s": "completed",
+      "c": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390088"
+    },
+    {
+      "name": "Planet diversity V9",
+      "id": 49525390072,
+      "s": "completed",
+      "c": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525390072"
+    },
+    {
+      "name": "Environment render validation",
+      "id": 49525389907,
+      "s": "completed",
+      "c": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525389907"
+    },
+    {
+      "name": "Modular assembly validation",
+      "id": 49525389778,
+      "s": "completed",
+      "c": "success",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49525389778"
+    }
+  ],
+  "work": {
+    "pr_heads": [
+      [
+        259,
+        true
+      ],
+      [
+        246,
+        true
+      ],
+      [
+        189,
+        true
+      ]
+    ],
+    "issues": [
+      [
+        203,
+        8,
+        "open"
+      ],
+      [
+        179,
+        3,
+        "open"
+      ],
+      [
+        170,
+        3,
+        "open"
+      ],
+      [
+        167,
+        4,
+        "open"
+      ],
+      [
+        166,
+        16,
+        "open"
+      ],
+      [
+        137,
+        0,
+        "open"
+      ]
+    ],
+    "at": "2026-12-15T11:05:44.707Z",
+    "summary_updated": "2026-12-15T11:05:28Z",
+    "head": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+    "checks": [
+      [
+        "Project live status",
+        49525457188,
+        "workflow_run",
+        "success"
+      ],
+      [
+        "Project live status",
+        49525436360,
+        "workflow_run",
+        "success"
+      ],
+      [
+        "Desktop export validation",
+        49525390260,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Project dashboard",
+        49525390131,
+        "push",
+        "success"
+      ],
+      [
+        "Godot validation",
+        49525390088,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Planet diversity V9",
+        49525390072,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Environment render validation",
+        49525389907,
+        "push",
+        "in_progress"
+      ],
+      [
+        "Modular assembly validation",
+        49525389778,
+        "push",
+        "success"
+      ]
+    ]
+  },
+  "stage_history": {
+    "archive": "f9ca19922a95cc0fc28a5d4782d946f1e01669fd",
+    "issues": "4ad363c5cc59bd5e88e4015b139128f5a5535d8d",
+    "update": "8a103825e6ecf591f371ae4c9057c9e80c1e185b"
+  },
+  "remote_branches_deleted": 0,
+  "optional_preview_count": 90,
+  "old_protected": [
+    189,
+    246,
+    259
+  ],
+  "next_step": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen."
+}

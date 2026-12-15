@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 656,
+  "revision": 657,
   "paused": false,
-  "intake_since_utc": "2026-12-15T10:07:30.521Z",
+  "intake_since_utc": "2026-12-15T11:44:20.272Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,21 +33,22 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "main",
-      "basis_sha": "82f822eddcb107b804e42009c8476f9609099241",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "head_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "pr": null,
-      "checkpoint": "PR #340 auf main d4b171cc samt geprüftem Tree eb8d0493 bestätigt. 28 erfolgreiche Checks, 330 verschiedene Quelltests, 23 Runtime-Fälle und je 41 Windows-/Linux-Exportfälle. Beide Folgeauslösungen für #137 erfolgreich. Sechs offene Issues und drei geschützte PRs bestätigt. Separaten automatischen main-Lauf beobachten.",
+      "checkpoint": "Projektpflege über #339 und #340 abgeschlossen. main d4b171cc, Baum eb8d0493, alle sechs nachgelagerten Prüfläufe samt vier Pflichtprüfungen erfolgreich. 6.593 Altdateien archiviert. 20 ersetzte Einzelvorgänge nach #166 und #203 überführt. 6 Issues und 3 geschützte PRs offen, automatische Anzeige bestätigt. Referenz-PC noch ausstehend. Remote-Branches unverändert erhalten, Vorschau für 90 Kandidaten ohne Löschung.",
       "blocker": null,
-      "updated_at": "2026-12-15T11:06:10.628Z",
+      "updated_at": "2026-12-15T11:44:45.755Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M7–M8 / Bauwerkstatt und Epochenpfad",
-      "stage_goal": "Automatische PR-Anzeige in #137 aktuell halten.",
+      "stage_goal": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/pull/339/checks",
         "https://github.com/MajorDragonfly/voxelverse/pull/340/checks",
         "https://github.com/MajorDragonfly/voxelverse/commit/d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
         "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-5699656572",
@@ -1895,7 +1896,7 @@
           "next": "Ausführungsdienst erneut prüfen, aktuellen main-Code und Zuständigkeit abgleichen, dann feste Basis/Branch sichern und die spielbare Etappe umsetzen."
         }
       ],
-      "next_step": "Lauf auf main abschließend prüfen, danach USER-0007 mit dem bereits festgelegten M8-Nachweis fortsetzen.",
+      "next_step": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
       "stage_test_case": "Im regulären Spielstand vom Stamm über Antike/Mittelalter bis Neuzeit wechseln. Spezies, Siedlungen, Bestände und laufende Lieferungen vor und nach einem Neustart abgleichen.",
       "stage_testcase": "Vergleichbare Spiel- und Nahansichten, passende Wege für begehbare Flächen und Epochen, Identität und Bewegung erhalten.",
       "common_integration": {
@@ -8493,7 +8494,7 @@
         "integrated_sha": "33d14ea0a42d06595612049634614a102e4e45a2",
         "integrated_via": 321
       },
-      "phase": "cleanup_postmerge",
+      "phase": "roadmap",
       "ci_snapshot": {
         "now": "2026-12-15T08:46:15.355Z",
         "head": "497964bd6039249e0f3110397c73bfec16e261c9",
@@ -9223,7 +9224,7 @@
           286
         ],
         "ticket_snapshot": "history/USER-0007/cleanup-20261215/issues-before.json",
-        "checkpoint": "Projektpflege vom 15.12.2026 über #339 integriert. Bestätigter main 82f822ed mit dem geprüften Baum fa075931. 6.593 historische Dateien archiviert. 20 umgesetzte Einzeltickets in zwei offenen Checklisten zusammengeführt, sechs aktive Issues bestätigt. Fünf ältere PRs ohne Merge archiviert. #189, #246 und #259 bleiben unverändert offen. Es wurden keine Remote-Branches gelöscht.",
+        "checkpoint": "Projektpflege über #339 und #340 abgeschlossen. main d4b171cc, Baum eb8d0493, alle sechs nachgelagerten Prüfläufe samt vier Pflichtprüfungen erfolgreich. 6.593 Altdateien archiviert. 20 ersetzte Einzelvorgänge nach #166 und #203 überführt. 6 Issues und 3 geschützte PRs offen, automatische Anzeige bestätigt. Referenz-PC noch ausstehend. Remote-Branches unverändert erhalten, Vorschau für 90 Kandidaten ohne Löschung.",
         "open_issues": [
           137,
           166,
@@ -9259,7 +9260,7 @@
         "source_size_after": 99853192,
         "integrated_sha": "82f822eddcb107b804e42009c8476f9609099241",
         "merged_at": "2026-12-15T10:06:55Z",
-        "completed_at": "2026-12-15T10:08:14.861Z",
+        "completed_at": "2026-12-15T11:44:45.755Z",
         "evidence_path": "history/USER-0007/cleanup-20261215/integrated.json",
         "checks_passed": 39,
         "protected_prs": [
@@ -9296,7 +9297,12 @@
           "evidence_path": "history/USER-0007/cleanup-20261215/live-status.json",
           "checks_passed": 28,
           "bot_updated": "2026-12-15T11:05:28Z"
-        }
+        },
+        "final_sha": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
+        "final_tree": "eb8d0493960aed4a60322065c00d8c79c85c47e4",
+        "final_evidence": "history/USER-0007/cleanup-20261215/final.json",
+        "main_workflows": 6,
+        "main_successes": 6
       }
     }
   ],
@@ -9348,23 +9354,23 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "cleanup-20261215-7729556413",
-    "last_handoff_at": "2026-12-15T11:06:10.628Z",
-    "updated_at": "2026-12-15T11:06:10.628Z",
+    "last_handoff_at": "2026-12-15T11:44:45.755Z",
+    "updated_at": "2026-12-15T11:44:45.755Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-15T10:07:30.521Z",
+      "started": "2026-12-15T11:44:20.272Z",
       "eligible": 0,
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T11:06:10.628Z",
+      "at": "2026-12-15T11:44:45.755Z",
       "task_id": "USER-0007",
-      "next_step": "Lauf auf main abschließend prüfen, danach USER-0007 mit dem bereits festgelegten M8-Nachweis fortsetzen.",
+      "next_step": "Den regulären Weg vom Stamm über Antike/Mittelalter in die Neuzeit mit derselben Spezies, Siedlungen, laufenden Lieferungen und Neustart anhand der jüngsten Integration prüfen. Die nächste belegte Lücke in der Roadmap aufgreifen.",
       "main": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
       "active_pr": null,
       "last_merged_pr": 340,
@@ -9372,11 +9378,11 @@
       "integrated_gameplay_pr": 337,
       "integrated_gameplay": "92426a69003f5f6015197472b2a386b8f9756e09",
       "completed_stage": "PROJECT-CLEANUP-20261215",
-      "status": "waiting_ci",
-      "evidence": "history/USER-0007/cleanup-20261215/live-status.json"
+      "status": "in_progress",
+      "evidence": "history/USER-0007/cleanup-20261215/final.json"
     }
   },
-  "updated_at": "2026-12-15T11:06:10.628Z",
+  "updated_at": "2026-12-15T11:44:45.755Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
