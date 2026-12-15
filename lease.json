@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 65,
-  "owner": "integration-322-336-20261215-7726966161",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-15T07:18:43.169Z",
-  "updated_at": "2026-12-15T08:47:05.119Z",
-  "expires_at": "2026-12-15T10:37:05.119Z",
-  "renewed_at": "2026-12-15T08:47:05.119Z",
-  "base_tree_sha": "8d03d3106b802cc81c6b339bb4b30727389d0688"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-15T08:47:10.955Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "22bc1163dfbe780dcea7c943490ad39eee0bcae4"
 }

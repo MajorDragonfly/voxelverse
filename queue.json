@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 647,
+  "revision": 648,
   "paused": false,
   "intake_since_utc": "2026-12-15T07:17:36.154Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 338,
       "checkpoint": "INT-322-336 abgeschlossen. Alle 15 ursprünglichen PRs von GitHub als gemergt bestätigt. #337 lieferte das Spiel in 92426a69 mit 90/90 Checks, 330 verschiedenen bestandenen Quelltests, 23 Laufzeitfällen, beiden Grafikpfaden und je 41 Exportprüfungen für Windows und Linux. #338 aktualisierte nur die Statusquelle und fünf erzeugte Ansichten, geprüft mit 28/28 Checks und vollständiger Suite. main 6d7a6c38 stimmt mit dem geprüften Baum 0620a187 überein. Alle 15 Eingänge sind exakte Vorfahren des endgültigen Hauptzweigs. Keine Integrationsprüfung dieser Runde offen.",
       "blocker": null,
-      "updated_at": "2026-12-15T08:47:05.119Z",
+      "updated_at": "2026-12-15T08:47:10.955Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -9241,9 +9241,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "integration-322-336-20261215-7726966161",
-    "last_handoff_at": "2026-12-15T08:47:05.119Z",
-    "updated_at": "2026-12-15T08:47:05.119Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-15T08:47:10.955Z",
+    "updated_at": "2026-12-15T08:47:10.955Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9253,7 +9253,7 @@
       "received": 2
     },
     "handoff": {
-      "at": "2026-12-15T08:47:05.119Z",
+      "at": "2026-12-15T08:47:10.955Z",
       "task_id": "USER-0007",
       "next_step": "Die Integration #322 bis #338 ist erledigt. Am aktuellen main die nächste offene M8-Abnahmelücke gemäß USER-0007 auswählen. Den normalen Spielweg und die Übernahme derselben Spezies, Siedlungen und Lieferungen über die bestätigten Epochenwechsel berücksichtigen. Keine unveränderte Vollprüfung wiederholen. Physische Windows-Abnahme der Bildzeiten, des Tons und der Bedienung bleibt getrennt offen.",
       "main": "6d7a6c38317485618b44f54df3478e04e7210da1",
@@ -9267,7 +9267,7 @@
       "evidence": "https://github.com/MajorDragonfly/voxelverse/blob/6994c306b4ca2ae503ffbab822614bc7d232cae9/history/USER-0007/int-322-336-f761291c3c6a/integrated.json"
     }
   },
-  "updated_at": "2026-12-15T08:47:05.119Z",
+  "updated_at": "2026-12-15T08:47:10.955Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
