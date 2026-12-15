@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 65,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-15T08:47:10.955Z",
-  "expires_at": null,
+  "epoch": 66,
+  "owner": "cleanup-20261215-7729556413",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-15T09:09:14.694Z",
+  "updated_at": "2026-12-15T09:09:14.694Z",
+  "expires_at": "2026-12-15T10:59:14.694Z",
   "renewed_at": null,
-  "base_tree_sha": "22bc1163dfbe780dcea7c943490ad39eee0bcae4"
+  "base_tree_sha": "3a36b61740dff1ef4e281effd73022ade0a6a93e"
 }
