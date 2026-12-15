@@ -9,12 +9,14 @@ var _title: Label
 var _resource: OptionButton
 var _amount: SpinBox
 var _send: Button
+var _call: Button
 var _cancel: Button
 var _balance: Label
 var _plan: Label
 var _state: Label
 var _destination: String = ""
 var _kinds: Array[String] = []
+var _summoned := ""
 
 func _ready() -> void:
 	name = "SiteFreight"
@@ -53,6 +55,15 @@ func _ready() -> void:
 	_amount.value = 1
 	_amount.allow_greater = false
 	row.add_child(_amount)
+	_call = Style.button("")
+	_call.name = "CallSiteCarrier"
+	_call.autowrap_mode = TextServer.AUTOWRAP_OFF
+	Trim.button(_call, "jade", 8, 6)
+	_call.pressed.connect(func() -> void:
+		if runtime.call_carrier(_destination):
+			_summoned = runtime.controller.selected[0]
+		refresh())
+	row.add_child(_call)
 	_send = Style.button("")
 	_send.name = "SendSiteFreight"
 	_send.theme_type_variation = &"PrimaryAction"
@@ -65,9 +76,10 @@ func _ready() -> void:
 	row.add_child(_send)
 	_cancel = Style.button("")
 	_cancel.name = "CancelSiteFreight"
-	_cancel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_cancel.autowrap_mode = TextServer.AUTOWRAP_OFF
+	Trim.button(_cancel, "pine", 8, 6)
 	_cancel.pressed.connect(func() -> void: runtime.cancel(); refresh())
-	add_child(_cancel)
+	row.add_child(_cancel)
 	_state = Style.label("", 15, Style.MUTED)
 	_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_state)
@@ -94,12 +106,19 @@ func refresh() -> void:
 	for id: String in body.get("settlements", {}).get("entries", {}):
 		if id != source: _destination = id
 	var collection = runtime.controller.Settlements
-	var target_key: String = "SETTLEMENT_HOME" if _destination == collection.origin_id(body) else "SETTLEMENT_OUTPOST"
+	var in_transit := Model.active(body)
+	var value := Model.job(body)
+	var endpoint_id := _destination
+	if in_transit:
+		endpoint_id = value.source.settlement_id if body[Model.FIELD].cancel_requested else value.destination.settlement_id
+	var target_key: String = "SETTLEMENT_HOME" if endpoint_id == collection.origin_id(body) else "SETTLEMENT_OUTPOST"
 	_title.text = Text.text("SITE_FREIGHT_TITLE") % Text.text(target_key)
 	_send.text = Text.text("SITE_FREIGHT_DISPATCH")
 	_send.tooltip_text = Text.text("SITE_FREIGHT_SEND")
 	_send.accessibility_name = _send.tooltip_text
-	_cancel.text = Text.text("SITE_FREIGHT_CANCEL")
+	_cancel.text = Text.text("SITE_FREIGHT_RECALL")
+	_cancel.tooltip_text = Text.text("SITE_FREIGHT_CANCEL")
+	_cancel.accessibility_name = _cancel.tooltip_text
 	_amount.tooltip_text = Text.text("SITE_FREIGHT_AMOUNT")
 	var next := Model.kinds(body, get_node("/root/GameState").campaign.data)
 	if next != _kinds:
@@ -111,15 +130,22 @@ func refresh() -> void:
 		_resource.select(maxi(0, _kinds.find(previous)))
 	else:
 		for index: int in _kinds.size(): _resource.set_item_text(index, Text.text("TRIBE_RESOURCE_" + _kinds[index].to_upper()))
+	var unloaded := not in_transit and _resource.disabled
+	if in_transit and value.resource_id in _kinds: _resource.select(_kinds.find(value.resource_id))
+	_resource.disabled = in_transit
+	_amount.visible = not in_transit
+	_send.visible = not in_transit
 	var kind: String = _kinds[_resource.selected]
 	_resource.tooltip_text = _resource.get_item_text(_resource.selected)
 	var origin: Dictionary = runtime.controller.village()
 	var destination: Dictionary = Model.village(body, _destination)
 	var available: int = int(origin.get("stock", {}).get(kind, 0))
-	var free: int = maxi(0, 48 - Model.Economy.reserve(destination, kind) - Model.Economy.pending(destination, kind)) if not destination.is_empty() else 0
+	var free: int = Model.free_space(destination, kind)
 	var selectable: int = mini(Model.CAPACITY, mini(available, free))
 	_amount.max_value = maxi(1, selectable)
 	if _amount.value > _amount.max_value: _amount.value = _amount.max_value
+	if unloaded and kind in Model.Ledger.INDUSTRIAL:
+		_amount.value = Model.planned_amount(body, source, _destination, kind)
 	_balance.visible = not destination.is_empty()
 	_balance.text = Text.format_text("SITE_FREIGHT_BALANCE_STOCK", {"resource": Text.text("TRIBE_RESOURCE_" + kind.to_upper()), "source": available, "target": int(destination.get("stock", {}).get(kind, 0)), "free": free})
 	for endpoint: Dictionary in [{"key": "SITE_FREIGHT_HERE", "village": origin}, {"key": "SITE_FREIGHT_THERE", "village": destination}]:
@@ -127,27 +153,54 @@ func refresh() -> void:
 	_balance.tooltip_text = Text.text("SITE_FREIGHT_BALANCE_HINT")
 	var reason: String = runtime.reason(_destination)
 	_send.disabled = not reason.is_empty() or selectable < 1
-	_cancel.visible = Model.active(body)
-	_cancel.disabled = not runtime.controller.is_active() or not Model.active(body) or body[Model.FIELD].cancel_requested
-	var value: Dictionary = Model.job(body)
+	if not _summoned.is_empty() and (_summoned not in runtime.controller.selected or runtime.controller.member_record(_summoned).get("order") != "move"):
+		_summoned = ""
+	var walking := not _summoned.is_empty() and not in_transit
+	var candidate: Dictionary = runtime.loading_candidate() if not walking and reason == "SITE_FREIGHT_CARRIER" and selectable > 0 else {}
+	_call.visible = walking or not candidate.is_empty()
+	_call.disabled = walking
+	if walking:
+		_call.text = Text.text("SITE_FREIGHT_APPROACH")
+		_call.tooltip_text = ""
+	elif _call.visible:
+		_call.text = Text.text("SITE_FREIGHT_SELECT" if candidate.ready else "SITE_FREIGHT_CALL")
+		_call.tooltip_text = Text.text("SITE_FREIGHT_CALL_HINT")
+	_cancel.visible = in_transit
+	_cancel.disabled = not runtime.controller.is_active() or not in_transit or body[Model.FIELD].cancel_requested
 	var detail: String = Text.text(reason if not reason.is_empty() else "SITE_FREIGHT_HELP")
-	if not value.is_empty():
+	if not value.is_empty() and not in_transit:
 		var status: String = "SITE_FREIGHT_STATUS_" + str(value.status).to_upper()
-		if Model.active(body) and not value.blocked.is_empty(): status = "SITE_FREIGHT_STATUS_BLOCKED"
-		elif Model.active(body) and body[Model.FIELD].cancel_requested: status = "SITE_FREIGHT_STATUS_RETURNING"
 		detail = Text.text("SITE_FREIGHT_DETAIL") % [Text.text(status), int(value.amount), Text.text("TRIBE_RESOURCE_" + str(value.resource_id).to_upper())]
-		if not Model.active(body): detail += "\n" + Text.text(reason if not reason.is_empty() else "SITE_FREIGHT_HELP")
-	if not runtime.message.is_empty(): detail += "\n" + Text.text(runtime.message)
+		if not walking: detail += "\n" + Text.text(reason if not reason.is_empty() else "SITE_FREIGHT_HELP")
+	if runtime.message not in ["", "SITE_FREIGHT_SENT", "SITE_FREIGHT_RETURN_REQUESTED"]: detail += "\n" + Text.text(runtime.message)
 	_state.text = detail
 	_refresh_plan()
 
 func _refresh_plan() -> void:
 	if _plan == null or _resource == null or _resource.selected < 0 or _resource.selected >= _kinds.size(): return
 	var body: Dictionary = runtime.controller.body()
+	if Model.active(body):
+		var job := Model.job(body)
+		var status: String = "SITE_FREIGHT_STATUS_" + str(job.status).to_upper()
+		if not job.blocked.is_empty(): status = "SITE_FREIGHT_STATUS_BLOCKED"
+		elif body[Model.FIELD].cancel_requested: status = "SITE_FREIGHT_STATUS_RETURNING"
+		_plan.visible = true
+		_plan.text = Text.text("SITE_FREIGHT_DETAIL") % [Text.text(status), int(job.amount), Text.text("TRIBE_RESOURCE_" + str(job.resource_id).to_upper())]
+		return
 	var target: Dictionary = Model.village(body, _destination)
 	var kind: String = _kinds[_resource.selected]
-	var needed: int = Model.demand(target, kind) if not target.is_empty() else 0
-	_plan.visible = needed > 0
-	if _plan.visible:
-		var load: int = int(_amount.value)
-		_plan.text = "%s: %d / %d  ·  +%d → %d\n%s" % [Text.text("TRIBE_RESOURCE_ORE"), Model.Economy.reserve(target, kind), Model.Economy.Industry.INPUT_ORE, load, maxi(0, needed - load), Text.text("M8_SMELT_HINT")]
+	var source: Dictionary = runtime.controller.village()
+	var load := mini(int(_amount.value), mini(int(source.get("stock", {}).get(kind, 0)), Model.free_space(target, kind)))
+	var needed := Model.demand(target, kind)
+	var backhaul := Model.return_metal(source) if kind == "metal" else 0
+	_plan.visible = needed > 0 or backhaul > 0
+	if needed > 0:
+		var plan := "SITE_FREIGHT_ORE_FULL" if load >= needed else "SITE_FREIGHT_ORE_PLAN"
+		if load == 0:
+			_plan.text = Text.format_text("REGION_ORE_STOCK", {"count": int(target.stock.ore), "total": Model.Economy.Industry.INPUT_ORE})
+		else:
+			_plan.text = Text.format_text(plan, {"stock": int(target.stock.ore), "total": Model.Economy.Industry.INPUT_ORE, "load": load, "left": maxi(0, needed - load)})
+	elif backhaul > 0:
+		var plan := "SITE_FREIGHT_RETURN_LAST" if load >= backhaul else "SITE_FREIGHT_RETURN_PLAN"
+		_plan.visible = load > 0
+		_plan.text = Text.format_text(plan, {"load": load, "left": maxi(0, backhaul - load)})

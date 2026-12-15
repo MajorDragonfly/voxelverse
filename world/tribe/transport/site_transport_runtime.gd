@@ -5,8 +5,8 @@ const Text = preload("res://core/localization/ui_text.gd")
 var controller: Node
 var message: String = ""
 
-func _loading_point() -> Dictionary:
-	var resident: Dictionary = controller.member_record(controller.selected[0])
+func _loading_point(identity: String = "") -> Dictionary:
+	var resident: Dictionary = controller.member_record(controller.selected[0] if identity.is_empty() else identity)
 	if resident.is_empty() or Model.Home.distance(resident.position, controller.village().anchor) <= 1.0: return {}
 	var access: Vector3 = controller.navigation.snap(controller.anchor())
 	if not access.is_finite(): return {}
@@ -20,6 +20,37 @@ func reason(destination: String) -> String:
 	if Model.active(body): return "SITE_FREIGHT_BUSY"
 	if controller.selected.size() != 1 or not Model.available(body, controller.village().id, controller.selected[0], controller._state.campaign.data.player_object_id, _loading_point()): return "SITE_FREIGHT_CARRIER"
 	return ""
+
+## Prefer the player's idle selection. Otherwise offer the closest free
+## resident, never interrupting another order or moving the player.
+func loading_candidate() -> Dictionary:
+	if not controller.is_active() or controller.gathering_pending or not controller.navigation.is_ready(): return {}
+	var body: Dictionary = controller.body()
+	var source: Dictionary = controller.village()
+	var player: String = controller._state.campaign.data.player_object_id
+	var best := {}
+	var nearest := INF
+	for person: Dictionary in source.members:
+		if not controller.actors.has(person.id) or not Model.idle_carrier(body, source.id, person.id, player): continue
+		var distance := Model.Home.distance(person.position, source.anchor)
+		var chosen: bool = controller.selected.size() == 1 and person.id == controller.selected[0]
+		if not chosen and distance >= nearest: continue
+		best = {"id": person.id, "ready": Model.available(body, source.id, person.id, player, _loading_point(person.id))}
+		if chosen: break
+		nearest = distance
+	return best
+
+func call_carrier(destination: String) -> bool:
+	if reason(destination) != "SITE_FREIGHT_CARRIER": return false
+	var choice := loading_candidate()
+	if choice.is_empty(): return false
+	controller.select_member(choice.id)
+	if controller.selected.size() != 1 or controller.selected[0] != choice.id: return false
+	message = ""
+	if choice.ready: return true
+	if controller.issue_order("move", controller.anchor()): return true
+	message = "SITE_FREIGHT_ROUTE"
+	return false
 
 func send(destination: String, kind: String, amount: int) -> bool:
 	message = reason(destination)

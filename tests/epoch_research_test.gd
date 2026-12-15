@@ -372,6 +372,10 @@ func _industrial_freight(body: Dictionary) -> void:
 	_expect(Freight.Ledger.amount(target, "imports", "ore") == 12 and Freight.Ledger.amount(target, "imports", "food") == 18, "Migration lost old or new deliveries")
 	var graph := Freight.graph(body, target.id, source.id, [target.anchor, source.anchor])
 	var prior: int = source.stock.metal
+	_expect(Freight.return_metal(target) == 6 and Freight.planned_amount(body, target.id, source.id, "metal") == 4, "Missing first return despite pre-existing metal")
+	var limited := body.duplicate(true)
+	Settlements.village(limited, source.id).stock.metal = 47
+	_expect(Freight.planned_amount(limited, target.id, source.id, "metal") == 1, "Backhaul ignored target capacity")
 	var result := Freight.reserve(body, state.campaign.data, target.id, source.id, worker.id, "metal", 4, graph)
 	_expect(result.ok, "Return metal " + str(result))
 	if not failures.is_empty(): return
@@ -379,6 +383,16 @@ func _industrial_freight(body: Dictionary) -> void:
 	_expect(target.stock.metal == 2 and source.stock.metal == prior + 4 and not Freight.settle(body), "Metal return balance")
 	_valid(body)
 	_expect(progression._tribal.civilization_progress(body, state.campaign.data).trade.delivered == 46, "Only settled freight counts towards progress")
+	_expect(Freight.return_metal(target) == 2 and Freight.planned_amount(body, target.id, source.id, "metal") == 2, "Remaining return hidden")
+	worker.position = target.anchor.duplicate()
+	worker.destination = target.anchor.duplicate()
+	_expect(Freight.reserve(body, state.campaign.data, target.id, source.id, worker.id, "metal", 2, graph).ok, "Reserve remaining metal")
+	_expect(Freight.cancel(body) and Freight.return_metal(target) == 2 and source.stock.metal == prior + 4, "Cancelled return did not release its two units")
+	_expect(Freight.reserve(body, state.campaign.data, target.id, source.id, worker.id, "metal", 2, graph).ok, "Retry metal")
+	_finish_far(body)
+	_expect(Freight.return_metal(target) == 0 and target.stock.metal == 0 and source.stock.metal == prior + 6, "Final return did not close the plan")
+	_expect(progression._tribal.civilization_progress(body, state.campaign.data).trade.delivered == 48, "Return or cancellation counted twice")
+	_valid(body)
 	var unconfirmed: Dictionary = state.campaign.data.duplicate(true)
 	Modern.Focus.entry(unconfirmed, "2:3").version = 2
 	_expect(not Freight.validate(body, unconfirmed).is_empty(), "Industrial shipments accepted without a valid transition")
@@ -396,7 +410,7 @@ func _industrial_freight(body: Dictionary) -> void:
 	invalid = body.duplicate(true)
 	Settlements.village(invalid, source.id).economy.freight.schema = 99
 	_expect(Settlements.unsupported(invalid), "Future industrial ledger unsupported guard")
-	print("EPOCH_INDUSTRY ore=12 metal=6 returned=4")
+	print("EPOCH_INDUSTRY ore=12 metal=6 returned=6")
 
 func _remote_batch() -> void:
 	# A fractional last step in an unattended village must settle once, even

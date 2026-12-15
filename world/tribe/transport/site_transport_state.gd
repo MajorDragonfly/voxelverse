@@ -34,13 +34,25 @@ static func demand(data: Dictionary, kind: String) -> int:
 	if kind != "ore" or Economy.Industry.site(data).is_empty() or Economy.Industry.active(data): return 0
 	return maxi(0, Economy.Industry.INPUT_ORE - Economy.reserve(data, kind) - Economy.pending(data, kind))
 
+## Suggest a backhaul only for metal the settlement could have made from
+## incoming ore. Stock is fungible. This is a hint, never a new reservation.
+static func return_metal(data: Dictionary) -> int:
+	var batches := floori(float(Ledger.amount(data, "imports", "ore")) / Economy.Industry.INPUT_ORE)
+	var output := mini(batches * Economy.Industry.OUTPUT_METAL, Economy.Industry.metal_produced(data))
+	var remaining := maxi(0, output - Ledger.amount(data, "exports", "metal"))
+	return mini(remaining, int(data.get("stock", {}).get("metal", 0)))
+
+static func free_space(data: Dictionary, kind: String) -> int:
+	if data.is_empty(): return 0
+	return maxi(0, 48 - Economy.reserve(data, kind) - Economy.pending(data, kind))
+
 static func planned_amount(body: Dictionary, source: String, destination: String, kind: String) -> int:
 	var a: Dictionary = village(body, source)
 	var b: Dictionary = village(body, destination)
 	if a.is_empty() or b.is_empty(): return 1
 	var available: int = int(a.get("stock", {}).get(kind, 0))
-	var free: int = maxi(0, 48 - Economy.reserve(b, kind) - Economy.pending(b, kind))
-	var needed: int = demand(b, kind)
+	var free: int = free_space(b, kind)
+	var needed: int = return_metal(a) if kind == "metal" else demand(b, kind)
 	return maxi(1, mini(CAPACITY, mini(available, mini(free, needed if needed > 0 else 1))))
 
 static func bound(body: Dictionary, id: String) -> bool:
@@ -53,7 +65,7 @@ static func member(body: Dictionary) -> Dictionary:
 		if resident.id == shipment.carrier_id: return resident
 	return {}
 
-static func available(body: Dictionary, source: String, carrier: String, player: String, loading_point: Dictionary = {}) -> bool:
+static func idle_carrier(body: Dictionary, source: String, carrier: String, player: String) -> bool:
 	if Economy.Path.bound(village(body, source), carrier) or active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
 	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == carrier or animal.get("pending", {}).get("actor_id") == carrier: return false
@@ -65,12 +77,19 @@ static func available(body: Dictionary, source: String, carrier: String, player:
 	if trade.get("carrier") == carrier and trade.get("leg") in ["outbound", "inbound", "return_wood", "return_food"]: return false
 	for resident: Dictionary in village(body, source).get("members", []):
 		if resident.id == carrier:
-			if resident.order != "wait" or resident.paused_order != "" or resident.cargo != "" or resident.construction_id != "" or resident.care_pen_id != "": return false
-			var anchor: Dictionary = village(body, source).anchor
-			if Home.distance(resident.position, anchor) <= 1.0: return true
-			# The store itself can obstruct a path sample after a rebuild.
-			# Accept only its certified approach, not the whole surrounding area.
-			return not loading_point.is_empty() and Home.distance(loading_point, anchor) <= 1.8 and Home.distance(resident.position, loading_point) <= 0.55
+			return resident.order == "wait" and resident.paused_order == "" and resident.cargo == "" and resident.construction_id == "" and resident.care_pen_id == ""
+	return false
+
+static func available(body: Dictionary, source: String, carrier: String, player: String, loading_point: Dictionary = {}) -> bool:
+	if not idle_carrier(body, source, carrier, player): return false
+	var data := village(body, source)
+	var anchor: Dictionary = data.anchor
+	for resident: Dictionary in data.members:
+		if resident.id != carrier: continue
+		if Home.distance(resident.position, anchor) <= 1.0: return true
+		# The store itself can obstruct a path sample after a rebuild.
+		# Accept only its certified approach, not the whole surrounding area.
+		return not loading_point.is_empty() and Home.distance(loading_point, anchor) <= 1.8 and Home.distance(resident.position, loading_point) <= 0.55
 	return false
 
 ## The caller certifies each segment using loaded navigation before this call.
@@ -97,7 +116,7 @@ static func reserve(body: Dictionary, campaign: Dictionary, source: String, dest
 		if not endpoint.stock.has(kind): return {"ok": false, "code": "request"}
 		if endpoint.economy.has("freight") and not Ledger.valid(endpoint.economy.freight): return {"ok": false, "code": "ledger"}
 	if int(a.stock.get(kind, 0)) < amount: return {"ok": false, "code": "stock"}
-	if Economy.reserve(b, kind) + Economy.pending(b, kind) + amount > 48: return {"ok": false, "code": "capacity"}
+	if free_space(b, kind) < amount: return {"ok": false, "code": "capacity"}
 	var plan: Dictionary = Routes.plan(network, "site_gate_0", "site_gate_%d" % (network.get("nodes", {}).size() - 1), amount)
 	if not plan.ok: return {"ok": false, "code": "route"}
 	if not loading_point.is_empty() and (plan.route.nodes.size() < 3 or plan.route.nodes[1].place != loading_point): return {"ok": false, "code": "route"}

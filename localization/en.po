@@ -2734,7 +2734,7 @@ msgid "SETTLEMENT_ARRIVED"
 msgstr "Founder arrived. The new site starts with its own empty store."
 
 msgid "SETTLEMENT_DETAIL"
-msgstr "%s · %d residents\nWood %d · Stone %d · Food %d · Water %d\n\n%s"
+msgstr "%s · Residents %d\nWood %d · Stone %d · Food %d · Water %d\n\n%s"
 
 msgid "EDITOR_TITLE"
 msgstr "Creature workshop"
@@ -4631,6 +4631,33 @@ msgstr "Send"
 
 msgid "SITE_FREIGHT_SEND"
 msgstr "Send with selected resident"
+
+msgid "SITE_FREIGHT_CALL"
+msgstr "Call carrier"
+
+msgid "SITE_FREIGHT_SELECT"
+msgstr "Select carrier"
+
+msgid "SITE_FREIGHT_APPROACH"
+msgstr "On the way"
+
+msgid "SITE_FREIGHT_RECALL"
+msgstr "Recall"
+
+msgid "SITE_FREIGHT_CALL_HINT"
+msgstr "Select an idle resident and call them to the store if needed. Press Send to confirm the shipment."
+
+msgid "SITE_FREIGHT_ORE_PLAN"
+msgstr "Smelter · {stock}/{total} ore in storage · +{load} · {left} still needed"
+
+msgid "SITE_FREIGHT_ORE_FULL"
+msgstr "Smelter · {stock}/{total} ore · {load} more will complete the batch"
+
+msgid "SITE_FREIGHT_RETURN_LAST"
+msgstr "Return shipment · {load} metal · final delivery"
+
+msgid "SITE_FREIGHT_RETURN_PLAN"
+msgstr "Return shipment · {load} metal · {left} left to send back"
 
 msgid "SITE_FREIGHT_CANCEL"
 msgstr "Cancel / return cargo"
@@ -8594,6 +8621,24 @@ msgstr "Visit Uferbund"
 
 msgid "REGION_PREPARE"
 msgstr "Plan delivery · {resource}"
+
+msgid "REGION_RETURN_DUE"
+msgstr "Ready to send back · {amount} metal"
+
+msgid "REGION_RETURN_METAL"
+msgstr "Plan return shipment · {amount} metal"
+
+msgid "REGION_ORE_STOCK"
+msgstr "Smelter · {count} / {total} ore"
+
+msgid "SETTLEMENT_SMELT"
+msgstr "Smelt {ore} ore into {metal} metal"
+
+msgid "REGION_ORE_READY"
+msgstr "Enough ore for one batch"
+
+msgid "REGION_SMELTING"
+msgstr "Smelting in progress"
 
 msgid "REGION_PREPARE_HINT"
 msgstr "Opens transport from {source} to {target}. Confirm dispatch there."
