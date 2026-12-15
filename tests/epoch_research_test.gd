@@ -350,6 +350,8 @@ func _industrial_freight(body: Dictionary) -> void:
 			Work.step(source, courier, 0.25, 1.0, [])
 			courier.order = "wait"
 		var count: int = target.stock.ore
+		var missing: int = 12 - trip * 4
+		_expect(Freight.demand(target, "ore") == missing and Freight.planned_amount(body, source.id, target.id, "ore") == 4, "Ore plan did not expose the next bounded load at %d remaining" % missing)
 		_expect(_reserve(body, "ore", 4).ok, "Modern ore shipment")
 		if not failures.is_empty(): return
 		_expect(target.stock.ore == count and source.stock.ore == 0 and Freight.Ledger.amount(target, "held", "ore") == 4, "Ore credited in transit")
@@ -359,8 +361,10 @@ func _industrial_freight(body: Dictionary) -> void:
 			_expect(_reserve(body, "ore", 4).ok, "Reserve returned ore")
 		_finish_far(body)
 		_expect(target.stock.ore == count + 4 and not Freight.settle(body), "Arrived ore counted twice")
+		_expect(Freight.demand(target, "ore") == missing - 4, "Ore plan did not retain the remaining smelting demand")
 		courier.position = source.anchor.duplicate()
 		courier.destination = source.anchor.duplicate()
+	_expect(Freight.demand(target, "ore") == 0, "Completed ore plan remained open")
 	var worker: Dictionary = target.members[0]
 	_batch(target, worker)
 	worker.position = target.anchor.duplicate()

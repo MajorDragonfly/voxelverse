@@ -27,6 +27,22 @@ static func job(body: Dictionary) -> Dictionary:
 static func active(body: Dictionary) -> bool:
 	return job(body).get("status", "") in ACTIVE
 
+## A transport plan is derived from committed village state. The physical
+## courier still carries one bounded load; saving and loading recomputes the
+## remaining amount without introducing a second order owner.
+static func demand(data: Dictionary, kind: String) -> int:
+	if kind != "ore" or Economy.Industry.site(data).is_empty() or Economy.Industry.active(data): return 0
+	return maxi(0, Economy.Industry.INPUT_ORE - Economy.reserve(data, kind) - Economy.pending(data, kind))
+
+static func planned_amount(body: Dictionary, source: String, destination: String, kind: String) -> int:
+	var a: Dictionary = village(body, source)
+	var b: Dictionary = village(body, destination)
+	if a.is_empty() or b.is_empty(): return 1
+	var available: int = int(a.get("stock", {}).get(kind, 0))
+	var free: int = maxi(0, 48 - Economy.reserve(b, kind) - Economy.pending(b, kind))
+	var needed: int = demand(b, kind)
+	return maxi(1, mini(CAPACITY, mini(available, mini(free, needed if needed > 0 else 1))))
+
 static func bound(body: Dictionary, id: String) -> bool:
 	return active(body) and job(body).carrier_id == id
 

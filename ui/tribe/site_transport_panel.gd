@@ -9,6 +9,7 @@ var _amount: SpinBox
 var _send: Button
 var _cancel: Button
 var _balance: Label
+var _plan: Label
 var _state: Label
 var _destination: String = ""
 var _kinds: Array[String] = []
@@ -36,6 +37,10 @@ func _ready() -> void:
 	_balance = Style.label("", 13, Style.MUTED)
 	_balance.name = "FreightBalance"
 	add_child(_balance)
+	_plan = Style.label("", 14, Style.SOCIAL)
+	_plan.name = "FreightPlan"
+	_plan.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(_plan)
 	_send = Style.button("")
 	_send.name = "SendSiteFreight"
 	_send.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -51,14 +56,17 @@ func _ready() -> void:
 	_state = Style.label("", 15, Style.MUTED)
 	_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_state)
+	_amount.value_changed.connect(func(_value: float) -> void: _refresh_plan())
 	refresh()
 
 func prepare(destination: String, resource: String) -> Control:
 	refresh()
 	if destination != _destination or resource not in _kinds: return null
 	_resource.select(_kinds.find(resource))
-	_amount.value = 1
 	refresh()
+	var body: Dictionary = runtime.controller.body()
+	_amount.value = Model.planned_amount(body, runtime.controller.village().get("id", ""), destination, resource)
+	_refresh_plan()
 	# Scroll the shared panel far enough to show the action along with
 	# the selector and its balance. No order is placed until confirmation.
 	return _send
@@ -90,13 +98,16 @@ func refresh() -> void:
 	var destination: Dictionary = Model.village(body, _destination)
 	var available: int = int(origin.get("stock", {}).get(kind, 0))
 	var free: int = maxi(0, 48 - Model.Economy.reserve(destination, kind) - Model.Economy.pending(destination, kind)) if not destination.is_empty() else 0
+	var selectable: int = mini(Model.CAPACITY, mini(available, free))
+	_amount.max_value = maxi(1, selectable)
+	if _amount.value > _amount.max_value: _amount.value = _amount.max_value
 	_balance.visible = not destination.is_empty()
 	_balance.text = Text.format_text("SITE_FREIGHT_BALANCE_STOCK", {"resource": Text.text("TRIBE_RESOURCE_" + kind.to_upper()), "source": available, "target": int(destination.get("stock", {}).get(kind, 0)), "free": free})
 	for endpoint: Dictionary in [{"key": "SITE_FREIGHT_HERE", "village": origin}, {"key": "SITE_FREIGHT_THERE", "village": destination}]:
 		_balance.text += "\n" + Text.format_text("SITE_FREIGHT_BALANCE_LEDGER", {"site": Text.text(endpoint.key), "held": Model.Ledger.amount(endpoint.village, "held", kind), "imports": Model.Ledger.amount(endpoint.village, "imports", kind), "exports": Model.Ledger.amount(endpoint.village, "exports", kind)})
 	_balance.tooltip_text = Text.text("SITE_FREIGHT_BALANCE_HINT")
 	var reason: String = runtime.reason(_destination)
-	_send.disabled = not reason.is_empty()
+	_send.disabled = not reason.is_empty() or selectable < 1
 	_cancel.disabled = not runtime.controller.is_active() or not Model.active(body) or body[Model.FIELD].cancel_requested
 	var value: Dictionary = Model.job(body)
 	var detail: String = Text.text(reason if not reason.is_empty() else "SITE_FREIGHT_HELP")
@@ -108,3 +119,15 @@ func refresh() -> void:
 		if not Model.active(body): detail += "\n" + Text.text(reason if not reason.is_empty() else "SITE_FREIGHT_HELP")
 	if not runtime.message.is_empty(): detail += "\n" + Text.text(runtime.message)
 	_state.text = detail
+	_refresh_plan()
+
+func _refresh_plan() -> void:
+	if _plan == null or _resource == null or _resource.selected < 0 or _resource.selected >= _kinds.size(): return
+	var body: Dictionary = runtime.controller.body()
+	var target: Dictionary = Model.village(body, _destination)
+	var kind: String = _kinds[_resource.selected]
+	var needed: int = Model.demand(target, kind) if not target.is_empty() else 0
+	_plan.visible = needed > 0
+	if _plan.visible:
+		var load: int = int(_amount.value)
+		_plan.text = "%s: %d / %d  ·  +%d → %d\n%s" % [Text.text("TRIBE_RESOURCE_ORE"), Model.Economy.reserve(target, kind), Model.Economy.Industry.INPUT_ORE, load, maxi(0, needed - load), Text.text("M8_SMELT_HINT")]
