@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 664,
+  "revision": 665,
   "paused": false,
-  "intake_since_utc": "2026-12-15T14:13:33.472Z",
+  "intake_since_utc": "2026-12-15T14:14:38.334Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "PR #341 in main 004ea6bd. Alle 62 Prüfungen vor Übernahme erfolgreich. Identischer Git-Baum geprüft. Zwei bestätigte Epochenwechsel mit laufender Lieferung, echter Neustart und Metallversand aus der Karte. Lange Wirtschaftsziele für den Test vorbereitet. Nutzerabnahme und weitere M8-Ziele offen.",
       "blocker": null,
-      "updated_at": "2026-12-15T14:14:20.358Z",
+      "updated_at": "2026-12-15T14:14:40.076Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -9626,19 +9626,19 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "m8-epochenversorgung-20261215-1797336876332",
-    "last_handoff_at": "2026-12-15T14:14:20.358Z",
-    "updated_at": "2026-12-15T14:14:20.358Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-15T14:14:40.076Z",
+    "updated_at": "2026-12-15T14:14:40.076Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-15T14:13:33.472Z",
+      "started": "2026-12-15T14:14:38.334Z",
       "eligible": 0,
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T14:14:20.358Z",
+      "at": "2026-12-15T14:14:40.076Z",
       "task_id": "USER-0007",
       "next_step": "Die Erzversorgung in der Neuzeit vom Bergwerk bis zur Schmelzhütte über die Regionalansicht spielbar planen. Zuerst prüfen, wie der aktuelle Einzelauftrag den Bedarf an zwölf Erz nach der ersten Lieferung anzeigt. Anschließend die fehlende Mengenplanung im bestehenden Frachtmodell ergänzen.",
       "main": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
@@ -9655,7 +9655,7 @@
       "head_sha": "004ea6bd2d743101e7146d96e74cfe4939270d3f"
     }
   },
-  "updated_at": "2026-12-15T14:14:20.358Z",
+  "updated_at": "2026-12-15T14:14:40.076Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

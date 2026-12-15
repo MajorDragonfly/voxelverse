@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 67,
-  "owner": "m8-epochenversorgung-20261215-1797336876332",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-15T12:15:07.188Z",
-  "updated_at": "2026-12-15T14:14:20.358Z",
-  "expires_at": "2026-12-15T16:04:20.358Z",
-  "renewed_at": "2026-12-15T14:14:20.358Z",
-  "base_tree_sha": "adf170eb6f452171296eb29624f918589def8a30"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-15T14:14:40.076Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "f74e7681c6f6e898f214fc4c955710aebd3bf110"
 }
