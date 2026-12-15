@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 677,
+  "revision": 678,
   "paused": false,
-  "intake_since_utc": "2026-12-15T17:37:13.265Z",
+  "intake_since_utc": "2026-12-15T21:40:45.806Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,23 +33,27 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m8-erzlieferungen-20261215",
-      "basis_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
-      "pr": 344,
-      "checkpoint": "Erzversorgung und Rückfracht im lokalen Kampagnentest geprüft. Drei Erzlieferungen, Rückruf, Pause, zwei Neustarts, Ortswechsel, Schmelzauftrag und Rücktransport von vier plus zwei Metall. GitHub-Prüfungen laufen.",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "head_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "pr": null,
+      "checkpoint": "#344 in main. Drei bestätigte Fahrten mit je vier Erz. Rückruf und Neustart ohne verlorene oder doppelte Ware. Die Schmelzhütte stellt sechs Metall her. Vier und zwei Metall kommen im Heimatdorf an. Der vorherige Metallbestand im Außenlager bleibt vollständig erhalten.",
       "blocker": null,
-      "updated_at": "2026-12-15T21:06:38.846Z",
+      "updated_at": "2026-12-15T21:40:47.592Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
+      "stage_goal": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/344",
-        "https://github.com/MajorDragonfly/voxelverse/pull/344/checks"
+        "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485"
       ],
       "stages": [
         {
@@ -1994,11 +1998,58 @@
               "conclusion": "success"
             }
           ]
+        },
+        {
+          "id": "M8-ORE-ROUNDTRIP-20261215",
+          "milestone": "M8",
+          "status": "done",
+          "pr": 344,
+          "branch": "feature/m8-erzlieferungen-20261215",
+          "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+          "basis_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
+          "merge_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+          "tested_tree": "46b9599364e2864ac6649b2469fef868fe7a90da",
+          "evidence": [
+            "https://github.com/MajorDragonfly/voxelverse/pull/344",
+            "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485"
+          ],
+          "completed_at": "2026-12-15T21:40:45.806Z",
+          "validation": "Godot 4.6.3 unter Linux. Acht ausgewählte Prüfungen lokal bestanden, darunter der Kampagnentest mit zwei neuen Prozessen und Mausklicks. Spielansichten auf Mesa in DE und EN bei 1280 × 720 und 1920 × 1080 sowie Tastaturfokus bei 150 %. 63 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf bc90be2af3a723f69d98aaea704ddad6988b5297. Der Tree stimmt mit dem Merge auf main überein.",
+          "gates": [
+            {
+              "name": "Godot validation gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+              "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+              "conclusion": "success"
+            },
+            {
+              "name": "Desktop export gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+              "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+              "conclusion": "success"
+            },
+            {
+              "name": "Environment render gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+              "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+              "conclusion": "success"
+            },
+            {
+              "name": "Project dashboard gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485",
+              "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+              "conclusion": "success"
+            }
+          ]
         }
       ],
-      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #344 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach die nächste spielbare Etappe der Neuzeit planen.",
-      "stage_test_case": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
-      "stage_testcase": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel.",
+      "next_step": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+      "stage_test_case": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen.",
+      "stage_testcase": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5801,10 +5852,10 @@
       },
       "current_milestone": {
         "id": "M8",
-        "goal": "Ressourcenketten und Versorgung zwischen eigenen Siedlungen ausbauen.",
-        "test": "Eine Siedlung hat ein Bergwerk, die andere eine Schmelzhütte. Zwölf Erz in drei bestätigten Teillieferungen transportieren. Bedarf, Lagerplatz und Bewohner nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall erzeugen und zum Heimatort zurückliefern. Keine Doppelbuchung und kein Fortschritt in Pause oder bei geschlossenem Spiel."
+        "goal": "Ressourcenketten zwischen eigenen Siedlungen mit der Werkbank verbinden.",
+        "test": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen."
       },
-      "merge_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
+      "merge_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
       "current_official_runs": [
         {
           "name": "Desktop export gate",
@@ -5910,7 +5961,8 @@
       ],
       "next_playable_step": {
         "id": "M8",
-        "goal": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern."
+        "goal": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+        "test": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
@@ -7479,7 +7531,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-15T17:37:14.859Z",
+      "checks_observed_at": "2026-12-15T21:40:47.592Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8124,9 +8176,9 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "46b9599364e2864ac6649b2469fef868fe7a90da",
-      "main_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "candidate_tree": "46b9599364e2864ac6649b2469fef868fe7a90da",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/344",
+      "main_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "candidate_tree": null,
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9654,7 +9706,7 @@
           }
         ]
       },
-      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #344 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach die nächste spielbare Etappe der Neuzeit planen.",
+      "worker_handoff": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -9782,7 +9834,7 @@
         "id": "M8-ORE-ROUNDTRIP-20261215",
         "basis_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
         "started_at": "2026-12-15T20:35:12.440Z",
-        "status": "waiting_ci",
+        "status": "done",
         "scope": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
         "branch": "feature/m8-erzlieferungen-20261215",
         "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
@@ -9790,7 +9842,55 @@
         "pr": 344,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/344",
         "checks": "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
-        "updated_at": "2026-12-15T21:06:38.846Z"
+        "updated_at": "2026-12-15T21:40:47.592Z",
+        "task": "USER-0007",
+        "milestone": "M8",
+        "merge_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+        "tested_tree": "46b9599364e2864ac6649b2469fef868fe7a90da",
+        "evidence": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/344",
+          "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485"
+        ],
+        "completed_at": "2026-12-15T21:40:45.806Z",
+        "validation": "Godot 4.6.3 unter Linux. Acht ausgewählte Prüfungen lokal bestanden, darunter der Kampagnentest mit zwei neuen Prozessen und Mausklicks. Spielansichten auf Mesa in DE und EN bei 1280 × 720 und 1920 × 1080 sowie Tastaturfokus bei 150 %. 63 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf bc90be2af3a723f69d98aaea704ddad6988b5297. Der Tree stimmt mit dem Merge auf main überein.",
+        "gates": [
+          {
+            "name": "Godot validation gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+            "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+            "conclusion": "success"
+          },
+          {
+            "name": "Desktop export gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+            "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+            "conclusion": "success"
+          },
+          {
+            "name": "Environment render gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+            "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+            "conclusion": "success"
+          },
+          {
+            "name": "Project dashboard gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485",
+            "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+            "conclusion": "success"
+          }
+        ],
+        "result": "Drei bestätigte Fahrten mit je vier Erz. Rückruf und Neustart ohne verlorene oder doppelte Ware. Die Schmelzhütte stellt sechs Metall her. Vier und zwei Metall kommen im Heimatdorf an. Der vorherige Metallbestand im Außenlager bleibt vollständig erhalten.",
+        "local_commit": "04b38b4e863bfa6ab42b6d16202921f42914253b",
+        "local_checks": [
+          "epoch_supply_world_test epoch_research_test",
+          "tribe_localization_test world_map_localization_test site_transport_test regional_atlas_test site_transport_runtime_test ui_design_preview_test"
+        ],
+        "limits": "Beschleunigte Vorbereitung der Voraussetzungen und bezahlte Testschmelzhütte. Rückfracht ist eine Empfehlung aus der Lagerbilanz. Manuelle Bedienung über die ganze Kampagne, Langzeitspiel, Ton und Ziel-PC bleiben offen.",
+        "main_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9"
       }
     }
   ],
@@ -9842,34 +9942,34 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "ore-delivery-m8-1797366911576",
-    "last_handoff_at": "2026-12-15T21:06:38.846Z",
-    "updated_at": "2026-12-15T21:06:38.846Z",
+    "last_handoff_at": "2026-12-15T21:40:47.592Z",
+    "updated_at": "2026-12-15T21:40:47.592Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-15T17:37:13.265Z",
+      "started": "2026-12-15T21:40:45.806Z",
       "eligible": 0,
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-15T21:06:38.846Z",
+      "at": "2026-12-15T21:40:47.592Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "M8-ORE-ROUNDTRIP-20261215",
-      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #344 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach die nächste spielbare Etappe der Neuzeit planen.",
-      "main": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
-      "active_pr": 344,
-      "branch": "feature/m8-erzlieferungen-20261215",
-      "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
-      "last_merged_pr": 343,
-      "tree": "b502947c99556bc92e658861e710a880e77d3be1"
+      "status": "in_progress",
+      "stage": "M8",
+      "next_step": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+      "main": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "active_pr": null,
+      "branch": null,
+      "head_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "last_merged_pr": 344,
+      "tree": "46b9599364e2864ac6649b2469fef868fe7a90da"
     }
   },
-  "updated_at": "2026-12-15T21:06:38.846Z",
+  "updated_at": "2026-12-15T21:40:47.592Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",

@@ -1,0 +1,61 @@
+{
+  "task": "USER-0007",
+  "id": "M8-ORE-ROUNDTRIP-20261215",
+  "basis_sha": "ab2b455ef9f9a59e382373287beadd17a9e56c54",
+  "started_at": "2026-12-15T20:35:12.440Z",
+  "status": "done",
+  "scope": "M8 · Die Erzversorgung in der Kugelkampagne über die Regionalansicht prüfen. Zwölf Erz in drei bestätigten Fahrten vom Bergwerk zur Schmelzhütte liefern, Bedarf und Reservierungen nach Abbruch, Ortswechsel und Neustart kontrollieren. Sechs Metall herstellen und zurückliefern.",
+  "branch": "feature/m8-erzlieferungen-20261215",
+  "head_sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+  "tree_sha": "46b9599364e2864ac6649b2469fef868fe7a90da",
+  "pr": 344,
+  "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/344",
+  "checks": "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
+  "updated_at": "2026-12-15T21:06:38.846Z",
+  "milestone": "M8",
+  "merge_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+  "tested_tree": "46b9599364e2864ac6649b2469fef868fe7a90da",
+  "evidence": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/344",
+    "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485"
+  ],
+  "completed_at": "2026-12-15T21:40:45.806Z",
+  "validation": "Godot 4.6.3 unter Linux. Acht ausgewählte Prüfungen lokal bestanden, darunter der Kampagnentest mit zwei neuen Prozessen und Mausklicks. Spielansichten auf Mesa in DE und EN bei 1280 × 720 und 1920 × 1080 sowie Tastaturfokus bei 150 %. 63 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf bc90be2af3a723f69d98aaea704ddad6988b5297. Der Tree stimmt mit dem Merge auf main überein.",
+  "gates": [
+    {
+      "name": "Godot validation gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
+      "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+      "conclusion": "success"
+    },
+    {
+      "name": "Desktop export gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
+      "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+      "conclusion": "success"
+    },
+    {
+      "name": "Environment render gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
+      "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+      "conclusion": "success"
+    },
+    {
+      "name": "Project dashboard gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485",
+      "sha": "bc90be2af3a723f69d98aaea704ddad6988b5297",
+      "conclusion": "success"
+    }
+  ],
+  "result": "Drei bestätigte Fahrten mit je vier Erz. Rückruf und Neustart ohne verlorene oder doppelte Ware. Die Schmelzhütte stellt sechs Metall her. Vier und zwei Metall kommen im Heimatdorf an. Der vorherige Metallbestand im Außenlager bleibt vollständig erhalten.",
+  "local_commit": "04b38b4e863bfa6ab42b6d16202921f42914253b",
+  "local_checks": [
+    "epoch_supply_world_test epoch_research_test",
+    "tribe_localization_test world_map_localization_test site_transport_test regional_atlas_test site_transport_runtime_test ui_design_preview_test"
+  ],
+  "limits": "Beschleunigte Vorbereitung der Voraussetzungen und bezahlte Testschmelzhütte. Rückfracht ist eine Empfehlung aus der Lagerbilanz. Manuelle Bedienung über die ganze Kampagne, Langzeitspiel, Ton und Ziel-PC bleiben offen."
+}
