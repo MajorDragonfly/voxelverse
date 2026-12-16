@@ -10,7 +10,6 @@ const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_AS
 	"patrolling": "LIVING_PATROLLING", "play_approach": "WILDLIFE_PLAY_APPROACH",
 	"play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
 var individual_seed: int = 0
-var personality: String = "guardian"
 var _preview: Node3D
 var _enemy: Node3D
 var _assist: WeakRef
@@ -20,7 +19,7 @@ var _attack_cooldown: float = 0.0
 var _windup: float = 0.0
 var _winding: bool = false
 var _recovering: bool = false
-var _quiet: float = 0.0
+var _quiet: float = 1.0
 var _clock: float = 0.0
 var _food_notice: float = 0.0
 var _food_source: Node3D
@@ -32,6 +31,17 @@ var _play_last_reason: String = ""
 var _sense_remaining: float = 0.0
 var _steer_remaining: float = 0.0
 var ai_state: String = "rest"
+const ANSWER_SECONDS := 1.35
+var response := ""
+var _answer_left := 0.0
+var _call_delay := -1.0
+var _away_time := 0.0
+var _reunion_due := false
+var _look_check := 0.0
+var _can_see_player := false
+
+func _make_animator() -> Node:
+	return preload("res://world/home_group/companion_animator.gd").new()
 
 static func individual_coat(blueprint: Dictionary, guardian: bool) -> Dictionary:
 	var appearance: Dictionary = blueprint.duplicate(true)
@@ -56,20 +66,16 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	var appearance := individual_coat(blueprint, personality == "guardian")
 	super.setup(owner_node, member, appearance, index)
 	_preview = _visual.get_node("BlueprintCreatureVisual")
-	var build := 1.06 if personality == "guardian" else 0.94
-	var above_origin := name_height - _preview.position.y
-	_preview.scale *= build
-	_ground_preview(_preview)
-	name_height = _preview.position.y + above_origin * build
 	current_health = float(member.get("health", maximum_health))
 	_recovering = current_health <= 30.0
 	_play_cooldown += float(posmod(individual_seed, 7))
 	var expressions := preload("res://creatures/behavior/creature_expression_driver.gd").new()
+	expressions.pose_target = get_node("AdaptiveLocomotionAnimator")
 	expressions.name = "ExpressionBehavior"
 	add_child(expressions)
 	add_to_group(&"home_companion")
 	set_meta(&"species_seed", int(str(controller.group_state().species_id).sha256_text().left(7).hex_to_int()))
-	set_meta(&"audio_body_size", 1.06 if personality == "guardian" else 0.94)
+	set_meta(&"audio_body_size", build_scale())
 	if is_instance_valid(controller.player) and controller.player.has_signal("creature_attacked"):
 		controller.player.creature_attacked.connect(_player_attacked)
 
@@ -81,19 +87,31 @@ func _physics_process(delta: float) -> void:
 	if dt <= 0.0 or get_tree().paused: return
 	if not is_instance_valid(controller) or not controller.is_active():
 		_stop_play("inactive")
+		_cancel_answer()
+		_away_time = 0.0
+		_reunion_due = false
 		_enemy = null
 		_assist = null
 		_winding = false
 		return
+	var distance := global_position.distance_to(controller.player.global_position)
+	if distance > 10.0:
+		_away_time += dt
+		if _away_time >= 1.5: _reunion_due = true
+	else:
+		_away_time = 0.0
 	super._physics_process(dt)
 	if not visible:
 		_stop_play("unloaded")
+		_cancel_answer()
 		return
 	ai_state = status_code
 	if _play_session != null and _play_session.stage in ["greet", "rest"]:
 		_face(_play_session.partner(self), dt)
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
+	elif not response.is_empty() and velocity.slide(up_direction).length_squared() < 0.25:
+		_face(controller.player, dt)
 	# A live player HUD renders one compact plate. Keep a plain label for
 	# isolated scenes without that HUD and never rebuild text every tick.
 	if get_tree().has_group(&"companion_markers"):
@@ -103,8 +121,59 @@ func _physics_process(delta: float) -> void:
 		Text.text("LIVING_GUARDIAN" if personality == "guardian" else "LIVING_SCOUT"), status, roundi(current_health)]
 	_label.visible = global_position.distance_to(controller.player.global_position) < 22.0
 
+func on_nest_order(order: String) -> void:
+	# May run in the paused panel. Motion and voice start on a live tick.
+	_cancel_answer()
+	if order == "follow":
+		_call_delay = 0.18 if personality == "guardian" else 0.66
+
+func _cancel_answer() -> void:
+	_call_delay = -1.0
+	_answer_left = 0.0
+	response = ""
+	_look_check = 0.0
+
+func response_progress() -> float:
+	return clampf(1.0 - _answer_left / ANSWER_SECONDS, 0.0, 1.0)
+
+func _social_response(delta: float, order: String) -> void:
+	var distance := global_position.distance_to(controller.player.global_position)
+	if _recovering or is_instance_valid(_enemy) or _quiet < 0.6 or distance > 22.0:
+		_cancel_answer()
+		return
+	if _call_delay >= 0.0 and order != "follow": _cancel_answer()
+	var returning := _reunion_due and distance <= 4.2
+	if _call_delay < 0.0 and response.is_empty() and not returning: return
+	_look_check -= delta
+	if _look_check <= 0.0:
+		_look_check = 0.12
+		_can_see_player = Steering.clear_sight(self, controller.player)
+	if not _can_see_player:
+		_cancel_answer()
+		_look_check = 0.12
+		return
+	_answer_left = maxf(0.0, _answer_left - delta)
+	if _answer_left == 0.0: response = ""
+	if _call_delay >= 0.0:
+		_call_delay = maxf(0.0, _call_delay - delta)
+		if _call_delay > 0.0: return
+	elif not returning or not response.is_empty(): return
+	_call_delay = -1.0
+	response = "reunion" if returning else "answer"
+	if returning: _reunion_due = false
+	_answer_left = ANSWER_SECONDS
+	_stop_play("greeting")
+	_preview.play_part_action("ear_perk", 0.7)
+	audio_event.emit(&"friend")
+
 func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	var normal: Dictionary = super._activity(delta, member, target)
+	if member.order == "follow":
+		var pace: float = controller.player.velocity.slide(up_direction).length()
+		if pace > 0.6: _stop_play("regroup")
+		var gap := (target - global_position).slide(up_direction).length()
+		normal.stop_distance = 0.15 if pace > 0.6 else 0.65
+		normal.speed = minf(move_speed * 1.34, pace + maxf(0.0, gap - 0.10) * 2.9)
 	_clock += delta
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)
 	_assist_seconds = maxf(0.0, _assist_seconds - delta)
@@ -124,6 +193,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_sense_party(member.order)
 	if is_instance_valid(_enemy) and (_enemy.is_dead or _enemy.is_queued_for_deletion()): _enemy = null
 	_quiet = 0.0 if is_instance_valid(_enemy) else _quiet + delta
+	_social_response(delta, member.order)
 	if _recovering:
 		_stop_play("hurt")
 		if _quiet >= 3.0 and (global_position.distance_to(controller.home_position()) < 4.0 or current_health <= 0.0):
@@ -156,6 +226,8 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_winding = false
 		return _choice(_enemy.global_position, true, "assisting" if _assist_seconds > 0.0 else "defending", 1.3)
 	_winding = false
+	if member.order == "follow" and not response.is_empty() and not is_instance_valid(_food_source) and global_position.distance_to(controller.player.global_position) < 4.2 and controller.player.velocity.slide(up_direction).length_squared() < 0.36:
+		return _choice(global_position, false, "near_player")
 	var regroup: Vector3 = target if _play_session == null else controller.player.global_position if member.order == "follow" else controller.home_position()
 	if global_position.distance_to(regroup) > (5.0 if _play_session == null else 6.0):
 		_stop_play("regroup")
@@ -234,16 +306,19 @@ func receive_damage(damage: float) -> void:
 	_recovering = current_health <= 30.0
 	_quiet = 0.0
 	_stop_play("hurt")
+	_cancel_answer()
 	get_node("ExpressionBehavior").react("hurt")
 
 func is_combat_target() -> bool:
 	return current_health > 0.0 and controller.is_active()
 
 func play_available() -> bool:
+	if not response.is_empty() or _call_delay >= 0.0: return false
 	if not is_inside_tree() or is_queued_for_deletion() or not is_physics_processing() or not visible or _recovering or current_health < 70.0: return false
 	if not controller.is_active() or is_instance_valid(_enemy) or is_instance_valid(_food_source): return false
 	var member: Dictionary = controller.member_record(member_id)
 	if member.is_empty() or member.order == "wait": return false
+	if member.order == "follow" and controller.player.velocity.slide(up_direction).length_squared() > 0.36: return false
 	var anchor: Vector3 = controller.player.global_position if member.order == "follow" else controller.home_position()
 	return global_position.distance_to(anchor) < 6.0
 

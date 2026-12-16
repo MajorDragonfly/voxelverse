@@ -5,6 +5,8 @@ const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/home_group/home_group_presentation.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Fields = preload("res://ui/design/field_icons.gd")
 
 var controller: Node
 var is_open: bool = false
@@ -21,6 +23,12 @@ var _establish: Button
 var _close: Button
 var _last_result: Dictionary = {}
 var _font_scale: float = 1.0
+var _overview: VBoxContainer
+var _rename: VBoxContainer
+var _entry: LineEdit
+var _name_error: Label
+var _editing_id := ""
+var _return_focus: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -31,13 +39,26 @@ func _ready() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_N or event.physical_keycode == KEY_N):
-		if not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed and not get_tree().paused and open_panel():
+		if event.ctrl_pressed or event.alt_pressed or event.meta_pressed or get_tree().paused: return
+		if event.shift_pressed and controller.can_use_panel() and Layout.gameplay_entries_visible(self, controller.player):
+			var result: Dictionary = controller.call_group()
+			if result.code != "home.order_unavailable":
+				controller.player.show_gameplay_message(Presentation.result_text(result), 2.0)
+			get_viewport().set_input_as_handled()
+		elif not event.shift_pressed and open_panel():
 			get_viewport().set_input_as_handled()
 
 func _input(event: InputEvent) -> void:
 	if not is_open or not event is InputEventKey:
 		return
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if not _editing_id.is_empty():
+		if key == KEY_ESCAPE:
+			if event.pressed and not event.echo: _cancel_edit()
+			get_viewport().set_input_as_handled()
+		elif key >= KEY_F1 and key <= KEY_F12:
+			get_viewport().set_input_as_handled()
+		return
 	if key in [KEY_ESCAPE, KEY_N]:
 		if event.pressed and not event.echo:
 			close_panel()
@@ -51,6 +72,10 @@ func open_panel() -> bool:
 	_previous_mouse = Input.mouse_mode
 	_previous_focus = weakref(get_viewport().gui_get_focus_owner())
 	is_open = true
+	_editing_id = ""
+	_rename.hide()
+	_overview.show()
+	_close.text = "HOME_CLOSE"
 	_owns_pause = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -104,7 +129,7 @@ func _build() -> void:
 	add_child(_surface)
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(Design.INK, 0.94)
+	shade.color = Color(Design.INK, 0.73)
 	_surface.add_child(shade)
 	var center := CenterContainer.new()
 	center.name = "Centre"
@@ -124,32 +149,107 @@ func _build() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
 	stack.add_child(scroll)
-	var content := VBoxContainer.new()
-	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.add_theme_constant_override("separation", 16)
-	scroll.add_child(content)
+	_overview = VBoxContainer.new()
+	_overview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_overview.add_theme_constant_override("separation", 12)
+	scroll.add_child(_overview)
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override("separation", 12)
+	_overview.add_child(heading)
+	heading.add_child(Fields.view("creature", 40, Design.ACCENT))
 	var title := _label("HOME_TITLE", 28)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_color_override("font_color", Design.ACCENT)
-	content.add_child(title)
-	_summary = _label("", 18)
-	content.add_child(_summary)
+	heading.add_child(title)
+	_summary = _label("", 17)
+	_overview.add_child(_summary)
 	_summary.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_establish = _button("HOME_ESTABLISH", func() -> void: _result(controller.establish_home()))
 	_establish.name = "EstablishHome"
 	_establish.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	content.add_child(_establish)
+	_overview.add_child(_establish)
 	_list = VBoxContainer.new()
-	_list.add_theme_constant_override("separation", 12)
-	content.add_child(_list)
+	_list.add_theme_constant_override("separation", 8)
+	_overview.add_child(_list)
 	_message = _label("", 17)
 	_message.name = "Result"
 	_message.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	content.add_child(_message)
-	content.add_child(_label("HOME_REST_HINT", 16))
-	_close = _button("HOME_CLOSE", close_panel)
+	_overview.add_child(_message)
+	var hint := _label("HOME_REST_HINT", 15)
+	hint.add_theme_color_override("font_color", Design.MUTED)
+	_overview.add_child(hint)
+	_build_name_form(scroll)
+	_close = _button("HOME_CLOSE", func() -> void:
+		if _editing_id.is_empty(): close_panel()
+		else: _cancel_edit())
 	_close.name = "CloseHome"
 	stack.add_child(_close)
 	_surface.hide()
+
+func _build_name_form(scroll: ScrollContainer) -> void:
+	_rename = VBoxContainer.new()
+	_rename.add_theme_constant_override("separation", 16)
+	_rename.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_rename)
+	var title := _label("HOME_RENAME", 26)
+	title.add_theme_color_override("font_color", Design.ACCENT)
+	_rename.add_child(title)
+	_rename.add_child(_label("HOME_NAME_HINT", 17))
+	_entry = LineEdit.new()
+	_entry.name = "CompanionName"
+	_entry.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_entry.max_length = 32
+	_entry.set_meta("home_font_size", 20)
+	_entry.custom_minimum_size.y = 54
+	_entry.text_submitted.connect(func(_value: String) -> void: _save_name())
+	_rename.add_child(_entry)
+	_name_error = _label("", 17)
+	_name_error.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_name_error.add_theme_color_override("font_color", Design.DANGER)
+	_rename.add_child(_name_error)
+	var save := _button("HOME_ACCEPT_NAME", _save_name)
+	save.name = "SaveCompanionName"
+	Symbols.apply(save, "check", 20)
+	Trim.button(save, "jade")
+	_rename.add_child(save)
+	_rename.hide()
+
+func _edit_name(identity: String, origin: Button) -> void:
+	var member: Dictionary = controller.member_record(identity)
+	if member.is_empty(): return
+	_editing_id = identity
+	_return_focus = origin
+	_last_result = {}
+	_message.hide()
+	_overview.hide()
+	_close.text = "HOME_CANCEL_NAME"
+	_name_error.hide()
+	_rename.show()
+	_layout()
+	_entry.text = member.name
+	_entry.grab_focus()
+	_entry.select_all()
+
+func _cancel_edit() -> void:
+	_editing_id = ""
+	_last_result = {}
+	_rename.hide()
+	_overview.show()
+	_close.text = "HOME_CLOSE"
+	_layout()
+	if is_instance_valid(_return_focus): _return_focus.grab_focus()
+
+func _save_name() -> void:
+	if not is_open or _editing_id.is_empty(): return
+	_last_result = controller.rename_member(_editing_id, _entry.text)
+	if not _last_result.ok:
+		_name_error.text = Presentation.result_text(_last_result)
+		_name_error.show()
+		_entry.grab_focus()
+		return
+	var saved := _last_result
+	_cancel_edit()
+	_result(saved)
 
 func _layout() -> void:
 	if not is_inside_tree() or is_queued_for_deletion(): return
@@ -166,7 +266,8 @@ func _layout() -> void:
 	var panel: Control = _surface.get_node("Centre/Panel")
 	panel.custom_minimum_size.x = maxf(280, minf(730 * _font_scale, size.x - 40))
 	var scroll: Control = panel.get_node("Stack/Scroll")
-	scroll.custom_minimum_size.y = minf(520 * _font_scale, maxf(100, size.y - 100 - 42 * _font_scale))
+	var height := 520 if _editing_id.is_empty() else 300
+	scroll.custom_minimum_size.y = minf(height * _font_scale, maxf(100, size.y - 100 - 42 * _font_scale))
 	_place_status()
 
 func _place_status() -> void:
@@ -186,22 +287,50 @@ func _refresh_members() -> void:
 	if not str(controller.problem).is_empty() or group.is_empty():
 		_surface.get_node("Centre/Panel/Stack/Scroll").scroll_vertical = 0
 		return
-	_add_order_row(Text.text("HOME_ALL"), "")
-	for member: Dictionary in group["members"]:
-		_add_order_row(Presentation.member_text(member), str(member["id"]))
+	_add_order_row({})
+	for i in group.members.size():
+		_add_order_row(group.members[i], i == 0)
 	_layout()
 
-func _add_order_row(title: String, identity: String) -> void:
-	var label := _label(title, 18)
+func _add_order_row(member: Dictionary, guard := false) -> void:
+	var identity := str(member.get("id", ""))
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 10)
+	_list.add_child(header)
+	var personality := "guardian" if guard else "scout"
+	var tone := Presentation.role_tone(personality)
+	var icon := TextureRect.new()
+	icon.texture = Symbols.texture("workers" if identity.is_empty() else Presentation.role_icon(personality), tone, 24)
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	header.add_child(icon)
+	var label := _label(Text.text("HOME_ALL") if identity.is_empty() else str(member.name), 18)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.set_meta("home_member_id", identity)
-	_list.add_child(label)
+	header.add_child(label)
+	if not identity.is_empty():
+		var role := _label("HOME_GUARD" if guard else "HOME_SCOUT", 16)
+		role.autowrap_mode = TextServer.AUTOWRAP_OFF
+		role.mouse_filter = Control.MOUSE_FILTER_STOP
+		role.tooltip_text = "HOME_GUARD_HINT" if guard else "HOME_SCOUT_HINT"
+		role.add_theme_color_override("font_color", tone)
+		header.add_child(role)
+		var edit := _button("HOME_RENAME", Callable())
+		edit.name = "RenameMember"
+		edit.autowrap_mode = TextServer.AUTOWRAP_OFF
+		Symbols.apply(edit, "rename", 18)
+		Trim.button(edit, "ink")
+		edit.pressed.connect(_edit_name.bind(identity, edit))
+		header.add_child(edit)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	_list.add_child(row)
 	for order in ["follow", "wait", "home"]:
 		var text: String = Presentation.ORDER_KEYS[order]
 		var button := _button(text, func() -> void: _result(controller.issue_order(order, identity)))
+		if not identity.is_empty() and member.order == order:
+			Trim.button(button, "jade")
+			Symbols.apply(button, "check", 20)
 		button.name = order.capitalize() + ("All" if identity.is_empty() else "Member")
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(button)
@@ -256,7 +385,7 @@ func _button(text: String, action: Callable) -> Button:
 		"HOME_FOLLOW": Symbols.apply(button, "approach", 20)
 		"HOME_WAIT": Symbols.apply(button, "pin", 20)
 		"HOME_CLOSE": Symbols.apply(button, "back", 20)
-	button.pressed.connect(action)
+	if action.is_valid(): button.pressed.connect(action)
 	return button
 
 func _notification(what: int) -> void:
@@ -278,17 +407,19 @@ func _refresh_texts() -> void:
 	if not str(controller.problem).is_empty():
 		_summary.text = Presentation.result_text({"code": controller.problem_code})
 	_message.text = Presentation.result_text(_last_result)
+	if not _editing_id.is_empty():
+		_name_error.text = _message.text
 	# Invalid saved data is already explained in the summary above the actions.
 	_message.visible = not _last_result.is_empty() and _last_result.get("code", "") != controller.problem_code
 	if not controller.problem.is_empty(): return
-	for label: Node in _list.get_children():
+	for label: Node in _list.find_children("*", "Label", true, false):
 		if not label.has_meta("home_member_id"): continue
 		var identity: String = label.get_meta("home_member_id")
 		if identity.is_empty():
 			label.text = Text.text("HOME_ALL")
 		else:
 			var member: Dictionary = controller.member_record(identity)
-			if not member.is_empty(): label.text = Presentation.member_text(member)
+			if not member.is_empty(): label.text = member.name
 
 func _apply_fonts(node: Node) -> void:
 	if node.has_meta("home_font_size"):

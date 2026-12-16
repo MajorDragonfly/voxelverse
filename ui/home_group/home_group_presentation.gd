@@ -1,6 +1,7 @@
 extends RefCounted
 ## Presentation only; no mutation of residents, orders or stored names.
 const Text = preload("res://core/localization/ui_text.gd")
+const Design = preload("res://ui/design/design_system.gd")
 const RESULT_KEYS := {
 	"home.unavailable": "HOME_UNAVAILABLE",
 	"home.flat_ground_required": "HOME_FLAT_GROUND_REQUIRED",
@@ -12,6 +13,9 @@ const RESULT_KEYS := {
 	"home.member_unavailable": "HOME_MEMBER_UNAVAILABLE",
 	"home.established": "HOME_ESTABLISHED",
 	"home.order_saved": "HOME_ORDER_SAVED",
+	"home.invalid_name": "HOME_INVALID_NAME",
+	"home.renamed": "HOME_NAME_SAVED",
+	"home.called": "HOME_CALLED",
 	"home.save_failed": "HOME_SAVE_FAILED",
 	"home.invalid_record": "HOME_INVALID_RECORD",
 	"home.unsupported_version": "HOME_UNSUPPORTED_VERSION",
@@ -24,6 +28,15 @@ const RESULT_KEYS := {
 	"home.invalid_member_place": "HOME_INVALID_MEMBER_PLACE",
 }
 const ORDER_KEYS := {"follow": "HOME_FOLLOW", "wait": "HOME_WAIT", "home": "HOME_RETURN"}
+
+static func role_icon(role: String) -> String:
+	match role:
+		"guardian": return "shield"
+		"scout": return "search"
+	return ""
+
+static func role_tone(role: String) -> Color:
+	return Design.ACCENT if role == "scout" else Design.SOCIAL
 
 static func result_text(result: Dictionary) -> String:
 	return "" if result.is_empty() else Text.format_text(RESULT_KEYS.get(result.get("code", ""), "HOME_UNAVAILABLE"), result.get("params", {}))

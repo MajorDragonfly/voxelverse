@@ -23,6 +23,8 @@ var _saves: Node
 var _state: Node
 var _generator: Node
 var _manager: Node
+var _heading := Vector3.ZERO
+var _call_cooldown := 0.0
 
 func _ready() -> void:
 	_nest = get_parent() as Node3D
@@ -36,6 +38,28 @@ func _ready() -> void:
 	_state.world_seed_changed.connect(_on_world_changed)
 	_state.phase_changed.connect(_on_phase_changed)
 	add_to_group(&"home_group_controller")
+
+func _physics_process(delta: float) -> void:
+	if actors.is_empty() or not is_active(): return
+	var dt: float = _state.simulation_delta(delta)
+	if dt <= 0.0: return
+	_call_cooldown = maxf(0.0, _call_cooldown - dt)
+	# Keep the last travel direction while looking around. Both residents
+	# turn together, even across a face seam or a local-origin shift.
+	var up := Space.up(self, player.global_position)
+	_heading = _heading.slide(up).normalized()
+	if _heading.is_zero_approx(): _heading = -Space.frame(self, player.global_position).z
+	var travel: Vector3 = player.velocity.slide(up)
+	if travel.length_squared() > 0.36:
+		var turn := _heading.signed_angle_to(travel.normalized(), up)
+		_heading = _heading.rotated(up, clampf(turn, -dt * 4.5, dt * 4.5))
+
+func follow_target(guardian: bool) -> Vector3:
+	var up := Space.up(self, player.global_position)
+	var heading := _heading if not _heading.is_zero_approx() else -Space.frame(self, player.global_position).z
+	var right := heading.cross(up)
+	var flank := -right * 2.25 + heading * 0.35 if guardian else right * 2.1 + heading * 2.0
+	return player.global_position + flank
 
 func _process(delta: float) -> void:
 	_timer -= delta
@@ -115,6 +139,8 @@ func _refresh_runtime() -> void:
 		actors[member["id"]] = actor
 
 func _clear_actors() -> void:
+	_heading = Vector3.ZERO
+	_call_cooldown = 0.0
 	for actor in actors.values():
 		if is_instance_valid(actor):
 			Space.untrack(actor)
@@ -194,6 +220,47 @@ func establish_home() -> Dictionary:
 		result["message"] = "Heimatplatz gespeichert. Deine beiden Gefährten gehören dauerhaft zu dieser Nestgruppe."
 	return result
 
+func rename_member(identity: String, proposed: String) -> Dictionary:
+	if not can_use_panel() or _transaction: return _result(false, "home.unavailable", "")
+	problem = _validate_group()
+	if not problem.is_empty(): return _result(false, problem_code, problem)
+	var chosen := proposed.strip_edges()
+	if chosen.is_empty() or chosen.length() > 32 or chosen != chosen.strip_escapes():
+		return _result(false, "home.invalid_name", "")
+	var candidate: Dictionary = group_state().duplicate(true)
+	for member: Dictionary in candidate.get("members", []):
+		if member.id != identity: continue
+		member.name = chosen
+		var result := _commit(candidate)
+		if not result.ok: return result
+		var actor: Node = actors.get(identity)
+		if is_instance_valid(actor): actor._label.text = chosen
+		return _result(true, "home.renamed", "")
+	return _result(false, "home.member_unavailable", "")
+
+func call_group() -> Dictionary:
+	if not is_active() or _transaction or _state.simulation_delta(1.0) <= 0.0 or _call_cooldown > 0.0:
+		return _result(false, "home.order_unavailable", "")
+	if actors.is_empty(): return _result(false, "home.required", "")
+	# Calling an already following pair is a gesture, not a disk write.
+	var following := true
+	for actor: Node in actors.values():
+		if member_record(actor.member_id).get("order") != "follow": following = false
+	if following:
+		_notify_order("follow", "")
+	else:
+		var result := issue_order("follow")
+		if not result.ok: return result
+	_call_cooldown = 2.5
+	var animator := player.get_node_or_null("AdaptiveLocomotionAnimator")
+	if animator != null and animator.has_method("trigger_gesture"): animator.trigger_gesture("greet")
+	return _result(true, "home.called", "")
+
+func _notify_order(order: String, identity: String) -> void:
+	for actor: Node in actors.values():
+		if identity.is_empty() or identity == actor.member_id:
+			actor.on_nest_order(order)
+
 func issue_order(order: String, identity: String = "") -> Dictionary:
 	if order not in State.ORDERS or not can_use_panel() or _transaction:
 		return _result(false, "home.order_unavailable", "Dieser Befehl ist gerade nicht verfügbar.")
@@ -212,6 +279,7 @@ func issue_order(order: String, identity: String = "") -> Dictionary:
 		return _result(false, "home.member_unavailable", "Dieses Gruppenmitglied ist nicht verfügbar.")
 	var result: Dictionary = _commit(candidate)
 	if result.ok:
+		_notify_order(order, identity)
 		order_committed.emit(order)
 	return result
 

@@ -68,7 +68,15 @@ func _run() -> void:
 	plan.housing.homes = [{"kind": "hut"}, {"kind": "tent"}, {"kind": "tent"}]
 	panel._refresh_camp_plan(plan)
 	_expect(panel._camp_choices.garden.visible and not panel._camp_choices.hut.visible and panel._camp_order == "food", "After four beds the guide did not switch to supply")
+	_expect(panel._camp_provision.visible and "41" in panel._camp_beds.text, "No combined order or first harvest count")
+	plan.deposits.food.remaining = 7
+	panel._refresh_camp_plan(plan)
+	_expect("20" in panel._camp_beds.text, "Camp did not show time until first growth")
+	plan.grown = 1
+	panel._refresh_camp_plan(plan)
+	_expect("180" in panel._camp_beds.text, "Camp did not return to measured supply")
 	panel._refresh_camp_plan(data)
+	_expect(not panel._camp_provision.visible, "Automatic provisioning shown before the village was ready")
 	plan.project = {"kind": "garden"}
 	_expect(housing.camp_order(plan, "tent", recipes).is_empty(), "Guide replaced an active project")
 	data.tools = 1

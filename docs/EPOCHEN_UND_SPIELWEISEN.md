@@ -23,9 +23,15 @@ Lauf 5 m voraus und lass dich einholen. Dein Freund verbeugt sich, läuft los un
 
 Freunde bleiben wilde Tiere. Beide Spiele sind freiwillig. Weder Fangrunden noch Talentpunkte sind Pflicht für die Stammesgründung.
 
+### Deine beiden Nestgefährten
+
+Ein neues Nest beginnt mit Koru und Lumi. Unter **N → Umbenennen** gibst du ihnen eigene Namen. Das Schild gehört dem Wächter. Er läuft an deiner Seite und antwortet mit einem Nicken. Die Lupe gehört dem Späher. Er läuft ein Stück voraus und zeigt dir Nahrung, wenn du Hunger hast. Bei deinem Ruf spitzt er die Ohren und wippt zweimal.
+
+Mit **Umschalt + N** rufst du beide zum Folgen. Im Nestmenü kannst du auch nur einen mitnehmen. Wer wartet, bleibt vor Ort und begrüßt dich nach einem längeren Ausflug. Bei der Stammesgründung erkennst du beide an Namen, Fell, Größe und Symbol wieder. Ein befreundetes Wildtier auf Streifzug bleibt unabhängig von der Nestgruppe.
+
 ### Die sechs Ziele des ersten Dorfs
 
-1. **Handwerk.** Liefere 3 Holz und 2 Feuersteine an und stelle das Steinwerkzeug fertig.
+1. **Handwerk.** Liefere 3 Holz und 2 Feuersteine an und stelle das Steinwerkzeug fertig. Wähle im Lagerplan zwei Bewohner für die beiden Fundstellen. Wenn du nur einen losschickst, gib ihm nach der Rückkehr den zweiten Auftrag. Erst die Ankunft im Lager zählt.
 2. **Schutz.** Schaffe vier fertige Schlafplätze. Ein Zelt kostet 3 Holz und 2 Fasern und bietet einen Platz. Eine Hütte kostet 6 Holz und 3 Stein und bietet zwei. Zwei Hütten, vier Zelte oder eine Hütte und zwei Zelte erfüllen das Ziel. Baustellen zählen erst nach der Fertigstellung.
 3. **Ackerbau.** Lege einen Wurzelgarten an, ernte und lass mindestens eine Einheit Nahrung nachwachsen.
 4. **Versorgung.** Betreibe Garten und Brunnen und versorge die ganze Gruppe 180 Spielsekunden aus erneuerbaren Quellen. Jeder muss gegessen und getrunken haben. Halte zum Schluss mindestens 12 Nahrung und 6 Wasser im Lager. Milch und Eier zählen zur Nahrung.
@@ -33,6 +39,8 @@ Freunde bleiben wilde Tiere. Beide Spiele sind freiwillig. Weder Fangrunden noch
 6. **Nachbarschaft.** Bringe mit mindestens zwei Bewohnern 6 Nahrung und 4 Holz zu einer Nachbargruppe deiner Spezies und warte, bis ihre Unterkunft fertig ist.
 
 Unter **Bauen** kannst du zwischen den beiden Unterkünften wählen. Der Lagerplan nennt den nächsten Auftrag anhand deiner eingelagerten Materialien. Für Zelte führt er bei Bedarf über ein Faserbeet. Nach vier Schlafplätzen zeigt er Garten und Brunnen, anschließend Ernte, Wasser und die Versorgung der Bewohner. Jeder Auftrag gilt für deine aktuelle Auswahl. Die Entscheidung über den Bauplatz bleibt bei dir.
+
+Sind Garten und Brunnen fertig, kannst du im Lagerplan **Nahrung & Wasser sichern** wählen. Die ausgewählten Bewohner füllen zuerst die Vorräte auf. Dann ernten sie so lange, bis weniger als acht Wurzeln im Beet liegen. Der Lagerplan zählt die fehlenden Wurzeln und zeigt anschließend die Zeit bis zur ersten neuen Wurzel. Sobald auch der Brunnen Wasser liefert, kann die Versorgungszeit zählen. Nimm neue Bewohner in die Auswahl auf und erteile auch ihnen einen Auftrag. Wer arbeitet, macht bei Hunger oder Durst selbst Pause.
 
 ## Zielbild für getrennte Epochen
 

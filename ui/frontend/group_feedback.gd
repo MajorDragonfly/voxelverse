@@ -78,6 +78,7 @@ func _on_result(order: StringName, command_id: String, accepted: bool) -> void:
 	_last_receipt = command_id
 	_last_status = controller.status
 	_text = controller.status
-	_receipt = {"order": String(order), "accepted": accepted, "count": controller.selected.size(), "reason": controller.status}
+	var recipients: Array = controller.flint_carriers if order == &"flint" and accepted else controller.selected
+	_receipt = {"order": String(order), "accepted": accepted, "count": recipients.size(), "reason": controller.status}
 	result.add_theme_color_override("font_color", Style.SOCIAL if accepted else Style.AGGRESSION)
 	refresh()

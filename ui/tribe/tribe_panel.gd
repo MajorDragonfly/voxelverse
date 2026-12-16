@@ -116,6 +116,7 @@ var _camp_kind := "hut"
 var _camp_supply := "garden"
 var _camp_pressed := ""
 var _camp_step: Button
+var _camp_provision: Button
 var _camp_order := ""
 var _housing_technology_status: Label
 var _housing_technology_acquire: Button
@@ -572,6 +573,7 @@ func _build_camp_plan() -> void:
 	_camp_plan.name = "CampPlan"
 	_build_page.add_child(_camp_plan)
 	_camp_beds = Style.label("", 16, Layout.MINT)
+	_camp_beds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_camp_plan.add_child(_camp_beds)
 	var choices := HBoxContainer.new()
 	_camp_plan.add_child(choices)
@@ -597,6 +599,16 @@ func _build_camp_plan() -> void:
 	_camp_step.button_down.connect(func() -> void: _camp_pressed = _camp_order)
 	_camp_step.pressed.connect(_request_camp_step)
 	_camp_plan.add_child(_camp_step)
+	_camp_provision = Style.button("")
+	_camp_provision.name = "CampProvision"
+	_camp_provision.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Symbols.apply(_camp_provision, ORDER_SYMBOLS.provision, 18)
+	_camp_provision.pressed.connect(func() -> void:
+		_refresh_camp_plan(controller.village())
+		if _camp_provision.is_visible_in_tree() and not _camp_provision.disabled:
+			controller.request_panel_order("provision")
+	)
+	_camp_plan.add_child(_camp_provision)
 
 func _request_camp_step() -> void:
 	var shown := _camp_order if _camp_pressed.is_empty() else _camp_pressed
@@ -611,6 +623,10 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
 	var beds := Housing.beds(data)
 	var building := beds < Housing.CAMP_BEDS
+	_camp_provision.visible = not building and int(data.garden) > 0 and data.economy.stations.has("well")
+	_camp_provision.disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
+	_camp_provision.text = Presentation.order_title("provision")
+	_camp_provision.tooltip_text = Text.text("EPOCH_HELP_SUPPLY")
 	var choice := _camp_kind if building else _camp_supply
 	var step := Housing.camp_order(data, choice, Model.order_costs(data))
 	var captions := {"tent": Text.text("CAMP_TENT"), "hut": Text.text("CAMP_HUT")}
@@ -619,6 +635,12 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	else:
 		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
 		_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})
+		if _camp_provision.visible and int(data.grown) == 0:
+			var left := Economy.first_harvest_left(data)
+			if left > 0:
+				_camp_beds.text = Text.format_text("CAMP_FIRST_HARVEST", {"count": left})
+			else:
+				_camp_beds.text = Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data.growth)) / Model.Field.growth_rate(data))})
 		captions = {
 			"garden": Text.text("CAMP_GARDEN") if int(data.garden) == 0 else Text.format_text("CAMP_FOOD", supply),
 			"well": Text.text("TRIBE_PROJECT_WELL") if not data.economy.stations.has("well") else Text.format_text("CAMP_WATER", supply)
@@ -638,6 +660,10 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		Symbols.apply(_camp_step, ORDER_SYMBOLS.get(order, "stone"), 18)
 	_camp_step.text = Text.text("CAMP_SELECT")
 	if step.is_empty() or controller.selected.is_empty(): return
+	if order == "flint" and Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint).missing == 0:
+		_camp_step.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": data.stock.flint, "total": Housing.TOOL_COSTS.flint})
+		_camp_step.disabled = true
+		return
 	_camp_step.text = Presentation.order_title(order)
 	if order == "tool" and data.anchor is Array: _camp_step.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
 	if step.missing > 0:

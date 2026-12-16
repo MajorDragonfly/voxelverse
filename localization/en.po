@@ -1246,6 +1246,45 @@ msgstr "The saved map does not match this surface."
 msgid "ATLAS_UNAVAILABLE"
 msgstr "The world map is currently unavailable."
 
+msgid "HOME_GUARD"
+msgstr "Guardian"
+
+msgid "HOME_SCOUT"
+msgstr "Scout"
+
+msgid "HOME_RENAME"
+msgstr "Rename"
+
+msgid "HOME_NAME_HINT"
+msgstr "Choose a name of up to 32 characters. Your companion keeps it when you form a tribe."
+
+msgid "HOME_ACCEPT_NAME"
+msgstr "Save name"
+
+msgid "HOME_CANCEL_NAME"
+msgstr "Back to group · Esc"
+
+msgid "HOME_NAME_SAVED"
+msgstr "Name saved."
+
+msgid "HOME_INVALID_NAME"
+msgstr "Enter a name of 1 to 32 characters."
+
+msgid "HOME_CALLED"
+msgstr "You call your companions to follow you."
+
+msgid "HOME_RESPONSE"
+msgstr "Calling back"
+
+msgid "HOME_REUNION"
+msgstr "Reunited"
+
+msgid "HOME_GUARD_HINT"
+msgstr "Stays at your side and protects you from danger."
+
+msgid "HOME_SCOUT_HINT"
+msgstr "Runs ahead and finds food when you are hungry."
+
 msgid "HOME_TITLE"
 msgstr "HOME & GROUP"
 
@@ -1273,7 +1312,7 @@ msgid "HOME_EMPTY"
 msgstr "Establish a nest group with two companions of your species on clear, dry ground."
 
 msgid "HOME_SUMMARY"
-msgstr "Two companions of your species · Changes are saved immediately."
+msgstr "Shift + N calls both to follow you. Changes are saved immediately."
 
 msgid "HOME_ALL"
 msgstr "All companions"
@@ -2100,6 +2139,9 @@ msgstr "Maintain food supply"
 msgid "TRIBE_ORDER_TOOL"
 msgstr "Tool · 3 wood / 2 flint"
 
+msgid "CAMP_FIRST_HARVEST"
+msgstr "First harvest · Gather {count} more from the garden"
+
 msgid "CAMP_SUPPLY"
 msgstr "Supplies · {time}/180 s · Fed {fed}/{count} · Drank {drunk}/{count}"
 
@@ -2123,6 +2165,15 @@ msgstr "Hut · 2 beds"
 
 msgid "CAMP_SELECT"
 msgstr "Select residents first"
+
+msgid "CAMP_FLINT_TRAVEL"
+msgstr "Flint on the way · {count} of {total} in storage"
+
+msgid "CAMP_FLINT_PENDING"
+msgstr "The flint for the tool is already accounted for."
+
+msgid "CAMP_FLINT_UNAVAILABLE"
+msgstr "The selected villagers cannot reach any available flint right now."
 
 msgid "CAMP_GATHER"
 msgstr "{target} · {order} · {amount} to go"
