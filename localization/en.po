@@ -1546,7 +1546,7 @@ msgid "PATH_CREATURE_CONTROL"
 msgstr "Control your creature directly."
 
 msgid "PATH_CREATURE_DETAIL"
-msgstr "Explore, develop your body, befriend or hunt. Find upgrades under Skills."
+msgstr "Explore the world and develop your body. Learn Openness to invite friends on walks and play tag together."
 
 msgid "PATH_NEST_GROUP_NAME"
 msgstr "Nest group"
@@ -1555,43 +1555,43 @@ msgid "PATH_NEST_GROUP_CONTROL"
 msgstr "Your creature and companions of its species."
 
 msgid "PATH_NEST_GROUP_DETAIL"
-msgstr "A home nest with follow, wait and return. No village economy yet."
+msgstr "Press N to establish a home. Call both companions back and stay nearby. You can then found your tribe."
 
 msgid "PATH_TRIBE_NAME"
 msgstr "Tribe"
 
 msgid "PATH_TRIBE_CONTROL"
-msgstr "Command groups, assign tasks and provide for the village."
+msgstr "Direct your group in real time."
 
 msgid "PATH_TRIBE_DETAIL"
-msgstr "The transition requires explicit confirmation in the game. Points alone do not trigger it."
+msgstr "Craft a stone tool and put up tents or huts. Provide food, water and jobs. Then help your neighbors."
 
 msgid "PATH_MEDIEVAL_NAME"
 msgstr "Antiquity / Middle Ages"
 
 msgid "PATH_MEDIEVAL_CONTROL"
-msgstr "Settlements, crafting and trade."
+msgstr "Grow settlements and connect them through trade."
 
 msgid "PATH_MEDIEVAL_DETAIL"
-msgstr "Develop housing in the village and found a second settlement. The storage ledger opens up mining and wind power."
+msgstr "Your village starts with tiled homes of antiquity. Develop housing for 6 wood and 3 stone to build timber houses here."
 
 msgid "PATH_MODERN_NAME"
 msgstr "Modern era"
 
 msgid "PATH_MODERN_CONTROL"
-msgstr "Industry, energy and regional relations."
+msgstr "Plan production, power and supplies."
 
 msgid "PATH_MODERN_DETAIL"
-msgstr "Connect your settlements, make metal tools and sign the market pact. Pick one specialization for all settlements as you advance."
+msgstr "Link settlements, make tools and sign the market pact. City management is planned after industrialization."
 
 msgid "PATH_SPACE_NAME"
 msgstr "Space age"
 
 msgid "PATH_SPACE_CONTROL"
-msgstr "Planets, star systems and expeditions."
+msgstr "Planned · Explore unfamiliar worlds in person."
 
 msgid "PATH_SPACE_DETAIL"
-msgstr "The space age is planned. Its skills and transition are still locked."
+msgstr "Later, build a spaceport, supply a ship and launch your first expedition. Space travel is still locked."
 
 msgid "PATH_HOME_MEMBERS"
 msgstr "{count} companions and a home location are saved."
@@ -1624,7 +1624,7 @@ msgid "PATH_TRIBE_READY"
 msgstr "Ready: open “Tribal age” in the game and confirm the transition."
 
 msgid "PATH_TRIBE_BLOCKED"
-msgstr "Not ready yet: check the requirements in Tribal age. No automatic transition."
+msgstr "Return to within 5 m of home. Both companions must be within 6 m. Check the transition there."
 
 msgid "PATH_TRIBE_POINTS"
 msgstr "Tribal progress · {count} social points available"
@@ -1669,7 +1669,7 @@ msgid "PATH_GOAL_MEALS"
 msgstr "The group provides"
 
 msgid "PATH_REQUIREMENT_MEDIEVAL_HOUSING"
-msgstr "Two finished huts"
+msgstr "Four finished beds"
 
 msgid "PATH_REQUIREMENT_MEDIEVAL_CRAFT"
 msgstr "One stone tool"
@@ -2100,6 +2100,48 @@ msgstr "Maintain food supply"
 msgid "TRIBE_ORDER_TOOL"
 msgstr "Tool · 3 wood / 2 flint"
 
+msgid "CAMP_SUPPLY"
+msgstr "Supplies · {time}/180 s · Fed {fed}/{count} · Drank {drunk}/{count}"
+
+msgid "CAMP_GARDEN"
+msgstr "Root garden"
+
+msgid "CAMP_FOOD"
+msgstr "Food · {food}/12"
+
+msgid "CAMP_WATER"
+msgstr "Water · {water}/6"
+
+msgid "CAMP_BEDS"
+msgstr "Camp · {count} of {goal} beds"
+
+msgid "CAMP_TENT"
+msgstr "Tent · 1 bed"
+
+msgid "CAMP_HUT"
+msgstr "Hut · 2 beds"
+
+msgid "CAMP_SELECT"
+msgstr "Select residents first"
+
+msgid "CAMP_GATHER"
+msgstr "{target} · {order} · {amount} to go"
+
+msgid "CAMP_SMALL_HOME"
+msgstr "Small house · 1 bed"
+
+msgid "CAMP_HOME"
+msgstr "House · 2 beds"
+
+msgid "CAMP_PLACE_SMALL"
+msgstr "Small house · 3 wood / 2 fiber"
+
+msgid "CAMP_PLACE_HOME"
+msgstr "House · 6 wood / 3 stone"
+
+msgid "VILLAGE_WORLD_ANTIQUE"
+msgstr "Tile-roofed house · 2 beds"
+
 msgid "TRIBE_ORDER_HUT"
 msgstr "Place hut · 6 wood / 3 stone"
 
@@ -2386,7 +2428,7 @@ msgid "TRIBE_SUPPLY_HINT"
 msgstr "Ongoing order: harvest and store food until four portions per resident are stored or in transit. Then wait at the village and resume when needed."
 
 msgid "TRIBE_HOUSING_HINT"
-msgstr "Fixed tribal design. Right click to choose an open site. Materials are carried from storage to the entrance. Hut: two beds; tent: one bed."
+msgstr "Right-click an open site. Residents carry materials to the entrance. The small design sleeps one and the large one sleeps two."
 
 msgid "TRIBE_GARDEN_HINT"
 msgstr "Requires a stone tool. Upgrades the root patch to a garden. One root regrows every 20 gameplay seconds, up to eight ready to harvest."
@@ -7384,10 +7426,10 @@ msgid "MEDTECH_HOUSING"
 msgstr "Housing"
 
 msgid "MEDTECH_HOUSING_DESCRIPTION"
-msgstr "From shared hut construction to planned housing for your own settlement."
+msgstr "From tiled homes of antiquity to medieval timber houses."
 
 msgid "MEDTECH_HOUSING_EFFECT"
-msgstr "Planned: design homes in the medieval building editor and construct them in a supplied settlement. No placement, capacity or resident effects yet."
+msgstr "The settlement builds timber houses. Locations and bed counts stay the same."
 
 msgid "MEDTECH_STORAGE"
 msgstr "Storage"
@@ -7426,7 +7468,7 @@ msgid "MEDTECH_TRADE_EFFECT"
 msgstr "Planned: transport goods from source stock over a traversable path into destination stock. No agreements, income or free goods."
 
 msgid "MEDTECH_REQ_HOUSING"
-msgstr "Two finished huts for the original three residents"
+msgstr "Four finished beds in tents or huts at home"
 
 msgid "MEDTECH_REQ_CRAFT"
 msgstr "One completed stone tool"
@@ -9448,19 +9490,19 @@ msgid "PATH_MISSING"
 msgstr "This path task does not match the current village state."
 
 msgid "EPOCH_MEDIEVAL_ENTER"
-msgstr "Advance to the medieval age …"
+msgstr "Advance to antiquity …"
 
 msgid "EPOCH_MEDIEVAL_ACTIVE"
-msgstr "Medieval age active"
+msgstr "Antiquity / Middle Ages reached"
 
 msgid "EPOCH_MEDIEVAL_CONFIRM_TITLE"
-msgstr "Enter the medieval age?"
+msgstr "Advance to antiquity?"
 
 msgid "EPOCH_MEDIEVAL_CONFIRM_DETAIL"
-msgstr "Your species, residents, settlements, animals, stock and orders carry over. The medieval age unlocks housing and storage research. Advancing saves the game immediately."
+msgstr "Residents move into tile-roofed homes. Beds, supplies, animals and orders are preserved. Each settlement can later develop timber framing through housing. Advancing saves immediately."
 
 msgid "EPOCH_MEDIEVAL_CONFIRM"
-msgstr "Enter medieval age"
+msgstr "Enter antiquity"
 
 msgid "EPOCH_MEDIEVAL_CANCEL"
 msgstr "Back"
@@ -9469,10 +9511,10 @@ msgid "EPOCH_MEDIEVAL_RETRY"
 msgstr "The transition was not saved. Close this window and confirm the transition again."
 
 msgid "MEDIEVAL_HOUSING_COST"
-msgstr "Housing · costs 6 wood and 3 stone once. Unlocks the residence template in the building editor."
+msgstr "Housing · Timber framing costs 6 wood and 3 stone once for this settlement."
 
 msgid "MEDIEVAL_HOUSING_OWNED"
-msgstr "Housing developed · the residence template is available in the building editor."
+msgstr "Housing developed · Timber framing is unlocked."
 
 msgid "MEDIEVAL_HOUSING_ACQUIRE"
 msgstr "Develop housing"
@@ -9610,7 +9652,7 @@ msgid "EPOCH_MODERN_CONFIRM"
 msgstr "Enter modern age"
 
 msgid "EPOCH_MODERN_SEQUENCE"
-msgstr "Advance to the medieval age with your original settlement first."
+msgstr "Reach antiquity with your home settlement first."
 
 msgid "EPOCH_MODERN_RETURN"
 msgstr "Return to your settlements and wait for the village paths and map to be ready before advancing."
@@ -9637,7 +9679,7 @@ msgid "EPOCH_FOCUS_ACTIVE"
 msgstr "Your specialization"
 
 msgid "EPOCH_FOCUS_PREVIEW"
-msgstr "Compare both paths in the medieval age. Your choice becomes final when you advance."
+msgstr "Compare both paths. You only commit when you advance."
 
 msgid "EPOCH_NODE_MINING"
 msgstr "Mining machinery"
@@ -9652,7 +9694,7 @@ msgid "EPOCH_HELP_POWER"
 msgstr "Electrometallurgy increases smelting speed by 25 % in settlements with a wind generator. Ore costs stay the same."
 
 msgid "EPOCH_NODE_HOUSING"
-msgstr "Huts"
+msgstr "Beds"
 
 msgid "EPOCH_NODE_CRAFT"
 msgstr "Stone tool"
@@ -9685,7 +9727,7 @@ msgid "EPOCH_NODE_INSTITUTIONS"
 msgstr "Market pact"
 
 msgid "EPOCH_HELP_HOUSING"
-msgstr "Build two huts at home for your first three residents."
+msgstr "Provide four beds at home. A tent sleeps one and a hut sleeps two. Only completed buildings count."
 
 msgid "EPOCH_HELP_CRAFT"
 msgstr "Have residents finish a stone tool so they can work the fields."
@@ -9694,7 +9736,7 @@ msgid "EPOCH_HELP_FARMING"
 msgstr "Plant a root garden and let it regrow food."
 
 msgid "EPOCH_HELP_SUPPLY"
-msgstr "Supply all residents with renewable food and water for 180 seconds of play."
+msgstr "Keep renewable supplies flowing for 180 game seconds. Everyone must eat and drink. Finish with 12 food and 6 water in storage."
 
 msgid "EPOCH_HELP_PROFESSIONS"
 msgstr "Assign two trades to at least two residents. Complete three renewable work and delivery cycles per trade."
@@ -9917,6 +9959,33 @@ msgstr "Your friend found ripe berries."
 
 msgid "WALK_INVITE"
 msgstr "Explore together"
+
+msgid "TAG_KEYS"
+msgstr "Shift + F"
+
+msgid "TAG_START"
+msgstr "Play tag"
+
+msgid "TAG_STOP"
+msgstr "Stop playing tag"
+
+msgid "TAG_LEAD"
+msgstr "Get 5 m ahead · {time} s"
+
+msgid "TAG_FOLLOW"
+msgstr "Your friend is it · {time} s"
+
+msgid "TAG_DASH"
+msgstr "Give your friend a 5 m lead · {time} s"
+
+msgid "TAG_CATCH"
+msgstr "You’re it! Catch your friend · {time} s"
+
+msgid "TAG_WIN"
+msgstr "Tag! Your stamina is full again."
+
+msgid "TAG_REST"
+msgstr "Time for a breather! Your walk continues."
 
 msgid "WALK_BACK"
 msgstr "Send friend home"

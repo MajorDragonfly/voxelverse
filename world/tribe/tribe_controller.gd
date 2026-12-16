@@ -213,7 +213,7 @@ func modern_runtime_available() -> bool:
 		and is_instance_valid(panel._neighbors) and is_instance_valid(panel._neighbors.council_button)
 
 func medieval_blockers() -> Array[String]:
-	if int(_state.current_phase) != 1: return ["Der Wechsel ins Mittelalter folgt auf die Stammesphase."]
+	if int(_state.current_phase) != 1: return ["Die Antike folgt auf die Stammesphase."]
 	if not _state.campaign.data.pending_transition.is_empty() or _saves.is_phase_transition_active(): return ["Ein anderer Übergang wird noch abgeschlossen."]
 	if not medieval_runtime_available(): return ["Kehre zu deiner vollständig geladenen eigenen Siedlung mit sicheren Arbeitswegen zurück."]
 	return []
@@ -1382,10 +1382,12 @@ func acquire_medieval_housing() -> bool:
 	var before: Dictionary = village().duplicate(true)
 	var result: Dictionary = MedievalTechnology.acquire(village(), int(_state.current_phase))
 	if not result.ok:
-		status = {"wrong_phase": "Wohnbau wird erst im Mittelalter entwickelt.", "already_unlocked": "Wohnbau ist bereits entwickelt.", "insufficient_materials": "Für Wohnbau fehlen 6 Holz und 3 Stein."}.get(str(result.code), "Der Technikstand ist ungültig.")
+		status = {"wrong_phase": "Wohnbau wird ab der Antike entwickelt.", "already_unlocked": "Wohnbau ist bereits entwickelt.", "insufficient_materials": "Für Wohnbau fehlen 6 Holz und 3 Stein."}.get(str(result.code), "Der Technikstand ist ungültig.")
 		panel.refresh()
 		return false
-	return _save_economy(before)
+	var saved := _save_economy(before)
+	if saved and is_instance_valid(_shelters): _shelters.sync(village(), actors)
+	return saved
 
 func medieval_storage_supply_ready() -> bool:
 	var progression: Node = get_node_or_null("/root/ProgressionService")
@@ -1403,23 +1405,6 @@ func acquire_medieval_storage() -> bool:
 		panel.refresh()
 		return false
 	return _save_economy(before)
-
-func open_medieval_building_editor() -> bool:
-	if not is_active() or not MedievalTechnology.unlocked(village()): return false
-	_transaction = true
-	var saved: bool = _saves.save_now()
-	_transaction = false
-	if not saved:
-		status = "Speichern fehlgeschlagen. Der Gebäudeeditor bleibt geschlossen."
-		panel.refresh()
-		return false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var error: Error = get_tree().change_scene_to_file("res://civilization/buildings/building_builder.tscn")
-	if error != OK:
-		status = "Der Gebäudeeditor konnte nicht geöffnet werden."
-		panel.refresh()
-		return false
-	return true
 
 func receive_resource_batch(batch: Dictionary) -> bool:
 	if not is_active():

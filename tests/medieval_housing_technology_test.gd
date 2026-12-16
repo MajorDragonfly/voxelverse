@@ -132,6 +132,7 @@ func _run() -> void:
 	acquire_button.pressed.emit()
 	_expect(successful_writer.calls == 1 and Technology.unlocked(ui_host.snapshot), "Regular Tribe housing button did not execute the controller transaction")
 	_expect(ui_host.snapshot.stock.wood == int(before.stock.wood) - 6 and ui_host.snapshot.stock.stone == int(before.stock.stone) - 3, "Regular Tribe housing button charged the wrong materials")
+	_expect(tribe_panel.find_child("OpenMedievalBuildingEditor", true, false) == null and not ui_host.has_method("open_medieval_building_editor"), "Housing reopened the retired editor")
 	var checkpoint: Dictionary = {"village": ui_host.snapshot, "wood": ui_host.snapshot.stock.wood, "stone": ui_host.snapshot.stock.stone}
 	_expect(Atomic.write(COLD_FILE, checkpoint, false) == OK, "Housing cold-restart checkpoint could not be stored")
 	var cold_output: Array = []

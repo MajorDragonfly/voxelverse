@@ -11,6 +11,7 @@ var controller: Node
 var result: Dictionary = {}
 var check_count: int = 0
 var _kind: String = ""
+var _antique := false
 var _phase := 0
 var _model: Node3D
 var _caption: Label3D
@@ -80,13 +81,14 @@ func show_at(target: Vector3) -> void:
 	check_count += 1
 	_checked_point = controller.navigation.snap(target)
 	_elapsed = 0.0
-	if _kind != kind or _phase != Architecture.era(self):
+	if _kind != kind or _phase != Architecture.era(self) or _antique != Architecture.antiquity(controller.village(), _phase):
 		_build(kind)
 	global_position = result.position
 	global_basis = Space.frame(self, global_position)
 	_material.albedo_color = Color(0.25, 0.95, 0.60, 0.42) if result.ok else Color(1.0, 0.30, 0.25, 0.48)
 	var state: String = Text.text("TRIBE_PREVIEW_FREE") if result.ok else Text.text("TRIBE_PREVIEW_BLOCKED")
 	var title: String = Text.text(Presentation.PROJECTS.get(kind, "TRIBE_COMMAND"))
+	if kind in Housing.KINDS and _phase > 1: title = Text.text(Architecture.caption(_phase, kind == "tent", _antique))
 	_caption.text = title + " · " + state + "\n" + (Text.text("TRIBE_PREVIEW_CONFIRM") if result.ok else Presentation.legacy_status(result.reason))
 	_caption.modulate = Color("9dffd2") if result.ok else Color("ffb4a3")
 	show()
@@ -97,13 +99,14 @@ func _build(kind: String) -> void:
 		_model.queue_free()
 	_kind = kind
 	_phase = Architecture.era(self)
+	_antique = Architecture.antiquity(controller.village(), _phase)
 	_caption.position.y = 4.0
 	_model = Node3D.new()
 	add_child(_model)
 	if kind in Housing.KINDS:
 		var source := Shelters.new()
-		source.add_model(_model, kind, false, _phase, controller.village().housing.homes.size())
-		_caption.position.y = Architecture.roof_height(_phase, kind == "tent") + 0.72
+		source.add_model(_model, kind, false, _phase, controller.village().housing.homes.size(), _antique)
+		_caption.position.y = Architecture.roof_height(_phase, kind == "tent", _antique) + 0.72
 		source.free()
 	elif kind in ["wind_generator", "smelter"]:
 		var works := preload("res://world/tribe/village_industry_visuals.gd").new()

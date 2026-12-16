@@ -4,6 +4,7 @@ extends Control
 const INK := Color("102035")
 const DURATION := 0.79
 const Plates = preload("res://ui/design/voxel_plates.gd")
+var _tag: RefCounted
 var _notes: Array[Dictionary] = []
 
 func _ready() -> void:
@@ -29,10 +30,18 @@ func advance(seconds: float) -> void:
 		_notes[i].elapsed += seconds
 		if _notes[i].elapsed >= (2.6 if _notes[i].has("icon") else DURATION) or not is_instance_valid(_notes[i].actor.get_ref()):
 			_notes.remove_at(i)
-	visible = not _notes.is_empty()
+	visible = not _notes.is_empty() or _tag != null
+	queue_redraw()
+
+func track_tag(outing: RefCounted) -> void:
+	var active: bool = outing.tag_visible()
+	if not active and _tag == null: return
+	_tag = outing if active else null
+	visible = _tag != null or not _notes.is_empty()
 	queue_redraw()
 
 func reset() -> void:
+	_tag = null
 	_notes.clear()
 	hide()
 
@@ -40,6 +49,7 @@ func _draw() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null: return
 	var local := get_global_transform_with_canvas().affine_inverse()
+	if _tag != null and _tag.tag_visible(): _draw_tag(camera, local)
 	for note: Dictionary in _notes:
 		var animal: Node3D = note.actor.get_ref()
 		if not is_instance_valid(animal) or not animal.is_inside_tree() or not animal.is_visible_in_tree(): continue
@@ -76,3 +86,23 @@ func _draw() -> void:
 			var r := radius + 6 + 9*i + t*8
 			var angle := 0.0 if i == 0 else PI
 			draw_arc(pos, r, angle-0.42, angle+0.42, 10, Color(tint, alpha*0.85), 2.5, true)
+
+# While the two actors have line of sight the rim fills toward the next
+# movement goal. Off-screen, a small bearing stays clear of the HUD edges.
+func _draw_tag(camera: Camera3D, local: Transform2D) -> void:
+	var animal: CharacterBody3D = _tag.companion
+	var point := animal.global_position + animal.up_direction * 2.05
+	var pos := local * camera.unproject_position(point)
+	var tint := Color("ffce79") if _tag.tag_phase in ["lead", "follow"] else Color("83ffdf")
+	if camera.is_position_behind(point) or not Rect2(Vector2.ZERO, size).grow(-60).has_point(pos):
+		var direction := camera.to_local(point)
+		var side := 1.0 if direction.x >= 0.0 else -1.0
+		pos = size * Vector2(0.5 + 0.36 * side, 0.46)
+		draw_circle(pos, 18.0, Color(INK, 0.92))
+		draw_polyline(PackedVector2Array([pos + Vector2(-4 * side, -8), pos + Vector2(5 * side, 0), pos + Vector2(-4 * side, 8)]), tint, 3.0, true)
+		return
+	pos.y -= 24.0 + 3.0 * sin(_tag.tag_left * 4.0)
+	draw_circle(pos, 22.0, Color(INK, 0.94))
+	draw_arc(pos, 20.0, 0, TAU, 32, Color(tint, 0.30), 2.5, true)
+	draw_arc(pos, 20.0, -PI * 0.5, -PI * 0.5 + TAU * _tag.tag_progress(), 32, tint, 3.0, true)
+	draw_texture_rect(Plates.icon("chase"), Rect2(pos - Vector2(14,14), Vector2(28,28)), false)

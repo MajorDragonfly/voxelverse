@@ -95,6 +95,42 @@ func _run() -> void:
 	progression.register_nest_scan("walk_den",body,seed_value)
 	outing.advance(1.0, false)
 	_expect(outing.signal_target == null, "Known nest retained")
+	behavior.friend_action(true)
+	_expect(outing.tag_phase == "lead" and player.get_node("AdaptiveLocomotionAnimator")._gesture == "bow", "No invitation bow")
+	behavior._refresh_hud()
+	_expect(behavior._hud.visible and not behavior._hud._view.tag.is_empty(), "Missing game hint")
+	behavior._process(0.01)
+	_expect(behavior._signs.visible and outing.tag_progress() == 0.0, "No distance cue at start")
+	var clock: float = outing.tag_left
+	paused = true
+	behavior._process(2.0)
+	behavior.friend_action(true)
+	paused = false
+	_expect(outing.tag_left == clock and outing.tag_phase == "lead", "Paused game changed")
+	behavior.friend_action(false)
+	_expect(not behavior.echo_game.playing() and outing.heading().is_zero_approx(), "Game collided with duet")
+	player.position += Vector3(0,0,3.3)
+	outing.advance(0.1, false)
+	_expect(outing.tag_phase == "follow" and outing.heading().z > 0.9, "Friend did not give chase")
+	wildlife.set_physics_process(true)
+	for tick in 240:
+		await physics_frame
+		behavior._process(1.0 / 60.0)
+		if outing.tag_phase == "catch": break
+	wildlife.set_physics_process(false)
+	_expect(outing.tag_phase == "catch" and wildlife.position.distance_to(player.position) >= 4.9, "No real chase and role swap: " + str([outing.tag_phase, player.position, wildlife.position]))
+	player.position = wildlife.position + Vector3(0,0,2.2)
+	behavior.stamina = 10.0
+	outing.advance(0.1, false)
+	_expect(outing.tag_phase.is_empty() and outing.active() and behavior.stamina == 100.0 and player.get_node("AdaptiveLocomotionAnimator")._gesture == "cheer", "Catch did not celebrate and resume outing")
+	_expect(_earned("social") == 3, "Playing tag printed progression points")
+	outing.toggle_tag()
+	behavior.stamina = 11.0
+	outing.advance(31.0, false)
+	_expect(outing.active() and outing.tag_phase.is_empty() and behavior.stamina == 11.0, "Timeout paid reward or lost friend")
+	outing.toggle_tag()
+	outing.toggle_tag()
+	_expect(outing.tag_phase.is_empty() and outing.active(), "Cancelled game did not return to walk")
 	behavior.walk_action()
 	_expect(not outing.active() and wildlife.walk == null and social.entry().relation == entry.relation, "Dismissal damaged friendship")
 	# Reset only spatial fixture state, never the saved relationship.
@@ -102,13 +138,15 @@ func _run() -> void:
 	wildlife._returning = false
 	wildlife._intent = "rest"
 	_expect(outing.invite(player,wildlife) == "WALK_HELLO", "Could not invite again")
+	outing.toggle_tag()
 	wildlife._threat_timer = 2.0
 	outing.advance(0.1,false)
-	_expect(not outing.active() and wildlife.walk == null, "Threat did not release friend to normal AI")
+	_expect(not outing.active() and wildlife.walk == null and outing.tag_phase.is_empty(), "Threat did not release friend to normal AI")
 	wildlife._threat_timer = 0.0
 	_expect(outing.invite(player,wildlife) == "WALK_HELLO", "Second outing rejected")
+	outing.toggle_tag()
 	_expect(saves.save_now() and saves.load_now(), "Reload failed")
-	_expect(not outing.active() and wildlife.walk == null and social.entry().relation == "ally", "Reload resumed transient command or lost friend")
+	_expect(not outing.active() and wildlife.walk == null and social.entry().relation == "ally" and outing.tag_phase.is_empty(), "Reload resumed transient command or lost friend")
 	player.position = wildlife.position + Vector3(0,0,2.2)
 	_expect(outing.invite(player,wildlife) == "WALK_HELLO", "Reloaded friend could not join")
 	wall = _box(player.position + Vector3(0,0.6,-1.2), Vector3(4,3,0.25))

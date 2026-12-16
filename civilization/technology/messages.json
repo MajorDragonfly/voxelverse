@@ -173,13 +173,13 @@
     },
     {
       "key": "MEDTECH_HOUSING_DESCRIPTION",
-      "de": "Vom gemeinsamen Hüttenbau zu geplanten Wohngebäuden für die eigene Siedlung.",
-      "en": "From shared hut construction to planned housing for your own settlement."
+      "de": "Vom antiken Ziegelhaus zum mittelalterlichen Fachwerkhaus.",
+      "en": "From tiled homes of antiquity to medieval timber houses."
     },
     {
       "key": "MEDTECH_HOUSING_EFFECT",
-      "de": "Geplant: Wohngebäude über den Mittelalter-Gebäudeeditor entwerfen und in einer versorgten Siedlung errichten. Noch keine Bauplatz-, Kapazitäts- oder Bewohnerwirkung.",
-      "en": "Planned: design homes in the medieval building editor and construct them in a supplied settlement. No placement, capacity or resident effects yet."
+      "de": "Die Siedlung baut in Fachwerk. Standorte und Schlafplätze bleiben erhalten.",
+      "en": "The settlement builds timber houses. Locations and bed counts stay the same."
     },
     {
       "key": "MEDTECH_STORAGE",
@@ -243,8 +243,8 @@
     },
     {
       "key": "MEDTECH_REQ_HOUSING",
-      "de": "Zwei fertige Hütten für die ursprünglichen drei Bewohner",
-      "en": "Two finished huts for the original three residents"
+      "de": "Vier fertige Schlafplätze in Zelten oder Hütten am Heimatort",
+      "en": "Four finished beds in tents or huts at home"
     },
     {
       "key": "MEDTECH_REQ_CRAFT",

@@ -37,6 +37,7 @@ func _ready() -> void:
 	_signs = FriendCallSigns.new()
 	player.get_node("HUD").add_child(_signs)
 	echo_game.note_played.connect(_signs.call_at)
+	outing.tag_won.connect(func() -> void: stamina = MAX_STAMINA)
 	outing.found.connect(_signs.find_at)
 	player.get_node("HUD").add_child(_hud)
 	_refresh_hud()
@@ -91,7 +92,13 @@ func friend_action(playful: bool) -> void:
 	if echo_game.playing():
 		echo_game.reply(player, playful)
 		return
+	if outing.active() and not outing.tag_phase.is_empty():
+		if playful: outing.toggle_tag()
+		return
 	_target = find_target()
+	if playful and outing.active() and (_target == null or _target == outing.companion):
+		outing.toggle_tag()
+		return
 	if _target == null: return
 	var social := _target.get_node("SocialBehavior")
 	if social.entry().get("relation") == "ally":
@@ -106,12 +113,14 @@ func _process(delta: float) -> void:
 	var active := _active()
 	if active:
 		var dt: float = get_node("/root/GameState").simulation_delta(delta)
+		if player.inspection_mode_enabled: outing.stop_tag()
 		if player.inspection_mode_enabled and echo_game.playing():
 			echo_game.finish()
 			_signs.reset()
 		_signs.advance(dt)
 		echo_game.advance(player, dt)
 		outing.advance(dt, echo_game.playing())
+		_signs.track_tag(outing)
 		_counter_left = maxf(0.0, _counter_left - dt)
 		_chain_left = maxf(0.0, _chain_left - dt)
 		if not player.inspection_mode_enabled and _hud.visible:
@@ -237,11 +246,18 @@ func _refresh_hud() -> void:
 	var walk_hint := ""
 	if outing.active() and not echo_game.playing():
 		walk_hint = Text.text("WALK_BACK")
+	var tag_hint := ""
+	if walk_hint and (target == null or target == outing.companion):
+		tag_hint = Text.text("TAG_START")
 	var effect := ""
 	if echo_game.tailwind > 0.0:
 		effect = Text.format_text("ECHO_TAILWIND", {"time": ceili(echo_game.tailwind)})
+	if outing.active() and not outing.tag_phase.is_empty():
+		var task := Text.format_text("TAG_" + outing.tag_phase.to_upper(), {"time": ceili(outing.tag_left)})
+		_hud.present(stamina, {}, {}, {"task": task, "walk": walk_hint, "tag": Text.text("TAG_STOP")})
+		return
 	if not is_instance_valid(target):
-		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint})
+		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint, "tag": tag_hint})
 		return
 	var social: Node = target.get_node("SocialBehavior")
 	var data: Dictionary = social.entry()
@@ -261,5 +277,6 @@ func _refresh_hud() -> void:
 		context.threat = context.threat or target.get_expression_context().get("intent","rest") in ["flee","alert","chase"]
 		if not outing.active() and not context.far and not context.threat and not echo_game.playing() and target.has_method("can_join_walk") and target.can_join_walk():
 			walk_hint = Text.text("WALK_INVITE" if get_node("/root/ProgressionService").creature_talent(outing.WELCOME) else "WALK_NEED")
+	context.tag = tag_hint
 	context.walk = walk_hint
 	_hud.present(stamina, data, social.social_status(data), context)

@@ -20,6 +20,7 @@ var expressiveness: float = 1.0
 var phase: float = 0.0
 var blink_period: float = 4.0
 var _weights: Dictionary = {"calm": 1.0}
+var _gesture := ""
 var _reaction: String = ""
 var _remaining: float = 0.0
 var _look: float = 0.0
@@ -39,6 +40,7 @@ func reset() -> void:
 	state = "calm"
 	clock = 0.0
 	_weights = {"calm": 1.0}
+	_gesture = ""
 	_reaction = ""
 	_remaining = 0.0
 	_look = 0.0
@@ -56,7 +58,8 @@ func react(event: String) -> void:
 			"friend", "help":
 				_reaction = "affectionate"
 				_remaining = 2.6
-			"greet":
+			"bow", "cheer", "greet":
+				_gesture = event
 				_reaction = "playful"
 				_remaining = 2.2
 
@@ -132,6 +135,15 @@ func pose() -> Dictionary:
 		var elapsed := (2.6 if state == "affectionate" else 2.2) - _remaining
 		var t := clampf((elapsed - 0.16) / 0.85, 0.0, 1.0)
 		answer = pow(sin(PI * t), 2.0) * sin(2.0 * PI * t)
+		if state == "playful" and _gesture == "bow":
+			var dip := smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(0.55, 1.0, t))
+			values[2] += 0.10 * dip
+			values[3] -= 0.27 * dip
+			values[4] -= 0.28 * dip
+		elif state == "playful" and _gesture == "cheer":
+			answer = pow(sin(PI * t), 2.0) * sin(4.0 * PI * t)
+			values[2] += 0.06 * answer
+			arms -= 0.40 * absf(answer)
 	return {"state": state, "head_pitch": (values[0] - 0.26 * answer + 0.12 * _watch - 0.15 * _brace) * expressiveness,
 		"head_roll": values[1] * sin(clock * 1.7 + phase) * expressiveness,
 		"body_drop": (values[2] + 0.055 * _brace) * expressiveness,

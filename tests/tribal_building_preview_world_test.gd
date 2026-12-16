@@ -29,6 +29,48 @@ func _run() -> void:
 	tribe.set_process(false)
 	tribe.set_physics_process(false)
 	var data: Dictionary = tribe.village()
+	tribe.select_all()
+	var panel: Node = tribe.panel
+	panel.open_construction()
+	for frame in 5: await process_frame
+	_expect(panel._camp_plan.is_visible_in_tree() and not panel._housing_technology_status.visible and not panel._storage_technology_status.visible, "Early camp shows later technologies or lacks its guide")
+	panel._camp_choices.tent.grab_focus()
+	var key := InputEventKey.new()
+	key.keycode = KEY_ENTER
+	key.pressed = true
+	root.push_input(key, true)
+	var release := key.duplicate()
+	release.pressed = false
+	root.push_input(release, true)
+	await process_frame
+	_expect(panel._camp_choices.tent.button_pressed and panel._camp_kind == "tent", "Keyboard did not select the tent")
+	_expect(panel._camp_order == "wood" and data.project.is_empty(), "Planning a tent placed a building or skipped early tools")
+	var plan: Dictionary = data.duplicate(true)
+	var housing = preload("res://world/tribe/village_housing.gd")
+	var recipes: Dictionary = preload("res://world/tribe/tribe_state.gd").order_costs(data)
+	plan.stock.wood = 3
+	_expect(housing.camp_order(plan, "tent", recipes).order == "flint", "Tool guide skipped flint")
+	plan.stock.flint = 2
+	_expect(housing.camp_order(plan, "tent", recipes).order == "tool", "Tool guide missed a complete recipe")
+	plan.tools = 1
+	plan.stock.stone = 1
+	_expect(housing.camp_order(plan, "tent", recipes).order == "fiberbed", "Tent guide skipped the fiber bed")
+	plan.economy.stations.fiberbed = {}
+	_expect(housing.camp_order(plan, "tent", recipes).order == "fiber", "Tent guide missed fiber gathering")
+	plan.stock.fiber = 2
+	_expect(housing.camp_order(plan, "tent", recipes).order == "tent", "Tent order did not become ready")
+	plan.stock.wood = 4
+	plan.stock.stone = 2
+	_expect(housing.camp_order(plan, "garden", recipes).order == "garden" and housing.camp_order(plan, "well", recipes).order == "well", "Garden or well skipped")
+	plan.garden = 1
+	plan.economy.stations.well = {}
+	_expect(housing.camp_order(plan, "garden", recipes).order == "food" and housing.camp_order(plan, "well", recipes).order == "water", "Finished supply sites still offered construction")
+	plan.housing.homes = [{"kind": "hut"}, {"kind": "tent"}, {"kind": "tent"}]
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_choices.garden.visible and not panel._camp_choices.hut.visible and panel._camp_order == "food", "After four beds the guide did not switch to supply")
+	panel._refresh_camp_plan(data)
+	plan.project = {"kind": "garden"}
+	_expect(housing.camp_order(plan, "tent", recipes).is_empty(), "Guide replaced an active project")
 	data.tools = 1
 	for resource: String in ["wood", "stone"]:
 		data.deposits[resource].remaining = 0
@@ -37,7 +79,14 @@ func _run() -> void:
 	var before: Dictionary = data.duplicate(true)
 	var bytes: String = FileAccess.get_file_as_string(saves.save_path)
 	tribe.select_all()
-	_expect(tribe.issue_order("hut"), "Sphere hut placement did not start.")
+	panel._scroll.ensure_control_visible(panel._camp_choices.hut)
+	for frame in 4: await process_frame
+	await _click_camp(panel._camp_choices.hut)
+	_expect(panel._camp_order == "hut", "Changing shelter did not recompute costs")
+	panel._scroll.ensure_control_visible(panel._camp_step)
+	for frame in 4: await process_frame
+	await _click_camp(panel._camp_step)
+	_expect(tribe.placement == "hut", "Camp button did not start ordinary sphere hut placement")
 	var point: Vector3 = Vector3.INF
 	for saved_site: Variant in data.sites:
 		var candidate: Vector3 = Space.resolve(tribe, saved_site)
@@ -66,3 +115,16 @@ func _run() -> void:
 			root.get_texture().get_image().save_png(directory.path_join("placement-sphere-free.png"))
 	if failures.is_empty(): print("TRIBAL_PREVIEW_WORLD_PASSED")
 	await _finish()
+
+func _click_camp(button: Button) -> void:
+	var center := button.get_global_rect().get_center()
+	var move := InputEventMouseMotion.new()
+	move.position = center
+	root.push_input(move, true)
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = center
+		click.pressed = pressed
+		root.push_input(click, true)
+		await process_frame
