@@ -18,6 +18,17 @@ func _run() -> void:
 	village = Tribe.create(body["home_group"], campaign, {"position": anchor}, {"wood": anchor, "stone": anchor, "food": anchor, "huts": [anchor, anchor]})
 	body["tribe"] = village
 	_expect(Tribe.validate(village, body, campaign).is_empty(), "Invalid village fixture")
+	var homes: Array = village.housing.homes
+	homes.append({"kind": "hut"})
+	homes.append({"kind": "tent"})
+	village.project = {"kind": "tent"}
+	var goal: Dictionary = Civilization.describe(campaign, "15838", 1, 2).requirements[0]
+	_expect(not goal.met and goal.progress == {"count": 3, "required": 4}, "An unfinished tent counted toward shelter")
+	village.project = {}
+	homes.append({"kind": "tent"})
+	goal = Civilization.describe(campaign, "15838", 1, 2).requirements[0]
+	_expect(goal.met and goal.progress.count == 4, "A hut and two tents did not count together")
+	homes.clear()
 	_expect(Tribal.validate(JSON.parse_string(JSON.stringify(Tribal.defaults()))).is_empty(), "Empty JSON migration fails")
 	for index in range(8):
 		_delivery(0, "wood")

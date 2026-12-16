@@ -1546,7 +1546,7 @@ msgid "PATH_CREATURE_CONTROL"
 msgstr "Steuere deine Kreatur direkt."
 
 msgid "PATH_CREATURE_DETAIL"
-msgstr "Erkunde, entwickle deinen Körper, befreunde oder jage. Fähigkeiten findest du unter Fähigkeiten."
+msgstr "Erkunde die Welt und entwickle deinen Körper. Mit Offenheit kannst du Freunde zum Streifzug einladen und mit ihnen Fangen spielen."
 
 msgid "PATH_NEST_GROUP_NAME"
 msgstr "Nestgemeinschaft"
@@ -1555,43 +1555,43 @@ msgid "PATH_NEST_GROUP_CONTROL"
 msgstr "Deine Kreatur und die Gefährten ihrer Art."
 
 msgid "PATH_NEST_GROUP_DETAIL"
-msgstr "Ein Heimatnest mit Folgen, Warten und Heimkehr. Noch keine Dorfwirtschaft."
+msgstr "Lege mit N einen Heimatplatz an. Rufe beide Gefährten heim und bleib in der Nähe. Dann kannst du den Stamm gründen."
 
 msgid "PATH_TRIBE_NAME"
 msgstr "Stamm"
 
 msgid "PATH_TRIBE_CONTROL"
-msgstr "Gruppen befehligen, Aufgaben verteilen und das Dorf versorgen."
+msgstr "Befehle deiner Gruppe in Echtzeit."
 
 msgid "PATH_TRIBE_DETAIL"
-msgstr "Der Wechsel erfolgt nur nach bewusster Bestätigung im Spiel. Punkte allein lösen ihn nicht aus."
+msgstr "Fertige ein Steinwerkzeug und baue Zelte oder Hütten. Sorge für Nahrung, Wasser und Arbeit. Hilf danach deinen Nachbarn."
 
 msgid "PATH_MEDIEVAL_NAME"
 msgstr "Antike / Mittelalter"
 
 msgid "PATH_MEDIEVAL_CONTROL"
-msgstr "Siedlungen, Handwerk und Handel."
+msgstr "Baue Siedlungen aus und verbinde sie durch Handel."
 
 msgid "PATH_MEDIEVAL_DETAIL"
-msgstr "Entwickle den Wohnbau im Dorf und gründe eine zweite Siedlung. Das Lagerbuch öffnet den Weg zu Bergbau und Windkraft."
+msgstr "Dein Dorf beginnt mit antiken Ziegelhäusern. Entwickle den Wohnbau für 6 Holz und 3 Stein, um hier in Fachwerk zu bauen."
 
 msgid "PATH_MODERN_NAME"
 msgstr "Neuzeit"
 
 msgid "PATH_MODERN_CONTROL"
-msgstr "Industrie, Energie und regionale Beziehungen."
+msgstr "Plane Produktion, Energie und Versorgung."
 
 msgid "PATH_MODERN_DETAIL"
-msgstr "Verbinde deine Siedlungen, fertige Metallwerkzeuge und schließe den Marktpakt. Beim Aufstieg wählst du einen Schwerpunkt für alle Siedlungen."
+msgstr "Verbinde deine Siedlungen, fertige Werkzeuge und schließe den Marktpakt. Nach der Industrialisierung ist die Verwaltung ganzer Städte geplant."
 
 msgid "PATH_SPACE_NAME"
 msgstr "Weltraum"
 
 msgid "PATH_SPACE_CONTROL"
-msgstr "Planeten, Sternensysteme und Expeditionen."
+msgstr "Geplant · Erkunde fremde Welten selbst."
 
 msgid "PATH_SPACE_DETAIL"
-msgstr "Die Weltraumphase ist geplant. Fähigkeiten und Wechsel sind noch gesperrt."
+msgstr "Später baust du einen Raumhafen, versorgst ein Schiff und startest zu deiner ersten Expedition. Der Aufbruch ist noch gesperrt."
 
 msgid "PATH_HOME_MEMBERS"
 msgstr "{count} eigene Gefährten und ein Heimatplatz sind gespeichert."
@@ -1624,7 +1624,7 @@ msgid "PATH_TRIBE_READY"
 msgstr "Bereit: Öffne im Spiel „Stammeszeitalter“ und bestätige den Wechsel."
 
 msgid "PATH_TRIBE_BLOCKED"
-msgstr "Noch nicht bereit: Prüfe die Bedingungen im Stammeszeitalter. Kein automatischer Wechsel."
+msgstr "Kehre bis auf 5 m zum Heimatplatz zurück. Beide Gefährten müssen sich im Umkreis von 6 m befinden. Prüfe dort den Wechsel."
 
 msgid "PATH_TRIBE_POINTS"
 msgstr "Stammesfortschritt · {count} Sozialpunkte verfügbar"
@@ -1669,7 +1669,7 @@ msgid "PATH_GOAL_MEALS"
 msgstr "Die Gruppe versorgt"
 
 msgid "PATH_REQUIREMENT_MEDIEVAL_HOUSING"
-msgstr "Zwei fertige Hütten"
+msgstr "Vier fertige Schlafplätze"
 
 msgid "PATH_REQUIREMENT_MEDIEVAL_CRAFT"
 msgstr "Ein Steinwerkzeug"
@@ -2100,6 +2100,48 @@ msgstr "Versorgung sichern"
 msgid "TRIBE_ORDER_TOOL"
 msgstr "Werkzeug · 3 Holz / 2 Feuerstein"
 
+msgid "CAMP_SUPPLY"
+msgstr "Versorgung · {time}/180 s · Gegessen {fed}/{count} · Getrunken {drunk}/{count}"
+
+msgid "CAMP_GARDEN"
+msgstr "Wurzelgarten"
+
+msgid "CAMP_FOOD"
+msgstr "Nahrung · {food}/12"
+
+msgid "CAMP_WATER"
+msgstr "Wasser · {water}/6"
+
+msgid "CAMP_BEDS"
+msgstr "Lager · {count} von {goal} Schlafplätzen"
+
+msgid "CAMP_TENT"
+msgstr "Zelt · 1 Platz"
+
+msgid "CAMP_HUT"
+msgstr "Hütte · 2 Plätze"
+
+msgid "CAMP_SELECT"
+msgstr "Wähle zuerst Bewohner aus"
+
+msgid "CAMP_GATHER"
+msgstr "{target} · {order} · noch {amount}"
+
+msgid "CAMP_SMALL_HOME"
+msgstr "Kleinhaus · 1 Schlafplatz"
+
+msgid "CAMP_HOME"
+msgstr "Haus · 2 Schlafplätze"
+
+msgid "CAMP_PLACE_SMALL"
+msgstr "Kleinhaus · 3 Holz / 2 Fasern"
+
+msgid "CAMP_PLACE_HOME"
+msgstr "Wohnhaus · 6 Holz / 3 Stein"
+
+msgid "VILLAGE_WORLD_ANTIQUE"
+msgstr "Ziegelhaus · 2 Schlafplätze"
+
 msgid "TRIBE_ORDER_HUT"
 msgstr "Hütte setzen · 6 Holz / 3 Stein"
 
@@ -2386,7 +2428,7 @@ msgid "TRIBE_SUPPLY_HINT"
 msgstr "Dauerauftrag: Nahrung ernten und einlagern, bis vier Portionen je Bewohner vorrätig oder unterwegs sind. Danach am Dorfplatz warten und bei Bedarf weiterarbeiten."
 
 msgid "TRIBE_HOUSING_HINT"
-msgstr "Festes Stammesmodell. Rechtsklick: freien Platz wählen. Material wird aus dem Lager zum Eingang getragen. Hütte: zwei Schlafplätze; Zelt: ein Schlafplatz."
+msgstr "Wähle per Rechtsklick einen freien Platz. Bewohner tragen das Material zum Eingang. Die kleine Vorlage bietet einen Schlafplatz, die große zwei."
 
 msgid "TRIBE_GARDEN_HINT"
 msgstr "Benötigt ein Steinwerkzeug. Baut die Wurzelfundstelle zum Garten aus. Alle 20 Spielsekunden wächst eine Wurzel nach, bis dort acht bereitliegen."
@@ -7384,10 +7426,10 @@ msgid "MEDTECH_HOUSING"
 msgstr "Wohnbau"
 
 msgid "MEDTECH_HOUSING_DESCRIPTION"
-msgstr "Vom gemeinsamen Hüttenbau zu geplanten Wohngebäuden für die eigene Siedlung."
+msgstr "Vom antiken Ziegelhaus zum mittelalterlichen Fachwerkhaus."
 
 msgid "MEDTECH_HOUSING_EFFECT"
-msgstr "Geplant: Wohngebäude über den Mittelalter-Gebäudeeditor entwerfen und in einer versorgten Siedlung errichten. Noch keine Bauplatz-, Kapazitäts- oder Bewohnerwirkung."
+msgstr "Die Siedlung baut in Fachwerk. Standorte und Schlafplätze bleiben erhalten."
 
 msgid "MEDTECH_STORAGE"
 msgstr "Lagerung"
@@ -7426,7 +7468,7 @@ msgid "MEDTECH_TRADE_EFFECT"
 msgstr "Geplant: Waren vom Ausgangslager über einen begehbaren Weg bis ins Ziellager transportieren. Keine Abkommen, Einnahmen oder kostenlosen Waren."
 
 msgid "MEDTECH_REQ_HOUSING"
-msgstr "Zwei fertige Hütten für die ursprünglichen drei Bewohner"
+msgstr "Vier fertige Schlafplätze in Zelten oder Hütten am Heimatort"
 
 msgid "MEDTECH_REQ_CRAFT"
 msgstr "Ein fertig hergestelltes Steinwerkzeug"
@@ -9448,19 +9490,19 @@ msgid "PATH_MISSING"
 msgstr "Dieser Wegauftrag passt nicht zum aktuellen Dorfzustand."
 
 msgid "EPOCH_MEDIEVAL_ENTER"
-msgstr "Ins Mittelalter aufsteigen …"
+msgstr "In die Antike aufsteigen …"
 
 msgid "EPOCH_MEDIEVAL_ACTIVE"
-msgstr "Mittelalter aktiv"
+msgstr "Antike / Mittelalter erreicht"
 
 msgid "EPOCH_MEDIEVAL_CONFIRM_TITLE"
-msgstr "Ins Mittelalter fortschreiten?"
+msgstr "In die Antike fortschreiten?"
 
 msgid "EPOCH_MEDIEVAL_CONFIRM_DETAIL"
-msgstr "Du behältst deine Spezies, Bewohner, Siedlungen, Tiere, Vorräte und Aufträge. Im Mittelalter kannst du Wohnbau und Lagertechnik entwickeln. Der Wechsel wird sofort gespeichert."
+msgstr "Deine Bewohner ziehen in Ziegelhäuser. Schlafplätze, Vorräte, Tiere und Aufträge bleiben erhalten. Mit dem Wohnbau entwickelt jede Siedlung später Fachwerk. Der Wechsel wird sofort gespeichert."
 
 msgid "EPOCH_MEDIEVAL_CONFIRM"
-msgstr "Mittelalter beginnen"
+msgstr "Antike beginnen"
 
 msgid "EPOCH_MEDIEVAL_CANCEL"
 msgstr "Zurück"
@@ -9469,10 +9511,10 @@ msgid "EPOCH_MEDIEVAL_RETRY"
 msgstr "Der Wechsel wurde nicht gespeichert. Schließe dieses Fenster und bestätige den Wechsel erneut."
 
 msgid "MEDIEVAL_HOUSING_COST"
-msgstr "Wohnbau · kostet einmalig 6 Holz und 3 Stein. Schaltet die Wohnhausvorlage im Gebäudeeditor frei."
+msgstr "Wohnbau · Fachwerk für diese Siedlung kostet einmalig 6 Holz und 3 Stein."
 
 msgid "MEDIEVAL_HOUSING_OWNED"
-msgstr "Wohnbau entwickelt · die Wohnhausvorlage ist im Gebäudeeditor verfügbar."
+msgstr "Wohnbau entwickelt · Die Fachwerkbauweise ist freigeschaltet."
 
 msgid "MEDIEVAL_HOUSING_ACQUIRE"
 msgstr "Wohnbau entwickeln"
@@ -9610,7 +9652,7 @@ msgid "EPOCH_MODERN_CONFIRM"
 msgstr "Neuzeit beginnen"
 
 msgid "EPOCH_MODERN_SEQUENCE"
-msgstr "Wechsle zuerst mit deiner ursprünglichen Siedlung ins Mittelalter."
+msgstr "Erreiche zuerst mit deiner ursprünglichen Siedlung die Antike."
 
 msgid "EPOCH_MODERN_RETURN"
 msgstr "Kehre für den Aufstieg zu deinen Siedlungen zurück und warte, bis Dorfwege und Karte bereit sind."
@@ -9637,7 +9679,7 @@ msgid "EPOCH_FOCUS_ACTIVE"
 msgstr "Dein Forschungsschwerpunkt"
 
 msgid "EPOCH_FOCUS_PREVIEW"
-msgstr "Im Mittelalter kannst du beide Wege vergleichen. Erst beim Aufstieg legst du dich fest."
+msgstr "Vergleiche beide Wege. Erst beim Aufstieg legst du dich fest."
 
 msgid "EPOCH_NODE_MINING"
 msgstr "Fördertechnik"
@@ -9652,7 +9694,7 @@ msgid "EPOCH_HELP_POWER"
 msgstr "Elektrometallurgie erhöht das Schmelztempo in Siedlungen mit Windgenerator um 25 %. Der Erzbedarf bleibt gleich."
 
 msgid "EPOCH_NODE_HOUSING"
-msgstr "Hütten"
+msgstr "Schlafplätze"
 
 msgid "EPOCH_NODE_CRAFT"
 msgstr "Steinwerkzeug"
@@ -9685,7 +9727,7 @@ msgid "EPOCH_NODE_INSTITUTIONS"
 msgstr "Marktpakt"
 
 msgid "EPOCH_HELP_HOUSING"
-msgstr "Baue am Heimatort zwei Hütten für deine ersten drei Bewohner."
+msgstr "Schaffe am Heimatort vier Schlafplätze. Ein Zelt bietet einen Platz, eine Hütte zwei. Nur fertige Bauten zählen."
 
 msgid "EPOCH_HELP_CRAFT"
 msgstr "Lass die Bewohner ein Steinwerkzeug fertigstellen. Es wird für die Feldarbeit gebraucht."
@@ -9694,7 +9736,7 @@ msgid "EPOCH_HELP_FARMING"
 msgstr "Lege einen Wurzelgarten an und warte, bis dort Nahrung nachgewachsen ist."
 
 msgid "EPOCH_HELP_SUPPLY"
-msgstr "Versorge alle Bewohner 180 Spielsekunden lang mit erneuerbarer Nahrung und Wasser."
+msgstr "Versorge alle 180 Spielsekunden lang aus erneuerbaren Quellen. Jeder muss essen und trinken. Zum Schluss brauchst du noch 12 Nahrung und 6 Wasser im Lager."
 
 msgid "EPOCH_HELP_PROFESSIONS"
 msgstr "Verteile zwei Berufe auf mindestens zwei Bewohner. Schließt je Beruf drei erneuerbare Arbeits- und Lieferzyklen ab."
@@ -9917,6 +9959,33 @@ msgstr "Dein Freund hat reife Beeren entdeckt."
 
 msgid "WALK_INVITE"
 msgstr "Zusammen losziehen"
+
+msgid "TAG_KEYS"
+msgstr "Umschalt + F"
+
+msgid "TAG_START"
+msgstr "Fangen spielen"
+
+msgid "TAG_STOP"
+msgstr "Fangspiel beenden"
+
+msgid "TAG_LEAD"
+msgstr "Lauf 5 m voraus · {time} s"
+
+msgid "TAG_FOLLOW"
+msgstr "Dein Freund ist dran · {time} s"
+
+msgid "TAG_DASH"
+msgstr "Lass ihm 5 m Vorsprung · {time} s"
+
+msgid "TAG_CATCH"
+msgstr "Du bist dran! Fang ihn · {time} s"
+
+msgid "TAG_WIN"
+msgstr "Gefangen! Deine Ausdauer ist wieder voll."
+
+msgid "TAG_REST"
+msgstr "Verschnaufpause! Ihr zieht gemeinsam weiter."
 
 msgid "WALK_BACK"
 msgstr "Zurück zum Nest schicken"

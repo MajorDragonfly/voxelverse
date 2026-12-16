@@ -29,11 +29,38 @@ func _run() -> void:
 	camera.global_position = Vector3(0, 20, 20)
 	await create_timer(0.35).timeout
 	_check(label.visible, "Shelter caption did not return on approach.")
+	_check_presets(shelters, data.duplicate(true))
 	_check_ages(shelters, data)
 	for message in failures: push_error(message)
 	print(JSON.stringify({"test": "tribal_shelter_labels", "passed": failures.is_empty(), "failures": failures}))
 	stage.queue_free()
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_presets(shelters: Node3D, data: Dictionary) -> void:
+	var state := root.get_node("GameState")
+	var original: int = state.current_phase
+	var tech := preload("res://world/tribe/medieval_technology.gd")
+	data.stock = {"wood": 6, "stone": 3}
+	data.economy = {}
+	tech.install(data.economy)
+	data.housing.homes.append({"id": "tent-test", "kind": "tent", "position": [5.0, 0.0, 0.0]})
+	var sites: Array = data.housing.homes.duplicate(true)
+	state.current_phase = 1
+	shelters.sync(data, {})
+	var tent := shelters.get_child(1)
+	_check(tent.has_node("Architecture") and not tent.has_node("AmberWindows"), "Tent did not use the cloth preset")
+	_check(tent.find_children("*", "CollisionShape3D", true, false).size() == 7, "Tent lost its footprint")
+	state.current_phase = 2
+	shelters.sync(data, {})
+	var tiles := shelters.get_child(0)
+	_check(tiles.get_child(-1).get_meta("home_caption") == "VILLAGE_WORLD_ANTIQUE", "Antiquity skipped the tile roof")
+	_check(shelters.get_child(1).get_child(-1).get_meta("home_caption") == "CAMP_SMALL_HOME", "Tent did not become a small house")
+	_check(tech.acquire(data, 2).ok, "Could not develop local housing")
+	shelters.sync(data, {})
+	var timber := shelters.get_child(0)
+	_check(timber != tiles and timber.get_child(-1).get_meta("home_caption") == "VILLAGE_WORLD_TIMBER", "Paid research did not change the local house")
+	_check(data.housing.homes == sites and Shelters.Housing.beds(data) == 3, "Design change rewrote homes or capacity")
+	state.current_phase = original
 
 func _check_ages(shelters: Node3D, data: Dictionary) -> void:
 	var state := root.get_node("GameState")

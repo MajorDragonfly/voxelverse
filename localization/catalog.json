@@ -2579,8 +2579,8 @@
     },
     {
       "key": "PATH_CREATURE_DETAIL",
-      "de": "Erkunde, entwickle deinen Körper, befreunde oder jage. Fähigkeiten findest du unter Fähigkeiten.",
-      "en": "Explore, develop your body, befriend or hunt. Find upgrades under Skills."
+      "de": "Erkunde die Welt und entwickle deinen Körper. Mit Offenheit kannst du Freunde zum Streifzug einladen und mit ihnen Fangen spielen.",
+      "en": "Explore the world and develop your body. Learn Openness to invite friends on walks and play tag together."
     },
     {
       "key": "PATH_NEST_GROUP_NAME",
@@ -2594,8 +2594,8 @@
     },
     {
       "key": "PATH_NEST_GROUP_DETAIL",
-      "de": "Ein Heimatnest mit Folgen, Warten und Heimkehr. Noch keine Dorfwirtschaft.",
-      "en": "A home nest with follow, wait and return. No village economy yet."
+      "de": "Lege mit N einen Heimatplatz an. Rufe beide Gefährten heim und bleib in der Nähe. Dann kannst du den Stamm gründen.",
+      "en": "Press N to establish a home. Call both companions back and stay nearby. You can then found your tribe."
     },
     {
       "key": "PATH_TRIBE_NAME",
@@ -2604,13 +2604,13 @@
     },
     {
       "key": "PATH_TRIBE_CONTROL",
-      "de": "Gruppen befehligen, Aufgaben verteilen und das Dorf versorgen.",
-      "en": "Command groups, assign tasks and provide for the village."
+      "de": "Befehle deiner Gruppe in Echtzeit.",
+      "en": "Direct your group in real time."
     },
     {
       "key": "PATH_TRIBE_DETAIL",
-      "de": "Der Wechsel erfolgt nur nach bewusster Bestätigung im Spiel. Punkte allein lösen ihn nicht aus.",
-      "en": "The transition requires explicit confirmation in the game. Points alone do not trigger it."
+      "de": "Fertige ein Steinwerkzeug und baue Zelte oder Hütten. Sorge für Nahrung, Wasser und Arbeit. Hilf danach deinen Nachbarn.",
+      "en": "Craft a stone tool and put up tents or huts. Provide food, water and jobs. Then help your neighbors."
     },
     {
       "key": "PATH_MEDIEVAL_NAME",
@@ -2619,13 +2619,13 @@
     },
     {
       "key": "PATH_MEDIEVAL_CONTROL",
-      "de": "Siedlungen, Handwerk und Handel.",
-      "en": "Settlements, crafting and trade."
+      "de": "Baue Siedlungen aus und verbinde sie durch Handel.",
+      "en": "Grow settlements and connect them through trade."
     },
     {
       "key": "PATH_MEDIEVAL_DETAIL",
-      "de": "Entwickle den Wohnbau im Dorf und gründe eine zweite Siedlung. Das Lagerbuch öffnet den Weg zu Bergbau und Windkraft.",
-      "en": "Develop housing in the village and found a second settlement. The storage ledger opens up mining and wind power."
+      "de": "Dein Dorf beginnt mit antiken Ziegelhäusern. Entwickle den Wohnbau für 6 Holz und 3 Stein, um hier in Fachwerk zu bauen.",
+      "en": "Your village starts with tiled homes of antiquity. Develop housing for 6 wood and 3 stone to build timber houses here."
     },
     {
       "key": "PATH_MODERN_NAME",
@@ -2634,13 +2634,13 @@
     },
     {
       "key": "PATH_MODERN_CONTROL",
-      "de": "Industrie, Energie und regionale Beziehungen.",
-      "en": "Industry, energy and regional relations."
+      "de": "Plane Produktion, Energie und Versorgung.",
+      "en": "Plan production, power and supplies."
     },
     {
       "key": "PATH_MODERN_DETAIL",
-      "de": "Verbinde deine Siedlungen, fertige Metallwerkzeuge und schließe den Marktpakt. Beim Aufstieg wählst du einen Schwerpunkt für alle Siedlungen.",
-      "en": "Connect your settlements, make metal tools and sign the market pact. Pick one specialization for all settlements as you advance."
+      "de": "Verbinde deine Siedlungen, fertige Werkzeuge und schließe den Marktpakt. Nach der Industrialisierung ist die Verwaltung ganzer Städte geplant.",
+      "en": "Link settlements, make tools and sign the market pact. City management is planned after industrialization."
     },
     {
       "key": "PATH_SPACE_NAME",
@@ -2649,13 +2649,13 @@
     },
     {
       "key": "PATH_SPACE_CONTROL",
-      "de": "Planeten, Sternensysteme und Expeditionen.",
-      "en": "Planets, star systems and expeditions."
+      "de": "Geplant · Erkunde fremde Welten selbst.",
+      "en": "Planned · Explore unfamiliar worlds in person."
     },
     {
       "key": "PATH_SPACE_DETAIL",
-      "de": "Die Weltraumphase ist geplant. Fähigkeiten und Wechsel sind noch gesperrt.",
-      "en": "The space age is planned. Its skills and transition are still locked."
+      "de": "Später baust du einen Raumhafen, versorgst ein Schiff und startest zu deiner ersten Expedition. Der Aufbruch ist noch gesperrt.",
+      "en": "Later, build a spaceport, supply a ship and launch your first expedition. Space travel is still locked."
     },
     {
       "key": "PATH_HOME_MEMBERS",
@@ -2709,8 +2709,8 @@
     },
     {
       "key": "PATH_TRIBE_BLOCKED",
-      "de": "Noch nicht bereit: Prüfe die Bedingungen im Stammeszeitalter. Kein automatischer Wechsel.",
-      "en": "Not ready yet: check the requirements in Tribal age. No automatic transition."
+      "de": "Kehre bis auf 5 m zum Heimatplatz zurück. Beide Gefährten müssen sich im Umkreis von 6 m befinden. Prüfe dort den Wechsel.",
+      "en": "Return to within 5 m of home. Both companions must be within 6 m. Check the transition there."
     },
     {
       "key": "PATH_TRIBE_POINTS",
@@ -2784,8 +2784,8 @@
     },
     {
       "key": "PATH_REQUIREMENT_MEDIEVAL_HOUSING",
-      "de": "Zwei fertige Hütten",
-      "en": "Two finished huts"
+      "de": "Vier fertige Schlafplätze",
+      "en": "Four finished beds"
     },
     {
       "key": "PATH_REQUIREMENT_MEDIEVAL_CRAFT",
@@ -3503,6 +3503,76 @@
       "en": "Tool · 3 wood / 2 flint"
     },
     {
+      "key": "CAMP_SUPPLY",
+      "de": "Versorgung · {time}/180 s · Gegessen {fed}/{count} · Getrunken {drunk}/{count}",
+      "en": "Supplies · {time}/180 s · Fed {fed}/{count} · Drank {drunk}/{count}"
+    },
+    {
+      "key": "CAMP_GARDEN",
+      "de": "Wurzelgarten",
+      "en": "Root garden"
+    },
+    {
+      "key": "CAMP_FOOD",
+      "de": "Nahrung · {food}/12",
+      "en": "Food · {food}/12"
+    },
+    {
+      "key": "CAMP_WATER",
+      "de": "Wasser · {water}/6",
+      "en": "Water · {water}/6"
+    },
+    {
+      "key": "CAMP_BEDS",
+      "de": "Lager · {count} von {goal} Schlafplätzen",
+      "en": "Camp · {count} of {goal} beds"
+    },
+    {
+      "key": "CAMP_TENT",
+      "de": "Zelt · 1 Platz",
+      "en": "Tent · 1 bed"
+    },
+    {
+      "key": "CAMP_HUT",
+      "de": "Hütte · 2 Plätze",
+      "en": "Hut · 2 beds"
+    },
+    {
+      "key": "CAMP_SELECT",
+      "de": "Wähle zuerst Bewohner aus",
+      "en": "Select residents first"
+    },
+    {
+      "key": "CAMP_GATHER",
+      "de": "{target} · {order} · noch {amount}",
+      "en": "{target} · {order} · {amount} to go"
+    },
+    {
+      "key": "CAMP_SMALL_HOME",
+      "de": "Kleinhaus · 1 Schlafplatz",
+      "en": "Small house · 1 bed"
+    },
+    {
+      "key": "CAMP_HOME",
+      "de": "Haus · 2 Schlafplätze",
+      "en": "House · 2 beds"
+    },
+    {
+      "key": "CAMP_PLACE_SMALL",
+      "de": "Kleinhaus · 3 Holz / 2 Fasern",
+      "en": "Small house · 3 wood / 2 fiber"
+    },
+    {
+      "key": "CAMP_PLACE_HOME",
+      "de": "Wohnhaus · 6 Holz / 3 Stein",
+      "en": "House · 6 wood / 3 stone"
+    },
+    {
+      "key": "VILLAGE_WORLD_ANTIQUE",
+      "de": "Ziegelhaus · 2 Schlafplätze",
+      "en": "Tile-roofed house · 2 beds"
+    },
+    {
       "key": "TRIBE_ORDER_HUT",
       "de": "Hütte setzen · 6 Holz / 3 Stein",
       "en": "Place hut · 6 wood / 3 stone"
@@ -3979,8 +4049,8 @@
     },
     {
       "key": "TRIBE_HOUSING_HINT",
-      "de": "Festes Stammesmodell. Rechtsklick: freien Platz wählen. Material wird aus dem Lager zum Eingang getragen. Hütte: zwei Schlafplätze; Zelt: ein Schlafplatz.",
-      "en": "Fixed tribal design. Right click to choose an open site. Materials are carried from storage to the entrance. Hut: two beds; tent: one bed."
+      "de": "Wähle per Rechtsklick einen freien Platz. Bewohner tragen das Material zum Eingang. Die kleine Vorlage bietet einen Schlafplatz, die große zwei.",
+      "en": "Right-click an open site. Residents carry materials to the entrance. The small design sleeps one and the large one sleeps two."
     },
     {
       "key": "TRIBE_GARDEN_HINT",
@@ -12309,13 +12379,13 @@
     },
     {
       "key": "MEDTECH_HOUSING_DESCRIPTION",
-      "de": "Vom gemeinsamen Hüttenbau zu geplanten Wohngebäuden für die eigene Siedlung.",
-      "en": "From shared hut construction to planned housing for your own settlement."
+      "de": "Vom antiken Ziegelhaus zum mittelalterlichen Fachwerkhaus.",
+      "en": "From tiled homes of antiquity to medieval timber houses."
     },
     {
       "key": "MEDTECH_HOUSING_EFFECT",
-      "de": "Geplant: Wohngebäude über den Mittelalter-Gebäudeeditor entwerfen und in einer versorgten Siedlung errichten. Noch keine Bauplatz-, Kapazitäts- oder Bewohnerwirkung.",
-      "en": "Planned: design homes in the medieval building editor and construct them in a supplied settlement. No placement, capacity or resident effects yet."
+      "de": "Die Siedlung baut in Fachwerk. Standorte und Schlafplätze bleiben erhalten.",
+      "en": "The settlement builds timber houses. Locations and bed counts stay the same."
     },
     {
       "key": "MEDTECH_STORAGE",
@@ -12379,8 +12449,8 @@
     },
     {
       "key": "MEDTECH_REQ_HOUSING",
-      "de": "Zwei fertige Hütten für die ursprünglichen drei Bewohner",
-      "en": "Two finished huts for the original three residents"
+      "de": "Vier fertige Schlafplätze in Zelten oder Hütten am Heimatort",
+      "en": "Four finished beds in tents or huts at home"
     },
     {
       "key": "MEDTECH_REQ_CRAFT",
@@ -15749,28 +15819,28 @@
     },
     {
       "key": "EPOCH_MEDIEVAL_ENTER",
-      "de": "Ins Mittelalter aufsteigen …",
-      "en": "Advance to the medieval age …"
+      "de": "In die Antike aufsteigen …",
+      "en": "Advance to antiquity …"
     },
     {
       "key": "EPOCH_MEDIEVAL_ACTIVE",
-      "de": "Mittelalter aktiv",
-      "en": "Medieval age active"
+      "de": "Antike / Mittelalter erreicht",
+      "en": "Antiquity / Middle Ages reached"
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM_TITLE",
-      "de": "Ins Mittelalter fortschreiten?",
-      "en": "Enter the medieval age?"
+      "de": "In die Antike fortschreiten?",
+      "en": "Advance to antiquity?"
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM_DETAIL",
-      "de": "Du behältst deine Spezies, Bewohner, Siedlungen, Tiere, Vorräte und Aufträge. Im Mittelalter kannst du Wohnbau und Lagertechnik entwickeln. Der Wechsel wird sofort gespeichert.",
-      "en": "Your species, residents, settlements, animals, stock and orders carry over. The medieval age unlocks housing and storage research. Advancing saves the game immediately."
+      "de": "Deine Bewohner ziehen in Ziegelhäuser. Schlafplätze, Vorräte, Tiere und Aufträge bleiben erhalten. Mit dem Wohnbau entwickelt jede Siedlung später Fachwerk. Der Wechsel wird sofort gespeichert.",
+      "en": "Residents move into tile-roofed homes. Beds, supplies, animals and orders are preserved. Each settlement can later develop timber framing through housing. Advancing saves immediately."
     },
     {
       "key": "EPOCH_MEDIEVAL_CONFIRM",
-      "de": "Mittelalter beginnen",
-      "en": "Enter medieval age"
+      "de": "Antike beginnen",
+      "en": "Enter antiquity"
     },
     {
       "key": "EPOCH_MEDIEVAL_CANCEL",
@@ -15784,13 +15854,13 @@
     },
     {
       "key": "MEDIEVAL_HOUSING_COST",
-      "de": "Wohnbau · kostet einmalig 6 Holz und 3 Stein. Schaltet die Wohnhausvorlage im Gebäudeeditor frei.",
-      "en": "Housing · costs 6 wood and 3 stone once. Unlocks the residence template in the building editor."
+      "de": "Wohnbau · Fachwerk für diese Siedlung kostet einmalig 6 Holz und 3 Stein.",
+      "en": "Housing · Timber framing costs 6 wood and 3 stone once for this settlement."
     },
     {
       "key": "MEDIEVAL_HOUSING_OWNED",
-      "de": "Wohnbau entwickelt · die Wohnhausvorlage ist im Gebäudeeditor verfügbar.",
-      "en": "Housing developed · the residence template is available in the building editor."
+      "de": "Wohnbau entwickelt · Die Fachwerkbauweise ist freigeschaltet.",
+      "en": "Housing developed · Timber framing is unlocked."
     },
     {
       "key": "MEDIEVAL_HOUSING_ACQUIRE",
@@ -16019,8 +16089,8 @@
     },
     {
       "key": "EPOCH_MODERN_SEQUENCE",
-      "de": "Wechsle zuerst mit deiner ursprünglichen Siedlung ins Mittelalter.",
-      "en": "Advance to the medieval age with your original settlement first."
+      "de": "Erreiche zuerst mit deiner ursprünglichen Siedlung die Antike.",
+      "en": "Reach antiquity with your home settlement first."
     },
     {
       "key": "EPOCH_MODERN_RETURN",
@@ -16064,8 +16134,8 @@
     },
     {
       "key": "EPOCH_FOCUS_PREVIEW",
-      "de": "Im Mittelalter kannst du beide Wege vergleichen. Erst beim Aufstieg legst du dich fest.",
-      "en": "Compare both paths in the medieval age. Your choice becomes final when you advance."
+      "de": "Vergleiche beide Wege. Erst beim Aufstieg legst du dich fest.",
+      "en": "Compare both paths. You only commit when you advance."
     },
     {
       "key": "EPOCH_NODE_MINING",
@@ -16089,8 +16159,8 @@
     },
     {
       "key": "EPOCH_NODE_HOUSING",
-      "de": "Hütten",
-      "en": "Huts"
+      "de": "Schlafplätze",
+      "en": "Beds"
     },
     {
       "key": "EPOCH_NODE_CRAFT",
@@ -16144,8 +16214,8 @@
     },
     {
       "key": "EPOCH_HELP_HOUSING",
-      "de": "Baue am Heimatort zwei Hütten für deine ersten drei Bewohner.",
-      "en": "Build two huts at home for your first three residents."
+      "de": "Schaffe am Heimatort vier Schlafplätze. Ein Zelt bietet einen Platz, eine Hütte zwei. Nur fertige Bauten zählen.",
+      "en": "Provide four beds at home. A tent sleeps one and a hut sleeps two. Only completed buildings count."
     },
     {
       "key": "EPOCH_HELP_CRAFT",
@@ -16159,8 +16229,8 @@
     },
     {
       "key": "EPOCH_HELP_SUPPLY",
-      "de": "Versorge alle Bewohner 180 Spielsekunden lang mit erneuerbarer Nahrung und Wasser.",
-      "en": "Supply all residents with renewable food and water for 180 seconds of play."
+      "de": "Versorge alle 180 Spielsekunden lang aus erneuerbaren Quellen. Jeder muss essen und trinken. Zum Schluss brauchst du noch 12 Nahrung und 6 Wasser im Lager.",
+      "en": "Keep renewable supplies flowing for 180 game seconds. Everyone must eat and drink. Finish with 12 food and 6 water in storage."
     },
     {
       "key": "EPOCH_HELP_PROFESSIONS",
@@ -16531,6 +16601,51 @@
       "key": "WALK_INVITE",
       "de": "Zusammen losziehen",
       "en": "Explore together"
+    },
+    {
+      "key": "TAG_KEYS",
+      "de": "Umschalt + F",
+      "en": "Shift + F"
+    },
+    {
+      "key": "TAG_START",
+      "de": "Fangen spielen",
+      "en": "Play tag"
+    },
+    {
+      "key": "TAG_STOP",
+      "de": "Fangspiel beenden",
+      "en": "Stop playing tag"
+    },
+    {
+      "key": "TAG_LEAD",
+      "de": "Lauf 5 m voraus · {time} s",
+      "en": "Get 5 m ahead · {time} s"
+    },
+    {
+      "key": "TAG_FOLLOW",
+      "de": "Dein Freund ist dran · {time} s",
+      "en": "Your friend is it · {time} s"
+    },
+    {
+      "key": "TAG_DASH",
+      "de": "Lass ihm 5 m Vorsprung · {time} s",
+      "en": "Give your friend a 5 m lead · {time} s"
+    },
+    {
+      "key": "TAG_CATCH",
+      "de": "Du bist dran! Fang ihn · {time} s",
+      "en": "You’re it! Catch your friend · {time} s"
+    },
+    {
+      "key": "TAG_WIN",
+      "de": "Gefangen! Deine Ausdauer ist wieder voll.",
+      "en": "Tag! Your stamina is full again."
+    },
+    {
+      "key": "TAG_REST",
+      "de": "Verschnaufpause! Ihr zieht gemeinsam weiter.",
+      "en": "Time for a breather! Your walk continues."
     },
     {
       "key": "WALK_BACK",

@@ -143,8 +143,10 @@ und `editor_localization_test` prüfen gemeinsame Komponenten und die Werkstatt.
 Godot 4.6.3; Singleplayer; Kugelkampagne als einziger regulärer Spielweg;
 stabile IDs und ein gemeinsamer SaveService; lokale Koordinaten und begrenzte
 Nah-/Fernsimulation. Pause/geschlossenes Spiel produziert nichts. Nur die eigene
-Spezies entwickelt Zivilisation, Epochenwechsel braucht Bestätigung. Gebäudeeditor
-erst Mittelalter. Keine allgemeine Terrainzerstörung; kurze Orbitübergänge sind
+Spezies entwickelt Zivilisation, Epochenwechsel braucht Bestätigung. Zuerst Kreaturenphase
+und frühes Stammeslager vertiefen. Im Spiel nur eigene feste Gebäudevorlagen
+anbieten. Der freie Gebäudeeditor ruht, vorhandene Entwürfe bleiben erhalten.
+Siehe [Epochen und Spielweisen](docs/EPOCHEN_UND_SPIELWEISEN.md). Keine allgemeine Terrainzerstörung; kurze Orbitübergänge sind
 erlaubt. Bestehende Nutzerdaten und Zukunftsversionsschutz erhalten.
 
 Details nur bei Bedarf: `docs/PARALLEL_WORKFLOW.md`,

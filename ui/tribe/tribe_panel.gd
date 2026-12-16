@@ -109,9 +109,16 @@ var _care_status: Label
 var _bind_animal: Button
 var _release_animal: Button
 var _change_site: Button
+var _camp_plan: VBoxContainer
+var _camp_beds: Label
+var _camp_choices := {}
+var _camp_kind := "hut"
+var _camp_supply := "garden"
+var _camp_pressed := ""
+var _camp_step: Button
+var _camp_order := ""
 var _housing_technology_status: Label
 var _housing_technology_acquire: Button
-var _housing_editor_open: Button
 var _storage_technology_status: Label
 var _storage_technology_acquire: Button
 var _font_scale: float = -1.0
@@ -296,6 +303,7 @@ func _build() -> void:
 	_construction.controller = controller
 	_build_page = VBoxContainer.new()
 	_build_page.name = "Bauen"
+	_build_camp_plan()
 	_build_page.add_child(_construction)
 	_housing_technology_status = Style.label("", 15, Style.MUTED)
 	_housing_technology_status.name = "MedievalHousingStatus"
@@ -308,11 +316,6 @@ func _build() -> void:
 	_housing_technology_acquire.pressed.connect(controller.acquire_medieval_housing)
 	Symbols.apply(_housing_technology_acquire, "house", 18)
 	housing_actions.add_child(_housing_technology_acquire)
-	_housing_editor_open = Style.button("")
-	_housing_editor_open.name = "OpenMedievalBuildingEditor"
-	_housing_editor_open.pressed.connect(controller.open_medieval_building_editor)
-	Symbols.apply(_housing_editor_open, "build", 18)
-	housing_actions.add_child(_housing_editor_open)
 	_storage_technology_status = Style.label("", 15, Style.MUTED)
 	_storage_technology_status.name = "MedievalStorageStatus"
 	_storage_technology_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -564,6 +567,82 @@ func _place_hud() -> void:
 		return
 	_hud.position = Vector2(18, get_viewport().get_visible_rect().size.y / _scale_factor - _hud.size.y - 18)
 
+func _build_camp_plan() -> void:
+	_camp_plan = VBoxContainer.new()
+	_camp_plan.name = "CampPlan"
+	_build_page.add_child(_camp_plan)
+	_camp_beds = Style.label("", 16, Layout.MINT)
+	_camp_plan.add_child(_camp_beds)
+	var choices := HBoxContainer.new()
+	_camp_plan.add_child(choices)
+	var group := ButtonGroup.new()
+	for kind: String in ["tent", "hut", "garden", "well"]:
+		var button := Style.button("")
+		button.name = "Choose_" + kind
+		button.toggle_mode = true
+		button.button_group = group
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		Symbols.apply(button, ORDER_SYMBOLS[kind], 18)
+		button.pressed.connect(func() -> void:
+			if kind in Housing.KINDS: _camp_kind = kind
+			else: _camp_supply = kind
+			_refresh_camp_plan(controller.village())
+		)
+		choices.add_child(button)
+		_camp_choices[kind] = button
+	_camp_step = Style.button("")
+	_camp_step.name = "CampOrder"
+	_camp_step.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_camp_step.button_down.connect(func() -> void: _camp_pressed = _camp_order)
+	_camp_step.pressed.connect(_request_camp_step)
+	_camp_plan.add_child(_camp_step)
+
+func _request_camp_step() -> void:
+	var shown := _camp_order if _camp_pressed.is_empty() else _camp_pressed
+	_camp_pressed = ""
+	_refresh_camp_plan(controller.village())
+	# A delivery can land between mouse-down and release.
+	if _camp_plan.is_visible_in_tree() and not _camp_step.disabled and shown == _camp_order:
+		controller.request_panel_order(shown)
+
+func _refresh_camp_plan(data: Dictionary) -> void:
+	_camp_plan.visible = int(get_node("/root/GameState").current_phase) == 1 and data.project.is_empty()
+	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
+	var beds := Housing.beds(data)
+	var building := beds < Housing.CAMP_BEDS
+	var choice := _camp_kind if building else _camp_supply
+	var step := Housing.camp_order(data, choice, Model.order_costs(data))
+	var captions := {"tent": Text.text("CAMP_TENT"), "hut": Text.text("CAMP_HUT")}
+	if building:
+		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": Housing.CAMP_BEDS})
+	else:
+		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
+		_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})
+		captions = {
+			"garden": Text.text("CAMP_GARDEN") if int(data.garden) == 0 else Text.format_text("CAMP_FOOD", supply),
+			"well": Text.text("TRIBE_PROJECT_WELL") if not data.economy.stations.has("well") else Text.format_text("CAMP_WATER", supply)
+		}
+	for kind: String in _camp_choices:
+		var button: Button = _camp_choices[kind]
+		button.visible = captions.has(kind)
+		if not button.visible: continue
+		button.text = captions[kind]
+		button.tooltip_text = Text.text("EPOCH_HELP_SUPPLY") if not building else Presentation.order_title(kind)
+		button.set_pressed_no_signal(kind == choice)
+		button.disabled = get_tree().paused
+	_camp_step.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
+	var order: String = step.get("order", "")
+	if order != _camp_order:
+		_camp_order = order
+		Symbols.apply(_camp_step, ORDER_SYMBOLS.get(order, "stone"), 18)
+	_camp_step.text = Text.text("CAMP_SELECT")
+	if step.is_empty() or controller.selected.is_empty(): return
+	_camp_step.text = Presentation.order_title(order)
+	if order == "tool" and data.anchor is Array: _camp_step.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
+	if step.missing > 0:
+		_camp_step.text = Text.format_text("CAMP_GATHER", {"order": _camp_step.text, "amount": step.missing, "target": Text.text(Presentation.PROJECTS[step.target])})
+
 func _build_resident_detail(parent: VBoxContainer) -> void:
 	_resident_detail = preload("res://ui/tribe/resident_details_panel.gd").new()
 	parent.add_child(_resident_detail)
@@ -697,15 +776,17 @@ func refresh() -> void:
 	_compact_title.tooltip_text = ""
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)
 	if is_instance_valid(_plow_controls): _plow_controls.refresh()
+	_refresh_camp_plan(data)
+	var developed := int(get_node("/root/GameState").current_phase) >= 2
+	_housing_technology_status.visible = developed
+	_housing_technology_acquire.get_parent().visible = developed
+	_storage_technology_status.visible = developed
 	_construction.refresh(data)
 	var housing_technology: Dictionary = controller.medieval_housing_status()
 	_housing_technology_status.text = Text.text("MEDIEVAL_HOUSING_OWNED") if housing_technology.unlocked else Text.text("MEDIEVAL_HOUSING_COST")
 	_housing_technology_acquire.text = Text.text("MEDIEVAL_HOUSING_ACQUIRE")
-	_housing_editor_open.text = Text.text("MEDIEVAL_HOUSING_EDITOR")
-	_housing_technology_acquire.visible = not housing_technology.unlocked
+	_housing_technology_acquire.visible = developed and not housing_technology.unlocked
 	_housing_technology_acquire.disabled = get_tree().paused or not housing_technology.available
-	_housing_editor_open.visible = housing_technology.unlocked
-	_housing_editor_open.disabled = get_tree().paused
 	var storage_technology: Dictionary = controller.medieval_storage_status()
 	if storage_technology.unlocked:
 		_storage_technology_status.text = Text.format_text("MEDIEVAL_STORAGE_OWNED", storage_technology.ledger)
@@ -714,7 +795,7 @@ func refresh() -> void:
 	else:
 		_storage_technology_status.text = Text.text("MEDIEVAL_STORAGE_LOCKED")
 	_storage_technology_acquire.text = Text.text("MEDIEVAL_STORAGE_ACQUIRE")
-	_storage_technology_acquire.visible = not storage_technology.unlocked
+	_storage_technology_acquire.visible = developed and not storage_technology.unlocked
 	_storage_technology_acquire.disabled = get_tree().paused or not storage_technology.available
 	_resource_area.refresh(data)
 	_goal.visible = _tabs.get_current_tab_control() == _orders_page and not _guidance_row.visible
@@ -727,6 +808,8 @@ func refresh() -> void:
 	if data.has(Model.Field.FIELD):
 		_supply.text += " · " + Text.format_text("FIELD_STATUS", {"cells": Model.Field.completed(data), "percent": roundi(Model.Field.total_work(data) / (Model.Field.CELLS * Model.Field.WORK_SECONDS) * 100.0), "bonus": roundi((Model.Field.growth_rate(data) - 1.0) * 100.0)})
 	var legacy_tool: bool = data.get("anchor") is Array
+	_buttons["tent"].text = Text.text("CAMP_PLACE_SMALL" if developed else "TRIBE_ORDER_TENT")
+	_buttons["hut"].text = Text.text("CAMP_PLACE_HOME" if developed else "TRIBE_ORDER_HUT")
 	_buttons["tool"].text = Text.text("TRIBE_ORDER_TOOL_LEGACY" if legacy_tool else "TRIBE_ORDER_TOOL")
 	var tool_costs: Dictionary = Model.order_costs(data).tool
 	var tool_ready: bool = not tool_costs.is_empty()

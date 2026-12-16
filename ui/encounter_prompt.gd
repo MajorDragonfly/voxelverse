@@ -29,6 +29,8 @@ static func _caption(id: String) -> String:
 static func describe(data: Dictionary, status: Dictionary, context: Dictionary) -> Dictionary:
 	var view := {"label": "", "action": "", "key": "", "extra": "", "tint": Layout.MINT, "trust": -1}
 	view["effect"] = context.get("effect", "")
+	view["task"] = context.get("task", "")
+	view["tag"] = context.get("tag", "")
 	view["walk"] = context.get("walk", "")
 	view["windows"] = context.get("windows", {})
 	view["extra_key"] = "Shift + F"
@@ -98,6 +100,8 @@ func _fit() -> void:
 	var screen := Layout.screen_size(self)
 	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
 	if _view.walk: height += 25.0 if height else 34.0
+	if _view.task: height += 28.0
+	if _view.tag: height += 25.0
 	height += 25.0 * _view.windows.size()
 	if _view.effect: height += 23.0 if height else 33.0
 	if _view.stamina < 100: height += 23.0 if height else 33.0
@@ -186,9 +190,17 @@ func _draw() -> void:
 				previous = edge
 		_action(_view.key,_view.action,46)
 		if _view.extra: _action(_view.extra_key,_view.extra,71)
+	var top := 17.0 if _view.trust < 0 else (96.0 if _view.extra else 71.0)
+	if _view.task:
+		draw_texture_rect(Plates.icon("chase"), Rect2(Vector2(15,6)*_scale,Vector2(23,23)*_scale),false)
+		_line(_view.task,46,top,16,GOLD,260)
+		top += 28.0
 	if _view.walk:
-		_action(Text.text("WALK_KEYS"), _view.walk, 17 if _view.trust < 0 else (96 if _view.extra else 71))
-	var top := (96.0 if _view.extra else 71.0) + (25.0 if _view.walk else 0.0)
+		_action(Text.text("WALK_KEYS"), _view.walk, top)
+		top += 25.0
+	if _view.tag:
+		_action(Text.text("TAG_KEYS"), _view.tag, top)
+		top += 25.0
 	for id: String in _view.windows:
 		_window(id,top)
 		top += 25.0

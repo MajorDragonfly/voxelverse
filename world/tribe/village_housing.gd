@@ -12,6 +12,7 @@ const BUILDS: Array[String] = ["hut", "tent", "pen", "laying_site"]
 const COSTS: Dictionary = {"hut": Costs.HUT, "tent": {"wood": 3, "fiber": 2}, "pen": {"wood": 4, "fiber": 2}, "laying_site": {"wood": 4, "fiber": 2}}
 const TOOL_COSTS: Dictionary = {"wood": 3, "flint": 2}
 const BEDS: Dictionary = {"hut": 2, "tent": 1}
+const CAMP_BEDS := 4
 const MAX_RESIDENTS: int = 6
 const MAX_HOMES: int = 6
 const GROW_SECONDS: float = 90.0
@@ -37,10 +38,32 @@ static func install(data: Dictionary) -> void:
 		project["delivered_materials"] = COSTS["hut"].duplicate()
 
 static func beds(data: Dictionary) -> int:
+	# Pre-housing saves have only their count of finished huts.
+	if not data.has("housing"): return int(data.get("huts", 0)) * BEDS.hut
 	var total: int = 0
 	for shelter: Dictionary in data["housing"]["homes"]:
 		total += int(BEDS[shelter["kind"]])
 	return total
+
+## Suggest one ordinary order. Only delivered stock is spendable. The
+## caller passes the active recipe set so older tool recipes stay intact.
+static func camp_order(data: Dictionary, kind: String, recipes: Dictionary) -> Dictionary:
+	if not data.project.is_empty(): return {}
+	if kind not in KINDS and kind not in ["garden", "well"]: return {}
+	if kind in KINDS and data.housing.homes.size() >= MAX_HOMES: return {}
+	if kind == "garden" and int(data.garden) > 0: return {"order": "food", "missing": 0, "target": kind}
+	if kind == "well" and data.economy.stations.has("well"): return {"order": "water", "missing": 0, "target": kind}
+	var target := kind
+	if int(data.tools) == 0:
+		target = "tool"
+	elif kind == "tent" and int(data.stock.fiber) < int(recipes.tent.fiber) and not data.economy.stations.has("fiberbed"):
+		target = "fiberbed"
+	var cost: Dictionary = recipes[target]
+	if cost.is_empty(): return {}
+	for material: String in cost:
+		var missing := int(cost[material]) - int(data.stock.get(material, 0))
+		if missing > 0: return {"order": material, "missing": missing, "target": target}
+	return {"order": target, "missing": 0, "target": target}
 
 static func obstacles(data: Dictionary) -> Array:
 	var result: Array = data.get("housing", {}).get("homes", []).duplicate()

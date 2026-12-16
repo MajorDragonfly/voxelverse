@@ -20,12 +20,12 @@ func trigger_bite(target: Node3D = null) -> void:
 
 func trigger_gesture(action: String, target: Node3D = null) -> void:
 	if _gesture == "bite" and _remaining > 0.0 and action != "bite": return
-	_duration = {"bite": maxf(0.40, bite_duration), "eat": 0.95, "greet": 0.78}[action]
+	_duration = {"bite": maxf(0.40, bite_duration), "eat": 0.95, "greet": 0.78, "bow": 1.0, "cheer": 1.15}[action]
 	_remaining = _duration
 	_gesture = action
 	_focus = weakref(target) if is_instance_valid(target) else null
 	if is_instance_valid(_preview):
-		_preview.play_part_action("ear_perk" if action == "greet" else action, _duration)
+		_preview.play_part_action("ear_perk" if action in ["greet", "bow", "cheer"] else action, _duration)
 
 
 # Compose each gesture with the complete skin and its sockets before planting
@@ -55,6 +55,14 @@ func _animate_body(delta: float) -> void:
 			var chew := sin(t * TAU * 3.0)
 			_bend = (-0.23 + 0.055 * chew) * envelope
 			_shift = Vector3(0, -0.10, -0.12) * envelope
+		"bow":
+			var dip := smoothstep(0.0, 0.35, t) * (1.0 - smoothstep(0.54, 1.0, t))
+			_bend = -0.31 * dip
+			_shift = Vector3(0, -0.13, -0.12) * dip
+		"cheer":
+			var bounce := sin(t * TAU * 2.0)
+			_bend = (0.13 - 0.15 * bounce) * envelope
+			_shift = Vector3(0.09 * sin(t * TAU), 0.09 * bounce, 0.0) * envelope
 		"greet":
 			_bend = -0.22 * sin(t * TAU) * envelope
 			_shift.y = (-0.07 * sin(t * TAU) + 0.045) * envelope

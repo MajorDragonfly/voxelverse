@@ -49,7 +49,8 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 		Space.track(self, str(data.id) + ":buildings")
 
 	var phase := Architecture.era(self)
-	var signature: String = JSON.stringify([phase, data["housing"]["homes"]])
+	var antique := Architecture.antiquity(data, phase)
+	var signature: String = JSON.stringify([phase, antique, data["housing"]["homes"]])
 	if signature == _signature:
 		return
 	_signature = signature
@@ -72,7 +73,7 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 		if _occupied(shelter, actors):
 			building.collision_layer = 0
 			_waiting_clear[building] = shelter
-		add_model(building, shelter["kind"], true, phase, _captions.size())
+		add_model(building, shelter["kind"], true, phase, _captions.size(), antique)
 		var tent: bool = shelter["kind"] == "tent"
 		if phase >= 3 and not tent:
 			var chimney: Vector3 = Architecture.flue(_captions.size()) + Vector3.UP * 0.73
@@ -80,10 +81,10 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 		var label := Label3D.new()
 		if screen_labels: label.layers = 0
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		var key: String = "VILLAGE_WORLD_TENT" if tent else ["VILLAGE_WORLD_HUT", "VILLAGE_WORLD_TIMBER", "VILLAGE_WORLD_TOWNHOUSE"][phase - 1]
+		var key := Architecture.caption(phase, tent, antique)
 		label.set_meta("home_caption", key)
 		label.text = Text.text(key)
-		label.position = Vector3.UP * (Architecture.roof_height(phase, tent) + 0.52)
+		label.position = Vector3.UP * (Architecture.roof_height(phase, tent, antique) + 0.52)
 		label.font_size = 26
 		label.pixel_size = 0.014
 		label.modulate = Color("edd5a8")
@@ -94,19 +95,20 @@ func sync(data: Dictionary, actors: Dictionary) -> void:
 	set_process(not _captions.is_empty())
 
 ## Shared by finished homes and the collision-free placement ghost.
-func add_model(building: Node3D, kind: String, with_collision: bool = true, phase: int = 0, variant: int = 0) -> void:
+func add_model(building: Node3D, kind: String, with_collision: bool = true, phase: int = 0, variant: int = 0, antique := true) -> void:
 	if phase == 0: phase = Architecture.era(self)
 	var tent: bool = kind == "tent"
-	var wall: Color = Color("c5ab7c") if tent else Color("a7876c") if phase > 1 else Color("957049")
-	_part(building, Vector3(-1, 0.85, 0), Vector3(0.15, 1.7, 2.1), wall, with_collision)
-	_part(building, Vector3(1, 0.85, 0), Vector3(0.15, 1.7, 2.1), wall, with_collision)
-	_part(building, Vector3(0, 0.85, -1), Vector3(2.1, 1.7, 0.15), wall, with_collision)
+	var walls := not tent or phase > 1
+	var wall := Color("f2d6a5") if phase == 2 and antique else Color("a7876c") if phase > 1 else Color("957049")
+	_part(building, Vector3(-1, 0.85, 0), Vector3(0.15, 1.7, 2.1), wall, with_collision, walls)
+	_part(building, Vector3(1, 0.85, 0), Vector3(0.15, 1.7, 2.1), wall, with_collision, walls)
+	_part(building, Vector3(0, 0.85, -1), Vector3(2.1, 1.7, 0.15), wall, with_collision, walls)
 	# Open 1.6m doorway, facing +Z; walls and lintel agree with the model.
 	for side in [-1, 1]:
-		_part(building, Vector3(side * 0.95, 0.85, 1), Vector3(0.3, 1.7, 0.15), wall, with_collision)
-	_part(building, Vector3(0, 2.0, 1), Vector3(2.1, 0.3, 0.15), wall, with_collision)
+		_part(building, Vector3(side * 0.95, 0.85, 1), Vector3(0.3, 1.7, 0.15), wall, with_collision, walls)
+	_part(building, Vector3(0, 2.0, 1), Vector3(2.1, 0.3, 0.15), wall, with_collision, walls)
 	_part(building, Vector3(0, 2.25, 0), Vector3(2.5, 0.23, 2.4), wall, with_collision, false)
-	Architecture.dress(building, phase, tent, variant)
+	Architecture.dress(building, phase, tent, variant, antique)
 	if not tent and phase >= 2 and with_collision:
 		var width := Architecture.width(phase)
 		var height := Architecture.cornice(phase) - Architecture.UPPER_BASE

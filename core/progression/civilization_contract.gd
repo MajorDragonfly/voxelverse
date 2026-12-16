@@ -1,13 +1,14 @@
 extends RefCounted
 ## Versioned planning + hard runtime gates. Saved points/flags are never releases.
+const Housing = preload("res://world/tribe/village_housing.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Neighbor = preload("res://world/tribe/neighbors/neighbor_state.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const VERSION: int = 3
 const PHASES: Dictionary = {
-	2: {"name": "Antike / Mittelalter", "action": "Jetzt ins Mittelalter fortschreiten", "implemented": false,
+	2: {"name": "Antike / Mittelalter", "action": "Jetzt in die Antike fortschreiten", "implemented": false,
 		"requirements": [
-			["housing", "Zwei fertige Hütten für die ursprünglichen drei Bewohner", true],
+			["housing", "Vier fertige Schlafplätze in Zelten oder Hütten am Heimatort", true],
 			["craft", "Ein fertig hergestelltes Steinwerkzeug", true],
 			["farming", "Ein angelegter Wurzelgarten mit tatsächlich nachgewachsener Nahrung", true],
 			["supply", "Alle Bewohner 180 Spielsekunden mit erneuerbarer Nahrung und Wasser versorgen; jeder hat gegessen und getrunken; am Ende mindestens 12 Nahrung und 6 Wasser im Lager", true],
@@ -34,7 +35,8 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 	var body: Dictionary = campaign.get("bodies", {}).get(body_key, {})
 	var village: Dictionary = Settlements.village(body, Settlements.origin_id(body))
 	var owned: bool = not village.is_empty() and village.get("species_id") == campaign.get("player_species_id") and village.get("faction_id") == campaign.get("player_faction_id")
-	var facts: Dictionary = {"housing": owned and int(village.get("huts", 0)) >= 2,
+	var beds := Housing.beds(village) if owned else 0
+	var facts: Dictionary = {"housing": owned and beds >= Housing.CAMP_BEDS,
 		"craft": owned and int(village.get("tools", 0)) >= 1,
 		"farming": owned and int(village.get("garden", 0)) >= 1 and int(village.get("grown", 0)) >= 1}
 	for goal: String in ["supply", "professions"]:
@@ -53,7 +55,7 @@ static func describe(campaign: Dictionary, body_key: String, current_phase: int,
 		var progress: Dictionary = economy_progress.get(requirement[0], {}).duplicate(true)
 		var title := str(requirement[1])
 		if requirement[0] in ["housing", "craft", "farming", "neighbors"]:
-			var counts := {"housing": [village.get("huts", 0), 2], "craft": [village.get("tools", 0), 1],
+			var counts := {"housing": [beds, Housing.CAMP_BEDS], "craft": [village.get("tools", 0), 1],
 				"farming": [village.get("grown", 0), 1], "neighbors": [int(facts.neighbors), 1]}
 			var pair: Array = counts[requirement[0]]
 			progress = {"count": mini(int(pair[0]), int(pair[1])) if owned else 0, "required": pair[1]}
