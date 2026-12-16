@@ -6147,6 +6147,12 @@ msgstr "Recovering"
 msgid "LIVING_SCOUTING"
 msgstr "Pointing out food"
 
+msgid "LIVING_SEEKING_WATER"
+msgstr "Heading to the safe shore"
+
+msgid "LIVING_DRINKING"
+msgstr "Drinking at the shore"
+
 msgid "LIVING_PATROLLING"
 msgstr "Exploring the nest grounds"
 

@@ -44,7 +44,9 @@ static func install(data: Dictionary) -> void:
 	for kind: String in ["water", "fiber", "ore"]:
 		data["deposits"][kind] = {"id": Ids.scoped("resource", data["home_group_id"], kind), "position": data["anchor"].duplicate(), "remaining": 0}
 	for member: Dictionary in data["members"]:
+		var hydration: float = float(member.get("hydration", 100.0))
 		member.merge({"hydration": 100.0, "profession": "none", "paused_order": "", "task": "", "blocked": false}, true)
+		member.hydration = hydration
 
 static func upgrade(data: Dictionary) -> bool:
 	var version: int = int(data.get("economy", {}).get("schema", 0))

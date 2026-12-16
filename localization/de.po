@@ -6147,6 +6147,12 @@ msgstr "Erholt sich"
 msgid "LIVING_SCOUTING"
 msgstr "Zeigt Nahrung"
 
+msgid "LIVING_SEEKING_WATER"
+msgstr "Geht zum sicheren Ufer"
+
+msgid "LIVING_DRINKING"
+msgstr "Trinkt am Ufer"
+
 msgid "LIVING_PATROLLING"
 msgstr "Erkundet den Nestplatz"
 

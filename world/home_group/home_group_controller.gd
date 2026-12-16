@@ -8,6 +8,7 @@ const GroupPanel = preload("res://ui/home_group/home_group_panel.gd")
 const Assembly = preload("res://creatures/editor/creature_assembly_blueprint_v7.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
+const Shore = preload("res://creatures/ai/shore_water_search.gd")
 
 var player: Node3D
 var panel: CanvasLayer
@@ -26,6 +27,7 @@ var _generator: Node
 var _manager: Node
 var _heading := Vector3.ZERO
 var _call_cooldown := 0.0
+var _drink_player: Node
 
 func _ready() -> void:
 	_nest = get_parent() as Node3D
@@ -69,6 +71,7 @@ func _process(delta: float) -> void:
 	_timer = 0.25
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group(&"player") as Node3D
+		_bind_player_drink()
 	if not is_instance_valid(_manager) and get_tree().current_scene != null:
 		_manager = get_tree().current_scene.get_node_or_null("WorldManager")
 	if player == null or _manager == null or not bool(_manager.get("world_initialized")):
@@ -150,6 +153,7 @@ func _clear_actors() -> void:
 	actors.clear()
 
 func _exit_tree() -> void:
+	_unbind_player_drink()
 	_clear_actors()
 
 func _on_loaded(_path: String) -> void:
@@ -360,6 +364,7 @@ func issue_order(order: String, identity: String = "") -> Dictionary:
 	for member in candidate["members"]:
 		if identity.is_empty() or member["id"] == identity:
 			member["order"] = order
+			if order != "follow": member.erase("water_trip")
 			found = true
 	if not found:
 		return _result(false, "home.member_unavailable", "Dieses Gruppenmitglied ist nicht verfügbar.")
@@ -368,6 +373,63 @@ func issue_order(order: String, identity: String = "") -> Dictionary:
 		_notify_order(order, identity)
 		order_committed.emit(order)
 	return result
+
+func _bind_player_drink() -> void:
+	if player == _drink_player: return
+	_unbind_player_drink()
+	if is_instance_valid(player) and player.has_signal("freshwater_drank"):
+		player.freshwater_drank.connect(_on_freshwater_drank)
+		_drink_player = player
+
+func _unbind_player_drink() -> void:
+	if is_instance_valid(_drink_player) and _drink_player.has_signal("freshwater_drank") and _drink_player.freshwater_drank.is_connected(_on_freshwater_drank):
+		_drink_player.freshwater_drank.disconnect(_on_freshwater_drank)
+	_drink_player = null
+
+func water_provider() -> Node:
+	if get_tree().current_scene != null:
+		var water := get_tree().current_scene.get_node_or_null("Water")
+		if water != null: return water
+	return _generator
+
+func _on_freshwater_drank(point: Vector3) -> void:
+	if not is_active() or _transaction or actors.is_empty(): return
+	var provider := water_provider()
+	if not is_instance_valid(provider): return
+	var water_data: Dictionary = Shore.freshwater(provider, point)
+	if water_data.is_empty(): return
+	var candidate := group_state().duplicate(true)
+	var changed := false
+	for member: Dictionary in candidate.members:
+		if member.order != "follow" or State.hydration(member) >= State.DRINK_THRESHOLD or not member.get("water_trip", {}).is_empty(): continue
+		var actor: CharacterBody3D = actors.get(member.id)
+		if not is_instance_valid(actor) or not actor.visible: continue
+		var floor: Dictionary = Shore.dry_floor(actor, provider, player.global_position)
+		if floor.is_empty(): continue
+		var source: Dictionary = {"bank": floor.position, "water": water_data.point, "kind": water_data.kind}
+		if source.bank.distance_to(source.water) > 4.0 or not Shore.valid_source(actor, provider, source): continue
+		member.water_trip = {"bank": Space.encode(self, source.bank), "water": Space.encode(self, source.water), "kind": source.kind}
+		changed = true
+	if changed: _commit(candidate)
+
+func finish_water_trip(identity: String) -> bool:
+	if not is_active() or _transaction: return false
+	var candidate := group_state().duplicate(true)
+	for member: Dictionary in candidate.get("members", []):
+		if member.id != identity or member.get("water_trip", {}).is_empty(): continue
+		member.hydration = 100.0
+		member.erase("water_trip")
+		return bool(_commit(candidate).ok)
+	return false
+
+func cancel_water_trip(identity: String) -> bool:
+	if _transaction: return false
+	var candidate := group_state().duplicate(true)
+	for member: Dictionary in candidate.get("members", []):
+		if member.id != identity or member.get("water_trip", {}).is_empty(): continue
+		member.erase("water_trip")
+		return bool(_commit(candidate).ok)
+	return false
 
 func _commit(candidate: Dictionary) -> Dictionary:
 	var body: Dictionary = _body_record()

@@ -40,6 +40,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	shape.radius = 0.42
 	shape.height = 1.35
 	var collider := CollisionShape3D.new()
+	collider.name = "CollisionShape3D"
 	collider.shape = shape
 	collider.position.y = 0.68
 	add_child(collider)
