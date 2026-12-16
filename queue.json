@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 707,
+  "revision": 708,
   "paused": false,
   "intake_since_utc": "2026-12-16T20:18:03.401Z",
   "next_task_number": 8,
@@ -33,28 +33,27 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/creature-awakening-20261216",
       "basis_sha": "7535460877c3ba5ed2c46386df0ba461f5adef34",
-      "head_sha": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa",
+      "head_sha": "1c53f81c7655f2196fa8007810540918f941ef47",
       "pr": 349,
-      "checkpoint": "Wiedersehen auf #349. Tiere merken sich drei Spielpartner auch über Neustart und Regionswechsel. Sie wechseln die Wache, warnen, ahmen Gesten nach und antworten paarweise auf C. Lange Schnauzen und äußerer Rufbereich korrigiert. Wasserstelle aus #348 integriert, Pausenbesitz bei Epochenwechsel korrigiert. Lokale Verhaltens- und Weltnachweise sowie Windows-Testpaket im PR beschrieben. Abnahme durch CI und auf dem Ziel-PC offen.",
+      "checkpoint": "12 Wildpfade mit 48 spielbaren Etappen, 20 Aufgabenarten und sieben Lösungsmöglichkeiten über Tierinteraktionen. Nach allen Aufgaben bleibt die Kreatur frei spielbar. Am Heimatplatz gelten die bisherigen Wechselbedingungen. 24 Talente, Wachwechsel, Nestwerkstatt, soziale Erinnerung und #348 sind enthalten. Belegungsprüfung mit U sowie ausdrücklichem Schutz von B, C, V, X lokal grün.",
       "blocker": null,
-      "updated_at": "2026-12-16T20:18:11.432Z",
+      "updated_at": "2026-12-16T20:51:59.090Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "Kreaturenphase und früher Stamm",
-      "stage_goal": "CREATURE-PATHS · Rund vier Stunden als Ziel für den Hauptweg. Längeres freies Spielen erlauben. Spätspielausbau auf später verschoben.",
+      "stage_goal": "CREATURE-PATHS · Wildpfade und freiwilligen Verbleib bis zur Integration abnehmen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920639",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920600",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920634",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920677",
-        "https://github.com/MajorDragonfly/voxelverse/pull/348",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920657"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179890",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179838",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179845",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179872",
+        "https://github.com/MajorDragonfly/voxelverse/pull/348"
       ],
       "stages": [
         {
@@ -2201,7 +2200,7 @@
           ]
         }
       ],
-      "next_step": "Bestehenden Belegungskonflikt B und Menü-Neubelegung in #349 beheben, Inhalte im bisherigen Spielweg integrieren und prüfen.",
+      "next_step": "Pflichtprüfungen, Zusatzläufe und neue Reviews von #349 auf 1c53f81c prüfen und konkrete Fehler beheben. Der Stand enthält #348. Erst nach allen Pflichtprüfungen auf aktuellem main übernehmen. Dauer und Wiederholungen in der Kreaturenphase durch einen echten Spieltest überprüfen. Freier Verbleib ist gewünscht, der Ausbau für 20 bis 30 Stunden ist vertagt. Anschließend den schon beauftragten Kreaturen- und Stammespfad an der Wasserversorgung bis zur Arbeitsrückkehr fortsetzen.",
       "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -7578,7 +7577,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-16T19:44:54.228Z",
+      "checks_observed_at": "2026-12-16T20:51:59.090Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8222,7 +8221,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "4eebf6228c910e3842478168635ca296b824e48e",
+      "tree_sha": "14838e8264de4edbcd12b9d3d87c4d190f430f0d",
       "main_sha": "7535460877c3ba5ed2c46386df0ba461f5adef34",
       "candidate_tree": null,
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/349",
@@ -8695,33 +8694,33 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-16T19:44:54.228Z",
-        "head": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa",
+        "now": "2026-12-16T20:51:59.090Z",
+        "head": "1c53f81c7655f2196fa8007810540918f941ef47",
         "base": "7535460877c3ba5ed2c46386df0ba461f5adef34",
         "merged": false,
         "draft": false,
         "gates": [
           [
-            "Project dashboard",
-            49885920600,
-            "completed",
-            "success"
-          ],
-          [
-            "Desktop export validation",
-            49885920677,
-            "in_progress",
-            null
-          ],
-          [
             "Environment render validation",
-            49885920634,
+            49901179890,
             "queued",
             null
           ],
           [
+            "Project dashboard",
+            49901179838,
+            "completed",
+            "success"
+          ],
+          [
             "Godot validation",
-            49885920639,
+            49901179845,
+            "queued",
+            null
+          ],
+          [
+            "Desktop export validation",
+            49901179872,
             "queued",
             null
           ]
@@ -10344,7 +10343,7 @@
         "validation": "Godot 4.6.3.stable.official.7d41c59c4 Linux. Gezielte Tests zu Start, Editor, Anatomie, Lokalisierung, Scan, Instinkten, Talentbaum, Arten, lokalen Akteuren nach Tod und Editor, Speichern und Neustart sowie geführter Expedition bis Holz erfolgreich. Validierungsverträge geprüft. Gesamtplan mit 331 Tests für CI.",
         "evidence": "Spielansichten unter Mesa llvmpipe DE/EN bei 1280 × 720 und 1920 × 1080 angesehen, Werkstatt, Sternenkarte, Talentbaum und Schlupf, Bedienprüfung mit großer Schrift. Win64-ZIP auf Integrität geprüft, exportiertes PCK mit Godot unter Linux im Kugelwelt-Test ausgeführt.",
         "limits": "Windows-Client, reale Bildrate und Balance auf dem Zielgerät offen. Separate Wasserstelle #348 nicht im Download. CI läuft.",
-        "integrated_into": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa"
+        "integrated_into": "1c53f81c7655f2196fa8007810540918f941ef47"
       },
       "wildlife_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7781316747",
       "wildlife": {
@@ -10360,7 +10359,7 @@
         "validation": "Godot 4.6.3.stable.official.7d41c59c4 Linux. wildlife_interactions_test 56, wildlife_social_play_test 76 und living_companion_test erfolgreich. Weitere neun gezielte Läufe mit --fixed-fps 60. Validierungsverträge und Sprachkatalog 3466 x 2 geprüft. Gesamtplan mit 332 Tests für CI.",
         "evidence": "Spielansichten unter Mesa llvmpipe DE/EN bei 1280 × 720 und 1920 × 1080. Wiedersehensanzeige im E-Panel bei 150 % auf beiden Sprachen in beiden Auflösungen geprüft. Dreiergruppe in der Kugelwelt mit Spielton vor abschließenden Änderungen aufgenommen. Win64-ZIP auf Integrität geprüft, exportiertes PCK mit Godot unter Linux im Kugelwelt-Test ausgeführt.",
         "limits": "Windows, FPS und Balance auf dem Zielgerät offen. Lokale Spielpartnererinnerung flüchtig. Separate Wasserstelle #348 nicht im Download. CI läuft.",
-        "integrated_into": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa"
+        "integrated_into": "1c53f81c7655f2196fa8007810540918f941ef47"
       },
       "reunion": {
         "base": "8dc3f08cb9c73d028b459546fcfdcff6168cc1c8",
@@ -10381,7 +10380,8 @@
           "first_job": 153733975732,
           "retry_job": 153741559324,
           "note": "Creature reactions review GL bestanden. Erster Forward+-Start scheiterte beim apt-get update am HTTP 403 der Microsoft-Quelle, vor dem Spielstart. Nur den einzelnen Job neu gestartet. Beim nächsten Lauf das Ergebnis prüfen."
-        }
+        },
+        "integrated_into": "1c53f81c7655f2196fa8007810540918f941ef47"
       },
       "paths": {
         "base": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa",
@@ -10391,7 +10391,15 @@
         "goal": "Rund vier Stunden als Ziel für den Hauptweg. Längeres freies Spielen erlauben. Spätspielausbau auf später verschoben.",
         "acceptance": "Spielbare längere Handlungsstränge und optionale Abenteuer, Entscheidungen mit Folgen, Speicherung, freiwilliger Übergang und Spielzeitprüfung im Langzeittest.",
         "later": "Kreaturenphase für rund vier Stunden auf dem Hauptweg und optional 20 bis 30 Stunden abwechslungsreich ausbauen.",
-        "priority": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7784424545"
+        "priority": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7784424545",
+        "head": "1c53f81c7655f2196fa8007810540918f941ef47",
+        "tree": "14838e8264de4edbcd12b9d3d87c4d190f430f0d",
+        "pr": 349,
+        "pr_branch": "feature/creature-awakening-20261216",
+        "validation": "Linux Godot 4.6.3, isolierte Daten. godot --headless --fixed-fps 60 -s tests/wild_paths_test.gd und godot --headless -s tests/wild_paths_world_test.gd grün. Prozessneustart, Sicherungsfälle, normale Welt mit Blüten und drei Rufen, 872 simulierte Stationserfolge. Weitere Einzelprüfungen und Befehle in #349, U-Neubelegung und ungültige Konflikte 78, Menüs 1207, Sprachen 2437. Der Änderungsplan umfasst alle 336 registrierten Tests, Integration läuft.",
+        "evidence": "12 Kapitel, 60 Routendefinitionen. Alle 4096 Entscheidungsreihen separat auf 48 verschiedene Etappen, 432 Stationen und 20 Aufgabentypen geprüft. Buch DE/EN 1280×720 und 1920×1080 auch mit großer Schrift verglichen. Probeaufnahme der drei Rufe und abgeschlossene Heimkehr. Win64 ZIP cf39ffc113fb57094fa7ddc82b8daa8cf6a1a33ead5c69ea5e5137a41ececdc9, PCK deaf1df550aae79c8fb5e53fcfdc32457b0d9110f3809ea9f482a1d438f7cc9e, --sphere-creature-smoke im exportierten Paket bestanden.",
+        "limits": "Dauer nur Modell mit rund 100 m je Weg, 5 m/s und geschätzten Aufgabenzeiten. Etwa 218 Minuten vor freier Erkundung, Umwegen und Lesepausen. Kein vierstündiger Echtzeittest. Windows-Lauf und FPS auf Referenzgerät offen. Separate Bildvorschau mit vorgegebenen Kapitelständen meldet bei vorzeitigem Abbruch Ressourcenreste, reguläre Buch- und Weltläufe bestanden.",
+        "next": "Pflichtprüfungen, Zusatzläufe und neue Reviews von #349 auf 1c53f81c prüfen und konkrete Fehler beheben. Der Stand enthält #348. Erst nach allen Pflichtprüfungen auf aktuellem main übernehmen. Dauer und Wiederholungen in der Kreaturenphase durch einen echten Spieltest überprüfen. Freier Verbleib ist gewünscht, der Ausbau für 20 bis 30 Stunden ist vertagt. Anschließend den schon beauftragten Kreaturen- und Stammespfad an der Wasserversorgung bis zur Arbeitsrückkehr fortsetzen."
       }
     }
   ],
@@ -10443,11 +10451,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-20261216-eb23a05dd1db-paths",
-    "last_handoff_at": "2026-12-16T19:36:40.266Z",
-    "updated_at": "2026-12-16T20:18:11.432Z",
+    "last_handoff_at": "2026-12-16T20:51:59.090Z",
+    "updated_at": "2026-12-16T20:51:59.090Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10457,70 +10465,21 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-16T19:36:40.266Z",
+      "at": "2026-12-16T20:51:59.090Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
-      "stage": "CREATURE-REUNION",
-      "next_step": "Pflichtprüfungen, Zusatzläufe und neue Reviews von #349 auf 4c24b89 prüfen und konkrete Fehler beheben. Der Stand enthält #348. Erst nach allen Pflichtprüfungen auf aktuellem main übernehmen. Danach im beauftragten Kreaturen- und Stammespfad die Wasserversorgung bis zur Arbeitsrückkehr fortsetzen.",
+      "stage": "CREATURE-PATHS",
+      "next_step": "Pflichtprüfungen, Zusatzläufe und neue Reviews von #349 auf 1c53f81c prüfen und konkrete Fehler beheben. Der Stand enthält #348. Erst nach allen Pflichtprüfungen auf aktuellem main übernehmen. Dauer und Wiederholungen in der Kreaturenphase durch einen echten Spieltest überprüfen. Freier Verbleib ist gewünscht, der Ausbau für 20 bis 30 Stunden ist vertagt. Anschließend den schon beauftragten Kreaturen- und Stammespfad an der Wasserversorgung bis zur Arbeitsrückkehr fortsetzen.",
       "main": "7535460877c3ba5ed2c46386df0ba461f5adef34",
       "active_pr": 349,
       "branch": "feature/creature-awakening-20261216",
-      "head_sha": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa",
-      "tree": "4eebf6228c910e3842478168635ca296b824e48e",
-      "tree_sha": "4eebf6228c910e3842478168635ca296b824e48e",
-      "last_merged_pr": 348,
-      "watering_hole": {
-        "pr": 348,
-        "url": "https://github.com/MajorDragonfly/voxelverse/pull/348",
-        "branch": "feature/early-watering-hole-20261216",
-        "head_sha": "e2e79297410bbd2b1eaae4b24d9c6de4de0f7db6",
-        "tree_sha": "8b35f8a6fa937e09bfb1b434865b9324e7194052",
-        "base": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654384",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654509",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654411",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654498"
-        ],
-        "checkpoint": "Zwei Ufer-/Rebase-Kommentare korrigiert und gelöst, Kompilierung repariert. Auf e2e7929 Anfangshydration auf 100 zurückgesetzt. Tatsächlicher Durst wird weiter übernommen. Lokal erfolgreich inklusive home_group, home_group_water_world, tribal_age_growth_contract, tribal_economy_current_schema, epoch_research und r32_19_resident_ui mit Kaltstart. epoch_supply_world inkl. beider Neustarts und Metallrücktransport bestanden (74, 115 und 101 Prüfungen). CI neu angelaufen.",
-        "ci_snapshot": {
-          "at": "2026-12-16T19:36:40.266Z",
-          "head": "e2e79297410bbd2b1eaae4b24d9c6de4de0f7db6",
-          "gates": [
-            [
-              "Project dashboard",
-              49869654498,
-              "completed",
-              "success"
-            ],
-            [
-              "Godot validation",
-              49869654509,
-              "completed",
-              "success"
-            ],
-            [
-              "Environment render validation",
-              49869654384,
-              "completed",
-              "success"
-            ],
-            [
-              "Desktop export validation",
-              49869654411,
-              "completed",
-              "success"
-            ]
-          ]
-        },
-        "merged": true,
-        "merge_sha": "7535460877c3ba5ed2c46386df0ba461f5adef34",
-        "status": "merged",
-        "acceptance_note": "4 grüne Pflichtprüfungen und gelöste Reviewhinweise, DE/EN 720p & 1080p, wirkliche Ankunft und Trinken auf der Kugelwelt, UID für das Prüfskript in #349"
-      }
+      "head_sha": "1c53f81c7655f2196fa8007810540918f941ef47",
+      "tree": "14838e8264de4edbcd12b9d3d87c4d190f430f0d",
+      "tree_sha": "14838e8264de4edbcd12b9d3d87c4d190f430f0d",
+      "last_merged_pr": 348
     }
   },
-  "updated_at": "2026-12-16T20:18:11.432Z",
+  "updated_at": "2026-12-16T20:51:59.090Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
