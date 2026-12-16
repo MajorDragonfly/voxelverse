@@ -10,6 +10,10 @@ const MEMBER_COUNT: int = 2
 const CAPACITY := 2
 const PORTION_SIZE := 15.0
 const SATIETY_SECONDS := 120.0
+# New companions start supplied, just like original village residents.
+# A later founding still transfers each companion's actual remaining water.
+const INITIAL_HYDRATION := 100.0
+const DRINK_THRESHOLD := 60.0
 const NEST_RADIUS := 6.0
 const FIRST_NAMES := ["Koru", "Lumi"]
 const ORDERS: Array[String] = ["follow", "wait", "home"]
@@ -17,12 +21,16 @@ const ORDERS: Array[String] = ["follow", "wait", "home"]
 static func fed(member: Dictionary, elapsed: float) -> bool:
 	return float(member.get("fed_until", 0.0)) > elapsed
 
+static func hydration(member: Dictionary) -> float:
+	return clampf(float(member.get("hydration", 100.0)), 0.0, 100.0)
+
 static func create(body_id: String, species_id: String, position: Vector3) -> Dictionary:
 	var group_id: String = Ids.scoped("group", body_id, species_id + ":home")
 	var members: Array = []
 	for i in range(MEMBER_COUNT):
 		members.append({"id": Ids.scoped("object", group_id, str(i)),
 			"name": FIRST_NAMES[i], "order": "wait",
+			"hydration": INITIAL_HYDRATION,
 			"position": vector_array(position + Vector3(-2.5 if i == 0 else 2.5, 1.0, 2.5))})
 	return {"schema": 1, "id": group_id, "body_id": body_id,
 		"species_id": species_id, "surface_mode": "legacy_plane_v9",
@@ -125,5 +133,16 @@ static func validation_code(value: Variant, body_id: String, species_id: String)
 		var until: Variant = member.get("fed_until", 0.0)
 		if not (until is int or until is float) or not is_finite(until) or until < 0.0 or until > 1.0e12:
 			return "home.invalid_member_record"
+		var water: Variant = member.get("hydration", 100.0)
+		if not (water is int or water is float) or not is_finite(water) or water < 0.0 or water > 100.0:
+			return "home.invalid_member_record"
+		var trip: Variant = member.get("water_trip", {})
+		if not trip is Dictionary:
+			return "home.invalid_member_record"
+		if not trip.is_empty():
+			if trip.get("kind") not in ["lake", "river"] or not place_valid(trip.get("bank"), mode, body_id) or not place_valid(trip.get("water"), mode, body_id):
+				return "home.invalid_member_record"
+			if distance(trip.bank, trip.water) > 4.0:
+				return "home.invalid_member_record"
 		ids.append(expected)
 	return ""

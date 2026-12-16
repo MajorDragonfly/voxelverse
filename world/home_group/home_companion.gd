@@ -40,6 +40,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	shape.radius = 0.42
 	shape.height = 1.35
 	var collider := CollisionShape3D.new()
+	collider.name = "CollisionShape3D"
 	collider.shape = shape
 	collider.position.y = 0.68
 	add_child(collider)
@@ -54,6 +55,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	preview.set_editor_state(blueprint.duplicate(true), -1, -1, false)
 	_ground_preview(preview)
 	var bounds := preload("res://creatures/runtime/creature_limb_rig.gd").bounds(preview)
+	preview.set_meta(&"face_extent", maxf(0.0, -bounds.position.z))
 	name_height = maxf(1.0, preview.position.y + bounds.end.y * preview.scale.y + 0.18)
 	_disable_collisions(preview)
 	var animator := _make_animator()

@@ -7,6 +7,8 @@ const PLAY_INTENTS: Array[String] = ["play_approach", "play_greet", "play_play",
 const PLAY_ROLES: Array[String] = ["grazer", "forager", "climber", "predator", "scavenger"]
 const CANDIDATE_BUDGET: int = 8
 const SEARCH_RANGE: float = 7.0
+const REUNION_RANGE := 10.5
+const WATCH_RANGE := 12.5
 const PLAY_LABELS: Dictionary = {"play_approach": "WILDLIFE_PLAY_APPROACH", "play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
 
 var social_memory := preload("res://creatures/ai/wildlife_social_memory.gd").new()
@@ -20,6 +22,7 @@ var _play_saves: Node
 
 func _ready() -> void:
 	super._ready()
+	social_memory.restore(_needs, play_key())
 	_play_cooldown = 5.0 + float(posmod(individual_seed, 9)) * 0.5
 	_play_search = float(posmod(individual_seed, 7)) * 0.13
 	_play_saves = get_node("/root/SaveGameService")
@@ -33,7 +36,9 @@ func _exit_tree() -> void:
 
 func _reset_play(_path: String) -> void:
 	_stop_play("loaded")
-	social_memory.clear()
+	# The inherited needs loader is connected first and has already switched
+	# to the current body's record. Nothing is carried over from a previous save.
+	social_memory.restore(_needs, play_key())
 	_play_cooldown = 5.0 + float(posmod(individual_seed, 9)) * 0.5
 	_play_search = 1.0
 	_play_cursor = 0
@@ -55,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		var other: Node3D = _play_session.partner(self)
 		if is_instance_valid(other):
 			var local: Vector3 = global_basis.inverse() * (other.global_position - global_position)
-			_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, atan2(-local.x, -local.z), 1.0 - exp(-4.5 * dt))
+			_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, atan2(-local.x, -local.z) + _play_session.watch_angle(self), 1.0 - exp(-4.5 * dt))
 
 func play_available() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or is_dead or not is_physics_processing(): return false
@@ -77,6 +82,7 @@ func _sense() -> void:
 	super._sense()
 	if get_tree().paused or GameState.simulation_delta(1.0) <= 0.0: return
 	if _play_session != null:
+		if _play_session.guarding(self) and _warn_partner(): return
 		if not _play_session.valid() or _play_session == null: return
 		var other: Node3D = _play_session.partner(self)
 		if not Steering.clear_sight(self, other) or Steering.ground(other, other.global_position).is_empty():
@@ -88,10 +94,37 @@ func _sense() -> void:
 	if _play_session != null:
 		_intent = "play_" + _play_session.stage
 
+# An alert grazer can spot predators beyond the ordinary nine metres. Only
+# the pair flees, using one observed point. Neither gets a live target to track.
+func _warn_partner() -> bool:
+	if ecological_role == "predator" or _threat_timer > 0.0 or _returning: return false
+	var other: Node3D = _play_session.partner(self)
+	if not is_instance_valid(other) or not other.play_available() or other._play_session != _play_session: return false
+	if global_position.distance_to(other.global_position) > PlaySession.MAX_DISTANCE or not Steering.clear_sight(self, other): return false
+	for i in mini(_sensed_neighbors.size(), CANDIDATE_BUDGET):
+		var animal: Node3D = _sensed_neighbors[i]
+		if not is_instance_valid(animal) or animal.get("ecological_role") != "predator" or animal.get("is_dead") == true: continue
+		if not animal.is_physics_processing() or animal.is_queued_for_deletion() or not can_perceive(animal, minf(WATCH_RANGE, sight_range)): continue
+		var point := animal.global_position
+		_stop_play("warning")
+		_flee_warning(point)
+		other._flee_warning(point)
+		audio_event.emit(&"warn")
+		return true
+	return false
+
+func _flee_warning(point: Vector3) -> void:
+	_target = null
+	_last_seen = point
+	_memory = MEMORY_SECONDS
+	_intent = "flee"
+	_sense_remaining = SENSE_INTERVAL
+	_steer_remaining = 0.0
+
 func _find_play_partner() -> void:
 	_play_examined = 0
 	var nearest: Node3D
-	var best: float = SEARCH_RANGE
+	var best := INF
 	var count: int = _sensed_neighbors.size()
 	for offset in range(mini(CANDIDATE_BUDGET, count)):
 		var other: Node3D = _sensed_neighbors[(_play_cursor + offset) % count]
@@ -100,9 +133,10 @@ func _find_play_partner() -> void:
 		if other._play_session != null or other._play_cooldown > 0.0: continue
 		if not _same_play_species(other): continue
 		var distance := global_position.distance_to(other.global_position)
-		var affinity := social_memory.visits(other.play_key())
+		var affinity := social_memory.familiarity(self, other)
+		var radius := minf(sight_range, REUNION_RANGE) if affinity > 0 else SEARCH_RANGE
 		var score := distance - minf(1.5, 0.6 * affinity)
-		if score >= best or not can_perceive(other, SEARCH_RANGE): continue
+		if score >= best or not can_perceive(other, radius): continue
 		if not Steering.ground(other, other.global_position).is_empty():
 			nearest = other
 			best = score
@@ -154,12 +188,18 @@ func _same_play_species(other: Node3D) -> bool:
 func _stop_play(reason: String) -> void:
 	if _play_session != null: _play_session.cancel(reason, self)
 
+func remember_partner(other: Node3D, activity: String) -> void:
+	if not _same_play_species(other) or _campaign_identity.get("body_id") != GameState.active_body_id: return
+	social_memory.remember(other.play_key(), activity)
+	social_memory.persist(_needs, play_key())
+
 func play_session_ended(session: RefCounted, reason: String) -> void:
 	if session != _play_session: return
 	if reason == "complete" and not session.is_guest(self):
 		var partner: Node3D = session.partner(self)
-		if is_instance_valid(partner): social_memory.remember(partner.play_key(), session.routine)
+		if is_instance_valid(partner): remember_partner(partner, session.routine)
 	get_node("ExpressionBehavior").emotion.end_exchange()
+	get_node("ExpressionBehavior").request_sample()
 	_play_session = null
 	_play_last_reason = reason
 	_play_cooldown = 12.0 + float(posmod(individual_seed, 11))
@@ -183,6 +223,7 @@ func get_expression_context() -> Dictionary:
 		if is_instance_valid(other):
 			var offset: Vector3 = _visual_root.global_basis.inverse() * (other.global_position - global_position)
 			context["look_yaw"] = atan2(-offset.x, -offset.z)
+			_play_session.expression(self, context)
 	return context
 
 func get_inspection_data() -> Dictionary:
@@ -190,6 +231,8 @@ func get_inspection_data() -> Dictionary:
 	if PLAY_LABELS.has(ai_state):
 		var key: String = _play_session.description_key(self) if _play_session != null else ""
 		data["ai_description"] = PlayText.text(PLAY_LABELS[ai_state] if key.is_empty() else key)
+		if _play_session != null and not _play_session.is_guest(self) and _play_session.familiar:
+			data["bond"] = PlayText.text("WILD_BONDED" if _play_session.bond >= 2 else "WILD_KNOWN")
 	return data
 
 func get_ai_debug_state() -> Dictionary:

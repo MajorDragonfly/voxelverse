@@ -9,6 +9,9 @@ func _run() -> void:
 	if "--living-restart" in OS.get_cmdline_user_args():
 		_expect(saves.load_now(), "Fresh process failed to load companion health")
 		var group: Dictionary = state.get_current_body_record().home_group
+		var memory := preload("res://creatures/ai/wildlife_social_memory.gd").new()
+		memory.restore(group.members[0], group.members[0].id)
+		_expect(memory.visits(group.members[1].id) >= 1, "Fresh process lost the companions' shared experience")
 		_expect(group.members[0].health == 20.0 and group.members[0].order == "wait", "Restart lost health/order")
 		_expect(group.get("portions") == 1 and Model.fed(group.members[0], float(state.campaign.data.elapsed_seconds)) and not Model.fed(group.members[1], float(state.campaign.data.elapsed_seconds)), "Fresh process lost the remaining portion or switched recipients")
 		_finish()
@@ -37,6 +40,11 @@ func _run() -> void:
 		await _frames(1)
 		if a._play_session != null: stages[a._play_session.stage] = true
 	_expect(stages.has("greet") and stages.has("play") and stages.has("rest"), "Companions did not complete mutual greeting/play: " + str(stages) + " reason=" + a._play_last_reason + " position=" + str(a.global_position) + " other=" + str(b.global_position))
+	# Reaching rest is not a completed encounter. Wait for its actual end.
+	for tick in 100:
+		if a._play_session == null: break
+		await _frames(1)
+	_expect(a._play_last_reason == "complete" and a.social_memory.familiarity(a, b) == 1, "Companions did not remember their first game: " + a._play_last_reason)
 	_expect(a.has_node("_VoxelverseAudio") and b.has_node("_VoxelverseAudio"), "Companions were not bound to the existing voice budget")
 	_expect(home.issue_order("wait").ok, "Wait order failed")
 	await _frames(4)
@@ -95,6 +103,7 @@ func _run() -> void:
 	await _frames(30)
 	_expect(home.actors.keys() == original_ids and home.actors.size() == 2, "Reload duplicated or changed companion identities")
 	a = home.actors.values()[0]
+	_expect(a.social_memory.familiarity(a, home.actors.values()[1]) >= 1, "Companion respawn lost their association")
 	_expect(a.current_health < 25.0 and a._recovering, "Reload reset the wounded companion")
 	a.receive_damage(100.0)
 	_expect(a.current_health == 0.0 and not a.is_combat_target(), "Downed companion remained an endless combat target")

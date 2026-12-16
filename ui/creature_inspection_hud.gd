@@ -203,6 +203,7 @@ func _show_target(target: Node) -> void:
 	var life_state: String = tr("HUD_CREATURE_ALIVE") if bool(data.get("alive", true)) else tr("HUD_CREATURE_DEAD")
 	_species_name.text = str(data.get("name", tr("Unbekannte Art")))
 	_detail.text = "%.1f m · %s" % [distance, life_state]
+	if data.has("bond"): _detail.text += " · " + str(data.bond)
 	_diet.text = diet_text
 	var plant: float = float(data.get("diet_plant", 0.0))
 	var meat: float = float(data.get("diet_meat", 0.0))

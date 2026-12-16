@@ -3,6 +3,8 @@ extends RefCounted
 ## existing owners. One local clock; no random draws, wall time or save writes.
 # head pitch/roll, body drop/pitch, tail pitch/amplitude/rate, eye openness.
 const PROFILES: Dictionary = {
+	"nap": [-0.31, 0.17, 0.135, -0.13, 0.24, 0.025, 1.3, 0.0],
+	"guard": [0.20, 0.04, 0.0, 0.09, -0.07, 0.11, 3.2, 1.0],
 	"calm": [0.0, 0.0, 0.0, 0.0, 0.0, 0.10, 2.0, 1.0],
 	"curious": [0.03, 0.15, 0.0, 0.0, -0.12, 0.15, 2.5, 1.08],
 	"affectionate": [-0.06, 0.07, 0.015, 0.0, -0.25, 0.42, 7.0, 0.72],
@@ -100,6 +102,7 @@ func advance(delta: float, context: Dictionary) -> Dictionary:
 	elif danger: state = "afraid"
 	elif _remaining > 0.0: state = _reaction
 	elif intent in ["eat", "drink"]: state = "feeding"
+	elif intent == "play_play" and context.get("vigil") in ["guard", "nap"]: state = context.vigil
 	elif intent == "play_play": state = "playful"
 	elif intent == "play_greet": state = "affectionate"
 	elif intent == "play_rest": state = "content"
@@ -180,6 +183,17 @@ func _pose_exchange(pose_data: Dictionary) -> void:
 	var pulse := sin(PI * t)
 	var beat := pulse * sin(TAU * t)
 	match _exchange:
+		"tilt":
+			pose_data.head_roll += 0.54 * pulse
+			pose_data.head_pitch += 0.20 * pulse
+			pose_data.body_pitch += 0.11 * pulse
+			pose_data.arm_pitch -= 0.46 * pulse
+		"sway":
+			pose_data.head_roll -= 0.45 * beat
+			pose_data.look_yaw += 0.29 * beat
+			pose_data.body_drop += 0.11 * beat * beat
+			pose_data.tail_yaw += 0.5 * beat
+			pose_data.arm_pitch -= 0.62 * pulse
 		"sing":
 			pose_data.head_pitch += 0.30 * pulse
 			pose_data.body_pitch += 0.17 * pulse

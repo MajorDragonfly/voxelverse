@@ -7,6 +7,8 @@ const PLAY_SECONDS := 5.4
 const REST_SECONDS := 1.4
 const MAX_DISTANCE := 10.0
 const CALL_GAP := 0.88
+const VIGIL_TURN := 4.2
+const MIRROR_BEATS := ["tilt", "sway", "bow"]
 const LABELS := {"circle": "WILD_CIRCLE", "trail": "WILD_TRAIL", "echo": "WILD_ECHO", "groom": "WILD_GROOM"}
 
 var first: WeakRef
@@ -15,9 +17,13 @@ var guest: WeakRef
 var stage := "approach"
 var routine := "circle"
 var familiar := false
+var bond := 0
+var _distant := false
+var _guest_notes := 0
 var elapsed := 0.0
 var stage_elapsed := 0.0
 var spacing := 2.4
+var face_contact := 0.0
 var reason := ""
 var _blocked := 0.0
 var _last_frame := -1
@@ -29,10 +35,26 @@ func configure(a: Node3D, b: Node3D, personal_space: float, activity: String = "
 	first = weakref(a)
 	second = weakref(b)
 	routine = activity
-	_duration = 3.75 if routine == "circle" else PLAY_SECONDS
-	spacing = personal_space
-	familiar = a.social_memory.visits(b.play_key()) > 0 and b.social_memory.visits(a.play_key()) > 0
+	match routine:
+		"circle": _duration = 3.75
+		"vigil": _duration = VIGIL_TURN * 2.0
+		"mirror": _duration = CALL_GAP * 8.0
+	# A movement capsule does not describe the length of a snout. Read the
+	# actual body's forward extent once so a long face can't enter its partner.
+	face_contact = _front(a) + _front(b)
+	spacing = maxf(personal_space, face_contact + 0.38)
+	bond = a.social_memory.familiarity(a, b)
+	familiar = bond > 0
+	_distant = familiar and a.global_position.distance_to(b.global_position) > 7.0
 	_side = 1.0 if posmod(a.individual_seed + b.individual_seed, 2) == 0 else -1.0
+
+static func _front(actor: Node3D) -> float:
+	var preview: Node3D = actor._preview
+	if not is_instance_valid(preview): return 0.0
+	if not preview.has_meta(&"face_extent"):
+		var bounds := preload("res://creatures/runtime/creature_limb_rig.gd").bounds(preview)
+		preview.set_meta(&"face_extent", maxf(0.0, -bounds.position.z))
+	return float(preview.get_meta(&"face_extent")) * preview.scale.z
 
 func partner(actor: Node) -> Node3D:
 	return second.get_ref() if first.get_ref() == actor else first.get_ref()
@@ -101,9 +123,9 @@ func advance(actor: Node, delta: float, frame: int) -> void:
 		return
 	if stage == "approach":
 		var gap := (b.global_position - a.global_position).slide(a.up_direction).length()
-		if gap <= spacing + 0.35 and gap >= spacing * 0.72 and distance <= spacing + 0.75:
+		if gap <= spacing + 0.35 and gap >= _greeting_minimum() and distance <= spacing + 0.75:
 			_set_stage("greet")
-		elif stage_elapsed >= APPROACH_LIMIT:
+		elif stage_elapsed >= APPROACH_LIMIT + (2.0 if _distant else 0.0):
 			cancel("approach_timeout")
 	elif distance > spacing + 2.0:
 		cancel("separated")
@@ -121,7 +143,16 @@ func _set_stage(value: String) -> void:
 	_beat = -1
 	if value == "play" and routine == "echo" and first.get_ref().has_method("invite_singer"):
 		first.get_ref().invite_singer(self)
-	if value == "rest": _release_guest("sang")
+	if value == "rest":
+		# A visitor belongs to the song, not the subsequent pair rest.
+		if guest != null and _guest_notes == 2:
+			var singer: Node3D = guest.get_ref()
+			if is_instance_valid(singer):
+				for partner_ref: WeakRef in [first, second]:
+					var main: Node3D = partner_ref.get_ref()
+					singer.remember_partner(main, "echo")
+					main.remember_partner(singer, "echo")
+		_release_guest("sang")
 	_refresh(first.get_ref())
 	_refresh(second.get_ref())
 
@@ -131,22 +162,39 @@ func _refresh(actor: Node) -> void:
 	actor.get_node("ExpressionBehavior").request_sample()
 
 func _exchange() -> void:
-	if stage != "greet" and stage != "play": return
+	if stage != "greet" and stage != "play" and not (stage == "approach" and _distant): return
 	var beat := int(stage_elapsed / (0.78 if stage == "greet" else CALL_GAP))
 	if beat == _beat: return
 	_beat = beat
 	# No delayed timer callbacks. Cancelling either partner stops the next note.
 	var a: Node3D = first.get_ref()
 	var b: Node3D = second.get_ref()
-	if stage == "greet" and beat < 2:
-		_signal(a if beat == 0 else b, "bow" if not familiar and beat == 0 else "nod", &"friend" if routine != "echo" else &"")
+	if stage == "approach" and beat < 2:
+		_signal(a if beat == 0 else b, "sing", &"contact" if beat == 0 else &"friend")
+	elif stage == "greet" and beat < 2:
+		_signal(a if beat == 0 else b, "bow" if not familiar and beat == 0 else "nod", &"friend" if routine not in ["echo", "vigil"] and not _distant else &"")
 	elif stage == "play" and routine == "echo" and beat < 6:
 		var singer: Node3D
 		match beat % 3:
 			0: singer = a
 			1: singer = b
 			2: singer = guest.get_ref() if guest != null else null
-		if singer != null: _signal(singer, "sing", &"contact" if beat < 3 else &"friend")
+		if singer != null:
+			if is_guest(singer): _guest_notes += 1
+			_signal(singer, "sing", &"contact" if beat < 3 else &"friend")
+	elif stage == "play" and routine == "vigil" and beat in [0, 5]:
+		_refresh(a)
+		_refresh(b)
+	elif stage == "play" and routine == "mirror":
+		# One animal teaches a gesture, the other copies on the next beat.
+		# Reverse roles halfway through, finish with both moving together.
+		if beat < 6:
+			var leader := a if beat < 2 or beat >= 4 else b
+			var motion: String = MIRROR_BEATS[(floori(beat / 2.0) + posmod(a.individual_seed + b.individual_seed, 3)) % 3]
+			_signal(leader if beat % 2 == 0 else partner(leader), motion)
+		elif beat == 6:
+			_signal(a, "sway", &"friend")
+			_signal(b, "sway")
 	elif stage == "play" and routine == "groom" and beat in [1, 3, 5]:
 		_signal(a if beat != 3 else b, "brush")
 		_signal(b if beat != 3 else a, "relax")
@@ -159,21 +207,42 @@ func _signal(actor: Node3D, motion: String, voice: StringName = &"") -> void:
 	driver.request_sample()
 	if voice != &"": actor.audio_event.emit(voice)
 
+func guarding(actor: Node3D) -> bool:
+	return stage == "play" and routine == "vigil" and ((first.get_ref() == actor) == (stage_elapsed < VIGIL_TURN))
+
+func watch_angle(actor: Node3D) -> float:
+	if not guarding(actor): return 0.0
+	return _side * 1.36 * sin(TAU * stage_elapsed / VIGIL_TURN)
+
+func expression(actor: Node3D, context: Dictionary) -> void:
+	if stage != "play" or routine != "vigil": return
+	context["vigil"] = "guard" if guarding(actor) else "nap"
+	context["look_yaw"] = 0.30 * cos(TAU * stage_elapsed / VIGIL_TURN) * _side if guarding(actor) else 0.0
+
 func facing_partner(actor: Node3D) -> bool:
 	if stage in ["greet", "rest"]: return true
-	return stage == "play" and (routine == "echo" or (routine == "groom" and heading(actor).is_zero_approx()))
+	return stage == "play" and (routine in ["echo", "vigil", "mirror"] or (routine == "groom" and heading(actor).is_zero_approx()))
 
 func description_key(actor: Node3D) -> String:
+	if stage == "approach" and _distant: return "WILD_RECALL"
+	if stage == "greet" and bond >= 2: return "WILD_CLOSE"
 	if stage == "greet" and familiar: return "WILD_REUNION"
 	if stage != "play": return ""
+	if routine == "vigil": return "WILD_GUARD" if guarding(actor) else "WILD_NAP"
+	if routine == "mirror":
+		if _beat >= 6: return "WILD_DANCE"
+		return "WILD_SHOW" if ((actor == first.get_ref()) == (_beat < 2 or _beat >= 4)) else "WILD_COPY"
 	if routine == "trail": return "WILD_LEAD" if _leads(actor) else "WILD_TRAIL"
 	return LABELS[routine]
 
 func _leads(actor: Node3D) -> bool:
 	return (first.get_ref() == actor) == (stage_elapsed < PLAY_SECONDS * 0.5)
 
+func _greeting_minimum() -> float:
+	return maxf(spacing * 0.75, face_contact + 0.08)
+
 func _close_gap() -> float:
-	return maxf(spacing * 0.74, spacing - 0.62)
+	return maxf(face_contact, maxf(spacing * 0.74, spacing - 0.62))
 
 func pace(actor: Node3D) -> float:
 	var other: Node3D = partner(actor)
@@ -203,7 +272,7 @@ func heading(actor: Node3D) -> Vector3:
 		return actor.global_basis.x.slide(actor.up_direction).normalized() * (1.0 if actor == first.get_ref() else -1.0)
 	var forward := toward / distance
 	if stage == "approach":
-		if distance < spacing * 0.75: return -forward
+		if distance < _greeting_minimum(): return -forward
 		return forward if distance > spacing + 0.15 else Vector3.ZERO
 	if stage != "play": return Vector3.ZERO
 	match routine:

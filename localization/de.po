@@ -4965,6 +4965,33 @@ msgstr "Gegenseitige Pflege"
 msgid "WILD_ECHO"
 msgstr "Wechselruf"
 
+msgid "WILD_RECALL"
+msgstr "Ruft Spielgefährten"
+
+msgid "WILD_CLOSE"
+msgstr "Begrüßt engen Freund"
+
+msgid "WILD_GUARD"
+msgstr "Hält Wache"
+
+msgid "WILD_NAP"
+msgstr "Schläft behütet"
+
+msgid "WILD_DANCE"
+msgstr "Tanzt im Takt"
+
+msgid "WILD_SHOW"
+msgstr "Macht etwas vor"
+
+msgid "WILD_COPY"
+msgstr "Ahmt Gesten nach"
+
+msgid "WILD_KNOWN"
+msgstr "Bekannt"
+
+msgid "WILD_BONDED"
+msgstr "Vertraut"
+
 msgid "WILD_REUNION"
 msgstr "Erkennt Spielgefährten"
 
@@ -6179,6 +6206,12 @@ msgstr "Erholt sich"
 
 msgid "LIVING_SCOUTING"
 msgstr "Zeigt Nahrung"
+
+msgid "LIVING_SEEKING_WATER"
+msgstr "Geht zum sicheren Ufer"
+
+msgid "LIVING_DRINKING"
+msgstr "Trinkt am Ufer"
 
 msgid "LIVING_PATROLLING"
 msgstr "Erkundet den Nestplatz"

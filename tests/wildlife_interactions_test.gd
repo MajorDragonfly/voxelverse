@@ -21,7 +21,8 @@ func _run() -> void:
 	_expect(pair.size() == 2, "Reload fixture lost the live pair")
 	if pair.size() == 2:
 		_expect(saves.save_now() and saves.load_now(), "Unable to reload after repeated encounters")
-		_expect(pair[0].social_memory.visits(pair[1].play_key()) == 0 and pair[1].social_memory.last.is_empty(), "A different save inherited a local bond")
+		_expect(pair[0].social_memory.familiarity(pair[0], pair[1]) == 3 and pair[1].social_memory.last == "groom", "The same save lost the completed pair")
+		_expect(pair[0]._play_session == null and pair[1]._play_session == null, "A loaded save retained a live session")
 		# Compare like-for-like snapshots. Save migration can normalize the
 		# numeric representation and starter-variant provenance on first load.
 		before = root.get_node("ProgressionService").export_state().duplicate(true)
@@ -95,12 +96,13 @@ func _familiar_animals() -> void:
 		elif routine == "echo":
 			_expect(shared and voices.size() >= 5 and voices[2][0] == "c" and poses.has("sing"), "Third voice/pose missing " + str(voices))
 			observations["calls"] = voices.duplicate(true)
+			_expect(guest.social_memory.visits(a.play_key()) == 0 and not guest._needs.has("playmates"), "An interrupted chorus counted as a complete song")
 			guest.queue_free()
 			await _frames(3)
 		elif routine == "trail":
 			_expect(role_keys.has("WILD_LEAD") and role_keys.has("WILD_TRAIL") and distant > 1.0, "Running pair failed to exchange roles")
 		elif routine == "groom":
-			_expect(closest < 2.0 and poses.has("brush") and poses.has("relax"), "Pair did not lean in and reciprocate")
+			_expect(closest < session.spacing - 0.19 and absf(closest - session.face_contact) < 0.16 and poses.has("brush") and poses.has("relax"), "Pair did not lean in and reciprocate")
 	observations["encounters"] = order
 	observations["trail_distance"] = distant
 

@@ -11,6 +11,9 @@ const Text = preload("res://core/localization/ui_text.gd")
 
 var creature: CharacterBody3D
 var call_range := FRIEND_RANGE
+var _answer_caller: WeakRef
+var _answer_delay := 0.0
+var _answer_reach := 0.0
 var attention_remaining: float = 0.0
 var help_cooldown: float = 0.0
 var greet_cooldown: float = 0.0
@@ -47,6 +50,14 @@ func _process(delta: float) -> void:
 	help_cooldown = maxf(help_cooldown - dt, 0.0)
 	greet_cooldown = maxf(greet_cooldown - dt, 0.0)
 	response_remaining = maxf(response_remaining - dt, 0.0)
+	if _answer_caller != null:
+		_answer_delay -= dt
+		if _answer_delay <= 0.0:
+			var caller: Node3D = _answer_caller.get_ref()
+			_answer_caller = null
+			# The second voice has its own needs, vision and danger checks.
+			if is_instance_valid(caller) and creature.play_available() and creature._play_session == null:
+				_respond(caller, _answer_reach, 2.45, &"friend")
 
 
 func entry() -> Dictionary:
@@ -59,6 +70,7 @@ func entry() -> Dictionary:
 
 
 func _restore() -> void:
+	_answer_caller = null
 	var data: Dictionary = entry()
 	if data.is_empty(): return
 	creature.current_health = creature.maximum_health * float(data["health_ratio"])
@@ -92,15 +104,33 @@ func can_reach(actor: Node, reach: float = FRIEND_RANGE) -> bool:
 
 
 func hear_call(actor: Node3D, reach: float, duration: float) -> bool:
+	if not _respond(actor, reach, duration, &"contact"): return false
+	# Only a pair already playing together answers. The second answer cannot
+	# relay the call again or grant trust, progress or control of a third animal.
+	var session: RefCounted = creature.get("_play_session")
+	if session != null and session.familiar and session.active() and not session.is_guest(creature):
+		var other: Node3D = session.partner(creature)
+		if is_instance_valid(other) and other.play_available() and other._play_session == session:
+			other.get_node("SocialBehavior")._queue_answer(actor, reach)
+	return true
+
+func _queue_answer(actor: Node3D, reach: float) -> void:
+	if not can_reach(actor, reach): return
+	_answer_caller = weakref(actor)
+	_answer_delay = 0.62 + 0.06 * posmod(creature.individual_seed, 4)
+	_answer_reach = reach
+
+func _respond(actor: Node3D, reach: float, duration: float, sound: StringName) -> bool:
 	if not can_reach(actor, reach) or creature._threat_timer > 0.0: return false
 	var relation := entry()
 	if creature.get("wild_rank") == "beast" or relation.is_empty() or relation.player_harmed or relation.relation == "hostile": return false
 	if creature.get_expression_context().get("intent", "") in ["alert", "chase", "unloaded"]: return false
+	_answer_caller = null
 	call_range = reach
 	attention_actor = actor
 	attention_remaining = duration
 	creature.react_expression("greet")
-	creature.audio_event.emit(&"contact")
+	creature.audio_event.emit(sound)
 	return true
 
 

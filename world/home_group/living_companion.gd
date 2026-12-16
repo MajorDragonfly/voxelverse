@@ -5,8 +5,10 @@ signal audio_event(event: StringName)
 const Text = preload("res://core/localization/ui_text.gd")
 const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
+const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
 	"meal": "HOME_EATING", "decline": "HOME_SATED",
+	"seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
 	"retreating": "LIVING_RETREAT", "recovering": "LIVING_RECOVERING", "scouting": "LIVING_SCOUTING",
 	"patrolling": "LIVING_PATROLLING", "play_approach": "WILDLIFE_PLAY_APPROACH",
 	"play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
@@ -42,6 +44,10 @@ var _away_time := 0.0
 var _reunion_due := false
 var _look_check := 0.0
 var _can_see_player := false
+var _water_source: Dictionary = {}
+var _seek_seconds := 0.0
+var _water_trip_key := ""
+var _water_sip := 0.0
 
 func play_key() -> String:
 	return member_id
@@ -71,6 +77,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	personality = "guardian" if index == 0 else "scout"
 	var appearance := individual_coat(blueprint, personality == "guardian")
 	super.setup(owner_node, member, appearance, index)
+	social_memory.restore(member, member_id)
 	_animator = get_node("AdaptiveLocomotionAnimator")
 	_preview = _visual.get_node("BlueprintCreatureVisual")
 	current_health = float(member.get("health", maximum_health))
@@ -86,6 +93,11 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	set_meta(&"audio_body_size", build_scale())
 	if is_instance_valid(controller.player) and controller.player.has_signal("creature_attacked"):
 		controller.player.creature_attacked.connect(_player_attacked)
+
+func surface_origin_shifted(shift: Vector3) -> void:
+	super.surface_origin_shifted(shift)
+	_water_source.clear()
+	_water_trip_key = ""
 
 func _physics_process(delta: float) -> void:
 	# The mixer drains for a few frames after AudioManager leaves the tree.
@@ -109,6 +121,8 @@ func _physics_process(delta: float) -> void:
 		if _away_time >= 1.5: _reunion_due = true
 	else:
 		_away_time = 0.0
+	var member: Dictionary = controller.member_record(member_id)
+	if not member.is_empty(): member.hydration = maxf(0.0, State.hydration(member) - dt * 0.06)
 	super._physics_process(dt)
 	if not visible:
 		_animator.stop_meal()
@@ -117,7 +131,7 @@ func _physics_process(delta: float) -> void:
 		return
 	ai_state = status_code
 	if _play_session != null and _play_session.facing_partner(self):
-		_face(_play_session.partner(self), dt)
+		_face(_play_session.partner(self), dt, _play_session.watch_angle(self))
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
 	elif not _animator.meal_action().is_empty():
@@ -258,6 +272,42 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	_winding = false
 	if member.order == "follow" and not response.is_empty() and not is_instance_valid(_food_source) and global_position.distance_to(controller.player.global_position) < 4.2 and controller.player.velocity.slide(up_direction).length_squared() < 0.36:
 		return _choice(global_position, false, "near_player")
+	var water: Dictionary = member.get("water_trip", {})
+	if member.order == "follow" and not water.is_empty():
+		_stop_play("water")
+		_food_source = null
+		var key := JSON.stringify(water)
+		if key != _water_trip_key:
+			_water_trip_key = key
+			_water_sip = 0.0
+			_water_source = {"bank": Space.resolve(self, water.bank), "water": Space.resolve(self, water.water), "kind": water.kind}
+		var provider: Node = controller.water_provider()
+		_seek_seconds += delta
+		if _seek_seconds > 24.0 or not Shore.valid_source(self, provider, _water_source):
+			_water_sip = 0.0
+			_water_trip_key = ""
+			_water_source = {}
+			_seek_seconds = 0.0
+			controller.cancel_water_trip(member_id)
+			return normal
+		if Shore.can_drink(self, provider, _water_source):
+			_seek_seconds = 0.0
+			if _animator.meal_action().is_empty():
+				if _water_sip > 0.0:
+					_water_sip = 0.0
+					if controller.finish_water_trip(member_id):
+						_preview.play_part_action("ear_perk", 0.55)
+						audio_event.emit(&"friend")
+				else:
+					_animator.show_meal("drink", personality, null, "water")
+					_water_sip = 1.0
+			return _choice(global_position, false, "drink")
+		_water_sip = 0.0
+		return _choice(_water_source.bank, true, "seeking_water", 0.45)
+	_water_sip = 0.0
+	_water_trip_key = ""
+	_water_source = {}
+	_seek_seconds = 0.0
 	var regroup: Vector3 = target if _play_session == null else controller.player.global_position if member.order == "follow" else controller.home_position()
 	if global_position.distance_to(regroup) > (5.0 if _play_session == null else 6.0):
 		_stop_play("regroup")
@@ -346,14 +396,14 @@ func play_available() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or not is_physics_processing() or not visible or _recovering or current_health < 70.0: return false
 	if not controller.is_active() or is_instance_valid(_enemy) or is_instance_valid(_food_source): return false
 	var member: Dictionary = controller.member_record(member_id)
-	if member.is_empty() or member.order == "wait": return false
+	if member.is_empty() or member.order == "wait" or not member.get("water_trip", {}).is_empty(): return false
 	if member.order == "follow" and controller.player.velocity.slide(up_direction).length_squared() > 0.36: return false
 	var anchor: Vector3 = controller.player.global_position if member.order == "follow" else controller.home_position()
 	return global_position.distance_to(anchor) < 6.0
 
 func _reset_play(_path: String) -> void:
 	_stop_play("loaded")
-	social_memory.clear()
+	social_memory.restore(controller.member_record(member_id), member_id)
 
 func _stop_play(reason: String) -> void:
 	if _play_session != null: _play_session.cancel(reason)
@@ -362,21 +412,27 @@ func play_session_ended(session: RefCounted, reason: String) -> void:
 	if session != _play_session: return
 	if reason == "complete":
 		var other: Node3D = session.partner(self)
-		if is_instance_valid(other): social_memory.remember(other.play_key(), session.routine)
+		if is_instance_valid(other):
+			social_memory.remember(other.play_key(), session.routine)
+			# Orders replace the group's state, so resolve the member afresh.
+			social_memory.persist(controller.member_record(member_id), member_id)
 	get_node("ExpressionBehavior").emotion.end_exchange()
+	get_node("ExpressionBehavior").request_sample()
 	_play_session = null
 	_play_last_reason = reason
 	_play_cooldown = 12.0 + float(posmod(individual_seed, 9))
 
-func _face(other: Node3D, delta: float) -> void:
+func _face(other: Node3D, delta: float, offset: float = 0.0) -> void:
 	if not is_instance_valid(other): return
 	var local: Vector3 = global_basis.inverse() * (other.global_position - global_position)
-	_visual.rotation.y = lerp_angle(_visual.rotation.y, atan2(-local.x, -local.z), minf(delta * 7.0, 1.0))
+	_visual.rotation.y = lerp_angle(_visual.rotation.y, atan2(-local.x, -local.z) + offset, minf(delta * 7.0, 1.0))
 
 func get_expression_context() -> Dictionary:
-	return {"active": controller.is_active() and visible, "dead": false, "health": current_health / maximum_health,
+	var context := {"active": controller.is_active() and visible, "dead": false, "health": current_health / maximum_health,
 		"intent": status_code if status_code.begins_with("play_") else "flee" if _recovering else "alert" if is_instance_valid(_enemy) else "rest",
 		"friendly_near": not is_instance_valid(_enemy), "sated": true}
+	if _play_session != null: _play_session.expression(self, context)
+	return context
 
 func _set_status(code: String) -> void:
 	if ACTIVITY_KEYS.has(code):

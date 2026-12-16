@@ -8278,6 +8278,51 @@
       "en": "Call and response"
     },
     {
+      "key": "WILD_RECALL",
+      "de": "Ruft Spielgefährten",
+      "en": "Calling a friend"
+    },
+    {
+      "key": "WILD_CLOSE",
+      "de": "Begrüßt engen Freund",
+      "en": "Greeting a close friend"
+    },
+    {
+      "key": "WILD_GUARD",
+      "de": "Hält Wache",
+      "en": "Keeping watch"
+    },
+    {
+      "key": "WILD_NAP",
+      "de": "Schläft behütet",
+      "en": "Napping safely"
+    },
+    {
+      "key": "WILD_DANCE",
+      "de": "Tanzt im Takt",
+      "en": "Dancing in sync"
+    },
+    {
+      "key": "WILD_SHOW",
+      "de": "Macht etwas vor",
+      "en": "Leading a dance"
+    },
+    {
+      "key": "WILD_COPY",
+      "de": "Ahmt Gesten nach",
+      "en": "Copying gestures"
+    },
+    {
+      "key": "WILD_KNOWN",
+      "de": "Bekannt",
+      "en": "Familiar"
+    },
+    {
+      "key": "WILD_BONDED",
+      "de": "Vertraut",
+      "en": "Close bond"
+    },
+    {
       "key": "WILD_REUNION",
       "de": "Erkennt Spielgefährten",
       "en": "Greeting a familiar friend"
@@ -10301,6 +10346,16 @@
       "key": "LIVING_SCOUTING",
       "de": "Zeigt Nahrung",
       "en": "Pointing out food"
+    },
+    {
+      "key": "LIVING_SEEKING_WATER",
+      "de": "Geht zum sicheren Ufer",
+      "en": "Heading to the safe shore"
+    },
+    {
+      "key": "LIVING_DRINKING",
+      "de": "Trinkt am Ufer",
+      "en": "Drinking at the shore"
     },
     {
       "key": "LIVING_PATROLLING",

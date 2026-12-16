@@ -121,6 +121,12 @@ func _resume_nest() -> void:
 func play_chapter(phase: int) -> void:
 	var world := get_tree().current_scene
 	if world == null or world.scene_file_path != SPHERE_SCENE or loading or world.has_node("ChapterShot"): return
+	# The book releases its pause on the following input frame. Capturing
+	# that transient pause would freeze the village when the shot ends.
+	if phase > 0 and get_tree().paused:
+		await get_tree().process_frame
+		if not is_instance_valid(world) or world != get_tree().current_scene or loading or _shutting_down: return
+		if world.has_node("ChapterShot") or get_node("/root/GameState").current_phase != phase: return
 	var shot := preload("res://ui/frontend/chapter_shot.gd").new()
 	shot.name = "ChapterShot"
 	world.add_child(shot)

@@ -33,6 +33,7 @@ func _run() -> void:
 		if body.has("home_group"):
 			_expect(Model.validate(body["home_group"], str(body["id"]), str(state.campaign.data["player_species_id"])).is_empty(), "Restart changed group identities or data.")
 			_expect(body["home_group"]["members"][0]["order"] == "home", "Restart lost individual home command.")
+			_expect(is_equal_approx(Model.hydration(body.home_group.members[0]), 83.0), "Restart lost companion hydration.")
 		_finish()
 		return
 	if "--capture" in args:
@@ -116,6 +117,7 @@ func _run() -> void:
 	_expect(not actor.visible and actor.global_position == far_point, "Unloaded companion teleported or wandered without terrain.")
 	player.position = Vector3(8, 100.05, -8)
 	_expect(home.issue_order("home", ids[0])["ok"], "Could not restore the saved home command.")
+	home.member_record(ids[0]).hydration = 83.0
 	_expect(saves.save_now(), "Group snapshot failed.")
 	var saved_group: Dictionary = home.group_state().duplicate(true)
 	var migration := Campaign.new()
@@ -144,6 +146,12 @@ func _run() -> void:
 	_expect(not home.issue_order("follow")["ok"] and body["home_group"] == future, "Unsupported group was changed.")
 	_expect(not saves.save_now() and body["home_group"] == future and FileAccess.get_file_as_string(SAVE) == previous_bytes, "Unsupported group replaced the last compatible snapshot or was reset.")
 	body["home_group"] = saved_group
+	var invalid_water := saved_group.duplicate(true)
+	invalid_water.members[0].water_trip = {"kind": "lake", "bank": invalid_water.anchor, "water": {}}
+	_expect(Model.validation_code(invalid_water, invalid_water.body_id, invalid_water.species_id) == "home.invalid_member_record", "Malformed companion water trip was accepted.")
+	invalid_water = saved_group.duplicate(true)
+	invalid_water.members[0].hydration = NAN
+	_expect(Model.validation_code(invalid_water, invalid_water.body_id, invalid_water.species_id) == "home.invalid_member_record", "Malformed companion hydration was accepted.")
 	home._refresh_runtime()
 	await _frames(3)
 	# Loaded snapshots rebuild actor identities/commands, without a second team.

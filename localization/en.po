@@ -4965,6 +4965,33 @@ msgstr "Grooming together"
 msgid "WILD_ECHO"
 msgstr "Call and response"
 
+msgid "WILD_RECALL"
+msgstr "Calling a friend"
+
+msgid "WILD_CLOSE"
+msgstr "Greeting a close friend"
+
+msgid "WILD_GUARD"
+msgstr "Keeping watch"
+
+msgid "WILD_NAP"
+msgstr "Napping safely"
+
+msgid "WILD_DANCE"
+msgstr "Dancing in sync"
+
+msgid "WILD_SHOW"
+msgstr "Leading a dance"
+
+msgid "WILD_COPY"
+msgstr "Copying gestures"
+
+msgid "WILD_KNOWN"
+msgstr "Familiar"
+
+msgid "WILD_BONDED"
+msgstr "Close bond"
+
 msgid "WILD_REUNION"
 msgstr "Greeting a familiar friend"
 
@@ -6179,6 +6206,12 @@ msgstr "Recovering"
 
 msgid "LIVING_SCOUTING"
 msgstr "Pointing out food"
+
+msgid "LIVING_SEEKING_WATER"
+msgstr "Heading to the safe shore"
+
+msgid "LIVING_DRINKING"
+msgstr "Drinking at the shore"
 
 msgid "LIVING_PATROLLING"
 msgstr "Exploring the nest grounds"

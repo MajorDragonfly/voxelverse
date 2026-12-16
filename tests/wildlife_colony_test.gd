@@ -1,4 +1,5 @@
 extends "res://tests/population_register_test.gd"
+const Memory = preload("res://creatures/ai/wildlife_social_memory.gd")
 const Colonies = preload("res://world/surface/wildlife_colony.gd")
 const Adapter = preload("res://world/surface/radial_surface_adapter.gd")
 const Factory = preload("res://world/surface/planet_surface_factory.gd")
@@ -83,6 +84,12 @@ func _run() -> void:
 			var resident: Dictionary = host.storage.record(id)
 			_expect(resident.identity.species_id == first.identity.species_id and resident.blueprint == original_blueprint, "Nest residents have unrelated species/bodies")
 		var moved: Dictionary = host.storage.record(ids[1])
+		# Exercise the exact record borrowed by a live resident. It must
+		# remain with this animal across region migration and a cold restart.
+		var memory := Memory.new()
+		memory.remember(first.id, "groom")
+		memory.remember(first.id, "vigil")
+		memory.persist(host.needs(moved.id, "foraging", 84.0), moved.id)
 		var far: Dictionary = host.adapter.offset(start, host.adapter.frame_at(start).x * 180.0)
 		far.radius = host.descriptor.radius
 		_expect(host.storage.move(moved, far), "Could not move a resident across regions")
@@ -137,6 +144,11 @@ func _check_colony() -> void:
 	var region: Dictionary = host.storage.region(colony_key)
 	_expect(region.has("colony"), "Saved nest is missing")
 	if not region.has("colony"): return
+	var memory := Memory.new()
+	var member: String = region.colony.members[1]
+	memory.restore(host.needs(member, "foraging", 30.0), member)
+	_expect(memory.visits(region.colony.members[0]) == 2 and memory.last == "vigil", "Region move or restart lost individual playmates")
+	_expect(not host.storage.record(region.colony.members[2]).get("foraging", {}).has("playmates"), "Unrelated resident inherited memory")
 	_expect(region.colony.members.size() >= 3 and region.colony.members.size() <= Colonies.MAX_MEMBERS, "Population changed across save/reload")
 	_expect(Colonies.living_members(host, region.colony) == region.colony.members.size(), "Restart omitted unloaded residents from nest count")
 	for id: String in region.colony.members:

@@ -10,6 +10,7 @@ var _shell: Node3D
 var _pieces: Array[Node3D] = []
 var _hidden: Array[CanvasLayer] = []
 var _elapsed := 0.0
+var _started_ms := 0
 var _hatch := false
 var _was_paused := false
 var _was_visible := true
@@ -63,6 +64,7 @@ func begin(actor: CharacterBody3D, phase: int) -> void:
 	skip.offset_bottom = 0
 	skip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	skip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_started_ms = Time.get_ticks_msec()
 	_pose(0.0)
 
 func _build_egg() -> void:
@@ -123,6 +125,10 @@ func _pose(t: float) -> void:
 func _process(delta: float) -> void:
 	if _done: return
 	_elapsed += delta
+	# Physics delta can be capped on very slow renderers. Only the chapter
+	# camera uses real time here. The world stays paused throughout the shot.
+	if not _hatch:
+		_elapsed = maxf(_elapsed, (Time.get_ticks_msec() - _started_ms) / 1000.0)
 	var t := minf(1.0, _elapsed / (3.4 if _hatch else 2.8))
 	_pose(t)
 	if t >= 1.0: finish()
