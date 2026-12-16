@@ -392,7 +392,16 @@ func _show_error(message: String) -> void:
 	_status.text = message
 	_status.show()
 	if _page == "new":
-		_menu_scroll.ensure_control_visible.call_deferred(_seed_input)
+		# The status label reduces the scroll viewport on the next layout.
+		# Scroll the whole row after that pass, including the reroll button.
+		_reveal_seed.call_deferred()
+
+
+func _reveal_seed() -> void:
+	await get_tree().process_frame
+	if _page != "new" or not is_instance_valid(_seed_input) or not _status.visible: return
+	var row: Control = _seed_input.get_parent()
+	_menu_scroll.scroll_vertical = maxi(0, roundi(row.position.y - 16.0))
 
 static func _date(unix_time: int) -> String:
 	if unix_time <= 0:
