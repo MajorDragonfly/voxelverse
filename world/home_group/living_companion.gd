@@ -44,6 +44,7 @@ var _reunion_due := false
 var _look_check := 0.0
 var _can_see_player := false
 var _water_source: Dictionary = {}
+var _seek_seconds := 0.0
 var _water_trip_key := ""
 var _water_sip := 0.0
 
@@ -86,6 +87,11 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	set_meta(&"audio_body_size", build_scale())
 	if is_instance_valid(controller.player) and controller.player.has_signal("creature_attacked"):
 		controller.player.creature_attacked.connect(_player_attacked)
+
+func surface_origin_shifted(shift: Vector3) -> void:
+	super.surface_origin_shifted(shift)
+	_water_source.clear()
+	_water_trip_key = ""
 
 func _physics_process(delta: float) -> void:
 	# The mixer drains for a few frames after AudioManager leaves the tree.
@@ -270,13 +276,16 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 			_water_sip = 0.0
 			_water_source = {"bank": Space.resolve(self, water.bank), "water": Space.resolve(self, water.water), "kind": water.kind}
 		var provider: Node = controller.water_provider()
-		if not Shore.valid_source(self, provider, _water_source):
+		_seek_seconds += delta
+		if _seek_seconds > 24.0 or not Shore.valid_source(self, provider, _water_source):
 			_water_sip = 0.0
 			_water_trip_key = ""
 			_water_source = {}
+			_seek_seconds = 0.0
 			controller.cancel_water_trip(member_id)
 			return normal
 		if Shore.can_drink(self, provider, _water_source):
+			_seek_seconds = 0.0
 			if _animator.meal_action().is_empty():
 				if _water_sip > 0.0:
 					_water_sip = 0.0
@@ -292,6 +301,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	_water_sip = 0.0
 	_water_trip_key = ""
 	_water_source = {}
+	_seek_seconds = 0.0
 	var regroup: Vector3 = target if _play_session == null else controller.player.global_position if member.order == "follow" else controller.home_position()
 	if global_position.distance_to(regroup) > (5.0 if _play_session == null else 6.0):
 		_stop_play("regroup")

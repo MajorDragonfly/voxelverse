@@ -407,7 +407,10 @@ func _on_freshwater_drank(point: Vector3) -> void:
 		var floor: Dictionary = Shore.dry_floor(actor, provider, player.global_position)
 		if floor.is_empty(): continue
 		var source: Dictionary = {"bank": floor.position, "water": water_data.point, "kind": water_data.kind}
-		if source.bank.distance_to(source.water) > 4.0 or not Shore.valid_source(actor, provider, source): continue
+		var up: Vector3 = Space.up(actor, source.water)
+		var offset: Vector3 = source.bank - source.water
+		if offset.length() > Shore.REACH or offset.dot(up) < 0.15 or offset.dot(up) > 1.25: continue
+		if not Shore.valid_source(actor, provider, source) or not Shore.visible(actor, source.bank + up * 0.65, source.water + up * 0.12): continue
 		member.water_trip = {"bank": Space.encode(self, source.bank), "water": Space.encode(self, source.water), "kind": source.kind}
 		changed = true
 	if changed: _commit(candidate)

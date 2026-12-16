@@ -87,7 +87,7 @@ func _draw() -> void:
 		draw_style_box(_signal if answering else _card, rect)
 		var base := Vector2(rect.get_center().x, rect.end.y)
 		draw_colored_polygon(PackedVector2Array([base + Vector2(-4, 0), base + Vector2(4, 0), base + Vector2(0, 5)]), tone)
-		var water_activity := actor.status_code in ["seeking_water", "drink"]
+		var water_activity: bool = actor.status_code in ["seeking_water", "drink"]
 		var icon: Texture2D = Fields.icon("water", pixels + 2) if water_activity else Icons.texture(Presentation.role_icon(actor.personality), tone, 40)
 		draw_texture_rect(icon, Rect2(rect.position + Vector2(8, 6), Vector2.ONE * (pixels + 2)), false)
 		var baseline := rect.position + Vector2(pixels + 15, roundf((pixels + 14 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))
