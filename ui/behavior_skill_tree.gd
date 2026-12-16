@@ -569,9 +569,12 @@ func _creature_details(d: Dictionary, phase: int) -> void:
 	var wallet: Dictionary = get_node("/root/ProgressionService").get_behavior_wallet(0)
 	var track: String = d.track
 	var count := 0
+	var total := 0
 	for other: Dictionary in _nodes.values():
-		if other.track == track and other.purchased: count += 1
-	_branch_title.text = Text.format_text("INSTINCT_BOOK", {"track": Text.text("SKILLS_" + track.to_upper()), "amount": count})
+		if other.track != track: continue
+		total += 1
+		if other.purchased: count += 1
+	_branch_title.text = Text.format_text("INSTINCT_BOOK", {"track": Text.text("SKILLS_" + track.to_upper()), "amount": count, "total": total})
 	_account.text = Text.format_text("INSTINCT_BALANCE", {"earned": wallet.earned[track], "spent": wallet.spent[track], "cap": wallet.earning_cap})
 	_gain_label.text = Text.format_text("INSTINCT_GAIN_" + track.to_upper(), {"key": Keys.binding_label("inspection_mode")})
 	if phase > 0: _gain_label.text = Text.text("INSTINCT_ERA")

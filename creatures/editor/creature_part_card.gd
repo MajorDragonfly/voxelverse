@@ -134,5 +134,10 @@ func _get_drag_data(_position: Vector2) -> Variant:
 	var card := get_script().new() as Control
 	card.call("configure", definition, category, true)
 	card.modulate.a = 0.85
-	set_drag_preview(card)
+	var anchor := Control.new()
+	anchor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	anchor.add_child(card)
+	card.position = Vector2(26, 19)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_drag_preview(anchor)
 	return {"creature_part": str(definition.get("id", ""))}

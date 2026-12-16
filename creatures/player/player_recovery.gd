@@ -105,10 +105,15 @@ func _prepare(fallback: bool) -> bool:
 		_anchor.height = surface.sample(_anchor).height + 0.1
 		# Rebase canonical double coordinates before creating local Vector3s.
 		# Request ordinary budgeted streaming; no synchronous whole-cover build.
-		surface.terrain.rebase(Cube.cartesian(_anchor, surface.terrain.surface.body.radius))
+		var landing: Vector3 = surface.to_local(_anchor)
+		# A local death needs no origin change. Keep resident bodies and their
+		# ground in the same frame, including the two settling physics ticks.
+		if landing.length_squared() > 64.0 * 64.0:
+			surface.terrain.rebase(Cube.cartesian(_anchor, surface.terrain.surface.body.radius))
+			landing = surface.to_local(_anchor)
 		var before: Vector3 = player.global_position
-		player.global_position = Vector3.ZERO
-		player.surface_origin_shifted(-before)
+		player.global_position = landing
+		player.surface_origin_shifted(landing - before)
 		player.global_basis = surface.frame_at(_anchor)
 		player.up_direction = surface.up_at(_anchor)
 		surface.terrain.set_motion_hint(player.up_direction, Vector3.ZERO)

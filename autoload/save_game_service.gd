@@ -1009,6 +1009,7 @@ func request_phase_transition(new_phase: int, confirmation_token: String = "") -
 	# Existing phase listeners activate camera/group control only after commit;
 	# they also reconstruct it on load once terrain/navigation are ready.
 	state.phase_changed.emit(prepared.to)
+	get_node("/root/SessionFlow").play_chapter.call_deferred(prepared.to)
 	state.campaign_event.emit(prepared.event)
 	return true
 

@@ -78,7 +78,26 @@ func _on_part_button_pressed(part_id: String) -> void:
 	super._on_part_button_pressed(part_id)
 
 
+func missing_anatomy() -> String:
+	var mouth := false
+	var leg := false
+	for part: Dictionary in blueprint.get("parts", []):
+		mouth = mouth or part.category == RuntimePartLibrary.CATEGORY_MOUTH
+		leg = leg or part.category == RuntimePartLibrary.CATEGORY_LEGS
+	if not mouth and not leg: return "EDITOR_NEEDS_BOTH"
+	if not mouth: return "EDITOR_NEEDS_MOUTH"
+	if not leg: return "EDITOR_NEEDS_LEG"
+	return ""
+
+
 func _save_blueprint() -> void:
+	var missing := missing_anatomy()
+	if not missing.is_empty():
+		_last_save_ok = false
+		_set_mode("parts")
+		_on_category_button_pressed("legs" if missing == "EDITOR_NEEDS_LEG" else "mouth")
+		_set_builder_status(missing)
+		return
 	if blueprint.has("_protected_design_source") or not AssemblyV7.Contract.version_error(blueprint, "creature").is_empty():
 		_last_save_ok = false
 		_set_builder_status("EDITOR_STATUS_SAVE_FAILED")

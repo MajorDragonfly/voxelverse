@@ -659,7 +659,7 @@ msgid "Entdeckt"
 msgstr "Entdeckt"
 
 msgid "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Fadenkreuz halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen"
-msgstr "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen"
+msgstr "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Werkstatt am eigenen Nest\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen"
 
 msgid "Erkunde deinen Planeten, entdecke Pflanzen und Tiere und entwickle deine Spezies vom ersten Nest zum eigenen Stamm."
 msgstr "Erkunde deinen Planeten, entdecke Pflanzen und Tiere und entwickle deine Spezies vom ersten Nest zum eigenen Stamm."
@@ -3145,7 +3145,7 @@ msgid "EDITOR_CAPTION_BODY"
 msgstr "Körper oder Punkt ziehen   ·   Esc zum Abbrechen"
 
 msgid "EDITOR_CAPTION_PARTS"
-msgstr "Teil anklicken und ziehen   ·   Esc zum Abbrechen"
+msgstr "Zur Mitte ziehen für ein Einzelteil · Zurück ins Fach zum Löschen"
 
 msgid "EDITOR_CAPTION_PAINT"
 msgstr "Wähle eine Palette oder mische die fünf Farben selbst."
@@ -4111,7 +4111,7 @@ msgid "Teil"
 msgstr "Teil"
 
 msgid "Im Kreatureneditor verfügbar · Buch schließen und F2 drücken."
-msgstr "Im Kreatureneditor verfügbar · Buch schließen und F2 drücken."
+msgstr "Im Kreatureneditor verfügbar · am eigenen Nest F2 drücken."
 
 msgid "Von Merkliste entfernen"
 msgstr "Von Merkliste entfernen"
@@ -4432,7 +4432,7 @@ msgid "Mit gedrückter linker Maustaste drehen · Mausrad zum Zoomen"
 msgstr "Mit gedrückter linker Maustaste drehen · Mausrad zum Zoomen"
 
 msgid "JOURNAL_GUIDE"
-msgstr "BEOBACHTEN\nÖffne mit {scan} den Scanmodus und halte ein Tier im Scankreis, bis der Kreis voll ist. Bereits gescannte Arten zeigen ihre Werte sofort.\n\nENTDECKEN\nEine neue Art bringt Entdeckungspunkte und kann eines ihrer noch gesperrten Körperteile freischalten. Bereits bekannte Arten geben keine zweite Belohnung.\n\nGESTALTEN\nÖffne den Kreatureneditor mit F2 im Spiel. Dort kannst du deine verfügbaren Teile anbauen.\n\nÜBERLEBEN\nNutze Linksklick zum Fressen und Trinken. Welche Nahrung deine Kreatur verträgt, hängt von ihrem Körperbau ab.\n\nDEINE SAMMLUNG\n{journal} öffnet dieses Buch. Esc schließt es wieder."
+msgstr "BEOBACHTEN\nÖffne mit {scan} den Scanmodus und halte ein Tier im Scankreis, bis der Kreis voll ist. Bereits gescannte Arten zeigen ihre Werte sofort.\n\nENTDECKEN\nEine neue Art bringt Entdeckungspunkte und kann eines ihrer noch gesperrten Körperteile freischalten. Bereits bekannte Arten geben keine zweite Belohnung.\n\nGESTALTEN\nÖffne den Kreatureneditor mit F2 an deinem Nest. Dort kannst du deine verfügbaren Teile anbauen.\n\nÜBERLEBEN\nNutze Linksklick zum Fressen und Trinken. Welche Nahrung deine Kreatur verträgt, hängt von ihrem Körperbau ab.\n\nDEINE SAMMLUNG\n{journal} öffnet dieses Buch. Esc schließt es wieder."
 
 msgid "JOURNAL_UNSCANNED"
 msgstr "ART NOCH NICHT GESCANNT\nHalte ein Tier im Scanmodus im Scankreis, bis der Kreis voll ist. Eine Freundschaft ersetzt den Scan nicht."
@@ -5053,7 +5053,7 @@ msgid "Zurück · Esc"
 msgstr "Zurück · Esc"
 
 msgid "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Fadenkreuz halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)"
-msgstr "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)"
+msgstr "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Werkstatt am eigenen Nest\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)"
 
 msgid "GRAPHICS_CUSTOM"
 msgstr "Benutzerdefiniert"
@@ -5431,7 +5431,7 @@ msgid "BIND_MENUS_NOTE"
 msgstr "Menütasten: einzelne Buchstaben oder Ziffern. F, H, N und P sind für feste Spielaktionen belegt. Esc schließt ein Menü weiterhin."
 
 msgid "BIND_FIXED_PLAY_KEY"
-msgstr "Diese Taste ist bereits durch eine feste Spielaktion belegt (F, H, N oder P)."
+msgstr "Diese Taste ist bereits durch eine Spielaktion belegt (B, C, F, H, N, P, V oder X)."
 
 msgid "BIND_MENU_KEY_REQUIRED"
 msgstr "Für Menüs bitte eine Buchstaben- oder Zifferntaste wählen."
@@ -5455,7 +5455,7 @@ msgid "BIND_FIRST_SCAN"
 msgstr "%s · Öffne den Scanmodus. Halte eine Kreatur 2,5 Sekunden im Scankreis; danach findest du sie mit {journal} im Entdeckungsbuch."
 
 msgid "BIND_CONTROLS_HELP"
-msgstr "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\n{journal}   Entdeckungsbuch\n{development}   Entwicklung\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\n{world_map}   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)"
+msgstr "%s / %s / %s / %s   Bewegen\nMaus   Umschauen · Umschalt   Sprint\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\n{journal}   Entdeckungsbuch\n{development}   Entwicklung\n%s   Interagieren / essen / trinken\n%s   Beißen · X   Kraftbiss · B   Abwehr\nC   Rufen · V   Singen · F / Umschalt + F   Tief / hoch\nF2   Werkstatt am eigenen Nest\n{world_map}   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Sonnensystem   Planeten ansehen\nF4   Planetenlabor (Techniktest)"
 
 msgid "GUIDE_TITLE"
 msgstr "DEIN WEG ZUM STAMM"
@@ -9118,7 +9118,7 @@ msgid "DEMO_STEP_GATHER"
 msgstr "Lass Holz einlagern"
 
 msgid "DEMO_HINT_DESIGN"
-msgstr "Öffne mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück."
+msgstr "Öffne am eigenen Nest mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück."
 
 msgid "DEMO_HINT_NEST"
 msgstr "Gehe zum Nest deiner eigenen Spezies."
@@ -9133,7 +9133,7 @@ msgid "DEMO_HINT_SCAN"
 msgstr "Schalte mit {scan} den Scanmodus ein. Halte ein lebendes Wildtier im Zielkreis, bis der Scan abgeschlossen ist."
 
 msgid "DEMO_HINT_EQUIP"
-msgstr "Dein Scan hat „{part}“ freigeschaltet. Baue das Teil mit F2 in der Werkstatt ein und kehre in die Welt zurück."
+msgstr "Dein Scan hat „{part}“ freigeschaltet. Baue das Teil am eigenen Nest mit F2 ein und kehre in die Welt zurück."
 
 msgid "DEMO_HINT_SKILL"
 msgstr "Freunde dich mit einem Wildtier an. Öffne mit {book} das Entwicklungsbuch und kaufe eine Kreaturenfähigkeit."
@@ -9916,7 +9916,7 @@ msgid "INSTINCT_TO_NODE"
 msgstr "Zu {name}"
 
 msgid "INSTINCT_BOOK"
-msgstr "{track}  /  {amount} von 5"
+msgstr "{track}  /  {amount} von {total}"
 
 msgid "INSTINCT_UPGRADE"
 msgstr "Freischalten · {cost} Pkt."
@@ -10154,3 +10154,222 @@ msgstr "neue Freundschaft"
 
 msgid "ROUTE_WIN"
 msgstr "Sieg"
+
+msgid "EDITOR_DELETE"
+msgstr "Löschen"
+
+msgid "EDITOR_ERASE_HINT"
+msgstr "Auswahl entfernen · Entf oder Mittelklick · Strg + Z macht es rückgängig"
+
+msgid "EDITOR_NEEDS_BOTH"
+msgstr "Zum Spielen fehlen noch ein Mund und ein Bein."
+
+msgid "EDITOR_NEEDS_MOUTH"
+msgstr "Deine Kreatur braucht noch einen Mund."
+
+msgid "EDITOR_NEEDS_LEG"
+msgstr "Deine Kreatur braucht mindestens ein Bein."
+
+msgid "AW_NEST_ONLY"
+msgstr "Zurück zum eigenen Nest · F2 öffnet dort die Werkstatt."
+
+msgid "AW_HATCH"
+msgstr "Das erste Licht"
+
+msgid "AW_TRIBE"
+msgstr "Ein Nest wird zum Lager"
+
+msgid "AW_TOWNS"
+msgstr "Die ersten Städte"
+
+msgid "AW_MODERN"
+msgstr "Das Zeitalter der Maschinen"
+
+msgid "AW_SPACE"
+msgstr "Zu den Sternen"
+
+msgid "AW_BEYOND"
+msgstr "Jenseits der Sterne"
+
+msgid "AW_SKIP"
+msgstr "Leertaste · Überspringen"
+
+msgid "AW_NEW_HELP"
+msgstr "Erkunde dein Sonnensystem. Wähle eine Vorlage oder forme deine Kreatur in der Werkstatt."
+
+msgid "AW_DESIGN"
+msgstr "Zur Werkstatt"
+
+msgid "AW_CHART"
+msgstr "Sonnensystem"
+
+msgid "AW_CHART_HELP"
+msgstr "Wähle einen Planeten aus, um seine Landschaft und sein Klima zu erkunden."
+
+msgid "AW_ROLL"
+msgstr "Neu würfeln"
+
+msgid "AW_PLANETS"
+msgstr "Planeten"
+
+msgid "AW_HOME"
+msgstr "  ·  Heimat"
+
+msgid "AW_HOT"
+msgstr "warm"
+
+msgid "AW_COLD"
+msgstr "kühl"
+
+msgid "AW_MILD"
+msgstr "mild"
+
+msgid "AW_WET"
+msgstr "feucht"
+
+msgid "AW_DRY"
+msgstr "trocken"
+
+msgid "AW_BALANCED"
+msgstr "ausgeglichen"
+
+msgid "AW_TYPE_0"
+msgstr "Grüne Wildnis"
+
+msgid "AW_TYPE_1"
+msgstr "Zerklüftetes Hochland"
+
+msgid "AW_TYPE_2"
+msgstr "Tafelberge"
+
+msgid "AW_TYPE_3"
+msgstr "Inselwelt"
+
+msgid "AW_TYPE_4"
+msgstr "Urzeitbecken"
+
+msgid "AW_TYPE_5"
+msgstr "Hochgebirge"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_NAME"
+msgstr "Weitruf"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_DESCRIPTION"
+msgstr "Mit C erreichst du Tiere in bis zu 27 Metern Entfernung."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_NAME"
+msgstr "Zuhörer"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_DESCRIPTION"
+msgstr "Ein Tier, das deinem Ruf folgt, hört dir 6 statt 4 Sekunden zu."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_RHYTHM_NAME"
+msgstr "Taktgefühl"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_RHYTHM_DESCRIPTION"
+msgstr "Du hast 50 % mehr Zeit, um die Tonfolge nachzusingen."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_CRUSH_NAME"
+msgstr "Brechbiss"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_CRUSH_DESCRIPTION"
+msgstr "Dein Kraftbiss mit X richtet 40 % mehr Schaden an."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_FRENZY_NAME"
+msgstr "Blutrausch"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_FRENZY_DESCRIPTION"
+msgstr "Dein Kraftbiss ist nach 2,4 statt 3,2 Sekunden wieder bereit."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_BRACE_NAME"
+msgstr "Standfest"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_BRACE_DESCRIPTION"
+msgstr "Deine Abwehr mit B hält 50 % länger an und fängt den ersten Biss ab."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_STRIDE_NAME"
+msgstr "Spurt"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_STRIDE_DESCRIPTION"
+msgstr "Mit gedrückter Umschalttaste sprintest du 15 % schneller."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_WIND_NAME"
+msgstr "Langer Atem"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_WIND_DESCRIPTION"
+msgstr "Beim Sprint verbrauchst du 33 % weniger Ausdauer."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_RESERVE_NAME"
+msgstr "Wasservorrat"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_RESERVE_DESCRIPTION"
+msgstr "Dein Durst steigt 25 % langsamer."
+
+msgid "AW_UNTAMED"
+msgstr "Bestien bleiben wild. Halte Abstand."
+
+msgid "AW_BEAST"
+msgstr "Bestie"
+
+msgid "AW_ALPHA"
+msgstr "Alpha"
+
+msgid "AW_ALPHA_SONG"
+msgstr "F · Dem Alpha nachsingen"
+
+msgid "AW_SONG"
+msgstr "Melodie nachsingen"
+
+msgid "AW_LISTEN"
+msgstr "Es hört dich. Geh näher und singe mit V."
+
+msgid "AW_NO_REPLY"
+msgstr "Keine Antwort. Schau beim Rufen zu einem wilden Tier."
+
+msgid "AW_LISTEN_CLOSE"
+msgstr "Geh näher an ein ruhiges Tier heran."
+
+msgid "AW_BRACE"
+msgstr "Abwehr bereit"
+
+msgid "AW_STOPPED"
+msgstr "Biss abgewehrt"
+
+msgid "AW_HEAVY_NEED"
+msgstr "Kraftbiss benötigt ein nahes Ziel und 32 Ausdauer."
+
+msgid "AW_CRYSTALS"
+msgstr "Klangkristalle"
+
+msgid "AW_MORELS"
+msgstr "Mondmorcheln"
+
+msgid "AW_RIBS"
+msgstr "Rippen des Urriesen"
+
+msgid "AW_ARCH"
+msgstr "Tor der Dämmerung"
+
+msgid "AW_BLOOM"
+msgstr "Himmelsblüte"
+
+msgid "AW_SPIRAL"
+msgstr "Windspirale"
+
+msgid "AW_SITE"
+msgstr "{name} · Ruf mit C und lausche dem Echo."
+
+msgid "AW_SITE_FOUND"
+msgstr "{name} · {n}/6 Echos auf diesem Streifzug · +30 Ausdauer"
+
+msgid "AW_SITE_ALL"
+msgstr "{name} · Alle {n} Echos gefunden! 60 Sekunden Rückenwind"
+
+msgid "AW_SITE_AGAIN"
+msgstr "{name} · {n}/6 Echos auf diesem Streifzug"
+
+msgid "AW_ALPHA_REPLY"
+msgstr "Dem Alpha nachsingen"
+
+msgid "AW_VISIT"
+msgstr "Zum ausgewählten Planeten reisen"

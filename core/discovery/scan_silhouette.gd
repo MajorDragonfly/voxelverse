@@ -65,6 +65,7 @@ func contacts(camera: Camera3D, candidate: Node3D, circle: Dictionary, accept: C
 			# is a renderer bound, not proof that an animated foot/lid is absent.
 			var count: int = batch.instance_count if batch.visible_instance_count < 0 else batch.visible_instance_count
 			if count == 0: continue
+			if node.has_meta("scan_pose") and not _overlaps(camera, node.global_transform * batch.custom_aabb, circle): continue
 			var layout: Dictionary = _batch_layout(node, count, mesh)
 			if not _overlaps(camera, node.global_transform * layout.bounds, circle): continue
 			if layout.tree.is_empty():
@@ -82,6 +83,19 @@ func _accepted_contacts() -> Array[Dictionary]:
 	if not _accepted.is_empty(): selected.append(_accepted)
 	return selected
 
+func within_reticle(camera: Camera3D, candidate: Node3D, circle: Dictionary) -> bool:
+	# The exact current visual bounds include animated limbs and tails. A miss
+	# can skip all five pixel rays and the full projected surface traversal.
+	var visual := _ray_parts(candidate)
+	return not visual.parts.is_empty() and _overlaps(camera, visual.bounds, circle)
+
+
+func _resolve_batch(part: Dictionary) -> void:
+	if part.has("pending"):
+		part.layout = _batch_layout(part.pending, part.count, part.mesh)
+		part.erase("pending")
+
+
 func occludes(camera: Camera3D, candidate: Node3D, pixel: Vector2, point: Vector3) -> bool:
 	# This is an exact pixel ray, not another projected-disc search. Reuse the
 	# existing local BVHs and native segment/AABB tests; do not overwrite the
@@ -94,6 +108,7 @@ func occludes(camera: Camera3D, candidate: Node3D, pixel: Vector2, point: Vector
 		var start: Vector3 = part.inverse * origin
 		var end: Vector3 = part.inverse * finish
 		if part.bounds.intersects_segment(start, end) == null: continue
+		_resolve_batch(part)
 		if not part.has("layout"):
 			if _ray_local(part.mesh, start, end): return true
 		elif part.layout.tree.is_empty():
@@ -117,8 +132,12 @@ func _ray_parts(candidate: Node3D) -> Dictionary:
 			var batch: MultiMesh = node.multimesh
 			var count: int = batch.instance_count if batch.visible_instance_count < 0 else batch.visible_instance_count
 			if count == 0: continue
-			var layout: Dictionary = _batch_layout(node, count, batch.mesh)
-			part = {"mesh": batch.mesh, "bounds": layout.bounds, "layout": layout}
+			if node.has_meta("scan_pose"):
+				# This bound is authored from these exact boxes, unlike dynamic lids.
+				part = {"mesh": batch.mesh, "bounds": batch.custom_aabb, "pending": node, "count": count}
+			else:
+				var layout: Dictionary = _batch_layout(node, count, batch.mesh)
+				part = {"mesh": batch.mesh, "bounds": layout.bounds, "layout": layout}
 		else: continue
 		var transform: Transform3D = node.global_transform
 		part.inverse = transform.affine_inverse()
@@ -170,6 +189,7 @@ func ray_contact(camera: Camera3D, candidate: Node3D, pixel: Vector2, circle: Di
 		var start: Vector3 = part.inverse * origin
 		var end: Vector3 = part.inverse * finish
 		if part.bounds.intersects_segment(start, end) == null: continue
+		_resolve_batch(part)
 		var hit: Dictionary
 		if not part.has("layout"):
 			hit = _ray_hit(part.mesh, start, end)
@@ -253,6 +273,11 @@ func _batch_transforms(node: MultiMeshInstance3D, count: int) -> Array[Transform
 	if node.name == "RuntimeVoxelBatch" and _static_batches.has(identity) and _static_batches[identity].count == count: return _static_batches[identity].transforms
 	# One bulk read per changing batch, rather than a RenderingServer round trip
 	# for every voxel. Godot stores three matrix rows then color/custom payloads.
+	if node.has_meta("scan_pose"):
+		var authored: Array[Transform3D] = node.get_meta("scan_pose")
+		if authored.size() == count:
+			_cache_pose(batch, authored)
+			return authored
 	var buffer := PackedFloat32Array()
 	# EyeExpression already retains the exact CPU pose uploaded this frame.
 	# Read that existing contract rather than forcing a GPU buffer readback.
@@ -267,12 +292,16 @@ func _batch_transforms(node: MultiMeshInstance3D, count: int) -> Array[Transform
 		result.append(Transform3D(Basis(Vector3(buffer[offset], buffer[offset + 4], buffer[offset + 8]),
 			Vector3(buffer[offset + 1], buffer[offset + 5], buffer[offset + 9]), Vector3(buffer[offset + 2], buffer[offset + 6], buffer[offset + 10])),
 			Vector3(buffer[offset + 3], buffer[offset + 7], buffer[offset + 11])))
-	if node.name == "RuntimeVoxelBatch":
-		if not _static_batches.has(identity) and _static_batches.size() >= BATCH_CACHE_LIMIT:
-			var oldest: int = _static_batches.keys().front()
-			_static_batches.erase(oldest); _batch_layouts.erase(oldest)
-		_static_batches[identity] = {"owner": weakref(batch), "transforms": result, "count": count}
+	if node.name == "RuntimeVoxelBatch": _cache_pose(batch, result)
 	return result
+
+func _cache_pose(batch: MultiMesh, transforms: Array[Transform3D]) -> void:
+	var identity := batch.get_instance_id()
+	if not _static_batches.has(identity) and _static_batches.size() >= BATCH_CACHE_LIMIT:
+		var oldest: int = _static_batches.keys().front()
+		_static_batches.erase(oldest)
+		_batch_layouts.erase(oldest)
+	_static_batches[identity] = {"owner": weakref(batch), "transforms": transforms, "count": transforms.size()}
 
 func _visual_nodes(candidate: Node3D) -> Array[WeakRef]:
 	# Cache only weak node references; unloading a colony cannot keep it alive.
@@ -297,8 +326,9 @@ func _collect(node: Node, nodes: Array[WeakRef]) -> void:
 
 func _mesh_contacts(camera: Camera3D, mesh: Mesh, transform: Transform3D, circle: Dictionary,
 		result: Array[Dictionary], pixels: Dictionary, accept: Callable = Callable()) -> bool:
+	# Reject off-reticle meshes before extracting faces and sorting their BVH.
+	if not _overlaps(camera, transform * mesh.get_aabb(), circle): return false
 	var geometry: Dictionary = _mesh_geometry(mesh)
-	if not _overlaps(camera, transform * geometry.bounds, circle): return false
 	var faces: PackedVector3Array = geometry.faces
 	var tree: Array[Dictionary] = geometry.tree
 	if tree.is_empty():
@@ -384,7 +414,7 @@ func _mesh_faces(mesh: Mesh) -> PackedVector3Array:
 	return _mesh_geometry(mesh).faces
 
 func _mesh_bounds(mesh: Mesh) -> AABB:
-	return _mesh_geometry(mesh).bounds
+	return mesh.get_aabb()
 
 func _build_tree(faces: PackedVector3Array, bounds: AABB) -> Array[Dictionary]:
 	var tree: Array[Dictionary] = []

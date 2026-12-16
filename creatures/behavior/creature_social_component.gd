@@ -10,6 +10,7 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 
 var creature: CharacterBody3D
+var call_range := FRIEND_RANGE
 var attention_remaining: float = 0.0
 var help_cooldown: float = 0.0
 var greet_cooldown: float = 0.0
@@ -90,6 +91,19 @@ func can_reach(actor: Node, reach: float = FRIEND_RANGE) -> bool:
 		creature.global_position + Space.up(creature, creature.global_position) * 0.7)
 
 
+func hear_call(actor: Node3D, reach: float, duration: float) -> bool:
+	if not can_reach(actor, reach) or creature._threat_timer > 0.0: return false
+	var relation := entry()
+	if creature.get("wild_rank") == "beast" or relation.is_empty() or relation.player_harmed or relation.relation == "hostile": return false
+	if creature.get_expression_context().get("intent", "") in ["alert", "chase", "unloaded"]: return false
+	call_range = reach
+	attention_actor = actor
+	attention_remaining = duration
+	creature.react_expression("greet")
+	creature.audio_event.emit(&"contact")
+	return true
+
+
 func social_status(data: Dictionary = {}) -> Dictionary:
 	if data.is_empty(): data = entry()
 	var step: int = 0
@@ -104,7 +118,9 @@ func social_status(data: Dictionary = {}) -> Dictionary:
 		"response_remaining": response_remaining}
 
 
-func befriend(actor: Node, delta: float = 0.1, playful: bool = false) -> Dictionary:
+func befriend(actor: Node, delta: float = 0.1, playful: bool = false, answered_song := false) -> Dictionary:
+	if creature.get("wild_rank") == "beast": return _failure(Text.text("AW_UNTAMED"))
+	if creature.get("wild_rank") == "alpha" and not answered_song: return _failure(Text.text("AW_ALPHA_SONG"))
 	# One call is one deliberate action. Frame duration can never grow trust.
 	if get_node("/root/GameState").simulation_delta(1.0) <= 0.0:
 		return _failure("Die Welt ist gerade angehalten.")
@@ -181,6 +197,7 @@ func sharing_cost(actor: Node, relation: String) -> float:
 
 
 func help(actor: Node) -> Dictionary:
+	if creature.get("wild_rank") == "beast": return _failure(Text.text("AW_UNTAMED"))
 	if not can_reach(actor, 3.6):
 		return _failure("Zum Helfen näher herangehen und Sichtkontakt halten.")
 	var data: Dictionary = entry()
@@ -219,7 +236,7 @@ func help(actor: Node) -> Dictionary:
 
 
 func expression_context(player: Node3D) -> Dictionary:
-	var attention: bool = attention_remaining > 0.0 and is_instance_valid(attention_actor) and can_reach(attention_actor)
+	var attention: bool = attention_remaining > 0.0 and is_instance_valid(attention_actor) and can_reach(attention_actor, call_range)
 	var near: bool = presentation_relation == "ally" and is_instance_valid(player) and can_reach(player, 3.6)
 	return {"attention": attention, "friendly_near": near, "target": attention_actor if attention else player if near else null}
 
@@ -293,9 +310,10 @@ func controls_movement() -> bool:
 		return false
 	# A real attack interrupts attention immediately, before the next AI sense.
 	# Keep saved trust/relationships; only the transient movement lock is released.
-	if attention_remaining > 0.0 and (creature._threat_timer > 0.0 or (attention_actor != null and not can_reach(attention_actor))):
+	if attention_remaining > 0.0 and (creature._threat_timer > 0.0 or (attention_actor != null and not can_reach(attention_actor, call_range))):
 		attention_remaining = 0.0
 		attention_actor = null
+	if attention_remaining <= 0.0: call_range = FRIEND_RANGE
 	if attention_remaining > 0.0:
 		creature._wander_direction = Vector3.ZERO
 		return true

@@ -65,7 +65,11 @@ func _expedition() -> void:
 	tree.current_scene.find_child("AdventureName", true, false).text = "Creature expedition"
 	tree.current_scene.find_child("WorldSeed", true, false).text = "23757"
 	await _capture("01-new-game")
-	if not _activate(entry) or not await _world_ready(): return
+	if not _activate(entry): return
+	await tree.scene_changed
+	if not _activate(tree.current_scene.find_child("PlayCreature", true, false)) or not await _world_ready(): return
+	if tree.current_scene.has_node("ChapterShot"): tree.current_scene.get_node("ChapterShot").finish()
+	await tree.process_frame
 	slot = saves.save_path
 	campaign_id = state.campaign.data.id
 	saves.autosave_enabled = false
@@ -173,7 +177,7 @@ func _founding_confirmation_ready(tribe: Node) -> bool:
 
 func _design() -> bool:
 	if not await _open_studio(): return false
-	var editor: Node = tree.current_scene
+	var editor: Node = flow.nest_studio
 	_expect(not _done("design"), "Opening F2 counted as editing.")
 	editor._creature_name_edit.text = "Expedition observer"
 	if not _activate(editor.find_child("SaveCreature", true, false)): return false
@@ -303,7 +307,7 @@ func _develop() -> bool:
 
 func _equip_scan_reward(part_id: String) -> bool:
 	if not await _open_studio(): return false
-	var editor: Node = tree.current_scene
+	var editor: Node = flow.nest_studio
 	var category := ""
 	for section: Dictionary in Parts.get_categories():
 		if Parts.get_parts_for_category(section.id).any(func(part: Dictionary) -> bool: return part.id == part_id):
@@ -541,14 +545,18 @@ func _resume(expected_steps: Array = STEPS) -> void:
 	reloaded_proof = proof
 
 func _open_studio() -> bool:
-	var scene_path: String = tree.current_scene.player.get_node("CreatureRuntimeVisual").CREATURE_EDITOR_SCENE
+	if tree.current_scene.player.global_position.distance_to(tree.current_scene.get_node("Nest").global_position) > 5.0:
+		if not await _place(start_address): return false
 	_key(KEY_F2)
-	await _wait_physics_ready(func() -> bool: return tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, 15)
-	return _check(tree.current_scene != null and tree.current_scene.scene_file_path == scene_path, "F2 did not open the regular creature studio.")
+	await tree.process_frame
+	return _check(is_instance_valid(flow.nest_studio), "F2 did not open the studio at home.")
 
 func _return_from_studio() -> bool:
-	if not _activate(tree.current_scene.find_child("PlayCreature", true, false)): return false
-	return await _world_ready()
+	if not _activate(flow.nest_studio.find_child("PlayCreature", true, false)): return false
+	await tree.process_frame
+	if tree.current_scene.has_node("ChapterShot"): tree.current_scene.get_node("ChapterShot").finish()
+	await tree.process_frame
+	return flow.nest_studio == null and await _world_ready()
 
 func _world_ready() -> bool:
 	# Loading includes threaded disk IO and has SessionFlow's own wall deadline.

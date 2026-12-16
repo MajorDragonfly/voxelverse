@@ -92,6 +92,9 @@ func rebuild() -> void:
 		mm.buffer = InstanceBuffer.pack(transforms, colors)
 		var node := MultiMeshInstance3D.new()
 		node.name = "RuntimeVoxelBatch"
+		# Retain the immutable CPU pose for scans. Reading back the uploaded
+		# MultiMesh buffer on first inspection stalls the render thread.
+		node.set_meta("scan_pose", transforms)
 		node.multimesh = mm
 		if _shared_box_material == null:
 			_shared_box_material = StandardMaterial3D.new()

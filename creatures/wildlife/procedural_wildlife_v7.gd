@@ -11,6 +11,11 @@ const RuntimePreview = preload(
 const Blueprint = preload("res://creatures/editor/creature_blueprint.gd")
 const PartLibrary = preload("res://creatures/editor/creature_part_library.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
+const RANKS := {
+	"alpha": {"size_factor": 1.14, "health": 2.0, "power": 1.35},
+	"beast": {"size_factor": 3.35, "health": 6.0, "power": 2.2}
+}
+var wild_rank := ""
 var supplied_identity: Dictionary = {}
 var frozen_blueprint: Dictionary = {}
 
@@ -81,14 +86,17 @@ func _ready() -> void:
 	_random.seed = individual_seed * 97_409 + species_seed
 	_player = get_tree().get_first_node_in_group(&"player") as Node3D
 	Space.orient(self)
-	if not catalog_species.is_empty():
+	if not catalog_species.is_empty() or not wild_rank.is_empty():
 		var collider := get_node("CollisionShape3D") as CollisionShape3D
-		var geometry: Dictionary = collision_geometry(catalog_species)
+		var geometry: Dictionary = collision_geometry(catalog_species if wild_rank.is_empty() else {"visual_scale": RANKS[wild_rank].size_factor})
 		var shape := CapsuleShape3D.new()
 		shape.radius = geometry.radius
 		shape.height = geometry.height
 		collider.shape = shape
 		collider.position.y = geometry.center
+		if not wild_rank.is_empty():
+			# Scale melee reach from the skin of the enlarged body, not its axis.
+			predator_attack_distance += shape.radius - 0.34
 	_build_species()
 	_campaign_identity = _create_campaign_identity()
 	var social := preload("res://creatures/behavior/creature_social_component.gd").new()
@@ -130,6 +138,9 @@ func _build_species() -> void:
 	)
 	if not catalog_species.is_empty():
 		individual_scale = float(catalog_species["visual_scale"])
+	if not wild_rank.is_empty():
+		individual_scale = RANKS[wild_rank].size_factor
+		predator_attack_damage *= RANKS[wild_rank].power
 	_preview.scale = Vector3.ONE * individual_scale
 	_preview.position = Vector3(0.0, 0.72 * individual_scale, 0.0)
 	# The preview's _ready() already rebuilds its blueprint. Supply the frozen
@@ -158,6 +169,9 @@ func _build_species() -> void:
 		20.0,
 		180.0
 	)
+	if not wild_rank.is_empty():
+		maximum_health *= RANKS[wild_rank].health
+		if wild_rank == "beast": _move_speed *= 0.62
 	current_health = maximum_health
 	if not catalog_species.is_empty():
 		_move_speed = float(catalog_species["domestication"]["movement_speed"])

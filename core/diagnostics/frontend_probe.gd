@@ -59,9 +59,18 @@ func _run() -> void:
 		get_viewport().push_input(typed, true)
 	await _frames(2)
 	_expect(seed_input.text == "15838" and tree.current_scene._status.text.is_empty(), "Corrected seed kept stale validation feedback.")
+	var chart: Node = tree.current_scene._chart
+	_expect(chart.system.planets[0].planet_seed == 15838, "Star preview differs from the typed seed")
+	_click(chart._buttons.get_child(1))
+	await _frames(2)
+	_expect(chart.selected == 1 and chart.system.planets[1].name in chart._details.text and seed_input.text == "15838", "Planet selection changed the run or did not update the preview")
 	await _capture("new_game")
 	_click(tree.current_scene.find_child("Begin", true, false))
+	await tree.scene_changed
+	await _frames(3)
+	_click(tree.current_scene.find_child("PlayCreature", true, false))
 	await flow.world_started
+	_key(KEY_SPACE)
 	await _frames(8)
 	var first_path: String = saves.save_path
 	var first_id: String = get_node("/root/GameState").campaign.data.id
@@ -381,6 +390,8 @@ func _exercise_save_browser(original: String) -> void:
 	var flow: Node = get_node("/root/SessionFlow")
 	var browser: Node = tree.current_scene.get_node("SaveBrowser")
 	await _browser_idle(browser)
+	_expect(browser._list.get_child_count() >= 2 and browser._list.get_child(0) is Button, "Missing saved adventure cards")
+	if browser._name_input == null: return
 	for button: Button in browser._list.get_children():
 		if str(button.get_meta("slot_path")) == original:
 			browser._list.get_parent().ensure_control_visible(button)

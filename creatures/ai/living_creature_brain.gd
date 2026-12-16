@@ -284,6 +284,8 @@ func get_expression_context() -> Dictionary:
 
 func get_inspection_data() -> Dictionary:
 	var data := super.get_inspection_data()
+	if not wild_rank.is_empty():
+		data.name = Text.text("AW_" + wild_rank.to_upper()) + " · " + str(data.name)
 	if ai_state == "watch":
 		data.ai_description = Text.text("WILDLIFE_STATE_APPROACH" if _approachable else "WILDLIFE_STATE_WATCH")
 	return data

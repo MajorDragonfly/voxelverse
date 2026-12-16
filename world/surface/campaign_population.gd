@@ -39,6 +39,7 @@ var nest_views: Dictionary = {}
 var records: Dictionary = {}
 var adapter: RefCounted
 var player: CharacterBody3D
+var _site_songs := {}
 var descriptor: Dictionary
 var planner: RefCounted
 var _timer: float = 0.0
@@ -490,6 +491,17 @@ func _reserved(id: String) -> bool:
 	var own: Dictionary = body().get("domesticated_animals", {})
 	return own.get("registry", {}).get("animals", {}).has(id)
 
+static func wild_rank(record: Dictionary) -> String:
+	# A stable sibling slot identifies one alpha per family. Solitary giants
+	# never replace a domestic catalog entry or invalidate an old friendship.
+	if record.has("catalog_species_id"): return ""
+	var family := str(record.get("colony_id", ""))
+	if not family.is_empty():
+		return "alpha" if record.id == Ids.scoped("object", family, "1") else ""
+	if record.get("encounter", {}).get("relation") == "ally": return ""
+	return "beast" if posmod(int(record.individual_seed), 4) == 0 else ""
+
+
 func _spawn_animal(record: Dictionary) -> bool:
 	var stage_started: int = Time.get_ticks_usec()
 	var encounter: Dictionary = record.get("encounter", {})
@@ -499,12 +511,15 @@ func _spawn_animal(record: Dictionary) -> bool:
 	if _skin_job != null and not _skin_job.request(frozen):
 		_awaiting_skin = true
 		return false
-	var point: Vector3 = _restore_position(record, species) if not encounter.get("dead", false) else _spawn_position(Space.resolve(self, record.location), species)
+	var rank := wild_rank(record)
+	var footprint: Dictionary = species if rank.is_empty() else {"visual_scale": Wildlife.RANKS[rank].size_factor}
+	var point: Vector3 = _restore_position(record, footprint) if not encounter.get("dead", false) else _spawn_position(Space.resolve(self, record.location), footprint)
 	_record_spawn_stage("position", stage_started)
 	if not point.is_finite(): return false
 	stage_started = Time.get_ticks_usec()
 	var actor: CharacterBody3D = preload("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
 	actor.configure(int(record.species_seed), int(record.individual_seed), Vector2i.ZERO, record.role, record.identity.get("habitat_cell", ""), species)
+	actor.wild_rank = rank
 	actor.supplied_identity = record.identity.duplicate(true)
 	actor.frozen_blueprint = frozen
 	_record_spawn_stage("configure", stage_started)
@@ -595,6 +610,7 @@ func _spawn_plant(record: Dictionary) -> bool:
 	get_parent().add_child(bush)
 	Space.track(bush, record.id)
 	plants[record.id] = bush
+	preload("res://world/surface/resonant_site.gd").place(bush, record.food_key, player, _site_songs)
 	return true
 
 func _capture_one(id: String) -> void:
@@ -617,6 +633,7 @@ func _remove(collection: Dictionary, id: String) -> void:
 	records.erase(id)
 
 func _loaded(_path: String) -> void:
+	_site_songs.clear()
 	_cancel_resident()
 	if _skin_job != null: _skin_job.close()
 	if _nest_job != null: _nest_job.close()

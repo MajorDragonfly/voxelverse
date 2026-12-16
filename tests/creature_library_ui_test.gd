@@ -196,8 +196,12 @@ func _new_game_menu() -> void:
 		var launched: Array[bool] = [false]
 		flow.world_started.connect(func(): launched[0] = true, CONNECT_ONE_SHOT)
 		await _click(menu.find_child("Begin", true, false))
+		if current_scene == null or current_scene == menu: await scene_changed
+		_expect(_form(current_scene.blueprint) == expected, "Studio did not open the chosen starting template.")
+		await _click(current_scene.find_child("PlayCreature", true, false))
 		var deadline: int = Time.get_ticks_msec() + 90000
 		while not launched[0] and Time.get_ticks_msec() < deadline: await process_frame
+		if launched[0] and current_scene.has_node("ChapterShot"): current_scene.get_node("ChapterShot").finish()
 		_expect(launched[0], "Selected template did not launch through the real menu")
 		var player: Node = get_first_node_in_group(&"player")
 		_expect(player != null, "Template adventure has no playable creature")

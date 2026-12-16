@@ -659,7 +659,7 @@ msgid "Entdeckt"
 msgstr "Discovered"
 
 msgid "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Fadenkreuz halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen"
-msgstr "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep creature inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Creature editor\nEsc   Pause / back\nF8   Settings\nF11   Toggle fullscreen\n\nF4   Planet lab\nIn the lab: Tab Orbit · M Bodies · B Stars"
+msgstr "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep creature inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Workshop at your nest\nEsc   Pause / back\nF8   Settings\nF11   Toggle fullscreen\n\nF4   Planet lab\nIn the lab: Tab Orbit · M Bodies · B Stars"
 
 msgid "Erkunde deinen Planeten, entdecke Pflanzen und Tiere und entwickle deine Spezies vom ersten Nest zum eigenen Stamm."
 msgstr "Explore your planet, discover plants and animals, and develop your species from its first nest to its own tribe."
@@ -3145,7 +3145,7 @@ msgid "EDITOR_CAPTION_BODY"
 msgstr "Drag the body or a point   ·   Esc to cancel"
 
 msgid "EDITOR_CAPTION_PARTS"
-msgstr "Select and drag a part   ·   Esc to cancel"
+msgstr "Drag to centre for one part · Drag back to remove"
 
 msgid "EDITOR_CAPTION_PAINT"
 msgstr "Pick a palette or mix the five colors yourself."
@@ -4432,7 +4432,7 @@ msgid "Mit gedrückter linker Maustaste drehen · Mausrad zum Zoomen"
 msgstr "Hold the left mouse button to rotate · use the mouse wheel to zoom"
 
 msgid "JOURNAL_GUIDE"
-msgstr "OBSERVE\nOpen scan mode with {scan} and keep an animal inside the scan circle until the circle fills. Previously scanned species show their values immediately.\n\nDISCOVER\nA new species awards discovery points and can unlock one of its locked body parts. Known species do not grant another reward.\n\nCREATE\nOpen the creature editor with F2 in the game to attach available parts.\n\nSURVIVE\nLeft-click to eat and drink. Your creature’s anatomy determines which food it can eat.\n\nYOUR COLLECTION\n{journal} opens this book. Esc closes it."
+msgstr "OBSERVE\nOpen scan mode with {scan} and keep an animal inside the scan circle until the circle fills. Previously scanned species show their values immediately.\n\nDISCOVER\nA new species awards discovery points and can unlock one of its locked body parts. Known species do not grant another reward.\n\nCREATE\nOpen the creature editor with F2 at your nest to attach available parts.\n\nSURVIVE\nLeft-click to eat and drink. Your creature’s anatomy determines which food it can eat.\n\nYOUR COLLECTION\n{journal} opens this book. Esc closes it."
 
 msgid "JOURNAL_UNSCANNED"
 msgstr "SPECIES NOT YET SCANNED\nKeep an animal inside the scan circle in scan mode until the circle fills. Friendship does not replace a scan."
@@ -5053,7 +5053,7 @@ msgid "Zurück · Esc"
 msgstr "Back · Esc"
 
 msgid "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Fadenkreuz halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)"
-msgstr "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Creature editor\nM   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Choose destination   Visit another planet\nF4   Planet lab (technical test)"
+msgstr "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Workshop at your nest\nM   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Choose destination   Visit another planet\nF4   Planet lab (technical test)"
 
 msgid "GRAPHICS_CUSTOM"
 msgstr "Custom"
@@ -5431,7 +5431,7 @@ msgid "BIND_MENUS_NOTE"
 msgstr "Menu shortcuts: single letters or digits. F, H, N and P are used by fixed game actions. Esc still closes a menu."
 
 msgid "BIND_FIXED_PLAY_KEY"
-msgstr "This key is already used by a fixed game action (F, H, N or P)."
+msgstr "This key is already in use for gameplay (B, C, F, H, N, P, V or X)."
 
 msgid "BIND_MENU_KEY_REQUIRED"
 msgstr "Please choose a letter or digit key for menus."
@@ -5455,7 +5455,7 @@ msgid "BIND_FIRST_SCAN"
 msgstr "%s · Open scan mode. Keep a creature inside the scan circle for 2.5 seconds, then find it in the discovery journal with {journal}."
 
 msgid "BIND_CONTROLS_HELP"
-msgstr "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\n{journal}   Discovery journal\n{development}   Development\n%s   Interact / eat / drink\n%s   Bite\nF2   Creature editor\n{world_map}   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Choose destination   Visit another planet\nF4   Planet lab (technical test)"
+msgstr "%s / %s / %s / %s   Move\nMouse   Look around · Shift   Sprint\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\n{journal}   Discovery journal\n{development}   Development\n%s   Interact / eat / drink\n%s   Bite · X   Heavy bite · B   Guard\nC   Call · V   Sing · F / Shift + F   Low / high\nF2   Workshop at your nest\n{world_map}   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Star system   Inspect planets\nF4   Planet lab (technical test)"
 
 msgid "GUIDE_TITLE"
 msgstr "YOUR PATH TO A TRIBE"
@@ -9118,7 +9118,7 @@ msgid "DEMO_STEP_GATHER"
 msgstr "Have wood delivered"
 
 msgid "DEMO_HINT_DESIGN"
-msgstr "Press F2 to open the workshop. Change the body, colour or parts, then return to the world with your creature."
+msgstr "Press F2 at your nest to open the workshop. Change the body, colour or parts, then return to the world with your creature."
 
 msgid "DEMO_HINT_NEST"
 msgstr "Walk to your species’ nest."
@@ -9133,7 +9133,7 @@ msgid "DEMO_HINT_SCAN"
 msgstr "Press {scan} to enter scan mode. Keep a living wild animal inside the circle until the scan finishes."
 
 msgid "DEMO_HINT_EQUIP"
-msgstr "Your scan unlocked “{part}”. Press F2 to equip it in the workshop, then return to the world."
+msgstr "Your scan unlocked “{part}”. Press F2 at your nest to equip it, then return to the world."
 
 msgid "DEMO_HINT_SKILL"
 msgstr "Befriend a wild animal. Press {book} to open the development journal and buy a creature skill."
@@ -9916,7 +9916,7 @@ msgid "INSTINCT_TO_NODE"
 msgstr "Go to {name}"
 
 msgid "INSTINCT_BOOK"
-msgstr "{track}  /  {amount} of 5"
+msgstr "{track}  /  {amount} of {total}"
 
 msgid "INSTINCT_UPGRADE"
 msgstr "Unlock · {cost} pts"
@@ -10154,3 +10154,222 @@ msgstr "new friendship"
 
 msgid "ROUTE_WIN"
 msgstr "win"
+
+msgid "EDITOR_DELETE"
+msgstr "Remove"
+
+msgid "EDITOR_ERASE_HINT"
+msgstr "Remove selection · Del or middle click · Ctrl + Z to undo"
+
+msgid "EDITOR_NEEDS_BOTH"
+msgstr "Add a mouth and at least one leg to play."
+
+msgid "EDITOR_NEEDS_MOUTH"
+msgstr "Your creature still needs a mouth."
+
+msgid "EDITOR_NEEDS_LEG"
+msgstr "Your creature needs at least one leg."
+
+msgid "AW_NEST_ONLY"
+msgstr "Return to your nest and press F2 to edit your creature."
+
+msgid "AW_HATCH"
+msgstr "First light"
+
+msgid "AW_TRIBE"
+msgstr "From nest to camp"
+
+msgid "AW_TOWNS"
+msgstr "The first towns"
+
+msgid "AW_MODERN"
+msgstr "The machine age"
+
+msgid "AW_SPACE"
+msgstr "To the stars"
+
+msgid "AW_BEYOND"
+msgstr "Beyond the stars"
+
+msgid "AW_SKIP"
+msgstr "Space · Skip"
+
+msgid "AW_NEW_HELP"
+msgstr "Explore your star system. Pick a template or design your creature in the workshop."
+
+msgid "AW_DESIGN"
+msgstr "Design creature"
+
+msgid "AW_CHART"
+msgstr "Star system"
+
+msgid "AW_CHART_HELP"
+msgstr "Select a planet to inspect its landscape and climate."
+
+msgid "AW_ROLL"
+msgstr "Reroll"
+
+msgid "AW_PLANETS"
+msgstr "planets"
+
+msgid "AW_HOME"
+msgstr "  ·  Home"
+
+msgid "AW_HOT"
+msgstr "warm"
+
+msgid "AW_COLD"
+msgstr "cool"
+
+msgid "AW_MILD"
+msgstr "mild"
+
+msgid "AW_WET"
+msgstr "wet"
+
+msgid "AW_DRY"
+msgstr "dry"
+
+msgid "AW_BALANCED"
+msgstr "balanced"
+
+msgid "AW_TYPE_0"
+msgstr "Verdant frontier"
+
+msgid "AW_TYPE_1"
+msgstr "Broken highlands"
+
+msgid "AW_TYPE_2"
+msgstr "Mesa world"
+
+msgid "AW_TYPE_3"
+msgstr "Archipelago"
+
+msgid "AW_TYPE_4"
+msgstr "Ancient basin"
+
+msgid "AW_TYPE_5"
+msgstr "Alpine crown"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_NAME"
+msgstr "Far call"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_DESCRIPTION"
+msgstr "Call animals up to 27 metres away with C."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_NAME"
+msgstr "Listener"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_DESCRIPTION"
+msgstr "Animals that answer your call listen for 6 seconds instead of 4."
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_RHYTHM_NAME"
+msgstr "Rhythm"
+
+msgid "SKILLS_NODE_CREATURE_SOCIAL_RHYTHM_DESCRIPTION"
+msgstr "You get 50% more time to echo each melody."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_CRUSH_NAME"
+msgstr "Crush"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_CRUSH_DESCRIPTION"
+msgstr "Your heavy bite (X) deals 40% more damage."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_FRENZY_NAME"
+msgstr "Frenzy"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_FRENZY_DESCRIPTION"
+msgstr "Heavy bite recovers in 2.4 seconds instead of 3.2."
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_BRACE_NAME"
+msgstr "Steadfast"
+
+msgid "SKILLS_NODE_CREATURE_AGGRESSION_BRACE_DESCRIPTION"
+msgstr "Your guard (B) lasts 50% longer and blocks the first bite."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_STRIDE_NAME"
+msgstr "Dash"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_STRIDE_DESCRIPTION"
+msgstr "Sprint 15% faster while holding Shift."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_WIND_NAME"
+msgstr "Windrunner"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_WIND_DESCRIPTION"
+msgstr "Sprinting costs 33% less stamina."
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_RESERVE_NAME"
+msgstr "Water store"
+
+msgid "SKILLS_NODE_CREATURE_EXPLORATION_RESERVE_DESCRIPTION"
+msgstr "You get thirsty 25% more slowly."
+
+msgid "AW_UNTAMED"
+msgstr "Beasts stay wild. Keep your distance."
+
+msgid "AW_BEAST"
+msgstr "Beast"
+
+msgid "AW_ALPHA"
+msgstr "Alpha"
+
+msgid "AW_ALPHA_SONG"
+msgstr "F · Echo the alpha"
+
+msgid "AW_SONG"
+msgstr "Echo its song"
+
+msgid "AW_LISTEN"
+msgstr "It heard you. Get closer and sing with V."
+
+msgid "AW_NO_REPLY"
+msgstr "No reply. Face a wild animal when calling."
+
+msgid "AW_LISTEN_CLOSE"
+msgstr "Get closer to a calm animal."
+
+msgid "AW_BRACE"
+msgstr "Guard up"
+
+msgid "AW_STOPPED"
+msgstr "Bite blocked"
+
+msgid "AW_HEAVY_NEED"
+msgstr "Heavy bite needs a nearby target and 32 stamina."
+
+msgid "AW_CRYSTALS"
+msgstr "Chime crystals"
+
+msgid "AW_MORELS"
+msgstr "Moon morels"
+
+msgid "AW_RIBS"
+msgstr "Ancient ribs"
+
+msgid "AW_ARCH"
+msgstr "Twilight arch"
+
+msgid "AW_BLOOM"
+msgstr "Sky bloom"
+
+msgid "AW_SPIRAL"
+msgstr "Wind spiral"
+
+msgid "AW_SITE"
+msgstr "{name} · Call with C and listen for an echo."
+
+msgid "AW_SITE_FOUND"
+msgstr "{name} · {n}/6 echoes on this outing · +30 stamina"
+
+msgid "AW_SITE_ALL"
+msgstr "{name} · All {n} echoes found! 60 seconds of tailwind"
+
+msgid "AW_SITE_AGAIN"
+msgstr "{name} · {n}/6 echoes on this outing"
+
+msgid "AW_ALPHA_REPLY"
+msgstr "Echo the alpha"
+
+msgid "AW_VISIT"
+msgstr "Travel to the selected planet"

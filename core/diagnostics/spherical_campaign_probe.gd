@@ -100,6 +100,10 @@ func _run() -> void:
 	tree.current_scene.find_child("WorldSeed", true, false).text = "23757"
 	_expect(tree.current_scene.find_child("SphericalCampaignChoice", true, false) == null, "Obsolete surface choice is still visible.")
 	tree.current_scene.find_child("Begin", true, false).pressed.emit()
+	await tree.scene_changed
+	_expect(tree.current_scene.has_method("missing_anatomy"), "New game skipped the designer.")
+	if not tree.current_scene.has_method("missing_anatomy"): await _finish(); return
+	tree.current_scene.find_child("PlayCreature", true, false).pressed.emit()
 	var new_start: int = Time.get_ticks_msec()
 	var landing_frames := 0
 	var previous_3d: bool = tree.root.disable_3d
@@ -111,6 +115,9 @@ func _run() -> void:
 			if landing_frames == 1:
 				_expect(tree.root.disable_3d and landing_scene.player.process_mode == Node.PROCESS_MODE_DISABLED, "Landing did not hold the player behind the loading sky.")
 	if _expect_world():
+		var intro := tree.current_scene.get_node_or_null("ChapterShot")
+		_expect(intro != null, "New game did not hatch")
+		if intro != null: intro.finish()
 		_expect(landing_frames >= 2, "Landing blocked the loading sky during terrain assembly.")
 		_expect(tree.root.disable_3d == previous_3d, "Arrival changed the viewport 3D setting.")
 		var flora_start: int = Time.get_ticks_msec()

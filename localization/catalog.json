@@ -1101,8 +1101,8 @@
     },
     {
       "key": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Fadenkreuz halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen",
-      "de": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen",
-      "en": "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep creature inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Creature editor\nEsc   Pause / back\nF8   Settings\nF11   Toggle fullscreen\n\nF4   Planet lab\nIn the lab: Tab Orbit · M Bodies · B Stars"
+      "de": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Werkstatt am eigenen Nest\nEsc   Pause / zurück\nF8   Einstellungen\nF11   Vollbild umschalten\n\nF4   Planetenlabor\nIm Labor: Tab Orbit · M Körper · B Sonnen",
+      "en": "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep creature inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Workshop at your nest\nEsc   Pause / back\nF8   Settings\nF11   Toggle fullscreen\n\nF4   Planet lab\nIn the lab: Tab Orbit · M Bodies · B Stars"
     },
     {
       "key": "Erkunde deinen Planeten, entdecke Pflanzen und Tiere und entwickle deine Spezies vom ersten Nest zum eigenen Stamm.",
@@ -5244,8 +5244,8 @@
     },
     {
       "key": "EDITOR_CAPTION_PARTS",
-      "de": "Teil anklicken und ziehen   ·   Esc zum Abbrechen",
-      "en": "Select and drag a part   ·   Esc to cancel"
+      "de": "Zur Mitte ziehen für ein Einzelteil · Zurück ins Fach zum Löschen",
+      "en": "Drag to centre for one part · Drag back to remove"
     },
     {
       "key": "EDITOR_CAPTION_PAINT",
@@ -6854,7 +6854,7 @@
     },
     {
       "key": "Im Kreatureneditor verfügbar · Buch schließen und F2 drücken.",
-      "de": "Im Kreatureneditor verfügbar · Buch schließen und F2 drücken.",
+      "de": "Im Kreatureneditor verfügbar · am eigenen Nest F2 drücken.",
       "en": "Available in the creature editor · close the book and press F2."
     },
     {
@@ -7389,8 +7389,8 @@
     },
     {
       "key": "JOURNAL_GUIDE",
-      "de": "BEOBACHTEN\nÖffne mit {scan} den Scanmodus und halte ein Tier im Scankreis, bis der Kreis voll ist. Bereits gescannte Arten zeigen ihre Werte sofort.\n\nENTDECKEN\nEine neue Art bringt Entdeckungspunkte und kann eines ihrer noch gesperrten Körperteile freischalten. Bereits bekannte Arten geben keine zweite Belohnung.\n\nGESTALTEN\nÖffne den Kreatureneditor mit F2 im Spiel. Dort kannst du deine verfügbaren Teile anbauen.\n\nÜBERLEBEN\nNutze Linksklick zum Fressen und Trinken. Welche Nahrung deine Kreatur verträgt, hängt von ihrem Körperbau ab.\n\nDEINE SAMMLUNG\n{journal} öffnet dieses Buch. Esc schließt es wieder.",
-      "en": "OBSERVE\nOpen scan mode with {scan} and keep an animal inside the scan circle until the circle fills. Previously scanned species show their values immediately.\n\nDISCOVER\nA new species awards discovery points and can unlock one of its locked body parts. Known species do not grant another reward.\n\nCREATE\nOpen the creature editor with F2 in the game to attach available parts.\n\nSURVIVE\nLeft-click to eat and drink. Your creature’s anatomy determines which food it can eat.\n\nYOUR COLLECTION\n{journal} opens this book. Esc closes it."
+      "de": "BEOBACHTEN\nÖffne mit {scan} den Scanmodus und halte ein Tier im Scankreis, bis der Kreis voll ist. Bereits gescannte Arten zeigen ihre Werte sofort.\n\nENTDECKEN\nEine neue Art bringt Entdeckungspunkte und kann eines ihrer noch gesperrten Körperteile freischalten. Bereits bekannte Arten geben keine zweite Belohnung.\n\nGESTALTEN\nÖffne den Kreatureneditor mit F2 an deinem Nest. Dort kannst du deine verfügbaren Teile anbauen.\n\nÜBERLEBEN\nNutze Linksklick zum Fressen und Trinken. Welche Nahrung deine Kreatur verträgt, hängt von ihrem Körperbau ab.\n\nDEINE SAMMLUNG\n{journal} öffnet dieses Buch. Esc schließt es wieder.",
+      "en": "OBSERVE\nOpen scan mode with {scan} and keep an animal inside the scan circle until the circle fills. Previously scanned species show their values immediately.\n\nDISCOVER\nA new species awards discovery points and can unlock one of its locked body parts. Known species do not grant another reward.\n\nCREATE\nOpen the creature editor with F2 at your nest to attach available parts.\n\nSURVIVE\nLeft-click to eat and drink. Your creature’s anatomy determines which food it can eat.\n\nYOUR COLLECTION\n{journal} opens this book. Esc closes it."
     },
     {
       "key": "JOURNAL_UNSCANNED",
@@ -8424,8 +8424,8 @@
     },
     {
       "key": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Fadenkreuz halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)",
-      "de": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)",
-      "en": "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Creature editor\nM   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Choose destination   Visit another planet\nF4   Planet lab (technical test)"
+      "de": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\nJ   Entdeckungsbuch\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Werkstatt am eigenen Nest\nM   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)",
+      "en": "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\nJ   Discovery journal\n%s   Interact / eat / drink\n%s   Bite\nF2   Workshop at your nest\nM   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Choose destination   Visit another planet\nF4   Planet lab (technical test)"
     },
     {
       "key": "GRAPHICS_CUSTOM",
@@ -9054,8 +9054,8 @@
     },
     {
       "key": "BIND_FIXED_PLAY_KEY",
-      "de": "Diese Taste ist bereits durch eine feste Spielaktion belegt (F, H, N oder P).",
-      "en": "This key is already used by a fixed game action (F, H, N or P)."
+      "de": "Diese Taste ist bereits durch eine Spielaktion belegt (B, C, F, H, N, P, V oder X).",
+      "en": "This key is already in use for gameplay (B, C, F, H, N, P, V or X)."
     },
     {
       "key": "BIND_MENU_KEY_REQUIRED",
@@ -9094,8 +9094,8 @@
     },
     {
       "key": "BIND_CONTROLS_HELP",
-      "de": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\n{journal}   Entdeckungsbuch\n{development}   Entwicklung\n%s   Interagieren / essen / trinken\n%s   Beißen\nF2   Kreatureneditor\n{world_map}   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Reiseziel wählen   Anderen Planeten besuchen\nF4   Planetenlabor (Techniktest)",
-      "en": "%s / %s / %s / %s   Move\nMouse   Look around\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\n{journal}   Discovery journal\n{development}   Development\n%s   Interact / eat / drink\n%s   Bite\nF2   Creature editor\n{world_map}   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Choose destination   Visit another planet\nF4   Planet lab (technical test)"
+      "de": "%s / %s / %s / %s   Bewegen\nMaus   Umschauen · Umschalt   Sprint\n%s   Springen / im Wasser steigen\n%s   Scanmodus · Tier im Scankreis halten\n{journal}   Entdeckungsbuch\n{development}   Entwicklung\n%s   Interagieren / essen / trinken\n%s   Beißen · X   Kraftbiss · B   Abwehr\nC   Rufen · V   Singen · F / Umschalt + F   Tief / hoch\nF2   Werkstatt am eigenen Nest\n{world_map}   Weltkarte\nEsc   Pause / zurück\nEsc → Einstellungen   Alle Einstellungen\nF11   Vollbild umschalten\n\nEsc → Sonnensystem   Planeten ansehen\nF4   Planetenlabor (Techniktest)",
+      "en": "%s / %s / %s / %s   Move\nMouse   Look around · Shift   Sprint\n%s   Jump / rise in water\n%s   Scan mode · keep the animal inside the scan circle\n{journal}   Discovery journal\n{development}   Development\n%s   Interact / eat / drink\n%s   Bite · X   Heavy bite · B   Guard\nC   Call · V   Sing · F / Shift + F   Low / high\nF2   Workshop at your nest\n{world_map}   World map\nEsc   Pause / back\nEsc → Settings   All settings\nF11   Toggle fullscreen\n\nEsc → Star system   Inspect planets\nF4   Planet lab (technical test)"
     },
     {
       "key": "GUIDE_TITLE",
@@ -15199,8 +15199,8 @@
     },
     {
       "key": "DEMO_HINT_DESIGN",
-      "de": "Öffne mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück.",
-      "en": "Press F2 to open the workshop. Change the body, colour or parts, then return to the world with your creature."
+      "de": "Öffne am eigenen Nest mit F2 die Werkstatt. Ändere Körper, Farbe oder Teile und kehre mit deiner Kreatur in die Welt zurück.",
+      "en": "Press F2 at your nest to open the workshop. Change the body, colour or parts, then return to the world with your creature."
     },
     {
       "key": "DEMO_HINT_NEST",
@@ -15224,8 +15224,8 @@
     },
     {
       "key": "DEMO_HINT_EQUIP",
-      "de": "Dein Scan hat „{part}“ freigeschaltet. Baue das Teil mit F2 in der Werkstatt ein und kehre in die Welt zurück.",
-      "en": "Your scan unlocked “{part}”. Press F2 to equip it in the workshop, then return to the world."
+      "de": "Dein Scan hat „{part}“ freigeschaltet. Baue das Teil am eigenen Nest mit F2 ein und kehre in die Welt zurück.",
+      "en": "Your scan unlocked “{part}”. Press F2 at your nest to equip it, then return to the world."
     },
     {
       "key": "DEMO_HINT_SKILL",
@@ -16529,8 +16529,8 @@
     },
     {
       "key": "INSTINCT_BOOK",
-      "de": "{track}  /  {amount} von 5",
-      "en": "{track}  /  {amount} of 5"
+      "de": "{track}  /  {amount} von {total}",
+      "en": "{track}  /  {amount} of {total}"
     },
     {
       "key": "INSTINCT_UPGRADE",
@@ -16926,6 +16926,371 @@
       "key": "ROUTE_WIN",
       "de": "Sieg",
       "en": "win"
+    },
+    {
+      "key": "EDITOR_DELETE",
+      "de": "Löschen",
+      "en": "Remove"
+    },
+    {
+      "key": "EDITOR_ERASE_HINT",
+      "de": "Auswahl entfernen · Entf oder Mittelklick · Strg + Z macht es rückgängig",
+      "en": "Remove selection · Del or middle click · Ctrl + Z to undo"
+    },
+    {
+      "key": "EDITOR_NEEDS_BOTH",
+      "de": "Zum Spielen fehlen noch ein Mund und ein Bein.",
+      "en": "Add a mouth and at least one leg to play."
+    },
+    {
+      "key": "EDITOR_NEEDS_MOUTH",
+      "de": "Deine Kreatur braucht noch einen Mund.",
+      "en": "Your creature still needs a mouth."
+    },
+    {
+      "key": "EDITOR_NEEDS_LEG",
+      "de": "Deine Kreatur braucht mindestens ein Bein.",
+      "en": "Your creature needs at least one leg."
+    },
+    {
+      "key": "AW_NEST_ONLY",
+      "de": "Zurück zum eigenen Nest · F2 öffnet dort die Werkstatt.",
+      "en": "Return to your nest and press F2 to edit your creature."
+    },
+    {
+      "key": "AW_HATCH",
+      "de": "Das erste Licht",
+      "en": "First light"
+    },
+    {
+      "key": "AW_TRIBE",
+      "de": "Ein Nest wird zum Lager",
+      "en": "From nest to camp"
+    },
+    {
+      "key": "AW_TOWNS",
+      "de": "Die ersten Städte",
+      "en": "The first towns"
+    },
+    {
+      "key": "AW_MODERN",
+      "de": "Das Zeitalter der Maschinen",
+      "en": "The machine age"
+    },
+    {
+      "key": "AW_SPACE",
+      "de": "Zu den Sternen",
+      "en": "To the stars"
+    },
+    {
+      "key": "AW_BEYOND",
+      "de": "Jenseits der Sterne",
+      "en": "Beyond the stars"
+    },
+    {
+      "key": "AW_SKIP",
+      "de": "Leertaste · Überspringen",
+      "en": "Space · Skip"
+    },
+    {
+      "key": "AW_NEW_HELP",
+      "de": "Erkunde dein Sonnensystem. Wähle eine Vorlage oder forme deine Kreatur in der Werkstatt.",
+      "en": "Explore your star system. Pick a template or design your creature in the workshop."
+    },
+    {
+      "key": "AW_DESIGN",
+      "de": "Zur Werkstatt",
+      "en": "Design creature"
+    },
+    {
+      "key": "AW_CHART",
+      "de": "Sonnensystem",
+      "en": "Star system"
+    },
+    {
+      "key": "AW_CHART_HELP",
+      "de": "Wähle einen Planeten aus, um seine Landschaft und sein Klima zu erkunden.",
+      "en": "Select a planet to inspect its landscape and climate."
+    },
+    {
+      "key": "AW_ROLL",
+      "de": "Neu würfeln",
+      "en": "Reroll"
+    },
+    {
+      "key": "AW_PLANETS",
+      "de": "Planeten",
+      "en": "planets"
+    },
+    {
+      "key": "AW_HOME",
+      "de": "  ·  Heimat",
+      "en": "  ·  Home"
+    },
+    {
+      "key": "AW_HOT",
+      "de": "warm",
+      "en": "warm"
+    },
+    {
+      "key": "AW_COLD",
+      "de": "kühl",
+      "en": "cool"
+    },
+    {
+      "key": "AW_MILD",
+      "de": "mild",
+      "en": "mild"
+    },
+    {
+      "key": "AW_WET",
+      "de": "feucht",
+      "en": "wet"
+    },
+    {
+      "key": "AW_DRY",
+      "de": "trocken",
+      "en": "dry"
+    },
+    {
+      "key": "AW_BALANCED",
+      "de": "ausgeglichen",
+      "en": "balanced"
+    },
+    {
+      "key": "AW_TYPE_0",
+      "de": "Grüne Wildnis",
+      "en": "Verdant frontier"
+    },
+    {
+      "key": "AW_TYPE_1",
+      "de": "Zerklüftetes Hochland",
+      "en": "Broken highlands"
+    },
+    {
+      "key": "AW_TYPE_2",
+      "de": "Tafelberge",
+      "en": "Mesa world"
+    },
+    {
+      "key": "AW_TYPE_3",
+      "de": "Inselwelt",
+      "en": "Archipelago"
+    },
+    {
+      "key": "AW_TYPE_4",
+      "de": "Urzeitbecken",
+      "en": "Ancient basin"
+    },
+    {
+      "key": "AW_TYPE_5",
+      "de": "Hochgebirge",
+      "en": "Alpine crown"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_NAME",
+      "de": "Weitruf",
+      "en": "Far call"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_DESCRIPTION",
+      "de": "Mit C erreichst du Tiere in bis zu 27 Metern Entfernung.",
+      "en": "Call animals up to 27 metres away with C."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_NAME",
+      "de": "Zuhörer",
+      "en": "Listener"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_DESCRIPTION",
+      "de": "Ein Tier, das deinem Ruf folgt, hört dir 6 statt 4 Sekunden zu.",
+      "en": "Animals that answer your call listen for 6 seconds instead of 4."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_RHYTHM_NAME",
+      "de": "Taktgefühl",
+      "en": "Rhythm"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_SOCIAL_RHYTHM_DESCRIPTION",
+      "de": "Du hast 50 % mehr Zeit, um die Tonfolge nachzusingen.",
+      "en": "You get 50% more time to echo each melody."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_CRUSH_NAME",
+      "de": "Brechbiss",
+      "en": "Crush"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_CRUSH_DESCRIPTION",
+      "de": "Dein Kraftbiss mit X richtet 40 % mehr Schaden an.",
+      "en": "Your heavy bite (X) deals 40% more damage."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_FRENZY_NAME",
+      "de": "Blutrausch",
+      "en": "Frenzy"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_FRENZY_DESCRIPTION",
+      "de": "Dein Kraftbiss ist nach 2,4 statt 3,2 Sekunden wieder bereit.",
+      "en": "Heavy bite recovers in 2.4 seconds instead of 3.2."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_BRACE_NAME",
+      "de": "Standfest",
+      "en": "Steadfast"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_AGGRESSION_BRACE_DESCRIPTION",
+      "de": "Deine Abwehr mit B hält 50 % länger an und fängt den ersten Biss ab.",
+      "en": "Your guard (B) lasts 50% longer and blocks the first bite."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_STRIDE_NAME",
+      "de": "Spurt",
+      "en": "Dash"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_STRIDE_DESCRIPTION",
+      "de": "Mit gedrückter Umschalttaste sprintest du 15 % schneller.",
+      "en": "Sprint 15% faster while holding Shift."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_WIND_NAME",
+      "de": "Langer Atem",
+      "en": "Windrunner"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_WIND_DESCRIPTION",
+      "de": "Beim Sprint verbrauchst du 33 % weniger Ausdauer.",
+      "en": "Sprinting costs 33% less stamina."
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_RESERVE_NAME",
+      "de": "Wasservorrat",
+      "en": "Water store"
+    },
+    {
+      "key": "SKILLS_NODE_CREATURE_EXPLORATION_RESERVE_DESCRIPTION",
+      "de": "Dein Durst steigt 25 % langsamer.",
+      "en": "You get thirsty 25% more slowly."
+    },
+    {
+      "key": "AW_UNTAMED",
+      "de": "Bestien bleiben wild. Halte Abstand.",
+      "en": "Beasts stay wild. Keep your distance."
+    },
+    {
+      "key": "AW_BEAST",
+      "de": "Bestie",
+      "en": "Beast"
+    },
+    {
+      "key": "AW_ALPHA",
+      "de": "Alpha",
+      "en": "Alpha"
+    },
+    {
+      "key": "AW_ALPHA_SONG",
+      "de": "F · Dem Alpha nachsingen",
+      "en": "F · Echo the alpha"
+    },
+    {
+      "key": "AW_SONG",
+      "de": "Melodie nachsingen",
+      "en": "Echo its song"
+    },
+    {
+      "key": "AW_LISTEN",
+      "de": "Es hört dich. Geh näher und singe mit V.",
+      "en": "It heard you. Get closer and sing with V."
+    },
+    {
+      "key": "AW_NO_REPLY",
+      "de": "Keine Antwort. Schau beim Rufen zu einem wilden Tier.",
+      "en": "No reply. Face a wild animal when calling."
+    },
+    {
+      "key": "AW_LISTEN_CLOSE",
+      "de": "Geh näher an ein ruhiges Tier heran.",
+      "en": "Get closer to a calm animal."
+    },
+    {
+      "key": "AW_BRACE",
+      "de": "Abwehr bereit",
+      "en": "Guard up"
+    },
+    {
+      "key": "AW_STOPPED",
+      "de": "Biss abgewehrt",
+      "en": "Bite blocked"
+    },
+    {
+      "key": "AW_HEAVY_NEED",
+      "de": "Kraftbiss benötigt ein nahes Ziel und 32 Ausdauer.",
+      "en": "Heavy bite needs a nearby target and 32 stamina."
+    },
+    {
+      "key": "AW_CRYSTALS",
+      "de": "Klangkristalle",
+      "en": "Chime crystals"
+    },
+    {
+      "key": "AW_MORELS",
+      "de": "Mondmorcheln",
+      "en": "Moon morels"
+    },
+    {
+      "key": "AW_RIBS",
+      "de": "Rippen des Urriesen",
+      "en": "Ancient ribs"
+    },
+    {
+      "key": "AW_ARCH",
+      "de": "Tor der Dämmerung",
+      "en": "Twilight arch"
+    },
+    {
+      "key": "AW_BLOOM",
+      "de": "Himmelsblüte",
+      "en": "Sky bloom"
+    },
+    {
+      "key": "AW_SPIRAL",
+      "de": "Windspirale",
+      "en": "Wind spiral"
+    },
+    {
+      "key": "AW_SITE",
+      "de": "{name} · Ruf mit C und lausche dem Echo.",
+      "en": "{name} · Call with C and listen for an echo."
+    },
+    {
+      "key": "AW_SITE_FOUND",
+      "de": "{name} · {n}/6 Echos auf diesem Streifzug · +30 Ausdauer",
+      "en": "{name} · {n}/6 echoes on this outing · +30 stamina"
+    },
+    {
+      "key": "AW_SITE_ALL",
+      "de": "{name} · Alle {n} Echos gefunden! 60 Sekunden Rückenwind",
+      "en": "{name} · All {n} echoes found! 60 seconds of tailwind"
+    },
+    {
+      "key": "AW_SITE_AGAIN",
+      "de": "{name} · {n}/6 Echos auf diesem Streifzug",
+      "en": "{name} · {n}/6 echoes on this outing"
+    },
+    {
+      "key": "AW_ALPHA_REPLY",
+      "de": "Dem Alpha nachsingen",
+      "en": "Echo the alpha"
+    },
+    {
+      "key": "AW_VISIT",
+      "de": "Zum ausgewählten Planeten reisen",
+      "en": "Travel to the selected planet"
     }
   ]
 }

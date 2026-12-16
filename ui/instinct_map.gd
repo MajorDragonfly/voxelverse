@@ -7,23 +7,32 @@ const Names = preload("res://ui/skills_presentation.gd")
 const Trim = preload("res://ui/design/voxel_trim.gd")
 const TINT := {"social": Color("71e4c4"), "exploration": Color("ffce70"), "aggression": Color("ff956f")}
 const TRACK_ORDER := ["social", "exploration", "aggression"]
-const ORIGIN := Vector2(0.5, 0.638)
+const ORIGIN := Vector2(0.5, 0.61)
 const POSITIONS := {
-	"social.approach": Vector2(0.345, 0.63),
-	"social.support": Vector2(0.220, 0.425),
-	"social.legacy": Vector2(0.080, 0.425),
-	"social.duet": Vector2(0.220, 0.834),
-	"social.harmony": Vector2(0.080, 0.834),
-	"aggression.hunter": Vector2(0.655, 0.63),
-	"aggression.endurance": Vector2(0.780, 0.425),
-	"aggression.legacy": Vector2(0.920, 0.425),
-	"aggression.counter": Vector2(0.780, 0.834),
-	"aggression.combo": Vector2(0.920, 0.834),
-	"exploration.scent": Vector2(0.5, 0.339),
-	"exploration.nectar": Vector2(0.349, 0.132),
-	"exploration.forager": Vector2(0.183, 0.132),
-	"exploration.trail": Vector2(0.651, 0.132),
-	"exploration.focus": Vector2(0.817, 0.132)
+	"social.approach": Vector2(0.357, 0.61),
+	"social.support": Vector2(0.214, 0.396),
+	"social.legacy": Vector2(0.071, 0.396),
+	"social.duet": Vector2(0.214, 0.824),
+	"social.harmony": Vector2(0.071, 0.824),
+	"social.farcall": Vector2(0.214, 0.61),
+	"social.listen": Vector2(0.071, 0.61),
+	"social.rhythm": Vector2(0.357, 0.824),
+	"aggression.hunter": Vector2(0.643, 0.61),
+	"aggression.endurance": Vector2(0.786, 0.396),
+	"aggression.legacy": Vector2(0.929, 0.396),
+	"aggression.counter": Vector2(0.786, 0.824),
+	"aggression.combo": Vector2(0.929, 0.824),
+	"aggression.crush": Vector2(0.786, 0.61),
+	"aggression.frenzy": Vector2(0.929, 0.61),
+	"aggression.brace": Vector2(0.643, 0.824),
+	"exploration.scent": Vector2(0.500, 0.316),
+	"exploration.reserve": Vector2(0.071, 0.107),
+	"exploration.forager": Vector2(0.214, 0.107),
+	"exploration.nectar": Vector2(0.357, 0.107),
+	"exploration.stride": Vector2(0.500, 0.107),
+	"exploration.trail": Vector2(0.643, 0.107),
+	"exploration.focus": Vector2(0.786, 0.107),
+	"exploration.wind": Vector2(0.929, 0.107),
 }
 const INK := Color("0d192a")
 const WHITE := Color("fff5d8")
