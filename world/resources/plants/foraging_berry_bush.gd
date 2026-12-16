@@ -83,15 +83,28 @@ func can_feed(actor: Node) -> bool:
 	return not Steering.ground(actor, actor.global_position).is_empty() and Steering.clear_sight(actor, self)
 
 func consume_food(actor: Node, amount: float) -> float:
+	return _consume(actor, amount, Callable())
+
+func pack_portion(actor: Node, amount: float, commit: Callable) -> bool:
+	return commit.is_valid() and amount > 0.0 and _consume(actor, amount, commit) == amount
+
+func _consume(actor: Node, amount: float, commit: Callable) -> float:
 	if not is_finite(amount) or amount <= 0.0 or not can_feed(actor):
 		return 0.0
 	var entry: Dictionary = _entry()
 	if entry.is_empty():
 		return 0.0
 	var eaten: float = minf(amount, float(entry["remaining"]))
+	# Only a whole portion can be packed. Save the plant and the nest in
+	# one snapshot before notifying ecology or changing the visible shrub.
+	if commit.is_valid() and eaten != amount: return 0.0
+	var previous: Dictionary = entry.duplicate() if commit.is_valid() else {}
 	entry["remaining"] = float(entry["remaining"]) - eaten
 	if eaten > 0.0:
 		entry["regrow_at"] = float(GameState.campaign.data["elapsed_seconds"]) + REGROW_SECONDS
+		if commit.is_valid() and not commit.call():
+			entry.merge(previous, true)
+			return 0.0
 		var ecology: Node = get_tree().get_first_node_in_group(&"campaign_surface_ecology")
 		if ecology != null: ecology.consumed_plant(global_position, eaten)
 	_sync_visual()

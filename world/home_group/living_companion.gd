@@ -6,11 +6,13 @@ const Text = preload("res://core/localization/ui_text.gd")
 const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
+	"meal": "HOME_EATING", "decline": "HOME_SATED",
 	"retreating": "LIVING_RETREAT", "recovering": "LIVING_RECOVERING", "scouting": "LIVING_SCOUTING",
 	"patrolling": "LIVING_PATROLLING", "play_approach": "WILDLIFE_PLAY_APPROACH",
 	"play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
 var individual_seed: int = 0
 var _preview: Node3D
+var _animator: Animator
 var _enemy: Node3D
 var _assist: WeakRef
 var _assist_seconds: float = 0.0
@@ -65,6 +67,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	personality = "guardian" if index == 0 else "scout"
 	var appearance := individual_coat(blueprint, personality == "guardian")
 	super.setup(owner_node, member, appearance, index)
+	_animator = get_node("AdaptiveLocomotionAnimator")
 	_preview = _visual.get_node("BlueprintCreatureVisual")
 	current_health = float(member.get("health", maximum_health))
 	_recovering = current_health <= 30.0
@@ -86,6 +89,7 @@ func _physics_process(delta: float) -> void:
 	var dt: float = get_node("/root/GameState").simulation_delta(delta)
 	if dt <= 0.0 or get_tree().paused: return
 	if not is_instance_valid(controller) or not controller.is_active():
+		_animator.stop_meal()
 		_stop_play("inactive")
 		_cancel_answer()
 		_away_time = 0.0
@@ -102,6 +106,7 @@ func _physics_process(delta: float) -> void:
 		_away_time = 0.0
 	super._physics_process(dt)
 	if not visible:
+		_animator.stop_meal()
 		_stop_play("unloaded")
 		_cancel_answer()
 		return
@@ -110,6 +115,10 @@ func _physics_process(delta: float) -> void:
 		_face(_play_session.partner(self), dt)
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
+	elif not _animator.meal_action().is_empty():
+		_face(controller.player, dt)
+	elif status_code == "scouting" and is_instance_valid(_food_source) and velocity.slide(up_direction).length_squared() < 0.25:
+		_face(_food_source, dt)
 	elif not response.is_empty() and velocity.slide(up_direction).length_squared() < 0.25:
 		_face(controller.player, dt)
 	# A live player HUD renders one compact plate. Keep a plain label for
@@ -121,8 +130,22 @@ func _physics_process(delta: float) -> void:
 		Text.text("LIVING_GUARDIAN" if personality == "guardian" else "LIVING_SCOUT"), status, roundi(current_health)]
 	_label.visible = global_position.distance_to(controller.player.global_position) < 22.0
 
+func can_accept_offer() -> bool:
+	return current_health > 0.0 and _quiet >= 0.6 and not is_instance_valid(_enemy) and _animator.meal_action().is_empty()
+
+func respond_to_offer(accepts: bool) -> void:
+	_stop_play("offer")
+	_cancel_answer()
+	_reunion_due = false
+	_food_source = null
+	_animator.show_meal("meal" if accepts else "decline", personality, controller.player)
+	if accepts:
+		_preview.play_part_action("ear_perk", 0.55)
+		audio_event.emit(&"friend")
+
 func on_nest_order(order: String) -> void:
 	# May run in the paused panel. Motion and voice start on a live tick.
+	_animator.stop_meal()
 	_cancel_answer()
 	if order == "follow":
 		_call_delay = 0.18 if personality == "guardian" else 0.66
@@ -193,6 +216,8 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_sense_party(member.order)
 	if is_instance_valid(_enemy) and (_enemy.is_dead or _enemy.is_queued_for_deletion()): _enemy = null
 	_quiet = 0.0 if is_instance_valid(_enemy) else _quiet + delta
+	if is_instance_valid(_enemy): _animator.stop_meal()
+	if not _animator.meal_action().is_empty(): return _choice(global_position, false, _animator.meal_action())
 	_social_response(delta, member.order)
 	if _recovering:
 		_stop_play("hurt")
@@ -235,7 +260,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	if personality == "scout" and member.order == "follow" and is_instance_valid(_food_source):
 		_stop_play("food")
 		if _food_notice <= 0.0 and controller.player.has_method("show_gameplay_message"):
-			controller.player.show_gameplay_message(Text.text("LIVING_FOUND_FOOD"))
+			controller.player.show_gameplay_message(Text.format_text("HOME_FOOD_FOUND", {"name": member.name}))
 			_food_notice = 20.0
 		return _choice(_food_source.global_position, true, "scouting", 2.0)
 	if _play_session == null and _play_cooldown <= 0.0 and play_available():
@@ -282,12 +307,7 @@ func _sense_party(order: String) -> void:
 		_enemy = other
 		best = distance
 	if _enemy != previous: _winding = false
-	if is_instance_valid(_enemy) or personality != "scout" or float(controller.player.get("current_hunger")) >= 65.0: return
-	for food: Node3D in get_tree().get_nodes_in_group(&"wildlife_plant_food"):
-		if not food.has_food_available() or food.global_position.distance_to(controller.player.global_position) > 7.0: continue
-		if not Steering.clear_sight(self, food): continue
-		_food_source = food
-		break
+	if not is_instance_valid(_enemy) and personality == "scout": _food_source = controller.nearest_food(self)
 
 func _player_attacked(target: Node, _damage: float) -> void:
 	if not controller.is_active() or controller.member_record(member_id).order != "follow": return
@@ -305,6 +325,7 @@ func receive_damage(damage: float) -> void:
 	controller.member_record(member_id).health = current_health
 	_recovering = current_health <= 30.0
 	_quiet = 0.0
+	_animator.stop_meal()
 	_stop_play("hurt")
 	_cancel_answer()
 	get_node("ExpressionBehavior").react("hurt")
@@ -313,6 +334,7 @@ func is_combat_target() -> bool:
 	return current_health > 0.0 and controller.is_active()
 
 func play_available() -> bool:
+	if not _animator.meal_action().is_empty(): return false
 	if not response.is_empty() or _call_delay >= 0.0: return false
 	if not is_inside_tree() or is_queued_for_deletion() or not is_physics_processing() or not visible or _recovering or current_health < 70.0: return false
 	if not controller.is_active() or is_instance_valid(_enemy) or is_instance_valid(_food_source): return false

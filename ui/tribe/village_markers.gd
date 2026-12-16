@@ -139,7 +139,9 @@ func _draw() -> void:
 		if not is_instance_valid(actor) or _camera.is_position_behind(actor.global_position): continue
 		var pos := _at(actor.global_position)
 		var hover: bool = pos.distance_to(get_local_mouse_position()) < 36.0
-		if id != courier and not hover and (id not in controller.selected or controller.selected.size() > 3 or actor == controller.player): continue
+		var animator := actor.get_node_or_null("AdaptiveLocomotionAnimator")
+		var meal: String = animator.meal_action() if animator != null else ""
+		if meal.is_empty() and id != courier and not hover and (id not in controller.selected or controller.selected.size() > 3 or actor == controller.player): continue
 		var member: Dictionary = controller.member_record(id)
 		if member.is_empty(): continue
 		var clearance: float = actor.name_height if actor != controller.player else 2.1
@@ -151,6 +153,11 @@ func _draw() -> void:
 			var current := Barter.Council.receipt(trade, plan.reverse) - int(plan.baseline) + 1
 			var caption := Text.format_text("COUNCIL_ROUTE", {"name":member.name, "current":current, "amount":plan.amount})
 			_tag(point - Vector2(0, 12 + reach), caption, member.cargo, Layout.RESOURCE_COLORS.get(member.cargo, Layout.MINT), true)
+		elif not meal.is_empty():
+			var kind := "water" if meal == "drink" else "food"
+			var name_text := Presentation.resident_title(member, actor == controller.player)
+			var caption := Text.format_text("CAMP_DRINKING" if meal == "drink" else "CAMP_EATING", {"name": name_text})
+			_tag(point - Vector2(0, 12 + reach), caption, kind, Layout.RESOURCE_COLORS.get(kind, Layout.MINT), true)
 		else:
 			var role: String = "" if actor == controller.player else actor.personality
 			_tag(point - Vector2(0, 12 + reach), member.name, Nest.role_icon(role), Nest.role_tone(role), true)

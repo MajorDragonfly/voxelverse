@@ -37,9 +37,11 @@ static func create(home: Dictionary, campaign: Dictionary, player: Dictionary, s
 	var originals: Array = [{"id": campaign["player_object_id"], "name": "Deine Kreatur", "position": player.get("surface_address", player.get("position"))}]
 	originals.append_array(home["members"])
 	for original: Dictionary in originals:
+		var satiety := 100.0 if Home.fed(original, float(campaign.get("elapsed_seconds", 0.0))) else 75.0
+		if members.is_empty(): satiety = clampf(float(player.get("hunger_ratio", 1.0)) * 100.0, 0.0, 100.0)
 		members.append({"id": original["id"], "name": original["name"], "position": original["position"].duplicate(),
 			"order": "wait", "destination": original["position"].duplicate(), "stage": "outbound", "work": 0.0,
-			"cargo": "", "hunger": clampf(float(player.get("hunger_ratio", 1.0)) * 100.0, 0.0, 100.0) if members.is_empty() else 75.0})
+			"cargo": "", "hunger": satiety})
 	var deposits: Dictionary = {}
 	for kind: String in KINDS:
 		deposits[kind] = {"id": Ids.scoped("resource", home["id"], kind), "position": sites[kind].duplicate(), "remaining": 48}

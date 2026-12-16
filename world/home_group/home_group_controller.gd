@@ -7,6 +7,7 @@ const Companion = preload("res://world/home_group/living_companion.gd")
 const GroupPanel = preload("res://ui/home_group/home_group_panel.gd")
 const Assembly = preload("res://creatures/editor/creature_assembly_blueprint_v7.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
+const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 
 var player: Node3D
 var panel: CanvasLayer
@@ -237,6 +238,91 @@ func rename_member(identity: String, proposed: String) -> Dictionary:
 		if is_instance_valid(actor): actor._label.text = chosen
 		return _result(true, "home.renamed", "")
 	return _result(false, "home.member_unavailable", "")
+
+func is_fed(member: Dictionary) -> bool:
+	return State.fed(member, float(_state.campaign.data.elapsed_seconds))
+
+func needs_berries() -> bool:
+	var group := group_state()
+	var hungry := 0
+	for member: Dictionary in group.get("members", []):
+		if not is_fed(member): hungry += 1
+	return hungry > int(group.get("portions", 0))
+
+func nearest_food(seeker: Node3D) -> Node3D:
+	# A scout can point out a shrub from a distance. Only the player can
+	# pick, and must satisfy the shrub's normal ground and sight checks.
+	var picking := seeker == player
+	var for_self: bool = not picking and player.current_hunger < 65.0
+	if not picking and not for_self and not needs_berries(): return null
+	var closest: Node3D
+	var best := 49.0
+	for food: Node3D in get_tree().get_nodes_in_group(&"wildlife_plant_food"):
+		if food.is_queued_for_deletion(): continue
+		var distance := player.global_position.distance_squared_to(food.global_position)
+		if distance > best: continue
+		if for_self:
+			if not food.has_food_available(): continue
+		elif not food.has_method("pack_portion") or food.get_food_remaining() < State.PORTION_SIZE: continue
+		if picking:
+			if not player.can_perform_action(food.required_ability) or not food.can_feed(player): continue
+		elif not Steering.clear_sight(seeker, food): continue
+		closest = food
+		best = distance
+	return closest
+
+func _can_share() -> bool:
+	return is_active() and not _transaction and _state.simulation_delta(1.0) > 0.0 and not actors.is_empty()
+
+func collect_portion() -> Dictionary:
+	if not _can_share(): return _result(false, "home.unavailable", "")
+	var count := int(group_state().get("portions", 0))
+	if count >= State.CAPACITY: return _result(false, "home.full", "")
+	var food := nearest_food(player)
+	if food == null: return _result(false, "home.no_berries", "")
+	var candidate := group_state().duplicate(true)
+	candidate.portions = count + 1
+	if not food.pack_portion(player, State.PORTION_SIZE, func() -> bool: return _commit(candidate).ok):
+		return _result(false, "home.save_failed", "")
+	var animator := player.get_node_or_null("AdaptiveLocomotionAnimator")
+	if animator != null: animator.trigger_gesture("bow", food)
+	var result := _result(true, "home.picked", "")
+	result.params = {"count": candidate.portions, "max": State.CAPACITY}
+	return result
+
+func near_nest(identity: String) -> bool:
+	var actor: Node3D = actors.get(identity)
+	return is_instance_valid(actor) and actor.is_visible_in_tree() and not actor.is_queued_for_deletion() \
+		and player.global_position.distance_to(home_position()) <= State.NEST_RADIUS \
+		and actor.global_position.distance_to(home_position()) <= State.NEST_RADIUS \
+		and actor.global_position.distance_to(player.global_position) <= State.NEST_RADIUS
+
+func offer_portion(identity: String) -> Dictionary:
+	if not _can_share(): return _result(false, "home.unavailable", "")
+	var count := int(group_state().get("portions", 0))
+	if count == 0: return _result(false, "home.no_berries", "")
+	if not near_nest(identity): return _result(false, "home.too_far", "")
+	var actor: Node3D = actors[identity]
+	if not actor.can_accept_offer() or not Steering.clear_sight(actor, player):
+		return _result(false, "home.busy", "")
+	var member := member_record(identity)
+	var accepts := not is_fed(member)
+	if accepts:
+		var candidate := group_state().duplicate(true)
+		candidate.portions = count - 1
+		for record: Dictionary in candidate.members:
+			if record.id != identity: continue
+			record.fed_until = float(_state.campaign.data.elapsed_seconds) + State.SATIETY_SECONDS
+			record.health = minf(actor.maximum_health, actor.current_health + State.PORTION_SIZE)
+		var saved := _commit(candidate)
+		if not saved.ok: return saved
+		actor.current_health = member_record(identity).health
+	actor.respond_to_offer(accepts)
+	var animator := player.get_node_or_null("AdaptiveLocomotionAnimator")
+	if animator != null: animator.trigger_gesture("greet", actor)
+	var result := _result(accepts, "home.shared" if accepts else "home.declined", "")
+	result.params = {"name": member.name}
+	return result
 
 func call_group() -> Dictionary:
 	if not is_active() or _transaction or _state.simulation_delta(1.0) <= 0.0 or _call_cooldown > 0.0:

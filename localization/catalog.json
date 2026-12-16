@@ -2141,8 +2141,8 @@
     },
     {
       "key": "HOME_SCOUT_HINT",
-      "de": "Läuft voraus und zeigt dir Nahrung, wenn du Hunger hast.",
-      "en": "Runs ahead and finds food when you are hungry."
+      "de": "Läuft voraus und zeigt dir Nahrung, wenn jemand in der Gruppe Hunger hat.",
+      "en": "Runs ahead and points out food when anyone in your group is hungry."
     },
     {
       "key": "HOME_TITLE",
@@ -2191,6 +2191,81 @@
       "key": "HOME_SUMMARY",
       "de": "Mit Umschalt + N folgen dir beide. Änderungen werden sofort gespeichert.",
       "en": "Shift + N calls both to follow you. Changes are saved immediately."
+    },
+    {
+      "key": "HOME_BERRIES",
+      "de": "Beeren {count}/{max}   ·   Mit G am Busch sammeln und hier am Nest teilen.",
+      "en": "Berries {count}/{max}   ·   Press G at a bush and share at the nest."
+    },
+    {
+      "key": "HOME_GATHER",
+      "de": "G  Beeren sammeln",
+      "en": "G  Pick berries"
+    },
+    {
+      "key": "HOME_CARRY",
+      "de": "Beeren {count}/{max} · N  Teilen",
+      "en": "Berries {count}/{max} · N  Share"
+    },
+    {
+      "key": "HOME_SHARE",
+      "de": "Teilen",
+      "en": "Share"
+    },
+    {
+      "key": "HOME_SATED",
+      "de": "Satt",
+      "en": "Full"
+    },
+    {
+      "key": "HOME_EATING",
+      "de": "Knabbert Beeren",
+      "en": "Nibbling berries"
+    },
+    {
+      "key": "HOME_OFFER_HINT",
+      "de": "Eine Portion anbieten. Satte Gefährten lehnen freundlich ab.",
+      "en": "Offer one portion. A full companion will politely decline."
+    },
+    {
+      "key": "HOME_PICKED",
+      "de": "Beeren {count}/{max} · Am Nest mit N teilen",
+      "en": "Berries {count}/{max} · Press N at the nest to share"
+    },
+    {
+      "key": "HOME_NO_BERRIES",
+      "de": "Geh zu einem Beerenbusch mit genug Früchten und drücke G.",
+      "en": "Stand by a bush with enough berries and press G."
+    },
+    {
+      "key": "HOME_FULL",
+      "de": "Beide Portionen dabei. Am Nest kannst du sie mit N teilen.",
+      "en": "You have both portions. Press N at the nest to share."
+    },
+    {
+      "key": "HOME_TOO_FAR",
+      "de": "Zum Teilen müsst ihr beide nah am Nest sein.",
+      "en": "Stay close together at the nest to share."
+    },
+    {
+      "key": "HOME_BUSY",
+      "de": "Warte auf einen ruhigen Moment mit freier Sicht.",
+      "en": "Wait for a quiet moment with a clear line of sight."
+    },
+    {
+      "key": "HOME_SHARED",
+      "de": "{name} nimmt die Beeren an.",
+      "en": "{name} accepts the berries."
+    },
+    {
+      "key": "HOME_DECLINED",
+      "de": "{name} ist noch satt. Du behältst die Beeren.",
+      "en": "{name} is still full. You keep the berries."
+    },
+    {
+      "key": "HOME_FOOD_FOUND",
+      "de": "{name} zeigt dir Nahrung. Mit G kannst du Beeren sammeln.",
+      "en": "{name} has spotted food. Press G to pick berries."
     },
     {
       "key": "HOME_ALL",
@@ -3571,6 +3646,41 @@
       "key": "CAMP_FIRST_HARVEST",
       "de": "Erste Ernte · Noch {count} aus dem Beet holen",
       "en": "First harvest · Gather {count} more from the garden"
+    },
+    {
+      "key": "CAMP_DRINKING",
+      "de": "{name} trinkt",
+      "en": "{name} is drinking"
+    },
+    {
+      "key": "CAMP_EATING",
+      "de": "{name} isst",
+      "en": "{name} is eating"
+    },
+    {
+      "key": "CAMP_VILLAGER",
+      "de": "Dorfbewohner {number}",
+      "en": "Villager {number}"
+    },
+    {
+      "key": "CAMP_WAITING",
+      "de": "{name} wartet auf einen Auftrag",
+      "en": "{name} is waiting for a task"
+    },
+    {
+      "key": "CAMP_NEED_FOOD",
+      "de": "{name} hat Hunger",
+      "en": "{name} is hungry"
+    },
+    {
+      "key": "CAMP_NEED_WATER",
+      "de": "{name} hat Durst",
+      "en": "{name} is thirsty"
+    },
+    {
+      "key": "CAMP_PICK_RESIDENT",
+      "de": "Auswählen",
+      "en": "Select"
     },
     {
       "key": "CAMP_SUPPLY",

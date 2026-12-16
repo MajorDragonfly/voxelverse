@@ -2,6 +2,7 @@ extends Node
 class_name AdaptiveLocomotionAnimator
 const LimbRig = preload("res://creatures/runtime/creature_limb_rig.gd")
 const Gait = preload("res://creatures/runtime/creature_gait_profile.gd")
+const MealGesture = preload("res://creatures/runtime/meal_gesture.gd")
 
 @export_category("Adaptive Gait")
 @export_range(0.0, 55.0, 0.5) var stride_degrees: float = 27.0
@@ -46,6 +47,20 @@ var _push := 0.0
 var _compression := 0.0
 var _descent := 0.0
 var _step_trail: MultiMeshInstance3D
+var _meal: MealGesture
+
+func show_meal(action: String, role: String, giver: Node3D = null, food := "food") -> void:
+	if _meal == null: _meal = MealGesture.new()
+	_meal.start(_player, action, role, giver, food)
+
+func meal_action() -> String:
+	return "" if _meal == null else _meal.kind
+
+func stop_meal() -> void:
+	if _meal != null: _meal.cancel()
+
+func _meal_delta(delta: float) -> float:
+	return get_node("/root/GameState").simulation_delta(delta)
 
 
 func _ready() -> void:
@@ -86,9 +101,12 @@ func _physics_process(delta: float) -> void:
 	_phase = fmod(_phase + delta * cadence, TAU)
 	_idle_time += delta
 
+	if _meal != null: _meal.unpose(_preview)
 	_animate_body(delta)
 	_animate_spine()
 	_animate_non_leg_parts()
+	if _meal != null and not _meal.kind.is_empty():
+		_meal.apply(_player, _preview, _part_roots, _meal_delta(delta), _movement_blend)
 	_animate_adaptive_legs()
 	_solve_ground_contact(delta)
 	_animate_camera(delta)
@@ -133,6 +151,9 @@ func _validate_or_rebind() -> bool:
 
 
 func _clear_binding() -> void:
+	if _meal != null:
+		_meal.unpose(_preview)
+		_meal.cancel()
 	_preview = null
 	_body_root = null
 	_body_slices.clear()

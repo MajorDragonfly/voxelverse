@@ -1283,7 +1283,7 @@ msgid "HOME_GUARD_HINT"
 msgstr "Stays at your side and protects you from danger."
 
 msgid "HOME_SCOUT_HINT"
-msgstr "Runs ahead and finds food when you are hungry."
+msgstr "Runs ahead and points out food when anyone in your group is hungry."
 
 msgid "HOME_TITLE"
 msgstr "HOME & GROUP"
@@ -1313,6 +1313,51 @@ msgstr "Establish a nest group with two companions of your species on clear, dry
 
 msgid "HOME_SUMMARY"
 msgstr "Shift + N calls both to follow you. Changes are saved immediately."
+
+msgid "HOME_BERRIES"
+msgstr "Berries {count}/{max}   ·   Press G at a bush and share at the nest."
+
+msgid "HOME_GATHER"
+msgstr "G  Pick berries"
+
+msgid "HOME_CARRY"
+msgstr "Berries {count}/{max} · N  Share"
+
+msgid "HOME_SHARE"
+msgstr "Share"
+
+msgid "HOME_SATED"
+msgstr "Full"
+
+msgid "HOME_EATING"
+msgstr "Nibbling berries"
+
+msgid "HOME_OFFER_HINT"
+msgstr "Offer one portion. A full companion will politely decline."
+
+msgid "HOME_PICKED"
+msgstr "Berries {count}/{max} · Press N at the nest to share"
+
+msgid "HOME_NO_BERRIES"
+msgstr "Stand by a bush with enough berries and press G."
+
+msgid "HOME_FULL"
+msgstr "You have both portions. Press N at the nest to share."
+
+msgid "HOME_TOO_FAR"
+msgstr "Stay close together at the nest to share."
+
+msgid "HOME_BUSY"
+msgstr "Wait for a quiet moment with a clear line of sight."
+
+msgid "HOME_SHARED"
+msgstr "{name} accepts the berries."
+
+msgid "HOME_DECLINED"
+msgstr "{name} is still full. You keep the berries."
+
+msgid "HOME_FOOD_FOUND"
+msgstr "{name} has spotted food. Press G to pick berries."
 
 msgid "HOME_ALL"
 msgstr "All companions"
@@ -2141,6 +2186,27 @@ msgstr "Tool · 3 wood / 2 flint"
 
 msgid "CAMP_FIRST_HARVEST"
 msgstr "First harvest · Gather {count} more from the garden"
+
+msgid "CAMP_DRINKING"
+msgstr "{name} is drinking"
+
+msgid "CAMP_EATING"
+msgstr "{name} is eating"
+
+msgid "CAMP_VILLAGER"
+msgstr "Villager {number}"
+
+msgid "CAMP_WAITING"
+msgstr "{name} is waiting for a task"
+
+msgid "CAMP_NEED_FOOD"
+msgstr "{name} is hungry"
+
+msgid "CAMP_NEED_WATER"
+msgstr "{name} is thirsty"
+
+msgid "CAMP_PICK_RESIDENT"
+msgstr "Select"
 
 msgid "CAMP_SUPPLY"
 msgstr "Supplies · {time}/180 s · Fed {fed}/{count} · Drank {drunk}/{count}"
