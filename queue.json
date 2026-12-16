@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 691,
+  "revision": 692,
   "paused": false,
-  "intake_since_utc": "2026-12-16T14:39:45.161Z",
+  "intake_since_utc": "2026-12-16T15:10:45.036Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -10332,14 +10332,14 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-1797433845036-wgoblm8z",
     "last_handoff_at": "2026-12-16T14:40:26.271Z",
-    "updated_at": "2026-12-16T14:40:26.271Z",
+    "updated_at": "2026-12-16T15:10:45.036Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-16T14:39:45.161Z",
+      "started": "2026-12-16T15:10:45.036Z",
       "eligible": 0,
       "received": 0
     },
@@ -10357,7 +10357,7 @@
       "tree": "205cb19eae76e6c7000d7a701946b1640751149d"
     }
   },
-  "updated_at": "2026-12-16T14:40:26.271Z",
+  "updated_at": "2026-12-16T15:10:45.036Z",
   "current_milestone": {
     "id": "EARLY-WATERING-HOLE",
     "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
