@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 684,
+  "revision": 685,
   "paused": false,
   "intake_since_utc": "2026-12-16T07:55:50.376Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/nestgefaehrten-20261216",
       "basis_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
-      "head_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
-      "pr": null,
-      "checkpoint": "Freiwilliges Fangspiel mit befreundetem Tier, Rollenwechsel und Reaktionen beider Figuren. Der Lagerplan führt vom Zelt oder der Hütte über vier Schlafplätze bis zur Versorgung. Die freien Bauwerkzeuge ruhen im Spiel, bestehende Entwürfe bleiben erhalten. Eigene Hausformen, Eintritt in die Antike und Epochenziele sind in #345 integriert.",
+      "head_sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+      "pr": 346,
+      "checkpoint": "Koru und Lumi benennen, rufen und am Nest wiedersehen. Namen und Rollen gelangen mit dem Spieler ins Dorf. Echte Fundstellen für Feuerstein und Ernte bis zum Nachwachsen im Versorgungsauftrag. Sichtvergleich und lokale Tests bestanden.",
       "blocker": null,
-      "updated_at": "2026-12-16T07:56:14.292Z",
+      "updated_at": "2026-12-16T08:35:13.182Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,12 +48,8 @@
       "milestone": "Kreaturenphase und früher Stamm",
       "stage_goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/pull/345",
-        "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125"
+        "https://github.com/MajorDragonfly/voxelverse/pull/346",
+        "https://github.com/MajorDragonfly/voxelverse/pull/346/checks"
       ],
       "stages": [
         {
@@ -2094,7 +2090,7 @@
           ]
         }
       ],
-      "next_step": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #346 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
       "stage_test_case": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele.",
       "stage_testcase": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele.",
       "common_integration": {
@@ -8115,10 +8111,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "059139455155db92dc64e2eae5110f99e1e13cc2",
+      "tree_sha": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
       "main_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
-      "candidate_tree": null,
-      "pr_url": null,
+      "candidate_tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/346",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9646,7 +9642,7 @@
           }
         ]
       },
-      "worker_handoff": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #346 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -9909,9 +9905,15 @@
         "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele.",
         "basis_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
         "started_at": "2026-12-16T07:56:14.292Z",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "branch": "feature/nestgefaehrten-20261216",
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7761690991"
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7761690991",
+        "head_sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+        "tree_sha": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+        "pr": 346,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/346",
+        "checks": "https://github.com/MajorDragonfly/voxelverse/pull/346/checks",
+        "updated_at": "2026-12-16T08:35:13.182Z"
       }
     }
   ],
@@ -9963,11 +9965,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "nest-crew-1797407743323",
-    "last_handoff_at": "2026-12-16T07:56:14.292Z",
-    "updated_at": "2026-12-16T07:56:14.292Z",
+    "last_handoff_at": "2026-12-16T08:35:13.182Z",
+    "updated_at": "2026-12-16T08:35:13.182Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9977,20 +9979,20 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-16T07:56:14.292Z",
+      "at": "2026-12-16T08:35:13.182Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "EARLY-NEST-COMPANIONS",
-      "next_step": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #346 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
       "main": "fc6c846c2c17c0442f814b74f043429c553db70f",
-      "active_pr": null,
+      "active_pr": 346,
       "branch": "feature/nestgefaehrten-20261216",
-      "head_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+      "head_sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
       "last_merged_pr": 345,
-      "tree": "059139455155db92dc64e2eae5110f99e1e13cc2"
+      "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272"
     }
   },
-  "updated_at": "2026-12-16T07:56:14.292Z",
+  "updated_at": "2026-12-16T08:35:13.182Z",
   "current_milestone": {
     "id": "EARLY-NEST-COMPANIONS",
     "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
