@@ -74,6 +74,9 @@ func _draw() -> void:
 		var answering: bool = not actor.response.is_empty()
 		var detail := Text.text("HOME_GUARD" if guard else "HOME_SCOUT") + " · %d %%" % percent if hover else ""
 		if answering: detail = Text.text("HOME_REUNION" if actor.response == "reunion" else "HOME_RESPONSE")
+		if actor.status_code in ["meal", "decline", "scouting"]:
+			detail = Text.text(actor.ACTIVITY_KEYS[actor.status_code])
+			answering = true
 		var width := minf(246.0, maxf(font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + pixels + 28, font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 22))
 		var height := (pixels + 14.0) + (0.0 if detail.is_empty() else pixels + 5.0)
 		var rect := _placement(center, Vector2(ceilf(width), height))

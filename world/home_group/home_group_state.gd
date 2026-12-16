@@ -7,8 +7,15 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const SCHEMA: int = 2
 const MEMBER_COUNT: int = 2
+const CAPACITY := 2
+const PORTION_SIZE := 15.0
+const SATIETY_SECONDS := 120.0
+const NEST_RADIUS := 6.0
 const FIRST_NAMES := ["Koru", "Lumi"]
 const ORDERS: Array[String] = ["follow", "wait", "home"]
+
+static func fed(member: Dictionary, elapsed: float) -> bool:
+	return float(member.get("fed_until", 0.0)) > elapsed
 
 static func create(body_id: String, species_id: String, position: Vector3) -> Dictionary:
 	var group_id: String = Ids.scoped("group", body_id, species_id + ":home")
@@ -98,6 +105,9 @@ static func validation_code(value: Variant, body_id: String, species_id: String)
 	if value.get("id") != Ids.scoped("group", body_id, species_id + ":home") or not place_valid(value.get("anchor"), mode, body_id):
 		return "home.invalid_anchor"
 	var members: Variant = value.get("members")
+	var count: Variant = value.get("portions", 0)
+	if not (count is int or count is float) or not is_finite(count) or count < 0 or count > CAPACITY or count != floorf(count):
+		return "home.invalid_record"
 	if not members is Array or members.size() != MEMBER_COUNT:
 		return "home.invalid_members"
 	var ids: Array[String] = []
@@ -111,6 +121,9 @@ static func validation_code(value: Variant, body_id: String, species_id: String)
 		if not member.get("name") is String or member["name"].is_empty() or member["name"].length() > 32 or not place_valid(member.get("position"), mode, body_id):
 			return "home.invalid_member_place"
 		if member.has("health") and (not (member.health is float or member.health is int) or not is_finite(float(member.health)) or float(member.health) < 0.0 or float(member.health) > 100.0):
+			return "home.invalid_member_record"
+		var until: Variant = member.get("fed_until", 0.0)
+		if not (until is int or until is float) or not is_finite(until) or until < 0.0 or until > 1.0e12:
 			return "home.invalid_member_record"
 		ids.append(expected)
 	return ""

@@ -189,6 +189,16 @@ static func power_meter(power: Dictionary) -> String:
 		"used": Text.number(power.consumed, 1),
 	})
 
+static func resident_title(member: Dictionary, player: bool) -> String:
+	# Only adapt generated names. Koru and Lumi may have been given a
+	# literal translation key or the same name as a later villager.
+	var label: String = member.name
+	if player and label == "Deine Kreatur": return Text.text("Deine Kreatur")
+	if str(member.id).begins_with("resident_") and label.begins_with("Dorfbewohner "):
+		var number := label.trim_prefix("Dorfbewohner ")
+		if number.is_valid_int(): return Text.format_text("CAMP_VILLAGER", {"number": number})
+	return label
+
 static func order_title(identity: String) -> String:
 	return Text.text(ORDERS.get(identity, "TRIBE_COMMAND"))
 

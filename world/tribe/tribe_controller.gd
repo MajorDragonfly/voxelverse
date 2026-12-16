@@ -439,6 +439,9 @@ func _deactivate() -> void:
 		_transaction = false
 	Engine.time_scale = _previous_time_scale
 	neighbors.clear_runtime()
+	if is_instance_valid(player):
+		var animator := player.get_node_or_null("AdaptiveLocomotionAnimator")
+		if animator != null: animator.stop_meal()
 	for actor: Node in actors.values():
 		if is_instance_valid(actor) and actor != player:
 			Space.untrack(actor)
@@ -1345,6 +1348,12 @@ func _apply_work_effects(member: Dictionary, effects: Array) -> void:
 				_routes.clear()
 				_goals.clear()
 				status = "Ausbau fertig · Bewohner mit Beruf setzen ihre Zuständigkeit fort."
+			if effect.kind in ["meal", "drink"]:
+				var resident: Node = actors.get(effect.data.member_id)
+				if is_instance_valid(resident):
+					var animator := resident.get_node_or_null("AdaptiveLocomotionAnimator")
+					var role: String = "" if resident == player else resident.personality
+					if animator != null: animator.show_meal(effect.kind, role, null, effect.data.get("resource", "water"))
 			community_event.emit(StringName(effect.kind), effect.data)
 	if changed: _changed()
 

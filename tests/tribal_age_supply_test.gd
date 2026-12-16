@@ -20,6 +20,7 @@ func _run() -> void:
 	tribe = scene.get_node("Nest/Tribe")
 	await _frames(25)
 	_expect(home.establish_home()["ok"], "Supply fixture could not establish home.")
+	home.group_state().members[0].fed_until = float(state.campaign.data.elapsed_seconds) + 120.0
 	await _frames(20)
 	await _click(tribe.panel.entry)
 	await _click(tribe.panel.confirm)
@@ -32,6 +33,7 @@ func _run() -> void:
 	# A completed schema-1 village: 15 wood/8 stone spent on tool and huts;
 	# 37 meals used, 11 food left. No renewable food or replacement residents.
 	var data: Dictionary = tribe.village()
+	_expect(data.members[1].hunger > 98.0 and data.members[2].hunger <= 75.0 and data.meals == 0 and data.stock.food == 0, "Nest satiety did not follow just its recipient into the tribe")
 	data["tools"] = 1
 	data["huts"] = 2
 	data["stock"] = {"wood": 4, "stone": 1, "food": 11}
@@ -117,9 +119,13 @@ func _run() -> void:
 	_expect(saves.load_now(), "Meal detour did not load.")
 	_expect(tribe.member_record(worker_id)["stage"] == "meal" and int(tribe.village()["meals"]) == saved_meals, "Load ate food prematurely or lost meal detour.")
 	await _frames(1)
+	await _until(func() -> bool: return tribe.actors.has(worker_id), 120)
+	var animator: Node = tribe.actors[worker_id].get_node("AdaptiveLocomotionAnimator")
+	_expect(animator.meal_action().is_empty(), "Save reload played a phantom meal")
 	await _capture("09_meal")
 	await _until(func() -> bool: return int(tribe.village()["meals"]) > saved_meals, 350)
 	_expect(float(tribe.member_record(worker_id)["hunger"]) > 60 and tribe.member_record(worker_id)["order"] == "stone", "Worker did not eat and retain the stone order.")
+	_expect(animator.meal_action() == "meal", "No visible bite for the actual worker after delivery")
 	await _until(func() -> bool: return tribe.member_record(worker_id)["cargo"] == "stone" and int(tribe.village()["stock"]["food"]) == Model.FOOD_TARGET, 1100)
 	_expect(tribe.member_record(worker_id)["cargo"] == "stone", "Fed worker did not return to harvesting stone.")
 	_expect(int(tribe.village()["stock"]["food"]) == Model.FOOD_TARGET, "Supply did not automatically replace the eaten meal.")

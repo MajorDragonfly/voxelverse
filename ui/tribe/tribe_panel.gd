@@ -111,6 +111,9 @@ var _release_animal: Button
 var _change_site: Button
 var _camp_plan: VBoxContainer
 var _camp_beds: Label
+var _camp_need: Button
+var _waiting_id := ""
+var _pressed_id := ""
 var _camp_choices := {}
 var _camp_kind := "hut"
 var _camp_supply := "garden"
@@ -609,6 +612,51 @@ func _build_camp_plan() -> void:
 			controller.request_panel_order("provision")
 	)
 	_camp_plan.add_child(_camp_provision)
+	_camp_need = Style.button("")
+	_camp_need.name = "CampSelectHungry"
+	_camp_need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_camp_need.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_camp_need.hide()
+	_camp_need.button_down.connect(func() -> void: _pressed_id = _waiting_id)
+	_camp_need.pressed.connect(_select_waiting)
+	_camp_plan.add_child(_camp_need)
+
+func _select_waiting() -> void:
+	var shown := _pressed_id
+	_pressed_id = ""
+	_refresh_camp_plan(controller.village())
+	if shown != _waiting_id or not _camp_need.is_visible_in_tree() or _camp_need.disabled: return
+	controller.select_member(shown)
+	_camp_provision.grab_focus()
+
+func _refresh_waiting(data: Dictionary) -> void:
+	# A wait order never sends anyone away. Let the player choose whom to
+	# put on provisions, including residents who joined after the last order.
+	_waiting_id = ""
+	var waiting: Dictionary = {}
+	var key := "CAMP_WAITING"
+	if _camp_provision.visible:
+		for member: Dictionary in data.members:
+			if member.order != "wait" or member.cargo != "" or member.stage != "outbound": continue
+			if minf(member.hydration, member.hunger) < Economy.CARE_THRESHOLD:
+				key = "CAMP_NEED_WATER" if member.hydration < Economy.CARE_THRESHOLD else "CAMP_NEED_FOOD"
+				waiting = member
+				break
+			if waiting.is_empty() and str(member.id).begins_with("resident_") and member.profession == "none" and member.paused_order == "":
+				waiting = member
+	_camp_need.visible = not waiting.is_empty()
+	if waiting.is_empty(): return
+	_waiting_id = waiting.id
+	var who := Presentation.resident_title(waiting, controller.actors.get(waiting.id) == controller.player)
+	var chosen: bool = controller.selected.size() == 1 and _waiting_id in controller.selected
+	var label := Text.format_text(key, {"name": who})
+	if not chosen: label += "  ·  " + Text.text("CAMP_PICK_RESIDENT")
+	_camp_need.text = label
+	_camp_need.disabled = chosen or controller.gathering_pending or get_tree().paused
+	var icon := "water" if key == "CAMP_NEED_WATER" else "food" if key == "CAMP_NEED_FOOD" else "workers"
+	if _camp_need.get_meta("need", "") != icon:
+		_camp_need.set_meta("need", icon)
+		Symbols.apply(_camp_need, icon, 18)
 
 func _request_camp_step() -> void:
 	var shown := _camp_order if _camp_pressed.is_empty() else _camp_pressed
@@ -627,6 +675,7 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	_camp_provision.disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	_camp_provision.text = Presentation.order_title("provision")
 	_camp_provision.tooltip_text = Text.text("EPOCH_HELP_SUPPLY")
+	_refresh_waiting(data)
 	var choice := _camp_kind if building else _camp_supply
 	var step := Housing.camp_order(data, choice, Model.order_costs(data))
 	var captions := {"tent": Text.text("CAMP_TENT"), "hut": Text.text("CAMP_HUT")}

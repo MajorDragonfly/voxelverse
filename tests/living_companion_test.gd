@@ -10,6 +10,7 @@ func _run() -> void:
 		_expect(saves.load_now(), "Fresh process failed to load companion health")
 		var group: Dictionary = state.get_current_body_record().home_group
 		_expect(group.members[0].health == 20.0 and group.members[0].order == "wait", "Restart lost health/order")
+		_expect(group.get("portions") == 1 and Model.fed(group.members[0], float(state.campaign.data.elapsed_seconds)) and not Model.fed(group.members[1], float(state.campaign.data.elapsed_seconds)), "Fresh process lost the remaining portion or switched recipients")
 		_finish()
 		return
 	state.start_world_with_seed(15838)
@@ -69,6 +70,7 @@ func _run() -> void:
 	_expect(b.status_code == "scouting" and is_instance_valid(b._food_source), "Curious companion ignored nearby real food")
 	_expect(player.current_hunger == 40.0, "Scouting manufactured food")
 	player.current_hunger = 100.0
+	await _shared_meal(a, b, food)
 	food.queue_free()
 	await _frames(3)
 	a.receive_damage(80.0)
@@ -110,6 +112,65 @@ func _run() -> void:
 	_expect(a._clock == old_clock and a.current_health == old_health, "Companions kept simulating after runtime shutdown began")
 	await _cleanup()
 	_finish()
+
+func _shared_meal(a: Node, b: Node, food: Node3D) -> void:
+	await _ticks(24)
+	_expect(b._food_source == food and home.needs_berries(), "Scout ignored a hungry companion while the player was full")
+	_expect(not home.collect_portion().ok and food.get_food_remaining() == 30.0, "Harvested from a distance")
+	player.position.z = -1.85
+	await _ticks(4)
+	var path: String = saves.save_path
+	saves.save_path = "user://missing_parent/food.json"
+	_expect(home.collect_portion().code == "home.save_failed" and food.get_food_remaining() == 30.0 and food._entry().regrow_at == 0.0, "Failed write depleted a shrub or started regrowth")
+	saves.save_path = path
+	state.set_simulation_speed(0.0)
+	_key(KEY_G)
+	state.set_simulation_speed(1.0)
+	_expect(food.get_food_remaining() == 30.0, "Time stop allowed harvest")
+	_key(KEY_G)
+	_expect(food.get_food_remaining() == 15.0 and home.group_state().get("portions") == 1 and player.current_hunger == 100.0, "G did not move one portion into the group stock")
+	_key(KEY_G)
+	_expect(home.collect_portion().code == "home.full" and food.get_food_remaining() == 0.0 and food.is_depleted, "Full bag or depleted bush yielded a third helping")
+	player.position = Vector3(8, 100.05, 0)
+	_expect(home.offer_portion(a.member_id).code == "home.too_far", "Shared away from the nest")
+	player.position.x = 0.0
+	_expect(home.issue_order("wait").ok, "Could not wait for a meal")
+	a.receive_damage(10.0)
+	await _ticks(46)
+	saves.save_path = "user://missing_parent/food.json"
+	_expect(home.offer_portion(a.member_id).code == "home.save_failed" and a.current_health == 90.0 and home.group_state().get("portions") == 2, "Uncommitted portion had an effect")
+	saves.save_path = path
+	_key(KEY_N)
+	await _frames(3)
+	var button: Button = home.panel.find_child("OfferMember", true, false)
+	_expect(paused and not home.offer_portion(a.member_id).ok and is_instance_valid(button) and not button.disabled, "Modal or disabled meal action invalid")
+	if is_instance_valid(button):
+		var scroll: ScrollContainer = home.panel._surface.get_node("Centre/Panel/Stack/Scroll")
+		scroll.ensure_control_visible(button)
+		await _frames(3)
+		await _click(button)
+	await _ticks(12)
+	var meal: Node = a.get_node("AdaptiveLocomotionAnimator")
+	var member: Dictionary = home.member_record(a.member_id)
+	_expect(not paused and meal.meal_action() == "meal" and a.has_node("MealVoxels") and a.get_node("MealVoxels").visible, "Choice did not start a visible meal on the recipient")
+	_expect(home.is_fed(member) and not home.is_fed(home.member_record(b.member_id)) and member.order == "wait" and a.current_health == 100.0 and home.group_state().get("portions") == 1, "Meal changed the wrong resident, health, order or stock")
+	if not member.has("fed_until"): return
+	_expect(not Model.fed(member, member.fed_until) and not home.offer_portion(a.member_id).ok, "Satiety never ends or was bypassed")
+	state.set_simulation_speed(0.0)
+	var stamp: float = meal._meal.elapsed
+	await _ticks(10)
+	_expect(meal._meal.elapsed == stamp, "Frozen meal kept playing")
+	state.set_simulation_speed(1.0)
+	await _ticks(155)
+	var unchanged: Dictionary = home.group_state().duplicate(true)
+	_expect(home.offer_portion(a.member_id).code == "home.declined" and home.group_state() == unchanged and meal.meal_action() == "decline", "Sated companion consumed a second portion")
+	unchanged.portions = 1.5
+	_expect(Model.validation_code(unchanged, unchanged.body_id, unchanged.species_id) == "home.invalid_record", "Fractional meal accepted")
+	unchanged.portions = 1
+	unchanged.members[0].fed_until = NAN
+	_expect(Model.validation_code(unchanged, unchanged.body_id, unchanged.species_id) == "home.invalid_member_record", "Invalid meal timestamp accepted")
+	await _ticks(78)
+	_expect(meal.meal_action().is_empty() and not a.get_node("MealVoxels").visible, "Resource prop outlived the exchange")
 
 func _ticks(count: int) -> void:
 	for tick in count: await physics_frame

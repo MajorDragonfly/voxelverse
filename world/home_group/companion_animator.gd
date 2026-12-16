@@ -28,6 +28,10 @@ func _physics_process(delta: float) -> void:
 	var dt: float = get_node("/root/GameState").simulation_delta(delta)
 	if dt > 0.0: super._physics_process(dt)
 
+func _meal_delta(delta: float) -> float:
+	# The companion already passed simulation time to the base animator.
+	return delta
+
 func _animate_body(delta: float) -> void:
 	# Remove the previous additive offset before the gait interpolates.
 	_preview.position.y -= _lift

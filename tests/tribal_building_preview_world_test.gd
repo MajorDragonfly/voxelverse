@@ -75,7 +75,13 @@ func _run() -> void:
 	plan.grown = 1
 	panel._refresh_camp_plan(plan)
 	_expect("180" in panel._camp_beds.text, "Camp did not return to measured supply")
+	plan.members[1].order = "wait"
+	plan.members[1].hydration = 22.0
+	var waiting: Dictionary = plan.duplicate(true)
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_need.visible and panel._waiting_id == plan.members[1].id and plan.members[1].name in panel._camp_need.text and plan == waiting, "Thirsty waiting resident was not identified without issuing orders")
 	panel._refresh_camp_plan(data)
+	_expect(not panel._camp_need.visible, "Stale resident hint after switching villages")
 	_expect(not panel._camp_provision.visible, "Automatic provisioning shown before the village was ready")
 	plan.project = {"kind": "garden"}
 	_expect(housing.camp_order(plan, "tent", recipes).is_empty(), "Guide replaced an active project")

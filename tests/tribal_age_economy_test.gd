@@ -153,6 +153,7 @@ func _run() -> void:
 	await _until(func(): return tribe._active and not tribe.navigation.pending, 1200)
 	await _until(func() -> bool: return int(tribe.village()["economy"]["drinks"]) > drinks, 500)
 	_expect(tribe.member_record(worker)["order"] == "wood" and float(tribe.member_record(worker)["hydration"]) > 60, "Drink did not return worker to prior job.")
+	_expect(tribe.actors[worker].get_node("AdaptiveLocomotionAnimator").meal_action() == "drink", "Drinking did not reach the right resident")
 	# More materials, visibly collected at their distinct reachable stations.
 	tribe.select_member(ids[1])
 	_expect(tribe.assign_profession("mason"), "Mason assignment failed.")

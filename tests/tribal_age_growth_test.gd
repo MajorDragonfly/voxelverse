@@ -131,6 +131,20 @@ func _run() -> void:
 	print("M6 growth: population ", tribe.actors.size())
 	# The new resident is selected through its real card and assigned a saved job.
 	if tribe.actors.size() == 4:
+		var newcomer: Dictionary = tribe.village().members[3]
+		tribe.panel.open_construction()
+		await _frames(3)
+		var offer: Button = tribe.panel._camp_need
+		_expect(offer.is_visible_in_tree() and tribe.panel._waiting_id == newcomer.id, "Fourth resident did not appear in the camp plan")
+		if offer.is_visible_in_tree():
+			offer.grab_focus()
+			await _frames(3)
+			_key(KEY_ENTER)
+			await _frames(3)
+			_expect(tribe.selected == [newcomer.id] and newcomer.order == "wait", "Selecting a newcomer must not silently issue a job")
+		tribe.select_all()
+		tribe.panel._tabs.current_tab = tribe.panel._tabs.get_tab_idx_from_control(tribe.panel._orders_page)
+		await _frames(3)
 		await _click(tribe.panel._residents.get_child(3))
 		_expect(tribe.selected == [tribe.village()["members"][3]["id"]], "New resident card does not select its actor.")
 		_expect(tribe.assign_profession("provider"), "New resident cannot receive a profession.")

@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
+const Group = preload("res://world/home_group/home_group_state.gd")
 const Presentation = preload("res://ui/home_group/home_group_presentation.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
@@ -18,6 +19,7 @@ var _surface: Control
 var _list: VBoxContainer
 var _message: Label
 var _summary: Label
+var _food: Label
 var _hud: Label
 var _establish: Button
 var _close: Button
@@ -38,6 +40,13 @@ func _ready() -> void:
 	_layout()
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_G or event.physical_keycode == KEY_G):
+		if event.ctrl_pressed or event.alt_pressed or event.shift_pressed or event.meta_pressed: return
+		if not controller.is_active() or controller.actors.is_empty() or not Layout.gameplay_entries_visible(self, controller.player): return
+		controller.player.show_gameplay_message(Presentation.result_text(controller.collect_portion()), 2.4)
+		refresh_status()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_N or event.physical_keycode == KEY_N):
 		if event.ctrl_pressed or event.alt_pressed or event.meta_pressed or get_tree().paused: return
 		if event.shift_pressed and controller.can_use_panel() and Layout.gameplay_entries_visible(self, controller.player):
@@ -168,6 +177,10 @@ func _build() -> void:
 	_establish.name = "EstablishHome"
 	_establish.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_overview.add_child(_establish)
+	_food = _label("", 16)
+	_food.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_food.add_theme_color_override("font_color", Design.SOCIAL)
+	_overview.add_child(_food)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 8)
 	_overview.add_child(_list)
@@ -265,8 +278,13 @@ func _layout() -> void:
 	_surface.size = size
 	var panel: Control = _surface.get_node("Centre/Panel")
 	panel.custom_minimum_size.x = maxf(280, minf(730 * _font_scale, size.x - 40))
+	for row in _list.get_children():
+		if row is GridContainer:
+			# Large text in a narrow window needs a second row, never a
+			# single orphaned letter on a long translated command.
+			row.columns = 2 if row.get_child_count() == 4 and panel.custom_minimum_size.x < 665 * _font_scale else row.get_child_count()
 	var scroll: Control = panel.get_node("Stack/Scroll")
-	var height := 520 if _editing_id.is_empty() else 300
+	var height := 548 if _editing_id.is_empty() else 300
 	scroll.custom_minimum_size.y = minf(height * _font_scale, maxf(100, size.y - 100 - 42 * _font_scale))
 	_place_status()
 
@@ -322,18 +340,40 @@ func _add_order_row(member: Dictionary, guard := false) -> void:
 		Trim.button(edit, "ink")
 		edit.pressed.connect(_edit_name.bind(identity, edit))
 		header.add_child(edit)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	var row := GridContainer.new()
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
 	_list.add_child(row)
 	for order in ["follow", "wait", "home"]:
 		var text: String = Presentation.ORDER_KEYS[order]
 		var button := _button(text, func() -> void: _result(controller.issue_order(order, identity)))
+		button.autowrap_mode = TextServer.AUTOWRAP_OFF
 		if not identity.is_empty() and member.order == order:
 			Trim.button(button, "jade")
 			Symbols.apply(button, "check", 20)
 		button.name = order.capitalize() + ("All" if identity.is_empty() else "Member")
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(button)
+	if identity.is_empty(): return
+	var fed: bool = controller.is_fed(member)
+	var offer := _button("HOME_SATED" if fed else "HOME_SHARE", _offer.bind(identity))
+	offer.name = "OfferMember"
+	offer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var empty := int(controller.group_state().get("portions", 0)) == 0
+	offer.disabled = empty or not controller.near_nest(identity)
+	offer.tooltip_text = "HOME_NO_BERRIES" if empty else "HOME_TOO_FAR" if offer.disabled else "HOME_OFFER_HINT"
+	Symbols.apply(offer, "food", 19)
+	Trim.button(offer, "ink" if offer.disabled or fed else "sun")
+	if not offer.disabled and not fed: offer.icon = Symbols.texture("food", Design.INK, 38)
+	row.add_child(offer)
+
+func _offer(identity: String) -> void:
+	if not is_open: return
+	await close_panel()
+	if not is_inside_tree() or not is_instance_valid(controller) or not controller.is_active(): return
+	var result: Dictionary = controller.offer_portion(identity)
+	controller.player.show_gameplay_message(Presentation.result_text(result), 2.4)
+	refresh_status()
 
 func _result(result: Dictionary) -> void:
 	_last_result = result.duplicate(true)
@@ -364,6 +404,12 @@ func refresh_status() -> void:
 		if is_instance_valid(actor) and actor.status_code in ["blocked", "unloaded"]:
 			waiting += 1
 	_hud.text = Presentation.hud_text(distance, waiting, group.members.size())
+	if not _hud.visible: return
+	var count := int(group.get("portions", 0))
+	if count < Group.CAPACITY and controller.nearest_food(controller.player) != null:
+		_hud.text += "  ·  " + Text.text("HOME_GATHER")
+	elif count > 0:
+		_hud.text += "  ·  " + Text.format_text("HOME_CARRY", {"count": count, "max": Group.CAPACITY})
 
 func _label(text: String, font_size: int) -> Label:
 	var label := Label.new()
@@ -404,6 +450,9 @@ func _refresh_texts() -> void:
 	_establish.text = Text.text("HOME_ESTABLISH" if group.is_empty() else "HOME_RELOCATE")
 	_establish.disabled = not str(controller.problem).is_empty()
 	_summary.text = Text.text("HOME_EMPTY" if group.is_empty() else "HOME_SUMMARY")
+	_food.visible = not group.is_empty() and controller.problem.is_empty()
+	if _food.visible:
+		_food.text = Text.format_text("HOME_BERRIES", {"count": int(group.get("portions", 0)), "max": Group.CAPACITY})
 	if not str(controller.problem).is_empty():
 		_summary.text = Presentation.result_text({"code": controller.problem_code})
 	_message.text = Presentation.result_text(_last_result)
