@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 704,
+  "revision": 705,
   "paused": false,
   "intake_since_utc": "2026-12-16T19:05:07.909Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 349,
       "checkpoint": "Wiedersehen auf #349. Tiere merken sich drei Spielpartner auch über Neustart und Regionswechsel. Sie wechseln die Wache, warnen, ahmen Gesten nach und antworten paarweise auf C. Lange Schnauzen und äußerer Rufbereich korrigiert. Wasserstelle aus #348 integriert, Pausenbesitz bei Epochenwechsel korrigiert. Lokale Verhaltens- und Weltnachweise sowie Windows-Testpaket im PR beschrieben. Abnahme durch CI und auf dem Ziel-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-16T19:36:40.266Z",
+      "updated_at": "2026-12-16T19:44:54.228Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -53,7 +53,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920600",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920634",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920677",
-        "https://github.com/MajorDragonfly/voxelverse/pull/348"
+        "https://github.com/MajorDragonfly/voxelverse/pull/348",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920657"
       ],
       "stages": [
         {
@@ -7577,7 +7578,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-16T19:36:40.266Z",
+      "checks_observed_at": "2026-12-16T19:44:54.228Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8694,23 +8695,23 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-16T19:36:40.266Z",
+        "now": "2026-12-16T19:44:54.228Z",
         "head": "4c24b893e3cf609ef43d201156dd68db6bf3a7fa",
         "base": "7535460877c3ba5ed2c46386df0ba461f5adef34",
         "merged": false,
         "draft": false,
         "gates": [
           [
-            "Godot validation",
-            49885920639,
-            "pending",
-            null
-          ],
-          [
             "Project dashboard",
             49885920600,
             "completed",
             "success"
+          ],
+          [
+            "Desktop export validation",
+            49885920677,
+            "in_progress",
+            null
           ],
           [
             "Environment render validation",
@@ -8719,8 +8720,8 @@
             null
           ],
           [
-            "Desktop export validation",
-            49885920677,
+            "Godot validation",
+            49885920639,
             "queued",
             null
           ]
@@ -10374,7 +10375,13 @@
         "pr_branch": "feature/creature-awakening-20261216",
         "validation": "Godot 4.6.3 Linux isoliert. --headless --fixed-fps 60 -s tests/<Name>.gd für wildlife_reunion_test 42, wildlife_interactions_test 58, wildlife_social_play_test 76 und living_companion_test grün. Bei 10,4 m vorher separated, jetzt gemeinsamer Abschluss. Export-PCK --sphere-creature-smoke bestanden.",
         "evidence": "Details und Links in #349. Gemeinsamer Vorbaum 7f7fa96 (vor letzter Reichweitenkorrektur) mit home_group_water_world_test, player_recovery_world_test, epoch_supply_world_test 78+115+101, tribal_camera_floor_world_test, r32_14_hud_world_test via validate_godot.py mit vorgesehenem Ausgangsfenster grün. DE/EN 1280x720 und 1920x1080 für #348 gesichtet. Lokaler Arbeitsbaum sauber. ZIP SHA256 84e84f2959e43cf5c6607f33d189afb5c145e9d4f29906f79ee0798adef65bc1.",
-        "limits": "334 in der Planung, keine lokale Vollsuite. CI am neuen Head und echter Windows-Ziel-PC offen."
+        "limits": "334 in der Planung, keine lokale Vollsuite. CI am neuen Head und echter Windows-Ziel-PC offen.",
+        "extra_review": {
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920657",
+          "first_job": 153733975732,
+          "retry_job": 153741559324,
+          "note": "Creature reactions review GL bestanden. Erster Forward+-Start scheiterte beim apt-get update am HTTP 403 der Microsoft-Quelle, vor dem Spielstart. Nur den einzelnen Job neu gestartet. Beim nächsten Lauf das Ergebnis prüfen."
+        }
       }
     }
   ],
@@ -10428,9 +10435,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261216-eb23a05dd1db-reunion",
+    "owner": null,
     "last_handoff_at": "2026-12-16T19:36:40.266Z",
-    "updated_at": "2026-12-16T19:36:40.266Z",
+    "updated_at": "2026-12-16T19:44:54.228Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10503,7 +10510,7 @@
       }
     }
   },
-  "updated_at": "2026-12-16T19:36:40.266Z",
+  "updated_at": "2026-12-16T19:44:54.228Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
