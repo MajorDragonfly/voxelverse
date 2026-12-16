@@ -10439,3 +10439,642 @@ msgstr "Dem Alpha nachsingen"
 
 msgid "AW_VISIT"
 msgstr "Zum ausgewählten Planeten reisen"
+
+msgid "SKILLS_WILD_PATHS"
+msgstr "Wildpfade"
+
+msgid "WP_INVITE"
+msgstr "Im Entwicklungsbuch warten zwölf Wildpfade. Öffne es mit {development}."
+
+msgid "WP_SITE_DONE"
+msgstr "Spur gefunden · +18 Ausdauer"
+
+msgid "WP_ANIMAL"
+msgstr "Ein Tier weist dir den Weg · +18 Ausdauer"
+
+msgid "WP_END_DECISION"
+msgstr "Die Spur teilt sich. Wähle im Buch mit {development} deinen Weg."
+
+msgid "WP_END_CHAPTER"
+msgstr "Kapitel geschafft! Deine Gabe bleibt. Weiter im Buch mit {development}."
+
+msgid "WP_END_ENDING"
+msgstr "Die Wanderung ist vollendet. Bleib hier, so lange du magst."
+
+msgid "WP_END_REPLAY"
+msgstr "Weg erneut geschafft. Deine erste Wahl bleibt bestehen."
+
+msgid "WP_BOOK"
+msgstr "Die große Wanderung"
+
+msgid "WP_COUNTS"
+msgstr "{done} / 48 Etappen   ·   {animals} Tierbegegnungen   ·   {time} min unterwegs"
+
+msgid "WP_CHAPTER"
+msgstr "Kapitel {n} von 12"
+
+msgid "WP_START"
+msgstr "Aufbrechen"
+
+msgid "WP_CONTINUE"
+msgstr "Weiterspielen"
+
+msgid "WP_SUSPEND"
+msgstr "Pfad pausieren"
+
+msgid "WP_MOVE"
+msgstr "Neue Spur in der Nähe suchen"
+
+msgid "WP_MOVE_HELP"
+msgstr "Bei einem Hindernis kannst du die aktuelle Prüfung neu platzieren. Die Station beginnt von vorn."
+
+msgid "WP_WAIT"
+msgstr "Schließe zuerst das vorherige Kapitel ab."
+
+msgid "WP_FREE"
+msgstr "Du kannst hierbleiben, so lange du möchtest. Den Wechsel zum Stamm bestätigst du selbst am Nest."
+
+msgid "WP_MARK"
+msgstr "Etappe {part}   ·   Spur {step} / {total}"
+
+msgid "WP_REVISIT"
+msgstr "Finale erneut spielen"
+
+msgid "WP_AGAIN"
+msgstr "Wähle ein Finale zum Wiederholen. Deine erste Entscheidung und deine Gaben bleiben erhalten."
+
+msgid "WP_DONE"
+msgstr "Abgeschlossen"
+
+msgid "WP_CHOOSE"
+msgstr "Welche Spur verfolgst du? Deine Gabe erhältst du am Ende des Pfades."
+
+msgid "WP_DECIDE"
+msgstr "Weg wählen"
+
+msgid "WP_NEXT"
+msgstr "Nächstes Kapitel"
+
+msgid "WP_YOUR_PICK"
+msgstr "Dein Weg"
+
+msgid "WP_PERKS"
+msgstr "Deine Gaben"
+
+msgid "WP_BONUS_0"
+msgstr "Rufweite"
+
+msgid "WP_BONUS_1"
+msgstr "Ausdauererholung"
+
+msgid "WP_BONUS_2"
+msgstr "Schutzdauer"
+
+msgid "WP_BONUS_3"
+msgstr "Sprintverbrauch"
+
+msgid "WP_GUIDE"
+msgstr "Folge dem Pfeil bis zum leuchtenden Zeichen. Die Entfernung steht unter dem Buchsymbol."
+
+msgid "WP_LOCK"
+msgstr "Später"
+
+msgid "WP_BACK"
+msgstr "Zur aktuellen Spur"
+
+msgid "WP_NEED_BODY"
+msgstr "Die Wanderung wartet auf deinem Heimatplaneten."
+
+msgid "WP_WAIT_GROUND"
+msgstr "Fährte aufnehmen …"
+
+msgid "WP_LISTEN"
+msgstr "Zuhören"
+
+msgid "WP_PLAY"
+msgstr "F tief · Umschalt+F hoch"
+
+msgid "WP_REVERSE"
+msgstr "Rückwärts antworten"
+
+msgid "WP_RETRY"
+msgstr "Noch einmal"
+
+msgid "WP_GO"
+msgstr "Jetzt bewegen"
+
+msgid "WP_STOP"
+msgstr "Stillstehen"
+
+msgid "WP_ALERT"
+msgstr "Zurück auf 10 m"
+
+msgid "WP_SHELL"
+msgstr "Am Ei stillstehen"
+
+msgid "WP_CATCH"
+msgstr "Auf das Junge warten"
+
+msgid "WP_MOTH"
+msgstr "Fang das Licht"
+
+msgid "WP_BLOOM"
+msgstr "Blüte"
+
+msgid "WP_CENTER"
+msgstr "Zur Mitte"
+
+msgid "WP_HUSH"
+msgstr "Ohne Sprint"
+
+msgid "WP_DIG"
+msgstr "C zum Orten"
+
+msgid "WP_BLOCK"
+msgstr "B drücken!"
+
+msgid "WP_JUMP"
+msgstr "Jetzt springen!"
+
+msgid "WP_INCOMING"
+msgstr "Impuls in {t} s"
+
+msgid "WP_CALL_ANIMAL"
+msgstr "C am Tier oder zum Bogen"
+
+msgid "WP_SCAN_ANIMAL"
+msgstr "Neuer Scan oder Blüten"
+
+msgid "WP_BOND_ANIMAL"
+msgstr "Helfen oder abwehren"
+
+msgid "WP_GOAL"
+msgstr "Zur nächsten Spur"
+
+msgid "WP_CLOSER"
+msgstr "Geh näher an das gerufene Küken heran."
+
+msgid "WP_GATHER"
+msgstr "C beim Küken"
+
+msgid "WP_COUNTER"
+msgstr "Töne tauschen"
+
+msgid "WP_LEAP"
+msgstr "Springen"
+
+msgid "WP_BRACE"
+msgstr "Abwehr B"
+
+msgid "WP_REFILL"
+msgstr "Zurück zum Samen"
+
+msgid "WP_SEED"
+msgstr "Zur Blüte"
+
+msgid "WP_REVEAL"
+msgstr "Das Licht zeigt den Weg"
+
+msgid "WP_NAME_P"
+msgstr "Blütenstaub"
+
+msgid "WP_TASK_P"
+msgstr "Berühre alle drei Blüten in beliebiger Reihenfolge und bring den Pollen zurück zur großen Blume. Ein Gefährte kann auch Beeren aufspüren."
+
+msgid "WP_NAME_C"
+msgstr "Der Lockruf"
+
+msgid "WP_TASK_C"
+msgstr "Ruf mit C ein Tier herbei. Du kannst auch am Bogen die Tonfolge mit F für tief und Umschalt + F für hoch nachsingen."
+
+msgid "WP_NAME_G"
+msgstr "Glühflügel"
+
+msgid "WP_TASK_G"
+msgstr "Geh zur großen Blume und fang das wandernde Licht mehrmals. Achte darauf, welche Blüte aufleuchtet."
+
+msgid "WP_NAME_K"
+msgstr "Ruf der Kleinen"
+
+msgid "WP_TASK_K"
+msgstr "Drei Küken sitzen unter den Blüten. Geh zum leuchtenden Küken und rufe mit C. Bring alle drei zusammen und kehre zum Nest zurück."
+
+msgid "WP_NAME_I"
+msgstr "Zwei Stimmen"
+
+msgid "WP_TASK_I"
+msgstr "Antworte zuerst mit derselben Melodie. Beim zweiten Mal vertauschst du hoch und tief. F für tief, Umschalt + F für hoch, C zum Wiederholen."
+
+msgid "WP_NAME_F"
+msgstr "Samenflug"
+
+msgid "WP_TASK_F"
+msgstr "Trage je einen Samen von der Mitte zu jeder Blüte. Wenn die Zeit ausläuft, hol dir in der Mitte einen Ersatz. Die anderen Blüten bleiben erhalten."
+
+msgid "WP_NAME_W"
+msgstr "Sturmfront"
+
+msgid "WP_TASK_W"
+msgstr "Der Ring zieht sich zusammen. Spring mit {jump} über türkise Wellen und wehre goldene Wellen mit B ab. Bei Rot ist es so weit."
+
+msgid "WP_NAME_N"
+msgstr "Nachtwache"
+
+msgid "WP_TASK_N"
+msgstr "Gehe bei Türkis von Licht zu Licht. Bei Rot musst du stillstehen. Wenn dich das Auge entdeckt, gehst du eine Blüte zurück. Kehr am Ende zur Mitte zurück."
+
+msgid "WP_NAME_D"
+msgstr "Vergrabene Knolle"
+
+msgid "WP_TASK_D"
+msgstr "Die Spur verliert sich auf den letzten Metern. Rufe mit C, damit die Knolle kurz aufleuchtet. Finde sie und tritt heran. Auch der Nestfund eines Gefährten zählt."
+
+msgid "WP_NAME_E"
+msgstr "Fährten lesen"
+
+msgid "WP_TASK_E"
+msgstr "Untersuche mit {scan} eine neue Art oder ein neues Nest. Alternativ folgst du den Zahlen am Bogen. Zähle die hellen Ringe über jeder Blüte."
+
+msgid "WP_NAME_H"
+msgstr "Das verlassene Ei"
+
+msgid "WP_TASK_H"
+msgstr "Bleib am Ei stehen, bis es schlüpft. Führe das Junge zur leuchtenden Blüte und weiter bis nach Hause. Warte, falls es zurückfällt."
+
+msgid "WP_NAME_A"
+msgstr "Stimmen im Stein"
+
+msgid "WP_TASK_A"
+msgstr "Hör am Bogen zu. Wiederhole die Töne mit F für tief und Umschalt + F für hoch. Mit C hörst du sie noch einmal. Ein gelungenes Duett mit einem Tier zählt ebenfalls."
+
+msgid "WP_NAME_S"
+msgstr "Das wachsame Auge"
+
+msgid "WP_TASK_S"
+msgstr "Nähere dich dem Auge bei türkisfarbenem Licht. Bleib bei Rot stehen. Entdeckt es dich, geh auf zehn Meter Abstand und versuche es erneut."
+
+msgid "WP_NAME_T"
+msgstr "Windlauf"
+
+msgid "WP_TASK_T"
+msgstr "Der Lauf beginnt am Bogen. Laufe von Licht zu Licht und rechtzeitig zurück. Teile dir den Sprint mit Umschalt ein. Jeder neue Versuch gibt etwas mehr Zeit. Alternativ gewinnst du beim Fangen mit einem Freund."
+
+msgid "WP_NAME_M"
+msgstr "Der Blütencode"
+
+msgid "WP_TASK_M"
+msgstr "Zähle die hellen Ringe über den Blüten und berühre sie in der angezeigten Reihenfolge. Zum Schluss geht es zurück in die Mitte."
+
+msgid "WP_NAME_L"
+msgstr "Die letzte Glut"
+
+msgid "WP_TASK_L"
+msgstr "Trage die Glut zu jeder markierten Blüte und wieder zurück. Beim Sprint erlischt sie. Geh zur Mitte, um sie erneut aufzunehmen."
+
+msgid "WP_NAME_B"
+msgstr "Donnerschild"
+
+msgid "WP_TASK_B"
+msgstr "Bleib beim gehörnten Stein. Drücke kurz vor jeder Welle B, um sie abzufangen. Zwischen den Wellen kannst du Kraft sammeln."
+
+msgid "WP_NAME_J"
+msgstr "Bebender Boden"
+
+msgid "WP_TASK_J"
+msgstr "Bleib beim Stein und spring mit {jump} über jede Druckwelle. Die rote Spitze zeigt dir den richtigen Moment."
+
+msgid "WP_NAME_R"
+msgstr "Das umgekehrte Lied"
+
+msgid "WP_TASK_R"
+msgstr "Sing die Tonfolge vom letzten zum ersten Ton. F klingt tief, Umschalt + F hoch. Mit C spielt der Bogen die Folge erneut."
+
+msgid "WP_NAME_V"
+msgstr "Wache am Pass"
+
+msgid "WP_TASK_V"
+msgstr "Hilf einem Tier bis zur Genesung, gewinne einen neuen Freund oder bestehe einen Kampf. Du kannst auch am Stein die Wellen mit B abfangen."
+
+msgid "WP_TITLE_0"
+msgstr "Das leere Nest"
+
+msgid "WP_TALE_0"
+msgstr "Ein Ei ist noch warm. Im Gras klebt goldener Staub an winzigen Abdrücken. Wer hat die anderen Jungen fortgebracht?"
+
+msgid "WP_LEG_0_0"
+msgstr "Gold im Gras"
+
+msgid "WP_LEG_0_1"
+msgstr "Die Antwort hinter den Halmen"
+
+msgid "WP_LEG_0_2"
+msgstr "Das erste Küken"
+
+msgid "WP_LEG_0_3"
+msgstr "Die Geschwister zusammenrufen"
+
+msgid "WP_LEG_0_4"
+msgstr "Dem Schwarm vorauseilen"
+
+msgid "WP_AFTER_0_0"
+msgstr "Die Kleinen antworten einander, bis auch das letzte Küken heimfindet."
+
+msgid "WP_AFTER_0_1"
+msgstr "Du entdeckst den alten Wechsel. Die Kleinen folgen deinen Spuren."
+
+msgid "WP_TITLE_1"
+msgstr "Der stumme Chor"
+
+msgid "WP_TALE_1"
+msgstr "Die Eltern sind fort. In einem Steinbogen klingt ihr Ruf nach. Drei unterschiedlich hohe Blüten verraten, welche Stimme fehlt."
+
+msgid "WP_LEG_1_0"
+msgstr "Die dritte Stimme"
+
+msgid "WP_LEG_1_1"
+msgstr "Ringe aus Kalk"
+
+msgid "WP_LEG_1_2"
+msgstr "Der Takt der Flügel"
+
+msgid "WP_LEG_1_3"
+msgstr "Das Lied weitertragen"
+
+msgid "WP_LEG_1_4"
+msgstr "Die Spur der Sänger lesen"
+
+msgid "WP_AFTER_1_0"
+msgstr "Aus vielen leisen Antworten entsteht ein Ruf, der die Herde erreicht."
+
+msgid "WP_AFTER_1_1"
+msgstr "Die Sänger wechseln beim Laufen die Führung. Du lernst ihren Schritt."
+
+msgid "WP_TITLE_2"
+msgstr "Das glühende Korn"
+
+msgid "WP_TALE_2"
+msgstr "Unter der Asche leuchtet ein Samen. Nur der Wind deiner eigenen Schritte kann seine Glut löschen. Finde heraus, wo er keimt."
+
+msgid "WP_LEG_2_0"
+msgstr "Warme Erde"
+
+msgid "WP_LEG_2_1"
+msgstr "Ein lebender Funke"
+
+msgid "WP_LEG_2_2"
+msgstr "Die Aschenspur"
+
+msgid "WP_LEG_2_3"
+msgstr "Die Brut wärmen"
+
+msgid "WP_LEG_2_4"
+msgstr "Die Blüten entzünden"
+
+msgid "WP_AFTER_2_0"
+msgstr "Die Schalen bleiben bis zum Morgen warm. Die Kleinen schlüpfen gemeinsam."
+
+msgid "WP_AFTER_2_1"
+msgstr "Eine Spur glühender Blüten zeigt den Nachzüglern den Weg."
+
+msgid "WP_TITLE_3"
+msgstr "Augen im Dickicht"
+
+msgid "WP_TALE_3"
+msgstr "Auf dem Weg liegen abgeworfene Hörner. Die älteren Tiere meiden jedes rote Leuchten. Beobachte, wann sich das Auge schließt."
+
+msgid "WP_LEG_3_0"
+msgstr "Rote Warnung"
+
+msgid "WP_LEG_3_1"
+msgstr "Im Schatten der Hörner"
+
+msgid "WP_LEG_3_2"
+msgstr "Die vermisste Wache"
+
+msgid "WP_LEG_3_3"
+msgstr "Die Herde warnen"
+
+msgid "WP_LEG_3_4"
+msgstr "Den Pass sichern"
+
+msgid "WP_AFTER_3_0"
+msgstr "Ein kurzer Laut genügt. Die ganze Herde verharrt im selben Augenblick."
+
+msgid "WP_AFTER_3_1"
+msgstr "Hinter deinem Rücken gelangen die letzten Jungen sicher über den Pass."
+
+msgid "WP_TITLE_4"
+msgstr "Der Atem des Sturms"
+
+msgid "WP_TALE_4"
+msgstr "Die Erde zittert, noch bevor du den Donner hörst. Zwischen den Stößen gibt es einen ruhigen Takt. Nutze ihn für den Aufbruch."
+
+msgid "WP_LEG_4_0"
+msgstr "Die erste Welle"
+
+msgid "WP_LEG_4_1"
+msgstr "Donner von unten"
+
+msgid "WP_LEG_4_2"
+msgstr "Wettlauf der Lichter"
+
+msgid "WP_LEG_4_3"
+msgstr "Die Ruhe finden"
+
+msgid "WP_LEG_4_4"
+msgstr "Mit dem Sturm laufen"
+
+msgid "WP_AFTER_4_0"
+msgstr "Du spürst die Lücken im Donner und findest selbst im Sturm Zeit zum Atmen."
+
+msgid "WP_AFTER_4_1"
+msgstr "Die Wellen tragen dich vorwärts. Du findest das Tempo für lange Läufe."
+
+msgid "WP_TITLE_5"
+msgstr "Das Lied der Heimkehr"
+
+msgid "WP_TALE_5"
+msgstr "Im fremden Revier erklingt euer Nestlied rückwärts. Die letzte Note ist ein Gruß. Antworte den Fremden in ihrer Sprache."
+
+msgid "WP_LEG_5_0"
+msgstr "Die verkehrte Melodie"
+
+msgid "WP_LEG_5_1"
+msgstr "Der zweite Chor"
+
+msgid "WP_LEG_5_2"
+msgstr "Stimmen im Wind"
+
+msgid "WP_LEG_5_3"
+msgstr "Ein gemeinsames Lied"
+
+msgid "WP_LEG_5_4"
+msgstr "Den Nachhall verfolgen"
+
+msgid "WP_AFTER_5_0"
+msgstr "Die beiden Schwärme erkennen von nun an denselben Ruf."
+
+msgid "WP_AFTER_5_1"
+msgstr "Du findest die kleinen Atempausen zwischen den Antworten."
+
+msgid "WP_TITLE_6"
+msgstr "Die lange Nacht"
+
+msgid "WP_TALE_6"
+msgstr "Die Jungtiere des fremden Schwarms können kaum Schritt halten. Ihr müsst sie bei den letzten warmen Blüten abholen."
+
+msgid "WP_LEG_6_0"
+msgstr "Nest ohne Eltern"
+
+msgid "WP_LEG_6_1"
+msgstr "Die kälteste Stunde"
+
+msgid "WP_LEG_6_2"
+msgstr "Funken im Dunkeln"
+
+msgid "WP_LEG_6_3"
+msgstr "Die Nachhut schützen"
+
+msgid "WP_LEG_6_4"
+msgstr "Einen Fluchtweg finden"
+
+msgid "WP_AFTER_6_0"
+msgstr "Unter deinem Schutz erreicht die Nachhut das erste Morgenlicht."
+
+msgid "WP_AFTER_6_1"
+msgstr "Deine Abdrücke verbinden die verstreuten Nester über Nacht."
+
+msgid "WP_TITLE_7"
+msgstr "Das gebrochene Horn"
+
+msgid "WP_TALE_7"
+msgstr "Zwei Gruppen beanspruchen denselben Durchgang. Eine Spur endet an einem Splitter aus Horn. Suche nach Überlebenden."
+
+msgid "WP_LEG_7_0"
+msgstr "Die fremde Fährte"
+
+msgid "WP_LEG_7_1"
+msgstr "Das Echo des Streits"
+
+msgid "WP_LEG_7_2"
+msgstr "Wer hält Wache?"
+
+msgid "WP_LEG_7_3"
+msgstr "Die Gruppen versöhnen"
+
+msgid "WP_LEG_7_4"
+msgstr "Die Grenze bewachen"
+
+msgid "WP_AFTER_7_0"
+msgstr "Zum ersten Mal antwortet die andere Gruppe auf euren Lockruf."
+
+msgid "WP_AFTER_7_1"
+msgstr "Du findest einen sicheren Abstand für beide Gruppen."
+
+msgid "WP_TITLE_8"
+msgstr "Gärten auf Wanderschaft"
+
+msgid "WP_TALE_8"
+msgstr "Die alten Futterplätze sind leer. In eurem Fell reisen Samen mit. Wenn ihr Blüte für Blüte verbindet, kann ein neuer Garten wachsen."
+
+msgid "WP_LEG_8_0"
+msgstr "Pollen im Fell"
+
+msgid "WP_LEG_8_1"
+msgstr "Die letzten Knollen"
+
+msgid "WP_LEG_8_2"
+msgstr "Glut unter Blättern"
+
+msgid "WP_LEG_8_3"
+msgstr "Den Garten pflegen"
+
+msgid "WP_LEG_8_4"
+msgstr "Die Samen verteilen"
+
+msgid "WP_AFTER_8_0"
+msgstr "Die ersten Blüten öffnen sich dort, wo die Jungen rasteten."
+
+msgid "WP_AFTER_8_1"
+msgstr "Die nächste Generation findet Nahrung auf beiden Seiten des Weges."
+
+msgid "WP_TITLE_9"
+msgstr "Die Spur der Bestie"
+
+msgid "WP_TALE_9"
+msgstr "Ein riesiger Abdruck überdeckt die Fährte der Herde. Die Bestie folgt ihrem eigenen Weg. Führe die Kleinen unbemerkt an ihr vorbei."
+
+msgid "WP_LEG_9_0"
+msgstr "Der tiefe Abdruck"
+
+msgid "WP_LEG_9_1"
+msgstr "Ruhig atmen"
+
+msgid "WP_LEG_9_2"
+msgstr "Die lautlose Lücke"
+
+msgid "WP_LEG_9_3"
+msgstr "Aus der Ferne locken"
+
+msgid "WP_LEG_9_4"
+msgstr "Unter den Hörnern hindurch"
+
+msgid "WP_AFTER_9_0"
+msgstr "Deine Stimme trägt über die Spur der Bestie hinweg. Niemand bleibt zurück."
+
+msgid "WP_AFTER_9_1"
+msgstr "Du hältst den letzten Stoß ab, bis die Kleinen außer Reichweite sind."
+
+msgid "WP_TITLE_10"
+msgstr "Die letzte Wache"
+
+msgid "WP_TALE_10"
+msgstr "Die älteste Wache hat ihr Horn abgelegt. Bevor die Herde aufbricht, musst du zeigen, wie du die anderen durch die Gefahr führst."
+
+msgid "WP_LEG_10_0"
+msgstr "Das abgelegte Horn"
+
+msgid "WP_LEG_10_1"
+msgstr "Die Mutprobe"
+
+msgid "WP_LEG_10_2"
+msgstr "Durch den Donnerring"
+
+msgid "WP_LEG_10_3"
+msgstr "Die Schwachen decken"
+
+msgid "WP_LEG_10_4"
+msgstr "Den Vortrupp führen"
+
+msgid "WP_AFTER_10_0"
+msgstr "Die Jungen schlafen. Zum ersten Mal ruhen auch die alten Wachen."
+
+msgid "WP_AFTER_10_1"
+msgstr "Auf deinem Weg wechseln sich schnelle Vorstöße und sichere Pausen ab."
+
+msgid "WP_TITLE_11"
+msgstr "Wo wir bleiben"
+
+msgid "WP_TALE_11"
+msgstr "Alle Stimmen sind wieder da. Eine Frage bleibt offen. Sollen die Kleinen hier ein Nest bauen oder der nächsten Spur folgen?"
+
+msgid "WP_LEG_11_0"
+msgstr "Zwölf Stimmen"
+
+msgid "WP_LEG_11_1"
+msgstr "Der Kreis schließt sich"
+
+msgid "WP_LEG_11_2"
+msgstr "Am Rand des Morgens"
+
+msgid "WP_LEG_11_3"
+msgstr "Einen Ruheplatz teilen"
+
+msgid "WP_LEG_11_4"
+msgstr "Die Fährte offenhalten"
+
+msgid "WP_AFTER_11_0"
+msgstr "Du hörst das erste Lied der Jungen. Die Wanderung endet, und du kannst in Ruhe weiterleben."
+
+msgid "WP_AFTER_11_1"
+msgstr "Neue Spuren kreuzen eure. Die Wanderung ist geschafft. Wohin du jetzt gehst, entscheidest du."

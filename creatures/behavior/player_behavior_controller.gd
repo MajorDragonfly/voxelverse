@@ -11,6 +11,7 @@ const Text = preload("res://core/localization/ui_text.gd")
 const FriendCallSigns = preload("res://ui/friend_call_signs.gd")
 var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
 var outing := preload("res://creatures/behavior/friend_walk.gd").new()
+var trail: Node
 var _call_left := 0.0
 var _guard_left := 0.0
 var _guard_cooldown := 0.0
@@ -35,6 +36,8 @@ func _ready() -> void:
 	# _active(), so no gameplay time advances while the tree is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	player = get_parent()
+	trail = preload("res://creatures/behavior/wild_path_controller.gd").new()
+	add_child(trail)
 	player.respawned.connect(reset_stamina)
 	player.died.connect(clear_outing)
 	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: clear_outing())
@@ -91,9 +94,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _path_bonus(index: int) -> float:
+	var album: RefCounted = get_node("/root/ProgressionService").paths
+	if album.data.body.is_empty() or album.data.body != get_node("/root/GameState").active_body_id: return 0.0
+	return 0.04 * album.bonuses[index]
+
 func call_animal() -> bool:
 	if not _active() or player.inspection_mode_enabled or _call_left > 0.0: return false
-	var reach: float = 18.0 * player.get_behavior_multiplier("call_reach")
+	if trail.call_site():
+		_call_left = 0.8
+		return true
+	var reach: float = 18.0 * (1.0+_path_bonus(0)) * player.get_behavior_multiplier("call_reach")
 	var target: Node3D = player._find_wildlife_target(reach, 105.0, true, player._get_camera_wildlife_target(reach))
 	_call_left = 6.0
 	var voice := preload("res://audio/runtime/creature_voice_profile.gd").from_creature(player)
@@ -104,6 +115,7 @@ func call_animal() -> bool:
 		_signs.call_at(target, false)
 		player.return_greeting(target)
 		player.show_gameplay_message(Text.text("AW_LISTEN"), 2.2)
+		trail.animal("C")
 		return true
 	for site in get_tree().get_nodes_in_group(&"resonant_site"):
 		if site.answer(player, self): return true
@@ -127,10 +139,11 @@ func sing_to(target: Node3D) -> void:
 func sprint_factor(delta: float, requested: bool) -> float:
 	if stamina >= 24.0: _winded = false
 	if not requested or _winded or not _active() or player.inspection_mode_enabled or echo_game.playing() or _guard_left > 0.0 or delta <= 0.0: return 1.0
-	var drain: float = 21.0 * delta * (2.0 - player.get_behavior_multiplier("sprint_saving"))
+	var drain: float = 21.0 * delta * (1.0-_path_bonus(3)) * (2.0 - player.get_behavior_multiplier("sprint_saving"))
 	if stamina < drain:
 		_winded = true
 		return 1.0
+	trail._sprint = true
 	stamina -= drain
 	recovery_delay = RECOVERY_DELAY
 	return 1.60 * player.get_behavior_multiplier("sprint_speed")
@@ -139,7 +152,7 @@ func sprint_factor(delta: float, requested: bool) -> float:
 func brace() -> bool:
 	if not _active() or _guard_cooldown > 0.0 or stamina < 18.0: return false
 	stamina -= 18.0
-	_guard_left = 1.15 * player.get_behavior_multiplier("guard_time")
+	_guard_left = 1.15 * (1.0+_path_bonus(2)) * player.get_behavior_multiplier("guard_time")
 	_guard_cooldown = 4.5
 	recovery_delay = RECOVERY_DELAY
 	player.show_gameplay_message(Text.text("AW_BRACE"), _guard_left)
@@ -175,6 +188,7 @@ func walk_action() -> void:
 func friend_action(playful: bool) -> void:
 	if not _active() or player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	_hud_timer = 0.0
+	if trail.note(playful): return
 	if echo_game.playing():
 		echo_game.reply(player, playful)
 		return
@@ -307,7 +321,7 @@ func advance_recovery(delta: float) -> void:
 	var recovered_time: float = maxf(delta - recovery_delay, 0.0)
 	recovery_delay = maxf(recovery_delay - delta, 0.0)
 	if stamina >= MAX_STAMINA or recovered_time <= 0.0: return
-	var boost: float = player.get_behavior_multiplier("stamina_recovery")
+	var boost: float = player.get_behavior_multiplier("stamina_recovery") * (1.0+_path_bonus(1))
 	if echo_game.tailwind > 0.0: boost += player.get_behavior_multiplier("echo_recovery") - 1.0
 	stamina = minf(stamina + recovered_time * RECOVERY_PER_SECOND * boost, MAX_STAMINA)
 

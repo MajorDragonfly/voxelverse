@@ -10,7 +10,7 @@ func _run() -> void:
 	settings = root.get_node("DisplaySettings")
 	if "--menu-rebind-restart" in OS.get_cmdline_user_args():
 		var prefs: RefCounted = settings.input_preferences
-		_expect(prefs.bindings.open_journal == [KEY_L, KEY_3] and prefs.bindings.open_development == [KEY_B, KEY_4] and prefs.bindings.open_world_map == [KEY_O, KEY_2], "Fresh engine lost menu bindings")
+		_expect(prefs.bindings.open_journal == [KEY_L, KEY_3] and prefs.bindings.open_development == [KEY_U, KEY_4] and prefs.bindings.open_world_map == [KEY_O, KEY_2], "Fresh engine lost menu bindings")
 		_expect(Keys.binding_label("open_world_map") == "O / 2", "Fresh engine did not apply InputMap")
 		print("MENU_REBIND_RESTART_OK" if failures.is_empty() else "MENU_REBIND_RESTART_FAILED")
 		await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
@@ -70,14 +70,14 @@ func _test_profiles() -> void:
 	_expect(prefs.bindings == migrated, "Legacy migration chose nondeterministic shortcuts")
 	var candidate := Keys.defaults()
 	candidate.open_journal = [KEY_L, KEY_3]
-	candidate.open_development = [KEY_B, KEY_4]
+	candidate.open_development = [KEY_U, KEY_4]
 	candidate.open_world_map = [KEY_O, KEY_2]
 	candidate.jump = [KEY_J, KEY_K]
 	candidate.move_forward = [KEY_M, 0]
 	_expect(Keys.validate(candidate).is_empty(), "Former menu keys cannot be reused for game actions")
 	_expect(prefs.save_and_apply(candidate, 1.0, false, 0, path).is_empty(), "Cannot save remapped profile")
 	var saved := FileAccess.get_file_as_string(path)
-	for code: int in [KEY_S, KEY_L, KEY_3, KEY_F, KEY_H, KEY_N, KEY_P, KEY_UP, KEY_SPACE, KEY_F8, -8]:
+	for code: int in [KEY_S, KEY_L, KEY_3, KEY_C, KEY_B, KEY_V, KEY_X, KEY_F, KEY_H, KEY_N, KEY_P, KEY_UP, KEY_SPACE, KEY_F8, -8]:
 		var invalid := candidate.duplicate(true)
 		invalid.open_world_map = [code, 0]
 		_expect(not prefs.save_and_apply(invalid, 1.0, false, 0, path).is_empty(), "Invalid or conflicting menu key accepted: " + str(code))
@@ -92,7 +92,7 @@ func _settings_route() -> void:
 	var controls: Node = settings._control_settings
 	await _frames(3)
 	# Existing and new shortcuts must remain capturable while settings own pause.
-	await _bind("open_development", 0, KEY_B)
+	await _bind("open_development", 0, KEY_U)
 	await _bind("open_development", 1, KEY_4)
 	await _bind("open_journal", 0, KEY_L)
 	await _bind("open_journal", 1, KEY_3)
@@ -135,7 +135,7 @@ func _menu_route() -> void:
 	for modifier: String in ["ctrl_pressed", "alt_pressed", "meta_pressed", "shift_pressed"]:
 		await _event_key(KEY_O, 0, modifier)
 		_expect(not map.is_open and not paused, "Modified key opened a menu: " + modifier)
-	await _event_key(KEY_B, 0, "", true)
+	await _event_key(KEY_U, 0, "", true)
 	_expect(skills.visible and paused, "Physical-only development shortcut did not open")
 	await _key(KEY_L)
 	_expect(skills.visible and not journal.is_open and paused, "Journal stole another menu's pause")
@@ -146,8 +146,8 @@ func _menu_route() -> void:
 	_expect(journal.is_open and paused, "Logical-only journal shortcut did not open")
 	journal._search.grab_focus()
 	journal._search.clear()
-	for code: int in [KEY_L, KEY_B, KEY_O]: await _event_key(code, code + 32)
-	_expect(journal.is_open and journal._search.text == "lbo" and not skills.visible and not map.is_open, "Rebound menu letters escaped journal text input")
+	for code: int in [KEY_L, KEY_U, KEY_O]: await _event_key(code, code + 32)
+	_expect(journal.is_open and journal._search.text == "luo" and not skills.visible and not map.is_open, "Rebound menu letters escaped journal text input")
 	journal._close.grab_focus()
 	await _key(KEY_3)
 	await _frames(2)
@@ -158,14 +158,14 @@ func _menu_route() -> void:
 	map._layout()
 	map._place_search.grab_focus()
 	map._place_search.clear()
-	for code: int in [KEY_L, KEY_B, KEY_O]: await _event_key(code, code + 32)
-	_expect(map.is_open and map._place_search.text == "lbo" and not skills.visible and not journal.is_open, "Rebound letters escaped atlas search input")
+	for code: int in [KEY_L, KEY_U, KEY_O]: await _event_key(code, code + 32)
+	_expect(map.is_open and map._place_search.text == "luo" and not skills.visible and not journal.is_open, "Rebound letters escaped atlas search input")
 	await _key(KEY_ESCAPE)
 	_expect(map.is_open and not map._place_search.has_focus(), "Escape did not first release atlas search focus")
 	await _key(KEY_O)
 	await _frames(3)
 	_expect(not map.is_open and not paused and Input.mouse_mode == mouse_before, "Rebound map close lost mouse/pause ownership")
-	await _key(KEY_B)
+	await _key(KEY_U)
 	await _key(KEY_ESCAPE)
 	await _frames(3)
 	_expect(not skills.visible and not paused, "Escape stopped closing a rebound menu")
@@ -174,12 +174,12 @@ func _hints() -> void:
 	for locale: String in ["de", "en"]:
 		root.get_node("LocaleManager")._apply(locale)
 		await _frames(4)
-		_expect(player.find_child("OpenPlayerProgression", true, false).text.ends_with("B / 4"), "Development HUD shortcut did not refresh")
+		_expect(player.find_child("OpenPlayerProgression", true, false).text.ends_with("U / 4"), "Development HUD shortcut did not refresh")
 		_expect(player.find_child("OpenDiscoveryJournal", true, false).text.ends_with("L / 3"), "Journal HUD shortcut did not refresh")
 		_expect(skills._journal_tab.text.ends_with("L / 3"), "Development-to-journal shortcut is stale")
 		_expect(map.shortcut_text() == "O / 2", "Minimap shortcut is stale")
 		var help: String = root.get_node("SessionFlow").controls_text()
-		_expect("L / 3" in help and "B / 4" in help and "O / 2" in help and not "{journal}" in help, "Help contains stale or untranslated shortcuts")
+		_expect("L / 3" in help and "U / 4" in help and "O / 2" in help and not "{journal}" in help, "Help contains stale or untranslated shortcuts")
 		_expect("L / 3" in Keys.hint("BIND_FIRST_SCAN") and "L / 3" in Keys.hint("BIND_SCAN_RECOGNIZED"), "Scan guidance is stale")
 		journal.open_journal()
 		journal._tabs.current_tab = 3

@@ -51,6 +51,9 @@ var _planned_earning: Dictionary = {}
 var _index: ScrollContainer
 var _development: VBoxContainer
 var _development_tab: Button
+var _trail_tab: Button
+var _trails: BoxContainer
+var _spread: HBoxContainer
 var _previous_mouse_mode: int = Input.MOUSE_MODE_VISIBLE
 var _previous_focus: WeakRef
 var _owns_pause: bool = false
@@ -117,7 +120,10 @@ func open_panel() -> bool:
 	_layout()
 	_refresh_journal()
 	_development.refresh()
-	_tree_tab.grab_focus()
+	if _trails.visible and get_node("/root/GameState").current_phase == 0:
+		show_trails()
+	else:
+		_tree_tab.grab_focus()
 	return true
 
 
@@ -233,6 +239,13 @@ func _build() -> void:
 	_tree_tab.add_theme_constant_override("icon_max_width", 28)
 	_tree_tab.pressed.connect(func() -> void: _show_tab(false))
 	tabs.add_child(_tree_tab)
+	_trail_tab = _button("SKILLS_WILD_PATHS")
+	_trail_tab.name = "WildPathsTab"
+	_trail_tab.icon = Plates.icon("trail")
+	_trail_tab.expand_icon = true
+	_trail_tab.add_theme_constant_override("icon_max_width",28)
+	_trail_tab.pressed.connect(show_trails)
+	tabs.add_child(_trail_tab)
 	_journal_tab = _button("SKILLS_JOURNAL")
 	_journal_tab.name = "JournalTab"
 	_journal_tab.icon = Plates.icon("journal")
@@ -247,7 +260,7 @@ func _build() -> void:
 	_development_tab.add_theme_constant_override("icon_max_width", 28)
 	_development_tab.pressed.connect(_show_development)
 	tabs.add_child(_development_tab)
-	for tab: Button in [_tree_tab, _journal_tab, _development_tab]:
+	for tab: Button in [_tree_tab, _trail_tab, _journal_tab, _development_tab]:
 		tab.toggle_mode = true
 		tab.size_flags_horizontal = Control.SIZE_FILL
 	_phase_navigation = Style.column(content, 5)
@@ -277,6 +290,11 @@ func _build() -> void:
 	_index.visibility_changed.connect(spread.queue_redraw)
 	_index.resized.connect(spread.queue_redraw)
 	content.add_child(spread)
+	_spread = spread
+	_trails = preload("res://ui/wild_paths_book.gd").new()
+	content.add_child(_trails)
+	_trails.depart.connect(close_panel)
+	_trails.hide()
 	_index.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_index.follow_focus = true
 	spread.add_child(_index)
@@ -470,6 +488,8 @@ func refresh(refresh_development: bool = true) -> void:
 		return
 	var progression := get_node("/root/ProgressionService")
 	_refresh_view_label()
+	_trail_tab.visible = get_node("/root/GameState").current_phase == 0
+	if _trails.visible and not _trail_tab.visible: _show_tab(false)
 	_refresh_chapters()
 	var wallet: Dictionary = progression.call("get_behavior_wallet", _view_phase)
 	var definitions: Array[Dictionary] = progression.get_behavior_nodes(_view_phase)
@@ -695,10 +715,24 @@ func _select_phase(index: int) -> void:
 	_scroll.scroll_vertical = 0
 
 
+func show_trails() -> void:
+	if get_node("/root/GameState").current_phase != 0: return
+	_body.hide()
+	_development.hide()
+	_phase_navigation.hide()
+	_spread.hide()
+	_style_tabs(_trail_tab)
+	_clear_message()
+	_trails.open()
+	_refresh_view_label()
+	_layout()
+
 func _show_tab(show_journal: bool) -> void:
 	if show_journal:
 		_open_journal()
 		return
+	_spread.show()
+	_trails.hide()
 	_body.visible = not show_journal
 	_phase_navigation.visible = not show_journal
 	_development.visible = false
@@ -713,6 +747,8 @@ func _show_tab(show_journal: bool) -> void:
 
 
 func _show_development() -> void:
+	_spread.show()
+	_trails.hide()
 	_body.visible = false
 	_phase_navigation.visible = false
 	_development.visible = true
@@ -729,6 +765,7 @@ func _show_development() -> void:
 func _refresh_view_label() -> void:
 	var phase: int = get_node("/root/GameState").current_phase
 	var page: String = Text.text("SKILLS_PATH") if _development.visible else Presentation.phase_name(_view_phase)
+	if _trails.visible: page = Text.text("SKILLS_WILD_PATHS")
 	_phase_label.text = Text.text("SKILLS_VIEW") % [Presentation.phase_name(phase), page]
 
 
@@ -765,7 +802,7 @@ func _layout() -> void:
 	_branches.vertical = width < 540 * _font_scale
 	_close.custom_minimum_size.x = 180 * _font_scale
 	# Flow whole navigation buttons onto another row before breaking a word.
-	for tab: Button in [_tree_tab, _journal_tab, _development_tab]:
+	for tab: Button in [_tree_tab, _trail_tab, _journal_tab, _development_tab]:
 		var font := tab.get_theme_font("font")
 		var font_size := tab.get_theme_font_size("font_size")
 		tab.custom_minimum_size.x = minf(width - 32, font.get_string_size(tab.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 64)
@@ -777,6 +814,7 @@ func _layout() -> void:
 	_detail_icon.custom_minimum_size = Vector2.ONE * 56 * _font_scale
 	# Breakpoints follow the actual book width, including on ultrawide displays.
 	_development._layout()
+	_trails.fit(width,_font_scale)
 	_fit_window.call_deferred()
 
 
@@ -824,7 +862,7 @@ func _binding(spread: HBoxContainer) -> void:
 
 
 func _style_tabs(active: Button) -> void:
-	for tab: Button in [_tree_tab, _journal_tab, _development_tab]:
+	for tab: Button in [_tree_tab, _trail_tab, _journal_tab, _development_tab]:
 		tab.set_pressed_no_signal(tab == active)
 		Trim.button(tab, "jade" if tab == active else "pine", 11)
 
@@ -893,6 +931,7 @@ func _refresh_language() -> void:
 	refresh(false)
 	_development.refresh()
 	_refresh_message()
+	if _trails.visible: _trails.refresh()
 	_layout()
 	# Container layout is deferred; restore pixels after translated text wraps.
 	var tree: SceneTree = get_tree()

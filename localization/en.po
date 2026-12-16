@@ -10439,3 +10439,642 @@ msgstr "Echo the alpha"
 
 msgid "AW_VISIT"
 msgstr "Travel to the selected planet"
+
+msgid "SKILLS_WILD_PATHS"
+msgstr "Wild trails"
+
+msgid "WP_INVITE"
+msgstr "Twelve wild trails await in the development book. Press {development}."
+
+msgid "WP_SITE_DONE"
+msgstr "Trail sign found · +18 stamina"
+
+msgid "WP_ANIMAL"
+msgstr "An animal shows the way · +18 stamina"
+
+msgid "WP_END_DECISION"
+msgstr "The trail splits. Press {development} to choose a path."
+
+msgid "WP_END_CHAPTER"
+msgstr "Chapter complete! Your gift is permanent. Continue with {development}."
+
+msgid "WP_END_ENDING"
+msgstr "The migration is complete. Stay as long as you like."
+
+msgid "WP_END_REPLAY"
+msgstr "Trail revisited. Your original choice stands."
+
+msgid "WP_BOOK"
+msgstr "The great migration"
+
+msgid "WP_COUNTS"
+msgstr "{done} / 48 journeys   ·   {animals} animal encounters   ·   {time} min on the trail"
+
+msgid "WP_CHAPTER"
+msgstr "Chapter {n} of 12"
+
+msgid "WP_START"
+msgstr "Set out"
+
+msgid "WP_CONTINUE"
+msgstr "Continue"
+
+msgid "WP_SUSPEND"
+msgstr "Pause trail"
+
+msgid "WP_MOVE"
+msgstr "Find a new trail nearby"
+
+msgid "WP_MOVE_HELP"
+msgstr "If a site is blocked, move it to a new location. Only that site restarts."
+
+msgid "WP_WAIT"
+msgstr "Finish the previous chapter first."
+
+msgid "WP_FREE"
+msgstr "Stay as long as you like. You decide when to confirm the move to a tribe at the nest."
+
+msgid "WP_MARK"
+msgstr "Journey {part}   ·   Sign {step} / {total}"
+
+msgid "WP_REVISIT"
+msgstr "Replay the finale"
+
+msgid "WP_AGAIN"
+msgstr "Choose a finale to revisit. Your first choice and gifts stay unchanged."
+
+msgid "WP_DONE"
+msgstr "Completed"
+
+msgid "WP_CHOOSE"
+msgstr "Which trail will you follow? Earn its gift at the end of the trail."
+
+msgid "WP_DECIDE"
+msgstr "Choose a path"
+
+msgid "WP_NEXT"
+msgstr "Next chapter"
+
+msgid "WP_YOUR_PICK"
+msgstr "Your path"
+
+msgid "WP_PERKS"
+msgstr "Your gifts"
+
+msgid "WP_BONUS_0"
+msgstr "Call range"
+
+msgid "WP_BONUS_1"
+msgstr "Stamina recovery"
+
+msgid "WP_BONUS_2"
+msgstr "Guard duration"
+
+msgid "WP_BONUS_3"
+msgstr "Sprint cost"
+
+msgid "WP_GUIDE"
+msgstr "Follow the arrow to the glowing sign. Check the distance below the book button."
+
+msgid "WP_LOCK"
+msgstr "Later"
+
+msgid "WP_BACK"
+msgstr "Current trail"
+
+msgid "WP_NEED_BODY"
+msgstr "The trail awaits on your home planet."
+
+msgid "WP_WAIT_GROUND"
+msgstr "Picking up a trail…"
+
+msgid "WP_LISTEN"
+msgstr "Listen"
+
+msgid "WP_PLAY"
+msgstr "F low · Shift+F high"
+
+msgid "WP_REVERSE"
+msgstr "Answer in reverse"
+
+msgid "WP_RETRY"
+msgstr "Try again"
+
+msgid "WP_GO"
+msgstr "Move now"
+
+msgid "WP_STOP"
+msgstr "Stand still"
+
+msgid "WP_ALERT"
+msgstr "Retreat to 10 m"
+
+msgid "WP_SHELL"
+msgstr "Stand still by the egg"
+
+msgid "WP_CATCH"
+msgstr "Wait for the chick"
+
+msgid "WP_MOTH"
+msgstr "Catch the light"
+
+msgid "WP_BLOOM"
+msgstr "Flower"
+
+msgid "WP_CENTER"
+msgstr "Return to the centre"
+
+msgid "WP_HUSH"
+msgstr "No sprinting"
+
+msgid "WP_DIG"
+msgstr "C to locate"
+
+msgid "WP_BLOCK"
+msgstr "Press B!"
+
+msgid "WP_JUMP"
+msgstr "Jump now!"
+
+msgid "WP_INCOMING"
+msgstr "Pulse in {t} s"
+
+msgid "WP_CALL_ANIMAL"
+msgstr "C near an animal or reach the arch"
+
+msgid "WP_SCAN_ANIMAL"
+msgstr "New scan or flowers"
+
+msgid "WP_BOND_ANIMAL"
+msgstr "Help or guard"
+
+msgid "WP_GOAL"
+msgstr "To the next sign"
+
+msgid "WP_CLOSER"
+msgstr "Get closer to the calling chick."
+
+msgid "WP_GATHER"
+msgstr "C near the chick"
+
+msgid "WP_COUNTER"
+msgstr "Swap notes"
+
+msgid "WP_LEAP"
+msgstr "Jump"
+
+msgid "WP_BRACE"
+msgstr "Guard B"
+
+msgid "WP_REFILL"
+msgstr "Fetch another seed"
+
+msgid "WP_SEED"
+msgstr "To the flower"
+
+msgid "WP_REVEAL"
+msgstr "Follow the glow"
+
+msgid "WP_NAME_P"
+msgstr "Pollen"
+
+msgid "WP_TASK_P"
+msgstr "Touch the three flowers in any order, then carry the pollen back to the large bloom. A friend can also sniff out berries."
+
+msgid "WP_NAME_C"
+msgstr "A familiar call"
+
+msgid "WP_TASK_C"
+msgstr "Call an animal with C, or sing back the notes at the arch. F is low and Shift + F is high."
+
+msgid "WP_NAME_G"
+msgstr "Glow wings"
+
+msgid "WP_TASK_G"
+msgstr "Reach the large bloom and catch the wandering light several times. Watch which flower lights up."
+
+msgid "WP_NAME_K"
+msgstr "The lost brood"
+
+msgid "WP_TASK_K"
+msgstr "Three chicks shelter by the flowers. Approach the glowing chick and press C to call. Reunite all three and return to the nest."
+
+msgid "WP_NAME_I"
+msgstr "Two voices"
+
+msgid "WP_TASK_I"
+msgstr "Copy the first melody. The second time, swap high and low. F is low, Shift + F is high. Press C to hear the tune again."
+
+msgid "WP_NAME_F"
+msgstr "Seed flight"
+
+msgid "WP_TASK_F"
+msgstr "Take one seed at a time to the flowers. If time runs out, pick up a replacement at the centre. Planted seeds are safe."
+
+msgid "WP_NAME_W"
+msgstr "Storm front"
+
+msgid "WP_TASK_W"
+msgstr "The ring closes in. Jump over turquoise waves with {jump} and guard against gold with B. Act when the ring turns red."
+
+msgid "WP_NAME_N"
+msgstr "Night watch"
+
+msgid "WP_TASK_N"
+msgstr "Walk from light to light when they glow turquoise. Stop on red. If the eye spots you, you lose one flower. Finish at the centre."
+
+msgid "WP_NAME_D"
+msgstr "Buried bulb"
+
+msgid "WP_TASK_D"
+msgstr "The trail fades at close range. Call with C to make the bulb glow briefly. Find it and move close. A nest spotted by your companion also counts."
+
+msgid "WP_NAME_E"
+msgstr "Read the signs"
+
+msgid "WP_TASK_E"
+msgstr "Scan a new species or nest with {scan}. Alternatively, follow the numbers at the arch. Count the pale rings above each flower."
+
+msgid "WP_NAME_H"
+msgstr "The lost egg"
+
+msgid "WP_TASK_H"
+msgstr "Stand still by the egg until it hatches. Guide the chick to each glowing flower and back home. Wait if it falls behind."
+
+msgid "WP_NAME_A"
+msgstr "Stone voices"
+
+msgid "WP_TASK_A"
+msgstr "Listen at the arch. Repeat the notes with F for low and Shift + F for high. Press C to hear them again. A successful duet with an animal also counts."
+
+msgid "WP_NAME_S"
+msgstr "The watchful eye"
+
+msgid "WP_TASK_S"
+msgstr "Approach the eye while it glows turquoise. Freeze on red. If spotted, move ten metres away and try again."
+
+msgid "WP_NAME_T"
+msgstr "Wind run"
+
+msgid "WP_TASK_T"
+msgstr "The run starts at the arch. Follow the lights and return before time runs out. Pace your sprint with Shift. Retries give you extra time. Alternatively, win a game of tag with a friend."
+
+msgid "WP_NAME_M"
+msgstr "Petal code"
+
+msgid "WP_TASK_M"
+msgstr "Count the pale rings above each flower. Touch the flowers in the order shown, then return to the centre."
+
+msgid "WP_NAME_L"
+msgstr "The last ember"
+
+msgid "WP_TASK_L"
+msgstr "Carry the ember to the marked flowers and back. Sprinting puts it out. Return to the centre to pick it up again."
+
+msgid "WP_NAME_B"
+msgstr "Thunder shield"
+
+msgid "WP_TASK_B"
+msgstr "Stay near the horned stone. Press B just before each wave arrives to block it. Recover between pulses."
+
+msgid "WP_NAME_J"
+msgstr "Trembling ground"
+
+msgid "WP_TASK_J"
+msgstr "Stay at the stone and jump with {jump} over each shockwave. The red tip tells you when to jump."
+
+msgid "WP_NAME_R"
+msgstr "Backwards song"
+
+msgid "WP_TASK_R"
+msgstr "Sing the notes from last to first. F is low and Shift + F is high. Press C to hear the sequence again."
+
+msgid "WP_NAME_V"
+msgstr "Keep watch"
+
+msgid "WP_TASK_V"
+msgstr "Heal an animal fully, make a new friend or win a fight. You can also block the waves at the stone with B."
+
+msgid "WP_TITLE_0"
+msgstr "The empty nest"
+
+msgid "WP_TALE_0"
+msgstr "One egg is still warm. Gold dust clings to tiny footprints in the grass. Who led the other chicks away?"
+
+msgid "WP_LEG_0_0"
+msgstr "Gold in the grass"
+
+msgid "WP_LEG_0_1"
+msgstr "Beyond the grass"
+
+msgid "WP_LEG_0_2"
+msgstr "The first chick"
+
+msgid "WP_LEG_0_3"
+msgstr "Call the brood together"
+
+msgid "WP_LEG_0_4"
+msgstr "Run ahead of the flock"
+
+msgid "WP_AFTER_0_0"
+msgstr "The chicks call back and forth until the last one finds its way home."
+
+msgid "WP_AFTER_0_1"
+msgstr "You find the old trail. The brood follows your tracks."
+
+msgid "WP_TITLE_1"
+msgstr "The silent choir"
+
+msgid "WP_TALE_1"
+msgstr "The parents are gone. Their call lingers in a stone arch. Three flowers of different heights hold the missing voice."
+
+msgid "WP_LEG_1_0"
+msgstr "The third voice"
+
+msgid "WP_LEG_1_1"
+msgstr "Chalk rings"
+
+msgid "WP_LEG_1_2"
+msgstr "A flutter of wings"
+
+msgid "WP_LEG_1_3"
+msgstr "Carry the song"
+
+msgid "WP_LEG_1_4"
+msgstr "Follow the singers"
+
+msgid "WP_AFTER_1_0"
+msgstr "Many quiet answers become one call that reaches the herd."
+
+msgid "WP_AFTER_1_1"
+msgstr "The singers take turns leading. You learn their stride."
+
+msgid "WP_TITLE_2"
+msgstr "The glowing seed"
+
+msgid "WP_TALE_2"
+msgstr "A seed glows beneath the ashes. Even the wind of your passing can put it out. Find a place for it to grow."
+
+msgid "WP_LEG_2_0"
+msgstr "Warm soil"
+
+msgid "WP_LEG_2_1"
+msgstr "Living spark"
+
+msgid "WP_LEG_2_2"
+msgstr "Ash trail"
+
+msgid "WP_LEG_2_3"
+msgstr "Warm the brood"
+
+msgid "WP_LEG_2_4"
+msgstr "Kindle the flowers"
+
+msgid "WP_AFTER_2_0"
+msgstr "The shells stay warm until dawn. The chicks hatch together."
+
+msgid "WP_AFTER_2_1"
+msgstr "A line of glowing blooms guides those who fell behind."
+
+msgid "WP_TITLE_3"
+msgstr "Eyes in the brush"
+
+msgid "WP_TALE_3"
+msgstr "Shed horns lie along the trail. The elders avoid every red glimmer. Watch for the moment the eye closes."
+
+msgid "WP_LEG_3_0"
+msgstr "Red warning"
+
+msgid "WP_LEG_3_1"
+msgstr "Beneath the horns"
+
+msgid "WP_LEG_3_2"
+msgstr "The missing guard"
+
+msgid "WP_LEG_3_3"
+msgstr "Warn the herd"
+
+msgid "WP_LEG_3_4"
+msgstr "Hold the pass"
+
+msgid "WP_AFTER_3_0"
+msgstr "One short call is enough. The herd freezes as one."
+
+msgid "WP_AFTER_3_1"
+msgstr "The last chicks slip safely through the pass behind you."
+
+msgid "WP_TITLE_4"
+msgstr "Breath of the storm"
+
+msgid "WP_TALE_4"
+msgstr "The ground trembles before thunder reaches you. Find the quiet beat between shocks and use it to move on."
+
+msgid "WP_LEG_4_0"
+msgstr "The first wave"
+
+msgid "WP_LEG_4_1"
+msgstr "Thunder below"
+
+msgid "WP_LEG_4_2"
+msgstr "Race of lights"
+
+msgid "WP_LEG_4_3"
+msgstr "Find the calm"
+
+msgid "WP_LEG_4_4"
+msgstr "Run with the storm"
+
+msgid "WP_AFTER_4_0"
+msgstr "You hear the gaps between thunderclaps and catch your breath in the storm."
+
+msgid "WP_AFTER_4_1"
+msgstr "The waves carry you forward. You find a pace for long runs."
+
+msgid "WP_TITLE_5"
+msgstr "The homecoming song"
+
+msgid "WP_TALE_5"
+msgstr "Strangers sing your nesting song backwards. The last note is a greeting. Answer in their language."
+
+msgid "WP_LEG_5_0"
+msgstr "The inverted melody"
+
+msgid "WP_LEG_5_1"
+msgstr "The second choir"
+
+msgid "WP_LEG_5_2"
+msgstr "Voices in the wind"
+
+msgid "WP_LEG_5_3"
+msgstr "Sing as one"
+
+msgid "WP_LEG_5_4"
+msgstr "Chase the echo"
+
+msgid "WP_AFTER_5_0"
+msgstr "Both flocks now recognise the same call."
+
+msgid "WP_AFTER_5_1"
+msgstr "You discover the moments of rest between replies."
+
+msgid "WP_TITLE_6"
+msgstr "The long night"
+
+msgid "WP_TALE_6"
+msgstr "The other flock’s chicks can barely keep up. Gather them at the last warm flowers."
+
+msgid "WP_LEG_6_0"
+msgstr "Orphaned nest"
+
+msgid "WP_LEG_6_1"
+msgstr "The coldest hour"
+
+msgid "WP_LEG_6_2"
+msgstr "Sparks in the dark"
+
+msgid "WP_LEG_6_3"
+msgstr "Protect the stragglers"
+
+msgid "WP_LEG_6_4"
+msgstr "Find an escape route"
+
+msgid "WP_AFTER_6_0"
+msgstr "Under your protection, the stragglers make it to dawn."
+
+msgid "WP_AFTER_6_1"
+msgstr "Your tracks connect the scattered nests overnight."
+
+msgid "WP_TITLE_7"
+msgstr "The broken horn"
+
+msgid "WP_TALE_7"
+msgstr "Two groups claim the same crossing. A trail ends at a splinter of horn. Look for survivors."
+
+msgid "WP_LEG_7_0"
+msgstr "The stranger’s tracks"
+
+msgid "WP_LEG_7_1"
+msgstr "Echoes of a quarrel"
+
+msgid "WP_LEG_7_2"
+msgstr "Who stands guard?"
+
+msgid "WP_LEG_7_3"
+msgstr "Bring the groups together"
+
+msgid "WP_LEG_7_4"
+msgstr "Guard the border"
+
+msgid "WP_AFTER_7_0"
+msgstr "For the first time, the other group answers your call."
+
+msgid "WP_AFTER_7_1"
+msgstr "You establish a safe distance between the groups."
+
+msgid "WP_TITLE_8"
+msgstr "Gardens on the move"
+
+msgid "WP_TALE_8"
+msgstr "Old feeding grounds lie empty. Seeds travel in your fur. Connect the flowers and a new garden can grow."
+
+msgid "WP_LEG_8_0"
+msgstr "Pollen in the fur"
+
+msgid "WP_LEG_8_1"
+msgstr "The last bulbs"
+
+msgid "WP_LEG_8_2"
+msgstr "Fire under leaves"
+
+msgid "WP_LEG_8_3"
+msgstr "Tend the garden"
+
+msgid "WP_LEG_8_4"
+msgstr "Scatter the seeds"
+
+msgid "WP_AFTER_8_0"
+msgstr "The first flowers open where the chicks rested."
+
+msgid "WP_AFTER_8_1"
+msgstr "The next generation finds food on both sides of the trail."
+
+msgid "WP_TITLE_9"
+msgstr "In the beast’s wake"
+
+msgid "WP_TALE_9"
+msgstr "A huge footprint covers the herd’s trail. The beast follows its own path. Lead the chicks quietly past it."
+
+msgid "WP_LEG_9_0"
+msgstr "The deep print"
+
+msgid "WP_LEG_9_1"
+msgstr "Breathe quietly"
+
+msgid "WP_LEG_9_2"
+msgstr "A silent opening"
+
+msgid "WP_LEG_9_3"
+msgstr "Call from afar"
+
+msgid "WP_LEG_9_4"
+msgstr "Under the horns"
+
+msgid "WP_AFTER_9_0"
+msgstr "Your call carries across the beast’s trail. Nobody is left behind."
+
+msgid "WP_AFTER_9_1"
+msgstr "You withstand the last pulse until the chicks are out of reach."
+
+msgid "WP_TITLE_10"
+msgstr "The last watch"
+
+msgid "WP_TALE_10"
+msgstr "The oldest guard has laid down its horn. Before the herd moves, show how you will guide the others through danger."
+
+msgid "WP_LEG_10_0"
+msgstr "A discarded horn"
+
+msgid "WP_LEG_10_1"
+msgstr "The test of courage"
+
+msgid "WP_LEG_10_2"
+msgstr "Through the thunder ring"
+
+msgid "WP_LEG_10_3"
+msgstr "Shield the vulnerable"
+
+msgid "WP_LEG_10_4"
+msgstr "Lead the scouts"
+
+msgid "WP_AFTER_10_0"
+msgstr "The young are sleeping. For the first time, the old guards rest too."
+
+msgid "WP_AFTER_10_1"
+msgstr "Your trail alternates quick bursts with safe places to rest."
+
+msgid "WP_TITLE_11"
+msgstr "Where we belong"
+
+msgid "WP_TALE_11"
+msgstr "Every voice is accounted for. One question remains. Should the young build a nest here or follow the next trail?"
+
+msgid "WP_LEG_11_0"
+msgstr "Twelve voices"
+
+msgid "WP_LEG_11_1"
+msgstr "Full circle"
+
+msgid "WP_LEG_11_2"
+msgstr "On the edge of dawn"
+
+msgid "WP_LEG_11_3"
+msgstr "Share a resting place"
+
+msgid "WP_LEG_11_4"
+msgstr "Keep the trail open"
+
+msgid "WP_AFTER_11_0"
+msgstr "You hear the chicks’ first song. The migration ends and you can stay as long as you like."
+
+msgid "WP_AFTER_11_1"
+msgstr "Fresh tracks cross yours. The migration is complete. Where you go next is up to you."

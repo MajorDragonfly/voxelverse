@@ -17401,6 +17401,1071 @@
       "key": "AW_VISIT",
       "de": "Zum ausgewählten Planeten reisen",
       "en": "Travel to the selected planet"
+    },
+    {
+      "key": "SKILLS_WILD_PATHS",
+      "de": "Wildpfade",
+      "en": "Wild trails"
+    },
+    {
+      "key": "WP_INVITE",
+      "de": "Im Entwicklungsbuch warten zwölf Wildpfade. Öffne es mit {development}.",
+      "en": "Twelve wild trails await in the development book. Press {development}."
+    },
+    {
+      "key": "WP_SITE_DONE",
+      "de": "Spur gefunden · +18 Ausdauer",
+      "en": "Trail sign found · +18 stamina"
+    },
+    {
+      "key": "WP_ANIMAL",
+      "de": "Ein Tier weist dir den Weg · +18 Ausdauer",
+      "en": "An animal shows the way · +18 stamina"
+    },
+    {
+      "key": "WP_END_DECISION",
+      "de": "Die Spur teilt sich. Wähle im Buch mit {development} deinen Weg.",
+      "en": "The trail splits. Press {development} to choose a path."
+    },
+    {
+      "key": "WP_END_CHAPTER",
+      "de": "Kapitel geschafft! Deine Gabe bleibt. Weiter im Buch mit {development}.",
+      "en": "Chapter complete! Your gift is permanent. Continue with {development}."
+    },
+    {
+      "key": "WP_END_ENDING",
+      "de": "Die Wanderung ist vollendet. Bleib hier, so lange du magst.",
+      "en": "The migration is complete. Stay as long as you like."
+    },
+    {
+      "key": "WP_END_REPLAY",
+      "de": "Weg erneut geschafft. Deine erste Wahl bleibt bestehen.",
+      "en": "Trail revisited. Your original choice stands."
+    },
+    {
+      "key": "WP_BOOK",
+      "de": "Die große Wanderung",
+      "en": "The great migration"
+    },
+    {
+      "key": "WP_COUNTS",
+      "de": "{done} / 48 Etappen   ·   {animals} Tierbegegnungen   ·   {time} min unterwegs",
+      "en": "{done} / 48 journeys   ·   {animals} animal encounters   ·   {time} min on the trail"
+    },
+    {
+      "key": "WP_CHAPTER",
+      "de": "Kapitel {n} von 12",
+      "en": "Chapter {n} of 12"
+    },
+    {
+      "key": "WP_START",
+      "de": "Aufbrechen",
+      "en": "Set out"
+    },
+    {
+      "key": "WP_CONTINUE",
+      "de": "Weiterspielen",
+      "en": "Continue"
+    },
+    {
+      "key": "WP_SUSPEND",
+      "de": "Pfad pausieren",
+      "en": "Pause trail"
+    },
+    {
+      "key": "WP_MOVE",
+      "de": "Neue Spur in der Nähe suchen",
+      "en": "Find a new trail nearby"
+    },
+    {
+      "key": "WP_MOVE_HELP",
+      "de": "Bei einem Hindernis kannst du die aktuelle Prüfung neu platzieren. Die Station beginnt von vorn.",
+      "en": "If a site is blocked, move it to a new location. Only that site restarts."
+    },
+    {
+      "key": "WP_WAIT",
+      "de": "Schließe zuerst das vorherige Kapitel ab.",
+      "en": "Finish the previous chapter first."
+    },
+    {
+      "key": "WP_FREE",
+      "de": "Du kannst hierbleiben, so lange du möchtest. Den Wechsel zum Stamm bestätigst du selbst am Nest.",
+      "en": "Stay as long as you like. You decide when to confirm the move to a tribe at the nest."
+    },
+    {
+      "key": "WP_MARK",
+      "de": "Etappe {part}   ·   Spur {step} / {total}",
+      "en": "Journey {part}   ·   Sign {step} / {total}"
+    },
+    {
+      "key": "WP_REVISIT",
+      "de": "Finale erneut spielen",
+      "en": "Replay the finale"
+    },
+    {
+      "key": "WP_AGAIN",
+      "de": "Wähle ein Finale zum Wiederholen. Deine erste Entscheidung und deine Gaben bleiben erhalten.",
+      "en": "Choose a finale to revisit. Your first choice and gifts stay unchanged."
+    },
+    {
+      "key": "WP_DONE",
+      "de": "Abgeschlossen",
+      "en": "Completed"
+    },
+    {
+      "key": "WP_CHOOSE",
+      "de": "Welche Spur verfolgst du? Deine Gabe erhältst du am Ende des Pfades.",
+      "en": "Which trail will you follow? Earn its gift at the end of the trail."
+    },
+    {
+      "key": "WP_DECIDE",
+      "de": "Weg wählen",
+      "en": "Choose a path"
+    },
+    {
+      "key": "WP_NEXT",
+      "de": "Nächstes Kapitel",
+      "en": "Next chapter"
+    },
+    {
+      "key": "WP_YOUR_PICK",
+      "de": "Dein Weg",
+      "en": "Your path"
+    },
+    {
+      "key": "WP_PERKS",
+      "de": "Deine Gaben",
+      "en": "Your gifts"
+    },
+    {
+      "key": "WP_BONUS_0",
+      "de": "Rufweite",
+      "en": "Call range"
+    },
+    {
+      "key": "WP_BONUS_1",
+      "de": "Ausdauererholung",
+      "en": "Stamina recovery"
+    },
+    {
+      "key": "WP_BONUS_2",
+      "de": "Schutzdauer",
+      "en": "Guard duration"
+    },
+    {
+      "key": "WP_BONUS_3",
+      "de": "Sprintverbrauch",
+      "en": "Sprint cost"
+    },
+    {
+      "key": "WP_GUIDE",
+      "de": "Folge dem Pfeil bis zum leuchtenden Zeichen. Die Entfernung steht unter dem Buchsymbol.",
+      "en": "Follow the arrow to the glowing sign. Check the distance below the book button."
+    },
+    {
+      "key": "WP_LOCK",
+      "de": "Später",
+      "en": "Later"
+    },
+    {
+      "key": "WP_BACK",
+      "de": "Zur aktuellen Spur",
+      "en": "Current trail"
+    },
+    {
+      "key": "WP_NEED_BODY",
+      "de": "Die Wanderung wartet auf deinem Heimatplaneten.",
+      "en": "The trail awaits on your home planet."
+    },
+    {
+      "key": "WP_WAIT_GROUND",
+      "de": "Fährte aufnehmen …",
+      "en": "Picking up a trail…"
+    },
+    {
+      "key": "WP_LISTEN",
+      "de": "Zuhören",
+      "en": "Listen"
+    },
+    {
+      "key": "WP_PLAY",
+      "de": "F tief · Umschalt+F hoch",
+      "en": "F low · Shift+F high"
+    },
+    {
+      "key": "WP_REVERSE",
+      "de": "Rückwärts antworten",
+      "en": "Answer in reverse"
+    },
+    {
+      "key": "WP_RETRY",
+      "de": "Noch einmal",
+      "en": "Try again"
+    },
+    {
+      "key": "WP_GO",
+      "de": "Jetzt bewegen",
+      "en": "Move now"
+    },
+    {
+      "key": "WP_STOP",
+      "de": "Stillstehen",
+      "en": "Stand still"
+    },
+    {
+      "key": "WP_ALERT",
+      "de": "Zurück auf 10 m",
+      "en": "Retreat to 10 m"
+    },
+    {
+      "key": "WP_SHELL",
+      "de": "Am Ei stillstehen",
+      "en": "Stand still by the egg"
+    },
+    {
+      "key": "WP_CATCH",
+      "de": "Auf das Junge warten",
+      "en": "Wait for the chick"
+    },
+    {
+      "key": "WP_MOTH",
+      "de": "Fang das Licht",
+      "en": "Catch the light"
+    },
+    {
+      "key": "WP_BLOOM",
+      "de": "Blüte",
+      "en": "Flower"
+    },
+    {
+      "key": "WP_CENTER",
+      "de": "Zur Mitte",
+      "en": "Return to the centre"
+    },
+    {
+      "key": "WP_HUSH",
+      "de": "Ohne Sprint",
+      "en": "No sprinting"
+    },
+    {
+      "key": "WP_DIG",
+      "de": "C zum Orten",
+      "en": "C to locate"
+    },
+    {
+      "key": "WP_BLOCK",
+      "de": "B drücken!",
+      "en": "Press B!"
+    },
+    {
+      "key": "WP_JUMP",
+      "de": "Jetzt springen!",
+      "en": "Jump now!"
+    },
+    {
+      "key": "WP_INCOMING",
+      "de": "Impuls in {t} s",
+      "en": "Pulse in {t} s"
+    },
+    {
+      "key": "WP_CALL_ANIMAL",
+      "de": "C am Tier oder zum Bogen",
+      "en": "C near an animal or reach the arch"
+    },
+    {
+      "key": "WP_SCAN_ANIMAL",
+      "de": "Neuer Scan oder Blüten",
+      "en": "New scan or flowers"
+    },
+    {
+      "key": "WP_BOND_ANIMAL",
+      "de": "Helfen oder abwehren",
+      "en": "Help or guard"
+    },
+    {
+      "key": "WP_GOAL",
+      "de": "Zur nächsten Spur",
+      "en": "To the next sign"
+    },
+    {
+      "key": "WP_CLOSER",
+      "de": "Geh näher an das gerufene Küken heran.",
+      "en": "Get closer to the calling chick."
+    },
+    {
+      "key": "WP_GATHER",
+      "de": "C beim Küken",
+      "en": "C near the chick"
+    },
+    {
+      "key": "WP_COUNTER",
+      "de": "Töne tauschen",
+      "en": "Swap notes"
+    },
+    {
+      "key": "WP_LEAP",
+      "de": "Springen",
+      "en": "Jump"
+    },
+    {
+      "key": "WP_BRACE",
+      "de": "Abwehr B",
+      "en": "Guard B"
+    },
+    {
+      "key": "WP_REFILL",
+      "de": "Zurück zum Samen",
+      "en": "Fetch another seed"
+    },
+    {
+      "key": "WP_SEED",
+      "de": "Zur Blüte",
+      "en": "To the flower"
+    },
+    {
+      "key": "WP_REVEAL",
+      "de": "Das Licht zeigt den Weg",
+      "en": "Follow the glow"
+    },
+    {
+      "key": "WP_NAME_P",
+      "de": "Blütenstaub",
+      "en": "Pollen"
+    },
+    {
+      "key": "WP_TASK_P",
+      "de": "Berühre alle drei Blüten in beliebiger Reihenfolge und bring den Pollen zurück zur großen Blume. Ein Gefährte kann auch Beeren aufspüren.",
+      "en": "Touch the three flowers in any order, then carry the pollen back to the large bloom. A friend can also sniff out berries."
+    },
+    {
+      "key": "WP_NAME_C",
+      "de": "Der Lockruf",
+      "en": "A familiar call"
+    },
+    {
+      "key": "WP_TASK_C",
+      "de": "Ruf mit C ein Tier herbei. Du kannst auch am Bogen die Tonfolge mit F für tief und Umschalt + F für hoch nachsingen.",
+      "en": "Call an animal with C, or sing back the notes at the arch. F is low and Shift + F is high."
+    },
+    {
+      "key": "WP_NAME_G",
+      "de": "Glühflügel",
+      "en": "Glow wings"
+    },
+    {
+      "key": "WP_TASK_G",
+      "de": "Geh zur großen Blume und fang das wandernde Licht mehrmals. Achte darauf, welche Blüte aufleuchtet.",
+      "en": "Reach the large bloom and catch the wandering light several times. Watch which flower lights up."
+    },
+    {
+      "key": "WP_NAME_K",
+      "de": "Ruf der Kleinen",
+      "en": "The lost brood"
+    },
+    {
+      "key": "WP_TASK_K",
+      "de": "Drei Küken sitzen unter den Blüten. Geh zum leuchtenden Küken und rufe mit C. Bring alle drei zusammen und kehre zum Nest zurück.",
+      "en": "Three chicks shelter by the flowers. Approach the glowing chick and press C to call. Reunite all three and return to the nest."
+    },
+    {
+      "key": "WP_NAME_I",
+      "de": "Zwei Stimmen",
+      "en": "Two voices"
+    },
+    {
+      "key": "WP_TASK_I",
+      "de": "Antworte zuerst mit derselben Melodie. Beim zweiten Mal vertauschst du hoch und tief. F für tief, Umschalt + F für hoch, C zum Wiederholen.",
+      "en": "Copy the first melody. The second time, swap high and low. F is low, Shift + F is high. Press C to hear the tune again."
+    },
+    {
+      "key": "WP_NAME_F",
+      "de": "Samenflug",
+      "en": "Seed flight"
+    },
+    {
+      "key": "WP_TASK_F",
+      "de": "Trage je einen Samen von der Mitte zu jeder Blüte. Wenn die Zeit ausläuft, hol dir in der Mitte einen Ersatz. Die anderen Blüten bleiben erhalten.",
+      "en": "Take one seed at a time to the flowers. If time runs out, pick up a replacement at the centre. Planted seeds are safe."
+    },
+    {
+      "key": "WP_NAME_W",
+      "de": "Sturmfront",
+      "en": "Storm front"
+    },
+    {
+      "key": "WP_TASK_W",
+      "de": "Der Ring zieht sich zusammen. Spring mit {jump} über türkise Wellen und wehre goldene Wellen mit B ab. Bei Rot ist es so weit.",
+      "en": "The ring closes in. Jump over turquoise waves with {jump} and guard against gold with B. Act when the ring turns red."
+    },
+    {
+      "key": "WP_NAME_N",
+      "de": "Nachtwache",
+      "en": "Night watch"
+    },
+    {
+      "key": "WP_TASK_N",
+      "de": "Gehe bei Türkis von Licht zu Licht. Bei Rot musst du stillstehen. Wenn dich das Auge entdeckt, gehst du eine Blüte zurück. Kehr am Ende zur Mitte zurück.",
+      "en": "Walk from light to light when they glow turquoise. Stop on red. If the eye spots you, you lose one flower. Finish at the centre."
+    },
+    {
+      "key": "WP_NAME_D",
+      "de": "Vergrabene Knolle",
+      "en": "Buried bulb"
+    },
+    {
+      "key": "WP_TASK_D",
+      "de": "Die Spur verliert sich auf den letzten Metern. Rufe mit C, damit die Knolle kurz aufleuchtet. Finde sie und tritt heran. Auch der Nestfund eines Gefährten zählt.",
+      "en": "The trail fades at close range. Call with C to make the bulb glow briefly. Find it and move close. A nest spotted by your companion also counts."
+    },
+    {
+      "key": "WP_NAME_E",
+      "de": "Fährten lesen",
+      "en": "Read the signs"
+    },
+    {
+      "key": "WP_TASK_E",
+      "de": "Untersuche mit {scan} eine neue Art oder ein neues Nest. Alternativ folgst du den Zahlen am Bogen. Zähle die hellen Ringe über jeder Blüte.",
+      "en": "Scan a new species or nest with {scan}. Alternatively, follow the numbers at the arch. Count the pale rings above each flower."
+    },
+    {
+      "key": "WP_NAME_H",
+      "de": "Das verlassene Ei",
+      "en": "The lost egg"
+    },
+    {
+      "key": "WP_TASK_H",
+      "de": "Bleib am Ei stehen, bis es schlüpft. Führe das Junge zur leuchtenden Blüte und weiter bis nach Hause. Warte, falls es zurückfällt.",
+      "en": "Stand still by the egg until it hatches. Guide the chick to each glowing flower and back home. Wait if it falls behind."
+    },
+    {
+      "key": "WP_NAME_A",
+      "de": "Stimmen im Stein",
+      "en": "Stone voices"
+    },
+    {
+      "key": "WP_TASK_A",
+      "de": "Hör am Bogen zu. Wiederhole die Töne mit F für tief und Umschalt + F für hoch. Mit C hörst du sie noch einmal. Ein gelungenes Duett mit einem Tier zählt ebenfalls.",
+      "en": "Listen at the arch. Repeat the notes with F for low and Shift + F for high. Press C to hear them again. A successful duet with an animal also counts."
+    },
+    {
+      "key": "WP_NAME_S",
+      "de": "Das wachsame Auge",
+      "en": "The watchful eye"
+    },
+    {
+      "key": "WP_TASK_S",
+      "de": "Nähere dich dem Auge bei türkisfarbenem Licht. Bleib bei Rot stehen. Entdeckt es dich, geh auf zehn Meter Abstand und versuche es erneut.",
+      "en": "Approach the eye while it glows turquoise. Freeze on red. If spotted, move ten metres away and try again."
+    },
+    {
+      "key": "WP_NAME_T",
+      "de": "Windlauf",
+      "en": "Wind run"
+    },
+    {
+      "key": "WP_TASK_T",
+      "de": "Der Lauf beginnt am Bogen. Laufe von Licht zu Licht und rechtzeitig zurück. Teile dir den Sprint mit Umschalt ein. Jeder neue Versuch gibt etwas mehr Zeit. Alternativ gewinnst du beim Fangen mit einem Freund.",
+      "en": "The run starts at the arch. Follow the lights and return before time runs out. Pace your sprint with Shift. Retries give you extra time. Alternatively, win a game of tag with a friend."
+    },
+    {
+      "key": "WP_NAME_M",
+      "de": "Der Blütencode",
+      "en": "Petal code"
+    },
+    {
+      "key": "WP_TASK_M",
+      "de": "Zähle die hellen Ringe über den Blüten und berühre sie in der angezeigten Reihenfolge. Zum Schluss geht es zurück in die Mitte.",
+      "en": "Count the pale rings above each flower. Touch the flowers in the order shown, then return to the centre."
+    },
+    {
+      "key": "WP_NAME_L",
+      "de": "Die letzte Glut",
+      "en": "The last ember"
+    },
+    {
+      "key": "WP_TASK_L",
+      "de": "Trage die Glut zu jeder markierten Blüte und wieder zurück. Beim Sprint erlischt sie. Geh zur Mitte, um sie erneut aufzunehmen.",
+      "en": "Carry the ember to the marked flowers and back. Sprinting puts it out. Return to the centre to pick it up again."
+    },
+    {
+      "key": "WP_NAME_B",
+      "de": "Donnerschild",
+      "en": "Thunder shield"
+    },
+    {
+      "key": "WP_TASK_B",
+      "de": "Bleib beim gehörnten Stein. Drücke kurz vor jeder Welle B, um sie abzufangen. Zwischen den Wellen kannst du Kraft sammeln.",
+      "en": "Stay near the horned stone. Press B just before each wave arrives to block it. Recover between pulses."
+    },
+    {
+      "key": "WP_NAME_J",
+      "de": "Bebender Boden",
+      "en": "Trembling ground"
+    },
+    {
+      "key": "WP_TASK_J",
+      "de": "Bleib beim Stein und spring mit {jump} über jede Druckwelle. Die rote Spitze zeigt dir den richtigen Moment.",
+      "en": "Stay at the stone and jump with {jump} over each shockwave. The red tip tells you when to jump."
+    },
+    {
+      "key": "WP_NAME_R",
+      "de": "Das umgekehrte Lied",
+      "en": "Backwards song"
+    },
+    {
+      "key": "WP_TASK_R",
+      "de": "Sing die Tonfolge vom letzten zum ersten Ton. F klingt tief, Umschalt + F hoch. Mit C spielt der Bogen die Folge erneut.",
+      "en": "Sing the notes from last to first. F is low and Shift + F is high. Press C to hear the sequence again."
+    },
+    {
+      "key": "WP_NAME_V",
+      "de": "Wache am Pass",
+      "en": "Keep watch"
+    },
+    {
+      "key": "WP_TASK_V",
+      "de": "Hilf einem Tier bis zur Genesung, gewinne einen neuen Freund oder bestehe einen Kampf. Du kannst auch am Stein die Wellen mit B abfangen.",
+      "en": "Heal an animal fully, make a new friend or win a fight. You can also block the waves at the stone with B."
+    },
+    {
+      "key": "WP_TITLE_0",
+      "de": "Das leere Nest",
+      "en": "The empty nest"
+    },
+    {
+      "key": "WP_TALE_0",
+      "de": "Ein Ei ist noch warm. Im Gras klebt goldener Staub an winzigen Abdrücken. Wer hat die anderen Jungen fortgebracht?",
+      "en": "One egg is still warm. Gold dust clings to tiny footprints in the grass. Who led the other chicks away?"
+    },
+    {
+      "key": "WP_LEG_0_0",
+      "de": "Gold im Gras",
+      "en": "Gold in the grass"
+    },
+    {
+      "key": "WP_LEG_0_1",
+      "de": "Die Antwort hinter den Halmen",
+      "en": "Beyond the grass"
+    },
+    {
+      "key": "WP_LEG_0_2",
+      "de": "Das erste Küken",
+      "en": "The first chick"
+    },
+    {
+      "key": "WP_LEG_0_3",
+      "de": "Die Geschwister zusammenrufen",
+      "en": "Call the brood together"
+    },
+    {
+      "key": "WP_LEG_0_4",
+      "de": "Dem Schwarm vorauseilen",
+      "en": "Run ahead of the flock"
+    },
+    {
+      "key": "WP_AFTER_0_0",
+      "de": "Die Kleinen antworten einander, bis auch das letzte Küken heimfindet.",
+      "en": "The chicks call back and forth until the last one finds its way home."
+    },
+    {
+      "key": "WP_AFTER_0_1",
+      "de": "Du entdeckst den alten Wechsel. Die Kleinen folgen deinen Spuren.",
+      "en": "You find the old trail. The brood follows your tracks."
+    },
+    {
+      "key": "WP_TITLE_1",
+      "de": "Der stumme Chor",
+      "en": "The silent choir"
+    },
+    {
+      "key": "WP_TALE_1",
+      "de": "Die Eltern sind fort. In einem Steinbogen klingt ihr Ruf nach. Drei unterschiedlich hohe Blüten verraten, welche Stimme fehlt.",
+      "en": "The parents are gone. Their call lingers in a stone arch. Three flowers of different heights hold the missing voice."
+    },
+    {
+      "key": "WP_LEG_1_0",
+      "de": "Die dritte Stimme",
+      "en": "The third voice"
+    },
+    {
+      "key": "WP_LEG_1_1",
+      "de": "Ringe aus Kalk",
+      "en": "Chalk rings"
+    },
+    {
+      "key": "WP_LEG_1_2",
+      "de": "Der Takt der Flügel",
+      "en": "A flutter of wings"
+    },
+    {
+      "key": "WP_LEG_1_3",
+      "de": "Das Lied weitertragen",
+      "en": "Carry the song"
+    },
+    {
+      "key": "WP_LEG_1_4",
+      "de": "Die Spur der Sänger lesen",
+      "en": "Follow the singers"
+    },
+    {
+      "key": "WP_AFTER_1_0",
+      "de": "Aus vielen leisen Antworten entsteht ein Ruf, der die Herde erreicht.",
+      "en": "Many quiet answers become one call that reaches the herd."
+    },
+    {
+      "key": "WP_AFTER_1_1",
+      "de": "Die Sänger wechseln beim Laufen die Führung. Du lernst ihren Schritt.",
+      "en": "The singers take turns leading. You learn their stride."
+    },
+    {
+      "key": "WP_TITLE_2",
+      "de": "Das glühende Korn",
+      "en": "The glowing seed"
+    },
+    {
+      "key": "WP_TALE_2",
+      "de": "Unter der Asche leuchtet ein Samen. Nur der Wind deiner eigenen Schritte kann seine Glut löschen. Finde heraus, wo er keimt.",
+      "en": "A seed glows beneath the ashes. Even the wind of your passing can put it out. Find a place for it to grow."
+    },
+    {
+      "key": "WP_LEG_2_0",
+      "de": "Warme Erde",
+      "en": "Warm soil"
+    },
+    {
+      "key": "WP_LEG_2_1",
+      "de": "Ein lebender Funke",
+      "en": "Living spark"
+    },
+    {
+      "key": "WP_LEG_2_2",
+      "de": "Die Aschenspur",
+      "en": "Ash trail"
+    },
+    {
+      "key": "WP_LEG_2_3",
+      "de": "Die Brut wärmen",
+      "en": "Warm the brood"
+    },
+    {
+      "key": "WP_LEG_2_4",
+      "de": "Die Blüten entzünden",
+      "en": "Kindle the flowers"
+    },
+    {
+      "key": "WP_AFTER_2_0",
+      "de": "Die Schalen bleiben bis zum Morgen warm. Die Kleinen schlüpfen gemeinsam.",
+      "en": "The shells stay warm until dawn. The chicks hatch together."
+    },
+    {
+      "key": "WP_AFTER_2_1",
+      "de": "Eine Spur glühender Blüten zeigt den Nachzüglern den Weg.",
+      "en": "A line of glowing blooms guides those who fell behind."
+    },
+    {
+      "key": "WP_TITLE_3",
+      "de": "Augen im Dickicht",
+      "en": "Eyes in the brush"
+    },
+    {
+      "key": "WP_TALE_3",
+      "de": "Auf dem Weg liegen abgeworfene Hörner. Die älteren Tiere meiden jedes rote Leuchten. Beobachte, wann sich das Auge schließt.",
+      "en": "Shed horns lie along the trail. The elders avoid every red glimmer. Watch for the moment the eye closes."
+    },
+    {
+      "key": "WP_LEG_3_0",
+      "de": "Rote Warnung",
+      "en": "Red warning"
+    },
+    {
+      "key": "WP_LEG_3_1",
+      "de": "Im Schatten der Hörner",
+      "en": "Beneath the horns"
+    },
+    {
+      "key": "WP_LEG_3_2",
+      "de": "Die vermisste Wache",
+      "en": "The missing guard"
+    },
+    {
+      "key": "WP_LEG_3_3",
+      "de": "Die Herde warnen",
+      "en": "Warn the herd"
+    },
+    {
+      "key": "WP_LEG_3_4",
+      "de": "Den Pass sichern",
+      "en": "Hold the pass"
+    },
+    {
+      "key": "WP_AFTER_3_0",
+      "de": "Ein kurzer Laut genügt. Die ganze Herde verharrt im selben Augenblick.",
+      "en": "One short call is enough. The herd freezes as one."
+    },
+    {
+      "key": "WP_AFTER_3_1",
+      "de": "Hinter deinem Rücken gelangen die letzten Jungen sicher über den Pass.",
+      "en": "The last chicks slip safely through the pass behind you."
+    },
+    {
+      "key": "WP_TITLE_4",
+      "de": "Der Atem des Sturms",
+      "en": "Breath of the storm"
+    },
+    {
+      "key": "WP_TALE_4",
+      "de": "Die Erde zittert, noch bevor du den Donner hörst. Zwischen den Stößen gibt es einen ruhigen Takt. Nutze ihn für den Aufbruch.",
+      "en": "The ground trembles before thunder reaches you. Find the quiet beat between shocks and use it to move on."
+    },
+    {
+      "key": "WP_LEG_4_0",
+      "de": "Die erste Welle",
+      "en": "The first wave"
+    },
+    {
+      "key": "WP_LEG_4_1",
+      "de": "Donner von unten",
+      "en": "Thunder below"
+    },
+    {
+      "key": "WP_LEG_4_2",
+      "de": "Wettlauf der Lichter",
+      "en": "Race of lights"
+    },
+    {
+      "key": "WP_LEG_4_3",
+      "de": "Die Ruhe finden",
+      "en": "Find the calm"
+    },
+    {
+      "key": "WP_LEG_4_4",
+      "de": "Mit dem Sturm laufen",
+      "en": "Run with the storm"
+    },
+    {
+      "key": "WP_AFTER_4_0",
+      "de": "Du spürst die Lücken im Donner und findest selbst im Sturm Zeit zum Atmen.",
+      "en": "You hear the gaps between thunderclaps and catch your breath in the storm."
+    },
+    {
+      "key": "WP_AFTER_4_1",
+      "de": "Die Wellen tragen dich vorwärts. Du findest das Tempo für lange Läufe.",
+      "en": "The waves carry you forward. You find a pace for long runs."
+    },
+    {
+      "key": "WP_TITLE_5",
+      "de": "Das Lied der Heimkehr",
+      "en": "The homecoming song"
+    },
+    {
+      "key": "WP_TALE_5",
+      "de": "Im fremden Revier erklingt euer Nestlied rückwärts. Die letzte Note ist ein Gruß. Antworte den Fremden in ihrer Sprache.",
+      "en": "Strangers sing your nesting song backwards. The last note is a greeting. Answer in their language."
+    },
+    {
+      "key": "WP_LEG_5_0",
+      "de": "Die verkehrte Melodie",
+      "en": "The inverted melody"
+    },
+    {
+      "key": "WP_LEG_5_1",
+      "de": "Der zweite Chor",
+      "en": "The second choir"
+    },
+    {
+      "key": "WP_LEG_5_2",
+      "de": "Stimmen im Wind",
+      "en": "Voices in the wind"
+    },
+    {
+      "key": "WP_LEG_5_3",
+      "de": "Ein gemeinsames Lied",
+      "en": "Sing as one"
+    },
+    {
+      "key": "WP_LEG_5_4",
+      "de": "Den Nachhall verfolgen",
+      "en": "Chase the echo"
+    },
+    {
+      "key": "WP_AFTER_5_0",
+      "de": "Die beiden Schwärme erkennen von nun an denselben Ruf.",
+      "en": "Both flocks now recognise the same call."
+    },
+    {
+      "key": "WP_AFTER_5_1",
+      "de": "Du findest die kleinen Atempausen zwischen den Antworten.",
+      "en": "You discover the moments of rest between replies."
+    },
+    {
+      "key": "WP_TITLE_6",
+      "de": "Die lange Nacht",
+      "en": "The long night"
+    },
+    {
+      "key": "WP_TALE_6",
+      "de": "Die Jungtiere des fremden Schwarms können kaum Schritt halten. Ihr müsst sie bei den letzten warmen Blüten abholen.",
+      "en": "The other flock’s chicks can barely keep up. Gather them at the last warm flowers."
+    },
+    {
+      "key": "WP_LEG_6_0",
+      "de": "Nest ohne Eltern",
+      "en": "Orphaned nest"
+    },
+    {
+      "key": "WP_LEG_6_1",
+      "de": "Die kälteste Stunde",
+      "en": "The coldest hour"
+    },
+    {
+      "key": "WP_LEG_6_2",
+      "de": "Funken im Dunkeln",
+      "en": "Sparks in the dark"
+    },
+    {
+      "key": "WP_LEG_6_3",
+      "de": "Die Nachhut schützen",
+      "en": "Protect the stragglers"
+    },
+    {
+      "key": "WP_LEG_6_4",
+      "de": "Einen Fluchtweg finden",
+      "en": "Find an escape route"
+    },
+    {
+      "key": "WP_AFTER_6_0",
+      "de": "Unter deinem Schutz erreicht die Nachhut das erste Morgenlicht.",
+      "en": "Under your protection, the stragglers make it to dawn."
+    },
+    {
+      "key": "WP_AFTER_6_1",
+      "de": "Deine Abdrücke verbinden die verstreuten Nester über Nacht.",
+      "en": "Your tracks connect the scattered nests overnight."
+    },
+    {
+      "key": "WP_TITLE_7",
+      "de": "Das gebrochene Horn",
+      "en": "The broken horn"
+    },
+    {
+      "key": "WP_TALE_7",
+      "de": "Zwei Gruppen beanspruchen denselben Durchgang. Eine Spur endet an einem Splitter aus Horn. Suche nach Überlebenden.",
+      "en": "Two groups claim the same crossing. A trail ends at a splinter of horn. Look for survivors."
+    },
+    {
+      "key": "WP_LEG_7_0",
+      "de": "Die fremde Fährte",
+      "en": "The stranger’s tracks"
+    },
+    {
+      "key": "WP_LEG_7_1",
+      "de": "Das Echo des Streits",
+      "en": "Echoes of a quarrel"
+    },
+    {
+      "key": "WP_LEG_7_2",
+      "de": "Wer hält Wache?",
+      "en": "Who stands guard?"
+    },
+    {
+      "key": "WP_LEG_7_3",
+      "de": "Die Gruppen versöhnen",
+      "en": "Bring the groups together"
+    },
+    {
+      "key": "WP_LEG_7_4",
+      "de": "Die Grenze bewachen",
+      "en": "Guard the border"
+    },
+    {
+      "key": "WP_AFTER_7_0",
+      "de": "Zum ersten Mal antwortet die andere Gruppe auf euren Lockruf.",
+      "en": "For the first time, the other group answers your call."
+    },
+    {
+      "key": "WP_AFTER_7_1",
+      "de": "Du findest einen sicheren Abstand für beide Gruppen.",
+      "en": "You establish a safe distance between the groups."
+    },
+    {
+      "key": "WP_TITLE_8",
+      "de": "Gärten auf Wanderschaft",
+      "en": "Gardens on the move"
+    },
+    {
+      "key": "WP_TALE_8",
+      "de": "Die alten Futterplätze sind leer. In eurem Fell reisen Samen mit. Wenn ihr Blüte für Blüte verbindet, kann ein neuer Garten wachsen.",
+      "en": "Old feeding grounds lie empty. Seeds travel in your fur. Connect the flowers and a new garden can grow."
+    },
+    {
+      "key": "WP_LEG_8_0",
+      "de": "Pollen im Fell",
+      "en": "Pollen in the fur"
+    },
+    {
+      "key": "WP_LEG_8_1",
+      "de": "Die letzten Knollen",
+      "en": "The last bulbs"
+    },
+    {
+      "key": "WP_LEG_8_2",
+      "de": "Glut unter Blättern",
+      "en": "Fire under leaves"
+    },
+    {
+      "key": "WP_LEG_8_3",
+      "de": "Den Garten pflegen",
+      "en": "Tend the garden"
+    },
+    {
+      "key": "WP_LEG_8_4",
+      "de": "Die Samen verteilen",
+      "en": "Scatter the seeds"
+    },
+    {
+      "key": "WP_AFTER_8_0",
+      "de": "Die ersten Blüten öffnen sich dort, wo die Jungen rasteten.",
+      "en": "The first flowers open where the chicks rested."
+    },
+    {
+      "key": "WP_AFTER_8_1",
+      "de": "Die nächste Generation findet Nahrung auf beiden Seiten des Weges.",
+      "en": "The next generation finds food on both sides of the trail."
+    },
+    {
+      "key": "WP_TITLE_9",
+      "de": "Die Spur der Bestie",
+      "en": "In the beast’s wake"
+    },
+    {
+      "key": "WP_TALE_9",
+      "de": "Ein riesiger Abdruck überdeckt die Fährte der Herde. Die Bestie folgt ihrem eigenen Weg. Führe die Kleinen unbemerkt an ihr vorbei.",
+      "en": "A huge footprint covers the herd’s trail. The beast follows its own path. Lead the chicks quietly past it."
+    },
+    {
+      "key": "WP_LEG_9_0",
+      "de": "Der tiefe Abdruck",
+      "en": "The deep print"
+    },
+    {
+      "key": "WP_LEG_9_1",
+      "de": "Ruhig atmen",
+      "en": "Breathe quietly"
+    },
+    {
+      "key": "WP_LEG_9_2",
+      "de": "Die lautlose Lücke",
+      "en": "A silent opening"
+    },
+    {
+      "key": "WP_LEG_9_3",
+      "de": "Aus der Ferne locken",
+      "en": "Call from afar"
+    },
+    {
+      "key": "WP_LEG_9_4",
+      "de": "Unter den Hörnern hindurch",
+      "en": "Under the horns"
+    },
+    {
+      "key": "WP_AFTER_9_0",
+      "de": "Deine Stimme trägt über die Spur der Bestie hinweg. Niemand bleibt zurück.",
+      "en": "Your call carries across the beast’s trail. Nobody is left behind."
+    },
+    {
+      "key": "WP_AFTER_9_1",
+      "de": "Du hältst den letzten Stoß ab, bis die Kleinen außer Reichweite sind.",
+      "en": "You withstand the last pulse until the chicks are out of reach."
+    },
+    {
+      "key": "WP_TITLE_10",
+      "de": "Die letzte Wache",
+      "en": "The last watch"
+    },
+    {
+      "key": "WP_TALE_10",
+      "de": "Die älteste Wache hat ihr Horn abgelegt. Bevor die Herde aufbricht, musst du zeigen, wie du die anderen durch die Gefahr führst.",
+      "en": "The oldest guard has laid down its horn. Before the herd moves, show how you will guide the others through danger."
+    },
+    {
+      "key": "WP_LEG_10_0",
+      "de": "Das abgelegte Horn",
+      "en": "A discarded horn"
+    },
+    {
+      "key": "WP_LEG_10_1",
+      "de": "Die Mutprobe",
+      "en": "The test of courage"
+    },
+    {
+      "key": "WP_LEG_10_2",
+      "de": "Durch den Donnerring",
+      "en": "Through the thunder ring"
+    },
+    {
+      "key": "WP_LEG_10_3",
+      "de": "Die Schwachen decken",
+      "en": "Shield the vulnerable"
+    },
+    {
+      "key": "WP_LEG_10_4",
+      "de": "Den Vortrupp führen",
+      "en": "Lead the scouts"
+    },
+    {
+      "key": "WP_AFTER_10_0",
+      "de": "Die Jungen schlafen. Zum ersten Mal ruhen auch die alten Wachen.",
+      "en": "The young are sleeping. For the first time, the old guards rest too."
+    },
+    {
+      "key": "WP_AFTER_10_1",
+      "de": "Auf deinem Weg wechseln sich schnelle Vorstöße und sichere Pausen ab.",
+      "en": "Your trail alternates quick bursts with safe places to rest."
+    },
+    {
+      "key": "WP_TITLE_11",
+      "de": "Wo wir bleiben",
+      "en": "Where we belong"
+    },
+    {
+      "key": "WP_TALE_11",
+      "de": "Alle Stimmen sind wieder da. Eine Frage bleibt offen. Sollen die Kleinen hier ein Nest bauen oder der nächsten Spur folgen?",
+      "en": "Every voice is accounted for. One question remains. Should the young build a nest here or follow the next trail?"
+    },
+    {
+      "key": "WP_LEG_11_0",
+      "de": "Zwölf Stimmen",
+      "en": "Twelve voices"
+    },
+    {
+      "key": "WP_LEG_11_1",
+      "de": "Der Kreis schließt sich",
+      "en": "Full circle"
+    },
+    {
+      "key": "WP_LEG_11_2",
+      "de": "Am Rand des Morgens",
+      "en": "On the edge of dawn"
+    },
+    {
+      "key": "WP_LEG_11_3",
+      "de": "Einen Ruheplatz teilen",
+      "en": "Share a resting place"
+    },
+    {
+      "key": "WP_LEG_11_4",
+      "de": "Die Fährte offenhalten",
+      "en": "Keep the trail open"
+    },
+    {
+      "key": "WP_AFTER_11_0",
+      "de": "Du hörst das erste Lied der Jungen. Die Wanderung endet, und du kannst in Ruhe weiterleben.",
+      "en": "You hear the chicks’ first song. The migration ends and you can stay as long as you like."
+    },
+    {
+      "key": "WP_AFTER_11_1",
+      "de": "Neue Spuren kreuzen eure. Die Wanderung ist geschafft. Wohin du jetzt gehst, entscheidest du.",
+      "en": "Fresh tracks cross yours. The migration is complete. Where you go next is up to you."
     }
   ]
 }

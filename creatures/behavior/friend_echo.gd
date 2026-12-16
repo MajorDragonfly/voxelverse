@@ -1,6 +1,7 @@
 extends RefCounted
 ## A completed wild song uses the same durable trust gates as a gesture.
 ## Friendly duets grant only a temporary tailwind.
+signal duet_completed
 signal note_played(source: Node3D, high: bool)
 
 const Voice = preload("res://audio/runtime/creature_voice_profile.gd")
@@ -162,9 +163,11 @@ func reply(player: Node3D, high: bool) -> void:
 		if status.step != _challenge_step: return
 		var result: Dictionary = social.befriend(player, 0.1, status.playful, true)
 		if not result.ok: player.show_gameplay_message(result.message)
+		else: duet_completed.emit()
 		return
 	tailwind = 25.0 * player.get_behavior_multiplier("echo_duration")
 	rounds += 1
+	duet_completed.emit()
 	partner.react_expression("friend")
 	partner.audio_event.emit(&"friend")
 	player.show_gameplay_message(Text.format_text("ECHO_WIN", {"time": roundi(tailwind)}), 2.4)
