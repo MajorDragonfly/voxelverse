@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 697,
+  "revision": 698,
   "paused": false,
   "intake_since_utc": "2026-12-16T17:34:30.000Z",
   "next_task_number": 8,
@@ -33,27 +33,31 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
-      "branch": "feature/early-watering-hole-20261216",
+      "status": "waiting_ci",
+      "branch": "feature/creature-awakening-20261216",
       "basis_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-      "head_sha": "40c92aead1f979d40365d7f4a5c496a247fc9629",
-      "pr": 348,
-      "checkpoint": "PR #348 auf 40c92ae repariert. Godot 4.6.3 home_group_water_world_test.gd mit beiden Tieren erfolgreich. CI offen. Unabhängige Etappe CREATURE-AWAKENING nach Lars' direktem Auftrag auf feature/creature-awakening-20261216 ab d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb.",
+      "head_sha": "e501fa64f37afe703b3afd98380c62877c63db03",
+      "pr": 349,
+      "checkpoint": "PR #349 enthält die Sternenkarte, Werkstatt vor dem Start und am Nest, Schlupf und Phasenübergänge, Erhalt lokaler Tiere, Scan-Optimierung, Rufen, Sprint und Kampffähigkeiten, 24 Talente, Alphas, Bestien, Gesänge und sechs Klangorte. Win64-Testversion des PR bereitgestellt. Separater PR #348 mit korrigierter Hydration. Dashboard je grün, weitere Prüfungen offen.",
       "blocker": null,
-      "updated_at": "2026-12-16T17:38:30.886Z",
+      "updated_at": "2026-12-16T18:20:24.366Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "Kreaturenphase und früher Stamm",
-      "stage_goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
+      "stage_goal": "CREATURE-AWAKENING · Werkstatt, Sternenkarte, Schlupf, Wildtiere und Instinkte bis zur Integration abnehmen.",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/pull/349",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49868678443",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49868678616",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49868678611",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49868679521",
         "https://github.com/MajorDragonfly/voxelverse/pull/348",
-        "https://github.com/MajorDragonfly/voxelverse/pull/348/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840239025",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840238961",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840239152",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840239186"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654384",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654509",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654411",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654498"
       ],
       "stages": [
         {
@@ -2200,7 +2204,7 @@
           ]
         }
       ],
-      "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "next_step": "Die vier Pflichtprüfungen und neue Reviews von #349 und #348 je Head prüfen, konkrete Fehler beheben. #348 separat visuell abnehmen und bei grünen Gates integrieren. #349 auf das aktuelle main bringen, gemeinsame DE/EN-Katalogeinträge erhalten und PO neu erzeugen, Nestwechsel, Tod und Wasserstelle auf dem Merge-Tree prüfen. Erst nach allen Pflichtprüfungen integrieren. Danach im beauftragten Kreaturen- und Stammespfad die Wasserversorgung bis zur Arbeitsrückkehr fortsetzen.",
       "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -7577,7 +7581,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-16T14:40:11.312Z",
+      "checks_observed_at": "2026-12-16T18:20:24.366Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8221,10 +8225,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "205cb19eae76e6c7000d7a701946b1640751149d",
+      "tree_sha": "22ddb6200f4494f5e88547451f1405171eeb1eb1",
       "main_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
       "candidate_tree": null,
-      "pr_url": null,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/349",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8694,34 +8698,35 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-16T14:40:11.312Z",
-        "head": "bd9cd16b73deadb07132f27de4142ec809fe2389",
-        "base": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-        "merge": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-        "merged": true,
+        "now": "2026-12-16T18:20:24.366Z",
+        "head": "e501fa64f37afe703b3afd98380c62877c63db03",
+        "base": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+        "merged": false,
         "draft": false,
-        "threads": 0,
-        "total": 70,
-        "success": 70,
-        "in_progress": 0,
-        "queued": 0,
-        "failed": [],
         "gates": [
           [
-            "Godot validation gate",
+            "Environment render validation",
+            49868678443,
+            "queued",
+            null
+          ],
+          [
+            "Godot validation",
+            49868678616,
+            "queued",
+            null
+          ],
+          [
+            "Project dashboard",
+            49868678611,
+            "completed",
             "success"
           ],
           [
-            "Desktop export gate",
-            "success"
-          ],
-          [
-            "Environment render gate",
-            "success"
-          ],
-          [
-            "Project dashboard gate",
-            "success"
+            "Desktop export validation",
+            49868679521,
+            "in_progress",
+            null
           ]
         ]
       },
@@ -10283,7 +10288,32 @@
       "creature_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7779864615",
       "creature_request": "1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
       "creature_basis": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-      "creature_branch": "feature/creature-awakening-20261216"
+      "creature_branch": "feature/creature-awakening-20261216",
+      "watering_hole": {
+        "pr": 348,
+        "url": "https://github.com/MajorDragonfly/voxelverse/pull/348",
+        "branch": "feature/early-watering-hole-20261216",
+        "head_sha": "e2e79297410bbd2b1eaae4b24d9c6de4de0f7db6",
+        "tree_sha": "8b35f8a6fa937e09bfb1b434865b9324e7194052",
+        "base": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654384",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654509",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654411",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654498"
+        ],
+        "checkpoint": "Zwei Ufer-/Rebase-Kommentare korrigiert und gelöst, Kompilierung repariert. Auf e2e7929 Anfangshydration auf 100 zurückgesetzt. Tatsächlicher Durst wird weiter übernommen. Lokal erfolgreich inklusive home_group, home_group_water_world, tribal_age_growth_contract, tribal_economy_current_schema, epoch_research und r32_19_resident_ui mit Kaltstart. epoch_supply_world inkl. beider Neustarts und Metallrücktransport bestanden (74, 115 und 101 Prüfungen). CI neu angelaufen."
+      },
+      "creature_awakening": {
+        "pr": 349,
+        "head": "e501fa64f37afe703b3afd98380c62877c63db03",
+        "tree": "22ddb6200f4494f5e88547451f1405171eeb1eb1",
+        "branch": "feature/creature-awakening-20261216",
+        "source": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7779864615",
+        "validation": "Godot 4.6.3.stable.official.7d41c59c4 Linux. Gezielte Tests zu Start, Editor, Anatomie, Lokalisierung, Scan, Instinkten, Talentbaum, Arten, lokalen Akteuren nach Tod und Editor, Speichern und Neustart sowie geführter Expedition bis Holz erfolgreich. Validierungsverträge geprüft. Gesamtplan mit 331 Tests für CI.",
+        "evidence": "Spielansichten unter Mesa llvmpipe DE/EN bei 1280 × 720 und 1920 × 1080 angesehen, Werkstatt, Sternenkarte, Talentbaum und Schlupf, Bedienprüfung mit großer Schrift. Win64-ZIP auf Integrität geprüft, exportiertes PCK mit Godot unter Linux im Kugelwelt-Test ausgeführt.",
+        "limits": "Windows-Client, reale Bildrate und Balance auf dem Zielgerät offen. Separate Wasserstelle #348 nicht im Download. CI läuft."
+      }
     }
   ],
   "last_reported_revision": 432,
@@ -10334,11 +10364,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-20261216-eb23a05dd1db",
-    "last_handoff_at": "2026-12-16T14:40:26.271Z",
-    "updated_at": "2026-12-16T15:10:45.036Z",
+    "last_handoff_at": "2026-12-16T18:20:24.366Z",
+    "updated_at": "2026-12-16T18:20:24.366Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10348,20 +10378,35 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-16T14:40:26.271Z",
+      "at": "2026-12-16T18:20:24.366Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
-      "stage": "EARLY-WATERING-HOLE",
-      "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "status": "waiting_ci",
+      "stage": "CREATURE-AWAKENING",
+      "next_step": "Die vier Pflichtprüfungen und neue Reviews von #349 und #348 je Head prüfen, konkrete Fehler beheben. #348 separat visuell abnehmen und bei grünen Gates integrieren. #349 auf das aktuelle main bringen, gemeinsame DE/EN-Katalogeinträge erhalten und PO neu erzeugen, Nestwechsel, Tod und Wasserstelle auf dem Merge-Tree prüfen. Erst nach allen Pflichtprüfungen integrieren. Danach im beauftragten Kreaturen- und Stammespfad die Wasserversorgung bis zur Arbeitsrückkehr fortsetzen.",
       "main": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-      "active_pr": null,
-      "branch": null,
-      "head_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "active_pr": 349,
+      "branch": "feature/creature-awakening-20261216",
+      "head_sha": "e501fa64f37afe703b3afd98380c62877c63db03",
+      "tree": "22ddb6200f4494f5e88547451f1405171eeb1eb1",
       "last_merged_pr": 347,
-      "tree": "205cb19eae76e6c7000d7a701946b1640751149d"
+      "watering_hole": {
+        "pr": 348,
+        "url": "https://github.com/MajorDragonfly/voxelverse/pull/348",
+        "branch": "feature/early-watering-hole-20261216",
+        "head_sha": "e2e79297410bbd2b1eaae4b24d9c6de4de0f7db6",
+        "tree_sha": "8b35f8a6fa937e09bfb1b434865b9324e7194052",
+        "base": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654384",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654509",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654411",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654498"
+        ],
+        "checkpoint": "Zwei Ufer-/Rebase-Kommentare korrigiert und gelöst, Kompilierung repariert. Auf e2e7929 Anfangshydration auf 100 zurückgesetzt. Tatsächlicher Durst wird weiter übernommen. Lokal erfolgreich inklusive home_group, home_group_water_world, tribal_age_growth_contract, tribal_economy_current_schema, epoch_research und r32_19_resident_ui mit Kaltstart. epoch_supply_world inkl. beider Neustarts und Metallrücktransport bestanden (74, 115 und 101 Prüfungen). CI neu angelaufen."
+      }
     }
   },
-  "updated_at": "2026-12-16T17:38:30.886Z",
+  "updated_at": "2026-12-16T18:20:24.366Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
