@@ -10,7 +10,9 @@ const MEMBER_COUNT: int = 2
 const CAPACITY := 2
 const PORTION_SIZE := 15.0
 const SATIETY_SECONDS := 120.0
-const INITIAL_HYDRATION := 45.0
+# New companions start supplied, just like original village residents.
+# A later founding still transfers each companion's actual remaining water.
+const INITIAL_HYDRATION := 100.0
 const DRINK_THRESHOLD := 60.0
 const NEST_RADIUS := 6.0
 const FIRST_NAMES := ["Koru", "Lumi"]
