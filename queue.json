@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 680,
+  "revision": 681,
   "paused": false,
   "intake_since_utc": "2026-12-16T06:37:02.024Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/kreaturen-stammeslager-20261216",
       "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "head_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "pr": null,
-      "checkpoint": "Neue Priorität vom 16.12.2026 nach #344 aufgenommen. Frühe Epochen zuerst.",
+      "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+      "pr": 345,
+      "checkpoint": "Fangspiel, Pfotenanzeige, Verbeugung und Jubel, Lagerplan mit Schutz und Versorgung, vier fertige Schlafplätze, feste Hausmodelle, kein Editorzugang, Epochenziele. Lokal 20 Godot-Tests und Sichtvergleich DE/EN, Gesamtprüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-16T06:37:33.213Z",
+      "updated_at": "2026-12-16T07:07:56.582Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,12 +48,8 @@
       "milestone": "M8 / Neuzeit und Weltmacht",
       "stage_goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/pull/344",
-        "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445685/job/152934281136",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445709/job/152929769420",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445634/job/152919919772",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49647445633/job/152910673485"
+        "https://github.com/MajorDragonfly/voxelverse/pull/345",
+        "https://github.com/MajorDragonfly/voxelverse/pull/345/checks"
       ],
       "stages": [
         {
@@ -2047,7 +2043,7 @@
           ]
         }
       ],
-      "next_step": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #345 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
       "stage_test_case": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
       "stage_testcase": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
       "common_integration": {
@@ -8175,10 +8171,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "46b9599364e2864ac6649b2469fef868fe7a90da",
+      "tree_sha": "059139455155db92dc64e2eae5110f99e1e13cc2",
       "main_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "candidate_tree": null,
-      "pr_url": null,
+      "candidate_tree": "059139455155db92dc64e2eae5110f99e1e13cc2",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/345",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9706,7 +9702,7 @@
           }
         ]
       },
-      "worker_handoff": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #345 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -9901,14 +9897,20 @@
         "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
         "started_at": "2026-12-16T06:37:33.213Z",
         "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "branch": "feature/kreaturen-stammeslager-20261216",
         "deferred": {
           "id": "M8",
           "goal": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
           "test": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen."
         },
-        "vision": "Kreatur in dritter Person, frühe Echtzeitstrategie, Industrialisierung mit Produktionsketten, moderne Stadtverwaltung, Weltraum als persönliche Erkundung. Bauvorlagen nach Epoche und später bis zu fünf wählbare Stile."
+        "vision": "Kreatur in dritter Person, frühe Echtzeitstrategie, Industrialisierung mit Produktionsketten, moderne Stadtverwaltung, Weltraum als persönliche Erkundung. Bauvorlagen nach Epoche und später bis zu fünf wählbare Stile.",
+        "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+        "tree_sha": "059139455155db92dc64e2eae5110f99e1e13cc2",
+        "pr": 345,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/345",
+        "checks": "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
+        "updated_at": "2026-12-16T07:07:56.582Z"
       }
     }
   ],
@@ -9960,11 +9962,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "early-eras-1797402972073",
-    "last_handoff_at": "2026-12-16T06:37:33.213Z",
-    "updated_at": "2026-12-16T06:37:33.213Z",
+    "last_handoff_at": "2026-12-16T07:07:56.582Z",
+    "updated_at": "2026-12-16T07:07:56.582Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -9974,20 +9976,20 @@
       "received": 1
     },
     "handoff": {
-      "at": "2026-12-16T06:37:33.213Z",
+      "at": "2026-12-16T07:07:56.582Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "EARLY-ERAS-20261216",
-      "next_step": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #345 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
       "main": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "active_pr": null,
+      "active_pr": 345,
       "branch": "feature/kreaturen-stammeslager-20261216",
-      "head_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
       "last_merged_pr": 344,
-      "tree": "46b9599364e2864ac6649b2469fef868fe7a90da"
+      "tree": "059139455155db92dc64e2eae5110f99e1e13cc2"
     }
   },
-  "updated_at": "2026-12-16T06:37:33.213Z",
+  "updated_at": "2026-12-16T07:07:56.582Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
