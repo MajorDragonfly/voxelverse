@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 681,
+  "revision": 682,
   "paused": false,
-  "intake_since_utc": "2026-12-16T06:37:02.024Z",
+  "intake_since_utc": "2026-12-16T07:51:24.963Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,23 +33,27 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/kreaturen-stammeslager-20261216",
-      "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
-      "pr": 345,
-      "checkpoint": "Fangspiel, Pfotenanzeige, Verbeugung und Jubel, Lagerplan mit Schutz und Versorgung, vier fertige Schlafplätze, feste Hausmodelle, kein Editorzugang, Epochenziele. Lokal 20 Godot-Tests und Sichtvergleich DE/EN, Gesamtprüfungen laufen.",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+      "head_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+      "pr": null,
+      "checkpoint": "Freiwilliges Fangspiel mit befreundetem Tier, Rollenwechsel und Reaktionen beider Figuren. Der Lagerplan führt vom Zelt oder der Hütte über vier Schlafplätze bis zur Versorgung. Die freien Bauwerkzeuge ruhen im Spiel, bestehende Entwürfe bleiben erhalten. Eigene Hausformen, Eintritt in die Antike und Epochenziele sind in #345 integriert.",
       "blocker": null,
-      "updated_at": "2026-12-16T07:07:56.582Z",
+      "updated_at": "2026-12-16T07:51:47.781Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+      "milestone": "Kreaturenphase und früher Stamm",
+      "stage_goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/345",
-        "https://github.com/MajorDragonfly/voxelverse/pull/345/checks"
+        "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125"
       ],
       "stages": [
         {
@@ -2041,11 +2045,58 @@
               "conclusion": "success"
             }
           ]
+        },
+        {
+          "id": "EARLY-ERAS-20261216",
+          "milestone": "Kreaturenphase und früher Stamm",
+          "status": "done",
+          "pr": 345,
+          "branch": "feature/kreaturen-stammeslager-20261216",
+          "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+          "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+          "merge_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+          "tested_tree": "059139455155db92dc64e2eae5110f99e1e13cc2",
+          "evidence": [
+            "https://github.com/MajorDragonfly/voxelverse/pull/345",
+            "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125"
+          ],
+          "completed_at": "2026-12-16T07:51:14Z",
+          "validation": "Godot 4.6.3 unter Linux. 20 gezielte Prüfungen lokal bestanden, darunter soziale Interaktionen, Bauvorschau, Auswahl, Epochen- und Neustarttests. Vorbereitete Spielansichten mit Mesa in DE und EN bei 1280 × 720 und 1920 × 1080 sowie kompakte Ansicht bei 125 %. 72 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf ac9a33a50ae2deacbd8cc40b2166e126850e3bcb. Der Tree stimmt mit dem Merge auf main überein.",
+          "gates": [
+            {
+              "name": "Godot validation gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+              "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+              "conclusion": "success"
+            },
+            {
+              "name": "Desktop export gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+              "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+              "conclusion": "success"
+            },
+            {
+              "name": "Environment render gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+              "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+              "conclusion": "success"
+            },
+            {
+              "name": "Project dashboard gate",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125",
+              "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+              "conclusion": "success"
+            }
+          ]
         }
       ],
-      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #345 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
-      "stage_test_case": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
-      "stage_testcase": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
+      "next_step": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+      "stage_test_case": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele.",
+      "stage_testcase": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5262,116 +5313,9 @@
         "scope": "Targeted native cold UI PASS only; complete 420s native path follows."
       },
       "next_roadmap_stage": {
-        "id": "M7-EPOCH-ENTRY",
-        "milestone": "M7",
-        "goal": "Explicitly confirmed phase1→2 handoff preserves same species and actual settlements, paid fields/paths, working freight and ordinary public village gameplay after cold restart; no phase3 unlock or fullM7/M10 acceptance inferred.",
-        "basis_main": "fecb830042b8dec237b54d4b449d0fd00c1c76d7",
-        "integration_dependencies": [
-          "https://github.com/MajorDragonfly/voxelverse/pull/301",
-          "https://github.com/MajorDragonfly/voxelverse/pull/302"
-        ],
-        "test_case": "Real earned prerequisites/two settlements+animal+inflightfreight; missing prerequisites/cancel/failedwriter reject and rollback; confirmedtransition+coldrestart preserveIDs/state and actual work/trade/sitechange inphase2. Existing roadmap prerequisites staybinding.",
-        "coordination_checked": {
-          "issue": 137,
-          "round_comment": 6035774590,
-          "at": "2026-12-02T03:51:36Z",
-          "scope": "Existing completedR33commonports/explicitUSER7 continuation; no foreignM7epochassignment found; protectedGFX-REF02/PR290 and activeheavy/nativeownership preserved."
-        },
-        "status": "Actual Native6 visible earned transition and separate native cold PASS111.725; same-species receipt/IDs retained. Ordinary phase2 gameplay and broader M7 criteria remain open.",
-        "prepared_core_patch": "ExternalUNVERIFIED core1242a699057dbe19fb653dbaaa8680d2e5c102b2c38c26c63581866cd3adf44c, UIecb7b4321f313621f4e8c5e4f1616ae8989c55816ca6be88fb882d73dcc2c0f1 andmodalguard; realcontroller/save integrationrequired. Version10musthardprotectnewphase2fromcurrentoldSave9reader, historicalbodyIDlayout9preserved.",
-        "branch": "feature/m7-epoch-entry-20261202",
-        "head": "62c106e17de68e604e922395b39aa6fbf0ccaefe",
-        "local_head": "dc1c28e1e038e80a1e9acfcaa784f622a3f2979f",
-        "tree": "5f858ca14d1e9cc302cd1d5105ad0d2050f19661",
-        "basis": "ae2436b3b66fd0aa4347fbf31c36b5b7c8d3ea79",
-        "next_step": "Implement minimal PR303 runtime route fallback only for nav detour>12m AND direct<=12m AND existing live _safe_edge direct certification; add focused model/runtime coverage, parser then actual paid path/save/cold. Do not relax cap/materials/ground/collision.",
-        "pr": 303,
-        "field1_reader4": {
-          "passed": true,
-          "seconds": 3.811,
-          "exit_code": 0,
-          "profile_unchanged": true,
-          "old_source": "f6886d19eb5f24d77b62bd206bc1f80bdb10f311",
-          "native_head": "4966504c7b25e68351ad30f49bd48d8aec695fe8",
-          "log_sha256": "229a2af951f03184c8c5bda5c62a96910f05d3da79310c28ea58cc8b9363edfc",
-          "scope": "Actual compatiblebackup loaded first; newField2load/fallback/write refused with zero protected signals/import/bothbytechanges; exactoldsource/cache/nativeprofile preserved. Full archive pending."
-        },
-        "path2": {
-          "status": "negative_pre_scene_owner_identity_startup_snapshot",
-          "prepared_sha256": "18b327ef5b0dcda015f51b93ee813351866363b2affe9956cb332d0a0128a2bc",
-          "warm_sha256": "e9b614430137bf3352de12f8d87833059f491e9d499cb2d16037449cf496d212",
-          "wrapper_sha256": "0399f574677fe030e3610c4c119e78750507d4e8e2ff85eb61ab018909ff5097",
-          "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae",
-          "result": {
-            "passed": false,
-            "seconds": 0.35,
-            "exit_code": 125,
-            "reason": "Ownedprocess earlyexec snapshot cmdline=[''] at0.002s; exe/stat/parentPGID/session match but completeargv unavailable. No scene/work/images/cold. Conservative refusal preserved; originals unchanged."
-          },
-          "archive": {
-            "prefix": "history/USER-0007/m7-epoch-entry/run9/phase2-path2-negative-originals",
-            "sha256": "9afb80f9846c7d901f09350338d2d0deada6c72760525fa26846bc44f0a3e5a8",
-            "bytes": 12782759,
-            "members": 4085,
-            "profile_files": 4035
-          }
-        },
-        "path3": {
-          "status": "actual_negative_public_command_PATH_LENGTH",
-          "wrapper_sha256": "d2c8113c3fb13e356eafe090fda63f50eab638a79c0998e609ee6a08047fc325",
-          "prepared_sha256": "437c7ed5a59e808178aabbae5e0727941817078f2376f6bea5da8652503b8513",
-          "gd": "All4byteidentical actualparser15PASS; warm e9b614; V10b3fafe",
-          "owner_gate": "ac0f3c3c59d7b26f2f3f9e9e3e6b3588430bcf3012d8f02d37e9da16c6d67344",
-          "scope": "OnlyverifiedsameownerCoreemptyargvretry<=1s insideoriginal420. Single095fmonitor BEFOREfirstownerread, EVERYacquisitionsnapshotclassifiesbeforeenrichment/noreset; actualfullownerrequired; finishbeforecleanup. Root9ownerunitsPASS0.001/18monitorunitsseparate. Unexecutedv1held admission-snapshotgap, neverrun/neveraccept.",
-          "result": {
-            "passed": false,
-            "seconds": 49.544,
-            "warm_seconds": 48.681,
-            "exit_code": 1,
-            "log_sha256": "9942cc56523c6e846a9ab0f32c2c37b921772f0a96df21e2fc6ae172532c4d2c",
-            "owner_identity_valid": true,
-            "foreign": false,
-            "classified_foreign": false,
-            "source_reusable": true,
-            "original_profile_unchanged": true,
-            "helpers_unchanged": true,
-            "images": 0,
-            "cold": false,
-            "work": false,
-            "reason": "Actual public local_path.command(build)→PATH_LENGTH after genuine phase2load/nav/ownedD2/freegroundedworker. No paidsection/materialconsumption. Initialrawroute/precisefailurebranch UNKNOWN; no max12/timelimit waiver."
-          },
-          "archive": {
-            "prefix": "history/USER-0007/m7-epoch-entry/run9/phase2-path3-negative-originals/",
-            "sha256": "12492541e8031850db8e8081f80413f7444e753a4cd100492fe0d7934ed4b3ee",
-            "bytes": 12470239,
-            "profile_files": 4059
-          },
-          "geometry_diagnostic": {
-            "status": "passed_readonly_actual",
-            "seconds": 47.554,
-            "source_head": "247cfb592bb98d92a69d215fe773a5ea4e39a235",
-            "source_tree": "b5a0ccd7b05aa58422e0605e0452ce886f3ce9ef",
-            "input_slot_sha256": "9a99fed116dedc2efb48a376d193c31f5f27ff81170761f11eac2bd3a4a22fae",
-            "helper_sha256": "22ad31024bda7ec3ac1c188545b3870a22c7ad359db48288079fe0c3b2177bb9",
-            "log_sha256": "23041b4490ccee829753be0eddf74449a7da4d6828beb7339caf7a1607080ab6",
-            "direct_length": 3.91197523829377,
-            "raw_total": 20.5293211518189,
-            "projected_total": 20.5237397815308,
-            "raw_points": 25,
-            "failure_branch": "raw_projected_total_over_cap",
-            "max_length": 12,
-            "durable_unchanged": true,
-            "source_unchanged": true,
-            "original_profile_unchanged": true
-          }
-        },
-        "unpublished_path_fix": {
-          "local_commit": "dc1c28e1e038e80a1e9acfcaa784f622a3f2979f",
-          "tree": "5f858ca14d1e9cc302cd1d5105ad0d2050f19661",
-          "status": "unverified_targeted_tests_next",
-          "change": "Keep every normal within-cap navigation route. Only when its measured canonical length exceeds12m, substitute direct endpoints if direct is<=12m and the existing live resident-shape/full-ground edge certificate accepts it. Geometry.certify then repeats projection, ground polyline, section splitting and safe-edge checks. Materials/work/save unchanged.",
-          "tests": "Focused local_path_geometry_test then actual genuine quarry paid path/save/cold; publish only after pass."
-        }
+        "id": "EARLY-NEST-COMPANIONS",
+        "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+        "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele."
       },
       "integration_candidates": [
         {
@@ -5847,11 +5791,11 @@
         }
       },
       "current_milestone": {
-        "id": "EARLY-ERAS-20261216",
-        "goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
-        "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten."
+        "id": "EARLY-NEST-COMPANIONS",
+        "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+        "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele."
       },
-      "merge_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+      "merge_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
       "current_official_runs": [
         {
           "name": "Desktop export gate",
@@ -5914,7 +5858,7 @@
           "retry_count": 0
         }
       ],
-      "test_case": "Bekannte eigene Orte und Uferbund, reale Bestände und Transport, Auswahl und Übergabe an vorhandene Bedienung. Keine Fernsimulation. Karte und Pause, Sprachwechsel, kompakte Fenster und Integration mit Markt prüfen.",
+      "test_case": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele.",
       "local_validation": {
         "engine": "Godot 4.6.3.stable.official.7d41c59c4",
         "head": "004b4e1e9b690836f543afca23138c49580c7920",
@@ -5956,9 +5900,9 @@
         }
       ],
       "next_playable_step": {
-        "id": "EARLY-ERAS-20261216",
-        "goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
-        "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten."
+        "id": "EARLY-NEST-COMPANIONS",
+        "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+        "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
@@ -7527,7 +7471,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-15T21:40:47.592Z",
+      "checks_observed_at": "2026-12-16T07:51:47.781Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8172,9 +8116,9 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "059139455155db92dc64e2eae5110f99e1e13cc2",
-      "main_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "candidate_tree": "059139455155db92dc64e2eae5110f99e1e13cc2",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/345",
+      "main_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+      "candidate_tree": null,
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8644,25 +8588,25 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-15T14:14:19.138Z",
-        "head": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
-        "base": "d4b171cc4ba2673c7295e9e7dac1cfce315b89ce",
-        "merge": "004ea6bd2d743101e7146d96e74cfe4939270d3f",
+        "now": "2026-12-16T07:51:47.781Z",
+        "head": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+        "base": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+        "merge": "fc6c846c2c17c0442f814b74f043429c553db70f",
         "merged": true,
         "draft": false,
         "threads": 0,
-        "total": 62,
-        "success": 62,
+        "total": 72,
+        "success": 72,
         "in_progress": 0,
         "queued": 0,
         "failed": [],
         "gates": [
           [
-            "Desktop export gate",
+            "Godot validation gate",
             "success"
           ],
           [
-            "Godot validation gate",
+            "Desktop export gate",
             "success"
           ],
           [
@@ -9702,7 +9646,7 @@
           }
         ]
       },
-      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #345 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
+      "worker_handoff": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -9897,7 +9841,7 @@
         "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
         "started_at": "2026-12-16T06:37:33.213Z",
         "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-        "status": "waiting_ci",
+        "status": "done",
         "branch": "feature/kreaturen-stammeslager-20261216",
         "deferred": {
           "id": "M8",
@@ -9910,7 +9854,54 @@
         "pr": 345,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/345",
         "checks": "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
-        "updated_at": "2026-12-16T07:07:56.582Z"
+        "updated_at": "2026-12-16T07:51:47.781Z",
+        "milestone": "Kreaturenphase und früher Stamm",
+        "merge_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+        "tested_tree": "059139455155db92dc64e2eae5110f99e1e13cc2",
+        "evidence": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/345",
+          "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125"
+        ],
+        "completed_at": "2026-12-16T07:51:14Z",
+        "validation": "Godot 4.6.3 unter Linux. 20 gezielte Prüfungen lokal bestanden, darunter soziale Interaktionen, Bauvorschau, Auswahl, Epochen- und Neustarttests. Vorbereitete Spielansichten mit Mesa in DE und EN bei 1280 × 720 und 1920 × 1080 sowie kompakte Ansicht bei 125 %. 72 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf ac9a33a50ae2deacbd8cc40b2166e126850e3bcb. Der Tree stimmt mit dem Merge auf main überein.",
+        "gates": [
+          {
+            "name": "Godot validation gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+            "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+            "conclusion": "success"
+          },
+          {
+            "name": "Desktop export gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+            "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+            "conclusion": "success"
+          },
+          {
+            "name": "Environment render gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+            "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+            "conclusion": "success"
+          },
+          {
+            "name": "Project dashboard gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125",
+            "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+            "conclusion": "success"
+          }
+        ],
+        "summary": "Freiwilliges Fangspiel mit befreundetem Tier, Rollenwechsel und Reaktionen beider Figuren. Der Lagerplan führt vom Zelt oder der Hütte über vier Schlafplätze bis zur Versorgung. Die freien Bauwerkzeuge ruhen im Spiel, bestehende Entwürfe bleiben erhalten. Eigene Hausformen, Eintritt in die Antike und Epochenziele sind in #345 integriert.",
+        "open": "Freier Langzeittest, Ton, Ziel-PC und Spielgefühl bleiben offen. Antike und Mittelalter teilen weiterhin Phase 2, Industrialisierung und Moderne Phase 3. Die späteren Epochenübergänge, Weltraum und bis zu fünf Baustile pro Epoche sind Zielbild.",
+        "next": {
+          "id": "EARLY-NEST-COMPANIONS",
+          "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+          "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele."
+        },
+        "main_sha": "fc6c846c2c17c0442f814b74f043429c553db70f"
       }
     }
   ],
@@ -9962,37 +9953,37 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "early-eras-1797402972073",
-    "last_handoff_at": "2026-12-16T07:07:56.582Z",
-    "updated_at": "2026-12-16T07:07:56.582Z",
+    "last_handoff_at": "2026-12-16T07:51:47.781Z",
+    "updated_at": "2026-12-16T07:51:47.781Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-16T06:37:02.024Z",
-      "eligible": 1,
-      "received": 1
+      "started": "2026-12-16T07:51:24.963Z",
+      "eligible": 0,
+      "received": 0
     },
     "handoff": {
-      "at": "2026-12-16T07:07:56.582Z",
+      "at": "2026-12-16T07:51:47.781Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "EARLY-ERAS-20261216",
-      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #345 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Danach bei Kreaturen und frühem Lager bleiben.",
-      "main": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
-      "active_pr": 345,
-      "branch": "feature/kreaturen-stammeslager-20261216",
-      "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
-      "last_merged_pr": 344,
+      "status": "in_progress",
+      "stage": "EARLY-NEST-COMPANIONS",
+      "next_step": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+      "main": "fc6c846c2c17c0442f814b74f043429c553db70f",
+      "active_pr": null,
+      "branch": null,
+      "head_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+      "last_merged_pr": 345,
       "tree": "059139455155db92dc64e2eae5110f99e1e13cc2"
     }
   },
-  "updated_at": "2026-12-16T07:07:56.582Z",
+  "updated_at": "2026-12-16T07:51:47.781Z",
   "current_milestone": {
-    "id": "M8",
-    "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
-    "test": "Zwei versorgte Siedlungen, echte Fracht, Werkzeuge, Windarbeit und Marktpakt. Beide Schwerpunkte, Abbruch, Speicherfehler, gemeinsamer Spielstand, Wiederanlauf in der Kugelwelt, Schutz alter und künftiger Fassungen."
+    "id": "EARLY-NEST-COMPANIONS",
+    "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+    "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele."
   }
 }

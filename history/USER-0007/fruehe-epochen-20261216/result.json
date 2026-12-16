@@ -1,0 +1,54 @@
+{
+  "id": "EARLY-ERAS-20261216",
+  "milestone": "Kreaturenphase und früher Stamm",
+  "status": "done",
+  "pr": 345,
+  "branch": "feature/kreaturen-stammeslager-20261216",
+  "head_sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+  "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+  "merge_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+  "tested_tree": "059139455155db92dc64e2eae5110f99e1e13cc2",
+  "evidence": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/345",
+    "https://github.com/MajorDragonfly/voxelverse/pull/345/checks",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125"
+  ],
+  "completed_at": "2026-12-16T07:51:14Z",
+  "validation": "Godot 4.6.3 unter Linux. 20 gezielte Prüfungen lokal bestanden, darunter soziale Interaktionen, Bauvorschau, Auswahl, Epochen- und Neustarttests. Vorbereitete Spielansichten mit Mesa in DE und EN bei 1280 × 720 und 1920 × 1080 sowie kompakte Ansicht bei 125 %. 72 GitHub-Prüfungen erfolgreich, alle vier Pflichtprüfungen auf ac9a33a50ae2deacbd8cc40b2166e126850e3bcb. Der Tree stimmt mit dem Merge auf main überein.",
+  "gates": [
+    {
+      "name": "Godot validation gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866673/job/153244950025",
+      "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+      "conclusion": "success"
+    },
+    {
+      "name": "Desktop export gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866942/job/153250363646",
+      "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+      "conclusion": "success"
+    },
+    {
+      "name": "Environment render gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866617/job/153240332987",
+      "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+      "conclusion": "success"
+    },
+    {
+      "name": "Project dashboard gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49740866610/job/153228966125",
+      "sha": "ac9a33a50ae2deacbd8cc40b2166e126850e3bcb",
+      "conclusion": "success"
+    }
+  ],
+  "summary": "Freiwilliges Fangspiel mit befreundetem Tier, Rollenwechsel und Reaktionen beider Figuren. Der Lagerplan führt vom Zelt oder der Hütte über vier Schlafplätze bis zur Versorgung. Die freien Bauwerkzeuge ruhen im Spiel, bestehende Entwürfe bleiben erhalten. Eigene Hausformen, Eintritt in die Antike und Epochenziele sind in #345 integriert.",
+  "open": "Freier Langzeittest, Ton, Ziel-PC und Spielgefühl bleiben offen. Antike und Mittelalter teilen weiterhin Phase 2, Industrialisierung und Moderne Phase 3. Die späteren Epochenübergänge, Weltraum und bis zu fünf Baustile pro Epoche sind Zielbild.",
+  "next": {
+    "id": "EARLY-NEST-COMPANIONS",
+    "goal": "Die beiden eigenen Nestgefährten vor dem Stammeswechsel besser kennenlernen. Ihre Reaktionen beim Rufen, Mitlaufen und Wiedersehen in der frei gesteuerten Kreaturenphase durch spielbare Interaktion und erkennbare Bewegungen vertiefen. Dieselben Figuren zum ersten Lager führen. Die späte Wirtschaft bleibt zurückgestellt.",
+    "test": "Im regulären Kugelspiel einen Freund zum Streifzug einladen. Die Reaktionen der eigenen Nestgefährten auch ohne Ton erkennen und von einem Tierfreund unterscheiden. Nach Trennung, Rückkehr und Neustart dieselben drei Figuren zur Stammesgründung bringen. Im Stamm den ersten Unterstand fertigstellen und die Gruppe bis zur selbstständigen Versorgung begleiten. Keine zusätzliche Fortschrittspflicht durch freiwillige Sozialspiele."
+  }
+}
