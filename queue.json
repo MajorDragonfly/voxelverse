@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 687,
+  "revision": 688,
   "paused": false,
-  "intake_since_utc": "2026-12-16T09:16:45.520Z",
+  "intake_since_utc": "2026-12-16T13:36:32.386Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": null,
+      "branch": "feature/gemeinsam-essen-20261216",
       "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
       "head_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
       "pr": null,
       "checkpoint": "Koru und Lumi in der Kreaturenphase benennen und einzeln oder zusammen rufen. Unterschiedliche Reaktionen, Wiedersehen, Rollen und Richtung beim Mitlaufen. Dieselben Figuren bis ins Lager. Wege zum Feuerstein und Ernte vor dem ersten Nachwachsen korrigiert. Vier Bewohner haben sich im Kugelspiel mit nur einem Versorgungsauftrag selbst versorgt. Nach Neuladen 180/180 Spielsekunden, 4/4 gegessen, 4/4 getrunken, 29 Nahrung und 15 Wasser.",
       "blocker": null,
-      "updated_at": "2026-12-16T09:17:08.537Z",
+      "updated_at": "2026-12-16T13:37:12.999Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2141,8 +2141,8 @@
           ]
         }
       ],
-      "next_step": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-      "stage_test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren.",
+      "next_step": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt. Nach Abschluss Win64-ZIP bereitstellen.",
+      "stage_test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
       "stage_testcase": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren.",
       "common_integration": {
         "pr": 299,
@@ -5840,7 +5840,7 @@
       "current_milestone": {
         "id": "EARLY-SHARED-MEALS",
         "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren."
+        "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen."
       },
       "merge_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
       "current_official_runs": [
@@ -5905,7 +5905,7 @@
           "retry_count": 0
         }
       ],
-      "test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren.",
+      "test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
       "local_validation": {
         "engine": "Godot 4.6.3.stable.official.7d41c59c4",
         "head": "004b4e1e9b690836f543afca23138c49580c7920",
@@ -10138,6 +10138,16 @@
           "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren."
         },
         "main_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea"
+      },
+      "shared_meals": {
+        "id": "EARLY-SHARED-MEALS",
+        "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+        "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
+        "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+        "branch": "feature/gemeinsam-essen-20261216",
+        "status": "in_progress",
+        "started_at": "2026-12-16T13:37:12.999Z",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7772553442"
       }
     }
   ],
@@ -10191,35 +10201,35 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "nest-meals-1797428191442",
     "last_handoff_at": "2026-12-16T09:17:08.537Z",
-    "updated_at": "2026-12-16T09:17:08.537Z",
+    "updated_at": "2026-12-16T13:37:12.999Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-16T09:16:45.520Z",
-      "eligible": 0,
-      "received": 0
+      "started": "2026-12-16T13:36:32.386Z",
+      "eligible": 1,
+      "received": 1
     },
     "handoff": {
-      "at": "2026-12-16T09:17:08.537Z",
+      "at": "2026-12-16T13:37:12.999Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "EARLY-SHARED-MEALS",
-      "next_step": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "next_step": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt. Nach Abschluss Win64-ZIP bereitstellen.",
       "main": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
       "active_pr": null,
-      "branch": null,
+      "branch": "feature/gemeinsam-essen-20261216",
       "head_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
       "last_merged_pr": 346,
       "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272"
     }
   },
-  "updated_at": "2026-12-16T09:17:08.537Z",
+  "updated_at": "2026-12-16T13:37:12.999Z",
   "current_milestone": {
     "id": "EARLY-SHARED-MEALS",
     "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-    "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren."
+    "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen."
   }
 }
