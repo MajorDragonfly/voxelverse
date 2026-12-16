@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 696,
+  "revision": 697,
   "paused": false,
   "intake_since_utc": "2026-12-16T17:34:30.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "feature/early-watering-hole-20261216",
       "basis_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-      "head_sha": "11d40537a976cc9b68a554f048b5572f1c8b18db",
+      "head_sha": "40c92aead1f979d40365d7f4a5c496a247fc9629",
       "pr": 348,
-      "checkpoint": "Roadmap Kreaturenphase/früher Stamm: Koru und Lumi folgen nach einem tatsächlich erfolgreichen Spielertrunk freiwillig an ein geladenes, trockenes Ufer, trinken sichtbar, reagieren und behalten ihre Hydration über Speichern/Neustart bis in die Stammesbewohner. Der reale Kugelweltpfad einschließlich Rückkehr zum Nest ist am Remote-Tree 1d26a4e geprüft; Gruppenmodell, Stammesübergabe und DE/EN-Lokalisierung sind lokal erfolgreich. Head 11d4053 nutzt nach unabhängiger Stilprüfung exakt das zentrale FieldIcons-Wassersymbol wie HUD, Karte und Handel. Am Laufende ist Project dashboard erfolgreich; Godot-, Desktop-Export- und Environment-render-Gate warten auf Runner. Die echten DE/EN-Ansichten bei 1280×720 und 1920×1080 bleiben bis zum grafischen Gate ausdrücklich visuell ungeprüft. CI #348: GDScript-Typfehler water_activity am HUD. Reparatur und Review, dann Kreaturenpaket nach Lars’ neuem Auftrag.",
+      "checkpoint": "PR #348 auf 40c92ae repariert. Godot 4.6.3 home_group_water_world_test.gd mit beiden Tieren erfolgreich. CI offen. Unabhängige Etappe CREATURE-AWAKENING nach Lars' direktem Auftrag auf feature/creature-awakening-20261216 ab d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb.",
       "blocker": null,
-      "updated_at": "2026-12-16T17:35:41.990Z",
+      "updated_at": "2026-12-16T17:38:30.886Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -10281,7 +10281,9 @@
         "main_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb"
       },
       "creature_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7779864615",
-      "creature_request": "1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren."
+      "creature_request": "1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
+      "creature_basis": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "creature_branch": "feature/creature-awakening-20261216"
     }
   ],
   "last_reported_revision": 432,
@@ -10359,10 +10361,10 @@
       "tree": "205cb19eae76e6c7000d7a701946b1640751149d"
     }
   },
-  "updated_at": "2026-12-16T17:35:41.990Z",
+  "updated_at": "2026-12-16T17:38:30.886Z",
   "current_milestone": {
-    "id": "EARLY-WATERING-HOLE",
-    "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-    "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
+    "id": "CREATURE-AWAKENING",
+    "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
+    "test": "Kreatureneditor, neuer Spielstart, Lebenszyklus, Begegnungen und Stufenwechsel in der Kugelkampagne."
   }
 }
