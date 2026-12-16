@@ -1,0 +1,180 @@
+{
+  "id": "EARLY-NEST-COMPANIONS",
+  "milestone": "Kreaturenphase und früher Stamm",
+  "status": "done",
+  "pr": 346,
+  "branch": "feature/nestgefaehrten-20261216",
+  "head_sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+  "basis_sha": "fc6c846c2c17c0442f814b74f043429c553db70f",
+  "merge_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+  "tested_tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+  "evidence": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/346",
+    "https://github.com/MajorDragonfly/voxelverse/pull/346/checks",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750705/job/153293621076",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754751723/job/153298427419",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750921/job/153286821596",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750811/job/153274673391"
+  ],
+  "completed_at": "2026-12-16T09:16:38Z",
+  "validation": "Godot 4.6.3 Linux · 15 gezielte Tests am gelieferten Tree, 25 verschiedene im Verlauf, DE/EN 720p und 1080p, 125 % bei 720p, 71 GitHub-Prüfungen bestanden, vier Pflichtprüfungen erfolgreich.",
+  "gates": [
+    {
+      "name": "Godot validation gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750705/job/153293621076",
+      "sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+      "conclusion": "success"
+    },
+    {
+      "name": "Desktop export gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754751723/job/153298427419",
+      "sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+      "conclusion": "success"
+    },
+    {
+      "name": "Environment render gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750921/job/153286821596",
+      "sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+      "conclusion": "success"
+    },
+    {
+      "name": "Project dashboard gate",
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750811/job/153274673391",
+      "sha": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
+      "conclusion": "success"
+    }
+  ],
+  "summary": "Koru und Lumi in der Kreaturenphase benennen und einzeln oder zusammen rufen. Unterschiedliche Reaktionen, Wiedersehen, Rollen und Richtung beim Mitlaufen. Dieselben Figuren bis ins Lager. Wege zum Feuerstein und Ernte vor dem ersten Nachwachsen korrigiert. Vier Bewohner haben sich im Kugelspiel mit nur einem Versorgungsauftrag selbst versorgt. Nach Neuladen 180/180 Spielsekunden, 4/4 gegessen, 4/4 getrunken, 29 Nahrung und 15 Wasser.",
+  "observations": {
+    "seed": 15838,
+    "engine": "Godot 4.6.3 Linux, Mesa llvmpipe Compatibility",
+    "town": "Zwei Hütten, Garten und Brunnen. Wächter im Test in Bruno umbenannt. Identitäten und Rollensymbole blieben beim Wechsel erhalten.",
+    "return_m": 12.57,
+    "manual_supply": {
+      "fed": 4,
+      "drunk": 4,
+      "food": 33,
+      "water": 16,
+      "healthy_seconds": 180
+    },
+    "single_provision_order": {
+      "physics_ticks": 11220,
+      "speed": 4,
+      "game_seconds": 748,
+      "after_reload": {
+        "fed": 4,
+        "drunk": 4,
+        "food": 29,
+        "water": 15,
+        "healthy_seconds": 180
+      }
+    },
+    "local_tests": {
+      "A": {
+        "head": "13aacaad90a629906a10a886c7280fd3060dec69",
+        "tree": "18bec839b138757a1fd19eca1aba71bb39f96b4b",
+        "passed": 9,
+        "tests": [
+          "living_companion_test",
+          "home_group_test",
+          "home_group_localization_test",
+          "creature_expression_test",
+          "creature_eye_expression_test",
+          "creature_walk_test",
+          "ui_design_preview_test",
+          "editor_localization_test",
+          "hud_layout_test"
+        ]
+      },
+      "B": {
+        "head": "13aacaad90a629906a10a886c7280fd3060dec69",
+        "tree": "18bec839b138757a1fd19eca1aba71bb39f96b4b",
+        "passed": 7,
+        "tests": [
+          "flint_tool_test",
+          "r33_05_local_sources_test",
+          "r32_21_resource_area_test",
+          "tribal_age_supply_test",
+          "tribal_economy_progress_test",
+          "tribal_building_preview_test",
+          "tribe_localization_test"
+        ]
+      },
+      "C": {
+        "head": "13aacaad90a629906a10a886c7280fd3060dec69",
+        "tree": "18bec839b138757a1fd19eca1aba71bb39f96b4b",
+        "passed": 2,
+        "tests": [
+          "tribal_playtest_test",
+          "tribal_building_preview_world_test"
+        ]
+      },
+      "D": {
+        "head": "480440f3a530b1923c57f7fd5cc5c336b85a6486",
+        "tree": "c8f769829e767827d8efb63982aadbfdb17da228",
+        "passed": 5,
+        "tests": [
+          "village_work_observation_test",
+          "tribal_building_preview_world_test",
+          "village_work_snapshot_test",
+          "tribal_economy_current_schema_test",
+          "tribal_age_economy_test"
+        ]
+      },
+      "E": {
+        "head": "480440f3a530b1923c57f7fd5cc5c336b85a6486",
+        "tree": "c8f769829e767827d8efb63982aadbfdb17da228",
+        "passed": 5,
+        "tests": [
+          "tribe_localization_test",
+          "tribal_age_supply_test",
+          "tribal_economy_progress_test",
+          "cultivated_field_test",
+          "flint_tool_test"
+        ]
+      },
+      "F": {
+        "head": "a8724273622d216f2d60831a454759e948d9eeb5",
+        "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+        "passed": 3,
+        "tests": [
+          "tribal_playtest_test",
+          "int30_tribal_guidance_ui_test",
+          "neighbor_localization_test"
+        ]
+      },
+      "G": {
+        "head": "a8724273622d216f2d60831a454759e948d9eeb5",
+        "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+        "passed": 7,
+        "tests": [
+          "living_companion_test",
+          "home_group_test",
+          "home_group_localization_test",
+          "creature_expression_test",
+          "creature_eye_expression_test",
+          "creature_walk_test",
+          "ui_design_preview_test"
+        ]
+      },
+      "H": {
+        "head": "a8724273622d216f2d60831a454759e948d9eeb5",
+        "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+        "passed": 5,
+        "tests": [
+          "tribal_building_preview_world_test",
+          "village_work_observation_test",
+          "flint_tool_test",
+          "tribe_localization_test",
+          "hud_layout_test"
+        ]
+      }
+    }
+  },
+  "open": "Sicht- und Hörprobe am Ziel-PC, Langzeitspiel, Balance und Spielgefühl offen. Die letzte Trinkpause kann deutlich nach dem Ende des 180-Sekunden-Zählers liegen. Andere Epochen und Stilwahl bleiben spätere Arbeit.",
+  "next": {
+    "id": "EARLY-SHARED-MEALS",
+    "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+    "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren."
+  }
+}
