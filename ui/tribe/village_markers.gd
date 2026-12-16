@@ -6,6 +6,7 @@ const Icons = preload("res://ui/design/field_icons.gd")
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
+const Nest = preload("res://ui/home_group/home_group_presentation.gd")
 const DURATION := 2.4
 const RECEIPT_DURATION := 1.65
 const INK := Color("192735ee")
@@ -39,9 +40,9 @@ func show_route(id: String) -> void:
 	route_ids.assign([id])
 	feedback_time = DURATION
 
-func _on_order(_order: StringName, _command: String, accepted: bool) -> void:
+func _on_order(order: StringName, _command: String, accepted: bool) -> void:
 	if not accepted: return
-	route_ids.assign(controller.selected)
+	route_ids.assign(controller.flint_carriers if order == &"flint" else controller.selected)
 	feedback_time = DURATION
 
 func _on_community(kind: StringName, details: Dictionary) -> void:
@@ -151,7 +152,8 @@ func _draw() -> void:
 			var caption := Text.format_text("COUNCIL_ROUTE", {"name":member.name, "current":current, "amount":plan.amount})
 			_tag(point - Vector2(0, 12 + reach), caption, member.cargo, Layout.RESOURCE_COLORS.get(member.cargo, Layout.MINT), true)
 		else:
-			_tag(point - Vector2(0, 12 + reach), member.name, "", Layout.MINT, true)
+			var role: String = "" if actor == controller.player else actor.personality
+			_tag(point - Vector2(0, 12 + reach), member.name, Nest.role_icon(role), Nest.role_tone(role), true)
 
 	# Residents, commands and their feedback take precedence over architecture.
 	var homes: Node3D = controller._shelters

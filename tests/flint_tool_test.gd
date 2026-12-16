@@ -39,6 +39,8 @@ func _run() -> void:
 			var source: Dictionary = Sources.candidate(anchor, dx, dy)
 			if admitted == 2 or source.resource_id != "flint" or not Sources.record_valid(data, source) or Home.distance(source.position, anchor) < 5.0: continue
 			_expect(Sources.admit(data, source), "Real canonical finite-source admission failed.")
+			if admitted == 0:
+				_check_camp_assignment(data, worker, source)
 			worker.order = "flint"
 			worker.resource_source_id = source.id
 			worker.position = source.position.duplicate(true)
@@ -85,6 +87,22 @@ func _run() -> void:
 	_expect(OS.execute(OS.get_executable_path(), args, output, true) == 0 and not str(output).contains("ERROR"), "Cold tool process failed: " + str(output))
 	print(str(output))
 	await _finish_tool()
+
+func _check_camp_assignment(data: Dictionary, worker: Dictionary, source: Dictionary) -> void:
+	var before := data.duplicate(true)
+	var reachable := func(_member: Dictionary, _source: Dictionary) -> bool: return true
+	var closed := func(_member: Dictionary, _source: Dictionary) -> bool: return false
+	var choices: Array = [worker.id, data.members[2].id]
+	var plan := Tribe.Economy.Areas.plan_flint(data, choices, 2, reachable)
+	_expect(plan.orders.size() == 1 and plan.orders.get(worker.id) == source.id and not plan.covered, "One source was assigned twice or to an unselected worker")
+	_expect(Tribe.Economy.Areas.plan_flint(data, choices, 2, closed).orders.is_empty(), "Flint order crossed an impassable route")
+	_expect(before == data, "Planning collected or reserved a real unit")
+	var busy := data.duplicate(true)
+	busy.members[0].order = "flint"
+	busy.members[0].resource_source_id = source.id
+	_expect(Tribe.Economy.Areas.plan_flint(busy, choices, 2, reachable).orders.is_empty(), "Camp took another resident's source")
+	busy.stock.flint = 1
+	_expect(Tribe.Economy.Areas.plan_flint(busy, choices, 2, reachable).covered, "Existing trip did not count toward outstanding work")
 
 func _legacy_tools(body: Dictionary, campaign: Dictionary) -> void:
 	var old: Dictionary = body.tribe.duplicate(true)

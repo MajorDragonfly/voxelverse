@@ -4,8 +4,12 @@ extends Control
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Icons = preload("res://ui/design/game_symbols.gd")
+const Design = preload("res://ui/design/design_system.gd")
+const Trim = preload("res://ui/design/voxel_trim.gd")
+const Presentation = preload("res://ui/home_group/home_group_presentation.gd")
 var player: CharacterBody3D
-var _card := Layout.pill(Color("091e30ee"))
+var _card := Trim.frame("ink", 4)
+var _signal := Trim.frame("jade", 4)
 var _occluded := {}
 var _used: Array[Rect2] = []
 var _scale := 1.0
@@ -17,9 +21,6 @@ func _ready() -> void:
 	add_to_group(&"companion_markers")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_card.set_corner_radius_all(10)
-	_card.set_border_width_all(1)
-	_card.border_color = Color("9cd9b470")
 	hide()
 
 func _can_draw(camera: Camera3D) -> bool:
@@ -69,20 +70,23 @@ func _draw() -> void:
 		var hover := Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() == null and pointer.distance_to(Geometry2D.get_closest_point_to_segment(pointer, center, foot)) < 45
 		var percent := clampi(roundi(100.0 * actor.current_health / maxf(actor.maximum_health, 1.0)), 0, 100)
 		var name_text: String = member.name
-		var detail := Text.text("LIVING_GUARDIAN" if actor.personality == "guardian" else "LIVING_SCOUT") + " · %d %%" % percent if hover else ""
-		var width := minf(216.0, maxf(font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + pixels + 24, font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 20))
-		var height := (pixels + 11.0) + (pixels + 5.0 if hover else 0.0)
+		var guard: bool = actor.personality == "guardian"
+		var answering: bool = not actor.response.is_empty()
+		var detail := Text.text("HOME_GUARD" if guard else "HOME_SCOUT") + " · %d %%" % percent if hover else ""
+		if answering: detail = Text.text("HOME_REUNION" if actor.response == "reunion" else "HOME_RESPONSE")
+		var width := minf(246.0, maxf(font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + pixels + 28, font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 22))
+		var height := (pixels + 14.0) + (0.0 if detail.is_empty() else pixels + 5.0)
 		var rect := _placement(center, Vector2(ceilf(width), height))
 		if not rect.has_area(): continue
 		_used.append(rect)
-		var tone := Color("fbad87") if percent < 45 else Layout.MINT if actor.personality == "guardian" else Color("ffdb88")
-		draw_style_box(_card, rect)
+		var tone := Design.DANGER if percent < 45 else Presentation.role_tone(actor.personality)
+		draw_style_box(_signal if answering else _card, rect)
 		var base := Vector2(rect.get_center().x, rect.end.y)
 		draw_colored_polygon(PackedVector2Array([base + Vector2(-4, 0), base + Vector2(4, 0), base + Vector2(0, 5)]), tone)
-		draw_texture_rect(Icons.texture("creature", tone, 32), Rect2(rect.position + Vector2(7, 5), Vector2.ONE * (pixels + 1)), false)
-		var baseline := rect.position + Vector2(pixels + 13, roundf((pixels + 11 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))
-		draw_string(font, baseline, name_text, HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - pixels - 19, pixels, Color("f6fff4"))
-		if hover:
+		draw_texture_rect(Icons.texture(Presentation.role_icon(actor.personality), tone, 40), Rect2(rect.position + Vector2(8, 6), Vector2.ONE * (pixels + 2)), false)
+		var baseline := rect.position + Vector2(pixels + 15, roundf((pixels + 14 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))
+		draw_string(font, baseline, name_text, HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - pixels - 22, pixels, Design.TEXT)
+		if not detail.is_empty():
 			draw_string(font, Vector2(rect.position.x, baseline.y + pixels + 4), detail, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, pixels, tone)
 		if percent < 100:
 			var start := Vector2(rect.position.x + 7, rect.end.y - 2)

@@ -22,7 +22,7 @@ const WORK: Dictionary = {"tool": 10.0, "hut": 20.0, "tent": 15.0, "pen": 15.0, 
 const STORAGE: int = 48
 const FOOD_TARGET: int = 12
 const GROW_SECONDS: float = 20.0
-const GARDEN_CAPACITY: int = 8
+const GARDEN_CAPACITY: int = Economy.GARDEN_CAPACITY
 
 static func order_costs(data: Dictionary) -> Dictionary:
 	var current: Dictionary = COSTS.duplicate()

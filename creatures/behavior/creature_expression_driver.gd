@@ -5,6 +5,8 @@ const Emotion = preload("res://creatures/behavior/creature_emotion.gd")
 var emotion := Emotion.new()
 var _actor: Node3D
 var _preview: Node3D
+# The nest uses a terrain-aware limb rig instead of the preview motion loop.
+var pose_target: Node
 var _context: Dictionary = {}
 var _sample_remaining: float = 0.0
 var _pose_remaining: float = 0.0
@@ -15,6 +17,7 @@ var _pose_interval: float = 0.0
 func _ready() -> void:
 	_actor = get_parent()
 	_preview = _actor.get("_preview")
+	if pose_target == null: pose_target = _preview
 	emotion.configure(int(_actor.get("individual_seed")))
 	process_priority = -5
 	get_node("/root/SaveGameService").game_loaded.connect(_loaded)
@@ -26,7 +29,7 @@ func _loaded(_path: String) -> void:
 	_sample_remaining = 0.0
 	_pose_remaining = 0.0
 	_pose_elapsed = 0.0
-	if is_instance_valid(_preview): _preview.set_expression_pose({})
+	if is_instance_valid(pose_target): pose_target.set_expression_pose({})
 
 
 func react(event: String) -> void:
@@ -40,11 +43,10 @@ func request_sample() -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(_preview): return
+	if not is_instance_valid(_preview) or not is_instance_valid(pose_target): return
 	var state: Node = get_node("/root/GameState")
 	# The existing preview speed port covers gait, breathing and jaw actions.
-	# Only wildlife has this driver; workshop/player preview clocks stay owned
-	# by their callers. Run before the early return so zero speed freezes all.
+	# Run before the early return so zero speed freezes articulation too.
 	_preview.motion_speed_scale = state.simulation_delta(1.0)
 	var dt: float = state.simulation_delta(delta)
 	if dt <= 0.0: return
@@ -61,16 +63,16 @@ func _process(delta: float) -> void:
 			_pose_remaining = 0.0
 	if bool(_actor.get("is_dead")):
 		emotion.reset()
-		_preview.set_expression_pose({})
+		pose_target.set_expression_pose({})
 		_pose_elapsed = 0.0
 		return
 	if not bool(_context.get("active", true)):
-		_preview.set_expression_pose({})
+		pose_target.set_expression_pose({})
 		_pose_remaining = 0.0
 		_pose_elapsed = 0.0
 		return
 	if _pose_remaining > 0.0: return
-	_preview.set_expression_pose(emotion.advance(_pose_elapsed, _context))
+	pose_target.set_expression_pose(emotion.advance(_pose_elapsed, _context))
 	_pose_elapsed = 0.0
 	_pose_remaining = _pose_interval
 

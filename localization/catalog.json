@@ -2080,6 +2080,71 @@
       "en": "The world map is currently unavailable."
     },
     {
+      "key": "HOME_GUARD",
+      "de": "Wächter",
+      "en": "Guardian"
+    },
+    {
+      "key": "HOME_SCOUT",
+      "de": "Späher",
+      "en": "Scout"
+    },
+    {
+      "key": "HOME_RENAME",
+      "de": "Umbenennen",
+      "en": "Rename"
+    },
+    {
+      "key": "HOME_NAME_HINT",
+      "de": "Wähle einen Namen mit bis zu 32 Zeichen. Dein Gefährte behält ihn auch im Stamm.",
+      "en": "Choose a name of up to 32 characters. Your companion keeps it when you form a tribe."
+    },
+    {
+      "key": "HOME_ACCEPT_NAME",
+      "de": "Namen speichern",
+      "en": "Save name"
+    },
+    {
+      "key": "HOME_CANCEL_NAME",
+      "de": "Zurück zur Gruppe · Esc",
+      "en": "Back to group · Esc"
+    },
+    {
+      "key": "HOME_NAME_SAVED",
+      "de": "Name gespeichert.",
+      "en": "Name saved."
+    },
+    {
+      "key": "HOME_INVALID_NAME",
+      "de": "Gib einen Namen mit 1 bis 32 Zeichen ein.",
+      "en": "Enter a name of 1 to 32 characters."
+    },
+    {
+      "key": "HOME_CALLED",
+      "de": "Du rufst deine Gefährten zu dir.",
+      "en": "You call your companions to follow you."
+    },
+    {
+      "key": "HOME_RESPONSE",
+      "de": "Antwortet",
+      "en": "Calling back"
+    },
+    {
+      "key": "HOME_REUNION",
+      "de": "Wieder vereint",
+      "en": "Reunited"
+    },
+    {
+      "key": "HOME_GUARD_HINT",
+      "de": "Bleibt an deiner Seite und beschützt dich bei Gefahr.",
+      "en": "Stays at your side and protects you from danger."
+    },
+    {
+      "key": "HOME_SCOUT_HINT",
+      "de": "Läuft voraus und zeigt dir Nahrung, wenn du Hunger hast.",
+      "en": "Runs ahead and finds food when you are hungry."
+    },
+    {
       "key": "HOME_TITLE",
       "de": "HEIMAT & GRUPPE",
       "en": "HOME & GROUP"
@@ -2124,8 +2189,8 @@
     },
     {
       "key": "HOME_SUMMARY",
-      "de": "Zwei Gefährten deiner Spezies · Änderungen werden sofort gespeichert.",
-      "en": "Two companions of your species · Changes are saved immediately."
+      "de": "Mit Umschalt + N folgen dir beide. Änderungen werden sofort gespeichert.",
+      "en": "Shift + N calls both to follow you. Changes are saved immediately."
     },
     {
       "key": "HOME_ALL",
@@ -3503,6 +3568,11 @@
       "en": "Tool · 3 wood / 2 flint"
     },
     {
+      "key": "CAMP_FIRST_HARVEST",
+      "de": "Erste Ernte · Noch {count} aus dem Beet holen",
+      "en": "First harvest · Gather {count} more from the garden"
+    },
+    {
       "key": "CAMP_SUPPLY",
       "de": "Versorgung · {time}/180 s · Gegessen {fed}/{count} · Getrunken {drunk}/{count}",
       "en": "Supplies · {time}/180 s · Fed {fed}/{count} · Drank {drunk}/{count}"
@@ -3541,6 +3611,21 @@
       "key": "CAMP_SELECT",
       "de": "Wähle zuerst Bewohner aus",
       "en": "Select residents first"
+    },
+    {
+      "key": "CAMP_FLINT_TRAVEL",
+      "de": "Feuerstein unterwegs · {count} von {total} im Lager",
+      "en": "Flint on the way · {count} of {total} in storage"
+    },
+    {
+      "key": "CAMP_FLINT_PENDING",
+      "de": "Der Feuerstein für das Werkzeug ist bereits eingeplant.",
+      "en": "The flint for the tool is already accounted for."
+    },
+    {
+      "key": "CAMP_FLINT_UNAVAILABLE",
+      "de": "Für die gewählten Bewohner ist gerade kein freier Feuerstein erreichbar.",
+      "en": "The selected villagers cannot reach any available flint right now."
     },
     {
       "key": "CAMP_GATHER",

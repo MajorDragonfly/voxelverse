@@ -16,6 +16,7 @@ var is_dead: bool = false
 var _visual: Node3D
 var _label: Label3D
 var name_height: float = 1.55
+var personality := ""
 const STATUS_TEXT := {
 	"waiting": "Wartet", "at_home": "Am Heimatplatz", "near_player": "Bei dir",
 	"following": "Folgt dir", "returning": "Kehrt heim",
@@ -48,14 +49,14 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	var preview := Preview.new()
 	preview.name = "BlueprintCreatureVisual"
 	preview.position.y = 0.65
-	preview.scale = Vector3.ONE * 0.68
+	preview.scale = Vector3.ONE * 0.68 * build_scale()
 	_visual.add_child(preview)
 	preview.set_editor_state(blueprint.duplicate(true), -1, -1, false)
 	_ground_preview(preview)
 	var bounds := preload("res://creatures/runtime/creature_limb_rig.gd").bounds(preview)
 	name_height = maxf(1.0, preview.position.y + bounds.end.y * preview.scale.y + 0.18)
 	_disable_collisions(preview)
-	var animator := Animator.new()
+	var animator := _make_animator()
 	animator.name = "AdaptiveLocomotionAnimator"
 	add_child(animator)
 	_label = Label3D.new()
@@ -70,6 +71,15 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(_label)
 	Space.track(self, member_id)
+
+func _make_animator() -> Node:
+	return Animator.new()
+
+func build_scale() -> float:
+	match personality:
+		"guardian": return 1.06
+		"scout": return 0.94
+	return 1.0
 
 func _ground_preview(preview: Node3D) -> void:
 	# Match CreatureRuntimeVisual, including after individual size changes.
@@ -100,7 +110,7 @@ func _physics_process(delta: float) -> void:
 	var target: Vector3 = global_position
 	var order: String = str(member["order"])
 	if order == "follow":
-		target = Space.offset(self, player.global_position, Vector3(_turn_sign * 2.3, 0.0, 2.3))
+		target = controller.follow_target(_turn_sign < 0.0)
 	elif order == "home":
 		target = Space.offset(self, controller.home_position(), Vector3(_turn_sign * 2.3, 0.0, 2.3))
 	var behavior: Dictionary = _activity(delta, member, target)

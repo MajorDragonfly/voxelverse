@@ -13,6 +13,7 @@ func _initialize() -> void: call_deferred("_run")
 
 func _run() -> void:
 	root.get_node("SaveGameService").autosave_enabled = false
+	_first_garden_harvest()
 	for rate in [1.0, 2.0, 4.0]:
 		for resource in ["wood", "stone", "food", "water", "fiber"]:
 			var f: Dictionary = fixture()
@@ -101,6 +102,36 @@ func _run() -> void:
 	trial("history remains intact", history)
 	if failures.is_empty(): print("VILLAGE_WORK_OBSERVATION_PASSED ", steps, " arrived steps compared with full copies")
 	await finish()
+
+func _first_garden_harvest() -> void:
+	var f := fixture()
+	var v: Dictionary = f.village
+	var a: Dictionary = v.members[0]
+	var b: Dictionary = v.members[1]
+	v.grown = 0
+	v.deposits.food.remaining -= v.stock.food
+	a.order = "supply"
+	_expect(Economy.at_target(v, a, "food"), "Food-only order lost its existing target")
+	a.order = "provision"
+	b.order = "provision"
+	v.stock.water -= 1
+	_expect(Economy.gather_kind(v, a) == "water", "Initial harvest displaced missing water")
+	v.stock.water += 1
+	var count: int = int(v.deposits.food.remaining) - Tribe.GARDEN_CAPACITY + 1
+	for index in count:
+		trial("first harvest pickup", f, 0, 3.0)
+		_expect(a.cargo == "food", "Provider stopped before the first root could regrow")
+		if index == count - 1:
+			trial("second provider", f, 1, 3.0)
+			_expect(b.cargo.is_empty() and v.grown == 0, "Second provider overshot while the last root was in transit")
+		trial("first harvest delivery", f)
+	_expect(v.deposits.food.remaining == 7 and v.stock.food == 41 and v.grown == 0, "First harvest created or lost food")
+	Tribe.grow(v, Tribe.GROW_SECONDS)
+	_expect(v.grown == 1 and v.deposits.food.remaining == 8 and Economy.gather_kind(v, a) == "", "First growth did not restore the usual target")
+	var full: Dictionary = v.duplicate(true)
+	full.grown = 0
+	full.stock.food = 48
+	_expect(Economy.gather_kind(full, full.members[0]).is_empty(), "Provider ignored full storage")
 
 func fixture(renewable: bool = true) -> Dictionary:
 	var campaign := Campaign.new()

@@ -142,6 +142,53 @@ static func claims(data: Dictionary, identity: String, except_member: String) ->
 		if member.id != except_member and member.cargo == "" and member.order != "wait" and member.get("resource_source_id", "") == identity: count += 1
 	return count
 
+## The camp's tool recipe needs individual stones. There is no shared flint
+## deposit. Plan first so a failed route or save never leaves a half-order.
+static func flint_trips(data: Dictionary, amount: int, selected: Array = []) -> Dictionary:
+	var reserved := {}
+	var orders := {}
+	var missing := amount - int(data.stock.get("flint", 0))
+	for member: Dictionary in data.members:
+		if member.cargo == "flint":
+			if member.order != "wait":
+				missing -= 1
+			elif member.id in selected and eligible(member) and missing > 0:
+				# Finish an interrupted delivery without consuming another source.
+				orders[member.id] = ""
+				missing -= 1
+		var id: String = member.get("resource_source_id", "")
+		if id.is_empty() or reserved.has(id): continue
+		var source := LocalSources.get_source(data, id)
+		if source.get("resource_id") != "flint" or int(source.remaining) == 0: continue
+		if member.order == "wait" and member.id in selected: continue
+		reserved[id] = true
+		if member.order == "flint" and not member.blocked: missing -= 1
+	return {"orders": orders, "reserved": reserved, "missing": maxi(0, missing)}
+
+static func plan_flint(data: Dictionary, selected: Array, amount: int, reachable: Callable) -> Dictionary:
+	var trips := flint_trips(data, amount, selected)
+	var orders: Dictionary = trips.orders
+	var reserved: Dictionary = trips.reserved
+	var missing: int = trips.missing
+	var available := LocalSources.sources(data, "flint")
+	for member: Dictionary in data.members:
+		if missing <= 0: break
+		if member.id not in selected or not eligible(member) or member.cargo == "flint": continue
+		if reserved.has(member.get("resource_source_id", "")) and not member.blocked: continue
+		var closest := ""
+		var distance := INF
+		for source: Dictionary in available:
+			if int(source.remaining) <= 0 or reserved.has(source.id): continue
+			var gap := Home.distance(member.position, source.position)
+			if gap < distance and reachable.call(member, source):
+				closest = source.id
+				distance = gap
+		if closest.is_empty(): continue
+		reserved[closest] = true
+		orders[member.id] = closest
+		missing -= 1
+	return {"orders": orders, "covered": missing <= 0}
+
 static func dispatch(data: Dictionary, member: Dictionary, reachable: Callable, capacity: bool = true) -> void:
 	var area: Dictionary = get_area(data, str(member.get("resource_area_id", "")))
 	if area.is_empty() and member.get("resource_area_id", "") == "":

@@ -76,12 +76,19 @@ func _run() -> void:
 	tribe.panel.cancel.pressed.emit()
 	_expect(not paused and state.current_phase == 0 and FileAccess.get_file_as_string(path) == before_cancel, "Cancel changed phase or persisted a handoff.")
 	_expect(not Playtest.start(flow), "Playtest launcher accepted an active campaign.")
+	var guardian: String = tribe.home.group_state().members[0].id
+	var scout: String = tribe.home.group_state().members[1].id
+	var guard_size: float = tribe.home.actors[guardian]._preview.scale.y
+	_expect(tribe.home.rename_member(guardian, "Bruno").ok, "Could not name the guardian before tribal handoff.")
 	_expect(tribe.panel.open_confirmation(), "Could not reopen ordinary transition after cancellation.")
 	tribe.panel.confirm.pressed.emit()
 	print("TRIBAL_PLAYTEST_STAGE: confirmed")
 	await _until(func() -> bool: return tribe.is_active(), 20000)
 	_expect(tribe.is_active() and state.current_phase == 1, "Confirmed test did not activate the tribal runtime: " + saves.last_error)
 	if tribe.is_active():
+		_expect(tribe.member_record(guardian).name == "Bruno", "Tribal handoff lost the guardian's name or identity.")
+		_expect(tribe.actors[guardian].personality == "guardian" and tribe.actors[scout].personality == "scout", "Founding role switched during handoff")
+		_expect(is_equal_approx(guard_size, tribe.actors[guardian].get_node("CreatureRuntimeVisual/BlueprintCreatureVisual").scale.y), "Guardian size changed with camera")
 		_expect(tribe.actors.size() == 3 and tribe.home.actors.is_empty() and tribe.camera.current and not tribe.player.is_physics_processing(), "Group/camera ownership did not transfer.")
 		_expect(flow.get_node_or_null("TribalPlaytestLauncher") == null, "Launcher survived completion.")
 		tribe.select_all()
@@ -89,10 +96,12 @@ func _run() -> void:
 		await _until(func() -> bool: return tribe.village().stock.wood > 0, 20000)
 		_expect(tribe.village().stock.wood > 0, "No wood reached the test village on real terrain.")
 		print("TRIBAL_PLAYTEST_STAGE: wood delivered")
+		await _camp_flint(tribe)
 		tribe.issue_order("wait")
 		flow.toggle_pause()
 		_expect(saves.save_now(), "Test village save failed.")
 		var expected := {"path": path, "original": original, "original_hash": original_bytes.sha256_text(),
+			"guardian": guardian,
 			"campaign_id": state.campaign.data.id, "resident_ids": tribe.actors.keys(),
 			"wood": tribe.village().stock.wood, "transitions": state.campaign.data.completed_transitions.duplicate(true)}
 		_expect(Atomic.write(EXPECTED, expected, false) == OK, "Could not save restart expectation.")
@@ -109,6 +118,31 @@ func _run() -> void:
 	await _finish()
 
 
+func _camp_flint(tribe: Node) -> void:
+	var sources = preload("res://world/tribe/local_resource_source_model.gd")
+	await _until(func() -> bool: return tribe.village().stock.wood >= 3 and tribe.village().economy.has(sources.FIELD) and tribe.navigation.is_ready(), 45000)
+	tribe.panel.open_construction()
+	await process_frame
+	var step: Button = tribe.panel._camp_step
+	_expect(step.is_visible_in_tree() and not step.disabled and tribe.panel._camp_order == "flint", "Camp did not offer flint after wood delivery")
+	if tribe.panel._camp_order != "flint": return
+	step.pressed.emit()
+	var claimed: Array[String] = []
+	for member: Dictionary in tribe.village().members:
+		if member.order == "flint": claimed.append(member.get("resource_source_id", ""))
+	_expect(claimed.size() == 2 and not "" in claimed and claimed[0] != claimed[1] and tribe.village().stock.flint == 0, "Camp issued no real route, duplicated flint or credited it immediately")
+	if claimed.size() != 2: return
+	tribe.panel.refresh()
+	_expect(tribe.selected.size() == 3 and tribe.flint_carriers.size() == 2 and tribe.panel._feedback._receipt.get("count") == 2, "Receipt counted the selection instead of the two assigned carriers")
+	_expect(step.disabled and "0" in step.text, "Pending flint appeared as stock or allowed an identical order")
+	var before: Dictionary = tribe.village().duplicate(true)
+	_expect(not tribe.issue_order("flint") and tribe.village() == before, "Repeat order displaced existing journeys")
+	await _until(func() -> bool: return tribe.village().stock.flint == 2, 45000)
+	_expect(tribe.village().stock.flint == 2, "Two actual flints never arrived at the store")
+	for id in claimed:
+		_expect(sources.get_source(tribe.village(), id).get("remaining") == 0, "Arrived flint still exists on the terrain")
+	print("TRIBAL_PLAYTEST_STAGE: camp flint delivered ", tribe.village().stock.flint)
+
 func _restart() -> void:
 	var expected: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(EXPECTED))
 	await flow.load_game(expected.path)
@@ -121,6 +155,9 @@ func _restart() -> void:
 		flow.toggle_pause()
 		_expect(state.current_phase == 1 and state.campaign.data.id == expected.campaign_id, "Cold resume replaced the campaign or phase.")
 		_expect(tribe.actors.keys() == expected.resident_ids and tribe.home.actors.is_empty(), "Cold resume changed or duplicated residents.")
+		_expect(tribe.member_record(expected.guardian).name == "Bruno", "Cold resume lost the named founder.")
+		_expect(tribe.actors[expected.guardian].personality == "guardian", "Restart lost founder identity")
+		_expect(tribe.village().stock.flint == 2, "Restart lost the first two flints")
 		_expect(tribe.village().stock.wood == expected.wood and state.campaign.data.completed_transitions == expected.transitions, "Cold resume lost stock or repeated the transition.")
 		_expect(tribe.camera.current and not tribe.player.is_physics_processing(), "Cold resume lost tribal controls.")
 	_expect(FileAccess.get_file_as_string(expected.original).sha256_text() == expected.original_hash, "Cold resume altered original save.")

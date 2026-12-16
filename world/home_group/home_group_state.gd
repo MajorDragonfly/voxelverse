@@ -7,6 +7,7 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const SCHEMA: int = 2
 const MEMBER_COUNT: int = 2
+const FIRST_NAMES := ["Koru", "Lumi"]
 const ORDERS: Array[String] = ["follow", "wait", "home"]
 
 static func create(body_id: String, species_id: String, position: Vector3) -> Dictionary:
@@ -14,7 +15,7 @@ static func create(body_id: String, species_id: String, position: Vector3) -> Di
 	var members: Array = []
 	for i in range(MEMBER_COUNT):
 		members.append({"id": Ids.scoped("object", group_id, str(i)),
-			"name": "Gefährte %d" % (i + 1), "order": "wait",
+			"name": FIRST_NAMES[i], "order": "wait",
 			"position": vector_array(position + Vector3(-2.5 if i == 0 else 2.5, 1.0, 2.5))})
 	return {"schema": 1, "id": group_id, "body_id": body_id,
 		"species_id": species_id, "surface_mode": "legacy_plane_v9",

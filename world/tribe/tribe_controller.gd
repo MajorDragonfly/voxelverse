@@ -75,6 +75,8 @@ var _focus := Vector3.ZERO
 var _zoom: float = preload("res://world/tribe/tribe_camera.gd").DEFAULT_ZOOM
 ## Last command diagnostics, independent from the campaign/save state.
 var last_order_metrics: Dictionary = {}
+# A tool order can use fewer carriers than the active selection.
+var flint_carriers: Array[String] = []
 var _timer: float = 0.0
 var _transaction: bool = false
 var gathering_pending := false
@@ -385,6 +387,7 @@ func _activate() -> void:
 			var founders: Array = home.group_state().get("members", [])
 			for index in founders.size():
 				if founders[index].id == member.id:
+					actor.personality = "guardian" if index == 0 else "scout"
 					form = preload("res://world/home_group/living_companion.gd").individual_coat(blueprint, index == 0)
 					break
 			actor.setup(self, member, form, i)
@@ -792,6 +795,7 @@ func _finish_order_timing(started: int, success: bool) -> bool:
 	return success
 
 func _resolve_order(order: String, success: bool) -> void:
+	if order != "flint" or not success: flint_carriers.clear()
 	_order_sequence += 1
 	order_resolved.emit(StringName(order), "%d:%d" % [get_instance_id(), _order_sequence], success)
 	panel.refresh()
@@ -942,7 +946,7 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id):
 			status = preload("res://core/localization/ui_text.gd").text("EQUIPMENT_BUSY" if Model.Equipment.bound(village(), id) else "SITE_FREIGHT_BUSY")
 			return false
-	if not navigation.is_ready() and order in ["move"] + Economy.BUILDINGS + Housing.BUILDS:
+	if not navigation.is_ready() and order in ["move", "flint"] + Economy.BUILDINGS + Housing.BUILDS:
 		status = "Die Dorfwege werden geprüft. Bitte einen Moment warten."
 		return false
 	if not is_active() or selected.is_empty() or order not in Model.ORDERS + Economy.ORDERS + ["resume", "profession"]:
@@ -983,6 +987,15 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 				status = "Mindestens ein ausgewählter Bewohner erreicht diesen Ort nicht."
 				return false
 	var costs: Dictionary = Model.order_costs(data)
+	var flint_orders: Dictionary = {}
+	if order == "flint":
+		var amount := int(Housing.TOOL_COSTS.flint) if int(data.tools) == 0 else int(data.stock.get("flint", 0)) + selected.size()
+		var plan := Economy.Areas.plan_flint(data, selected, amount, resource_areas.reachable)
+		flint_orders = plan.orders
+		flint_carriers.assign(flint_orders.keys())
+		if flint_orders.is_empty():
+			status = preload("res://core/localization/ui_text.gd").text("CAMP_FLINT_PENDING" if plan.covered else "CAMP_FLINT_UNAVAILABLE")
+			return false
 	if order in costs:
 		var problem: String = _construction_problem(order, data)
 		if not problem.is_empty():
@@ -1011,6 +1024,7 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 				data["project"] = Economy.station_project(data, order, Space.encode(self, destination))
 			data["project"]["attempt_id"] = Model.Ids.create("construction")
 	for identity: String in selected:
+		if order == "flint" and not flint_orders.has(identity): continue
 		var member: Dictionary = member_record(identity)
 		var next: String = order
 		if order == "wait":
@@ -1030,6 +1044,12 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 			member.erase("resource_source_id")
 			member.erase("workplace_id")
 			if not workplace_id.is_empty(): member["workplace_id"] = workplace_id
+			if order == "flint":
+				if flint_orders[identity] == "":
+					next = "move"
+					member.destination = data.anchor.duplicate()
+				else:
+					member.resource_source_id = flint_orders[identity]
 		member["order"] = next
 		member["blocked"] = false
 		# Changing tasks never discards a carried unit of material.

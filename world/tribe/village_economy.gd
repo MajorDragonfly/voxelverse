@@ -28,6 +28,7 @@ const JOB_ORDER: Dictionary = {"none": "wait", "provider": "provision", "foreste
 const ORDERS: Array[String] = ["flint", "water", "fiber", "milk", "eggs", "ore", "smelt", "laying_site", "drink", "provision", "build", "well", "forester", "quarry", "fiberbed", "mine", "smelter", "wind_generator", "tend"]
 const TARGETS: Dictionary = {"flint": 16, "food": 12, "water": 12, "wood": 16, "stone": 16, "fiber": 12, "milk": 12, "eggs": 12, "ore": 12}
 const CAPACITY: int = 8
+const GARDEN_CAPACITY: int = 8
 const CARE_THRESHOLD: float = 55.0
 
 static func install(data: Dictionary) -> void:
@@ -231,8 +232,21 @@ static func gather_kind(data: Dictionary, member: Dictionary) -> String:
 		if reserve(data, kind) < target(data, kind) and int(source(data, member, kind)["remaining"]) > 0:
 			member["task"] = kind
 			return kind
+	# After both regular needs, make room for the first new root. A fresh
+	# garden can still contain the original 48 wild roots. Recheck at pickup.
+	if _first_harvest(data, member):
+		member.task = "food"
+		return "food"
 	member["task"] = ""
 	return ""
+
+static func first_harvest_left(data: Dictionary) -> int:
+	if int(data.get("garden", 0)) == 0 or int(data.get("grown", 0)) > 0: return 0
+	return maxi(0, int(data.deposits.food.remaining) - GARDEN_CAPACITY + 1)
+
+static func _first_harvest(data: Dictionary, member: Dictionary) -> bool:
+	if first_harvest_left(data) == 0 or not is_same(source(data, member, "food"), data.deposits.food): return false
+	return reserve(data, "food") + pending(data, "food") < int(Resources.definition("food").capacity)
 
 static func target(data: Dictionary, kind: String) -> int:
 	return maxi(int(TARGETS[kind]), data["members"].size() * 4) if kind in ["food", "water"] else int(TARGETS[kind])
@@ -240,6 +254,7 @@ static func target(data: Dictionary, kind: String) -> int:
 static func at_target(data: Dictionary, member: Dictionary, kind: String) -> bool:
 	var area: Dictionary = Areas.get_area(data, str(member.get("resource_area_id", "")))
 	if not area.is_empty(): return reserve(data, kind) >= mini(48, int(area.target))
+	if member.order == "provision" and kind == "food" and _first_harvest(data, member): return false
 	var limit: int = target(data, kind) if member["order"] in ["supply", "provision"] or member["profession"] != "none" else 48
 	return reserve(data, kind) >= limit
 

@@ -26,6 +26,7 @@ func _run() -> void:
 	var b: Node = home.actors.values()[1]
 	_expect(a.personality != b.personality and a._preview.scale != b._preview.scale, "Residents still have identical roles and presentation")
 	var original_ids: Array = home.actors.keys()
+	await _call_and_return(a, b)
 	_expect(home.issue_order("follow").ok, "Follow order failed")
 	await _frames(3)
 	a._play_cooldown = 0.0
@@ -109,3 +110,62 @@ func _run() -> void:
 	_expect(a._clock == old_clock and a.current_health == old_health, "Companions kept simulating after runtime shutdown began")
 	await _cleanup()
 	_finish()
+
+func _ticks(count: int) -> void:
+	for tick in count: await physics_frame
+
+func _call_and_return(a: Node, b: Node) -> void:
+	var before: Dictionary = root.get_node("ProgressionService").export_state().duplicate(true)
+	var voices: Array[String] = []
+	a.audio_event.connect(func(event: StringName) -> void:
+		if event == &"friend": voices.append("guardian"))
+	b.audio_event.connect(func(event: StringName) -> void:
+		if event == &"friend": voices.append("scout"))
+	var event := InputEventKey.new()
+	event.keycode = KEY_N
+	event.physical_keycode = KEY_N
+	event.shift_pressed = true
+	event.pressed = true
+	root.push_input(event, true)
+	event = event.duplicate()
+	event.pressed = false
+	root.push_input(event, true)
+	await _ticks(19)
+	_expect(not paused and not home.panel.is_open and home.group_state().members.all(func(m: Dictionary) -> bool: return m.order == "follow"), "Quick call did not order both residents without a modal pause")
+	_expect(a.response == "answer" and b.response.is_empty() and voices == ["guardian"], "Guardian did not answer first")
+	var animator: Node = a.get_node("AdaptiveLocomotionAnimator")
+	var beat: float = a.response_progress()
+	var pose: Transform3D = a._preview.transform
+	state.set_simulation_speed(0.0)
+	await _ticks(10)
+	_expect(a.response_progress() == beat and a._preview.transform == pose and b.response.is_empty(), "Gesture advanced during a simulation stop")
+	state.set_simulation_speed(1.0)
+	await _ticks(31)
+	_expect(b.response == "answer" and voices == ["guardian", "scout"], "Scout did not reply on its own beat")
+	_expect(not animator._pose.is_empty() and absf(animator._lift) > 0.02 and not is_equal_approx(animator._pitch, b.get_node("AdaptiveLocomotionAnimator")._pitch), "Responses never reached the two different terrain rigs")
+	_expect(not home.call_group().ok and voices.size() == 2, "Repeated quick call restarted voices")
+	_expect(home.issue_order("wait").ok, "Could not end recall")
+	await _ticks(4)
+	var resting: Vector3 = a.global_position
+	player.position.x = 14.0
+	await _ticks(105)
+	_expect(a._reunion_due and b._reunion_due, "Real separation did not arm a greeting")
+	player.position.x = 0.0
+	await _ticks(6)
+	_expect(a.response == "reunion" and b.response == "reunion" and voices.size() == 4, "Return did not elicit a single greeting from each companion")
+	await _ticks(108)
+	_expect(a.response.is_empty() and b.response.is_empty() and voices.size() == 4 and resting.distance_to(a.global_position) < 0.05, "Reunion repeated or broke wait")
+	_expect(home.issue_order("follow", b.member_id).ok, "Individual recall failed")
+	await _ticks(46)
+	_expect(b.response == "answer" and a.response.is_empty() and voices.size() == 5, "Individual call changed both animals")
+	player.velocity = Vector3.RIGHT * 5.0
+	for tick in 78:
+		player.position.x += 5.0 / 60.0
+		await _ticks(1)
+	var route: Vector3 = home.follow_target(false) - player.global_position
+	_expect(route.x > 1.5 and route.z > 1.5 and b.global_position.x > player.global_position.x and a.global_position.distance_to(resting) < 0.05, "Scout did not lead in the direction of travel or stationary partner moved")
+	player.velocity = Vector3.ZERO
+	player.position.x = 0.0
+	_expect(home.issue_order("follow").ok, "Regroup failed")
+	await _ticks(160)
+	_expect(root.get_node("ProgressionService").export_state() == before, "Calls and reunions granted points")

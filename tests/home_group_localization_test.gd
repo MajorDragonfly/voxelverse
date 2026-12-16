@@ -21,6 +21,7 @@ func _capture(label: String) -> void:
 		await _display(Vector2i(1280, 800), 1.0, "de")
 	elif label == "02_group":
 		await _language_changes()
+		await _rename_in_game()
 		await _layouts()
 		await _invalid_and_recovery()
 		await _display(Vector2i(1280, 800), 1.0, "de")
@@ -88,6 +89,48 @@ func _language_changes() -> void:
 	home._transaction = false
 	panel._result(home.issue_order("wait"))
 	_expect(panel._last_result.code == "home.order_saved", "Valid command did not recover after write failure")
+
+func _rename_in_game() -> void:
+	await _display(Vector2i(1280, 720), 1.0, "de")
+	var panel: Node = home.panel
+	var member: Dictionary = home.group_state().members[0]
+	var original: Dictionary = home.group_state().duplicate(true)
+	var actor: Node = home.actors[member.id]
+	var scroll: ScrollContainer = panel._surface.get_node("Centre/Panel/Stack/Scroll")
+	var button: Button = panel.find_child("RenameMember", true, false)
+	scroll.ensure_control_visible(button)
+	await _frames(3)
+	await _click(button)
+	_expect(panel._entry.has_focus() and panel._entry.text == member.name, "Name field lost focus or displayed a translated name")
+	panel._entry.text = "  "
+	_key(KEY_ENTER)
+	await _frames(2)
+	_expect(panel._name_error.visible and home.group_state() == original, "Blank name accepted")
+	panel._entry.text = "Nika"
+	_key(KEY_N)
+	_expect(panel.is_open and paused and panel._entry.has_focus(), "Name typing closed the group panel")
+	panel._entry.text = "Nika"
+	await _display(Vector2i(800, 600), 1.5, "en")
+	_expect(panel._entry.text == "Nika" and panel._entry.has_focus(), "Language or scale change discarded the name draft")
+	_key(KEY_ESCAPE)
+	await _frames(3)
+	_expect(paused and panel.is_open and home.group_state() == original and button.has_focus(), "Cancel changed the name or closed gameplay")
+	var path: String = saves.save_path
+	saves.save_path = "user://missing_group_locale_dir/rename.json"
+	_expect(home.rename_member(member.id, "Nika").code == "home.save_failed" and home.group_state() == original and actor._label.text == member.name, "Failed write published a new name")
+	saves.save_path = path
+	_expect(not home.rename_member(member.id, "x".repeat(33)).ok and not home.rename_member("not-a-member", "Nika").ok, "Invalid name or unknown member accepted")
+	await _display(Vector2i(1280, 720), 1.0, "en")
+	scroll.ensure_control_visible(button)
+	await _frames(3)
+	await _click(button)
+	panel._entry.text = "  Nika  "
+	_key(KEY_ENTER)
+	await _frames(4)
+	_expect(home.member_record(member.id).name == "Nika" and home.actors[member.id] == actor and actor._label.text == "Nika", "Rename did not update the current member in place")
+	_expect(home.group_state().members[1] == original.members[1] and home.member_record(member.id).order == member.order, "Rename affected the other resident or changed orders")
+	_expect(home.rename_member(member.id, NAMES[0]).ok and home.group_state() == original, "Literal name did not round-trip")
+	panel._refresh_members()
 
 func _layouts() -> void:
 	var panel: CanvasLayer = home.panel
