@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 688,
+  "revision": 689,
   "paused": false,
   "intake_since_utc": "2026-12-16T13:36:32.386Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/gemeinsam-essen-20261216",
       "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "head_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "pr": null,
-      "checkpoint": "Koru und Lumi in der Kreaturenphase benennen und einzeln oder zusammen rufen. Unterschiedliche Reaktionen, Wiedersehen, Rollen und Richtung beim Mitlaufen. Dieselben Figuren bis ins Lager. Wege zum Feuerstein und Ernte vor dem ersten Nachwachsen korrigiert. Vier Bewohner haben sich im Kugelspiel mit nur einem Versorgungsauftrag selbst versorgt. Nach Neuladen 180/180 Spielsekunden, 4/4 gegessen, 4/4 getrunken, 29 Nahrung und 15 Wasser.",
+      "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+      "pr": 347,
+      "checkpoint": "Gemeinsam Nahrung suchen, Beeren am Nest anbieten und Sättigung ins erste Dorf übernehmen. Ess- und Trinkgesten und gezielte Auswahl wartender Bewohner umgesetzt. 16 gezielte Godot-Tests plus Wachstum und Neustart bestanden. Windows-Export erstellt.",
       "blocker": null,
-      "updated_at": "2026-12-16T13:37:12.999Z",
+      "updated_at": "2026-12-16T13:59:52.125Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,12 +48,8 @@
       "milestone": "Kreaturenphase und früher Stamm",
       "stage_goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/pull/346",
-        "https://github.com/MajorDragonfly/voxelverse/pull/346/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750705/job/153293621076",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754751723/job/153298427419",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750921/job/153286821596",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49754750811/job/153274673391"
+        "https://github.com/MajorDragonfly/voxelverse/pull/347",
+        "https://github.com/MajorDragonfly/voxelverse/pull/347/checks"
       ],
       "stages": [
         {
@@ -2141,7 +2137,7 @@
           ]
         }
       ],
-      "next_step": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt. Nach Abschluss Win64-ZIP bereitstellen.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #347 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Win64-ZIP ausliefern.",
       "stage_test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
       "stage_testcase": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren.",
       "common_integration": {
@@ -8162,10 +8158,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272",
+      "tree_sha": "205cb19eae76e6c7000d7a701946b1640751149d",
       "main_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "candidate_tree": null,
-      "pr_url": null,
+      "candidate_tree": "205cb19eae76e6c7000d7a701946b1640751149d",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/347",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9693,7 +9689,7 @@
           }
         ]
       },
-      "worker_handoff": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #347 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Win64-ZIP ausliefern.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -10145,9 +10141,15 @@
         "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
         "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
         "branch": "feature/gemeinsam-essen-20261216",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "started_at": "2026-12-16T13:37:12.999Z",
-        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7772553442"
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7772553442",
+        "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+        "tree_sha": "205cb19eae76e6c7000d7a701946b1640751149d",
+        "pr": 347,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/347",
+        "checks": "https://github.com/MajorDragonfly/voxelverse/pull/347/checks",
+        "updated_at": "2026-12-16T13:59:52.125Z"
       }
     }
   ],
@@ -10199,11 +10201,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "nest-meals-1797428191442",
-    "last_handoff_at": "2026-12-16T09:17:08.537Z",
-    "updated_at": "2026-12-16T13:37:12.999Z",
+    "last_handoff_at": "2026-12-16T13:59:52.125Z",
+    "updated_at": "2026-12-16T13:59:52.125Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10213,20 +10215,20 @@
       "received": 1
     },
     "handoff": {
-      "at": "2026-12-16T13:37:12.999Z",
+      "at": "2026-12-16T13:59:52.125Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "EARLY-SHARED-MEALS",
-      "next_step": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt. Nach Abschluss Win64-ZIP bereitstellen.",
+      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #347 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Win64-ZIP ausliefern.",
       "main": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "active_pr": null,
+      "active_pr": 347,
       "branch": "feature/gemeinsam-essen-20261216",
-      "head_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+      "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
       "last_merged_pr": 346,
-      "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272"
+      "tree": "205cb19eae76e6c7000d7a701946b1640751149d"
     }
   },
-  "updated_at": "2026-12-16T13:37:12.999Z",
+  "updated_at": "2026-12-16T13:59:52.125Z",
   "current_milestone": {
     "id": "EARLY-SHARED-MEALS",
     "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
