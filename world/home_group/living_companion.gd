@@ -5,8 +5,10 @@ signal audio_event(event: StringName)
 const Text = preload("res://core/localization/ui_text.gd")
 const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
+const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
 	"meal": "HOME_EATING", "decline": "HOME_SATED",
+	"seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
 	"retreating": "LIVING_RETREAT", "recovering": "LIVING_RECOVERING", "scouting": "LIVING_SCOUTING",
 	"patrolling": "LIVING_PATROLLING", "play_approach": "WILDLIFE_PLAY_APPROACH",
 	"play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
@@ -41,6 +43,10 @@ var _away_time := 0.0
 var _reunion_due := false
 var _look_check := 0.0
 var _can_see_player := false
+var _water_source: Dictionary = {}
+var _seek_seconds := 0.0
+var _water_trip_key := ""
+var _water_sip := 0.0
 
 func _make_animator() -> Node:
 	return preload("res://world/home_group/companion_animator.gd").new()
@@ -82,6 +88,11 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	if is_instance_valid(controller.player) and controller.player.has_signal("creature_attacked"):
 		controller.player.creature_attacked.connect(_player_attacked)
 
+func surface_origin_shifted(shift: Vector3) -> void:
+	super.surface_origin_shifted(shift)
+	_water_source.clear()
+	_water_trip_key = ""
+
 func _physics_process(delta: float) -> void:
 	# The mixer drains for a few frames after AudioManager leaves the tree.
 	# Do not reattach voices or mutate the party after the final snapshot.
@@ -104,6 +115,8 @@ func _physics_process(delta: float) -> void:
 		if _away_time >= 1.5: _reunion_due = true
 	else:
 		_away_time = 0.0
+	var member: Dictionary = controller.member_record(member_id)
+	if not member.is_empty(): member.hydration = maxf(0.0, State.hydration(member) - dt * 0.06)
 	super._physics_process(dt)
 	if not visible:
 		_animator.stop_meal()
@@ -253,6 +266,42 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	_winding = false
 	if member.order == "follow" and not response.is_empty() and not is_instance_valid(_food_source) and global_position.distance_to(controller.player.global_position) < 4.2 and controller.player.velocity.slide(up_direction).length_squared() < 0.36:
 		return _choice(global_position, false, "near_player")
+	var water: Dictionary = member.get("water_trip", {})
+	if member.order == "follow" and not water.is_empty():
+		_stop_play("water")
+		_food_source = null
+		var key := JSON.stringify(water)
+		if key != _water_trip_key:
+			_water_trip_key = key
+			_water_sip = 0.0
+			_water_source = {"bank": Space.resolve(self, water.bank), "water": Space.resolve(self, water.water), "kind": water.kind}
+		var provider: Node = controller.water_provider()
+		_seek_seconds += delta
+		if _seek_seconds > 24.0 or not Shore.valid_source(self, provider, _water_source):
+			_water_sip = 0.0
+			_water_trip_key = ""
+			_water_source = {}
+			_seek_seconds = 0.0
+			controller.cancel_water_trip(member_id)
+			return normal
+		if Shore.can_drink(self, provider, _water_source):
+			_seek_seconds = 0.0
+			if _animator.meal_action().is_empty():
+				if _water_sip > 0.0:
+					_water_sip = 0.0
+					if controller.finish_water_trip(member_id):
+						_preview.play_part_action("ear_perk", 0.55)
+						audio_event.emit(&"friend")
+				else:
+					_animator.show_meal("drink", personality, null, "water")
+					_water_sip = 1.0
+			return _choice(global_position, false, "drink")
+		_water_sip = 0.0
+		return _choice(_water_source.bank, true, "seeking_water", 0.45)
+	_water_sip = 0.0
+	_water_trip_key = ""
+	_water_source = {}
+	_seek_seconds = 0.0
 	var regroup: Vector3 = target if _play_session == null else controller.player.global_position if member.order == "follow" else controller.home_position()
 	if global_position.distance_to(regroup) > (5.0 if _play_session == null else 6.0):
 		_stop_play("regroup")

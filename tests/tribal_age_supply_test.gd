@@ -21,6 +21,8 @@ func _run() -> void:
 	await _frames(25)
 	_expect(home.establish_home()["ok"], "Supply fixture could not establish home.")
 	home.group_state().members[0].fed_until = float(state.campaign.data.elapsed_seconds) + 120.0
+	home.group_state().members[0].hydration = 62.0
+	home.group_state().members[1].hydration = 84.0
 	await _frames(20)
 	await _click(tribe.panel.entry)
 	await _click(tribe.panel.confirm)
@@ -34,6 +36,7 @@ func _run() -> void:
 	# 37 meals used, 11 food left. No renewable food or replacement residents.
 	var data: Dictionary = tribe.village()
 	_expect(data.members[1].hunger > 98.0 and data.members[2].hunger <= 75.0 and data.meals == 0 and data.stock.food == 0, "Nest satiety did not follow just its recipient into the tribe")
+	_expect(float(data.members[1].hydration) <= 62.0 and float(data.members[1].hydration) > 55.0 and float(data.members[2].hydration) <= 84.0 and float(data.members[2].hydration) - float(data.members[1].hydration) > 18.0, "Nest hydration did not follow Koru and Lumi into the tribe")
 	data["tools"] = 1
 	data["huts"] = 2
 	data["stock"] = {"wood": 4, "stone": 1, "food": 11}

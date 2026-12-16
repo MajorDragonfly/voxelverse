@@ -10248,6 +10248,16 @@
       "en": "Pointing out food"
     },
     {
+      "key": "LIVING_SEEKING_WATER",
+      "de": "Geht zum sicheren Ufer",
+      "en": "Heading to the safe shore"
+    },
+    {
+      "key": "LIVING_DRINKING",
+      "de": "Trinkt am Ufer",
+      "en": "Drinking at the shore"
+    },
+    {
       "key": "LIVING_PATROLLING",
       "de": "Erkundet den Nestplatz",
       "en": "Exploring the nest grounds"
