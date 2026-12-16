@@ -7,7 +7,6 @@ const PLAY_INTENTS: Array[String] = ["play_approach", "play_greet", "play_play",
 const PLAY_ROLES: Array[String] = ["grazer", "forager", "climber", "predator", "scavenger"]
 const CANDIDATE_BUDGET: int = 8
 const SEARCH_RANGE: float = 7.0
-const REUNION_RANGE := 10.5
 const WATCH_RANGE := 12.5
 const PLAY_LABELS: Dictionary = {"play_approach": "WILDLIFE_PLAY_APPROACH", "play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
 
@@ -134,7 +133,7 @@ func _find_play_partner() -> void:
 		if not _same_play_species(other): continue
 		var distance := global_position.distance_to(other.global_position)
 		var affinity := social_memory.familiarity(self, other)
-		var radius := minf(sight_range, REUNION_RANGE) if affinity > 0 else SEARCH_RANGE
+		var radius := minf(sight_range, PlaySession.REUNION_RANGE) if affinity > 0 else SEARCH_RANGE
 		var score := distance - minf(1.5, 0.6 * affinity)
 		if score >= best or not can_perceive(other, radius): continue
 		if not Steering.ground(other, other.global_position).is_empty():

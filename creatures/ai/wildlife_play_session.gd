@@ -5,7 +5,9 @@ const APPROACH_LIMIT := 5.0
 const GREETING_SECONDS := 1.65
 const PLAY_SECONDS := 5.4
 const REST_SECONDS := 1.4
-const MAX_DISTANCE := 10.0
+const REUNION_RANGE := 10.5
+# Allow a little movement between inviting a partner and their first step.
+const MAX_DISTANCE := REUNION_RANGE + 0.5
 const CALL_GAP := 0.88
 const VIGIL_TURN := 4.2
 const MIRROR_BEATS := ["tilt", "sway", "bow"]

@@ -63,8 +63,10 @@ func _teach(a: Node3D, b: Node3D) -> void:
 
 func _rest_and_dance() -> void:
 	serial = 160
-	var a := _ready_animal(Vector3(-4.4, 100.05, 0))
-	var b := _ready_animal(Vector3(4.4, 100.05, 0))
+	# Test the outer half-metre of the recall range. An invitation here
+	# used to pass the search and fail the session's separation check.
+	var a := _ready_animal(Vector3(-5.2, 100.05, 0))
+	var b := _ready_animal(Vector3(5.2, 100.05, 0))
 	var calls: Array[String] = []
 	a.audio_event.connect(func(key): calls.append(str(key)))
 	b.audio_event.connect(func(key): calls.append(str(key)))
@@ -73,6 +75,7 @@ func _rest_and_dance() -> void:
 	var old_path := "user://before-friendship.json"
 	_expect(saves.save_now(old_path), "Old slot failed to save")
 	_teach(a, b)
+	_expect(a.global_position.distance_to(b.global_position) > 10.0, "Pair started outside the recall boundary case")
 	a._play_search = 0.0
 	a._sense()
 	var session: RefCounted = a._play_session
