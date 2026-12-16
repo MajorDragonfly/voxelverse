@@ -1,0 +1,73 @@
+{
+  "id": "EARLY-SHARED-MEALS",
+  "milestone": "Kreaturenphase und früher Stamm",
+  "status": "done",
+  "pr": 347,
+  "branch": "feature/gemeinsam-essen-20261216",
+  "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+  "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+  "merge_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+  "tested_tree": "205cb19eae76e6c7000d7a701946b1640751149d",
+  "evidence": [
+    "https://github.com/MajorDragonfly/voxelverse/pull/347",
+    "https://github.com/MajorDragonfly/voxelverse/pull/347/checks",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+    "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718"
+  ],
+  "completed_at": "2026-12-16T14:39:37Z",
+  "validation": "Godot 4.6.3 Linux · 16 gezielte Godot-Tests plus Dorfwachstum auf sechs Bewohner und Kaltstart, Speicherrücknahme, zusätzlicher Kugel-Kaltstart, UI DE und EN bei 1280 × 720 und 1920 × 1080. Windows-x64-ZIP geprüft, verpackte Spieldaten mit Linux-Laufzeit auf Menüs, Planetenwechsel und Neustart geprüft. Alle 70 GitHub-Jobs inklusive vier Pflichtprüfungen, Windows, Linux und beide Renderverfahren erfolgreich.",
+  "gates": [
+    {
+      "name": "Godot validation gate",
+      "id": 153507043974,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+      "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+      "app": 15368,
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "name": "Desktop export gate",
+      "id": 153504052979,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+      "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+      "app": 15368,
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "name": "Environment render gate",
+      "id": 153489812457,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+      "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+      "app": 15368,
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "name": "Project dashboard gate",
+      "id": 153478168718,
+      "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718",
+      "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+      "app": 15368,
+      "conclusion": "success",
+      "status": "completed"
+    }
+  ],
+  "summary": "Gemeinsame Nahrungssuche, freiwilliges Teilen am Nest, persönliche Reaktionen und Ess- und Trinkgesten bis ins erste Dorf in #347 übernommen. Wartende Bewohner im Lagerplan auswählbar. Windows-x64-ZIP und stumme Spielaufnahme bereitgestellt.",
+  "open": "Spielgefühl, Ton, Langzeitbalance und Leistung am Windows-Zielrechner. Nur die Sättigung geht in die erste Dorfversorgung über. Keine Lagerbuchung für übrige Nestbeeren.",
+  "windows_package": {
+    "name": "Voxelverse-2026-12-16-Nestmahlzeit-Win64.zip",
+    "bytes": 46498641,
+    "sha256": "8c757c158247f9a93d901bbff89d0594356d0e328c20bd85af73aa2b2252677d",
+    "pck": "62f2147706f04f19ada01c4e041d7641afcb8e5ff5f148163d9e1c015cb142c1",
+    "exe": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6"
+  },
+  "next": {
+    "id": "EARLY-WATERING-HOLE",
+    "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+    "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 689,
+  "revision": 690,
   "paused": false,
-  "intake_since_utc": "2026-12-16T13:36:32.386Z",
+  "intake_since_utc": "2026-12-16T14:39:45.161Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,23 +33,27 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/gemeinsam-essen-20261216",
-      "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
-      "pr": 347,
-      "checkpoint": "Gemeinsam Nahrung suchen, Beeren am Nest anbieten und Sättigung ins erste Dorf übernehmen. Ess- und Trinkgesten und gezielte Auswahl wartender Bewohner umgesetzt. 16 gezielte Godot-Tests plus Wachstum und Neustart bestanden. Windows-Export erstellt.",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "head_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "pr": null,
+      "checkpoint": "Gemeinsame Nahrungssuche, freiwilliges Teilen am Nest, persönliche Reaktionen und Ess- und Trinkgesten bis ins erste Dorf in #347 übernommen. Wartende Bewohner im Lagerplan auswählbar. Windows-x64-ZIP und stumme Spielaufnahme bereitgestellt.",
       "blocker": null,
-      "updated_at": "2026-12-16T13:59:52.125Z",
+      "updated_at": "2026-12-16T14:40:11.312Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "Kreaturenphase und früher Stamm",
-      "stage_goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "stage_goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/347",
-        "https://github.com/MajorDragonfly/voxelverse/pull/347/checks"
+        "https://github.com/MajorDragonfly/voxelverse/pull/347/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718"
       ],
       "stages": [
         {
@@ -2135,11 +2139,70 @@
               "conclusion": "success"
             }
           ]
+        },
+        {
+          "id": "EARLY-SHARED-MEALS",
+          "milestone": "Kreaturenphase und früher Stamm",
+          "status": "done",
+          "pr": 347,
+          "branch": "feature/gemeinsam-essen-20261216",
+          "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+          "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+          "merge_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+          "tested_tree": "205cb19eae76e6c7000d7a701946b1640751149d",
+          "evidence": [
+            "https://github.com/MajorDragonfly/voxelverse/pull/347",
+            "https://github.com/MajorDragonfly/voxelverse/pull/347/checks",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718"
+          ],
+          "completed_at": "2026-12-16T14:39:37Z",
+          "validation": "Godot 4.6.3 Linux · 16 gezielte Godot-Tests plus Dorfwachstum auf sechs Bewohner und Kaltstart, Speicherrücknahme, zusätzlicher Kugel-Kaltstart, UI DE und EN bei 1280 × 720 und 1920 × 1080. Windows-x64-ZIP geprüft, verpackte Spieldaten mit Linux-Laufzeit auf Menüs, Planetenwechsel und Neustart geprüft. Alle 70 GitHub-Jobs inklusive vier Pflichtprüfungen, Windows, Linux und beide Renderverfahren erfolgreich.",
+          "gates": [
+            {
+              "name": "Godot validation gate",
+              "id": 153507043974,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+              "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+              "app": 15368,
+              "conclusion": "success",
+              "status": "completed"
+            },
+            {
+              "name": "Desktop export gate",
+              "id": 153504052979,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+              "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+              "app": 15368,
+              "conclusion": "success",
+              "status": "completed"
+            },
+            {
+              "name": "Environment render gate",
+              "id": 153489812457,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+              "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+              "app": 15368,
+              "conclusion": "success",
+              "status": "completed"
+            },
+            {
+              "name": "Project dashboard gate",
+              "id": 153478168718,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718",
+              "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+              "app": 15368,
+              "conclusion": "success",
+              "status": "completed"
+            }
+          ]
         }
       ],
-      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #347 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Win64-ZIP ausliefern.",
-      "stage_test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
-      "stage_testcase": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren.",
+      "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+      "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5356,9 +5419,9 @@
         "scope": "Targeted native cold UI PASS only; complete 420s native path follows."
       },
       "next_roadmap_stage": {
-        "id": "EARLY-SHARED-MEALS",
-        "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren."
+        "id": "EARLY-WATERING-HOLE",
+        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
       },
       "integration_candidates": [
         {
@@ -5834,11 +5897,11 @@
         }
       },
       "current_milestone": {
-        "id": "EARLY-SHARED-MEALS",
-        "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen."
+        "id": "EARLY-WATERING-HOLE",
+        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
       },
-      "merge_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+      "merge_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
       "current_official_runs": [
         {
           "name": "Desktop export gate",
@@ -5901,7 +5964,7 @@
           "retry_count": 0
         }
       ],
-      "test_case": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
+      "test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "local_validation": {
         "engine": "Godot 4.6.3.stable.official.7d41c59c4",
         "head": "004b4e1e9b690836f543afca23138c49580c7920",
@@ -5943,9 +6006,9 @@
         }
       ],
       "next_playable_step": {
-        "id": "EARLY-SHARED-MEALS",
-        "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren."
+        "id": "EARLY-WATERING-HOLE",
+        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
@@ -7514,7 +7577,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-16T09:16:57.018Z",
+      "checks_observed_at": "2026-12-16T14:40:11.312Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8159,9 +8222,9 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "205cb19eae76e6c7000d7a701946b1640751149d",
-      "main_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "candidate_tree": "205cb19eae76e6c7000d7a701946b1640751149d",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/347",
+      "main_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "candidate_tree": null,
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8631,15 +8694,15 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-16T09:16:57.018Z",
-        "head": "c4e9fed95c09c186bf4a7ec9abca6ca629fefd90",
-        "base": "fc6c846c2c17c0442f814b74f043429c553db70f",
-        "merge": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+        "now": "2026-12-16T14:40:11.312Z",
+        "head": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+        "base": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
+        "merge": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
         "merged": true,
         "draft": false,
         "threads": 0,
-        "total": 71,
-        "success": 71,
+        "total": 70,
+        "success": 70,
         "in_progress": 0,
         "queued": 0,
         "failed": [],
@@ -9689,7 +9752,7 @@
           }
         ]
       },
-      "worker_handoff": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #347 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Win64-ZIP ausliefern.",
+      "worker_handoff": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -10141,7 +10204,7 @@
         "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen.",
         "basis_sha": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
         "branch": "feature/gemeinsam-essen-20261216",
-        "status": "waiting_ci",
+        "status": "done",
         "started_at": "2026-12-16T13:37:12.999Z",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7772553442",
         "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
@@ -10149,7 +10212,73 @@
         "pr": 347,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/347",
         "checks": "https://github.com/MajorDragonfly/voxelverse/pull/347/checks",
-        "updated_at": "2026-12-16T13:59:52.125Z"
+        "updated_at": "2026-12-16T14:40:11.312Z",
+        "milestone": "Kreaturenphase und früher Stamm",
+        "merge_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+        "tested_tree": "205cb19eae76e6c7000d7a701946b1640751149d",
+        "evidence": [
+          "https://github.com/MajorDragonfly/voxelverse/pull/347",
+          "https://github.com/MajorDragonfly/voxelverse/pull/347/checks",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718"
+        ],
+        "completed_at": "2026-12-16T14:39:37Z",
+        "validation": "Godot 4.6.3 Linux · 16 gezielte Godot-Tests plus Dorfwachstum auf sechs Bewohner und Kaltstart, Speicherrücknahme, zusätzlicher Kugel-Kaltstart, UI DE und EN bei 1280 × 720 und 1920 × 1080. Windows-x64-ZIP geprüft, verpackte Spieldaten mit Linux-Laufzeit auf Menüs, Planetenwechsel und Neustart geprüft. Alle 70 GitHub-Jobs inklusive vier Pflichtprüfungen, Windows, Linux und beide Renderverfahren erfolgreich.",
+        "gates": [
+          {
+            "name": "Godot validation gate",
+            "id": 153507043974,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951150/job/153507043974",
+            "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+            "app": 15368,
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "name": "Desktop export gate",
+            "id": 153504052979,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951353/job/153504052979",
+            "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+            "app": 15368,
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "name": "Environment render gate",
+            "id": 153489812457,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951074/job/153489812457",
+            "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+            "app": 15368,
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "name": "Project dashboard gate",
+            "id": 153478168718,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49813951200/job/153478168718",
+            "sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
+            "app": 15368,
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ],
+        "summary": "Gemeinsame Nahrungssuche, freiwilliges Teilen am Nest, persönliche Reaktionen und Ess- und Trinkgesten bis ins erste Dorf in #347 übernommen. Wartende Bewohner im Lagerplan auswählbar. Windows-x64-ZIP und stumme Spielaufnahme bereitgestellt.",
+        "open": "Spielgefühl, Ton, Langzeitbalance und Leistung am Windows-Zielrechner. Nur die Sättigung geht in die erste Dorfversorgung über. Keine Lagerbuchung für übrige Nestbeeren.",
+        "windows_package": {
+          "name": "Voxelverse-2026-12-16-Nestmahlzeit-Win64.zip",
+          "bytes": 46498641,
+          "sha256": "8c757c158247f9a93d901bbff89d0594356d0e328c20bd85af73aa2b2252677d",
+          "pck": "62f2147706f04f19ada01c4e041d7641afcb8e5ff5f148163d9e1c015cb142c1",
+          "exe": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6"
+        },
+        "next": {
+          "id": "EARLY-WATERING-HOLE",
+          "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+          "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
+        },
+        "main_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb"
       }
     }
   ],
@@ -10201,37 +10330,37 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "nest-meals-1797428191442",
-    "last_handoff_at": "2026-12-16T13:59:52.125Z",
-    "updated_at": "2026-12-16T13:59:52.125Z",
+    "last_handoff_at": "2026-12-16T14:40:11.312Z",
+    "updated_at": "2026-12-16T14:40:11.312Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-16T13:36:32.386Z",
-      "eligible": 1,
-      "received": 1
+      "started": "2026-12-16T14:39:45.161Z",
+      "eligible": 0,
+      "received": 0
     },
     "handoff": {
-      "at": "2026-12-16T13:59:52.125Z",
+      "at": "2026-12-16T14:40:11.312Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "EARLY-SHARED-MEALS",
-      "next_step": "Die vier Pflichtprüfungen, offenen Reviews und den aktuellen Merge-Tree für #347 prüfen. Nur den konfliktfreien und geprüften Stand integrieren. Win64-ZIP ausliefern.",
-      "main": "c7560c522d43cdc14d0282624ed23a854fd8ffea",
-      "active_pr": 347,
-      "branch": "feature/gemeinsam-essen-20261216",
-      "head_sha": "bd9cd16b73deadb07132f27de4142ec809fe2389",
-      "last_merged_pr": 346,
+      "status": "in_progress",
+      "stage": "EARLY-WATERING-HOLE",
+      "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "main": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "active_pr": null,
+      "branch": null,
+      "head_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
+      "last_merged_pr": 347,
       "tree": "205cb19eae76e6c7000d7a701946b1640751149d"
     }
   },
-  "updated_at": "2026-12-16T13:59:52.125Z",
+  "updated_at": "2026-12-16T14:40:11.312Z",
   "current_milestone": {
-    "id": "EARLY-SHARED-MEALS",
-    "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-    "test": "Im normalen Kugelspiel mit hungrigem und sattem Begleiter testen, auch ohne Ton und nach dem Laden. Nur wirklich verfügbare Nahrung einmal verbrauchen. Wilden Freund getrennt halten. Spielen und Teilen bleiben freiwillig. Im ersten Lager Werkzeug, Zelt und Hütte, Nachschub, Wasser und Pausen bis zum vierten Bewohner prüfen. Versorgung nach Neustart kontrollieren. Windows-x64-ZIP aus dem geprüften Stand bereitstellen."
+    "id": "EARLY-WATERING-HOLE",
+    "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+    "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
   }
 }
