@@ -4,6 +4,7 @@ extends Control
 const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Icons = preload("res://ui/design/game_symbols.gd")
+const Fields = preload("res://ui/design/field_icons.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Trim = preload("res://ui/design/voxel_trim.gd")
 const Presentation = preload("res://ui/home_group/home_group_presentation.gd")
@@ -86,8 +87,9 @@ func _draw() -> void:
 		draw_style_box(_signal if answering else _card, rect)
 		var base := Vector2(rect.get_center().x, rect.end.y)
 		draw_colored_polygon(PackedVector2Array([base + Vector2(-4, 0), base + Vector2(4, 0), base + Vector2(0, 5)]), tone)
-		var icon := "water" if actor.status_code in ["seeking_water", "drink"] else Presentation.role_icon(actor.personality)
-		draw_texture_rect(Icons.texture(icon, tone, 40), Rect2(rect.position + Vector2(8, 6), Vector2.ONE * (pixels + 2)), false)
+		var water_activity := actor.status_code in ["seeking_water", "drink"]
+		var icon: Texture2D = Fields.icon("water", pixels + 2) if water_activity else Icons.texture(Presentation.role_icon(actor.personality), tone, 40)
+		draw_texture_rect(icon, Rect2(rect.position + Vector2(8, 6), Vector2.ONE * (pixels + 2)), false)
 		var baseline := rect.position + Vector2(pixels + 15, roundf((pixels + 14 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))
 		draw_string(font, baseline, name_text, HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - pixels - 22, pixels, Design.TEXT)
 		if not detail.is_empty():
