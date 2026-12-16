@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 686,
+  "revision": 687,
   "paused": false,
   "intake_since_utc": "2026-12-16T09:16:45.520Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "Koru und Lumi in der Kreaturenphase benennen und einzeln oder zusammen rufen. Unterschiedliche Reaktionen, Wiedersehen, Rollen und Richtung beim Mitlaufen. Dieselben Figuren bis ins Lager. Wege zum Feuerstein und Ernte vor dem ersten Nachwachsen korrigiert. Vier Bewohner haben sich im Kugelspiel mit nur einem Versorgungsauftrag selbst versorgt. Nach Neuladen 180/180 Spielsekunden, 4/4 gegessen, 4/4 getrunken, 29 Nahrung und 15 Wasser.",
       "blocker": null,
-      "updated_at": "2026-12-16T09:16:57.018Z",
+      "updated_at": "2026-12-16T09:17:08.537Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -10191,9 +10191,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "nest-crew-1797407743323",
-    "last_handoff_at": "2026-12-16T09:16:57.018Z",
-    "updated_at": "2026-12-16T09:16:57.018Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-16T09:17:08.537Z",
+    "updated_at": "2026-12-16T09:17:08.537Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10203,7 +10203,7 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-16T09:16:57.018Z",
+      "at": "2026-12-16T09:17:08.537Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "EARLY-SHARED-MEALS",
@@ -10216,7 +10216,7 @@
       "tree": "f6aa2e8cc3a85ccd3a6bca672e85745e1ee89272"
     }
   },
-  "updated_at": "2026-12-16T09:16:57.018Z",
+  "updated_at": "2026-12-16T09:17:08.537Z",
   "current_milestone": {
     "id": "EARLY-SHARED-MEALS",
     "goal": "Kreaturenphase und erstes Lager vertiefen. Gemeinsam mit Koru und Lumi Nahrung finden und am Nest freiwillig teilen. Fund, Angebot, Annahme oder Ablehnung, Essen und Trinken an den Figuren ablesbar machen. Beim frühen Stamm dieselben Gesten in den Arbeitspausen nutzen und den Bedarf neu hinzugekommener Bewohner verdeutlichen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
