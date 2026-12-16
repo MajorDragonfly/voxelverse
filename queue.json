@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 690,
+  "revision": 691,
   "paused": false,
   "intake_since_utc": "2026-12-16T14:39:45.161Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": null,
       "checkpoint": "Gemeinsame Nahrungssuche, freiwilliges Teilen am Nest, persönliche Reaktionen und Ess- und Trinkgesten bis ins erste Dorf in #347 übernommen. Wartende Bewohner im Lagerplan auswählbar. Windows-x64-ZIP und stumme Spielaufnahme bereitgestellt.",
       "blocker": null,
-      "updated_at": "2026-12-16T14:40:11.312Z",
+      "updated_at": "2026-12-16T14:40:26.271Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -10332,9 +10332,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "nest-meals-1797428191442",
-    "last_handoff_at": "2026-12-16T14:40:11.312Z",
-    "updated_at": "2026-12-16T14:40:11.312Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-16T14:40:26.271Z",
+    "updated_at": "2026-12-16T14:40:26.271Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10344,7 +10344,7 @@
       "received": 0
     },
     "handoff": {
-      "at": "2026-12-16T14:40:11.312Z",
+      "at": "2026-12-16T14:40:26.271Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "EARLY-WATERING-HOLE",
@@ -10357,7 +10357,7 @@
       "tree": "205cb19eae76e6c7000d7a701946b1640751149d"
     }
   },
-  "updated_at": "2026-12-16T14:40:11.312Z",
+  "updated_at": "2026-12-16T14:40:26.271Z",
   "current_milestone": {
     "id": "EARLY-WATERING-HOLE",
     "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",

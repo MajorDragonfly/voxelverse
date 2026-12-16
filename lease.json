@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 73,
-  "owner": "nest-meals-1797428191442",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-16T13:37:12.999Z",
-  "updated_at": "2026-12-16T14:40:11.312Z",
-  "expires_at": "2026-12-16T16:30:11.312Z",
-  "renewed_at": "2026-12-16T14:40:11.312Z",
-  "base_tree_sha": "19edc0242dfd64f1eda387f3f72a37a0f727f560"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-16T14:40:26.271Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "59d5751df782d759c622539e865893ea8c3eee9b"
 }
