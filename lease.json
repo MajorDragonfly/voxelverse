@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 74,
-  "owner": "codex-1797433845036-wgoblm8z",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-16T15:10:45.036Z",
-  "updated_at": "2026-12-16T16:01:02.567Z",
-  "expires_at": "2026-12-16T17:48:24.802Z",
-  "renewed_at": "2026-12-16T15:58:24.802Z",
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-16T16:04:11.887Z",
+  "expires_at": null,
+  "renewed_at": null,
   "base_tree_sha": "7bd75b58dcdf9a2fb1aa269d8e759e7698bab17e"
 }

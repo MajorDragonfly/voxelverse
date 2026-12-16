@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 694,
+  "revision": 695,
   "paused": false,
   "intake_since_utc": "2026-12-16T15:10:45.036Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
       "head_sha": "11d40537a976cc9b68a554f048b5572f1c8b18db",
       "pr": 348,
-      "checkpoint": "Roadmap Kreaturenphase/früher Stamm: Koru und Lumi folgen nach einem tatsächlich erfolgreichen Spielertrunk freiwillig an ein geladenes, trockenes Ufer, trinken sichtbar, reagieren und behalten ihre Hydration über Speichern/Neustart bis in die Stammesbewohner. Der reale Kugelweltpfad einschließlich Rückkehr zum Nest ist am Remote-Tree 1d26a4e geprüft; Gruppenmodell, Stammesübergabe und DE/EN-Lokalisierung sind lokal erfolgreich. Die unabhängige Prüfung fand einen Symbolbruch; Head 11d4053 nutzt nun für Wasser exakt das zentrale FieldIcons-Warensymbol wie HUD, Karte und Handel. PR #348 wartet erneut auf die vier offiziellen Gates. Die echten DE/EN-Ansichten bei 1280×720 und 1920×1080 sind bis zum grafischen Gate ausdrücklich visuell ungeprüft.",
+      "checkpoint": "Roadmap Kreaturenphase/früher Stamm: Koru und Lumi folgen nach einem tatsächlich erfolgreichen Spielertrunk freiwillig an ein geladenes, trockenes Ufer, trinken sichtbar, reagieren und behalten ihre Hydration über Speichern/Neustart bis in die Stammesbewohner. Der reale Kugelweltpfad einschließlich Rückkehr zum Nest ist am Remote-Tree 1d26a4e geprüft; Gruppenmodell, Stammesübergabe und DE/EN-Lokalisierung sind lokal erfolgreich. Head 11d4053 nutzt nach unabhängiger Stilprüfung exakt das zentrale FieldIcons-Wassersymbol wie HUD, Karte und Handel. Am Laufende ist Project dashboard erfolgreich; Godot-, Desktop-Export- und Environment-render-Gate warten auf Runner. Die echten DE/EN-Ansichten bei 1280×720 und 1920×1080 bleiben bis zum grafischen Gate ausdrücklich visuell ungeprüft.",
       "blocker": null,
-      "updated_at": "2026-12-16T16:01:02.567Z",
+      "updated_at": "2026-12-16T16:04:11.887Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,7 +49,11 @@
       "stage_goal": "PR #348 durch vier offizielle Gates und visuelle DE/EN-Aufnahmen bei 1280×720 und 1920×1080 führen, Stilbrüche beheben und den erwarteten Head integrieren. Danach im regulären Spielweg belegen, dass die übernommene Hydration die erste Wasserversorgung und Arbeitsrückkehr im Stamm tatsächlich anschließt.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/348",
-        "https://github.com/MajorDragonfly/voxelverse/pull/348/checks"
+        "https://github.com/MajorDragonfly/voxelverse/pull/348/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840239025",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840238961",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840239152",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/49840239186"
       ],
       "stages": [
         {
