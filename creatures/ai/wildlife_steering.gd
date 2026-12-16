@@ -47,3 +47,12 @@ static func choose(actor: CharacterBody3D, desired: Vector3, step_height: float,
 		if safe_direction(actor, direction, step_height, distance):
 			return direction
 	return Vector3.ZERO
+
+# Keep the collision-tested heading. Blending two safe vectors can cut a corner
+# through a rock, so ease stride length and turn on the spot for sharp reversals.
+static func stride(previous: float, goal: float, facing: Vector3, heading: Vector3, delta: float, urgent: bool = false) -> float:
+	if heading.is_zero_approx() or goal <= 0.0: return 0.0
+	var alignment := clampf(facing.dot(heading), -1.0, 1.0)
+	var limit := lerpf(0.13 if urgent else 0.035, 1.0, smoothstep(-0.88, 0.68, alignment))
+	var acceleration := 16.0 if urgent else 8.5
+	return minf(goal * limit, move_toward(previous, goal, acceleration * delta))

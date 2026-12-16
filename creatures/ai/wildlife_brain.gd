@@ -17,6 +17,7 @@ const LABELS: Dictionary = {"wander": "WILDLIFE_STATE_WANDER", "rest": "WILDLIFE
 @export_range(2.0, 16.0, 0.5) var maximum_chase_seconds: float = 8.0
 @export_range(10.0, 35.0, 1.0) var territory_radius: float = 20.0
 
+var colony_id: String = ""
 var ai_state: String = "rest"
 var _intent: String = "rest"
 var _anchor := Vector3.ZERO
@@ -33,6 +34,7 @@ var _steer_remaining: float = 0.0
 var _steered := Vector3.ZERO
 var _goal := Vector3.ZERO
 var _separation := Vector3.ZERO
+var _body_radius := 0.34
 var _target: Node3D
 var _ignore_player: bool = false
 var _last_attacker: int = 0
@@ -47,9 +49,11 @@ var _support_position := Vector3.ZERO
 var _has_support := false
 var _sensed_neighbors: Array[Node3D] = []
 var _sensed_carcasses: Array[Node3D] = []
+var _visible_nestmates: Array[Node3D] = []
 
 func _ready() -> void:
 	super._ready()
+	_body_radius = get_node("CollisionShape3D").shape.radius
 	if not catalog_species.is_empty():
 		sight_range = float(catalog_species["domestication"]["perception_range"])
 	_side = -1.0 if posmod(individual_seed, 2) == 0 else 1.0
@@ -177,9 +181,10 @@ func _sense() -> void:
 	var old_intent: String = _intent
 	var neighbors: Array[Node3D] = []
 	_sensed_carcasses.clear()
+	_visible_nestmates.clear()
 	_separation = Vector3.ZERO
 	for node in get_tree().get_nodes_in_group(&"wildlife"):
-		if node == self or not node is Node3D:
+		if node == self or not node is Node3D or node.is_queued_for_deletion() or node.get_world_3d() != get_world_3d():
 			continue
 		var distance: float = global_position.distance_to(node.global_position)
 		if distance > 13.0:
@@ -189,8 +194,11 @@ func _sense() -> void:
 			if neighbors.size() + _sensed_carcasses.size() >= NEIGHBOR_LIMIT: break
 			continue
 		neighbors.append(node)
-		if distance < 1.8 and distance > 0.01:
-			_separation += (global_position - node.global_position).normalized() * (1.0 - distance / 1.8)
+		var clearance := 1.8
+		if distance < 6.0 and node.get("_body_radius") != null:
+			clearance = maxf(clearance, _body_radius + float(node._body_radius) + 1.10)
+		if distance < clearance and distance > 0.01:
+			_separation += (global_position - node.global_position).normalized() * (1.0 - distance / clearance)
 		elif distance <= 0.01:
 			var angle: float = float(posmod(individual_seed, 31)) / 31.0 * TAU
 			_separation += global_basis * Vector3(cos(angle), 0.0, sin(angle))
@@ -246,16 +254,23 @@ func _sense() -> void:
 			# Keep returning until home is reached. Merely changing the intent
 			# lets the next sensing tick resume wandering at the territory edge.
 			_begin_return()
-		elif ecological_role in ["grazer", "forager", "climber"]:
+		elif ecological_role in ["grazer", "forager", "climber"] or not colony_id.is_empty():
 			var center := Vector3.ZERO
 			var count: int = 0
 			for other in neighbors:
-				if int(other.get("species_seed")) == species_seed and Steering.clear_sight(self, other):
+				if int(other.get("species_seed")) != species_seed: continue
+				var family: bool = not colony_id.is_empty() and other.get("colony_id") == colony_id
+				if not family and ecological_role not in ["grazer", "forager", "climber"]: continue
+				if not Steering.clear_sight(self, other): continue
+				if family: _visible_nestmates.append(other)
+				if ecological_role in ["grazer", "forager", "climber"]:
 					center += other.global_position
 					count += 1
 			if count > 0:
 				center /= float(count)
-				if _flat_distance(global_position, center) > 3.5:
+				# Separate thresholds keep a milling herd from switching back and
+				# forth between a random heading and its center at the edge.
+				if _flat_distance(global_position, center) > (3.0 if old_intent == "herd" else 3.8):
 					_intent = "herd"
 					_goal = center
 	if old_intent != _intent:

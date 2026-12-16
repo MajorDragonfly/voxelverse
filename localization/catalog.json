@@ -8238,6 +8238,61 @@
       "en": "Playing with companion"
     },
     {
+      "key": "WILD_GIVE_WAY",
+      "de": "Macht einer Bestie Platz",
+      "en": "Making way for a beast"
+    },
+    {
+      "key": "WILD_WAIT",
+      "de": "Wartet auf die Gruppe",
+      "en": "Waiting for the group"
+    },
+    {
+      "key": "WILD_FOLLOW",
+      "de": "Folgt dem Alpha",
+      "en": "Following the alpha"
+    },
+    {
+      "key": "WILD_CIRCLE",
+      "de": "Spielt Fangen",
+      "en": "Playing tag"
+    },
+    {
+      "key": "WILD_TRAIL",
+      "de": "Folgt der Spur",
+      "en": "Following along"
+    },
+    {
+      "key": "WILD_LEAD",
+      "de": "Läuft voraus",
+      "en": "Leading the way"
+    },
+    {
+      "key": "WILD_GROOM",
+      "de": "Gegenseitige Pflege",
+      "en": "Grooming together"
+    },
+    {
+      "key": "WILD_ECHO",
+      "de": "Wechselruf",
+      "en": "Call and response"
+    },
+    {
+      "key": "WILD_REUNION",
+      "de": "Erkennt Spielgefährten",
+      "en": "Greeting a familiar friend"
+    },
+    {
+      "key": "WILD_FORAGE_CALL",
+      "de": "Ruft zum Futter",
+      "en": "Calling to food"
+    },
+    {
+      "key": "WILD_FORAGE_JOIN",
+      "de": "Folgt dem Futterruf",
+      "en": "Following a food call"
+    },
+    {
       "key": "WILDLIFE_PLAY_REST",
       "de": "Ruht mit Artgenossen",
       "en": "Resting with companion"

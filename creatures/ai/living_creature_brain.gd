@@ -8,7 +8,6 @@ const STARTLE_SPEED: float = 3.2
 const SCAN_ARC: float = 1.12
 const SCAN_RATE: float = 2.65
 const PEER_RANGE: float = 7.0
-var colony_id: String = ""
 var _bite_target: WeakRef
 var _windup: float = 0.0
 var _alarm_cooldown: float = 0.0
@@ -26,7 +25,12 @@ var _approachable := false
 var _scan_time := 0.0
 var _scan_center := 0.0
 var _pace := 1.0
+var _stride := 0.0
 var walk: RefCounted
+var _rally_left := 0.0
+var _rally_quiet := 0.0
+var _rally_look := Vector3.ZERO
+var _formation := ""
 
 func can_join_walk() -> bool:
 	return not is_dead and GameState.current_phase == 0 and not _recovering and not _returning \
@@ -55,6 +59,9 @@ func _ready() -> void:
 
 func _reset_vigilance(_path: String) -> void:
 	if walk != null: walk.finish()
+	_rally_left = 0.0
+	_rally_quiet = 0.0
+	_formation = ""
 	_noticed_visitor = false
 	_watch_left = 0.0
 	_watch_quiet = 0.0
@@ -64,6 +71,7 @@ func _reset_vigilance(_path: String) -> void:
 	_approachable = false
 	_scan_time = 0.0
 	_pace = 1.0
+	_stride = 0.0
 	if _intent == "watch":
 		_intent = "rest"
 		ai_state = "rest"
@@ -73,6 +81,8 @@ func _physics_process(delta: float) -> void:
 	var dt: float = GameState.simulation_delta(delta)
 	if get_tree().paused or dt <= 0.0: return
 	_alarm_cooldown = maxf(0.0, _alarm_cooldown - dt)
+	_rally_left = maxf(0.0, _rally_left - dt)
+	_rally_quiet = maxf(0.0, _rally_quiet - dt)
 	_watch_left = maxf(0.0, _watch_left - dt)
 	_watch_quiet = maxf(0.0, _watch_quiet - dt)
 	# Closing speed is measured against physical movement, like the sight ticks.
@@ -114,6 +124,7 @@ func _physics_process(delta: float) -> void:
 
 func _update_attention(dt: float) -> void:
 	if is_dead or ai_state == "unloaded":
+		_stride = 0.0
 		_scan_time = 0.0
 		return
 	var yaw: float = _visual_root.rotation.y
@@ -135,12 +146,19 @@ func _update_attention(dt: float) -> void:
 		_visual_root.rotation.y = lerp_angle(yaw, sweep, 1.0 - exp(-7.0 * dt))
 		return
 	_scan_time = 0.0
-	if walk != null and can_join_walk():
+	if _dinner_guest != null and ai_state == "eat":
+		var guest: Node3D = _dinner_guest.get_ref()
+		if is_instance_valid(guest) and guest.is_inside_tree(): _turn_toward(guest.global_position, 3.6, dt)
+	elif ai_state == "eat" and is_instance_valid(_food):
+		_turn_toward(_food.global_position, 4.0, dt)
+	elif walk != null and can_join_walk():
 		var interest: Node3D = walk.looking_at()
 		if is_instance_valid(interest): _turn_toward(interest.global_position, 4.2, dt)
 	elif _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
 		var point := _goal if _intent == "watch" else _last_seen
 		_turn_toward(point, 5.2 if _intent == "watch" else 7.0, dt)
+	elif ai_state == "rest" and _formation == "wait":
+		_turn_toward(global_position + _rally_look, 3.8, dt)
 	elif ai_state == "rest" and _noticed_visitor and is_instance_valid(_player):
 		_turn_toward(global_position + _visitor_offset, 3.0, dt)
 
@@ -154,11 +172,23 @@ func _movement_speed(delta: float) -> float:
 	if GameState.current_phase == 0 and catalog_species.is_empty():
 		match _intent:
 			"wander": target = 0.78
+			"give_way": target = 0.87
 			"flee": target = 1.0 + 0.26 * smoothstep(0.4, 1.8, _memory)
 			"hunt", "chase": target = 1.18
 	if walk != null and can_join_walk(): target = walk.pace
 	_pace = move_toward(_pace, target, delta * (3.8 if walk != null else 2.2))
-	return _move_speed * _pace
+	var speed := _move_speed * _pace
+	var urgent := _intent in ["flee", "chase", "hunt"]
+	if _play_session != null and _intent in PLAY_INTENTS:
+		speed = _move_speed * _play_session.pace(self)
+	elif walk == null and ai_state == "wander":
+		speed *= lerpf(0.32, 1.0, smoothstep(0.0, 0.38, _decision_timer))
+	elif walk == null and ai_state in ["herd", "return", "search"]:
+		var goal := _last_seen if ai_state == "search" else _goal
+		var radius := (1.3 if _formation == "follow" else 3.0) if ai_state == "herd" else 1.8 if ai_state == "return" else 0.8
+		speed *= lerpf(0.34, 1.0, smoothstep(radius, radius + 1.3, _flat_distance(global_position, goal)))
+	_stride = Steering.stride(_stride, speed, -_visual_root.global_basis.z, _wander_direction, delta, urgent)
+	return _stride
 
 func _sense() -> void:
 	_noticed_visitor = GameState.current_phase == 0 and not is_dead and is_instance_valid(_player) \
@@ -180,6 +210,7 @@ func _sense() -> void:
 	var was_watching := _intent == "watch" and ai_state == "watch"
 	# Herd steering may reuse _goal during the inherited decision.
 	var previous_goal := _goal
+	var making_room := _intent == "give_way"
 	super._sense()
 	if is_dead: return
 	if get_health_ratio() <= 0.30 and _memory > 0.0: _recovering = true
@@ -193,9 +224,82 @@ func _sense() -> void:
 	# Alarm information is a last-seen position, not omniscient tracking.
 	if _threat_timer > 0.0 and is_instance_valid(_threat): _call_nest(_threat)
 	_consider_watch(was_watching, previous_goal)
+	_keep_together()
+	_make_room(making_room)
 	if _intent != "watch":
 		_approachable = false
 		_still_time = 0.0
+
+# Large peaceful animals are not predators. Step off their path without
+# creating a threat or telling the whole nest to flee. One ray per batch.
+func _make_room(already_moving: bool) -> void:
+	if GameState.current_phase != 0 or wild_rank == "beast" or walk != null or _recovering or _threat_timer > 0.0 or _memory > 0.0: return
+	if _intent not in ["rest", "wander", "herd"] and _intent not in PLAY_INTENTS: return
+	var giant: Node3D
+	var nearest_gap := 2.0 if already_moving else 1.45
+	for candidate: Node3D in _sensed_neighbors:
+		if not is_instance_valid(candidate) or candidate.get("wild_rank") != "beast": continue
+		var distance := global_position.distance_to(candidate.global_position)
+		var gap: float = distance - candidate._body_radius - _body_radius
+		if gap >= nearest_gap: continue
+		giant = candidate
+		nearest_gap = gap
+	if giant == null or not Steering.clear_sight(self, giant): return
+	_stop_play("passing_beast")
+	var away := (global_position - giant.global_position).slide(up_direction).normalized()
+	if away.is_zero_approx(): away = global_basis.x * _side
+	var travel: Vector3 = giant.velocity.slide(up_direction).normalized()
+	if travel.dot(away) > 0.5:
+		var side := up_direction.cross(travel)
+		away = (away + side * (1.7 if side.dot(away) >= 0.0 else -1.7)).normalized()
+	_goal = global_position + away * 2.0
+	_intent = "give_way"
+	_formation = ""
+	if not already_moving: _steer_remaining = 0.0
+
+# Reuse the normal sight batch. A leader checks back for a few seconds;
+# stragglers aim off its shoulder, never at the center of another collider.
+func _keep_together() -> void:
+	var previous := _formation
+	_formation = ""
+	if GameState.current_phase != 0 or _intent not in ["rest", "herd", "wander"] or walk != null or _recovering \
+			or _visible_nestmates.is_empty() or _threat_timer > 0.0 or _memory > 0.0 or _play_session != null \
+			or _meal_rest > 0.0 or _water_rest > 0.0 or _needs.get("seeking", false) or _drinking.get("seeking", false):
+		_rally_left = 0.0
+		return
+	var straggler: Node3D
+	var farthest := 4.5 if previous == "wait" else 7.5
+	for other: Node3D in _visible_nestmates:
+		if not is_instance_valid(other) or not other.is_physics_processing() or other.is_queued_for_deletion(): continue
+		if other.get("ai_state") not in ["rest", "herd", "wander"] or not _same_play_species(other): continue
+		var distance := _flat_distance(global_position, other.global_position)
+		if wild_rank == "alpha":
+			if distance > farthest:
+				straggler = other
+				farthest = distance
+		elif other.get("wild_rank") == "alpha" and distance > (3.1 if previous == "follow" else 4.1):
+			var heading: Vector3 = other.velocity.slide(up_direction)
+			var to_leader := (other.global_position - global_position).slide(up_direction).normalized()
+			if heading.length_squared() < 0.16 or heading.dot(to_leader) < 0.0: heading = to_leader
+			var flank := up_direction.cross(heading.normalized())
+			var offset := -1.0 if flank.dot(to_leader) > 0.0 else 1.0
+			_goal = other.global_position + flank * offset * 1.28 - heading.normalized() * 1.55
+			_formation = "follow"
+			_intent = "herd"
+			break
+	if straggler != null:
+		if _rally_quiet <= 0.0:
+			_rally_left = 2.8
+			_rally_quiet = 10.0
+			audio_event.emit(&"contact")
+			if is_instance_valid(_preview): _preview.play_part_action("ear_perk")
+		if _rally_left > 0.0:
+			_formation = "wait"
+			_rally_look = straggler.global_position - global_position
+			_intent = "rest"
+	else:
+		_rally_left = 0.0
+	if _formation != previous: _steer_remaining = 0.0
 
 func _player_caution_range() -> float:
 	# Friendly interaction reaches 6 m. After a quiet observation, allow a
@@ -252,6 +356,41 @@ func _consider_watch(was_watching: bool, previous_goal: Vector3) -> void:
 	_intent = "watch"
 	_steer_remaining = 0.0
 
+func _invite_to_meal() -> void:
+	if colony_id.is_empty() or is_dead or GameState.current_phase != 0 or _memory > 0.0 or _threat_timer > 0.0: return
+	var guest: Node3D
+	var best := INF
+	for i in mini(_sensed_neighbors.size(), CANDIDATE_BUDGET):
+		var other: Node3D = _sensed_neighbors[i]
+		if not is_instance_valid(other) or not other.has_method("can_join_meal") or not _same_play_species(other): continue
+		if other.colony_id != colony_id or not other.can_join_meal(_food): continue
+		var distance := global_position.distance_to(other.global_position)
+		var priority: float = other.satiety + 1.6 * distance
+		if priority >= best or distance > PEER_RANGE or not Steering.clear_sight(self, other): continue
+		if not Steering.clear_sight(other, _food): continue
+		guest = other
+		best = priority
+	if guest == null: return
+	_dinner_guest = weakref(guest)
+	_wait_for_guest = 3.8
+	guest._food_guide = weakref(self)
+	guest._food = _food
+	guest._invited_here = true
+	guest._food_distance = guest.global_position.distance_to(_food.global_position)
+	guest._sense_remaining = 0.0
+	guest._steer_remaining = 0.0
+	audio_event.emit(&"contact")
+	if is_instance_valid(guest._preview): guest._preview.play_part_action("ear_perk")
+
+func can_join_meal(source: Node3D) -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or not is_physics_processing() or is_dead or ai_state == "unloaded": return false
+	if _intent not in ["rest", "wander", "herd", "forage"] or _returning or _recovering or walk != null or _play_session != null: return false
+	if _food_guide != null or _dinner_guest != null or _threat_timer > 0.0 or _memory > 0.0: return false
+	if _needs.is_empty() or ecological_role not in PLANT_EATERS or satiety >= 60.0 or _meal_rest > 0.0: return false
+	if _water_rest > 0.0 or _drinking.get("seeking", false) or get_node("SocialBehavior").attention_remaining > 0.0: return false
+	if is_instance_valid(_food) and _food != source or _avoided.has(source.get_instance_id()): return false
+	return _flat_distance(_anchor, source.global_position) <= territory_radius + 6.0 and not Steering.ground(self, global_position).is_empty()
+
 func _visible_fleeing_peer() -> Node3D:
 	if colony_id.is_empty(): return null
 	var nearest: Node3D
@@ -269,7 +408,9 @@ func _visible_fleeing_peer() -> Node3D:
 func get_expression_context() -> Dictionary:
 	var context := super.get_expression_context()
 	if context.get("attention", false) or is_dead: return context
-	if ai_state == "watch":
+	if ai_state == "eat" and _dinner_guest != null:
+		context.intent = "play_greet"
+	elif ai_state == "watch":
 		var local: Vector3 = _visual_root.global_basis.inverse() * (_goal - global_position)
 		context.look_yaw = atan2(-local.x, -local.z)
 		context.approachable = _approachable
@@ -286,7 +427,10 @@ func get_inspection_data() -> Dictionary:
 	var data := super.get_inspection_data()
 	if not wild_rank.is_empty():
 		data.name = Text.text("AW_" + wild_rank.to_upper()) + " · " + str(data.name)
-	if ai_state == "watch":
+	if ai_state == "give_way": data.ai_description = Text.text("WILD_GIVE_WAY")
+	elif ai_state == "rest" and _formation == "wait": data.ai_description = Text.text("WILD_WAIT")
+	elif ai_state == "herd" and _formation == "follow": data.ai_description = Text.text("WILD_FOLLOW")
+	elif ai_state == "watch":
 		data.ai_description = Text.text("WILDLIFE_STATE_APPROACH" if _approachable else "WILDLIFE_STATE_WATCH")
 	return data
 
@@ -355,6 +499,7 @@ func threatens_party(player_actor: Node3D, companions: Array) -> bool:
 func get_ai_debug_state() -> Dictionary:
 	var data: Dictionary = super.get_ai_debug_state()
 	data["colony_id"] = colony_id
+	data["formation"] = _formation
 	data["windup"] = _windup
 	data["recovering"] = _recovering
 	data["watch_remaining"] = _watch_left if _intent == "watch" else 0.0

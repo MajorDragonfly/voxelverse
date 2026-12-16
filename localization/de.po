@@ -4941,6 +4941,39 @@ msgstr "Begrüßt Artgenossen"
 msgid "WILDLIFE_PLAY_ACTIVE"
 msgstr "Spielt mit Artgenossen"
 
+msgid "WILD_GIVE_WAY"
+msgstr "Macht einer Bestie Platz"
+
+msgid "WILD_WAIT"
+msgstr "Wartet auf die Gruppe"
+
+msgid "WILD_FOLLOW"
+msgstr "Folgt dem Alpha"
+
+msgid "WILD_CIRCLE"
+msgstr "Spielt Fangen"
+
+msgid "WILD_TRAIL"
+msgstr "Folgt der Spur"
+
+msgid "WILD_LEAD"
+msgstr "Läuft voraus"
+
+msgid "WILD_GROOM"
+msgstr "Gegenseitige Pflege"
+
+msgid "WILD_ECHO"
+msgstr "Wechselruf"
+
+msgid "WILD_REUNION"
+msgstr "Erkennt Spielgefährten"
+
+msgid "WILD_FORAGE_CALL"
+msgstr "Ruft zum Futter"
+
+msgid "WILD_FORAGE_JOIN"
+msgstr "Folgt dem Futterruf"
+
 msgid "WILDLIFE_PLAY_REST"
 msgstr "Ruht mit Artgenossen"
 

@@ -27,6 +27,8 @@ var _look: float = 0.0
 var _feeding_intent: String = ""
 var _watch := 0.0
 var _brace := 0.0
+var _exchange := ""
+var _exchange_time := 0.0
 
 
 func configure(seed_value: int) -> void:
@@ -36,7 +38,16 @@ func configure(seed_value: int) -> void:
 	reset()
 
 
+func exchange(motion: String) -> void:
+	_exchange = motion
+	_exchange_time = 0.0
+
+func end_exchange() -> void:
+	_exchange = ""
+	_exchange_time = 0.0
+
 func reset() -> void:
+	end_exchange()
 	state = "calm"
 	clock = 0.0
 	_weights = {"calm": 1.0}
@@ -76,6 +87,11 @@ func advance(delta: float, context: Dictionary) -> Dictionary:
 	_feeding_intent = intent if intent in ["eat", "drink"] else ""
 	var danger: bool = bool(context.get("threat", false)) or intent in ["flee", "alert", "chase"]
 	# Danger cancels positive gestures; they must not resume after a threat.
+	if danger or _reaction == "hurt" and _remaining > 0.0 or context.get("attention", false):
+		end_exchange()
+	elif not _exchange.is_empty():
+		_exchange_time += delta
+		if _exchange_time >= 0.85: end_exchange()
 	if danger and _reaction != "hurt":
 		_remaining = 0.0
 	if _remaining > 0.0 and _reaction == "hurt": state = "hurt"
@@ -144,7 +160,7 @@ func pose() -> Dictionary:
 			answer = pow(sin(PI * t), 2.0) * sin(4.0 * PI * t)
 			values[2] += 0.06 * answer
 			arms -= 0.40 * absf(answer)
-	return {"state": state, "head_pitch": (values[0] - 0.26 * answer + 0.12 * _watch - 0.15 * _brace) * expressiveness,
+	var result := {"state": state, "head_pitch": (values[0] - 0.26 * answer + 0.12 * _watch - 0.15 * _brace) * expressiveness,
 		"head_roll": values[1] * sin(clock * 1.7 + phase) * expressiveness,
 		"body_drop": (values[2] + 0.055 * _brace) * expressiveness,
 		"body_pitch": values[3] - 0.18 * answer + 0.065 * _watch - 0.10 * _brace,
@@ -153,3 +169,37 @@ func pose() -> Dictionary:
 		"eye_open": clampf(values[7] * (1.0 - blink), 0.0, 1.0), "look_yaw": _look,
 		"breath": breath * 0.012 * expressiveness, "arm_pitch": arms * expressiveness,
 		"mouth_open": maxf(maxf(mouth, 0.52 * _brace), 0.48 * maxf(0.0, answer))}
+
+	if not _exchange.is_empty(): _pose_exchange(result)
+	return result
+
+# Each partner performs its own beat. Animate the existing skeletal sockets
+# on the local expression clock, never move the collider or planted feet.
+func _pose_exchange(pose_data: Dictionary) -> void:
+	var t := clampf(_exchange_time / 0.85, 0.0, 1.0)
+	var pulse := sin(PI * t)
+	var beat := pulse * sin(TAU * t)
+	match _exchange:
+		"sing":
+			pose_data.head_pitch += 0.30 * pulse
+			pose_data.body_pitch += 0.17 * pulse
+			pose_data.mouth_open = maxf(pose_data.mouth_open, pulse * (0.74 + 0.19 * cos(TAU * t * 2.0)))
+			pose_data.arm_pitch -= 0.30 * pulse
+		"bow", "invite":
+			pose_data.body_drop += 0.11 * pulse
+			pose_data.body_pitch -= 0.24 * pulse
+			pose_data.head_pitch += 0.19 * beat
+			pose_data.tail_pitch -= 0.32 * pulse
+		"nod":
+			pose_data.head_pitch -= 0.31 * beat
+			pose_data.body_pitch -= 0.13 * beat
+			pose_data.tail_yaw += 0.28 * pulse
+		"brush":
+			pose_data.head_roll -= 0.25 * beat
+			pose_data.look_yaw += 0.20 * beat
+			pose_data.body_pitch -= 0.16 * pulse
+			pose_data.head_pitch -= 0.19 * pulse
+		"relax":
+			pose_data.eye_open *= 1.0 - 0.92 * pulse
+			pose_data.body_drop += 0.09 * pulse
+			pose_data.head_roll += 0.19 * pulse

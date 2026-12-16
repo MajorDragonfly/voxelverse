@@ -4941,6 +4941,39 @@ msgstr "Greeting companion"
 msgid "WILDLIFE_PLAY_ACTIVE"
 msgstr "Playing with companion"
 
+msgid "WILD_GIVE_WAY"
+msgstr "Making way for a beast"
+
+msgid "WILD_WAIT"
+msgstr "Waiting for the group"
+
+msgid "WILD_FOLLOW"
+msgstr "Following the alpha"
+
+msgid "WILD_CIRCLE"
+msgstr "Playing tag"
+
+msgid "WILD_TRAIL"
+msgstr "Following along"
+
+msgid "WILD_LEAD"
+msgstr "Leading the way"
+
+msgid "WILD_GROOM"
+msgstr "Grooming together"
+
+msgid "WILD_ECHO"
+msgstr "Call and response"
+
+msgid "WILD_REUNION"
+msgstr "Greeting a familiar friend"
+
+msgid "WILD_FORAGE_CALL"
+msgstr "Calling to food"
+
+msgid "WILD_FORAGE_JOIN"
+msgstr "Following a food call"
+
 msgid "WILDLIFE_PLAY_REST"
 msgstr "Resting with companion"
 

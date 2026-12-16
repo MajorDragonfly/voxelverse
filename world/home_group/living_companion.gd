@@ -26,6 +26,7 @@ var _clock: float = 0.0
 var _food_notice: float = 0.0
 var _food_source: Node3D
 var _last_order: String = ""
+var social_memory := preload("res://creatures/ai/wildlife_social_memory.gd").new()
 var _play_session: RefCounted
 var _play_cooldown: float = 5.0
 var _play_last_reason: String = ""
@@ -41,6 +42,9 @@ var _away_time := 0.0
 var _reunion_due := false
 var _look_check := 0.0
 var _can_see_player := false
+
+func play_key() -> String:
+	return member_id
 
 func _make_animator() -> Node:
 	return preload("res://world/home_group/companion_animator.gd").new()
@@ -77,6 +81,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	expressions.name = "ExpressionBehavior"
 	add_child(expressions)
 	add_to_group(&"home_companion")
+	get_node("/root/SaveGameService").game_loaded.connect(_reset_play)
 	set_meta(&"species_seed", int(str(controller.group_state().species_id).sha256_text().left(7).hex_to_int()))
 	set_meta(&"audio_body_size", build_scale())
 	if is_instance_valid(controller.player) and controller.player.has_signal("creature_attacked"):
@@ -111,7 +116,7 @@ func _physics_process(delta: float) -> void:
 		_cancel_answer()
 		return
 	ai_state = status_code
-	if _play_session != null and _play_session.stage in ["greet", "rest"]:
+	if _play_session != null and _play_session.facing_partner(self):
 		_face(_play_session.partner(self), dt)
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
@@ -268,7 +273,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 			if other == self or not is_instance_valid(other) or not other.play_available() or other._play_session != null or other._play_cooldown > 0.0: continue
 			if global_position.distance_to(other.global_position) > 6.0 or not Steering.clear_sight(self, other): continue
 			var session := Play.new()
-			session.configure(self, other, 2.4)
+			session.configure(self, other, 2.4, social_memory.choose(self, other, false, false))
 			_play_session = session
 			other._play_session = session
 			break
@@ -276,7 +281,9 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_play_session.advance(self, delta, Engine.get_physics_frames())
 		if _play_session != null:
 			var heading: Vector3 = _play_session.heading(self)
-			return _choice(global_position + heading * 2.0, heading != Vector3.ZERO, "play_" + _play_session.stage, 0.15)
+			var choice := _choice(global_position + heading * 2.0, heading != Vector3.ZERO, "play_" + _play_session.stage, 0.15)
+			choice.speed *= _play_session.pace(self)
+			return choice
 	if member.order == "home" and global_position.distance_to(controller.home_position()) < 6.0:
 		var angle: float = float(posmod(individual_seed, 31)) + floorf(_clock / 7.0) * 1.2
 		return _choice(Space.offset(self, controller.home_position(), Vector3(cos(angle), 0, sin(angle)) * 3.0), true, "patrolling")
@@ -344,11 +351,19 @@ func play_available() -> bool:
 	var anchor: Vector3 = controller.player.global_position if member.order == "follow" else controller.home_position()
 	return global_position.distance_to(anchor) < 6.0
 
+func _reset_play(_path: String) -> void:
+	_stop_play("loaded")
+	social_memory.clear()
+
 func _stop_play(reason: String) -> void:
 	if _play_session != null: _play_session.cancel(reason)
 
 func play_session_ended(session: RefCounted, reason: String) -> void:
 	if session != _play_session: return
+	if reason == "complete":
+		var other: Node3D = session.partner(self)
+		if is_instance_valid(other): social_memory.remember(other.play_key(), session.routine)
+	get_node("ExpressionBehavior").emotion.end_exchange()
 	_play_session = null
 	_play_last_reason = reason
 	_play_cooldown = 12.0 + float(posmod(individual_seed, 9))
@@ -366,7 +381,8 @@ func get_expression_context() -> Dictionary:
 func _set_status(code: String) -> void:
 	if ACTIVITY_KEYS.has(code):
 		status_code = code
-		status = Text.text(ACTIVITY_KEYS[code])
+		var key: String = _play_session.description_key(self) if _play_session != null and code.begins_with("play_") else ""
+		status = Text.text(ACTIVITY_KEYS[code] if key.is_empty() else key)
 	else:
 		super._set_status(code)
 

@@ -93,6 +93,8 @@ func _disable_collisions(node: Node) -> void:
 	for child in node.get_children():
 		_disable_collisions(child)
 
+var _stride := 0.0
+
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(controller) or not controller.is_active():
 		return
@@ -103,6 +105,7 @@ func _physics_process(delta: float) -> void:
 	var player: Node3D = controller.player
 	if player == null or player.global_position.distance_to(global_position) > 90.0 or not controller.has_ground(global_position):
 		visible = false
+		_stride = 0.0
 		velocity = Vector3.ZERO
 		_set_status("unloaded")
 		return
@@ -134,6 +137,11 @@ func _physics_process(delta: float) -> void:
 		direction = chosen
 		if direction == Vector3.ZERO:
 			_set_status("blocked")
+	if not status_code.begins_with("play_") and status_code not in ["defending", "assisting", "retreating"]:
+		var left := offset.length() - float(behavior.get("stop_distance", 1.1))
+		activity_speed *= lerpf(0.28, 1.0, smoothstep(0.0, 0.95, left))
+	_stride = preload("res://creatures/ai/wildlife_steering.gd").stride(_stride, activity_speed, -_visual.global_basis.z, direction, delta, status_code in ["defending", "assisting", "retreating", "following"])
+	activity_speed = _stride
 	velocity = direction * activity_speed + up_direction * (-0.5 if is_on_floor() else maxf(-12.0, velocity.dot(up_direction) - 20.0 * delta))
 	if is_on_floor() and direction != Vector3.ZERO:
 		_step_up(direction * activity_speed * delta)
