@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 679,
+  "revision": 680,
   "paused": false,
-  "intake_since_utc": "2026-12-15T21:40:45.806Z",
+  "intake_since_utc": "2026-12-16T06:37:02.024Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": null,
+      "branch": "feature/kreaturen-stammeslager-20261216",
       "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
       "head_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
       "pr": null,
-      "checkpoint": "#344 in main. Drei bestätigte Fahrten mit je vier Erz. Rückruf und Neustart ohne verlorene oder doppelte Ware. Die Schmelzhütte stellt sechs Metall her. Vier und zwei Metall kommen im Heimatdorf an. Der vorherige Metallbestand im Außenlager bleibt vollständig erhalten.",
+      "checkpoint": "Neue Priorität vom 16.12.2026 nach #344 aufgenommen. Frühe Epochen zuerst.",
       "blocker": null,
-      "updated_at": "2026-12-15T21:41:08.162Z",
+      "updated_at": "2026-12-16T06:37:33.213Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 / Neuzeit und Weltmacht",
-      "stage_goal": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+      "stage_goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/344",
         "https://github.com/MajorDragonfly/voxelverse/pull/344/checks",
@@ -2047,9 +2047,9 @@
           ]
         }
       ],
-      "next_step": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
-      "stage_test_case": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen.",
-      "stage_testcase": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen.",
+      "next_step": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+      "stage_test_case": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
+      "stage_testcase": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5851,9 +5851,9 @@
         }
       },
       "current_milestone": {
-        "id": "M8",
-        "goal": "Ressourcenketten zwischen eigenen Siedlungen mit der Werkbank verbinden.",
-        "test": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen."
+        "id": "EARLY-ERAS-20261216",
+        "goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+        "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten."
       },
       "merge_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
       "current_official_runs": [
@@ -5960,9 +5960,9 @@
         }
       ],
       "next_playable_step": {
-        "id": "M8",
-        "goal": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
-        "test": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen."
+        "id": "EARLY-ERAS-20261216",
+        "goal": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+        "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
@@ -9706,7 +9706,7 @@
           }
         ]
       },
-      "worker_handoff": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+      "worker_handoff": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -9891,6 +9891,24 @@
         ],
         "limits": "Beschleunigte Vorbereitung der Voraussetzungen und bezahlte Testschmelzhütte. Rückfracht ist eine Empfehlung aus der Lagerbilanz. Manuelle Bedienung über die ganze Kampagne, Langzeitspiel, Ton und Ziel-PC bleiben offen.",
         "main_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9"
+      },
+      "early_eras": {
+        "id": "EARLY-ERAS-20261216",
+        "source_comment_id": 7761690991,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7761690991",
+        "scope": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
+        "test": "Eine neue, animierte Begegnung aktiv spielen, im frühen Stamm eigene Zelte und Hütten über normale Aufträge nutzen. Epochenziele verständlich machen, Editorzugänge aus den regulären Menüs entfernen, bestehende Spielstände erhalten.",
+        "started_at": "2026-12-16T06:37:33.213Z",
+        "basis_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
+        "status": "in_progress",
+        "branch": "feature/kreaturen-stammeslager-20261216",
+        "deferred": {
+          "id": "M8",
+          "goal": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+          "test": "Mit einer echten Rücklieferung starten. Den Bauauftrag an der Werkbank bestätigen, die Abbuchung von sechs Metall und die drei fertigen Werkzeuge prüfen. Gleiche Abbaustrecke mit und ohne ausgerüstetes Werkzeug vergleichen. Neustart, belegte Plätze, Schreibfehler und die unveränderte Bilanz des Außenlagers einbeziehen."
+        },
+        "vision": "Kreatur in dritter Person, frühe Echtzeitstrategie, Industrialisierung mit Produktionsketten, moderne Stadtverwaltung, Weltraum als persönliche Erkundung. Bauvorlagen nach Epoche und später bis zu fünf wählbare Stile."
       }
     }
   ],
@@ -9944,32 +9962,32 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
-    "last_handoff_at": "2026-12-15T21:41:08.162Z",
-    "updated_at": "2026-12-15T21:41:08.162Z",
+    "owner": "early-eras-1797402972073",
+    "last_handoff_at": "2026-12-16T06:37:33.213Z",
+    "updated_at": "2026-12-16T06:37:33.213Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-15T21:40:45.806Z",
-      "eligible": 0,
-      "received": 0
+      "started": "2026-12-16T06:37:02.024Z",
+      "eligible": 1,
+      "received": 1
     },
     "handoff": {
-      "at": "2026-12-15T21:41:08.162Z",
+      "at": "2026-12-16T06:37:33.213Z",
       "task_id": "USER-0007",
       "status": "in_progress",
-      "stage": "M8",
-      "next_step": "M8 · Die sechs zurückgebrachten Metall im Heimatdorf über die Werkbank zu drei Werkzeugen verarbeiten. Den Auftrag unterbrechen, speichern und nach einem Neustart beenden. Werkzeuge ausrüsten und die Wirkung bei gleicher Arbeit vergleichen. Bestand und Bewohner des Außenlagers müssen dabei erhalten bleiben.",
+      "stage": "EARLY-ERAS-20261216",
+      "next_step": "Kreaturenabenteuer und frühen Stamm vertiefen, freie Gebäudeplanung im Spiel ausblenden, feste Lagerbauten und nachvollziehbare Epochenziele vorziehen. Werkbank und späte Wirtschaft warten.",
       "main": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
       "active_pr": null,
-      "branch": null,
+      "branch": "feature/kreaturen-stammeslager-20261216",
       "head_sha": "048f84e44ee3c1fe2ff350f94b34fe751d3bb4d9",
       "last_merged_pr": 344,
       "tree": "46b9599364e2864ac6649b2469fef868fe7a90da"
     }
   },
-  "updated_at": "2026-12-15T21:41:08.162Z",
+  "updated_at": "2026-12-16T06:37:33.213Z",
   "current_milestone": {
     "id": "M8",
     "goal": "Stamm, gemeinsame Antike/Mittelalter und Neuzeit mit belegten Forschungszielen und zwei bestätigten Übergängen verbinden.",
