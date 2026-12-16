@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 706,
+  "revision": 707,
   "paused": false,
-  "intake_since_utc": "2026-12-16T20:16:17.584Z",
+  "intake_since_utc": "2026-12-16T20:18:03.401Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,13 +40,13 @@
       "pr": 349,
       "checkpoint": "Wiedersehen auf #349. Tiere merken sich drei Spielpartner auch über Neustart und Regionswechsel. Sie wechseln die Wache, warnen, ahmen Gesten nach und antworten paarweise auf C. Lange Schnauzen und äußerer Rufbereich korrigiert. Wasserstelle aus #348 integriert, Pausenbesitz bei Epochenwechsel korrigiert. Lokale Verhaltens- und Weltnachweise sowie Windows-Testpaket im PR beschrieben. Abnahme durch CI und auf dem Ziel-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-16T20:16:40.685Z",
+      "updated_at": "2026-12-16T20:18:11.432Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "Kreaturenphase und früher Stamm",
-      "stage_goal": "CREATURE-PATHS · Kreaturenphase für rund vier Stunden auf dem Hauptweg und optional 20 bis 30 Stunden abwechslungsreich ausbauen.",
+      "stage_goal": "CREATURE-PATHS · Rund vier Stunden als Ziel für den Hauptweg. Längeres freies Spielen erlauben. Spätspielausbau auf später verschoben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49885920639",
@@ -10388,8 +10388,10 @@
         "branch": "feature/creature-paths-20261216",
         "source": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7784370834",
         "stage": "CREATURE-PATHS",
-        "goal": "Kreaturenphase für rund vier Stunden auf dem Hauptweg und optional 20 bis 30 Stunden abwechslungsreich ausbauen.",
-        "acceptance": "Spielbare längere Handlungsstränge und optionale Abenteuer, Entscheidungen mit Folgen, Speicherung, freiwilliger Übergang und Spielzeitprüfung im Langzeittest."
+        "goal": "Rund vier Stunden als Ziel für den Hauptweg. Längeres freies Spielen erlauben. Spätspielausbau auf später verschoben.",
+        "acceptance": "Spielbare längere Handlungsstränge und optionale Abenteuer, Entscheidungen mit Folgen, Speicherung, freiwilliger Übergang und Spielzeitprüfung im Langzeittest.",
+        "later": "Kreaturenphase für rund vier Stunden auf dem Hauptweg und optional 20 bis 30 Stunden abwechslungsreich ausbauen.",
+        "priority": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7784424545"
       }
     }
   ],
@@ -10445,12 +10447,12 @@
     "resume_on_new_request": true,
     "owner": "codex-20261216-eb23a05dd1db-paths",
     "last_handoff_at": "2026-12-16T19:36:40.266Z",
-    "updated_at": "2026-12-16T20:16:40.685Z",
+    "updated_at": "2026-12-16T20:18:11.432Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-16T20:16:17.584Z",
+      "started": "2026-12-16T20:18:03.401Z",
       "received": 1,
       "eligible": 1
     },
@@ -10518,7 +10520,7 @@
       }
     }
   },
-  "updated_at": "2026-12-16T20:16:40.685Z",
+  "updated_at": "2026-12-16T20:18:11.432Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
