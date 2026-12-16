@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 71,
-  "owner": "early-eras-1797402972073",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-16T06:37:33.213Z",
-  "updated_at": "2026-12-16T07:51:47.781Z",
-  "expires_at": "2026-12-16T09:41:47.781Z",
-  "renewed_at": "2026-12-16T07:51:47.781Z",
-  "base_tree_sha": "e848ce7c78995e03e2996c648578034dff37bbd6"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-16T07:52:03.569Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "b7f2c92b93b9b9fcf37941494384f9363a753bc0"
 }
