@@ -188,7 +188,7 @@ func _tag_heading() -> Vector3:
 func _sniff() -> void:
 	var progression := leader.get_node("/root/ProgressionService")
 	if signal_target != null:
-		if not Scent.eligible(signal_target, signal_group, progression, leader.get_node("/root/GameState")) or not Sight.clear_sight(companion, signal_target):
+		if not Scent.eligible(signal_target, signal_group, progression, leader.get_node("/root/GameState")) or not Sight.clear_sight(companion, signal_target, leader):
 			signal_target = null
 			signal_group = ""
 		return
@@ -197,7 +197,9 @@ func _sniff() -> void:
 		if not progression.creature_talent("creature.exploration.trail" if nest else "creature.exploration.scent"): continue
 		var point := Scent.nearest(companion, group, progression, FIND_RANGE, _reported)
 		if point == null or companion.outside_walk_range(point.global_position): continue
-		if leader.global_position.distance_to(point.global_position) < 3.0 or not Sight.clear_sight(companion, point): continue
+		# The leader stands beside the companion during an outing and must not
+		# block the companion's scent or trail ray at its origin.
+		if leader.global_position.distance_to(point.global_position) < 3.0 or not Sight.clear_sight(companion, point, leader): continue
 		_reported[point.get_instance_id()] = true
 		signal_group = group
 		signal_target = point

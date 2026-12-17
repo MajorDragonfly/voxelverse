@@ -516,7 +516,7 @@ func _blocked_saved_animal() -> void:
 	fixture.add_child(population)
 	var design: Dictionary = population.Species.create_species(15838, Vector2i.ZERO, "grazer")
 	var record := {"id": "restore-fixture", "identity": {"object_id": "restore-fixture", "species_id": "restore-species", "body_id": "restore-body"},
-		"species_seed": 15838, "individual_seed": 12, "role": "grazer", "blueprint": population.Encoding.encode(design),
+		"species_seed": 15838, "individual_seed": 13, "role": "grazer", "blueprint": population.Encoding.encode(design),
 		"location": [0.0, 1000.0, 0.0], "home": [0.0, 1000.0, 0.0]}
 	var original: String = JSON.stringify(record)
 	await physics_frame

@@ -6,13 +6,15 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 static func ground(actor: CharacterBody3D, point: Vector3) -> Dictionary:
 	return Space.floor_hit(actor, point, 0.85, 2.0)
 
-static func clear_sight(actor: CharacterBody3D, target: Node3D) -> bool:
+static func clear_sight(actor: CharacterBody3D, target: Node3D, extra_exclude: CollisionObject3D = null) -> bool:
 	if not is_instance_valid(target) or not target.is_inside_tree():
 		return false
 	var ray := PhysicsRayQueryParameters3D.create(actor.global_position + Space.up(actor, actor.global_position) * 0.65, target.global_position + Space.up(actor, target.global_position) * 0.65, 1 | 2)
 	var excluded: Array[RID] = [actor.get_rid()]
 	if target is CollisionObject3D:
 		excluded.append(target.get_rid())
+	if is_instance_valid(extra_exclude) and extra_exclude != actor and extra_exclude != target:
+		excluded.append(extra_exclude.get_rid())
 	ray.exclude = excluded
 	return actor.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
