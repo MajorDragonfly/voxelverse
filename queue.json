@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 713,
+  "revision": 714,
   "paused": false,
   "intake_since_utc": "2026-12-18T15:08:00.000Z",
   "next_task_number": 8,
@@ -38,15 +38,15 @@
       "basis_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "head_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "pr": null,
-      "checkpoint": "CREATURE-PATHS auf PR #349 Head 15720ba4776cea94dff3101898e48e4ccb528938 mit vier grünen Pflichtprüfungen und ohne Review-Threads abgenommen; als Squash b82e331e9b418b470d1593958fa2315e2d0ef455 in main integriert und main/PR verifiziert. Push-Gates auf main laufen separat.",
+      "checkpoint": "M5/M6 EARLY-WORK-RETURN-E2E am integrierten main b82e331e9b418b470d1593958fa2315e2d0ef455 geprüft: der reale Near- und Far-Ablauf setzt automatische Trinkpause, behält order/workplace_id/Teilfortschritt, verbraucht genau eine Wasser-Einheit und kehrt zur selben Quelle zurück. Bestehende Save/Load- und Frischprozessprüfungen decken Bewohnerdetail, Arbeitsplatz und Bedürfniswerte ab; r32_19_resident_model_test zusätzlich 19/19 grün, aber hier mit Godot 4.8 und deshalb kein Ersatz für die vorgeschriebene 4.6.3-Abnahme. Keine Quelländerung nötig. PR #349 ist als b82e331 integriert; main-Push-Dashboard grün, Godot/Desktop/Environment laufen noch.",
       "blocker": null,
-      "updated_at": "2026-12-18T15:16:00.000Z",
+      "updated_at": "2026-12-18T15:28:00.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M5/M6 · früher Stamm",
-      "stage_goal": "EARLY-WORK-RETURN-E2E · Durstpause, Neustart und Rückkehr zur selben Arbeitsstelle als durchgängigen spielbaren Ablauf belegen und fehlende Produktfunktion umsetzen.",
+      "milestone": "M6 · belastbare frühe Dorfwirtschaft",
+      "stage_goal": "M6-D1-LIVESTOCK-RECOVERY · den nächsten echten Softlock schließen: Verlust einer für Nahrung, Milch, Eier oder Zugkraft nötigen Tierrolle muss durch eine begrenzte, spielbare Bestandserholung behebbar sein, ohne Identitäten oder Besitz zu duplizieren.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179890",
@@ -2206,8 +2206,8 @@
           ]
         }
       ],
-      "next_step": "Vom integrierten main b82e331e9b418b470d1593958fa2315e2d0ef455 die reale Arbeits-/Bedürfnis-/Speicherkette prüfen, einen eigenen Branch starten und die nächste fehlende spielbare Funktion EARLY-WORK-RETURN-E2E umsetzen; sichtbare Ansichten DE/EN bei 1280×720 und 1920×1080 vergleichen.",
-      "stage_test_case": "Aktive Arbeitskraft wird durstig, verlässt die Arbeit, verbraucht genau eine Wassereinheit, wird während der Trinkphase gespeichert, nach Prozessneustart mit derselben Reihenfolge und workplace_id geladen, kehrt zur selben Arbeitsstelle zurück und produziert genau eine weitere Einheit; Pause/geschlossenes Spiel erzeugt keinen Doppel- oder Offlinefortschritt. DE/EN 1280×720 und 1920×1080 zeigen Trinkstatus, Arbeitsstelle, Fokus, Auswahl, Werte und erreichbare Hauptaktionen im Voxelverse-Stil.",
+      "next_step": "Zuständigkeit in #137 für M6-D1-LIVESTOCK-RECOVERY gezielt prüfen, aktuellen D1/D2/D3-Bestand und Verlustpfad auf main b82e331 abgleichen und den kleinsten spielbaren Wiederaufbauweg auf eigenem Branch umsetzen. Laufende main-Push-Gates übernehmen, nicht duplizieren.",
+      "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
         "pr": 299,
@@ -5924,36 +5924,32 @@
       "merge_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "current_official_runs": [
         {
-          "name": "Desktop export gate",
-          "id": 152595961394,
-          "app": 15368,
-          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
+          "name": "Project dashboard",
+          "id": 50323686187,
+          "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206656/job/152595961394"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686187"
         },
         {
-          "name": "Godot validation gate",
-          "id": 152588492211,
-          "app": 15368,
-          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206479/job/152588492211"
+          "name": "Godot validation",
+          "id": 50323686027,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686027"
         },
         {
-          "name": "Environment render gate",
-          "id": 152572928645,
-          "app": 15368,
-          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206502/job/152572928645"
+          "name": "Desktop export validation",
+          "id": 50323686214,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686214"
         },
         {
-          "name": "Project dashboard gate",
-          "id": 152565699427,
-          "app": 15368,
-          "head_sha": "33dec6675e4e976ce5a99e1bc365c15a766ecabd",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427"
+          "name": "Environment render validation",
+          "id": 50323686455,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686455"
         }
       ],
       "ci_failure_history": [
@@ -6026,9 +6022,9 @@
         }
       ],
       "next_playable_step": {
-        "id": "EARLY-WATERING-HOLE",
-        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
+        "id": "M6-D1-LIVESTOCK-RECOVERY",
+        "goal": "M6-D1-LIVESTOCK-RECOVERY · den nächsten echten Softlock schließen: Verlust einer für Nahrung, Milch, Eier oder Zugkraft nötigen Tierrolle muss durch eine begrenzte, spielbare Bestandserholung behebbar sein, ohne Identitäten oder Besitz zu duplizieren.",
+        "test": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen."
       },
       "next_stage_preview": {
         "id": "M8-ENERGY-01",
