@@ -6,13 +6,15 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 static func ground(actor: CharacterBody3D, point: Vector3) -> Dictionary:
 	return Space.floor_hit(actor, point, 0.85, 2.0)
 
-static func clear_sight(actor: CharacterBody3D, target: Node3D) -> bool:
+static func clear_sight(actor: CharacterBody3D, target: Node3D, extra_exclude: CollisionObject3D = null) -> bool:
 	if not is_instance_valid(target) or not target.is_inside_tree():
 		return false
 	var ray := PhysicsRayQueryParameters3D.create(actor.global_position + Space.up(actor, actor.global_position) * 0.65, target.global_position + Space.up(actor, target.global_position) * 0.65, 1 | 2)
 	var excluded: Array[RID] = [actor.get_rid()]
 	if target is CollisionObject3D:
 		excluded.append(target.get_rid())
+	if is_instance_valid(extra_exclude) and extra_exclude != actor and extra_exclude != target:
+		excluded.append(extra_exclude.get_rid())
 	ray.exclude = excluded
 	return actor.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
@@ -47,3 +49,12 @@ static func choose(actor: CharacterBody3D, desired: Vector3, step_height: float,
 		if safe_direction(actor, direction, step_height, distance):
 			return direction
 	return Vector3.ZERO
+
+# Keep the collision-tested heading. Blending two safe vectors can cut a corner
+# through a rock, so ease stride length and turn on the spot for sharp reversals.
+static func stride(previous: float, goal: float, facing: Vector3, heading: Vector3, delta: float, urgent: bool = false) -> float:
+	if heading.is_zero_approx() or goal <= 0.0: return 0.0
+	var alignment := clampf(facing.dot(heading), -1.0, 1.0)
+	var limit := lerpf(0.13 if urgent else 0.035, 1.0, smoothstep(-0.88, 0.68, alignment))
+	var acceleration := 16.0 if urgent else 8.5
+	return minf(goal * limit, move_toward(previous, goal, acceleration * delta))

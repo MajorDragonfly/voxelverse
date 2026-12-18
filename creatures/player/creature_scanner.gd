@@ -106,6 +106,7 @@ func _choose_target() -> Node3D:
 func _visible_contact(entry: Dictionary, circle: Dictionary) -> Dictionary:
 	var candidate: Node3D = entry.target
 	var camera: Camera3D = _player._gameplay_camera
+	if not silhouette.within_reticle(camera, candidate, circle): return {}
 	for offset: Vector2 in [Vector2.ZERO, Vector2(0.9, 0), Vector2(-0.9, 0), Vector2(0, 0.9), Vector2(0, -0.9)]:
 		var direct: Dictionary = silhouette.ray_contact(camera, candidate, circle.center + offset * float(circle.radius), circle)
 		if not direct.is_empty() and _mesh_visible(candidate, direct):

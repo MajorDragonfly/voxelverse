@@ -1,6 +1,7 @@
 extends RefCounted
-## A short, repeatable exchange with one actual ally. All state is local to
-## the current outing, just like a bite windup. This never grants trust or XP.
+## A completed wild song uses the same durable trust gates as a gesture.
+## Friendly duets grant only a temporary tailwind.
+signal duet_completed
 signal note_played(source: Node3D, high: bool)
 
 const Voice = preload("res://audio/runtime/creature_voice_profile.gd")
@@ -10,6 +11,9 @@ const REPLY_TIME := 8.0
 const RANGE := 3.6
 const MELODIES := [[0,0,1], [1,0,1], [0,1,1], [0,1,0], [1,1,0], [1,0,0]]
 
+var challenge := false
+var _challenge_step := 0
+var _answer_seconds := REPLY_TIME
 var partner: Node3D
 var notes: Array = []
 var heard := 0
@@ -36,6 +40,8 @@ func finish() -> void:
 		if social != null:
 			social.attention_remaining = minf(0.55, social.attention_remaining)
 	partner = null
+	challenge = false
+	_answer_seconds = REPLY_TIME
 	notes = []
 	heard = 0
 	answered = 0
@@ -48,21 +54,48 @@ func _close(player: Node3D, animal: Node3D) -> bool:
 	var social := animal.get_node_or_null("SocialBehavior")
 	if social == null or not social.can_reach(player, RANGE) or animal._threat_timer > 0.0: return false
 	if animal.get_expression_context().get("intent", "") in ["alert", "chase", "flee"]: return false
+	if animal.get("wild_rank") == "beast": return false
+	if challenge:
+		return social.presentation_relation in ["wild", "neutral"] and social.response_remaining <= 0.0
 	return social.presentation_relation == "ally"
+
+func court(player: Node3D, animal: Node3D) -> bool:
+	if playing(): return false
+	challenge = true
+	if not _close(player, animal):
+		challenge = false
+		return false
+	var social := animal.get_node("SocialBehavior")
+	var data: Dictionary = social.entry()
+	if data.is_empty() or data.player_harmed or data.relation not in ["wild", "neutral"]:
+		challenge = false
+		return false
+	_challenge_step = social.social_status(data).step
+	var alpha: bool = animal.get("wild_rank") == "alpha"
+	_start(player, animal, (4 if alpha else 2) + _challenge_step)
+	_answer_seconds = (5.0 if alpha else REPLY_TIME) * player.get_behavior_multiplier("song_time")
+	return true
+
 
 func begin(player: Node3D, animal: Node3D) -> bool:
 	if playing() or not _close(player, animal): return false
 	var social := animal.get_node("SocialBehavior")
 	if social.entry().get("relation") != "ally" or social.greet_cooldown > 0.0: return false
+	_start(player, animal, mini(6, 3 + rounds))
+	return true
+
+func _start(player: Node3D, animal: Node3D, length: int) -> void:
 	partner = animal
-	notes = MELODIES[posmod(int(animal.individual_seed) + rounds, MELODIES.size())]
+	var tune := posmod(int(animal.individual_seed) + rounds + (_challenge_step if challenge else 0), MELODIES.size())
+	notes = MELODIES[tune].slice(0, mini(length, 3))
+	for i in range(3, length):
+		notes.append((int(animal.individual_seed) >> (i + tune)) & 1)
 	var voice := Voice.from_creature(partner)
 	family = voice.family
 	pitch = clampf(voice.pitch, 0.9, 1.15)
 	player.return_greeting(partner)
 	_listen(0.45)
 	_attend(player)
-	return true
 
 func _listen(delay: float) -> void:
 	listening = true
@@ -102,13 +135,13 @@ func advance(player: Node3D, seconds: float) -> void:
 		player.show_gameplay_message(Text.text("ECHO_END"), 2.0)
 	elif heard == notes.size():
 		listening = false
-		timer = REPLY_TIME
+		timer = _answer_seconds
 	else:
 		var high: bool = notes[heard] == 1
 		partner.react_expression("friend" if high else "greet")
 		_sound(partner, high)
 		heard += 1
-		timer = BEAT
+		timer = BEAT * (0.78 if challenge and partner.get("wild_rank") == "alpha" else 1.0)
 
 func reply(player: Node3D, high: bool) -> void:
 	if not playing() or listening: return
@@ -123,8 +156,18 @@ func reply(player: Node3D, high: bool) -> void:
 		return
 	answered += 1
 	if answered < notes.size(): return
+	if challenge:
+		var social := partner.get_node("SocialBehavior")
+		var status: Dictionary = social.social_status()
+		finish()
+		if status.step != _challenge_step: return
+		var result: Dictionary = social.befriend(player, 0.1, status.playful, true)
+		if not result.ok: player.show_gameplay_message(result.message)
+		else: duet_completed.emit()
+		return
 	tailwind = 25.0 * player.get_behavior_multiplier("echo_duration")
 	rounds += 1
+	duet_completed.emit()
 	partner.react_expression("friend")
 	partner.audio_event.emit(&"friend")
 	player.show_gameplay_message(Text.format_text("ECHO_WIN", {"time": roundi(tailwind)}), 2.4)

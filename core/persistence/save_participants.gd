@@ -113,6 +113,11 @@ static func _validate_section(id: String, data: Dictionary) -> String:
 		"progression":
 			var problem: String = Progression.validate_state(data.progression)
 			if not problem.is_empty(): return problem
+			var trail_body: String = data.progression.get("wild_paths", {}).get("body", "")
+			if not trail_body.is_empty():
+				var campaign: Variant = data.game_state.get("campaign")
+				if not campaign is Dictionary or not campaign.get("bodies") is Dictionary or not campaign.bodies.has(trail_body):
+					return "Unknown wild trail body."
 			if schema >= 4 and int(data.progression.get("schema", 0)) < 3: return "Schema 4 requires complete behavior progression."
 			if schema >= 5 and int(data.progression.get("schema", 0)) < 4: return "Schema 5 requires persistent creature encounters."
 		"player":

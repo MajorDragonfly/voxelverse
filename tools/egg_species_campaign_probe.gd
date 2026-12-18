@@ -5,6 +5,7 @@ const Traits = preload("res://world/fauna/domestication/domestication_contract.g
 const Suitability = preload("res://ui/discovery/animal_suitability.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Encounters = preload("res://core/progression/creature_encounters.gd")
+const Paths = preload("res://core/progression/wild_paths.gd")
 var metrics: Dictionary = {}
 var egg_floor_ticks: int = 0
 
@@ -124,6 +125,11 @@ func _check_legacy_progression(before: Dictionary) -> void:
 	# Preserve the exact comparison for every pre-existing progression field.
 	_expect(not old_progression.has("discovered_nests") and new_progression.get("discovered_nests") == {}, "Legacy upgrade changed nest discoveries")
 	old_progression["discovered_nests"] = {}
+	# CREATURE-PATHS adds an empty trail album to old phase-zero saves. Accept
+	# only the canonical default so the exact comparison below still protects
+	# every pre-existing discovery, point and progression field.
+	_expect(not old_progression.has("wild_paths") and _same(new_progression.get("wild_paths", {}), Paths.defaults()), "Legacy upgrade changed wild trail progress")
+	old_progression["wild_paths"] = Paths.defaults()
 	# Instincts rules 2 add only a zeroed exploration balance in phase zero.
 	# Build the expected result independently of the importer. Keep every
 	# other balance, receipt and old discovery in the exact comparison below.

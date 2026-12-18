@@ -51,6 +51,8 @@ func _run() -> void:
 	await _friend_game()
 	await _defend()
 	await _survey()
+	await _wild_calls()
+	await _sites_and_ranks()
 	_expect(saves.save_now(), "Could not save mixed build")
 	var output: Array = []
 	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", "res://tests/creature_instincts_test.gd", "--", "--instinct-restart"], output, true)
@@ -230,3 +232,93 @@ func _survey() -> void:
 	var future := model.export_state()
 	future.rules_version = Rules.RULES_VERSION + 1
 	_expect(Model.has_unsupported_contract(future), "New rules were not protected")
+
+
+func _wild_calls() -> void:
+	behavior.reset_stamina()
+	var social := await _spawn(64)
+	wildlife.wild_rank = "beast"
+	_expect(not social.befriend(player).ok and not behavior.echo_game.court(player, wildlife), "Beast accepted friendship")
+	_expect(not social.hear_call(player, 18.0, 4.0), "Beast lost its guard to a call")
+	wildlife.wild_rank = "alpha"
+	wildlife.global_position = player.global_position + Vector3.FORWARD * 12.0
+	wildlife._intent = "flee"
+	wildlife.ai_state = "flee"
+	_expect(behavior.call_animal() and social.controls_movement(), "Unhurt fleeing animal ignored the player's call")
+	_expect(not behavior.call_animal(), "Call had no cooldown")
+	wildlife._threat_timer = 2.0
+	_expect(not social.controls_movement() and not social.hear_call(player, 18.0, 4.0), "A call bypassed a threat")
+	wildlife._threat_timer = 0.0
+	wildlife._intent = "rest"
+	wildlife.ai_state = "rest"
+	wildlife.global_position = player.global_position + Vector3.FORWARD * 2.2
+	await physics_frame
+	_expect(not social.befriend(player).ok, "Alpha accepted a normal greeting")
+	var game: RefCounted = behavior.echo_game
+	for step in 3:
+		behavior.sing_to(wildlife)
+		_expect(game.notes.size() == 4 + step, "Incorrect alpha challenge length %d" % step)
+		if not game.playing(): break
+		for i in game.notes.size() + 1: game.advance(player, 1.01)
+		if step == 0:
+			_f(game.notes[0] == 0)
+			_expect(social.social_status().step == 0, "A mistake gave trust")
+			for i in game.notes.size() + 1: game.advance(player, 1.01)
+		for note in game.notes.duplicate(): _f(note == 1)
+		_expect(social.social_status().step == step + 1, "Melody did not advance trust once")
+		social._process(3.0)
+	_expect(social.entry().relation == "ally", "All three songs did not befriend an alpha")
+	behavior.reset_stamina()
+	_expect(behavior.sprint_factor(1.0, true) > 1.0 and is_equal_approx(behavior.stamina, 79.0), "Sprint did not use stamina")
+	behavior.stamina = 0.0
+	_expect(behavior.sprint_factor(0.1, true) == 1.0, "Sprint without stamina")
+	behavior.reset_stamina()
+	_expect(behavior.brace() and not behavior.brace(), "Guard did not respect cooldown")
+	_expect(is_equal_approx(behavior.guarded_damage(10.0), 2.0) and behavior.guarded_damage(10.0) == 10.0, "Guard did not block exactly once")
+	await _spawn(73, "predator")
+	player._bite_cooldown_timer = 0
+	var old_health: float = wildlife.current_health
+	_expect(behavior.heavy_bite() and wildlife.current_health < old_health and is_equal_approx(behavior.stamina, 50.0), "Heavy bite did not connect or charge 32")
+	_expect(not behavior.heavy_bite(), "Consecutive heavy bite ignored cooldown")
+
+
+func _sites_and_ranks() -> void:
+	const Site = preload("res://world/surface/resonant_site.gd")
+	var population = load("res://world/surface/campaign_population.gd")
+	const Ids = preload("res://core/campaign/campaign_ids.gd")
+	var record := {"id": Ids.scoped("object", "family", "1"), "individual_seed": 12, "colony_id": "family"}
+	_expect(population.wild_rank(record) == "alpha", "No alpha at the stable family slot")
+	record.erase("colony_id")
+	_expect(population.wild_rank(record) == "beast", "Solitary giant not reproducible")
+	record.encounter = {"relation": "ally"}
+	_expect(population.wild_rank(record).is_empty(), "Existing friend became a beast")
+	await _dispose_wildlife()
+	for rank: String in ["alpha", "beast"]:
+		wildlife = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
+		wildlife.configure(2771337, 152, Vector2i.ZERO, "predator")
+		wildlife.wild_rank = rank
+		root.add_child(wildlife)
+		wildlife.set_physics_process(false)
+		var radius: float = wildlife.get_node("CollisionShape3D").shape.radius
+		_expect(wildlife.predator_attack_distance > radius + 0.4, "Large body prevents melee")
+		_expect(wildlife._preview.scale.x > 1.0 and " · " in wildlife.get_inspection_data().name, "Missing visible rank")
+		await _dispose_wildlife()
+	var found := {}
+	behavior.reset_stamina()
+	for index in Site.NAMES.size():
+		var marker := Site.new()
+		marker.kind = index
+		marker._player = player
+		marker._seen = found
+		root.add_child(marker)
+		marker.build()
+		_expect(not marker.answer(player, behavior), "Distant site answered")
+		marker.global_position = player.global_position
+		behavior.stamina = 10.0
+		behavior._call_left = 0.0
+		_expect(behavior.call_animal() and found.has(index), "Nearby song not found")
+		marker.answer(player, behavior)
+		_expect(behavior.stamina == 40.0, "A repeated echo paid twice")
+		for beat in 3: marker._process(0.5)
+		marker.free()
+	_expect(behavior.echo_game.tailwind == 60.0, "Missing field trip reward")

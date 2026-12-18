@@ -165,7 +165,11 @@ func _change(target: int) -> bool:
 	print("EPOCH_WORLD change ", state.current_phase)
 	if target == 2:
 		ui.close_panel()
-		await process_frame
+		# The book and the chapter camera must hand off a single pause.
+		if not await _wait(func() -> bool: return current_scene.has_node("ChapterShot"), "medieval shot"): return false
+		_expect(paused, "Village advanced during the shot")
+		if not await _wait(func() -> bool: return not current_scene.has_node("ChapterShot"), "shot end"): return false
+		_expect(not paused and not ui.visible, "The chapter reinstated the closed book's pause")
 	return failures.is_empty()
 
 func _restart_supply(ore_in_flight: bool = false) -> void:

@@ -32,14 +32,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not event.pressed or event.echo or event.keycode != KEY_F2:
 		return
-	var save_service := get_node_or_null("/root/SaveGameService")
-	if save_service != null and save_service.has_method("save_now"):
-		if not save_service.call("save_now"): return
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_viewport().set_input_as_handled()
-	var change_error: Error = get_tree().change_scene_to_file(CREATURE_EDITOR_SCENE)
-	if change_error != OK:
-		push_error("Could not open Creature Builder: %s" % change_error)
+	var flow := get_node("/root/SessionFlow")
+	if get_tree().paused or flow.loading or get_node("/root/GameState").current_phase != 0: return
+	var nest := get_tree().get_first_node_in_group(&"player_nest") as Node3D
+	if nest == null or nest.global_position.distance_squared_to(global_position) > 36.0:
+		get_parent().show_gameplay_message(tr("AW_NEST_ONLY"), 2.8)
+		return
+	flow.open_nest_studio(get_parent())
 
 
 func _install_runtime_creature() -> void:
@@ -72,6 +72,7 @@ func _sync_progression_from_creature() -> void:
 
 func _build_runtime_preview() -> void:
 	if is_instance_valid(_preview):
+		remove_child(_preview)
 		_preview.queue_free()
 	# CreaturePreview._ready() builds once. Give it the actual draft before
 	# entering the tree so it never bakes and discards a default animal.

@@ -157,7 +157,7 @@ func _try_bite_action() -> void:
 		show_gameplay_message(tr("ENCOUNTER_INVALID"), 1.2)
 
 
-func perform_bite_on_target(target: Node) -> bool:
+func perform_bite_on_target(target: Node, heavy := false) -> bool:
 	if is_dead or get_tree().paused or not is_physics_processing() or not can_perform_action(&"bite"):
 		return false
 	if target == null or not is_instance_valid(target):
@@ -177,9 +177,10 @@ func perform_bite_on_target(target: Node) -> bool:
 
 	var behavior := get_node("BehaviorController")
 	var before_stamina: Dictionary = behavior.export_state()
-	if not behavior.spend_bite(target):
+	if not behavior.spend_bite(target, heavy):
 		return false
 	var damage: float = get_bite_damage() * behavior.damage_factor(target)
+	if heavy: damage *= 2.25 * get_behavior_multiplier("heavy_damage")
 	if target.has_node("SocialBehavior") and GameState.current_phase == 0:
 		if not target.get_node("SocialBehavior").receive_player_attack(damage, self):
 			behavior.import_state(before_stamina)
@@ -188,7 +189,7 @@ func perform_bite_on_target(target: Node) -> bool:
 		target.call("receive_creature_attack", damage, self)
 	behavior.bite_landed(target)
 	recovery.end_protection()
-	_bite_cooldown_timer = bite_cooldown
+	_bite_cooldown_timer = bite_cooldown * (1.7 if heavy else 1.0)
 	_trigger_bite_animation(target as Node3D)
 	creature_attacked.emit(target, damage)
 	return true

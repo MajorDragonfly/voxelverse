@@ -38,6 +38,13 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	if data.is_empty(): return view
 	view.trust = clampi(roundi(data.trust), 0, 100)
 	view.label = _caption(str(data.relation).to_upper())
+	var rank: String = str(context.get("rank", ""))
+	if rank == "beast":
+		view.label = Text.text("AW_BEAST")
+		view.tint = CORAL
+		view.action = Text.text("AW_UNTAMED")
+		return view
+	if rank == "alpha": view.label = Text.text("AW_ALPHA") + " · " + view.label
 	if not view.echo.is_empty():
 		view.label = Text.text("ECHO_WAIT" if view.echo.listening else "ECHO_REPLY")
 		view.tint = GOLD if view.echo.listening else Layout.MINT
@@ -47,6 +54,12 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	elif data.relation == "hostile" or data.player_harmed:
 		view.tint = CORAL
 		view.action = _caption("GIVE_SPACE")
+	elif rank == "alpha" and data.relation != "ally":
+		if context.far or context.threat or not status.ready:
+			view.action = _caption("CLOSER" if context.far else "WAIT")
+		else:
+			view.key = "F"
+			view.action = Text.text("AW_ALPHA_REPLY")
 	elif data.need_origin in ["environment", "third_party"] and float(data.health_ratio) < 1.0:
 		view.label += " · " + _caption("WOUNDED")
 		view.tint = GOLD
@@ -75,7 +88,10 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 		else:
 			view.key = "Shift + F" if status.playful else "F"
 			view.action = _caption("PLAY" if status.playful else ACTIONS[mini(status.step, 2)])
-			if status.step == 1 and status.temperament == "neugierig":
+			if not context.far:
+				view.extra_key = "V"
+				view.extra = Text.text("AW_SONG")
+			elif status.step == 1 and status.temperament == "neugierig":
 				view.extra = _caption("INVITE")
 	return view
 
@@ -220,7 +236,7 @@ func _draw() -> void:
 func _draw_call(tint: Color) -> void:
 	var cue: Dictionary = _view.echo
 	for i in range(cue.length):
-		var center := Vector2(206 + 19*i, 17)
+		var center := Vector2(168 + 16*i, 17)
 		draw_circle(center*_scale,6*_scale, tint if i <= cue.index else REST)
 		if i == cue.index:
 			draw_circle(center*_scale,9*_scale,INK, false, 1.5*_scale)

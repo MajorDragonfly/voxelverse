@@ -201,6 +201,8 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.0:
 		direction = direction.normalized()
 	var desired: Vector3 = direction * move_speed
+	var sprint := not direction.is_zero_approx() and not is_swimming and Input.is_key_pressed(KEY_SHIFT) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	desired *= _behavior.sprint_factor(delta, sprint)
 	if _behavior.echo_game.tailwind > 0.0 and GameState.current_phase == 0 and not is_swimming:
 		desired *= 1.12
 	desired = _prepare_surface_movement(desired, delta)
@@ -311,7 +313,10 @@ func _update_survival(delta: float) -> void:
 	if ProgressionService.creature_talent("creature.exploration.forager"):
 		hunger_rate *= 2.0 - get_behavior_multiplier("hunger_saving")
 	current_hunger = maxf(current_hunger - hunger_rate * delta, 0.0)
-	current_thirst = maxf(current_thirst - thirst_loss_per_second * delta, 0.0)
+	var thirst_rate := thirst_loss_per_second
+	if GameState.current_phase == 0 and ProgressionService.creature_talent("creature.exploration.reserve"):
+		thirst_rate *= 2.0 - get_behavior_multiplier("thirst_saving")
+	current_thirst = maxf(current_thirst - thirst_rate * delta, 0.0)
 	if current_hunger <= 0.0:
 		_starvation_damage_timer += delta
 		while _starvation_damage_timer >= STARVATION_DAMAGE_INTERVAL:
@@ -436,7 +441,7 @@ func get_bite_damage() -> float:
 
 func receive_wildlife_bite(damage: float, attacker: Node3D) -> void:
 	var before := current_health
-	receive_damage(damage * (2.0 - get_behavior_multiplier("bite_resistance")))
+	receive_damage(_behavior.guarded_damage(damage) * (2.0 - get_behavior_multiplier("bite_resistance")))
 	if current_health < before and not is_dead: _behavior.struck_by(attacker)
 
 

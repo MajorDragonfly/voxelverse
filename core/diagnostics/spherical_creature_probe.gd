@@ -70,15 +70,42 @@ func _run() -> void:
 	key.keycode = KEY_F2
 	key.pressed = true
 	visual._unhandled_input(key)
-	await tree.scene_changed
-	var editor: Node = tree.current_scene
+	_expect(flow.nest_studio == null and tree.current_scene == scene, "F2 opened away from home.")
+	player.place(home_location, home_heading)
+	await _until(func() -> bool: return player.is_on_floor() and Space.ground_ready(self, player.global_position), 10000)
+	location = player.location()
+	needs = player.export_runtime_state()
+	var residents: Dictionary = scene.population.animals.duplicate()
+	visual._unhandled_input(key)
+	await tree.process_frame
+	var editor: Node = flow.nest_studio
+	if editor == null:
+		_expect(false, "Home studio missing")
+		await _finish()
+		return
 	_expect(editor.scene_file_path == editor_path, "F2 did not open the normal creature editor.")
 	await _capture("normal-creature-editor")
 	var design_id: String = editor.blueprint.design_id
 	editor._creature_name_edit.text = "Kugelheimat erhalten"
 	editor._creature_name_edit.text_changed.emit("Kugelheimat erhalten")
+	editor._change_color(Color("844026"), "base_color")
 	editor._play_test_placeholder()
-	await _until(func() -> bool: return not flow.loading and tree.current_scene.scene_file_path == Surface.SCENE, _load_timeout_ms())
+	await _until(func() -> bool: return flow.nest_studio == null, 5000)
+	_expect(scene == tree.current_scene and scene.population.animals == residents, "Nest edit rebuilt wildlife.")
+	var shot := scene.get_node_or_null("ChapterShot")
+	_expect(shot != null, "Missing hatching after redesign")
+	if shot != null:
+		shot.set_process(false)
+		shot._elapsed = 0.6
+		shot._pose(0.6 / 3.4)
+		_expect(not visual.visible and tree.paused, "Hatch did not cover the changed creature")
+		await _capture("shell")
+		shot._elapsed = 1.41
+		shot._pose(1.41 / 3.4)
+		_expect(visual.visible, "Hatch did not reveal the creature")
+		await _capture("hatch")
+		shot.finish()
+	await tree.process_frame
 	if not _expect_world(): await _finish(); return
 	scene = tree.current_scene
 	player = scene.player
@@ -89,6 +116,19 @@ func _run() -> void:
 	var restored: Dictionary = player.export_runtime_state()
 	for ratio_name: String in ["health_ratio", "hunger_ratio", "thirst_ratio"]:
 		_expect(absf(restored[ratio_name] - needs[ratio_name]) < 0.015, "Editor changed " + ratio_name + ": " + str([needs[ratio_name], restored[ratio_name]]))
+	# A second nearby return must not replace the field of live actors.
+	var nearby: Dictionary = {}
+	for id in scene.population.animals:
+		var actor: Node3D = scene.population.animals[id]
+		if actor.global_position.distance_to(player.global_position) < 56.0: nearby[id] = actor
+	player.respawn_delay = 0.15
+	player.recovery.end_protection()
+	player.receive_damage(100000.0)
+	_expect(player.is_dead, "Local recovery never began")
+	await _until(func() -> bool: return not player.is_dead, 15000)
+	_expect(not player.is_dead and tree.current_scene == scene, "Local recovery lost the world")
+	for id in nearby:
+		_expect(is_instance_valid(nearby[id]) and scene.population.animals.get(id) == nearby[id], "Local death replaced a nearby individual")
 	await _water(scene)
 	_expect(saves.save_now(), "Radial creature/water state did not save: " + saves.last_error)
 	flow.return_to_title()

@@ -11,6 +11,12 @@ const Text = preload("res://core/localization/ui_text.gd")
 const FriendCallSigns = preload("res://ui/friend_call_signs.gd")
 var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
 var outing := preload("res://creatures/behavior/friend_walk.gd").new()
+var trail: Node
+var _call_left := 0.0
+var _guard_left := 0.0
+var _guard_cooldown := 0.0
+var _heavy_left := 0.0
+var _winded := false
 var _attacker := 0
 var _counter_left := 0.0
 var _previous_bite := 0
@@ -30,6 +36,8 @@ func _ready() -> void:
 	# _active(), so no gameplay time advances while the tree is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	player = get_parent()
+	trail = preload("res://creatures/behavior/wild_path_controller.gd").new()
+	add_child(trail)
 	player.respawned.connect(reset_stamina)
 	player.died.connect(clear_outing)
 	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: clear_outing())
@@ -58,6 +66,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if key in [KEY_C, KEY_B, KEY_V, KEY_X] and event.pressed and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
+		if not echo_game.playing():
+			match key:
+				KEY_C: call_animal()
+				KEY_B: brace()
+				KEY_X: heavy_bite()
+				KEY_V: sing_to(find_target())
+		get_viewport().set_input_as_handled()
+		return
 	if key == KEY_F and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
 		if event.pressed:
 			friend_action(event.shift_pressed)
@@ -77,6 +94,88 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _path_bonus(index: int) -> float:
+	var album: RefCounted = get_node("/root/ProgressionService").paths
+	if album.data.body.is_empty() or album.data.body != get_node("/root/GameState").active_body_id: return 0.0
+	return 0.04 * album.bonuses[index]
+
+func call_animal() -> bool:
+	if not _active() or player.inspection_mode_enabled or _call_left > 0.0: return false
+	if trail.call_site():
+		_call_left = 0.8
+		return true
+	var reach: float = 18.0 * (1.0+_path_bonus(0)) * player.get_behavior_multiplier("call_reach")
+	var target: Node3D = player._find_wildlife_target(reach, 105.0, true, player._get_camera_wildlife_target(reach))
+	_call_left = 6.0
+	var voice := preload("res://audio/runtime/creature_voice_profile.gd").from_creature(player)
+	get_node("/root/AudioManager").play_world(StringName("creature_" + str(voice.family) + "_friend"), player.global_position, -0.5, voice.pitch, player.get_instance_id(), 2)
+	_signs.call_at(player, true)
+	var social: Node = target.get_node_or_null("SocialBehavior") if is_instance_valid(target) else null
+	if social != null and social.hear_call(player, reach, 4.0 * player.get_behavior_multiplier("call_hold")):
+		_signs.call_at(target, false)
+		player.return_greeting(target)
+		player.show_gameplay_message(Text.text("AW_LISTEN"), 2.2)
+		trail.animal("C")
+		return true
+	for site in get_tree().get_nodes_in_group(&"resonant_site"):
+		if site.answer(player, self): return true
+	player.show_gameplay_message(Text.text("AW_NO_REPLY"), 1.8)
+	return false
+
+
+func sing_to(target: Node3D) -> void:
+	if not is_instance_valid(target): return
+	if target.get("wild_rank") == "beast":
+		player.show_gameplay_message(Text.text("AW_UNTAMED"))
+		return
+	var social := target.get_node("SocialBehavior")
+	if social.entry().get("relation") == "ally":
+		if not echo_game.begin(player, target): player.show_gameplay_message(Text.text("EXPRESSION_GREET_UNAVAILABLE"))
+	elif not echo_game.court(player, target):
+		player.show_gameplay_message(Text.text("AW_LISTEN_CLOSE"))
+	_hud_timer = 0.0
+
+
+func sprint_factor(delta: float, requested: bool) -> float:
+	if stamina >= 24.0: _winded = false
+	if not requested or _winded or not _active() or player.inspection_mode_enabled or echo_game.playing() or _guard_left > 0.0 or delta <= 0.0: return 1.0
+	var drain: float = 21.0 * delta * (1.0-_path_bonus(3)) * (2.0 - player.get_behavior_multiplier("sprint_saving"))
+	if stamina < drain:
+		_winded = true
+		return 1.0
+	trail._sprint = true
+	stamina -= drain
+	recovery_delay = RECOVERY_DELAY
+	return 1.60 * player.get_behavior_multiplier("sprint_speed")
+
+
+func brace() -> bool:
+	if not _active() or _guard_cooldown > 0.0 or stamina < 18.0: return false
+	stamina -= 18.0
+	_guard_left = 1.15 * (1.0+_path_bonus(2)) * player.get_behavior_multiplier("guard_time")
+	_guard_cooldown = 4.5
+	recovery_delay = RECOVERY_DELAY
+	player.show_gameplay_message(Text.text("AW_BRACE"), _guard_left)
+	return true
+
+
+func guarded_damage(damage: float) -> float:
+	if _guard_left <= 0.0 or not _active(): return damage
+	_guard_left = 0.0
+	player.show_gameplay_message(Text.text("AW_STOPPED"), 1.0)
+	return damage * 0.20
+
+
+func heavy_bite() -> bool:
+	if not _active() or _heavy_left > 0.0 or _guard_left > 0.0: return false
+	var target := find_target()
+	if target == null or not player.perform_bite_on_target(target, true):
+		player.show_gameplay_message(Text.text("AW_HEAVY_NEED"), 1.4)
+		return false
+	_heavy_left = 3.2 * (2.0 - player.get_behavior_multiplier("heavy_recovery"))
+	return true
+
+
 func walk_action() -> void:
 	if not _active() or player.inspection_mode_enabled or echo_game.playing() or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	_hud_timer = 0.0
@@ -89,6 +188,7 @@ func walk_action() -> void:
 func friend_action(playful: bool) -> void:
 	if not _active() or player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	_hud_timer = 0.0
+	if trail.note(playful): return
 	if echo_game.playing():
 		echo_game.reply(player, playful)
 		return
@@ -105,6 +205,9 @@ func friend_action(playful: bool) -> void:
 		if not echo_game.begin(player, _target):
 			player.show_gameplay_message(Text.text("EXPRESSION_GREET_UNAVAILABLE"))
 		return
+	if _target.get("wild_rank") == "alpha":
+		sing_to(_target)
+		return
 	var result: Dictionary = social.befriend(player, 0.1, playful)
 	if not result.ok: player.show_gameplay_message(result.message)
 
@@ -113,6 +216,10 @@ func _process(delta: float) -> void:
 	var active := _active()
 	if active:
 		var dt: float = get_node("/root/GameState").simulation_delta(delta)
+		_guard_left = maxf(0.0, _guard_left - dt)
+		_guard_cooldown = maxf(0.0, _guard_cooldown - dt)
+		_heavy_left = maxf(0.0, _heavy_left - dt)
+		_call_left = maxf(0.0, _call_left - dt)
 		if player.inspection_mode_enabled: outing.stop_tag()
 		if player.inspection_mode_enabled and echo_game.playing():
 			echo_game.finish()
@@ -151,6 +258,11 @@ func find_target() -> Node:
 
 
 func clear_outing() -> void:
+	_guard_left = 0.0
+	_guard_cooldown = 0.0
+	_call_left = 0.0
+	_heavy_left = 0.0
+	_winded = false
 	_target = null
 	outing.finish()
 	echo_game.clear()
@@ -189,11 +301,11 @@ func bite_landed(target: Node) -> void:
 	_hud_timer = 0.0
 
 
-func spend_bite(target: Node = null) -> bool:
+func spend_bite(target: Node = null, heavy := false) -> bool:
 	if get_node("/root/GameState").current_phase != 0:
 		return true
-	var cost := BITE_COST
-	if _matches(target, _previous_bite, _chain_left):
+	var cost := 32.0 if heavy else BITE_COST
+	if not heavy and _matches(target, _previous_bite, _chain_left):
 		cost *= 2.0 - float(player.get_behavior_multiplier("chain_saving"))
 	if stamina < cost:
 		player.show_gameplay_message("Zu wenig Ausdauer · kurz erholen lassen.")
@@ -209,7 +321,7 @@ func advance_recovery(delta: float) -> void:
 	var recovered_time: float = maxf(delta - recovery_delay, 0.0)
 	recovery_delay = maxf(recovery_delay - delta, 0.0)
 	if stamina >= MAX_STAMINA or recovered_time <= 0.0: return
-	var boost: float = player.get_behavior_multiplier("stamina_recovery")
+	var boost: float = player.get_behavior_multiplier("stamina_recovery") * (1.0+_path_bonus(1))
 	if echo_game.tailwind > 0.0: boost += player.get_behavior_multiplier("echo_recovery") - 1.0
 	stamina = minf(stamina + recovered_time * RECOVERY_PER_SECOND * boost, MAX_STAMINA)
 
@@ -277,6 +389,7 @@ func _refresh_hud() -> void:
 		context.threat = context.threat or target.get_expression_context().get("intent","rest") in ["flee","alert","chase"]
 		if not outing.active() and not context.far and not context.threat and not echo_game.playing() and target.has_method("can_join_walk") and target.can_join_walk():
 			walk_hint = Text.text("WALK_INVITE" if get_node("/root/ProgressionService").creature_talent(outing.WELCOME) else "WALK_NEED")
+	context.rank = target.get("wild_rank")
 	context.tag = tag_hint
 	context.walk = walk_hint
 	_hud.present(stamina, data, social.social_status(data), context)

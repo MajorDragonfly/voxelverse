@@ -142,6 +142,9 @@ func _language_changed(_locale: String) -> void:
 		_show_target(_scanner.target)
 	_layout()
 
+var _shown_id := 0
+var _inspect_refresh := 0.0
+
 func _process(delta: float) -> void:
 	if _scanner == null or _panel == null:
 		return
@@ -153,6 +156,7 @@ func _process(delta: float) -> void:
 	_reticle.visible = enabled
 	_scan_label.visible = enabled
 	if not enabled:
+		_shown_id = 0
 		return
 	_reticle.progress = _scanner.ratio()
 	_reticle.known = _scanner.known
@@ -166,11 +170,15 @@ func _process(delta: float) -> void:
 		_scan_label.text = tr("LIVING_NEST_AIMED") if _scanner.known else tr("LIVING_NEST_SCANNING") % floori(_scanner.ratio() * 100.0)
 	elif _scanner.known:
 		_scan_label.text = KeyHints.hint("BIND_SCAN_RECOGNIZED")
-		_show_target(target)
+		_inspect_refresh -= delta
+		if _shown_id != target.get_instance_id() or _inspect_refresh <= 0.0:
+			_shown_id = target.get_instance_id()
+			_inspect_refresh = 0.125
+			_show_target(target)
+			_layout()
 	else:
 		_scan_label.text = tr("HUD_SCAN_UNKNOWN") % floori(_scanner.ratio() * 100.0)
 	_controls.text = tr("HUD_SCAN_CONTROLS") % KeyHints.binding_label("inspection_mode")
-	_layout()
 
 func _ignore_mouse(node: Node) -> void:
 	if node is Control:
@@ -195,6 +203,7 @@ func _show_target(target: Node) -> void:
 	var life_state: String = tr("HUD_CREATURE_ALIVE") if bool(data.get("alive", true)) else tr("HUD_CREATURE_DEAD")
 	_species_name.text = str(data.get("name", tr("Unbekannte Art")))
 	_detail.text = "%.1f m · %s" % [distance, life_state]
+	if data.has("bond"): _detail.text += " · " + str(data.bond)
 	_diet.text = diet_text
 	var plant: float = float(data.get("diet_plant", 0.0))
 	var meat: float = float(data.get("diet_meat", 0.0))

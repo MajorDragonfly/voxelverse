@@ -8,6 +8,21 @@ from validation_support import isolated_env, validation_editor
 from validate_godot import ERROR
 
 
+SCENE_CAPTURES = {
+    "creature-and-wildlife.png", "normal-creature-editor.png",
+    "shell.png", "hatch.png", "freshwater-on-sphere.png",
+}
+
+
+def check_captures(output: Path) -> None:
+    captured = {path.name for path in output.glob("*.png") if path.is_file() and path.stat().st_size}
+    if captured != SCENE_CAPTURES:
+        raise RuntimeError(
+            f"Spherical captures do not match the scene sequence. "
+            f"Missing: {sorted(SCENE_CAPTURES - captured)}, unexpected: {sorted(captured - SCENE_CAPTURES)}"
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True)
@@ -35,8 +50,7 @@ def main():
     if result.returncode or ERROR.search(result.stdout) or "SPHERICAL_CREATURE_PASSED" not in result.stdout:
         print(result.stdout, flush=True)
         raise RuntimeError(f"Spherical graphical acceptance failed; inspect {output / 'runtime.log'}")
-    if len(list(output.glob("*.png"))) != 3:
-        raise RuntimeError("Graphical acceptance did not produce all three actual scene captures.")
+    check_captures(output)
     print(f"Spherical graphics passed in {args.renderer}: {output}")
 
 

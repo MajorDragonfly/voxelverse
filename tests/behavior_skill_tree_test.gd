@@ -55,7 +55,7 @@ func _run() -> void:
 	await _key(KEY_K)
 	_expect(ui.visible and paused, "K did not open and pause the game.")
 	_expect(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "Opening did not release the mouse.")
-	_expect(ui._cards.values().filter(func(card: Dictionary) -> bool: return card["button"].is_visible_in_tree()).size() == 15, "Not all fifteen creature nodes are visible in the creature view.")
+	_expect(ui._cards.values().filter(func(card: Dictionary) -> bool: return card["button"].is_visible_in_tree()).size() == 24, "Not all 24 creature nodes are visible in the creature view.")
 	_expect(ui._purchase.disabled, "Empty wallet permits a purchase.")
 	# First opening must already fit: language/resize events must not be needed
 	# to recover from the initial narrow-label layout seen in the player report.

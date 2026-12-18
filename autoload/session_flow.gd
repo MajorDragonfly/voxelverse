@@ -50,6 +50,7 @@ func _ready() -> void:
 	add_child.call_deferred(preload("res://ui/frontend/first_steps.gd").new())
 
 func enter_frontend() -> void:
+	_first_hatch = false
 	managed = true
 	var saves := get_node("/root/SaveGameService")
 	saves.session_managed = true
@@ -69,7 +70,70 @@ func latest_slot() -> Dictionary:
 			return slot
 	return {}
 
-func new_game(title: String, seed_value: int = 0, surface_mode: String = "cube_sphere_m1_v1", creature_template: Dictionary = {}, expedition: bool = false) -> void:
+var nest_studio: Node
+var _studio_layer: CanvasLayer
+var _first_hatch := false
+var _original_form := ""
+
+
+func open_nest_studio(player: CharacterBody3D) -> void:
+	if loading or get_tree().paused or is_instance_valid(nest_studio): return
+	if get_tree().current_scene != player.get_parent() or player.is_dead: return
+	# Keep the world, actors, cameras and region store attached. A private
+	# viewport prevents the studio's lights and picking bodies leaking out.
+	var packed := load("res://creatures/editor/creature_editor.tscn") as PackedScene
+	if packed == null: return
+	var layer := CanvasLayer.new()
+	layer.layer = 96
+	layer.process_mode = PROCESS_MODE_ALWAYS
+	_studio_layer = layer
+	var host := SubViewportContainer.new()
+	host.stretch = true
+	layer.add_child(host)
+	host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var viewport := SubViewport.new()
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	host.add_child(viewport)
+	add_child(layer)
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	nest_studio = packed.instantiate()
+	viewport.add_child(nest_studio)
+	_original_form = nest_studio._visual_design_fingerprint()
+
+
+func _resume_nest() -> void:
+	var player: CharacterBody3D = get_tree().current_scene.player
+	var changed: bool = _original_form != nest_studio._visual_design_fingerprint()
+	nest_studio = null
+	_studio_layer.hide()
+	_studio_layer.queue_free()
+	_original_form = ""
+	var visual := player.get_node("CreatureRuntimeVisual")
+	visual.reload_from_save()
+	player.creature_design = visual.blueprint
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if changed: play_chapter(0)
+
+
+func play_chapter(phase: int) -> void:
+	var world := get_tree().current_scene
+	if world == null or world.scene_file_path != SPHERE_SCENE or loading or world.has_node("ChapterShot"): return
+	# The book releases its pause on the following input frame. Capturing
+	# that transient pause would freeze the village when the shot ends.
+	if phase > 0 and get_tree().paused:
+		await get_tree().process_frame
+		if not is_instance_valid(world) or world != get_tree().current_scene or loading or _shutting_down: return
+		if world.has_node("ChapterShot") or get_node("/root/GameState").current_phase != phase: return
+	var shot := preload("res://ui/frontend/chapter_shot.gd").new()
+	shot.name = "ChapterShot"
+	world.add_child(shot)
+	shot.begin(world.player, phase)
+
+
+func new_game(title: String, seed_value: int = 0, surface_mode: String = "cube_sphere_m1_v1", creature_template: Dictionary = {}, expedition: bool = false, design_first: bool = false) -> void:
 	if _shutting_down or loading or not _at_title():
 		return
 	if surface_mode != "cube_sphere_m1_v1":
@@ -81,6 +145,16 @@ func new_game(title: String, seed_value: int = 0, surface_mode: String = "cube_s
 	var saves := get_node("/root/SaveGameService")
 	if str(saves.create_slot(title, seed_value, surface_mode, creature_template, expedition)).is_empty():
 		_fail_loading("Neues Spiel konnte nicht gespeichert werden. " + str(saves.last_error))
+		return
+	if design_first:
+		_first_hatch = true
+		loading = false
+		_preparing_world = false
+		_layer.hide()
+		_finish_startup_trace("design")
+		if get_tree().change_scene_to_file("res://creatures/editor/creature_editor.tscn") != OK:
+			_first_hatch = false
+			_fail_loading(tr("EDITOR_STATUS_WORLD_FAILED"))
 		return
 	await _request_world()
 
@@ -106,6 +180,9 @@ func load_game(path: String) -> void:
 	await _request_world()
 
 func return_from_editor() -> Error:
+	if is_instance_valid(nest_studio):
+		_resume_nest.call_deferred()
+		return OK
 	var scene := get_tree().current_scene
 	if _shutting_down or loading or scene == null or not (scene.scene_file_path.begins_with("res://creatures/editor/") or scene.scene_file_path.begins_with("res://civilization/buildings/")):
 		return ERR_BUSY
@@ -113,7 +190,7 @@ func return_from_editor() -> Error:
 	if not saves.session_active or get_node("/root/GameState").campaign_scene() != SPHERE_SCENE:
 		return get_tree().change_scene_to_file(TITLE_SCENE)
 	if not saves.save_now(): return ERR_CANT_CREATE
-	saves.queue_editor_return()
+	if not _first_hatch: saves.queue_editor_return()
 	_show_loading("Deine Kreatur kehrt in die Kampagne zurück …")
 	_request_world()
 	return OK
@@ -274,6 +351,9 @@ func _finish_loading() -> void:
 		get_node("SaveFeedback")._show_status("Reise abgebrochen · dein Ausgangsort wurde wiederhergestellt.", Color("f2b09b"), 10.0)
 		_travel_recovery = ""
 	_finish_startup_trace("ready")
+	if _first_hatch:
+		_first_hatch = false
+		play_chapter(0)
 	world_started.emit()
 
 func _fail_loading(message: String) -> void:
@@ -308,7 +388,7 @@ func _fail_loading(message: String) -> void:
 	menu_error.emit(message)
 
 func can_pause() -> bool:
-	if not is_inside_tree() or not managed or loading:
+	if not is_inside_tree() or not managed or loading or is_instance_valid(nest_studio):
 		return false
 	var scene := get_tree().current_scene
 	return scene != null and scene.scene_file_path in [SPHERE_SCENE, LEGACY_TEST_SCENE]
@@ -367,7 +447,7 @@ func _show_pause(focus_name: String = "ResumeGame") -> void:
 	_content.add_child(actions)
 	Style.button(actions, "Spiel speichern", _save_from_menu, "SaveGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if get_tree().current_scene.scene_file_path == SPHERE_SCENE:
-		Style.button(actions, "PT17_TRAVEL_CHOOSE", _show_travel, "TravelDestinations").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Style.button(actions, "AW_CHART", _show_travel, "TravelDestinations").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_TITLE", return_to_title, "ReturnToTitle").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_QUIT", request_quit, "QuitGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for container: Container in [_content, help, actions]:
@@ -392,19 +472,19 @@ func settings_visibility_changed(visible: bool) -> void:
 func _show_travel() -> void:
 	_pause_page = "travel"
 	_prepare_overlay()
-	Style.label(_content, "PT17_TRAVEL_TITLE", 32, Style.ACCENT)
-	Style.paragraph(_content, "PT17_TRAVEL_HELP", 19)
+	Style.label(_content, "AW_CHART", 30, Style.ACCENT)
 	var state: Node = get_node("/root/GameState")
-	var catalog = preload("res://world/generation/planet_catalog_v7.gd")
-	var system: Dictionary = catalog.create_system(state.system_seed)
-	for index in range(catalog.get_planet_count(system)):
-		var planet: Dictionary = catalog.get_planet(system, index)
-		var seed_value: int = int(planet.planet_seed)
-		var destination := tr("PT17_TRAVEL_PLANET") % (index + 1)
-		if seed_value == state.world_seed:
-			destination += tr("PT17_TRAVEL_CURRENT")
-		var button := Style.button(_content, destination, func(): travel_to_planet(state.system_seed, index, seed_value), "TravelPlanet%d" % index)
-		button.disabled = seed_value == state.world_seed
+	var chart := preload("res://ui/frontend/system_chart.gd").new()
+	chart.custom_minimum_size.y = 336
+	_content.add_child(chart)
+	chart.show_system(state.system_seed, state.current_planet_index)
+	Style.paragraph(_content, "AW_CHART_HELP", 16)
+	var visit := Style.button(_content, "AW_VISIT", func():
+		var planet: Dictionary = chart.system.planets[chart.selected]
+		travel_to_planet(state.system_seed, chart.selected, planet.planet_seed), "VisitWorld")
+	visit.disabled = true
+	chart.selected_planet.connect(func(index: int):
+		visit.disabled = chart.system.planets[index].planet_seed == state.world_seed)
 	Style.button(_content, "Zurück zur Pause", back, "BackToPause").grab_focus()
 
 func _show_help() -> void:

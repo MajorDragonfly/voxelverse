@@ -122,6 +122,10 @@ func _install() -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(entry[2])
 		shortcuts.add_child(button)
+	var guide := preload("res://ui/wild_path_prompt.gd").new()
+	guide.actor = _player
+	guide.menu = _skill_tree
+	column.add_child(guide)
 	_goal = Style.button("")
 	_goal.name = "NextTalent"
 	_goal.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

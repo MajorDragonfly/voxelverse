@@ -168,6 +168,12 @@ func _confirm_after_layouts() -> bool:
 		"problem": panel._confirmation_problem, "detail": panel._detail.text, "blockers": tribe.blockers(),
 		"confirmation_open": panel.confirmation_open, "recalled": separated}))
 	if not offered or not await _click(panel.confirm): return false
+	# A successful confirmation now hands the pause to a skippable camera.
+	# Exercise the real key route and still require an unpaused, committed village.
+	if current_scene.has_node("ChapterShot"):
+		_expect(paused and not panel.confirmation_open, "Confirmation did not yield to chapter shot")
+		await _key(KEY_SPACE)
+		_expect(not current_scene.has_node("ChapterShot"), "Skip left the chapter camera active")
 	var committed: bool = state.current_phase == 1 and not paused and state.campaign.data.completed_transitions.values().any(
 		func(receipt: Dictionary) -> bool: return receipt.get("confirmed") == true and receipt.get("from") == 0 and receipt.get("to") == 1 \
 			and receipt.get("body_id") == state.active_body_id and receipt.get("tribe_id") == tribe.village().get("id"))

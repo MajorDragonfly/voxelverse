@@ -9,6 +9,9 @@ signal behavior_rewarded(receipt: Dictionary)
 signal behavior_node_purchased(node_id: String)
 signal research_changed
 
+const Paths = preload("res://core/progression/wild_paths.gd")
+var paths := Paths.new()
+
 const PartLibrary = preload("res://creatures/editor/creature_part_library.gd")
 const DiscoveryRecords = preload("res://core/discovery/discovery_records.gd")
 const DiscoveryPlanetCatalog = preload("res://world/generation/planet_catalog_v7.gd")
@@ -51,6 +54,7 @@ func reset_for_new_game() -> void:
 	discovered_regions.clear()
 	discovered_nests.clear()
 	_behavior.reset()
+	paths.restore(Paths.defaults())
 	_tribal.reset()
 	_encounters.reset()
 	_research = Research.defaults()
@@ -242,6 +246,7 @@ func export_state() -> Dictionary:
 		"tribal": _tribal.export_state(),
 		"creature_encounters": encounters,
 		"research": _research.duplicate(true),
+		"wild_paths": paths.data.duplicate(true),
 	}
 
 
@@ -258,6 +263,7 @@ func import_state(data: Dictionary) -> bool:
 		if not _annotate_discovery(entry, true): return false
 	var imported_encounters := Encounters.new()
 	if data.has("creature_encounters") and not imported_encounters.import_state(data["creature_encounters"]): return false
+	paths.restore(data.get("wild_paths", Paths.defaults()))
 	_tribal.import_state(data.get("tribal", Tribal.defaults()))
 	_encounters = imported_encounters
 	if data.has("behavior"):
@@ -281,6 +287,7 @@ func import_state(data: Dictionary) -> bool:
 
 
 static func validate_state(data: Dictionary) -> String:
+	if data.has("wild_paths") and not Paths.validate(data.wild_paths): return "Invalid wild trail record."
 	if not BehaviorRules.is_integer(data.get("schema", 1), 1, SAVE_SCHEMA):
 		return "Unsupported progression schema."
 	var nests: Variant = data.get("discovered_nests", {})
@@ -320,7 +327,7 @@ static func validate_state(data: Dictionary) -> String:
 static func has_unsupported_contract(data: Variant) -> bool:
 	if not data is Dictionary:
 		return false
-	return Tribal.has_unsupported_contract(data.get("tribal", {})) or BehaviorRules.is_newer_version(data.get("schema", 1), SAVE_SCHEMA) or Behavior.has_unsupported_contract(data.get("behavior", {})) or Encounters.has_unsupported_contract(data.get("creature_encounters", {})) or Research.has_unsupported_contract(data.get("research", {}))
+	return Paths.future(data.get("wild_paths")) or Tribal.has_unsupported_contract(data.get("tribal", {})) or BehaviorRules.is_newer_version(data.get("schema", 1), SAVE_SCHEMA) or Behavior.has_unsupported_contract(data.get("behavior", {})) or Encounters.has_unsupported_contract(data.get("creature_encounters", {})) or Research.has_unsupported_contract(data.get("research", {}))
 
 
 func get_research_settings() -> Dictionary:

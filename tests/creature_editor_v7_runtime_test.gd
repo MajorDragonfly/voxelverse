@@ -60,9 +60,48 @@ func _run_editor_test() -> void:
 	else:
 		_failures.append("Creature Builder has no surface-snap action.")
 
+	await _drag_and_remove(editor)
 	editor.queue_free()
 	await process_frame
 	_finish()
+
+
+func _drag_and_remove(editor: Node) -> void:
+	editor._set_mode("parts")
+	await process_frame
+	var initial: Dictionary = editor.blueprint.duplicate(true)
+	for id: String in ["eyes_beady", "legs_stubby"]:
+		var socket: Dictionary = editor._preview.center_socket(3)
+		var pixel: Vector2 = editor._camera.unproject_position(editor._preview.to_global(socket.position + Vector3.UP * 0.025))
+		var size_before: int = editor.blueprint.parts.size()
+		var shown: bool = editor.preview_drop(id, pixel)
+		_expect(shown and is_instance_valid(editor._drag_model) and not editor._drag_mirror.visible, "No single preview for " + id)
+		_expect(editor.blueprint.parts.size() == size_before, "Preview committed a part")
+		if not shown: continue
+		editor.drop_part(id, pixel)
+		var index: int = editor.selected_part_index
+		if index < 0:
+			_expect(false, "Cannot drop " + id)
+			continue
+		var part: Dictionary = editor.blueprint.parts[index]
+		_expect(not part.mirrored and part.center_locked and is_zero_approx(part.position.x), "Part did not merge on the seam")
+		editor._place_on_hit(index, {"position": Vector3(0.5, 0, 0), "t": 0.5, "drop": true})
+		_expect(part.mirrored and not part.center_locked, "Part did not split outside the seam")
+		editor._place_on_hit(index, {"position": Vector3(0.018, 0, 0), "t": 0.5, "drop": true})
+		_expect(not part.mirrored and part.center_locked, "Near-centre drop did not merge")
+		editor._quick_remove.pressed.emit()
+		_expect(editor.blueprint.parts.size() == size_before, "Quick removal failed")
+		editor._undo_edit()
+		_expect(editor.blueprint.parts.size() == size_before + 1, "Quick removal cannot be undone")
+		editor._undo_edit()
+		await process_frame
+	editor.blueprint = initial.duplicate(true)
+	for category: String in ["mouth", "legs"]:
+		editor.blueprint.parts = initial.parts.filter(func(part): return part.category != category)
+		editor._save_blueprint()
+		_expect(not editor._last_save_ok and editor.current_category == category, "Invalid anatomy passed: " + category)
+	editor.blueprint = initial
+	_expect(editor.missing_anatomy().is_empty(), "Valid template could not finish")
 
 
 func _expect(condition: bool, message: String) -> void:

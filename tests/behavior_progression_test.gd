@@ -121,13 +121,15 @@ func _model_purchases_and_effects() -> void:
 		_apply(model, _model_event("combat_%d" % index, "won"))
 	_expect(model.purchase("creature.social.legacy", 0).get("reason") == "prerequisite_missing", "Skill prerequisite was skipped.")
 	_expect(model.purchase("creature.social.approach", -1).get("reason") == "future_phase", "Future-phase purchase accepted.")
-	for index in range(3):
+	for index in range(5):
 		_apply(model, _model_event("more_social_%d" % index))
 		_apply(model, _model_event("more_combat_%d" % index, "won"))
-	for index in range(6):
+	for index in range(8):
 		_expect(model.complete_scan("nest_scan", "site%d" % index, 0).ok, "New nest was ignored.")
 	for node_id in Catalog.NODES:
 		_expect(model.purchase(node_id, 0)["ok"], "Could not purchase valid node " + node_id)
+	for effect in ["call_reach", "call_hold", "song_time", "guard_time", "heavy_damage", "heavy_recovery", "sprint_speed", "sprint_saving", "thirst_saving"]:
+		_expect(model.calculate_effect(effect, 0).value > 1.0, "Missing effect " + effect)
 	var before: Dictionary = model.export_state()
 	_expect(not model.purchase("creature.social.approach", 0)["ok"], "Purchased skill could be bought twice.")
 	_expect(before == model.export_state(), "Rejected purchase mutated balances.")

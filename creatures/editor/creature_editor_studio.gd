@@ -53,6 +53,10 @@ var _last_mode_category: String = "eyes"
 var _part_fields: Dictionary = {}
 var _part_controls: VBoxContainer
 var _part_target: OptionButton
+var _quick_remove: Button
+var _drag_model: Node3D
+var _drag_model_id := ""
+var _drag_mirror: Node3D
 var _editing_terminal: bool = false
 var _placement_buttons: Dictionary = {}
 var _paint_controls: VBoxContainer
@@ -1104,6 +1108,9 @@ func _build_footer() -> void:
 	_assembly_symmetry_button.toggle_mode = true
 	_snap_button = _button(row, "EDITOR_SNAP", _toggle_surface_snap)
 	_snap_button.toggle_mode = true
+	_quick_remove = _button(row, "EDITOR_DELETE", _remove_selection)
+	_quick_remove.name = "RemoveSelection"
+	EditorText.bind(_quick_remove, "tooltip_text", "EDITOR_ERASE_HINT")
 	_button(row, "EDITOR_NEW", _reset_blueprint)
 	_button(row, "EDITOR_LOAD", _load_blueprint)
 	_button(row, "EDITOR_SAVE", _save_blueprint).name = "SaveCreature"
@@ -1296,7 +1303,20 @@ func _refresh_stats_panel() -> void:
 	_refresh_workshop_copy()
 
 
+func _remove_selection() -> void:
+	if selected_part_index < 0: return
+	if _editing_terminal:
+		_remove_terminal()
+		_editing_terminal = false
+		_refresh_stats_panel()
+	else:
+		_delete_selected_part()
+
+
 func _update_builder_toolbar() -> void:
+	if is_instance_valid(_quick_remove):
+		_quick_remove.visible = _studio_mode == "parts"
+		_quick_remove.disabled = selected_part_index < 0
 	if _undo_button == null:
 		return
 	_undo_button.disabled = not bool(_history.call("can_undo"))
@@ -1476,6 +1496,13 @@ func _input(event: InputEvent) -> void:
 	# Releases must end a drag even when the mouse has crossed a panel. Canvas
 	# presses are handled through GUI routing so buttons never leak into 3D.
 	if event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed and _drag_part and _drag_started and _studio_mode == "parts":
+			if _left_panel.get_global_rect().has_point(event.position) or _quick_remove.get_global_rect().has_point(event.position):
+				# Discard the intermediate movement, so Undo restores the original socket.
+				_cancel_direct_edit()
+				_remove_selection()
+				get_viewport().set_input_as_handled()
+				return
 		if not event.pressed or not _wheel_target.is_empty():
 			_end_gesture()
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
@@ -1494,7 +1521,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _handle_key(event: InputEventKey) -> void:
 	if _is_typing_text() or not event.pressed or event.echo:
 		return
-	if _gesture and (event.keycode in [KEY_F, KEY_DELETE] or (event.ctrl_pressed and event.keycode in [KEY_S, KEY_Z, KEY_Y, KEY_D])):
+	if _gesture and (event.keycode in [KEY_F, KEY_DELETE, KEY_BACKSPACE] or (event.ctrl_pressed and event.keycode in [KEY_S, KEY_Z, KEY_Y, KEY_D])):
 		_end_gesture()
 	if event.keycode == KEY_F:
 		_frame_creature()
@@ -1508,8 +1535,8 @@ func _handle_key(event: InputEventKey) -> void:
 		_redo_edit()
 	elif event.ctrl_pressed and event.keycode == KEY_D:
 		_duplicate_selected_part()
-	elif event.keycode == KEY_DELETE:
-		_delete_selected_part()
+	elif event.keycode in [KEY_DELETE, KEY_BACKSPACE]:
+		_remove_selection()
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -1523,6 +1550,12 @@ func handle_canvas_input(event: InputEvent) -> void:
 				_end_gesture()
 			return
 		get_viewport().gui_release_focus()
+		if event.button_index == MOUSE_BUTTON_MIDDLE and _studio_mode == "parts":
+			var hit_index := _pick_part_at_screen_position(position)
+			if hit_index >= 0:
+				_select_part_by_index(hit_index)
+				_remove_selection()
+				return
 		if event.button_index in [MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
 			if not _direct_edit.is_empty(): return
 			_begin_gesture()
@@ -1682,7 +1715,67 @@ func can_drop_part(part_id: String, screen_position: Vector2) -> bool:
 	return not _surface_hit(screen_position).is_empty()
 
 
+func clear_drop_model() -> void:
+	if is_instance_valid(_drag_model): _drag_model.queue_free()
+	if is_instance_valid(_drag_mirror): _drag_mirror.queue_free()
+	_drag_model_id = ""
+	_drag_model = null
+	_drag_mirror = null
+
+
+func preview_drop(id: String, pixel: Vector2) -> bool:
+	const Geometry = preload("res://creatures/editor/creature_part_geometry.gd")
+	if not can_drop_part(id, pixel):
+		clear_drop_model()
+		return false
+	var terminal := PartLibrary.is_terminal(id)
+	var definition := PartLibrary.get_part(id)
+	var category := str(definition.get("category", ""))
+	var point: Vector3
+	var paired := false
+	if terminal:
+		var limb := _pick_part_at_screen_position(pixel)
+		var best := INF
+		for child in _preview.get_children():
+			if child.get_meta("creature_part_index", -1) != limb: continue
+			var socket: Node3D = child.get_meta("sculpt_limb_rig", {}).get("socket")
+			if not is_instance_valid(socket): continue
+			var dist := _camera.unproject_position(socket.global_position).distance_squared_to(pixel)
+			if dist < best:
+				best = dist
+				point = _preview.to_local(socket.global_position)
+		if best == INF: return false
+		paired = blueprint.parts[limb].get("mirrored", false)
+	else:
+		var hit := _surface_hit(pixel)
+		point = hit.position
+		paired = AssemblyV7.is_symmetry_enabled(blueprint) and PartLibrary.is_default_mirrored(category, id)
+		if hit.get("center", false) or (paired and _near_seam(point, Surface.section(blueprint, hit.t).radius.x, false)):
+			paired = false
+			point.x = 0.0
+	if _drag_model_id != id or not is_instance_valid(_drag_model):
+		clear_drop_model()
+		_drag_model_id = id
+		_drag_model = Node3D.new()
+		_drag_model.set_meta("skin_blueprint", blueprint)
+		_preview.add_child(_drag_model)
+		if terminal:
+			Geometry._terminal(_drag_model, id, Surface.colors(blueprint)[0], Color("e3d5b0"))
+		else:
+			Geometry.build(_drag_model, definition, {"part_id": id, "category": category, "part_revision": Geometry.Revisions.current_revision(id)}, blueprint)
+		for mesh in _drag_model.find_children("*", "GeometryInstance3D", true, false):
+			mesh.transparency = 0.28
+		_drag_model.scale = Vector3.ONE * float(definition.get("default_scale", 1.0))
+		_drag_mirror = _drag_model.duplicate(0)
+		_preview.add_child(_drag_mirror)
+	_drag_model.position = point
+	_drag_mirror.visible = paired
+	_drag_mirror.position = Vector3(-point.x, point.y, point.z)
+	return true
+
+
 func drop_part(part_id: String, screen_position: Vector2) -> void:
+	clear_drop_model()
 	if not can_drop_part(part_id, screen_position):
 		return
 	if PartLibrary.is_terminal(part_id):
@@ -1702,10 +1795,16 @@ func drop_part(part_id: String, screen_position: Vector2) -> void:
 	AssemblyV7.Contract.PartRevisions.update_mouth(blueprint["parts"][index])
 	SurfaceSocketsV7.apply_symmetry(blueprint, index, AssemblyV7.is_symmetry_enabled(blueprint) and bool(PartLibrary.get_part(part_id).get("default_mirrored", true)))
 	AnatomyV7.ensure_anchors(blueprint, true)
+	hit["drop"] = true
 	_place_on_hit(index, hit)
 	current_category = str(blueprint["parts"][index]["category"])
 	_refresh_all()
 	_set_builder_status("EDITOR_STATUS_ADDED")
+
+
+func _near_seam(point: Vector3, radius: float, was_centered: bool) -> bool:
+	# Two thresholds prevent a jittering pair at the edge of the seam.
+	return absf(point.x) <= clampf(radius * (0.25 if was_centered else 0.17), 0.055, 0.19)
 
 
 func _place_on_hit(index: int, hit: Dictionary) -> void:
@@ -1713,6 +1812,11 @@ func _place_on_hit(index: int, hit: Dictionary) -> void:
 	var point: Vector3 = hit["position"]
 	var cross: Dictionary = Surface.section(blueprint, float(hit["t"]))
 	var radius: Vector2 = cross["radius"]
+	var paired: bool = PartLibrary.is_default_mirrored(part.category, part.part_id)
+	if paired and AssemblyV7.is_symmetry_enabled(blueprint) and (_drag_part or bool(hit.get("drop", false))):
+		var centered := _near_seam(point, radius.x, part.get("center_locked", false))
+		part.center_locked = centered
+		part.mirrored = not centered
 	if bool(hit.get("center", false)):
 		part["center_locked"] = true
 		part["mirrored"] = false
@@ -1753,6 +1857,15 @@ func _move_part_to_cursor(position: Vector2) -> void:
 			return
 		var distance: float = normal.dot(_preview.to_global(current) - origin) / denominator
 		var desired: Vector3 = _preview.to_local(origin + direction * distance)
+		_record_before_edit("Teil frei verschieben")
+		if _drag_part and AssemblyV7.is_symmetry_enabled(blueprint) and PartLibrary.is_default_mirrored(part.category, part.part_id):
+			var cross: Dictionary = Surface.section(blueprint, float(part.get("anchor_t", 0.5)))
+			var centered := _near_seam(desired, cross.radius.x, part.get("center_locked", false))
+			part.center_locked = centered
+			part.mirrored = not centered
+			if centered:
+				desired.x = 0.0
+				part.anchor_side = 0.0
 		if bool(part.get("mirrored", false)):
 			desired.x = absf(desired.x)
 		var anchor: Vector3 = AnatomyV7.get_anchor_position(blueprint, part)
@@ -1761,8 +1874,8 @@ func _move_part_to_cursor(position: Vector2) -> void:
 		var limit: Vector3 = AttachmentNormalizerV7._get_maximum_offset(str(part.get("category", "")), shape)
 		var offset: Vector3 = (desired - anchor).clamp(-limit, limit)
 		offset = offset.limit_length(limit.length() * 0.70)
-		_record_before_edit("Teil frei verschieben")
 		part["position"] = anchor + offset
+		if part.get("center_locked", false): part.position.x = 0.0
 		AnatomyV7.capture_manual_offset(blueprint, selected_part_index)
 	_refresh_part_edit("position")
 
