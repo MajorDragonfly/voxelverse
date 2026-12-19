@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 719,
+  "revision": 720,
   "paused": false,
   "intake_since_utc": "2026-12-19T15:08:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "feature/m6-livestock-recovery-20261219",
       "basis_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
-      "head_sha": "b3966e191855f13508028c2b45a47e3cce2366b4",
+      "head_sha": "beaa4b34a07682dbd146894fccc91511ed4cd0bc",
       "pr": 350,
-      "checkpoint": "M6-D1-LIVESTOCK-RECOVERY bleibt auf PR #350 / b3966e1 ungeprüft: Zustands-, Kampagnen-, Fauna- und Budgettests sind grün und die laufenden CI-Gates zeigen bislang keinen Fehler. Eine unabhängige Diff-Abnahme fand jedoch eine konkrete Prüflücke: D2-Tombstone-Freigabe und vorhandener D1-Timer sind nur getrennt belegt. Vor Übernahme folgt deshalb ein echter sphärischer Ablauf mit totem D2-Registereintrag, regionalem Tombstone, Timer, Save/Neustart, Generation+1/neuer ID und erhaltenem Altbestand; danach frische vier Gates.",
+      "checkpoint": "M6-D1-LIVESTOCK-RECOVERY auf PR #350 / beaa4b3 vollständig als sphärischer Spielstandsablauf belegt: echter Cube-Sphere-Katalog und regionaler Speicher, gültiger toter D2-Eintrag, alter Encounter, Timer über Save und frischen Prozess, exakt 300 Simulationssekunden, Generation 0→1/neue ID, unveränderter Alt-Tombstone sowie erfolgreicher normaler D2-Zähmbeginn offer_started. Fokussierter Godot-4.6.3-Lauf grün. Keine sichtbare Oberfläche geändert. Frische vier Pflichtgates auf exakt beaa4b3 laufen.",
       "blocker": null,
-      "updated_at": "2026-12-19T15:37:00.000Z",
+      "updated_at": "2026-12-19T15:53:00.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -62,7 +62,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50086925912",
         "https://github.com/MajorDragonfly/voxelverse/pull/350",
         "https://github.com/MajorDragonfly/voxelverse/commit/806de954b19516229d7be200d3097e082fd4405e",
-        "https://github.com/MajorDragonfly/voxelverse/commit/b3966e191855f13508028c2b45a47e3cce2366b4"
+        "https://github.com/MajorDragonfly/voxelverse/commit/b3966e191855f13508028c2b45a47e3cce2366b4",
+        "https://github.com/MajorDragonfly/voxelverse/commit/beaa4b34a07682dbd146894fccc91511ed4cd0bc"
       ],
       "stages": [
         {
@@ -10470,11 +10471,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-20261219-73a84c9e-livestock",
     "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-19T15:37:00.000Z",
+    "updated_at": "2026-12-19T15:53:00.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10484,19 +10485,19 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-19T15:37:00.000Z",
+      "at": "2026-12-19T15:53:00.000Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "M6-D1-LIVESTOCK-RECOVERY",
-      "next_step": "Sphärischen D2→D1-End-to-End-Test ergänzen und grün ausführen; korrigierten Head veröffentlichen, dann frische vier Pflichtgates abnehmen.",
+      "next_step": "Vier frische Pflichtgates und Review-Threads auf beaa4b3 prüfen; nur den exakten grünen Head integrieren und main verifizieren.",
       "main": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "active_pr": 350,
       "branch": "feature/m6-livestock-recovery-20261219",
-      "head_sha": "b3966e191855f13508028c2b45a47e3cce2366b4",
-      "tree_sha": "992ecb729fb9df261a295e80abb07b5b49418fd3"
+      "head_sha": "beaa4b34a07682dbd146894fccc91511ed4cd0bc",
+      "tree_sha": "195e454a7f4e72710fda50c007b22d1e8590ba1a"
     }
   },
-  "updated_at": "2026-12-19T15:37:00.000Z",
+  "updated_at": "2026-12-19T15:53:00.000Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
