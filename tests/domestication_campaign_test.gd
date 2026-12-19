@@ -247,6 +247,7 @@ func _restart() -> void:
 	await _until(func(): return tribe._active and not tribe.navigation.pending and d2.is_active(), 1200)
 	_expect(d2.controller.record(animal_id)["status"] == "dead" and d2.animals[animal_id].is_dead, "Dead individual revived")
 	_expect(root.get_node("ProgressionService").get_saved_creature_encounter(animal_id)["dead"], "Fauna lifecycle lost D2 tombstone")
+	_expect(not streamer._has_active_identity(animal_id), "Dead D2 tombstone still blocked the D1 replacement lifecycle")
 	_expect(not d2.issue_command(animal_id, "home")["ok"], "Dead individual accepted command")
 	AnimalNavigation.check_death(self)
 	await _done()

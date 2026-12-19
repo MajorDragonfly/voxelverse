@@ -16,6 +16,15 @@ static func lookup(state: Node, object_id: String) -> Dictionary:
 	var body: Dictionary = state.get_current_body_record()
 	return body.get(FIELD, {}).get("registry", {}).get("animals", {}).get(object_id, {})
 
+## Living D2 individuals own their D1 habitat representative while streamed
+## elsewhere. A dead record remains an immutable ownership/history tombstone,
+## but must release the habitat so its existing timed replacement can advance.
+static func reserves_habitat(state: Node, object_id: String) -> bool:
+	return record_reserves_habitat(lookup(state, object_id))
+
+static func record_reserves_habitat(record: Variant) -> bool:
+	return record is Dictionary and not record.is_empty() and record.get("status") != "dead"
+
 static func source_from(actor: Node3D) -> Dictionary:
 	var identity: Dictionary = actor.get_campaign_identity().duplicate(true)
 	return {"identity": identity, "blueprint": D1.encode(actor.blueprint),
