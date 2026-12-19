@@ -488,8 +488,7 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 		storage.put({"id": food_id, "location": _place_value(food), "food_key": food_id}, true)
 
 func _reserved(id: String) -> bool:
-	var own: Dictionary = body().get("domesticated_animals", {})
-	return own.get("registry", {}).get("animals", {}).has(id)
+	return preload("res://world/domestication/campaign_animal_state.gd").reserves_habitat(get_node("/root/GameState"), id)
 
 static func wild_rank(record: Dictionary) -> String:
 	# A stable sibling slot identifies one alpha per family. Solitary giants

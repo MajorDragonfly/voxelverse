@@ -1,5 +1,6 @@
 extends SceneTree
 const State = preload("res://world/domestication/animal_state.gd")
+const CampaignState = preload("res://world/domestication/campaign_animal_state.gd")
 const Controller = preload("res://world/domestication/domestication_controller.gd")
 const Fixture = preload("res://world/domestication/lab/lab_fixture.gd")
 const Store = preload("res://world/domestication/lab/lab_store.gd")
@@ -18,6 +19,14 @@ func _run() -> void:
 	root.get_node("SaveGameService").session_managed = true
 	root.get_node("SaveGameService").session_active = false
 	root.get_node("SaveGameService").autosave_enabled = false
+	var habitat_record: Dictionary = State.individual("habitat-animal", Fixture.FOREIGN, Fixture.BODY, {"id": "body", "revision": 1}, Vector3.ZERO)
+	for living_status: String in ["wild", "taming", "tamed"]:
+		habitat_record.status = living_status
+		_expect(CampaignState.record_reserves_habitat(habitat_record), "Living D2 status failed to reserve its D1 habitat: " + living_status)
+	habitat_record.status = "dead"
+	habitat_record.health = 0.0
+	_expect(not CampaignState.record_reserves_habitat(habitat_record), "Dead D2 tombstone blocked timed D1 replacement")
+	_expect(habitat_record.object_id == "habitat-animal" and habitat_record.species_id == Fixture.FOREIGN, "Habitat release rewrote tombstone identity")
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if "--d2-child" in args:
 		store.path = args[args.find("--d2-child") + 1]

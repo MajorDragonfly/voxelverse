@@ -5,6 +5,17 @@ const Surface = preload("res://core/campaign/surface_context.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Foraging = preload("res://world/resources/plants/foraging_state.gd")
 const Drinking = preload("res://creatures/ai/drinking_state.gd")
+const Catalog = preload("res://world/fauna/domestication/planet_fauna_catalog.gd")
+const Planner = preload("res://world/fauna/domestication/domestic_surface_planner.gd")
+const Habitat = preload("res://world/fauna/domestication/domestic_surface_contract.gd")
+const SurfaceFactory = preload("res://world/surface/planet_surface_factory.gd")
+const SurfaceChecks = preload("res://tests/domestic_surface_catalog_test.gd")
+const Home = preload("res://world/home_group/home_group_state.gd")
+const Tribe = preload("res://world/tribe/tribe_state.gd")
+const AnimalState = preload("res://world/domestication/animal_state.gd")
+const CampaignAnimals = preload("res://world/domestication/campaign_animal_state.gd")
+const Controller = preload("res://world/domestication/domestication_controller.gd")
+const Policy = preload("res://world/domestication/d1_taming_policy.gd")
 const COUNT: int = 384
 var failures: Array[String] = []
 var state: Node
@@ -27,11 +38,13 @@ func _run() -> void:
 		_bind()
 		_expect(host.storage.store.reads == 1 and host.storage.store.cache.is_empty(), "Opening a campaign eagerly loaded animal pages.")
 		_verify()
+		_recovery_after_restart()
 		await _finish()
 		return
 	state.start_world_with_seed(15838, Cube.MODE)
 	saves._pending_player_state = {"surface_address": state.get_current_body_record().surface_context.spawn.duplicate(true), "surface_forward": [0.0, 0.0, 1.0], "surface_velocity": [0.0, 0.0, 0.0], "surface_pitch": -0.18, "health": 100.0, "hunger": 100.0, "thirst": 100.0}
 	_bind()
+	_prepare_recovery()
 	for i in range(COUNT):
 		var animal: Dictionary = _animal(i)
 		_expect(host.storage.put(animal), "Animal registration failed: " + host.storage.store.last_error)
@@ -95,7 +108,9 @@ func _run() -> void:
 	_expect(old.get_value("r:" + region_key).objects[early.id].foraging.satiety == 11.0, "Later needs changed immutable history.")
 	var output: Array = []
 	var code: int = OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", "res://tests/population_register_test.gd", "--", "--population-restart"], output, true)
-	_expect(code == 0 and str(output).contains("POPULATION_REGISTER_PASSED") and not str(output).contains("ERROR:"), "Fresh process verification failed: " + str(output).right(1800))
+	var restart_ok: bool = code == 0 and str(output).contains("POPULATION_REGISTER_PASSED") and str(output).contains("SPHERICAL_D2_D1_RECOVERY") and not str(output).contains("ERROR:")
+	_expect(restart_ok, "Fresh process verification failed: " + str(output).right(1800))
+	if restart_ok: print("SPHERICAL_D2_D1_RECOVERY_FRESH_PROCESS_PASSED")
 	_migration()
 	_write_failure()
 	await _finish()
@@ -105,6 +120,100 @@ func _bind() -> void:
 	host.descriptor = Surface.descriptor(state.get_current_body_record())
 	root.add_child(host)
 	_expect(host.storage_error.is_empty(), "Host cannot bind: " + host.storage_error)
+
+func _prepare_recovery() -> void:
+	var body: Dictionary = state.get_current_body_record()
+	var campaign: Dictionary = state.campaign.data
+	var surface: RefCounted = SurfaceFactory.create(host.descriptor)
+	var anchor: Dictionary = SurfaceChecks.landing(surface)
+	_expect(not anchor.is_empty(), "Cannot find a dry spherical recovery anchor.")
+	if anchor.is_empty(): return
+	anchor.radius = host.descriptor.radius
+	var catalog: Dictionary = Catalog.create_surface(host.descriptor, anchor)
+	var planner := Planner.new()
+	planner.begin(surface, catalog)
+	while catalog.habitat_status == "pending": planner.step(catalog, 4096, 0)
+	var catalog_error: String = Catalog.validate(catalog, host.descriptor)
+	_expect(catalog.habitat_status == "ready" and catalog_error.is_empty(), "Cannot prepare real spherical recovery habitat: " + catalog_error + " " + str({"descriptor": host.descriptor, "anchor": anchor, "status": catalog.get("habitat_status"), "search": catalog.get("surface_search", {})}))
+	if catalog.habitats.is_empty(): return
+	body.fauna_catalog = catalog
+	var home: Dictionary = Home.create(body.id, campaign.player_species_id, Vector3.ZERO)
+	home.merge({"schema": Home.SCHEMA, "surface_mode": Home.Cube.MODE, "anchor": anchor}, true)
+	for member: Dictionary in home.members: member.position = Home.offset_place(anchor, Home.vector(member.position))
+	body.home_group = home
+	body.tribe = Tribe.create(body.home_group, campaign, {"surface_address": anchor}, _tribe_sites(anchor))
+	body.domesticated_animals = CampaignAnimals.create(campaign, body)
+	host.lifecycle_tick()
+	var habitat: Dictionary = body.fauna_catalog.habitats[0]
+	var old_id: String = Habitat.object_id(habitat)
+	var record: Dictionary = host.storage.record(old_id)
+	_expect(not record.is_empty(), "Production lifecycle did not create the catalog individual.")
+	if record.is_empty(): return
+	var encounter: Dictionary = progression.get_creature_encounter(record.identity, record.role, int(record.individual_seed))
+	encounter.merge({"dead": true, "health_ratio": 0.0, "carcass_food": 0.0, "trust": 37.0}, true)
+	_expect(progression.store_creature_encounter(encounter).ok, "Cannot store the old regional encounter.")
+	var species: Dictionary = Catalog.species_for(body.fauna_catalog, habitat.species_id)
+	var animal: Dictionary = AnimalState.individual(old_id, species.id, body.id,
+		{"id": species.blueprint.design_id, "revision": 0}, record.location)
+	animal.merge({"owner_faction_id": campaign.player_faction_id, "status": "dead", "trust": 100.0, "health": 0.0}, true)
+	body.domesticated_animals.registry.animals[old_id] = animal
+	body.domesticated_animals.sources[old_id] = _source(record, species, "Altes Nutztier")
+	host.lifecycle_tick()
+	_expect(habitat.replacement_at == state.campaign.data.elapsed_seconds + Catalog.REPLACEMENT_SECONDS,
+		"Dead D2 tombstone did not start the production replacement timer.")
+	_expect(CampaignAnimals.validate_body(body, campaign).is_empty(), "Recovery fixture has invalid D2 state: " + CampaignAnimals.validate_body(body, campaign))
+
+func _recovery_after_restart() -> void:
+	var body: Dictionary = state.get_current_body_record()
+	var habitat: Dictionary = body.get("fauna_catalog", {}).get("habitats", [])[0]
+	if habitat.is_empty():
+		_expect(false, "Fresh process lost the spherical recovery habitat.")
+		return
+	var old_id: String = Habitat.object_id(habitat)
+	var old_generation: int = int(habitat.generation)
+	var tombstone: Dictionary = body.domesticated_animals.registry.animals.get(old_id, {}).duplicate(true)
+	var encounter: Dictionary = host.saved_encounter(old_id)
+	_expect(old_generation == 0 and not tombstone.is_empty() and tombstone.status == "dead", "Fresh process lost the dead D2 tombstone.")
+	_expect(encounter.get("dead", false) and encounter.get("trust") == 37.0, "Fresh process lost the old regional encounter.")
+	_expect(float(habitat.replacement_at) == state.campaign.data.elapsed_seconds + Catalog.REPLACEMENT_SECONDS, "Fresh process changed the replacement timer.")
+	state.campaign.data.elapsed_seconds += Catalog.REPLACEMENT_SECONDS
+	host.lifecycle_tick()
+	var new_id: String = Habitat.object_id(habitat)
+	var fresh: Dictionary = host.storage.record(new_id)
+	_expect(int(habitat.generation) == old_generation + 1 and new_id != old_id, "300 simulation seconds did not advance generation and identity.")
+	_expect(body.domesticated_animals.registry.animals.get(old_id, {}) == tombstone, "Recovery changed the old D2 tombstone.")
+	_expect(host.saved_encounter(old_id) == encounter and not host.storage.record(old_id).is_empty(), "Recovery changed or removed the old regional identity.")
+	_expect(not fresh.is_empty() and fresh.id == new_id and not fresh.has("owner_faction_id"), "Replacement is missing or inherited an owner.")
+	if fresh.is_empty(): return
+	var species: Dictionary = Catalog.species_for(body.fauna_catalog, habitat.species_id)
+	var registry: Dictionary = body.domesticated_animals.registry.duplicate(true)
+	registry.animals[new_id] = AnimalState.individual(new_id, species.id, body.id,
+		{"id": species.blueprint.design_id, "revision": 0}, fresh.location)
+	_expect(registry.animals[new_id].status == "wild" and registry.animals[new_id].owner_faction_id.is_empty(), "Replacement did not enter D2 as an unowned wild individual.")
+	var controller := Controller.new()
+	var policy := Policy.new(func(id: String) -> Variant:
+		return species.domestication if id == species.id else {}, {"food": "plant"})
+	_expect(controller.configure(registry, func(proposed: Dictionary, _cost: Dictionary) -> bool:
+		return not proposed.is_empty(), policy.for_species).is_empty(), "Replacement registry did not enter the normal D2 controller.")
+	var context: Dictionary = {"campaign_id": state.campaign.data.id, "body_id": body.id, "phase": 1,
+		"player_species_id": state.campaign.data.player_species_id, "faction_id": state.campaign.data.player_faction_id,
+		"actor_id": body.tribe.members[0].id, "actor_alive": true, "paused": false, "handler_available": true,
+		"actor_position": fresh.location, "home": fresh.location, "capacity": CampaignAnimals.CAPACITY,
+		"stock": {"food": 1}, "line_of_sight": true, "threatened": false}
+	var offer: Dictionary = controller.begin_offer(new_id, "food", context)
+	_expect(offer.ok and controller.record(new_id).get("status") == "taming", "Replacement cannot follow the normal D2 offer path: " + str(offer))
+	print("SPHERICAL_D2_D1_RECOVERY ", JSON.stringify({"old_id": old_id, "new_id": new_id,
+		"generation": habitat.generation, "elapsed": state.campaign.data.elapsed_seconds, "offer": offer}))
+
+func _tribe_sites(anchor: Dictionary) -> Dictionary:
+	return {"wood": Home.offset_place(anchor, Vector3(-5, 0, -4)), "stone": Home.offset_place(anchor, Vector3(5, 0, -4)),
+		"food": Home.offset_place(anchor, Vector3(-5, 0, 4)), "huts": [Home.offset_place(anchor, Vector3(5, 0, 4)), Home.offset_place(anchor, Vector3(8, 0, 0))]}
+
+func _source(record: Dictionary, species: Dictionary, animal_name: String) -> Dictionary:
+	return {"identity": record.identity.duplicate(true), "blueprint": species.blueprint.duplicate(true),
+		"visual_scale": species.visual_scale, "maximum_health": 100.0, "speed": species.domestication.movement_speed,
+		"species_seed": species.species_seed, "individual_seed": record.individual_seed, "role": species.role,
+		"name": animal_name, "fear_until": 0.0, "heading": 0.0, "preview_offset": [0.0, 0.0, 0.0]}
 
 func _id(i: int) -> String: return "arch14:animal:%04d" % i
 
