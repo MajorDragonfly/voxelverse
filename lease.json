@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 80,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-18T15:30:00.000Z",
-  "expires_at": null,
+  "epoch": 81,
+  "owner": "codex-20261219-73a84c9e-livestock",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-19T15:10:00.000Z",
+  "updated_at": "2026-12-19T15:10:00.000Z",
+  "expires_at": "2026-12-19T17:00:00.000Z",
   "renewed_at": "2026-12-17T15:20:31.381Z",
-  "base_tree_sha": "03b032873a640a0fa2110601e34c9e855fa0f5c8"
+  "base_tree_sha": "5b773872783154819225d99736f78005db0ceb8f"
 }

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 715,
+  "revision": 716,
   "paused": false,
-  "intake_since_utc": "2026-12-18T15:08:00.000Z",
+  "intake_since_utc": "2026-12-19T15:08:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "head_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "pr": null,
-      "checkpoint": "M5/M6 EARLY-WORK-RETURN-E2E am integrierten main b82e331e9b418b470d1593958fa2315e2d0ef455 geprüft: der reale Near- und Far-Ablauf setzt automatische Trinkpause, behält order/workplace_id/Teilfortschritt, verbraucht genau eine Wasser-Einheit und kehrt zur selben Quelle zurück. Bestehende Save/Load- und Frischprozessprüfungen decken Bewohnerdetail, Arbeitsplatz und Bedürfniswerte ab; r32_19_resident_model_test zusätzlich 19/19 grün, aber hier mit Godot 4.8 und deshalb kein Ersatz für die vorgeschriebene 4.6.3-Abnahme. Keine Quelländerung nötig. PR #349 ist als b82e331 integriert; main-Push-Dashboard grün, Godot/Desktop/Environment laufen noch.",
+      "checkpoint": "M6-D1-LIVESTOCK-RECOVERY gestartet: main b82e331 unverändert, alle vier main-Push-Pflichtprüfungen erfolgreich, #137 ohne fremde aktive Zuständigkeit für diese Etappe. Aktueller D1/D2/D3-Verlustpfad und kleinster spielbarer Wiederaufbauweg werden geprüft.",
       "blocker": null,
-      "updated_at": "2026-12-18T15:28:00.000Z",
+      "updated_at": "2026-12-19T15:10:00.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
