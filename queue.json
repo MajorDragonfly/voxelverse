@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 720,
+  "revision": 721,
   "paused": false,
   "intake_since_utc": "2026-12-19T15:08:00.000Z",
   "next_task_number": 8,
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "feature/m6-livestock-recovery-20261219",
-      "basis_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
-      "head_sha": "beaa4b34a07682dbd146894fccc91511ed4cd0bc",
-      "pr": 350,
-      "checkpoint": "M6-D1-LIVESTOCK-RECOVERY auf PR #350 / beaa4b3 vollständig als sphärischer Spielstandsablauf belegt: echter Cube-Sphere-Katalog und regionaler Speicher, gültiger toter D2-Eintrag, alter Encounter, Timer über Save und frischen Prozess, exakt 300 Simulationssekunden, Generation 0→1/neue ID, unveränderter Alt-Tombstone sowie erfolgreicher normaler D2-Zähmbeginn offer_started. Fokussierter Godot-4.6.3-Lauf grün. Keine sichtbare Oberfläche geändert. Frische vier Pflichtgates auf exakt beaa4b3 laufen.",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
+      "head_sha": null,
+      "pr": null,
+      "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head.",
       "blocker": null,
-      "updated_at": "2026-12-19T15:53:00.000Z",
+      "updated_at": "2026-12-19T16:30:00.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6 · belastbare frühe Dorfwirtschaft",
-      "stage_goal": "M6-D1-LIVESTOCK-RECOVERY · den nächsten echten Softlock schließen: Verlust einer für Nahrung, Milch, Eier oder Zugkraft nötigen Tierrolle muss durch eine begrenzte, spielbare Bestandserholung behebbar sein, ohne Identitäten oder Besitz zu duplizieren.",
+      "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179890",
@@ -63,7 +63,12 @@
         "https://github.com/MajorDragonfly/voxelverse/pull/350",
         "https://github.com/MajorDragonfly/voxelverse/commit/806de954b19516229d7be200d3097e082fd4405e",
         "https://github.com/MajorDragonfly/voxelverse/commit/b3966e191855f13508028c2b45a47e3cce2366b4",
-        "https://github.com/MajorDragonfly/voxelverse/commit/beaa4b34a07682dbd146894fccc91511ed4cd0bc"
+        "https://github.com/MajorDragonfly/voxelverse/commit/beaa4b34a07682dbd146894fccc91511ed4cd0bc",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305181",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305056",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305049",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305066",
+        "https://github.com/MajorDragonfly/voxelverse/commit/490434e7a3d362ee7ff77bd369338d721498c59f"
       ],
       "stages": [
         {
@@ -2208,6 +2213,23 @@
               "status": "completed"
             }
           ]
+        },
+        {
+          "id": "M6-D1-LIVESTOCK-RECOVERY",
+          "status": "done",
+          "goal": "Ausgestorbene häusliche Tierrollen nach Verlust ohne Identitäts- oder Besitzduplikat wieder besiedeln.",
+          "pr": 350,
+          "head_sha": "beaa4b34a07682dbd146894fccc91511ed4cd0bc",
+          "tree_sha": "195e454a7f4e72710fda50c007b22d1e8590ba1a",
+          "merge_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
+          "validation": "Echter Cube-Sphere-Katalog und regionaler Speicher: gültiger toter D2-Eintrag, alter Encounter, Timer über Save und frischen Prozess, exakt 300 Simulationssekunden, Generation 0→1/neue ID, unveränderter Alt-Tombstone sowie erfolgreicher normaler D2-Zähmbeginn. Vier offizielle Gates grün; main exakt auf Merge verifiziert.",
+          "validation_links": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305181",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305056",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305049",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305066"
+          ],
+          "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
       "next_step": "Zuständigkeit in #137 für M6-D1-LIVESTOCK-RECOVERY gezielt prüfen, aktuellen D1/D2/D3-Bestand und Verlustpfad auf main b82e331 abgleichen und den kleinsten spielbaren Wiederaufbauweg auf eigenem Branch umsetzen. Laufende main-Push-Gates übernehmen, nicht duplizieren.",
@@ -5925,7 +5947,7 @@
         "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
         "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
       },
-      "merge_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
+      "merge_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "current_official_runs": [
         {
           "name": "Project dashboard",
@@ -10471,11 +10493,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "codex-20261219-73a84c9e-livestock",
     "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-19T15:53:00.000Z",
+    "updated_at": "2026-12-19T16:30:00.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10485,19 +10507,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-19T15:53:00.000Z",
+      "at": "2026-12-19T16:30:00.000Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "M6-D1-LIVESTOCK-RECOVERY",
-      "next_step": "Vier frische Pflichtgates und Review-Threads auf beaa4b3 prüfen; nur den exakten grünen Head integrieren und main verifizieren.",
-      "main": "b82e331e9b418b470d1593958fa2315e2d0ef455",
-      "active_pr": 350,
-      "branch": "feature/m6-livestock-recovery-20261219",
-      "head_sha": "beaa4b34a07682dbd146894fccc91511ed4cd0bc",
-      "tree_sha": "195e454a7f4e72710fda50c007b22d1e8590ba1a"
+      "status": "in_progress",
+      "stage": "M6-D4-RIDING-01",
+      "next_step": "Isolierten Kern für Bewohner + eigenes gezähmtes Reittier, gespeicherte Punktreise und sichere Absteigen-/Abbruchregeln fertigstellen; fokussiert prüfen, dann auf aktuellem main veröffentlichen.",
+      "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
+      "active_pr": null,
+      "branch": null,
+      "head_sha": null
     }
   },
-  "updated_at": "2026-12-19T15:53:00.000Z",
+  "updated_at": "2026-12-19T16:30:00.000Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
