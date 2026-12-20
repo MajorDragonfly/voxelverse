@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 81,
-  "owner": "codex-20261219-73a84c9e-livestock",
+  "epoch": 82,
+  "owner": "codex-20261220-8f3c7a2d-riding",
   "task_id": "USER-0007",
-  "acquired_at": "2026-12-19T15:10:00.000Z",
-  "updated_at": "2026-12-19T16:30:00.000Z",
-  "expires_at": "2026-12-19T18:20:00.000Z",
-  "renewed_at": "2026-12-19T16:30:00.000Z",
-  "base_tree_sha": "5b773872783154819225d99736f78005db0ceb8f"
+  "acquired_at": "2026-12-20T15:10:00.633Z",
+  "updated_at": "2026-12-20T15:10:00.633Z",
+  "expires_at": "2026-12-20T17:05:00.633Z",
+  "renewed_at": "2026-12-20T15:10:00.633Z",
+  "base_tree_sha": "724ae67efe764125b9d612163458da9ca799da57"
 }
