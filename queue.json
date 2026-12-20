@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 725,
+  "revision": 726,
   "paused": false,
   "intake_since_utc": "2026-12-20T18:57:11.637Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/creature-wildsignal-20261220",
       "basis_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
-      "head_sha": "d6501529755b2ef40aa204c4580dd56751470ca6",
+      "head_sha": "3e201459cd657c1806193ef48be9367f52b6cfb2",
       "pr": 351,
-      "checkpoint": "PR #351 veröffentlicht. Flakiness als Biss eines Raubtiers am stillstehenden Testspieler reproduziert. Nur der Prüfaufbau hat jetzt zeitweise Schutz. Der vorherige Tree bestand alle sieben gezielten Tests bei der Wiederholung und den Menü- und Kreaturentest der exportierten Daten unter Linux. Finaler Stand noch in Prüfung.",
+      "checkpoint": "PR #351 mit Weitruf-Korrektur veröffentlicht. Kampagnentest vor der Korrektur reproduziert beide Fehler aus Review 4994579791. Danach bestand der neue Test beim selben Abstand und mit erlerntem Talent inkl. Schwarmwechsel, Rückkehr und Küken. Finale Export- und Fachprüfung läuft.",
       "blocker": null,
-      "updated_at": "2026-12-20T19:23:22.505Z",
+      "updated_at": "2026-12-20T19:28:29.027Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -70,7 +70,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305066",
         "https://github.com/MajorDragonfly/voxelverse/commit/490434e7a3d362ee7ff77bd369338d721498c59f",
         "https://github.com/MajorDragonfly/voxelverse/pull/351",
-        "https://github.com/MajorDragonfly/voxelverse/commit/d6501529755b2ef40aa204c4580dd56751470ca6/checks"
+        "https://github.com/MajorDragonfly/voxelverse/commit/d6501529755b2ef40aa204c4580dd56751470ca6/checks",
+        "https://github.com/MajorDragonfly/voxelverse/commit/3e201459cd657c1806193ef48be9367f52b6cfb2/checks"
       ],
       "stages": [
         {
@@ -8265,7 +8266,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "f11a52bf1fcf91289c1a336fbe9ebd943e5a709e",
+      "tree_sha": "4160eeea3046c515d2c56fd424a8e4284d0d9933",
       "main_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "candidate_tree": null,
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/351",
@@ -10466,12 +10467,12 @@
         "base": "490434e7a3d362ee7ff77bd369338d721498c59f",
         "branch": "agent/creature-wildsignal-20261220",
         "stage": "CREATURE-WILDSIGNAL",
-        "head": "d6501529755b2ef40aa204c4580dd56751470ca6",
-        "local_commit": "6db8e826497834f73bd8217decd9d360a4c69ed7",
-        "tree": "f11a52bf1fcf91289c1a336fbe9ebd943e5a709e",
+        "head": "3e201459cd657c1806193ef48be9367f52b6cfb2",
+        "local_commit": "ae83abcde85c747099ccf46ff7867dcb3379ff71",
+        "tree": "4160eeea3046c515d2c56fd424a8e4284d0d9933",
         "pr": 351,
         "acceptance": "Lichtsegler ab dem Start und beim Bestäuben auf der Kugel. Ruf und bisherige Interaktionen bleiben benutzbar.",
-        "result": "PR #351 veröffentlicht. Flakiness als Biss eines Raubtiers am stillstehenden Testspieler reproduziert. Nur der Prüfaufbau hat jetzt zeitweise Schutz. Der vorherige Tree bestand alle sieben gezielten Tests bei der Wiederholung und den Menü- und Kreaturentest der exportierten Daten unter Linux. Finaler Stand noch in Prüfung.",
+        "result": "PR #351 mit Weitruf-Korrektur veröffentlicht. Kampagnentest vor der Korrektur reproduziert beide Fehler aus Review 4994579791. Danach bestand der neue Test beim selben Abstand und mit erlerntem Talent inkl. Schwarmwechsel, Rückkehr und Küken. Finale Export- und Fachprüfung läuft.",
         "checks": "Godot 4.6.3, python3 tools/validate_godot.py --tests wild_paths_test wild_paths_world_test creature_instincts_test creature_walk_test behavior_skill_tree_test skills_localization_test localization_test --skip-main"
       }
     }
@@ -10528,7 +10529,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261220-5830474c-wildsignal",
     "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-20T19:23:22.505Z",
+    "updated_at": "2026-12-20T19:28:29.027Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10538,7 +10539,7 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-20T19:23:22.505Z",
+      "at": "2026-12-20T19:28:29.027Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "CREATURE-WILDSIGNAL",
@@ -10546,10 +10547,10 @@
       "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "active_pr": 351,
       "branch": "agent/creature-wildsignal-20261220",
-      "head_sha": "d6501529755b2ef40aa204c4580dd56751470ca6"
+      "head_sha": "3e201459cd657c1806193ef48be9367f52b6cfb2"
     }
   },
-  "updated_at": "2026-12-20T19:23:22.505Z",
+  "updated_at": "2026-12-20T19:28:29.027Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
