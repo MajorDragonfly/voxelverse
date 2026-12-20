@@ -21,6 +21,11 @@ func _run() -> void:
 		tree.root.size = Vector2i(1280,720)
 		await tree.process_frame
 	actor = tree.current_scene.player
+	# This stationary fixture waits through several real call cooldowns.
+	# Keep roaming predators from killing it mid-assertion. Recovery is
+	# transient and the normal campaign never starts this probe.
+	actor.recovery.stage = "protected"
+	actor.recovery.remaining = 120.0
 	field = actor.get_node_or_null("BehaviorController/WildPath")
 	var book: Node = actor.find_child("PlayerProgression",true,false)
 	paths = tree.root.get_node("ProgressionService").paths
@@ -169,6 +174,7 @@ func _until(condition: Callable, message: String) -> void:
 	_expect(condition.call(),message)
 
 func _finish() -> void:
+	if is_instance_valid(actor): actor.recovery.end_protection()
 	tree.paused = false
 	for failure in failures: push_error(failure)
 	if failures.is_empty(): print("WILD_PATHS_WORLD_PASSED: sphere, book, HUD, lightwings, home flight, pollen circuit, pause, save, three chick calls and reunion.")
