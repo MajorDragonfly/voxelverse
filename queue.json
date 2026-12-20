@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 724,
+  "revision": 725,
   "paused": false,
   "intake_since_utc": "2026-12-20T18:57:11.637Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-wildsignal-20261220",
       "basis_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
-      "head_sha": "a91b151eadb648dd321ae7e8ebd99edc495e957d",
+      "head_sha": "d6501529755b2ef40aa204c4580dd56751470ca6",
       "pr": 351,
-      "checkpoint": "PR #351 veröffentlicht. Die Kugelkampagne mit Ruf, Blüten, Heimflug und Küken lief einmal durch. Ein isolierter Wiederholungstest verweigert den Heimruf nach Pausieren und Speichern, Fehler in Untersuchung.",
+      "checkpoint": "PR #351 veröffentlicht. Flakiness als Biss eines Raubtiers am stillstehenden Testspieler reproduziert. Nur der Prüfaufbau hat jetzt zeitweise Schutz. Der vorherige Tree bestand alle sieben gezielten Tests bei der Wiederholung und den Menü- und Kreaturentest der exportierten Daten unter Linux. Finaler Stand noch in Prüfung.",
       "blocker": null,
-      "updated_at": "2026-12-20T19:18:15.905Z",
+      "updated_at": "2026-12-20T19:23:22.505Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -69,7 +69,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305049",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305066",
         "https://github.com/MajorDragonfly/voxelverse/commit/490434e7a3d362ee7ff77bd369338d721498c59f",
-        "https://github.com/MajorDragonfly/voxelverse/pull/351"
+        "https://github.com/MajorDragonfly/voxelverse/pull/351",
+        "https://github.com/MajorDragonfly/voxelverse/commit/d6501529755b2ef40aa204c4580dd56751470ca6/checks"
       ],
       "stages": [
         {
@@ -2233,7 +2234,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Heimruf stabilisieren, übersetzte Ingame-Sichtprüfung, verifizierter Windows-Export und vier Prüfungen auf dem letzten Stand.",
+      "next_step": "Finale lokale Spiel- und Exportprüfung sichern. Nach Abschluss der vier offiziellen Prüfungen und Prüfung von main und Review-Threads PR #351 mit dem erwarteten Head integrieren. Danach vorherige Übergabe M6-D4-RIDING-01 wieder aufnehmen.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -8264,7 +8265,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "649902fa2ce142027d0ce0bd05615ef01b8305af",
+      "tree_sha": "f11a52bf1fcf91289c1a336fbe9ebd943e5a709e",
       "main_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "candidate_tree": null,
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/351",
@@ -10465,12 +10466,13 @@
         "base": "490434e7a3d362ee7ff77bd369338d721498c59f",
         "branch": "agent/creature-wildsignal-20261220",
         "stage": "CREATURE-WILDSIGNAL",
-        "head": "a91b151eadb648dd321ae7e8ebd99edc495e957d",
-        "local_commit": "9aa83323cca3d85863807c1ee1b900a20b663af2",
-        "tree": "649902fa2ce142027d0ce0bd05615ef01b8305af",
+        "head": "d6501529755b2ef40aa204c4580dd56751470ca6",
+        "local_commit": "6db8e826497834f73bd8217decd9d360a4c69ed7",
+        "tree": "f11a52bf1fcf91289c1a336fbe9ebd943e5a709e",
         "pr": 351,
         "acceptance": "Lichtsegler ab dem Start und beim Bestäuben auf der Kugel. Ruf und bisherige Interaktionen bleiben benutzbar.",
-        "result": "PR #351 veröffentlicht. Die Kugelkampagne mit Ruf, Blüten, Heimflug und Küken lief einmal durch. Ein isolierter Wiederholungstest verweigert den Heimruf nach Pausieren und Speichern, Fehler in Untersuchung."
+        "result": "PR #351 veröffentlicht. Flakiness als Biss eines Raubtiers am stillstehenden Testspieler reproduziert. Nur der Prüfaufbau hat jetzt zeitweise Schutz. Der vorherige Tree bestand alle sieben gezielten Tests bei der Wiederholung und den Menü- und Kreaturentest der exportierten Daten unter Linux. Finaler Stand noch in Prüfung.",
+        "checks": "Godot 4.6.3, python3 tools/validate_godot.py --tests wild_paths_test wild_paths_world_test creature_instincts_test creature_walk_test behavior_skill_tree_test skills_localization_test localization_test --skip-main"
       }
     }
   ],
@@ -10522,11 +10524,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-20261220-5830474c-wildsignal",
     "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-20T19:18:15.905Z",
+    "updated_at": "2026-12-20T19:23:22.505Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10536,18 +10538,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-20T19:18:15.905Z",
+      "at": "2026-12-20T19:23:22.505Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "CREATURE-WILDSIGNAL",
-      "next_step": "Heimruf stabilisieren, übersetzte Ingame-Sichtprüfung, verifizierter Windows-Export und vier Prüfungen auf dem letzten Stand.",
+      "next_step": "Finale lokale Spiel- und Exportprüfung sichern. Nach Abschluss der vier offiziellen Prüfungen und Prüfung von main und Review-Threads PR #351 mit dem erwarteten Head integrieren. Danach vorherige Übergabe M6-D4-RIDING-01 wieder aufnehmen.",
       "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "active_pr": 351,
       "branch": "agent/creature-wildsignal-20261220",
-      "head_sha": "a91b151eadb648dd321ae7e8ebd99edc495e957d"
+      "head_sha": "d6501529755b2ef40aa204c4580dd56751470ca6"
     }
   },
-  "updated_at": "2026-12-20T19:18:15.905Z",
+  "updated_at": "2026-12-20T19:23:22.505Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
