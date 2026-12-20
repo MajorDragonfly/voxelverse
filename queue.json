@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 722,
+  "revision": 723,
   "paused": false,
-  "intake_since_utc": "2026-12-20T15:10:00.633Z",
+  "intake_since_utc": "2026-12-20T18:57:11.637Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": null,
+      "branch": "agent/creature-wildsignal-20261220",
       "basis_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "head_sha": null,
       "pr": null,
-      "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head.",
+      "checkpoint": "Neuer ausdrücklicher Auftrag zur Spielqualität in USER-0007 aufgenommen. M6-D4-RIDING-01 als separate Fortsetzung erhalten. Kein offener Reit-PR, kein veröffentlichter Reit-Branch. Basis #350 mit grünen Push-Prüfungen.",
       "blocker": null,
-      "updated_at": "2026-12-19T16:30:00.000Z",
+      "updated_at": "2026-12-20T18:58:25.725Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6 · belastbare frühe Dorfwirtschaft",
-      "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
+      "stage_goal": "CREATURE-WILDSIGNAL · Die Kreaturenphase durch eigenständige, sichtbare und spielrelevante Wildtierreaktionen verbessern.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179890",
@@ -2232,7 +2232,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Zuständigkeit in #137 für M6-D1-LIVESTOCK-RECOVERY gezielt prüfen, aktuellen D1/D2/D3-Bestand und Verlustpfad auf main b82e331 abgleichen und den kleinsten spielbaren Wiederaufbauweg auf eigenem Branch umsetzen. Laufende main-Push-Gates übernehmen, nicht duplizieren.",
+      "next_step": "Bestehende Wildpfade, Ruf und Landschaft prüfen. Einen direkt erlebbaren Spielmoment in der Kugelkampagne umsetzen und aufnehmen.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -10442,6 +10442,27 @@
         "evidence": "12 Kapitel, 60 Routendefinitionen. Alle 4096 Entscheidungsreihen separat auf 48 verschiedene Etappen, 432 Stationen und 20 Aufgabentypen geprüft. Buch DE/EN 1280×720 und 1920×1080 auch mit großer Schrift verglichen. Probeaufnahme der drei Rufe und abgeschlossene Heimkehr. Win64 ZIP cf39ffc113fb57094fa7ddc82b8daa8cf6a1a33ead5c69ea5e5137a41ececdc9, PCK deaf1df550aae79c8fb5e53fcfdc32457b0d9110f3809ea9f482a1d438f7cc9e, --sphere-creature-smoke im exportierten Paket bestanden.",
         "limits": "Dauer nur Modell mit rund 100 m je Weg, 5 m/s und geschätzten Aufgabenzeiten. Etwa 218 Minuten vor freier Erkundung, Umwegen und Lesepausen. Kein vierstündiger Echtzeittest. Windows-Lauf und FPS auf Referenzgerät offen. Separate Bildvorschau mit vorgegebenen Kapitelständen meldet bei vorzeitigem Abbruch Ressourcenreste, reguläre Buch- und Weltläufe bestanden.",
         "next": "Die vier offiziellen Gates und neue Reviews auf 15720ba4776cea94dff3101898e48e4ccb528938 abnehmen. Nur bei aktuellem main, vier grünen Gates und erledigten Threads PR #349 übernehmen; main danach prüfen. Anschließend den Kreaturen- und Stammespfad an der Wasserversorgung bis zur Arbeitsrückkehr fortsetzen."
+      },
+      "wildsignal": {
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7892577882",
+        "request": "**USER-0007 · Spielqualität der Kreaturenphase im Vergleich mit Sproyt** · 20.12.2026\n\nLars hat [Sproyt](https://sproyt.com/) als Maßstab für die Wirkung des Spiels geschickt und beauftragt, Voxelverse jetzt weiter zu verbessern („Wir müssen das besser machen. Gib Gas“). Bitte im laufenden Spielprojekt umsetzen. Keine bestimmte Funktion oder Reihenfolge vorgegeben.\n\nFür die erste Etappe eine im normalen Spiel direkt wahrnehmbare Verbesserung mit eigener Voxelverse-Gestaltung wählen. Die Wirkung im echten Spiel zeigen, das zugehörige Verhalten prüfen und bestehende Spielstände und laufende Arbeiten erhalten. Übergreifende Qualitätsbeurteilung bleibt beim Spieltest.",
+        "resume_after": {
+          "handoff": {
+            "at": "2026-12-19T16:30:00.000Z",
+            "task_id": "USER-0007",
+            "status": "in_progress",
+            "stage": "M6-D4-RIDING-01",
+            "next_step": "Isolierten Kern für Bewohner + eigenes gezähmtes Reittier, gespeicherte Punktreise und sichere Absteigen-/Abbruchregeln fertigstellen; fokussiert prüfen, dann auf aktuellem main veröffentlichen.",
+            "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
+            "active_pr": null,
+            "branch": null,
+            "head_sha": null
+          },
+          "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
+          "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head."
+        },
+        "base": "490434e7a3d362ee7ff77bd369338d721498c59f",
+        "branch": "agent/creature-wildsignal-20261220"
       }
     }
   ],
@@ -10495,30 +10516,30 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "codex-20261220-8f3c7a2d-riding",
+    "owner": "codex-20261220-5830474c-wildsignal",
     "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-20T15:10:00.633Z",
+    "updated_at": "2026-12-20T18:58:25.725Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-20T15:10:00.633Z",
-      "received": 0,
-      "eligible": 0
+      "started": "2026-12-20T18:57:11.637Z",
+      "received": 1,
+      "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-19T16:30:00.000Z",
+      "at": "2026-12-20T18:58:25.725Z",
       "task_id": "USER-0007",
       "status": "in_progress",
-      "stage": "M6-D4-RIDING-01",
-      "next_step": "Isolierten Kern für Bewohner + eigenes gezähmtes Reittier, gespeicherte Punktreise und sichere Absteigen-/Abbruchregeln fertigstellen; fokussiert prüfen, dann auf aktuellem main veröffentlichen.",
+      "stage": "CREATURE-WILDSIGNAL",
+      "next_step": "Bestehende Wildpfade, Ruf und Landschaft prüfen. Einen direkt erlebbaren Spielmoment in der Kugelkampagne umsetzen und aufnehmen.",
       "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "active_pr": null,
-      "branch": null,
+      "branch": "agent/creature-wildsignal-20261220",
       "head_sha": null
     }
   },
-  "updated_at": "2026-12-20T15:10:00.633Z",
+  "updated_at": "2026-12-20T18:58:25.725Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
