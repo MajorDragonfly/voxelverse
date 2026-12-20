@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 723,
+  "revision": 724,
   "paused": false,
   "intake_since_utc": "2026-12-20T18:57:11.637Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/creature-wildsignal-20261220",
       "basis_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
-      "head_sha": null,
-      "pr": null,
-      "checkpoint": "Neuer ausdrücklicher Auftrag zur Spielqualität in USER-0007 aufgenommen. M6-D4-RIDING-01 als separate Fortsetzung erhalten. Kein offener Reit-PR, kein veröffentlichter Reit-Branch. Basis #350 mit grünen Push-Prüfungen.",
+      "head_sha": "a91b151eadb648dd321ae7e8ebd99edc495e957d",
+      "pr": 351,
+      "checkpoint": "PR #351 veröffentlicht. Die Kugelkampagne mit Ruf, Blüten, Heimflug und Küken lief einmal durch. Ein isolierter Wiederholungstest verweigert den Heimruf nach Pausieren und Speichern, Fehler in Untersuchung.",
       "blocker": null,
-      "updated_at": "2026-12-20T18:58:25.725Z",
+      "updated_at": "2026-12-20T19:18:15.905Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -68,7 +68,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305056",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305049",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50507305066",
-        "https://github.com/MajorDragonfly/voxelverse/commit/490434e7a3d362ee7ff77bd369338d721498c59f"
+        "https://github.com/MajorDragonfly/voxelverse/commit/490434e7a3d362ee7ff77bd369338d721498c59f",
+        "https://github.com/MajorDragonfly/voxelverse/pull/351"
       ],
       "stages": [
         {
@@ -2232,7 +2233,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Bestehende Wildpfade, Ruf und Landschaft prüfen. Einen direkt erlebbaren Spielmoment in der Kugelkampagne umsetzen und aufnehmen.",
+      "next_step": "Heimruf stabilisieren, übersetzte Ingame-Sichtprüfung, verifizierter Windows-Export und vier Prüfungen auf dem letzten Stand.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -8263,10 +8264,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "7caf663f68252bdef229c0d10b44e9c3ec2e3bdb",
+      "tree_sha": "649902fa2ce142027d0ce0bd05615ef01b8305af",
       "main_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
       "candidate_tree": null,
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/349",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/351",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -10462,7 +10463,14 @@
           "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head."
         },
         "base": "490434e7a3d362ee7ff77bd369338d721498c59f",
-        "branch": "agent/creature-wildsignal-20261220"
+        "branch": "agent/creature-wildsignal-20261220",
+        "stage": "CREATURE-WILDSIGNAL",
+        "head": "a91b151eadb648dd321ae7e8ebd99edc495e957d",
+        "local_commit": "9aa83323cca3d85863807c1ee1b900a20b663af2",
+        "tree": "649902fa2ce142027d0ce0bd05615ef01b8305af",
+        "pr": 351,
+        "acceptance": "Lichtsegler ab dem Start und beim Bestäuben auf der Kugel. Ruf und bisherige Interaktionen bleiben benutzbar.",
+        "result": "PR #351 veröffentlicht. Die Kugelkampagne mit Ruf, Blüten, Heimflug und Küken lief einmal durch. Ein isolierter Wiederholungstest verweigert den Heimruf nach Pausieren und Speichern, Fehler in Untersuchung."
       }
     }
   ],
@@ -10518,7 +10526,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261220-5830474c-wildsignal",
     "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-20T18:58:25.725Z",
+    "updated_at": "2026-12-20T19:18:15.905Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10528,18 +10536,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-20T18:58:25.725Z",
+      "at": "2026-12-20T19:18:15.905Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "CREATURE-WILDSIGNAL",
-      "next_step": "Bestehende Wildpfade, Ruf und Landschaft prüfen. Einen direkt erlebbaren Spielmoment in der Kugelkampagne umsetzen und aufnehmen.",
+      "next_step": "Heimruf stabilisieren, übersetzte Ingame-Sichtprüfung, verifizierter Windows-Export und vier Prüfungen auf dem letzten Stand.",
       "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
-      "active_pr": null,
+      "active_pr": 351,
       "branch": "agent/creature-wildsignal-20261220",
-      "head_sha": null
+      "head_sha": "a91b151eadb648dd321ae7e8ebd99edc495e957d"
     }
   },
-  "updated_at": "2026-12-20T18:58:25.725Z",
+  "updated_at": "2026-12-20T19:18:15.905Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
