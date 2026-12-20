@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 726,
+  "revision": 727,
   "paused": false,
   "intake_since_utc": "2026-12-20T18:57:11.637Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "head_sha": "3e201459cd657c1806193ef48be9367f52b6cfb2",
       "pr": 351,
-      "checkpoint": "PR #351 mit Weitruf-Korrektur veröffentlicht. Kampagnentest vor der Korrektur reproduziert beide Fehler aus Review 4994579791. Danach bestand der neue Test beim selben Abstand und mit erlerntem Talent inkl. Schwarmwechsel, Rückkehr und Küken. Finale Export- und Fachprüfung läuft.",
+      "checkpoint": "CREATURE-WILDSIGNAL · PR #351 ist offen auf 3e201459cd657c1806193ef48be9367f52b6cfb2. Weitruf-Korrektur für Review 4994579791 mit Gegenprobe bestanden, Thread erledigt. Godot 4.6.3 unter Linux, sieben gezielte Tests bestanden. 872 Stationslösungen, Kampagnenrunde mit Nah- und Weitruf, Heimflug, Speichern und Kükenrettung. Deutsch und Englisch mit HUD bei 1280×720 und 1920×1080 aus der Windows-PCK geprüft. Export, Entpacken, Wildpfade über --main-pack und beide Release-Prüfungen --input-smoke und --sphere-creature-smoke mit derselben PCK unter Linux bestanden. Native Windows- und Ziel-PC-Abnahme bleiben offen. Project dashboard success, Environment render validation queued, Godot validation queued, Desktop export validation in_progress.",
       "blocker": null,
-      "updated_at": "2026-12-20T19:28:29.027Z",
+      "updated_at": "2026-12-20T19:32:01.465Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -71,7 +71,11 @@
         "https://github.com/MajorDragonfly/voxelverse/commit/490434e7a3d362ee7ff77bd369338d721498c59f",
         "https://github.com/MajorDragonfly/voxelverse/pull/351",
         "https://github.com/MajorDragonfly/voxelverse/commit/d6501529755b2ef40aa204c4580dd56751470ca6/checks",
-        "https://github.com/MajorDragonfly/voxelverse/commit/3e201459cd657c1806193ef48be9367f52b6cfb2/checks"
+        "https://github.com/MajorDragonfly/voxelverse/commit/3e201459cd657c1806193ef48be9367f52b6cfb2/checks",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684720",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684738",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684862",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684745"
       ],
       "stages": [
         {
@@ -2235,7 +2239,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Finale lokale Spiel- und Exportprüfung sichern. Nach Abschluss der vier offiziellen Prüfungen und Prüfung von main und Review-Threads PR #351 mit dem erwarteten Head integrieren. Danach vorherige Übergabe M6-D4-RIDING-01 wieder aufnehmen.",
+      "next_step": "PR #351 am erwarteten Head prüfen. Die vier Pflichtprüfungen, aktuellen main-Stand und ungelöste Review-Threads kontrollieren. Bei Erfolg mit festem Head zusammenführen und Ergebnis verifizieren. Auto-Merge im Repo deaktiviert. Danach M6-D4-RIDING-01 gemäß wildsignal.resume_after fortsetzen.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -5950,35 +5954,35 @@
         "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
         "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
       },
-      "merge_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
+      "merge_sha": null,
       "current_official_runs": [
         {
           "name": "Project dashboard",
-          "id": 50323686187,
+          "id": 50669684720,
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686187"
-        },
-        {
-          "name": "Godot validation",
-          "id": 50323686027,
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686027"
-        },
-        {
-          "name": "Desktop export validation",
-          "id": 50323686214,
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686214"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684720"
         },
         {
           "name": "Environment render validation",
-          "id": 50323686455,
+          "id": 50669684738,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684738"
+        },
+        {
+          "name": "Godot validation",
+          "id": 50669684862,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684862"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 50669684745,
           "status": "in_progress",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50323686455"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50669684745"
         }
       ],
       "ci_failure_history": [
@@ -7622,7 +7626,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-16T20:51:59.090Z",
+      "checks_observed_at": "2026-12-20T19:32:01.465Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8267,7 +8271,7 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "4160eeea3046c515d2c56fd424a8e4284d0d9933",
-      "main_sha": "b82e331e9b418b470d1593958fa2315e2d0ef455",
+      "main_sha": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "candidate_tree": null,
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/351",
       "visual_design": {
@@ -8739,34 +8743,34 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-16T20:51:59.090Z",
-        "head": "1c53f81c7655f2196fa8007810540918f941ef47",
-        "base": "7535460877c3ba5ed2c46386df0ba461f5adef34",
+        "now": "2026-12-20T19:32:01.465Z",
+        "head": "3e201459cd657c1806193ef48be9367f52b6cfb2",
+        "base": "490434e7a3d362ee7ff77bd369338d721498c59f",
         "merged": false,
         "draft": false,
         "gates": [
           [
-            "Environment render validation",
-            49901179890,
-            "queued",
-            null
-          ],
-          [
             "Project dashboard",
-            49901179838,
+            50669684720,
             "completed",
             "success"
           ],
           [
+            "Environment render validation",
+            50669684738,
+            "queued",
+            null
+          ],
+          [
             "Godot validation",
-            49901179845,
+            50669684862,
             "queued",
             null
           ],
           [
             "Desktop export validation",
-            49901179872,
-            "queued",
+            50669684745,
+            "in_progress",
             null
           ]
         ]
@@ -10472,8 +10476,46 @@
         "tree": "4160eeea3046c515d2c56fd424a8e4284d0d9933",
         "pr": 351,
         "acceptance": "Lichtsegler ab dem Start und beim Bestäuben auf der Kugel. Ruf und bisherige Interaktionen bleiben benutzbar.",
-        "result": "PR #351 mit Weitruf-Korrektur veröffentlicht. Kampagnentest vor der Korrektur reproduziert beide Fehler aus Review 4994579791. Danach bestand der neue Test beim selben Abstand und mit erlerntem Talent inkl. Schwarmwechsel, Rückkehr und Küken. Finale Export- und Fachprüfung läuft.",
-        "checks": "Godot 4.6.3, python3 tools/validate_godot.py --tests wild_paths_test wild_paths_world_test creature_instincts_test creature_walk_test behavior_skill_tree_test skills_localization_test localization_test --skip-main"
+        "result": "Godot 4.6.3 unter Linux, sieben gezielte Tests bestanden. 872 Stationslösungen, Kampagnenrunde mit Nah- und Weitruf, Heimflug, Speichern und Kükenrettung. Deutsch und Englisch mit HUD bei 1280×720 und 1920×1080 aus der Windows-PCK geprüft. Export, Entpacken, Wildpfade über --main-pack und beide Release-Prüfungen --input-smoke und --sphere-creature-smoke mit derselben PCK unter Linux bestanden. Native Windows- und Ziel-PC-Abnahme bleiben offen.",
+        "checks": "Godot 4.6.3, python3 tools/validate_godot.py --tests wild_paths_test wild_paths_world_test creature_instincts_test creature_walk_test behavior_skill_tree_test skills_localization_test localization_test --skip-main",
+        "review": "4994579791 · Bei 16 m zur Mitte und 8 m zur Blüte hat der Nahversuch geführt und Weitruf den Lichtsegler eingesammelt. Vor der Korrektur belegte der Test die falsche Wegweisung. Review behoben und geschlossen.",
+        "ci": {
+          "now": "2026-12-20T19:32:01.465Z",
+          "head": "3e201459cd657c1806193ef48be9367f52b6cfb2",
+          "base": "490434e7a3d362ee7ff77bd369338d721498c59f",
+          "merged": false,
+          "draft": false,
+          "gates": [
+            [
+              "Project dashboard",
+              50669684720,
+              "completed",
+              "success"
+            ],
+            [
+              "Environment render validation",
+              50669684738,
+              "queued",
+              null
+            ],
+            [
+              "Godot validation",
+              50669684862,
+              "queued",
+              null
+            ],
+            [
+              "Desktop export validation",
+              50669684745,
+              "in_progress",
+              null
+            ]
+          ]
+        },
+        "build": "Voxelverse-2026-12-20-Lichtsegler-Win64.zip",
+        "zip_sha256": "ac2d87f4fbbae05a35d3c5b7c92f02596ee5717d66aee28a67f277a3b3913f60",
+        "previous_merge": "490434e7a3d362ee7ff77bd369338d721498c59f",
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/351"
       }
     }
   ],
@@ -10527,9 +10569,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261220-5830474c-wildsignal",
-    "last_handoff_at": "2026-12-16T20:51:59.090Z",
-    "updated_at": "2026-12-20T19:28:29.027Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-20T19:32:01.465Z",
+    "updated_at": "2026-12-20T19:32:01.465Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10539,18 +10581,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-20T19:28:29.027Z",
+      "at": "2026-12-20T19:32:01.465Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "CREATURE-WILDSIGNAL",
-      "next_step": "Finale lokale Spiel- und Exportprüfung sichern. Nach Abschluss der vier offiziellen Prüfungen und Prüfung von main und Review-Threads PR #351 mit dem erwarteten Head integrieren. Danach vorherige Übergabe M6-D4-RIDING-01 wieder aufnehmen.",
+      "next_step": "PR #351 am erwarteten Head prüfen. Die vier Pflichtprüfungen, aktuellen main-Stand und ungelöste Review-Threads kontrollieren. Bei Erfolg mit festem Head zusammenführen und Ergebnis verifizieren. Auto-Merge im Repo deaktiviert. Danach M6-D4-RIDING-01 gemäß wildsignal.resume_after fortsetzen.",
       "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "active_pr": 351,
       "branch": "agent/creature-wildsignal-20261220",
       "head_sha": "3e201459cd657c1806193ef48be9367f52b6cfb2"
     }
   },
-  "updated_at": "2026-12-20T19:28:29.027Z",
+  "updated_at": "2026-12-20T19:32:01.465Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",

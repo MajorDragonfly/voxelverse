@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 83,
-  "owner": "codex-20261220-5830474c-wildsignal",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-20T18:58:25.725Z",
-  "updated_at": "2026-12-20T19:28:29.027Z",
-  "expires_at": "2026-12-20T21:18:29.027Z",
-  "renewed_at": "2026-12-20T19:28:29.027Z",
-  "base_tree_sha": "1085eecadbabfc3e7fce789cf31d68f778c4fde5"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-20T19:32:01.465Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-20T19:32:01.465Z",
+  "base_tree_sha": "e4576fc8c2665e797d6405f04d3d988e8689d4f8"
 }
