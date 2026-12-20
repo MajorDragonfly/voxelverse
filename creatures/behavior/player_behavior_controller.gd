@@ -69,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key in [KEY_C, KEY_B, KEY_V, KEY_X] and event.pressed and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
 		if not echo_game.playing():
 			match key:
-				KEY_C: call_animal()
+				KEY_C: call_animal(event.shift_pressed)
 				KEY_B: brace()
 				KEY_X: heavy_bite()
 				KEY_V: sing_to(find_target())
@@ -99,17 +99,22 @@ func _path_bonus(index: int) -> float:
 	if album.data.body.is_empty() or album.data.body != get_node("/root/GameState").active_body_id: return 0.0
 	return 0.04 * album.bonuses[index]
 
-func call_animal() -> bool:
+func call_animal(guide_only := false) -> bool:
 	if not _active() or player.inspection_mode_enabled or _call_left > 0.0: return false
+	if guide_only:
+		if not trail.call_guides():
+			player.show_gameplay_message(trail.call_hint(),1.8)
+			return false
+		_call_left = 6.0
+		_call_voice()
+		return true
 	if trail.call_site():
 		_call_left = 0.8
 		return true
 	var reach: float = 18.0 * (1.0+_path_bonus(0)) * player.get_behavior_multiplier("call_reach")
 	var target: Node3D = player._find_wildlife_target(reach, 105.0, true, player._get_camera_wildlife_target(reach))
 	_call_left = 6.0
-	var voice := preload("res://audio/runtime/creature_voice_profile.gd").from_creature(player)
-	get_node("/root/AudioManager").play_world(StringName("creature_" + str(voice.family) + "_friend"), player.global_position, -0.5, voice.pitch, player.get_instance_id(), 2)
-	_signs.call_at(player, true)
+	_call_voice()
 	var social: Node = target.get_node_or_null("SocialBehavior") if is_instance_valid(target) else null
 	if social != null and social.hear_call(player, reach, 4.0 * player.get_behavior_multiplier("call_hold")):
 		_signs.call_at(target, false)
@@ -119,8 +124,15 @@ func call_animal() -> bool:
 		return true
 	for site in get_tree().get_nodes_in_group(&"resonant_site"):
 		if site.answer(player, self): return true
-	player.show_gameplay_message(Text.text("AW_NO_REPLY"), 1.8)
+	if trail.call_guides(): return true
+	player.show_gameplay_message(trail.call_hint(), 1.8)
 	return false
+
+
+func _call_voice() -> void:
+	var voice := preload("res://audio/runtime/creature_voice_profile.gd").from_creature(player)
+	get_node("/root/AudioManager").play_world(StringName("creature_" + str(voice.family) + "_friend"), player.global_position, -0.5, voice.pitch, player.get_instance_id(), 2)
+	_signs.call_at(player, true)
 
 
 func sing_to(target: Node3D) -> void:

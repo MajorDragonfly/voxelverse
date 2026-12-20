@@ -3,6 +3,7 @@ extends Node
 ## Canonical surface locations outlive the floating origin and the scene.
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Marker = preload("res://world/surface/wild_path_marker.gd")
+const Flock = preload("res://creatures/behavior/lightwing_flock.gd")
 const Trial = preload("res://creatures/behavior/wild_trial.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Keys = preload("res://core/input_preferences.gd")
@@ -30,6 +31,8 @@ var _flight_goal := -1
 var _last_center := Vector3.ZERO
 var _sprint := false
 var _introduced := false
+var flock: Flock
+var _welcomed := false
 
 func _ready() -> void:
 	name = "WildPath"
@@ -51,7 +54,9 @@ func _ready() -> void:
 	if scan != null:
 		scan.scan_completed.connect(func(_identity: String) -> void: animal("E"))
 
-func _clear() -> void:
+func _clear(keep_departure := false) -> void:
+	if not keep_departure or flock == null or flock.flight != Flock.Flight.RELEASE:
+		_dismiss()
 	for node in markers:
 		if is_instance_valid(node): node.queue_free()
 	markers.clear()
@@ -103,14 +108,110 @@ func call_site() -> bool:
 		return true
 	return false
 
+func _dismiss() -> void:
+	if flock == null: return
+	flock.queue_free()
+	flock = null
+
+func _summon(mode: Flock.Flight) -> void:
+	if flock == null:
+		flock = Flock.new()
+		add_child(flock)
+	flock.begin(mode,actor)
+
+# Only after wild animals, resonant sites and trial interactions have declined.
+# Shift+C explicitly asks for a bearing in a crowd.
+func call_guides() -> bool:
+	if not control._active() or state.simulation_delta(1.0)<=0.0 or actor.inspection_mode_enabled \
+			or control.echo_game.playing() or Space.adapter(actor) == null: return false
+	var message := "WP_WINGS_HOME"
+	if paths.data.active:
+		if not _live() or version != paths.revision or paths.data.target.is_empty(): return false
+		if _metres <= _guide_limit(): return _call_pollinator()
+		_summon(Flock.Flight.TRAIL)
+		message = "WP_WINGS_TRAIL"
+	else:
+		var nest := actor.get_parent().get_node_or_null("Nest") as Node3D
+		if nest == null: return false
+		var near := actor.global_position.distance_to(nest.global_position) <= 6.0
+		_summon(Flock.Flight.GREETING if near else Flock.Flight.HOME)
+		if near: message = "WP_WINGS_CALL"
+	_welcomed = true
+	actor.show_gameplay_message(Text.text(message),3.0)
+	return true
+
+func _call_pollinator() -> bool:
+	if trial == null or trial.kind != "P" or trial.stage != "circuit" or positions.size() != 4: return false
+	var up := actor.up_direction
+	# The camera can turn independently of the creature while standing.
+	var forward: Vector3 = (-actor.camera_pivot.global_basis.z).slide(up).normalized()
+	var reach: float = actor.get_behavior_multiplier("call_reach")
+	for i in range(1,4):
+		if trial.visited & (1 << i): continue
+		var offset := (positions[i]-actor.global_position).slide(up)
+		if not Trial.can_reach_bloom(offset,forward,reach): continue
+		if not actor._has_clear_line_of_sight(markers[i],actor.global_position+up*1.1,positions[i]+up*1.8): continue
+		return trial.take_pollen(i,true)
+	return false
+
+func call_hint() -> String:
+	if _live() and version == paths.revision and trial != null and trial.kind == "P" and trial.stage == "circuit":
+		if trial.cursor == 3: return Text.text("WP_CENTER")
+		var reach := roundi(6.0 * actor.get_behavior_multiplier("call_reach"))
+		return Text.format_text("WP_WINGS_REACH",{"reach":reach})
+	return Text.text("AW_NO_REPLY")
+
+func _guide_limit() -> float:
+	# Leave the hidden-track search and the chick calls to their own mechanics.
+	return 26.0 if paths.station() == "D" else 15.0
+
+func _flight_tick(dt: float) -> void:
+	if flock == null and (_welcomed or paths.data.active): return
+	if not control._active() or state.simulation_delta(dt) <= 0.0 or Space.adapter(actor) == null: return
+	if actor.inspection_mode_enabled or control.echo_game.playing(): return
+	if flock == null:
+		if not actor.is_on_floor(): return
+		_welcomed = true
+		var nest := actor.get_parent().get_node_or_null("Nest") as Node3D
+		if nest == null or not paths.data.body.is_empty() or actor.global_position.distance_to(nest.global_position)>6.0: return
+		_summon(Flock.Flight.GREETING)
+		var message := actor.get_node_or_null("HUD/GameplayMessage") as Label
+		if message != null and not message.visible:
+			actor.show_gameplay_message(Text.text("WP_WINGS_CALL"),4.0)
+	match flock.flight:
+		Flock.Flight.POLLEN:
+			return # Driven by the same trial tick as the four flowers.
+		Flock.Flight.RELEASE:
+			if flock.depart(actor,dt): _dismiss()
+		Flock.Flight.TRAIL:
+			if not _live() or version!=paths.revision or paths.data.target.is_empty() or _metres<=_guide_limit():
+				_dismiss()
+			else:
+				flock.guide(actor,Space.resolve(actor,paths.data.target),dt)
+		_:
+			var nest := actor.get_parent().get_node_or_null("Nest") as Node3D
+			if paths.data.active or nest == null:
+				_dismiss()
+				return
+			var welcome := flock.flight == Flock.Flight.GREETING
+			if (welcome and flock.clock>=5.2) or (not welcome and actor.global_position.distance_to(nest.global_position)<4.0):
+				flock.release(actor)
+			else:
+				flock.guide(actor,nest.global_position,dt)
+
 func _sound(high: int) -> void:
 	if markers.is_empty(): return
-	get_node("/root/AudioManager").play_world(&"creature_chirp_friend",markers[0].global_position,-1.0,1.34 if high else 0.76, get_instance_id(),2)
+	var source := markers[0].global_position
+	if trial != null and trial.kind == "P" and trial.cursor > 0:
+		source = markers[trial.pattern[trial.cursor-1]].global_position
+	get_node("/root/AudioManager").play_world(&"creature_chirp_friend",source,-1.0,1.34 if high else 0.76, get_instance_id(),2)
 
 func _advance(expected: int, from_animal := false) -> void:
 	var result: String = paths.complete(expected, from_animal)
 	if result.is_empty(): return
-	_clear()
+	if flock != null and flock.flight == Flock.Flight.POLLEN and not from_animal:
+		flock.release(actor)
+	_clear(true)
 	_delay = 1.15
 	control.stamina = minf(100.0, control.stamina + 18.0)
 	var report := Text.text("WP_ANIMAL" if from_animal else "WP_SITE_DONE")
@@ -123,6 +224,7 @@ func _advance(expected: int, from_animal := false) -> void:
 	get_node("/root/SaveGameService").schedule_autosave(2.4 if paths.data.active else 0.35)
 
 func _physics_process(delta: float) -> void:
+	_flight_tick(delta)
 	if not paths.data.active:
 		if version >= 0: _clear()
 		if _invite > 0 and paths.data.body.is_empty() and control._active() and Space.adapter(actor) != null:
@@ -138,7 +240,7 @@ func _physics_process(delta: float) -> void:
 	_delay = maxf(0, _delay-dt)
 	if _delay > 0 or actor.inspection_mode_enabled or control.echo_game.playing(): return
 	if version != paths.revision:
-		_clear()
+		_clear(true)
 		version = paths.revision
 		trial = Trial.new()
 		trial.setup(paths.station(), paths.serial() + int(state.get_world_seed()), paths.chapter())
@@ -270,10 +372,16 @@ func _add(point: Vector3) -> void:
 func _animate(dt: float) -> void:
 	var goal: int = 0 if trial.seed_loss else trial.goal()
 	var circuit: bool = trial.stage == "circuit"
+	if trial.kind == "P" and positions.size() == 4 and (flock == null or flock.flight != Flock.Flight.TRAIL or _metres <= _guide_limit()):
+		if flock == null or flock.flight != Flock.Flight.POLLEN: _summon(Flock.Flight.POLLEN)
+		flock.pollinate(actor,positions,trial.visited,dt)
 	for i in markers.size():
 		var marker := markers[i]
+		if trial.kind == "P":
+			marker.bloom(dt,trial.clock,trial.visited,circuit)
+			continue
 		marker.visible = trial.kind != "D" or _metres < 4.0 or trial.reveal > 0.0
-		var active: bool = i == goal or (circuit and trial.kind == "P" and i > 0 and not (trial.visited & (1<<i)))
+		var active: bool = i == goal
 		var color: Color = Warm if active else marker.light_color
 		var size := 1.0
 		if trial.kind == "S" or (trial.kind=="N" and circuit):

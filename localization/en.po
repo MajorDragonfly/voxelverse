@@ -10321,7 +10321,7 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_NAME"
 msgstr "Far call"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_DESCRIPTION"
-msgstr "Call animals up to 27 metres away with C."
+msgstr "Press C to call animals from up to 27 metres away and lightwings from 9 metres instead of 6."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_NAME"
 msgstr "Listener"
@@ -10388,6 +10388,18 @@ msgstr "Echo its song"
 
 msgid "AW_LISTEN"
 msgstr "It heard you. Get closer and sing with V."
+
+msgid "WP_WINGS_HOME"
+msgstr "Follow the lightwings back to your nest."
+
+msgid "WP_WINGS_TRAIL"
+msgstr "The lightwings will show you the way to the next stop."
+
+msgid "WP_WINGS_REACH"
+msgstr "Face an open flower. Your call reaches {reach} m."
+
+msgid "WP_WINGS_CALL"
+msgstr "Press Shift + C on your travels to call the lightwings for directions."
 
 msgid "AW_NO_REPLY"
 msgstr "No reply. Face a wild animal when calling."
@@ -10639,7 +10651,7 @@ msgid "WP_NAME_P"
 msgstr "Pollen"
 
 msgid "WP_TASK_P"
-msgstr "Touch the three flowers in any order, then carry the pollen back to the large bloom. A friend can also sniff out berries."
+msgstr "Visit each flower or face it and press C nearby to call its lightwing. Bring all three back to the large bloom."
 
 msgid "WP_NAME_C"
 msgstr "A familiar call"
