@@ -127,7 +127,12 @@ func call_guides() -> bool:
 	var message := "WP_WINGS_HOME"
 	if paths.data.active:
 		if not _live() or version != paths.revision or paths.data.target.is_empty(): return false
-		if _metres <= _guide_limit(): return _call_pollinator()
+		# A petal can be in reach from outside the centre's guide radius.
+		if _call_pollinator():
+			if flock != null and flock.flight == Flock.Flight.TRAIL:
+				_summon(Flock.Flight.POLLEN)
+			return true
+		if _metres <= _guide_limit(): return false
 		_summon(Flock.Flight.TRAIL)
 		message = "WP_WINGS_TRAIL"
 	else:

@@ -3,6 +3,7 @@ extends "res://core/diagnostics/spherical_campaign_probe.gd"
 ## sphere, moving the player by canonical addresses between physics ticks.
 const Flock = preload("res://creatures/behavior/lightwing_flock.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
+const Event = preload("res://core/campaign/game_event.gd")
 var actor: CharacterBody3D
 var field: Node
 var paths: RefCounted
@@ -81,6 +82,9 @@ func _run() -> void:
 			actor.camera_pivot.rotation.y = 0.0
 			# Input changes the trial immediately. Its flight follows in physics.
 			for j in 2: await tree.physics_frame
+		elif i == 1:
+			await _far_call(controller)
+			if not failures.is_empty(): await _finish(); return
 		else:
 			await _place(i)
 		await _until(func() -> bool: return paths.data.step==1 or (field.trial != null and field.trial.cursor>previous), "Flower did not register %d."%i)
@@ -106,6 +110,28 @@ func _run() -> void:
 	if failures.is_empty(): await _home_flight(controller)
 	if failures.is_empty(): await _reunion(origin,book)
 	await _finish()
+
+func _far_call(controller: Node) -> void:
+	# Eight metres beyond the petal is sixteen metres from the centre.
+	# With no talent that asks for guidance. Far call should collect instead.
+	await _until(func() -> bool: return controller._call_left<=0.0, "No second pollen call.")
+	var outwards: Vector3 = (field.positions[1]-field.positions[0]).slide(actor.up_direction).normalized()
+	var address := Space.address(actor,field.positions[1]+outwards*8.0)
+	address.height += 1.4
+	actor.place(address,-outwards)
+	for j in 3: await tree.physics_frame
+	_expect(field._metres>15.0 and field.call_guides() and field.flock.flight==Flock.Flight.TRAIL and field.trial.cursor==1, "Short call did not guide beyond the ring.")
+	var progression := tree.root.get_node("ProgressionService")
+	for i in 2:
+		var event = state.campaign.next_event(Event.Kind.INTERACTION, "wildpath_ally_%d"%i, 0, "befriended")
+		event.encounter_id = "meet_%d"%i
+		event.behavior_context = {"target_relation":"neutral"}
+		_expect(state.record_campaign_event(event), "Missing social event.")
+	for id in ["creature.social.approach","creature.social.farcall"]:
+		_expect(progression.purchase_behavior_node(id).ok, "Could not learn "+id)
+	_expect(controller.call_animal(true) and field.trial.cursor==2, "Far call guided instead of gathering pollen beyond 15 m.")
+	for j in 2: await tree.physics_frame
+	_expect(field.flock.flight==Flock.Flight.POLLEN and field.flock.collected==10, "Guide did not rejoin the flower circuit.")
 
 func _home_flight(controller: Node) -> void:
 	var return_to: Dictionary = actor.location()
