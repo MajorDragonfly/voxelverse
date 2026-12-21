@@ -311,7 +311,15 @@ func _encounter_check(screen: Rect2, map_rect: Rect2, vital_rect: Rect2, languag
 	data.player_harmed = true
 	prompt.present(100.0,data,status,context)
 	_expect(prompt._view.key.is_empty(), "Help offered for self-caused injury")
+	var field := {"tracking":true, "title":"Herde", "hint":"Gehen", "ratio":0.5,
+		"bearing":Vector2.UP, "counter":"7 / 9 m", "color":0}
+	prompt.present(53.0, {}, {}, {"field":field, "windows":{"counter":0.8,"combo":0.4},"effect":"7 s"})
+	box = _physical(prompt)
+	_expect(screen.encloses(box) and not map_rect.intersects(box) and not vital_rect.intersects(box),
+			"Field actions cover map or vitals with both combat meters.")
+	_expect(prompt.compact_tracking() == (screen.size.x < 1000.0), "Narrow guidance did not follow viewport.")
 	prompt.present(99.5)
+	_expect(not prompt.compact_tracking(), "Tutorial area not returned after tracking.")
 	_expect(prompt.visible and prompt._view.trust < 0 and prompt._view.stamina == 99, "Lost recovering stamina")
 	prompt.present(100.0)
 	_expect(not prompt.visible, "Empty field prompt remains")

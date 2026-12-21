@@ -109,11 +109,16 @@ func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, con
 		_view = next
 		_badge.bg_color = _view.tint
 	var last_scale := _scale
-	_fit()
+	if not _fit():
+		hide()
+		return
 	if changed or not is_equal_approx(last_scale, _scale): queue_redraw()
 	show()
 
-func _fit() -> void:
+func compact_tracking() -> bool:
+	return is_visible_in_tree() and not _view.is_empty() and _view.field.get("tracking",false) and Layout.screen_size(self).x < 1000.0
+
+func _fit() -> bool:
 	var screen := Layout.screen_size(self)
 	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
 	if not _view.field.is_empty(): height += 69.0
@@ -138,6 +143,17 @@ func _fit() -> void:
 		if r.position.y >= bottom or r.end.y <= bottom - height * desired: continue
 		if r.end.x < screen.x * 0.5: left = maxf(left, r.end.x + Layout.GAP)
 		elif r.position.x > screen.x * 0.5: right = minf(right, r.position.x - Layout.GAP)
+	# On very small windows, the active trail replaces the general tutorial.
+	# Reserve the map column even while its controls are waiting for layout.
+	if not _view.field.is_empty() and screen.x < 1000.0:
+		right = minf(right, screen.x - Layout.dock_width(self) - Layout.MARGIN - Layout.GAP)
+		if _view.field.get("tracking",false):
+			left = Layout.MARGIN
+			desired = minf(desired, 1.15)
+		else:
+			# A passive invitation must never displace a tutorial or a receipt.
+			if right - left < width * 0.83:
+				return false
 	var span := right - left
 	if span < 204.0:
 		left = Layout.MARGIN
@@ -148,6 +164,7 @@ func _fit() -> void:
 	var box := Vector2(width, height) * _scale
 	var x := clampf((screen.x - box.x) * 0.5, left, maxf(left, right - box.x))
 	Layout.place(self,Rect2(Vector2(roundf(x),roundf(bottom - box.y)),box))
+	return true
 
 func _line(value: String, x: float, y: float, pixels: int, color: Color, width: float, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	var font := get_theme_default_font()

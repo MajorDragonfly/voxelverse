@@ -543,4 +543,4 @@ func panel() -> Dictionary:
 		counter = "%d / %d m"%[floori(metres),PACE] if metres < PACE else Text.text("HF_CTRL")
 	if joined and bonds<3 and counter==Text.text("HF_EXIT") and accent==0: counter = Text.format_text("HF_BOND",{"n":bonds})
 	if _kid_left > 0.0: counter = "%d s"%ceili(_kid_left)
-	return {"title":task,"hint":hint,"bearing":bearing,"ratio":clampf(ratio,0.0,1.0) if ratio>=0.0 else -1.0,"color":accent,"counter":counter}
+	return {"tracking":true,"title":task,"hint":hint,"bearing":bearing,"ratio":clampf(ratio,0.0,1.0) if ratio>=0.0 else -1.0,"color":accent,"counter":counter}
