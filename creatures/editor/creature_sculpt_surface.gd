@@ -8,6 +8,7 @@ const Parts = preload("res://creatures/editor/creature_part_library.gd")
 const Spine = preload("res://creatures/editor/creature_spine_profile.gd")
 const Voxels = preload("res://creatures/editor/creature_voxel_mesh.gd")
 const SkinStyle = preload("res://creatures/editor/creature_skin_style.gd")
+const WildForm = preload("res://creatures/wildlife/species_appearance.gd")
 const BODY_CELL_SIZE: float = 0.035
 const MAX_BODY_AXIS_CELLS: float = 128.0
 
@@ -39,6 +40,7 @@ static func colors(blueprint: Dictionary, use_natural_coat: bool = true) -> Arra
 
 
 static func section(blueprint: Dictionary, t: float) -> Dictionary:
+	blueprint = WildForm.model(blueprint, false)
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * Blueprint.get_body_scale(blueprint)
 	shape.z *= Spine.get_body_length_scale(blueprint)
 	return _section(shape, Blueprint.get_body_scale(blueprint), Spine.sample(blueprint, t), t)
@@ -65,13 +67,16 @@ static func coat_strength(blueprint: Dictionary) -> float:
 
 
 static func capture_skin(blueprint: Dictionary) -> Dictionary:
+	blueprint = WildForm.model(blueprint, false)
 	var palette: Array[Color] = colors(blueprint)
 	var pattern: String = str(Parts.get_part(Blueprint.get_paint_part_id(blueprint)).get("pattern", "plain"))
 	# These depend only on the blueprint, not on each sculpted row/cell.
 	var belly_color: Color = SkinStyle.color(blueprint, "belly_color", palette[0].lightened(0.26))
 	var paint_intensity: float = Blueprint.get_paint_intensity(blueprint)
 	var coat := coat_strength(blueprint)
-	if river_coat(blueprint):
+	if blueprint.has("_wild_coat"):
+		pattern = blueprint._wild_coat
+	elif river_coat(blueprint):
 		pattern = "river"
 		belly_color = Color("ffdfa0")
 	elif coat > 0.0:
@@ -80,7 +85,7 @@ static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	var scale: float = Blueprint.get_body_scale(blueprint)
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * scale
 	var length: float = shape.z * Spine.get_body_length_scale(blueprint)
-	return {"palette": palette, "pattern": pattern, "belly_color": belly_color, "paint_intensity": paint_intensity,
+	return {"palette": palette, "pattern": pattern, "coat_variant": blueprint.get("_wild_variant", 0), "belly_color": belly_color, "paint_intensity": paint_intensity,
 		"shape": shape, "length": length, "scale": scale, "segments": Spine.get_segments(blueprint).duplicate(true)}
 
 
@@ -171,6 +176,7 @@ static func skin_data(input: Dictionary) -> Dictionary:
 	var length: float = input.length
 	var scale: float = input.scale
 	var segments: Array = input.segments
+	var coat_variant: int = input.get("coat_variant", 0)
 	var width: float = 0.0
 	var bottom: float = INF
 	var top: float = -INF
@@ -231,6 +237,8 @@ static func skin_data(input: Dictionary) -> Dictionary:
 			var color: Color = row_color
 			var side := absf((float(x) + 0.5) * step / radius.x)
 			match pattern:
+				"grazer", "predator", "forager", "scavenger", "climber", "swimmer":
+					color = WildForm.pigment(pattern, coat_variant, t, radial_y, side, palette[0], palette[1], belly_color)
 				"river":
 					color = row_color.lerp(_river(t, radial_y, side, palette[0], palette[1], belly_color), paint_intensity)
 				"mantle":

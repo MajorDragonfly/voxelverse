@@ -33,6 +33,8 @@ var _articulation := PartArticulation.new()
 var batch_runtime_boxes: bool = true
 var build_part_pickers: bool = true
 var _pending_boxes: Dictionary = {}
+var _render_design: Dictionary = {}
+var juvenile: bool = false
 static var _shared_box: BoxMesh
 static var _shared_box_material: StandardMaterial3D
 # A species can have several individuals and can re-enter the streamed area.
@@ -67,6 +69,14 @@ func rebuild() -> void:
 	_articulation.unbind()
 	_motion.unbind()
 	_pending_boxes.clear()
+	_render_design = SculptSurface.WildForm.model(blueprint) if sculpted_surface else blueprint
+	if juvenile and _render_design.has("_wild_coat"):
+		# Change root scales only. Retain the shared skin and prepared meshes.
+		for part: Dictionary in _render_design.parts:
+			match part.category:
+				"horns": part.scale *= 0.24
+				"ears": part.scale *= 1.14
+				"eyes": part.scale *= 1.09
 	super.rebuild()
 	for parent: Node3D in _pending_boxes:
 		var boxes: Array = _pending_boxes[parent]
@@ -117,7 +127,7 @@ func _rebuild_body_sockets() -> void:
 	var skin: MeshInstance3D = get_node_or_null("BodyV4/SculptedSkin")
 	if skin == null:
 		return
-	var resolved: Dictionary = BodyContract.resolve(blueprint, skin.mesh)
+	var resolved: Dictionary = BodyContract.resolve(_render_design, skin.mesh)
 	body_attachment_errors.assign(resolved["errors"])
 	var mounts := Node3D.new()
 	mounts.name = "BodyAttachments"
@@ -216,7 +226,7 @@ func _create_body() -> void:
 	var skin := MeshInstance3D.new()
 	skin.name = "SculptedSkin"
 	skin.mesh = _body_mesh()
-	skin.material_override = SculptSurface.material(Color.WHITE, true, blueprint)
+	skin.material_override = SculptSurface.material(Color.WHITE, true, _render_design)
 	root.add_child(skin)
 	if show_center_axis:
 		_create_center_axis(root)
@@ -252,9 +262,9 @@ func _create_all_parts() -> void:
 	if not sculpted_surface:
 		super._create_all_parts()
 		return
-	Anatomy.ensure_anchors(blueprint, true)
-	Anatomy.rebind_all_parts(blueprint)
-	var parts: Array = blueprint.get("parts", [])
+	Anatomy.ensure_anchors(_render_design, true)
+	Anatomy.rebind_all_parts(_render_design)
+	var parts: Array = _render_design.get("parts", [])
 	for index in range(parts.size()):
 		if parts[index] is Dictionary:
 			# Anchor positions already include spine width, height and length.
@@ -297,7 +307,7 @@ func _create_single_part_side(placement: Dictionary, definition: Dictionary, cat
 	root.set_meta("creature_part_id", str(definition["id"]))
 	root.set_meta("creature_part_uid", str(placement.get("uid", "")))
 	add_child(root)
-	PartGeometry.build(root, definition, placement, blueprint, true)
+	PartGeometry.build(root, definition, placement, _render_design, true)
 	if selected:
 		var target: Node3D = root
 		if editing_terminal and root.has_meta("sculpt_limb_rig"):

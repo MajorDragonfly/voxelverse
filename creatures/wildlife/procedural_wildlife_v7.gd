@@ -148,6 +148,7 @@ func _build_species() -> void:
 	# species before entering the tree so it does not first construct and then
 	# discard a full default body in the same spawn frame.
 	_preview.blueprint = blueprint
+	_preview.juvenile = wild_rank == "young"
 	# The animal has its own gameplay capsule. Only editors pick individual parts.
 	_preview.build_part_pickers = false
 	_visual_root.add_child(_preview)

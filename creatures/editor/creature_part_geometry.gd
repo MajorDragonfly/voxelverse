@@ -26,6 +26,7 @@ class PrimitivePlan extends Node3D:
 
 static func missing_primitives(blueprint: Dictionary) -> Dictionary:
 	var plan := PrimitivePlan.new()
+	blueprint = Surface.WildForm.model(blueprint)
 	for part: Dictionary in blueprint.get("parts", []):
 		var definition := Surface.Parts.get_part(str(part.get("part_id", "")))
 		build(plan, definition, part, blueprint, true)
@@ -130,6 +131,9 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 				_cone(root, "UpperBeak", Vector3(0, 0.03, 0.04), Vector3(0, 0.0, -0.48), 0.43, horn)
 				_cone(root, "LowerBeak", Vector3(0, -0.095, 0.02), Vector3(0, -0.075, -0.39), 0.32, horn.darkened(0.16))
 			else:
+				if id in ["mouth_grazer", "mouth_filter_snout"] and blueprint.has("_wild_coat"):
+					_muzzle(root, id, skin, accent, blueprint)
+					return
 				var long_snout: bool = id == "mouth_filter_snout"
 				var predator: bool = id == "mouth_predator_jaws"
 				var length: float = 0.68 if long_snout else 0.38
@@ -211,12 +215,30 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 					_bone(root, "FeatherStem%d" % index, position - Vector3.UP * 0.23, position + Vector3.UP * 0.22, 0.024, horn, false)
 
 
+static func _muzzle(root: Node3D, id: String, skin: Color, accent: Color, design: Dictionary) -> void:
+	var cream := SkinStyle.color(design, "belly_color", skin.lightened(0.34))
+	var length := 0.65 if id == "mouth_filter_snout" else 0.42
+	var width := 0.34 if id == "mouth_filter_snout" else 0.54
+	var nose := accent.lerp(Color("181623"), 0.66)
+	_piece(root, "Muzzle", Vector3(0, 0.015, -0.11), Vector3(width, 0.32, 0.43), skin, true)
+	_piece(root, "Bridge", Vector3(0, 0.019, -length * 0.54), Vector3(width * 0.84, 0.24, length), skin.lerp(cream, 0.61), true)
+	_piece(root, "Nose", Vector3(0, 0.04, -length * 0.94), Vector3(width * 0.64, 0.155, 0.145), nose)
+	_piece(root, "MouthLine", Vector3(0, -0.083, -length * 0.65), Vector3(width * 0.67, 0.036, length * 0.60), nose)
+	_piece(root, "LowerJaw", Vector3(0, -0.128, -length * 0.43), Vector3(width * 0.75, 0.13, length * 0.94), cream, true)
+
+
 static func _eye(root: Node3D, position: Vector3, size: Vector3, blueprint: Dictionary, prefix: String, palette: Array[Color], natural: bool) -> void:
-	var iris: Color = SkinStyle.color(blueprint, "eye_color", Color("e68d27") if natural else palette[1].lightened(0.15))
-	_piece(root, prefix + "Sclera", position, size, Color("f4eedf"))
-	_piece(root, prefix + "Iris", position + Vector3(0, 0, -size.z * 0.43), size * Vector3(0.67, 0.71, 0.27), iris)
-	_piece(root, prefix + "Pupil", position + Vector3(0, 0, -size.z * 0.54), size * Vector3(0.43, 0.53, 0.14), Color("141729"))
-	_piece(root, prefix + "Glint", position + Vector3(-size.x * 0.105, size.y * 0.15, -size.z * 0.63), size * 0.175, Color.WHITE)
+	# A dark limbus, recessed iris and one small catchlight stay legible in
+	# profile. Preserve all four moving nodes for the existing eyelid solver.
+	var iris := SkinStyle.color(blueprint, "eye_color", Color("edab4f"))
+	var rim := palette[1].lerp(Color("16121d"), 0.79)
+	size *= Vector3(0.82, 0.65, 0.58)
+	_piece(root, prefix + "Sclera", position, size, rim)
+	_piece(root, prefix + "Iris", position + Vector3(0, 0, -size.z * 0.405), size * Vector3(0.66, 0.72, 0.28), iris)
+	_piece(root, prefix + "Pupil", position + Vector3(0, 0, -size.z * 0.52), size * Vector3(0.37, 0.56, 0.15), Color("101422"))
+	_piece(root, prefix + "Glint", position + Vector3(-size.x * 0.11, size.y * 0.14, -size.z * 0.612), size * Vector3(0.107, 0.13, 0.09), Color("fffbdf"))
+	if prefix == "Eye":
+		_piece(root, "Brow", position + Vector3(0, size.y * 0.48, size.z * 0.14), size * Vector3(1.28, 0.37, 1.03), palette[0].lerp(palette[1], 0.40), true)
 	if root is PrimitivePlan: return
 	var lining := palette[0].darkened(0.22).lerp(palette[1], 1.0 if natural else Surface.coat_strength(blueprint))
 	preload("res://creatures/runtime/creature_eye_expression.gd").prepare(root, prefix, lining, blueprint)
@@ -233,7 +255,10 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	var default_end: String = Revisions.default_terminal(id, str(placement["category"]))
 	var end_id: String = str(placement.get("end_part_id", ""))
 	var resolved: Dictionary = Revisions.resolve(default_end if end_id.is_empty() else end_id, placement, "end_")
+	var muscle := blueprint.has("_wild_coat") or Surface.coat_strength(blueprint) > 0.0
+	var volume := Vector3(width * 1.43, length * 0.55 + width, width * 1.73)
 	if root is PrimitivePlan:
+		if muscle: root.collect(volume)
 		var middle: Vector3 = layout["knee"]
 		root.collect(Vector3(width, middle.length() + width, width), "capsule")
 		root.collect(Vector3(width * 0.82, ankle.distance_to(middle) + width * 0.82, width * 0.82), "capsule")
@@ -250,7 +275,12 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	var upper: MeshInstance3D = Surface.bone(root, "UpperLimb", Vector3.ZERO, knee.position, width, skin)
 	var lower: MeshInstance3D = Surface.bone(knee, "LowerLimb", Vector3.ZERO, ankle - knee.position, width * 0.82, skin.darkened(0.05))
 	upper.material_override = Surface.material(skin, true, blueprint)
+	if muscle:
+		# Follow the upper segment when the shared knee solver bends the leg.
+		var haunch := Surface.ellipsoid(upper, "Haunch", Vector3.DOWN * knee.position.length() * 0.24, volume, skin)
+		haunch.material_override = upper.material_override
 	var socks := Blueprint.get_paint_intensity(blueprint) if natural else Surface.coat_strength(blueprint)
+	if blueprint.has("_wild_coat"): socks = 0.84
 	var boot := skin.darkened(0.05).lerp(palette[1], socks)
 	lower.material_override = Surface.material(boot, true, blueprint)
 	var joint: MeshInstance3D = Surface.ellipsoid(root, "Joint", knee.position, Vector3.ONE * width * 1.16, skin)
@@ -265,7 +295,10 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 	if not resolved.is_empty():
 		socket.set_meta("geometry_id", resolved.geometry_id)
 		socket.set_meta("geometry_revision", resolved.geometry_revision)
-		_terminal(socket, resolved.geometry_id, boot if socks > 0.0 else skin, SkinStyle.color(blueprint, "horn_color", Color("d7cba9")), resolved.geometry_revision)
+		var claw := SkinStyle.color(blueprint, "horn_color", Color("d7cba9"))
+		if blueprint.has("_wild_coat") and resolved.geometry_id == "feet_hooves":
+			claw = boot.darkened(0.32)
+		_terminal(socket, resolved.geometry_id, boot if socks > 0.0 else skin, claw, resolved.geometry_revision)
 	var rotation: Vector3 = Blueprint._as_vector3(placement.get("end_rotation", Vector3.ZERO)) * Vector3(1, float(root.get_meta("creature_part_side", 1.0)), float(root.get_meta("creature_part_side", 1.0)))
 	Rig.configure(root, upper, lower, knee, joint, socket, width, rotation * PI / 180.0)
 	root.set_meta("joint_reference_length", layout["reference_length"])
