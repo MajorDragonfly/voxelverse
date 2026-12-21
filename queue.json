@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 740,
+  "revision": 741,
   "paused": false,
   "intake_since_utc": "2026-12-21T15:28:00.568Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-herdenspiel-20261221",
       "basis_sha": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
-      "head_sha": "3ff2bef3a5131efd4883906921ca2b8dc8476796",
+      "head_sha": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac",
       "pr": 355,
-      "checkpoint": "CREATURE-HERDENSPIEL in #355. Weicherer Schritt, Umkehren und Abbremsen, wechselseitige Fellpflege, Schnauzenkontakt und Spiel mit Schutzreaktion. #353 integriert. #354 jetzt gegen main. Gezielte Tests und Export laufen.",
+      "checkpoint": "CREATURE-HERDENSPIEL in #355. Weicher Fußwechsel mit Abrollen und Kniebeuge sowie verbesserter Spieler-Richtungswechsel. Gemeinsamer Schnauzenkontakt und Fellpflege, zeitversetzte Spielsprünge, Drohgebärde und Schutz der Jungtiere. 19 gezielte Godot-Tests und Quellprüfungen erfolgreich, davon 41 Einzelprüfungen zum Schritt und Spiel, 60 Interaktionsprüfungen und 27 zum Herdenverhalten. Fehlender Rollwinkel beim ersten Bodenkontakt korrigiert, Creature seat fit grün. Windows-ZIP geprüft, identische PCK mit Editortest und Linux-Release getestet. #353 integriert. #354 jetzt gegen main. Bei der letzten Sichtung keine offenen Review-Threads.",
       "blocker": null,
-      "updated_at": "2026-12-21T15:45:35.465Z",
+      "updated_at": "2026-12-21T15:51:33.413Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -99,7 +99,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553646",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553683",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553676",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553637"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553637",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156360",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156429",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156583",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156411"
       ],
       "stages": [
         {
@@ -2263,7 +2267,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Prüfung der 15 Testläufe, Aufnahme und Windows-Paket abschließen. #354 und danach #355 gegen den jeweiligen Integrationsstand nach vier grünen Prüfungen und Review verifizieren.",
+      "next_step": "Erst #354 am aktuellen Stand nach vier grünen Pflichtprüfungen und Review integrieren. Dann #355 auf main ausrichten und die Prüfung am aktuellen Integrationsstand verifizieren. Fehler am selben Branch beheben. Erst nach allen vier Pflichtprüfungen und Review integrieren. Danach M6-D4-RIDING-01 fortsetzen.",
       "stage_test_case": "Spielerfigur seitlich bewegen, wenden und bremsen. Bei Wildtieren Abheben, Kniebeuge und Aufsetzen prüfen. Ein vertrautes Paar, spielende Jungtiere und die Reaktion eines Erwachsenen auf einen Jäger beobachten.",
       "stage_testcase": "Spielerfigur seitlich bewegen, wenden und bremsen. Bei Wildtieren Abheben, Kniebeuge und Aufsetzen prüfen. Ein vertrautes Paar, spielende Jungtiere und die Reaktion eines Erwachsenen auf einen Jäger beobachten.",
       "common_integration": {
@@ -5955,32 +5959,32 @@
       "merge_sha": null,
       "current_official_runs": [
         {
-          "id": 50837553646,
+          "id": 50838156360,
+          "name": "Project dashboard",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156360"
+        },
+        {
+          "id": 50838156429,
           "name": "Desktop export validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553646"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156429"
         },
         {
-          "id": 50837553683,
+          "id": 50838156583,
           "name": "Environment render validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553683"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156583"
         },
         {
-          "id": 50837553676,
-          "name": "Project dashboard",
+          "id": 50838156411,
+          "name": "Godot validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553676"
-        },
-        {
-          "id": 50837553637,
-          "name": "Godot validation",
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553637"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156411"
         }
       ],
       "ci_failure_history": [
@@ -6041,16 +6045,16 @@
       "test_case": "Spielerfigur seitlich bewegen, wenden und bremsen. Bei Wildtieren Abheben, Kniebeuge und Aufsetzen prüfen. Ein vertrautes Paar, spielende Jungtiere und die Reaktion eines Erwachsenen auf einen Jäger beobachten.",
       "local_validation": {
         "engine": "Godot 4.6.3.stable.official.7d41c59c4",
-        "head": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
-        "tree": "b70b4f314923415f1b663443ff74db0561a20ea6",
-        "local": "e6f37c48794424361ad886c9b4b67a74ae3022c2",
-        "command": "python3 tools/validate_godot.py --tests wildlife_posture_test creature_animation_continuity_test creature_eye_expression_test creature_part_articulation_test creature_expression_test wildlife_spawn_budget_test herd_route_test wildlife_drinking_test wildlife_foraging_test wildlife_hunting_test herd_behavior_test --skip-import --skip-main --output ../motionverified",
+        "head": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac",
+        "tree": "b143a5db4a9664809e3d4ba39284aff055564dd1",
+        "local": "d016fd9c4e49225ce67acc89fa1960f13a43bd5a",
+        "command": "python3 tools/validate_godot.py --tests creature_parts_studio_test creature_animation_continuity_test wildlife_stride_test creature_animal_feet_test creature_foot_provider_test creature_joint_studio_test creature_body_fit_test creature_seat_fit_test creature_body_contract_test runtime_geometry_batch_test --skip-import --skip-main --output ../legproof\npython3 tools/validate_godot.py --tests wildlife_interactions_test herd_behavior_test wildlife_posture_test wildlife_spawn_budget_test creature_part_articulation_test --skip-import --skip-main --output ../pairproof\npython3 tools/validate_godot.py --tests wildlife_social_play_test wildlife_reunion_test wildlife_hunting_test herd_route_test --skip-import --skip-main --output ../herdproof",
         "passed": true,
-        "details": "CREATURE-TIERBEWEGUNG in #354 auf #353. Wildtiere verlagern beim Gehen ihr Gewicht, halten die belasteten Füße fest, schauen bei der Wache vor der Halsdrehung zur Seite und atmen im Schlaf. Beugen und Aufrichten zum Schlucken und Kauen folgen den tatsächlichen Trink- und Fresszeiten. Elf gezielte Godot-Tests und beide Quellprüfungen erfolgreich, davon 55 Einzelprüfungen zur Haltung mit zwei, vier und sechs Beinen und Wasserlinie bei 18/30/60 Hz. Windows-ZIP geprüft, identische PCK im Linux-Release getestet. Spielaufnahmen mit geführter Kamera, vorbereiteter Ausgangslage und Spielklängen erstellt. Keine offenen Review-Threads bei der Sichtung. Pflichtprüfungen laufen.",
-        "proof": "https://github.com/MajorDragonfly/voxelverse/pull/354",
-        "package": "Voxelverse-2026-12-21-Tierbewegung-Win64.zip",
-        "sha256": "389b21a236ef5a5848cf280ff61ce0e36ef126496dc5ec368aa6c103a227e4dc",
-        "limitations": "Bewegungen der Wildtiere in der Welt. Wasserberührung bei steilen Ufern und extremen Körperformen begrenzt. Visuelle Probe auf Linux Mesa Compatibility. Windows- und Forward+-Spielprobe auf Ziel-PC sowie volle CI stehen aus."
+        "details": "CREATURE-HERDENSPIEL in #355. Weicher Fußwechsel mit Abrollen und Kniebeuge sowie verbesserter Spieler-Richtungswechsel. Gemeinsamer Schnauzenkontakt und Fellpflege, zeitversetzte Spielsprünge, Drohgebärde und Schutz der Jungtiere. 19 gezielte Godot-Tests und Quellprüfungen erfolgreich, davon 41 Einzelprüfungen zum Schritt und Spiel, 60 Interaktionsprüfungen und 27 zum Herdenverhalten. Fehlender Rollwinkel beim ersten Bodenkontakt korrigiert, Creature seat fit grün. Windows-ZIP geprüft, identische PCK mit Editortest und Linux-Release getestet. #353 integriert. #354 jetzt gegen main. Bei der letzten Sichtung keine offenen Review-Threads.",
+        "proof": "https://github.com/MajorDragonfly/voxelverse/pull/355",
+        "package": "Voxelverse-2026-12-21-Herdenspiel-Win64.zip",
+        "sha256": "942d10122c9614e89065ac796c81764b5382f36e9c22be958c4510a4473650d5",
+        "limitations": "Spielszenen in der Kugelwelt bei 1280 × 720 unter Mesa Compatibility. Kontaktweite bei steilen Hängen und extremen Körperformen begrenzt. Keine Windows- oder Forward+-Spielprobe auf Ziel-PC. Übrige CI steht aus."
       },
       "review_fixes": [
         {
@@ -7638,7 +7642,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-21T15:45:35.465Z",
+      "checks_observed_at": "2026-12-21T15:51:33.413Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8282,7 +8286,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "cd625d282b03b36525b6550348fd9481adf5e5df",
+      "tree_sha": "b143a5db4a9664809e3d4ba39284aff055564dd1",
       "main_sha": "090211ec7863b46584e4cb798bcd24d3cebd59a9",
       "candidate_tree": null,
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/355",
@@ -8755,34 +8759,34 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-21T15:45:35.465Z",
-        "head": "3ff2bef3a5131efd4883906921ca2b8dc8476796",
+        "now": "2026-12-21T15:51:33.413Z",
+        "head": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac",
         "base": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
         "merged": false,
         "draft": false,
         "gates": [
           [
+            "Project dashboard",
+            50838156360,
+            "completed",
+            "success"
+          ],
+          [
             "Desktop export validation",
-            50837553646,
+            50838156429,
             "queued",
             null
           ],
           [
             "Environment render validation",
-            50837553683,
-            "queued",
-            null
-          ],
-          [
-            "Project dashboard",
-            50837553676,
+            50838156583,
             "queued",
             null
           ],
           [
             "Godot validation",
-            50837553637,
-            "in_progress",
+            50838156411,
+            "queued",
             null
           ]
         ]
@@ -10762,13 +10766,6 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076350"
           },
           {
-            "id": 50832076418,
-            "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076418"
-          },
-          {
             "id": 50832076382,
             "name": "Godot validation",
             "status": "in_progress",
@@ -10781,6 +10778,13 @@
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076353"
+          },
+          {
+            "id": 50832076418,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076418"
           }
         ],
         "checkpoint": "CREATURE-TIERBEWEGUNG in #354 auf #353. Wildtiere verlagern beim Gehen ihr Gewicht, halten die belasteten Füße fest, schauen bei der Wache vor der Halsdrehung zur Seite und atmen im Schlaf. Beugen und Aufrichten zum Schlucken und Kauen folgen den tatsächlichen Trink- und Fresszeiten. Elf gezielte Godot-Tests und beide Quellprüfungen erfolgreich, davon 55 Einzelprüfungen zur Haltung mit zwei, vier und sechs Beinen und Wasserlinie bei 18/30/60 Hz. Windows-ZIP geprüft, identische PCK im Linux-Release getestet. Spielaufnahmen mit geführter Kamera, vorbereiteter Ausgangslage und Spielklängen erstellt. Keine offenen Review-Threads bei der Sichtung. Pflichtprüfungen laufen.",
@@ -10813,45 +10817,60 @@
           353,
           354
         ],
-        "status": "in_progress",
+        "status": "waiting_ci",
         "pr": 355,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/355",
-        "head_sha": "3ff2bef3a5131efd4883906921ca2b8dc8476796",
-        "local_commit": "5076e51ba1532da00fa6ab9e4a1475896b754f56",
-        "tree_sha": "cd625d282b03b36525b6550348fd9481adf5e5df",
+        "head_sha": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac",
+        "local_commit": "d016fd9c4e49225ce67acc89fa1960f13a43bd5a",
+        "tree_sha": "b143a5db4a9664809e3d4ba39284aff055564dd1",
         "checks": [
           {
-            "id": 50837553646,
+            "id": 50838156360,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156360"
+          },
+          {
+            "id": 50838156429,
             "name": "Desktop export validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553646"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156429"
           },
           {
-            "id": 50837553683,
+            "id": 50838156583,
             "name": "Environment render validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553683"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156583"
           },
           {
-            "id": 50837553676,
-            "name": "Project dashboard",
+            "id": 50838156411,
+            "name": "Godot validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553676"
-          },
-          {
-            "id": 50837553637,
-            "name": "Godot validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50837553637"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156411"
           }
         ],
-        "checkpoint": "CREATURE-HERDENSPIEL in #355. Weicherer Schritt, Umkehren und Abbremsen, wechselseitige Fellpflege, Schnauzenkontakt und Spiel mit Schutzreaktion. #353 integriert. #354 jetzt gegen main. Gezielte Tests und Export laufen.",
-        "next_step": "Prüfung der 15 Testläufe, Aufnahme und Windows-Paket abschließen. #354 und danach #355 gegen den jeweiligen Integrationsstand nach vier grünen Prüfungen und Review verifizieren.",
-        "validation_command": "python3 tools/validate_godot.py --tests wildlife_stride_test creature_animation_continuity_test wildlife_interactions_test herd_behavior_test wildlife_posture_test wildlife_social_play_test wildlife_reunion_test creature_part_articulation_test creature_body_fit_test creature_animal_feet_test creature_foot_provider_test creature_joint_studio_test wildlife_spawn_budget_test wildlife_hunting_test herd_route_test --skip-import --skip-main --output ../socialverified"
+        "checkpoint": "CREATURE-HERDENSPIEL in #355. Weicher Fußwechsel mit Abrollen und Kniebeuge sowie verbesserter Spieler-Richtungswechsel. Gemeinsamer Schnauzenkontakt und Fellpflege, zeitversetzte Spielsprünge, Drohgebärde und Schutz der Jungtiere. 19 gezielte Godot-Tests und Quellprüfungen erfolgreich, davon 41 Einzelprüfungen zum Schritt und Spiel, 60 Interaktionsprüfungen und 27 zum Herdenverhalten. Fehlender Rollwinkel beim ersten Bodenkontakt korrigiert, Creature seat fit grün. Windows-ZIP geprüft, identische PCK mit Editortest und Linux-Release getestet. #353 integriert. #354 jetzt gegen main. Bei der letzten Sichtung keine offenen Review-Threads.",
+        "next_step": "Erst #354 am aktuellen Stand nach vier grünen Pflichtprüfungen und Review integrieren. Dann #355 auf main ausrichten und die Prüfung am aktuellen Integrationsstand verifizieren. Fehler am selben Branch beheben. Erst nach allen vier Pflichtprüfungen und Review integrieren. Danach M6-D4-RIDING-01 fortsetzen.",
+        "validation_command": "python3 tools/validate_godot.py --tests creature_parts_studio_test creature_animation_continuity_test wildlife_stride_test creature_animal_feet_test creature_foot_provider_test creature_joint_studio_test creature_body_fit_test creature_seat_fit_test creature_body_contract_test runtime_geometry_batch_test --skip-import --skip-main --output ../legproof\npython3 tools/validate_godot.py --tests wildlife_interactions_test herd_behavior_test wildlife_posture_test wildlife_spawn_budget_test creature_part_articulation_test --skip-import --skip-main --output ../pairproof\npython3 tools/validate_godot.py --tests wildlife_social_play_test wildlife_reunion_test wildlife_hunting_test herd_route_test --skip-import --skip-main --output ../herdproof",
+        "review_threads": 0,
+        "local_validation": {
+          "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+          "head": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac",
+          "tree": "b143a5db4a9664809e3d4ba39284aff055564dd1",
+          "local": "d016fd9c4e49225ce67acc89fa1960f13a43bd5a",
+          "command": "python3 tools/validate_godot.py --tests creature_parts_studio_test creature_animation_continuity_test wildlife_stride_test creature_animal_feet_test creature_foot_provider_test creature_joint_studio_test creature_body_fit_test creature_seat_fit_test creature_body_contract_test runtime_geometry_batch_test --skip-import --skip-main --output ../legproof\npython3 tools/validate_godot.py --tests wildlife_interactions_test herd_behavior_test wildlife_posture_test wildlife_spawn_budget_test creature_part_articulation_test --skip-import --skip-main --output ../pairproof\npython3 tools/validate_godot.py --tests wildlife_social_play_test wildlife_reunion_test wildlife_hunting_test herd_route_test --skip-import --skip-main --output ../herdproof",
+          "passed": true,
+          "details": "CREATURE-HERDENSPIEL in #355. Weicher Fußwechsel mit Abrollen und Kniebeuge sowie verbesserter Spieler-Richtungswechsel. Gemeinsamer Schnauzenkontakt und Fellpflege, zeitversetzte Spielsprünge, Drohgebärde und Schutz der Jungtiere. 19 gezielte Godot-Tests und Quellprüfungen erfolgreich, davon 41 Einzelprüfungen zum Schritt und Spiel, 60 Interaktionsprüfungen und 27 zum Herdenverhalten. Fehlender Rollwinkel beim ersten Bodenkontakt korrigiert, Creature seat fit grün. Windows-ZIP geprüft, identische PCK mit Editortest und Linux-Release getestet. #353 integriert. #354 jetzt gegen main. Bei der letzten Sichtung keine offenen Review-Threads.",
+          "proof": "https://github.com/MajorDragonfly/voxelverse/pull/355",
+          "package": "Voxelverse-2026-12-21-Herdenspiel-Win64.zip",
+          "sha256": "942d10122c9614e89065ac796c81764b5382f36e9c22be958c4510a4473650d5",
+          "limitations": "Spielszenen in der Kugelwelt bei 1280 × 720 unter Mesa Compatibility. Kontaktweite bei steilen Hängen und extremen Körperformen begrenzt. Keine Windows- oder Forward+-Spielprobe auf Ziel-PC. Übrige CI steht aus."
+        },
+        "fix": "Initialen Kontakt vor dem ersten Schritt am vorhandenen Bodenlöser mit neutralem Rollwinkel prüfen. Korrektur in 8f8b5ec, https://github.com/MajorDragonfly/voxelverse/actions/runs/50838156418 bestanden."
       }
     }
   ],
@@ -10903,11 +10922,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261221-5830474c-herdenspiel",
-    "last_handoff_at": "2026-12-21T15:23:45.800Z",
-    "updated_at": "2026-12-21T15:45:35.465Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-21T15:51:33.413Z",
+    "updated_at": "2026-12-21T15:51:33.413Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10917,18 +10936,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T15:45:35.465Z",
+      "at": "2026-12-21T15:51:33.413Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "CREATURE-TIERBEWEGUNG",
-      "next_step": "Prüfung der 15 Testläufe, Aufnahme und Windows-Paket abschließen. #354 und danach #355 gegen den jeweiligen Integrationsstand nach vier grünen Prüfungen und Review verifizieren.",
+      "next_step": "Erst #354 am aktuellen Stand nach vier grünen Pflichtprüfungen und Review integrieren. Dann #355 auf main ausrichten und die Prüfung am aktuellen Integrationsstand verifizieren. Fehler am selben Branch beheben. Erst nach allen vier Pflichtprüfungen und Review integrieren. Danach M6-D4-RIDING-01 fortsetzen.",
       "main": "090211ec7863b46584e4cb798bcd24d3cebd59a9",
       "active_pr": 355,
       "branch": "agent/creature-herdenspiel-20261221",
-      "head_sha": "3ff2bef3a5131efd4883906921ca2b8dc8476796"
+      "head_sha": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac"
     }
   },
-  "updated_at": "2026-12-21T15:45:35.465Z",
+  "updated_at": "2026-12-21T15:51:33.413Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
