@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 84,
-  "owner": "codex-20261221-5830474c-herdlife",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-21T13:13:04.494Z",
-  "updated_at": "2026-12-21T13:28:48.845Z",
-  "expires_at": "2026-12-21T15:18:48.845Z",
-  "renewed_at": "2026-12-21T13:28:48.845Z",
-  "base_tree_sha": "451deeed2a06d9aeecc487d1f4ae1d8a5750ee34"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-21T13:39:48.454Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-21T13:39:48.454Z",
+  "base_tree_sha": "74e2409ab36f8493d7b61da45c83143ad0e08f6a"
 }
