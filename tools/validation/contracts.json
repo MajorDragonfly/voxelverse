@@ -221,6 +221,7 @@
         "wildlife_foraging_test",
         "wildlife_foraging_world_test",
         "creature_expression_test",
+        "wildlife_posture_test",
         "wildlife_social_play_test",
         "wildlife_interactions_test",
         "herd_behavior_test",

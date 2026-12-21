@@ -172,6 +172,7 @@ func _process(delta: float) -> void:
 	_motion_time += step
 	if motion_mode != "edit":
 		_motion.advance(motion_mode, _motion_time, step, _locomotion_speed_ratio)
+	_articulation.ambient_ear = _motion.expression_pose.get("ear", 0.0)
 	_articulation.set_ambient_mouth(float(_motion.expression_pose.get("mouth_open", 0.0)))
 	_articulation.advance(step, _motion_time if motion_mode == "idle" else -1.0)
 	if motion_mode == "edit" and not _articulation.is_active(): set_process(false)
@@ -193,6 +194,7 @@ func reset_part_actions() -> void:
 
 
 func set_locomotion_speed(speed: float, reference_speed: float) -> void:
+	_motion.land_speed = maxf(0.0, speed)
 	_locomotion_speed_ratio = clampf(speed / maxf(reference_speed, 0.1), 0.0, 1.0)
 
 

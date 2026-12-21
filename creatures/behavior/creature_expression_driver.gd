@@ -2,7 +2,10 @@ extends Node
 ## One observer per live actor, context sampled at 5 Hz. No world scans or archive
 ## queries here. The actor supplies existing AI/ownership facts through a read port.
 const Emotion = preload("res://creatures/behavior/creature_emotion.gd")
+const Gestures = preload("res://creatures/behavior/wildlife_gestures.gd")
 var emotion := Emotion.new()
+var _gestures: Gestures
+var _last_action := ""
 var _actor: Node3D
 var _preview: Node3D
 # The nest uses a terrain-aware limb rig instead of the preview motion loop.
@@ -16,6 +19,7 @@ var _pose_interval: float = 0.0
 
 func _ready() -> void:
 	_actor = get_parent()
+	if _actor.has_method("intake_phase"): _gestures = Gestures.new()
 	_preview = _actor.get("_preview")
 	if pose_target == null: pose_target = _preview
 	emotion.configure(int(_actor.get("individual_seed")))
@@ -25,6 +29,8 @@ func _ready() -> void:
 
 func _loaded(_path: String) -> void:
 	emotion.reset()
+	if _gestures != null: _gestures.reset()
+	_last_action = ""
 	_context.clear()
 	_sample_remaining = 0.0
 	_pose_remaining = 0.0
@@ -53,6 +59,9 @@ func _process(delta: float) -> void:
 	_sample_remaining -= dt
 	_pose_remaining -= dt
 	_pose_elapsed += dt
+	if _gestures != null and _last_action != _actor.ai_state:
+		_last_action = _actor.ai_state
+		request_sample()
 	if _sample_remaining <= 0.0 or bool(_actor.get("is_dead")):
 		var old_intent: String = str(_context.get("intent", ""))
 		var old_threat: bool = bool(_context.get("threat", false))
@@ -63,6 +72,7 @@ func _process(delta: float) -> void:
 			_pose_remaining = 0.0
 	if bool(_actor.get("is_dead")):
 		emotion.reset()
+		if _gestures != null: _gestures.reset()
 		pose_target.set_expression_pose({})
 		_pose_elapsed = 0.0
 		return
@@ -72,7 +82,10 @@ func _process(delta: float) -> void:
 		_pose_elapsed = 0.0
 		return
 	if _pose_remaining > 0.0: return
-	pose_target.set_expression_pose(emotion.advance(_pose_elapsed, _context))
+	var pose := emotion.advance(_pose_elapsed, _context)
+	if _gestures != null and not pose.is_empty():
+		_gestures.apply(pose, _context, _pose_elapsed, emotion.clock, emotion.phase, _actor.intake_phase())
+	pose_target.set_expression_pose(pose)
 	_pose_elapsed = 0.0
 	_pose_remaining = _pose_interval
 

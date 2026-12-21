@@ -155,6 +155,8 @@ func _update_attention(dt: float) -> void:
 	if _dinner_guest != null and ai_state == "eat":
 		var guest: Node3D = _dinner_guest.get_ref()
 		if is_instance_valid(guest) and guest.is_inside_tree(): _turn_toward(guest.global_position, 3.6, dt)
+	elif ai_state == "drink" and _water_source.has("water"):
+		_turn_toward(_water_source.water, 5.4, dt)
 	elif ai_state == "eat" and is_instance_valid(_food):
 		_turn_toward(_food.global_position, 4.0, dt)
 	elif walk != null and can_join_walk():
@@ -421,7 +423,11 @@ func _visible_fleeing_peer() -> Node3D:
 
 func get_expression_context() -> Dictionary:
 	var context := super.get_expression_context()
+	context["young"] = wild_rank == "young"
 	if context.get("attention", false) or is_dead: return context
+	if ai_state == "drink" and _water_source.has("water"):
+		# Only a height relative to the creature survives the sampling interval.
+		context["water_height"] = (_water_source.water - global_position).dot(up_direction)
 	if ai_state == "eat" and _dinner_guest != null:
 		context.intent = "play_greet"
 	elif ai_state == "watch":
