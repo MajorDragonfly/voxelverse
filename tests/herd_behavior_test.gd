@@ -27,6 +27,10 @@ func _run() -> void:
 	print(JSON.stringify({"herd":observations,"checks":checks,"passed":failures.is_empty(),"failures":failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self,0 if failures.is_empty() else 1)
 
+# Count simulation ticks independently of the rendering frequency.
+func _ticks(count: int) -> void:
+	for _index in count: await physics_frame
+
 func _member(slot: int, point: Vector3, family := "meadow") -> CharacterBody3D:
 	var pop = load("res://world/surface/campaign_population.gd")
 	var record := {"id":Ids.scoped("object",family,str(slot)),"role":"grazer","colony_id":family}
@@ -52,6 +56,9 @@ func _crossing() -> void:
 	var lead := _member(1,start)
 	var young := _member(2,start+Vector3(-3.2,0,0))
 	var adult := _member(3,start+Vector3(0.0,0,3.8))
+	var inspection = load("res://ui/creature_inspection_hud.gd")
+	_expect(inspection._diet_weights(young.get_inspection_data()) == Vector2(1,0),"Young grazer did not show its foraging diet")
+	_expect(inspection._diet_weights({"diet_plant":1.5,"diet_meat":1.25}) == Vector2(1.5,1.25),"Unknown feeding role lost blueprint diet")
 	var old := young.position
 	_expect(young.wild_rank=="young" and young._preview.scale.x<adult._preview.scale.x and lead.wild_rank=="alpha","Family slot, body scale or leader missing")
 	var upper := 0.0
@@ -67,7 +74,7 @@ func _crossing() -> void:
 			var spot := lead.position
 			var left: float = lead.herd.leg_left
 			state.set_simulation_speed(0.0)
-			await _frames(12)
+			await _ticks(12)
 			_expect(lead.position==spot and lead.herd.leg_left==left,"Time pause moved a family or its clock")
 			state.set_simulation_speed(1.0)
 	_expect(seen.has("lead") and seen.has("trot") and seen.has("graze"),"Missing journey stage "+str(seen))
@@ -91,14 +98,14 @@ func _encounter() -> void:
 	_expect(young.herd.peek and young._watch_left>0.5 and heard.count("contact")==1,"No time to greet after the first nod")
 	observations.nose = [closest,heard]
 	player.position = young.position+Vector3.FORWARD*2.7
-	await _frames(22)
+	await _ticks(22)
 	_expect(young._intent=="flee","Close approach did not end curiosity")
 	player.position = Vector3(30,100.05,30)
 	parent.queue_free()
 	await _clear()
 	var alone := _member(2,Vector3(0,100.05,0))
 	player.position = Vector3(0,100.05,-8.2)
-	await _frames(105)
+	await _ticks(105)
 	_expect(not alone.herd.peek and alone.position.z > -0.15,"An isolated youngster approached without a guardian")
 	player.position = Vector3(30,100.05,30)
 	await _clear()
@@ -106,7 +113,9 @@ func _encounter() -> void:
 func _danger() -> void:
 	var scout := _member(1,Vector3(0,100.05,0))
 	var young := _member(2,Vector3(5,100.05,0))
-	var stranger := _member(2,Vector3(-5,100.05,0),"other")
+	# Another colony, inside the caller's 10 m but well outside the
+	# predator's 9 m detection radius, even with a few steps of motion.
+	var stranger := _member(2,Vector3(-7.3,100.05,1.2),"other")
 	var predator := _creature("predator",Vector3(0,100.05,-7.8),411)
 	_feed_state(predator,90.0)
 	var wall := _box(Vector3(0.3,4,10),Vector3(2.4,101.5,0))
@@ -114,21 +123,23 @@ func _danger() -> void:
 	stranger._visual_root.rotation.y=PI
 	var heard := []
 	scout.audio_event.connect(func(key): heard.append(str(key)))
-	await _frames(17)
+	await _ticks(17)
 	_expect(scout._intent=="flee" and young._memory==0.0 and heard.is_empty(),"Alarm crossed a wall")
 	wall.queue_free()
 	await _frames(3)
 	# Reset the scout's gaze and restore a direct view of the predator.
 	scout.position=Vector3(0,100.05,0)
 	scout._visual_root.rotation.y=0.0
+	_expect(stranger._memory==0.0 and stranger.position.distance_to(predator.position)>9.0 and stranger.position.distance_to(scout.position)<10.0 and Steering.clear_sight(scout,stranger),"Outsider did not start in the warning-only area")
 	scout._sense()
 	_expect(young._intent=="flee" and young._target==null and young._last_seen==scout._last_seen,"First-hand alarm did not reach sibling")
-	_expect(heard==["warn"] and stranger._memory==0.0,"Alarm was repeated or crossed a colony boundary")
+	_expect(heard==["warn"],"Expected one warning, got "+str(heard))
+	_expect(stranger._memory==0.0,"Alarm crossed a colony boundary")
 	var point: Vector3 = young._last_seen
 	predator.position=Vector3(18,100.05,-18)
-	await _frames(15)
+	await _ticks(15)
 	_expect(young._last_seen==point and young._target==null,"Second-hand warning tracked an invisible hunter")
-	await _frames(235)
+	await _ticks(235)
 	_expect(young._memory==0.0 and young._intent!="flee","Warning never expired")
 	observations.alarm=heard
 	await _clear()
@@ -136,8 +147,10 @@ func _danger() -> void:
 func _stalk() -> void:
 	var hunter := _creature("predator",Vector3(0,100.05,0),411)
 	var prey := _creature("grazer",Vector3(10,100.05,0),771)
+	var inspection = load("res://ui/creature_inspection_hud.gd")
+	_expect(inspection._diet_weights(hunter.get_inspection_data()) == Vector2(0,1),"Hunter did not show its foraging diet")
 	prey._ambient_heading=Vector3.FORWARD
-	await _frames(18)
+	await _ticks(18)
 	_expect(hunter.get_ai_debug_state().stalking and hunter._hunt_target==prey,"No low approach to distant prey")
 	var aim := Vector3.ZERO
 	for tick in 70:
@@ -145,7 +158,7 @@ func _stalk() -> void:
 		if hunter.herd.intercept.length()>aim.length(): aim=hunter.herd.intercept
 	_expect(aim.length()>0.05 and aim.length()<=1.451 and aim.z<0.0,"No bounded interception of visible moving prey "+str(aim))
 	var wall := _box(Vector3(0.4,5,20),Vector3(6,101.5,0))
-	await _frames(22)
+	await _ticks(22)
 	_expect(hunter._hunt_target==null and hunter.herd.intercept.is_zero_approx(),"Hunter retained lead through a screen")
 	observations.lead = str(aim)
 	wall.queue_free()

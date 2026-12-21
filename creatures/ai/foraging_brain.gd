@@ -189,6 +189,10 @@ func get_inspection_data() -> Dictionary:
 	var data: Dictionary = super.get_inspection_data()
 	if ecological_role in PLANT_EATERS or ecological_role in MEAT_EATERS:
 		data["satiety"] = satiety
+		# A generated mouth describes anatomy. Wild feeding follows the role,
+		# including for older blueprints whose mouth suggests another diet.
+		if catalog_species.is_empty():
+			data["foraging_diet"] = "plant" if ecological_role in PLANT_EATERS else "meat"
 		if ai_state in ["eat", "forage"]:
 			var key := "WILDLIFE_STATE_EAT" if ai_state == "eat" else "WILDLIFE_STATE_FORAGE"
 			if _dinner_guest != null: key = "WILD_FORAGE_CALL"
