@@ -207,6 +207,21 @@ func resting_muzzle() -> Vector3:
 	return _motion._spine.rest_muzzle if _motion._spine != null else Vector3.INF
 
 
+# Read the rendered paw or lip, not the capsule centre. Cosmetic feedback
+# never feeds back into the food, drinking or tracking records.
+func wildlife_contact() -> Dictionary:
+	var pose := _motion.expression_pose
+	var spine := _motion._spine
+	if spine == null: return {}
+	if pose.has("scatter") and _motion.land_speed < 0.12:
+		for leg in _motion._legs:
+			if leg.get("fore_side",0) == pose.paw_side and is_instance_valid(leg.get("foot")):
+				return {"at":leg.foot.global_position, "side":0.0}
+	if pose.has("spray") and is_instance_valid(spine._mouth):
+		return {"at":spine._mouth.to_global(spine._lip), "side":pose.spray}
+	return {}
+
+
 func set_locomotion_speed(speed: float, reference_speed: float) -> void:
 	_motion.land_speed = maxf(0.0, speed)
 	_locomotion_speed_ratio = clampf(speed / maxf(reference_speed, 0.1), 0.0, 1.0)

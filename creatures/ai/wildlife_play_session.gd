@@ -176,14 +176,10 @@ func _exchange() -> void:
 	elif stage == "greet" and beat < 2:
 		_signal(a if beat == 0 else b, "bow" if not familiar and beat == 0 else "nod", &"friend" if routine not in ["echo", "vigil"] and not _distant else &"")
 	elif stage == "play" and routine == "echo" and beat < 6:
-		var singer: Node3D
-		match beat % 3:
-			0: singer = a
-			1: singer = b
-			2: singer = guest.get_ref() if guest != null else null
-		if singer != null:
-			if is_guest(singer): _guest_notes += 1
-			_signal(singer, "sing", &"contact" if beat < 3 else &"friend")
+		var voice := singer(beat)
+		if voice != null:
+			if is_guest(voice): _guest_notes += 1
+			_signal(voice, "sing", &"contact" if beat < 3 else &"friend")
 	elif stage == "play" and routine == "vigil" and beat in [0, 5]:
 		_refresh(a)
 		_refresh(b)
@@ -202,6 +198,11 @@ func _exchange() -> void:
 		_signal(b if beat != 3 else a, "relax")
 	elif stage == "play" and routine in ["circle", "trail"] and beat in [0, 3]:
 		_signal(a if beat == 0 else b, "invite")
+
+func singer(beat: int) -> Node3D:
+	if beat % 3 == 0: return first.get_ref()
+	if beat % 3 == 1: return second.get_ref()
+	return guest.get_ref() if guest != null else null
 
 func _signal(actor: Node3D, motion: String, voice: StringName = &"") -> void:
 	var driver: Node = actor.get_node("ExpressionBehavior")

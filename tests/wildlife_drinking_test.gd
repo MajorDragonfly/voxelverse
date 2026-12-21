@@ -76,6 +76,7 @@ func _run() -> void:
 	await _shore_safety()
 	await _interruptions_and_priorities()
 	await _roles_and_clock()
+	await _shake_and_answer()
 	_expect(JSON.parse_string(JSON.stringify(root.get_node("ProgressionService").export_state())) == progression, "Ambient drinking changed player progression or relationships.")
 	_check_state_contract()
 	scene.queue_free()
@@ -280,6 +281,57 @@ func _roles_and_clock() -> void:
 	_expect(swimmer._drinking.is_empty(), "Land-shore logic was applied to aquatic fauna.")
 	swimmer.queue_free()
 	await _frames(4)
+
+func _shake_and_answer() -> void:
+	var drinker := _animal(Vector3(4.5,100.55,0),580)
+	var peer := _animal(Vector3(4.5,100.55,2.4),581)
+	var stranger := _animal(Vector3(4.5,100.55,-2.4),582)
+	for a: CharacterBody3D in [drinker,peer,stranger]:
+		a.colony_id = "bank" if a != stranger else "hollow"
+		a.satiety = 86.0
+		a._needs.satiety = a.satiety
+		a._needs.seeking = false
+		a.hydration = 87.0
+		a._drinking.hydration = a.hydration
+		a._drinking.seeking = false
+		a._play_cooldown = 30.0
+	_thirsty(drinker,60.0)
+	var first := -1
+	var response := -1
+	var before_last_sip := false
+	var tracks := preload("res://world/surface/animal_tracks.gd").new()
+	scene.add_child(tracks)
+	var spray := {}
+	var crossed := false
+	var paused_once := false
+	var roll := Vector2.ZERO
+	for i in 276:
+		await physics_frame
+		tracks.advance(drinker,1.0 / 60.0)
+		for puff: Dictionary in tracks._puffs:
+			if puff.has("gesture"): spray[puff.born] = puff.gesture
+		if drinker.company.action == "shake":
+			if first < 0: first = i
+			before_last_sip = before_last_sip or drinker.hydration < 80.0
+			var pose: Dictionary = drinker._preview._motion.expression_pose
+			roll[0] = minf(roll[0],pose.get("lean",0.0))
+			roll[1] = maxf(roll[1],pose.get("lean",0.0))
+		if peer.company.action == "flinch" and response < 0:
+			response = i
+			var t: float = drinker.company.elapsed
+			state.set_simulation_speed(0.0)
+			for j in 8: await physics_frame
+			paused_once = t == drinker.company.elapsed
+			state.set_simulation_speed(1.0)
+		crossed = crossed or not stranger.company.action.is_empty()
+	_expect(spray.size() == 2 and spray.values().has(-1.0) and spray.values().has(1.0),"Two-sided spray did not follow muzzle " + str(spray))
+	tracks.queue_free()
+	_expect(first >= 0 and not before_last_sip and roll.x < -0.05 and roll.y > 0.05,"Missing shake after the last actual sip " + str([first,roll]))
+	_expect(response > first + 15 and not crossed and paused_once,"Splash did not stay local, delayed and pausable " + str([first,response,crossed]))
+	_expect(drinker.company.action.is_empty() and peer.company.action.is_empty() and peer.hydration < 87.0,"Reaction looped or gave free water")
+	for a: CharacterBody3D in [drinker,peer,stranger]: a.queue_free()
+	await _frames(3)
+
 
 func _check_state_contract() -> void:
 	var body: Dictionary = BodyState.body(state)

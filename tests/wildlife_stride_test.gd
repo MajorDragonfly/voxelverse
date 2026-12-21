@@ -15,6 +15,7 @@ func _run() -> void:
 	await process_frame
 	for i in 3:
 		for hz in [30, 60, 120]: _stride(i, hz)
+		for hz in [30,60,120]: _standing_turn(i,hz)
 	_young_pair()
 	print(JSON.stringify({"test":"wildlife_stride","checks":checks,"passed":failures.is_empty(),"metrics":metrics,"failures":failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self,0 if failures.is_empty() else 1)
@@ -108,3 +109,42 @@ func _young_pair() -> void:
 	_expect(absf(a._preview._motion._legs[0].foot.global_position.y - start) < 0.001, "Cancelled play kept the animal airborne")
 	a.free()
 	b.free()
+
+func _standing_turn(index: int, hz: int) -> void:
+	var a := _create(index)
+	var preview: Node3D = a._preview
+	var rig = preview._motion
+	var dt := 1.0 / hz
+	preview.set_locomotion_speed(0.0,1.3)
+	_frame(a,dt)
+	var up := a.global_basis.y
+	var level: float = rig._legs[0].foot.global_position.dot(up)
+	var seen := {}
+	var slipping := 0.0
+	var last := {}
+	var all_up := 0.0
+	var max_height := 0.0
+	for tick in hz * 3:
+		var t := tick * dt
+		a._visual_root.rotation.y = 1.57 * smoothstep(0.1,1.48,t)
+		_frame(a,dt)
+		var low := INF
+		for leg: Dictionary in rig._legs:
+			var foot: Vector3 = leg.foot.global_position
+			var height := (foot.dot(up) - level) / preview.scale.y
+			low = minf(low,height)
+			max_height = maxf(max_height,height)
+			if height > 0.033:
+				seen[leg.turn_group] = true
+			elif height < 0.0001 and last.has(leg.foot) and t > 0.3 and t < 1.3:
+				# During a controlled turn the supporting foot should not orbit
+				# with the body while its opposite is in the air.
+				if rig._pivot.lift[1 - leg.turn_group] > 0.62 and absf(rig._pivot.angles[leg.turn_group]) < 0.42:
+					slipping = maxf(slipping,foot.distance_to(last[leg.foot]) / preview.scale.y)
+			last[leg.foot] = foot
+		all_up = maxf(all_up,low)
+	var tag := str([index,hz])
+	_expect(seen.size() == 2 and max_height < 0.125 and all_up < 0.002,"Pivot lacked alternating support " + tag)
+	_expect(slipping < 0.012,"Planted foot slid during a turn " + str([tag,slipping]))
+	_expect(rig._pivot.lift.is_zero_approx() and rig._pivot.angles.is_zero_approx(),"Turn never settled " + tag)
+	a.free()

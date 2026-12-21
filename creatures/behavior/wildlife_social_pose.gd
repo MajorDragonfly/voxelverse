@@ -1,6 +1,7 @@
 extends RefCounted
-## Pure presentation on the two partners' shared session time. No third
-## participant, delayed callbacks or new movement/relationship authority.
+## Sample the current exchange, including a duet's optional third voice.
+## Only the live session owns the clock, movement and relationship changes.
+const FamilyPose = preload("res://creatures/behavior/wildlife_family_pose.gd")
 const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 
 
@@ -18,16 +19,34 @@ static func apply(a: Node3D, pose: Dictionary) -> void:
 			elif a.herd.protecting():
 				_display(pose, a.herd.brace(a) * smoothstep(0.0, 0.08, u))
 		return
+	if not a.company.action.is_empty():
+		FamilyPose.company(a,pose)
+		return
 	if a.herd.nuzzle_left > 0.0:
 		var parent: CharacterBody3D = a.herd.reunion_partner(a)
 		if parent != null and a.ai_state == "rest":
 			_reunion(a,parent,pose)
 			return
 	var session: Play = a._play_session
-	if session == null or not session.active() or session.is_guest(a) or a._intent not in a.PLAY_INTENTS: return
+	if session == null or not session.active() or a._intent not in a.PLAY_INTENTS: return
 	var other: Node3D = session.partner(a)
 	if not is_instance_valid(other) or not other.is_inside_tree() or other.is_queued_for_deletion() \
 			or other.is_dead or other._play_session != session: return
+	if session.stage == "greet" and session.routine == "trail" and session is FamilyPose.Family and session.reprise:
+		FamilyPose.learned(a,session,pose)
+		return
+	if session.stage == "play":
+		match session.routine:
+			"echo":
+				FamilyPose.chorus(a,session,pose)
+				return
+			"lesson":
+				FamilyPose.lesson(a,session,pose)
+				return
+			"spar":
+				FamilyPose.spar(a,other,session,pose)
+				return
+	if session.is_guest(a) or session.routine == "spar": return
 	var t := session.stage_elapsed
 	var first: bool = session.first.get_ref() == a
 	var young: bool = a.wild_rank == "young"

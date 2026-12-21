@@ -2,7 +2,7 @@ extends RefCounted
 ## Each animal keeps a short ordered history on its existing needs or home
 ## record. Never store active sessions, scene references or player relations.
 const MAX_PARTNERS := 3
-const ROUTINES := ["circle", "echo", "trail", "groom", "vigil", "mirror"]
+const ROUTINES := ["circle", "echo", "trail", "groom", "vigil", "mirror", "lesson", "spar"]
 const SCHEMA := 1
 var _recent: Array[Dictionary] = []
 var last: String:
@@ -18,6 +18,9 @@ func _find(id: String) -> Dictionary:
 
 func visits(id: String) -> int:
 	return int(_find(id).get("visits", 0))
+
+func last_with(id: String) -> String:
+	return _find(id).get("routine", "")
 
 func remember(id: String, routine: String) -> void:
 	if id.is_empty() or routine not in ROUTINES: return
@@ -59,8 +62,10 @@ func choose(a: Node3D, b: Node3D, family: bool, relaxed: bool) -> String:
 	# Continue this particular pair's last activity even if one of them
 	# has met another partner in the meantime.
 	var other: String = b.social_memory.last
-	var previous: String = _find(b.play_key()).get("routine", "")
+	var previous := last_with(b.play_key())
 	var shared := familiarity(a, b)
+	if previous == "lesson": return "groom" if relaxed else "trail"
+	if previous == "spar": return "groom" if relaxed else "echo"
 	if relaxed and previous != "groom" and previous != "vigil": return "groom"
 	if shared >= 2 and previous == "groom": return "vigil"
 	if shared >= 2 and previous == "vigil": return "mirror"

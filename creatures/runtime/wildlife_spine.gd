@@ -68,7 +68,8 @@ func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary, stride: 
 	var spring := moving * sin(2.0 * stride - 0.48)
 	var lean := -0.075 * run * moving + spring * (0.020 + run * 0.035)
 	var scale_y := preview.scale.y
-	preview.rotation.z += 0.028 * transfer
+	preview.rotation.z += 0.028 * transfer + float(pose.get("lean",0.0))
+	if pose.has("shift"): preview.position += pose.shift * _span * scale_y
 	preview.rotation.x += lean - lower * _bend * 0.36
 	preview.position.z -= (lower * 0.067 + moving * run * 0.027) * _span * scale_y
 	var sink := minf(0.32, _clearance * 0.68) * curl + _clearance * 0.18 * lower

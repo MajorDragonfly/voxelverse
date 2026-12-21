@@ -13,6 +13,7 @@ var marks: Array[Dictionary] = []
 var nearby: Array[CharacterBody3D] = []
 var _feet := {}
 var _puffs: Array[Dictionary] = []
+var _gestures := {}
 var _ink: MultiMesh
 var _air: MultiMesh
 var _origin: Array = []
@@ -63,6 +64,7 @@ func reset() -> void:
 	nearby.clear()
 	marks.clear()
 	_puffs.clear()
+	_gestures.clear()
 	_rings.clear()
 	_actor = null
 	_fade_clock = 0.0
@@ -127,6 +129,7 @@ func _sample(actor: CharacterBody3D) -> void:
 		var data: Dictionary = _weather.snapshot()
 		rain = 0.0 if data.get("preview",false) else clampf(data.get("precipitation",0.0),0.0,1.0)
 	var current := {}
+	var gestures := {}
 	var centre := actor.global_position
 	while not marks.is_empty() and _fade_clock - marks[0].born > (LIFE * 1.5 if _long else LIFE): marks.pop_front()
 	# Only actors in the local streaming budget. Older tracks can outlive
@@ -134,11 +137,14 @@ func _sample(actor: CharacterBody3D) -> void:
 	for node in get_tree().get_nodes_in_group(&"wildlife"):
 		if not node is CharacterBody3D or not node.has_method("_keep_together") or not live(node,actor): continue
 		if not node.mouthful.is_connected(_mouthful): node.mouthful.connect(_mouthful)
+		if (node._play_session != null or node.company.action == "shake") and centre.distance_squared_to(node.global_position) < 27.0 * 27.0:
+			_contact(node,gestures)
 		if node.route == null and node.ecological_role != "predator": continue
 		if centre.distance_squared_to(node.global_position) > 62.0 * 62.0: continue
 		nearby.append(node)
 		var id: int = node.get_instance_id()
 		current[id] = _feet.get(id, {"at":node.global_position,"side":1.0})
+	_gestures = gestures
 	_feet = current
 	if nearby.is_empty(): return
 	var tested := 0
@@ -217,6 +223,21 @@ func _tile(xf: Transform3D, offset: Vector3, size: Vector3, yaw: float, color: C
 	_ink.set_instance_color(_drawn,color)
 	_drawn += 1
 
+# One small burst on each stroke, using the existing local particle pool.
+# This includes nest families without ever creating false herd footprints.
+func _contact(animal: CharacterBody3D, current: Dictionary) -> void:
+	if not is_instance_valid(animal._preview) or not animal.is_on_floor(): return
+	var contact: Dictionary = animal._preview.wildlife_contact()
+	if contact.is_empty(): return
+	var id := animal.get_instance_id()
+	current[id] = contact.side
+	if _gestures.get(id,INF) == contact.side: return
+	var size := clampf(animal._preview.scale.y,0.44,1.08)
+	var frame := Cube.frame(animal.up_direction,-animal._visual_root.global_basis.z)
+	burst(contact.at,frame,Color("d3b078") if contact.side == 0.0 else Color("bcefff"),size)
+	_puffs.back()["gesture"] = contact.side
+
+
 func burst(at: Vector3, frame: Basis, tint: Color, strength: float = 1.0) -> void:
 	if _puffs.size() >= 18: _puffs.pop_front()
 	_puffs.append({"at":at,"frame":frame,"tint":tint,"scale":strength,"born":_clock})
@@ -230,12 +251,20 @@ func _drift(actor: CharacterBody3D) -> void:
 		if t >= 1.0:
 			_puffs.remove_at(i)
 			continue
-		if actor.global_position.distance_squared_to(p.at) > 20*20: continue
+		var gesture := p.has("gesture")
+		if actor.global_position.distance_squared_to(p.at) > (27*27 if gesture else 20*20): continue
 		for k in 6:
 			var dir := Vector3.RIGHT.rotated(Vector3.UP,2.4*k+p.born)
 			var offset := dir * (0.14 + t*(0.86 if k%2 else 0.53)) + Vector3.UP * (0.09+sin(t*PI)*(0.4+0.084*k))
-			var point: Vector3 = p.at + p.frame*offset*p.scale
 			var width: float = (1.0-t)*0.11*p.scale
+			if gesture:
+				if p.gesture == 0.0:
+					offset = Vector3(dir.x*0.26*t,0.038+(0.74+0.12*k)*t*(1.0-t),t*(0.34+0.12*k))
+					width *= 0.67
+				else:
+					offset = Vector3(p.gesture*t*(0.62+0.15*k),(1.4+0.19*k)*t-3.1*t*t,dir.z*0.53*t)
+					width *= 0.47
+			var point: Vector3 = p.at + p.frame*offset*p.scale
 			_air.set_instance_transform(count,Transform3D(p.frame.rotated(dir,k+t*4.0).scaled_local(Vector3.ONE*width),point))
 			_air.set_instance_color(count,p.tint)
 			count += 1

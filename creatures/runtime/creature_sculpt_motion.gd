@@ -7,6 +7,7 @@ const ExpressionPose = preload("res://creatures/runtime/creature_expression_pose
 const EyeExpression = preload("res://creatures/runtime/creature_eye_expression.gd")
 const WildlifeSpine = preload("res://creatures/runtime/wildlife_spine.gd")
 var _spine: WildlifeSpine
+var _pivot := preload("res://creatures/runtime/wildlife_pivot.gd").new()
 var _eyes := EyeExpression.new()
 var expression_pose: Dictionary = {}
 var _preview: Node3D
@@ -34,6 +35,7 @@ func bind(preview: Node3D) -> void:
 	_parts.clear()
 	_legs.clear()
 	_previous_origin = Vector3.INF
+	_pivot.reset()
 	_live_phase = 0.0
 	_live_blend = 0.0
 	_live_run = 0.0
@@ -51,6 +53,8 @@ func bind(preview: Node3D) -> void:
 	for leg in legs:
 		var side: int = 1 if float(leg.get_meta("creature_part_side", 1.0)) > 0.0 else -1
 		var record: Dictionary = animator._create_runtime_leg_rig(leg)
+		record["turn_group"] = (int(ranks[side]) + (1 if side < 0 else 0)) % 2
+		if int(ranks[side]) == 0: record["fore_side"] = side
 		record["phase"] = Gait.phase_offset(legs.size(), int(ranks[side]), side)
 		ranks[side] += 1
 		_legs.append(record)
@@ -84,6 +88,7 @@ func unbind() -> void:
 
 func reset() -> void:
 	_eyes.reset()
+	_pivot.reset()
 	if _spine != null: _spine.reset()
 	if is_instance_valid(_preview):
 		_preview.position = _base_position
@@ -96,6 +101,7 @@ func reset() -> void:
 	for leg in _legs:
 		leg.erase("live_contact_offset")
 		leg.erase("supporting")
+		leg.erase("paw")
 		leg.erase("release_error")
 		leg.erase("contact_velocity")
 		if is_instance_valid(leg.get("knee")):
@@ -201,6 +207,10 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 	if _previous_origin.is_finite(): travel = world_reference.origin - _previous_origin
 	_previous_origin = world_reference.origin
 	var continuous := travel.length() < maxf(0.3, land_speed * contact_delta * 2.0)
+	var pivoting := _spine != null and not training and contact_delta > 0.0 and _legs.size() >= 2
+	if pivoting:
+		_pivot.advance(parent.rotation.y,contact_delta,continuous and land_speed <= 0.12 and moving < 0.12 \
+			and _flight < 0.001 and not expression_pose.has("paw"))
 	var grounded := _flight <= 0.001 and _spine != null and land_speed > 0.12 and moving > 0.32 and continuous
 	for leg in _legs:
 		if not is_instance_valid(leg["root"]):
@@ -210,6 +220,28 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 			var step: Dictionary = Gait.sample(settings, stride, moving)
 			var target: Vector3 = leg["rest_contact_preview"] + step["offset"]
 			target.y += _flight * 0.31
+			if _spine != null and not training:
+				# The frontmost foot on the chosen side traces a small arc,
+				# drags backwards at soil height, then lifts to recover.
+				var paw := Vector3.ZERO
+				if leg.has("fore_side") and leg.fore_side == expression_pose.get("paw_side",0):
+					var reach := minf(1.25,_profile.reach) * (1.0 - smoothstep(0.06,0.42,moving))
+					paw = expression_pose.paw * reach
+					step.roll += expression_pose.paw_roll
+				if not paw.is_zero_approx() or leg.has("paw"):
+					var last: Vector3 = leg.get("paw",Vector3.ZERO)
+					paw = last.move_toward(paw, 3.2 * contact_delta)
+					target += paw
+					if paw.is_zero_approx(): leg.erase("paw")
+					else: leg["paw"] = paw
+			var feet_frame := world_reference.basis
+			if pivoting:
+				var group: int = leg.turn_group
+				var angle := _pivot.angles[group]
+				if not is_zero_approx(angle):
+					target = target.rotated(Vector3.UP,angle)
+					feet_frame = feet_frame.rotated(feet_frame.y.normalized(),angle)
+				target.y += _pivot.lift[group] * minf(0.12,_profile.reach * 0.11)
 			var contact_world: Vector3 = world_reference * target
 			var normal_world: Vector3 = world_reference.basis.y.normalized()
 			if training:
@@ -223,7 +255,7 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 			else:
 				leg.erase("live_contact_offset")
 			var live := not training and contact_delta > 0.0
-			LimbRig.plant(leg, contact_world, normal_world, world_reference.basis, step.roll if live else 0.0, Vector3.FORWARD, live)
+			LimbRig.plant(leg, contact_world, normal_world, feet_frame, step.roll if live else 0.0, Vector3.FORWARD, live)
 			continue
 		leg["root"].rotation.x += cos(stride) * lerpf(0.32, 0.50, float(settings["run_blend"])) * moving
 		if is_instance_valid(leg.get("knee")):

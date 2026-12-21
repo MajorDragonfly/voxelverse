@@ -33,6 +33,8 @@ var _rally_look := Vector3.ZERO
 var _formation := ""
 const Herd = preload("res://creatures/ai/herd_behavior.gd")
 var herd := Herd.new()
+const Company = preload("res://creatures/ai/wildlife_company.gd")
+var company := Company.new()
 var route: RefCounted
 var _repelled := 0.0
 
@@ -75,7 +77,9 @@ func leave_walk() -> void:
 	_steer_remaining = 0.0
 
 func play_available() -> bool:
-	return walk == null and super.play_available()
+	# Keep a guided excursion and real provisioning trips in charge.
+	if route != null and (route.visitor() != null or (route.plan.kind in ["water", "food"] and not route.plan.settled)): return false
+	return walk == null and herd.nuzzle_left <= 0.0 and super.play_available()
 
 func _ready() -> void:
 	super._ready()
@@ -84,6 +88,7 @@ func _ready() -> void:
 func _reset_vigilance(_path: String) -> void:
 	_repelled = 0.0
 	herd = Herd.new()
+	company = Company.new()
 	if walk != null: walk.finish()
 	_rally_left = 0.0
 	_rally_quiet = 0.0
@@ -149,6 +154,7 @@ func _physics_process(delta: float) -> void:
 		if get_health_ratio() >= 0.60:
 			_recovering = false
 			_cooldown = 5.0
+	company.advance(self, dt)
 	_update_attention(dt)
 
 func _update_attention(dt: float) -> void:
@@ -190,7 +196,7 @@ func _update_attention(dt: float) -> void:
 	elif _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
 		var point := _goal if _intent == "watch" else _last_seen
 		_turn_toward(point, 5.2 if _intent == "watch" else 7.0, dt)
-	elif ai_state == "rest" and _formation in ["wait","beside"]:
+	elif ai_state == "rest" and _formation in ["wait","beside","audience"]:
 		_turn_toward(global_position + _rally_look, 3.8, dt)
 	elif ai_state == "rest" and _noticed_visitor and is_instance_valid(_player):
 		_turn_toward(global_position + _visitor_offset, 3.0, dt)
@@ -272,6 +278,7 @@ func _sense() -> void:
 	if GameState.current_phase==0 and catalog_species.is_empty():
 		if route != null: route.decide(self)
 		herd.decide(self)
+		company.decide(self)
 	_make_room(making_room)
 	if _formation != previous: _steer_remaining = 0.0
 	if _intent != "watch":
@@ -473,8 +480,8 @@ func get_expression_context() -> Dictionary:
 	elif _scan_time > 0.0 and _intent == "search":
 		context.look_yaw = _side * 0.28 * cos(_scan_time * SCAN_RATE)
 	if ai_state == "rest" and _formation == "graze": context.grazing = true
-	if ai_state == "rest" and _formation in ["nap", "sentry"]:
-		context.vigil = "nap" if _formation == "nap" else "guard"
+	if ai_state == "rest" and _formation == "sentry": context.vigil = "guard"
+	if ai_state == "rest" and _formation == "nap" and not company.awake(self): context.vigil = "nap"
 	if ai_state == "hunt" and herd.stalk_left>0.0: context.stalking = true
 	context.windup = _bite_target != null
 	return context
@@ -498,10 +505,12 @@ func get_inspection_data() -> Dictionary:
 			data.ai_description = Text.text("ROUTE_" + str(route.plan.kind).to_upper()) if not route.plan.kind.is_empty() else Text.text("ROUTE_TRAIL")
 		elif ai_state == "rest" and _formation in ["nap", "sentry"]:
 			data.ai_description = Text.text("ROUTE_" + _formation.to_upper())
-		data.ai_description = Text.text("ROUTE_HERD") + " · " + str(data.get("ai_description", ""))
 	elif not colony_id.is_empty():
 		data["lifestyle"] = "nest"
-		data.ai_description = Text.text("HERD_NEST_FAMILY") + " · " + str(data.get("ai_description", ""))
+	if Company.LABELS.has(company.action): data.ai_description = Text.text(Company.LABELS[company.action])
+	if route != null or not colony_id.is_empty():
+		var label := "ROUTE_HERD" if route != null else "HERD_NEST_FAMILY"
+		data.ai_description = Text.text(label) + " · " + str(data.get("ai_description", ""))
 	return data
 
 func _try_predator_attack(target: Node) -> void:
@@ -583,6 +592,7 @@ func get_ai_debug_state() -> Dictionary:
 	var data: Dictionary = super.get_ai_debug_state()
 	data["colony_id"] = colony_id
 	data["formation"] = _formation
+	data["company"] = company.action
 	if route != null: data["herd_route"] = route.snapshot()
 	data["curious_young"] = herd.peek and ai_state=="watch"
 	data["stalking"] = herd.stalk_left>0.0 and ai_state=="hunt"
