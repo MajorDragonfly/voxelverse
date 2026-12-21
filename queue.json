@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 734,
+  "revision": 735,
   "paused": false,
   "intake_since_utc": "2026-12-21T14:30:51.759Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-wanderherden-20261221",
       "basis_sha": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
       "pr": 353,
-      "checkpoint": "PR #353 nach #352. Artgebundene Wanderherden, Ruheplätze, Süßwasserufer und gemeinsame Futterquellen. 19 Verhaltensprüfungen, Regionswechsel und separater Neustart grün. Windows-Export und Startprüfung mit demselben Ressourcenpaket auf Linux erfolgreich.",
+      "checkpoint": "PR #353 nach integriertem #352. Wanderherden nutzen geteilte Ruheplätze, Beeren und Süßwasserufer. Zehn gezielte Godot-Tests und beide Quellprüfungen grün. Kugelwelt mit natürlich erzeugter Viererherde im zweiten Prozess geprüft. Win64-Archiv verifiziert und identische PCK im Linux-Release getestet. Ziel-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-21T14:50:45.200Z",
+      "updated_at": "2026-12-21T14:57:56.323Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2253,9 +2253,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Fokussierte Prüfungen und Sichtkontrolle abschließen, vier Pflichtläufe und Review am unveränderten PR #353 prüfen. Danach den vorgemerkten Auftrag M6-D4-RIDING-01 weiterführen.",
-      "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
-      "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+      "next_step": "Bei PR #353 die vier Pflichtprüfungen, offenen Reviews und den aktuellen Hauptzweig erneut prüfen. Fehler am selben Branch beheben. Erst nach Freigabe integrieren und danach den hinterlegten Auftrag M6-D4-RIDING-01 fortsetzen.",
+      "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
+      "stage_testcase": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5607,33 +5607,7 @@
         },
         "next_step": "Reuse PR303 CI; require four current official gates and resolved review threads before merge. In parallel continue only independent USER-0007 work allowed by the single active queue task."
       },
-      "ci_failure_current": {
-        "run": "https://github.com/MajorDragonfly/voxelverse/actions/runs/20426415652",
-        "head": "1c53f81c7655f2196fa8007810540918f941ef47",
-        "observed_at": "2026-12-17T15:12:44.636Z",
-        "failures": [
-          {
-            "name": "creature_walk_test",
-            "evidence": [
-              "Friend did not indicate ripe fruit",
-              "Find interrupted a duet",
-              "Friend silently scanned a nest or missed it"
-            ]
-          },
-          {
-            "name": "surface_population_budget_test",
-            "evidence": [
-              "A relocated record reused the blocked location's stale spawn attempt"
-            ]
-          },
-          {
-            "name": "egg_species_campaign_test",
-            "evidence": [
-              "Migration changed existing discoveries, points or other progression"
-            ]
-          }
-        ]
-      },
+      "ci_failure_current": null,
       "integration_progress": {
         "pr301": {
           "head": "677e2e5553284c30ab867aca7491ff78e6009183",
@@ -5971,6 +5945,20 @@
       "merge_sha": null,
       "current_official_runs": [
         {
+          "id": 50826610320,
+          "name": "Project dashboard",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+        },
+        {
+          "id": 50826610315,
+          "name": "Godot validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
+        },
+        {
           "id": 50826610499,
           "name": "Environment render validation",
           "status": "queued",
@@ -5980,23 +5968,9 @@
         {
           "id": 50826610425,
           "name": "Desktop export validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
-        },
-        {
-          "id": 50826610315,
-          "name": "Godot validation",
           "status": "in_progress",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
-        },
-        {
-          "id": 50826610320,
-          "name": "Project dashboard",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
         }
       ],
       "ci_failure_history": [
@@ -6025,34 +5999,49 @@
           "repair_commit": "ea9febdbec92eed893a4202c404ec4488a537cb6",
           "repair_tree": "29ea6285569cd1ecea6daa4375a38fd2855ce6e2",
           "retry_count": 0
+        },
+        {
+          "run": "https://github.com/MajorDragonfly/voxelverse/actions/runs/20426415652",
+          "head": "1c53f81c7655f2196fa8007810540918f941ef47",
+          "observed_at": "2026-12-17T15:12:44.636Z",
+          "failures": [
+            {
+              "name": "creature_walk_test",
+              "evidence": [
+                "Friend did not indicate ripe fruit",
+                "Find interrupted a duet",
+                "Friend silently scanned a nest or missed it"
+              ]
+            },
+            {
+              "name": "surface_population_budget_test",
+              "evidence": [
+                "A relocated record reused the blocked location's stale spawn attempt"
+              ]
+            },
+            {
+              "name": "egg_species_campaign_test",
+              "evidence": [
+                "Migration changed existing discoveries, points or other progression"
+              ]
+            }
+          ]
         }
       ],
-      "test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+      "test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
       "local_validation": {
         "engine": "Godot 4.6.3.stable.official.7d41c59c4",
-        "head": "004b4e1e9b690836f543afca23138c49580c7920",
-        "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
-        "local": "bf760c727fadb91d45084b7559846c83cc252a52",
-        "preliminary": {
-          "tests": 9,
-          "tree": "9f7a4f77d6b3683f09bdb7c083fa214e185e17ad",
-          "passed": true
-        },
-        "combined_preliminary": {
-          "tests": 7,
-          "tree": "c40f1426b5bac3e482dbe0e23bcf41a8789312dc",
-          "passed": true
-        },
-        "headless": {
-          "tests": 3,
-          "passed": true,
-          "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-import --skip-main --tests regional_atlas_test world_map_test world_map_localization_test"
-        },
-        "atlas_render": true,
-        "combined_market_ui": true,
-        "combined_cold_restart": true,
-        "proof": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
-        "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
+        "head": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+        "tree": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
+        "local": "0272cd1a05763f4aecdaf5b5297f1cd1b439fafd",
+        "command": "python3 tools/validate_godot.py --tests herd_route_test herd_route_save_test herd_behavior_test wildlife_colony_test wildlife_interactions_test wildlife_drinking_test wildlife_foraging_test creature_expression_test living_creatures_world_test wildlife_vigilance_test --skip-import --skip-main --output ../rangeverified",
+        "passed": true,
+        "details": "PR #353 nach integriertem #352. Wanderherden nutzen geteilte Ruheplätze, Beeren und Süßwasserufer. Zehn gezielte Godot-Tests und beide Quellprüfungen grün. Kugelwelt mit natürlich erzeugter Viererherde im zweiten Prozess geprüft. Win64-Archiv verifiziert und identische PCK im Linux-Release getestet. Ziel-PC offen.",
+        "behaviour": "19/19, auch mit --fixed-fps 18, 30 und 60. DE/EN 1280×720 und 1920×1080, 125 % und Schließen der E-Ansicht. Vier geladene Mitglieder, zwei separate Nester, acht Ruheplätze. Nach dem Neustart Futterziel erhalten, Leittier genau einmal.",
+        "proof": "https://github.com/MajorDragonfly/voxelverse/pull/353",
+        "package": "Voxelverse-2026-12-21-Wanderherden-Win64.zip",
+        "sha256": "9447148095cb61fd623cf446457137f1afd04866998f7dc2db2d2fbdcebf1d8d",
+        "limitations": "Simuliert im aktiven Gebiet. Windows auf dem Zielgerät und vollständige Integrationsprüfungen ausstehend."
       },
       "review_fixes": [
         {
@@ -7640,7 +7629,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-21T13:39:48.454Z",
+      "checks_observed_at": "2026-12-21T14:57:56.323Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8757,12 +8746,24 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-21T14:50:45.200Z",
+        "now": "2026-12-21T14:57:56.323Z",
         "head": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
         "base": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
         "merged": false,
         "draft": false,
         "gates": [
+          [
+            "Project dashboard",
+            50826610320,
+            "completed",
+            "success"
+          ],
+          [
+            "Godot validation",
+            50826610315,
+            "queued",
+            null
+          ],
           [
             "Environment render validation",
             50826610499,
@@ -8772,20 +8773,8 @@
           [
             "Desktop export validation",
             50826610425,
-            "queued",
-            null
-          ],
-          [
-            "Godot validation",
-            50826610315,
             "in_progress",
             null
-          ],
-          [
-            "Project dashboard",
-            50826610320,
-            "completed",
-            "success"
           ]
         ]
       },
@@ -10649,18 +10638,63 @@
             "head_sha": null
           },
           "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
-          "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head."
+          "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head.",
+          "previous_stage_fields": {
+            "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
+            "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+            "test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+            "local_validation": {
+              "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+              "head": "004b4e1e9b690836f543afca23138c49580c7920",
+              "tree": "7bd7403dec48a0e1262b9fc381df65664b67e0d9",
+              "local": "bf760c727fadb91d45084b7559846c83cc252a52",
+              "preliminary": {
+                "tests": 9,
+                "tree": "9f7a4f77d6b3683f09bdb7c083fa214e185e17ad",
+                "passed": true
+              },
+              "combined_preliminary": {
+                "tests": 7,
+                "tree": "c40f1426b5bac3e482dbe0e23bcf41a8789312dc",
+                "passed": true
+              },
+              "headless": {
+                "tests": 3,
+                "passed": true,
+                "command": "python3 tools/validate_godot.py --godot <4.6.3> --skip-import --skip-main --tests regional_atlas_test world_map_test world_map_localization_test"
+              },
+              "atlas_render": true,
+              "combined_market_ui": true,
+              "combined_cold_restart": true,
+              "proof": "https://github.com/MajorDragonfly/voxelverse/blob/c5bd313e6225e1287da7db15e10ab9a0701cf6f1/history/USER-0007/m8-region-004b4e1e/pruefungen.json",
+              "limitations": "Gezielte lokale Tests. Die vollständige CI und die Abnahme auf dem Windows-Referenz-PC sind separat."
+            }
+          }
         },
         "basis": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
         "branch": "agent/creature-wanderherden-20261221",
         "scope": "world/surface, creatures/ai, Beschriftungen für den Scan, direkte Tests",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "pr": 353,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/353",
         "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
         "local_commit": "0272cd1a05763f4aecdaf5b5297f1cd1b439fafd",
         "tree_sha": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
         "checks": [
+          {
+            "id": 50826610320,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+          },
+          {
+            "id": 50826610315,
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
+          },
           {
             "id": 50826610499,
             "name": "Environment render validation",
@@ -10671,27 +10705,29 @@
           {
             "id": 50826610425,
             "name": "Desktop export validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
-          },
-          {
-            "id": 50826610315,
-            "name": "Godot validation",
             "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
-          },
-          {
-            "id": 50826610320,
-            "name": "Project dashboard",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
           }
         ],
-        "checkpoint": "PR #353 nach #352. Artgebundene Wanderherden, Ruheplätze, Süßwasserufer und gemeinsame Futterquellen. 19 Verhaltensprüfungen, Regionswechsel und separater Neustart grün. Windows-Export und Startprüfung mit demselben Ressourcenpaket auf Linux erfolgreich.",
-        "next_step": "Fokussierte Prüfungen und Sichtkontrolle abschließen, vier Pflichtläufe und Review am unveränderten PR #353 prüfen. Danach den vorgemerkten Auftrag M6-D4-RIDING-01 weiterführen."
+        "checkpoint": "PR #353 nach integriertem #352. Wanderherden nutzen geteilte Ruheplätze, Beeren und Süßwasserufer. Zehn gezielte Godot-Tests und beide Quellprüfungen grün. Kugelwelt mit natürlich erzeugter Viererherde im zweiten Prozess geprüft. Win64-Archiv verifiziert und identische PCK im Linux-Release getestet. Ziel-PC offen.",
+        "next_step": "Bei PR #353 die vier Pflichtprüfungen, offenen Reviews und den aktuellen Hauptzweig erneut prüfen. Fehler am selben Branch beheben. Erst nach Freigabe integrieren und danach den hinterlegten Auftrag M6-D4-RIDING-01 fortsetzen.",
+        "review_threads": 0,
+        "tests": {
+          "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+          "head": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+          "tree": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
+          "local": "0272cd1a05763f4aecdaf5b5297f1cd1b439fafd",
+          "command": "python3 tools/validate_godot.py --tests herd_route_test herd_route_save_test herd_behavior_test wildlife_colony_test wildlife_interactions_test wildlife_drinking_test wildlife_foraging_test creature_expression_test living_creatures_world_test wildlife_vigilance_test --skip-import --skip-main --output ../rangeverified",
+          "passed": true,
+          "details": "PR #353 nach integriertem #352. Wanderherden nutzen geteilte Ruheplätze, Beeren und Süßwasserufer. Zehn gezielte Godot-Tests und beide Quellprüfungen grün. Kugelwelt mit natürlich erzeugter Viererherde im zweiten Prozess geprüft. Win64-Archiv verifiziert und identische PCK im Linux-Release getestet. Ziel-PC offen.",
+          "behaviour": "19/19, auch mit --fixed-fps 18, 30 und 60. DE/EN 1280×720 und 1920×1080, 125 % und Schließen der E-Ansicht. Vier geladene Mitglieder, zwei separate Nester, acht Ruheplätze. Nach dem Neustart Futterziel erhalten, Leittier genau einmal.",
+          "proof": "https://github.com/MajorDragonfly/voxelverse/pull/353",
+          "package": "Voxelverse-2026-12-21-Wanderherden-Win64.zip",
+          "sha256": "9447148095cb61fd623cf446457137f1afd04866998f7dc2db2d2fbdcebf1d8d",
+          "limitations": "Simuliert im aktiven Gebiet. Windows auf dem Zielgerät und vollständige Integrationsprüfungen ausstehend."
+        },
+        "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen."
       }
     }
   ],
@@ -10743,11 +10779,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261221-5830474c-wanderrouten",
-    "last_handoff_at": "2026-12-21T13:39:48.454Z",
-    "updated_at": "2026-12-21T14:50:45.200Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-21T14:57:56.323Z",
+    "updated_at": "2026-12-21T14:57:56.323Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10757,18 +10793,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T14:50:45.200Z",
+      "at": "2026-12-21T14:57:56.323Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "CREATURE-WANDERHERDEN",
-      "next_step": "Fokussierte Prüfungen und Sichtkontrolle abschließen, vier Pflichtläufe und Review am unveränderten PR #353 prüfen. Danach den vorgemerkten Auftrag M6-D4-RIDING-01 weiterführen.",
+      "next_step": "Bei PR #353 die vier Pflichtprüfungen, offenen Reviews und den aktuellen Hauptzweig erneut prüfen. Fehler am selben Branch beheben. Erst nach Freigabe integrieren und danach den hinterlegten Auftrag M6-D4-RIDING-01 fortsetzen.",
       "main": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "active_pr": 353,
       "branch": "agent/creature-wanderherden-20261221",
       "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c"
     }
   },
-  "updated_at": "2026-12-21T14:50:45.200Z",
+  "updated_at": "2026-12-21T14:57:56.323Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
