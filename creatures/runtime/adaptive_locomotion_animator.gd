@@ -566,7 +566,7 @@ func _solve_ground_contact(delta: float) -> void:
 					hit_position = planted_hit["position"]
 					hit = planted_hit
 			var normal: Vector3 = hit.get("normal", up)
-			LimbRig.plant(record, hit_position + up * lift * float(record.get("step_height", 0.15)), normal, frame.basis, record.roll, _step_direction, true)
+			LimbRig.plant(record, hit_position + up * lift * float(record.get("step_height", 0.15)), normal, frame.basis, record.get("roll", 0.0), _step_direction, true)
 			var rest: Vector3 = frame * record["rest_contact_preview"]
 			offsets.append((hit_position - rest).dot(up))
 			support_normals += normal
