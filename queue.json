@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 735,
+  "revision": 736,
   "paused": false,
-  "intake_since_utc": "2026-12-21T14:30:51.759Z",
+  "intake_since_utc": "2026-12-21T15:01:20.294Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/creature-wanderherden-20261221",
       "basis_sha": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
       "pr": 353,
-      "checkpoint": "PR #353 nach integriertem #352. Wanderherden nutzen geteilte Ruheplätze, Beeren und Süßwasserufer. Zehn gezielte Godot-Tests und beide Quellprüfungen grün. Kugelwelt mit natürlich erzeugter Viererherde im zweiten Prozess geprüft. Win64-Archiv verifiziert und identische PCK im Linux-Release getestet. Ziel-PC offen.",
+      "checkpoint": "PR #353 weiter offen und unter Prüfung. Folgeauftrag zur Bewegung im selben Arbeitsstrang, Grundlage ist der identische Stand von #353. Geschützte Animationstests #259 bleiben getrennt.",
       "blocker": null,
-      "updated_at": "2026-12-21T14:57:56.323Z",
+      "updated_at": "2026-12-21T15:02:04.723Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6 · belastbare frühe Dorfwirtschaft",
-      "stage_goal": "CREATURE-WANDERHERDEN · artabhängige Wanderrouten mit Ruhe-, Trink- und Futterplätzen ohne Nest",
+      "stage_goal": "CREATURE-TIERBEWEGUNG · natürliche Übergänge und artikulierte Bewegungen für Wildtiere und Wanderherden",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179890",
@@ -2253,7 +2253,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Bei PR #353 die vier Pflichtprüfungen, offenen Reviews und den aktuellen Hauptzweig erneut prüfen. Fehler am selben Branch beheben. Erst nach Freigabe integrieren und danach den hinterlegten Auftrag M6-D4-RIDING-01 fortsetzen.",
+      "next_step": "Sichtbare, körperabhängige Bewegungen in der Kugelwelt verbessern und die konkreten Übergänge prüfen. Vor Integration alle Gates von #353 berücksichtigen.",
       "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
       "stage_testcase": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
       "common_integration": {
@@ -10728,6 +10728,15 @@
           "limitations": "Simuliert im aktiven Gebiet. Windows auf dem Zielgerät und vollständige Integrationsprüfungen ausstehend."
         },
         "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen."
+      },
+      "motion": {
+        "stage": "CREATURE-TIERBEWEGUNG",
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · CREATURE-TIERBEWEGUNG · Animationen der Wildtiere vertiefen\n\nLars bittet im Anschluss an die Wanderherden darum, die Animationen weiter auszubauen. Sichtbare, fließende Bewegungen beim Laufen, Rasten, Wachehalten, Fressen und Trinken anhand der tatsächlichen Aktionen und des jeweiligen Körperbaus. Für bestehende Tiere und neue Wanderherden in der Kugelwelt prüfen, einschließlich Übergängen und Unterbrechungen. Auf dem Stand von #353 aufbauen und die dort laufenden Prüfungen weiter berücksichtigen. Übergabe zu M6-D4-RIDING-01 erhalten.",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7916395928",
+        "basis": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+        "branch": "agent/creature-tierbewegung-20261221",
+        "scope": "creatures/behavior, creatures/runtime, Körpersprache und ausgewählte Tests",
+        "depends_on": 353
       }
     }
   ],
@@ -10779,32 +10788,32 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261221-5830474c-tierbewegung",
     "last_handoff_at": "2026-12-21T14:57:56.323Z",
-    "updated_at": "2026-12-21T14:57:56.323Z",
+    "updated_at": "2026-12-21T15:02:04.723Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-20T18:57:11.637Z",
-      "received": 1,
+      "started": "2026-12-21T15:01:20.294Z",
+      "received": 2,
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T14:57:56.323Z",
+      "at": "2026-12-21T15:02:04.723Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "CREATURE-WANDERHERDEN",
-      "next_step": "Bei PR #353 die vier Pflichtprüfungen, offenen Reviews und den aktuellen Hauptzweig erneut prüfen. Fehler am selben Branch beheben. Erst nach Freigabe integrieren und danach den hinterlegten Auftrag M6-D4-RIDING-01 fortsetzen.",
+      "status": "in_progress",
+      "stage": "CREATURE-TIERBEWEGUNG",
+      "next_step": "Sichtbare, körperabhängige Bewegungen in der Kugelwelt verbessern und die konkreten Übergänge prüfen. Vor Integration alle Gates von #353 berücksichtigen.",
       "main": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "active_pr": 353,
       "branch": "agent/creature-wanderherden-20261221",
       "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c"
     }
   },
-  "updated_at": "2026-12-21T14:57:56.323Z",
+  "updated_at": "2026-12-21T15:02:04.723Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
