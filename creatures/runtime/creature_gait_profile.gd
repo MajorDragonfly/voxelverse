@@ -48,21 +48,39 @@ static func blended_parameters(profile: Dictionary, run_blend: float) -> Diction
 		"speed": 2.0 * stride * cadence / (TAU * duty)}
 
 
+# Live locomotion gets a longer swing than the step-fitting course. At
+# speed the foot needs time to return before the next planted contact.
+static func live_duty(profile: Dictionary, run: float) -> float:
+	return lerpf(0.625 if profile.get("count", 2) == 4 else 0.60, 0.49, run)
+
+
+# Integral of a smoothstep velocity ramp, mirrored on landing. World
+# velocity AND acceleration meet the planted interval at zero. The broad
+# constant-speed centre avoids a high peak velocity on short legs.
+static func _swing_progress(t: float) -> float:
+	const RAMP := 0.31
+	var x := minf(t, 1.0 - t)
+	var u := x / RAMP
+	var distance := RAMP * u * u * u * (1.0 - 0.5 * u) if x < RAMP else x - 0.5 * RAMP
+	distance /= 1.0 - RAMP
+	return distance if t < 0.5 else 1.0 - distance
+
+
 static func sample(parameters_value: Dictionary, phase: float, blend: float = 1.0) -> Dictionary:
 	var u: float = fposmod(phase / TAU, 1.0)
 	var duty: float = parameters_value["duty"]
 	var swing: bool = u >= duty
 	var travel: float
 	var lift: float = 0.0
+	var roll := 0.0
 	if swing:
 		var t: float = (u - duty) / (1.0 - duty)
-		# Match the stance velocity at both ends of the swing. The small
-		# follow-through replaces the instantaneous reversal of the old curve.
 		var tangent: float = 2.0 * (1.0 - duty) / duty
-		travel = 1.0 + tangent * t - (6.0 + 3.0 * tangent) * t * t + (4.0 + 2.0 * tangent) * t * t * t
-		# Zero vertical velocity on lift-off and landing.
-		lift = pow(sin(PI * t), 2.0)
+		travel = 1.0 + tangent * t - (2.0 + tangent) * _swing_progress(t)
+		lift = pow(4.0 * t * (1.0 - t), 2.45)
+		# Toe trails on takeoff, then the heel prepares for contact.
+		roll = lift * (0.25 * sin((t - 0.54) * TAU) - 0.036)
 	else:
 		travel = lerpf(-1.0, 1.0, u / duty)
-	return {"u": u, "swing": swing, "lift": lift * blend,
+	return {"u": u, "swing": swing, "roll": roll * blend, "lift": lift * blend,
 		"offset": Vector3(0, lift * float(parameters_value["lift"]), travel * float(parameters_value["stride"])) * blend}

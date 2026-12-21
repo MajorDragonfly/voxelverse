@@ -70,13 +70,27 @@ func _familiar_animals() -> void:
 			guest.audio_event.connect(func(key): voices.append(["c", str(key), Engine.get_physics_frames()]))
 		var role_keys: Dictionary = {}
 		var poses: Dictionary = {}
+		var givers := {}
+		var touching := false
+		var muzzle_gap := INF
 		var starting: Vector3 = a.position
 		var closest := INF
 		var shared := false
 		for i in 840:
 			await physics_frame
 			if not session.active(): break
+			var x: Dictionary = a._preview._motion.expression_pose
+			var y: Dictionary = b._preview._motion.expression_pose
+			if session.stage == "greet" and minf(x.get("meet", 0.0), y.get("meet", 0.0)) > 0.2:
+				touching = true
 			if session.stage != "play": continue
+			if minf(x.get("brush", 0.0), y.get("tuck", 0.0)) > 0.4: givers["a"] = true
+			if minf(y.get("brush", 0.0), x.get("tuck", 0.0)) > 0.4: givers["b"] = true
+			if routine == "groom" and minf(x.get("meet", 0.0), y.get("meet", 0.0)) > 0.8:
+				var ra = a._preview._motion._spine
+				var rb = b._preview._motion._spine
+				var tip: Vector3 = ra._mouth.to_global(ra._lip)
+				muzzle_gap = minf(muzzle_gap, tip.distance_to(rb._mouth.to_global(rb._lip)))
 			closest = minf(closest, a.position.distance_to(b.position))
 			if i % 4 == 0:
 				role_keys[session.description_key(a)] = true
@@ -102,6 +116,8 @@ func _familiar_animals() -> void:
 		elif routine == "trail":
 			_expect(role_keys.has("WILD_LEAD") and role_keys.has("WILD_TRAIL") and distant > 1.0, "Running pair failed to exchange roles")
 		elif routine == "groom":
+			_expect(muzzle_gap < 0.10, "Grooming missed the other muzzle " + str(muzzle_gap))
+			_expect(touching and givers.size() == 2, "Missing reunion, brush or simultaneous receiving pose " + str([touching, givers]))
 			_expect(closest < session.spacing - 0.19 and absf(closest - session.face_contact) < 0.16 and poses.has("brush") and poses.has("relax"), "Pair did not lean in and reciprocate")
 	observations["encounters"] = order
 	observations["trail_distance"] = distant

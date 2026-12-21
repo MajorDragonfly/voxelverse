@@ -19,6 +19,8 @@ var _course: Node3D
 var course_finished: bool = false
 var land_speed := -1.0
 var _stride_span := 0.0
+var _pace := 0.0
+var _flight := 0.0
 var _previous_origin := Vector3.INF
 var _live_phase: float = 0.0
 var _live_blend: float = 0.0
@@ -55,6 +57,8 @@ func bind(preview: Node3D) -> void:
 	animator.free()
 	_profile = Gait.build(_legs)
 	_stride_span = _profile.stride
+	_pace = 0.0
+	_flight = 0.0
 	if preview.sculpted_surface and preview.get_parent() != null and preview.get_parent().name == &"SpeciesVisual" and preview.get_parent().get_parent() is CharacterBody3D:
 		_spine = WildlifeSpine.new()
 		_spine.bind(preview, _parts)
@@ -92,6 +96,8 @@ func reset() -> void:
 	for leg in _legs:
 		leg.erase("live_contact_offset")
 		leg.erase("supporting")
+		leg.erase("release_error")
+		leg.erase("contact_velocity")
 		if is_instance_valid(leg.get("knee")):
 			leg["knee"].rotation = leg.get("knee_base_rotation", Vector3.ZERO)
 		if bool(leg.get("sculpt_rig", false)) and is_instance_valid(leg.get("root")) and leg["root"].is_inside_tree() and is_instance_valid(_preview) and _preview.is_inside_tree():
@@ -116,6 +122,7 @@ func advance(mode: String, time: float, delta: float, speed_ratio: float = -1.0)
 	_live_blend = lerpf(_live_blend, target, 1.0 - exp(-8.0 * delta))
 	_live_run = lerpf(_live_run, 1.0 if mode == "run" else 0.0, 1.0 - exp(-6.0 * delta))
 	var settings: Dictionary = Gait.blended_parameters(_profile, _live_run)
+	settings.duty = Gait.live_duty(_profile, _live_run)
 	var cadence: float = settings.cadence
 	if speed_ratio >= 0.0:
 		# Live wildlife crosses ground faster than the stationary workshop
@@ -125,11 +132,16 @@ func advance(mode: String, time: float, delta: float, speed_ratio: float = -1.0)
 		# A planted foot travels twice the half-stride during stance. Derive
 		# cadence from metres covered, accounting for the visible body scale.
 		var speed := land_speed / maxf(_preview.scale.z, 0.05)
-		var arc: float = PI * settings.duty * speed
-		var goal := clampf(arc / cadence, settings.stride * 0.72, maxf(settings.stride, _profile.reach * 0.52))
+		_pace = lerpf(_pace, speed, 1.0 - exp(-14.0 * delta))
+		var quick := maxf(_live_run, smoothstep(0.9, 3.45, _pace))
+		settings.duty = Gait.live_duty(_profile, quick)
+		# A slow walk already scales its stride down with the blend. Avoid
+		# dividing by that same small blend a second time on the first step.
+		var arc: float = PI * settings.duty * _pace / maxf(_live_blend, 0.38)
+		var goal := clampf(arc / cadence, settings.stride * 0.78, maxf(settings.stride, _profile.reach * 0.53))
 		_stride_span = lerpf(_stride_span, goal, 1.0 - exp(-10.0 * delta))
 		settings.stride = _stride_span
-		cadence = minf(19.0, arc / maxf(_stride_span * _live_blend, 0.04))
+		cadence = minf(14.8, arc / maxf(_stride_span, 0.04))
 		_live_phase += delta * cadence
 	else:
 		_live_phase += delta * cadence * _live_blend
@@ -180,12 +192,16 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 			node.rotation.x += sin(time * 1.8) * 0.025
 	ExpressionPose.apply(_preview, _parts, expression_pose)
 	if _spine != null:
-		_spine.apply(_preview, _parts, expression_pose, phase, moving, settings.run_blend)
+		# An interrupted play session releases the behaviour immediately.
+		# Let the last few centimetres of an airborne foot land continuously.
+		_flight = maxf(expression_pose.get("bound", 0.0), _flight - 10.9 * contact_delta)
+		_spine.apply(_preview, _parts, expression_pose, phase, moving, settings.run_blend, _flight)
 	_eyes.apply(expression_pose)
 	var travel := Vector3.ZERO
 	if _previous_origin.is_finite(): travel = world_reference.origin - _previous_origin
 	_previous_origin = world_reference.origin
-	var grounded := _spine != null and land_speed > 0.12 and moving > 0.32 and travel.length() < maxf(0.3, land_speed * contact_delta * 2.0)
+	var continuous := travel.length() < maxf(0.3, land_speed * contact_delta * 2.0)
+	var grounded := _flight <= 0.001 and _spine != null and land_speed > 0.12 and moving > 0.32 and continuous
 	for leg in _legs:
 		if not is_instance_valid(leg["root"]):
 			continue
@@ -193,6 +209,7 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 		if bool(leg.get("sculpt_rig", false)):
 			var step: Dictionary = Gait.sample(settings, stride, moving)
 			var target: Vector3 = leg["rest_contact_preview"] + step["offset"]
+			target.y += _flight * 0.31
 			var contact_world: Vector3 = world_reference * target
 			var normal_world: Vector3 = world_reference.basis.y.normalized()
 			if training:
@@ -200,18 +217,13 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 				contact_world = parent_frame * foot["point"]
 				normal_world = (parent_frame.basis * foot["normal"]).normalized()
 			if not training and contact_delta > 0.0:
-				# Keep the stance foot at its previous ground point. Only retain a
-				# small, reachable correction, never a world-space anchor on rebase.
-				var support: bool = grounded and not step.swing
-				if support and leg.get("supporting", false) and leg.has("live_contact_offset"):
-					var held: Vector3 = world_reference.origin + leg.live_contact_offset - travel
-					var error := (held - contact_world).slide(normal_world)
-					contact_world += error.limit_length(_profile.reach * 0.19 * _preview.scale.z)
-				leg["supporting"] = support
+				if _spine != null:
+					contact_world = _support(leg, step, settings.duty, grounded, continuous, contact_world, normal_world, world_reference.origin, travel, contact_delta)
 				contact_world = _continuous_contact(leg, contact_world, normal_world, world_reference, contact_delta)
 			else:
 				leg.erase("live_contact_offset")
-			LimbRig.plant(leg, contact_world, normal_world, world_reference.basis)
+			var live := not training and contact_delta > 0.0
+			LimbRig.plant(leg, contact_world, normal_world, world_reference.basis, step.roll if live else 0.0, Vector3.FORWARD, live)
 			continue
 		leg["root"].rotation.x += cos(stride) * lerpf(0.32, 0.50, float(settings["run_blend"])) * moving
 		if is_instance_valid(leg.get("knee")):
@@ -259,6 +271,32 @@ func _contact_parent_frame(parent: Node3D) -> Transform3D:
 	return parent.global_transform
 
 
+# Retain a stance correction in the local patch, then carry it into the
+# next swing. Releasing it in one frame makes the knee kick on every turn.
+func _support(leg: Dictionary, step: Dictionary, duty: float, grounded: bool, continuous: bool, target: Vector3, normal: Vector3, origin: Vector3, travel: Vector3, dt: float) -> Vector3:
+	var held: bool = leg.get("supporting", false)
+	leg["supporting"] = grounded and not step.swing
+	if not continuous or not leg.has("live_contact_offset"):
+		leg.erase("release_error")
+		return target
+	if held:
+		var planted: Vector3 = origin + leg.live_contact_offset - travel
+		var error := (planted - target).slide(normal)
+		if leg.supporting:
+			var limit: float = _profile.reach * 0.19 * _preview.scale.z
+			return target + error.limit_length(limit)
+		leg["release_error"] = error
+	if leg.has("release_error"):
+		if grounded and step.swing:
+			var t := clampf((float(step.u) - duty) / (1.0 - duty), 0.0, 1.0)
+			return target + leg.release_error.slide(normal) * (1.0 - smoothstep(0.0, 1.0, t))
+		if not grounded:
+			leg.release_error *= exp(-16.0 * dt)
+			if leg.release_error.length_squared() > 0.000001: return target + leg.release_error
+		leg.erase("release_error")
+	return target
+
+
 func _continuous_contact(leg: Dictionary, target: Vector3, normal: Vector3, reference: Transform3D, delta: float) -> Vector3:
 	# Parent yaw can change at rest (e.g. a social partner swaps sides).
 	# Keep cosmetic turn/stride relocation within the existing 16 cm/30 Hz
@@ -269,7 +307,14 @@ func _continuous_contact(leg: Dictionary, target: Vector3, normal: Vector3, refe
 		var previous: Vector3 = leg.live_contact_offset
 		var scale_value: Vector3 = reference.basis.get_scale().abs()
 		var scale_max: float = maxf(scale_value.x, maxf(scale_value.y, scale_value.z))
-		var budget: float = 4.8 * scale_max * delta
-		offset = previous.slide(normal).move_toward(offset.slide(normal), budget) + offset.project(normal)
+		var horizontal := previous.slide(normal)
+		var velocity := ((offset.slide(normal) - horizontal) / delta).limit_length(4.8 * scale_max)
+		if _spine != null:
+			# Cap sudden velocity changes on a turn or a walk/run switch,
+			# leaving constant-velocity support and vertical clearance exact.
+			var last: Vector3 = leg.get("contact_velocity", Vector3.ZERO)
+			velocity = last.slide(normal).move_toward(velocity, 105.0 * scale_max * delta)
+			leg["contact_velocity"] = velocity
+		offset = horizontal + velocity * delta + offset.project(normal)
 	leg.live_contact_offset = offset
 	return reference.origin + offset

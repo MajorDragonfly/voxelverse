@@ -193,6 +193,24 @@ func _check_ground(angles: Vector3) -> void:
 			world.position += shift
 			animator.surface_origin_shifted(shift)
 	_expect(max_delta < 0.18, "Planted foot snapped on release or origin shift")
+	# Rapid lateral reversal and release of the movement key. A stopped
+	# creature should finish the last stride on the same axis.
+	var max_turn_step := 0.0
+	for tick in 78:
+		await physics_frame
+		var lateral := 1.65 if tick < 26 else -1.65 if tick < 56 else 0.0
+		actor.velocity = actor.global_basis * Vector3(lateral, -0.5, 0)
+		actor.move_and_slide()
+		actor.apply_floor_snap()
+		animator._physics_process(1.0 / 60.0)
+		if tick == 26: _expect(animator._step_direction.x > 0.0, "Reverse input flipped reaching feet")
+		if tick == 56: _expect(animator._step_direction.x < -0.9, "Braking reset the lateral stride")
+		for index in animator._leg_records.size():
+			var contact: Vector3 = world.to_local(animator._leg_records[index].foot.global_position)
+			max_turn_step = maxf(max_turn_step, contact.distance_to(previous[index]))
+			previous[index] = contact
+	_expect(max_turn_step < 0.18, "Player reversal snapped the foot")
+	evidence.append({"reversal_delta_m":max_turn_step})
 	# A gait wrap must not reset independent breathing/tail/head oscillators.
 	animator._phase = TAU - 0.00001
 	animator._animate_non_leg_parts()

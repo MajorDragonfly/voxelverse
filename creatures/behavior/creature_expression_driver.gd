@@ -2,6 +2,7 @@ extends Node
 ## One observer per live actor, context sampled at 5 Hz. No world scans or archive
 ## queries here. The actor supplies existing AI/ownership facts through a read port.
 const Emotion = preload("res://creatures/behavior/creature_emotion.gd")
+const SocialPose = preload("res://creatures/behavior/wildlife_social_pose.gd")
 const Gestures = preload("res://creatures/behavior/wildlife_gestures.gd")
 var emotion := Emotion.new()
 var _gestures: Gestures
@@ -85,6 +86,7 @@ func _process(delta: float) -> void:
 	var pose := emotion.advance(_pose_elapsed, _context)
 	if _gestures != null and not pose.is_empty():
 		_gestures.apply(pose, _context, _pose_elapsed, emotion.clock, emotion.phase, _actor.intake_phase())
+		SocialPose.apply(_actor, pose)
 	pose_target.set_expression_pose(pose)
 	_pose_elapsed = 0.0
 	_pose_remaining = _pose_interval

@@ -12,6 +12,7 @@ var _clearance := 0.0
 var _bend := 0.0
 var _mouth: Node3D
 var _lip := Vector3.ZERO
+var rest_muzzle := Vector3.INF
 var _pivot := Vector3.ZERO
 var _chest := Transform3D.IDENTITY
 var _neck := Transform3D.IDENTITY
@@ -36,6 +37,7 @@ func bind(preview: Node3D, parts: Array[Dictionary]) -> void:
 			if jaw.has_volume():
 				_mouth = part.node
 				_lip = Vector3(jaw.get_center().x, jaw.position.y, jaw.position.z)
+				rest_muzzle = preview.transform * (part.node.transform * _lip)
 		part["neck_weight"] = smoothstep(0.0, _span * 0.32, -part.position.z)
 	_margin = _skin.extra_cull_margin
 	_skin.extra_cull_margin = _margin + 0.38 * _span
@@ -56,7 +58,7 @@ func _upload() -> void:
 	_material.set_shader_parameter("chest", _chest)
 	_material.set_shader_parameter("neck", _neck)
 
-func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary, stride: float, moving: float, run: float) -> void:
+func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary, stride: float, moving: float, run: float, flight := 0.0) -> void:
 	var lower: float = pose.get("lower", 0.0)
 	var curl: float = pose.get("curl", 0.0)
 	var breathing: float = pose.get("breathing", 0.0)
@@ -75,12 +77,29 @@ func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary, stride: 
 	var rest_drop: float = pose.get("body_drop", 0.0)
 	var crouch := lerpf(rest_drop, 0.0, curl) + sink
 	preview.position.y += (rest_drop - minf(crouch, _clearance * 0.71)) * scale_y
+	preview.position.y += flight * scale_y * 0.24
+	var meet: float = pose.get("meet", 0.0)
+	var incline := 0.0
+	if meet > 0.0:
+		var dy: float = pose.meet_point.y - rest_muzzle.y
+		incline = clampf(atan2(dy, _span * scale_y * 0.59), -_bend, 0.26) * meet
+		preview.rotation.x += 0.23 * incline
+		preview.position.y -= minf(_clearance * 0.22, maxf(0, -incline) * 0.25) * scale_y
+		preview.position.z -= clampf(-pose.meet_point.z + rest_muzzle.z, -0.07 * scale_y, 0.11 * _span * scale_y) * meet
 	var nod: float = float(pose.get("neck_nod", 0.0)) - _bend * (0.67 * lower + 0.08 * curl)
-	nod += float(pose.get("head_pitch", 0.0)) * 0.26 - lean * 0.70
+	nod += 0.61 * incline + float(pose.get("head_pitch", 0.0)) * 0.26 - lean * 0.70
 	var turn: float = float(pose.get("neck_turn", 0.0)) + float(pose.get("look_yaw", 0.0)) * 0.38 - transfer * 0.036
 	var neck_basis := Basis.from_euler(Vector3(clampf(nod, -_bend * 0.88, 0.36), turn, pose.get("head_roll", 0.0) * 0.36))
 	_chest = Transform3D(Basis.from_scale(Vector3(1.0 + breathing, 1.0 + breathing * 0.72, 1.0)), Vector3.ZERO)
 	_neck = Transform3D(neck_basis, _pivot - neck_basis * _pivot)
+	if meet > 0.0 and is_instance_valid(_mouth):
+		# Correct the posed muzzle, not the capsule. Distribute the reach
+		# between the planted torso and the neck before updating sockets.
+		var predicted := preview.transform * (_neck * (_mouth.transform * _lip))
+		var limit := _span * scale_y
+		var error: Vector3 = (pose.meet_point - predicted).limit_length(0.165 * limit) * meet
+		preview.position += error * 0.57
+		_neck.origin += preview.basis.inverse() * (error * 0.43)
 	_upload()
 	for part: Dictionary in parts:
 		var node: Node3D = part.node
