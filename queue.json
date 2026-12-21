@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 750,
+  "revision": 751,
   "paused": false,
   "intake_since_utc": "2026-12-21T17:36:25.373Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-miteinander-20261221",
       "basis_sha": "9034af2c2bbfb360dc734706ac018e53df76ace7",
       "head_sha": "8a07d054fc840a6c5ae54421a8936f193faf1972",
       "pr": 358,
-      "checkpoint": "Miteinander #358 auf Wilde Fährten #357. Vormachen und Rollenwechsel bei Wiedersehen, friedliche Kräftemessen, Zuschauer, Rufantworten, Gähnen und Schütteln, Standfüße und Pfoten-/Wassereffekte. Import, Verträge und Texte, Begegnungen und Laufzyklen bestanden. Win64 exportiert, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft. Weltfälle laufen. Nachprüfung zu Scan-Zeitlimit und Engine-Absturz beim Futtertest unter Parallelbelastung ausstehend.",
+      "checkpoint": "Miteinander #358 auf Wilde Fährten #357. Vormachen und Rollenwechsel bei Wiedersehen, friedliche Kräftemessen, Zuschauer, Rufantworten, Gähnen und Schütteln, Standfüße und Pfoten-/Wassereffekte. 40 verschiedene Godot-Tests auf identischem sauberem Tree bestanden. Erster Parallellauf mit einem 120-s-Timeout im Scankreis und einem Godot-Threadabsturz bei der Futtersuche. Beide einzeln sowie der vollständige betroffene 16er-Lauf erfolgreich. Ursprung des nicht wieder aufgetretenen Absturzes ungeklärt. Selbstständiges Kräftemessen, versetztes Gähnen und Strecken in der Spielwelt beobachtet. In isolierter Testkopie nach Auffüllen von Hunger und Durst sowie regulärer Hilfe für verletztes Jungtier eigenständige Lektion und Wiedersehen mit Führungswechsel bis Abschluss. Win64 exportiert und ZIP geprüft, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft.",
       "blocker": null,
-      "updated_at": "2026-12-21T18:09:15.629Z",
+      "updated_at": "2026-12-21T18:21:35.223Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -50,8 +50,8 @@
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903331",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903052",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903019",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903014"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903014",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903019"
       ],
       "stages": [
         {
@@ -5921,18 +5921,18 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903052"
         },
         {
-          "name": "Godot validation",
-          "id": 50864903019,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903019"
-        },
-        {
           "name": "Environment render validation",
           "id": 50864903014,
-          "status": "queued",
+          "status": "in_progress",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903014"
+        },
+        {
+          "name": "Godot validation",
+          "id": 50864903019,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903019"
         }
       ],
       "ci_failure_history": [
@@ -5992,16 +5992,18 @@
       ],
       "test_case": "In der Kreaturenphase die Standardfigur und die drei Vorlagen im Editor drehen. Bei einem Weidetier und einem Jäger Augen, Hals, Fell und Fußkontakt prüfen. Geweih des Kalbs mit einem erwachsenen Tier vergleichen. Frühere Spielstände, Sattel und Geschirr kontrollieren.",
       "local_validation": {
+        "source_sha256": "865902418d2eeddb2d658b614c9c83ad326720d37b01e092a74d30fe51ba76c4",
+        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/pull/358",
         "engine": "Godot 4.6.3 stable Linux x86_64, headless + Xvfb GL Compatibility, sauber",
         "head": "8a07d054fc840a6c5ae54421a8936f193faf1972",
         "local": "7e855c0d2eaf66e9147d7c666fd6690006c91a31",
         "tree": "c72894199b9e4c05c0acde8c8e3a8e643ece1f65",
-        "command": "python3 tools/validate_godot.py --tests wildlife_family_games_test wildlife_interactions_test wildlife_reunion_test wildlife_social_play_test herd_behavior_test wildlife_vigilance_test living_creature_ai_test living_companion_test --skip-import --skip-main --output ../mefamily\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test --skip-import --skip-main --output ../meworld\npython3 tools/validate_godot.py --tests wildlife_stride_test wildlife_posture_test creature_animation_continuity_test creature_animal_feet_test creature_walk_test creature_expression_test creature_eye_expression_test creature_part_articulation_test creature_body_fit_test creature_body_contract_test int30_creature_appearance_test --skip-import --skip-main --output ../memotion\npython3 tools/validate_godot.py --tests creature_behavior_gameplay_test wild_paths_test creature_scan_test scan_circle_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test --skip-import --skip-main --output ../mefield\npython3 tools/validate_godot.py --tests wildlife_foraging_world_test wildlife_hunting_world_test creature_expedition_world_test wild_paths_world_test spherical_creature_test --skip-import --skip-main --output ../meterrain\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry",
-        "proof": "Import, Verträge und Texte, Begegnungen und Laufzyklen bestanden. Win64 exportiert, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft. Weltfälle laufen. Nachprüfung zu Scan-Zeitlimit und Engine-Absturz beim Futtertest unter Parallelbelastung ausstehend.",
+        "command": "python3 tools/validate_godot.py --tests wildlife_family_games_test wildlife_interactions_test wildlife_reunion_test wildlife_social_play_test herd_behavior_test wildlife_vigilance_test living_creature_ai_test living_companion_test --skip-import --skip-main --output ../mefamily\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test --skip-import --skip-main --output ../meworld\npython3 tools/validate_godot.py --tests wildlife_stride_test wildlife_posture_test creature_animation_continuity_test creature_animal_feet_test creature_walk_test creature_expression_test creature_eye_expression_test creature_part_articulation_test creature_body_fit_test creature_body_contract_test int30_creature_appearance_test --skip-import --skip-main --output ../memotion\npython3 tools/validate_godot.py --tests creature_behavior_gameplay_test wild_paths_test creature_scan_test scan_circle_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test --skip-import --skip-main --output ../mefield\npython3 tools/validate_godot.py --tests wildlife_foraging_world_test wildlife_hunting_world_test creature_expedition_world_test wild_paths_world_test spherical_creature_test --skip-import --skip-main --output ../meterrain\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry\npython3 tools/validate_godot.py --tests scan_circle_test --skip-import --skip-main --output ../mescan\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry2\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test creature_behavior_gameplay_test wild_paths_test creature_scan_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test scan_circle_test --skip-import --skip-main --output ../meconfirm",
+        "proof": "40 verschiedene Godot-Tests auf identischem sauberem Tree bestanden. Erster Parallellauf mit einem 120-s-Timeout im Scankreis und einem Godot-Threadabsturz bei der Futtersuche. Beide einzeln sowie der vollständige betroffene 16er-Lauf erfolgreich. Ursprung des nicht wieder aufgetretenen Absturzes ungeklärt. Selbstständiges Kräftemessen, versetztes Gähnen und Strecken in der Spielwelt beobachtet. In isolierter Testkopie nach Auffüllen von Hunger und Durst sowie regulärer Hilfe für verletztes Jungtier eigenständige Lektion und Wiedersehen mit Führungswechsel bis Abschluss. Win64 exportiert und ZIP geprüft, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft.",
         "limitations": "Kein nativer Windows-/Forward+-/FPS-Nachweis. Nahaufnahmen mit geführter Kamera und arrangierten Begegnungen. Separate CI für den Gesamtstand.",
-        "package": null,
-        "sha256": null,
-        "pck_sha256": null
+        "package": "Voxelverse-2026-12-21-Miteinander-Win64.zip",
+        "sha256": "cbc310553c54a2e857f6ce0d4d509d3c47d61a567be41fa19273a4228c642fda",
+        "pck_sha256": "cded853aa9d55c014f0cbdaac2e30b4b575683887b6d0445c73e5db6228261d4"
       },
       "review_fixes": [
         {
@@ -10920,25 +10922,25 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50858173129"
           },
           {
-            "name": "Godot validation",
-            "id": 50858173332,
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50858173332"
-          },
-          {
             "name": "Environment render validation",
             "id": 50858173286,
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50858173286"
           },
           {
             "name": "Desktop export validation",
             "id": 50858173098,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50858173098"
+          },
+          {
+            "name": "Godot validation",
+            "id": 50858173332,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50858173098"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50858173332"
           }
         ],
         "checkpoint": "Wilde Fährten #357 bringt Tierspuren, Mitlaufen in der Herde, Rast, Wasser, Futter, Warnruf und Ausflüge mit dem Jungtier. Acht Feldbucheinträge, drei Vorteile, Wiedererkennen und Wegführung bleiben im Spielstand erhalten. Kleintierscan in #356 und HUD für große Schrift korrigiert. 28 gezielte Godot-Tests auf dem eingereichten Tree erfolgreich, darunter 66 Prüfungen des neuen Ablaufs, Neustart und 540 Scanpositionen. Feldbuch und HUD in DE/EN geprüft. Win64 exportiert und dieselbe PCK unter Linux im Release mit Scan und Editor geprüft. Native Integration und Ziel-PC offen.",
@@ -10961,7 +10963,7 @@
       "encounters": {
         "stage": "CREATURE-MITEINANDER",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7920938470",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "request": "Lars beauftragt direkt nach Wilde Fährten das nächste große Paket. „Geh gerne nochmal mehr auf das Verhalten der Kreaturen untereinander und die Animationen ein.“ Sichtbare, wechselseitige und eigenständige Begegnungen in der Kreaturenphase ausbauen. Dazu passende Bewegungen und Übergänge in der echten Spielwelt prüfen, bestehende Herden und Spielstände bewahren. Keine weitere Reihenfolge vorgegeben. Integration von #356 und #357 mitführen, die weiteren Kampagnenziele und geschützten Diagnosen beibehalten.",
         "basis": "9034af2c2bbfb360dc734706ac018e53df76ace7",
         "depends_on": 357,
@@ -10989,35 +10991,38 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903052"
           },
           {
-            "name": "Godot validation",
-            "id": 50864903019,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903019"
-          },
-          {
             "name": "Environment render validation",
             "id": 50864903014,
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903014"
+          },
+          {
+            "name": "Godot validation",
+            "id": 50864903019,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50864903019"
           }
         ],
-        "checkpoint": "Miteinander #358 auf Wilde Fährten #357. Vormachen und Rollenwechsel bei Wiedersehen, friedliche Kräftemessen, Zuschauer, Rufantworten, Gähnen und Schütteln, Standfüße und Pfoten-/Wassereffekte. Import, Verträge und Texte, Begegnungen und Laufzyklen bestanden. Win64 exportiert, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft. Weltfälle laufen. Nachprüfung zu Scan-Zeitlimit und Engine-Absturz beim Futtertest unter Parallelbelastung ausstehend.",
+        "checkpoint": "Miteinander #358 auf Wilde Fährten #357. Vormachen und Rollenwechsel bei Wiedersehen, friedliche Kräftemessen, Zuschauer, Rufantworten, Gähnen und Schütteln, Standfüße und Pfoten-/Wassereffekte. 40 verschiedene Godot-Tests auf identischem sauberem Tree bestanden. Erster Parallellauf mit einem 120-s-Timeout im Scankreis und einem Godot-Threadabsturz bei der Futtersuche. Beide einzeln sowie der vollständige betroffene 16er-Lauf erfolgreich. Ursprung des nicht wieder aufgetretenen Absturzes ungeklärt. Selbstständiges Kräftemessen, versetztes Gähnen und Strecken in der Spielwelt beobachtet. In isolierter Testkopie nach Auffüllen von Hunger und Durst sowie regulärer Hilfe für verletztes Jungtier eigenständige Lektion und Wiedersehen mit Führungswechsel bis Abschluss. Win64 exportiert und ZIP geprüft, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft.",
         "next_step": "#357 auf main nach vier grünen Gates und Abhängigkeits-, Konflikt- und Reviewprüfung integrieren. #358 anschließend bei gleichem Head auf main umstellen und ebenso vollständig prüfen und integrieren. Ziel-PC mit Forward+ und Häufigkeit im freien Spiel offen. Anschließend M6-D4-RIDING-01 fortsetzen. #189, #246 und #259 schützen.",
         "local_validation": {
+          "source_sha256": "865902418d2eeddb2d658b614c9c83ad326720d37b01e092a74d30fe51ba76c4",
+          "evidence_url": "https://github.com/MajorDragonfly/voxelverse/pull/358",
           "engine": "Godot 4.6.3 stable Linux x86_64, headless + Xvfb GL Compatibility, sauber",
           "head": "8a07d054fc840a6c5ae54421a8936f193faf1972",
           "local": "7e855c0d2eaf66e9147d7c666fd6690006c91a31",
           "tree": "c72894199b9e4c05c0acde8c8e3a8e643ece1f65",
-          "command": "python3 tools/validate_godot.py --tests wildlife_family_games_test wildlife_interactions_test wildlife_reunion_test wildlife_social_play_test herd_behavior_test wildlife_vigilance_test living_creature_ai_test living_companion_test --skip-import --skip-main --output ../mefamily\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test --skip-import --skip-main --output ../meworld\npython3 tools/validate_godot.py --tests wildlife_stride_test wildlife_posture_test creature_animation_continuity_test creature_animal_feet_test creature_walk_test creature_expression_test creature_eye_expression_test creature_part_articulation_test creature_body_fit_test creature_body_contract_test int30_creature_appearance_test --skip-import --skip-main --output ../memotion\npython3 tools/validate_godot.py --tests creature_behavior_gameplay_test wild_paths_test creature_scan_test scan_circle_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test --skip-import --skip-main --output ../mefield\npython3 tools/validate_godot.py --tests wildlife_foraging_world_test wildlife_hunting_world_test creature_expedition_world_test wild_paths_world_test spherical_creature_test --skip-import --skip-main --output ../meterrain\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry",
-          "proof": "Import, Verträge und Texte, Begegnungen und Laufzyklen bestanden. Win64 exportiert, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft. Weltfälle laufen. Nachprüfung zu Scan-Zeitlimit und Engine-Absturz beim Futtertest unter Parallelbelastung ausstehend.",
+          "command": "python3 tools/validate_godot.py --tests wildlife_family_games_test wildlife_interactions_test wildlife_reunion_test wildlife_social_play_test herd_behavior_test wildlife_vigilance_test living_creature_ai_test living_companion_test --skip-import --skip-main --output ../mefamily\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test --skip-import --skip-main --output ../meworld\npython3 tools/validate_godot.py --tests wildlife_stride_test wildlife_posture_test creature_animation_continuity_test creature_animal_feet_test creature_walk_test creature_expression_test creature_eye_expression_test creature_part_articulation_test creature_body_fit_test creature_body_contract_test int30_creature_appearance_test --skip-import --skip-main --output ../memotion\npython3 tools/validate_godot.py --tests creature_behavior_gameplay_test wild_paths_test creature_scan_test scan_circle_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test --skip-import --skip-main --output ../mefield\npython3 tools/validate_godot.py --tests wildlife_foraging_world_test wildlife_hunting_world_test creature_expedition_world_test wild_paths_world_test spherical_creature_test --skip-import --skip-main --output ../meterrain\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry\npython3 tools/validate_godot.py --tests scan_circle_test --skip-import --skip-main --output ../mescan\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry2\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test creature_behavior_gameplay_test wild_paths_test creature_scan_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test scan_circle_test --skip-import --skip-main --output ../meconfirm",
+          "proof": "40 verschiedene Godot-Tests auf identischem sauberem Tree bestanden. Erster Parallellauf mit einem 120-s-Timeout im Scankreis und einem Godot-Threadabsturz bei der Futtersuche. Beide einzeln sowie der vollständige betroffene 16er-Lauf erfolgreich. Ursprung des nicht wieder aufgetretenen Absturzes ungeklärt. Selbstständiges Kräftemessen, versetztes Gähnen und Strecken in der Spielwelt beobachtet. In isolierter Testkopie nach Auffüllen von Hunger und Durst sowie regulärer Hilfe für verletztes Jungtier eigenständige Lektion und Wiedersehen mit Führungswechsel bis Abschluss. Win64 exportiert und ZIP geprüft, identisches PCK per Linux-Release mit Weltstart, Scan und Editor geprüft.",
           "limitations": "Kein nativer Windows-/Forward+-/FPS-Nachweis. Nahaufnahmen mit geführter Kamera und arrangierten Begegnungen. Separate CI für den Gesamtstand.",
-          "package": null,
-          "sha256": null,
-          "pck_sha256": null
+          "package": "Voxelverse-2026-12-21-Miteinander-Win64.zip",
+          "sha256": "cbc310553c54a2e857f6ce0d4d509d3c47d61a567be41fa19273a4228c642fda",
+          "pck_sha256": "cded853aa9d55c014f0cbdaac2e30b4b575683887b6d0445c73e5db6228261d4"
         },
-        "validation_command": "python3 tools/validate_godot.py --tests wildlife_family_games_test wildlife_interactions_test wildlife_reunion_test wildlife_social_play_test herd_behavior_test wildlife_vigilance_test living_creature_ai_test living_companion_test --skip-import --skip-main --output ../mefamily\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test --skip-import --skip-main --output ../meworld\npython3 tools/validate_godot.py --tests wildlife_stride_test wildlife_posture_test creature_animation_continuity_test creature_animal_feet_test creature_walk_test creature_expression_test creature_eye_expression_test creature_part_articulation_test creature_body_fit_test creature_body_contract_test int30_creature_appearance_test --skip-import --skip-main --output ../memotion\npython3 tools/validate_godot.py --tests creature_behavior_gameplay_test wild_paths_test creature_scan_test scan_circle_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test --skip-import --skip-main --output ../mefield\npython3 tools/validate_godot.py --tests wildlife_foraging_world_test wildlife_hunting_world_test creature_expedition_world_test wild_paths_world_test spherical_creature_test --skip-import --skip-main --output ../meterrain\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry"
+        "validation_command": "python3 tools/validate_godot.py --tests wildlife_family_games_test wildlife_interactions_test wildlife_reunion_test wildlife_social_play_test herd_behavior_test wildlife_vigilance_test living_creature_ai_test living_companion_test --skip-import --skip-main --output ../mefamily\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test --skip-import --skip-main --output ../meworld\npython3 tools/validate_godot.py --tests wildlife_stride_test wildlife_posture_test creature_animation_continuity_test creature_animal_feet_test creature_walk_test creature_expression_test creature_eye_expression_test creature_part_articulation_test creature_body_fit_test creature_body_contract_test int30_creature_appearance_test --skip-import --skip-main --output ../memotion\npython3 tools/validate_godot.py --tests creature_behavior_gameplay_test wild_paths_test creature_scan_test scan_circle_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test --skip-import --skip-main --output ../mefield\npython3 tools/validate_godot.py --tests wildlife_foraging_world_test wildlife_hunting_world_test creature_expedition_world_test wild_paths_world_test spherical_creature_test --skip-import --skip-main --output ../meterrain\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry\npython3 tools/validate_godot.py --tests scan_circle_test --skip-import --skip-main --output ../mescan\npython3 tools/validate_godot.py --tests wildlife_foraging_test --skip-import --skip-main --output ../meberry2\npython3 tools/validate_godot.py --tests wildlife_drinking_test herd_route_test herd_expedition_test herd_route_save_test wildlife_colony_test wildlife_ai_test wildlife_hunting_test wildlife_foraging_test creature_behavior_gameplay_test wild_paths_test creature_scan_test wildlife_spawn_budget_test creature_instincts_test wildlife_ai_world_test wildlife_drinking_world_test scan_circle_test --skip-import --skip-main --output ../meconfirm",
+        "review_threads": []
       }
     }
   ],
@@ -11069,11 +11074,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261221-5830474c-miteinander",
-    "last_handoff_at": "2026-12-21T17:31:41.057Z",
-    "updated_at": "2026-12-21T18:09:15.629Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-21T18:21:35.223Z",
+    "updated_at": "2026-12-21T18:21:35.223Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -11083,9 +11088,9 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T18:09:15.629Z",
+      "at": "2026-12-21T18:21:35.223Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "CREATURE-MITEINANDER",
       "next_step": "#357 auf main nach vier grünen Gates und Abhängigkeits-, Konflikt- und Reviewprüfung integrieren. #358 anschließend bei gleichem Head auf main umstellen und ebenso vollständig prüfen und integrieren. Ziel-PC mit Forward+ und Häufigkeit im freien Spiel offen. Anschließend M6-D4-RIDING-01 fortsetzen. #189, #246 und #259 schützen.",
       "main": "1df36a13492f4e75723f1768e8dfbecdd2a47688",
@@ -11094,7 +11099,7 @@
       "head_sha": "8a07d054fc840a6c5ae54421a8936f193faf1972"
     }
   },
-  "updated_at": "2026-12-21T18:09:15.629Z",
+  "updated_at": "2026-12-21T18:21:35.223Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",

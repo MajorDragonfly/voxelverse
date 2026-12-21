@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 90,
-  "owner": "codex-20261221-5830474c-miteinander",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-21T17:36:57.685Z",
-  "updated_at": "2026-12-21T18:09:15.629Z",
-  "expires_at": "2026-12-21T19:59:15.629Z",
-  "renewed_at": "2026-12-21T18:09:15.629Z",
-  "base_tree_sha": "21e8c2678ecd0d7cae4a7892da8a103f23181ca5"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-21T18:21:35.223Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-21T18:21:35.223Z",
+  "base_tree_sha": "de4b7537ea5b0d01cbc6c2dcfc15ecf68bc4a6ce"
 }
