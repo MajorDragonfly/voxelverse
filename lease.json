@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 88,
-  "owner": "codex-20261221-5830474c-silhouetten",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-21T15:55:17.348Z",
-  "updated_at": "2026-12-21T16:18:35.916Z",
-  "expires_at": "2026-12-21T18:08:35.916Z",
-  "renewed_at": "2026-12-21T16:18:35.916Z",
-  "base_tree_sha": "f9650de056f0a87fb36237874ec36d4d66847555"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-21T16:21:59.047Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-21T16:21:59.047Z",
+  "base_tree_sha": "605603ae2af980d4d7c0340c03d50b17108164af"
 }
