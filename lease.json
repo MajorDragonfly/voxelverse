@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 89,
-  "owner": "codex-20261221-5830474c-spurensuche",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-21T16:36:30.540Z",
-  "updated_at": "2026-12-21T17:17:59.650Z",
-  "expires_at": "2026-12-21T19:07:59.650Z",
-  "renewed_at": "2026-12-21T17:17:59.650Z",
-  "base_tree_sha": "58a920c7767176de74ab69887b04b620ebedc0cc"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-21T17:31:41.057Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-21T17:31:41.057Z",
+  "base_tree_sha": "4b256de9b4877b96373fcba8da92a263646a829f"
 }
