@@ -18511,6 +18511,46 @@
       "key": "WP_AFTER_11_1",
       "de": "Neue Spuren kreuzen eure. Die Wanderung ist geschafft. Wohin du jetzt gehst, entscheidest du.",
       "en": "Fresh tracks cross yours. The migration is complete. Where you go next is up to you."
+    },
+    {
+      "key": "HERD_NEST_FAMILY",
+      "de": "Nestfamilie",
+      "en": "Nest family"
+    },
+    {
+      "key": "ROUTE_HERD",
+      "de": "Wanderherde",
+      "en": "Roaming herd"
+    },
+    {
+      "key": "ROUTE_FOOD",
+      "de": "Zieht zur Futterstelle",
+      "en": "Heading to feeding grounds"
+    },
+    {
+      "key": "ROUTE_WATER",
+      "de": "Zieht zur Tränke",
+      "en": "Heading to a watering hole"
+    },
+    {
+      "key": "ROUTE_REST",
+      "de": "Zieht zum Ruheplatz",
+      "en": "Seeking a resting place"
+    },
+    {
+      "key": "ROUTE_NAP",
+      "de": "Döst bei der Herde",
+      "en": "Napping with the herd"
+    },
+    {
+      "key": "ROUTE_SENTRY",
+      "de": "Hält am Ruheplatz Wache",
+      "en": "Guarding the resting place"
+    },
+    {
+      "key": "ROUTE_TRAIL",
+      "de": "Wandert mit der Herde",
+      "en": "Travelling with the herd"
     }
   ]
 }

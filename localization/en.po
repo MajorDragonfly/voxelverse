@@ -11105,3 +11105,27 @@ msgstr "You hear the chicks’ first song. The migration ends and you can stay a
 
 msgid "WP_AFTER_11_1"
 msgstr "Fresh tracks cross yours. The migration is complete. Where you go next is up to you."
+
+msgid "HERD_NEST_FAMILY"
+msgstr "Nest family"
+
+msgid "ROUTE_HERD"
+msgstr "Roaming herd"
+
+msgid "ROUTE_FOOD"
+msgstr "Heading to feeding grounds"
+
+msgid "ROUTE_WATER"
+msgstr "Heading to a watering hole"
+
+msgid "ROUTE_REST"
+msgstr "Seeking a resting place"
+
+msgid "ROUTE_NAP"
+msgstr "Napping with the herd"
+
+msgid "ROUTE_SENTRY"
+msgstr "Guarding the resting place"
+
+msgid "ROUTE_TRAIL"
+msgstr "Travelling with the herd"

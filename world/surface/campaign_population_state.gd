@@ -52,6 +52,17 @@ static func put(data: Dictionary, body: Dictionary, record: Dictionary, plant: b
 	collection[record.id] = record
 	return true
 
+static func _valid_route(entry: Dictionary, body: Dictionary) -> bool:
+	var route: Variant = entry.herd_route
+	if not route is Dictionary or route.get("schema") != 1 or entry.get("role") != "grazer" or entry.has("catalog_species_id"): return false
+	if not entry.get("colony_id") is String or entry.colony_id.is_empty(): return false
+	if not Values.integer(route.get("leg"), 0, 9007199254740991) or not Values.number(route.get("left"), 0.0, 60.0): return false
+	if not route.get("settled") is bool or route.get("kind") not in ["", "rest", "food", "water", "trail"]: return false
+	if route.has("target") != (route.kind != "") or route.has("water") != (route.kind == "water"): return false
+	for key: String in ["target", "water", "last", "previous"]:
+		if route.has(key) and (not Home.place_valid(route[key], Cube.MODE, body.id) or route[key].get("radius") != body.radius): return false
+	return route.kind != "" or not route.settled
+
 static func validate(value: Variant, body: Dictionary) -> String:
 	if value is Dictionary and value.get("schema") == PAGED_SCHEMA:
 		if value.get("body_id") != body.id: return "Körperfremder Regionsspeicher."
@@ -75,6 +86,7 @@ static func validate(value: Variant, body: Dictionary) -> String:
 				if section == "plants":
 					if not entry.get("food_key") is String or entry.food_key.is_empty(): return "Nahrungsquelle ohne stabile Identität."
 					continue
+				if entry.has("herd_route") and not _valid_route(entry, body): return "Ungültiges Etappenziel einer Wanderherde."
 				var identity: Variant = entry.get("identity")
 				if not identity is Dictionary or identity.get("object_id") != id or identity.get("body_id") != body.id or not identity.get("species_id") is String or identity.species_id.is_empty() or not identity.get("region_id") is String or identity.region_id.is_empty(): return "Ungültige Individuenidentität."
 				if not Values.integer(entry.get("species_seed"), 1, 9007199254740991) or not Values.integer(entry.get("individual_seed"), 0, 2147483647): return "Ungültiger Individuenseed."

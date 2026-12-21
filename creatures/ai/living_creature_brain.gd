@@ -33,6 +33,7 @@ var _rally_look := Vector3.ZERO
 var _formation := ""
 const Herd = preload("res://creatures/ai/herd_behavior.gd")
 var herd := Herd.new()
+var route: RefCounted
 
 func can_join_walk() -> bool:
 	return not is_dead and GameState.current_phase == 0 and not _recovering and not _returning \
@@ -84,6 +85,7 @@ func _physics_process(delta: float) -> void:
 	var dt: float = GameState.simulation_delta(delta)
 	if get_tree().paused or dt <= 0.0: return
 	herd.advance(dt)
+	if route != null and GameState.current_phase == 0: route.advance(self, dt)
 	_alarm_cooldown = maxf(0.0, _alarm_cooldown - dt)
 	_rally_left = maxf(0.0, _rally_left - dt)
 	_rally_quiet = maxf(0.0, _rally_quiet - dt)
@@ -235,6 +237,7 @@ func _sense() -> void:
 	var previous := _formation
 	_keep_together()
 	if GameState.current_phase==0 and catalog_species.is_empty():
+		if route != null: route.decide(self)
 		herd.decide(self)
 	_make_room(making_room)
 	if _formation != previous: _steer_remaining = 0.0
@@ -432,6 +435,8 @@ func get_expression_context() -> Dictionary:
 	elif _scan_time > 0.0 and _intent == "search":
 		context.look_yaw = _side * 0.28 * cos(_scan_time * SCAN_RATE)
 	if ai_state == "rest" and _formation == "graze": context.grazing = true
+	if ai_state == "rest" and _formation in ["nap", "sentry"]:
+		context.vigil = "nap" if _formation == "nap" else "guard"
 	if ai_state == "hunt" and herd.stalk_left>0.0: context.stalking = true
 	context.windup = _bite_target != null
 	return context
@@ -449,6 +454,16 @@ func get_inspection_data() -> Dictionary:
 	elif ai_state == "hunt" and herd.stalk_left>0.0: data.ai_description = Text.text("HERD_STALK")
 	elif ai_state == "watch":
 		data.ai_description = Text.text("WILDLIFE_STATE_APPROACH" if _approachable else "WILDLIFE_STATE_WATCH")
+	if route != null:
+		data["lifestyle"] = "wander"
+		if ai_state == "herd" and _formation in ["lead", "follow", "trot"]:
+			data.ai_description = Text.text("ROUTE_" + str(route.plan.kind).to_upper()) if not route.plan.kind.is_empty() else Text.text("ROUTE_TRAIL")
+		elif ai_state == "rest" and _formation in ["nap", "sentry"]:
+			data.ai_description = Text.text("ROUTE_" + _formation.to_upper())
+		data.ai_description = Text.text("ROUTE_HERD") + " · " + str(data.get("ai_description", ""))
+	elif not colony_id.is_empty():
+		data["lifestyle"] = "nest"
+		data.ai_description = Text.text("HERD_NEST_FAMILY") + " · " + str(data.get("ai_description", ""))
 	return data
 
 func _try_predator_attack(target: Node) -> void:
@@ -527,6 +542,7 @@ func get_ai_debug_state() -> Dictionary:
 	var data: Dictionary = super.get_ai_debug_state()
 	data["colony_id"] = colony_id
 	data["formation"] = _formation
+	if route != null: data["herd_route"] = route.snapshot()
 	data["curious_young"] = herd.peek and ai_state=="watch"
 	data["stalking"] = herd.stalk_left>0.0 and ai_state=="hunt"
 	data["intercept"] = herd.intercept if ai_state=="hunt" else Vector3.ZERO

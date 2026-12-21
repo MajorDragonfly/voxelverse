@@ -13,6 +13,7 @@ const Species = preload("res://creatures/wildlife/species_assembly_factory_v7.gd
 const Wildlife = preload("res://creatures/wildlife/procedural_wildlife_v7.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Colony = preload("res://world/surface/wildlife_colony.gd")
+const Route = preload("res://creatures/ai/herd_route.gd")
 const WildNest = preload("res://world/resources/nests/wildlife_nest.gd")
 const MAX_NESTS: int = 6
 # One 5 x 5 region window, plus a small trailing margin when a cell changes.
@@ -481,7 +482,10 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 	storage.put({"id": id, "identity": identity, "location": point, "home": point.duplicate(true),
 		"species_seed": seed_value, "individual_seed": individual, "role": plan.role, "blueprint": blueprint})
 	if Colony.nest_site(cell, int(descriptor.seed)):
-		Colony.ensure(self, region, storage.record(id))
+		var founder: Dictionary = storage.record(id)
+		if not founder.is_empty() and Colony.migratory(seed_value, plan.role):
+			founder["herd_route"] = Route.initial()
+		Colony.ensure(self, region, founder)
 	var food: Dictionary = adapter.offset(point, adapter.frame_at(point).x * 5.0)
 	if Planner.dry(adapter.terrain.surface, food):
 		var food_id: String = id + ":food"
@@ -545,7 +549,19 @@ func _spawn_animal(record: Dictionary) -> bool:
 				Space.untrack(actor)
 				actor.queue_free()
 				return false
-	actor._anchor = Space.resolve(self, record.get("home", record.location))
+	if record.has("herd_route"):
+		# A migrating group's safety point travels with the active animals. The
+		# original home field stays available for old identity and history data.
+		var shared: RefCounted
+		for peer: Node in animals.values():
+			if is_instance_valid(peer) and peer.colony_id == actor.colony_id and peer.route != null:
+				shared = peer.route
+				break
+		if shared == null: shared = Route.new()
+		shared.join(actor, record.herd_route)
+		actor._anchor = point
+	else:
+		actor._anchor = Space.resolve(self, record.get("home", record.location))
 	actor._anchor_ready = true
 	if not species.is_empty(): actor.territory_radius = 6.0
 	actor._progress_position = point
@@ -613,10 +629,15 @@ func _spawn_plant(record: Dictionary) -> bool:
 	Space.track(bush, record.id)
 	plants[record.id] = bush
 	preload("res://world/surface/resonant_site.gd").place(bush, record.food_key, player, _site_songs)
+
+	preload("res://world/surface/herd_clearing.gd").place(bush, record.food_key)
 	return true
 
 func _capture_one(id: String) -> void:
-	if is_instance_valid(animals.get(id)) and records.has(id): storage.move(records[id], Space.encode(self, animals[id].global_position))
+	if not is_instance_valid(animals.get(id)) or not records.has(id): return
+	if animals[id].route != null:
+		records[id].herd_route = animals[id].route.snapshot()
+	storage.move(records[id], Space.encode(self, animals[id].global_position))
 
 func capture(_path: String = "") -> void:
 	for id in animals: _capture_one(id)
@@ -723,7 +744,7 @@ func _sync_nests(wanted: Dictionary) -> void:
 	var eye := player.global_position
 	for key: String in wanted:
 		var colony: Dictionary = storage.loaded_region(key).get("colony", {})
-		if colony.is_empty(): continue
+		if colony.is_empty() or colony.get("wandering", false): continue
 		var point: Vector3 = adapter.to_local(colony.anchor)
 		var distance: float = point.distance_squared_to(eye)
 		if distance > NEST_VIEW_DISTANCE * NEST_VIEW_DISTANCE: continue
