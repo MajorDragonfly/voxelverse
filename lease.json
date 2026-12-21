@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 91,
-  "owner": "codex-20261221-5830474c-aufbruch",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-21T18:47:35.560Z",
-  "updated_at": "2026-12-21T18:48:38.256Z",
-  "expires_at": "2026-12-21T20:38:38.257Z",
-  "renewed_at": "2026-12-21T18:48:38.256Z",
-  "base_tree_sha": "1e805f99b3bb6f77adf3d856049d6e1faecfd080"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-21T19:26:54.492Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-21T19:26:54.492Z",
+  "base_tree_sha": "fb29457b883fad81c73f317d7124f2cf727bdec8"
 }

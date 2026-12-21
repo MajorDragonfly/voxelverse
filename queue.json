@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 753,
+  "revision": 754,
   "paused": false,
   "intake_since_utc": "2026-12-21T17:36:25.373Z",
   "next_task_number": 8,
@@ -33,21 +33,26 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/m6-d4-aufbruch-20261221",
       "basis_sha": "d5cbf24cc25a9332f83194c964359e189b977a72",
-      "head_sha": "d5cbf24cc25a9332f83194c964359e189b977a72",
-      "pr": null,
-      "checkpoint": "Wilde Fährten und Miteinander vollständig geprüft und integriert. Aufbruch auf identischem main-Tree begonnen.",
+      "head_sha": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+      "pr": 359,
+      "checkpoint": "Aufbruch · #359 veröffentlicht. Ein freier Bewohner und ein eigenes Reittier reisen in der Kugelwelt zu einem Ziel mit Wegvorschau, Nahkamera, Sattelsitz und sicherem Abstieg. 18 lokale Godot-Tests grün einschließlich echter Zähmung, Unterbrechung, Ladeprozess, abgewiesenem Schreiben und Verlust des Tiers. Windows-Archiv mit vier Dateien und gepackter Linux-Starttest geprüft. Lokaler, veröffentlichter und vorläufiger Merge-Tree sind identisch. #357 und #358 sind in main.",
       "blocker": null,
-      "updated_at": "2026-12-21T18:48:38.256Z",
+      "updated_at": "2026-12-21T19:26:54.492Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6 · belastbare frühe Dorfwirtschaft",
       "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
-      "validation_links": [],
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964687",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964776",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879965612",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964893"
+      ],
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
@@ -2210,9 +2215,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "M6-D4-RIDING-01 vollständig mit Weg, Reitsitz, Unterbrechung und gespeicherter Reise prüfen und veröffentlichen.",
+      "next_step": "Bei #359 die vier Pflichtprüfungen am aktuellen Stand, main und offene Reviews prüfen. Bei einem Fehler gezielt korrigieren. Bei vollständigem Erfolg mit festem PR-Head übernehmen und den main-Tree verifizieren. Natives Auto-Merge ließ sich nicht aktivieren. Danach USER-0007 gemäß Auftrag fortsetzen. Die geschützten Diagnosen #189, #246 und #259 unverändert lassen.",
       "stage_test_case": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
-      "stage_testcase": "In der Kreaturenphase die Standardfigur und die drei Vorlagen im Editor drehen. Bei einem Weidetier und einem Jäger Augen, Hals, Fell und Fußkontakt prüfen. Geweih des Kalbs mit einem erwachsenen Tier vergleichen. Frühere Spielstände, Sattel und Geschirr kontrollieren.",
+      "stage_testcase": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5895,12 +5900,45 @@
         }
       },
       "current_milestone": {
-        "id": "EARLY-WATERING-HOLE",
-        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
+        "id": "M6-D4-RIDING-01",
+        "goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
+        "status": "waiting_ci",
+        "test": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
+        "branch": "agent/m6-d4-aufbruch-20261221",
+        "head_sha": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+        "pr": 359
       },
       "merge_sha": null,
-      "current_official_runs": [],
+      "current_official_runs": [
+        {
+          "name": "Godot validation",
+          "id": 50879964687,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964687"
+        },
+        {
+          "name": "Project dashboard",
+          "id": 50879964776,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964776"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 50879965612,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879965612"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 50879964893,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964893"
+        }
+      ],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -5956,8 +5994,24 @@
           ]
         }
       ],
-      "test_case": "In der Kreaturenphase die Standardfigur und die drei Vorlagen im Editor drehen. Bei einem Weidetier und einem Jäger Augen, Hals, Fell und Fußkontakt prüfen. Geweih des Kalbs mit einem erwachsenen Tier vergleichen. Frühere Spielstände, Sattel und Geschirr kontrollieren.",
-      "local_validation": {},
+      "test_case": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
+      "local_validation": {
+        "source_sha256": "97b73f2c5a05098148364729071d14dd4d881789157bb35c8af0d160023c542d",
+        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/pull/359",
+        "engine": "Godot 4.6.3 stable 7d41c59c4 Linux x86_64, isolierte Nutzerdaten, vorher erfolgreich importiert, saubere identische Quellen",
+        "head": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+        "local": "4b29eb58ec2281cb3249f912215295e2c7844d88",
+        "tree": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7",
+        "command": "python3 tools/validate_godot.py --skip-main --skip-import --tests riding_world_test tribal_camera_world_test --output ../pfA\npython3 tools/validate_godot.py --skip-main --skip-import --tests field_plow_test domestication_contract_test domestication_state_test creature_body_fit_test creature_animation_continuity_test wildlife_stride_test tribal_economy_current_schema_test tribal_camera_preferences_test tribal_camera_test ui_design_preview_test r32_19_resident_ui_test domestication_campaign_test wildlife_hunting_test --output ../pfB\npython3 tools/validate_godot.py --skip-main --skip-import --tests far_simulation_test home_group_test domestication_d1_adapter_test --output ../pfC",
+        "checks": 18,
+        "passed": true,
+        "logs": "Log-Prüfsummen im PR. RIDING_COLD_PASSED, RIDING_WORLD_PASSED, RIDING_PHYSICAL_SEPARATION 0.15105365216732. Projektprüfung, Katalog, Vertragsprüfung und git diff --check bestanden.",
+        "ui": "Xvfb · GL Compatibility. DE und EN bei 1280×720 und 1920×1080, zusätzlich 125 % bei 720p. Schlussprüfung der Nahkamera, Enter, Zielwahl und Abbruch auf Deutsch bei 720p. Die vorbereitete Nahaufnahme ohne HUD stammt vom lokalen Vorgänger 116cdee vor dem zusätzlichen Abgleich zwischen Physik und Darstellung.",
+        "release": "Windows Desktop x86_64. Exakte PCK mit Linux-Release --sphere-creature-smoke bestanden. Archiv geprüft. Nativer Windows- und Forward+-Test offen.",
+        "pck_sha256": "e8abd7dd6db1c69680dc62a5ba7847a52e39303e4bad1b1b42dda5d6550fb67e",
+        "archive": "Voxelverse-2026-12-21-Aufbruch-Win64.zip",
+        "archive_sha256": "65b811e362b3c7d0e91a6242fcd6d05f5b39a5fab787b238ce6b111d7e609b44"
+      },
       "review_fixes": [
         {
           "scope": "complete UTF-8 localization publication",
@@ -7544,7 +7598,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-21T17:31:41.057Z",
+      "checks_observed_at": "2026-12-21T19:26:54.492Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8188,10 +8242,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "c72894199b9e4c05c0acde8c8e3a8e643ece1f65",
+      "tree_sha": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7",
       "main_sha": "d5cbf24cc25a9332f83194c964359e189b977a72",
-      "candidate_tree": null,
-      "pr_url": null,
+      "candidate_tree": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/359",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8661,37 +8715,41 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-21T16:21:59.047Z",
-        "head": "b734b28dbab68c14e7e04641d7fb957381375b70",
-        "base": "8f8b5ec6c76d5a89960d5bb231a23d983cd2e7ac",
-        "merged": false,
-        "draft": false,
-        "gates": [
-          [
-            "Environment render validation",
-            50843789517,
-            "queued",
-            null
-          ],
-          [
-            "Godot validation",
-            50843789488,
-            "queued",
-            null
-          ],
-          [
-            "Project dashboard",
-            50843789522,
-            "completed",
-            "success"
-          ],
-          [
-            "Desktop export validation",
-            50843789460,
-            "in_progress",
-            null
-          ]
-        ]
+        "now": "2026-12-21T19:26:54.492Z",
+        "head": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+        "base": "d5cbf24cc25a9332f83194c964359e189b977a72",
+        "runs": [
+          {
+            "name": "Godot validation",
+            "id": 50879964687,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964687"
+          },
+          {
+            "name": "Project dashboard",
+            "id": 50879964776,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964776"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 50879965612,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879965612"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 50879964893,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964893"
+          }
+        ],
+        "review_threads": [],
+        "merge_test_sha": "08908e3edb5ae165fad776835a39fde94cab46b7"
       },
       "creature_life": {
         "id": "CREATURE-LIFE-01",
@@ -10980,13 +11038,73 @@
       },
       "riding": {
         "stage": "M6-D4-RIDING-01",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7922889521",
         "request": "Lars beauftragt „Ok mach das nächste Paket fertig“. Die vorgemerkte Etappe M6-D4-RIDING-01 im frühen Stammeslager fortsetzen. Ziel ist eine spielbare Reise eines Bewohners mit einem eigenen reitfähigen Tier. An den Schwerpunkt Verhalten und Animationen anknüpfen, die Zusammenarbeit beim Aufsteigen, Reiten und Absteigen erkennbar machen, Abbruch, bestehende Zuständigkeiten und gespeicherte Reise prüfen. Windows-Spielversion und eine Vorschau bereitstellen. Die noch ausstehenden Integrationen von #357 und #358 mitführen, die weiteren Ziele der Kugelkampagne und die drei geschützten Diagnosen erhalten.",
         "basis": "d5cbf24cc25a9332f83194c964359e189b977a72",
         "branch": "agent/m6-d4-aufbruch-20261221",
         "depends_on": 358,
-        "scope": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen."
+        "scope": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
+        "pr": 359,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/359",
+        "head_sha": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+        "tree_sha": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7",
+        "checkpoint": "Aufbruch · #359 veröffentlicht. Ein freier Bewohner und ein eigenes Reittier reisen in der Kugelwelt zu einem Ziel mit Wegvorschau, Nahkamera, Sattelsitz und sicherem Abstieg. 18 lokale Godot-Tests grün einschließlich echter Zähmung, Unterbrechung, Ladeprozess, abgewiesenem Schreiben und Verlust des Tiers. Windows-Archiv mit vier Dateien und gepackter Linux-Starttest geprüft. Lokaler, veröffentlichter und vorläufiger Merge-Tree sind identisch. #357 und #358 sind in main.",
+        "next_step": "Bei #359 die vier Pflichtprüfungen am aktuellen Stand, main und offene Reviews prüfen. Bei einem Fehler gezielt korrigieren. Bei vollständigem Erfolg mit festem PR-Head übernehmen und den main-Tree verifizieren. Natives Auto-Merge ließ sich nicht aktivieren. Danach USER-0007 gemäß Auftrag fortsetzen. Die geschützten Diagnosen #189, #246 und #259 unverändert lassen.",
+        "local_validation": {
+          "source_sha256": "97b73f2c5a05098148364729071d14dd4d881789157bb35c8af0d160023c542d",
+          "evidence_url": "https://github.com/MajorDragonfly/voxelverse/pull/359",
+          "engine": "Godot 4.6.3 stable 7d41c59c4 Linux x86_64, isolierte Nutzerdaten, vorher erfolgreich importiert, saubere identische Quellen",
+          "head": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+          "local": "4b29eb58ec2281cb3249f912215295e2c7844d88",
+          "tree": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7",
+          "command": "python3 tools/validate_godot.py --skip-main --skip-import --tests riding_world_test tribal_camera_world_test --output ../pfA\npython3 tools/validate_godot.py --skip-main --skip-import --tests field_plow_test domestication_contract_test domestication_state_test creature_body_fit_test creature_animation_continuity_test wildlife_stride_test tribal_economy_current_schema_test tribal_camera_preferences_test tribal_camera_test ui_design_preview_test r32_19_resident_ui_test domestication_campaign_test wildlife_hunting_test --output ../pfB\npython3 tools/validate_godot.py --skip-main --skip-import --tests far_simulation_test home_group_test domestication_d1_adapter_test --output ../pfC",
+          "checks": 18,
+          "passed": true,
+          "logs": "Log-Prüfsummen im PR. RIDING_COLD_PASSED, RIDING_WORLD_PASSED, RIDING_PHYSICAL_SEPARATION 0.15105365216732. Projektprüfung, Katalog, Vertragsprüfung und git diff --check bestanden.",
+          "ui": "Xvfb · GL Compatibility. DE und EN bei 1280×720 und 1920×1080, zusätzlich 125 % bei 720p. Schlussprüfung der Nahkamera, Enter, Zielwahl und Abbruch auf Deutsch bei 720p. Die vorbereitete Nahaufnahme ohne HUD stammt vom lokalen Vorgänger 116cdee vor dem zusätzlichen Abgleich zwischen Physik und Darstellung.",
+          "release": "Windows Desktop x86_64. Exakte PCK mit Linux-Release --sphere-creature-smoke bestanden. Archiv geprüft. Nativer Windows- und Forward+-Test offen.",
+          "pck_sha256": "e8abd7dd6db1c69680dc62a5ba7847a52e39303e4bad1b1b42dda5d6550fb67e",
+          "archive": "Voxelverse-2026-12-21-Aufbruch-Win64.zip",
+          "archive_sha256": "65b811e362b3c7d0e91a6242fcd6d05f5b39a5fab787b238ce6b111d7e609b44"
+        },
+        "basis_sha": "d5cbf24cc25a9332f83194c964359e189b977a72",
+        "local_commit": "4b29eb58ec2281cb3249f912215295e2c7844d88",
+        "checks": [
+          {
+            "name": "Godot validation",
+            "id": 50879964687,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964687"
+          },
+          {
+            "name": "Project dashboard",
+            "id": 50879964776,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964776"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 50879965612,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879965612"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 50879964893,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964893"
+          }
+        ],
+        "validation_command": "python3 tools/validate_godot.py --skip-main --skip-import --tests riding_world_test tribal_camera_world_test --output ../pfA\npython3 tools/validate_godot.py --skip-main --skip-import --tests field_plow_test domestication_contract_test domestication_state_test creature_body_fit_test creature_animation_continuity_test wildlife_stride_test tribal_economy_current_schema_test tribal_camera_preferences_test tribal_camera_test ui_design_preview_test r32_19_resident_ui_test domestication_campaign_test wildlife_hunting_test --output ../pfB\npython3 tools/validate_godot.py --skip-main --skip-import --tests far_simulation_test home_group_test domestication_d1_adapter_test --output ../pfC",
+        "review_threads": [],
+        "merge_test_sha": "08908e3edb5ae165fad776835a39fde94cab46b7",
+        "auto_merge_available": false,
+        "observed_at": "2026-12-21T19:26:54.492Z"
       }
     }
   ],
@@ -11038,11 +11156,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-20261221-5830474c-aufbruch",
-    "last_handoff_at": "2026-12-21T18:21:35.223Z",
-    "updated_at": "2026-12-21T18:48:38.256Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-21T19:26:54.492Z",
+    "updated_at": "2026-12-21T19:26:54.492Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -11052,18 +11170,19 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T18:48:38.256Z",
+      "at": "2026-12-21T19:26:54.492Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "M6-D4-RIDING-01",
-      "next_step": "M6-D4-RIDING-01 vollständig mit Weg, Reitsitz, Unterbrechung und gespeicherter Reise prüfen und veröffentlichen.",
+      "next_step": "Bei #359 die vier Pflichtprüfungen am aktuellen Stand, main und offene Reviews prüfen. Bei einem Fehler gezielt korrigieren. Bei vollständigem Erfolg mit festem PR-Head übernehmen und den main-Tree verifizieren. Natives Auto-Merge ließ sich nicht aktivieren. Danach USER-0007 gemäß Auftrag fortsetzen. Die geschützten Diagnosen #189, #246 und #259 unverändert lassen.",
       "main": "d5cbf24cc25a9332f83194c964359e189b977a72",
-      "active_pr": null,
+      "active_pr": 359,
       "branch": "agent/m6-d4-aufbruch-20261221",
-      "head_sha": "d5cbf24cc25a9332f83194c964359e189b977a72"
+      "head_sha": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+      "tree_sha": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7"
     }
   },
-  "updated_at": "2026-12-21T18:48:38.256Z",
+  "updated_at": "2026-12-21T19:26:54.492Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
