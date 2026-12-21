@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 748,
+  "revision": 749,
   "paused": false,
-  "intake_since_utc": "2026-12-21T16:35:00.958Z",
+  "intake_since_utc": "2026-12-21T17:36:25.373Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/creature-spurensuche-20261221",
       "basis_sha": "d04fbf9bb1fded6881fec9c1a7fccd21a52ec339",
       "head_sha": "9034af2c2bbfb360dc734706ac018e53df76ace7",
       "pr": 357,
       "checkpoint": "Wilde Fährten #357 bringt Tierspuren, Mitlaufen in der Herde, Rast, Wasser, Futter, Warnruf und Ausflüge mit dem Jungtier. Acht Feldbucheinträge, drei Vorteile, Wiedererkennen und Wegführung bleiben im Spielstand erhalten. Kleintierscan in #356 und HUD für große Schrift korrigiert. 28 gezielte Godot-Tests auf dem eingereichten Tree erfolgreich, darunter 66 Prüfungen des neuen Ablaufs, Neustart und 540 Scanpositionen. Feldbuch und HUD in DE/EN geprüft. Win64 exportiert und dieselbe PCK unter Linux im Release mit Scan und Editor geprüft. Native Integration und Ziel-PC offen.",
       "blocker": null,
-      "updated_at": "2026-12-21T17:31:41.057Z",
+      "updated_at": "2026-12-21T17:36:57.685Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2215,7 +2215,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Zuerst #356 bei grünen Pflichtprüfungen und abgeschlossener Review integrieren. #357 danach auf main ausrichten. #357 am aktuellen Stand prüfen, Fehler auf dem zugehörigen Zweig beheben und erst nach vier grünen Pflichtprüfungen und abgeschlossener Review integrieren. Anschließend M6-D4-RIDING-01 fortsetzen.",
+      "next_step": "Begegnungen und Bewegungen auf #357 aufbauen. #356 und #357 am aktuellen Stand prüfen, M6-D4-RIDING-01 beibehalten.",
       "stage_test_case": "In der Kreaturenphase die Standardfigur und die drei Vorlagen im Editor drehen. Bei einem Weidetier und einem Jäger Augen, Hals, Fell und Fußkontakt prüfen. Geweih des Kalbs mit einem erwachsenen Tier vergleichen. Frühere Spielstände, Sattel und Geschirr kontrollieren.",
       "stage_testcase": "In der Kreaturenphase die Standardfigur und die drei Vorlagen im Editor drehen. Bei einem Weidetier und einem Jäger Augen, Hals, Fell und Fußkontakt prüfen. Geweih des Kalbs mit einem erwachsenen Tier vergleichen. Frühere Spielstände, Sattel und Geschirr kontrollieren.",
       "common_integration": {
@@ -10958,6 +10958,16 @@
           "release": "SPHERICAL_CREATURE_PASSED unter Linux mit denselben exportierten Spieldaten"
         },
         "review_threads": []
+      },
+      "encounters": {
+        "stage": "CREATURE-MITEINANDER",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7920938470",
+        "status": "in_progress",
+        "request": "Lars beauftragt direkt nach Wilde Fährten das nächste große Paket. „Geh gerne nochmal mehr auf das Verhalten der Kreaturen untereinander und die Animationen ein.“ Sichtbare, wechselseitige und eigenständige Begegnungen in der Kreaturenphase ausbauen. Dazu passende Bewegungen und Übergänge in der echten Spielwelt prüfen, bestehende Herden und Spielstände bewahren. Keine weitere Reihenfolge vorgegeben. Integration von #356 und #357 mitführen, die weiteren Kampagnenziele und geschützten Diagnosen beibehalten.",
+        "basis": "9034af2c2bbfb360dc734706ac018e53df76ace7",
+        "depends_on": 357,
+        "branch": "agent/creature-miteinander-20261221",
+        "scope": "Eigenständiges Sozialverhalten und koordinierte Animationen zwischen lebenden Kreaturen in der Nähe. Andere Aufträge und geschützte Stände bleiben erhalten."
       }
     }
   ],
@@ -11009,17 +11019,17 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261221-5830474c-miteinander",
     "last_handoff_at": "2026-12-21T17:31:41.057Z",
-    "updated_at": "2026-12-21T17:31:41.057Z",
+    "updated_at": "2026-12-21T17:36:57.685Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-21T15:01:20.294Z",
-      "received": 2,
+      "started": "2026-12-21T17:36:25.373Z",
+      "received": 1,
       "eligible": 1
     },
     "handoff": {
@@ -11034,7 +11044,7 @@
       "head_sha": "9034af2c2bbfb360dc734706ac018e53df76ace7"
     }
   },
-  "updated_at": "2026-12-21T17:31:41.057Z",
+  "updated_at": "2026-12-21T17:36:57.685Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
