@@ -4,6 +4,8 @@ const Creature = preload("res://creatures/editor/creature_assembly_blueprint_v7.
 const Package = preload("res://assembly/exchange/creature_blueprint_package.gd")
 const Progression = preload("res://autoload/progression_service.gd")
 const StartAnatomy = preload("res://creatures/editor/creature_start_anatomy.gd")
+# Existing design consumers also normalize custom bodies independently.
+const Anatomy = StartAnatomy.Anatomy
 const Connections = preload("res://creatures/editor/creature_attachment_normalizer.gd")
 const IDS: Array[String] = ["meadow", "dune", "moss"]
 
