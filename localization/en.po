@@ -11129,3 +11129,294 @@ msgstr "Guarding the resting place"
 
 msgid "ROUTE_TRAIL"
 msgstr "Travelling with the herd"
+
+msgid "HF_TITLE"
+msgstr "Wild tracks"
+
+msgid "HF_BOOK"
+msgstr "Herd field guide"
+
+msgid "HF_HOW"
+msgstr "Press Shift + V to start or stop tracking. Follow the bright hoofprints. Stand still 7 to 16 m from the leader and answer with Shift + B. Use the same keys for the signal shown on the trail. Hold Ctrl to match pace and locate nearby stops. Your notes survive loading, but the herd goes on without you."
+
+msgid "HF_RANK_1"
+msgstr "Tracks last 50% longer"
+
+msgid "HF_RANK_2"
+msgstr "Recover stamina 15% faster with a herd"
+
+msgid "HF_RANK_3"
+msgstr "Scout up to 30 m ahead"
+
+msgid "HF_NOTE_trail"
+msgstr "Read the trail"
+
+msgid "HF_NOTE_pace"
+msgstr "Side by side"
+
+msgid "HF_NOTE_lead"
+msgstr "Pathfinder"
+
+msgid "HF_NOTE_rest"
+msgstr "Keep watch"
+
+msgid "HF_NOTE_food"
+msgstr "Shared grazing"
+
+msgid "HF_NOTE_water"
+msgstr "At the water"
+
+msgid "HF_NOTE_young"
+msgstr "First outing"
+
+msgid "HF_NOTE_guard"
+msgstr "Warning cry"
+
+msgid "HF_DO_trail"
+msgstr "Follow fresh tracks for three metres in the direction of travel. Small hooves belong to calves. Red paws mean hunters."
+
+msgid "HF_DO_pace"
+msgstr "Move nine metres with the leader. Only the ground you cover together in the same direction counts."
+
+msgid "HF_DO_lead"
+msgstr "Go 7 to 23 m ahead. Press Shift + B on open ground, by a berry bush or on a freshwater bank. Wait for the herd to arrive."
+
+msgid "HF_DO_rest"
+msgstr "At a rest stop, stand watch for just over three seconds, four to twelve metres from the sentry."
+
+msgid "HF_DO_food"
+msgstr "Stay within sight of a hungry grazer eating berries. Only an actual bite counts."
+
+msgid "HF_DO_water"
+msgstr "Watch an animal take a sip at a lake or river from within twelve metres."
+
+msgid "HF_DO_young"
+msgstr "Stand near a calf and call with Shift + B. Lead it seven metres away, then back to the leader. Let it catch up."
+
+msgid "HF_DO_guard"
+msgstr "Get close to a hunter threatening the group. Drive it back with Shift + B. The cry costs 22 stamina and takes 16 seconds to recharge."
+
+msgid "HF_OPEN"
+msgstr "Shift + V   Track a herd"
+
+msgid "HF_START"
+msgstr "Listen for a call and look for pale hoofprints."
+
+msgid "HF_EXIT"
+msgstr "Shift + V   End"
+
+msgid "HF_LEAVE"
+msgstr "You let the herd move on."
+
+msgid "HF_BUSY"
+msgstr "Finish your outing first."
+
+msgid "HF_NEW"
+msgstr "New field note"
+
+msgid "HF_TRACE"
+msgstr "On the trail"
+
+msgid "HF_FIND_LEAD"
+msgstr "Look for the herd leader"
+
+msgid "HF_PRINTS"
+msgstr "Follow the hoofprints ahead"
+
+msgid "HF_HURRY"
+msgstr "Flight tracks · Watch for hunters"
+
+msgid "HF_REPLY"
+msgstr "A call came from that direction"
+
+msgid "HF_SEARCH"
+msgstr "Explore the surrounding area"
+
+msgid "HF_LISTEN"
+msgstr "Listen for a reply"
+
+msgid "HF_WAIT"
+msgstr "First contact"
+
+msgid "HF_CLOSE"
+msgstr "Back away to 7 to 16 m"
+
+msgid "HF_CALM"
+msgstr "Wait at a safe distance"
+
+msgid "HF_RETURN"
+msgstr "Catch up with the leader"
+
+msgid "HF_HOSTILE"
+msgstr "This herd keeps its distance"
+
+msgid "HF_STILL"
+msgstr "Stand still for a moment"
+
+msgid "HF_ASK"
+msgstr "Shift + B   Answer softly"
+
+msgid "HF_AGREED"
+msgstr "Welcome · Hold Ctrl to keep pace and find stops."
+
+msgid "HF_LOST"
+msgstr "The trail has gone cold. Start tracking again."
+
+msgid "HF_ALARM"
+msgstr "Herd in danger"
+
+msgid "HF_WARN"
+msgstr "Shift + B   Repel the hunter"
+
+msgid "HF_WIND"
+msgstr "Catch your breath and stay back"
+
+msgid "HF_TRAVEL"
+msgstr "With the herd"
+
+msgid "HF_TO_REST"
+msgstr "To the clearing"
+
+msgid "HF_TO_FOOD"
+msgstr "To the food source"
+
+msgid "HF_TO_WATER"
+msgstr "To the watering hole"
+
+msgid "HF_ARRIVE"
+msgstr "Wait near the marked spot"
+
+msgid "HF_DAWN"
+msgstr "Keeping watch"
+
+msgid "HF_WATCH"
+msgstr "Stand still 5 to 12 m away"
+
+msgid "HF_CALF"
+msgstr "With the calf"
+
+msgid "HF_SCOUT"
+msgstr "Shift + B   Invite the calf"
+
+msgid "HF_AHEAD"
+msgstr "Go 7 m ahead or find the calf"
+
+msgid "HF_SHOW"
+msgstr "Shift + B   Suggest a stop"
+
+msgid "HF_MOVE"
+msgstr "Keep pace · Shift + B for a stop"
+
+msgid "HF_NO_GROUND"
+msgstr "Choose level, open ground farther ahead."
+
+msgid "HF_NEEDS"
+msgstr "The herd has more pressing needs."
+
+msgid "HF_OUT"
+msgstr "Lead the calf 7 m out"
+
+msgid "HF_KID_BACK"
+msgstr "The calf heads back to the herd."
+
+msgid "HF_SLOW"
+msgstr "Wait for the calf"
+
+msgid "HF_HOME"
+msgstr "Return to the herd leader"
+
+msgid "HF_CTRL"
+msgstr "Ctrl   Sites"
+
+msgid "HF_WALK"
+msgstr "Go to the marker on the ground"
+
+msgid "HF_FAMILIAR"
+msgstr "Familiar herd"
+
+msgid "HF_UNLOCK"
+msgstr "They know you · Ctrl + C to ask for help"
+
+msgid "HF_AGAIN"
+msgstr "The herd remembers you. Ctrl + C to ask for help."
+
+msgid "HF_BOND"
+msgstr "Bond {n}/3"
+
+msgid "HF_LOCKED"
+msgstr "Share three different experiences with this herd."
+
+msgid "HF_ASK_GUIDE"
+msgstr "Ctrl + C   Ask for a guide"
+
+msgid "HF_FOLLOW"
+msgstr "Follow the leader to the stop"
+
+msgid "HF_SEEK_BANK"
+msgstr "The leader is looking for a safe bank"
+
+msgid "HF_FOUND_water"
+msgstr "The leader has brought you to water."
+
+msgid "HF_FOUND_rest"
+msgstr "The herd has found you a clearing to rest in."
+
+msgid "HF_FOUND_food"
+msgstr "There are berries here. Help yourself!"
+
+msgid "HF_EMPTY_water"
+msgstr "The herd cannot find a safe bank nearby."
+
+msgid "HF_EMPTY_rest"
+msgstr "No free clearing within earshot."
+
+msgid "HF_EMPTY_food"
+msgstr "The herd knows of no ripe berries here."
+
+msgid "HF_INTERRUPT"
+msgstr "The herd has changed course."
+
+msgid "HF_GUIDE"
+msgstr "Herd guides"
+
+msgid "HF_REGISTER"
+msgstr "My field notes"
+
+msgid "HF_COUNT"
+msgstr "Familiar herds   ·   {n}"
+
+msgid "HF_GUIDE_INFO"
+msgstr "After three different experiences together, a herd remembers you. Reading tracks alone does not count."
+
+msgid "HF_GUIDE_PICK"
+msgstr "Where should the leader take you?"
+
+msgid "HF_GUIDE_USE"
+msgstr "Join the herd and press Ctrl + C near the leader. Stay within sight. Danger and urgent needs can change the herd’s plans."
+
+msgid "HF_PICK_auto"
+msgstr "As needed"
+
+msgid "HF_PICK_water"
+msgstr "Watering hole"
+
+msgid "HF_PICK_food"
+msgstr "Food source"
+
+msgid "HF_PICK_rest"
+msgstr "Rest stop"
+
+msgid "HF_PREF_auto"
+msgstr "The herd looks for water if you are thirsty, berries if you are hungry and a clearing if you are comfortable."
+
+msgid "HF_PREF_water"
+msgstr "The leader searches for drinkable freshwater with a dry approach."
+
+msgid "HF_PREF_food"
+msgstr "The herd looks for a bush with berries left on it."
+
+msgid "HF_PREF_rest"
+msgstr "The herd heads for another clearing and keeps watch there."
+
+msgid "HF_LAST"
+msgstr "Last herd   ·   {n} of 3"

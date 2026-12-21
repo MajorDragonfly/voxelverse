@@ -11129,3 +11129,294 @@ msgstr "Hält am Ruheplatz Wache"
 
 msgid "ROUTE_TRAIL"
 msgstr "Wandert mit der Herde"
+
+msgid "HF_TITLE"
+msgstr "Wilde Fährten"
+
+msgid "HF_BOOK"
+msgstr "Feldbuch der Wanderherden"
+
+msgid "HF_HOW"
+msgstr "Mit Shift + V beginnst und beendest du die Suche. Folge den hellen Hufen. Bleib 7 bis 16 m vom Leittier entfernt stehen und antworte mit Shift + B. Dieselbe Taste gibt unterwegs das angezeigte Signal. Halte Strg für Herdentempo und nahe Versorgungsplätze. Deine Einträge bleiben erhalten, die Begleitung endet beim Laden."
+
+msgid "HF_RANK_1"
+msgstr "Spuren bleiben 50 % länger sichtbar"
+
+msgid "HF_RANK_2"
+msgstr "Auf Wanderschaft erholst du dich 15 % schneller"
+
+msgid "HF_RANK_3"
+msgstr "Du kannst bis zu 30 m weit vorangehen"
+
+msgid "HF_NOTE_trail"
+msgstr "Spuren lesen"
+
+msgid "HF_NOTE_pace"
+msgstr "Gleicher Schritt"
+
+msgid "HF_NOTE_lead"
+msgstr "Wegbereiter"
+
+msgid "HF_NOTE_rest"
+msgstr "Die Wache übernehmen"
+
+msgid "HF_NOTE_food"
+msgstr "Geteilte Weide"
+
+msgid "HF_NOTE_water"
+msgstr "Am Wasser"
+
+msgid "HF_NOTE_young"
+msgstr "Erster Ausflug"
+
+msgid "HF_NOTE_guard"
+msgstr "Schutzruf"
+
+msgid "HF_DO_trail"
+msgstr "Folge einer frischen Spur mindestens drei Meter in Laufrichtung. Kleine Hufe stammen von Jungtieren, rote Pfoten von Jägern."
+
+msgid "HF_DO_pace"
+msgstr "Lauf neun Meter mit dem Leittier. Es zählt nur der Weg, den ihr zusammen in dieselbe Richtung zurücklegt."
+
+msgid "HF_DO_lead"
+msgstr "Geh 7 bis 23 m voraus. Gib mit Shift + B ein Zeichen auf freiem Boden, am Beerenstrauch oder am Süßwasser. Warte, bis die Herde ankommt."
+
+msgid "HF_DO_rest"
+msgstr "Halte bei der Rast gut drei Sekunden still. Bleib vier bis zwölf Meter vom wachenden Leittier entfernt."
+
+msgid "HF_DO_food"
+msgstr "Bleib in Sichtweite, wenn ein hungriges Tier Beeren frisst. Nur ein echter Bissen zählt."
+
+msgid "HF_DO_water"
+msgstr "Beobachte einen Schluck am See oder Fluss aus höchstens zwölf Metern Entfernung."
+
+msgid "HF_DO_young"
+msgstr "Geh nah an ein Jungtier und locke es mit Shift + B. Führ es sieben Meter hinaus und zum Leittier zurück. Lass es aufholen."
+
+msgid "HF_DO_guard"
+msgstr "Nähere dich einem Jäger, der die Herde bedroht. Vertreibe ihn mit Shift + B. Der Warnruf braucht 22 Ausdauer und 16 Sekunden Erholung."
+
+msgid "HF_OPEN"
+msgstr "Shift + V   Herde aufspüren"
+
+msgid "HF_START"
+msgstr "Lausche dem Ruf und achte auf helle Hufspuren."
+
+msgid "HF_EXIT"
+msgstr "Shift + V   Ende"
+
+msgid "HF_LEAVE"
+msgstr "Du lässt die Herde weiterziehen."
+
+msgid "HF_BUSY"
+msgstr "Beende zuerst deinen Streifzug."
+
+msgid "HF_NEW"
+msgstr "Neu im Feldbuch"
+
+msgid "HF_TRACE"
+msgstr "Auf der Fährte"
+
+msgid "HF_FIND_LEAD"
+msgstr "Halte nach dem Leittier Ausschau"
+
+msgid "HF_PRINTS"
+msgstr "Folge den Hufen in Pfeilrichtung"
+
+msgid "HF_HURRY"
+msgstr "Fluchtspur · Achte auf Jäger"
+
+msgid "HF_REPLY"
+msgstr "Dort hat ein Tier geantwortet"
+
+msgid "HF_SEARCH"
+msgstr "Erkunde die Umgebung"
+
+msgid "HF_LISTEN"
+msgstr "Lausche auf eine Antwort"
+
+msgid "HF_WAIT"
+msgstr "Erster Kontakt"
+
+msgid "HF_CLOSE"
+msgstr "Geh zurück auf 7 bis 16 m"
+
+msgid "HF_CALM"
+msgstr "Halte Abstand, bis es ruhig wird"
+
+msgid "HF_RETURN"
+msgstr "Schließ wieder zum Leittier auf"
+
+msgid "HF_HOSTILE"
+msgstr "Diese Herde hält Abstand"
+
+msgid "HF_STILL"
+msgstr "Bleib ruhig stehen"
+
+msgid "HF_ASK"
+msgstr "Shift + B   Leise antworten"
+
+msgid "HF_AGREED"
+msgstr "Willkommen · Halte Strg für Herdentempo und Plätze."
+
+msgid "HF_LOST"
+msgstr "Die Fährte verliert sich. Starte die Suche erneut."
+
+msgid "HF_ALARM"
+msgstr "Gefahr für die Herde"
+
+msgid "HF_WARN"
+msgstr "Shift + B   Jäger vertreiben"
+
+msgid "HF_WIND"
+msgstr "Hol Luft und halte Abstand"
+
+msgid "HF_TRAVEL"
+msgstr "Mit der Herde"
+
+msgid "HF_TO_REST"
+msgstr "Zum Rastplatz"
+
+msgid "HF_TO_FOOD"
+msgstr "Zur Futterstelle"
+
+msgid "HF_TO_WATER"
+msgstr "Zur Trinkstelle"
+
+msgid "HF_ARRIVE"
+msgstr "Warte am markierten Platz"
+
+msgid "HF_DAWN"
+msgstr "Wache halten"
+
+msgid "HF_WATCH"
+msgstr "Steh ruhig 5 bis 12 m entfernt"
+
+msgid "HF_CALF"
+msgstr "Mit dem Jungtier"
+
+msgid "HF_SCOUT"
+msgstr "Shift + B   Jungtier mitnehmen"
+
+msgid "HF_AHEAD"
+msgstr "Geh 7 m vor oder such das Junge"
+
+msgid "HF_SHOW"
+msgstr "Shift + B   Halt vorschlagen"
+
+msgid "HF_MOVE"
+msgstr "Mitlaufen · Shift + B für Halt"
+
+msgid "HF_NO_GROUND"
+msgstr "Wähle flachen, freien Boden weiter vorn."
+
+msgid "HF_NEEDS"
+msgstr "Die Herde hat gerade andere Bedürfnisse."
+
+msgid "HF_OUT"
+msgstr "Führ das Junge 7 m hinaus"
+
+msgid "HF_KID_BACK"
+msgstr "Das Jungtier kehrt zur Herde zurück."
+
+msgid "HF_SLOW"
+msgstr "Warte auf das Jungtier"
+
+msgid "HF_HOME"
+msgstr "Zurück zum Leittier"
+
+msgid "HF_CTRL"
+msgstr "Strg   Orte"
+
+msgid "HF_WALK"
+msgstr "Geh zum Zeichen am Boden"
+
+msgid "HF_FAMILIAR"
+msgstr "Vertraute Herde"
+
+msgid "HF_UNLOCK"
+msgstr "Die Herde kennt dich · Strg + C für Hilfe"
+
+msgid "HF_AGAIN"
+msgstr "Die Herde erkennt dich wieder. Strg + C für Hilfe."
+
+msgid "HF_BOND"
+msgstr "Vertrautheit {n}/3"
+
+msgid "HF_LOCKED"
+msgstr "Erlebe drei verschiedene Dinge mit dieser Herde."
+
+msgid "HF_ASK_GUIDE"
+msgstr "Strg + C   Lass dich führen"
+
+msgid "HF_FOLLOW"
+msgstr "Folge dem Leittier bis zum Ziel"
+
+msgid "HF_SEEK_BANK"
+msgstr "Das Leittier sucht ein sicheres Ufer"
+
+msgid "HF_FOUND_water"
+msgstr "Das Leittier hat dich zum Wasser geführt."
+
+msgid "HF_FOUND_rest"
+msgstr "Die Herde zeigt dir eine Lichtung zum Ausruhen."
+
+msgid "HF_FOUND_food"
+msgstr "Hier wachsen noch Beeren. Greif zu!"
+
+msgid "HF_EMPTY_water"
+msgstr "Die Herde findet kein sicheres Ufer in der Nähe."
+
+msgid "HF_EMPTY_rest"
+msgstr "Keine freie Lichtung in Rufweite."
+
+msgid "HF_EMPTY_food"
+msgstr "Hier kennt die Herde keine reifen Beeren."
+
+msgid "HF_INTERRUPT"
+msgstr "Die Herde hat ihren Weg geändert."
+
+msgid "HF_GUIDE"
+msgstr "Hilfe der Herden"
+
+msgid "HF_REGISTER"
+msgstr "Meine Einträge"
+
+msgid "HF_COUNT"
+msgstr "Vertraute Herden   ·   {n}"
+
+msgid "HF_GUIDE_INFO"
+msgstr "Nach drei verschiedenen gemeinsamen Erlebnissen erkennt dich eine Herde wieder. Spurenlesen allein zählt dafür nicht."
+
+msgid "HF_GUIDE_PICK"
+msgstr "Wohin soll das Leittier dich führen?"
+
+msgid "HF_GUIDE_USE"
+msgstr "Geh mit der Herde und drücke in der Nähe des Leittiers Strg + C. Bleib in Sichtweite. Bei Gefahr oder dringendem Hunger entscheidet die Herde selbst, wohin sie zieht."
+
+msgid "HF_PICK_auto"
+msgstr "Nach Bedarf"
+
+msgid "HF_PICK_water"
+msgstr "Trinkstelle"
+
+msgid "HF_PICK_food"
+msgstr "Futterstelle"
+
+msgid "HF_PICK_rest"
+msgstr "Rastplatz"
+
+msgid "HF_PREF_auto"
+msgstr "Bei Durst sucht die Herde Wasser, bei Hunger Beeren. Geht es dir gut, führt sie dich zu einer Lichtung."
+
+msgid "HF_PREF_water"
+msgstr "Das Leittier sucht trinkbares Süßwasser mit einem trockenen Zugang."
+
+msgid "HF_PREF_food"
+msgstr "Die Herde sucht nach einem Strauch, an dem noch Beeren hängen."
+
+msgid "HF_PREF_rest"
+msgstr "Die Herde steuert eine andere Lichtung an und hält dort Wache."
+
+msgid "HF_LAST"
+msgstr "Bei der letzten Herde   ·   {n} von 3"

@@ -17,6 +17,8 @@ var _chapters: Array[Button] = []
 var _index: ScrollContainer
 var _scroll: ScrollContainer
 var _paper: VBoxContainer
+var _herds: Button
+var _guide_open := false
 var _heading: Label
 var _count: Label
 var _gifts: Label
@@ -32,6 +34,12 @@ func _ready() -> void:
 	_heading = _label(side,"",18,Design.ACCENT)
 	_heading.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_heading.clip_text = true
+	_herds = _action(side,"",_select.bind(Paths.ROUTES.size()),"pine")
+	_herds.name = "HerdFieldbook"
+	_herds.icon = Plates.icon("scent")
+	_herds.expand_icon = true
+	_herds.add_theme_constant_override("icon_max_width",26)
+	_herds.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_index = _page(side)
 	var column := Style.column(_index,3)
 	for i in Paths.ROUTES.size():
@@ -89,6 +97,7 @@ func fit(width: float, factor: float) -> void:
 	_heading.visible = not vertical
 	_count.visible = not vertical
 	_gifts.visible = not vertical and _gifts.text != ""
+	_herds.add_theme_font_size_override("font_size",roundi(14*factor))
 	for tab in _chapters:
 		tab.custom_minimum_size.y = 31*factor
 		tab.add_theme_font_size_override("font_size",roundi(14*factor))
@@ -107,11 +116,12 @@ func open() -> void:
 
 func _focus_chapter() -> void:
 	if not is_inside_tree() or not visible: return
-	if selected == 0: _index.scroll_vertical = 0
+	if selected == 0 or selected >= _chapters.size(): _index.scroll_vertical = 0
 	else: _index.ensure_control_visible(_chapters[selected])
 
 func _select(i: int) -> void:
 	selected = i
+	_guide_open = false
 	refresh()
 	_scroll.scroll_vertical = 0
 
@@ -141,6 +151,13 @@ func refresh() -> void:
 	for child in _paper.get_children():
 		_paper.remove_child(child)
 		child.queue_free()
+	var journal := selected == Paths.ROUTES.size()
+	_herds.text = "%s   %d/8"%[Text.text("HF_TITLE"),d.get("herds",{}).size()]
+	Trim.button(_herds,"jade" if journal else "pine",9,5)
+	if journal:
+		_fieldbook(d.get("herds",{}))
+		_font(_paper)
+		return
 	var banner := HBoxContainer.new()
 	_paper.add_child(banner)
 	var left := Style.column(banner,3)
@@ -238,3 +255,79 @@ func _move() -> void:
 
 static func task(code: String) -> String:
 	return Text.format_text("WP_TASK_"+code,{"scan":Keys.binding_label("inspection_mode"),"jump":Keys.binding_label("jump")})
+
+
+func _fieldbook(notes: Dictionary) -> void:
+	var icons := ["scent","stride","trail","listen","nectar","wind","nest_group","brace"]
+	var rank: int = paths.field_rank()
+	_label(_paper,Text.text("HF_BOOK").to_upper(),12,Trim.SEA)
+	var nav := HBoxContainer.new()
+	_paper.add_child(nav)
+	for guide in [false,true]:
+		var tab := _action(nav, Text.text("HF_GUIDE" if guide else "HF_REGISTER"),_switch_page.bind(guide),"jade" if _guide_open==guide else "pine")
+		tab.name = "GuideTab" if guide else "NotesTab"
+		tab.icon = Plates.icon("farcall" if guide else "scent")
+		tab.expand_icon = true
+		tab.add_theme_constant_override("icon_max_width",21)
+	if _guide_open:
+		_guide_page()
+		return
+	_label(_paper,Text.text("HF_HOW"),15)
+	for step in range(1,4):
+		var color: Color = Trim.SEA if rank>=step else Trim.INK
+		var tag := "✓" if rank>=step else "%d / 8"%(2*step)
+		_label(_paper,tag+"    "+Text.text("HF_RANK_%d"%step),15,color)
+	_paper.add_child(HSeparator.new())
+	for i in Paths.NOTES.size():
+		var code: String = Paths.NOTES[i]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation",10)
+		_paper.add_child(row)
+		var badge := Plates.view(icons[i],32)
+		row.add_child(badge)
+		var count := int(notes.get(code,0))
+		if count == 0: badge.modulate.a = 0.56
+		var lines := Style.column(row,3)
+		var prefix := ("✓  %d ×   "%count) if count > 0 else "%02d   "%(i+1)
+		_label(lines,prefix+Text.text("HF_NOTE_"+code),17,Trim.SEA if count>0 else Trim.INK)
+		_label(lines,Text.text("HF_DO_"+code),14)
+
+
+func _switch_page(show_help: bool) -> void:
+	_guide_open = show_help
+	refresh()
+	_scroll.scroll_vertical = 0
+	_paper.find_child("GuideTab" if show_help else "NotesTab",true,false).grab_focus()
+
+func _choose_guide(code: String) -> void:
+	paths.data.herd_request = code
+	get_node("/root/SaveGameService").schedule_autosave(1.0)
+	refresh()
+	_paper.find_child("Guide_"+code,true,false).grab_focus()
+
+func _guide_page() -> void:
+	var families: Array = paths.data.get("families",[])
+	var familiar := 0
+	for family in families:
+		if family.deeds.size()>=3: familiar+=1
+	_label(_paper,Text.format_text("HF_COUNT",{"n":familiar}),19,Trim.SEA)
+	_label(_paper,Text.text("HF_GUIDE_INFO"),15)
+	if not families.is_empty():
+		var deeds: Array = families.back().deeds
+		var achieved: PackedStringArray = []
+		for code: String in deeds: achieved.append(Text.text("HF_NOTE_"+code))
+		_label(_paper,Text.format_text("HF_LAST",{"n":mini(3,deeds.size())}),15,Trim.SEA)
+		_label(_paper,"   ·   ".join(achieved),14)
+	_paper.add_child(HSeparator.new())
+	_label(_paper,Text.text("HF_GUIDE_PICK"),17)
+	var pref: String = paths.data.get("herd_request","auto")
+	var grid := GridContainer.new()
+	grid.columns = 2
+	_paper.add_child(grid)
+	for code: String in Paths.HELP:
+		var btn := _action(grid,Text.text("HF_PICK_"+code),_choose_guide.bind(code),"jade" if pref==code else "pine")
+		btn.name = "Guide_"+code
+		btn.text = ("✓  " if pref==code else "")+btn.text
+		btn.tooltip_text = Text.text("HF_PREF_"+code)
+	_label(_paper,Text.text("HF_PREF_"+pref),15,Trim.SEA)
+	_label(_paper,Text.text("HF_GUIDE_USE"),15)

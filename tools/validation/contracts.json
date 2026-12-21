@@ -228,6 +228,7 @@
         "wildlife_interactions_test",
         "herd_behavior_test",
         "herd_route_test",
+        "herd_expedition_test",
         "herd_route_save_test",
         "wildlife_reunion_test",
         "wild_paths_test",

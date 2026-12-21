@@ -65,6 +65,7 @@ func _physics_process(delta: float) -> void:
 		_sip = 0.0
 		hydration = minf(100.0, hydration + 12.0)
 		_drinking["hydration"] = hydration
+		mouthful.emit(self,"water",_water_source.water)
 		if hydration >= 80.0:
 			_drinking["seeking"] = false
 			_water_rest = 3.0

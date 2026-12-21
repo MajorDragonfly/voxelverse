@@ -1,6 +1,7 @@
 extends SceneTree
 ## Drive both complete sets of endings with inputs, then reload from disk in a
 ## separate process. The real terrain / book round-trip is wild_paths_world_test.
+const HERD := "group_0123456789abcdef0123456789abcdef"
 const Paths = preload("res://core/progression/wild_paths.gd")
 const Trial = preload("res://creatures/behavior/wild_trial.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
@@ -27,6 +28,8 @@ func _run() -> void:
 	var paths: RefCounted = progression.paths
 	if "--path-restart" in OS.get_cmdline_user_args():
 		_expect(saves.load_now(), "Restart failed "+saves.last_error)
+		_expect(paths.shared(HERD)==2 and paths.data.get("herd_request")=="water","Restart lost memory or requested stop")
+		_expect(paths.data.get("herds",{})=={"pace":1,"lead":2} and paths.field_rank()==1, "Field notebook lost or reset after restart")
 		_expect(paths.data.finished == 48 and paths.data.choices.count(1)==12 and paths.data.replay == 3, "Missing chapters, choices or replay.")
 		_expect(paths.data.active and paths.data.step==1 and paths.data.seconds == 56.75 and paths.data.animals==1 and Cube.valid(paths.data.target,state.active_body_id), "Missing active save fields.")
 		_expect(state.current_phase==0 and state.campaign.data.pending_transition.is_empty(), "Restart forced an epoch transition.")
@@ -62,6 +65,13 @@ func _run() -> void:
 	paths.data.seconds = 56.75
 	paths.complete(paths.revision,true)
 	paths.data.target = Cube.address(body,1,0.2,0.4,8.0)
+	paths.record_herd("pace")
+	paths.record_herd("lead")
+	paths.record_herd("lead")
+	paths.remember(HERD,"pace")
+	paths.remember(HERD,"lead")
+	paths.remember(HERD,"lead")
+	paths.data.herd_request = "water"
 	var snapshot: Dictionary = progression.export_state()
 	paths.relocate()
 	_expect(paths.data.target.is_empty() and paths.data.attempt==1 and not snapshot.wild_paths.target.is_empty(), "Relocation mutated snapshot.")
