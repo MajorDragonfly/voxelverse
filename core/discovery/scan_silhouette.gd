@@ -367,8 +367,22 @@ func _triangle_contact(camera: Camera3D, faces: PackedVector3Array, index: int, 
 	var centroid: Vector2 = (screen_a + screen_b + screen_c) / 3.0
 	var inset: float = minf(0.15, maxf(float(circle.radius) - distance, 0.0) * 0.25)
 	if pixel.distance_to(centroid) > 0.001: pixel = pixel.move_toward(centroid, inset)
-	var point: Variant = Geometry3D.ray_intersects_triangle(camera.project_ray_origin(pixel), camera.project_ray_normal(pixel), a, b, c)
-	if point == null: return false
+	var origin := camera.project_ray_origin(pixel)
+	var ray := camera.project_ray_normal(pixel)
+	var point: Variant = Geometry3D.ray_intersects_triangle(origin, ray, a, b, c)
+	if point == null:
+		# The native parallel-ray tolerance depends on triangle area. A tiny
+		# ear tip can fail that test even face-on. Retry the same ray in
+		# triangle-sized units, keeping the disc, triangle and occlusion exact.
+		var ab := b - a
+		var ac := c - a
+		var edge := maxf(ab.length(), ac.length())
+		if edge <= 0.000001 or edge >= 1.0: return false
+		var unit := 1.0 / edge
+		var local: Variant = Geometry3D.ray_intersects_triangle((origin - a) * unit, ray,
+				Vector3.ZERO, ab * unit, ac * unit)
+		if local == null: return false
+		point = a + local * edge
 	var key := Vector2i(roundi(pixel.x * 4), roundi(pixel.y * 4))
 	var depth: float = camera.global_position.distance_to(point)
 	if pixels.has(key):
