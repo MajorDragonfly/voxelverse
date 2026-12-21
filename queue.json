@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 738,
+  "revision": 739,
   "paused": false,
-  "intake_since_utc": "2026-12-21T15:01:20.294Z",
+  "intake_since_utc": "2026-12-21T15:28:00.568Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/creature-tierbewegung-20261221",
       "basis_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
       "head_sha": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
       "pr": 354,
-      "checkpoint": "CREATURE-TIERBEWEGUNG in #354 auf #353. Wildtiere verlagern beim Gehen ihr Gewicht, halten die belasteten Füße fest, schauen bei der Wache vor der Halsdrehung zur Seite und atmen im Schlaf. Beugen und Aufrichten zum Schlucken und Kauen folgen den tatsächlichen Trink- und Fresszeiten. Elf gezielte Godot-Tests und beide Quellprüfungen erfolgreich, davon 55 Einzelprüfungen zur Haltung mit zwei, vier und sechs Beinen und Wasserlinie bei 18/30/60 Hz. Windows-ZIP geprüft, identische PCK im Linux-Release getestet. Spielaufnahmen mit geführter Kamera, vorbereiteter Ausgangslage und Spielklängen erstellt. Keine offenen Review-Threads bei der Sichtung. Pflichtprüfungen laufen.",
+      "checkpoint": "CREATURE-HERDENSPIEL beginnt auf #354, geprüfter Tree b70b4f314923415f1b663443ff74db0561a20ea6.",
       "blocker": null,
-      "updated_at": "2026-12-21T15:23:45.800Z",
+      "updated_at": "2026-12-21T15:28:00.568Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6 · belastbare frühe Dorfwirtschaft",
-      "stage_goal": "CREATURE-TIERBEWEGUNG · natürliche Übergänge und artikulierte Bewegungen für Wildtiere und Wanderherden",
+      "stage_goal": "Schrittbogen und Kniebewegung, Übergänge, Nachwuchs, Pflege, Nähe, Drohen und Schutz. Prüfung im Spiel und bei verschiedenen Bildraten.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/349",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/49901179890",
@@ -2258,7 +2258,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Zuerst #353 am bestätigten Stand nach vier grünen Pflichtprüfungen und Review integrieren. Danach #354 auf main ausrichten und dort am aktuellen Stand kontrollieren. Fehler am selben Branch beheben. Erst nach allen vier Pflichtprüfungen und Review integrieren. Im Anschluss M6-D4-RIDING-01 fortsetzen.",
+      "next_step": "Bewegung über den ganzen Schritt prüfen. Soziale Gesten einbauen und im Spiel prüfen. #353 und #354 vor dem neuen Paket integrieren.",
       "stage_test_case": "Wanderherden und ansässige Tiere in der Kugelwelt beobachten. Prüfen, ob Hals und Rumpf den Blick und die tatsächlichen Bisse und Schlucke begleiten. Füße am Boden, Körperteile an der Haut, Wecken, Flucht und Pause prüfen.",
       "stage_testcase": "Wanderherden und ansässige Tiere in der Kugelwelt beobachten. Prüfen, ob Hals und Rumpf den Blick und die tatsächlichen Bisse und Schlucke begleiten. Füße am Boden, Körperteile an der Haut, Wecken, Flucht und Pause prüfen.",
       "common_integration": {
@@ -10795,6 +10795,19 @@
           "sha256": "389b21a236ef5a5848cf280ff61ce0e36ef126496dc5ec368aa6c103a227e4dc",
           "limitations": "Bewegungen der Wildtiere in der Welt. Wasserberührung bei steilen Ufern und extremen Körperformen begrenzt. Visuelle Probe auf Linux Mesa Compatibility. Windows- und Forward+-Spielprobe auf Ziel-PC sowie volle CI stehen aus."
         }
+      },
+      "social_animation": {
+        "stage": "CREATURE-HERDENSPIEL",
+        "request": "Lars beauftragt die sozialen Bewegungen der Kreaturen. Zudem wirken die Beine noch abgehackt. Zuerst den Gang bei Abheben, Vorschwingen, Aufsetzen und Abbremsen im Spiel prüfen und glätten. Dann Fellpflege, Anschmiegen, Spiel der Jungtiere, Drohen und Schutz des Nachwuchses auf die jeweiligen Partner abstimmen. Bewegung und Reaktion bei Gefahr prüfen. Die bestehende Reihenfolge der weiteren Aufgaben und die geschützte Diagnose bleiben erhalten.",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7917212594",
+        "basis": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
+        "branch": "agent/creature-herdenspiel-20261221",
+        "scope": "Schrittbogen und Kniebewegung, Übergänge, Nachwuchs, Pflege, Nähe, Drohen und Schutz. Prüfung im Spiel und bei verschiedenen Bildraten.",
+        "depends_on": [
+          353,
+          354
+        ],
+        "status": "in_progress"
       }
     }
   ],
@@ -10846,11 +10859,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261221-5830474c-herdenspiel",
     "last_handoff_at": "2026-12-21T15:23:45.800Z",
-    "updated_at": "2026-12-21T15:23:45.800Z",
+    "updated_at": "2026-12-21T15:28:00.568Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10860,18 +10873,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T15:23:45.800Z",
+      "at": "2026-12-21T15:28:00.568Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "stage": "CREATURE-TIERBEWEGUNG",
-      "next_step": "Zuerst #353 am bestätigten Stand nach vier grünen Pflichtprüfungen und Review integrieren. Danach #354 auf main ausrichten und dort am aktuellen Stand kontrollieren. Fehler am selben Branch beheben. Erst nach allen vier Pflichtprüfungen und Review integrieren. Im Anschluss M6-D4-RIDING-01 fortsetzen.",
+      "next_step": "Bewegung über den ganzen Schritt prüfen. Soziale Gesten einbauen und im Spiel prüfen. #353 und #354 vor dem neuen Paket integrieren.",
       "main": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "active_pr": 354,
-      "branch": "agent/creature-tierbewegung-20261221",
+      "branch": "agent/creature-herdenspiel-20261221",
       "head_sha": "1ba200f32f040c6ea1c22d991e983e6df83e7d86"
     }
   },
-  "updated_at": "2026-12-21T15:23:45.800Z",
+  "updated_at": "2026-12-21T15:28:00.568Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
