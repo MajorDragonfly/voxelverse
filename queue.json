@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 731,
+  "revision": 732,
   "paused": false,
-  "intake_since_utc": "2026-12-21T13:12:28.592Z",
+  "intake_since_utc": "2026-12-21T14:30:51.759Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 352,
       "checkpoint": "CREATURE-HERDLIFE nach #351 auf 32a18aa umgesetzt. PR #352 auf 4fa85b4, ohne offene Review-Threads und auf aktuellem main. 12 gezielte Tests zum Verhalten bestanden, nach Scan-Korrektur fünf gezielte Tests am finalen Tree, davon 22 Einzelprüfungen zur Herde. Warnruf mit 18/30/60 festen FPS geprüft. Windows-Archiv, Aufnahme und Standbild erstellt. Paketdaten in Linux-Release geprüft. CI noch nicht vollständig, Windows-PC-Abnahme offen.",
       "blocker": null,
-      "updated_at": "2026-12-21T13:39:48.454Z",
+      "updated_at": "2026-12-21T14:31:31.258Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2248,7 +2248,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "PR #352 am identischen Head prüfen, ggf. CI und Review beheben. Erst nach allen Pflichtprüfungen, aktuellem main und offenen Threads gleich null integrieren und verifizieren. Danach M6-D4-RIDING-01 aus herdlife.resume_after fortsetzen.",
+      "next_step": "Prüfungen von #352 kontrollieren, dann CREATURE-WANDERHERDEN mit Ruhe-, Trink- und Futterstellen auf der integrierten Basis bearbeiten.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -10623,6 +10623,26 @@
           "Voxelverse-Auf-Wanderschaft.png"
         ],
         "next_step": "PR #352 am identischen Head prüfen, ggf. CI und Review beheben. Erst nach allen Pflichtprüfungen, aktuellem main und offenen Threads gleich null integrieren und verifizieren. Danach M6-D4-RIDING-01 aus herdlife.resume_after fortsetzen."
+      },
+      "wanderherden": {
+        "stage": "CREATURE-WANDERHERDEN",
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · CREATURE-WANDERHERDEN · artabhängige Lebensweisen und Rastplätze\n\nLars möchte einen Teil der Spezies als umherziehende Herden ohne Nest spielen lassen. Andere Spezies bleiben Nesttiere. Wanderherden sollen Ruheorte, Trinkstellen und Futterstellen nutzen.\n\nNach #352 auf demselben Kampagnenstrang umsetzen. Abnahme an echten Tiergruppen in der Kugelwelt, mit nachvollziehbarer Platzwahl, Durst, Hunger, Ruhe, Flucht und Wiedereinstieg nach Speichern/Laden. Nestgebundene Arten, vorhandene Beziehungen und IDs bewahren. Die vorgemerkte Übergabe M6-D4-RIDING-01 bleibt erhalten.",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7915532216",
+        "resume_after": {
+          "handoff": {
+            "at": "2026-12-19T16:30:00.000Z",
+            "task_id": "USER-0007",
+            "status": "in_progress",
+            "stage": "M6-D4-RIDING-01",
+            "next_step": "Isolierten Kern für Bewohner + eigenes gezähmtes Reittier, gespeicherte Punktreise und sichere Absteigen-/Abbruchregeln fertigstellen; fokussiert prüfen, dann auf aktuellem main veröffentlichen.",
+            "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
+            "active_pr": null,
+            "branch": null,
+            "head_sha": null
+          },
+          "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
+          "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head."
+        }
       }
     }
   ],
@@ -10676,9 +10696,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261221-5830474c-wanderrouten",
     "last_handoff_at": "2026-12-21T13:39:48.454Z",
-    "updated_at": "2026-12-21T13:39:48.454Z",
+    "updated_at": "2026-12-21T14:31:31.258Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10692,14 +10712,14 @@
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "CREATURE-HERDLIFE",
-      "next_step": "PR #352 am identischen Head prüfen, ggf. CI und Review beheben. Erst nach allen Pflichtprüfungen, aktuellem main und offenen Threads gleich null integrieren und verifizieren. Danach M6-D4-RIDING-01 aus herdlife.resume_after fortsetzen.",
+      "next_step": "Prüfungen von #352 kontrollieren, dann CREATURE-WANDERHERDEN mit Ruhe-, Trink- und Futterstellen auf der integrierten Basis bearbeiten.",
       "main": "32a18aabcfd3e56e1200e26b04ffd3a79d8e8f45",
       "active_pr": 352,
       "branch": "agent/creature-herdlife-20261221",
       "head_sha": "4fa85b4e81c559743d4535d358ec8851ef5f8597"
     }
   },
-  "updated_at": "2026-12-21T13:39:48.454Z",
+  "updated_at": "2026-12-21T14:31:31.258Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
