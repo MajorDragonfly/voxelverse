@@ -28,6 +28,8 @@ var _remaining: float = 0.0
 var _look: float = 0.0
 var _feeding_intent: String = ""
 var _watch := 0.0
+var _graze := 0.0
+var _stalk := 0.0
 var _brace := 0.0
 var _exchange := ""
 var _exchange_time := 0.0
@@ -59,6 +61,8 @@ func reset() -> void:
 	_look = 0.0
 	_feeding_intent = ""
 	_watch = 0.0
+	_graze = 0.0
+	_stalk = 0.0
 	_brace = 0.0
 
 
@@ -116,6 +120,8 @@ func advance(delta: float, context: Dictionary) -> Dictionary:
 	var blend: float = 1.0 - exp(-(14.0 if danger or state == "hurt" else 5.0) * delta)
 	# Separate posture from emotion. The 320 ms wind-up can end without a bite.
 	_watch = lerpf(_watch, 1.0 if intent == "watch" and state == "curious" else 0.0, blend)
+	_graze = lerpf(_graze,1.0 if context.get("grazing",false) and not danger else 0.0,blend)
+	_stalk = lerpf(_stalk,1.0 if context.get("stalking",false) else 0.0,blend)
 	var bracing := state == "angry" and bool(context.get("windup", false))
 	_brace = lerpf(_brace, 1.0 if bracing else 0.0, 1.0 - exp(-15.0 * delta))
 	for id: String in PROFILES:
@@ -173,6 +179,16 @@ func pose() -> Dictionary:
 		"breath": breath * 0.012 * expressiveness, "arm_pitch": arms * expressiveness,
 		"mouth_open": maxf(maxf(mouth, 0.52 * _brace), 0.48 * maxf(0.0, answer))}
 
+	if _graze > 0.001:
+		var nibble := (0.5 + 0.5*cos(clock*6.2 + phase))*_graze
+		result.head_pitch -= 0.39*_graze + 0.14*nibble
+		result.body_pitch -= 0.17*_graze
+		result.body_drop += 0.055*_graze
+		result.mouth_open = maxf(result.mouth_open,0.28*nibble)
+	if _stalk > 0.001:
+		result.body_drop += 0.11*_stalk
+		result.head_pitch -= 0.21*_stalk
+		result.tail_yaw *= 1.0-0.8*_stalk
 	if not _exchange.is_empty(): _pose_exchange(result)
 	return result
 

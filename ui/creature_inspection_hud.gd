@@ -196,18 +196,13 @@ func _show_target(target: Node) -> void:
 				(target as Node3D).global_position
 			)
 		)
-	var diet_text: String = _diet_label(
-		float(data.get("diet_plant", 0.0)),
-		float(data.get("diet_meat", 0.0))
-	)
+	var diet := _diet_weights(data)
 	var life_state: String = tr("HUD_CREATURE_ALIVE") if bool(data.get("alive", true)) else tr("HUD_CREATURE_DEAD")
 	_species_name.text = str(data.get("name", tr("Unbekannte Art")))
 	_detail.text = "%.1f m · %s" % [distance, life_state]
 	if data.has("bond"): _detail.text += " · " + str(data.bond)
-	_diet.text = diet_text
-	var plant: float = float(data.get("diet_plant", 0.0))
-	var meat: float = float(data.get("diet_meat", 0.0))
-	_diet_icon.texture = GameSymbols.texture("diet_plant" if plant > meat * 1.35 else "diet_meat" if meat > plant * 1.35 else "food", Design.MUTED)
+	_diet.text = _diet_label(diet.x, diet.y)
+	_diet_icon.texture = GameSymbols.texture("diet_plant" if diet.x > diet.y * 1.35 else "diet_meat" if diet.y > diet.x * 1.35 else "food", Design.MUTED)
 	var behavior: String = str(data.get("ai_description", ""))
 	if not behavior.is_empty():
 		_detail.text += "\n" + Text.format_text("HUD_CREATURE_BEHAVIOR", {"state": behavior})
@@ -232,6 +227,12 @@ func _layout() -> void:
 	Layout.place(_scan_label, Rect2(Vector2((screen.x - status_width) / 2, screen.y / 2 + 48), Vector2(status_width, 0)))
 
 
+
+static func _diet_weights(data: Dictionary) -> Vector2:
+	match data.get("foraging_diet", ""):
+		"plant": return Vector2(1.0, 0.0)
+		"meat": return Vector2(0.0, 1.0)
+	return Vector2(float(data.get("diet_plant", 0.0)), float(data.get("diet_meat", 0.0)))
 
 func _diet_label(plant: float, meat: float) -> String:
 	if plant > meat * 1.35:

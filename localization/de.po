@@ -10377,6 +10377,21 @@ msgstr "Bestien bleiben wild. Halte Abstand."
 msgid "AW_BEAST"
 msgstr "Bestie"
 
+msgid "AW_YOUNG"
+msgstr "Jungtier"
+
+msgid "HERD_LEAD"
+msgstr "Führt die Herde zur Weide"
+
+msgid "HERD_GRAZE"
+msgstr "Grast mit der Herde"
+
+msgid "HERD_PEEK"
+msgstr "Schnuppert neugierig"
+
+msgid "HERD_STALK"
+msgstr "Schleicht sich an"
+
 msgid "AW_ALPHA"
 msgstr "Alpha"
 

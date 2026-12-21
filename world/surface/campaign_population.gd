@@ -496,7 +496,10 @@ static func wild_rank(record: Dictionary) -> String:
 	if record.has("catalog_species_id"): return ""
 	var family := str(record.get("colony_id", ""))
 	if not family.is_empty():
-		return "alpha" if record.id == Ids.scoped("object", family, "1") else ""
+		if record.id == Ids.scoped("object", family, "1"): return "alpha"
+		# This is an existing sibling, even if its family moved between pages.
+		if record.get("role") == "grazer" and record.id == Ids.scoped("object",family,"2"): return "young"
+		return ""
 	if record.get("encounter", {}).get("relation") == "ally": return ""
 	return "beast" if posmod(int(record.individual_seed), 4) == 0 else ""
 

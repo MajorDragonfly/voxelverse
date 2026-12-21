@@ -31,6 +31,8 @@ var _rally_left := 0.0
 var _rally_quiet := 0.0
 var _rally_look := Vector3.ZERO
 var _formation := ""
+const Herd = preload("res://creatures/ai/herd_behavior.gd")
+var herd := Herd.new()
 
 func can_join_walk() -> bool:
 	return not is_dead and GameState.current_phase == 0 and not _recovering and not _returning \
@@ -58,6 +60,7 @@ func _ready() -> void:
 	get_node("/root/SaveGameService").game_loaded.connect(_reset_vigilance)
 
 func _reset_vigilance(_path: String) -> void:
+	herd = Herd.new()
 	if walk != null: walk.finish()
 	_rally_left = 0.0
 	_rally_quiet = 0.0
@@ -80,6 +83,7 @@ func _reset_vigilance(_path: String) -> void:
 func _physics_process(delta: float) -> void:
 	var dt: float = GameState.simulation_delta(delta)
 	if get_tree().paused or dt <= 0.0: return
+	herd.advance(dt)
 	_alarm_cooldown = maxf(0.0, _alarm_cooldown - dt)
 	_rally_left = maxf(0.0, _rally_left - dt)
 	_rally_quiet = maxf(0.0, _rally_quiet - dt)
@@ -157,7 +161,7 @@ func _update_attention(dt: float) -> void:
 	elif _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
 		var point := _goal if _intent == "watch" else _last_seen
 		_turn_toward(point, 5.2 if _intent == "watch" else 7.0, dt)
-	elif ai_state == "rest" and _formation == "wait":
+	elif ai_state == "rest" and _formation in ["wait","beside"]:
 		_turn_toward(global_position + _rally_look, 3.8, dt)
 	elif ai_state == "rest" and _noticed_visitor and is_instance_valid(_player):
 		_turn_toward(global_position + _visitor_offset, 3.0, dt)
@@ -175,6 +179,10 @@ func _movement_speed(delta: float) -> float:
 			"give_way": target = 0.87
 			"flee": target = 1.0 + 0.26 * smoothstep(0.4, 1.8, _memory)
 			"hunt", "chase": target = 1.18
+		if _intent=="herd" and _formation=="lead": target = 0.69
+		if _intent=="herd" and _formation=="trot": target = 1.16
+		if _intent=="watch" and herd.peek: target = 0.68
+		if _intent=="hunt" and herd.stalk_left > 0.0: target = 0.35
 	if walk != null and can_join_walk(): target = walk.pace
 	_pace = move_toward(_pace, target, delta * (3.8 if walk != null else 2.2))
 	var speed := _move_speed * _pace
@@ -185,7 +193,7 @@ func _movement_speed(delta: float) -> float:
 		speed *= lerpf(0.32, 1.0, smoothstep(0.0, 0.38, _decision_timer))
 	elif walk == null and ai_state in ["herd", "return", "search"]:
 		var goal := _last_seen if ai_state == "search" else _goal
-		var radius := (1.3 if _formation == "follow" else 3.0) if ai_state == "herd" else 1.8 if ai_state == "return" else 0.8
+		var radius := (1.3 if _formation in ["follow","trot","lead"] else 3.0) if ai_state == "herd" else 1.8 if ai_state == "return" else 0.8
 		speed *= lerpf(0.34, 1.0, smoothstep(radius, radius + 1.3, _flat_distance(global_position, goal)))
 	_stride = Steering.stride(_stride, speed, -_visual_root.global_basis.z, _wander_direction, delta, urgent)
 	return _stride
@@ -224,8 +232,12 @@ func _sense() -> void:
 	# Alarm information is a last-seen position, not omniscient tracking.
 	if _threat_timer > 0.0 and is_instance_valid(_threat): _call_nest(_threat)
 	_consider_watch(was_watching, previous_goal)
+	var previous := _formation
 	_keep_together()
+	if GameState.current_phase==0 and catalog_species.is_empty():
+		herd.decide(self)
 	_make_room(making_room)
+	if _formation != previous: _steer_remaining = 0.0
 	if _intent != "watch":
 		_approachable = false
 		_still_time = 0.0
@@ -299,7 +311,6 @@ func _keep_together() -> void:
 			_intent = "rest"
 	else:
 		_rally_left = 0.0
-	if _formation != previous: _steer_remaining = 0.0
 
 func _player_caution_range() -> float:
 	# Friendly interaction reaches 6 m. After a quiet observation, allow a
@@ -420,6 +431,8 @@ func get_expression_context() -> Dictionary:
 		context.attention = true
 	elif _scan_time > 0.0 and _intent == "search":
 		context.look_yaw = _side * 0.28 * cos(_scan_time * SCAN_RATE)
+	if ai_state == "rest" and _formation == "graze": context.grazing = true
+	if ai_state == "hunt" and herd.stalk_left>0.0: context.stalking = true
 	context.windup = _bite_target != null
 	return context
 
@@ -429,7 +442,11 @@ func get_inspection_data() -> Dictionary:
 		data.name = Text.text("AW_" + wild_rank.to_upper()) + " · " + str(data.name)
 	if ai_state == "give_way": data.ai_description = Text.text("WILD_GIVE_WAY")
 	elif ai_state == "rest" and _formation == "wait": data.ai_description = Text.text("WILD_WAIT")
-	elif ai_state == "herd" and _formation == "follow": data.ai_description = Text.text("WILD_FOLLOW")
+	elif ai_state == "rest" and _formation=="graze": data.ai_description = Text.text("HERD_GRAZE")
+	elif ai_state == "herd" and _formation=="lead": data.ai_description = Text.text("HERD_LEAD")
+	elif ai_state == "herd" and _formation in ["follow","trot"]: data.ai_description = Text.text("WILD_FOLLOW")
+	elif ai_state == "watch" and herd.peek: data.ai_description = Text.text("HERD_PEEK")
+	elif ai_state == "hunt" and herd.stalk_left>0.0: data.ai_description = Text.text("HERD_STALK")
 	elif ai_state == "watch":
 		data.ai_description = Text.text("WILDLIFE_STATE_APPROACH" if _approachable else "WILDLIFE_STATE_WATCH")
 	return data
@@ -464,7 +481,17 @@ func _desired_heading() -> Vector3:
 	# Never override hunger, thirst, a predator response or the home leash.
 	# The normal separation, floor and obstacle tests still steer this heading.
 	if walk != null and can_join_walk(): return walk.heading()
+	if GameState.current_phase==0:
+		if _intent=="watch" and herd.peek and _approachable:
+			var nose := (_goal-global_position).slide(up_direction)
+			return nose.normalized() if nose.length()>4.95 else Vector3.ZERO
+		if _intent=="hunt" and not herd.intercept.is_zero_approx() and _flat_distance(_goal,global_position)>3.0:
+			return (_goal+herd.intercept-global_position).slide(up_direction).normalized()
 	return super._desired_heading()
+
+func surface_origin_shifted(shift: Vector3) -> void:
+	super.surface_origin_shifted(shift)
+	herd.shift_origin(shift)
 
 func _call_nest(attacker: Node3D) -> void:
 	if colony_id.is_empty() or _alarm_cooldown > 0.0 or not is_instance_valid(attacker): return
@@ -500,6 +527,9 @@ func get_ai_debug_state() -> Dictionary:
 	var data: Dictionary = super.get_ai_debug_state()
 	data["colony_id"] = colony_id
 	data["formation"] = _formation
+	data["curious_young"] = herd.peek and ai_state=="watch"
+	data["stalking"] = herd.stalk_left>0.0 and ai_state=="hunt"
+	data["intercept"] = herd.intercept if ai_state=="hunt" else Vector3.ZERO
 	data["windup"] = _windup
 	data["recovering"] = _recovering
 	data["watch_remaining"] = _watch_left if _intent == "watch" else 0.0
