@@ -125,6 +125,11 @@ func record_position(object_id: String, position: Variant) -> void:
 	if registry["animals"].has(object_id) and State.Home.place_valid(State.point_array(position), registry.animals[object_id].surface_mode, registry.body_id):
 		registry["animals"][object_id]["position"] = State.point_array(position)
 
+func ride_position(object_id: String, position: Dictionary) -> void:
+	record_position(object_id, position)
+	var animal: Dictionary = registry.animals[object_id]
+	if animal.order == "wait": animal.wait_position = animal.position.duplicate()
+
 func checkpoint() -> bool:
 	return persist.is_valid() and bool(persist.call(registry.duplicate(true), {}))
 

@@ -86,7 +86,7 @@ static func advance(body: Dictionary, clock: float, cooperation: float = 1.0, ob
 	for member: Dictionary in data.members:
 		# The traveling player cannot simultaneously work on another planet.
 		if member.id == simulation.traveler and not include_player: continue
-		if SiteTransport.bound(body, member.id): continue
+		if SiteTransport.bound(body, member.id) or member.order == Model.Ride.KIND: continue
 		Work.prepare(data, member, delta)
 		if Model.Field.PlowBinding.bound(data, str(member.id)): continue
 		# Road building/contact has no certified Far owner. Cargo stays held.

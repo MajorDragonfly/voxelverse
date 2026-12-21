@@ -74,7 +74,7 @@ static func prepare(data: Dictionary, member: Dictionary, delta: float) -> void:
 	member.hunger = maxf(0.0, float(member.hunger) - delta * 0.08)
 	member.hydration = maxf(0.0, float(member.hydration) - delta * 0.06)
 	var order: String = effective_order(data, member)
-	if member.cargo != "" or order in ["feed", "drink"] or (order == "wait" and not Model.Field.PlowBinding.active(data, str(member.id))): return
+	if member.cargo != "" or order in ["feed", "drink", Model.Ride.KIND] or (order == "wait" and not Model.Field.PlowBinding.active(data, str(member.id))): return
 	if member.stage not in ["meal", "drink"]:
 		if member.hydration < Economy.CARE_THRESHOLD and int(data.stock.water) > 0: member.stage = "drink"
 		elif member.hunger < Economy.CARE_THRESHOLD and Economy.has_food(data): member.stage = "meal"

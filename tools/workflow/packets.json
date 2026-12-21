@@ -2,6 +2,45 @@
   "schema": 1,
   "packets": [
     {
+      "id": "M6-D4-RIDING-01",
+      "title": "Aufbruch · Reiten im frühen Stammeslager",
+      "goal": "Ein Bewohner reist mit einem eigenen reitfähigen Tier zu einem gewählten Ort und steigt auf begehbarem Boden ab.",
+      "write_groups": [
+        "tribe_controller",
+        "tribe_ui",
+        "domestication",
+        "creature_body",
+        "village_simulation",
+        "localization",
+        "acceptance"
+      ],
+      "files": [
+        "world/tribe/riding_order.gd",
+        "world/tribe/riding_runtime.gd",
+        "world/tribe/riding_camera.gd",
+        "world/tribe/riding_seat.gd",
+        "world/tribe/tribe_controller.gd",
+        "world/domestication/campaign_domestication.gd",
+        "world/domestication/domestication_controls.gd",
+        "creatures/runtime/adaptive_locomotion_animator.gd",
+        "tests/riding_world_test.gd"
+      ],
+      "read": [
+        "docs/MODULE_CONTRACTS.md",
+        "art/UI_DESIGN_CODE.md",
+        "world/tribe/field_plow_model.gd",
+        "world/fauna/domestication/domestication_contract.gd"
+      ],
+      "contracts": [
+        "village",
+        "domestication",
+        "creature_body",
+        "frontend_locale"
+      ],
+      "acceptance": "Echte Zähmung, sichtbare Sattelbindung am Körper, Navigation und Abstieg auf der Kugel. Abbruch, Doppelnutzung, Speicherfehler, Tierverlust und kaltes Laden während der Reise prüfen.",
+      "limits": "Eine lokale Punkt-zu-Punkt-Reise ohne Fernbewegung, Fracht, berittenen Kampf oder eigene Reittierkopie."
+    },
+    {
       "id": "M6-ORDER-LATENCY",
       "title": "P0: Lange Wartezeiten bei Stammesaufträgen beseitigen",
       "goal": "Klick, Validierung/Routen, Snapshot, dauerhaften Abschluss und Visuals/UI getrennt messen; den belegten Engpass ohne Verlust der Transaktionssicherheit beheben.",

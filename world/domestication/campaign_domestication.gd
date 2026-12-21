@@ -7,6 +7,7 @@ const Controller = preload("res://world/domestication/domestication_controller.g
 const Policy = preload("res://world/domestication/d1_taming_policy.gd")
 const Animal = preload("res://world/domestication/campaign_animal.gd")
 const AnimalControls = preload("res://world/domestication/domestication_controls.gd")
+const Ride = preload("res://world/tribe/riding_order.gd")
 const Plow = preload("res://world/tribe/field_plow_model.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 var tribe: Node
@@ -219,6 +220,7 @@ func approach(id: String) -> bool:
 	return tribe.issue_order("move", best, 20.0)
 
 func issue_command(id: String, order: String) -> Dictionary:
+	if Ride.owns(tribe.village(),id) or Ride.owns(tribe.village(),chosen_handler()): return _show({"ok":false,"code":"handler_busy"},id)
 	if tribe.SiteTransport.bound(tribe.body(), chosen_handler()): return _show({"ok": false, "code": "handler_busy"}, id)
 	if not is_active(): return _show({"ok": false, "code": "tribal_age_required"}, id)
 	return _show(controller.command(id, order, context(id, chosen_handler())), id)
@@ -308,7 +310,15 @@ func _persist(registry: Dictionary, cost: Dictionary) -> bool:
 	for food: String in cost: tribe.village()["stock"][food] -= int(cost[food])
 	# Reconcile in this same D2 transaction: a failed save restores BOTH owners.
 	for site_id: String in tribe.Settlements.ids(body):
-		Plow.reconcile(tribe.Settlements.village(body, site_id), registry)
+		var village: Dictionary = tribe.Settlements.village(body, site_id)
+		Plow.reconcile(village,registry)
+		var trip := Ride.trip(village)
+		if not trip.is_empty():
+			var held: Dictionary = registry.animals.get(trip.animal_id,{})
+			if held.get("status") == "dead":
+				var rider := Plow.member(village,trip.resident_id)
+				if trip.phase != "approach": rider.position = trip.flank.duplicate()
+				Ride.finish(village)
 	var progression: Node = get_node("/root/ProgressionService")
 	var previous_health: Dictionary = {}
 	for id: String in registry["animals"]:
@@ -328,6 +338,7 @@ func _persist(registry: Dictionary, cost: Dictionary) -> bool:
 			if body.has("settlements"): body.settlements.entries[site_id].village = before_villages[site_id]
 			else: body.tribe = before_villages[site_id]
 		tribe.village()["stock"] = before_stock
+	elif is_instance_valid(tribe.riding): tribe.riding.after_registry_commit()
 	return ok
 
 func _changed(id: String, code: String) -> void:
@@ -374,6 +385,7 @@ func animal_is_near(id: String) -> bool:
 	for site_id: String in tribe.Settlements.ids(tribe.body()):
 		if site_id == tribe.village().get("id"): continue
 		var data: Dictionary = tribe.Settlements.village(tribe.body(), site_id)
+		if Ride.owns(data,id): return false
 		for pen: Dictionary in data.husbandry.pens:
 			if pen.animal_id == id: return false
 		var animal: Dictionary = controller.record(id)

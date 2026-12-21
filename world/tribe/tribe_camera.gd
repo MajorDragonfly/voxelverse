@@ -186,6 +186,8 @@ func reset_view() -> void:
 	focus_home()
 
 func update_camera() -> void:
+	# Leave projection and pose with the close camera until it restores us.
+	if controller.get("riding") != null and controller.riding.lens.active: return
 	var camera: Camera3D = controller.camera
 	if not is_instance_valid(camera): return
 	# Streaming/construction can change collisions while the view stays still.

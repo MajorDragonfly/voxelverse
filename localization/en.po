@@ -11471,3 +11471,126 @@ msgstr "Flinches at the spray"
 
 msgid "WILD_STRETCH"
 msgstr "Stretches before setting off"
+
+msgid "RIDE_CLOSE"
+msgstr "Ride along"
+
+msgid "RIDE_NEAR"
+msgstr "Choose a destination and watch the ride up close."
+
+msgid "RIDE_ORDER"
+msgstr "Ride"
+
+msgid "RIDE_AIM"
+msgstr "Choose a destination · within 18 m of camp · Esc to cancel"
+
+msgid "RIDE_NO_SPACE"
+msgstr "Leave a clear space beside the animal."
+
+msgid "RIDE_SAVE"
+msgstr "Save failed. The previous order is still active."
+
+msgid "RIDE_INVALID"
+msgstr "Choose reachable dry ground."
+
+msgid "RIDE_BUSY"
+msgstr "Finish the active ride first."
+
+msgid "RIDE_REST"
+msgstr "Your animal needs calm and at least 50% health."
+
+msgid "RIDE_NEEDS"
+msgstr "Give the resident food and water."
+
+msgid "RIDE_RESIDENT"
+msgstr "Select one idle resident."
+
+msgid "RIDE_MOUNT"
+msgstr "Choose an owned riding animal with a free back."
+
+msgid "RIDE_RESERVED"
+msgstr "Release the current work, pen or handler assignment."
+
+msgid "RIDE_APPROACH"
+msgstr "Approaching the animal"
+
+msgid "RIDE_MOUNTING"
+msgstr "Mounting"
+
+msgid "RIDE_TRAVEL"
+msgstr "Riding"
+
+msgid "RIDE_DOWN"
+msgstr "Dismounting"
+
+msgid "RIDE_DONE"
+msgstr "Arrived. The resident has dismounted."
+
+msgid "RIDE_CANCELLED"
+msgstr "Destination selection cancelled."
+
+msgid "RIDE_STOPPED"
+msgstr "Ride cancelled"
+
+msgid "RIDE_STOP"
+msgstr "Dismount"
+
+msgid "RIDE_FOLLOW"
+msgstr "Follow camera"
+
+msgid "RIDE_FREE"
+msgstr "Free camera"
+
+msgid "RIDE_BLOCK"
+msgstr "Looking for safe ground"
+
+msgid "RIDE_TARGET"
+msgstr "Destination · {meters} m"
+
+msgid "RIDE_READY"
+msgstr "Select Ride, then click a destination."
+
+msgid "RIDE_STATE"
+msgstr "{name} · {phase} · {meters} m left"
+
+msgid "RIDE_APPROACH_PET"
+msgstr "Approach"
+
+msgid "RIDE_OFFER"
+msgstr "Feed / tame · 1 food"
+
+msgid "RIDE_CANCEL"
+msgstr "Cancel"
+
+msgid "RIDE_HEEL"
+msgstr "Follow"
+
+msgid "RIDE_WAIT"
+msgstr "Wait"
+
+msgid "RIDE_HOME"
+msgstr "Return home"
+
+msgid "RIDE_ABANDON"
+msgstr "Abandon taming"
+
+msgid "RIDE_OWNED"
+msgstr "owned animal"
+
+msgid "RIDE_DEAD"
+msgstr "deceased"
+
+msgid "RIDE_WILD"
+msgstr "wild / taming"
+
+msgid "RIDE_NONE"
+msgstr "No animals nearby."
+
+msgid "RIDE_HANDLER"
+msgstr "Handler · {name}"
+
+msgid "RIDE_PICK"
+msgstr "Select a resident"
+
+msgid "RIDE_TRUST"
+msgstr "Trust {amount}%"

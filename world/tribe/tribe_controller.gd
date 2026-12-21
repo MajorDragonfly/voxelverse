@@ -44,6 +44,7 @@ var selected: Array[String] = []
 var navigation := Navigation.new()
 var domestication: Node
 var field_plow: Node3D
+var riding: Node3D
 var local_path: Node3D
 var husbandry := HusbandryRuntime.new()
 var status: String = ""
@@ -116,6 +117,9 @@ func _ready() -> void:
 	field_plow = preload("res://world/tribe/field_plow_runtime.gd").new()
 	field_plow.controller = self
 	add_child(field_plow)
+	riding = preload("res://world/tribe/riding_runtime.gd").new()
+	riding.controller = self
+	add_child(riding)
 	site_transport = SiteTransportRuntime.new()
 	site_transport.controller = self
 	add_child(site_transport)
@@ -145,6 +149,7 @@ func _process(delta: float) -> void:
 		_activate()
 	if can_move_camera():
 		camera_rig.advance(delta)
+		riding.follow_camera(delta)
 	_timer -= delta
 	if _timer <= 0:
 		_timer = 0.2
@@ -217,6 +222,7 @@ func modern_runtime_available() -> bool:
 func medieval_blockers() -> Array[String]:
 	if int(_state.current_phase) != 1: return ["Die Antike folgt auf die Stammesphase."]
 	if not _state.campaign.data.pending_transition.is_empty() or _saves.is_phase_transition_active(): return ["Ein anderer Übergang wird noch abgeschlossen."]
+	if not Model.Ride.trip(village()).is_empty(): return [preload("res://core/localization/ui_text.gd").text("RIDE_BUSY")]
 	if not medieval_runtime_available(): return ["Kehre zu deiner vollständig geladenen eigenen Siedlung mit sicheren Arbeitswegen zurück."]
 	return []
 
@@ -430,6 +436,7 @@ func _hide_creature_ui(node: Node) -> void:
 		_hide_creature_ui(child)
 
 func _deactivate() -> void:
+	if is_instance_valid(riding): riding.clear_runtime()
 	if is_instance_valid(local_path): local_path.clear_runtime()
 	if not _active:
 		return
@@ -679,6 +686,9 @@ func screen_command(position: Vector2) -> void:
 		_resolve_order("move", false)
 		return
 	var target: Vector3 = hit["position"]
+	if placement == Model.Ride.KIND:
+		riding.confirm(target)
+		return
 	if not placement.is_empty():
 		if issue_order(placement, target):
 			placement = ""
@@ -940,6 +950,9 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 		status = preload("res://core/localization/ui_text.gd").text("PLOW_NEEDS_IMPLEMENT")
 		return false
 	for id: String in selected:
+		if Model.Ride.owns(village(), id):
+			status = preload("res://core/localization/ui_text.gd").text("RIDE_BUSY")
+			return false
 		if LocalPath.bound(village(), id):
 			status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
 			return false
@@ -1120,7 +1133,8 @@ func _physics_process(delta: float) -> void:
 		var actor: CharacterBody3D = actors[member["id"]]
 		var weather: Node = get_tree().get_first_node_in_group(&"campaign_weather")
 		var weather_order: String = "tool" if Model.Equipment.bound(village(), str(member.id)) or Model.Field.PlowBinding.active(village(), str(member.id)) else str(member.order)
-		if weather != null and weather.has_method("suspends_resident_work") and weather.suspends_resident_work(actor, weather_order):
+		var stopping_ride: bool = member.order == Model.Ride.KIND and Model.Ride.trip(village()).get("stop",false)
+		if not stopping_ride and weather != null and weather.has_method("suspends_resident_work") and weather.suspends_resident_work(actor, weather_order):
 			# Reversible hold: do not dispatch, prepare, deliver or rewrite the order.
 			actor.velocity = Vector3.ZERO
 			continue
@@ -1128,6 +1142,9 @@ func _physics_process(delta: float) -> void:
 			site_transport.tick(member, actor, delta, simulation_delta)
 			continue
 		Work.prepare(village(), member, simulation_delta)
+		if member.order == Model.Ride.KIND:
+			riding.tick(member, actor, delta, simulation_delta)
+			continue
 		if field_plow.owns_handler(str(member.id)):
 			field_plow.tick(member, actor, delta, simulation_delta)
 			continue
@@ -1374,6 +1391,9 @@ func _drink(member: Dictionary) -> bool:
 
 func assign_profession(profession: String) -> bool:
 	for id: String in selected:
+		if Model.Ride.owns(village(), id):
+			status = preload("res://core/localization/ui_text.gd").text("RIDE_BUSY")
+			return false
 		if LocalPath.bound(village(), id):
 			status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
 			return false
@@ -1575,7 +1595,7 @@ func _update_selection() -> void:
 			ring.material_override = material
 			ring.position.y = 0.1
 			actor.add_child(ring)
-		ring.visible = identity in selected
+		ring.visible = identity in selected and not (riding.following and riding.owns(identity))
 		var kind: String = member_record(identity)["cargo"]
 		if SiteTransport.bound(body(), identity) and SiteTransport.job(body()).status != "reserved": kind = SiteTransport.job(body()).resource_id
 		var cargo: MultiMeshInstance3D = actor.get_node_or_null("TribeCargo")
@@ -1640,6 +1660,7 @@ func map_focus() -> Vector3:
 func surface_origin_shifted(shift: Vector3) -> void:
 	_focus += shift
 	navigation.surface_origin_shifted(shift)
+	if is_instance_valid(riding): riding.invalidate_route()
 	for id in _goals: _goals[id] += shift
 	for id in _routes:
 		var route: PackedVector3Array = _routes[id]

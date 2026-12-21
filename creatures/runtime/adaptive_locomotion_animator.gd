@@ -27,6 +27,8 @@ var _preview: Node3D
 var _body_root: Node3D
 var _body_slices: Array[Node3D] = []
 var _part_roots: Array[Node3D] = []
+## External seat drives the pelvis while the legs fold away from the ground.
+var saddle_weight := 0.0
 var _leg_records: Array[Dictionary] = []
 var _camera_pivot: Node3D
 var _camera: Camera3D
@@ -87,6 +89,7 @@ func _physics_process(delta: float) -> void:
 
 	var horizontal_speed: float = _player.get_real_velocity().slide(_player.up_direction).length()
 	var maximum_speed: float = maxf(float(_player.get("move_speed")), 0.1)
+	horizontal_speed *= 1.0 - saddle_weight
 	var target_blend: float = clampf(horizontal_speed / maximum_speed, 0.0, 1.0)
 	# Use the difference between requested and planted pace as a short
 	# takeoff/braking cue. The collision body still responds immediately.
@@ -474,6 +477,8 @@ func _animate_adaptive_legs(delta: float) -> void:
 			record["step_height"] = float(settings["lift"]) * _preview.global_basis.y.length()
 			var offset: Vector3 = step.offset
 			var point: Vector3 = record["rest_contact_preview"] + Vector3.UP * offset.y - travel * offset.z
+			point.x += signf(point.x) * 0.28 * saddle_weight
+			point.y += 0.19 * saddle_weight
 			var frame: Transform3D = _ground_frame()
 			LimbRig.plant(record, frame * point, frame.basis.y.normalized(), frame.basis, step.roll, travel, true)
 			continue
@@ -495,7 +500,7 @@ func _animate_adaptive_legs(delta: float) -> void:
 
 
 func _solve_ground_contact(delta: float) -> void:
-	if _leg_records.is_empty() or not _player.is_on_floor():
+	if saddle_weight > 0.0 or _leg_records.is_empty() or not _player.is_on_floor():
 		for record in _leg_records:
 			record.erase("planted_world")
 			record.erase("swing_offset")

@@ -5,6 +5,7 @@ extends RefCounted
 const Design := preload("res://ui/design/design_system.gd")
 
 const SHAPES := {
+	"saddle": '<path d="M6 22 9 10h6l3 6h13l4-7h5l2 14-9 5H14zM20 28l-3 11h13l-3-11" fill="none"/><path d="M12 22h23" fill="none"/>',
 	"play": '<path d="m15 9 24 15-24 15z"/><path d="M8 10v28" fill="none"/>',
 	"new_game": '<path d="M6 38 15 17l7 10 7-18 13 29z"/><path d="M35 4v12m-6-6h12" fill="none"/>',
 	"save": '<path d="M7 5h30l5 6v31H7z" fill="none"/><path d="M14 5h19v12H14zM14 28h21v14H14z" fill="none"/><path d="M28 7v7" fill="none"/>',

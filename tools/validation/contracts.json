@@ -329,6 +329,7 @@
         "cultivated_field_world_test",
         "field_plow_test",
         "field_plow_world_test",
+        "riding_world_test",
         "tribal_economy_current_schema_test",
         "local_path_model_test",
         "local_path_geometry_test",

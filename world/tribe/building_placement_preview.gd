@@ -48,7 +48,7 @@ func _input(event: InputEvent) -> void:
 		_pointer = event.position
 
 func update_screen(point: Vector2) -> void:
-	if not controller.is_active() or controller.placement.is_empty() or not get_viewport().get_visible_rect().has_point(point):
+	if not controller.is_active() or controller.placement in ["", "ride"] or not get_viewport().get_visible_rect().has_point(point):
 		clear_preview()
 		return
 	# Menus/minimap consume their clicks; do not show a build ghost behind them.

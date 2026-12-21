@@ -10,6 +10,7 @@ const Construction = preload("res://world/tribe/village_construction.gd")
 const Equipment = preload("res://world/tribe/resident_equipment_model.gd")
 const Field = preload("res://world/tribe/cultivated_field.gd")
 const Path = preload("res://world/tribe/local_path_model.gd")
+const Ride = preload("res://world/tribe/riding_order.gd")
 const SCHEMA: int = 8
 const FIELD_SCHEMA: int = 7
 const RADIAL_BASE_SCHEMA: int = 6
@@ -152,7 +153,7 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 		if not member is Dictionary or not Economy.text_id(member.get("id")) or seen.has(member.id) or (not instanced and member.id != ids[i]) or not member.get("name") is String or member["name"].is_empty() or member["name"].length() > 32:
 			return "Ungültiges Stammesmitglied."
 		seen[member.id] = true
-		if not local_point(member.get("position"), value["anchor"]) or not local_point(member.get("destination"), value["anchor"]) or member.get("order") not in (ORDERS + Economy.ORDERS if expanded else ORDERS) or member.get("stage") not in (["outbound", "return", "meal", "drink"] if expanded else ["outbound", "return", "meal"]) or member.get("cargo") not in ([""] + Economy.RESOURCES if expanded else ["", "wood", "stone", "food"]) or not number(member.get("work"), 0, 4) or not number(member.get("hunger"), 0, 100):
+		if not local_point(member.get("position"), value["anchor"]) or not local_point(member.get("destination"), value["anchor"]) or member.get("order") not in (ORDERS + Economy.ORDERS + [Ride.KIND] if expanded else ORDERS) or member.get("stage") not in (["outbound", "return", "meal", "drink"] if expanded else ["outbound", "return", "meal"]) or member.get("cargo") not in ([""] + Economy.RESOURCES if expanded else ["", "wood", "stone", "food"]) or not number(member.get("work"), 0, 4) or not number(member.get("hunger"), 0, 100):
 			return "Ungültiger Auftrag oder Zustand eines Bewohners."
 		if not growing and member["order"] == "tent":
 			return "Zelte benötigen Stammesformat 4."
@@ -223,6 +224,8 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 		if neighbor.get("aid", {}).get("shipments", {}).has(worker.id) or (neighbor.get("barter", {}).get("leg", "") in ["outbound", "inbound", "return_wood", "return_food"] and neighbor.barter.get("carrier") == worker.id): return "Feldbewohner trägt zugleich Nachbarfracht."
 	var plow_problem: String = Field.Plow.validate(value, body)
 	if not plow_problem.is_empty(): return plow_problem
+	var ride_problem := Ride.validate(value, body)
+	if not ride_problem.is_empty(): return ride_problem
 	var equipment_problem: String = Equipment.validate(value)
 	if not equipment_problem.is_empty(): return equipment_problem
 	var pending_equipment: Dictionary = Equipment.job(value)

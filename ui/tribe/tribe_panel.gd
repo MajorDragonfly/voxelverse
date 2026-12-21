@@ -1101,10 +1101,14 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if not controller.placement.is_empty() and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		controller.status = Text.text("RIDE_CANCELLED") if controller.placement == "ride" else "Platzierung abgebrochen."
 		controller.placement = ""
-		controller.status = "Platzierung abgebrochen."
 		controller.building_preview.clear_preview()
 		refresh()
+		get_viewport().set_input_as_handled()
+		return
+	if controller.riding.following and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		controller.riding.following = false
 		get_viewport().set_input_as_handled()
 		return
 	if controller.camera_rig != null and controller.camera_rig.handle_input(event):
@@ -1156,7 +1160,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if not controller.is_active() and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]: return
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
+			if event.pressed and controller.placement == "ride":
+				controller.screen_command(event.position)
+			elif event.pressed:
 				_drag_start = event.position
 				_dragging = true
 		elif event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
