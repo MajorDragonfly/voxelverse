@@ -2,6 +2,7 @@ extends "res://creatures/ai/hunting_brain.gd"
 ## Ambient same-species play after danger, needs and explicit player attention.
 ## Uses the existing sensing batch; no new population owner or global search.
 const PlaySession = preload("res://creatures/ai/wildlife_play_session.gd")
+const FamilyGame = preload("res://creatures/ai/wildlife_family_game.gd")
 const PlayText = preload("res://core/localization/ui_text.gd")
 const PLAY_INTENTS: Array[String] = ["play_approach", "play_greet", "play_play", "play_rest"]
 const PLAY_ROLES: Array[String] = ["grazer", "forager", "climber", "predator", "scavenger"]
@@ -135,6 +136,10 @@ func _find_play_partner() -> void:
 		var affinity := social_memory.familiarity(self, other)
 		var radius := minf(sight_range, PlaySession.REUNION_RANGE) if affinity > 0 else SEARCH_RANGE
 		var score := distance - minf(1.5, 0.6 * affinity)
+		# A nearby unaccompanied calf gets first chance at a new adult.
+		if affinity == 0 and not colony_id.is_empty() and other.colony_id == colony_id \
+				and (wild_rank == "young") != (other.wild_rank == "young"):
+			score -= 1.15
 		if score >= best or not can_perceive(other, radius): continue
 		if not Steering.ground(other, other.global_position).is_empty():
 			nearest = other
@@ -144,12 +149,17 @@ func _find_play_partner() -> void:
 	# Recheck both sides at the atomic assignment point. SceneTree execution is
 	# sequential; an existing session can never be stolen by a third animal.
 	if not play_available() or not nearest.play_available() or nearest._play_session != null: return
-	var session := PlaySession.new()
 	# Alpha and catalog animals can have much wider colliders than ordinary
 	# wildlife. Use actual capsule radii instead of the default species size.
 	var family: bool = not colony_id.is_empty() and colony_id == nearest.colony_id
 	var quiet := minf(minf(satiety, hydration), minf(nearest.satiety, nearest.hydration)) < 60.0
-	var routine := social_memory.choose(self, nearest, family, quiet)
+	var routine := FamilyGame.select(self, nearest, quiet) if GameState.current_phase == 0 else ""
+	var session: PlaySession
+	if routine.is_empty():
+		session = PlaySession.new()
+		routine = social_memory.choose(self, nearest, family, quiet)
+	else:
+		session = FamilyGame.new()
 	session.configure(self, nearest, maxf(2.4, _body_radius + float(nearest._body_radius) + 1.50), routine)
 	_play_session = session
 	nearest._play_session = session

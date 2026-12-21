@@ -16,6 +16,14 @@ var _closest := INF
 var _stalled := 0.0
 var guest: WeakRef
 var _guided_leg := -1
+var _yawn_leg := -1
+
+# Only one initiator per clearing. Other animals must see the gesture.
+func begin_yawn() -> bool:
+	if not plan.settled or plan.kind != "rest" or _yawn_leg == plan.leg: return false
+	_yawn_leg = plan.leg
+	return true
+
 
 func leader() -> CharacterBody3D:
 	var a: CharacterBody3D = _guide.get_ref() if _guide else null

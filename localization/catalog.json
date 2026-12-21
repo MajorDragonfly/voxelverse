@@ -19036,6 +19036,91 @@
       "key": "HF_LAST",
       "de": "Bei der letzten Herde   ·   {n} von 3",
       "en": "Last herd   ·   {n} of 3"
+    },
+    {
+      "key": "WILD_TEACH",
+      "de": "Zeigt dem Jungtier, wie man scharrt",
+      "en": "Shows the calf how to paw the ground"
+    },
+    {
+      "key": "WILD_ENCOURAGE",
+      "de": "Schaut dem Jungtier zu",
+      "en": "Watches the calf try"
+    },
+    {
+      "key": "WILD_STUDY",
+      "de": "Schaut sich das Scharren ab",
+      "en": "Watches the adult paw the ground"
+    },
+    {
+      "key": "WILD_PRACTICE",
+      "de": "Versucht selbst zu scharren",
+      "en": "Tries pawing the ground"
+    },
+    {
+      "key": "WILD_HOLD",
+      "de": "Behält den Platz",
+      "en": "Holds its ground"
+    },
+    {
+      "key": "WILD_YIELD",
+      "de": "Weicht zur Seite",
+      "en": "Steps aside"
+    },
+    {
+      "key": "WILD_ACCEPT",
+      "de": "Nimmt die Herausforderung an",
+      "en": "Accepts the challenge"
+    },
+    {
+      "key": "WILD_CHALLENGE",
+      "de": "Fordert das Leittier heraus",
+      "en": "Challenges the leader"
+    },
+    {
+      "key": "WILD_SPAR",
+      "de": "Misst spielerisch die Kräfte",
+      "en": "Spars with a herd mate"
+    },
+    {
+      "key": "WILD_YAWN",
+      "de": "Gähnt und streckt sich",
+      "en": "Yawns and stretches"
+    },
+    {
+      "key": "WILD_SHAKE",
+      "de": "Schüttelt sich nach dem Trinken",
+      "en": "Shakes off after drinking"
+    },
+    {
+      "key": "WILD_AUDIENCE",
+      "de": "Beobachtet die beiden",
+      "en": "Watches the pair"
+    },
+    {
+      "key": "WILD_ANSWER",
+      "de": "Stimmt ins Gähnen ein",
+      "en": "Yawns in response"
+    },
+    {
+      "key": "WILD_LEARNED",
+      "de": "Zeigt, was es gelernt hat",
+      "en": "Shows what it learned"
+    },
+    {
+      "key": "WILD_RECOGNIZE",
+      "de": "Scharrt zur Antwort",
+      "en": "Paws the ground in reply"
+    },
+    {
+      "key": "WILD_SPLASH",
+      "de": "Zuckt vor den Spritzern zurück",
+      "en": "Flinches at the spray"
+    },
+    {
+      "key": "WILD_STRETCH",
+      "de": "Streckt sich vor dem Aufbruch",
+      "en": "Stretches before setting off"
     }
   ]
 }

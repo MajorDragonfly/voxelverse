@@ -11420,3 +11420,54 @@ msgstr "Die Herde steuert eine andere Lichtung an und hält dort Wache."
 
 msgid "HF_LAST"
 msgstr "Bei der letzten Herde   ·   {n} von 3"
+
+msgid "WILD_TEACH"
+msgstr "Zeigt dem Jungtier, wie man scharrt"
+
+msgid "WILD_ENCOURAGE"
+msgstr "Schaut dem Jungtier zu"
+
+msgid "WILD_STUDY"
+msgstr "Schaut sich das Scharren ab"
+
+msgid "WILD_PRACTICE"
+msgstr "Versucht selbst zu scharren"
+
+msgid "WILD_HOLD"
+msgstr "Behält den Platz"
+
+msgid "WILD_YIELD"
+msgstr "Weicht zur Seite"
+
+msgid "WILD_ACCEPT"
+msgstr "Nimmt die Herausforderung an"
+
+msgid "WILD_CHALLENGE"
+msgstr "Fordert das Leittier heraus"
+
+msgid "WILD_SPAR"
+msgstr "Misst spielerisch die Kräfte"
+
+msgid "WILD_YAWN"
+msgstr "Gähnt und streckt sich"
+
+msgid "WILD_SHAKE"
+msgstr "Schüttelt sich nach dem Trinken"
+
+msgid "WILD_AUDIENCE"
+msgstr "Beobachtet die beiden"
+
+msgid "WILD_ANSWER"
+msgstr "Stimmt ins Gähnen ein"
+
+msgid "WILD_LEARNED"
+msgstr "Zeigt, was es gelernt hat"
+
+msgid "WILD_RECOGNIZE"
+msgstr "Scharrt zur Antwort"
+
+msgid "WILD_SPLASH"
+msgstr "Zuckt vor den Spritzern zurück"
+
+msgid "WILD_STRETCH"
+msgstr "Streckt sich vor dem Aufbruch"
