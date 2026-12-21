@@ -17298,6 +17298,31 @@
       "en": "Beast"
     },
     {
+      "key": "AW_YOUNG",
+      "de": "Jungtier",
+      "en": "Youngster"
+    },
+    {
+      "key": "HERD_LEAD",
+      "de": "Führt die Herde zur Weide",
+      "en": "Leading the herd to pasture"
+    },
+    {
+      "key": "HERD_GRAZE",
+      "de": "Grast mit der Herde",
+      "en": "Grazing with the herd"
+    },
+    {
+      "key": "HERD_PEEK",
+      "de": "Schnuppert neugierig",
+      "en": "Sniffing the air"
+    },
+    {
+      "key": "HERD_STALK",
+      "de": "Schleicht sich an",
+      "en": "Stalking prey"
+    },
+    {
       "key": "AW_ALPHA",
       "de": "Alpha",
       "en": "Alpha"

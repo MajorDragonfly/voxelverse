@@ -10377,6 +10377,21 @@ msgstr "Beasts stay wild. Keep your distance."
 msgid "AW_BEAST"
 msgstr "Beast"
 
+msgid "AW_YOUNG"
+msgstr "Youngster"
+
+msgid "HERD_LEAD"
+msgstr "Leading the herd to pasture"
+
+msgid "HERD_GRAZE"
+msgstr "Grazing with the herd"
+
+msgid "HERD_PEEK"
+msgstr "Sniffing the air"
+
+msgid "HERD_STALK"
+msgstr "Stalking prey"
+
 msgid "AW_ALPHA"
 msgstr "Alpha"
 

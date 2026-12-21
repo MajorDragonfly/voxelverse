@@ -12,6 +12,7 @@ const Blueprint = preload("res://creatures/editor/creature_blueprint.gd")
 const PartLibrary = preload("res://creatures/editor/creature_part_library.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const RANKS := {
+	"young": {"size_factor": 0.39, "health": 1.0, "power": 1.0},
 	"alpha": {"size_factor": 1.14, "health": 2.0, "power": 1.35},
 	"beast": {"size_factor": 3.35, "health": 6.0, "power": 2.2}
 }
