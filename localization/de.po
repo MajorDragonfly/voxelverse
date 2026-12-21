@@ -11105,3 +11105,27 @@ msgstr "Du hörst das erste Lied der Jungen. Die Wanderung endet, und du kannst 
 
 msgid "WP_AFTER_11_1"
 msgstr "Neue Spuren kreuzen eure. Die Wanderung ist geschafft. Wohin du jetzt gehst, entscheidest du."
+
+msgid "HERD_NEST_FAMILY"
+msgstr "Nestfamilie"
+
+msgid "ROUTE_HERD"
+msgstr "Wanderherde"
+
+msgid "ROUTE_FOOD"
+msgstr "Zieht zur Futterstelle"
+
+msgid "ROUTE_WATER"
+msgstr "Zieht zur Tränke"
+
+msgid "ROUTE_REST"
+msgstr "Zieht zum Ruheplatz"
+
+msgid "ROUTE_NAP"
+msgstr "Döst bei der Herde"
+
+msgid "ROUTE_SENTRY"
+msgstr "Hält am Ruheplatz Wache"
+
+msgid "ROUTE_TRAIL"
+msgstr "Wandert mit der Herde"

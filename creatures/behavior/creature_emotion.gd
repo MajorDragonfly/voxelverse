@@ -106,7 +106,7 @@ func advance(delta: float, context: Dictionary) -> Dictionary:
 	elif danger: state = "afraid"
 	elif _remaining > 0.0: state = _reaction
 	elif intent in ["eat", "drink"]: state = "feeding"
-	elif intent == "play_play" and context.get("vigil") in ["guard", "nap"]: state = context.vigil
+	elif intent in ["play_play", "rest"] and context.get("vigil") in ["guard", "nap"]: state = context.vigil
 	elif intent == "play_play": state = "playful"
 	elif intent == "play_greet": state = "affectionate"
 	elif intent == "play_rest": state = "content"

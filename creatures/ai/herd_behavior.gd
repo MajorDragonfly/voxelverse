@@ -35,6 +35,7 @@ func decide(a: CharacterBody3D) -> void:
 		leg_left = 0.0
 		_warn(a)
 		return
+	if a.route != null and a._intent != "watch": return
 	if a.walk != null or a._recovering or a._returning or a._memory > 0.0 or a._threat_timer > 0.0 \
 		or a._play_session != null or a._meal_rest > 0 or a._water_rest > 0 or a._cooldown > 0 \
 		or a._needs.get("seeking",false) or a._drinking.get("seeking",false): return

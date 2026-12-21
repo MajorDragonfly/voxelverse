@@ -68,12 +68,12 @@ static func valid_source(actor: CharacterBody3D, provider: Node, source: Diction
 	var floor: Dictionary = dry_floor(actor, provider, source["bank"])
 	return not floor.is_empty() and floor["position"].distance_to(source["bank"]) < 0.15 and loaded_water(actor, source["water"])
 
-static func find_batch(actor: CharacterBody3D, provider: Node, origin: Vector3, start: int, avoided: Dictionary) -> Dictionary:
+static func find_batch(actor: CharacterBody3D, provider: Node, origin: Vector3, start: int, avoided: Dictionary, wide: bool = false) -> Dictionary:
 	var frame: Basis = Space.frame(actor, origin)
 	var up: Vector3 = frame.y
 	for index in range(start, mini(start + BATCH, SAMPLES)):
 		var angle: float = float(index % 16) * TAU / 16.0
-		var radius: float = 2.0 + float(index / 16) * 3.0
+		var radius: float = 2.0 + float(index / 16) * (10.0 if wide else 3.0)
 		var probe: Vector3 = origin + frame * Vector3(cos(angle), 0, sin(angle)) * radius
 		var water_data: Dictionary = freshwater(provider, probe)
 		if water_data.is_empty():
@@ -95,13 +95,17 @@ static func find_batch(actor: CharacterBody3D, provider: Node, origin: Vector3, 
 			if ground.is_empty():
 				continue
 			var bank: Vector3 = ground["position"]
-			if (bank - water).dot(up) > 1.15 or bank.distance_to(actor.global_position) > 16.0:
+			if (bank - water).dot(up) > 1.15 or bank.distance_to(actor.global_position) > (46.0 if wide else 16.0):
 				continue
 			if not visible(actor, actor.global_position + up * 0.65, bank + up * 0.65) or not visible(actor, bank + up * 0.65, water + up * 0.12):
 				continue
 			var query := PhysicsShapeQueryParameters3D.new()
-			query.shape = actor.get_node("CollisionShape3D").shape
-			query.transform = Transform3D(actor.global_basis, bank + up * 0.64)
+			# Use the live collider. A fixed center of 0.64 m placed the lower
+			# half of adult leaders inside the ground at every shoreline.
+			var collider := actor.get_node("CollisionShape3D") as CollisionShape3D
+			query.shape = collider.shape
+			var clearance := maxf(0.08, collider.shape.radius * 0.16) if collider.shape is CapsuleShape3D else 0.08
+			query.transform = Transform3D(actor.global_basis, bank + up * (collider.position.y + clearance))
 			query.collision_mask = 1
 			query.exclude = [actor.get_rid()]
 			if not actor.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():

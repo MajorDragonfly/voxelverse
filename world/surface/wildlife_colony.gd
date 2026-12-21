@@ -16,10 +16,16 @@ static func nest_site(cell: Dictionary, world_seed: int) -> bool:
 	return (x & 1) + 2 * (y & 1) != clearing
 
 
+# The low bits already decide the diet. Pick a lifestyle with independent
+# bits, once per new species. Legacy nests keep their original group record.
+static func migratory(species_seed: int, role: String) -> bool:
+	return role == "grazer" and posmod(species_seed >> 4, 5) < 2
+
 static func ensure(host: Node, region: Dictionary, original: Dictionary) -> void:
 	if region.has("colony") or original.is_empty() or original.has("catalog_species_id"): return
 	var anchor: Dictionary = original.get("home", original.location).duplicate(true)
-	var colony_id: String = Ids.scoped("group", host.descriptor.id, region.key + ":nest")
+	var mobile := original.has("herd_route")
+	var colony_id: String = Ids.scoped("group", host.descriptor.id, region.key + (":herd" if mobile else ":nest"))
 	var members: Array = [original.id]
 	var count: int = 3 + posmod(int(original.individual_seed), 2)
 	for index in range(1, count):
@@ -53,11 +59,14 @@ static func ensure(host: Node, region: Dictionary, original: Dictionary) -> void
 		"name": str(design.get("species", {}).get("display_name", design.get("name", ""))),
 		"seed": int(original.species_seed), "role": original.role}
 
+	if mobile: region.colony["wandering"] = true
+
 static func problem(value: Variant, body: Dictionary) -> String:
 	if not value is Dictionary or value.get("schema") != 1: return "Ungültige Nestversion."
 	if not value.get("id") is String or value.id.is_empty() or not value.get("species_id") is String or value.species_id.is_empty(): return "Ungültige Nestidentität."
 	if not preload("res://world/home_group/home_group_state.gd").place_valid(value.get("anchor"), preload("res://world/space/cube_sphere.gd").MODE, body.id) or value.anchor.radius != body.radius: return "Ungültiger Neststandort."
 	if not value.get("members") is Array or value.members.is_empty() or value.members.size() > MAX_MEMBERS: return "Ungültige Nestbewohner."
+	if value.has("wandering") and (not value.wandering is bool or value.get("role") != "grazer"): return "Ungültige Wanderherde."
 	var seen: Dictionary = {}
 	for id: Variant in value.members:
 		if not id is String or id.is_empty() or seen.has(id): return "Doppelte Nestbewohner."
