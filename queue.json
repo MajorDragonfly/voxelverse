@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 727,
+  "revision": 728,
   "paused": false,
-  "intake_since_utc": "2026-12-20T18:57:11.637Z",
+  "intake_since_utc": "2026-12-21T13:12:28.592Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 351,
       "checkpoint": "CREATURE-WILDSIGNAL · PR #351 ist offen auf 3e201459cd657c1806193ef48be9367f52b6cfb2. Weitruf-Korrektur für Review 4994579791 mit Gegenprobe bestanden, Thread erledigt. Godot 4.6.3 unter Linux, sieben gezielte Tests bestanden. 872 Stationslösungen, Kampagnenrunde mit Nah- und Weitruf, Heimflug, Speichern und Kükenrettung. Deutsch und Englisch mit HUD bei 1280×720 und 1920×1080 aus der Windows-PCK geprüft. Export, Entpacken, Wildpfade über --main-pack und beide Release-Prüfungen --input-smoke und --sphere-creature-smoke mit derselben PCK unter Linux bestanden. Native Windows- und Ziel-PC-Abnahme bleiben offen. Project dashboard success, Environment render validation queued, Godot validation queued, Desktop export validation in_progress.",
       "blocker": null,
-      "updated_at": "2026-12-20T19:32:01.465Z",
+      "updated_at": "2026-12-21T13:13:04.494Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2239,7 +2239,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "PR #351 am erwarteten Head prüfen. Die vier Pflichtprüfungen, aktuellen main-Stand und ungelöste Review-Threads kontrollieren. Bei Erfolg mit festem Head zusammenführen und Ergebnis verifizieren. Auto-Merge im Repo deaktiviert. Danach M6-D4-RIDING-01 gemäß wildsignal.resume_after fortsetzen.",
+      "next_step": "PR #351 ist grün. Integration prüfen und abschließen, anschließend CREATURE-HERDLIFE für die reguläre Kugelwelt gemäß Auftrag umsetzen.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -10516,6 +10516,26 @@
         "zip_sha256": "ac2d87f4fbbae05a35d3c5b7c92f02596ee5717d66aee28a67f277a3b3913f60",
         "previous_merge": "490434e7a3d362ee7ff77bd369338d721498c59f",
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/351"
+      },
+      "herdlife": {
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7913144615",
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · Fortsetzung der Kreaturenphase nach den Lichtseglern · CREATURE-HERDLIFE\nLars hat den vorgeschlagenen nächsten Schwerpunkt bestätigt. Die Tierwelt soll lebendiger wirken. Herden ziehen gemeinsam, Raubtiere reagieren nachvollziehbar, neugierige Jungtiere orientieren sich an Erwachsenen. Bewegung und Körpersprache sollen das Verhalten erkennbar machen.\n\nZuerst #351 gemäß den Integrationsregeln abschließen. Dann die Begegnung in der regulären Kugelkampagne umsetzen und an tatsächlichen Tieren mit und ohne Gefahr prüfen. Bestehende Interaktionen und Spielstände bewahren. Spielbare Windows-Version und Ingame-Aufnahme bereitstellen. Die vorgemerkte Übergabe M6-D4-RIDING-01 bleibt erhalten.",
+        "stage": "CREATURE-HERDLIFE",
+        "resume_after": {
+          "handoff": {
+            "at": "2026-12-19T16:30:00.000Z",
+            "task_id": "USER-0007",
+            "status": "in_progress",
+            "stage": "M6-D4-RIDING-01",
+            "next_step": "Isolierten Kern für Bewohner + eigenes gezähmtes Reittier, gespeicherte Punktreise und sichere Absteigen-/Abbruchregeln fertigstellen; fokussiert prüfen, dann auf aktuellem main veröffentlichen.",
+            "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
+            "active_pr": null,
+            "branch": null,
+            "head_sha": null
+          },
+          "stage_goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
+          "checkpoint": "M6-D1-LIVESTOCK-RECOVERY ist über PR #350 / beaa4b3 nach vier grünen Pflichtgates als 490434e auf main integriert und main exakt verifiziert. Spielerisch kann eine durch Verlust geleerte Tierrolle nach 300 Simulationssekunden deterministisch neu besiedelt werden; Save/Fresh-Process, Identität, Besitz und alter Tombstone sind geprüft. Nächste ausführbare Lücke: M6-D4-RIDING-01; isolierter Kernentwurf läuft, noch kein veröffentlichter oder abgenommener Head."
+        }
       }
     }
   ],
@@ -10569,9 +10589,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-20261221-5830474c-herdlife",
     "last_handoff_at": "2026-12-20T19:32:01.465Z",
-    "updated_at": "2026-12-20T19:32:01.465Z",
+    "updated_at": "2026-12-21T13:13:04.494Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10581,18 +10601,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-20T19:32:01.465Z",
+      "at": "2026-12-21T13:13:04.494Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "CREATURE-WILDSIGNAL",
-      "next_step": "PR #351 am erwarteten Head prüfen. Die vier Pflichtprüfungen, aktuellen main-Stand und ungelöste Review-Threads kontrollieren. Bei Erfolg mit festem Head zusammenführen und Ergebnis verifizieren. Auto-Merge im Repo deaktiviert. Danach M6-D4-RIDING-01 gemäß wildsignal.resume_after fortsetzen.",
+      "next_step": "PR #351 ist grün. Integration prüfen und abschließen, anschließend CREATURE-HERDLIFE für die reguläre Kugelwelt gemäß Auftrag umsetzen.",
       "main": "490434e7a3d362ee7ff77bd369338d721498c59f",
       "active_pr": 351,
       "branch": "agent/creature-wildsignal-20261220",
       "head_sha": "3e201459cd657c1806193ef48be9367f52b6cfb2"
     }
   },
-  "updated_at": "2026-12-20T19:32:01.465Z",
+  "updated_at": "2026-12-21T13:13:04.494Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
