@@ -18,6 +18,11 @@ static func apply(a: Node3D, pose: Dictionary) -> void:
 			elif a.herd.protecting():
 				_display(pose, a.herd.brace(a) * smoothstep(0.0, 0.08, u))
 		return
+	if a.herd.nuzzle_left > 0.0:
+		var parent: CharacterBody3D = a.herd.reunion_partner(a)
+		if parent != null and a.ai_state == "rest":
+			_reunion(a,parent,pose)
+			return
 	var session: Play = a._play_session
 	if session == null or not session.active() or session.is_guest(a) or a._intent not in a.PLAY_INTENTS: return
 	var other: Node3D = session.partner(a)
@@ -111,3 +116,22 @@ static func _display(pose: Dictionary, amount: float) -> void:
 	pose.arm_pitch -= 0.46 * amount
 	pose.mouth_open = maxf(pose.mouth_open, 0.90 * amount)
 	pose.eye_open *= 1.0 - 0.30 * amount
+
+
+static func _reunion(a: CharacterBody3D, peer: CharacterBody3D, pose: Dictionary) -> void:
+	var age: float = a.herd.REUNION - a.herd.nuzzle_left
+	var young: bool = a.wild_rank == "young"
+	var offset := peer.global_position - a.global_position
+	var facing := minf(-a._visual_root.global_basis.z.dot(offset.normalized()),peer._visual_root.global_basis.z.dot(offset.normalized()))
+	var weight := smoothstep(0.32,0.93,age) * smoothstep(0.0,0.64,a.herd.nuzzle_left) * smoothstep(0.52,0.94,facing)
+	var bow := sin(age*5.2)*weight
+	pose.head_roll += weight*(0.15 if young else -0.14)
+	pose.eye_open *= 1.0-weight*0.49
+	pose.tail_yaw += bow*(0.45 if young else 0.21)
+	pose.ear += bow*0.17
+	var own: Vector3 = a._preview.resting_muzzle()
+	var other: Vector3 = peer._preview.resting_muzzle()
+	if not own.is_finite() or not other.is_finite(): return
+	var target: Vector3 = a._visual_root.global_basis.inverse() * (offset + peer._visual_root.global_basis*other)
+	pose["meet"] = weight
+	pose["meet_point"] = own + ((target-own)*0.5).limit_length(0.52) + Vector3.UP*bow*0.038

@@ -14,6 +14,48 @@ var _avoid: Variant
 var _retry := 0.0
 var _closest := INF
 var _stalled := 0.0
+var guest: WeakRef
+var _guided_leg := -1
+
+func leader() -> CharacterBody3D:
+	var a: CharacterBody3D = _guide.get_ref() if _guide else null
+	return a if _available(a) else _elect()
+
+func members() -> Array[CharacterBody3D]:
+	var active: Array[CharacterBody3D] = []
+	for ref in _members:
+		var a: CharacterBody3D = ref.get_ref()
+		if _available(a) and a.route == self: active.append(a)
+	return active
+
+func visitor() -> RefCounted:
+	return guest.get_ref() if guest else null
+
+func end_visit(sender: RefCounted) -> void:
+	if visitor() != sender: return
+	guest = null
+	_guided_leg = -1
+
+# A recommendation is an ordinary, expiring family destination. Only a
+# real member can settle it. Hunger, thirst, obstructions and danger can
+# pre-empt it, and an unloaded guest leaves no special AI instructions.
+func recommend(sender: RefCounted, kind: String, point: Vector3, sip: Vector3) -> bool:
+	var a := leader()
+	if a == null or sender == null or visitor() != sender or not a.can_join_walk(): return false
+	if kind not in ["rest","food","water"] or not point.is_finite(): return false
+	if kind == "water" and not sip.is_finite(): return false
+	if a.global_position.distance_to(point) > REACH or not Space.ground_ready(a,point): return false
+	if plan.kind in ["water","food"] and kind != plan.kind: return false
+	plan.erase("water")
+	_target_stop(a,kind,point)
+	if kind == "water": plan["water"] = Space.encode(a,sip)
+	_guided_leg = plan.leg
+	_review = 0.0
+	return true
+
+func guided() -> bool:
+	return visitor() != null and int(plan.leg) == _guided_leg
+
 
 static func initial() -> Dictionary:
 	return {"schema":1, "leg":0, "kind":"", "left":0.0, "settled":false}
@@ -202,6 +244,8 @@ func decide(a: CharacterBody3D) -> void:
 	if a._recovering or a._returning or a._play_session != null or a._intent == "watch": return
 	# The safe return point is the travelling group, never its birth cell.
 	if lead._memory <= 0.0: a._anchor = lead.global_position
+	var companion := visitor()
+	if companion != null and companion.steer(a, lead): return
 	if a == lead: _plan(a)
 	if plan.kind.is_empty(): return
 	var target := Space.resolve(a, plan.target)
@@ -209,8 +253,9 @@ func decide(a: CharacterBody3D) -> void:
 	# Activate the normal eat/drink code only in its own search radius.
 	# Nothing at a waypoint alone gives food or hydration.
 	if gap < 12.0 and a._meal_rest <= 0.0 and a._water_rest <= 0.0:
-		if plan.kind == "food" and a.satiety < 56.0 and not a._needs.is_empty(): a._needs.seeking = true
-		if plan.kind == "water" and a.hydration < 56.0 and not a._drinking.is_empty(): a._drinking.seeking = true
+		var threshold := 79.0 if guided() and gap < 5.0 else 56.0
+		if plan.kind == "food" and a.satiety < threshold and not a._needs.is_empty(): a._needs.seeking = true
+		if plan.kind == "water" and a.hydration < threshold and not a._drinking.is_empty(): a._drinking.seeking = true
 	if a._intent not in IDLE or a._meal_rest > 0.0 or a._water_rest > 0.0 or a._formation == "wait": return
 	if plan.settled and gap < (2.5 if a == lead else 5.0):
 		a._intent = "rest"

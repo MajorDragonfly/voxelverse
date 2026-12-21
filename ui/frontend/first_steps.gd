@@ -94,6 +94,13 @@ func _process(delta: float) -> void:
 		_observe_timer = 0.5
 		_observe_world()
 	var phase: int = int(get_node("/root/GameState").current_phase)
+	# Keep observing tutorial progress. Only yield the card while the
+	# player has deliberately opened a competing guide on a narrow screen.
+	if phase == 0 and Layout.screen_size(self).x < 1000.0:
+		var prompt := _player.get_node_or_null("HUD/BehaviorActions")
+		if prompt != null and prompt.has_method("compact_tracking") and prompt.compact_tracking():
+			hide()
+			return
 	if expedition:
 		var view: Dictionary = _expedition.card
 		visible = not view.is_empty() and not bool(_player.get("inspection_mode_enabled"))

@@ -20,8 +20,24 @@ var stalk_left := 0.0
 var _hunt_id := 0
 var _last_nose := Vector3.ZERO
 var _sniffed := false
+const REUNION := 2.45
+var nuzzle_left := 0.0
+var _kin_face: WeakRef
+
+func reunion(other: CharacterBody3D) -> void:
+	nuzzle_left = REUNION
+	_kin_face = weakref(other)
+
+func reunion_partner(a: CharacterBody3D) -> CharacterBody3D:
+	if nuzzle_left <= 0.0 or _kin_face == null: return null
+	var other: CharacterBody3D = _kin_face.get_ref()
+	if not _kin(a,other) or a._play_session != null or other._play_session != null: return null
+	if a._intent not in FREE or other._intent not in FREE or a._threat_timer > 0.0 or other._threat_timer > 0.0: return null
+	if other.global_position.distance_squared_to(a.global_position) > 4.1*4.1: return null
+	return other
 
 func advance(dt: float) -> void:
+	nuzzle_left = maxf(0.0,nuzzle_left-dt)
 	cover_left = maxf(0.0, cover_left - dt)
 	if cover_left <= 0.0: _ward = null
 	alarm_left = maxf(0.0,alarm_left-dt)
@@ -41,6 +57,13 @@ func decide(a: CharacterBody3D) -> void:
 		graze_left = 0.0
 		leg_left = 0.0
 		_warn(a)
+		return
+	var relative := reunion_partner(a)
+	if relative != null and a.walk == null and a._meal_rest <= 0.0 and a._water_rest <= 0.0:
+		a._goal = relative.global_position
+		a._rally_look = relative.global_position - a.global_position
+		a._intent = "herd" if a._rally_look.length() > 2.38 and nuzzle_left > 1.15 else "rest"
+		a._formation = "beside"
 		return
 	if a.route != null and a._intent != "watch": return
 	if a.walk != null or a._recovering or a._returning or a._memory > 0.0 or a._threat_timer > 0.0 \

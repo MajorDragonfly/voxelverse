@@ -18551,6 +18551,491 @@
       "key": "ROUTE_TRAIL",
       "de": "Wandert mit der Herde",
       "en": "Travelling with the herd"
+    },
+    {
+      "key": "HF_TITLE",
+      "de": "Wilde Fährten",
+      "en": "Wild tracks"
+    },
+    {
+      "key": "HF_BOOK",
+      "de": "Feldbuch der Wanderherden",
+      "en": "Herd field guide"
+    },
+    {
+      "key": "HF_HOW",
+      "de": "Mit Shift + V beginnst und beendest du die Suche. Folge den hellen Hufen. Bleib 7 bis 16 m vom Leittier entfernt stehen und antworte mit Shift + B. Dieselbe Taste gibt unterwegs das angezeigte Signal. Halte Strg für Herdentempo und nahe Versorgungsplätze. Deine Einträge bleiben erhalten, die Begleitung endet beim Laden.",
+      "en": "Press Shift + V to start or stop tracking. Follow the bright hoofprints. Stand still 7 to 16 m from the leader and answer with Shift + B. Use the same keys for the signal shown on the trail. Hold Ctrl to match pace and locate nearby stops. Your notes survive loading, but the herd goes on without you."
+    },
+    {
+      "key": "HF_RANK_1",
+      "de": "Spuren bleiben 50 % länger sichtbar",
+      "en": "Tracks last 50% longer"
+    },
+    {
+      "key": "HF_RANK_2",
+      "de": "Auf Wanderschaft erholst du dich 15 % schneller",
+      "en": "Recover stamina 15% faster with a herd"
+    },
+    {
+      "key": "HF_RANK_3",
+      "de": "Du kannst bis zu 30 m weit vorangehen",
+      "en": "Scout up to 30 m ahead"
+    },
+    {
+      "key": "HF_NOTE_trail",
+      "de": "Spuren lesen",
+      "en": "Read the trail"
+    },
+    {
+      "key": "HF_NOTE_pace",
+      "de": "Gleicher Schritt",
+      "en": "Side by side"
+    },
+    {
+      "key": "HF_NOTE_lead",
+      "de": "Wegbereiter",
+      "en": "Pathfinder"
+    },
+    {
+      "key": "HF_NOTE_rest",
+      "de": "Die Wache übernehmen",
+      "en": "Keep watch"
+    },
+    {
+      "key": "HF_NOTE_food",
+      "de": "Geteilte Weide",
+      "en": "Shared grazing"
+    },
+    {
+      "key": "HF_NOTE_water",
+      "de": "Am Wasser",
+      "en": "At the water"
+    },
+    {
+      "key": "HF_NOTE_young",
+      "de": "Erster Ausflug",
+      "en": "First outing"
+    },
+    {
+      "key": "HF_NOTE_guard",
+      "de": "Schutzruf",
+      "en": "Warning cry"
+    },
+    {
+      "key": "HF_DO_trail",
+      "de": "Folge einer frischen Spur mindestens drei Meter in Laufrichtung. Kleine Hufe stammen von Jungtieren, rote Pfoten von Jägern.",
+      "en": "Follow fresh tracks for three metres in the direction of travel. Small hooves belong to calves. Red paws mean hunters."
+    },
+    {
+      "key": "HF_DO_pace",
+      "de": "Lauf neun Meter mit dem Leittier. Es zählt nur der Weg, den ihr zusammen in dieselbe Richtung zurücklegt.",
+      "en": "Move nine metres with the leader. Only the ground you cover together in the same direction counts."
+    },
+    {
+      "key": "HF_DO_lead",
+      "de": "Geh 7 bis 23 m voraus. Gib mit Shift + B ein Zeichen auf freiem Boden, am Beerenstrauch oder am Süßwasser. Warte, bis die Herde ankommt.",
+      "en": "Go 7 to 23 m ahead. Press Shift + B on open ground, by a berry bush or on a freshwater bank. Wait for the herd to arrive."
+    },
+    {
+      "key": "HF_DO_rest",
+      "de": "Halte bei der Rast gut drei Sekunden still. Bleib vier bis zwölf Meter vom wachenden Leittier entfernt.",
+      "en": "At a rest stop, stand watch for just over three seconds, four to twelve metres from the sentry."
+    },
+    {
+      "key": "HF_DO_food",
+      "de": "Bleib in Sichtweite, wenn ein hungriges Tier Beeren frisst. Nur ein echter Bissen zählt.",
+      "en": "Stay within sight of a hungry grazer eating berries. Only an actual bite counts."
+    },
+    {
+      "key": "HF_DO_water",
+      "de": "Beobachte einen Schluck am See oder Fluss aus höchstens zwölf Metern Entfernung.",
+      "en": "Watch an animal take a sip at a lake or river from within twelve metres."
+    },
+    {
+      "key": "HF_DO_young",
+      "de": "Geh nah an ein Jungtier und locke es mit Shift + B. Führ es sieben Meter hinaus und zum Leittier zurück. Lass es aufholen.",
+      "en": "Stand near a calf and call with Shift + B. Lead it seven metres away, then back to the leader. Let it catch up."
+    },
+    {
+      "key": "HF_DO_guard",
+      "de": "Nähere dich einem Jäger, der die Herde bedroht. Vertreibe ihn mit Shift + B. Der Warnruf braucht 22 Ausdauer und 16 Sekunden Erholung.",
+      "en": "Get close to a hunter threatening the group. Drive it back with Shift + B. The cry costs 22 stamina and takes 16 seconds to recharge."
+    },
+    {
+      "key": "HF_OPEN",
+      "de": "Shift + V   Herde aufspüren",
+      "en": "Shift + V   Track a herd"
+    },
+    {
+      "key": "HF_START",
+      "de": "Lausche dem Ruf und achte auf helle Hufspuren.",
+      "en": "Listen for a call and look for pale hoofprints."
+    },
+    {
+      "key": "HF_EXIT",
+      "de": "Shift + V   Ende",
+      "en": "Shift + V   End"
+    },
+    {
+      "key": "HF_LEAVE",
+      "de": "Du lässt die Herde weiterziehen.",
+      "en": "You let the herd move on."
+    },
+    {
+      "key": "HF_BUSY",
+      "de": "Beende zuerst deinen Streifzug.",
+      "en": "Finish your outing first."
+    },
+    {
+      "key": "HF_NEW",
+      "de": "Neu im Feldbuch",
+      "en": "New field note"
+    },
+    {
+      "key": "HF_TRACE",
+      "de": "Auf der Fährte",
+      "en": "On the trail"
+    },
+    {
+      "key": "HF_FIND_LEAD",
+      "de": "Halte nach dem Leittier Ausschau",
+      "en": "Look for the herd leader"
+    },
+    {
+      "key": "HF_PRINTS",
+      "de": "Folge den Hufen in Pfeilrichtung",
+      "en": "Follow the hoofprints ahead"
+    },
+    {
+      "key": "HF_HURRY",
+      "de": "Fluchtspur · Achte auf Jäger",
+      "en": "Flight tracks · Watch for hunters"
+    },
+    {
+      "key": "HF_REPLY",
+      "de": "Dort hat ein Tier geantwortet",
+      "en": "A call came from that direction"
+    },
+    {
+      "key": "HF_SEARCH",
+      "de": "Erkunde die Umgebung",
+      "en": "Explore the surrounding area"
+    },
+    {
+      "key": "HF_LISTEN",
+      "de": "Lausche auf eine Antwort",
+      "en": "Listen for a reply"
+    },
+    {
+      "key": "HF_WAIT",
+      "de": "Erster Kontakt",
+      "en": "First contact"
+    },
+    {
+      "key": "HF_CLOSE",
+      "de": "Geh zurück auf 7 bis 16 m",
+      "en": "Back away to 7 to 16 m"
+    },
+    {
+      "key": "HF_CALM",
+      "de": "Halte Abstand, bis es ruhig wird",
+      "en": "Wait at a safe distance"
+    },
+    {
+      "key": "HF_RETURN",
+      "de": "Schließ wieder zum Leittier auf",
+      "en": "Catch up with the leader"
+    },
+    {
+      "key": "HF_HOSTILE",
+      "de": "Diese Herde hält Abstand",
+      "en": "This herd keeps its distance"
+    },
+    {
+      "key": "HF_STILL",
+      "de": "Bleib ruhig stehen",
+      "en": "Stand still for a moment"
+    },
+    {
+      "key": "HF_ASK",
+      "de": "Shift + B   Leise antworten",
+      "en": "Shift + B   Answer softly"
+    },
+    {
+      "key": "HF_AGREED",
+      "de": "Willkommen · Halte Strg für Herdentempo und Plätze.",
+      "en": "Welcome · Hold Ctrl to keep pace and find stops."
+    },
+    {
+      "key": "HF_LOST",
+      "de": "Die Fährte verliert sich. Starte die Suche erneut.",
+      "en": "The trail has gone cold. Start tracking again."
+    },
+    {
+      "key": "HF_ALARM",
+      "de": "Gefahr für die Herde",
+      "en": "Herd in danger"
+    },
+    {
+      "key": "HF_WARN",
+      "de": "Shift + B   Jäger vertreiben",
+      "en": "Shift + B   Repel the hunter"
+    },
+    {
+      "key": "HF_WIND",
+      "de": "Hol Luft und halte Abstand",
+      "en": "Catch your breath and stay back"
+    },
+    {
+      "key": "HF_TRAVEL",
+      "de": "Mit der Herde",
+      "en": "With the herd"
+    },
+    {
+      "key": "HF_TO_REST",
+      "de": "Zum Rastplatz",
+      "en": "To the clearing"
+    },
+    {
+      "key": "HF_TO_FOOD",
+      "de": "Zur Futterstelle",
+      "en": "To the food source"
+    },
+    {
+      "key": "HF_TO_WATER",
+      "de": "Zur Trinkstelle",
+      "en": "To the watering hole"
+    },
+    {
+      "key": "HF_ARRIVE",
+      "de": "Warte am markierten Platz",
+      "en": "Wait near the marked spot"
+    },
+    {
+      "key": "HF_DAWN",
+      "de": "Wache halten",
+      "en": "Keeping watch"
+    },
+    {
+      "key": "HF_WATCH",
+      "de": "Steh ruhig 5 bis 12 m entfernt",
+      "en": "Stand still 5 to 12 m away"
+    },
+    {
+      "key": "HF_CALF",
+      "de": "Mit dem Jungtier",
+      "en": "With the calf"
+    },
+    {
+      "key": "HF_SCOUT",
+      "de": "Shift + B   Jungtier mitnehmen",
+      "en": "Shift + B   Invite the calf"
+    },
+    {
+      "key": "HF_AHEAD",
+      "de": "Geh 7 m vor oder such das Junge",
+      "en": "Go 7 m ahead or find the calf"
+    },
+    {
+      "key": "HF_SHOW",
+      "de": "Shift + B   Halt vorschlagen",
+      "en": "Shift + B   Suggest a stop"
+    },
+    {
+      "key": "HF_MOVE",
+      "de": "Mitlaufen · Shift + B für Halt",
+      "en": "Keep pace · Shift + B for a stop"
+    },
+    {
+      "key": "HF_NO_GROUND",
+      "de": "Wähle flachen, freien Boden weiter vorn.",
+      "en": "Choose level, open ground farther ahead."
+    },
+    {
+      "key": "HF_NEEDS",
+      "de": "Die Herde hat gerade andere Bedürfnisse.",
+      "en": "The herd has more pressing needs."
+    },
+    {
+      "key": "HF_OUT",
+      "de": "Führ das Junge 7 m hinaus",
+      "en": "Lead the calf 7 m out"
+    },
+    {
+      "key": "HF_KID_BACK",
+      "de": "Das Jungtier kehrt zur Herde zurück.",
+      "en": "The calf heads back to the herd."
+    },
+    {
+      "key": "HF_SLOW",
+      "de": "Warte auf das Jungtier",
+      "en": "Wait for the calf"
+    },
+    {
+      "key": "HF_HOME",
+      "de": "Zurück zum Leittier",
+      "en": "Return to the herd leader"
+    },
+    {
+      "key": "HF_CTRL",
+      "de": "Strg   Orte",
+      "en": "Ctrl   Sites"
+    },
+    {
+      "key": "HF_WALK",
+      "de": "Geh zum Zeichen am Boden",
+      "en": "Go to the marker on the ground"
+    },
+    {
+      "key": "HF_FAMILIAR",
+      "de": "Vertraute Herde",
+      "en": "Familiar herd"
+    },
+    {
+      "key": "HF_UNLOCK",
+      "de": "Die Herde kennt dich · Strg + C für Hilfe",
+      "en": "They know you · Ctrl + C to ask for help"
+    },
+    {
+      "key": "HF_AGAIN",
+      "de": "Die Herde erkennt dich wieder. Strg + C für Hilfe.",
+      "en": "The herd remembers you. Ctrl + C to ask for help."
+    },
+    {
+      "key": "HF_BOND",
+      "de": "Vertrautheit {n}/3",
+      "en": "Bond {n}/3"
+    },
+    {
+      "key": "HF_LOCKED",
+      "de": "Erlebe drei verschiedene Dinge mit dieser Herde.",
+      "en": "Share three different experiences with this herd."
+    },
+    {
+      "key": "HF_ASK_GUIDE",
+      "de": "Strg + C   Lass dich führen",
+      "en": "Ctrl + C   Ask for a guide"
+    },
+    {
+      "key": "HF_FOLLOW",
+      "de": "Folge dem Leittier bis zum Ziel",
+      "en": "Follow the leader to the stop"
+    },
+    {
+      "key": "HF_SEEK_BANK",
+      "de": "Das Leittier sucht ein sicheres Ufer",
+      "en": "The leader is looking for a safe bank"
+    },
+    {
+      "key": "HF_FOUND_water",
+      "de": "Das Leittier hat dich zum Wasser geführt.",
+      "en": "The leader has brought you to water."
+    },
+    {
+      "key": "HF_FOUND_rest",
+      "de": "Die Herde zeigt dir eine Lichtung zum Ausruhen.",
+      "en": "The herd has found you a clearing to rest in."
+    },
+    {
+      "key": "HF_FOUND_food",
+      "de": "Hier wachsen noch Beeren. Greif zu!",
+      "en": "There are berries here. Help yourself!"
+    },
+    {
+      "key": "HF_EMPTY_water",
+      "de": "Die Herde findet kein sicheres Ufer in der Nähe.",
+      "en": "The herd cannot find a safe bank nearby."
+    },
+    {
+      "key": "HF_EMPTY_rest",
+      "de": "Keine freie Lichtung in Rufweite.",
+      "en": "No free clearing within earshot."
+    },
+    {
+      "key": "HF_EMPTY_food",
+      "de": "Hier kennt die Herde keine reifen Beeren.",
+      "en": "The herd knows of no ripe berries here."
+    },
+    {
+      "key": "HF_INTERRUPT",
+      "de": "Die Herde hat ihren Weg geändert.",
+      "en": "The herd has changed course."
+    },
+    {
+      "key": "HF_GUIDE",
+      "de": "Hilfe der Herden",
+      "en": "Herd guides"
+    },
+    {
+      "key": "HF_REGISTER",
+      "de": "Meine Einträge",
+      "en": "My field notes"
+    },
+    {
+      "key": "HF_COUNT",
+      "de": "Vertraute Herden   ·   {n}",
+      "en": "Familiar herds   ·   {n}"
+    },
+    {
+      "key": "HF_GUIDE_INFO",
+      "de": "Nach drei verschiedenen gemeinsamen Erlebnissen erkennt dich eine Herde wieder. Spurenlesen allein zählt dafür nicht.",
+      "en": "After three different experiences together, a herd remembers you. Reading tracks alone does not count."
+    },
+    {
+      "key": "HF_GUIDE_PICK",
+      "de": "Wohin soll das Leittier dich führen?",
+      "en": "Where should the leader take you?"
+    },
+    {
+      "key": "HF_GUIDE_USE",
+      "de": "Geh mit der Herde und drücke in der Nähe des Leittiers Strg + C. Bleib in Sichtweite. Bei Gefahr oder dringendem Hunger entscheidet die Herde selbst, wohin sie zieht.",
+      "en": "Join the herd and press Ctrl + C near the leader. Stay within sight. Danger and urgent needs can change the herd’s plans."
+    },
+    {
+      "key": "HF_PICK_auto",
+      "de": "Nach Bedarf",
+      "en": "As needed"
+    },
+    {
+      "key": "HF_PICK_water",
+      "de": "Trinkstelle",
+      "en": "Watering hole"
+    },
+    {
+      "key": "HF_PICK_food",
+      "de": "Futterstelle",
+      "en": "Food source"
+    },
+    {
+      "key": "HF_PICK_rest",
+      "de": "Rastplatz",
+      "en": "Rest stop"
+    },
+    {
+      "key": "HF_PREF_auto",
+      "de": "Bei Durst sucht die Herde Wasser, bei Hunger Beeren. Geht es dir gut, führt sie dich zu einer Lichtung.",
+      "en": "The herd looks for water if you are thirsty, berries if you are hungry and a clearing if you are comfortable."
+    },
+    {
+      "key": "HF_PREF_water",
+      "de": "Das Leittier sucht trinkbares Süßwasser mit einem trockenen Zugang.",
+      "en": "The leader searches for drinkable freshwater with a dry approach."
+    },
+    {
+      "key": "HF_PREF_food",
+      "de": "Die Herde sucht nach einem Strauch, an dem noch Beeren hängen.",
+      "en": "The herd looks for a bush with berries left on it."
+    },
+    {
+      "key": "HF_PREF_rest",
+      "de": "Die Herde steuert eine andere Lichtung an und hält dort Wache.",
+      "en": "The herd heads for another clearing and keeps watch there."
+    },
+    {
+      "key": "HF_LAST",
+      "de": "Bei der letzten Herde   ·   {n} von 3",
+      "en": "Last herd   ·   {n} of 3"
     }
   ]
 }

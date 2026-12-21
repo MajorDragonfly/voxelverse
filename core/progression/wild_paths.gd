@@ -22,6 +22,11 @@ const ROUTES := [
 	["MEGNHRJPLC", "DGVJIMSHBP", "CFHBRTVEGA", "HCAERMPLGK", "VJGBMTRDLI"]
 ]
 const AWARDS := [[0,1],[0,3],[2,1],[0,2],[1,3],[0,1],[2,3],[0,2],[1,3],[0,2],[2,3],[1,3]]
+# Field notes are optional for a pre-expedition save. Only completed acts
+# enter the book. Never persist an actor, a current attempt or a local pose.
+const NOTES := ["trail","pace","lead","rest","food","water","young","guard"]
+const HELP := ["auto","water","food","rest"]
+const MAX_FAMILIES := 64
 const STATIONS := "PCGDEHASTMLBJRVKNIFW"
 const TOTAL := 12 * PER_CHAPTER
 var data: Dictionary = defaults()
@@ -41,6 +46,20 @@ static func route(index: int, side: int = -1) -> String:
 
 static func validate(value: Variant) -> bool:
 	if not value is Dictionary or not Rules.is_integer(value.get("version"), VERSION, VERSION): return false
+	var notes: Variant = value.get("herds", {})
+	if not notes is Dictionary or notes.size() > NOTES.size(): return false
+	for key in notes:
+		if key not in NOTES or not Rules.is_integer(notes[key], 1, 999): return false
+	if value.get("herd_request","auto") not in HELP: return false
+	var families: Variant = value.get("families",[])
+	if not families is Array or families.size()>MAX_FAMILIES: return false
+	var ids := {}
+	for family in families:
+		if not family is Dictionary or family.size()!=2 or not valid_herd(family.get("id")): return false
+		if ids.has(family.id) or not family.get("deeds") is Array or family.deeds.is_empty() or family.deeds.size()>NOTES.size()-1: return false
+		ids[family.id] = true
+		for note in family.deeds:
+			if not note is String or note=="trail" or not notes.has(note) or family.deeds.count(note)!=1: return false
 	if not value.get("active") is bool or not value.get("body") is String or value.body.length() > 128: return false
 	if not value.get("choices") is Array or not value.get("target") is Dictionary: return false
 	for key in ["attempt","animals","step","finished"]:
@@ -67,8 +86,44 @@ func restore(value: Dictionary) -> void:
 	for key in ["version","attempt","step","finished","side","replay","animals"]:
 		data[key] = int(data[key])
 	for i in data.choices.size(): data.choices[i] = int(data.choices[i])
+	for note in data.get("herds",{}): data.herds[note] = int(data.herds[note])
 	_recount()
 	revision += 1
+
+func record_herd(note: String) -> bool:
+	if note not in NOTES: return false
+	if not data.has("herds"): data.herds = {}
+	var before := int(data.herds.get(note, 0))
+	data.herds[note] = mini(before + 1, 999)
+	return before == 0
+
+static func valid_herd(id: Variant) -> bool:
+	if not id is String or id.length()!=38 or not id.begins_with("group_"): return false
+	for c in id.substr(6):
+		if c not in "0123456789abcdef": return false
+	return true
+
+func shared(id: String) -> int:
+	for family: Dictionary in data.get("families",[]):
+		if family.id==id: return family.deeds.size()
+	return 0
+
+func remember(id: String, note: String) -> int:
+	if not valid_herd(id) or note=="trail" or not data.get("herds",{}).has(note): return shared(id)
+	if not data.has("families"): data.families = []
+	var list: Array = data.families
+	var entry := {"id":id,"deeds":[]}
+	for i in list.size():
+		if list[i].id==id:
+			entry = list.pop_at(i)
+			break
+	if not entry.deeds.has(note): entry.deeds.append(note)
+	list.append(entry)
+	if list.size()>MAX_FAMILIES: list.pop_front()
+	return entry.deeds.size()
+
+func field_rank() -> int:
+	return mini(3, floori(data.get("herds", {}).size() / 2.0))
 
 func _recount() -> void:
 	bonuses = [0,0,0,0]

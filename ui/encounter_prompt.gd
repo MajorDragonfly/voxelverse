@@ -30,6 +30,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	var view := {"label": "", "action": "", "key": "", "extra": "", "tint": Layout.MINT, "trust": -1}
 	view["effect"] = context.get("effect", "")
 	view["task"] = context.get("task", "")
+	view["field"] = context.get("field", {})
 	view["tag"] = context.get("tag", "")
 	view["walk"] = context.get("walk", "")
 	view["windows"] = context.get("windows", {})
@@ -96,7 +97,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	return view
 
 func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, context: Dictionary = {}) -> void:
-	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty():
+	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty() and not context.has("field"):
 		hide()
 		return
 	var next := describe(data,status,context)
@@ -108,13 +109,19 @@ func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, con
 		_view = next
 		_badge.bg_color = _view.tint
 	var last_scale := _scale
-	_fit()
+	if not _fit():
+		hide()
+		return
 	if changed or not is_equal_approx(last_scale, _scale): queue_redraw()
 	show()
 
-func _fit() -> void:
+func compact_tracking() -> bool:
+	return is_visible_in_tree() and not _view.is_empty() and _view.field.get("tracking",false) and Layout.screen_size(self).x < 1000.0
+
+func _fit() -> bool:
 	var screen := Layout.screen_size(self)
 	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
+	if not _view.field.is_empty(): height += 69.0
 	if _view.walk: height += 25.0 if height else 34.0
 	if _view.task: height += 28.0
 	if _view.tag: height += 25.0
@@ -123,6 +130,7 @@ func _fit() -> void:
 	if _view.stamina < 100: height += 23.0 if height else 33.0
 	var width := 220.0 if _view.trust < 0 else 320.0
 	if _view.walk: width = 320.0
+	if not _view.field.is_empty(): width = 362.0
 	var desired := Layout.text_scale(self)
 	var bottom := screen.y - 62.0 * desired
 	var left := Layout.MARGIN
@@ -135,6 +143,17 @@ func _fit() -> void:
 		if r.position.y >= bottom or r.end.y <= bottom - height * desired: continue
 		if r.end.x < screen.x * 0.5: left = maxf(left, r.end.x + Layout.GAP)
 		elif r.position.x > screen.x * 0.5: right = minf(right, r.position.x - Layout.GAP)
+	# On very small windows, the active trail replaces the general tutorial.
+	# Reserve the map column even while its controls are waiting for layout.
+	if not _view.field.is_empty() and screen.x < 1000.0:
+		right = minf(right, screen.x - Layout.dock_width(self) - Layout.MARGIN - Layout.GAP)
+		if _view.field.get("tracking",false):
+			left = Layout.MARGIN
+			desired = minf(desired, 1.15)
+		else:
+			# A passive invitation must never displace a tutorial or a receipt.
+			if right - left < width * 0.83:
+				return false
 	var span := right - left
 	if span < 204.0:
 		left = Layout.MARGIN
@@ -145,6 +164,7 @@ func _fit() -> void:
 	var box := Vector2(width, height) * _scale
 	var x := clampf((screen.x - box.x) * 0.5, left, maxf(left, right - box.x))
 	Layout.place(self,Rect2(Vector2(roundf(x),roundf(bottom - box.y)),box))
+	return true
 
 func _line(value: String, x: float, y: float, pixels: int, color: Color, width: float, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	var font := get_theme_default_font()
@@ -186,6 +206,7 @@ func _window(id: String, y: float) -> void:
 func _draw() -> void:
 	if _view.is_empty(): return
 	draw_style_box(_background,Rect2(Vector2.ZERO,size))
+	if not _view.field.is_empty(): _draw_field(_view.field)
 	if _view.trust >= 0:
 		var tint: Color = _view.tint
 		draw_circle(Vector2(20,19)*_scale,4.0*_scale,tint)
@@ -207,6 +228,7 @@ func _draw() -> void:
 		_action(_view.key,_view.action,46)
 		if _view.extra: _action(_view.extra_key,_view.extra,71)
 	var top := 17.0 if _view.trust < 0 else (96.0 if _view.extra else 71.0)
+	if not _view.field.is_empty(): top += 69.0
 	if _view.task:
 		draw_texture_rect(Plates.icon("chase"), Rect2(Vector2(15,6)*_scale,Vector2(23,23)*_scale),false)
 		_line(_view.task,46,top,16,GOLD,260)
@@ -248,3 +270,26 @@ func _draw_call(tint: Color) -> void:
 			var h: float = [3,6,9,6,3][i]
 			draw_line(Vector2(268+i*6,cue_y-h)*_scale,Vector2(268+i*6,cue_y+h)*_scale,tint,3*_scale)
 		draw_rect(Rect2(Vector2(9,cue_y-12)*_scale, Vector2(249,24)*_scale),Color(tint,0.19))
+
+
+func _draw_field(field: Dictionary) -> void:
+	var color: Color = [GOLD,CORAL,Layout.MINT][field.color]
+	var center := Vector2(32,32) * _scale
+	var bearing: Vector2 = field.bearing
+	if bearing.is_zero_approx():
+		draw_texture_rect(Plates.icon("scent"),Rect2(Vector2(13,13)*_scale,Vector2.ONE*38*_scale),false)
+	else:
+		draw_circle(center,20.0*_scale,REST,false,maxf(1.0,1.5*_scale))
+		for axis: Vector2 in [Vector2.LEFT,Vector2.DOWN,Vector2.RIGHT,Vector2.UP]:
+			draw_line(center+axis*17*_scale,center+axis*21*_scale,INK,2*_scale)
+		var a := bearing * _scale
+		var b := a.orthogonal()
+		draw_colored_polygon(PackedVector2Array([center+a*15,center-a*10+b*9,center-a*6,center-a*10-b*9]),color)
+	_line(field.title,63,18,14,color,183)
+	_line(field.counter,246,18,12,Layout.MINT,101,HORIZONTAL_ALIGNMENT_RIGHT)
+	_line(field.hint,63,41,15,INK,285)
+	if field.ratio >= 0.0:
+		var bar := Rect2(Vector2(63,56)*_scale,Vector2(283,3)*_scale)
+		draw_rect(bar,REST)
+		bar.size.x *= field.ratio
+		draw_rect(bar,color)

@@ -11,6 +11,7 @@ const Text = preload("res://core/localization/ui_text.gd")
 const FriendCallSigns = preload("res://ui/friend_call_signs.gd")
 var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
 var outing := preload("res://creatures/behavior/friend_walk.gd").new()
+var expedition := preload("res://creatures/behavior/herd_expedition.gd").new()
 var trail: Node
 var _call_left := 0.0
 var _guard_left := 0.0
@@ -38,6 +39,7 @@ func _ready() -> void:
 	player = get_parent()
 	trail = preload("res://creatures/behavior/wild_path_controller.gd").new()
 	add_child(trail)
+	if player is CharacterBody3D: expedition.setup(self)
 	player.respawned.connect(reset_stamina)
 	player.died.connect(clear_outing)
 	get_node("/root/SaveGameService").game_loaded.connect(func(_path: String) -> void: clear_outing())
@@ -52,7 +54,12 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	expedition.reset(true)
 	outing.finish()
+
+func _physics_process(delta: float) -> void:
+	if not _active() or not is_instance_valid(expedition.tracks): return
+	expedition.tick(get_node("/root/GameState").simulation_delta(delta))
 
 
 func _active() -> bool:
@@ -66,8 +73,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-	if key in [KEY_C, KEY_B, KEY_V, KEY_X] and event.pressed and not event.echo and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
+	if key==KEY_C and event.pressed and not event.echo and event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed and expedition.joined and not echo_game.playing():
+		expedition.guide.request(expedition)
+		get_viewport().set_input_as_handled()
+		return
+	var field_key: bool = expedition.enabled and event.shift_pressed and key in [KEY_B,KEY_V]
+	if key in [KEY_C, KEY_B, KEY_V, KEY_X] and event.pressed and not event.echo and (not event.ctrl_pressed or field_key) and not event.alt_pressed and not event.meta_pressed:
 		if not echo_game.playing():
+			if event.shift_pressed and key == KEY_V and is_instance_valid(expedition.tracks):
+				expedition.toggle()
+				_hud_timer = 0.0
+				get_viewport().set_input_as_handled()
+				return
+			if event.shift_pressed and key == KEY_B and expedition.enabled:
+				expedition.request()
+				get_viewport().set_input_as_handled()
+				return
 			match key:
 				KEY_C: call_animal(event.shift_pressed)
 				KEY_B: brace()
@@ -270,6 +291,7 @@ func find_target() -> Node:
 
 
 func clear_outing() -> void:
+	expedition.reset(true)
 	_guard_left = 0.0
 	_guard_cooldown = 0.0
 	_call_left = 0.0
@@ -303,6 +325,7 @@ func damage_factor(target: Node) -> float:
 
 
 func bite_landed(target: Node) -> void:
+	if expedition.joined and target.get("route") == expedition.route: expedition.reset()
 	echo_game.finish()
 	if _matches(target, _attacker, _counter_left): _counter_left = 0.0
 	if _matches(target, _previous_bite, _chain_left):
@@ -334,6 +357,7 @@ func advance_recovery(delta: float) -> void:
 	recovery_delay = maxf(recovery_delay - delta, 0.0)
 	if stamina >= MAX_STAMINA or recovered_time <= 0.0: return
 	var boost: float = player.get_behavior_multiplier("stamina_recovery") * (1.0+_path_bonus(1))
+	if expedition.joined and expedition.book.field_rank()>=2: boost += 0.15
 	if echo_game.tailwind > 0.0: boost += player.get_behavior_multiplier("echo_recovery") - 1.0
 	stamina = minf(stamina + recovered_time * RECOVERY_PER_SECOND * boost, MAX_STAMINA)
 
@@ -366,6 +390,13 @@ func attack_windows(target: Node) -> Dictionary:
 func _refresh_hud() -> void:
 	if _hud == null:
 		return
+	if not echo_game.playing() and not outing.active() and expedition.enabled and not expedition.task.is_empty():
+		var field := {"field":expedition.panel()}
+		if _counter_left > 0.0 or _chain_left > 0.0: field["windows"] = attack_windows(find_target())
+		if echo_game.tailwind > 0.0:
+			field["effect"] = Text.format_text("ECHO_TAILWIND", {"time": ceili(echo_game.tailwind)})
+		_hud.present(stamina, {}, {}, field)
+		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
 	var walk_hint := ""
 	if outing.active() and not echo_game.playing():
@@ -381,6 +412,9 @@ func _refresh_hud() -> void:
 		_hud.present(stamina, {}, {}, {"task": task, "walk": walk_hint, "tag": Text.text("TAG_STOP")})
 		return
 	if not is_instance_valid(target):
+		if expedition.invite and not outing.active() and effect.is_empty():
+			_hud.present(stamina,{}, {}, {"field":expedition.panel()})
+			return
 		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint, "tag": tag_hint})
 		return
 	var social: Node = target.get_node("SocialBehavior")

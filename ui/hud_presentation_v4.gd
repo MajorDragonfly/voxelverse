@@ -156,15 +156,22 @@ func _layout() -> void:
 	var lane := screen.x - 2.0 * Layout.MARGIN
 	if bottom > screen.y - height - Layout.MARGIN:
 		lane = maxf(218.0, screen.x - 2.0 * (width + Layout.GAP + Layout.MARGIN))
+	var middle := screen.x * 0.5
+	var tracking: bool = screen.x < 1000.0 and actions != null and actions.has_method("compact_tracking") and actions.compact_tracking()
+	if tracking:
+		# Keep receipts and the combat card in the same free lane as the trail.
+		lane = screen.x - width - 2.0 * Layout.MARGIN - Layout.GAP
+		middle = Layout.MARGIN + lane * 0.5
 	for label: Label in [discovery, message]:
 		if label == null or not label.visible: continue
-		Layout.scale_fonts(label, font_scale)
+		Layout.scale_fonts(label, minf(font_scale,1.15) if tracking and label == message else font_scale)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if not label.minimum_size_changed.is_connected(_request_layout):
 			label.minimum_size_changed.connect(_request_layout)
 		var upper := label == discovery
 		var span := minf(520.0, screen.x - 2.0 * Layout.MARGIN if upper else lane)
-		Layout.place(label, Rect2((screen.x - span) / 2.0, 108.0 if upper else bottom, span, 0))
+		var center := screen.x * 0.5 if upper else middle
+		Layout.place(label, Rect2(center - span * 0.5, 108.0 if upper else bottom, span, 0))
 		if not upper:
 			bottom -= label.size.y
 			label.position.y = bottom * Layout.canvas_scale(self)
@@ -172,7 +179,7 @@ func _layout() -> void:
 	if target != null and target.visible:
 		var combat_width := minf(lane, 300.0 if screen.x >= 1000 else 240.0)
 		var h := target.get_combined_minimum_size().y
-		Layout.place(target, Rect2((screen.x - combat_width) * 0.5, bottom - h, combat_width, h))
+		Layout.place(target, Rect2(middle - combat_width * 0.5, bottom - h, combat_width, h))
 
 func _request_layout() -> void:
 	call_deferred("_layout")

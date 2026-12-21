@@ -34,6 +34,27 @@ var _formation := ""
 const Herd = preload("res://creatures/ai/herd_behavior.gd")
 var herd := Herd.new()
 var route: RefCounted
+var _repelled := 0.0
+
+func accepts_guest() -> bool:
+	if route == null or _threat_timer > 0.0 or GameState.current_phase != 0: return false
+	var tracker: RefCounted = route.visitor()
+	return tracker != null and tracker.accepts(self)
+
+func break_pursuit(from: Vector3) -> void:
+	# A brief flinch, followed by ordinary sensing, steering and pursuit.
+	# This never damages the hunter or pays a combat reward.
+	_cancel_bite()
+	_drop_hunt(true)
+	_repelled = 2.65
+	_last_seen = from
+	_target = null
+	_memory = 0.0
+	_intent = "flee"
+	_steer_remaining = 0.0
+	_sense_remaining = 0.0
+	audio_event.emit(&"warn")
+
 
 func can_join_walk() -> bool:
 	return not is_dead and GameState.current_phase == 0 and not _recovering and not _returning \
@@ -61,6 +82,7 @@ func _ready() -> void:
 	get_node("/root/SaveGameService").game_loaded.connect(_reset_vigilance)
 
 func _reset_vigilance(_path: String) -> void:
+	_repelled = 0.0
 	herd = Herd.new()
 	if walk != null: walk.finish()
 	_rally_left = 0.0
@@ -86,6 +108,7 @@ func _physics_process(delta: float) -> void:
 	if get_tree().paused or dt <= 0.0: return
 	herd.advance(dt)
 	if route != null and GameState.current_phase == 0: route.advance(self, dt)
+	_repelled = maxf(0.0, _repelled - dt)
 	_alarm_cooldown = maxf(0.0, _alarm_cooldown - dt)
 	_rally_left = maxf(0.0, _rally_left - dt)
 	_rally_quiet = maxf(0.0, _rally_quiet - dt)
@@ -208,6 +231,9 @@ func _movement_speed(delta: float) -> float:
 	return _stride
 
 func _sense() -> void:
+	if _repelled > 0.0 and ecological_role == "predator" and GameState.current_phase == 0 and _threat_timer <= 0.0:
+		_intent = "flee"
+		return
 	_noticed_visitor = GameState.current_phase == 0 and not is_dead and is_instance_valid(_player) \
 		and _player.get("is_dead") != true and not _player.is_queued_for_deletion() \
 		and _threat_timer <= 0.0 and _memory <= 0.0 and _intent in ["rest", "wander", "herd"] \
@@ -240,7 +266,7 @@ func _sense() -> void:
 				_intent = "rest"
 	# Alarm information is a last-seen position, not omniscient tracking.
 	if _threat_timer > 0.0 and is_instance_valid(_threat): _call_nest(_threat)
-	_consider_watch(was_watching, previous_goal)
+	if not accepts_guest(): _consider_watch(was_watching, previous_goal)
 	var previous := _formation
 	_keep_together()
 	if GameState.current_phase==0 and catalog_species.is_empty():
@@ -323,6 +349,7 @@ func _keep_together() -> void:
 		_rally_left = 0.0
 
 func _player_caution_range() -> float:
+	if accepts_guest(): return 0.0
 	# Friendly interaction reaches 6 m. After a quiet observation, allow a
 	# short approach inside that radius without awarding trust automatically.
 	if _approachable and _intent == "watch" and ai_state == "watch" and _watch_left > 0.0 \

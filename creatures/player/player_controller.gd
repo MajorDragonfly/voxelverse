@@ -201,10 +201,15 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.0:
 		direction = direction.normalized()
 	var desired: Vector3 = direction * move_speed
-	var sprint := not direction.is_zero_approx() and not is_swimming and Input.is_key_pressed(KEY_SHIFT) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	var tracking: bool = _behavior.expedition.enabled and Input.is_key_pressed(KEY_CTRL) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	var sprint := not tracking and not direction.is_zero_approx() and not is_swimming and Input.is_key_pressed(KEY_SHIFT) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if _behavior.expedition.enabled and (Input.is_physical_key_pressed(KEY_B) or Input.is_physical_key_pressed(KEY_V)):
+		sprint = false
 	desired *= _behavior.sprint_factor(delta, sprint)
 	if _behavior.echo_game.tailwind > 0.0 and GameState.current_phase == 0 and not is_swimming:
 		desired *= 1.12
+	if _behavior.expedition.enabled:
+		desired = _behavior.expedition.match_stride(desired,delta,tracking)
 	desired = _prepare_surface_movement(desired, delta)
 	velocity = desired + up_direction * velocity.dot(up_direction)
 

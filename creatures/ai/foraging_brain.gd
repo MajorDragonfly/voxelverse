@@ -2,6 +2,8 @@ extends "res://creatures/ai/wildlife_brain.gd"
 ## Needs layer over danger/herding AI. Uses existing object identities and
 ## never creates encounter records, rewards or relationships.
 
+signal mouthful(animal: CharacterBody3D, kind: String, point: Vector3)
+
 const ForagingState = preload("res://world/resources/plants/foraging_state.gd")
 const ForageText = preload("res://core/localization/ui_text.gd")
 const PLANT_EATERS: Array[String] = ["grazer", "forager", "climber"]
@@ -82,6 +84,7 @@ func _physics_process(delta: float) -> void:
 		if amount > 0.0 and is_instance_valid(_preview): _preview.play_part_action("eat")
 		satiety = minf(100.0, satiety + amount)
 		_needs["satiety"] = satiety
+		if amount > 0.0: mouthful.emit(self,"food",_food.global_position)
 		if amount > 0.0 and _food_guide != null:
 			_food_guide = null
 			audio_event.emit(&"friend")
