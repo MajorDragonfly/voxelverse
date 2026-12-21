@@ -126,6 +126,19 @@ func _route(paths: RefCounted) -> void:
 		total += 1
 
 func _failures() -> void:
+	var pollen := Trial.new()
+	pollen.setup("P",321,1)
+	_expect(not pollen.take_pollen(1,true), "Called before reaching the bloom.")
+	_expect(not Trial.can_reach_bloom(Vector3.BACK,Vector3.FORWARD,1.5), "Called behind the player.")
+	_expect(not Trial.can_reach_bloom(Vector3.FORWARD*8.0,Vector3.FORWARD,1.0), "Basic call exceeded reach.")
+	_expect(Trial.can_reach_bloom(Vector3.FORWARD*8.0,Vector3.FORWARD,1.5), "Far call did not help.")
+	pollen.tick(0.1,MID,0.0,false,false,false)
+	_expect(pollen.take_pollen(3,true) and not pollen.take_pollen(3,true), "A call paid twice.")
+	_expect(pollen.take_pollen(2,true) and pollen.take_pollen(1,true), "Free choice of flowers lost.")
+	pollen.tick(0.1,MID,0.0,false,false,false)
+	_expect(not pollen.done and pollen.visited==14, "Departure before the third pollinator arrived.")
+	pollen.tick(1.2,MID,0.0,false,false,false)
+	_expect(pollen.done, "Returning pollinators did not finish.")
 	var duet := Trial.new()
 	duet.setup("I",765,8)
 	duet.tick(0.1,MID,0.0,false,false,false)

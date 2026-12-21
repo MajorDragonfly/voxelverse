@@ -9,11 +9,13 @@ var light_color: Color
 var top := 2.45
 var kind := ""
 var pad := 0
+var _open := 1.0
+var _crown: MultiMeshInstance3D
 
 func _piece(at: Vector3, size: Vector3, tint: Color, yaw := 0.0, lean := 0.0) -> void:
 	pieces.append([Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.FORWARD, lean) * Basis.from_scale(size), at), tint])
 
-func _finish() -> void:
+func _finish() -> MultiMeshInstance3D:
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
 	batch.use_colors = true
@@ -31,11 +33,15 @@ func _finish() -> void:
 	model.multimesh = batch
 	add_child(model)
 	pieces.clear()
+	return model
 
 func build(code: String, slot: int, chapter: int) -> void:
 	kind = code
 	pad = slot
 	light_color = Color(COLORS[chapter] if pad == 0 else PETALS[slot])
+	if code == "P":
+		_flower()
+		return
 	var stone := Color("38485e").lerp(light_color, 0.12)
 	var wood := Color("86543e")
 	var ivory := Color("ffe6ad")
@@ -55,7 +61,7 @@ func build(code: String, slot: int, chapter: int) -> void:
 			_piece(axis*0.38 + Vector3.UP*(1.12 + (i%2)*0.1), Vector3(0.56,0.18,0.42), light_color, angle, -0.3)
 		for i in slot:
 			_piece(Vector3.UP*(1.5+i*0.32),Vector3(0.58,0.18,0.58),ivory,0.78)
-	elif code in ["H","P","L","G","D","K","F"]:
+	elif code in ["H","L","G","D","K","F"]:
 		top = 1.95
 		for i in 9:
 			var angle := i*TAU/9
@@ -100,6 +106,65 @@ func build(code: String, slot: int, chapter: int) -> void:
 	lamp.mesh = mesh
 	lamp.rotation.z = PI/4
 	add_child(lamp)
+
+# Side blossoms share their pigments with the three pollinators. Recessed
+# leaves stay planted when the bloom folds. Only the crown changes shape.
+func _flower() -> void:
+	var center := pad == 0
+	light_color = Color("ff993c") if center else preload("res://world/fauna/lightwing.gd").TINT[pad-1]
+	var n := 11 if center else 7
+	var radius := 1.46 if center else 0.87
+	var height := 1.28 if center else 1.05
+	var up := Vector3.UP
+	var leaf := Color("22715a")
+	_piece(up*height*0.49,Vector3(0.18,height,0.18),leaf)
+	for i in n:
+		var angle := i*TAU/n
+		var axis := Vector3.RIGHT.rotated(up,angle)
+		for j in 3:
+			var spot := axis * radius*(0.19+j*0.25) + up*(0.12+0.07*j+0.12*(i%2))
+			_piece(spot,Vector3(0.39,0.14,0.44 if j==1 else 0.29)*radius,leaf.lightened(j*0.09),angle,-0.23)
+	_finish()
+	for i in n:
+		var angle := i*TAU/n + 0.25
+		var axis := Vector3.RIGHT.rotated(up,angle)
+		var petal := light_color.lightened(0.09 * (i%2))
+		var y := 0.085*(i%2)
+		for j in 4:
+			var tint := petal.darkened(0.32) if j==0 else petal.lightened(0.19*(j-1))
+			var width := 0.41 if j in [1,2] else 0.24
+			var spot: Vector3 = axis*(0.25+0.21*j) + up*(y + [0.0,0.09,0.23,0.29][j])
+			_piece(spot*radius,Vector3(0.27,0.14,width)*radius,tint,angle,-0.32)
+		_piece(axis*radius*0.30+up*0.16,Vector3(0.13,0.33,0.13),Color("ffc244"),angle,-0.2)
+		_piece(axis*radius*0.33+up*0.34,Vector3.ONE*0.16,Color("fff9bd"),angle)
+	_piece(up*0.09,Vector3(0.59,0.31,0.59)*radius,Color("ffc554"),0.77)
+	_crown = _finish()
+	_crown.position.y = height
+	_open = 0.72 if center else 1.0
+	top = height + 0.76
+	lamp = MeshInstance3D.new()
+	var pollen := BoxMesh.new()
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = Color("ffefac")
+	pollen.material = glow
+	lamp.mesh = pollen
+	lamp.rotation.z = PI/4.0
+	add_child(lamp)
+
+func bloom(dt: float, clock: float, visited: int, circuit: bool) -> void:
+	var center := pad == 0
+	var picked := not center and (visited & (1 << pad)) != 0
+	var count := int(bool(visited & 2)) + int(bool(visited & 4)) + int(bool(visited & 8))
+	var target := (0.72 + 0.18*count) if center else (0.26 if picked else 1.0)
+	_open = move_toward(_open,target,dt*1.95)
+	_crown.scale = Vector3(_open,1.0+0.03*sin(clock*2.9),_open)
+	_crown.rotation.y = 0.21*sin(clock*0.87+pad)
+	scale.y = minf(1.0,0.13+_open)
+	lamp.visible = center and (not circuit or count == 3)
+	lamp.position.y = top + sin(clock*2.8)*0.13
+	lamp.rotation.y = clock*1.3
+	lamp.scale = Vector3.ONE*0.34
 
 func animate(t: float, color: Color, lit: bool, scale_factor: float = 1.0) -> void:
 	if ripple != null and scale_factor == 1.0: ripple.hide()

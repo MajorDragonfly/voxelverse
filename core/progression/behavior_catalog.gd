@@ -91,7 +91,7 @@ const NODES: Dictionary = {
 	"creature.social.farcall": {
 		"name": "Weitruf", "phase": 0, "track": "social", "cost": 2,
 		"requires": ["creature.social.approach"], "effects": {"call_reach": 0.5}, "legacy": {},
-		"description": "Mit C erreichst du Tiere in bis zu 27 Metern Entfernung.",
+		"description": "Mit C erreichst du Tiere aus bis zu 27 Metern und Lichtsegler aus 9 statt 6 Metern Entfernung.",
 	},
 	"creature.social.listen": {
 		"name": "Zuhörer", "phase": 0, "track": "social", "cost": 2,

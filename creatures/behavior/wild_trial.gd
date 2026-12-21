@@ -66,6 +66,24 @@ func call_chick(distance: float) -> bool:
 	reunion = 2.1
 	return true
 
+# The Weitruf multiplier applies to the short-range pollen call too.
+static func can_reach_bloom(offset: Vector3, forward: Vector3, reach_multiplier: float) -> bool:
+	return offset.length() <= 6.0 * reach_multiplier and forward.dot(offset.normalized()) >= 0.88
+
+func take_pollen(slot: int, called: bool) -> bool:
+	if kind != "P" or stage != "circuit" or cursor >= 3 or slot < 1 or slot > 3: return false
+	if visited & (1 << slot): return false
+	visited |= 1 << slot
+	var place := pattern.find(slot)
+	pattern[place] = pattern[cursor]
+	pattern[cursor] = slot
+	cursor += 1
+	sound = cursor % 2
+	# A final long call can reach all the way from the centre. Leave time
+	# for the last pollinator to actually join before the departure flight.
+	if called and cursor == 3: reunion = 1.15
+	return true
+
 func note(high: bool) -> void:
 	if stage != "answer" or done: return
 	var expected := answer(cursor)
@@ -187,7 +205,7 @@ func tick(dt: float, distances: Array, speed: float, blocking: bool, airborne: b
 			timer = 3.4 if jump_wave() else 5.3
 
 func _petal(dt: float, distances: Array, speed: float, sprint: bool) -> void:
-	if kind == "K":
+	if kind == "K" or (kind == "P" and reunion > 0.0):
 		reunion = maxf(0.0,reunion-dt)
 		if goal() != 0 or reunion>0: return
 	if kind == "F" and goal()!=0:
@@ -239,14 +257,9 @@ func _petal(dt: float, distances: Array, speed: float, sprint: bool) -> void:
 				sound = 0
 			return
 	elif kind == "P" and cursor < 3:
-		var hit := -1
 		for i in range(1,4):
-			if distances[i] <= 2.45 and (visited & (1 << i)) == 0: hit = i
-		if hit < 0: return
-		visited |= 1 << hit
-		var place := pattern.find(hit)
-		pattern[place] = pattern[cursor]
-		pattern[cursor] = hit
+			if distances[i] <= 2.45 and take_pollen(i,false): break
+		return
 	elif distances[goal()] > 2.45: return
 	cursor += 1
 	sound = cursor % 2

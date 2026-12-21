@@ -10321,7 +10321,7 @@ msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_NAME"
 msgstr "Weitruf"
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_DESCRIPTION"
-msgstr "Mit C erreichst du Tiere in bis zu 27 Metern Entfernung."
+msgstr "Mit C erreichst du Tiere aus bis zu 27 Metern und Lichtsegler aus 9 statt 6 Metern Entfernung."
 
 msgid "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_NAME"
 msgstr "Zuhörer"
@@ -10388,6 +10388,18 @@ msgstr "Melodie nachsingen"
 
 msgid "AW_LISTEN"
 msgstr "Es hört dich. Geh näher und singe mit V."
+
+msgid "WP_WINGS_HOME"
+msgstr "Folge den Lichtseglern zurück zum Nest."
+
+msgid "WP_WINGS_TRAIL"
+msgstr "Die Lichtsegler zeigen dir den Weg zur nächsten Station."
+
+msgid "WP_WINGS_REACH"
+msgstr "Schau zu einer offenen Blüte. Dein Ruf reicht {reach} m weit."
+
+msgid "WP_WINGS_CALL"
+msgstr "Mit Umschalt + C zeigen dir die Lichtsegler unterwegs den Weg."
 
 msgid "AW_NO_REPLY"
 msgstr "Keine Antwort. Schau beim Rufen zu einem wilden Tier."
@@ -10639,7 +10651,7 @@ msgid "WP_NAME_P"
 msgstr "Blütenstaub"
 
 msgid "WP_TASK_P"
-msgstr "Berühre alle drei Blüten in beliebiger Reihenfolge und bring den Pollen zurück zur großen Blume. Ein Gefährte kann auch Beeren aufspüren."
+msgstr "Geh zu den drei Blüten oder ruf die Lichtsegler aus der Nähe mit C. Bring sie zur großen Blume zurück."
 
 msgid "WP_NAME_C"
 msgstr "Der Lockruf"

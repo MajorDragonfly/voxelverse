@@ -17204,8 +17204,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_FARCALL_DESCRIPTION",
-      "de": "Mit C erreichst du Tiere in bis zu 27 Metern Entfernung.",
-      "en": "Call animals up to 27 metres away with C."
+      "de": "Mit C erreichst du Tiere aus bis zu 27 Metern und Lichtsegler aus 9 statt 6 Metern Entfernung.",
+      "en": "Press C to call animals from up to 27 metres away and lightwings from 9 metres instead of 6."
     },
     {
       "key": "SKILLS_NODE_CREATURE_SOCIAL_LISTEN_NAME",
@@ -17316,6 +17316,26 @@
       "key": "AW_LISTEN",
       "de": "Es hört dich. Geh näher und singe mit V.",
       "en": "It heard you. Get closer and sing with V."
+    },
+    {
+      "key": "WP_WINGS_HOME",
+      "de": "Folge den Lichtseglern zurück zum Nest.",
+      "en": "Follow the lightwings back to your nest."
+    },
+    {
+      "key": "WP_WINGS_TRAIL",
+      "de": "Die Lichtsegler zeigen dir den Weg zur nächsten Station.",
+      "en": "The lightwings will show you the way to the next stop."
+    },
+    {
+      "key": "WP_WINGS_REACH",
+      "de": "Schau zu einer offenen Blüte. Dein Ruf reicht {reach} m weit.",
+      "en": "Face an open flower. Your call reaches {reach} m."
+    },
+    {
+      "key": "WP_WINGS_CALL",
+      "de": "Mit Umschalt + C zeigen dir die Lichtsegler unterwegs den Weg.",
+      "en": "Press Shift + C on your travels to call the lightwings for directions."
     },
     {
       "key": "AW_NO_REPLY",
@@ -17734,8 +17754,8 @@
     },
     {
       "key": "WP_TASK_P",
-      "de": "Berühre alle drei Blüten in beliebiger Reihenfolge und bring den Pollen zurück zur großen Blume. Ein Gefährte kann auch Beeren aufspüren.",
-      "en": "Touch the three flowers in any order, then carry the pollen back to the large bloom. A friend can also sniff out berries."
+      "de": "Geh zu den drei Blüten oder ruf die Lichtsegler aus der Nähe mit C. Bring sie zur großen Blume zurück.",
+      "en": "Visit each flower or face it and press C nearby to call its lightwing. Bring all three back to the large bloom."
     },
     {
       "key": "WP_NAME_C",
