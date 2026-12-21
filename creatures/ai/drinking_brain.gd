@@ -5,6 +5,7 @@ const DrinkingState = preload("res://creatures/ai/drinking_state.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const DrinkText = preload("res://core/localization/ui_text.gd")
 const LAND_ROLES: Array[String] = ["grazer", "forager", "climber", "predator", "scavenger"]
+const SIP_SECONDS := 0.8
 const THIRST_PER_SECOND: float = 0.16
 
 # Default uses the live generator. A provider may be supplied before entering
@@ -60,7 +61,7 @@ func _physics_process(delta: float) -> void:
 		_sip = 0.0
 		return
 	_sip += dt
-	if _sip >= 0.8:
+	if _sip >= SIP_SECONDS:
 		_sip = 0.0
 		hydration = minf(100.0, hydration + 12.0)
 		_drinking["hydration"] = hydration
@@ -140,6 +141,11 @@ func _drop_water(avoid: bool) -> void:
 	_water_progress = 0.0
 	_bank_distance = INF
 	_sip = 0.0
+
+func intake_phase() -> float:
+	if ai_state == "drink": return _sip / SIP_SECONDS
+	if ai_state == "eat": return _bite_elapsed / BITE_SECONDS
+	return 0.0
 
 func _desired_heading() -> Vector3:
 	if _intent == "drink":

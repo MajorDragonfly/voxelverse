@@ -5,6 +5,8 @@ const LimbRig = preload("res://creatures/runtime/creature_limb_rig.gd")
 const Gait = preload("res://creatures/runtime/creature_gait_profile.gd")
 const ExpressionPose = preload("res://creatures/runtime/creature_expression_pose.gd")
 const EyeExpression = preload("res://creatures/runtime/creature_eye_expression.gd")
+const WildlifeSpine = preload("res://creatures/runtime/wildlife_spine.gd")
+var _spine: WildlifeSpine
 var _eyes := EyeExpression.new()
 var expression_pose: Dictionary = {}
 var _preview: Node3D
@@ -15,6 +17,9 @@ var _legs: Array[Dictionary] = []
 var _profile: Dictionary = {}
 var _course: Node3D
 var course_finished: bool = false
+var land_speed := -1.0
+var _stride_span := 0.0
+var _previous_origin := Vector3.INF
 var _live_phase: float = 0.0
 var _live_blend: float = 0.0
 var _live_run: float = 0.0
@@ -26,6 +31,7 @@ func bind(preview: Node3D) -> void:
 	_base_rotation = preview.rotation
 	_parts.clear()
 	_legs.clear()
+	_previous_origin = Vector3.INF
 	_live_phase = 0.0
 	_live_blend = 0.0
 	_live_run = 0.0
@@ -48,6 +54,10 @@ func bind(preview: Node3D) -> void:
 		_legs.append(record)
 	animator.free()
 	_profile = Gait.build(_legs)
+	_stride_span = _profile.stride
+	if preview.sculpted_surface and preview.get_parent() != null and preview.get_parent().name == &"SpeciesVisual" and preview.get_parent().get_parent() is CharacterBody3D:
+		_spine = WildlifeSpine.new()
+		_spine.bind(preview, _parts)
 
 
 func set_course(course: Node3D) -> void:
@@ -57,6 +67,9 @@ func set_course(course: Node3D) -> void:
 
 func unbind() -> void:
 	reset()
+	if _spine != null:
+		_spine.unbind()
+		_spine = null
 	_eyes.unbind()
 	_preview = null
 	_course = null
@@ -67,6 +80,7 @@ func unbind() -> void:
 
 func reset() -> void:
 	_eyes.reset()
+	if _spine != null: _spine.reset()
 	if is_instance_valid(_preview):
 		_preview.position = _base_position
 		_preview.rotation = _base_rotation
@@ -77,6 +91,7 @@ func reset() -> void:
 			part["node"].scale = part["scale"]
 	for leg in _legs:
 		leg.erase("live_contact_offset")
+		leg.erase("supporting")
 		if is_instance_valid(leg.get("knee")):
 			leg["knee"].rotation = leg.get("knee_base_rotation", Vector3.ZERO)
 		if bool(leg.get("sculpt_rig", false)) and is_instance_valid(leg.get("root")) and leg["root"].is_inside_tree() and is_instance_valid(_preview) and _preview.is_inside_tree():
@@ -106,7 +121,18 @@ func advance(mode: String, time: float, delta: float, speed_ratio: float = -1.0)
 		# Live wildlife crosses ground faster than the stationary workshop
 		# walk. Keep the clock continuous when crossing the run threshold.
 		cadence = minf(13.5, cadence * 1.48)
-	_live_phase += delta * cadence * _live_blend
+	if _spine != null and land_speed >= 0.0:
+		# A planted foot travels twice the half-stride during stance. Derive
+		# cadence from metres covered, accounting for the visible body scale.
+		var speed := land_speed / maxf(_preview.scale.z, 0.05)
+		var arc: float = PI * settings.duty * speed
+		var goal := clampf(arc / cadence, settings.stride * 0.72, maxf(settings.stride, _profile.reach * 0.52))
+		_stride_span = lerpf(_stride_span, goal, 1.0 - exp(-10.0 * delta))
+		settings.stride = _stride_span
+		cadence = minf(19.0, arc / maxf(_stride_span * _live_blend, 0.04))
+		_live_phase += delta * cadence
+	else:
+		_live_phase += delta * cadence * _live_blend
 	_pose(time, _live_blend, settings, _live_phase, delta)
 
 
@@ -153,7 +179,13 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 		elif category in ["mouth", "head", "eyes"]:
 			node.rotation.x += sin(time * 1.8) * 0.025
 	ExpressionPose.apply(_preview, _parts, expression_pose)
+	if _spine != null:
+		_spine.apply(_preview, _parts, expression_pose, phase, moving, settings.run_blend)
 	_eyes.apply(expression_pose)
+	var travel := Vector3.ZERO
+	if _previous_origin.is_finite(): travel = world_reference.origin - _previous_origin
+	_previous_origin = world_reference.origin
+	var grounded := _spine != null and land_speed > 0.12 and moving > 0.32 and travel.length() < maxf(0.3, land_speed * contact_delta * 2.0)
 	for leg in _legs:
 		if not is_instance_valid(leg["root"]):
 			continue
@@ -168,6 +200,14 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 				contact_world = parent_frame * foot["point"]
 				normal_world = (parent_frame.basis * foot["normal"]).normalized()
 			if not training and contact_delta > 0.0:
+				# Keep the stance foot at its previous ground point. Only retain a
+				# small, reachable correction, never a world-space anchor on rebase.
+				var support: bool = grounded and not step.swing
+				if support and leg.get("supporting", false) and leg.has("live_contact_offset"):
+					var held: Vector3 = world_reference.origin + leg.live_contact_offset - travel
+					var error := (held - contact_world).slide(normal_world)
+					contact_world += error.limit_length(_profile.reach * 0.19 * _preview.scale.z)
+				leg["supporting"] = support
 				contact_world = _continuous_contact(leg, contact_world, normal_world, world_reference, contact_delta)
 			else:
 				leg.erase("live_contact_offset")

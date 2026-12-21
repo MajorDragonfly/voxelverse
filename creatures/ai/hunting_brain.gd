@@ -200,6 +200,10 @@ func _desired_heading() -> Vector3:
 		return direction.normalized() if direction.length() > predator_attack_distance * 0.8 else Vector3.ZERO
 	return super._desired_heading()
 
+func intake_phase() -> float:
+	if _intent == "eat_carcass": return _hunt_bite / BITE_SECONDS
+	return super.intake_phase()
+
 func get_expression_context() -> Dictionary:
 	var context: Dictionary = super.get_expression_context()
 	if _intent in HUNT_INTENTS:
