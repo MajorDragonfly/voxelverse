@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 733,
+  "revision": 734,
   "paused": false,
   "intake_since_utc": "2026-12-21T14:30:51.759Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/creature-wanderherden-20261221",
       "basis_sha": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
-      "head_sha": null,
-      "pr": null,
-      "checkpoint": "PR #352 mit vier grünen Gates auf 60dcbea integriert. CREATURE-WANDERHERDEN gestartet.",
+      "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+      "pr": 353,
+      "checkpoint": "PR #353 nach #352. Artgebundene Wanderherden, Ruheplätze, Süßwasserufer und gemeinsame Futterquellen. 19 Verhaltensprüfungen, Regionswechsel und separater Neustart grün. Windows-Export und Startprüfung mit demselben Ressourcenpaket auf Linux erfolgreich.",
       "blocker": null,
-      "updated_at": "2026-12-21T14:32:32.349Z",
+      "updated_at": "2026-12-21T14:50:45.200Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -84,7 +84,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50812681235",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50812681303",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50812681276",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50812681374"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50812681374",
+        "https://github.com/MajorDragonfly/voxelverse/pull/353",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
       ],
       "stages": [
         {
@@ -2248,7 +2253,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Generierung, Bewegung, Nutzung echter Quellen, Speichern und Rückkehr im Kugelmodus umsetzen und prüfen.",
+      "next_step": "Fokussierte Prüfungen und Sichtkontrolle abschließen, vier Pflichtläufe und Review am unveränderten PR #353 prüfen. Danach den vorgemerkten Auftrag M6-D4-RIDING-01 weiterführen.",
       "stage_test_case": "Im regulären Kugelspiel eine gehaltene Pflichtrolle verlieren, den sichtbaren Wiederaufbauweg ausführen und genau ein neues Individuum mit neuer stabiler ID erhalten; Versorgung, Kosten, Eigentum und Haltung einmal buchen. Speichern vor und während der Erholung, Prozessneustart und Fortsetzung prüfen. DE/EN 1280×720 und 1920×1080 zeigen Rolle, Kosten, Fortschritt, Auswahl und Hauptaktion mit den gemeinsamen Tier-/Ressourcensymbolen.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -5964,7 +5969,36 @@
         "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten."
       },
       "merge_sha": null,
-      "current_official_runs": [],
+      "current_official_runs": [
+        {
+          "id": 50826610499,
+          "name": "Environment render validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499"
+        },
+        {
+          "id": 50826610425,
+          "name": "Desktop export validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
+        },
+        {
+          "id": 50826610315,
+          "name": "Godot validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
+        },
+        {
+          "id": 50826610320,
+          "name": "Project dashboard",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+        }
+      ],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -8250,10 +8284,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": null,
+      "tree_sha": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
       "main_sha": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "candidate_tree": null,
-      "pr_url": null,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/353",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8722,7 +8756,39 @@
         "integrated_via": 321
       },
       "phase": "roadmap",
-      "ci_snapshot": null,
+      "ci_snapshot": {
+        "now": "2026-12-21T14:50:45.200Z",
+        "head": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+        "base": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
+        "merged": false,
+        "draft": false,
+        "gates": [
+          [
+            "Environment render validation",
+            50826610499,
+            "queued",
+            null
+          ],
+          [
+            "Desktop export validation",
+            50826610425,
+            "queued",
+            null
+          ],
+          [
+            "Godot validation",
+            50826610315,
+            "in_progress",
+            null
+          ],
+          [
+            "Project dashboard",
+            50826610320,
+            "completed",
+            "success"
+          ]
+        ]
+      },
       "creature_life": {
         "id": "CREATURE-LIFE-01",
         "source_comment_id": 7704072830,
@@ -10587,7 +10653,45 @@
         },
         "basis": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
         "branch": "agent/creature-wanderherden-20261221",
-        "scope": "world/surface, creatures/ai, Beschriftungen für den Scan, direkte Tests"
+        "scope": "world/surface, creatures/ai, Beschriftungen für den Scan, direkte Tests",
+        "status": "in_progress",
+        "pr": 353,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/353",
+        "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+        "local_commit": "0272cd1a05763f4aecdaf5b5297f1cd1b439fafd",
+        "tree_sha": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
+        "checks": [
+          {
+            "id": 50826610499,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499"
+          },
+          {
+            "id": 50826610425,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
+          },
+          {
+            "id": 50826610315,
+            "name": "Godot validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
+          },
+          {
+            "id": 50826610320,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+          }
+        ],
+        "checkpoint": "PR #353 nach #352. Artgebundene Wanderherden, Ruheplätze, Süßwasserufer und gemeinsame Futterquellen. 19 Verhaltensprüfungen, Regionswechsel und separater Neustart grün. Windows-Export und Startprüfung mit demselben Ressourcenpaket auf Linux erfolgreich.",
+        "next_step": "Fokussierte Prüfungen und Sichtkontrolle abschließen, vier Pflichtläufe und Review am unveränderten PR #353 prüfen. Danach den vorgemerkten Auftrag M6-D4-RIDING-01 weiterführen."
       }
     }
   ],
@@ -10643,7 +10747,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261221-5830474c-wanderrouten",
     "last_handoff_at": "2026-12-21T13:39:48.454Z",
-    "updated_at": "2026-12-21T14:32:32.349Z",
+    "updated_at": "2026-12-21T14:50:45.200Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10653,18 +10757,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T14:32:32.349Z",
+      "at": "2026-12-21T14:50:45.200Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "CREATURE-WANDERHERDEN",
-      "next_step": "Generierung, Bewegung, Nutzung echter Quellen, Speichern und Rückkehr im Kugelmodus umsetzen und prüfen.",
+      "next_step": "Fokussierte Prüfungen und Sichtkontrolle abschließen, vier Pflichtläufe und Review am unveränderten PR #353 prüfen. Danach den vorgemerkten Auftrag M6-D4-RIDING-01 weiterführen.",
       "main": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
-      "active_pr": null,
+      "active_pr": 353,
       "branch": "agent/creature-wanderherden-20261221",
-      "head_sha": null
+      "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c"
     }
   },
-  "updated_at": "2026-12-21T14:32:32.349Z",
+  "updated_at": "2026-12-21T14:50:45.200Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
