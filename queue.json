@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 736,
+  "revision": 737,
   "paused": false,
   "intake_since_utc": "2026-12-21T15:01:20.294Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/creature-wanderherden-20261221",
-      "basis_sha": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
-      "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
-      "pr": 353,
-      "checkpoint": "PR #353 weiter offen und unter Prüfung. Folgeauftrag zur Bewegung im selben Arbeitsstrang, Grundlage ist der identische Stand von #353. Geschützte Animationstests #259 bleiben getrennt.",
+      "branch": "agent/creature-tierbewegung-20261221",
+      "basis_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
+      "head_sha": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
+      "pr": 354,
+      "checkpoint": "PR #354 basiert auf dem Head von #353. Artikulierte Hals- und Rumpfbewegung, belastete Schritte, Wachblick, Schlaf, Fressen und Trinken in der Kugelwelt. 55 Haltungsprüfungen und sechs gezielte Tests grün. Windows-Export und Startprüfung mit identischen Daten auf Linux erfolgreich.",
       "blocker": null,
-      "updated_at": "2026-12-21T15:02:04.723Z",
+      "updated_at": "2026-12-21T15:18:03.816Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -89,7 +89,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320",
+        "https://github.com/MajorDragonfly/voxelverse/pull/354",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076382",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076350",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076418",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076353"
       ],
       "stages": [
         {
@@ -2253,9 +2258,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Sichtbare, körperabhängige Bewegungen in der Kugelwelt verbessern und die konkreten Übergänge prüfen. Vor Integration alle Gates von #353 berücksichtigen.",
-      "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
-      "stage_testcase": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
+      "next_step": "Gezielte Tests und Sichtkontrolle abschließen. #353 nach den vier Pflichtprüfungen zuerst integrieren. #354 anschließend auf main ausrichten und am aktuellen Integrationsstand verifizieren.",
+      "stage_test_case": "Wanderherden und ansässige Tiere in der Kugelwelt beobachten. Prüfen, ob Hals und Rumpf den Blick und die tatsächlichen Bisse und Schlucke begleiten. Füße am Boden, Körperteile an der Haut, Wecken, Flucht und Pause prüfen.",
+      "stage_testcase": "Wanderherden und ansässige Tiere in der Kugelwelt beobachten. Prüfen, ob Hals und Rumpf den Blick und die tatsächlichen Bisse und Schlucke begleiten. Füße am Boden, Körperteile an der Haut, Wecken, Flucht und Pause prüfen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5945,32 +5950,32 @@
       "merge_sha": null,
       "current_official_runs": [
         {
-          "id": 50826610320,
-          "name": "Project dashboard",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
-        },
-        {
-          "id": 50826610315,
+          "id": 50832076382,
           "name": "Godot validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076382"
         },
         {
-          "id": 50826610499,
+          "id": 50832076350,
+          "name": "Project dashboard",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076350"
+        },
+        {
+          "id": 50832076418,
+          "name": "Desktop export validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076418"
+        },
+        {
+          "id": 50832076353,
           "name": "Environment render validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499"
-        },
-        {
-          "id": 50826610425,
-          "name": "Desktop export validation",
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076353"
         }
       ],
       "ci_failure_history": [
@@ -6028,7 +6033,7 @@
           ]
         }
       ],
-      "test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
+      "test_case": "Wanderherden und ansässige Tiere in der Kugelwelt beobachten. Prüfen, ob Hals und Rumpf den Blick und die tatsächlichen Bisse und Schlucke begleiten. Füße am Boden, Körperteile an der Haut, Wecken, Flucht und Pause prüfen.",
       "local_validation": {
         "engine": "Godot 4.6.3.stable.official.7d41c59c4",
         "head": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
@@ -7629,7 +7634,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-21T14:57:56.323Z",
+      "checks_observed_at": "2026-12-21T15:18:03.816Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8273,10 +8278,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
+      "tree_sha": "b70b4f314923415f1b663443ff74db0561a20ea6",
       "main_sha": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
       "candidate_tree": null,
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/353",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/354",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8746,34 +8751,34 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-21T14:57:56.323Z",
-        "head": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
-        "base": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
+        "now": "2026-12-21T15:18:03.816Z",
+        "head": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
+        "base": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
         "merged": false,
         "draft": false,
         "gates": [
           [
-            "Project dashboard",
-            50826610320,
-            "completed",
-            "success"
-          ],
-          [
             "Godot validation",
-            50826610315,
+            50832076382,
             "queued",
             null
           ],
           [
-            "Environment render validation",
-            50826610499,
+            "Project dashboard",
+            50832076350,
             "queued",
             null
           ],
           [
             "Desktop export validation",
-            50826610425,
-            "in_progress",
+            50832076418,
+            "queued",
+            null
+          ],
+          [
+            "Environment render validation",
+            50832076353,
+            "queued",
             null
           ]
         ]
@@ -10682,25 +10687,11 @@
         "tree_sha": "f4d7eaf35691bc4d3bd45829d8e22b79e5efda20",
         "checks": [
           {
-            "id": 50826610320,
-            "name": "Project dashboard",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
-          },
-          {
             "id": 50826610315,
             "name": "Godot validation",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610315"
-          },
-          {
-            "id": 50826610499,
-            "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499"
           },
           {
             "id": 50826610425,
@@ -10708,6 +10699,20 @@
             "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610425"
+          },
+          {
+            "id": 50826610320,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610320"
+          },
+          {
+            "id": 50826610499,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50826610499"
           }
         ],
         "checkpoint": "PR #353 nach integriertem #352. Wanderherden nutzen geteilte Ruheplätze, Beeren und Süßwasserufer. Zehn gezielte Godot-Tests und beide Quellprüfungen grün. Kugelwelt mit natürlich erzeugter Viererherde im zweiten Prozess geprüft. Win64-Archiv verifiziert und identische PCK im Linux-Release getestet. Ziel-PC offen.",
@@ -10727,7 +10732,8 @@
           "sha256": "9447148095cb61fd623cf446457137f1afd04866998f7dc2db2d2fbdcebf1d8d",
           "limitations": "Simuliert im aktiven Gebiet. Windows auf dem Zielgerät und vollständige Integrationsprüfungen ausstehend."
         },
-        "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen."
+        "stage_test_case": "Eine Wanderherde in neuem Gelände finden. E zeigt die Lebensweise und das Verhalten. Bei Ruhe hält ein Tier Wache, Beeren werden verbraucht, Trinken erfolgt vom Ufer. Nach Gefahr und einem Neustart stimmen Identität und Etappe. Im selben Gebiet bleiben Nestfamilien bestehen.",
+        "merge_sha": null
       },
       "motion": {
         "stage": "CREATURE-TIERBEWEGUNG",
@@ -10736,7 +10742,46 @@
         "basis": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c",
         "branch": "agent/creature-tierbewegung-20261221",
         "scope": "creatures/behavior, creatures/runtime, Körpersprache und ausgewählte Tests",
-        "depends_on": 353
+        "depends_on": 353,
+        "status": "in_progress",
+        "pr": 354,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/354",
+        "head_sha": "1ba200f32f040c6ea1c22d991e983e6df83e7d86",
+        "local_commit": "e6f37c48794424361ad886c9b4b67a74ae3022c2",
+        "tree_sha": "b70b4f314923415f1b663443ff74db0561a20ea6",
+        "checks": [
+          {
+            "id": 50832076382,
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076382"
+          },
+          {
+            "id": 50832076350,
+            "name": "Project dashboard",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076350"
+          },
+          {
+            "id": 50832076418,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076418"
+          },
+          {
+            "id": 50832076353,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50832076353"
+          }
+        ],
+        "checkpoint": "PR #354 basiert auf dem Head von #353. Artikulierte Hals- und Rumpfbewegung, belastete Schritte, Wachblick, Schlaf, Fressen und Trinken in der Kugelwelt. 55 Haltungsprüfungen und sechs gezielte Tests grün. Windows-Export und Startprüfung mit identischen Daten auf Linux erfolgreich.",
+        "next_step": "Gezielte Tests und Sichtkontrolle abschließen. #353 nach den vier Pflichtprüfungen zuerst integrieren. #354 anschließend auf main ausrichten und am aktuellen Integrationsstand verifizieren.",
+        "validation_command": "python3 tools/validate_godot.py --tests wildlife_posture_test creature_animation_continuity_test creature_eye_expression_test creature_part_articulation_test creature_expression_test wildlife_spawn_budget_test herd_route_test wildlife_drinking_test wildlife_foraging_test wildlife_hunting_test herd_behavior_test --skip-import --skip-main --output ../motionverified"
       }
     }
   ],
@@ -10792,7 +10837,7 @@
     "resume_on_new_request": true,
     "owner": "codex-20261221-5830474c-tierbewegung",
     "last_handoff_at": "2026-12-21T14:57:56.323Z",
-    "updated_at": "2026-12-21T15:02:04.723Z",
+    "updated_at": "2026-12-21T15:18:03.816Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -10802,18 +10847,18 @@
       "eligible": 1
     },
     "handoff": {
-      "at": "2026-12-21T15:02:04.723Z",
+      "at": "2026-12-21T15:18:03.816Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "CREATURE-TIERBEWEGUNG",
-      "next_step": "Sichtbare, körperabhängige Bewegungen in der Kugelwelt verbessern und die konkreten Übergänge prüfen. Vor Integration alle Gates von #353 berücksichtigen.",
+      "next_step": "Gezielte Tests und Sichtkontrolle abschließen. #353 nach den vier Pflichtprüfungen zuerst integrieren. #354 anschließend auf main ausrichten und am aktuellen Integrationsstand verifizieren.",
       "main": "60dcbeaac99f312de7b5acfd9393e5e11a8f72dc",
-      "active_pr": 353,
-      "branch": "agent/creature-wanderherden-20261221",
-      "head_sha": "9222afa9ae3cc7a027a023630d75dac4d1eaaa9c"
+      "active_pr": 354,
+      "branch": "agent/creature-tierbewegung-20261221",
+      "head_sha": "1ba200f32f040c6ea1c22d991e983e6df83e7d86"
     }
   },
-  "updated_at": "2026-12-21T15:02:04.723Z",
+  "updated_at": "2026-12-21T15:18:03.816Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
