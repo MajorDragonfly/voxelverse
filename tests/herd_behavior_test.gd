@@ -133,13 +133,22 @@ func _danger() -> void:
 	_expect(stranger._memory==0.0 and stranger.position.distance_to(predator.position)>9.0 and stranger.position.distance_to(scout.position)<10.0 and Steering.clear_sight(scout,stranger),"Outsider did not start in the warning-only area")
 	scout._sense()
 	_expect(young._intent=="flee" and young._target==null and young._last_seen==scout._last_seen,"First-hand alarm did not reach sibling")
+	_expect(scout.herd.protecting() and young.herd.cover_left > 0.0 and scout.herd.brace(scout) > 0.0,
+		"Visible youngster did not get a head start from the adult")
+	_expect(stranger.herd.cover_left == 0.0, "Protection crossed the family boundary")
 	_expect(heard==["warn"],"Expected one warning, got "+str(heard))
 	_expect(stranger._memory==0.0,"Alarm crossed a colony boundary")
 	var point: Vector3 = young._last_seen
+	await _ticks(10)
+	var stance: Dictionary = scout._preview._motion.expression_pose
+	_expect(stance.get("display", 0.0) > 0.2 and stance.mouth_open > 0.2, "Family warning lacked a visible display")
+	var away := (scout.global_position - point).slide(scout.up_direction).normalized()
+	_expect(scout.herd.screen_heading(away).dot(away) > 0.65, "Adult turned toward the predator")
 	predator.position=Vector3(18,100.05,-18)
 	await _ticks(15)
 	_expect(young._last_seen==point and young._target==null,"Second-hand warning tracked an invisible hunter")
 	await _ticks(235)
+	_expect(not scout.herd.protecting() and young.herd.cover_left == 0.0, "Cover outlived alarm")
 	_expect(young._memory==0.0 and young._intent!="flee","Warning never expired")
 	observations.alarm=heard
 	await _clear()

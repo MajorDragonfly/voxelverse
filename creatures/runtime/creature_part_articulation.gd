@@ -145,14 +145,14 @@ func advance(delta: float, idle_time: float = -1.0) -> void:
 		ear_target = (0.5 - 0.5 * cos(idle_time * 1.2)) * 0.1
 	if _action.is_empty():
 		mouth_target = maxf(mouth_target, _ambient_mouth)
-		ear_target = maxf(ear_target, ambient_ear)
+		ear_target = clampf(ambient_ear, -1.0, 0.0) if ambient_ear < 0.0 else maxf(ear_target, ambient_ear)
 	var blend: float = 1.0 - exp(-26.0 * delta)
 	_mouth = lerpf(_mouth, mouth_target, blend)
 	_grip = lerpf(_grip, grip_target, blend)
 	_fin = lerpf(_fin, fin_target, blend)
 	if fin_target == 0.0 and _fin < 0.00001: _fin = 0.0
 	_ear = lerpf(_ear, ear_target, blend)
-	if ear_target == 0.0 and _ear < 0.00001: _ear = 0.0
+	if ear_target == 0.0 and absf(_ear) < 0.00001: _ear = 0.0
 	_wing = lerpf(_wing, wing_target, blend)
 	if wing_target == 0.0 and _wing < 0.00001: _wing = 0.0
 	if mouth_target == 0.0 and _mouth < 0.00001: _mouth = 0.0
@@ -161,7 +161,7 @@ func advance(delta: float, idle_time: float = -1.0) -> void:
 
 
 func is_active() -> bool:
-	return not _action.is_empty() or (not _manual and (_mouth > 0.0 or _grip > 0.0 or _fin > 0.0 or _ear > 0.0 or _wing > 0.0))
+	return not _action.is_empty() or (not _manual and (_mouth > 0.0 or _grip > 0.0 or _fin > 0.0 or absf(_ear) > 0.0 or _wing > 0.0))
 
 
 func debug_state() -> Dictionary:

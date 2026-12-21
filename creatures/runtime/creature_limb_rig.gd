@@ -90,7 +90,7 @@ static func level_legs(preview: Node3D, body_bottom: float) -> float:
 	return ground
 
 
-static func pose(record: Dictionary, ankle_world: Vector3) -> void:
+static func pose(record: Dictionary, ankle_world: Vector3, dynamic := false) -> void:
 	var root: Node3D = record["root"]
 	if not is_instance_valid(root) or not root.is_inside_tree():
 		return
@@ -104,6 +104,14 @@ static func pose(record: Dictionary, ankle_world: Vector3) -> void:
 	# Small reach changes (breathing, terrain) preserve the contact rather
 	# than lifting an entire leg. Large authoring changes rebuild the mesh.
 	var stretch: float = _reach_scale(distance, first, second)
+	if dynamic:
+		# The exact two-link solution has an infinite derivative at full
+		# extension. Begin a small, smooth stretch before the knee locks.
+		# Keep the endpoint exact and the authored rest lengths immutable.
+		var excess := distance / (first + second) - 1.0
+		if excess > -0.105:
+			var u := excess + 0.105
+			stretch = 1.0 + u * u / (u + 0.105)
 	first *= stretch
 	second *= stretch
 	var knee_position: Vector3 = _knee_point(ankle, first, second, record["pole"])
@@ -118,7 +126,7 @@ static func pose(record: Dictionary, ankle_world: Vector3) -> void:
 	socket.basis = root.global_basis.inverse() * preview.global_basis * record["foot_basis"] * Basis.from_scale(Vector3.ONE * root.scale.x)
 
 
-static func plant(record: Dictionary, contact_world: Vector3, normal_world: Vector3, frame_basis: Basis) -> void:
+static func plant(record: Dictionary, contact_world: Vector3, normal_world: Vector3, frame_basis: Basis, roll := 0.0, forward := Vector3.FORWARD, dynamic := false) -> void:
 	var root: Node3D = record["root"]
 	if not is_instance_valid(root) or not root.is_inside_tree():
 		return
@@ -127,9 +135,12 @@ static func plant(record: Dictionary, contact_world: Vector3, normal_world: Vect
 	if normal.length_squared() < 0.1:
 		normal = up
 	var alignment := Basis(Quaternion(up, normal))
+	if not is_zero_approx(roll):
+		var axle := (frame_basis * forward).cross(up).normalized()
+		if not axle.is_zero_approx(): alignment *= Basis(axle, roll)
 	var end_basis: Basis = alignment * frame_basis * record["foot_basis"] * Basis.from_scale(Vector3.ONE * root.scale.x)
 	var foot: Node3D = record["foot"]
-	pose(record, contact_world - end_basis * foot.position)
+	pose(record, contact_world - end_basis * foot.position, dynamic)
 	var socket: Node3D = record["socket"]
 	socket.basis = socket.get_parent_node_3d().global_basis.inverse() * end_basis
 

@@ -152,7 +152,9 @@ func _update_attention(dt: float) -> void:
 		_visual_root.rotation.y = lerp_angle(yaw, sweep, 1.0 - exp(-7.0 * dt))
 		return
 	_scan_time = 0.0
-	if _dinner_guest != null and ai_state == "eat":
+	if herd.brace(self) > 0.2:
+		_turn_toward(_last_seen, 13.0, dt)
+	elif _dinner_guest != null and ai_state == "eat":
 		var guest: Node3D = _dinner_guest.get_ref()
 		if is_instance_valid(guest) and guest.is_inside_tree(): _turn_toward(guest.global_position, 3.6, dt)
 	elif ai_state == "drink" and _water_source.has("water"):
@@ -187,6 +189,9 @@ func _movement_speed(delta: float) -> float:
 		if _intent=="herd" and _formation=="trot": target = 1.16
 		if _intent=="watch" and herd.peek: target = 0.68
 		if _intent=="hunt" and herd.stalk_left > 0.0: target = 0.35
+	if _intent == "flee" and herd.cover_left > 0.0:
+		if wild_rank == "young": target *= 1.13
+		elif herd.protecting(): target *= 1.0 - 0.18 * smoothstep(4.0, 6.0, global_position.distance_to(_last_seen))
 	if walk != null and can_join_walk(): target = walk.pace
 	_pace = move_toward(_pace, target, delta * (3.8 if walk != null else 2.2))
 	var speed := _move_speed * _pace
@@ -503,6 +508,9 @@ func _desired_heading() -> Vector3:
 	# The normal separation, floor and obstacle tests still steer this heading.
 	if walk != null and can_join_walk(): return walk.heading()
 	if GameState.current_phase==0:
+		if _intent == "flee" and herd.cover_left > 0.0 and wild_rank != "young":
+			if herd.brace(self) > 0.55: return Vector3.ZERO
+			return herd.screen_heading(super._desired_heading())
 		if _intent=="watch" and herd.peek and _approachable:
 			var nose := (_goal-global_position).slide(up_direction)
 			return nose.normalized() if nose.length()>4.95 else Vector3.ZERO

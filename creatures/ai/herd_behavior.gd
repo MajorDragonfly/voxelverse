@@ -9,6 +9,11 @@ var destination := Vector3.ZERO
 var leg_left := 0.0
 var graze_left := 0.0
 var alarm_left := 0.0
+# One measured escape lane, never a persistent handle to the predator.
+const COVER_TIME := 1.65
+var cover_left := 0.0
+var _screen := Vector3.ZERO
+var _ward: WeakRef
 var peek := false
 var intercept := Vector3.ZERO
 var stalk_left := 0.0
@@ -17,6 +22,8 @@ var _last_nose := Vector3.ZERO
 var _sniffed := false
 
 func advance(dt: float) -> void:
+	cover_left = maxf(0.0, cover_left - dt)
+	if cover_left <= 0.0: _ward = null
 	alarm_left = maxf(0.0,alarm_left-dt)
 	leg_left = maxf(0.0,leg_left-dt)
 	graze_left = maxf(0.0,graze_left-dt)
@@ -130,18 +137,59 @@ func _warn(a: CharacterBody3D) -> void:
 		or not danger.is_physics_processing() or not a.can_perceive(danger,9.0): return
 	var count := 0
 	for peer: Node3D in a._sensed_neighbors:
-		if not _kin(a,peer) or peer._memory>0.0 or peer._threat_timer>0.0 or peer._returning or peer.walk!=null: continue
+		if not _kin(a,peer) or peer._threat_timer>0.0 or peer._returning or peer.walk!=null: continue
+		var can_cover: bool = a.wild_rank != "young" and peer.wild_rank == "young" and _ward == null \
+			and peer.herd.cover_left <= 0.0 and a.global_position.distance_squared_to(peer.global_position) < 30.25
+		if peer._memory > 0.0 and not (can_cover and peer._intent == "flee"): continue
 		if peer.get_node("SocialBehavior").attention_remaining>0.0: continue
 		if a.global_position.distance_squared_to(peer.global_position)>100.0 or not Steering.clear_sight(a,peer): continue
+		if can_cover:
+			_protect(a, peer)
+			# A youngster that independently saw the danger retains its
+			# own target, memory and escape direction.
+			if peer._memory > 0.0: continue
 		peer._stop_play("alarm")
 		peer._flee_warning(a._last_seen)
 		peer._formation = ""
 		peer.herd.peek = false
 		count += 1
 		if count==3: break
-	if count:
+	if count or _ward != null:
 		a.audio_event.emit(&"warn")
 		alarm_left = 6.0
+
+func _protect(a: CharacterBody3D, peer: CharacterBody3D) -> void:
+	var away := (a.global_position - Vector3(a._last_seen)).slide(a.up_direction).normalized()
+	var side := (peer.global_position - a.global_position).slide(a.up_direction).slide(away)
+	# Close the lateral gap without ever heading toward the hunter. At
+	# immediate bite range keep full escape speed, even during the display.
+	_screen = side.limit_length(1.0)
+	_ward = weakref(peer)
+	cover_left = COVER_TIME
+	peer.herd.cover_left = COVER_TIME
+	for member: CharacterBody3D in [a, peer]:
+		member._steer_remaining = 0.0
+		member.get_node("ExpressionBehavior").request_sample()
+
+
+func protecting() -> bool:
+	if cover_left <= 0.0 or _ward == null: return false
+	var young: Node3D = _ward.get_ref()
+	return is_instance_valid(young) and young.is_inside_tree() and not young.is_queued_for_deletion() \
+		and young.is_physics_processing() and not young.is_dead and young._intent == "flee"
+
+
+func screen_heading(escape: Vector3) -> Vector3:
+	if not protecting() or escape.is_zero_approx(): return escape
+	var step := smoothstep(0.18, 1.12, cover_left)
+	return (escape + _screen.slide(escape) * 0.95 * step).normalized()
+
+
+func brace(a: CharacterBody3D) -> float:
+	if cover_left < COVER_TIME - 0.68 or a._intent != "flee" or not protecting() or a._threat_timer > 0.0: return 0.0
+	var distance := a.global_position.distance_to(a._last_seen)
+	return smoothstep(4.0, 5.8, distance) * smoothstep(COVER_TIME - 0.68, COVER_TIME - 0.40, cover_left)
+
 
 func _track_prey(a: CharacterBody3D) -> void:
 	# The hunting layer already required unobstructed vision, a hungry

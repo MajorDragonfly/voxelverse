@@ -32,6 +32,7 @@ var _camera_pivot: Node3D
 var _camera: Camera3D
 
 var _phase: float = 0.0
+var _step_direction := Vector3.ZERO
 var _idle_time: float = 0.0
 var _movement_blend: float = 0.0
 var _bound_preview_id: int = 0
@@ -107,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	_animate_non_leg_parts()
 	if _meal != null and not _meal.kind.is_empty():
 		_meal.apply(_player, _preview, _part_roots, _meal_delta(delta), _movement_blend)
-	_animate_adaptive_legs()
+	_animate_adaptive_legs(delta)
 	_solve_ground_contact(delta)
 	_animate_camera(delta)
 
@@ -189,6 +190,7 @@ func _bind_runtime_visual() -> void:
 
 	_preview = candidate
 	_bound_preview_id = candidate.get_instance_id()
+	_step_direction = Vector3.ZERO
 	_base_preview_position = _preview.position
 	_grounding_offset = 0.0
 
@@ -426,14 +428,28 @@ func _animate_non_leg_parts() -> void:
 
 
 func _gait_settings() -> Dictionary:
-	return Gait.blended_parameters(_gait_profile, smoothstep(0.45, 1.0, _movement_blend))
+	var run := smoothstep(0.45, 1.0, _movement_blend)
+	var settings := Gait.blended_parameters(_gait_profile, run)
+	settings.duty = Gait.live_duty(_gait_profile, run)
+	return settings
 
 
-func _animate_adaptive_legs() -> void:
+func _animate_adaptive_legs(delta: float) -> void:
 	var settings: Dictionary = _gait_settings()
 	var turn := _motion_basis().inverse() * _player.get_real_velocity().slide(_player.up_direction)
-	var travel := Vector3(turn.x, 0, turn.z).normalized()
-	if travel.is_zero_approx(): travel = Vector3.FORWARD
+	var travel := Vector3(turn.x, 0, turn.z)
+	# Radial floor snap can leave a tiny nonzero tangent velocity. Never
+	# normalize this noise into a new full-length stride when stopping.
+	if travel.length_squared() < 0.035 * 0.035: travel = Vector3.ZERO
+	else: travel = travel.normalized()
+	# Retain the last heading during braking. On a reversal the reaching
+	# foot first passes under the hip instead of flipping across it.
+	if not travel.is_zero_approx():
+		if _movement_blend < 0.04 or _step_direction.is_zero_approx():
+			_step_direction = travel
+		else:
+			_step_direction = _step_direction.lerp(travel, 1.0 - exp(-14.0 * delta))
+	travel = _step_direction
 	for record in _leg_records:
 		var leg: Node3D = _get_valid_node3d(record, "root")
 		if leg == null:
@@ -449,6 +465,7 @@ func _animate_adaptive_legs() -> void:
 			leg.position = base_position
 			var step: Dictionary = Gait.sample(settings, gait_phase, _movement_blend)
 			record["lift"] = step["lift"]
+			record["roll"] = step.roll
 			record["swing"] = step["swing"]
 			# Grounding offsets reset on a ledge. Keep the pending footfall
 			# until this leg actually hits the floor again.
@@ -458,7 +475,7 @@ func _animate_adaptive_legs() -> void:
 			var offset: Vector3 = step.offset
 			var point: Vector3 = record["rest_contact_preview"] + Vector3.UP * offset.y - travel * offset.z
 			var frame: Transform3D = _ground_frame()
-			LimbRig.plant(record, frame * point, frame.basis.y.normalized(), frame.basis)
+			LimbRig.plant(record, frame * point, frame.basis.y.normalized(), frame.basis, step.roll, travel, true)
 			continue
 		var target_rotation: Vector3 = base_rotation
 		target_rotation.x += deg_to_rad(stride_degrees) * stride * _movement_blend
@@ -549,7 +566,7 @@ func _solve_ground_contact(delta: float) -> void:
 					hit_position = planted_hit["position"]
 					hit = planted_hit
 			var normal: Vector3 = hit.get("normal", up)
-			LimbRig.plant(record, hit_position + up * lift * float(record.get("step_height", 0.15)), normal, frame.basis)
+			LimbRig.plant(record, hit_position + up * lift * float(record.get("step_height", 0.15)), normal, frame.basis, record.get("roll", 0.0), _step_direction, true)
 			var rest: Vector3 = frame * record["rest_contact_preview"]
 			offsets.append((hit_position - rest).dot(up))
 			support_normals += normal

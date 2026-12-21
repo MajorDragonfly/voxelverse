@@ -193,6 +193,10 @@ func reset_part_actions() -> void:
 	set_process(motion_mode != "edit")
 
 
+func resting_muzzle() -> Vector3:
+	return _motion._spine.rest_muzzle if _motion._spine != null else Vector3.INF
+
+
 func set_locomotion_speed(speed: float, reference_speed: float) -> void:
 	_motion.land_speed = maxf(0.0, speed)
 	_locomotion_speed_ratio = clampf(speed / maxf(reference_speed, 0.1), 0.0, 1.0)
