@@ -146,6 +146,8 @@ func _ready() -> void:
 func _build() -> void:
 	entry = _local_button("TRIBE_AGE_ENTRY")
 	entry.name = "TribalAgeEntry"
+	entry.autowrap_mode = TextServer.AUTOWRAP_OFF
+	entry.custom_minimum_size.x = 226.0
 	Layout.action(entry, 36, 15)
 	entry.icon = Icons.icon("tribe", 20)
 	add_child(entry)
@@ -523,8 +525,10 @@ func _layout() -> void:
 	var feedback_parent: Node = _hud_content if compact_feedback else _hud.get_child(0)
 	if _feedback.get_parent() != feedback_parent:
 		_feedback.reparent(feedback_parent)
-	entry.position = Vector2(viewport_size.x - 242, 16)
-	entry.size = Vector2(226, 36)
+	# At large text sizes, grow the phase action to the left. Its icon,
+	# translated title and ellipsis must fit in the same row.
+	entry.size = entry.get_combined_minimum_size().ceil()
+	entry.position = Vector2(viewport_size.x - Layout.MARGIN - entry.size.x, Layout.MARGIN)
 	_top_bar.position = Vector2(18, 18)
 	_top_bar.size = Vector2(bar_width, 0)
 	_scroll.visible = _hud_content.visible

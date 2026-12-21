@@ -212,7 +212,12 @@ func _campaign_modals() -> void:
 		root.size = dimensions
 		await _frames(4)
 		_expect_campaign_entries(true, "gameplay " + str(dimensions))
-		_expect(not _physical(tribe.panel.entry).intersects(_physical(map._panel)), "Tribe entry overlaps the minimap.")
+		var entry: Button = tribe.panel.entry
+		var placement := _physical(entry)
+		_expect(not placement.intersects(_physical(map._panel)), "Tribe entry overlaps the minimap.")
+		_expect(placement.end.x <= float(dimensions.x) - Layout.MARGIN + 1.0, "Age action lost its right margin.")
+		_expect(entry.autowrap_mode == TextServer.AUTOWRAP_OFF and entry.size.x >= entry.get_minimum_size().x,
+				"Phase action wraps or clips the current translation.")
 		var mouse_before: int = Input.mouse_mode
 		player.find_child("OpenDiscoveryJournal", true, false).pressed.emit()
 		await _frames(4)
