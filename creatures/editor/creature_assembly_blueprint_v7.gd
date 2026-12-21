@@ -49,20 +49,9 @@ static func create_default() -> Dictionary:
 static func create_starter() -> Dictionary:
 	var design := create_default()
 	design.name = "Fenn"
-	preload("res://creatures/editor/creature_workshop_forms.gd").shape(design, "companion")
 	design.appearance = {"base_color": "cc663b", "accent_color": "522d3b", "belly_color": "ffe2ad",
 		"eye_color": "62c5b9", "horn_color": "ffeac0", "skin_type": "fur", "skin_strength": 0.45, "skin_scale": 0.70}
-	for part: Dictionary in design.parts:
-		match part.category:
-			"eyes":
-				# Mirrored sockets turn outwards so the iris also reads in profile.
-				part.shape_scale = Vector3(1.24, 1.20, 0.68)
-				part.rotation = Vector3(0, -36, 0)
-			"mouth": part.shape_scale = Vector3(0.77, 0.85, 0.82)
-			"legs": part.shape_scale = Vector3(1.32, 0.95, 1.12)
-			"tail": part.shape_scale = Vector3(1.85, 1.70, 1.32)
-	preload("res://creatures/editor/creature_anatomy.gd").reset_all_anchors(design)
-	design.assembly.sculpt_surface_bindings = 1
+	preload("res://creatures/editor/creature_start_anatomy.gd").apply(design, "fenn")
 	return design
 
 
