@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 793,
+  "revision": 794,
   "paused": false,
-  "intake_since_utc": "2026-12-22T20:23:09.700Z",
+  "intake_since_utc": "2026-12-22T20:55:10.882Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,27 +34,20 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/space-campaign-20261222",
-      "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
-      "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
-      "pr": 365,
-      "checkpoint": "SPACE-CAMPAIGN ist mit #365 auf main übernommen. Hauptzweig und Windows-Export haben denselben geprüften Quellstand. Alle vier Pflichtprüfungen, Frontend und öffentliche Kampagne bestanden. Alle acht Review-Threads sind aufgelöst. Windows-x64-ZIP mit 41 nativen Prüfungen bereitgestellt. Neue Universen, alle 16 Abflugstellen des Testseeds, Ausstieg über E, Rückkehr über H, Neustart und Spielstandschutz geprüft. Keine Grafik- oder FPS-Abnahme auf dem Ziel-PC.",
+      "branch": "agent/flight-and-creature-playtest-20261222",
+      "basis_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+      "head_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+      "pr": null,
+      "checkpoint": "Spieltest #365 aufgenommen. Vergleich auf dem integrierten Stand, danach Korrekturen und gemeinsame Win64-Prüfung.",
       "blocker": null,
-      "updated_at": "2026-12-22T20:23:10.135Z",
+      "updated_at": "2026-12-22T20:55:11.425Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 · Reisevertrag und Weltraumanschluss",
-      "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
-      "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
-      ],
+      "stage_goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
+      "validation_links": [],
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
@@ -2217,7 +2210,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "SPACE-CAMPAIGN und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #365 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen. Keine Wiederholung des abgeschlossenen Pakets.",
+      "next_step": "Flugflächen, Scankosten, Sichtbarkeit und Startschutz im Spiel reproduzieren und korrigieren.",
       "stage_test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "stage_testcase": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "common_integration": {
@@ -5902,58 +5895,12 @@
         }
       },
       "current_milestone": {
-        "id": "SPACE-CAMPAIGN",
-        "goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
-        "status": "done",
-        "test": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
-        "pr": 365,
-        "merge_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39"
+        "id": "FLIGHT-CREATURE-PLAYTEST",
+        "goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
+        "status": "in_progress"
       },
-      "merge_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
-      "current_official_runs": [
-        {
-          "id": 51150199502,
-          "name": "Project dashboard",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
-        },
-        {
-          "id": 51150199523,
-          "name": "Desktop export validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523"
-        },
-        {
-          "id": 51150199519,
-          "name": "Godot validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519"
-        },
-        {
-          "id": 51150199184,
-          "name": "Environment render validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184"
-        },
-        {
-          "id": 51150199744,
-          "name": "Voxelverse frontend review",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
-        },
-        {
-          "id": 51150199295,
-          "name": "Public campaign regression review",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
-        }
-      ],
+      "merge_sha": null,
+      "current_official_runs": [],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -8737,14 +8684,7 @@
         "integrated_via": 321
       },
       "phase": "roadmap",
-      "ci_snapshot": {
-        "Project dashboard": "success",
-        "Desktop export validation": "success",
-        "Godot validation": "success",
-        "Environment render validation": "success",
-        "Voxelverse frontend review": "success",
-        "Public campaign regression review": "success"
-      },
+      "ci_snapshot": {},
       "creature_life": {
         "id": "CREATURE-LIFE-01",
         "source_comment_id": 7704072830,
@@ -11577,7 +11517,7 @@
         "review_threads": 0,
         "merge_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01"
       },
-      "stage": "SPACE-CAMPAIGN",
+      "stage": "FLIGHT-CREATURE-PLAYTEST",
       "landfall": {
         "stage": "SPACE-LANDFALL",
         "status": "done",
@@ -12062,50 +12002,7 @@
         "merge_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
         "integrated_at": "2026-12-22T15:14:32.244Z"
       },
-      "checks": [
-        {
-          "id": 51150199502,
-          "name": "Project dashboard",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
-        },
-        {
-          "id": 51150199523,
-          "name": "Desktop export validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523"
-        },
-        {
-          "id": 51150199519,
-          "name": "Godot validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519"
-        },
-        {
-          "id": 51150199184,
-          "name": "Environment render validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184"
-        },
-        {
-          "id": 51150199744,
-          "name": "Voxelverse frontend review",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
-        },
-        {
-          "id": 51150199295,
-          "name": "Public campaign regression review",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
-        }
-      ],
+      "checks": [],
       "observed_at": "2026-12-22T20:22:51.437Z",
       "review_threads": 0,
       "campaign_flight": {
@@ -12362,7 +12259,34 @@
           "no_leaks_on_exit": true
         }
       },
-      "integrated_at": "2026-12-22T20:21:34Z"
+      "integrated_at": "2026-12-22T20:21:34Z",
+      "playtest_flight": {
+        "stage": "FLIGHT-CREATURE-PLAYTEST",
+        "status": "in_progress",
+        "basis_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+        "branch": "agent/flight-and-creature-playtest-20261222",
+        "head_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+        "pr": null,
+        "pr_url": null,
+        "merge_sha": null,
+        "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
+        "stage_goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
+        "checkpoint": "Spieltest #365 aufgenommen. Vergleich auf dem integrierten Stand, danach Korrekturen und gemeinsame Win64-Prüfung.",
+        "next_step": "Flugflächen, Scankosten, Sichtbarkeit und Startschutz im Spiel reproduzieren und korrigieren.",
+        "checks": [],
+        "validation_links": [],
+        "current_official_runs": [],
+        "ci_snapshot": {},
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7967322617",
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · Korrekturen zum Spieltest von #365 (Expeditionsflug)\n\n1. Die gezeigten groben, kantigen Flächen und streifigen Überlagerungen im Tiefflug des Testflugs beheben. Die Umgebung auch aus der Nähe und bis zum Horizont prüfen.\n2. In der Kreaturenphase die Ruckler beim Einschalten und beim Umschauen im Scanmodus untersuchen und reduzieren.\n3. Nester und Kreaturen vorausschauend sichtbar machen. Sie erscheinen derzeit erst kurz vor oder nach dem Vorbeilaufen.\n4. Eine sichere Ankunft gewährleisten. Ein feindliches Nest am Start hat im Spieltest in weniger als einer Sekunde zu einem Angriff geführt.\n\nAbnahme anhand des Flugbilds, des Scanmodus mit Kameraschwenk, der Annäherung an Nester und des Starts in der regulären Kugelkampagne. Vorhandene Spielstände, Nester und Tiere erhalten. Die Korrekturen gemeinsam als geprüfte Win64-Fassung bereitstellen.",
+        "affected": [
+          "space/testflight",
+          "world/surface",
+          "creatures",
+          "tests"
+        ],
+        "depends_on": "#365"
+      }
     }
   ],
   "last_reported_revision": 432,
@@ -12415,34 +12339,31 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "voxelverse-20261222-2054-playtest-029f0664cb19",
     "last_handoff_at": "2026-12-22T20:23:10.135Z",
-    "updated_at": "2026-12-22T20:23:10.135Z",
+    "updated_at": "2026-12-22T20:55:11.425Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T20:23:09.700Z",
-      "received": 0,
-      "eligible": 0,
-      "applied": 0
+      "started": "2026-12-22T20:55:10.882Z",
+      "received": 3,
+      "eligible": 1,
+      "applied": 1
     },
     "handoff": {
-      "at": "2026-12-22T20:23:10.135Z",
+      "at": "2026-12-22T20:55:11.425Z",
       "task_id": "USER-0007",
+      "stage": "FLIGHT-CREATURE-PLAYTEST",
       "status": "in_progress",
-      "stage": "SPACE-CAMPAIGN",
-      "stage_status": "done",
-      "next_step": "SPACE-CAMPAIGN und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #365 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen. Keine Wiederholung des abgeschlossenen Pakets.",
+      "next_step": "Flugflächen, Scankosten, Sichtbarkeit und Startschutz im Spiel reproduzieren und korrigieren.",
       "main": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
-      "active_pr": null,
-      "branch": "agent/space-campaign-20261222",
-      "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
-      "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
-      "needs_merge": false
+      "branch": "agent/flight-and-creature-playtest-20261222",
+      "head_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+      "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T20:23:10.135Z",
+  "updated_at": "2026-12-22T20:55:11.425Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
