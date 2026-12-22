@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 782,
+  "revision": 783,
   "paused": false,
   "intake_since_utc": "2026-12-22T15:10:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/space-campaign-20261222",
       "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
-      "head_sha": "a8112a9aa67288dd38eba91f17ef2c0e77aa1c33",
+      "head_sha": "eeb71918bff1f9f0192fc4a8e12b4204fd67d746",
       "pr": 365,
-      "checkpoint": "SPACE-CAMPAIGN PR #365 steht am festen Head a8112a9. Der native Entwicklungsbuchlauf bestand 641 Funktionsprüfungen, lieferte aber nur die programmierten 800×600-/1280×720-Bilder; der unveränderte CI-Vertrag verlangte zusätzlich 1920×1080. Die Render-Schleife deckt nun alle drei geforderten Größen in DE/EN ab; Projekt-Hygiene, Work-Packets, Matrixvertrag und Godot-Import sind lokal grün.",
+      "checkpoint": "SPACE-CAMPAIGN PR #365 steht am festen Head eeb7191. Der Godot-Gegenlauf deckte einen veralteten Buchvertrag und eine echte Subpixel-/Schriftgrößenlücke der neuen Weltraumaktion auf. Die Aktion skaliert jetzt bei kleinen Canvasgrößen auf mindestens 13 physische Pixel und ganze Höhenpixel; der Buchvertrag prüft die beauftragte erreichbare, lokalisierte Aktion statt einer alten Sperre. 1.275 Buchkontrollen und die vollständige 1.595er Menü-/Audio-/Buchmatrix sind lokal grün.",
       "blocker": null,
-      "updated_at": "2026-12-22T16:30:10.608Z",
+      "updated_at": "2026-12-22T17:06:12.879Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7948841537",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 · Reisevertrag und Weltraumanschluss",
       "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674052",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674309",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674175",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674292"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074676",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074737",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074720",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074944"
       ],
       "stages": [
         {
@@ -12120,112 +12120,112 @@
         "requested_basis_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
         "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
         "test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
-        "head_sha": "a8112a9aa67288dd38eba91f17ef2c0e77aa1c33",
-        "tree_sha": "9770e7095fda4aa77a2a7db8171c9e5af3f16652",
+        "head_sha": "eeb71918bff1f9f0192fc4a8e12b4204fd67d746",
+        "tree_sha": "65e739ff034dea7af9e4b6170b534415668e6e9e",
         "pr": 365,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/365",
-        "checkpoint": "Der fehlende 1920×1080-Zweig der isolierten nativen Entwicklungsbuchaufnahme ist ergänzt. Der vorangegangene Lauf belegt 641 grüne Buchprüfungen und 72 korrekte Bilder für zwei Größen; der neue Head erzeugt dieselbe Matrix zusätzlich in 1920×1080.",
-        "next_step": "Die vier offiziellen Gates und den Voxelverse-Frontend-Review am festen Head a8112a9 übernehmen; bei Erfolg und freien Reviews exakt diesen Head mergen und main verifizieren.",
+        "checkpoint": "Der Weltraumknopf ist bei 800×600, 1280×720 und 1920×1080 responsiv: mindestens 13 physische Schriftpixel, ganzzahlige Höhe, vollständig im Detailpanel, DE/EN, fokussierbar und erreichbar. Der aktualisierte Vertrag bestätigt die spielbare Aktion und unveränderte Fortschrittsdaten.",
+        "next_step": "Die vier offiziellen Gates und den Voxelverse-Frontend-Review am festen Head eeb7191 übernehmen; bei Erfolg und freien Reviews exakt diesen Head mergen und main verifizieren.",
         "checks": [
           {
-            "id": 51109674052,
+            "id": 51118074676,
             "name": "Project dashboard",
             "status": "queued",
             "conclusion": null,
-            "run_number": 896,
+            "run_number": 897,
             "workflow_id": 359561132,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674052/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674052/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674052"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074676/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074676/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074676"
           },
           {
-            "id": 51109674309,
+            "id": 51118074737,
             "name": "Desktop export validation",
             "status": "pending",
             "conclusion": null,
-            "run_number": 1205,
+            "run_number": 1206,
             "workflow_id": 352805524,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674309/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674309/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674309"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074737/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074737/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074737"
           },
           {
-            "id": 51109674175,
+            "id": 51118074720,
             "name": "Godot validation",
             "status": "pending",
             "conclusion": null,
-            "run_number": 1672,
+            "run_number": 1673,
             "workflow_id": 321670096,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674175/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674175/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674175"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074720/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074720/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074720"
           },
           {
-            "id": 51109674292,
+            "id": 51118074944,
             "name": "Environment render validation",
             "status": "queued",
             "conclusion": null,
-            "run_number": 1201,
+            "run_number": 1202,
             "workflow_id": 352816648,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674292/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674292/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674292"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074944/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074944/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074944"
           }
         ],
         "current_official_runs": [
           {
-            "id": 51109674052,
+            "id": 51118074676,
             "name": "Project dashboard",
             "status": "queued",
             "conclusion": null,
-            "run_number": 896,
+            "run_number": 897,
             "workflow_id": 359561132,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674052/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674052/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674052"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074676/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074676/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074676"
           },
           {
-            "id": 51109674309,
+            "id": 51118074737,
             "name": "Desktop export validation",
             "status": "pending",
             "conclusion": null,
-            "run_number": 1205,
+            "run_number": 1206,
             "workflow_id": 352805524,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674309/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674309/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674309"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074737/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074737/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074737"
           },
           {
-            "id": 51109674175,
+            "id": 51118074720,
             "name": "Godot validation",
             "status": "pending",
             "conclusion": null,
-            "run_number": 1672,
+            "run_number": 1673,
             "workflow_id": 321670096,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674175/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674175/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674175"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074720/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074720/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074720"
           },
           {
-            "id": 51109674292,
+            "id": 51118074944,
             "name": "Environment render validation",
             "status": "queued",
             "conclusion": null,
-            "run_number": 1201,
+            "run_number": 1202,
             "workflow_id": 352816648,
-            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674292/jobs",
-            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51109674292/logs",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674292"
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074944/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51118074944/logs",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074944"
           }
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674052",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674309",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674175",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674292"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074676",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074737",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074720",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074944"
         ],
-        "checks_observed_at": "2026-12-22T16:30:10.608Z",
-        "observed_at": "2026-12-22T16:30:10.608Z",
+        "checks_observed_at": "2026-12-22T17:06:12.879Z",
+        "observed_at": "2026-12-22T17:06:12.879Z",
         "ci_snapshot": {
           "Project dashboard": "queued",
           "Desktop export validation": "pending",
@@ -12289,6 +12289,21 @@
             "BOOK_FRAME_MATRIX_PASSED",
             "Godot 4.6.3 import"
           ]
+        },
+        "book_responsive_fix": {
+          "failed_run": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674175",
+          "failed_job": 157829171556,
+          "artifact": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51109674175/artifacts/17571676552",
+          "artifact_sha256": "38a89d1df27ccb06222a5562d7530bcee1f725404662fe7df62ab5dc76f72ce7",
+          "cause": "r32_13_book_test erwartete das nun spielbare Space-Kapitel als gesperrt; Expeditionsknopf lag bei 800×600 unter 12 physischen Pixeln und konnte durch eine gebrochene Höhe um Subpixel überstehen.",
+          "correction": "Weltraumaktion responsive auf mindestens 13 physische Pixel und ganzzahlige Höhe skaliert; Vertrag prüft erreichbare/lokalisierte Aktion.",
+          "corrected_head": "eeb71918bff1f9f0192fc4a8e12b4204fd67d746",
+          "local_retests": [
+            "r32_13_book_test 1275 checks green log 3d761e7afb22e745b7333258b3097111ebd330137283664f035cdb30614f5a61",
+            "int30_menu_audio_book 1595 checks green log ce44bef97438ba770c6a5d6e46f8342ac706424738057ba4ef12ca4c22c7a679",
+            "PROJECT_HYGIENE_PASSED",
+            "WORK_PACKETS_PASSED"
+          ]
         }
       }
     }
@@ -12345,7 +12360,7 @@
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
     "last_handoff_at": "2026-12-22T11:17:18.347Z",
-    "updated_at": "2026-12-22T16:30:10.608Z",
+    "updated_at": "2026-12-22T17:06:12.879Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -12358,19 +12373,19 @@
       "comment_id": 7948841537
     },
     "handoff": {
-      "at": "2026-12-22T16:30:10.608Z",
+      "at": "2026-12-22T17:06:12.879Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "SPACE-CAMPAIGN",
-      "next_step": "Die vier offiziellen Gates und den Voxelverse-Frontend-Review am festen Head a8112a9 übernehmen; bei Erfolg und freien Reviews exakt diesen Head mergen und main verifizieren.",
+      "next_step": "Die vier offiziellen Gates und den Voxelverse-Frontend-Review am festen Head eeb7191 übernehmen; bei Erfolg und freien Reviews exakt diesen Head mergen und main verifizieren.",
       "main": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "active_pr": 365,
       "branch": "agent/space-campaign-20261222",
-      "head_sha": "a8112a9aa67288dd38eba91f17ef2c0e77aa1c33",
+      "head_sha": "eeb71918bff1f9f0192fc4a8e12b4204fd67d746",
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T16:30:10.608Z",
+  "updated_at": "2026-12-22T17:06:12.879Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
