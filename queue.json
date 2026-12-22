@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 772,
+  "revision": 773,
   "paused": false,
   "intake_since_utc": "2026-12-22T10:53:32.959Z",
   "next_task_number": 8,
@@ -33,25 +33,25 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/space-signals-20261222",
       "basis_sha": "50e1f4c901fd8ab5b5cbcef8f883ce7ceb4d76fd",
-      "head_sha": null,
-      "pr": null,
-      "checkpoint": "Fortsetzung nach dem Atmosphärenflug erfasst. Fundorte im freien Testflug.",
+      "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+      "pr": 364,
+      "checkpoint": "Leuchtspuren im Testflug. Alle 48 Stellen in vier Systemen untersucht, davon zwölf beim Schwimmen. Feldbuch und Peilung nutzen nur Sitzungsdaten. #362 integriert. #363 in Prüfung. #364 wartet auf die Pflichtläufe.",
       "blocker": null,
-      "updated_at": "2026-12-22T10:54:04.659Z",
+      "updated_at": "2026-12-22T11:16:19.076Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M6 · belastbare frühe Dorfwirtschaft",
-      "stage_goal": "Lars möchte mit Voxelverse nach dem manuellen Atmosphärenflug weitermachen („Sehr cool weiter machen“). Fortsetzung von USER-0007 direkt nach #363.\n\nFür diesen Auftrag gewählter Spieltest SPACE-SIGNALS. Im Testflug charakteristische Oberflächenorte aus der Luft entdecken, frei dort landen, aussteigen, am Fundort untersuchen und die Funde bei der Weiterreise im Blick behalten. Die freie Flugsteuerung, die optionale Landehilfe und bestehende Spielstände erhalten. Spielbare Windows-Version und Aufnahme prüfen.",
+      "stage_goal": "SPACE-SIGNALS · Vom Tiefflug zu festen Fundorten auf der Oberfläche, vor Ort entdecken und im Feldbuch sammeln.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805268",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805284",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805151",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805055"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
       ],
       "stages": [
         {
@@ -2215,9 +2215,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Anflug, Untersuchung zu Fuß, wiederholte Besuche und Systemwechsel prüfen.",
-      "stage_test_case": "Manuell aus dem Orbit einfliegen, mit X bremsen, bei Hindernissen versetzen, Strg zum Sinken halten und zum Schweben loslassen. Über festem Boden und Wasser aufsetzen, mit E aussteigen und mit gedrückter Leertaste erneut abheben. Nach einem Systemwechsel zum erflogenen Ort zurückkehren. L bleibt optional.",
-      "stage_testcase": "Manuell aus dem Orbit einfliegen, mit X bremsen, bei Hindernissen versetzen, Strg zum Sinken halten und zum Schweben loslassen. Über festem Boden und Wasser aufsetzen, mit E aussteigen und mit gedrückter Leertaste erneut abheben. Nach einem Systemwechsel zum erflogenen Ort zurückkehren. L bleibt optional.",
+      "next_step": "Zuerst #363 nach #362 mit vier grünen Prüfungen und freien Reviews übernehmen. Danach #364 gegen den aktuellen main mit allen vier Pflichtprüfungen, gleicher Quelle und freien Reviews prüfen. Bei Erfolg den festen Head übernehmen, Merge-Tree verifizieren, bei Fehlern gezielt korrigieren. USER-0007 fortsetzen. #189, #246 und #259 schützen.",
+      "stage_test_case": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
+      "stage_testcase": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5900,59 +5900,59 @@
         }
       },
       "current_milestone": {
-        "id": "SPACE-ATMOSPHERE",
-        "goal": "SPACE-ATMOSPHERE · Standardschiff ohne Ortswahl in die Atmosphäre fliegen, abbremsen und selbst aufsetzen.",
+        "id": "SPACE-SIGNALS",
+        "goal": "SPACE-SIGNALS · Vom Tiefflug zu festen Fundorten auf der Oberfläche, vor Ort entdecken und im Feldbuch sammeln.",
         "status": "waiting_ci",
-        "test": "Manuell aus dem Orbit einfliegen, mit X bremsen, bei Hindernissen versetzen, Strg zum Sinken halten und zum Schweben loslassen. Über festem Boden und Wasser aufsetzen, mit E aussteigen und mit gedrückter Leertaste erneut abheben. Nach einem Systemwechsel zum erflogenen Ort zurückkehren. L bleibt optional.",
-        "branch": "agent/space-atmosphere-20261222",
-        "head_sha": "50e1f4c901fd8ab5b5cbcef8f883ce7ceb4d76fd",
-        "pr": 363
+        "test": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
+        "branch": "agent/space-signals-20261222",
+        "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+        "pr": 364
       },
       "merge_sha": null,
       "current_official_runs": [
         {
-          "id": 51035805268,
+          "id": 51043215986,
           "name": "Godot validation",
           "status": "queued",
           "conclusion": null,
-          "run_number": 1663,
-          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805268/jobs",
-          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805268/logs",
+          "run_number": 1665,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/logs",
           "workflow_id": 321670096,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805268"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986"
         },
         {
-          "id": 51035805284,
+          "id": 51043215998,
           "name": "Project dashboard",
-          "status": "queued",
-          "conclusion": null,
-          "run_number": 884,
-          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805284/jobs",
-          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805284/logs",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 887,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/logs",
           "workflow_id": 359561132,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805284"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998"
         },
         {
-          "id": 51035805151,
+          "id": 51043216048,
           "name": "Environment render validation",
           "status": "queued",
           "conclusion": null,
-          "run_number": 1192,
-          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805151/jobs",
-          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805151/logs",
+          "run_number": 1194,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/logs",
           "workflow_id": 352816648,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805151"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048"
         },
         {
-          "id": 51035805055,
+          "id": 51043215939,
           "name": "Desktop export validation",
-          "status": "in_progress",
+          "status": "queued",
           "conclusion": null,
-          "run_number": 1196,
-          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805055/jobs",
-          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805055/logs",
+          "run_number": 1198,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/logs",
           "workflow_id": 352805524,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805055"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
         }
       ],
       "ci_failure_history": [
@@ -6010,14 +6010,15 @@
           ]
         }
       ],
-      "test_case": "Manuell aus dem Orbit einfliegen, mit X bremsen, bei Hindernissen versetzen, Strg zum Sinken halten und zum Schweben loslassen. Über festem Boden und Wasser aufsetzen, mit E aussteigen und mit gedrückter Leertaste erneut abheben. Nach einem Systemwechsel zum erflogenen Ort zurückkehren. L bleibt optional.",
+      "test_case": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
       "local_validation": {
         "engine": "4.6.3.stable.official.7d41c59c4",
-        "tree": "f8a6ee39087cf9fab1e45c2a2f4c7a8842b2f81a",
-        "local_commit": "1d5538b857f21988d1d2fac06c3dbf8b1ed0ec88",
-        "head_sha": "50e1f4c901fd8ab5b5cbcef8f883ce7ceb4d76fd",
-        "passed": "12/12 gezielte Tests, stabile Quelle ohne lokale Änderungen. Verträge, Hygiene, 3966 Sprachtexte DE/EN und git diff --check sauber. SHA-256 results.json 06cc56de83dc8b6652347d382306f59b1d2c0e082ddc88c6dbe6ac510b01fc87.",
+        "tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
+        "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
+        "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+        "passed": "13/13 gezielte Tests bestanden, stabile saubere Quelle. 410 neue Prüfungen. Verträge, Hygiene, 4001 DE/EN-Sprachtexte, Paketregister und git diff --check sauber. SHA-256 results.json 512bd05a652629abe04a538c29da462f0f5417252464b40bfb493905d53a4728.",
         "tests": [
+          "signals_test",
           "atmosphere_test",
           "test_flight_test",
           "landfall_test",
@@ -6031,20 +6032,9 @@
           "save_slots_test",
           "frontend_test"
         ],
-        "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../atfinal",
-        "ui": "Die Flugansicht von #362 zeigt das Ziel. Im neuen Tiefflug wechselt dieselbe Anzeige zu Bodenfreiheit, Hindernissen, Vertikal- und Horizontaltempo. DE/EN in 1280×720 und 1920×1080 auch bei 150 Prozent einschließlich Menü mit Tastaturfokus. 30 Bilder im exportierten PCK, X11 Mesa llvmpipe Compatibility. Ingame-Aufnahme mit synchronisierten Originalgeräuschen und Standbild vor der reinen Audio-Abschaltkorrektur.",
-        "export": "Windows x86_64 Release. PE und PCK geprüft. Bytegleiches PCK unter Linux im nativen Release mit Tasteneingaben für Abheben, Landung und E sowie regulärem Fensterschluss. Headless und gerendert kompletter manueller Anflug im exportierten PCK mit Kursänderung, Schweben, Strg loslassen, Aufsetzen, Aussteigen, Tiefflug, J, H, Landehilfe, Titel und erneutem Start. ZIP CRC und Inhaltsvergleich grün.",
-        "regression": "203 Prüfungen für den Atmosphärenflug, 224 für die bisherigen Flugwege und 261 für Landgang. 48 manuelle Landungen bei 30/60/120 Hz in vier Systemen auf 16 Himmelskörpern. 29 Land und 19 Wasser. 22 weitere blockierte Anflüge. Beim Schließen die beiden Tonschleifen vor der Mixerfreigabe stoppen. Abschließender normaler WM-Fensterschluss und Test auf ausstehende Audioobjekte sauber.",
-        "source_sha256": "d58440d20e27fcb68a3f328e3b6d904393f4f0c4eb17c26f38bf30d14dfc7440",
-        "artifacts": [
-          "Voxelverse-Atmosphaerenflug.png",
-          "Voxelverse-Atmosphaerenflug.mp4",
-          "Voxelverse-2026-12-22-Atmosphaerenflug-Win64.zip"
-        ],
-        "zip_sha256": "afbda6d497e8a69a413d7801716896c91677e563760d8858b72d48979cf8879f",
-        "pack_sha256": "ed11502f1c05df8177a0c78f0bb8de92ac250628c6dad745455555ab695744c9",
-        "open": "Windows nativ und Referenz-PC nicht geprüft. Plan 350/350 ist nur die Auswahl. Vollständige Integration über die vier Pflichtläufe.",
-        "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/363"
+        "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
+        "ui": "Abgleich mit Flugkarte und Boden-HUD in DE/EN bei 1280×720 und 1920×1080, UI 1,0 und 1,5, Tastaturfokus, gesperrte Seiten und gewählte Peilung geprüft.",
+        "exports": "Win64 und Linux mit identischer PCK 1c377d9d61d2e6bd8ad65f30eb5044727e2000025c39a934b5b27be5f9052d95. Linux-X11-Programm mit Tastatur und normalem Fensterschluss geprüft. Gepackte Daten headless und Mesa OpenGL, manueller Bodenkontakt, zwei Sprünge, Rückkehr und Neustart. Zusätzlich 48/48 über vier Systeme und 16 Welten mit Landehilfe und 12 Untersuchungen im Wasser. Windows-Start und Leistung am Ziel-PC offen."
       },
       "review_fixes": [
         {
@@ -7632,7 +7622,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-22T10:37:04.049Z",
+      "checks_observed_at": "2026-12-22T11:16:19.076Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8276,10 +8266,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "f8a6ee39087cf9fab1e45c2a2f4c7a8842b2f81a",
-      "main_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01",
-      "candidate_tree": "f8a6ee39087cf9fab1e45c2a2f4c7a8842b2f81a",
-      "pr_url": null,
+      "tree_sha": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
+      "main_sha": "54ea4d0a714aa4c080be46c9f8da8949170f1615",
+      "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/364",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8750,9 +8740,9 @@
       "phase": "roadmap",
       "ci_snapshot": {
         "Godot validation": "queued",
-        "Project dashboard": "queued",
+        "Project dashboard": "success",
         "Environment render validation": "queued",
-        "Desktop export validation": "in_progress"
+        "Desktop export validation": "queued"
       },
       "creature_life": {
         "id": "CREATURE-LIFE-01",
@@ -9781,7 +9771,7 @@
           }
         ]
       },
-      "worker_handoff": "Zuerst #362 nach #361 mit aktuellem CI-Stand und Reviews prüfen und bei grünem Stand übernehmen. Danach #363 gegen den dann aktuellen main prüfen. Erst mit vier grünen Pflichtläufen, integrierten Abhängigkeiten, aktuellem Branch und freien Reviews mit festem Head übernehmen. Merge-Tree verifizieren. Fehler gezielt beheben. Anschließend USER-0007 fortsetzen. #189, #246 und #259 schützen.",
+      "worker_handoff": "Zuerst #363 nach #362 mit vier grünen Prüfungen und freien Reviews übernehmen. Danach #364 gegen den aktuellen main mit allen vier Pflichtprüfungen, gleicher Quelle und freien Reviews prüfen. Bei Erfolg den festen Head übernehmen, Merge-Tree verifizieren, bei Fehlern gezielt korrigieren. USER-0007 fortsetzen. #189, #246 und #259 schützen.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -11420,9 +11410,9 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "1d5538b857f21988d1d2fac06c3dbf8b1ed0ec88",
-      "merge_test_sha": "111afa0fdbf9603371b73ed3798687cd607d3f11",
-      "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../atfinal",
+      "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
+      "merge_test_sha": "113157d1b346cee938a12c3ec2307b9800bd868b",
+      "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
         "stage": "SPACE-TESTFLIGHT",
@@ -11589,7 +11579,7 @@
       "stage": "SPACE-SIGNALS",
       "landfall": {
         "stage": "SPACE-LANDFALL",
-        "status": "waiting_ci",
+        "status": "done",
         "request": "Lars möchte selbst entscheiden können, wo er mit dem Standardschiff landet, dann aussteigen und den Planeten erkunden. Im bisherigen Testvideo wirken die Planeten zu winzig. Die Welten für den Testflug deutlich vergrößern und die Größenwirkung im Anflug und zu Fuß zeigen.\n\nAn verschiedenen frei gewählten Orten auf der Kugel landen, aussteigen, die Umgebung zu Fuß erkunden, das Schiff wiederfinden, einsteigen und von dort ins All oder in ein anderes System weiterfliegen. Der bestehende Test bleibt unabhängig vom Kampagnenspielstand. Spielbare Windows-Version und anschauliche Aufnahme.",
         "branch": "agent/space-landfall-20261222",
         "basis_sha": "a994d63f0cc4b92e9e11c8f00e9df16319446a56",
@@ -11599,8 +11589,8 @@
         "tree_sha": "5f8c1167c3b8eef2af811737771623fe7a8fea46",
         "local_commit": "73c1d8754dcde863fe4720574bb9d25e77d02165",
         "main_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01",
-        "checkpoint": "Landgang mit L, freier Ortswahl per Maus, E zum Aussteigen und Wiedereinsteigen, WASD, Schwimmen und H halten zum Schiff. 64-facher Durchmesser, Haven 25,344 km. Windows-ZIP, Video und Bild für Lars gespeichert. PR #362 auf #361. Testflug ohne Kampagnenänderung.",
-        "next_step": "Nach #361 vier Pflichtläufe und Review abwarten, dann mit festem Head übernehmen.",
+        "checkpoint": "Vier Pflichtläufe erfolgreich. Merge auf main mit gleichem Tree verifiziert.",
+        "next_step": "Übernommen.",
         "merge_test_sha": "1c4861d6893bd71b73bfd4043cbccc24f57a10d1",
         "candidate_tree": "5f8c1167c3b8eef2af811737771623fe7a8fea46",
         "stage_goal": "SPACE-LANDFALL · Freie Landungen, nachvollziehbarer Maßstab und Erkundung auf allen 16 Testwelten.",
@@ -11610,8 +11600,8 @@
           {
             "id": 51030415904,
             "name": "Godot validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1661,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030415904/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030415904/logs",
@@ -11643,8 +11633,8 @@
           {
             "id": 51030410599,
             "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1194,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030410599/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030410599/logs",
@@ -11652,7 +11642,7 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51030410599"
           }
         ],
-        "checks_observed_at": "2026-12-22T10:37:04.049Z",
+        "checks_observed_at": "2026-12-22T11:16:19.076Z",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51030415904",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51030409099",
@@ -11660,10 +11650,10 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51030410599"
         ],
         "ci_snapshot": {
-          "Godot validation": "in_progress",
+          "Godot validation": "success",
           "Project dashboard": "success",
           "Environment render validation": "success",
-          "Desktop export validation": "in_progress"
+          "Desktop export validation": "success"
         },
         "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../landchecks",
         "local_validation": {
@@ -11704,8 +11694,8 @@
           {
             "id": 51030415904,
             "name": "Godot validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1661,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030415904/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030415904/logs",
@@ -11737,8 +11727,8 @@
           {
             "id": 51030410599,
             "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1194,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030410599/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51030410599/logs",
@@ -11746,9 +11736,10 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51030410599"
           }
         ],
-        "observed_at": "2026-12-22T10:37:04.049Z",
+        "observed_at": "2026-12-22T11:16:19.076Z",
         "acceptance": "Im drehbaren und zoombaren Globus eine Küste oder die Rückseite wählen, dort aufsetzen, aussteigen, gehen, schwimmen, zum Schiff zurückfinden und starten. Nach dem Systemwechsel zum selben Punkt zurückkehren. Spielstand unberührt lassen.",
-        "review_threads": 0
+        "review_threads": 0,
+        "merge_sha": "54ea4d0a714aa4c080be46c9f8da8949170f1615"
       },
       "atmosphere": {
         "stage": "SPACE-ATMOSPHERE",
@@ -11761,8 +11752,8 @@
         "head_sha": "50e1f4c901fd8ab5b5cbcef8f883ce7ceb4d76fd",
         "tree_sha": "f8a6ee39087cf9fab1e45c2a2f4c7a8842b2f81a",
         "local_commit": "1d5538b857f21988d1d2fac06c3dbf8b1ed0ec88",
-        "main_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01",
-        "merge_test_sha": "111afa0fdbf9603371b73ed3798687cd607d3f11",
+        "main_sha": "54ea4d0a714aa4c080be46c9f8da8949170f1615",
+        "merge_test_sha": "9922902b2fff96bed3f402d3639edad2e6c7d2e9",
         "candidate_tree": "f8a6ee39087cf9fab1e45c2a2f4c7a8842b2f81a",
         "stage_goal": "SPACE-ATMOSPHERE · Standardschiff ohne Ortswahl in die Atmosphäre fliegen, abbremsen und selbst aufsetzen.",
         "pr": 363,
@@ -11771,7 +11762,7 @@
           {
             "id": 51035805268,
             "name": "Godot validation",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "run_number": 1663,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805268/jobs",
@@ -11782,8 +11773,8 @@
           {
             "id": 51035805284,
             "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 884,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805284/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805284/logs",
@@ -11793,8 +11784,8 @@
           {
             "id": 51035805151,
             "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1192,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805151/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805151/logs",
@@ -11804,8 +11795,8 @@
           {
             "id": 51035805055,
             "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1196,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805055/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805055/logs",
@@ -11813,7 +11804,7 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805055"
           }
         ],
-        "checks_observed_at": "2026-12-22T10:37:04.049Z",
+        "checks_observed_at": "2026-12-22T11:16:19.076Z",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805268",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805284",
@@ -11821,10 +11812,10 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805055"
         ],
         "ci_snapshot": {
-          "Godot validation": "queued",
-          "Project dashboard": "queued",
-          "Environment render validation": "queued",
-          "Desktop export validation": "in_progress"
+          "Godot validation": "in_progress",
+          "Project dashboard": "success",
+          "Environment render validation": "success",
+          "Desktop export validation": "success"
         },
         "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../atfinal",
         "local_validation": {
@@ -11863,12 +11854,12 @@
           "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/363"
         },
         "checkpoint": "Manueller Eintritt mit W, Maus und X. Strg hält die Abwärtsbewegung bis zum Kontakt. Unterbrechung, Schwebeflug, echte Position und Richtung, Wasser und Hindernisse, E und manueller Neustart möglich. L ist freiwillig. Windows-ZIP, Video und Bild für Lars gespeichert. PR #363 auf #362. #361 integriert.",
-        "next_step": "Zuerst #362 nach #361 mit aktuellem CI-Stand und Reviews prüfen und bei grünem Stand übernehmen. Danach #363 gegen den dann aktuellen main prüfen. Erst mit vier grünen Pflichtläufen, integrierten Abhängigkeiten, aktuellem Branch und freien Reviews mit festem Head übernehmen. Merge-Tree verifizieren. Fehler gezielt beheben. Anschließend USER-0007 fortsetzen. #189, #246 und #259 schützen.",
+        "next_step": "#363 nach #362 gegen den aktuellen main mit vier grünen Pflichtläufen und freier Review prüfen und übernehmen. Erst danach #364.",
         "checks": [
           {
             "id": 51035805268,
             "name": "Godot validation",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "run_number": 1663,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805268/jobs",
@@ -11879,8 +11870,8 @@
           {
             "id": 51035805284,
             "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 884,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805284/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805284/logs",
@@ -11890,8 +11881,8 @@
           {
             "id": 51035805151,
             "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1192,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805151/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805151/logs",
@@ -11901,8 +11892,8 @@
           {
             "id": 51035805055,
             "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1196,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805055/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51035805055/logs",
@@ -11910,19 +11901,212 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51035805055"
           }
         ],
-        "observed_at": "2026-12-22T10:37:04.049Z",
+        "observed_at": "2026-12-22T11:16:19.076Z",
         "acceptance": "Manuell aus dem Orbit einfliegen, mit X bremsen, bei Hindernissen versetzen, Strg zum Sinken halten und zum Schweben loslassen. Über festem Boden und Wasser aufsetzen, mit E aussteigen und mit gedrückter Leertaste erneut abheben. Nach einem Systemwechsel zum erflogenen Ort zurückkehren. L bleibt optional.",
         "review_threads": 0
       },
       "signals": {
         "stage": "SPACE-SIGNALS",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "request": "Lars möchte mit Voxelverse nach dem manuellen Atmosphärenflug weitermachen („Sehr cool weiter machen“). Fortsetzung von USER-0007 direkt nach #363.\n\nFür diesen Auftrag gewählter Spieltest SPACE-SIGNALS. Im Testflug charakteristische Oberflächenorte aus der Luft entdecken, frei dort landen, aussteigen, am Fundort untersuchen und die Funde bei der Weiterreise im Blick behalten. Die freie Flugsteuerung, die optionale Landehilfe und bestehende Spielstände erhalten. Spielbare Windows-Version und Aufnahme prüfen.",
         "branch": "agent/space-signals-20261222",
         "basis_sha": "50e1f4c901fd8ab5b5cbcef8f883ce7ceb4d76fd",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7947938914",
-        "depends_on": "#363"
-      }
+        "depends_on": "#363",
+        "checks": [
+          {
+            "id": 51043215986,
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1665,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/logs",
+            "workflow_id": 321670096,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986"
+          },
+          {
+            "id": 51043215998,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 887,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/logs",
+            "workflow_id": 359561132,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998"
+          },
+          {
+            "id": 51043216048,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1194,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/logs",
+            "workflow_id": 352816648,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048"
+          },
+          {
+            "id": 51043215939,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1198,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/logs",
+            "workflow_id": 352805524,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
+          }
+        ],
+        "current_official_runs": [
+          {
+            "id": 51043215986,
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1665,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/logs",
+            "workflow_id": 321670096,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986"
+          },
+          {
+            "id": 51043215998,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 887,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/logs",
+            "workflow_id": 359561132,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998"
+          },
+          {
+            "id": 51043216048,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1194,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/logs",
+            "workflow_id": 352816648,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048"
+          },
+          {
+            "id": 51043215939,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1198,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/logs",
+            "workflow_id": 352805524,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
+          }
+        ],
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
+        ],
+        "checks_observed_at": "2026-12-22T11:16:19.076Z",
+        "observed_at": "2026-12-22T11:16:19.076Z",
+        "ci_snapshot": {
+          "Godot validation": "queued",
+          "Project dashboard": "success",
+          "Environment render validation": "queued",
+          "Desktop export validation": "queued"
+        },
+        "review_threads": 0,
+        "merge_test_sha": "113157d1b346cee938a12c3ec2307b9800bd868b",
+        "stage_goal": "SPACE-SIGNALS · Vom Tiefflug zu festen Fundorten auf der Oberfläche, vor Ort entdecken und im Feldbuch sammeln.",
+        "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+        "tree_sha": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
+        "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
+        "main_sha": "54ea4d0a714aa4c080be46c9f8da8949170f1615",
+        "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
+        "pr": 364,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/364",
+        "local_validation": {
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
+          "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
+          "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+          "passed": "13/13 gezielte Tests bestanden, stabile saubere Quelle. 410 neue Prüfungen. Verträge, Hygiene, 4001 DE/EN-Sprachtexte, Paketregister und git diff --check sauber. SHA-256 results.json 512bd05a652629abe04a538c29da462f0f5417252464b40bfb493905d53a4728.",
+          "tests": [
+            "signals_test",
+            "atmosphere_test",
+            "test_flight_test",
+            "landfall_test",
+            "galaxy_catalog_test",
+            "galaxy_visits_test",
+            "fleet_runtime_test",
+            "localization_test",
+            "ui_design_preview_test",
+            "audio/audio_runtime_test",
+            "audio/audio_shutdown_test",
+            "save_slots_test",
+            "frontend_test"
+          ],
+          "command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
+          "ui": "Abgleich mit Flugkarte und Boden-HUD in DE/EN bei 1280×720 und 1920×1080, UI 1,0 und 1,5, Tastaturfokus, gesperrte Seiten und gewählte Peilung geprüft.",
+          "exports": "Win64 und Linux mit identischer PCK 1c377d9d61d2e6bd8ad65f30eb5044727e2000025c39a934b5b27be5f9052d95. Linux-X11-Programm mit Tastatur und normalem Fensterschluss geprüft. Gepackte Daten headless und Mesa OpenGL, manueller Bodenkontakt, zwei Sprünge, Rückkehr und Neustart. Zusätzlich 48/48 über vier Systeme und 16 Welten mit Landehilfe und 12 Untersuchungen im Wasser. Windows-Start und Leistung am Ziel-PC offen."
+        },
+        "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
+        "checkpoint": "Leuchtspuren im Testflug. Alle 48 Stellen in vier Systemen untersucht, davon zwölf beim Schwimmen. Feldbuch und Peilung nutzen nur Sitzungsdaten. #362 integriert. #363 in Prüfung. #364 wartet auf die Pflichtläufe.",
+        "next_step": "Zuerst #363 nach #362 mit vier grünen Prüfungen und freien Reviews übernehmen. Danach #364 gegen den aktuellen main mit allen vier Pflichtprüfungen, gleicher Quelle und freien Reviews prüfen. Bei Erfolg den festen Head übernehmen, Merge-Tree verifizieren, bei Fehlern gezielt korrigieren. USER-0007 fortsetzen. #189, #246 und #259 schützen.",
+        "acceptance": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer."
+      },
+      "checks": [
+        {
+          "id": 51043215986,
+          "name": "Godot validation",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 1665,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215986/logs",
+          "workflow_id": 321670096,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986"
+        },
+        {
+          "id": 51043215998,
+          "name": "Project dashboard",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 887,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215998/logs",
+          "workflow_id": 359561132,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998"
+        },
+        {
+          "id": 51043216048,
+          "name": "Environment render validation",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 1194,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043216048/logs",
+          "workflow_id": 352816648,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048"
+        },
+        {
+          "id": 51043215939,
+          "name": "Desktop export validation",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 1198,
+          "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/jobs",
+          "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51043215939/logs",
+          "workflow_id": 352805524,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
+        }
+      ],
+      "observed_at": "2026-12-22T11:16:19.076Z",
+      "review_threads": 0
     }
   ],
   "last_reported_revision": 432,
@@ -11973,11 +12157,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-1053-signals-5830474c",
     "last_handoff_at": "2026-12-22T10:37:28.745Z",
-    "updated_at": "2026-12-22T10:54:04.659Z",
+    "updated_at": "2026-12-22T11:16:19.076Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -12000,7 +12184,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T10:54:04.659Z",
+  "updated_at": "2026-12-22T11:16:19.076Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
