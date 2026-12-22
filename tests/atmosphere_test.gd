@@ -120,6 +120,12 @@ func _run() -> void:
 	_tap(KEY_ESCAPE)
 	flight.hud.find_child("ReturnToTitle",true,false).pressed.emit()
 	await scene_changed
+	# Exit with a running wind loop, as when closing the window in flight.
+	_check(current_scene.has_method("_start_flight"),"Back at title")
+	current_scene.find_child("TestFlight",true,false).pressed.emit()
+	await scene_changed
+	for i in 12: await process_frame
+	_check(current_scene.view.entry._wind.playing,"Wind channel active on new flight")
 	print("ATMOSPHERE_PASSED ",failures.is_empty()," checks=",checks," errors=",failures)
 	await preload("res://core/runtime_shutdown.gd").finish(self,0 if failures.is_empty() else 1)
 

@@ -64,8 +64,11 @@ func _ready() -> void:
 func pause(on: bool) -> void:
 	_wind.stream_paused=on
 
-func _exit_tree() -> void:
+func stop() -> void:
 	_wind.stop()
+
+func _exit_tree() -> void:
+	stop()
 
 func update(m: RefCounted, ship: Node3D, up: Vector3, air: float, h: float, dt: float) -> void:
 	_time+=dt

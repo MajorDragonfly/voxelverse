@@ -20,6 +20,7 @@ func _ready() -> void:
 	add_child(view)
 	# Stop the looping stream before the mixer drains on window close.
 	get_node("/root/AudioManager").tree_exiting.connect(view.engine.stop)
+	get_node("/root/AudioManager").tree_exiting.connect(view.entry.stop)
 	view.frame(model, 1.0 / 60.0)
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -39,7 +40,7 @@ func _leave() -> void:
 	if _leaving: return
 	_leaving = true
 	view.engine.stop()
-	view.entry.pause(true)
+	view.entry.stop()
 	get_tree().change_scene_to_file("res://ui/frontend/main_menu.tscn")
 
 func _toggle_chart() -> void:
