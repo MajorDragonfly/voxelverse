@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 776,
+  "revision": 777,
   "paused": false,
   "intake_since_utc": "2026-12-22T15:10:00.000Z",
   "next_task_number": 8,
@@ -35,18 +35,18 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "agent/space-campaign-20261222",
-      "basis_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+      "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "head_sha": null,
       "pr": null,
-      "checkpoint": "Auftrag und Basis erfasst. Anschluss des Raumfluges an die Kugelkampagne mit generiertem Universum pro Spielstand.",
+      "checkpoint": "SPACE-SIGNALS über PR #364 als aa26048 integriert und main-Einschluss des festen Heads fba463c verifiziert. SPACE-CAMPAIGN startet auf aa26048.",
       "blocker": null,
-      "updated_at": "2026-12-22T11:24:50.498Z",
+      "updated_at": "2026-12-22T15:14:32.244Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7948841537",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M6 · belastbare frühe Dorfwirtschaft",
-      "stage_goal": "SPACE-SIGNALS · Vom Tiefflug zu festen Fundorten auf der Oberfläche, vor Ort entdecken und im Feldbuch sammeln.",
+      "milestone": "M8 · Reisevertrag und Weltraumanschluss",
+      "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998",
@@ -2215,9 +2215,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Kampagnenwelten, Reiseübergabe und prozedurale Sternsysteme verbinden, Speichern und Rückkehr prüfen.",
-      "stage_test_case": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
-      "stage_testcase": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
+      "next_step": "Bestehenden Kampagnen- und Testflugzustand verbinden: pro Spielstand einen neuen Universums-Seed speichern, Systeme/Planeten daraus reproduzierbar erzeugen und Heimat/Spezies beim Flug, Landen, Rückkehr und Neustart erhalten.",
+      "stage_test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
+      "stage_testcase": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -8267,7 +8267,7 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": null,
-      "main_sha": "54ea4d0a714aa4c080be46c9f8da8949170f1615",
+      "main_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
       "pr_url": null,
       "visual_design": {
@@ -11907,7 +11907,7 @@
       },
       "signals": {
         "stage": "SPACE-SIGNALS",
-        "status": "waiting_ci",
+        "status": "done",
         "request": "Lars möchte mit Voxelverse nach dem manuellen Atmosphärenflug weitermachen („Sehr cool weiter machen“). Fortsetzung von USER-0007 direkt nach #363.\n\nFür diesen Auftrag gewählter Spieltest SPACE-SIGNALS. Im Testflug charakteristische Oberflächenorte aus der Luft entdecken, frei dort landen, aussteigen, am Fundort untersuchen und die Funde bei der Weiterreise im Blick behalten. Die freie Flugsteuerung, die optionale Landehilfe und bestehende Spielstände erhalten. Spielbare Windows-Version und Aufnahme prüfen.",
         "branch": "agent/space-signals-20261222",
         "basis_sha": "50e1f4c901fd8ab5b5cbcef8f883ce7ceb4d76fd",
@@ -12025,7 +12025,7 @@
         "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
         "tree_sha": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
         "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
-        "main_sha": "54ea4d0a714aa4c080be46c9f8da8949170f1615",
+        "main_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
         "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
         "pr": 364,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/364",
@@ -12057,7 +12057,9 @@
         "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
         "checkpoint": "Leuchtspuren im Testflug. Alle 48 Stellen in vier Systemen untersucht, davon zwölf beim Schwimmen. Feldbuch und Peilung nutzen nur Sitzungsdaten. #362 integriert. #363 in Prüfung. #364 wartet auf die Pflichtläufe.",
         "next_step": "Zuerst #363 nach #362 mit vier grünen Prüfungen und freien Reviews übernehmen. Danach #364 gegen den aktuellen main mit allen vier Pflichtprüfungen, gleicher Quelle und freien Reviews prüfen. Bei Erfolg den festen Head übernehmen, Merge-Tree verifizieren, bei Fehlern gezielt korrigieren. USER-0007 fortsetzen. #189, #246 und #259 schützen.",
-        "acceptance": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer."
+        "acceptance": "Auf Haven aussteigen, Sonnenkelch erreichen, R halten, B öffnen und Signal 2 anpeilen. Zum Schiff zurückkehren, manuell landen und aussteigen. Mit L optional beim dritten Signal auf der Südhalbkugel aufsetzen. Nach Systemwechsel bleiben Einträge erhalten, beim Neustart ist das Feldbuch leer.",
+        "merge_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
+        "integrated_at": "2026-12-22T15:14:32.244Z"
       },
       "checks": [
         {
@@ -12112,9 +12114,12 @@
         "status": "in_progress",
         "request": "Lars beauftragt das nächste große Voxelverse-Paket direkt nach #364. „Verbinde den Raumflug mit der Kreaturenphase und lass bei jedem neuen Spiel alle Planeten und Sonnensysteme random generieren.“\n\nUSER-0007 · SPACE-CAMPAIGN · Die reguläre Kugelkampagne mit dem manuellen Raumflug verbinden. Neues Spiel mit frischem Universums-Seed, reproduzierbare Systeme und Planeten im Spielstand. Die eigene Kreatur auf realen Kampagnenwelten steuern. Landung, Wechsel, Rückkehr und Neustart prüfen, vorhandene Spielstände schützen. Spielbare Windows-Version und Aufnahme prüfen.\n\nZugewiesener Integrationsbereich dieser Etappe nach SPACE-SIGNALS umfasst Welt, Kampagne, SessionFlow, Menü, Landung, Testflug, Lokalisierung und Prüfungen. Arbeitsbranch agent/space-campaign-20261222 ab fba463c982602521ecefe3e4ea69c550a2c2cc70.",
         "branch": "agent/space-campaign-20261222",
-        "basis_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+        "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7948841537",
-        "depends_on": "#364"
+        "depends_on": "#364",
+        "requested_basis_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
+        "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
+        "test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten."
       }
     }
   ],
@@ -12170,7 +12175,7 @@
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
     "last_handoff_at": "2026-12-22T11:17:18.347Z",
-    "updated_at": "2026-12-22T15:12:38.298Z",
+    "updated_at": "2026-12-22T15:14:32.244Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -12183,20 +12188,19 @@
       "comment_id": 7948841537
     },
     "handoff": {
-      "at": "2026-12-22T11:17:18.347Z",
+      "at": "2026-12-22T15:14:32.244Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "SPACE-SIGNALS",
-      "next_step": "Zuerst #363 nach #362 mit vier grünen Prüfungen und freien Reviews übernehmen. Danach #364 gegen den aktuellen main mit allen vier Pflichtprüfungen, gleicher Quelle und freien Reviews prüfen. Bei Erfolg den festen Head übernehmen, Merge-Tree verifizieren, bei Fehlern gezielt korrigieren. USER-0007 fortsetzen. #189, #246 und #259 schützen.",
-      "main": "54ea4d0a714aa4c080be46c9f8da8949170f1615",
-      "active_pr": 364,
-      "branch": "agent/space-signals-20261222",
-      "head_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
-      "tree_sha": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
-      "needs_merge": true
+      "status": "in_progress",
+      "stage": "SPACE-CAMPAIGN",
+      "next_step": "Bestehenden Kampagnen- und Testflugzustand verbinden: pro Spielstand einen neuen Universums-Seed speichern, Systeme/Planeten daraus reproduzierbar erzeugen und Heimat/Spezies beim Flug, Landen, Rückkehr und Neustart erhalten.",
+      "main": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
+      "active_pr": null,
+      "branch": "agent/space-campaign-20261222",
+      "head_sha": null,
+      "needs_merge": false
     }
   },
-  "updated_at": "2026-12-22T15:12:38.298Z",
+  "updated_at": "2026-12-22T15:14:32.244Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
