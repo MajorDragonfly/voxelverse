@@ -2,6 +2,42 @@
   "schema": 1,
   "packets": [
     {
+      "id": "EARLY-HERD-CROSSING",
+      "title": "Wechselpfade · Begegnungen fremder Herden",
+      "goal": "Weidegruppen nehmen einander wahr, weichen auf ihren Wegen aus und warnen sich bei Gefahr.",
+      "write_groups": [
+        "wildlife",
+        "creature_animation",
+        "localization",
+        "acceptance",
+        "creature_hud"
+      ],
+      "files": [
+        "creatures/ai/herd_crossing.gd",
+        "creatures/ai/living_creature_brain.gd",
+        "creatures/ai/herd_behavior.gd",
+        "creatures/ai/wildlife_company.gd",
+        "creatures/behavior/wildlife_social_pose.gd",
+        "tests/herd_crossing_test.gd",
+        "creatures/behavior/herd_expedition.gd",
+        "creatures/behavior/herd_transfer.gd",
+        "creatures/behavior/herd_wayfinder.gd",
+        "tests/herd_transfer_test.gd",
+        "ui/hud_presentation_v4.gd"
+      ],
+      "read": [
+        "docs/MODULE_CONTRACTS.md",
+        "art/STYLE_GUIDE.md",
+        "creatures/ai/herd_route.gd"
+      ],
+      "contracts": [
+        "wildlife",
+        "frontend_locale"
+      ],
+      "acceptance": "Zwei fremde Weidegruppen, sichtbare Rufantwort, geschütztes Jungtier, Wege kreuzen oder gemeinsam verweilen. Sichtschutz, Alarm ohne Kettenreaktion, Pause, Unterbrechung und Rückkehr zur Route im Spiel prüfen. Bewusster Herdenwechsel nach der Rufantwort, ohne Übertragung von Fortschritt oder gleichzeitige Begleitung.",
+      "limits": "Nur lokale Begegnungen aktiver Tiere in der Kreaturenphase. Keine Fernsimulation, Belohnung oder neue dauerhafte Beziehung."
+    },
+    {
       "id": "M6-D4-RIDING-01",
       "title": "Aufbruch · Reiten im frühen Stammeslager",
       "goal": "Ein Bewohner reist mit einem eigenen reitfähigen Tier zu einem gewählten Ort und steigt auf begehbarem Boden ab.",

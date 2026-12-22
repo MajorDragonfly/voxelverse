@@ -11,6 +11,16 @@ static func apply(a: Node3D, pose: Dictionary) -> void:
 		_display(pose, sin(PI * clampf(a._warning / a.warning_seconds, 0.0, 1.0)))
 		return
 	if a.ai_state == "flee":
+		if a.herd.heard_warning > 0.0:
+			# The listener ducks into its first stride. Only the witness calls.
+			var since: float = a.herd.STARTLE - a.herd.heard_warning
+			var duck := FamilyPose.pulse(since, 0.01, 0.17, 0.62)
+			var spring := FamilyPose.pulse(since, 0.19, 0.43, 0.87)
+			pose.ear -= 0.87 * duck
+			pose.eye_open *= 1.0 - 0.67 * duck
+			pose.neck_nod += 0.16 * spring - 0.27 * duck
+			pose.body_drop += 0.09 * duck
+			pose.tail_pitch += 0.35 * spring
 		if a.herd.cover_left > 0.0:
 			var u: float = 1.0 - a.herd.cover_left / a.herd.COVER_TIME
 			if a.wild_rank == "young":
@@ -18,6 +28,19 @@ static func apply(a: Node3D, pose: Dictionary) -> void:
 				pose.neck_nod -= 0.18 * sin(PI * u)
 			elif a.herd.protecting():
 				_display(pose, a.herd.brace(a) * smoothstep(0.0, 0.08, u))
+		return
+	if a.crossing != null and a._formation in ["listen","yield","pass","browse"]:
+		_crossing(a, a.crossing, pose)
+		return
+	if a._formation == "shelter" and a.ai_state in ["herd", "rest"]:
+		var time: float = a.herd.shelter_time
+		var crouch := FamilyPose.pulse(time, 0.0, 0.39, 1.31)
+		var peek := FamilyPose.pulse(time, 0.77, 1.78, 3.21)
+		pose.ear += 0.61 * peek - 0.64 * crouch
+		pose.body_drop += 0.064 * crouch
+		pose.neck_nod += 0.24 * peek - 0.15 * crouch
+		pose.tail_pitch += 0.35 * crouch
+		pose.head_roll -= 0.18 * peek
 		return
 	if not a.company.action.is_empty():
 		FamilyPose.company(a,pose)
@@ -124,6 +147,46 @@ static func _prance(pose: Dictionary, t: float, first: bool) -> void:
 		pose.tail_pitch -= 0.45 * arc
 		pose.ear += 0.84 * arc
 
+
+# Breath and ears anticipate the call, the jaw follows the neck. During a
+# pass the gaze lingers on the other animal while its feet follow the path.
+static func _crossing(a: CharacterBody3D, meeting: RefCounted, pose: Dictionary) -> void:
+	var b: CharacterBody3D = meeting.partner(a)
+	if not is_instance_valid(b) or not b.is_inside_tree(): return
+	var t: float = meeting.elapsed
+	var first: bool = meeting.index(a) == 0
+	var local: Vector3 = a._visual_root.global_basis.inverse() * (b.global_position - a.global_position)
+	var look := clampf(atan2(-local.x, -local.z), -0.65, 0.65)
+	var u := t if first else t - float(meeting.ACK)
+	var call := FamilyPose.pulse(u, 0.08, 0.42, 0.88)
+	var hear := FamilyPose.pulse(t, 1.17, 1.59, 2.26) if first else FamilyPose.pulse(t, 0.15, 0.60, 1.18)
+	var rise := FamilyPose.pulse(u, 0.0, 0.32, 1.07)
+	var attend := smoothstep(0.0, 0.31, t) * (1.0 - smoothstep(2.5, 3.92, t))
+	pose.ear += 0.66 * hear + 0.32 * rise
+	pose.neck_nod += 0.26 * rise - 0.09 * hear
+	pose.head_pitch += 0.20 * call
+	pose.mouth_open = maxf(pose.mouth_open, 0.78 * call)
+	pose.head_roll += (0.16 if first else -0.19) * hear
+	pose.breathing += 0.041 * rise
+	pose.neck_turn += look * attend * 0.63
+	pose.look_yaw = lerpf(pose.look_yaw, 0.48 * look, attend)
+	pose.tail_yaw *= 1.0 - 0.74 * attend
+	if meeting.passing:
+		var shift := FamilyPose.pulse(t, 2.08, 2.43, 2.96)
+		pose.body_drop += 0.045 * shift
+		pose.body_pitch -= 0.09 * shift
+		pose.tail_yaw -= 0.39 * look * attend
+	else:
+		var feed := FamilyPose.pulse(t, 2.43, 3.36, 4.65) if first else FamilyPose.pulse(t, 4.04, 5.19, 6.46)
+		var watch := FamilyPose.pulse(t, 4.29, 5.28, 6.53) if first else FamilyPose.pulse(t, 2.50, 3.61, 4.38)
+		pose.neck_nod -= 0.67 * feed
+		pose.head_pitch -= 0.35 * feed
+		pose.body_pitch -= 0.14 * feed
+		pose.body_drop += 0.065 * feed
+		pose.mouth_open += 0.14 * feed * (1.0 + sin(14.0 * t))
+		pose.ear += 0.57 * watch
+		pose.neck_turn += sin(2.5 * t) * 0.34 * watch
+		pose.tail_yaw += sin(5.2 * t) * 0.32 * feed
 
 static func _display(pose: Dictionary, amount: float) -> void:
 	pose["display"] = amount

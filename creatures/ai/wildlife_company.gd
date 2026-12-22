@@ -88,7 +88,7 @@ func _observe(a: CharacterBody3D, peer: Node3D) -> bool:
 # Sensing already collected the unobstructed members. No polling of all
 # animals and no new timers, even when a family streams out halfway through.
 func decide(a: CharacterBody3D) -> void:
-	if not _free(a): return
+	if a.crossing != null or not _free(a): return
 	if a._water_rest > 0.0:
 		if not _water and a._water_rest > 1.96 and a._intent == "rest":
 			_water = true

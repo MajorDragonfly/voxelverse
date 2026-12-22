@@ -9,6 +9,9 @@ var destination := Vector3.ZERO
 var leg_left := 0.0
 var graze_left := 0.0
 var alarm_left := 0.0
+const STARTLE := 0.88
+var heard_warning := 0.0
+var shelter_time := 0.0
 # One measured escape lane, never a persistent handle to the predator.
 const COVER_TIME := 1.65
 var cover_left := 0.0
@@ -40,6 +43,7 @@ func advance(dt: float) -> void:
 	nuzzle_left = maxf(0.0,nuzzle_left-dt)
 	cover_left = maxf(0.0, cover_left - dt)
 	if cover_left <= 0.0: _ward = null
+	heard_warning = maxf(0.0, heard_warning - dt)
 	alarm_left = maxf(0.0,alarm_left-dt)
 	leg_left = maxf(0.0,leg_left-dt)
 	graze_left = maxf(0.0,graze_left-dt)
@@ -177,7 +181,8 @@ func _warn(a: CharacterBody3D) -> void:
 		peer.herd.peek = false
 		count += 1
 		if count==3: break
-	if count or _ward != null:
+	var warned_neighbor: bool = a.crossing != null and a.crossing.warn(a)
+	if count or _ward != null or warned_neighbor:
 		a.audio_event.emit(&"warn")
 		alarm_left = 6.0
 

@@ -17,6 +17,7 @@ var senses := preload("res://creatures/behavior/herd_senses.gd").new()
 var enabled := false
 var joined := false
 var bonds := 0
+var transfer := preload("res://creatures/behavior/herd_transfer.gd").new()
 var guide := preload("res://creatures/behavior/herd_wayfinder.gd").new()
 var group := ""
 var route: RefCounted
@@ -63,6 +64,7 @@ func setup(parent: Node) -> void:
 func reset(full := false) -> void:
 	if route != null: route.end_visit(self)
 	joined = false
+	transfer.clear()
 	bonds = 0
 	guide.clear()
 	enabled = false
@@ -252,6 +254,40 @@ func _welcome() -> bool:
 		_invited[member.get_instance_id()] = true
 	return true
 
+func allows_crossing() -> bool:
+	return joined and _kid_left <= 0.0 and _target_leg < 0 and not guide.busy() and not route.guided()
+
+func change_herd(next: CharacterBody3D, welcomed: Dictionary) -> void:
+	# No teleport, free discovery, allegiance, or transfer of the old bond.
+	# Keep the current outing's stamps and alarm cooldown against repeated use.
+	route.end_visit(self)
+	leader = next
+	route = next.route
+	route.guest = weakref(self)
+	group = next.colony_id
+	_invited = welcomed
+	bonds = book.shared(group)
+	guide.clear()
+	senses.clear()
+	_last_lead = null
+	_last_actor = null
+	_first_print = null
+	_reader = null
+	_first_serial = -1
+	metres = 0.0
+	watching = 0.0
+	still = 0.0
+	_signal_left = 1.4
+	tracks.focus(true,group,book.field_rank()>=1)
+	tracks.flag(Vector3.INF)
+	control._call_voice()
+	actor.return_greeting(next)
+	next.herd._gesture(next, "tilt")
+	next.audio_event.emit(&"friend")
+	control._signs.call_at(next, false)
+	_show("TRAVEL","MOVE",next.global_position-actor.global_position,0.0,2)
+	_message("SWITCHED")
+
 func _pace(dt: float, visible_lead: bool) -> void:
 	if notes.has("pace"): return
 	# Only simultaneous progress down the leader's current path counts.
@@ -335,8 +371,11 @@ func _travel(dt: float) -> void:
 			_message("HOSTILE")
 			return
 		_invited[a.get_instance_id()] = true
+	var switch_pressed := requested and transfer.offered
+	if switch_pressed: requested = false
 	var hunter := Field.danger(tracks.nearby,actor,family)
 	if hunter != null:
+		transfer.clear()
 		guide.clear()
 		_release_calf()
 		watching = 0.0
@@ -354,6 +393,7 @@ func _travel(dt: float) -> void:
 			_stamp("guard",null)
 		return
 	if leader._memory > 0.0 or leader._intent == "flee" or leader._threat_timer > 0.0:
+		transfer.clear()
 		guide.clear()
 		_release_calf()
 		_last_lead = null
@@ -361,17 +401,21 @@ func _travel(dt: float) -> void:
 		_show("ALARM","CALM",offset,-1.0,1)
 		return
 	if _kid_left > 0.0:
+		transfer.clear()
 		_scout(dt,requested)
 		return
 	var settled: bool = route.plan.settled and route.plan.kind == "rest"
 	if not seen or gap > _range():
+		transfer.clear()
 		guide.cancel_request()
 		_last_lead = null
 		watching = 0.0
 		_show("TRAVEL","RETURN",offset,-1,1)
 		return
 	_pace(dt,seen and gap < 14.0)
-	if guide.advance(self,dt): return
+	if guide.advance(self,dt):
+		transfer.clear()
+		return
 	var pending: bool = _target_leg == route.plan.leg and route.guided()
 	if not pending:
 		tracks.flag(Vector3.INF)
@@ -387,6 +431,7 @@ func _travel(dt: float) -> void:
 			var code := str(route.plan.kind).to_upper()
 			_show("TO_"+code,"ARRIVE",goal-actor.global_position,1.0-clampf(distance/_range(),0.0,1.0))
 			return
+	if transfer.advance(self, dt, switch_pressed): return
 	if settled and leader._formation == "sentry" and not notes.has("rest"):
 		var watchable := gap > 4.2 and gap < 12.5 and actor.velocity.slide(actor.up_direction).length() < 0.65
 		watching = watching+dt if watchable else maxf(0.0,watching-dt)

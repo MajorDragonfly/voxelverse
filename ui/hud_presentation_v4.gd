@@ -150,6 +150,13 @@ func _layout() -> void:
 	var message := _hud.get_node_or_null("GameplayMessage") as Label
 	var target := _hud.get_node_or_null("CombatTargetPanel") as Control
 	var actions := _hud.get_node_or_null("BehaviorActions") as Control
+	# The field prompt can reflow after a viewport or font change, between
+	# two vitals ticks. Stack the receipt against its new rect before draw.
+	if actions != null and not actions.item_rect_changed.is_connected(_request_layout):
+		actions.item_rect_changed.connect(_request_layout)
+		actions.visibility_changed.connect(_request_layout)
+	if message != null and not message.visibility_changed.is_connected(_request_layout):
+		message.visibility_changed.connect(_request_layout)
 	var bottom := screen.y - 62.0 * font_scale
 	if actions != null and actions.is_visible_in_tree():
 		bottom = minf(bottom, Layout.physical_rect(actions).position.y - Layout.GAP)
