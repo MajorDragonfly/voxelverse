@@ -259,10 +259,10 @@ func _show_new() -> void:
 	_title_input.max_length = 48
 	_title_input.custom_minimum_size.y = 48
 	_body.add_child(_title_input)
-	Style.label(_body, "Welt-Seed · optional", 18, Style.MUTED)
+	Style.label(_body, "AW_UNIVERSE_SEED", 18, Style.MUTED)
 	_seed_input = LineEdit.new()
 	_seed_input.name = "WorldSeed"
-	_seed_input.placeholder_text = "Leer lassen für eine zufällige Welt"
+	_seed_input.placeholder_text = Text.text("AW_UNIVERSE_RANDOM")
 	_seed_input.max_length = 10
 	_seed_input.custom_minimum_size.y = 48
 	_seed_input.text_changed.connect(func(_text: String): _status.text = ""; _status.hide())
@@ -286,6 +286,7 @@ func _show_new() -> void:
 	_chart.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)
 	_seed_input.text_changed.connect(_system_input)
 	_system_input("")
+	Style.paragraph(_body, "AW_UNIVERSE_HELP", 15)
 	_layout()
 	for field: LineEdit in [_seed_input, _title_input]:
 		field.add_theme_stylebox_override("normal", Trim.frame("ink", 12))
@@ -344,7 +345,7 @@ func _begin(expedition: bool = false) -> void:
 		return
 	var seed_text: String = _seed_input.text.strip_edges()
 	if not seed_text.is_empty() and (not seed_text.is_valid_int() or int(seed_text) < 1 or int(seed_text) > 2147483647):
-		_show_error("Bitte einen Welt-Seed von 1 bis 2147483647 eingeben oder das Feld leer lassen.")
+		_show_error(Text.text("AW_UNIVERSE_ERROR"))
 		_seed_input.grab_focus()
 		return
 	_flow.new_game(_title_input.text, _random_system if seed_text.is_empty() else int(seed_text), "cube_sphere_m1_v1", _creature_template, false, true)

@@ -17,6 +17,7 @@
         "landfall_test",
         "atmosphere_test",
         "signals_test",
+        "space_campaign_test",
         "meta_runtime_test",
         "phase_handoff_test",
         "save_participants_test",

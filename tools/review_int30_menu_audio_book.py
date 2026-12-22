@@ -63,7 +63,7 @@ def main():
     if not args.headless:
         for phase in (["creature-fixture", "tribe-fixture"] if args.book_frames else ["creature", "tribe"]):
             for language in ["de", "en"]:
-                for width, height in [(800, 600), (1280, 720)]:
+                for width, height in [(800, 600), (1280, 720), (1920, 1080)]:
                     prefix = f"{phase}-{language}-{width}x{height}"
                     for suffix in ([] if args.book_frames else ["pause", "graphics", "audio"]) + ["book-" + chapter for chapter in ["creature", "nest_group", "tribe", "medieval", "modern", "space"]]:
                         expected[f"{prefix}-{suffix}.png"] = [width, height]

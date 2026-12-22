@@ -29,6 +29,7 @@ var _community: Label
 var _goals_toggle: Button
 var _goals: VBoxContainer
 var _factions: Label
+var _space_flight: Button
 var _epochs: Dictionary = {}
 var _future: BoxContainer
 var _chapter_buttons: Dictionary = {}
@@ -153,6 +154,15 @@ func _ready() -> void:
 			toggle.toggled.connect(func(expanded: bool) -> void: goals.visible = expanded)
 			_epochs[target] = {"title": title, "goals": goals, "action": action,
 				"research": research, "toggle": toggle, "available": false}
+		if stage_id == "space":
+			_space_flight = Style.button("")
+			_space_flight.name = "ExpeditionFlight"
+			_space_flight.custom_minimum_size.y = 56
+			_space_flight.add_theme_font_size_override("font_size", 23)
+			GameSymbols.apply(_space_flight, "space", 20)
+			Trim.button(_space_flight, "sun", 14)
+			_space_flight.pressed.connect(func() -> void: get_node("/root/SessionFlow").begin_campaign_flight())
+			detail.add_child(_space_flight)
 	get_viewport().size_changed.connect(_layout)
 	var epoch_state: Node = get_node("/root/GameState")
 	epoch_state.phase_changed.connect(func(_phase: int) -> void: _close_epoch_confirmation())
@@ -223,6 +233,9 @@ func refresh() -> void:
 		var stage_number: int = CHAPTERS.find(stage_id) - 1
 		if stage_id in ["tribe", "medieval", "modern"] and phase > stage_number: status = Text.text("PATH_PAST")
 		var future := stage_id == "space" or (stage_id in ["medieval", "modern"] and phase < stage_number)
+		if stage_id == "space":
+			future = false
+			status = Text.text("PATH_PRECURSOR")
 		if stage_id in ["medieval", "modern"] and phase + 1 == stage_number:
 			var ready: bool = data.epochs[stage_number - 2].available
 			status = Text.text("EPOCH_READY" if ready else "EPOCH_DEVELOPING")
@@ -233,6 +246,10 @@ func refresh() -> void:
 		labels["status"].text = Text.text("SKILLS_LOCKED") + " · " + status if future else status
 		labels["control"].text = Text.text("PATH_" + stage_id.to_upper() + "_CONTROL")
 		labels["description"].text = Text.text("PATH_" + stage_id.to_upper() + "_DETAIL")
+		if stage_id == "space":
+			labels["description"].text += "\n" + Text.text("SPACE_CAMPAIGN_ENTRY_HELP")
+			_space_flight.text = Text.text("SPACE_CAMPAIGN_ENTRY")
+			_space_flight.tooltip_text = Text.text("SPACE_CAMPAIGN_ENTRY_HELP")
 		labels["status"].add_theme_color_override("font_color", Trim.SEA if stage_id == current_stage else Trim.OXIDE)
 	var home: Dictionary = data["home"]
 	_home.text = Text.format_text("PATH_HOME_MEMBERS", {"count": int(home["member_count"])}) if home["status"] == "saved" else Text.text("PATH_HOME_" + str(home["status"]).to_upper())

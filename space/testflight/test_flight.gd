@@ -1,9 +1,11 @@
 extends Node3D
-## Disposable flight range. No GameState, campaign travel or save transaction.
+## The title entry remains a disposable range. A running campaign uses the same
+## flight controls around its own deterministic catalog and lands through the
+## existing body-transfer transaction.
 const Flight = preload("res://space/testflight/flight_model.gd")
 const FlightView = preload("res://space/testflight/flight_view.gd")
 const FlightHUD = preload("res://space/testflight/flight_hud.gd")
-var model := Flight.new()
+var model: RefCounted
 var view := FlightView.new()
 var hud := FlightHUD.new()
 var _mouse := Vector2.ZERO
@@ -12,9 +14,18 @@ var _drag := Vector2.ZERO
 var _grab := false
 var _moved := false
 var _last_beat := 0
+var _campaign_mode := false
 
 func _enter_tree() -> void:
-	get_node("/root/SessionFlow").enter_frontend()
+	var saves := get_node("/root/SaveGameService")
+	_campaign_mode = saves.session_active and not saves._body_transfer.is_empty()
+	if _campaign_mode:
+		var state := get_node("/root/GameState")
+		var contract: Dictionary = state.campaign.ensure_space_catalog(state.system_seed, state.active_body_id)
+		model = Flight.new(contract, state.get_current_body_record(), state.campaign.body_record(str(contract.home_body_id)))
+	else:
+		get_node("/root/SessionFlow").enter_frontend()
+		model = Flight.new()
 
 func _ready() -> void:
 	add_child(view)
@@ -42,7 +53,20 @@ func _leave() -> void:
 	_leaving = true
 	view.engine.stop()
 	view.entry.stop()
+	if _campaign_mode:
+		get_node("/root/SessionFlow").cancel_campaign_flight_to_title()
+		return
 	get_tree().change_scene_to_file("res://ui/frontend/main_menu.tscn")
+
+
+func _land_campaign() -> void:
+	if _leaving or not _campaign_mode or model.mode != "pad": return
+	_leaving = true
+	view.engine.stop()
+	view.entry.stop()
+	if not await get_node("/root/SessionFlow").land_campaign_flight(model.campaign_destination()):
+		_leaving = false
+		view.engine.play()
 
 func _toggle_book() -> void:
 	_mouse=Vector2.ZERO
@@ -154,7 +178,9 @@ func _input(event: InputEvent) -> void:
 		model.research.ping(model)
 	elif key==KEY_E:
 		model.research.reset_reading()
-		if not model.board() and model.mode=="walk": hud.need_ship()
+		if _campaign_mode and model.mode=="pad":
+			_land_campaign()
+		elif not model.board() and model.mode=="walk": hud.need_ship()
 		else: _last_beat=0
 		_mouse=Vector2.ZERO
 	elif model.mode=="walk":
@@ -195,7 +221,7 @@ func _physics_process(dt: float) -> void:
 		_mouse.x+=(_key(KEY_RIGHT)-_key(KEY_LEFT))*dt*2.1
 		model.walk.move(dt,Vector2(_key(KEY_D)-_key(KEY_A),stick.y),thrust,
 			Input.is_physical_key_pressed(KEY_SHIFT),_mouse,Input.is_physical_key_pressed(KEY_H))
-		var first := model.research.progress==0
+		var first: bool = model.research.progress == 0
 		if model.research.step(model,dt,Input.is_physical_key_pressed(KEY_R)):
 			get_node("/root/AudioManager").play_ui(&"discovery")
 		elif first and model.research.progress>0:
@@ -209,11 +235,11 @@ func _physics_process(dt: float) -> void:
 	var brake := Input.is_physical_key_pressed(KEY_X)
 	if model.mode == "course" and (brake or thrust or stick or lift):
 		model.cancel()
-	var piloting:=model.mode=="pilot"
+	var piloting: bool = model.mode == "pilot"
 	model.research.step(model,dt,false)
 	model.advance(dt, stick, thrust, lift, Input.is_physical_key_pressed(KEY_SHIFT), brake, _mouse)
 	if piloting and model.mode=="pad":
-		var w:=model.worlds[model.local]
+		var w: Dictionary = model.worlds[model.local]
 		var contact:=&"water_surface" if w.field.water(w.site) else &"land"
 		get_node("/root/AudioManager").play_world(contact,model.pos,-2.0,0.82,view.ship.get_instance_id())
 	_mouse = Vector2.ZERO
@@ -222,12 +248,12 @@ func _physics_process(dt: float) -> void:
 	hud.tick(dt)
 
 func _footfalls() -> void:
-	var w := model.walk
+	var w: RefCounted = model.walk
 	var beat := floori(w.stride / (TAU if w.wet else PI))
 	if beat==_last_beat: return
 	_last_beat=beat
 	if w.lift>0.06 or w.speed.length()<0.5: return
-	var world := model.worlds[model.local]
+	var world: Dictionary = model.worlds[model.local]
 	var event := &"step_grass"
 	if w.wet: event = &"swim"
 	elif world.climate==3: event = &"step_snow"

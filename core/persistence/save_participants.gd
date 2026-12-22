@@ -25,6 +25,7 @@ const WeatherExposure = preload("res://world/weather/r33_exposure_state.gd")
 const Climate = preload("res://world/weather/planet_climate.gd")
 const Onboarding = preload("res://core/onboarding_progress.gd")
 const Fleet = preload("res://space/fleet/fleet_state.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 
 # Order also defines import order: designs, then GameState, then progression,
 # then pending runtime state. Hosts are notified only by the central service.
@@ -57,6 +58,7 @@ const BODY_SECTIONS: Array = [
 	{"id": "legacy_exploration_atlas", "schema": Exploration.SCHEMA},
 	{"id": "tribe", "schema": Tribe.SCHEMA},
 	{"id": "tribal_neighbor", "schema": Neighbor.SCHEMA},
+	{"id": SpaceCatalog.ADDRESS_FIELD, "schema": SpaceCatalog.SCHEMA},
 ]
 
 static func registration_problem(service: Node) -> String:
@@ -191,6 +193,7 @@ static func _validate_body_section(id: String, body: Dictionary, campaign: Dicti
 	match id:
 		WeatherExposure.FIELD: return WeatherExposure.validate(body, campaign)
 		Climate.FIELD: return Climate.validate_body(body, campaign)
+		SpaceCatalog.ADDRESS_FIELD: return SpaceCatalog.validate_address(body.get(SpaceCatalog.ADDRESS_FIELD))
 		"site_transport": return SiteTransport.validate(body, campaign)
 		"settlements": return Settlements.validate(body, campaign)
 		"village_simulation": return VillageSimulation.validate(body[id], body, float(campaign.get("elapsed_seconds", 0)))
@@ -240,6 +243,7 @@ static func _unsupported_body_section(id: String, body: Dictionary) -> bool:
 	match id:
 		WeatherExposure.FIELD: return WeatherExposure.unsupported(body)
 		Climate.FIELD: return Climate.unsupported_body(body)
+		SpaceCatalog.ADDRESS_FIELD: return value is Dictionary and value.get("schema") != SpaceCatalog.SCHEMA
 		"site_transport": return SiteTransport.unsupported(body)
 		"settlements": return Settlements.unsupported(body)
 		"village_simulation", "visit", "legacy_population", "wildlife_foraging", "wildlife_drinking", "surface_ecology":

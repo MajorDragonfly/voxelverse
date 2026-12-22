@@ -19,6 +19,7 @@ const Atomic = preload("res://core/persistence/atomic_json.gd")
 const Designs = preload("res://core/persistence/design_store.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Campaign = preload("res://core/campaign/campaign_state.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 const GameEvent = preload("res://core/campaign/game_event.gd")
 const Modern = preload("res://world/tribe/modern_phase_handoff.gd")
 const PhaseHandoff = preload("res://core/campaign/phase_handoff.gd")
@@ -816,6 +817,9 @@ static func _validate_save(data: Dictionary) -> String:
 		return "Invalid campaign identity or version."
 	var identity_problem: String = Registry.validate(campaign)
 	if not identity_problem.is_empty(): return identity_problem
+	if campaign.has(SpaceCatalog.FIELD):
+		var catalog_problem: String = SpaceCatalog.validate(campaign[SpaceCatalog.FIELD])
+		if not catalog_problem.is_empty(): return catalog_problem
 	if campaign.schema == Campaign.SCHEMA and schema < Registry.BODY_ID_SAVE_SCHEMA: return "Body-ID index requires save 9."
 	if schema >= Registry.BODY_ID_SAVE_SCHEMA and (campaign.schema != Campaign.SCHEMA or state.get("schema") != GameModel.STATE_SCHEMA or not state.get("system_id") is String or not state.get("body_id") is String): return "Save 9 requires an explicit body and system identity."
 	if campaign.has("surface_migration") and not campaign.surface_migration is Dictionary: return "Invalid migration section."

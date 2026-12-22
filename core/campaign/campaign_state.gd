@@ -6,6 +6,7 @@ const GameEvent = preload("res://core/campaign/game_event.gd")
 const Registry = preload("res://core/campaign/body_registry.gd")
 const SCHEMA: int = Registry.CAMPAIGN_SCHEMA
 const Surface = preload("res://core/campaign/surface_context.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 const GENERATOR_VERSION: String = "planetary_v9"
 const SURFACE_MODE: String = "legacy_plane_v9"
 
@@ -45,6 +46,11 @@ func import_state(value: Dictionary) -> bool:
 	if not converted.ok: return false
 	data = converted.data
 	return true
+
+
+func ensure_space_catalog(home_system_seed: int, home_body_id: String) -> Dictionary:
+	ensure_initialized()
+	return SpaceCatalog.ensure(data, home_system_seed, home_body_id)
 
 
 func get_body_by_id(body_id: String) -> Dictionary:
