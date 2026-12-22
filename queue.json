@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 758,
+  "revision": 759,
   "paused": false,
   "intake_since_utc": "2026-12-22T07:04:37.563Z",
   "next_task_number": 8,
@@ -33,15 +33,15 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/early-wechselpfade-20261222",
       "basis_sha": "5648ed1f60b5f33f1ac63d563475c3b88310e6b8",
       "head_sha": "89cd464329947e9f0f8c222047c1997ff9927b43",
       "pr": 360,
-      "checkpoint": "Ein nachlaufender HUD-Aufruf im abgelösten Spieler führte beim Editorwechsel im Export zu einem Absturz. Mit Korrektur sauberer Editor-Rückweg im neu exportierten Spielpaket. Vier gezielte Prüfungen am finalen Tree bestanden, breiterer Lauf folgt.",
+      "checkpoint": "Wechselpfade, #360. 37 gezielte Godot-Tests auf dem korrigierten Stand bestanden, acht DE/EN-Sichtproben, Tastaturwechsel, Editorwechsel und Archivprüfung bestanden. Windows-Paket und Vorschau bereit. #359 enthält den Schutz für neuere Reitreisen. Keine Übernahme vor den Pflichtprüfungen.",
       "blocker": null,
-      "updated_at": "2026-12-22T07:33:26.965Z",
-      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7693190155",
+      "updated_at": "2026-12-22T07:46:46.389Z",
+      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7940653953",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
@@ -2215,9 +2215,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Ergebnisse und Paket ablegen. #359 vor #360 prüfen und nur nach aktuellen Pflichtprüfungen, Abhängigkeiten und Reviews übernehmen.",
+      "next_step": "Zuerst #359 mit Speicherschutz am aktuellen Stand übernehmen, sobald alle Pflichtläufe und Reviews grün sind. Danach #360 gegen den aktuellen main prüfen. Vier Pflichtläufe, Abhängigkeit und offene Reviews vor der Übernahme mit festem Head prüfen, Merge-Tree verifizieren. Bei einem Fehler gezielt korrigieren. USER-0007 danach fortsetzen. #189, #246 und #259 schützen.",
       "stage_test_case": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
-      "stage_testcase": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
+      "stage_testcase": "Fremde Weidegruppen, Blickwechsel, Ausweichen und Alarm. Wechsel zwischen zwei Wanderherden über den bestehenden Tastenweg, Schutz bei Gefahr, Sichtverlust, Pause und Laden. Ruhiger letzter Schritt, Beine bei 30/60/120 Schritten pro Sekunde, sichere Editorrückkehr im Export.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5900,20 +5900,20 @@
         }
       },
       "current_milestone": {
-        "id": "M6-D4-RIDING-01",
-        "goal": "M6-D4-RIDING-01 · genau einen Bewohner mit einem eigenen gezähmten reitfähigen Tier eine gespeicherte Punkt-zu-Punkt-Reise ausführen und sicher absteigen oder abbrechen lassen.",
+        "id": "EARLY-HERD-CROSSING",
+        "goal": "EARLY-HERD-CROSSING · Fremde Weidegruppen, Blickkontakt, Warnruf, Ausweichen und freiwilliger Wechsel als Gast.",
         "status": "waiting_ci",
-        "test": "Auf- und Absteigen, gemeinsame Reise, Sicherheit bei Abbruch, vorhandene Tierhaltung und Auftragssystem, Spielstand und sichtbare Animationen. In der Kugelwelt, auch bei Neustart, Unterbrechung und bereits gebundenen Tieren prüfen.",
-        "branch": "agent/m6-d4-aufbruch-20261221",
-        "head_sha": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
-        "pr": 359
+        "test": "Fremde Weidegruppen, Blickwechsel, Ausweichen und Alarm. Wechsel zwischen zwei Wanderherden über den bestehenden Tastenweg, Schutz bei Gefahr, Sichtverlust, Pause und Laden. Ruhiger letzter Schritt, Beine bei 30/60/120 Schritten pro Sekunde, sichere Editorrückkehr im Export.",
+        "branch": "agent/early-wechselpfade-20261222",
+        "head_sha": "89cd464329947e9f0f8c222047c1997ff9927b43",
+        "pr": 360
       },
       "merge_sha": null,
       "current_official_runs": [
         {
           "id": 51001214057,
           "name": "Godot validation",
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null,
           "run_number": 1657,
           "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/jobs",
@@ -5924,8 +5924,8 @@
         {
           "id": 51001213943,
           "name": "Project dashboard",
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "run_number": 875,
           "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/jobs",
           "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/logs",
@@ -5935,7 +5935,7 @@
         {
           "id": 51001213885,
           "name": "Environment render validation",
-          "status": "pending",
+          "status": "queued",
           "conclusion": null,
           "run_number": 1186,
           "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/jobs",
@@ -5946,7 +5946,7 @@
         {
           "id": 51001213715,
           "name": "Desktop export validation",
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null,
           "run_number": 1190,
           "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/jobs",
@@ -6018,11 +6018,56 @@
           "hud_layout_test",
           "herd_transfer_test",
           "herd_crossing_test",
-          "creature_scan_test"
+          "creature_scan_test",
+          "creature_animation_continuity_test",
+          "creature_animal_feet_test",
+          "creature_expedition_world_test",
+          "creature_walk_test",
+          "wildlife_stride_test",
+          "herd_expedition_test",
+          "wildlife_vigilance_test",
+          "creature_behavior_gameplay_test",
+          "save_participants_test",
+          "settlement_save_test",
+          "settlement_collection_test",
+          "riding_world_test",
+          "herd_route_save_test",
+          "herd_route_test",
+          "wildlife_ai_world_test",
+          "wildlife_social_play_test",
+          "herd_behavior_test",
+          "wildlife_reunion_test",
+          "wildlife_posture_test",
+          "wildlife_ai_test",
+          "wildlife_drinking_test",
+          "creature_expression_test",
+          "wildlife_spawn_budget_test",
+          "wildlife_drinking_world_test",
+          "wildlife_hunting_world_test",
+          "wildlife_family_games_test",
+          "wildlife_interactions_test",
+          "wildlife_hunting_test",
+          "wildlife_colony_test",
+          "wildlife_foraging_test",
+          "creature_eye_expression_test",
+          "localization_test",
+          "wildlife_foraging_world_test"
         ],
         "ui": "8 of 8 · GL Compatibility, DE/EN 720p & 1080p × 100% & 125%, no overlap and guest transferred",
         "export": "Windows release, identical PCK with Linux release outside project SPHERICAL_CREATURE_PASSED. Windows untested.",
-        "regression": "running"
+        "regression": "37/37 · 5 isolated runs, unchanged clean source, stable checks",
+        "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/360",
+        "source_sha256": "9b6c2f91381eaae4c8411cfc003ba4eb5d87d25c88f9f10634cfca67ee6174dd",
+        "new_checks": 48,
+        "artifacts": [
+          "Voxelverse-2026-12-22-Wechselpfade-Win64.zip",
+          "Voxelverse-Wechselpfade.mp4",
+          "Voxelverse-Wechselpfade.png"
+        ],
+        "zip_sha256": "3ae58f418727c1db4036c49fb08d4311457e0fa29b51a2137024ef540eaf74bb",
+        "pack_sha256": "645d1e1ae6ed98377e4c0fe433fccbead219e1bec91f60541ec702a02079bdec",
+        "still": "Gestellte Begegnung im Spiel, kontrollierte Ausgangspositionen. Vorschau mit Spielklängen nachvertont.",
+        "open": "Langzeitbeobachtung der Häufigkeit freier Begegnungen und Windows/Forward+ am Ziel-PC."
       },
       "review_fixes": [
         {
@@ -8256,7 +8301,7 @@
       },
       "tree_sha": "816a89636effdacee44b31e59519a9cafd8c8eab",
       "main_sha": "d5cbf24cc25a9332f83194c964359e189b977a72",
-      "candidate_tree": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7",
+      "candidate_tree": "816a89636effdacee44b31e59519a9cafd8c8eab",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/360",
       "visual_design": {
         "id": "M8-STIL-01",
@@ -8727,41 +8772,57 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "now": "2026-12-21T19:26:54.492Z",
-        "head": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
+        "now": "2026-12-22T07:46:46.389Z",
+        "head": "89cd464329947e9f0f8c222047c1997ff9927b43",
         "base": "d5cbf24cc25a9332f83194c964359e189b977a72",
         "runs": [
           {
+            "id": 51001214057,
             "name": "Godot validation",
-            "id": 50879964687,
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964687"
+            "run_number": 1657,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/logs",
+            "workflow_id": 321670096,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001214057"
           },
           {
+            "id": 51001213943,
             "name": "Project dashboard",
-            "id": 50879964776,
             "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964776"
+            "run_number": 875,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/logs",
+            "workflow_id": 359561132,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213943"
           },
           {
+            "id": 51001213885,
             "name": "Environment render validation",
-            "id": 50879965612,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879965612"
+            "run_number": 1186,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/logs",
+            "workflow_id": 352816648,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213885"
           },
           {
+            "id": 51001213715,
             "name": "Desktop export validation",
-            "id": 50879964893,
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/50879964893"
+            "run_number": 1190,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/logs",
+            "workflow_id": 352805524,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213715"
           }
         ],
         "review_threads": [],
-        "merge_test_sha": "08908e3edb5ae165fad776835a39fde94cab46b7"
+        "merge_test_sha": "523fc5d458c4d6cb544a7c1af6aafb8bcdf99424"
       },
       "creature_life": {
         "id": "CREATURE-LIFE-01",
@@ -9790,7 +9851,7 @@
           }
         ]
       },
-      "worker_handoff": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+      "worker_handoff": "Zuerst #359 mit Speicherschutz am aktuellen Stand übernehmen, sobald alle Pflichtläufe und Reviews grün sind. Danach #360 gegen den aktuellen main prüfen. Vier Pflichtläufe, Abhängigkeit und offene Reviews vor der Übernahme mit festem Head prüfen, Merge-Tree verifizieren. Bei einem Fehler gezielt korrigieren. USER-0007 danach fortsetzen. #189, #246 und #259 schützen.",
       "hud_studio": {
         "id": "HUD-STUDIO-20261215",
         "status": "done",
@@ -11062,7 +11123,7 @@
         "head_sha": "5648ed1f60b5f33f1ac63d563475c3b88310e6b8",
         "tree_sha": "2af059cdd4a52d46388d9545fce312b410e97fb6",
         "checkpoint": "Review behoben. Neuere Reitreisen blockieren Rückfall auf die Sicherung in beiden Dorfpfaden. Zwei Gegenproben vor Korrektur rot, danach grün, einschließlich beider Siedlungen. Alte Abnahme und Export gelten nur für den vorherigen Tree.",
-        "next_step": "Vier Pflichtläufe und Review abwarten, vor Merge den aktuellen gemeinsamen Stand prüfen.",
+        "next_step": "Vier Pflichtläufe und Reviews, dann #359 mit festem Head integrieren und gemeinsamen Stand verifizieren.",
         "local_validation": {
           "passed": [
             "save_participants_test",
@@ -11101,8 +11162,8 @@
           {
             "id": 50996990670,
             "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 1184,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/50996990670/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/50996990670/logs",
@@ -11125,7 +11186,7 @@
         "review_threads": 0,
         "merge_test_sha": "453c7a68678b6b35d6d14219b5b114181d26287c",
         "auto_merge_available": false,
-        "observed_at": "2026-12-22T07:08:44.346Z",
+        "observed_at": "2026-12-22T07:46:46.389Z",
         "previous_validation": {
           "source_sha256": "97b73f2c5a05098148364729071d14dd4d881789157bb35c8af0d160023c542d",
           "evidence_url": "https://github.com/MajorDragonfly/voxelverse/pull/359",
@@ -11148,13 +11209,13 @@
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7940653953",
         "request": "Lars beauftragt „Mach weiter“. Zuerst die Abnahme von #359 abschließen, danach den bisherigen Schwerpunkt Kreaturenverhalten und Animation in der Kugelkampagne fortsetzen. Als nächste Etappe Begegnungen verschiedener Herden ausarbeiten. Tiere sollen auf die andere Gruppe reagieren, aufeinander achten und bei Gefahr ihr Verhalten ändern. Die Übergänge in der echten Spielszene sowie Abbruch und Rückkehr in den normalen Ablauf prüfen. Windows-Spielversion und Vorschau bereitstellen. Bestehende Zuständigkeiten und die geschützten Diagnosen erhalten.",
         "stage": "EARLY-HERD-CROSSING",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "depends_on": [
           359
         ],
         "basis_sha": "5648ed1f60b5f33f1ac63d563475c3b88310e6b8",
         "branch": "agent/early-wechselpfade-20261222",
-        "scope": "Zwei fremde Weidegruppen, Blickkontakt und Antwort, Ausweichen, örtlicher Warnruf, Rückkehr zur Route und zum normalen Verhalten. Keine neuen Eigentümer, Belohnungen oder Speicherformate.",
+        "scope": "Lokale Begegnung fremder Weidegruppen, Blick und Rufe, Schutz der Jungtiere, Ausweichen und örtliche Sichtungswarnung, freiwilliger Wechsel nach dem Antwortruf. Getrennte Besucher und Bindungen. Anzeige neu anordnen, auch den Szenenwechsel zum Editor absichern.",
         "main_sha": "d5cbf24cc25a9332f83194c964359e189b977a72",
         "head_sha": "89cd464329947e9f0f8c222047c1997ff9927b43",
         "tree_sha": "816a89636effdacee44b31e59519a9cafd8c8eab",
@@ -11166,7 +11227,7 @@
           {
             "id": 51001214057,
             "name": "Godot validation",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "run_number": 1657,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/jobs",
@@ -11177,8 +11238,8 @@
           {
             "id": 51001213943,
             "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 875,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/logs",
@@ -11188,7 +11249,7 @@
           {
             "id": 51001213885,
             "name": "Environment render validation",
-            "status": "pending",
+            "status": "queued",
             "conclusion": null,
             "run_number": 1186,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/jobs",
@@ -11199,7 +11260,7 @@
           {
             "id": 51001213715,
             "name": "Desktop export validation",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "run_number": 1190,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/jobs",
@@ -11222,20 +11283,65 @@
             "hud_layout_test",
             "herd_transfer_test",
             "herd_crossing_test",
-            "creature_scan_test"
+            "creature_scan_test",
+            "creature_animation_continuity_test",
+            "creature_animal_feet_test",
+            "creature_expedition_world_test",
+            "creature_walk_test",
+            "wildlife_stride_test",
+            "herd_expedition_test",
+            "wildlife_vigilance_test",
+            "creature_behavior_gameplay_test",
+            "save_participants_test",
+            "settlement_save_test",
+            "settlement_collection_test",
+            "riding_world_test",
+            "herd_route_save_test",
+            "herd_route_test",
+            "wildlife_ai_world_test",
+            "wildlife_social_play_test",
+            "herd_behavior_test",
+            "wildlife_reunion_test",
+            "wildlife_posture_test",
+            "wildlife_ai_test",
+            "wildlife_drinking_test",
+            "creature_expression_test",
+            "wildlife_spawn_budget_test",
+            "wildlife_drinking_world_test",
+            "wildlife_hunting_world_test",
+            "wildlife_family_games_test",
+            "wildlife_interactions_test",
+            "wildlife_hunting_test",
+            "wildlife_colony_test",
+            "wildlife_foraging_test",
+            "creature_eye_expression_test",
+            "localization_test",
+            "wildlife_foraging_world_test"
           ],
           "ui": "8 of 8 · GL Compatibility, DE/EN 720p & 1080p × 100% & 125%, no overlap and guest transferred",
           "export": "Windows release, identical PCK with Linux release outside project SPHERICAL_CREATURE_PASSED. Windows untested.",
-          "regression": "running"
+          "regression": "37/37 · 5 isolated runs, unchanged clean source, stable checks",
+          "evidence": "https://github.com/MajorDragonfly/voxelverse/pull/360",
+          "source_sha256": "9b6c2f91381eaae4c8411cfc003ba4eb5d87d25c88f9f10634cfca67ee6174dd",
+          "new_checks": 48,
+          "artifacts": [
+            "Voxelverse-2026-12-22-Wechselpfade-Win64.zip",
+            "Voxelverse-Wechselpfade.mp4",
+            "Voxelverse-Wechselpfade.png"
+          ],
+          "zip_sha256": "3ae58f418727c1db4036c49fb08d4311457e0fa29b51a2137024ef540eaf74bb",
+          "pack_sha256": "645d1e1ae6ed98377e4c0fe433fccbead219e1bec91f60541ec702a02079bdec",
+          "still": "Gestellte Begegnung im Spiel, kontrollierte Ausgangspositionen. Vorschau mit Spielklängen nachvertont.",
+          "open": "Langzeitbeobachtung der Häufigkeit freier Begegnungen und Windows/Forward+ am Ziel-PC."
         },
-        "checkpoint": "Ein nachlaufender HUD-Aufruf im abgelösten Spieler führte beim Editorwechsel im Export zu einem Absturz. Mit Korrektur sauberer Editor-Rückweg im neu exportierten Spielpaket. Vier gezielte Prüfungen am finalen Tree bestanden, breiterer Lauf folgt.",
-        "validation_command": "python3 tools/validate_godot.py --skip-main --skip-import --tests hud_layout_test herd_transfer_test herd_crossing_test creature_scan_test creature_animation_continuity_test creature_animal_feet_test creature_expedition_world_test creature_walk_test wildlife_stride_test herd_expedition_test wildlife_vigilance_test creature_behavior_gameplay_test save_participants_test settlement_save_test settlement_collection_test riding_world_test herd_route_save_test herd_route_test wildlife_ai_world_test wildlife_social_play_test",
-        "next_step": "Ergebnisse und Paket ablegen. #359 vor #360 prüfen und nur nach aktuellen Pflichtprüfungen, Abhängigkeiten und Reviews übernehmen.",
+        "checkpoint": "Wechselpfade, #360. 37 gezielte Godot-Tests auf dem korrigierten Stand bestanden, acht DE/EN-Sichtproben, Tastaturwechsel, Editorwechsel und Archivprüfung bestanden. Windows-Paket und Vorschau bereit. #359 enthält den Schutz für neuere Reitreisen. Keine Übernahme vor den Pflichtprüfungen.",
+        "validation_command": "python3 tools/validate_godot.py --godot $GODOT --skip-main --skip-import --tests hud_layout_test herd_transfer_test herd_crossing_test creature_scan_test creature_animation_continuity_test creature_animal_feet_test creature_expedition_world_test creature_walk_test wildlife_stride_test herd_expedition_test wildlife_vigilance_test creature_behavior_gameplay_test save_participants_test settlement_save_test settlement_collection_test riding_world_test herd_route_save_test herd_route_test wildlife_ai_world_test wildlife_social_play_test herd_behavior_test wildlife_reunion_test wildlife_posture_test wildlife_ai_test wildlife_drinking_test creature_expression_test wildlife_spawn_budget_test wildlife_drinking_world_test wildlife_hunting_world_test wildlife_family_games_test wildlife_interactions_test wildlife_hunting_test wildlife_colony_test wildlife_foraging_test creature_eye_expression_test localization_test wildlife_foraging_world_test",
+        "next_step": "Zuerst #359 mit Speicherschutz am aktuellen Stand übernehmen, sobald alle Pflichtläufe und Reviews grün sind. Danach #360 gegen den aktuellen main prüfen. Vier Pflichtläufe, Abhängigkeit und offene Reviews vor der Übernahme mit festem Head prüfen, Merge-Tree verifizieren. Bei einem Fehler gezielt korrigieren. USER-0007 danach fortsetzen. #189, #246 und #259 schützen.",
         "checks": [
           {
             "id": 51001214057,
             "name": "Godot validation",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "run_number": 1657,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/jobs",
@@ -11246,8 +11352,8 @@
           {
             "id": 51001213943,
             "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 875,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/jobs",
             "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/logs",
@@ -11257,7 +11363,7 @@
           {
             "id": 51001213885,
             "name": "Environment render validation",
-            "status": "pending",
+            "status": "queued",
             "conclusion": null,
             "run_number": 1186,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/jobs",
@@ -11268,7 +11374,7 @@
           {
             "id": 51001213715,
             "name": "Desktop export validation",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "run_number": 1190,
             "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/jobs",
@@ -11277,11 +11383,67 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213715"
           }
         ],
-        "observed_at": "2026-12-22T07:33:26.965Z"
+        "observed_at": "2026-12-22T07:46:46.389Z",
+        "candidate_tree": "816a89636effdacee44b31e59519a9cafd8c8eab",
+        "ci_snapshot": {
+          "now": "2026-12-22T07:46:46.389Z",
+          "head": "89cd464329947e9f0f8c222047c1997ff9927b43",
+          "base": "d5cbf24cc25a9332f83194c964359e189b977a72",
+          "runs": [
+            {
+              "id": 51001214057,
+              "name": "Godot validation",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_number": 1657,
+              "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/jobs",
+              "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001214057/logs",
+              "workflow_id": 321670096,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001214057"
+            },
+            {
+              "id": 51001213943,
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 875,
+              "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/jobs",
+              "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213943/logs",
+              "workflow_id": 359561132,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213943"
+            },
+            {
+              "id": 51001213885,
+              "name": "Environment render validation",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 1186,
+              "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/jobs",
+              "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213885/logs",
+              "workflow_id": 352816648,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213885"
+            },
+            {
+              "id": 51001213715,
+              "name": "Desktop export validation",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_number": 1190,
+              "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/jobs",
+              "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51001213715/logs",
+              "workflow_id": 352805524,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51001213715"
+            }
+          ],
+          "review_threads": [],
+          "merge_test_sha": "523fc5d458c4d6cb544a7c1af6aafb8bcdf99424"
+        },
+        "review_threads": 0,
+        "acceptance": "Fremde Weidegruppen, Blickwechsel, Ausweichen und Alarm. Wechsel zwischen zwei Wanderherden über den bestehenden Tastenweg, Schutz bei Gefahr, Sichtverlust, Pause und Laden. Ruhiger letzter Schritt, Beine bei 30/60/120 Schritten pro Sekunde, sichere Editorrückkehr im Export."
       },
       "local_commit": "cd4b32a5a19de8ae380639945e2bc73be7ae226d",
       "merge_test_sha": "523fc5d458c4d6cb544a7c1af6aafb8bcdf99424",
-      "validation_command": "python3 tools/validate_godot.py --skip-main --skip-import --tests hud_layout_test herd_transfer_test herd_crossing_test creature_scan_test creature_animation_continuity_test creature_animal_feet_test creature_expedition_world_test creature_walk_test wildlife_stride_test herd_expedition_test wildlife_vigilance_test creature_behavior_gameplay_test save_participants_test settlement_save_test settlement_collection_test riding_world_test herd_route_save_test herd_route_test wildlife_ai_world_test wildlife_social_play_test"
+      "validation_command": "python3 tools/validate_godot.py --godot $GODOT --skip-main --skip-import --tests hud_layout_test herd_transfer_test herd_crossing_test creature_scan_test creature_animation_continuity_test creature_animal_feet_test creature_expedition_world_test creature_walk_test wildlife_stride_test herd_expedition_test wildlife_vigilance_test creature_behavior_gameplay_test save_participants_test settlement_save_test settlement_collection_test riding_world_test herd_route_save_test herd_route_test wildlife_ai_world_test wildlife_social_play_test herd_behavior_test wildlife_reunion_test wildlife_posture_test wildlife_ai_test wildlife_drinking_test creature_expression_test wildlife_spawn_budget_test wildlife_drinking_world_test wildlife_hunting_world_test wildlife_family_games_test wildlife_interactions_test wildlife_hunting_test wildlife_colony_test wildlife_foraging_test creature_eye_expression_test localization_test wildlife_foraging_world_test"
     }
   ],
   "last_reported_revision": 432,
@@ -11332,11 +11494,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-0704-5830474c",
-    "last_handoff_at": "2026-12-21T19:26:54.492Z",
-    "updated_at": "2026-12-22T07:33:26.965Z",
+    "last_handoff_at": "2026-12-22T07:46:46.389Z",
+    "updated_at": "2026-12-22T07:46:46.389Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -11346,19 +11508,23 @@
       "eligible": 2
     },
     "handoff": {
-      "at": "2026-12-21T19:26:54.492Z",
+      "at": "2026-12-22T07:46:46.389Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
-      "stage": "M6-D4-RIDING-01",
-      "next_step": "Bei #359 die vier Pflichtprüfungen am aktuellen Stand, main und offene Reviews prüfen. Bei einem Fehler gezielt korrigieren. Bei vollständigem Erfolg mit festem PR-Head übernehmen und den main-Tree verifizieren. Natives Auto-Merge ließ sich nicht aktivieren. Danach USER-0007 gemäß Auftrag fortsetzen. Die geschützten Diagnosen #189, #246 und #259 unverändert lassen.",
+      "stage": "EARLY-HERD-CROSSING",
+      "next_step": "Zuerst #359 mit Speicherschutz am aktuellen Stand übernehmen, sobald alle Pflichtläufe und Reviews grün sind. Danach #360 gegen den aktuellen main prüfen. Vier Pflichtläufe, Abhängigkeit und offene Reviews vor der Übernahme mit festem Head prüfen, Merge-Tree verifizieren. Bei einem Fehler gezielt korrigieren. USER-0007 danach fortsetzen. #189, #246 und #259 schützen.",
       "main": "d5cbf24cc25a9332f83194c964359e189b977a72",
-      "active_pr": 359,
-      "branch": "agent/m6-d4-aufbruch-20261221",
-      "head_sha": "bef6bb40c9597d6c29b079ab8d8f30ea34da979a",
-      "tree_sha": "71a80c8c2ce5db2b03ffbdba21c1545cd196d5d7"
+      "active_pr": 360,
+      "branch": "agent/early-wechselpfade-20261222",
+      "head_sha": "89cd464329947e9f0f8c222047c1997ff9927b43",
+      "tree_sha": "816a89636effdacee44b31e59519a9cafd8c8eab",
+      "needs_merge": [
+        359,
+        360
+      ]
     }
   },
-  "updated_at": "2026-12-22T07:33:26.965Z",
+  "updated_at": "2026-12-22T07:46:46.389Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
