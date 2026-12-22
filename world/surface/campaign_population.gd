@@ -42,6 +42,9 @@ var nests: Dictionary = {}
 var nest_views: Dictionary = {}
 var distant := preload("res://world/surface/distant_wildlife.gd").new()
 var _exchange := ""
+# A settlement owns its own approach routes and handler orders. Avoid
+# exchanging actors or preparing the roaming view while it controls play.
+var _roaming := false
 var _arrival_steps := 0
 var _arrival_settled := 0
 var records: Dictionary = {}
@@ -131,8 +134,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if not storage_error.is_empty(): return
+	var creature_phase: bool = get_node("/root/GameState").current_phase == 0
+	if _roaming and not creature_phase:
+		distant.clear()
+		_exchange = ""
+	_roaming = creature_phase
 	if get_node("/root/SessionFlow").loading:
-		if not get_parent().world_initialized and _arrival_settled < 16 and _arrival_steps < 96: _prepare_arrival()
+		if _roaming and not get_parent().world_initialized and _arrival_settled < 16 and _arrival_steps < 96: _prepare_arrival()
 		return
 	if not get_parent().world_initialized: return
 	var started: int = Time.get_ticks_usec()
@@ -172,7 +180,7 @@ func _process(delta: float) -> void:
 	if planner != null and body().fauna_catalog.habitat_status == "pending": planner.step(body().fauna_catalog)
 	_timer -= delta
 	if _timer <= 0.0:
-		_timer = 0.10 if player.velocity.length_squared() > 1.0 else 0.25
+		_timer = 0.10 if _roaming and player.velocity.length_squared() > 1.0 else 0.25
 		_tick()
 		if not storage.store.last_error.is_empty(): _storage_failed()
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
@@ -200,7 +208,7 @@ func _prepare_arrival() -> void:
 	if not storage.store.last_error.is_empty():
 		_storage_failed()
 		return
-	_sync_nests(wanted, true)
+	_sync_landmarks(wanted, true)
 
 
 func _tick() -> void:
@@ -263,11 +271,12 @@ func _tick() -> void:
 		var region: Dictionary = storage.loaded_region(key)
 		if region.is_empty(): continue
 		for record: Dictionary in region.objects.values():
+			if full and not _roaming and not record.has("catalog_species_id"): continue
 			if animals.has(record.id) or owned.has(record.id): continue
 			var distance: float = adapter.to_local(record.location).distance_squared_to(player.global_position)
 			# Do not request a distant catalog animal just retired for an
 			# approaching group. It stays visible with its frozen identity.
-			if full:
+			if full and _roaming:
 				var entry_distance := 33.0 if record.has("catalog_species_id") else 42.0
 				if distance > entry_distance * entry_distance: continue
 			if distance < ACTIVE_DISTANCE * ACTIVE_DISTANCE:
@@ -282,7 +291,7 @@ func _tick() -> void:
 	stage_started = _record_tick_stage("candidates", stage_started)
 	_prioritize_catalog(candidates, distances)
 	_exchange = ""
-	if animals.size() >= MAX_ANIMALS:
+	if _roaming and animals.size() >= MAX_ANIMALS:
 		_exchange = _approach_candidates(candidates, distances)
 	stage_started = _record_tick_stage("prioritize", stage_started)
 	plant_candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -303,13 +312,13 @@ func _stream_regions(wanted: Dictionary, observer: Dictionary) -> void:
 			_receive_resident(wanted)
 		else:
 			_generate(_generation_cell(wanted, observer), true)
-	if _resident != null: _timer = minf(_timer, 0.033)
+	if _resident != null: _timer = minf(_timer, 0.033 if _roaming else 0.06)
 	_spawn_after_generation = false
 	# Neither the actor nor the landmark pass may implicitly open the rest.
 	for key: String in wanted.keys():
 		if storage.region_loaded(key): continue
 		wanted.erase(key)
-		_timer = minf(_timer, 0.033)
+		_timer = minf(_timer, 0.033 if _roaming else 0.06)
 
 
 func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
@@ -338,7 +347,7 @@ func _look_ahead(observer: Dictionary) -> Dictionary:
 	var up := Cube.vector(Cube.direction(observer.face, observer.u, observer.v))
 	var motion := player.velocity.slide(up)
 	if motion.length_squared() < 1.0: return observer
-	var lead := (motion * 4.0).limit_length(36.0)
+	var lead := (motion * 4.0).limit_length(36.0) if _roaming else (motion * 2.5).limit_length(18.0)
 	var origin := Cube.cartesian(observer, descriptor.radius)
 	return Cube.from_direction(descriptor.id, [origin[0] + lead.x, origin[1] + lead.y, origin[2] + lead.z])
 
@@ -536,7 +545,7 @@ func _generate(cell: Dictionary, background: bool = false) -> void:
 	if posmod(seed_value, 16) == 1: role = "scavenger"
 	# Decide before freezing the design. Existing residents, friendships
 	# and colony addresses stay intact, including in pre-update saves.
-	if role == "predator" and _arrival_zone(point): role = "grazer"
+	if _roaming and role == "predator" and _arrival_zone(point): role = "grazer"
 	var plan := ResidentPlan.new()
 	plan.cell = cell.duplicate()
 	plan.point = _place_value(point)
@@ -837,11 +846,16 @@ func store_encounter(id: String, entry: Dictionary) -> bool:
 	return true
 
 func _prepare_scan(actor: Node3D) -> void:
+	if not _roaming: return
 	var scanner := player.get_node_or_null("CreatureScanner")
 	if scanner != null: scanner.prepare_actor(actor)
 
 
-func _sync_nests(wanted: Dictionary, arriving := false) -> void:
+func _sync_nests(wanted: Dictionary) -> void:
+	_sync_landmarks(wanted, false)
+
+
+func _sync_landmarks(wanted: Dictionary, arriving: bool) -> void:
 	var nearby: Array[Dictionary] = []
 	var retained := {}
 	var eye := player.global_position
@@ -857,7 +871,7 @@ func _sync_nests(wanted: Dictionary, arriving := false) -> void:
 	nearby.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
 	_stream_nest_views(nearby)
 	if not arriving: _update_nest_scans(nearby)
-	distant.sync(self, wanted, body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}), arriving)
+	if _roaming: distant.sync(self, wanted, body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}), arriving)
 
 
 func _retire_nest_views(retained: Dictionary) -> void:
