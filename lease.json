@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 97,
-  "owner": "voxelverse-20261222-1124-campaign-5830474c",
+  "epoch": 98,
+  "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
   "task_id": "USER-0007",
-  "acquired_at": "2026-12-22T11:24:50.498Z",
-  "updated_at": "2026-12-22T11:24:50.498Z",
-  "expires_at": "2026-12-22T13:14:50.498Z",
-  "renewed_at": "2026-12-22T11:24:50.498Z",
-  "base_tree_sha": "fd63c5340f08981a39332285cdfda95436779d00"
+  "acquired_at": "2026-12-22T15:12:38.298Z",
+  "updated_at": "2026-12-22T15:12:38.298Z",
+  "expires_at": "2026-12-22T17:02:38.298Z",
+  "renewed_at": "2026-12-22T15:12:38.298Z",
+  "base_tree_sha": "988f309417bfc30755a78360ae26f1ce9bc76c5c"
 }

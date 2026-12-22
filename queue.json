@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 775,
+  "revision": 776,
   "paused": false,
-  "intake_since_utc": "2026-12-22T10:53:32.959Z",
+  "intake_since_utc": "2026-12-22T15:10:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -12168,18 +12168,19 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "voxelverse-20261222-1124-campaign-5830474c",
+    "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
     "last_handoff_at": "2026-12-22T11:17:18.347Z",
-    "updated_at": "2026-12-22T11:24:50.498Z",
+    "updated_at": "2026-12-22T15:12:38.298Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "at": "2026-12-22T11:24:50.498Z",
-      "task_id": "USER-0007",
-      "comment_id": 7948841537,
-      "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7948841537",
-      "stage": "SPACE-CAMPAIGN"
+      "started": "2026-12-22T15:10:00.000Z",
+      "received": 3,
+      "eligible": 1,
+      "applied": 0,
+      "duplicate_receipt_repaired": 1,
+      "comment_id": 7948841537
     },
     "handoff": {
       "at": "2026-12-22T11:17:18.347Z",
@@ -12195,7 +12196,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T11:24:50.498Z",
+  "updated_at": "2026-12-22T15:12:38.298Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
