@@ -8,6 +8,10 @@ var view := FlightView.new()
 var hud := FlightHUD.new()
 var _mouse := Vector2.ZERO
 var _leaving := false
+var _drag := Vector2.ZERO
+var _grab := false
+var _moved := false
+var _last_beat := 0
 
 func _enter_tree() -> void:
 	get_node("/root/SessionFlow").enter_frontend()
@@ -45,17 +49,70 @@ func _toggle_chart() -> void:
 	else:
 		hud.open_chart()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	view.engine.stream_paused = hud.chart.visible
+	view.engine.stream_paused = hud.chart.visible or model.mode=="walk"
 	hud.queue_redraw()
 
 func _route(system: int, index: int) -> void:
 	if not model.travel(system, index): return
 	if hud.chart.visible: _toggle_chart()
 
+func _pick_site() -> void:
+	if not model.survey():
+		if model.mode=="pilot": hud.far_from_port()
+		return
+	_grab = false
+	_mouse = Vector2.ZERO
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	view.frame(model,0.0)
+	hud.queue_redraw()
+
+func _close_picker(land: bool) -> void:
+	if land: model.confirm()
+	else: model.cancel()
+	_grab=false
+	_mouse=Vector2.ZERO
+	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	view.frame(model,0.0)
+	hud.queue_redraw()
+
+func _survey_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode if event.physical_keycode else event.keycode:
+			KEY_L,KEY_ENTER,KEY_KP_ENTER: _close_picker(true)
+			KEY_ESCAPE,KEY_X,KEY_M: _close_picker(false)
+			KEY_EQUAL,KEY_KP_ADD: view.magnify(0.7,model)
+			KEY_MINUS,KEY_KP_SUBTRACT: view.magnify(1.43,model)
+			_: return
+	elif event is InputEventMouseButton:
+		if event.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+			if event.pressed:
+				_grab=true
+				_drag=event.position
+				_moved=false
+			else:
+				if _grab and not _moved and event.button_index==MOUSE_BUTTON_LEFT:
+					view.select_pixel(model,event.position)
+				_grab=false
+		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			view.magnify(0.70 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.43,model)
+	elif event is InputEventMouseMotion and _grab:
+		if not _moved and _drag.distance_to(event.position)<3.0: return
+		_moved=true
+		view.rotate_globe(event.position-_drag)
+		_drag=event.position
+		model.pin=view.chart_basis.y
+	else: return
+	if model.mode=="survey": view.frame(model,0.0)
+	hud.queue_redraw()
+	get_viewport().set_input_as_handled()
+
 func _input(event: InputEvent) -> void:
 	if _leaving or get_tree().paused or get_node("/root/DisplaySettings").is_menu_open(): return
+	if model.mode=="survey":
+		_survey_input(event)
+		return
 	if event is InputEventMouseMotion:
-		if model.mode == "pilot" and not hud.chart.visible and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if model.mode in ["pilot","walk"] and not hud.chart.visible and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			_mouse += get_node("/root/DisplaySettings").camera_motion(event.screen_relative, 0.0025)
 		return
 	if not event is InputEventKey or not event.pressed or event.echo: return
@@ -64,6 +121,13 @@ func _input(event: InputEvent) -> void:
 		_toggle_chart()
 	elif hud.chart.visible:
 		return
+	elif key==KEY_E:
+		if not model.board() and model.mode=="walk": hud.need_ship()
+		else: _last_beat=0
+		_mouse=Vector2.ZERO
+	elif model.mode=="walk":
+		if key==KEY_SPACE: model.walk.jump()
+		else: return
 	else:
 		match key:
 			KEY_SPACE: model.launch()
@@ -71,13 +135,12 @@ func _input(event: InputEvent) -> void:
 			KEY_X: model.cancel()
 			KEY_F:
 				if model.mode == "pilot" and model.target == model.local and model.near_port():
-					model.land()
+					_pick_site()
 				else:
 					_route(model.sector, model.target)
 			KEY_J: _route((model.sector + 1) % model.systems.size(), 0)
 			KEY_H: _route(0, 0)
-			KEY_L:
-				if not model.land() and model.mode == "pilot": hud.far_from_port()
+			KEY_L: _pick_site()
 			_: return
 	get_viewport().set_input_as_handled()
 
@@ -89,6 +152,22 @@ func _physics_process(dt: float) -> void:
 	var stick := Vector2(clampf(_key(KEY_D)-_key(KEY_A)+_key(KEY_RIGHT)-_key(KEY_LEFT),-1,1),
 		_key(KEY_UP)-_key(KEY_DOWN))
 	var thrust := _key(KEY_W)-_key(KEY_S)
+	if model.mode=="survey":
+		if stick!=Vector2.ZERO:
+			view.rotate_globe(Vector2(-stick.x,-stick.y)*dt*374)
+			model.pin=view.chart_basis.y
+			view.frame(model,dt)
+			hud.tick(dt)
+		return
+	if model.mode=="walk":
+		_mouse.x+=(_key(KEY_RIGHT)-_key(KEY_LEFT))*dt*2.1
+		model.walk.move(dt,Vector2(_key(KEY_D)-_key(KEY_A),stick.y),thrust,
+			Input.is_physical_key_pressed(KEY_SHIFT),_mouse,Input.is_physical_key_pressed(KEY_H))
+		_footfalls()
+		_mouse=Vector2.ZERO
+		view.frame(model,dt)
+		hud.tick(dt)
+		return
 	var lift := _key(KEY_SPACE)-_key(KEY_CTRL)
 	var brake := Input.is_physical_key_pressed(KEY_X)
 	if model.mode == "course" and (brake or thrust or stick or lift):
@@ -98,3 +177,17 @@ func _physics_process(dt: float) -> void:
 	view.look_back = Input.is_physical_key_pressed(KEY_C)
 	view.frame(model, dt)
 	hud.tick(dt)
+
+func _footfalls() -> void:
+	var w := model.walk
+	var beat := floori(w.stride / (TAU if w.wet else PI))
+	if beat==_last_beat: return
+	_last_beat=beat
+	if w.lift>0.06 or w.speed.length()<0.5: return
+	var world := model.worlds[model.local]
+	var event := &"step_grass"
+	if w.wet: event = &"swim"
+	elif world.climate==3: event = &"step_snow"
+	elif world.kind=="moon" or world.climate==4: event = &"step_stone"
+	elif world.climate==1 or world.field.zone(w.up)=="LAND_BEACH": event = &"step_sand"
+	get_node("/root/AudioManager").play_world(event,world.center+w.foot,-4.0,1.0,view.astronaut.get_instance_id())

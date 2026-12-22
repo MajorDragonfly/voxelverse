@@ -2,6 +2,52 @@
   "schema": 1,
   "packets": [
     {
+      "id": "SPACE-LANDFALL",
+      "title": "Freie Landung und Erkundung",
+      "goal": "Den Landeort auf der drehbaren Kugel selbst auswählen, aussteigen, die Umgebung zu Fuß oder schwimmend erkunden und am Schiff wieder abheben.",
+      "write_groups": [
+        "space",
+        "frontend",
+        "localization",
+        "acceptance"
+      ],
+      "files": [
+        "space/testflight/field_suit.gd",
+        "space/testflight/foothills.gdshader",
+        "space/testflight/ground_patch.gd",
+        "space/testflight/ground_walk.gd",
+        "space/testflight/habitat.gd",
+        "space/testflight/landform.gd",
+        "tests/landfall_test.gd",
+        "localization/catalog.json",
+        "localization/de.po",
+        "localization/en.po",
+        "space/testflight/deep_sky.gdshader",
+        "space/testflight/falcon.gd",
+        "space/testflight/flight_hud.gd",
+        "space/testflight/flight_model.gd",
+        "space/testflight/flight_view.gd",
+        "space/testflight/flight_world.gd",
+        "space/testflight/test_flight.gd",
+        "space/testflight/world_shell.gdshader",
+        "tests/test_flight_test.gd",
+        "tools/validation/contracts.json"
+      ],
+      "read": [
+        "docs/MODULE_CONTRACTS.md",
+        "art/UI_DESIGN_CODE.md",
+        "art/STYLE_GUIDE.md",
+        "world/space/planet_surface.gd",
+        "world/space/cube_sphere.gd"
+      ],
+      "contracts": [
+        "campaign",
+        "frontend_locale"
+      ],
+      "acceptance": "Vergrößerter Maßstab, realer Klick mit Zoom und Rotation, Landung an Küsten und im Wasser, auf Rückseiten und an Polen. Aussteigen, Schiffsposition, Rückruf, Einsteigen und Wiederstart samt Systemwechsel und Rückflug prüfen. Keine Auswirkung auf Kampagnenstände.",
+      "limits": "Separater Testflug mit festen Bahnen und Standardschiff. Bodenausflug und letzte Landestellen pro Welt gelten für diesen Flug. Keine dauerhafte Kampagnenänderung."
+    },
+    {
       "id": "SPACE-TESTFLIGHT",
       "title": "Testflug ins All",
       "goal": "Vom Titel mit einem Standardschiff abheben, zum nächsten Planeten fliegen, auf einem Mond landen, das System wechseln und zurückkehren.",

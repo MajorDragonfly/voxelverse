@@ -19394,8 +19394,8 @@
     },
     {
       "key": "FLIGHT_WORLDS",
-      "de": "Landeplätze",
-      "en": "Landing sites"
+      "de": "Himmelskörper",
+      "en": "Worlds"
     },
     {
       "key": "FLIGHT_PLANET",
@@ -19444,8 +19444,8 @@
     },
     {
       "key": "FLIGHT_RISE",
-      "de": "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landen",
-      "en": "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Land"
+      "de": "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landepunkt",
+      "en": "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Landing site"
     },
     {
       "key": "FLIGHT_NAV",
@@ -19509,8 +19509,8 @@
     },
     {
       "key": "FLIGHT_LAND",
-      "de": "L   Landen auf %s",
-      "en": "L   Land on %s"
+      "de": "L   Landeort auf %s",
+      "en": "L   Landing site on %s"
     },
     {
       "key": "FLIGHT_STOP",
@@ -19566,6 +19566,176 @@
       "key": "FLIGHT_CYCLE",
       "de": "Tab   Ziel wechseln",
       "en": "Tab   Next target"
+    },
+    {
+      "key": "LAND_MOON",
+      "de": "Mondgestein",
+      "en": "Lunar rock"
+    },
+    {
+      "key": "LAND_WATER",
+      "de": "Offenes Wasser",
+      "en": "Open water"
+    },
+    {
+      "key": "LAND_BEACH",
+      "de": "Küste",
+      "en": "Coast"
+    },
+    {
+      "key": "LAND_PEAKS",
+      "de": "Hochland",
+      "en": "Highlands"
+    },
+    {
+      "key": "LAND_PLAIN",
+      "de": "Ebene",
+      "en": "Plains"
+    },
+    {
+      "key": "LAND_PICK",
+      "de": "Landepunkt wählen",
+      "en": "Choose a landing site"
+    },
+    {
+      "key": "LAND_EXIT",
+      "de": "E   Aussteigen",
+      "en": "E   Disembark"
+    },
+    {
+      "key": "LAND_BOARD",
+      "de": "E   Einsteigen",
+      "en": "E   Board ship"
+    },
+    {
+      "key": "LAND_SHIP",
+      "de": "Schiff",
+      "en": "Ship"
+    },
+    {
+      "key": "LAND_RECALL",
+      "de": "H halten   Zum Schiff",
+      "en": "Hold H   Return to ship"
+    },
+    {
+      "key": "LAND_STEPS",
+      "de": "WASD   Gehen",
+      "en": "WASD   Walk"
+    },
+    {
+      "key": "LAND_RUN",
+      "de": "Umschalt   Rennen",
+      "en": "Shift   Run"
+    },
+    {
+      "key": "LAND_JUMP",
+      "de": "Leertaste   Springen",
+      "en": "Space   Jump"
+    },
+    {
+      "key": "LAND_SWIM",
+      "de": "WASD   Schwimmen",
+      "en": "WASD   Swim"
+    },
+    {
+      "key": "LAND_NEAR",
+      "de": "Zum Einsteigen näher ans Schiff gehen",
+      "en": "Move closer to the ship to board"
+    },
+    {
+      "key": "LAND_WALK_HELP",
+      "de": "WASD   Bewegen      Maus   Umsehen      Umschalt   Schneller      Leertaste   Springen",
+      "en": "WASD   Move      Mouse   Look around      Shift   Speed up      Space   Jump"
+    },
+    {
+      "key": "LAND_USE",
+      "de": "E   Aus- und einsteigen      H halten   Zu Fuß zum Schiff zurückkehren",
+      "en": "E   Get in or out      Hold H while on foot to return to the ship"
+    },
+    {
+      "key": "LAND_WALK_MAP",
+      "de": "Zur Zielwahl ins Schiff einsteigen",
+      "en": "Board the ship to plot a route"
+    },
+    {
+      "key": "LAND_SPOT",
+      "de": "L   Landepunkt",
+      "en": "L   Landing site"
+    },
+    {
+      "key": "LAND_SET",
+      "de": "Klicken   Ort wählen     /     Ziehen   Drehen     /     Mausrad   Zoom",
+      "en": "Click   Select site     /     Drag   Rotate     /     Wheel   Zoom"
+    },
+    {
+      "key": "LAND_GO",
+      "de": "L oder Enter   Hier landen",
+      "en": "L or Enter   Land here"
+    },
+    {
+      "key": "LAND_SEA",
+      "de": "L oder Enter   Hier wassern",
+      "en": "L or Enter   Touch down on water"
+    },
+    {
+      "key": "LAND_ESCAPE",
+      "de": "Esc   Zurück",
+      "en": "Esc   Back"
+    },
+    {
+      "key": "LAND_ORBIT",
+      "de": "Anflug zum Landepunkt",
+      "en": "Approaching site"
+    },
+    {
+      "key": "LAND_AT",
+      "de": "Auf dem Planeten",
+      "en": "On the surface"
+    },
+    {
+      "key": "LAND_PAUSE",
+      "de": "Weiter",
+      "en": "Resume"
+    },
+    {
+      "key": "LAND_SCALE",
+      "de": "Durchmesser %.1f km",
+      "en": "Diameter %.1f km"
+    },
+    {
+      "key": "LAND_DIST",
+      "de": "%.1f km entfernt",
+      "en": "%.1f km away"
+    },
+    {
+      "key": "LAND_METRES",
+      "de": "%d m",
+      "en": "%d m"
+    },
+    {
+      "key": "LAND_KEEP",
+      "de": "Schon hier gelandet",
+      "en": "Already here"
+    },
+    {
+      "key": "LAND_HEIGHT",
+      "de": "%d m über Meer",
+      "en": "%d m above sea level"
+    },
+    {
+      "key": "LAND_WALKING",
+      "de": "Zu Fuß",
+      "en": "On foot"
+    },
+    {
+      "key": "LAND_STILL",
+      "de": "An Bord",
+      "en": "Aboard"
+    },
+    {
+      "key": "LAND_SURVEY_LABEL",
+      "de": "Zielort",
+      "en": "Landing site"
     }
   ]
 }

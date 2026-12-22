@@ -11,6 +11,7 @@ const GOLD := Color("ffc24a")
 const GLASS := Color("135070")
 const LIGHT := Color("b8ffff")
 var gear := Node3D.new()
+var floats := Node3D.new()
 var jets: Array[Node3D] = []
 var lifts: Array[Node3D] = []
 var _time := 0.0
@@ -83,6 +84,17 @@ func _ready() -> void:
 	hull.bake(self)
 	hot.bake(self,true)
 	feet.bake(gear)
+	add_child(floats)
+	floats.hide()
+	var pontoons := Batch.new()
+	for side: int in [-1,1]:
+		var at:=Vector3(1.33*side,-0.79,0.12)
+		pontoons.block(at,Vector3(0.74,0.46,3.43),INK)
+		pontoons.block(at+Vector3.UP*0.11,Vector3(0.79,0.26,3.29),ORANGE)
+		pontoons.block(at+Vector3.UP*0.24,Vector3(0.57,0.15,3.0),SHELL)
+		for j: int in [-1,1]:
+			pontoons.block(at+Vector3(-0.49*side,0.21,0.88*j),Vector3(1.35,0.16,0.18),METAL)
+	pontoons.bake(floats)
 
 func _flame(where: Vector3, vertical: bool) -> Node3D:
 	var plume := Batch.new()

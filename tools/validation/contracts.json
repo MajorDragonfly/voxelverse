@@ -14,6 +14,7 @@
         "galaxy_catalog_test",
         "galaxy_visits_test",
         "test_flight_test",
+        "landfall_test",
         "meta_runtime_test",
         "phase_handoff_test",
         "save_participants_test",

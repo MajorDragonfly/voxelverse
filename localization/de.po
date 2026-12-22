@@ -11635,7 +11635,7 @@ msgid "FLIGHT_BINARY"
 msgstr "Doppelstern"
 
 msgid "FLIGHT_WORLDS"
-msgstr "Landeplätze"
+msgstr "Himmelskörper"
 
 msgid "FLIGHT_PLANET"
 msgstr "Planet"
@@ -11665,7 +11665,7 @@ msgid "FLIGHT_MOVE"
 msgstr "W / S   Vor / zurück      A / D   Drehen      Maus oder Pfeiltasten   Steuern      Umschalt   Schub"
 
 msgid "FLIGHT_RISE"
-msgstr "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landen"
+msgstr "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landepunkt"
 
 msgid "FLIGHT_NAV"
 msgstr "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach Haven"
@@ -11704,7 +11704,7 @@ msgid "FLIGHT_FLY"
 msgstr "F   Anflug"
 
 msgid "FLIGHT_LAND"
-msgstr "L   Landen auf %s"
+msgstr "L   Landeort auf %s"
 
 msgid "FLIGHT_STOP"
 msgstr "X   Autopilot aus"
@@ -11738,3 +11738,105 @@ msgstr "Nach dem Manöver kannst du ein Ziel wählen."
 
 msgid "FLIGHT_CYCLE"
 msgstr "Tab   Ziel wechseln"
+
+msgid "LAND_MOON"
+msgstr "Mondgestein"
+
+msgid "LAND_WATER"
+msgstr "Offenes Wasser"
+
+msgid "LAND_BEACH"
+msgstr "Küste"
+
+msgid "LAND_PEAKS"
+msgstr "Hochland"
+
+msgid "LAND_PLAIN"
+msgstr "Ebene"
+
+msgid "LAND_PICK"
+msgstr "Landepunkt wählen"
+
+msgid "LAND_EXIT"
+msgstr "E   Aussteigen"
+
+msgid "LAND_BOARD"
+msgstr "E   Einsteigen"
+
+msgid "LAND_SHIP"
+msgstr "Schiff"
+
+msgid "LAND_RECALL"
+msgstr "H halten   Zum Schiff"
+
+msgid "LAND_STEPS"
+msgstr "WASD   Gehen"
+
+msgid "LAND_RUN"
+msgstr "Umschalt   Rennen"
+
+msgid "LAND_JUMP"
+msgstr "Leertaste   Springen"
+
+msgid "LAND_SWIM"
+msgstr "WASD   Schwimmen"
+
+msgid "LAND_NEAR"
+msgstr "Zum Einsteigen näher ans Schiff gehen"
+
+msgid "LAND_WALK_HELP"
+msgstr "WASD   Bewegen      Maus   Umsehen      Umschalt   Schneller      Leertaste   Springen"
+
+msgid "LAND_USE"
+msgstr "E   Aus- und einsteigen      H halten   Zu Fuß zum Schiff zurückkehren"
+
+msgid "LAND_WALK_MAP"
+msgstr "Zur Zielwahl ins Schiff einsteigen"
+
+msgid "LAND_SPOT"
+msgstr "L   Landepunkt"
+
+msgid "LAND_SET"
+msgstr "Klicken   Ort wählen     /     Ziehen   Drehen     /     Mausrad   Zoom"
+
+msgid "LAND_GO"
+msgstr "L oder Enter   Hier landen"
+
+msgid "LAND_SEA"
+msgstr "L oder Enter   Hier wassern"
+
+msgid "LAND_ESCAPE"
+msgstr "Esc   Zurück"
+
+msgid "LAND_ORBIT"
+msgstr "Anflug zum Landepunkt"
+
+msgid "LAND_AT"
+msgstr "Auf dem Planeten"
+
+msgid "LAND_PAUSE"
+msgstr "Weiter"
+
+msgid "LAND_SCALE"
+msgstr "Durchmesser %.1f km"
+
+msgid "LAND_DIST"
+msgstr "%.1f km entfernt"
+
+msgid "LAND_METRES"
+msgstr "%d m"
+
+msgid "LAND_KEEP"
+msgstr "Schon hier gelandet"
+
+msgid "LAND_HEIGHT"
+msgstr "%d m über Meer"
+
+msgid "LAND_WALKING"
+msgstr "Zu Fuß"
+
+msgid "LAND_STILL"
+msgstr "An Bord"
+
+msgid "LAND_SURVEY_LABEL"
+msgstr "Zielort"

@@ -1,13 +1,17 @@
 extends RefCounted
-## Compact flight range. Catalog identities and terrain seeds are real. Orbital
-## phases are frozen and distances compressed for a short piloting session.
+## The chart keeps its compact orbital layout, now at 64 times the original
+## linear scale. Every body keeps an independent landing direction in this run.
+const Cube = preload("res://world/space/cube_sphere.gd")
+const Landform = preload("res://space/testflight/landform.gd")
+const Walker = preload("res://space/testflight/ground_walk.gd")
+const SCALE := 64.0
 const Solar = preload("res://world/space/celestial_system.gd")
 const Catalog = preload("res://world/space/galaxy_catalog.gd")
-const LAUNCH := 4.2
-const DESCENT := 5.4
+const LAUNCH := 6.6
+const DESCENT := 7.4
 const JUMP := 3.2
-const BORDER := 2950.0
-const FLOOR := 12.0
+const BORDER := 2950.0*SCALE
+const FLOOR := 15.0
 const PADS := [Vector3.ZERO, Vector3(172, 249, -1160), Vector3(-296, 251, -515), Vector3(1190, -80, 250)]
 const RADII := [198.0, 162.0, 78.0, 236.0]
 var systems: Array[Dictionary] = []
@@ -30,7 +34,18 @@ var _to_system := 0
 var _to_world := 0
 var _slot := 0
 var _course := -1
-var _autoland := false
+var to_land := Vector3.ZERO
+var walk := Walker.new()
+var axis := Basis.IDENTITY
+var pin := Vector3.UP
+var _origin_mode := "pilot"
+var _arc_from := Vector3.UP
+var _arc_to := Vector3.UP
+var _arc_axis := Vector3.UP
+var _arc_angle := 0.0
+var _arc_time := 0.0
+var _arc_radius := 0.0
+var _arc_start := Basis.IDENTITY
 var _slowing := false
 var _points: Array[Vector3] = []
 
@@ -61,29 +76,122 @@ func _register(id: String, title: String, solar: RefCounted, ids: Array) -> void
 	var n := systems.size()
 	for i in ids.size():
 		var obj: Dictionary = solar.bodies[ids[i]]
-		var center: Vector3 = PADS[i].rotated(Vector3.UP, 0.27 * n)
-		var r := float(RADII[i]) * (1.0 if n == 0 else 0.88 + posmod(int(obj.seed), 28) * 0.01)
-		list.append({"id":obj.id, "title":obj.name, "kind":obj.kind, "seed":obj.seed,
+		var center: Vector3 = SCALE*PADS[i].rotated(Vector3.UP, 0.27 * n)
+		var r := float(RADII[i]) * SCALE * (1.0 if n == 0 else 0.88 + posmod(int(obj.seed), 28) * 0.01)
+		var entry := {"id":obj.id, "title":obj.name, "kind":obj.kind, "seed":obj.seed,
 			"radius":r, "center":center, "climate":2 if i == 2 else posmod(i + n * 3, 6),
-			"rings":i == 3 or (i == 1 and n == 0)})
+			"rings":i == 3 or (i == 1 and n == 0),"site":Vector3.UP}
+		entry.field = Landform.new(entry)
+		list.append(entry)
 	systems.append({"id":id, "title":title, "binary":solar.binary, "worlds":list})
 
 func pad(index: int) -> Vector3:
-	return worlds[index].center + Vector3.UP * (float(worlds[index].radius) + 3.6)
+	var w := worlds[index]
+	return w.center+w.field.point(w.site,0.905)
+
+func site_frame(index: int) -> Basis:
+	return Cube.frame(worlds[index].site)
 
 func approach(index: int) -> Vector3:
 	var r := float(worlds[index].radius)
-	return pad(index) + Vector3(0, r * 0.34 + 32, r * 1.22)
+	return pad(index) + site_frame(index)*Vector3(0, r*0.215+86.0,r*0.38)
 
 func height(index: int) -> float:
-	return pos.distance_to(worlds[index].center) - float(worlds[index].radius)
+	var w := worlds[index]
+	var diff: Vector3 = pos-w.center
+	return diff.length()-float(w.radius)-w.field.height(diff.normalized())
 
 func near_port() -> bool:
 	return height(local) <= float(worlds[local].radius) * 1.3 + 70.0
 
 func forward() -> Vector3:
 	var c := cos(pitch)
-	return Vector3(sin(yaw) * c, sin(pitch), -cos(yaw) * c)
+	return axis*Vector3(sin(yaw) * c, sin(pitch), -cos(yaw) * c)
+
+func board() -> bool:
+	if mode=="pad":
+		walk.begin(worlds[local].field,worlds[local].site,site_frame(local))
+		mode = "walk"
+		return true
+	if mode=="walk" and walk.can_board():
+		mode = "pad"
+		return true
+	return false
+
+func survey() -> bool:
+	if mode not in ["pad","pilot","course"] or not near_port(): return false
+	cancel()
+	_origin_mode = mode
+	mode = "survey"
+	pin = worlds[local].site
+	if _origin_mode=="pilot" and pos.distance_to(approach(local))>2:
+		pin = (pos-worlds[local].center).normalized()
+	return true
+
+func confirm() -> bool:
+	if mode!="survey": return false
+	mode = _origin_mode
+	return land(pin)
+
+func land(selected := Vector3.ZERO) -> bool:
+	if mode not in ["pad","pilot","course"] or not near_port(): return false
+	if not selected.is_finite() or (selected!=Vector3.ZERO and not selected.is_normalized()): return false
+	var d: Vector3 = worlds[local].site if selected==Vector3.ZERO else selected
+	if mode=="pad":
+		if d.distance_to(worlds[local].site)*worlds[local].radius < 1.0: return false
+		launch()
+		target = local
+		_pending = "landing"
+		to_land = d
+	else:
+		cancel()
+		_start_arc(d)
+	return true
+
+func _start_arc(d: Vector3) -> void:
+	target = local
+	_slot = local
+	worlds[local].site = d
+	velocity = Vector3.ZERO
+	var w := worlds[local]
+	var end := approach(local)
+	var start: Vector3 = pos-w.center
+	_arc_from = start.normalized()
+	_arc_radius = start.length()
+	_arc_to = (end-w.center).normalized()
+	_arc_angle = _arc_from.angle_to(_arc_to)
+	_arc_axis = _arc_from.cross(_arc_to)
+	if _arc_axis.length_squared()<1e-10: _arc_axis = Cube.frame(_arc_from).x
+	_arc_axis = _arc_axis.normalized()
+	_arc_start = Basis.looking_at(forward(),axis.y)
+	_arc_time = 1.05+_arc_angle*1.72+minf(1.7,pos.distance_to(end)/float(w.radius))
+	clock = 0.0
+	mode = "align"
+	if pos.distance_to(end)<0.6 and axis.y.dot(d)>0.999 and absf(yaw)<0.02 and absf(pitch+0.52)<0.02:
+		mode = "descend"
+
+# Follow a great circle to a site even on the opposite hemisphere. Interpolate
+# the whole frame so rolling across a pole cannot invert the camera.
+func _align(dt: float) -> void:
+	var w := worlds[_slot]
+	var t := smoothstep(0.0,1.0,clock/_arc_time)
+	var old := pos
+	var end: Vector3 = approach(_slot)-w.center
+	var normal := _arc_from.rotated(_arc_axis,_arc_angle*t)
+	var radius := lerpf(_arc_radius,end.length(),t)+float(w.radius)*0.18*sin(t*PI)*minf(_arc_angle,1.0)
+	radius = maxf(radius,w.radius+w.field.height(normal)+FLOOR)
+	pos = w.center+normal*radius
+	velocity = (pos-old)/dt
+	yaw = 0
+	pitch = 0
+	axis = _arc_start.slerp(site_frame(_slot)*Basis(Vector3.RIGHT,-0.52),t).orthonormalized()
+	if t>=1:
+		pos = approach(_slot)
+		axis = site_frame(_slot)
+		pitch = -0.52
+		velocity = Vector3.ZERO
+		mode = "descend"
+		clock = 0
 
 func select_next() -> void:
 	if mode not in ["pad", "pilot", "course"]: return
@@ -92,7 +200,9 @@ func select_next() -> void:
 	if mode == "pad" and target == local: target = (target + 1) % worlds.size()
 
 func cancel() -> void:
-	if mode == "course":
+	if mode == "survey":
+		mode = _origin_mode
+	elif mode == "course":
 		_points.clear()
 		_course = -1
 		mode = "pilot"
@@ -107,7 +217,7 @@ func launch() -> void:
 	clock = 0.0
 
 func route_queued() -> bool:
-	return _pending == "route"
+	return not _pending.is_empty()
 
 func route_label() -> String:
 	if mode == "jump" or _pending == "route":
@@ -137,19 +247,12 @@ func _depart() -> void:
 		velocity = Vector3.ZERO
 		_slowing = false
 	else:
-		_set_course(target, false)
-
-func land() -> bool:
-	if mode not in ["pilot", "course"] or not near_port(): return false
-	target = local
-	_set_course(local, true)
-	return true
+		_set_course(target)
 
 # Move through the intervening space. A tangent waypoint keeps the flight
 # out of a globe even when the pilot starts behind or beneath another world.
-func _set_course(index: int, docking: bool) -> void:
+func _set_course(index: int) -> void:
 	_course = index
-	_autoland = docking
 	_slowing = velocity.length() > 0.01
 	var goal := approach(index)
 	_points.clear()
@@ -165,7 +268,7 @@ func _set_course(index: int, docking: bool) -> void:
 		var tangent := (v + end).normalized()
 		if v.dot(end) < -0.98:
 			tangent = (Vector3.UP if absf(v.y) < 0.92 else Vector3.RIGHT).slide(v).normalized()
-		_points.append(center + tangent * (float(worlds[hit].radius) + 66.0))
+		_points.append(center + tangent * (float(worlds[hit].radius) + 66.0*SCALE))
 	mode = "course"
 
 func _obstacle(a: Vector3, b: Vector3) -> int:
@@ -174,13 +277,14 @@ func _obstacle(a: Vector3, b: Vector3) -> int:
 	for i in worlds.size():
 		var center: Vector3 = worlds[i].center
 		var nearest := Geometry3D.get_closest_point_to_segment(center, a, b)
-		var limit := minf(a.distance_to(center) - 0.05, float(worlds[i].radius) + FLOOR + 6.0)
+		var limit := minf(a.distance_to(center) - 0.05, float(worlds[i].radius) *1.055 + FLOOR)
 		if nearest.distance_to(center) < limit and nearest.distance_squared_to(a) < d:
 			d = nearest.distance_squared_to(a)
 			hit = i
 	return hit
 
 func _aim(direction: Vector3, dt: float) -> void:
+	direction = axis.transposed()*direction
 	var rate := 1.0 - exp(-dt * 4.2)
 	if absf(direction.x) + absf(direction.z) > 0.001:
 		yaw = lerp_angle(yaw, atan2(direction.x, -direction.z), rate)
@@ -188,9 +292,9 @@ func _aim(direction: Vector3, dt: float) -> void:
 
 func _fly_route(dt: float) -> void:
 	if _slowing:
-		velocity = velocity.move_toward(Vector3.ZERO,dt*320.0)
+		velocity = velocity.move_toward(Vector3.ZERO,dt*420.0*SCALE)
 		pos += velocity*dt
-		if velocity.is_zero_approx(): _set_course(_course,_autoland)
+		if velocity.is_zero_approx(): _set_course(_course)
 		return
 	var gap: Vector3 = _points.back() - pos
 	var dist := gap.length()
@@ -202,7 +306,7 @@ func _fly_route(dt: float) -> void:
 			# Re-check every new leg, including the hidden half of a detour.
 			var goal: Vector3 = _points[0]
 			if _obstacle(pos, goal) >= 0:
-				_set_course(_course, _autoland)
+				_set_course(_course)
 			else:
 				_points = [goal]
 			return
@@ -210,19 +314,19 @@ func _fly_route(dt: float) -> void:
 		_course = -1
 		mode = "pilot"
 		yaw = 0.0
-		pitch = -0.33
-		if _autoland:
-			_slot = local
-			mode = "descend"
-			clock = 0.0
+		axis = site_frame(local)
+		pitch = -0.52
 		return
+	var landing_axis := site_frame(_course)
+	if _points.size()==1 and dist<220.0*SCALE:
+		axis = axis.slerp(landing_axis,1.0-exp(-dt*5.5)).orthonormalized()
 	var face := (pad(_course) - approach(_course)).normalized()
-	var weight := smoothstep(0.0, 155.0, dist) if _points.size() == 1 else 1.0
+	var weight := smoothstep(0.0, 180.0*SCALE, dist) if _points.size() == 1 else 1.0
 	_aim(face.lerp(direction, weight).normalized(), dt)
-	var speed := minf(282.0, sqrt(dist * 245.0))
+	var speed := minf(228.0*SCALE, sqrt(dist * 175.0*SCALE))
 	var aligned := smoothstep(-0.15, 0.95, direction.dot(forward()))
 	speed *= lerpf(1.0, lerpf(0.16, 1.0, aligned), weight)
-	velocity = direction * minf(dist / dt, move_toward(velocity.length(), speed, 120.0 * dt))
+	velocity = direction * minf(dist / dt, move_toward(velocity.length(), speed, 108.0 * SCALE * dt))
 	pos += velocity * dt
 
 func _clearance() -> void:
@@ -234,7 +338,7 @@ func _clearance() -> void:
 			best = h
 		if h < FLOOR:
 			var normal: Vector3 = (pos - worlds[i].center).normalized()
-			pos = worlds[i].center + normal * (float(worlds[i].radius) + FLOOR)
+			pos += normal*(FLOOR-h)
 			velocity = velocity.slide(normal)
 			safety = 0.75
 	if pos.length() > BORDER:
@@ -244,23 +348,29 @@ func _clearance() -> void:
 		safety = 0.75
 
 func _vertical(dt: float) -> void:
-	var up := mode == "ascend"
-	var t := clampf(clock / (LAUNCH if up else DESCENT), 0.0, 1.0)
-	var u := t if up else 1.0 - t
+	var up := mode=="ascend"
+	var t := clampf(clock/(LAUNCH if up else DESCENT),0.0,1.0)
+	var u := t if up else 1.0-t
 	var old := pos
-	var ramp := smoothstep(0.0, 1.0, u)
-	var arc := sin(ramp * PI)
-	pos = pad(_slot).lerp(approach(_slot), ramp * ramp) + Vector3.UP * (42.0 + worlds[_slot].radius * 0.29) * arc
-	pitch = -0.33 * ramp + (0.25 if up else -0.04) * arc
-	yaw = 0.0
-	velocity = (pos - old) / dt
-	if t < 1.0: return
+	var ramp := smoothstep(0.0,1.0,u)
+	var r := float(worlds[_slot].radius)
+	axis = site_frame(_slot)
+	# Low-speed final metres followed by the high orbital arc.
+	pos = pad(_slot)+axis*Vector3(0,86.0*ramp+r*0.215*pow(ramp,3.0),r*0.38*pow(ramp,4.0))
+	pitch = -0.52*ramp+(0.27 if up else 0.04)*sin(ramp*PI)
+	yaw = 0
+	velocity = (pos-old)/dt
+	if t<1: return
 	velocity = Vector3.ZERO
 	mode = "pilot" if up else "pad"
+	local = _slot
 	if up:
-		if _pending == "route": _depart()
+		if _pending=="route": _depart()
+		elif _pending=="landing":
+			_pending = ""
+			_start_arc(to_land)
 	else:
-		stamps[worlds[_slot].id] = true
+		stamps[worlds[_slot].id]=true
 		select_next()
 
 func _warp() -> void:
@@ -271,27 +381,35 @@ func _warp() -> void:
 		target = local
 		pos = approach(local)
 		yaw = 0.0
-		pitch = -0.33
+		axis = site_frame(local)
+		pitch = -0.52
 		jumps += 1
 	if clock >= JUMP: mode = "pilot"
 
 func advance(dt: float, stick := Vector2.ZERO, thrust := 0.0, lift := 0.0, boost := false, brake := false, mouse := Vector2.ZERO) -> void:
-	if dt <= 0.0: return
+	if dt <= 0.0 or mode in ["survey","walk"]: return
 	var old_yaw := yaw
 	clock += dt
 	safety = maxf(0.0, safety - dt)
 	match mode:
 		"ascend", "descend": _vertical(dt)
 		"jump": _warp()
+		"align": _align(dt)
 		"course":
 			_fly_route(dt)
 			if mode != "descend": _clearance()
 		"pilot":
 			yaw += stick.x * dt * 1.68 + clampf(mouse.x,-0.65,0.65)
 			pitch = clampf(pitch + stick.y * dt * 1.32 - clampf(mouse.y,-0.65,0.65), -1.39, 1.39)
-			var speed := 238.0 if boost else 86.0
-			var desired := (forward() * thrust + Vector3.UP * lift).limit_length() * speed
-			velocity = velocity.move_toward(Vector3.ZERO if brake else desired, dt * (274.0 if brake else 126.0))
+			var scale := lerpf(1.0,SCALE,smoothstep(0,1600,height(local)))
+			var speed := (238.0 if boost else 86.0)*scale
+			var desired := (forward() * thrust + axis.y * lift).limit_length() * speed
+			# Entering denser air must not leave the brake stuck at the slower
+			# surface setting with several km/s remaining from free space.
+			var decel := maxf(360.0*scale,sqrt(velocity.length()*146000.0))
+			var accel := maxf(scale*154.0,velocity.length()*2.2)
+			velocity = velocity.move_toward(Vector3.ZERO if brake else desired,dt*(decel if brake else accel))
+			velocity = velocity.limit_length(1.34*scale*238.0)
 			pos += velocity * dt
 			_clearance()
 	var roll := clampf(angle_difference(old_yaw, yaw) / dt * -0.27, -0.66, 0.66)
