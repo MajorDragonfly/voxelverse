@@ -14,6 +14,8 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_child(view)
+	# Stop the looping stream before the mixer drains on window close.
+	get_node("/root/AudioManager").tree_exiting.connect(view.engine.stop)
 	view.frame(model, 1.0 / 60.0)
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -32,6 +34,7 @@ func _exit_tree() -> void:
 func _leave() -> void:
 	if _leaving: return
 	_leaving = true
+	view.engine.stop()
 	get_tree().change_scene_to_file("res://ui/frontend/main_menu.tscn")
 
 func _toggle_chart() -> void:
@@ -53,7 +56,7 @@ func _input(event: InputEvent) -> void:
 	if _leaving or get_tree().paused or get_node("/root/DisplaySettings").is_menu_open(): return
 	if event is InputEventMouseMotion:
 		if model.mode == "pilot" and not hud.chart.visible and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			_mouse += event.screen_relative * 0.0025
+			_mouse += get_node("/root/DisplaySettings").camera_motion(event.screen_relative, 0.0025)
 		return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	var key: int = event.physical_keycode if event.physical_keycode else event.keycode
@@ -90,11 +93,8 @@ func _physics_process(dt: float) -> void:
 	var brake := Input.is_physical_key_pressed(KEY_X)
 	if model.mode == "course" and (brake or thrust or stick or lift):
 		model.cancel()
-	if model.mode == "pilot":
-		model.yaw += clampf(_mouse.x,-0.65,0.65)
-		model.pitch = clampf(model.pitch - _mouse.y,-1.39,1.39)
+	model.advance(dt, stick, thrust, lift, Input.is_physical_key_pressed(KEY_SHIFT), brake, _mouse)
 	_mouse = Vector2.ZERO
-	model.advance(dt, stick, thrust, lift, Input.is_physical_key_pressed(KEY_SHIFT), brake)
 	view.look_back = Input.is_physical_key_pressed(KEY_C)
 	view.frame(model, dt)
 	hud.tick(dt)

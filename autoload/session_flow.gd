@@ -556,7 +556,9 @@ func request_quit() -> void:
 		await preload("res://core/runtime_shutdown.gd").finish(get_tree())
 		return
 	var scene := get_tree().current_scene
-	if scene != null and scene.scene_file_path == "res://space/fleet/fleet_trial.tscn":
+	if scene != null and scene.scene_file_path in [
+		"res://space/fleet/fleet_trial.tscn", "res://space/testflight/test_flight.tscn"
+	]:
 		await preload("res://core/runtime_shutdown.gd").finish(get_tree())
 		return
 	if scene != null and scene.has_method("save_lab"):

@@ -73,6 +73,9 @@ func _run() -> void:
 	_step(50)
 	_key(KEY_X,false)
 	_expect(m.velocity.is_zero_approx(),"Brake")
+	var angle: float = m.yaw
+	m.advance(1.0/60,Vector2.ZERO,0,0,false,false,Vector2(-0.2,-0.12))
+	_expect(m.yaw<angle and m.pitch>-0.33 and m.bank>0,"Mouse steers, pitches and banks ship")
 	_tap(KEY_F)
 	_step(45)
 	_expect(m.mode=="course" and m.pos.distance_to(m.approach(1))>150.0,"Travel crosses space")
@@ -131,7 +134,7 @@ func _all_sites(dt: float) -> void:
 	_expect(m.systems.size()==4 and not m.travel(-1,1) and not m.travel(0,4),"Reachable range and bounds")
 	for s in m.systems.size():
 		for w in m.systems[s].worlds.size():
-			# One complete loop through all the destinations, ending at home.
+			# Visit each system in turn, ending back in Solis.
 			var arrival := (s+1)%m.systems.size()
 			_expect(m.travel(arrival,w),"Select valid destination")
 			_settle(m,dt,"pilot")

@@ -36,6 +36,11 @@ func setup(model: RefCounted, lens: Camera3D) -> void:
 	chart.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	chart.hide()
 	_build_chart()
+	get_node("/root/LocaleManager").language_changed.connect(_refresh_locale)
+
+func _refresh_locale(_locale: String) -> void:
+	if chart.visible: _choose(_selection)
+	queue_redraw()
 
 func _button(parent: Node, action: Callable, id: String, key := "") -> Button:
 	var b := Style.button(parent, key, action, id)

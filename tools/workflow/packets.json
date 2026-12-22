@@ -23,6 +23,7 @@
         "space/testflight/voxel_batch.gd",
         "space/testflight/world_shell.gdshader",
         "ui/frontend/main_menu.gd",
+        "autoload/session_flow.gd",
         "localization/catalog.json",
         "localization/de.po",
         "localization/en.po",

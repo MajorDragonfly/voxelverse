@@ -275,7 +275,7 @@ func _warp() -> void:
 		jumps += 1
 	if clock >= JUMP: mode = "pilot"
 
-func advance(dt: float, stick := Vector2.ZERO, thrust := 0.0, lift := 0.0, boost := false, brake := false) -> void:
+func advance(dt: float, stick := Vector2.ZERO, thrust := 0.0, lift := 0.0, boost := false, brake := false, mouse := Vector2.ZERO) -> void:
 	if dt <= 0.0: return
 	var old_yaw := yaw
 	clock += dt
@@ -287,8 +287,8 @@ func advance(dt: float, stick := Vector2.ZERO, thrust := 0.0, lift := 0.0, boost
 			_fly_route(dt)
 			if mode != "descend": _clearance()
 		"pilot":
-			yaw += stick.x * dt * 1.68
-			pitch = clampf(pitch + stick.y * dt * 1.32, -1.39, 1.39)
+			yaw += stick.x * dt * 1.68 + clampf(mouse.x,-0.65,0.65)
+			pitch = clampf(pitch + stick.y * dt * 1.32 - clampf(mouse.y,-0.65,0.65), -1.39, 1.39)
 			var speed := 238.0 if boost else 86.0
 			var desired := (forward() * thrust + Vector3.UP * lift).limit_length() * speed
 			velocity = velocity.move_toward(Vector3.ZERO if brake else desired, dt * (274.0 if brake else 126.0))
