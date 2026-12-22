@@ -7,7 +7,8 @@ const Style = preload("res://ui/frontend/menu_style.gd")
 const Trim = preload("res://ui/design/voxel_trim.gd")
 const Plates = preload("res://ui/design/voxel_plates.gd")
 const D = preload("res://ui/design/design_system.gd")
-const MODES := {"pad":"FLIGHT_PAD", "ascend":"FLIGHT_ASCEND", "pilot":"FLIGHT_PILOT",
+const Ground = preload("res://space/testflight/landform.gd")
+const MODES := {"align":"LAND_ORBIT","pad":"FLIGHT_PAD", "ascend":"FLIGHT_ASCEND", "pilot":"FLIGHT_PILOT",
 	"course":"FLIGHT_COURSE", "descend":"FLIGHT_DESCEND", "jump":"FLIGHT_JUMP"}
 var m: RefCounted
 var camera: Camera3D
@@ -16,6 +17,7 @@ var _systems: Array[Button] = []
 var _sites: Array[Button] = []
 var _caption: Label
 var _resume: Button
+var _tips: Array[Label] = []
 var _selection := 0
 var _warn := 0.0
 var _panel := Trim.frame("map", 12)
@@ -89,7 +91,7 @@ func _build_chart() -> void:
 		_sites.append(_button(sites,_set_course.bind(i),"Destination%d" % i))
 	col.add_child(HSeparator.new())
 	for key: String in ["FLIGHT_MOVE","FLIGHT_RISE","FLIGHT_NAV"]:
-		Style.label(col,key,18,D.MUTED)
+		_tips.append(Style.label(col,key,18,D.MUTED))
 	var actions := HBoxContainer.new()
 	col.add_child(actions)
 	actions.add_theme_constant_override("separation",14)
@@ -106,6 +108,13 @@ func _choose(index: int) -> void:
 	_selection = index
 	var busy: bool = m.mode not in ["pad","ascend","pilot","course"]
 	_caption.text = tr("FLIGHT_BUSY") if busy else tr("FLIGHT_PAUSED")
+	var ground: bool = m.mode=="walk"
+	if ground: _caption.text=tr("LAND_WALK_MAP")
+	_resume.text=tr("LAND_PAUSE") if ground else tr("FLIGHT_BACK")
+	_tips[0].text=tr("LAND_WALK_HELP") if ground else tr("FLIGHT_MOVE")
+	_tips[1].text=tr("LAND_USE") if ground else tr("FLIGHT_RISE")
+	_tips[2].text=tr("FLIGHT_NAV")
+	_tips[2].visible=not ground
 	for i in _systems.size():
 		var s: Dictionary = m.systems[i]
 		var count := 0
@@ -128,6 +137,9 @@ func _choose(index: int) -> void:
 func _set_course(i: int) -> void:
 	destination.emit(_selection,i)
 
+func need_ship() -> void:
+	_warn=1.5
+
 func far_from_port() -> void:
 	_warn = 2.2
 
@@ -145,6 +157,12 @@ func _draw() -> void:
 	if chart.visible:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(D.INK,0.64))
 		return
+	if m.mode=="survey":
+		_picker()
+		return
+	if m.mode=="walk":
+		_walker()
+		return
 	if m.mode == "jump": _jump()
 	elif m.mode in ["pilot","course"]: _marker()
 	var body: Dictionary = m.worlds[m.local]
@@ -154,25 +172,26 @@ func _draw() -> void:
 	draw_style_box(_panel,Rect2(24,22,width,98))
 	draw_texture_rect(_ship,Rect2(45,34,36,36),false)
 	_text(Vector2(102,58),width-96,system.title+"  /  "+body.title,23,D.TEXT)
-	var stats := tr("FLIGHT_STATUS") % [roundi(m.velocity.length()),maxi(0,roundi(m.height(m.local)-3.6))]
+	var stats := tr("FLIGHT_STATUS") % [roundi(m.velocity.length()),maxi(0,roundi(m.height(m.local)-0.905))]
 	_text(Vector2(44,94),width-40,mode+"   ·   "+stats,19,D.SOCIAL)
 	var x := size.x-width-24.0
 	draw_style_box(_bar,Rect2(x,22,width,98))
 	draw_texture_rect(_space,Rect2(x+18,34,36,36),false)
 	_text(Vector2(x+76,58),width-94,tr("FLIGHT_TARGET")+"   "+m.route_label(),22,D.ACCENT)
 	var range_m := roundi(m.pos.distance_to(m.pad(m.target)))
-	var detail := tr("FLIGHT_DIST") % range_m
-	if m.mode not in ["ascend","descend","jump"]:
+	var detail := tr("LAND_DIST") % (range_m/1000.0) if range_m>=1000 else tr("FLIGHT_DIST") % range_m
+	if m.mode not in ["ascend","descend","align","jump"]:
 		detail += "   ·   "+tr("FLIGHT_CYCLE")
 	else:
 		detail = mode
-	_text(Vector2(x+20,94),width-40,detail,19,D.MUTED)
+	_text(Vector2(x+20,94),width-40,_distance_label(detail),19,D.MUTED)
 	_footer(body.title)
 
 func _footer(here: String) -> void:
 	var hints: Array[String] = []
 	match m.mode:
-		"pad": hints = [tr("FLIGHT_START"),tr("FLIGHT_FLY"),tr("FLIGHT_NEXT")]
+		"pad": hints = [tr("LAND_EXIT"),tr("FLIGHT_START"),tr("LAND_SPOT"),tr("FLIGHT_FLY"),tr("FLIGHT_NEXT")]
+		"align": hints = [tr("LAND_ORBIT")]
 		"ascend": hints = [tr("FLIGHT_LIFTING"),tr("FLIGHT_STOP") if m.route_queued() else tr("FLIGHT_FLY")]
 		"descend": hints = [tr("FLIGHT_GEAR")]
 		"jump": hints = [tr("FLIGHT_SHIFT") % m.route_label()]
@@ -186,11 +205,7 @@ func _footer(here: String) -> void:
 				else: hints.append(tr("FLIGHT_STEER"))
 				hints.append(tr("FLIGHT_NEXT"))
 	hints.append(tr("FLIGHT_MAP"))
-	var line := "     /     ".join(hints)
-	var width := minf(size.x-48,get_theme_default_font().get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x+58)
-	var x := (size.x-width)*0.5
-	draw_style_box(_panel,Rect2(x,size.y-84,width,60))
-	_text(Vector2(x+18,size.y-45),width-36,line,21,D.TEXT,HORIZONTAL_ALIGNMENT_CENTER)
+	_strip("    /    ".join(hints))
 
 # Edge arrows continue to point to a selected pad behind the pilot.
 func _marker() -> void:
@@ -226,3 +241,76 @@ func _jump() -> void:
 		draw_line(start,end,Color(D.SOCIAL if i%3 else D.TEXT,pulse*0.85),1.2+d*2.7,true)
 	var fade := 1.0-smoothstep(0.045,0.205,absf(t-0.5))
 	draw_rect(Rect2(Vector2.ZERO,size),Color(D.SOCIAL.lerp(D.TEXT,0.74),fade))
+
+func _strip(line: String, y := 84.0, tint := D.TEXT) -> void:
+	var width := minf(size.x-48,get_theme_default_font().get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x+58)
+	var x := (size.x-width)*0.5
+	draw_style_box(_panel,Rect2(x,size.y-y,width,60))
+	_text(Vector2(x+18,size.y-y+39),width-36,line,21,tint,HORIZONTAL_ALIGNMENT_CENTER)
+
+func _distance_label(value: String) -> String:
+	return value.replace(".",",") if TranslationServer.get_locale().begins_with("de") else value
+
+func _place(d: Vector3) -> void:
+	var w: Dictionary = m.worlds[m.local]
+	var width := minf(398, size.x*0.36)
+	draw_style_box(_panel,Rect2(24,22,width,98))
+	draw_texture_rect(_space,Rect2(45,34,36,36),false)
+	_text(Vector2(96,58),width-92,w.title+"   /   "+tr(w.field.zone(d)),22,D.TEXT)
+	_text(Vector2(44,94),width-40,Ground.coordinates(d),19,D.SOCIAL)
+
+func _picker() -> void:
+	var w: Dictionary = m.worlds[m.local]
+	var d: Vector3 = m.pin
+	_place(d)
+	var x := size.x-346
+	draw_style_box(_bar,Rect2(x,22,322,98))
+	_text(Vector2(x+20,58),282,tr("LAND_PICK"),23,D.ACCENT)
+	_text(Vector2(x+20,94),282,_distance_label(tr("LAND_SCALE") % (w.radius*0.002)),19,D.MUTED)
+	var target: Vector3 = w.center+w.field.point(d)
+	var point := camera.unproject_position(target)
+	var dist := maxf(1.0,size.y/830.0)
+	for i in 4:
+		var ray := Vector2.RIGHT.rotated(PI*0.5*i)
+		var a := point+ray*17.0*dist
+		var b := point+ray*28.0*dist
+		draw_line(a,b,D.INK,7*dist)
+		draw_line(a,b,D.ACCENT,3.8*dist)
+	draw_arc(point,14.0*dist,0,TAU,32,D.INK,6*dist,true)
+	draw_arc(point,14.0*dist,0,TAU,32,D.ACCENT,3.2*dist,true)
+	draw_circle(point,4.0*dist,D.INK)
+	draw_circle(point,2.4*dist,D.TEXT)
+	var action := tr("LAND_SEA") if w.field.water(d) else tr("LAND_GO")
+	if m._origin_mode=="pad" and w.site.distance_to(d)*w.radius<1.0: action=tr("LAND_KEEP")
+	_strip(tr("LAND_SET"),144.0,D.MUTED)
+	_strip(action+"      /      "+tr("LAND_ESCAPE"),80.0,D.ACCENT)
+
+func _walker() -> void:
+	var walk: RefCounted = m.walk
+	_place(walk.up)
+	var x := size.x-291
+	draw_style_box(_bar,Rect2(x,22,267,82))
+	draw_texture_rect(_ship,Rect2(x+19,40,44,44),false)
+	var meters: float = walk.distance()
+	var dist := tr("LAND_METRES") % roundi(meters) if meters<1000 else "%.2f km" % (meters*0.001)
+	_text(Vector2(x+75,70),117,tr("LAND_SHIP")+"  "+_distance_label(dist),19,D.TEXT)
+	var dir: Vector3 = walk.frame.transposed()*walk.anchor
+	var nose := Vector2(dir.x,dir.z).normalized()
+	var tip := Vector2(x+225,63)
+	draw_circle(tip,23,D.INK)
+	if nose.length_squared()>0.5:
+		var wing := nose.orthogonal()*9.0
+		draw_colored_polygon(PackedVector2Array([tip+nose*17.0,tip-nose*10.0+wing,
+			tip-nose*5.0,tip-nose*10.0-wing]),D.ACCENT)
+	else: draw_circle(tip,6,D.SOCIAL)
+	if walk.recall>0:
+		draw_arc(tip,24,-PI*0.5,TAU*walk.recall/walk.RETURN_TIME-PI*0.5,48,D.SOCIAL,4.0,true)
+	var hints: Array[String] = []
+	if _warn>0 and not walk.can_board(): hints.append(tr("LAND_NEAR"))
+	else:
+		if walk.can_board(): hints.append(tr("LAND_BOARD"))
+		hints.append(tr("LAND_SWIM") if walk.wet else tr("LAND_STEPS"))
+		if not walk.wet: hints.append(tr("LAND_RUN"))
+		if not walk.can_board(): hints.append(tr("LAND_RECALL"))
+	hints.append(tr("FLIGHT_MAP"))
+	_strip("    /    ".join(hints))

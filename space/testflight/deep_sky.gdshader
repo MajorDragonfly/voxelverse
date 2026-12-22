@@ -3,6 +3,7 @@ uniform float air : hint_range(0.0,1.0);
 uniform vec3 dusk : source_color;
 uniform vec3 accent : source_color;
 uniform float binary;
+uniform mat3 sun_frame;
 uniform vec3 zenith = vec3(0.0,1.0,0.0);
 
 float hash(vec2 p) {
@@ -39,9 +40,10 @@ void sky() {
 	float fog=clamp(air*1.1,0.,1.);
 	vec3 atmosphere=mix(dusk, vec3(0.04,0.30,0.55),smoothstep(-0.035,0.62,elevation));
 	col=mix(col,atmosphere,fog*(0.99-0.43*max(elevation,0.0)));
-	float s=length(d-normalize(vec3(0.64,0.34,-1.0)));
+	vec3 local_dir = mix(d,transpose(sun_frame)*d, fog);
+	float s=length(local_dir-normalize(vec3(0.64,0.34,-1.0)));
 	col+=vec3(1.,0.65,0.25)*(0.75*exp(-s*12.)+1.98*(1.0-smoothstep(0.059,0.061,s)));
-	float b=length(d-normalize(vec3(0.46,0.43,-1.0)));
+	float b=length(local_dir-normalize(vec3(0.46,0.43,-1.0)));
 	col+=vec3(0.56,0.87,1.)*binary*(0.56*exp(-b*22.)+1.9*(1.0-smoothstep(0.033,0.035,b)));
 	COLOR=col;
 }

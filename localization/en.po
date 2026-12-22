@@ -11635,7 +11635,7 @@ msgid "FLIGHT_BINARY"
 msgstr "Binary star"
 
 msgid "FLIGHT_WORLDS"
-msgstr "Landing sites"
+msgstr "Worlds"
 
 msgid "FLIGHT_PLANET"
 msgstr "Planet"
@@ -11665,7 +11665,7 @@ msgid "FLIGHT_MOVE"
 msgstr "W / S   Forward / reverse      A / D   Turn      Mouse or arrows   Steer      Shift   Boost"
 
 msgid "FLIGHT_RISE"
-msgstr "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Land"
+msgstr "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Landing site"
 
 msgid "FLIGHT_NAV"
 msgstr "Tab   Next target      F   Set course      J   Next system      H   Return to Haven"
@@ -11704,7 +11704,7 @@ msgid "FLIGHT_FLY"
 msgstr "F   Set course"
 
 msgid "FLIGHT_LAND"
-msgstr "L   Land on %s"
+msgstr "L   Landing site on %s"
 
 msgid "FLIGHT_STOP"
 msgstr "X   Cancel course"
@@ -11738,3 +11738,105 @@ msgstr "You can choose a destination after the manoeuvre."
 
 msgid "FLIGHT_CYCLE"
 msgstr "Tab   Next target"
+
+msgid "LAND_MOON"
+msgstr "Lunar rock"
+
+msgid "LAND_WATER"
+msgstr "Open water"
+
+msgid "LAND_BEACH"
+msgstr "Coast"
+
+msgid "LAND_PEAKS"
+msgstr "Highlands"
+
+msgid "LAND_PLAIN"
+msgstr "Plains"
+
+msgid "LAND_PICK"
+msgstr "Choose a landing site"
+
+msgid "LAND_EXIT"
+msgstr "E   Disembark"
+
+msgid "LAND_BOARD"
+msgstr "E   Board ship"
+
+msgid "LAND_SHIP"
+msgstr "Ship"
+
+msgid "LAND_RECALL"
+msgstr "Hold H   Return to ship"
+
+msgid "LAND_STEPS"
+msgstr "WASD   Walk"
+
+msgid "LAND_RUN"
+msgstr "Shift   Run"
+
+msgid "LAND_JUMP"
+msgstr "Space   Jump"
+
+msgid "LAND_SWIM"
+msgstr "WASD   Swim"
+
+msgid "LAND_NEAR"
+msgstr "Move closer to the ship to board"
+
+msgid "LAND_WALK_HELP"
+msgstr "WASD   Move      Mouse   Look around      Shift   Speed up      Space   Jump"
+
+msgid "LAND_USE"
+msgstr "E   Get in or out      Hold H while on foot to return to the ship"
+
+msgid "LAND_WALK_MAP"
+msgstr "Board the ship to plot a route"
+
+msgid "LAND_SPOT"
+msgstr "L   Landing site"
+
+msgid "LAND_SET"
+msgstr "Click   Select site     /     Drag   Rotate     /     Wheel   Zoom"
+
+msgid "LAND_GO"
+msgstr "L or Enter   Land here"
+
+msgid "LAND_SEA"
+msgstr "L or Enter   Touch down on water"
+
+msgid "LAND_ESCAPE"
+msgstr "Esc   Back"
+
+msgid "LAND_ORBIT"
+msgstr "Approaching site"
+
+msgid "LAND_AT"
+msgstr "On the surface"
+
+msgid "LAND_PAUSE"
+msgstr "Resume"
+
+msgid "LAND_SCALE"
+msgstr "Diameter %.1f km"
+
+msgid "LAND_DIST"
+msgstr "%.1f km away"
+
+msgid "LAND_METRES"
+msgstr "%d m"
+
+msgid "LAND_KEEP"
+msgstr "Already here"
+
+msgid "LAND_HEIGHT"
+msgstr "%d m above sea level"
+
+msgid "LAND_WALKING"
+msgstr "On foot"
+
+msgid "LAND_STILL"
+msgstr "Aboard"
+
+msgid "LAND_SURVEY_LABEL"
+msgstr "Landing site"

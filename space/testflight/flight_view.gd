@@ -2,8 +2,18 @@ extends Node3D
 const World = preload("res://space/testflight/flight_world.gd")
 const Ship = preload("res://space/testflight/falcon.gd")
 const SkyShader = preload("res://space/testflight/deep_sky.gdshader")
+const Suit = preload("res://space/testflight/field_suit.gd")
+const Cube = preload("res://world/space/cube_sphere.gd")
 const HUES := ["6858cd", "346bad", "904f9b", "249e98"]
 var ship := Ship.new()
+var astronaut := Suit.new()
+var sun := DirectionalLight3D.new()
+var chart_basis := Basis.IDENTITY
+var zoom := 1.18
+var _chart := false
+var _detailed := -1
+var _walking := false
+var _walk_distance := 5.3
 var camera := Camera3D.new()
 var sky_mat := ShaderMaterial.new()
 var engine := AudioStreamPlayer.new()
@@ -32,7 +42,6 @@ func _ready() -> void:
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	space.environment = env
 	add_child(space)
-	var sun := DirectionalLight3D.new()
 	add_child(sun)
 	sun.look_at(Vector3(-0.65,-0.84,0.46))
 	sun.light_color = Color("ffebce")
@@ -40,9 +49,11 @@ func _ready() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 57.0
 	add_child(ship)
+	add_child(astronaut)
+	astronaut.hide()
 	add_child(camera)
 	camera.near = 0.13
-	camera.far = 6700.0
+	camera.far = 420000.0
 	camera.fov = 58.0
 	camera.make_current()
 	_motor()
@@ -79,18 +90,120 @@ func _open(m: RefCounted) -> void:
 		_group.add_child(globe)
 		globe.build(world)
 	_sector = m.sector
+	_detailed = -1
 	sky_mat.set_shader_parameter("accent",Color(HUES[_sector]))
 	sky_mat.set_shader_parameter("binary", 1.0 if m.systems[_sector].binary else 0.0)
 	_bearing = m.forward()
+
+func _set_map(m: RefCounted, on: bool) -> void:
+	_chart = on
+	ship.visible = not on
+	for i in m.worlds.size():
+		var w := _group.get_child(i)
+		w.visible = not on or i==m.local
+		if i==m.local:
+			w.selecting(on)
+			if not on and w.terrain!=null: w.terrain.habitat.show()
+	if on:
+		chart_basis=Cube.frame(m.pin)
+		zoom=1.18
+		astronaut.hide()
+	else:
+		_bearing=m.forward()
+	engine.stream_paused = on
+
+func rotate_globe(delta: Vector2) -> void:
+	var gain := minf(1,zoom)*0.0043
+	var first := chart_basis.rotated(-chart_basis.z,-delta.x*gain)
+	chart_basis = first.rotated(first.x,-delta.y*gain).orthonormalized()
+
+func magnify(amount: float, m: RefCounted) -> void:
+	if amount<1.0 and chart_basis.y.dot(m.pin)>0.42:
+		chart_basis=Cube.frame(m.pin,-chart_basis.z)
+	zoom=clampf(zoom*amount,0.008,1.65)
+
+func select_pixel(m: RefCounted, pixel: Vector2) -> bool:
+	var w: Dictionary = m.worlds[m.local]
+	var d: Vector3 = w.field.pick(camera.position-w.center,camera.project_ray_normal(pixel))
+	if d==Vector3.ZERO: return false
+	m.pin=d
+	return true
+
+func _globe_map(m: RefCounted, w: Dictionary) -> void:
+	var axis := chart_basis.y
+	var globe: Node3D = _group.get_child(m.local)
+	if zoom*w.radius<880.0:
+		_terrain(m,700,axis)
+		if globe.terrain!=null:
+			globe.terrain.visible=true
+			globe.terrain.habitat.hide()
+	elif globe.terrain!=null:
+		globe.terrain.hide()
+		globe.skin.set_shader_parameter("detailed",0.0)
+	camera.position=w.center+w.field.point(axis,w.radius*zoom)
+	camera.look_at(w.center,-chart_basis.z)
+	camera.fov=65.0
+	camera.near=0.5
+	sky_mat.set_shader_parameter("air",0.0)
+
+func _terrain(m: RefCounted, distance: float, up: Vector3) -> void:
+	if _detailed>=0 and (_detailed!=m.local or distance>1450):
+		_group.get_child(_detailed).clear_detail()
+		_detailed=-1
+	if distance>1280: return
+	var w: Dictionary = m.worlds[m.local]
+	var focus := up
+	if m.mode in ["ascend","descend","pad"] and up.distance_to(w.site)*w.radius<120: focus=w.site
+	elif m.mode=="walk": focus=m.walk.up
+	_detailed=m.local
+	_group.get_child(m.local).refine(focus,w.site,m.walk,distance>245.0)
+
+func _explore(m: RefCounted, dt: float, w: Dictionary) -> void:
+	var walker: RefCounted = m.walk
+	astronaut.pose(walker,dt)
+	astronaut.position += w.center
+	var aim: Vector3 = walker.frame*Vector3(0,sin(walker.pitch),-cos(walker.pitch))
+	var pivot: Vector3 = walker.foot+walker.up*(0.68 if walker.wet else 1.43)
+	var distance := 5.45
+	# Keep the camera in front of rock outcrops and the parked craft.
+	for obj: Vector4 in walker.obstacles:
+		var relative: Vector3 = Vector3(obj.x,obj.y,obj.z)-walker.up*w.radius
+		var length: float = relative.dot(-aim)
+		if length<0.7 or length>distance: continue
+		var side := absf(relative.dot(walker.frame.x))
+		if side<obj.w+0.24: distance=maxf(1.13,length-obj.w-0.18)
+	var ship_delta: Vector3 = m.pos-w.center-pivot
+	var behind: float = ship_delta.dot(-aim)
+	if behind>0.6 and behind<distance+2.6 and absf(ship_delta.dot(walker.frame.x))<2.88:
+		distance=minf(distance,maxf(1.22,behind-2.60))
+	_walk_distance=lerpf(_walk_distance,distance,1.0-exp(-dt*13.0))
+	var eye: Vector3 = pivot-aim*_walk_distance+walker.up*0.42
+	var min_altitude: float = w.field.height(eye.normalized())+w.radius+0.55
+	if eye.length()<min_altitude: eye=eye.normalized()*min_altitude
+	camera.position=w.center+eye
+	camera.look_at(w.center+pivot+aim*2.9,walker.up)
+	camera.fov=lerpf(camera.fov,62.0+walker.speed.length()*0.52,1.0-exp(-dt*7.0))
+	camera.near=0.073
 
 func frame(m: RefCounted, dt: float) -> void:
 	if _sector != m.sector: _open(m)
 	var mode: String = m.mode
 	var height: float = m.height(m.local)
 	var local: Dictionary = m.worlds[m.local]
-	air = 1.0-smoothstep(3.0,86.0,height)
+	if (mode=="survey")!=_chart: _set_map(m,mode=="survey")
+	if _chart:
+		_globe_map(m,local)
+		return
+	camera.near=0.12
+	air = 1.0-smoothstep(6.0,0.107*local.radius,height)
 	if local.kind == "moon": air *= 0.065
 	var up: Vector3 = (m.pos-local.center).normalized()
+	if mode=="walk": up=m.walk.up
+	_terrain(m,height,up)
+	var light_frame := Cube.frame(up)
+	var to_sun := light_frame*Vector3(0.65,0.84,-0.46).normalized()
+	sun.basis=Basis.looking_at(-to_sun,up)
+	sky_mat.set_shader_parameter("sun_frame",light_frame)
 	sky_mat.set_shader_parameter("zenith",up)
 	sky_mat.set_shader_parameter("air",air)
 	var dusk := Color("ffe4ac").lerp(Color(World.BIOMES[local.climate][6]),0.32)
@@ -104,35 +217,48 @@ func frame(m: RefCounted, dt: float) -> void:
 	engine.pitch_scale = 0.77+0.69*_power+warp*0.68
 	engine.volume_db = lerpf(-36.0,-13.0,_power)
 	var direction: Vector3 = m.forward()
-	ship.basis = Basis.looking_at(direction,Vector3.UP) * Basis(Vector3.BACK,m.bank)
-	ship.burn(dt,0.12+power*0.98+warp*1.52, lift*(1.0-smoothstep(3.0,40.0,height)),1.0-smoothstep(4.0,15.0,height))
+	var vertical: Vector3 = m.axis.y
+	ship.basis = Basis.looking_at(direction,vertical) * Basis(Vector3.BACK,m.bank)
+	if mode in ["walk","pad","ascend","descend"] and height<9.0:
+		ship.basis=ship.basis.slerp(local.field.floor_frame(local.site,direction),1.0-smoothstep(1.0,9.0,height))
+	ship.floats.visible=height<3.2 and local.field.water(local.site)
+	ship.burn(dt,0.0 if mode=="walk" else 0.12+power*0.98+warp*1.52, lift*(1.0-smoothstep(3.0,40.0,height)),1.0-smoothstep(4.0,15.0,height))
+	if _walking!=(mode=="walk"):
+		_walking=mode=="walk"
+		astronaut.visible=_walking
+		engine.stream_paused=_walking
+		_walk_distance=5.45
+	if _walking:
+		_explore(m,dt,local)
+		return
 	# Open the frame beside the hull as the target moves over the horizon.
-	var track := smoothstep(56.0,215.0,speed) if mode == "course" else 0.0
+	var track := smoothstep(56.0*m.SCALE,202.0*m.SCALE,speed) if mode == "course" else 0.0
 	_tracking = lerpf(_tracking,track,1.0-exp(-dt*3.1))
 	var desired := direction
 	if mode == "course" and _tracking > 0.0:
 		var to_world: Vector3 = (m.worlds[m.target].center-m.pos).normalized()
 		var weight := smoothstep(0.35,0.87,to_world.dot(direction))
-		desired = direction.slerp(to_world,weight*_tracking*0.79).normalized()
+		desired = direction.slerp(to_world,weight*_tracking*0.68).normalized()
 	if mode == "ascend" or mode == "descend":
 		var u: float = m.clock/m.LAUNCH if mode == "ascend" else 1.0-m.clock/m.DESCENT
-		desired = Vector3(0,-0.47*sin(PI*u)-0.25*smoothstep(0.0,1.0,u),-1).normalized()
+		desired = m.axis*Vector3(0,-0.93*sin(PI*u)-0.43*smoothstep(0.0,1.0,u),-1).normalized()
 	_rear = move_toward(_rear,1.0 if look_back and mode == "pilot" else 0.0,dt*1.9)
 	if _rear > 0.0:
-		desired = desired.rotated(Vector3.UP,PI*smoothstep(0.0,1.0,_rear))
-		desired.y *= 1.0 - 2.0*_rear
+		desired = desired.rotated(vertical,PI*smoothstep(0.0,1.0,_rear))
+		desired -= vertical*(desired.dot(vertical)*2.0*_rear)
 		desired = desired.normalized()
 	# Follow the turn, keeping the tail in frame as the craft banks.
 	_bearing = _bearing.slerp(desired,1.0-exp(-dt*7.0)).normalized()
-	if absf(_bearing.y)>0.996: _bearing = desired
-	var side_up := Vector3.UP.slide(_bearing).normalized()
+	if absf(_bearing.dot(vertical))>0.996: _bearing = desired
+	var side_up := vertical.slide(_bearing).normalized()
 	_range = lerpf(_range,10.4+power*1.1,1.0-exp(-dt*3.0))
 	var shoulder := _bearing.cross(side_up)*_tracking
 	camera.position = m.pos - _bearing*_range + side_up*3.12 - shoulder*4.8
 	# Keep the chase camera above terrain during manual low passes.
 	if height < 26.0 and mode not in ["pad","ascend","descend"]:
 		var rel: Vector3 = camera.position-local.center
-		if rel.length() < float(local.radius)+8.0:
-			camera.position = local.center + rel.normalized()*(float(local.radius)+8.0)
-	camera.look_at(m.pos + side_up*(1.28+0.74*_tracking) + _bearing*2.7 - shoulder*2.14,Vector3.UP)
+		var floor_r: float = local.radius+local.field.height(rel.normalized())+4.0
+		if rel.length() < floor_r:
+			camera.position = local.center + rel.normalized()*floor_r
+	camera.look_at(m.pos + side_up*(1.28+0.74*_tracking) + _bearing*2.7 - shoulder*2.14,vertical)
 	camera.fov = lerpf(camera.fov,57.0+power*10.0+warp*26.0,1.0-exp(-dt*4.4))
