@@ -13,6 +13,14 @@ func _run() -> void:
 	if not _expect_world(): await _finish(); return
 	var scene: Node3D = tree.current_scene
 	var population: Node = scene.population
+	var health: float = scene.player.current_health
+	_expect(scene.player.wildlife_protected(), "Arrival left the player open to an immediate attack")
+	scene.player.receive_wildlife_bite(15.0, null)
+	_expect(scene.player.current_health == health, "Arrival bite reduced health")
+	_expect(population._arrival_zone(scene.player.location()), "Arrival exclusion misses the actual start")
+	scene.player.recovery.end_protection()
+	_expect(not scene.player.wildlife_protected(), "Voluntary combat retained arrival immunity")
+	scene.player.recovery.begin_arrival()
 	await _until(func() -> bool: return population.nests.size() >= 2, 25000)
 	_expect(population.nests.size() >= 2, "Public spherical campaign did not stream multiple nests")
 	var members: Dictionary = {}
@@ -27,6 +35,13 @@ func _run() -> void:
 	_stage("living_creatures_colonies")
 	_expect(population.animals.size() <= population.MAX_ANIMALS and population.nests.size() <= population.MAX_NESTS, "Family generation exceeded live simulation budgets")
 	_expect(population.peak_spawn_attempts <= population.MAX_SPAWN_ATTEMPTS, "Population exceeded the bounded spawn-attempt budget")
+	for record: Dictionary in population.records.values():
+		if not record.has("catalog_species_id") and population._arrival_zone(record.home):
+			_expect(record.role != "predator", "New hostile family appeared inside arrival clearance")
+	for id: String in population.distant.views:
+		var view: Node3D = population.distant.views[id]
+		_expect(not population.animals.has(id) and not view.is_in_group(&"wildlife") and not view is CollisionObject3D, "Visual animal duplicated an actor or a scan target")
+	_expect(population.distant.views.size() <= population.distant.MAX_VIEWS, "Distant herd budget exceeded")
 	var paused_counts: Array = [population.animals.keys(), population.plants.keys(), population.nests.keys(), population._generation_cursor]
 	flow.toggle_pause()
 	for frame in range(20): await tree.process_frame

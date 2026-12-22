@@ -6,7 +6,7 @@ const Cube = preload("res://world/space/cube_sphere.gd")
 const Ground = preload("res://space/testflight/ground_patch.gd")
 const AirLayer = preload("res://space/testflight/air_layer.gdshader")
 const Land = preload("res://space/testflight/world_shell.gdshader")
-const N := 84
+const N := 100
 const BIOMES := [
 	["103872","13a9b5","ecd58b","83ba5d","28735c","e8eeed","5fc8ff"],
 	["4f263c","bb5442","ffcd84","de874b","984136","ffdeb5","ff9d59"],
@@ -66,7 +66,9 @@ func set_altitude(h: float, chart: bool) -> void:
 		layer.visible=strength>0
 		layer.material_override.set_shader_parameter("opacity",strength)
 	skin.set_shader_parameter("clouds",(0.93-0.8*strength) if model.kind!="moon" else 0.0)
-	if terrain!=null: terrain.material.set_shader_parameter("overhead",smoothstep(95,1240,h) if not chart else 0.0)
+	var overhead := smoothstep(95,1240,h) if not chart else 0.0
+	skin.set_shader_parameter("overhead", overhead)
+	if terrain!=null: terrain.material.set_shader_parameter("overhead",overhead)
 
 func refine(focus: Vector3, vessel: Vector3, walk: RefCounted, high: bool) -> void:
 	if terrain==null:
@@ -101,7 +103,7 @@ func _globe() -> void:
 				var up := Cube.vector(Cube.direction(face, -1.0+2.0*x/N, -1.0+2.0*y/N))
 				var v: float = field.value(up)
 				land.points.append(up*(r+field.height(up,v)))
-				land.colors.append(Color(v,clampf(cloud.get_noise_3dv(up)*0.46+0.52,0.0,1.0),0))
+				land.colors.append(Color(v,clampf(cloud.get_noise_3dv(up)*0.46+0.52,0.0,1.0),clampf(0.5+(v-field.SEA)*5.0,0,1)))
 				land.normals.append(up)
 		for y in N:
 			for x in N:
@@ -109,6 +111,7 @@ func _globe() -> void:
 				land.indices.append_array([i,i+N+1,i+1,i+1,i+N+1,i+N+2])
 	var shell := land.bake(self)
 	skin.shader = Land
+	skin.set_shader_parameter("dry",1.0 if field.dry else 0.0)
 	var names := ["deep","shallows","coast","plains","hills","peak","haze"]
 	for idx in names.size(): skin.set_shader_parameter(names[idx], Color(shades[idx]))
 	skin.set_shader_parameter("clouds", 0.0 if model.kind=="moon" else 0.93)

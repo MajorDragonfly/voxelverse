@@ -23,6 +23,16 @@ func _ready() -> void:
 	_progression = get_node("/root/ProgressionService")
 	_player.inspection_mode_changed.connect(func(_enabled: bool): reset())
 
+func prepare_actor(actor: Node3D) -> void:
+	silhouette.prepare_actor(actor)
+	set_process(true)
+
+func _process(_delta: float) -> void:
+	if not get_tree().paused and not silhouette.prepare_step(): set_process(false)
+
+func _exit_tree() -> void:
+	silhouette.close()
+
 func active() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion(): return false
 	var flow := get_node_or_null("/root/SessionFlow")

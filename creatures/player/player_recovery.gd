@@ -4,6 +4,10 @@ extends Node
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const PROTECTION_SECONDS: float = 5.0
+# Arrival protection applies only to wild encounters. Needs, fall damage
+# and scripted events keep their own rules, and pause/loading spend no time.
+const ARRIVAL_SECONDS := 10.0
+var wildlife_grace := 0.0
 const CANDIDATES_PER_FRAME: int = 3
 var stage: String = "inactive"
 var remaining: float = 0.0
@@ -27,6 +31,7 @@ func reset() -> void:
 	_fallback = false
 
 func begin() -> void:
+	wildlife_grace = 0.0
 	reset()
 	stage = "countdown"
 	remaining = player.respawn_delay
@@ -34,11 +39,17 @@ func begin() -> void:
 func protected() -> bool:
 	return stage == "protected" and remaining > 0.0
 
+func begin_arrival() -> void:
+	if not player.is_dead: wildlife_grace = ARRIVAL_SECONDS
+
 func end_protection() -> void:
+	wildlife_grace = 0.0
 	if protected(): reset()
 
 func advance(delta: float) -> void:
-	if stage == "inactive" or not _active(): return
+	if (stage == "inactive" and wildlife_grace <= 0.0) or not _active(): return
+	wildlife_grace = maxf(0.0, wildlife_grace - delta)
+	if stage == "inactive": return
 	if stage == "protected":
 		remaining = maxf(0.0, remaining - delta)
 		if remaining <= 0.0: reset()
@@ -79,6 +90,7 @@ func advance(delta: float) -> void:
 		stage = "protected"
 		remaining = PROTECTION_SECONDS
 		player._finish_recovery()
+		if Space.adapter(player) != null: begin_arrival()
 		return
 
 func _active() -> bool:

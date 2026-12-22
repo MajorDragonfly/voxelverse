@@ -27,12 +27,23 @@ func setup(body: Dictionary, colors: Array) -> void:
 		if kind==1:
 			var tone:=Color(colors[4])
 			b.block(Vector3(0,-1.3,0),Vector3(1.0,9.,1.0),Color("674936"))
-			b.block(Vector3(0,3.55,0),Vector3(4.4,4.,4.4),tone)
-			b.block(Vector3(0,6.1,0),Vector3(2.4,1.48,2.4),tone.lerp(Color(colors[3]),.38))
+			var tip := tone.lerp(Color(colors[3]),.38)
+			b.block(Vector3(-.28,3.38,.21),Vector3(3.96,2.63,3.48),tone.darkened(.13))
+			b.block(Vector3(.45,4.33,-.72),Vector3(3.68,2.42,3.22),tone)
+			b.block(Vector3(-.6,5.08,.32),Vector3(2.95,2.26,3.06),tone.lerp(tip,.5))
+			b.block(Vector3(-.29,6.17,.23),Vector3(1.95,1.13,1.83),tip)
 		elif kind==2:
-			b.block(Vector3(0,-.8,0),Vector3(2.25,5.1,2.5),Color(colors[4]).lerp(Color("64545c"),.48))
+			var stone := Color(colors[4]).lerp(Color("64545c"),.48)
+			b.block(Vector3(-.34,-.72,0),Vector3(2.11,4.2,2.4),stone)
+			b.block(Vector3(.61,.11,.08),Vector3(1.27,1.46,1.65),stone.lightened(.11))
+			b.block(Vector3(-.44,1.41,.2),Vector3(1.52,.62,1.62),stone.lightened(.16))
 		else:
-			b.block(Vector3(0,.35,0),Vector3(1.04,5.8,1.04),Color(colors[6]))
+			var mineral := Color(colors[6])
+			for j in 3:
+				var frame := Basis(Vector3.BACK, (j-1)*.39)
+				var h := 3.1 if j==1 else 1.93
+				b.block(frame.y*(.5*h-.56),Vector3(.66,h+1.24,.7),mineral.darkened(.17*j),frame)
+				b.block(frame.y*h,Vector3(.43,.58,.46),mineral.lightened(.33),frame)
 		var item:=b.bake(self)
 		_proxies.append(item.mesh)
 		item.free()

@@ -154,6 +154,8 @@ func _update_role_direction() -> void:
 		ally = str(social.entry().get("relation", "wild")) == "ally"
 	# Tribal control is a group. Never target the disabled phase-0 player.
 	ally = ally or int(get_node("/root/GameState").current_phase) == 1
+	if ecological_role == "predator" and is_instance_valid(_player) and _player.has_method("wildlife_protected"):
+		ally = ally or _player.wildlife_protected()
 	if ally != _ignore_player:
 		_ignore_player = ally
 		_sense_remaining = 0.0

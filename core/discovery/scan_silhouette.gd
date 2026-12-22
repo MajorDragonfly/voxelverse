@@ -16,6 +16,75 @@ var _query_active := false
 var _query_parts: Dictionary = {}
 var _query_layouts: Dictionary = {}
 
+# Prefetch immutable triangle data for approaching colonies. Only the main
+# thread reads a live mesh. A single worker owns its copied packed arrays.
+class SurfacePlan extends RefCounted:
+	var task := -1
+	var owner: WeakRef
+	var vertices: PackedVector3Array
+	var indices: PackedInt32Array
+	var bounds: AABB
+	var triangles := TriangleMesh.new()
+	var faces := PackedVector3Array()
+	var tree: Array[Dictionary] = []
+
+	func build(builder: Callable) -> void:
+		if indices.is_empty():
+			faces = vertices
+		else:
+			faces.resize(indices.size())
+			for i in indices.size(): faces[i] = vertices[indices[i]]
+		triangles.create_from_faces(faces)
+		tree = builder.call(faces, bounds)
+
+var _pending: Dictionary = {}
+var _plan: SurfacePlan
+
+func prepare_actor(candidate: Node3D) -> void:
+	for reference: WeakRef in _visual_nodes(candidate):
+		var node: Node3D = reference.get_ref()
+		if not node is MeshInstance3D or not node.mesh is ArrayMesh: continue
+		var mesh: ArrayMesh = node.mesh
+		var key := mesh.get_instance_id()
+		if _pending.has(key) or _faces.get(key, {}).has("tree"): continue
+		if _plan != null and _plan.owner.get_ref() == mesh: continue
+		if mesh.get_surface_count() != 1 or mesh.surface_get_primitive_type(0) != Mesh.PRIMITIVE_TRIANGLES: continue
+		if maxi(mesh.surface_get_array_index_len(0), mesh.surface_get_array_len(0)) <= 384: continue
+		if _pending.size() >= MESH_CACHE_LIMIT: break
+		_pending[key] = weakref(mesh)
+
+func prepare_step() -> bool:
+	if _plan != null:
+		if not WorkerThreadPool.is_task_completed(_plan.task): return true
+		WorkerThreadPool.wait_for_task_completion(_plan.task)
+		var ready: Mesh = _plan.owner.get_ref()
+		if ready != null:
+			var geometry := _cached_geometry(ready)
+			geometry.faces = _plan.faces
+			geometry.tree = _plan.tree
+			geometry.ray_mesh = _plan.triangles
+		_plan = null
+	while not _pending.is_empty():
+		var key: int = _pending.keys().front()
+		var mesh: ArrayMesh = _pending[key].get_ref()
+		_pending.erase(key)
+		if mesh == null or _faces.get(key, {}).has("tree"): continue
+		var arrays := mesh.surface_get_arrays(0)
+		_plan = SurfacePlan.new()
+		_plan.owner = weakref(mesh)
+		_plan.bounds = mesh.get_aabb()
+		_plan.vertices = arrays[Mesh.ARRAY_VERTEX]
+		if arrays[Mesh.ARRAY_INDEX] != null: _plan.indices = arrays[Mesh.ARRAY_INDEX]
+		_plan.task = WorkerThreadPool.add_task(_plan.build.bind(_build_tree), false, "Scan surface")
+		if _plan.task < 0: _plan = null
+		return true
+	return false
+
+func close() -> void:
+	if _plan != null: WorkerThreadPool.wait_for_task_completion(_plan.task)
+	_plan = null
+	_pending.clear()
+
 func begin_query(camera: Camera3D) -> void:
 	# A synchronous query has one pose. Retain geometry/transforms only until
 	# end_query, never a visibility decision or a hit across camera/pose changes.
@@ -255,6 +324,7 @@ func _batch_tree_contacts(camera: Camera3D, mesh: Mesh, layout: Dictionary, inde
 	return false
 
 func prepare_projection(camera: Camera3D) -> void:
+	_disc_planes.clear()
 	_projection = camera.get_camera_projection() * Projection(camera.get_camera_transform().affine_inverse())
 	_view_size = camera.get_viewport().get_visible_rect().size
 
@@ -430,7 +500,7 @@ func _mesh_faces(mesh: Mesh) -> PackedVector3Array:
 func _mesh_bounds(mesh: Mesh) -> AABB:
 	return mesh.get_aabb()
 
-func _build_tree(faces: PackedVector3Array, bounds: AABB) -> Array[Dictionary]:
+static func _build_tree(faces: PackedVector3Array, bounds: AABB) -> Array[Dictionary]:
 	var tree: Array[Dictionary] = []
 	var count: int = faces.size() / 3
 	if count <= 128: return tree
@@ -490,15 +560,32 @@ func _cached_geometry(mesh: Mesh) -> Dictionary:
 		if _mesh_order.size() > MESH_CACHE_LIMIT: _faces.erase(_mesh_order.pop_front())
 	return _faces[identity]
 
-func _overlaps(camera: Camera3D, bounds: AABB, circle: Dictionary) -> bool:
-	var rect: Rect2
-	for index in range(8):
-		var corner: Vector3 = bounds.get_endpoint(index)
-		if camera.is_position_behind(corner): return true
-		var pixel: Vector2 = project(corner)
-		rect = Rect2(pixel, Vector2.ZERO) if index == 0 else rect.expand(pixel)
-	var nearest := Vector2(clampf(circle.center.x, rect.position.x, rect.end.x), clampf(circle.center.y, rect.position.y, rect.end.y))
-	return nearest.distance_squared_to(circle.center) <= float(circle.radius) * float(circle.radius)
+# Test the box against the four sides of the drawn reticle in clip space.
+# A box straddling the eye plane is eligible only if it can extend into the
+# cone. A box entirely behind the player must never enter the triangle walk.
+var _disc_planes: Array[Vector4] = []
+var _disc_center := Vector2.ZERO
+var _disc_radius := -1.0
+
+func _overlaps(_camera: Camera3D, bounds: AABB, circle: Dictionary) -> bool:
+	var center: Vector2 = circle.center
+	var radius: float = circle.radius
+	if _disc_radius != radius or _disc_center != center or _disc_planes.is_empty():
+		_disc_radius = radius
+		_disc_center = center
+		var ndc := (center * 2.0 / _view_size - Vector2.ONE) * Vector2(1, -1)
+		var half_size := Vector2.ONE * (2.0 * radius + 0.02) / _view_size
+		var x := Vector4(_projection.x.x, _projection.y.x, _projection.z.x, _projection.w.x)
+		var y := Vector4(_projection.x.y, _projection.y.y, _projection.z.y, _projection.w.y)
+		var w := Vector4(_projection.x.w, _projection.y.w, _projection.z.w, _projection.w.w)
+		_disc_planes = [w, x - w * (ndc.x - half_size.x), w * (ndc.x + half_size.x) - x,
+			y - w * (ndc.y - half_size.y), w * (ndc.y + half_size.y) - y]
+	var mid := bounds.get_center()
+	var half := bounds.size * 0.5
+	for plane: Vector4 in _disc_planes:
+		var axis := Vector3(plane.x, plane.y, plane.z)
+		if axis.dot(mid) + plane.w + axis.abs().dot(half) < -0.00001: return false
+	return true
 
 static func _closest_triangle(point: Vector2, a: Vector2, b: Vector2, c: Vector2) -> Vector2:
 	var cross_a: float = (b - a).cross(point - a)

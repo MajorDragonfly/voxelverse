@@ -14,7 +14,13 @@ func run(tree: SceneTree) -> Array[String]:
 	_pose(batch, Vector3(0, 0, -4))
 	var geometry := Silhouette.new()
 	var circle := {"center": root.get_visible_rect().get_center(), "radius": 26.0}
+	_pose(batch, Vector3(0, 0, 4))
 	geometry.begin_query(camera)
+	_check(not geometry.within_reticle(camera, candidate, circle), "Behind-eye animal entered silhouette traversal")
+	geometry.end_query()
+	_pose(batch, Vector3(0, 0, -4))
+	geometry.begin_query(camera)
+	_check(geometry.within_reticle(camera, candidate, circle), "Visible animal lost after turning around")
 	var contact: Dictionary = geometry.ray_contact(camera, candidate, circle.center, circle)
 	_check(not contact.is_empty(), "Native fast path lost a real batch surface")
 	_check(contact.is_empty() or camera.unproject_position(contact.point).distance_to(contact.pixel) < 0.002, "Fast path returned a mismatched reticle pixel")

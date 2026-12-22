@@ -228,7 +228,7 @@ func frame(m: RefCounted, dt: float) -> void:
 	if _chart:
 		_globe_map(m,local)
 		return
-	camera.near=0.12
+	camera.near=1.25 if mode == "pilot" else 0.12
 	air = 1.0-smoothstep(6.0,0.107*local.radius,height)
 	if local.kind == "moon": air *= 0.065
 	var up: Vector3 = (m.pos-local.center).normalized()
@@ -244,7 +244,7 @@ func frame(m: RefCounted, dt: float) -> void:
 	sky_mat.set_shader_parameter("sun_frame",light_frame)
 	sky_mat.set_shader_parameter("zenith",up)
 	sky_mat.set_shader_parameter("air",air)
-	var dusk := Color("ffe4ac").lerp(Color(World.BIOMES[local.climate][6]),0.32)
+	var dusk := Color("dee5dc").lerp(Color(World.BIOMES[local.climate][6]),0.37)
 	sky_mat.set_shader_parameter("dusk",dusk)
 	ship.position = m.pos
 	var speed: float = m.velocity.length()
