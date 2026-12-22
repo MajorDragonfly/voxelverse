@@ -11253,6 +11253,18 @@ msgstr "This herd keeps its distance"
 msgid "HF_STILL"
 msgstr "Stand still for a moment"
 
+msgid "HF_CROSS"
+msgstr "Herd crossing"
+
+msgid "HF_CALLS"
+msgstr "Listen for the reply"
+
+msgid "HF_SWITCH"
+msgstr "Shift + B   Switch herds"
+
+msgid "HF_SWITCHED"
+msgstr "You’re now travelling with the other herd."
+
 msgid "HF_ASK"
 msgstr "Shift + B   Answer softly"
 
@@ -11447,6 +11459,18 @@ msgstr "Challenges the leader"
 
 msgid "WILD_SPAR"
 msgstr "Spars with a herd mate"
+
+msgid "WILD_STRANGERS"
+msgstr "Greets another herd"
+
+msgid "WILD_SHARE"
+msgstr "Shares the pasture"
+
+msgid "WILD_PASS"
+msgstr "Passes the other herd"
+
+msgid "WILD_SHELTER"
+msgstr "Seeks cover"
 
 msgid "WILD_YAWN"
 msgstr "Yawns and stretches"

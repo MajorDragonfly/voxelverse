@@ -11253,6 +11253,18 @@ msgstr "Diese Herde hält Abstand"
 msgid "HF_STILL"
 msgstr "Bleib ruhig stehen"
 
+msgid "HF_CROSS"
+msgstr "Wildwechsel"
+
+msgid "HF_CALLS"
+msgstr "Warte auf den zweiten Ruf"
+
+msgid "HF_SWITCH"
+msgstr "Shift + B   Herde wechseln"
+
+msgid "HF_SWITCHED"
+msgstr "Du begleitest jetzt die andere Herde."
+
 msgid "HF_ASK"
 msgstr "Shift + B   Leise antworten"
 
@@ -11447,6 +11459,18 @@ msgstr "Fordert das Leittier heraus"
 
 msgid "WILD_SPAR"
 msgstr "Misst spielerisch die Kräfte"
+
+msgid "WILD_STRANGERS"
+msgstr "Begrüßt die fremde Herde"
+
+msgid "WILD_SHARE"
+msgstr "Teilt die Weide"
+
+msgid "WILD_PASS"
+msgstr "Zieht vorbei"
+
+msgid "WILD_SHELTER"
+msgstr "Sucht Schutz"
 
 msgid "WILD_YAWN"
 msgstr "Gähnt und streckt sich"

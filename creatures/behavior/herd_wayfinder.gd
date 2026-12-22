@@ -19,6 +19,9 @@ func clear() -> void:
 	_from = null
 	_retry = 0.0
 
+func busy() -> bool:
+	return _pending or _leg >= 0 or not _kind.is_empty()
+
 func cancel_request() -> void:
 	_pending = false
 

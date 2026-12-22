@@ -12,6 +12,7 @@ var _vitals: Dictionary = {}
 var _panel: PanelContainer
 var _tick: float = 0.0
 var _critical: bool = false
+var _layout_pending := false
 
 func _ready() -> void:
 	add_to_group(&"hud_top_dock")
@@ -132,7 +133,9 @@ func vitals_reserved_width() -> float:
 	return _panel.get_combined_minimum_size().x if _panel != null and _hud.visible else 0.0
 
 func _layout() -> void:
-	if _panel == null: return
+	# A scene swap can park the old player between the visibility
+	# notification and the deferred draw. Its viewport is no longer live.
+	if not is_inside_tree() or not is_instance_valid(_panel) or not _panel.is_inside_tree(): return
 	var font_scale := Layout.text_scale(self)
 	Layout.scale_fonts(_panel, font_scale)
 	var screen := Layout.screen_size(self)
@@ -150,6 +153,13 @@ func _layout() -> void:
 	var message := _hud.get_node_or_null("GameplayMessage") as Label
 	var target := _hud.get_node_or_null("CombatTargetPanel") as Control
 	var actions := _hud.get_node_or_null("BehaviorActions") as Control
+	# The field prompt can reflow after a viewport or font change, between
+	# two vitals ticks. Stack the receipt against its new rect before draw.
+	if actions != null and not actions.item_rect_changed.is_connected(_request_layout):
+		actions.item_rect_changed.connect(_request_layout)
+		actions.visibility_changed.connect(_request_layout)
+	if message != null and not message.visibility_changed.is_connected(_request_layout):
+		message.visibility_changed.connect(_request_layout)
 	var bottom := screen.y - 62.0 * font_scale
 	if actions != null and actions.is_visible_in_tree():
 		bottom = minf(bottom, Layout.physical_rect(actions).position.y - Layout.GAP)
@@ -182,7 +192,13 @@ func _layout() -> void:
 		Layout.place(target, Rect2(middle - combat_width * 0.5, bottom - h, combat_width, h))
 
 func _request_layout() -> void:
-	call_deferred("_layout")
+	if _layout_pending or not is_inside_tree(): return
+	_layout_pending = true
+	_flush_layout.call_deferred()
+
+func _flush_layout() -> void:
+	_layout_pending = false
+	_layout()
 
 func _update_world_label() -> void:
 	pass

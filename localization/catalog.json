@@ -18758,6 +18758,26 @@
       "en": "Stand still for a moment"
     },
     {
+      "key": "HF_CROSS",
+      "de": "Wildwechsel",
+      "en": "Herd crossing"
+    },
+    {
+      "key": "HF_CALLS",
+      "de": "Warte auf den zweiten Ruf",
+      "en": "Listen for the reply"
+    },
+    {
+      "key": "HF_SWITCH",
+      "de": "Shift + B   Herde wechseln",
+      "en": "Shift + B   Switch herds"
+    },
+    {
+      "key": "HF_SWITCHED",
+      "de": "Du begleitest jetzt die andere Herde.",
+      "en": "You’re now travelling with the other herd."
+    },
+    {
       "key": "HF_ASK",
       "de": "Shift + B   Leise antworten",
       "en": "Shift + B   Answer softly"
@@ -19081,6 +19101,26 @@
       "key": "WILD_SPAR",
       "de": "Misst spielerisch die Kräfte",
       "en": "Spars with a herd mate"
+    },
+    {
+      "key": "WILD_STRANGERS",
+      "de": "Begrüßt die fremde Herde",
+      "en": "Greets another herd"
+    },
+    {
+      "key": "WILD_SHARE",
+      "de": "Teilt die Weide",
+      "en": "Shares the pasture"
+    },
+    {
+      "key": "WILD_PASS",
+      "de": "Zieht vorbei",
+      "en": "Passes the other herd"
+    },
+    {
+      "key": "WILD_SHELTER",
+      "de": "Sucht Schutz",
+      "en": "Seeks cover"
     },
     {
       "key": "WILD_YAWN",

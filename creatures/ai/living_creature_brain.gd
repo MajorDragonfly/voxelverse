@@ -35,6 +35,9 @@ const Herd = preload("res://creatures/ai/herd_behavior.gd")
 var herd := Herd.new()
 const Company = preload("res://creatures/ai/wildlife_company.gd")
 var company := Company.new()
+const Crossing = preload("res://creatures/ai/herd_crossing.gd")
+var crossing: RefCounted
+var crossing_quiet := 0.0
 var route: RefCounted
 var _repelled := 0.0
 
@@ -77,6 +80,7 @@ func leave_walk() -> void:
 	_steer_remaining = 0.0
 
 func play_available() -> bool:
+	if crossing != null or _formation == "shelter": return false
 	# Keep a guided excursion and real provisioning trips in charge.
 	if route != null and (route.visitor() != null or (route.plan.kind in ["water", "food"] and not route.plan.settled)): return false
 	return walk == null and herd.nuzzle_left <= 0.0 and super.play_available()
@@ -87,6 +91,8 @@ func _ready() -> void:
 
 func _reset_vigilance(_path: String) -> void:
 	_repelled = 0.0
+	if crossing != null: crossing.finish()
+	crossing_quiet = 0.0
 	herd = Herd.new()
 	company = Company.new()
 	if walk != null: walk.finish()
@@ -111,7 +117,12 @@ func _reset_vigilance(_path: String) -> void:
 func _physics_process(delta: float) -> void:
 	var dt: float = GameState.simulation_delta(delta)
 	if get_tree().paused or dt <= 0.0: return
+	crossing_quiet = maxf(0.0, crossing_quiet - dt)
+	if crossing != null:
+		if GameState.current_phase != 0: crossing.finish()
+		else: crossing.advance(self, dt)
 	herd.advance(dt)
+	herd.shelter_time = herd.shelter_time + dt if _formation == "shelter" else 0.0
 	if route != null and GameState.current_phase == 0: route.advance(self, dt)
 	_repelled = maxf(0.0, _repelled - dt)
 	_alarm_cooldown = maxf(0.0, _alarm_cooldown - dt)
@@ -154,6 +165,7 @@ func _physics_process(delta: float) -> void:
 		if get_health_ratio() >= 0.60:
 			_recovering = false
 			_cooldown = 5.0
+	if crossing != null and not Crossing.free_to_meet(self): crossing.finish()
 	company.advance(self, dt)
 	_update_attention(dt)
 
@@ -196,7 +208,7 @@ func _update_attention(dt: float) -> void:
 	elif _intent == "alert" or _bite_target != null or (GameState.current_phase == 0 and _intent == "watch"):
 		var point := _goal if _intent == "watch" else _last_seen
 		_turn_toward(point, 5.2 if _intent == "watch" else 7.0, dt)
-	elif ai_state == "rest" and _formation in ["wait","beside","audience"]:
+	elif ai_state == "rest" and _formation in ["wait","beside","audience","listen","browse","shelter","yield"]:
 		_turn_toward(global_position + _rally_look, 3.8, dt)
 	elif ai_state == "rest" and _noticed_visitor and is_instance_valid(_player):
 		_turn_toward(global_position + _visitor_offset, 3.0, dt)
@@ -215,6 +227,8 @@ func _movement_speed(delta: float) -> float:
 			"flee": target = 1.0 + 0.26 * smoothstep(0.4, 1.8, _memory)
 			"hunt", "chase": target = 1.18
 		if _intent=="herd" and _formation=="lead": target = 0.69
+		if _intent=="herd" and _formation=="yield": target = 0.73
+		if _intent=="herd" and _formation=="shelter": target = 0.92
 		if _intent=="herd" and _formation=="trot": target = 1.16
 		if _intent=="watch" and herd.peek: target = 0.68
 		if _intent=="hunt" and herd.stalk_left > 0.0: target = 0.35
@@ -224,14 +238,17 @@ func _movement_speed(delta: float) -> float:
 	if walk != null and can_join_walk(): target = walk.pace
 	_pace = move_toward(_pace, target, delta * (3.8 if walk != null else 2.2))
 	var speed := _move_speed * _pace
+	if crossing != null and _formation == "listen" and _intent == "herd":
+		speed = crossing.arrival_speed(self)
 	var urgent := _intent in ["flee", "chase", "hunt"]
 	if _play_session != null and _intent in PLAY_INTENTS:
 		speed = _move_speed * _play_session.pace(self)
 	elif walk == null and ai_state == "wander":
 		speed *= lerpf(0.32, 1.0, smoothstep(0.0, 0.38, _decision_timer))
-	elif walk == null and ai_state in ["herd", "return", "search"]:
+	elif walk == null and ai_state in ["herd", "return", "search"] and _formation != "listen":
 		var goal := _last_seen if ai_state == "search" else _goal
 		var radius := (1.3 if _formation in ["follow","trot","lead"] else 3.0) if ai_state == "herd" else 1.8 if ai_state == "return" else 0.8
+		if _formation in ["pass","yield","shelter"]: radius = 0.55
 		speed *= lerpf(0.34, 1.0, smoothstep(radius, radius + 1.3, _flat_distance(global_position, goal)))
 	_stride = Steering.stride(_stride, speed, -_visual_root.global_basis.z, _wander_direction, delta, urgent)
 	return _stride
@@ -280,10 +297,20 @@ func _sense() -> void:
 		herd.decide(self)
 		company.decide(self)
 	_make_room(making_room)
+	if GameState.current_phase == 0 and ecological_role == "grazer" and not colony_id.is_empty() and catalog_species.is_empty():
+		_meet_herd()
 	if _formation != previous: _steer_remaining = 0.0
 	if _intent != "watch":
 		_approachable = false
 		_still_time = 0.0
+
+func _meet_herd() -> void:
+	if wild_rank == "young":
+		Crossing.shelter(self)
+		return
+	if crossing == null and crossing_quiet <= 0.0 and (wild_rank == "alpha" or route != null) and not _sensed_neighbors.is_empty():
+		Crossing.new().invite(self)
+	if crossing != null: crossing.decide(self)
 
 # Large peaceful animals are not predators. Step off their path without
 # creating a threat or telling the whole nest to flee. One ray per batch.
@@ -508,6 +535,8 @@ func get_inspection_data() -> Dictionary:
 	elif not colony_id.is_empty():
 		data["lifestyle"] = "nest"
 	if Company.LABELS.has(company.action): data.ai_description = Text.text(Company.LABELS[company.action])
+	if Crossing.LABELS.has(_formation) and ai_state in ["herd", "rest"]:
+		data.ai_description = Text.text(Crossing.LABELS[_formation])
 	if route != null or not colony_id.is_empty():
 		var label := "ROUTE_HERD" if route != null else "HERD_NEST_FAMILY"
 		data.ai_description = Text.text(label) + " · " + str(data.get("ai_description", ""))
@@ -557,6 +586,7 @@ func _desired_heading() -> Vector3:
 func surface_origin_shifted(shift: Vector3) -> void:
 	super.surface_origin_shifted(shift)
 	herd.shift_origin(shift)
+	if crossing != null: crossing.shift(self, shift)
 
 func _call_nest(attacker: Node3D) -> void:
 	if colony_id.is_empty() or _alarm_cooldown > 0.0 or not is_instance_valid(attacker): return

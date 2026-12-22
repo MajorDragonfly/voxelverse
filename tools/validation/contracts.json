@@ -227,6 +227,8 @@
         "wildlife_social_play_test",
         "wildlife_interactions_test",
         "wildlife_family_games_test",
+        "herd_crossing_test",
+        "herd_transfer_test",
         "herd_behavior_test",
         "herd_route_test",
         "herd_expedition_test",
