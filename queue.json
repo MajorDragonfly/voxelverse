@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 764,
+  "revision": 765,
   "paused": false,
-  "intake_since_utc": "2026-12-22T09:10:24.514Z",
+  "intake_since_utc": "2026-12-22T09:42:16.745Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/space-testflight-20261222",
       "basis_sha": "89cd464329947e9f0f8c222047c1997ff9927b43",
       "head_sha": "a994d63f0cc4b92e9e11c8f00e9df16319446a56",
       "pr": 361,
-      "checkpoint": "Testflug ins All mit Leertaste, F, L, J, H und M spielbar. Vier Systeme, 16 Orte inklusive Monde. Freie Steuerung mit Einstellungen, Autopilot, pausierende Karte, Fenster-Schließen ohne Editordialog und Direktstart geprüft. Windows-ZIP, Video und Bild für Lars gespeichert. PR #361 auf #360. Kein Editor, keine Kampagnenänderung.",
+      "checkpoint": "Anschluss an #361. Freie Landepositionen, größere Welten und Aussteigen mit Rückflug.",
       "blocker": null,
-      "updated_at": "2026-12-22T09:38:20.840Z",
+      "updated_at": "2026-12-22T09:42:36.036Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2215,7 +2215,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Zuerst #360 mit aktuellem CI-Stand (Wiederholung des fehlgeschlagenen Jobs) prüfen und bei vier grünen Pflichtläufen und freien Reviews übernehmen. Danach #361 gegen den dann aktuellen main prüfen. Erst mit vier grünen Pflichtläufen, integrierten Abhängigkeiten, aktuellem Branch und freien Reviews mit festem Head übernehmen. Merge-Tree verifizieren. Fehler gezielt beheben. Anschließend USER-0007 fortsetzen. #189, #246 und #259 schützen.",
+      "next_step": "Stand #361 mit frei wählbarem Anflug, Landung, Erkundung, Rückkehr und größeren Planeten erweitern, prüfen und für Windows bereitstellen.",
       "stage_test_case": "Freiflug, Anflug, Landung auf Ember, Sprung, Mond, Rückflug, Karte, Abbruch, keine Save-Änderung und Fenster schließen.",
       "stage_testcase": "Freiflug, Anflug, Landung auf Ember, Sprung, Mond, Rückflug, Karte, Abbruch, keine Save-Änderung und Fenster schließen.",
       "common_integration": {
@@ -11581,7 +11581,16 @@
         "acceptance": "Freiflug, Anflug, Landung auf Ember, Sprung, Mond, Rückflug, Karte, Abbruch, keine Save-Änderung und Fenster schließen.",
         "review_threads": 0
       },
-      "stage": "SPACE-TESTFLIGHT"
+      "stage": "SPACE-LANDFALL",
+      "landfall": {
+        "stage": "SPACE-LANDFALL",
+        "status": "in_progress",
+        "request": "Lars möchte selbst entscheiden können, wo er mit dem Standardschiff landet, dann aussteigen und den Planeten erkunden. Im bisherigen Testvideo wirken die Planeten zu winzig. Die Welten für den Testflug deutlich vergrößern und die Größenwirkung im Anflug und zu Fuß zeigen.\n\nAn verschiedenen frei gewählten Orten auf der Kugel landen, aussteigen, die Umgebung zu Fuß erkunden, das Schiff wiederfinden, einsteigen und von dort ins All oder in ein anderes System weiterfliegen. Der bestehende Test bleibt unabhängig vom Kampagnenspielstand. Spielbare Windows-Version und anschauliche Aufnahme.",
+        "branch": "agent/space-landfall-20261222",
+        "basis_sha": "a994d63f0cc4b92e9e11c8f00e9df16319446a56",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7945789639",
+        "depends_on": "#361"
+      }
     }
   ],
   "last_reported_revision": 432,
@@ -11632,16 +11641,16 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "voxelverse-20261222-0942-landfall-5830474c",
     "last_handoff_at": "2026-12-22T09:38:20.840Z",
-    "updated_at": "2026-12-22T09:38:20.840Z",
+    "updated_at": "2026-12-22T09:42:36.036Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T09:10:24.514Z",
+      "started": "2026-12-22T09:42:16.745Z",
       "received": 1,
       "eligible": 1
     },
@@ -11659,7 +11668,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T09:38:20.840Z",
+  "updated_at": "2026-12-22T09:42:36.036Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
