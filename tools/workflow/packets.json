@@ -2,6 +2,48 @@
   "schema": 1,
   "packets": [
     {
+      "id": "SPACE-TESTFLIGHT",
+      "title": "Testflug ins All",
+      "goal": "Vom Titel mit einem Standardschiff abheben, zum nächsten Planeten fliegen, auf einem Mond landen, das System wechseln und zurückkehren.",
+      "write_groups": [
+        "space",
+        "frontend",
+        "localization",
+        "acceptance"
+      ],
+      "files": [
+        "space/testflight/deep_sky.gdshader",
+        "space/testflight/falcon.gd",
+        "space/testflight/flight_hud.gd",
+        "space/testflight/flight_model.gd",
+        "space/testflight/flight_view.gd",
+        "space/testflight/flight_world.gd",
+        "space/testflight/test_flight.gd",
+        "space/testflight/test_flight.tscn",
+        "space/testflight/voxel_batch.gd",
+        "space/testflight/world_shell.gdshader",
+        "ui/frontend/main_menu.gd",
+        "autoload/session_flow.gd",
+        "localization/catalog.json",
+        "localization/de.po",
+        "localization/en.po",
+        "tests/test_flight_test.gd",
+        "tools/validation/contracts.json"
+      ],
+      "read": [
+        "docs/MODULE_CONTRACTS.md",
+        "art/UI_DESIGN_CODE.md",
+        "world/space/celestial_system.gd",
+        "world/space/galaxy_catalog.gd"
+      ],
+      "contracts": [
+        "campaign",
+        "frontend_locale"
+      ],
+      "acceptance": "Haven, Ember, fremdes System, Mond und zurück. Freiflug, Bremsen, Zielanflug, Abbruch, Karte mit Pause, Landung an allen 16 Orten, Rückkehr zum Titel und bestehende Spielstände prüfen.",
+      "limits": "Separater Test mit festen Bahnen, kompakten Entfernungen und einem Landeplatz pro Körper. Kein Kampagnenwechsel, keine Schiffswerkstatt."
+    },
+    {
       "id": "EARLY-HERD-CROSSING",
       "title": "Wechselpfade · Begegnungen fremder Herden",
       "goal": "Weidegruppen nehmen einander wahr, weichen auf ihren Wegen aus und warnen sich bei Gefahr.",

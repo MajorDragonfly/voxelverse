@@ -19366,6 +19366,206 @@
       "key": "RIDE_TRUST",
       "de": "Vertrauen {amount} %",
       "en": "Trust {amount}%"
+    },
+    {
+      "key": "FLIGHT_ENTRY",
+      "de": "Testflug ins All",
+      "en": "Space test flight"
+    },
+    {
+      "key": "FLIGHT_CHART",
+      "de": "Flugkarte",
+      "en": "Flight chart"
+    },
+    {
+      "key": "FLIGHT_PAUSED",
+      "de": "Flug pausiert · Ziel wählen oder weiterfliegen",
+      "en": "Paused · Choose a destination or resume"
+    },
+    {
+      "key": "FLIGHT_SYSTEM",
+      "de": "Sonnensystem",
+      "en": "Star system"
+    },
+    {
+      "key": "FLIGHT_BINARY",
+      "de": "Doppelstern",
+      "en": "Binary star"
+    },
+    {
+      "key": "FLIGHT_WORLDS",
+      "de": "Landeplätze",
+      "en": "Landing sites"
+    },
+    {
+      "key": "FLIGHT_PLANET",
+      "de": "Planet",
+      "en": "Planet"
+    },
+    {
+      "key": "FLIGHT_MOON",
+      "de": "Mond",
+      "en": "Moon"
+    },
+    {
+      "key": "FLIGHT_HERE",
+      "de": "Hier gelandet",
+      "en": "Landed here"
+    },
+    {
+      "key": "FLIGHT_VISITED",
+      "de": "Besucht",
+      "en": "Visited"
+    },
+    {
+      "key": "FLIGHT_COURSE_TO",
+      "de": "Anfliegen",
+      "en": "Set course"
+    },
+    {
+      "key": "FLIGHT_JUMP_TO",
+      "de": "Springen",
+      "en": "Jump"
+    },
+    {
+      "key": "FLIGHT_TITLE",
+      "de": "Hauptmenü",
+      "en": "Main menu"
+    },
+    {
+      "key": "FLIGHT_BACK",
+      "de": "Weiterfliegen",
+      "en": "Resume flight"
+    },
+    {
+      "key": "FLIGHT_MOVE",
+      "de": "W / S   Vor / zurück      A / D   Drehen      Maus oder Pfeiltasten   Steuern      Umschalt   Schub",
+      "en": "W / S   Forward / reverse      A / D   Turn      Mouse or arrows   Steer      Shift   Boost"
+    },
+    {
+      "key": "FLIGHT_RISE",
+      "de": "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landen",
+      "en": "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Land"
+    },
+    {
+      "key": "FLIGHT_NAV",
+      "de": "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach Haven",
+      "en": "Tab   Next target      F   Set course      J   Next system      H   Return to Haven"
+    },
+    {
+      "key": "FLIGHT_PAD",
+      "de": "Am Boden",
+      "en": "On the pad"
+    },
+    {
+      "key": "FLIGHT_ASCEND",
+      "de": "Steigflug",
+      "en": "Ascending"
+    },
+    {
+      "key": "FLIGHT_DESCEND",
+      "de": "Landeanflug",
+      "en": "Descending"
+    },
+    {
+      "key": "FLIGHT_PILOT",
+      "de": "Freier Flug",
+      "en": "Free flight"
+    },
+    {
+      "key": "FLIGHT_COURSE",
+      "de": "Autopilot",
+      "en": "Autopilot"
+    },
+    {
+      "key": "FLIGHT_JUMP",
+      "de": "Systemsprung",
+      "en": "System jump"
+    },
+    {
+      "key": "FLIGHT_TARGET",
+      "de": "Ziel",
+      "en": "Target"
+    },
+    {
+      "key": "FLIGHT_DIST",
+      "de": "%d m entfernt",
+      "en": "%d m away"
+    },
+    {
+      "key": "FLIGHT_STATUS",
+      "de": "%d m/s   ·   Höhe %d m",
+      "en": "%d m/s   ·   Altitude %d m"
+    },
+    {
+      "key": "FLIGHT_START",
+      "de": "Leertaste   Abheben",
+      "en": "Space   Take off"
+    },
+    {
+      "key": "FLIGHT_FLY",
+      "de": "F   Anflug",
+      "en": "F   Set course"
+    },
+    {
+      "key": "FLIGHT_LAND",
+      "de": "L   Landen auf %s",
+      "en": "L   Land on %s"
+    },
+    {
+      "key": "FLIGHT_STOP",
+      "de": "X   Autopilot aus",
+      "en": "X   Cancel course"
+    },
+    {
+      "key": "FLIGHT_STEER",
+      "de": "W / S   Schub",
+      "en": "W / S   Thrust"
+    },
+    {
+      "key": "FLIGHT_NEXT",
+      "de": "J   Systemsprung",
+      "en": "J   Jump system"
+    },
+    {
+      "key": "FLIGHT_MAP",
+      "de": "M   Flugkarte",
+      "en": "M   Chart"
+    },
+    {
+      "key": "FLIGHT_LIFTING",
+      "de": "Fahrwerk fährt ein",
+      "en": "Retracting gear"
+    },
+    {
+      "key": "FLIGHT_GEAR",
+      "de": "Automatische Landung",
+      "en": "Automatic landing"
+    },
+    {
+      "key": "FLIGHT_SHIFT",
+      "de": "Sprung nach %s",
+      "en": "Jump to %s"
+    },
+    {
+      "key": "FLIGHT_LIMIT",
+      "de": "Schutzbremse aktiv",
+      "en": "Safety brake engaged"
+    },
+    {
+      "key": "FLIGHT_FAR",
+      "de": "Näher an einen Planeten fliegen oder mit F anfliegen",
+      "en": "Move closer to a planet or press F to set course"
+    },
+    {
+      "key": "FLIGHT_BUSY",
+      "de": "Nach dem Manöver kannst du ein Ziel wählen.",
+      "en": "You can choose a destination after the manoeuvre."
+    },
+    {
+      "key": "FLIGHT_CYCLE",
+      "de": "Tab   Ziel wechseln",
+      "en": "Tab   Next target"
     }
   ]
 }
