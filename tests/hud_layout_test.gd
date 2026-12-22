@@ -118,7 +118,15 @@ func _run() -> void:
 	await create_timer(0.2).timeout
 	_expect(not paused and map.visible, "Map did not return after closing the journal.")
 	player.maximum_health = original_max
-	scene.queue_free()
+	# The editor detaches the campaign before deferred HUD work runs.
+	# A queued reflow must leave that parked scene entirely alone.
+	hud._request_layout()
+	root.remove_child(scene)
+	var parked := vitals.position - Vector2(0, 12)
+	vitals.position = parked
+	await _frames(2)
+	_expect(vitals.position.is_equal_approx(parked), "Detached HUD applied an obsolete reflow.")
+	scene.free()
 	await _frames(4)
 	_expect(get_nodes_in_group(&"minimap_hud").is_empty(), "Minimap leaked on scene exit.")
 	await _sphere()
