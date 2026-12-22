@@ -331,6 +331,14 @@ func land_campaign_flight(destination: Dictionary) -> bool:
 	return true
 
 
+func request_campaign_flight_landing(destination: Dictionary, flight_scene: Node) -> void:
+	var source: WeakRef = weakref(flight_scene)
+	if await land_campaign_flight(destination): return
+	var active: Variant = source.get_ref()
+	if is_instance_valid(active) and active.is_inside_tree():
+		active.campaign_landing_failed()
+
+
 func cancel_campaign_flight_to_title() -> bool:
 	var saves: Node = get_node("/root/SaveGameService")
 	if not saves.session_active or saves._body_transfer.is_empty(): return false

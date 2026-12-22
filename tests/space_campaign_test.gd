@@ -77,9 +77,10 @@ func _run() -> void:
 	var code := OS.execute(OS.get_executable_path(), args, output, true)
 	_expect(code == 0 and "SPACE_CAMPAIGN_REOPEN_PASSED" in str(output), "Fresh process did not recover the same campaign universe: " + str(output))
 	output.clear()
-	args = PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--space-campaign-input-landing"])
+	args = PackedStringArray(["--headless", "--verbose", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--space-campaign-input-landing"])
 	code = OS.execute(OS.get_executable_path(), args, output, true)
-	_expect(code == 0 and "SPACE_CAMPAIGN_INPUT_LANDING_PASSED" in str(output), "KEY_E campaign landing did not survive outbound and return scene removal: " + str(output))
+	_expect(code == 0 and "SPACE_CAMPAIGN_INPUT_LANDING_PASSED" in str(output) and "GDScriptFunctionState" not in str(output),
+		"KEY_E campaign landing did not survive outbound and return scene removal without coroutine leaks: " + str(output))
 	var second: String = saves.create_slot("Space campaign B", 20435)
 	_expect(not second.is_empty(), "Second new game was not created.")
 	var second_contract: Dictionary = state.campaign.data.get(Contract.FIELD, {})

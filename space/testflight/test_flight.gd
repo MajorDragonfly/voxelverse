@@ -62,8 +62,11 @@ func _leave() -> void:
 
 func _land_campaign() -> void:
 	if not _leaving or not _campaign_mode or model.mode != "pad": return
-	if not await get_node("/root/SessionFlow").land_campaign_flight(model.campaign_destination()):
-		if is_inside_tree(): _leaving = false
+	get_node("/root/SessionFlow").request_campaign_flight_landing(model.campaign_destination(), self)
+
+
+func campaign_landing_failed() -> void:
+	if is_inside_tree(): _leaving = false
 
 
 func _request_campaign_landing() -> void:
