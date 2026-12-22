@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 783,
+  "revision": 784,
   "paused": false,
-  "intake_since_utc": "2026-12-22T15:10:00.000Z",
+  "intake_since_utc": "2026-12-22T17:50:00.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,10 +38,10 @@
       "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "head_sha": "eeb71918bff1f9f0192fc4a8e12b4204fd67d746",
       "pr": 365,
-      "checkpoint": "SPACE-CAMPAIGN PR #365 steht am festen Head eeb7191. Der Godot-Gegenlauf deckte einen veralteten Buchvertrag und eine echte Subpixel-/Schriftgrößenlücke der neuen Weltraumaktion auf. Die Aktion skaliert jetzt bei kleinen Canvasgrößen auf mindestens 13 physische Pixel und ganze Höhenpixel; der Buchvertrag prüft die beauftragte erreichbare, lokalisierte Aktion statt einer alten Sperre. 1.275 Buchkontrollen und die vollständige 1.595er Menü-/Audio-/Buchmatrix sind lokal grün.",
+      "checkpoint": "SPACE-CAMPAIGN PR #365 hat die fünf bestätigten Review-Blocker als aktuelle Etappe: Heimatsystemidentität, explizite Sperre unkartierter Abflugorte, sicherer Abbruch bei Speicherfehler, Zukunftsschutz neuerer Raumkatalogstände und deferred Landung ohne Viewport-Use-after-free. Danach sind Pflichtgates, Merge und die Windows-x64-ZIP aus genau diesem Stand gefordert.",
       "blocker": null,
-      "updated_at": "2026-12-22T17:06:12.879Z",
-      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7948841537",
+      "updated_at": "2026-12-22T17:56:30.000Z",
+      "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
@@ -12111,7 +12111,7 @@
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
-        "status": "waiting_ci",
+        "status": "in_progress",
         "request": "Lars beauftragt das nächste große Voxelverse-Paket direkt nach #364. „Verbinde den Raumflug mit der Kreaturenphase und lass bei jedem neuen Spiel alle Planeten und Sonnensysteme random generieren.“\n\nUSER-0007 · SPACE-CAMPAIGN · Die reguläre Kugelkampagne mit dem manuellen Raumflug verbinden. Neues Spiel mit frischem Universums-Seed, reproduzierbare Systeme und Planeten im Spielstand. Die eigene Kreatur auf realen Kampagnenwelten steuern. Landung, Wechsel, Rückkehr und Neustart prüfen, vorhandene Spielstände schützen. Spielbare Windows-Version und Aufnahme prüfen.\n\nZugewiesener Integrationsbereich dieser Etappe nach SPACE-SIGNALS umfasst Welt, Kampagne, SessionFlow, Menü, Landung, Testflug, Lokalisierung und Prüfungen. Arbeitsbranch agent/space-campaign-20261222 ab fba463c982602521ecefe3e4ea69c550a2c2cc70.",
         "branch": "agent/space-campaign-20261222",
         "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
@@ -12124,8 +12124,8 @@
         "tree_sha": "65e739ff034dea7af9e4b6170b534415668e6e9e",
         "pr": 365,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/365",
-        "checkpoint": "Der Weltraumknopf ist bei 800×600, 1280×720 und 1920×1080 responsiv: mindestens 13 physische Schriftpixel, ganzzahlige Höhe, vollständig im Detailpanel, DE/EN, fokussierbar und erreichbar. Der aktualisierte Vertrag bestätigt die spielbare Aktion und unveränderte Fortschrittsdaten.",
-        "next_step": "Die vier offiziellen Gates und den Voxelverse-Frontend-Review am festen Head eeb7191 übernehmen; bei Erfolg und freien Reviews exakt diesen Head mergen und main verifizieren.",
+        "checkpoint": "SPACE-CAMPAIGN PR #365 hat die fünf bestätigten Review-Blocker als aktuelle Etappe: Heimatsystemidentität, explizite Sperre unkartierter Abflugorte, sicherer Abbruch bei Speicherfehler, Zukunftsschutz neuerer Raumkatalogstände und deferred Landung ohne Viewport-Use-after-free. Danach sind Pflichtgates, Merge und die Windows-x64-ZIP aus genau diesem Stand gefordert.",
+        "next_step": "Fünf bestätigte Review-Blocker mit gezielten Fehler-/Neustarttests beheben; danach aktuelle Pflichtgates und Reviews übernehmen, exakt mergen und Windows-x64-ZIP dieses Stands bereitstellen.",
         "checks": [
           {
             "id": 51118074676,
@@ -12225,7 +12225,7 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51118074944"
         ],
         "checks_observed_at": "2026-12-22T17:06:12.879Z",
-        "observed_at": "2026-12-22T17:06:12.879Z",
+        "observed_at": "2026-12-22T17:56:30.000Z",
         "ci_snapshot": {
           "Project dashboard": "queued",
           "Desktop export validation": "pending",
@@ -12304,7 +12304,9 @@
             "PROJECT_HYGIENE_PASSED",
             "WORK_PACKETS_PASSED"
           ]
-        }
+        },
+        "request_continuation": "Korrigierten #365-Stand vollständig absichern, exakt integrieren und danach die zugehörige spielbare Windows-x64-ZIP bereitstellen.",
+        "request_continuation_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710"
       }
     }
   ],
@@ -12360,24 +12362,23 @@
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
     "last_handoff_at": "2026-12-22T11:17:18.347Z",
-    "updated_at": "2026-12-22T17:06:12.879Z",
+    "updated_at": "2026-12-22T17:56:30.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T15:10:00.000Z",
-      "received": 3,
+      "started": "2026-12-22T17:50:00.000Z",
+      "received": 2,
       "eligible": 1,
-      "applied": 0,
-      "duplicate_receipt_repaired": 1,
-      "comment_id": 7948841537
+      "applied": 1,
+      "comment_id": 7958196710
     },
     "handoff": {
-      "at": "2026-12-22T17:06:12.879Z",
+      "at": "2026-12-22T17:56:30.000Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "stage": "SPACE-CAMPAIGN",
-      "next_step": "Die vier offiziellen Gates und den Voxelverse-Frontend-Review am festen Head eeb7191 übernehmen; bei Erfolg und freien Reviews exakt diesen Head mergen und main verifizieren.",
+      "next_step": "Fünf bestätigte Review-Blocker beheben, gezielt prüfen und danach Pflichtgates/Review/Merge/Windows-ZIP abschließen.",
       "main": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "active_pr": 365,
       "branch": "agent/space-campaign-20261222",
@@ -12385,7 +12386,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T17:06:12.879Z",
+  "updated_at": "2026-12-22T17:56:30.000Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
