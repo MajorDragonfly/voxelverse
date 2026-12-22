@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 787,
+  "revision": 788,
   "paused": false,
   "intake_since_utc": "2026-12-22T17:50:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "head_sha": "147ba83c43e7e78f58f2f4ebe7f827339efad73e",
       "pr": 365,
-      "checkpoint": "SPACE-CAMPAIGN Heimkehrkorrektur steht auf festem Head 147ba83: aktiver Startkörper und gespeicherte Heimat werden unabhängig im generierten Katalog gefunden; H routet zur home_body_id statt zu Kartenslot 0/0; die lokalisierte Hilfe nennt im Kampagnenflug die echte Heimat und behält im separaten Testflug Haven. Godot 4.6.3: space_campaign 32 mit echtem KEY_H-Kindprozesspfad und UI-Hilfetext, Testflug 224, Lokalisierung 4015/2 sowie Diffprüfung grün.",
+      "checkpoint": "SPACE-CAMPAIGN Head 147ba83 bleibt unverändert. Dashboard, Desktop-Export, Environment-Render, Frontend und öffentliche Kampagnenregression sind grün; Windows-Artefakt 17581383965 ist erzeugt. Godot-Versuch 1 hatte genau einen nicht reproduzierten Ausreißer in living_creatures_world_test (mehrere Nester nach öffentlichem Start); direkter Gegenlauf am identischen Tree bestand mit vier Nestern und erfolgreichem Neustart. Nur der fehlgeschlagene Shard läuft als Versuch 2.",
       "blocker": null,
-      "updated_at": "2026-12-22T18:24:38.000Z",
+      "updated_at": "2026-12-22T19:08:33.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -49,11 +49,12 @@
       "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447/artifacts/17581383965"
       ],
       "stages": [
         {
@@ -7622,7 +7623,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-22T18:24:38.000Z",
+      "checks_observed_at": "2026-12-22T19:08:33.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -12107,7 +12108,7 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
         }
       ],
-      "observed_at": "2026-12-22T18:24:38.000Z",
+      "observed_at": "2026-12-22T19:08:33.000Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12124,8 +12125,8 @@
         "tree_sha": "92fd642e05d23e1a8d16b9f97501983157734f68",
         "pr": 365,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/365",
-        "checkpoint": "SPACE-CAMPAIGN Heimkehrkorrektur steht auf festem Head 147ba83: aktiver Startkörper und gespeicherte Heimat werden unabhängig im generierten Katalog gefunden; H routet zur home_body_id statt zu Kartenslot 0/0; die lokalisierte Hilfe nennt im Kampagnenflug die echte Heimat und behält im separaten Testflug Haven. Godot 4.6.3: space_campaign 32 mit echtem KEY_H-Kindprozesspfad und UI-Hilfetext, Testflug 224, Lokalisierung 4015/2 sowie Diffprüfung grün.",
-        "next_step": "Aktuelle vier Pflichtgates, Frontend- und Kampagnen-Review sowie alle Review-Threads am festen Head 147ba83 übernehmen; bei Erfolg exakt mergen und Windows-x64-ZIP aus diesem Stand bereitstellen.",
+        "checkpoint": "SPACE-CAMPAIGN Head 147ba83 bleibt unverändert. Dashboard, Desktop-Export, Environment-Render, Frontend und öffentliche Kampagnenregression sind grün; Windows-Artefakt 17581383965 ist erzeugt. Godot-Versuch 1 hatte genau einen nicht reproduzierten Ausreißer in living_creatures_world_test (mehrere Nester nach öffentlichem Start); direkter Gegenlauf am identischen Tree bestand mit vier Nestern und erfolgreichem Neustart. Nur der fehlgeschlagene Shard läuft als Versuch 2.",
+        "next_step": "Gezielten Godot-Shard-Wiederholungslauf übernehmen; bei Erfolg Review-Threads am exakten Head 147ba83 auflösen, exakt mergen und das Windows-x64-Artefakt freigeben.",
         "checks": [
           {
             "id": 51135377520,
@@ -12216,14 +12217,15 @@
         ],
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447/artifacts/17581383965"
         ],
-        "checks_observed_at": "2026-12-22T18:24:38.000Z",
-        "observed_at": "2026-12-22T18:24:38.000Z",
+        "checks_observed_at": "2026-12-22T19:08:33.000Z",
+        "observed_at": "2026-12-22T19:08:33.000Z",
         "ci_snapshot": {
           "Project dashboard": "queued",
           "Desktop export validation": "pending",
@@ -12295,7 +12297,24 @@
           ]
         },
         "request_continuation": "Korrigierten #365-Stand vollständig absichern, exakt integrieren und danach die zugehörige spielbare Windows-x64-ZIP bereitstellen.",
-        "request_continuation_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710"
+        "request_continuation_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
+        "windows_artifact": {
+          "id": 17581383965,
+          "name": "voxelverse-windows-pull_request",
+          "size_bytes": 46950975,
+          "sha256": "d31b76df2619db6d366d663bc3a01f5daf3f81dce275cc1cfd4a9bf5fdc138a6",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447/artifacts/17581383965",
+          "expires_at": "2027-01-05T00:00:00Z",
+          "status": "validated_pending_merge"
+        },
+        "godot_retry": {
+          "run": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
+          "attempt": 2,
+          "failed_test": "living_creatures_world_test",
+          "first_failure": "Public spherical campaign did not stream multiple nests",
+          "direct_retest": "passed; nests=4; restart retained resident group",
+          "status": "queued"
+        }
       }
     }
   ],
@@ -12375,7 +12394,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T18:24:38.000Z",
+  "updated_at": "2026-12-22T19:08:33.000Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
