@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 799,
+  "revision": 800,
   "paused": false,
-  "intake_since_utc": "2026-12-22T23:04:22.934Z",
+  "intake_since_utc": "2026-12-22T23:04:29.815Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 366,
       "checkpoint": "Küstenflug #366 auf main integriert. Alle vier Pflichtprüfungen erfolgreich, keine offenen Reviews. Tiefflug über Küste und Bergland geprüft. Frühe Sichtbarkeit und feste Nestplätze im Ankunftsbereich. Bestehende Raubtiergruppe aus #365 im Spielstand erhalten. Zehn aktive Sekunden Wildtierschutz und Wiederbelebung geprüft. Scan-Median beim Schwenk von 249,30 auf 1,18 ms. Windows-Export mit 41 nativen Prüfungen, Hin- und Rückreise und Neustart erfolgreich. Ziel-PC-FPS offen.",
       "blocker": null,
-      "updated_at": "2026-12-22T23:04:23.403Z",
+      "updated_at": "2026-12-22T23:04:30.208Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -12483,15 +12483,15 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "voxelverse-20261222-2054-playtest-029f0664cb19",
+    "owner": null,
     "last_handoff_at": "2026-12-22T20:23:10.135Z",
-    "updated_at": "2026-12-22T23:04:23.403Z",
+    "updated_at": "2026-12-22T23:04:30.208Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T23:04:22.934Z",
-      "received": 2,
+      "started": "2026-12-22T23:04:29.815Z",
+      "received": 0,
       "eligible": 0,
       "applied": 0
     },
@@ -12510,7 +12510,7 @@
       "needs_merge": false
     }
   },
-  "updated_at": "2026-12-22T23:04:23.403Z",
+  "updated_at": "2026-12-22T23:04:30.208Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
