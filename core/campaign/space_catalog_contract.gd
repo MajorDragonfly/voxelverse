@@ -56,13 +56,18 @@ static func validate(value: Variant) -> String:
 static func has_unsupported_contract(value: Variant) -> bool:
 	if not value is Dictionary or value.is_empty():
 		return false
-	return value.get("schema") != SCHEMA or value.get("catalog_version") != Catalog.VERSION
+	var schema: Variant = value.get("schema")
+	if (schema is int or schema is float) and float(schema) > SCHEMA:
+		return true
+	var catalog_version: Variant = value.get("catalog_version")
+	return catalog_version is String and catalog_version != Catalog.VERSION
 
 
 static func has_unsupported_address(value: Variant) -> bool:
 	if not value is Dictionary or value.is_empty():
 		return false
-	return value.get("schema") != SCHEMA
+	var schema: Variant = value.get("schema")
+	return (schema is int or schema is float) and float(schema) > SCHEMA
 
 
 static func _whole_number_in_range(value: Variant, minimum: int, maximum: int) -> bool:

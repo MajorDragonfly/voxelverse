@@ -61,9 +61,23 @@ func _init(campaign_contract: Dictionary = {}, active_body: Dictionary = {}, hom
 		_register_trial()
 	if systems.is_empty():
 		return
-	worlds = systems[0].worlds
-	pos = pad(0)
-	stamps[worlds[0].id] = true
+	var start_system := 0
+	var start_world := 0
+	if not campaign_contract.is_empty():
+		var active_id := str(active_body.id)
+		for system_index: int in systems.size():
+			for world_index: int in systems[system_index].worlds.size():
+				if str(systems[system_index].worlds[world_index].campaign_body_id) != active_id: continue
+				start_system = system_index
+				start_world = world_index
+				break
+			if str(systems[start_system].worlds[start_world].campaign_body_id) == active_id: break
+	sector = start_system
+	worlds = systems[sector].worlds
+	local = start_world
+	target = (local + 1) % worlds.size()
+	pos = pad(local)
+	stamps[worlds[local].id] = true
 
 
 func _register_trial() -> void:

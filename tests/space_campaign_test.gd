@@ -101,6 +101,8 @@ func _reopen(saves: Node, state: Node) -> void:
 	ok = ok and state.campaign.data.player_species_id == expected.species_id and state.campaign.data.player_object_id == expected.object_id
 	ok = ok and _future_catalog_guard(saves, state, str(expected.path), "schema", Contract.SCHEMA + 1)
 	ok = ok and _future_catalog_guard(saves, state, str(expected.path), "catalog_version", "galaxy_catalog_v999")
+	ok = ok and _future_address_guard(saves, state, str(expected.path))
+	ok = ok and _older_catalog_uses_backup(saves, state, str(expected.path))
 	print("SPACE_CAMPAIGN_REOPEN_PASSED" if ok else "SPACE_CAMPAIGN_REOPEN_FAILED")
 	quit(0 if ok else 1)
 
@@ -116,6 +118,12 @@ func _input_landing(saves: Node, state: Node) -> void:
 		await scene_changed
 		await process_frame
 		var flight: Node = current_scene
+		var transfer_before := JSON.stringify(saves._body_transfer)
+		saves._write_blocked = true
+		flight.hud.find_child("ReturnToTitle", true, false).pressed.emit()
+		await process_frame
+		ok = current_scene == flight and not flight._leaving and saves.session_active and JSON.stringify(saves._body_transfer) == transfer_before
+		saves._write_blocked = false
 		var target_system := 1 if flight.model.systems.size() > 1 else 0
 		flight.model.sector = target_system
 		flight.model.worlds = flight.model.systems[target_system].worlds
@@ -199,6 +207,8 @@ func _same_home_system(model: RefCounted, contract: Dictionary, home: Dictionary
 				if not str(world.campaign_body_id).is_empty(): ids[str(world.campaign_body_id)] = int(ids.get(str(world.campaign_body_id), 0)) + 1
 	_expect(matching_systems == 1, "Home system was registered more than once for two campaign bodies.")
 	_expect(ids.get(str(home.id), 0) == 1 and ids.get(str(sibling.id), 0) == 1, "Home and sibling campaign bodies were not mapped exactly once.")
+	_expect(str(joined.worlds[joined.local].campaign_body_id) == str(sibling.id) and joined.pos == joined.pad(joined.local),
+		"Flight from a second home-system body started on the homeworld slot instead of the active body.")
 
 
 func _future_catalog_guard(saves: Node, state: Node, path: String, field: String, value: Variant) -> bool:
@@ -215,6 +225,35 @@ func _future_catalog_guard(saves: Node, state: Node, path: String, field: String
 	if Atomic.write(path, current, false) != OK: return false
 	saves._write_blocked = false
 	return protected and saves.load_now(path)
+
+
+func _future_address_guard(saves: Node, state: Node, path: String) -> bool:
+	var current: Dictionary = saves._read_save(path)
+	var future: Dictionary = current.duplicate(true)
+	var body: Dictionary = future.game_state.campaign.bodies[str(future.game_state.body_id)]
+	body[Contract.ADDRESS_FIELD].schema = Contract.SCHEMA + 1
+	var live_before := JSON.stringify(state.export_state())
+	if Atomic.write(path + ".bak", current, false) != OK or Atomic.write(path, future, false) != OK: return false
+	var primary_bytes := FileAccess.get_file_as_bytes(path)
+	var backup_bytes := FileAccess.get_file_as_bytes(path + ".bak")
+	var protected: bool = saves._has_unsupported_contract(future) and not saves.load_now(path) and not saves.save_now(path)
+	protected = protected and FileAccess.get_file_as_bytes(path) == primary_bytes and FileAccess.get_file_as_bytes(path + ".bak") == backup_bytes
+	protected = protected and JSON.stringify(state.export_state()) == live_before
+	if Atomic.write(path, current, false) != OK: return false
+	saves._write_blocked = false
+	return protected and saves.load_now(path)
+
+
+func _older_catalog_uses_backup(saves: Node, state: Node, path: String) -> bool:
+	var current: Dictionary = saves._read_save(path)
+	var older: Dictionary = current.duplicate(true)
+	older.game_state.campaign[Contract.FIELD].schema = 0
+	if saves._has_unsupported_contract(older): return false
+	if Atomic.write(path + ".bak", current, false) != OK or Atomic.write(path, older, false) != OK: return false
+	var recovered: bool = saves.load_now(path)
+	recovered = recovered and Contract.validate(state.campaign.data.get(Contract.FIELD, {})).is_empty()
+	if Atomic.write(path, current, false) != OK: return false
+	return recovered and saves.load_now(path)
 
 
 func _fingerprint(model: RefCounted) -> String:

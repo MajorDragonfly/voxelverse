@@ -335,8 +335,11 @@ func cancel_campaign_flight_to_title() -> bool:
 	var saves: Node = get_node("/root/SaveGameService")
 	if not saves.session_active or saves._body_transfer.is_empty(): return false
 	if not _save(): return false
+	var checkpoint: Dictionary = saves._body_transfer.duplicate(true)
 	if not saves.rollback_body_transfer(): return false
-	return _open_title_after_save()
+	if _open_title_after_save(): return true
+	saves._body_transfer = checkpoint
+	return false
 
 func _release_world() -> void:
 	var previous := get_tree().current_scene
@@ -656,8 +659,8 @@ func request_quit() -> void:
 	]:
 		var saves := get_node("/root/SaveGameService")
 		if scene.scene_file_path == CAMPAIGN_FLIGHT_SCENE and saves.session_active:
-			if not saves._body_transfer.is_empty(): saves.rollback_body_transfer()
 			if not saves.save_now(): return
+			if not saves._body_transfer.is_empty() and not saves.rollback_body_transfer(): return
 		await preload("res://core/runtime_shutdown.gd").finish(get_tree())
 		return
 	if scene != null and scene.has_method("save_lab"):
