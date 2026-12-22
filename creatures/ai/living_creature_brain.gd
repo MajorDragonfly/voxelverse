@@ -559,6 +559,7 @@ func _can_bite(target: Node) -> bool:
 	if float(social.get("attention_remaining")) > 0.0: return false
 	if target.is_in_group(&"player") and social.entry().get("relation") == "ally": return false
 	if GameState.current_phase != 0 or (_ignore_player and target.is_in_group(&"player")): return false
+	if target.has_method("wildlife_protected") and target.wildlife_protected(): return false
 	return global_position.distance_to(target.global_position) <= predator_attack_distance and Steering.clear_sight(self, target)
 
 func _cancel_bite() -> void:

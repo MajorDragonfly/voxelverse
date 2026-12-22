@@ -444,7 +444,12 @@ func get_bite_damage() -> float:
 	return clampf(attack_power * bite_damage_scale, 2.0, 80.0) * get_behavior_multiplier("attack_efficiency")
 
 
+func wildlife_protected() -> bool:
+	return recovery != null and (recovery.wildlife_grace > 0.0 or recovery.protected())
+
+
 func receive_wildlife_bite(damage: float, attacker: Node3D) -> void:
+	if wildlife_protected(): return
 	var before := current_health
 	receive_damage(_behavior.guarded_damage(damage) * (2.0 - get_behavior_multiplier("bite_resistance")))
 	if current_health < before and not is_dead: _behavior.struck_by(attacker)
@@ -557,6 +562,7 @@ func export_runtime_state() -> Dictionary:
 
 
 func import_runtime_state(data: Dictionary) -> void:
+	recovery.wildlife_grace = 0.0
 	recovery.reset()
 	_reset_step_camera()
 	_starvation_damage_timer = 0.0

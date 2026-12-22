@@ -18,8 +18,11 @@ const WildNest = preload("res://world/resources/nests/wildlife_nest.gd")
 const MAX_NESTS: int = 6
 # One 5 x 5 region window, plus a small trailing margin when a cell changes.
 const MAX_NEST_VIEWS: int = 32
-const NEST_VIEW_DISTANCE: float = 96.0
-const NEST_RETIRE_DISTANCE: float = 108.0
+const NEST_VIEW_DISTANCE: float = 120.0
+const NEST_RETIRE_DISTANCE: float = 138.0
+# A predator can see 13 m, roam 20 m and have siblings 3.8 m from the
+# founder. Keep newly generated territories outside the arrival area.
+const HOME_CLEARANCE := 38.0
 const MAX_ANIMALS: int = 12
 const MAX_PLANTS: int = 16
 const ACTIVE_DISTANCE: float = 82.0
@@ -37,6 +40,13 @@ var plants: Dictionary = {}
 # "nests" is the grounded, scan-ready subset of the same visible landmarks.
 var nests: Dictionary = {}
 var nest_views: Dictionary = {}
+var distant := preload("res://world/surface/distant_wildlife.gd").new()
+var _exchange := ""
+# A settlement owns its own approach routes and handler orders. Avoid
+# exchanging actors or preparing the roaming view while it controls play.
+var _roaming := false
+var _arrival_steps := 0
+var _arrival_settled := 0
 var records: Dictionary = {}
 var adapter: RefCounted
 var player: CharacterBody3D
@@ -58,6 +68,7 @@ class ResidentPlan extends RefCounted:
 	var cell: Dictionary
 	var point: Dictionary
 	var role: String
+	var settled := false
 	var seed_value: int
 	var blueprint: Dictionary
 	func build() -> void:
@@ -123,7 +134,16 @@ func _ready() -> void:
 	add_to_group(&"campaign_surface_population")
 
 func _process(delta: float) -> void:
-	if not storage_error.is_empty() or get_node("/root/SessionFlow").loading or not get_parent().world_initialized: return
+	if not storage_error.is_empty(): return
+	var creature_phase: bool = get_node("/root/GameState").current_phase == 0
+	if _roaming and not creature_phase:
+		distant.clear()
+		_exchange = ""
+	_roaming = creature_phase
+	if get_node("/root/SessionFlow").loading:
+		if _roaming and not get_parent().world_initialized and _arrival_settled < 16 and _arrival_steps < 96: _prepare_arrival()
+		return
+	if not get_parent().world_initialized: return
 	var started: int = Time.get_ticks_usec()
 	# A detached save already captured the active population this frame.
 	# Let the next frame handle any due model upload or population update.
@@ -161,10 +181,36 @@ func _process(delta: float) -> void:
 	if planner != null and body().fauna_catalog.habitat_status == "pending": planner.step(body().fauna_catalog)
 	_timer -= delta
 	if _timer <= 0.0:
-		_timer = 0.25
+		_timer = 0.10 if _roaming and player.velocity.length_squared() > 1.0 else 0.25
 		_tick()
 		if not storage.store.last_error.is_empty(): _storage_failed()
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
+
+# Use otherwise idle loading frames, with no delay to releasing the player.
+# Only prepare the closest pages and their appearance. No actors, damage,
+# scan hitboxes, habitat replacements or live simulation before arrival.
+func _prepare_arrival() -> void:
+	if Engine.get_process_frames() == _checkpoint_frame: return
+	if adapter.terrain.heavy_stream_frame == Engine.get_process_frames(): return
+	if _resident != null and not WorkerThreadPool.is_task_completed(_resident.task): return
+	_arrival_steps += 1
+	_timer = 0.0
+	if _nest_job.receive(): return
+	var observer: Dictionary = player.location()
+	var wanted: Dictionary = Model.Cells.nearby(descriptor, observer)
+	storage.pin(wanted.keys())
+	var ready := 0
+	for key: String in wanted:
+		if storage.loaded_region(key).get("generated", false): ready += 1
+	if ready < 8 or _resident != null:
+		_stream_regions(wanted, observer)
+	else:
+		_arrival_settled += 1
+	if not storage.store.last_error.is_empty():
+		_storage_failed()
+		return
+	_sync_landmarks(wanted, true)
+
 
 func _tick() -> void:
 	var started := Time.get_ticks_usec()
@@ -226,10 +272,14 @@ func _tick() -> void:
 		var region: Dictionary = storage.loaded_region(key)
 		if region.is_empty(): continue
 		for record: Dictionary in region.objects.values():
-			# Only missing catalog species can replace an active actor at capacity.
-			if full and not record.has("catalog_species_id"): continue
+			if full and not _roaming and not record.has("catalog_species_id"): continue
 			if animals.has(record.id) or owned.has(record.id): continue
 			var distance: float = adapter.to_local(record.location).distance_squared_to(player.global_position)
+			# Do not request a distant catalog animal just retired for an
+			# approaching group. It stays visible with its frozen identity.
+			if full and _roaming:
+				var entry_distance := 33.0 if record.has("catalog_species_id") else 42.0
+				if distance > entry_distance * entry_distance: continue
 			if distance < ACTIVE_DISTANCE * ACTIVE_DISTANCE:
 				candidates.append(record)
 				distances[record.id] = distance
@@ -241,6 +291,9 @@ func _tick() -> void:
 				distances[record.id] = distance
 	stage_started = _record_tick_stage("candidates", stage_started)
 	_prioritize_catalog(candidates, distances)
+	_exchange = ""
+	if _roaming and animals.size() >= MAX_ANIMALS:
+		_exchange = _approach_candidates(candidates, distances)
 	stage_started = _record_tick_stage("prioritize", stage_started)
 	plant_candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return distances[a.id] < distances[b.id])
@@ -260,13 +313,13 @@ func _stream_regions(wanted: Dictionary, observer: Dictionary) -> void:
 			_receive_resident(wanted)
 		else:
 			_generate(_generation_cell(wanted, observer), true)
-	if _resident != null: _timer = minf(_timer, 0.06)
+	if _resident != null: _timer = minf(_timer, 0.033 if _roaming else 0.06)
 	_spawn_after_generation = false
 	# Neither the actor nor the landmark pass may implicitly open the rest.
 	for key: String in wanted.keys():
 		if storage.region_loaded(key): continue
 		wanted.erase(key)
-		_timer = minf(_timer, 0.06)
+		_timer = minf(_timer, 0.033 if _roaming else 0.06)
 
 
 func _generation_cell(wanted: Dictionary, observer: Dictionary) -> Dictionary:
@@ -295,9 +348,35 @@ func _look_ahead(observer: Dictionary) -> Dictionary:
 	var up := Cube.vector(Cube.direction(observer.face, observer.u, observer.v))
 	var motion := player.velocity.slide(up)
 	if motion.length_squared() < 1.0: return observer
-	var lead := (motion * 2.5).limit_length(18.0)
+	var lead := (motion * 4.0).limit_length(36.0) if _roaming else (motion * 2.5).limit_length(18.0)
 	var origin := Cube.cartesian(observer, descriptor.radius)
 	return Cube.from_direction(descriptor.id, [origin[0] + lead.x, origin[1] + lead.y, origin[2] + lead.z])
+
+
+# Protect interactions, nearby catalog actors and the scan radius. Leave a
+# gap between promotion and retirement so a turn cannot churn two herds.
+func _approach_candidates(candidates: Array[Dictionary], distances: Dictionary) -> String:
+	if candidates.is_empty(): return ""
+	var release := ""
+	var far := maxf(25.0, player.inspection_radius + 4.0)
+	for id: String in animals:
+		var actor: Node3D = animals[id]
+		var distance := actor.global_position.distance_to(player.global_position)
+		if not actor.catalog_species.is_empty():
+			if distance <= 46.0: continue
+			distance -= 12.0
+		if distance > far:
+			release = id
+			far = distance
+	if release.is_empty(): return ""
+	var limit := minf(42.0, far - 6.0)
+	var eligible: Array[Dictionary] = []
+	for record: Dictionary in candidates:
+		if record.has("catalog_species_id") or record.get("encounter", {}).get("dead", false): continue
+		if distances[record.id] < limit * limit: eligible.append(record)
+	eligible.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return distances[a.id] < distances[b.id])
+	candidates.assign(eligible)
+	return release if not eligible.is_empty() else ""
 
 
 func _spawn_candidates(candidates: Array[Dictionary], plant_candidates: Array[Dictionary]) -> void:
@@ -308,7 +387,7 @@ func _spawn_candidates(candidates: Array[Dictionary], plant_candidates: Array[Di
 		if not pending.has(id):
 			_spawn_offsets.erase(id)
 			_spawn_origins.erase(id)
-	if animals.size() >= MAX_ANIMALS: candidates = []
+	if animals.size() >= MAX_ANIMALS and _exchange.is_empty(): candidates = []
 	if plants.size() >= MAX_PLANTS: plant_candidates = []
 	var animal_attempts: int = 0
 	var plant_attempts: int = 0
@@ -433,6 +512,18 @@ func _cancel_resident() -> void:
 	_terrain_deferrals = 0
 
 
+func _arrival_zone(point: Dictionary) -> bool:
+	var current := body()
+	var spawn: Dictionary = current.get("surface_context", {}).get("spawn", {})
+	if spawn.is_empty(): return false
+	var home: Dictionary = current.get("home_group", {}).get("anchor", spawn)
+	var origin := Cube.cartesian(point, descriptor.radius)
+	for anchor: Dictionary in [spawn, home]:
+		if Cube.local_position(Cube.cartesian(anchor, descriptor.radius), origin).length_squared() < HOME_CLEARANCE * HOME_CLEARANCE:
+			return true
+	return false
+
+
 func _generate(cell: Dictionary, background: bool = false) -> void:
 	var region: Dictionary = storage.region(cell.id)
 	if region.is_empty(): return
@@ -453,7 +544,13 @@ func _generate(cell: Dictionary, background: bool = false) -> void:
 	# Only newly generated regions receive this minority role. Existing records,
 	# frozen bodies and species identities remain the authoritative population.
 	if posmod(seed_value, 16) == 1: role = "scavenger"
+	# Decide before freezing the design. Existing residents, friendships
+	# and colony addresses stay intact, including in pre-update saves.
 	var plan := ResidentPlan.new()
+	# A grazing herd on the move has no nest. Keep the designated family
+	# sites around the landing settled, even if all local rolls favour herds.
+	plan.settled = _roaming and _arrival_zone(point)
+	if plan.settled and role == "predator": role = "grazer"
 	plan.cell = cell.duplicate()
 	plan.point = _place_value(point)
 	plan.seed_value = seed_value
@@ -483,7 +580,7 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 		"species_seed": seed_value, "individual_seed": individual, "role": plan.role, "blueprint": blueprint})
 	if Colony.nest_site(cell, int(descriptor.seed)):
 		var founder: Dictionary = storage.record(id)
-		if not founder.is_empty() and Colony.migratory(seed_value, plan.role):
+		if not founder.is_empty() and not plan.settled and Colony.migratory(seed_value, plan.role):
 			founder["herd_route"] = Route.initial()
 		Colony.ensure(self, region, founder)
 	var food: Dictionary = adapter.offset(point, adapter.frame_at(point).x * 5.0)
@@ -522,6 +619,13 @@ func _spawn_animal(record: Dictionary) -> bool:
 	var point: Vector3 = _restore_position(record, footprint) if not encounter.get("dead", false) else _spawn_position(Space.resolve(self, record.location), footprint)
 	_record_spawn_stage("position", stage_started)
 	if not point.is_finite(): return false
+	# Keep the distant actor until the incoming ordinary animal has a skin,
+	# a free capsule and a live ground hit. Never transiently exceed the cap.
+	if animals.size() >= MAX_ANIMALS:
+		if not animals.has(_exchange) or not species.is_empty(): return false
+		_capture_one(_exchange)
+		_remove(animals, _exchange)
+		_exchange = ""
 	stage_started = Time.get_ticks_usec()
 	var actor: CharacterBody3D = preload("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
 	actor.configure(int(record.species_seed), int(record.individual_seed), Vector2i.ZERO, record.role, record.identity.get("habitat_cell", ""), species)
@@ -537,6 +641,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	_record_spawn_stage("actor_ready", stage_started)
 	stage_started = Time.get_ticks_usec()
 	Space.track(actor, record.id)
+	_prepare_scan(actor)
 	if not species.is_empty():
 		for entry: Dictionary in body().fauna_catalog.species:
 			if entry.id != species.id: continue
@@ -566,6 +671,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	if not species.is_empty(): actor.territory_radius = 6.0
 	actor._progress_position = point
 	records[record.id] = record
+	distant.remove(record.id)
 	animals[record.id] = actor
 	_record_spawn_stage("post_ready", stage_started)
 	return true
@@ -657,6 +763,10 @@ func _remove(collection: Dictionary, id: String) -> void:
 
 func _loaded(_path: String) -> void:
 	_site_songs.clear()
+	_arrival_steps = 0
+	_arrival_settled = 0
+	_exchange = ""
+	distant.clear()
 	_cancel_resident()
 	if _skin_job != null: _skin_job.close()
 	if _nest_job != null: _nest_job.close()
@@ -701,6 +811,7 @@ func _upgrade_catalog() -> bool:
 	return true
 
 func _exit_tree() -> void:
+	distant.clear()
 	_cancel_resident()
 	if _skin_job != null: _skin_job.close()
 	if _nest_job != null: _nest_job.close()
@@ -738,7 +849,17 @@ func store_encounter(id: String, entry: Dictionary) -> bool:
 	else: record.encounter = entry.duplicate(true)
 	return true
 
+func _prepare_scan(actor: Node3D) -> void:
+	if not _roaming: return
+	var scanner := player.get_node_or_null("CreatureScanner")
+	if scanner != null: scanner.prepare_actor(actor)
+
+
 func _sync_nests(wanted: Dictionary) -> void:
+	_sync_landmarks(wanted, false)
+
+
+func _sync_landmarks(wanted: Dictionary, arriving: bool) -> void:
 	var nearby: Array[Dictionary] = []
 	var retained := {}
 	var eye := player.global_position
@@ -753,7 +874,8 @@ func _sync_nests(wanted: Dictionary) -> void:
 	_retire_nest_views(retained)
 	nearby.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
 	_stream_nest_views(nearby)
-	_update_nest_scans(nearby)
+	if not arriving: _update_nest_scans(nearby)
+	if _roaming: distant.sync(self, wanted, body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}), arriving)
 
 
 func _retire_nest_views(retained: Dictionary) -> void:
@@ -792,6 +914,7 @@ func _stream_nest_views(nearby: Array[Dictionary]) -> void:
 		nest.show_landmark(colony.duplicate(), geometry)
 		Space.track(nest, colony.id)
 		nest_views[colony.id] = nest
+		_prepare_scan(nest)
 		# The single worker can now prepare the next missing landmark.
 	_nest_job.discard_unused()
 

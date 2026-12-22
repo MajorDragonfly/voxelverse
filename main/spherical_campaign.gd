@@ -159,6 +159,13 @@ func _process(_delta: float) -> void:
 		if _arrival_deadline == 0: _arrival_deadline = now + 850
 		if now < _arrival_deadline and not _arrival_verge.near_cover_ready(): return
 		_arrival_verge = null
+	# Apply after the restored transform and the loading gate. Do not hand out
+	# a repeatable immunity window when reloading in the middle of a hunt.
+	var current: Dictionary = get_node("/root/GameState").get_current_body_record()
+	var spawn: Dictionary = current.surface_context.spawn
+	var home: Dictionary = current.get("home_group", {}).get("anchor", spawn)
+	if player.global_position.distance_to(adapter.to_local(spawn)) <= 8.0 or player.global_position.distance_to(adapter.to_local(home)) <= 8.0:
+		player.recovery.begin_arrival()
 	world_initialized = true
 
 

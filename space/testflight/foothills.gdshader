@@ -1,23 +1,14 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
-uniform vec3 deep : source_color;
-uniform vec3 shallows : source_color;
-uniform vec3 coast : source_color;
-uniform vec3 plains : source_color;
-uniform vec3 hills : source_color;
-uniform vec3 peak : source_color;
-uniform vec3 haze : source_color;
-uniform float dry;
-uniform float overhead;
+#include "res://space/testflight/relief.gdshaderinc"
 varying vec3 p;
-varying vec3 radial;
 
 float hash(vec3 v) {
 	v=fract(v*0.1031);
 	v+=dot(v,v.yzx+33.33);
 	return fract((v.x+v.y)*v.z);
 }
-float stones(vec3 q){
+float stones(vec3 q) {
 	vec3 i=floor(q);
 	vec3 u=fract(q);
 	u=u*u*(3.0-2.0*u);
@@ -27,54 +18,48 @@ float stones(vec3 q){
 }
 void vertex() {
 	p=VERTEX;
-	radial=normalize(p);
 }
 void fragment() {
 	float dist=length(VERTEX);
-	float fine=hash(floor(p*4.0))-0.5;
-	float grid=hash(floor(p*1.35))-0.5;
-	float clump=hash(floor(p*0.31))-0.5;
-	float detail=1.0-smoothstep(56.,170.,dist);
-	float v=COLOR.r;
-	float h=v+detail*(fine*0.012+grid*0.018+clump*0.021);
-	float meadow=stones(floor(p*.45)*.071)*.68+stones(floor(p*.28)*.16)*.32;
-	float coverage=mix(COLOR.g,meadow,smoothstep(28.,80.,dist));
-	vec3 ground=mix(plains,hills,clamp((coverage-0.31)*1.6+grid*0.11,0.,0.78));
-	if(h<0.525) ground=mix(ground,coast,0.84);
-	if(h>0.67) ground=mix(hills,plains,0.32);
-	if(h>0.723) ground=mix(ground,peak,0.5);
-	if(h>0.79) ground=peak;
-	if(dry>0.5) ground=mix(mix(shallows,hills,smoothstep(0.18,0.78,h)),coast,0.36*coverage);
-	ground*=1.0+(0.22*grid+fine*0.159+clump*0.24)*detail;
-	if(COLOR.b>0.5 && dry<0.5){
-		vec3 sample_p=floor(p*2.)*0.5;
-		float wave=sin(dot(sample_p,vec3(1.,0.5,1.3))*1.6+TIME*1.52);
-		float foam=wave*0.59+sin(dot(sample_p,vec3(-0.74,0.55,0.57))+TIME)*0.43;
-		vec3 water=mix(deep,shallows,0.28+0.57*smoothstep(0.24,0.49,v));
-		float shine=step(0.94,foam+grid*0.17);
-		ground=water*(1.+foam*0.14)+vec3(0.52,0.88,1.)*shine*0.42*detail;
-		ground+=vec3(0.26,0.39,0.39)*step(0.483,v)*step(-0.2,foam);
+	vec3 radial=normalize(p);
+	float day=0.21+0.81*smoothstep(-0.15,0.88,dot(radial,normalize(vec3(0.65,0.84,-0.46))));
+	float close_up=1.0-smoothstep(42.,135.,dist);
+	float near_field=1.0-smoothstep(300.,1360.,dist);
+	float grain=hash(floor(p*2.7))-0.5;
+	float soil_noise=stones(p*.037)-0.5;
+	float moss=stones(p*.16)-0.5;
+	float v=elevation(COLOR.r,COLOR.b);
+	// A narrow irregular surf line follows the same sea level as the helm.
+	float h=v+(soil_noise*.011+moss*.003)*near_field;
+	float tide=smoothstep(.4847,.4873,h);
+	float land=max(dry,tide);
+	vec3 soil=palette(max(.488,h)+(COLOR.g-.5)*.021*near_field);
+	if (dry>.5) soil=palette(h);
+	float forest=smoothstep(.518,.563,h)*(1.-smoothstep(.648,.744,h));
+	soil=mix(soil,hills,forest*near_field*smoothstep(.27,.98,COLOR.g+soil_noise*.47)*.65);
+	soil*=1.+near_field*(.22*soil_noise+.10*moss)+close_up*.18*grain;
+	vec3 ground=soil;
+	if (dry<.5 && h<.502) {
+		// Swells follow the shore. Advect short crests through a slower
+		// noise field rather than crossing two regular planes of waves.
+		float swell=stones(p*.066+vec3(TIME*.116,0.,TIME*.064));
+		float wind=stones(p*vec3(.21,.13,.48)+vec3(3.2,-4.8,TIME*.57)+swell);
+		float light=smoothstep(.355,.489,h+soil_noise*.025*near_field);
+		vec3 water=mix(deep,shallows,light);
+		float ripple=(swell-.5)*.37+(wind-.5)*.2;
+		float detail=1.-smoothstep(124.,530.,dist);
+		water*=.94+detail*ripple+near_field*soil_noise*.22;
+		water+=vec3(.23,.48,.53)*smoothstep(.76,.91,wind+soil_noise*.18)*detail;
+		ground=mix(water,soil,land);
+		float wash=.00095*sin(TIME*1.4+5.*swell)+.0023*(wind-.5);
+		float surf=1.-smoothstep(.00035,.00375,abs(h-.486+wash));
+		float breaker=1.-smoothstep(.0002,.0014,abs(h-.479+wash*.9));
+		ground=mix(ground,vec3(.77,.94,.96),near_field*(surf*.72+breaker*.37*smoothstep(.31,.67,swell)));
 	}
-	vec3 n=normalize(cross(dFdx(VERTEX),dFdy(VERTEX)));
-	NORMAL=dot(n,mat3(VIEW_MATRIX)*radial)<0.?-n:n;
-	float fog=smoothstep(108.,1120.,dist);
-	// Reduce haze for a vertical view. Match the orbital palette on entry.
-	vec3 high_ground=ground;
-	if(dry<0.5){
-		high_ground=deep;
-		if(v>0.38) high_ground=mix(deep,shallows,0.36);
-		if(v>0.445) high_ground=shallows;
-		if(v>0.486) high_ground=coast;
-		if(v>0.514) high_ground=plains;
-		if(v>0.595) high_ground=mix(plains,hills,0.46);
-		if(v>0.65) high_ground=hills;
-		if(v>0.724) high_ground=mix(peak,hills,0.54);
-		if(v>0.77) high_ground=peak;
-	}
-	float sun=dot(normalize(radial),normalize(vec3(0.65,0.84,-0.46)));
-	float illumination=0.21+0.81*smoothstep(-0.15,0.88,sun);
-	float far_tint=overhead*overhead;
-	float atmosphere=fog*(1.-overhead*.86);
-	ALBEDO=mix(ground*0.84,haze,atmosphere*(0.62-dry*0.42))*(1.-far_tint);
-	EMISSION=haze*atmosphere*(0.13-dry*0.1)+high_ground*illumination*far_tint;
+	NORMAL=normalize(mix(mat3(VIEW_MATRIX)*radial,NORMAL,land));
+	float fog=smoothstep(68.,1770.,dist)*(0.91-0.73*dry)*(1.-overhead);
+	float orbit=max(overhead*overhead,1.-near_field);
+	vec3 far_color=mix(palette(v)*day,airlight(day),fog);
+	ALBEDO=ground*.73*(1.-orbit)*(1.-fog);
+	EMISSION=airlight(day)*fog*(1.-orbit)+far_color*orbit;
 }

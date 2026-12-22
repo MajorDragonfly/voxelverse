@@ -51,6 +51,20 @@ def main():
         print(result.stdout, flush=True)
         raise RuntimeError(f"Spherical graphical acceptance failed; inspect {output / 'runtime.log'}")
     check_captures(output)
+    flight = output / "flight"
+    flight.mkdir(exist_ok=True)
+    with validation_editor(args.godot) as editor, tempfile.TemporaryDirectory(prefix="flight-review-") as userdata:
+        run = subprocess.run([
+            str(editor), "--path", str(project), "--rendering-method", args.renderer,
+            "--audio-driver", "Dummy", "--resolution", "1280x720",
+            "--script", "res://tools/review_test_flight.gd", "--", "--capture", str(flight),
+        ], env=isolated_env(Path(userdata)), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace", timeout=180)
+    (flight / "runtime.log").write_text(run.stdout, encoding="utf-8")
+    frames = {p.name for p in flight.glob("*.png") if p.is_file() and p.stat().st_size}
+    if run.returncode or ERROR.search(run.stdout) or "FLIGHT_RENDER_PASSED" not in run.stdout or frames != {"coast.png", "upland.png"}:
+        print(run.stdout, flush=True)
+        raise RuntimeError(f"Flight graphical acceptance failed; inspect {flight / 'runtime.log'}")
     print(f"Spherical graphics passed in {args.renderer}: {output}")
 
 

@@ -104,6 +104,11 @@ func run(tree: SceneTree) -> Array[String]:
 	population.animals.resident1.position.x = 30.0
 	var roles := {"role-present":1}
 	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 0, "Restoring a missing role forced a scan or removed a unique representative")
+	population.animals.resident1.position.x = 53.0
+	var approaching: Array[Dictionary] = [{"id":"close"}, {"id":"far"}, {"id":"gone", "encounter":{"dead":true}}]
+	var release := population._approach_candidates(approaching, {"far":1849.0, "close":900.0, "gone":1.0})
+	_expect(release == "resident1" and approaching.size() == 1 and approaching[0].id == "close", "Near group starved at capacity or displaced a catalog role")
+	_expect(population.animals.size() == 3 and population.player.queries == 0, "A pending floor check retired a resident or forced a scan")
 	population.animals.resident1.position.x = 20.0
 	_expect(population._catalog_release_id(roles) == "resident1" and population.player.queries == 1, "Nearby catalog replacement lost the camera target")
 	# A detached actor has no world position even when its local transform

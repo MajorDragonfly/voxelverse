@@ -3,6 +3,9 @@ extends Node
 signal scan_completed(species_key: String)
 const Tracker = preload("res://core/discovery/scan_tracker.gd")
 const Silhouette = preload("res://core/discovery/scan_silhouette.gd")
+# A rock, another animal or a terrain triangle is not a convex box.
+# Thousands of adjacent hidden triangles must not each fire a physics query.
+const HIDDEN_CONTACTS := 24
 var tracker := Tracker.new()
 var silhouette := Silhouette.new()
 var target_pixel := Vector2.ZERO
@@ -22,6 +25,16 @@ func _ready() -> void:
 	_player = get_parent()
 	_progression = get_node("/root/ProgressionService")
 	_player.inspection_mode_changed.connect(func(_enabled: bool): reset())
+
+func prepare_actor(actor: Node3D) -> void:
+	silhouette.prepare_actor(actor)
+	set_process(true)
+
+func _process(_delta: float) -> void:
+	if not get_tree().paused and not silhouette.prepare_step(): set_process(false)
+
+func _exit_tree() -> void:
+	silhouette.close()
 
 func active() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion(): return false
@@ -116,11 +129,29 @@ func _visible_contact(entry: Dictionary, circle: Dictionary) -> Dictionary:
 		if _fully_occluded.has(candidate.get_instance_id()): return {}
 	# Nests share the same visual predicate. Their query cylinder also contains
 	# empty space and cannot prove that the nest mesh overlaps the drawn disc.
-	var visible: Array[Dictionary] = silhouette.contacts(_player._gameplay_camera, candidate, circle,
+	# Keep exact subpixel and thin-limb contacts. Count only real contacts
+	# that fail line of sight, not broad phase misses or test triangles.
+	var hidden: Array[int] = [0]
+	var visible: Array[Dictionary] = silhouette.contacts(camera, candidate, circle,
 		func(point: Dictionary) -> int:
 			if _mesh_visible(candidate, point): return 1
-			return -1 if _fully_occluded.has(candidate.get_instance_id()) else 0)
-	if visible.is_empty(): return {}
+			hidden[0] += 1
+			return -1 if hidden[0] >= HIDDEN_CONTACTS or _fully_occluded.has(candidate.get_instance_id()) else 0)
+	if visible.is_empty():
+		if hidden[0] < HIDDEN_CONTACTS or _fully_occluded.has(candidate.get_instance_id()): return {}
+		# A run of blocked contacts often belongs to the same body part.
+		# Probe the whole disc before giving up, retaining only an exact
+		# visible triangle from the current pose. No cached visibility.
+		for index in 16:
+			var radius := 0.46 if index < 8 else 0.88
+			var angle := index*TAU/8.0 + (0.0 if index < 8 else PI/8.0)
+			var pixel: Vector2 = circle.center + Vector2.from_angle(angle)*radius*float(circle.radius)
+			var direct: Dictionary = silhouette.ray_contact(camera, candidate, pixel, circle)
+			if not direct.is_empty() and _mesh_visible(candidate, direct):
+				direct.score = entry.score
+				direct.target = candidate
+				return direct
+		return {}
 	var contact: Dictionary = visible.front()
 	contact.score = entry.score
 	contact.target = candidate
