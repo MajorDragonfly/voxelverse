@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 778,
+  "revision": 779,
   "paused": false,
   "intake_since_utc": "2026-12-22T15:10:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/space-campaign-20261222",
       "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
-      "head_sha": null,
-      "pr": null,
-      "checkpoint": "SPACE-SIGNALS über PR #364 als aa26048 integriert und main-Einschluss des festen Heads fba463c verifiziert. SPACE-CAMPAIGN startet auf aa26048.",
+      "head_sha": "98d0cc73d99cf730a303c4e12c375e45f3040cb1",
+      "pr": 365,
+      "checkpoint": "SPACE-CAMPAIGN ist als PR #365 am festen Head 98d0cc7 gesichert. Ein Spielstand besitzt nun einen dauerhaften Universumsvertrag; der Spieler kann aus dem Entwicklungsbuch mit derselben Spezies zu einer generierten Welt fliegen, dort landen, zur Heimat zurückkehren und nach Neustart dieselben Adressen wiederfinden. Lokale Fach-, Save- und DE/EN-UI-Prüfungen sind grün; die vier offiziellen Gates laufen.",
       "blocker": null,
-      "updated_at": "2026-12-22T15:14:32.244Z",
+      "updated_at": "2026-12-22T15:46:23.221Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7948841537",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "M8 · Reisevertrag und Weltraumanschluss",
       "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215986",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215998",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043216048",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
+        null,
+        null,
+        null,
+        null
       ],
       "stages": [
         {
@@ -12111,7 +12111,7 @@
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
-        "status": "in_progress",
+        "status": "waiting_ci",
         "request": "Lars beauftragt das nächste große Voxelverse-Paket direkt nach #364. „Verbinde den Raumflug mit der Kreaturenphase und lass bei jedem neuen Spiel alle Planeten und Sonnensysteme random generieren.“\n\nUSER-0007 · SPACE-CAMPAIGN · Die reguläre Kugelkampagne mit dem manuellen Raumflug verbinden. Neues Spiel mit frischem Universums-Seed, reproduzierbare Systeme und Planeten im Spielstand. Die eigene Kreatur auf realen Kampagnenwelten steuern. Landung, Wechsel, Rückkehr und Neustart prüfen, vorhandene Spielstände schützen. Spielbare Windows-Version und Aufnahme prüfen.\n\nZugewiesener Integrationsbereich dieser Etappe nach SPACE-SIGNALS umfasst Welt, Kampagne, SessionFlow, Menü, Landung, Testflug, Lokalisierung und Prüfungen. Arbeitsbranch agent/space-campaign-20261222 ab fba463c982602521ecefe3e4ea69c550a2c2cc70.",
         "branch": "agent/space-campaign-20261222",
         "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
@@ -12119,7 +12119,130 @@
         "depends_on": "#364",
         "requested_basis_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
         "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
-        "test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten."
+        "test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
+        "head_sha": "98d0cc73d99cf730a303c4e12c375e45f3040cb1",
+        "tree_sha": "5748a9da6cd59fb6068e2f3acc1b9e55b86b1503",
+        "pr": 365,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/365",
+        "checkpoint": "Dauerhafter Universums-Seed und stabile Katalogadressen verbinden Kugelkampagne, Heimatkörper und manuelle Flugansicht. Generierte Zielwelt besucht, gespeichert, in frischem Prozess fortgesetzt und über die Sternkarte zur Heimat zurückgekehrt. UI-Stilbruch am Weltraumknopf behoben.",
+        "next_step": "Die vier offiziellen Gates am festen Head 98d0cc7 und alle Review-Threads übernehmen. Nur bei vier aktuellen Erfolgen direkt auf diesen Head mergen, main danach verifizieren und anschließend die nächste M8-Lücke wählen.",
+        "checks": [
+          {
+            "id": 51099837426,
+            "name": "Project dashboard",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 893,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837426/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837426/logs",
+            "workflow_id": 359561132
+          },
+          {
+            "id": 51099837607,
+            "name": "Environment render validation",
+            "status": "pending",
+            "conclusion": null,
+            "run_number": 1198,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837607/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837607/logs",
+            "workflow_id": 352816648
+          },
+          {
+            "id": 51099837600,
+            "name": "Desktop export validation",
+            "status": "pending",
+            "conclusion": null,
+            "run_number": 1202,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837600/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837600/logs",
+            "workflow_id": 352805524
+          },
+          {
+            "id": 51099837778,
+            "name": "Godot validation",
+            "status": "pending",
+            "conclusion": null,
+            "run_number": 1669,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837778/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837778/logs",
+            "workflow_id": 321670096
+          }
+        ],
+        "current_official_runs": [
+          {
+            "id": 51099837426,
+            "name": "Project dashboard",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 893,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837426/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837426/logs",
+            "workflow_id": 359561132
+          },
+          {
+            "id": 51099837607,
+            "name": "Environment render validation",
+            "status": "pending",
+            "conclusion": null,
+            "run_number": 1198,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837607/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837607/logs",
+            "workflow_id": 352816648
+          },
+          {
+            "id": 51099837600,
+            "name": "Desktop export validation",
+            "status": "pending",
+            "conclusion": null,
+            "run_number": 1202,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837600/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837600/logs",
+            "workflow_id": 352805524
+          },
+          {
+            "id": 51099837778,
+            "name": "Godot validation",
+            "status": "pending",
+            "conclusion": null,
+            "run_number": 1669,
+            "jobs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837778/jobs",
+            "logs_url": "https://api.github.com/repos/MajorDragonfly/voxelverse/actions/runs/51099837778/logs",
+            "workflow_id": 321670096
+          }
+        ],
+        "validation_links": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "checks_observed_at": "2026-12-22T15:46:23.221Z",
+        "observed_at": "2026-12-22T15:46:23.221Z",
+        "ci_snapshot": {
+          "Project dashboard": "queued",
+          "Environment render validation": "pending",
+          "Desktop export validation": "pending",
+          "Godot validation": "pending"
+        },
+        "review_threads": 0,
+        "local_validation": {
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "head_sha": "98d0cc73d99cf730a303c4e12c375e45f3040cb1",
+          "tree_sha": "5748a9da6cd59fb6068e2f3acc1b9e55b86b1503",
+          "tests": [
+            "test_flight_test",
+            "space_campaign_test",
+            "save_participants_test",
+            "int30_menu_audio_book_test",
+            "ui_design_review"
+          ],
+          "result": "Flug, Kampagnen-Hin-/Rückreise, Save-Teilnehmer und frischer Prozess grün. Entwicklungsbuch-/Menümatrix 1595 Prüfungen; Hauptmenü/neues Spiel 236 Layoutprüfungen. DE/EN bei 1280×720 und 1920×1080, zusätzlich 800×600 fürs Buch. Hygiene, Lokalisierung 4014 Nachrichten, Verträge und Work-Packets grün.",
+          "ui": "Zentrale Pixelrahmen, Voxel-Symbol, Farbrolle und Schrift. Fokus, Auswahl, Hauptaktion, Beschriftungsplatz und Übersetzung geprüft. Native Windows-/Ziel-PC-Darstellung bleibt offen.",
+          "evidence": [
+            "space-campaign-test-fix-463",
+            "space-campaign-ui-book-headless-2"
+          ]
+        }
       }
     }
   ],
@@ -12175,7 +12298,7 @@
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
     "last_handoff_at": "2026-12-22T11:17:18.347Z",
-    "updated_at": "2026-12-22T15:27:38.706Z",
+    "updated_at": "2026-12-22T15:46:23.221Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -12188,19 +12311,19 @@
       "comment_id": 7948841537
     },
     "handoff": {
-      "at": "2026-12-22T15:14:32.244Z",
+      "at": "2026-12-22T15:46:23.221Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "SPACE-CAMPAIGN",
-      "next_step": "Bestehenden Kampagnen- und Testflugzustand verbinden: pro Spielstand einen neuen Universums-Seed speichern, Systeme/Planeten daraus reproduzierbar erzeugen und Heimat/Spezies beim Flug, Landen, Rückkehr und Neustart erhalten.",
+      "next_step": "Die vier offiziellen Gates am festen Head 98d0cc7 und alle Review-Threads übernehmen. Nur bei vier aktuellen Erfolgen direkt auf diesen Head mergen, main danach verifizieren und anschließend die nächste M8-Lücke wählen.",
       "main": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
-      "active_pr": null,
+      "active_pr": 365,
       "branch": "agent/space-campaign-20261222",
-      "head_sha": null,
-      "needs_merge": false
+      "head_sha": "98d0cc73d99cf730a303c4e12c375e45f3040cb1",
+      "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T15:27:38.706Z",
+  "updated_at": "2026-12-22T15:46:23.221Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
