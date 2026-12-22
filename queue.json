@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 798,
+  "revision": 799,
   "paused": false,
-  "intake_since_utc": "2026-12-22T22:19:20.724Z",
+  "intake_since_utc": "2026-12-22T23:04:22.934Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/flight-and-creature-playtest-20261222",
       "basis_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
       "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
       "pr": 366,
-      "checkpoint": "Stand 71a8cfe. Im nachgestellten Startgebiet von Prüflauf 51178128820 waren vier von fünf nahen Familien Wanderherden. An neuen Nestplätzen im 38-m-Ankunftsbereich bleiben Familien sesshaft. Derselbe Start zeigt jetzt fünf scanbare Nester, zuvor eines. Abnahme und Export laufen erneut.",
+      "checkpoint": "Küstenflug #366 auf main integriert. Alle vier Pflichtprüfungen erfolgreich, keine offenen Reviews. Tiefflug über Küste und Bergland geprüft. Frühe Sichtbarkeit und feste Nestplätze im Ankunftsbereich. Bestehende Raubtiergruppe aus #365 im Spielstand erhalten. Zehn aktive Sekunden Wildtierschutz und Wiederbelebung geprüft. Scan-Median beim Schwenk von 249,30 auf 1,18 ms. Windows-Export mit 41 nativen Prüfungen, Hin- und Rückreise und Neustart erfolgreich. Ziel-PC-FPS offen.",
       "blocker": null,
-      "updated_at": "2026-12-22T22:19:21.127Z",
+      "updated_at": "2026-12-22T23:04:23.403Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,20 +48,10 @@
       "milestone": "M8 · Reisevertrag und Weltraumanschluss",
       "stage_goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712302",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712287",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712414",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712370",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712412",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712285",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712369",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712276",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712266",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712275"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293"
       ],
       "stages": [
         {
@@ -2225,7 +2215,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Bilder, Spieltest und vier Pflichtprüfungen für #366 prüfen. Anschließend den zugehörigen Win64-Export verifizieren und als ZIP ausliefern.",
+      "next_step": "FLIGHT-CREATURE-PLAYTEST und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #366 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen.",
       "stage_test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "stage_testcase": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "common_integration": {
@@ -5912,24 +5902,14 @@
       "current_milestone": {
         "id": "FLIGHT-CREATURE-PLAYTEST",
         "goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
-        "status": "in_progress"
+        "status": "done"
       },
-      "merge_sha": null,
+      "merge_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "current_official_runs": [
-        51184712302,
-        51184712407,
-        51184712287,
-        51184712414,
-        51184712370,
-        51184712412,
-        51184712285,
         51184712380,
-        51184712293,
+        51184712407,
         51184712292,
-        51184712369,
-        51184712276,
-        51184712266,
-        51184712275
+        51184712293
       ],
       "ci_failure_history": [
         {
@@ -7598,7 +7578,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-22T20:22:51.437Z",
+      "checks_observed_at": "2026-12-22T23:03:22.700Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8243,7 +8223,7 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "7aae616fe217572640a0f329c4d236d2f804cfdc",
-      "main_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+      "main_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/366",
       "visual_design": {
@@ -8715,13 +8695,13 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "at": "2026-12-22T22:19:21.127Z",
+        "at": "2026-12-22T23:03:22.700Z",
         "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
         "runs": [
-          "Desktop=pending",
-          "Environment=queued",
-          "Godot=pending",
-          "Project=in_progress"
+          "Project dashboard=success",
+          "Environment render validation=success",
+          "Desktop export validation=success",
+          "Godot validation=success"
         ]
       },
       "creature_life": {
@@ -11391,7 +11371,7 @@
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
       "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
-      "merge_test_sha": "337945286d364f9e091f89305da01be16624c23a",
+      "merge_test_sha": "56254b103bfb8f0ac63e6fb880b0e85496386380",
       "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
@@ -12041,9 +12021,38 @@
         "merge_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
         "integrated_at": "2026-12-22T15:14:32.244Z"
       },
-      "checks": [],
-      "observed_at": "2026-12-22T20:22:51.437Z",
-      "review_threads": 0,
+      "checks": [
+        {
+          "name": "Project dashboard",
+          "id": 51184712380,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51184712407,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 51184712292,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292"
+        },
+        {
+          "name": "Godot validation",
+          "id": 51184712293,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293"
+        }
+      ],
+      "observed_at": "2026-12-22T23:04:23.403Z",
+      "review_threads": [],
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
         "status": "done",
@@ -12298,61 +12307,70 @@
           "no_leaks_on_exit": true
         }
       },
-      "integrated_at": "2026-12-22T20:21:34Z",
+      "integrated_at": "2026-12-22T23:03:38Z",
       "playtest_flight": {
         "stage": "FLIGHT-CREATURE-PLAYTEST",
-        "status": "waiting_ci",
+        "status": "done",
         "basis_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
         "branch": "agent/flight-and-creature-playtest-20261222",
         "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
         "pr": 366,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/366",
-        "merge_sha": null,
+        "merge_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
         "tree_sha": "7aae616fe217572640a0f329c4d236d2f804cfdc",
         "stage_goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
-        "checkpoint": "Stand 71a8cfe. Im nachgestellten Startgebiet von Prüflauf 51178128820 waren vier von fünf nahen Familien Wanderherden. An neuen Nestplätzen im 38-m-Ankunftsbereich bleiben Familien sesshaft. Derselbe Start zeigt jetzt fünf scanbare Nester, zuvor eines. Abnahme und Export laufen erneut.",
-        "next_step": "Bilder, Spieltest und vier Pflichtprüfungen für #366 prüfen. Anschließend den zugehörigen Win64-Export verifizieren und als ZIP ausliefern.",
-        "checks": [],
+        "checkpoint": "Küstenflug #366 auf main integriert. Alle vier Pflichtprüfungen erfolgreich, keine offenen Reviews. Tiefflug über Küste und Bergland geprüft. Frühe Sichtbarkeit und feste Nestplätze im Ankunftsbereich. Bestehende Raubtiergruppe aus #365 im Spielstand erhalten. Zehn aktive Sekunden Wildtierschutz und Wiederbelebung geprüft. Scan-Median beim Schwenk von 249,30 auf 1,18 ms. Windows-Export mit 41 nativen Prüfungen, Hin- und Rückreise und Neustart erfolgreich. Ziel-PC-FPS offen.",
+        "next_step": "FLIGHT-CREATURE-PLAYTEST und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #366 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen.",
+        "checks": [
+          {
+            "name": "Project dashboard",
+            "id": 51184712380,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51184712407,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 51184712292,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292"
+          },
+          {
+            "name": "Godot validation",
+            "id": 51184712293,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293"
+          }
+        ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712302",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712287",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712414",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712370",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712412",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712285",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712369",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712276",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712266",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712275"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293"
         ],
         "current_official_runs": [
-          51184712302,
-          51184712407,
-          51184712287,
-          51184712414,
-          51184712370,
-          51184712412,
-          51184712285,
           51184712380,
-          51184712293,
+          51184712407,
           51184712292,
-          51184712369,
-          51184712276,
-          51184712266,
-          51184712275
+          51184712293
         ],
         "ci_snapshot": {
-          "at": "2026-12-22T22:19:21.127Z",
+          "at": "2026-12-22T23:03:22.700Z",
           "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
           "runs": [
-            "Desktop=pending",
-            "Environment=queued",
-            "Godot=pending",
-            "Project=in_progress"
+            "Project dashboard=success",
+            "Environment render validation=success",
+            "Desktop export validation=success",
+            "Godot validation=success"
           ]
         },
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7967322617",
@@ -12363,7 +12381,55 @@
           "creatures",
           "tests"
         ],
-        "depends_on": "#365"
+        "depends_on": "#365",
+        "main_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
+        "merge_test_sha": "56254b103bfb8f0ac63e6fb880b0e85496386380",
+        "integrated_at": "2026-12-22T23:03:38Z",
+        "blocker": null,
+        "checks_observed_at": "2026-12-22T23:03:22.700Z",
+        "observed_at": "2026-12-22T23:04:23.403Z",
+        "review_threads": [],
+        "completed_at": "2026-12-22T23:04:23.403Z",
+        "gates": [
+          {
+            "name": "Godot validation gate",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293/job/158116587033"
+          },
+          {
+            "name": "Desktop export gate",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292/job/158109953095"
+          },
+          {
+            "name": "Environment render gate",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407/job/158098780073"
+          },
+          {
+            "name": "Project dashboard gate",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380/job/158088063273"
+          }
+        ],
+        "windows_artifact": {
+          "name": "Voxelverse-2026-12-22-Kuestenflug-Win64.zip",
+          "artifact_id": 17602467508,
+          "run_id": 51184712292,
+          "bytes": 47118323,
+          "sha256": "b07e5f248f503917cda054aa351ad52218c15b5316cde4da087c5c828ed1056f",
+          "pck_sha256": "7c0a901eaadfc80bb19773b3597256f2064c34373760b7ef6f9943d5b91439a3",
+          "tree": "7aae616fe217572640a0f329c4d236d2f804cfdc",
+          "commit": "56254b103bfb8f0ac63e6fb880b0e85496386380",
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "checks_passed": 41
+        },
+        "release_qa": {
+          "method": "Godot 4.6.3 Linux release --headless, exakte Spieldaten aus dem Win64-Export, isolierte Testspielstände",
+          "scan": "144 Blickrichtungen, sechs Tiere und zwei Nester, jeweils 37 Treffer. Median 249,298 auf 1,184 ms, p95 291,555 auf 3,729 ms, Spitze 60,917 ms. Keine Ziel-PC-Messung.",
+          "arrival": "Fehler aus Lauf 51178128820 am selben Startpunkt reproduziert und behoben. Fünf statt eines scanbaren Nests. In der alten Welt bleiben das Raubtiernest in 30 m Entfernung und die drei Bewohner erhalten, neue Generation am selben Ort liefert friedliche Tiere.",
+          "travel": "162 m mit aktivem Scanner, 36 Übergaben von Fernansicht zu aktiver Kreatur, Nester bis 102 m, Tiere bis 74 m. Pause, Biss, Schutzende, Respawn, fremder Mond, Heimatwelt, Neustart bestanden."
+        }
       }
     }
   ],
@@ -12419,30 +12485,32 @@
     "resume_on_new_request": true,
     "owner": "voxelverse-20261222-2054-playtest-029f0664cb19",
     "last_handoff_at": "2026-12-22T20:23:10.135Z",
-    "updated_at": "2026-12-22T22:19:21.127Z",
+    "updated_at": "2026-12-22T23:04:23.403Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T22:19:20.724Z",
+      "started": "2026-12-22T23:04:22.934Z",
       "received": 2,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-22T22:19:21.127Z",
+      "at": "2026-12-22T23:04:23.403Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "stage": "FLIGHT-CREATURE-PLAYTEST",
-      "next_step": "Bilder, Spieltest und vier Pflichtprüfungen für #366 prüfen. Anschließend den zugehörigen Win64-Export verifizieren und als ZIP ausliefern.",
-      "main": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
+      "stage_status": "done",
+      "next_step": "FLIGHT-CREATURE-PLAYTEST und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #366 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen.",
+      "main": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "branch": "agent/flight-and-creature-playtest-20261222",
       "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
-      "active_pr": 366,
-      "needs_merge": true
+      "active_pr": null,
+      "merged_pr": 366,
+      "needs_merge": false
     }
   },
-  "updated_at": "2026-12-22T22:19:21.127Z",
+  "updated_at": "2026-12-22T23:04:23.403Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
