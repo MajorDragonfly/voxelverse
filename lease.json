@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "epoch": 92,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-22T07:47:20.916Z",
-  "expires_at": null,
-  "renewed_at": "2026-12-22T07:47:20.916Z",
-  "base_tree_sha": "6dd666b0d9de769cf4e5fdc30128a1be85e1a91d"
+  "epoch": 93,
+  "owner": "voxelverse-20261222-0910-space-5830474c",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-22T09:11:00.996Z",
+  "updated_at": "2026-12-22T09:11:00.996Z",
+  "expires_at": "2026-12-22T11:01:00.996Z",
+  "renewed_at": "2026-12-22T09:11:00.996Z",
+  "base_tree_sha": "53aeb47a3b437e997069f11a6b89b9bef6704042"
 }
