@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 94,
-  "owner": "voxelverse-20261222-0942-landfall-5830474c",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-22T09:42:36.036Z",
-  "updated_at": "2026-12-22T10:10:34.729Z",
-  "expires_at": "2026-12-22T12:00:34.729Z",
-  "renewed_at": "2026-12-22T10:10:34.729Z",
-  "base_tree_sha": "131b46691707f4f1804cf5454cab3d8b7e04dc8d"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-22T10:11:06.498Z",
+  "expires_at": null,
+  "renewed_at": "2026-12-22T10:11:06.498Z",
+  "base_tree_sha": "1e17fe2215948d431d6f4b1ddcf93c2396ef64b3"
 }
