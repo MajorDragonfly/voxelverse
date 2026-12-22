@@ -92,6 +92,7 @@ func _run() -> void:
 		view.tribe.members.back().work = 0.75
 	_expect(Settlements.validate(body, campaign).is_empty(), "Two native constructions are invalid: " + Settlements.validate(body, campaign))
 	_expect(saves.save_now(), "Native registered save failed: " + saves.last_error)
+	_protect_trip(saves, state, body.id, ids)
 	var committed: String = FileAccess.get_file_as_string(SAVE)
 	DirAccess.make_dir_absolute(SAVE + ".tmp")
 	_expect(not saves.save_now() and FileAccess.get_file_as_string(SAVE) == committed, "Failed native write replaced committed jobs.")
@@ -122,6 +123,21 @@ func _run() -> void:
 	_expect(OS.execute(OS.get_executable_path(), args, output, true) == 0 and not str(output).contains("SCRIPT ERROR") and not str(output).contains("ERROR:"), "Native process restart failed: " + str(output))
 	print(str(output))
 	await _done()
+
+func _protect_trip(saves: Node, state: Node, body_id: String, ids: Array) -> void:
+	var current: Dictionary = saves._read_save(SAVE)
+	for id: String in ids:
+		var future := current.duplicate(true)
+		var village: Dictionary = future.game_state.campaign.bodies[body_id].settlements.entries[id].village
+		village.saddle_trip = {"schema": 2, "future_route": [1, 2]}
+		_expect(Atomic.write(SAVE + ".bak", current, false) == OK and Atomic.write(SAVE, future, false) == OK, "Could not stage newer ride")
+		var before: String = FileAccess.get_file_as_string(SAVE)
+		var backup: String = FileAccess.get_file_as_string(SAVE + ".bak")
+		var live: Dictionary = state.export_state()
+		_expect(saves._has_unsupported_contract(future), "Missing settlement ride guard: " + id)
+		_expect(not saves.load_now() and not saves.save_now(), "Newer settlement ride was replaced: " + id)
+		_expect(live == state.export_state() and before == FileAccess.get_file_as_string(SAVE) and backup == FileAccess.get_file_as_string(SAVE + ".bak"), "Ride guard changed live state or files")
+		_expect(Atomic.write(SAVE, current, false) == OK and saves.load_now(), "Compatible rides remain blocked")
 
 func _done() -> void:
 	for failure: String in failures: push_error(failure)

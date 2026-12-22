@@ -4,6 +4,7 @@ extends RefCounted
 const Home = preload("res://world/home_group/home_group_state.gd")
 const D1 = preload("res://world/fauna/domestication/domestication_contract.gd")
 const Plow = preload("res://world/tribe/field_plow_model.gd")
+const SCHEMA := 1
 const FIELD := "saddle_trip"
 const KIND := "ride"
 const RADIUS := 18.0
@@ -12,6 +13,12 @@ const DOWN_TIME := 0.94
 
 static func trip(data: Dictionary) -> Dictionary:
 	return data.get(FIELD, {}) if data.get(FIELD) is Dictionary else {}
+
+# A newer journey must block fallback to an older village, even when its
+# remaining fields are unknown. Malformed current saves still use validation.
+static func unsupported(data: Dictionary) -> bool:
+	var version: Variant = trip(data).get("schema")
+	return (version is int or version is float) and version > SCHEMA
 
 static func owns(data: Dictionary, id: String) -> bool:
 	var job := trip(data)
@@ -34,7 +41,7 @@ static func eligible(data: Dictionary, animal: Dictionary, traits: Dictionary) -
 
 static func start(data: Dictionary, member: Dictionary, animal_id: String, target: Dictionary, flank: Dictionary) -> void:
 	member.merge({"order":KIND, "destination":target.duplicate(), "stage":"outbound", "task":"", "blocked":false, "work":0.0},true)
-	data[FIELD] = {"schema":1,"resident_id":member.id,"animal_id":animal_id,
+	data[FIELD] = {"schema":SCHEMA,"resident_id":member.id,"animal_id":animal_id,
 		"phase":"approach","elapsed":0.0,"flank":flank.duplicate(),"stop":false}
 
 static func enter(job: Dictionary, phase: String) -> void:
@@ -54,7 +61,7 @@ static func validate(data: Dictionary, body: Dictionary) -> String:
 	if not data.has(FIELD):
 		return "" if riders.is_empty() else "Reitauftrag ohne Tier."
 	var job := trip(data)
-	if job.size()!=7 or not D1.integer(job.get("schema"),1,1) or not data.anchor is Dictionary or riders.size()!=1 \
+	if job.size()!=7 or not D1.integer(job.get("schema"),SCHEMA,SCHEMA) or not data.anchor is Dictionary or riders.size()!=1 \
 			or job.get("resident_id")!=riders[0].id or not Plow.D2.identity(job.get("animal_id")) \
 			or job.get("phase") not in ["approach","mount","travel","dismount"] or not job.get("stop") is bool:
 		return "Ungültige Reitreise."
