@@ -22,6 +22,8 @@ var worlds: Array[Dictionary] = []
 var campaign_problem := ""
 var target := 1
 var local := 0
+var home_sector := 0
+var home_local := 0
 var pos := Vector3.ZERO
 var velocity := Vector3.ZERO
 var yaw := 0.0
@@ -64,20 +66,35 @@ func _init(campaign_contract: Dictionary = {}, active_body: Dictionary = {}, hom
 	var start_system := 0
 	var start_world := 0
 	if not campaign_contract.is_empty():
-		var active_id := str(active_body.id)
-		for system_index: int in systems.size():
-			for world_index: int in systems[system_index].worlds.size():
-				if str(systems[system_index].worlds[world_index].campaign_body_id) != active_id: continue
-				start_system = system_index
-				start_world = world_index
-				break
-			if str(systems[start_system].worlds[start_world].campaign_body_id) == active_id: break
+		var start := _campaign_coordinates(str(active_body.id))
+		if start != Vector2i(-1, -1):
+			start_system = start.x
+			start_world = start.y
+		var home := _campaign_coordinates(str(campaign_contract.home_body_id))
+		if home != Vector2i(-1, -1):
+			home_sector = home.x
+			home_local = home.y
 	sector = start_system
 	worlds = systems[sector].worlds
 	local = start_world
 	target = (local + 1) % worlds.size()
 	pos = pad(local)
 	stamps[worlds[local].id] = true
+
+
+func _campaign_coordinates(body_id: String) -> Vector2i:
+	for system_index: int in systems.size():
+		for world_index: int in systems[system_index].worlds.size():
+			if str(systems[system_index].worlds[world_index].campaign_body_id) == body_id:
+				return Vector2i(system_index, world_index)
+	return Vector2i(-1, -1)
+
+
+func home_label() -> String:
+	if home_sector < 0 or home_sector >= systems.size(): return ""
+	var home_worlds: Array = systems[home_sector].worlds
+	if home_local < 0 or home_local >= home_worlds.size(): return ""
+	return str(home_worlds[home_local].title)
 
 
 func _register_trial() -> void:

@@ -203,7 +203,7 @@ func _input(event: InputEvent) -> void:
 				else:
 					_route(model.sector, model.target)
 			KEY_J: _route((model.sector + 1) % model.systems.size(), 0)
-			KEY_H: _route(0, 0)
+			KEY_H: _route(model.home_sector, model.home_local)
 			KEY_L: _pick_site()
 			_: return
 	get_viewport().set_input_as_handled()

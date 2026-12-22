@@ -62,6 +62,8 @@ func _run() -> void:
 	var return_model := Model.new(contract, visited, home)
 	var home_target := _destination_for_body(return_model, str(home.id))
 	_expect(not home_target.is_empty(), "The flight chart on the generated world did not offer the homeworld.")
+	_expect(str(return_model.systems[return_model.home_sector].worlds[return_model.home_local].campaign_body_id) == str(home.id),
+		"The campaign home shortcut did not point to the saved home body.")
 	_expect(await saves.prepare_body_departure(null), "Return departure was not prepared.")
 	_expect(await saves.prepare_body_target(int(home_target.system_seed), int(home_target.planet_index), int(home_target.world_seed), str(home_target.body_id)), "Homeworld return was not accepted.")
 	_expect(state.active_body_id == home.id and state.campaign.data.bodies.has(visited.id), "Return lost the homeworld or visited world.")
@@ -142,6 +144,15 @@ func _input_landing(saves: Node, state: Node) -> void:
 		await scene_changed
 		await process_frame
 		var return_flight: Node = current_scene
+		return_flight.hud.open_chart()
+		ok = ok and return_flight.model.home_label() in return_flight.hud._tips[2].text
+		return_flight.hud.resume.emit()
+		await process_frame
+		_tap_input(KEY_H)
+		await process_frame
+		ok = ok and return_flight.model.route_queued()
+		ok = ok and return_flight.model._to_system == return_flight.model.home_sector
+		ok = ok and return_flight.model._to_world == return_flight.model.home_local
 		var found := false
 		for system_index: int in return_flight.model.systems.size():
 			for world_index: int in return_flight.model.systems[system_index].worlds.size():
