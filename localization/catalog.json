@@ -2794,8 +2794,8 @@
     },
     {
       "key": "PATH_SPACE_DETAIL",
-      "de": "Später baust du einen Raumhafen, versorgst ein Schiff und startest zu deiner ersten Expedition. Der Aufbruch ist noch gesperrt.",
-      "en": "Later, build a spaceport, supply a ship and launch your first expedition. Space travel is still locked."
+      "de": "Ein erster Expeditionsflug verbindet deine Kreatur schon jetzt mit generierten Welten. Raumhafen, Schiffsausbau und Weltraumepoche folgen später.",
+      "en": "A first expedition flight already connects your creature to generated worlds. The spaceport, ship expansion and space era follow later."
     },
     {
       "key": "PATH_HOME_MEMBERS",
@@ -19449,8 +19449,8 @@
     },
     {
       "key": "FLIGHT_NAV",
-      "de": "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach Haven",
-      "en": "Tab   Next target      F   Set course      J   Next system      H   Return to Haven"
+      "de": "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach %s",
+      "en": "Tab   Next target      F   Set course      J   Next system      H   Return to %s"
     },
     {
       "key": "FLIGHT_PAD",
@@ -20021,6 +20021,76 @@
       "key": "ECHO_METERS",
       "de": "%d m",
       "en": "%d m"
+    },
+    {
+      "key": "AW_UNIVERSE_SEED",
+      "de": "Universums-Seed · optional",
+      "en": "Universe seed · optional"
+    },
+    {
+      "key": "AW_UNIVERSE_RANDOM",
+      "de": "Leer lassen für ein neues Universum",
+      "en": "Leave blank for a new universe"
+    },
+    {
+      "key": "AW_UNIVERSE_HELP",
+      "de": "Der Seed bestimmt Sonnensysteme und Planeten. Er bleibt in diesem Spielstand erhalten.",
+      "en": "The seed determines star systems and planets. It stays with this saved game."
+    },
+    {
+      "key": "AW_UNIVERSE_ERROR",
+      "de": "Bitte einen Universums-Seed von 1 bis 2147483647 eingeben oder das Feld leer lassen.",
+      "en": "Enter a universe seed from 1 to 2147483647, or leave the field blank."
+    },
+    {
+      "key": "SPACE_CAMPAIGN_ENTRY",
+      "de": "Expeditionsflug beginnen",
+      "en": "Begin expedition flight"
+    },
+    {
+      "key": "SPACE_CAMPAIGN_ENTRY_HELP",
+      "de": "Deine Kreatur, Heimat und Entdeckungen reisen mit. Dieser Flug ändert die aktuelle Epoche nicht.",
+      "en": "Your creature, home and discoveries travel with you. This flight does not change the current era."
+    },
+    {
+      "key": "SPACE_CAMPAIGN_HOME",
+      "de": "Heimatwelt",
+      "en": "Homeworld"
+    },
+    {
+      "key": "SPACE_CAMPAIGN_HOME_SYSTEM",
+      "de": "Heimatsystem",
+      "en": "Home system"
+    },
+    {
+      "key": "SPACE_CAMPAIGN_PREPARE",
+      "de": "Dein Expeditionsflug wird vorbereitet …",
+      "en": "Preparing your expedition flight …"
+    },
+    {
+      "key": "SPACE_CAMPAIGN_RETURNING",
+      "de": "Deine Kreatur kehrt zur Heimatwelt zurück …",
+      "en": "Your creature is returning to the homeworld …"
+    },
+    {
+      "key": "SPACE_CAMPAIGN_LANDING",
+      "de": "Landung und Kugelkampagne werden verbunden …",
+      "en": "Connecting the landing to your spherical campaign …"
+    },
+    {
+      "key": "SPACE_CAMPAIGN_ROUTE_BUSY",
+      "de": "Bitte warte, bis Dorf und Wege für die Abreise bereit sind.",
+      "en": "Wait until the village and its routes are ready for departure."
+    },
+    {
+      "key": "SPACE_CAMPAIGN_START_FAILED",
+      "de": "Der Expeditionsflug konnte nicht geöffnet werden. Dein Ausgangsort bleibt erhalten.",
+      "en": "The expedition flight could not be opened. Your departure point remains safe."
+    },
+    {
+      "key": "SPACE_CAMPAIGN_UNMAPPED",
+      "de": "Dieser ältere Reiseort ist noch nicht dem Raumkatalog zugeordnet. Kehre zur Heimat zurück und starte den Expeditionsflug dort.",
+      "en": "This older travel location is not yet linked to the space catalog. Return home and begin the expedition flight there."
     }
   ]
 }

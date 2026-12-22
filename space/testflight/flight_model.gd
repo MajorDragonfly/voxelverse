@@ -8,6 +8,7 @@ const Walker = preload("res://space/testflight/ground_walk.gd")
 const SCALE := 64.0
 const Solar = preload("res://world/space/celestial_system.gd")
 const Catalog = preload("res://world/space/galaxy_catalog.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 const LAUNCH := 6.6
 const DESCENT := 7.4
 const JUMP := 3.2
@@ -17,9 +18,12 @@ const PADS := [Vector3.ZERO, Vector3(172, 249, -1160), Vector3(-296, 251, -515),
 const RADII := [198.0, 162.0, 78.0, 236.0]
 var systems: Array[Dictionary] = []
 var sector := 0
-var worlds: Array[Dictionary]
+var worlds: Array[Dictionary] = []
+var campaign_problem := ""
 var target := 1
 var local := 0
+var home_sector := 0
+var home_local := 0
 var pos := Vector3.ZERO
 var velocity := Vector3.ZERO
 var yaw := 0.0
@@ -52,9 +56,50 @@ var _arc_start := Basis.IDENTITY
 var _slowing := false
 var _points: Array[Vector3] = []
 
-func _init() -> void:
+func _init(campaign_contract: Dictionary = {}, active_body: Dictionary = {}, home_body: Dictionary = {}) -> void:
+	if not campaign_contract.is_empty() and not active_body.is_empty():
+		_register_campaign(campaign_contract, active_body, home_body if not home_body.is_empty() else active_body)
+	else:
+		_register_trial()
+	if systems.is_empty():
+		return
+	var start_system := 0
+	var start_world := 0
+	if not campaign_contract.is_empty():
+		var start := _campaign_coordinates(str(active_body.id))
+		if start != Vector2i(-1, -1):
+			start_system = start.x
+			start_world = start.y
+		var home := _campaign_coordinates(str(campaign_contract.home_body_id))
+		if home != Vector2i(-1, -1):
+			home_sector = home.x
+			home_local = home.y
+	sector = start_system
+	worlds = systems[sector].worlds
+	local = start_world
+	target = (local + 1) % worlds.size()
+	pos = pad(local)
+	stamps[worlds[local].id] = true
+
+
+func _campaign_coordinates(body_id: String) -> Vector2i:
+	for system_index: int in systems.size():
+		for world_index: int in systems[system_index].worlds.size():
+			if str(systems[system_index].worlds[world_index].campaign_body_id) == body_id:
+				return Vector2i(system_index, world_index)
+	return Vector2i(-1, -1)
+
+
+func home_label() -> String:
+	if home_sector < 0 or home_sector >= systems.size(): return ""
+	var home_worlds: Array = systems[home_sector].worlds
+	if home_local < 0 or home_local >= home_worlds.size(): return ""
+	return str(home_worlds[home_local].title)
+
+
+func _register_trial() -> void:
 	var home := Solar.new()
-	_register("m1", "Solis", home, ["m1:haven", "m1:ember", "m1:lune", "m1:aster"])
+	_register("m1", "Solis", home, ["m1:haven", "m1:ember", "m1:lune", "m1:aster"], 15838)
 	var catalog := Catalog.new()
 	# Two planets, one satellite and a third planet, in three distinct
 	# catalog systems. Do not put unsupported gas or stellar surfaces on the chart.
@@ -68,13 +113,89 @@ func _init() -> void:
 			elif moon.is_empty(): moon = id
 		if planets.size() < 3 or moon.is_empty(): continue
 		if systems.size() == 2 and not solar.binary: continue
-		_register(entry.id, entry.name, solar, [planets[0], planets[1], moon, planets[2]])
+		_register(entry.id, entry.name, solar, [planets[0], planets[1], moon, planets[2]], _trial_system_seed(entry.id))
 		if systems.size() == 4: break
-	worlds = systems[0].worlds
-	pos = pad(0)
-	stamps[worlds[0].id] = true
 
-func _register(id: String, title: String, solar: RefCounted, ids: Array) -> void:
+
+func _register_campaign(contract: Dictionary, active_body: Dictionary, home_body: Dictionary) -> void:
+	var catalog := Catalog.new(str(contract.universe_seed), int(contract.galaxy_index))
+	var entries: Array = catalog.sector_at([0, 0, 0]).systems
+	var used: Dictionary = {}
+	var active_address: Dictionary = active_body.get("space_catalog_address", {})
+	if not SpaceCatalog.validate_address(active_address).is_empty():
+		campaign_problem = "unmapped_departure"
+		return
+	var campaign_by_system: Dictionary = {str(active_address.catalog_system_id): [active_body]}
+	if active_body.id != home_body.id:
+		var home_address: Dictionary = home_body.get("space_catalog_address", {})
+		if SpaceCatalog.validate_address(home_address).is_empty():
+			var home_system_id := str(home_address.catalog_system_id)
+			if not campaign_by_system.has(home_system_id): campaign_by_system[home_system_id] = []
+			campaign_by_system[home_system_id].append(home_body)
+	for catalog_system_id: String in campaign_by_system:
+		_register_campaign_system(catalog, campaign_by_system[catalog_system_id], contract)
+		used[catalog_system_id] = true
+	for entry: Dictionary in entries:
+		if systems.size() >= 4: break
+		if used.has(entry.id): continue
+		var solar := Solar.from_catalog(catalog.system(entry.id))
+		var destinations := _four_landables(solar)
+		if destinations.size() < 4: continue
+		_register(entry.id, entry.name, solar, destinations, SpaceCatalog.system_seed(contract, entry.id))
+	if systems.is_empty(): campaign_problem = "unavailable_catalog"
+
+
+func _register_campaign_system(catalog: RefCounted, bodies: Array, contract: Dictionary) -> void:
+	if bodies.is_empty(): return
+	var first_address: Dictionary = bodies[0].get("space_catalog_address", {})
+	var catalog_system_id := str(first_address.catalog_system_id)
+	var solar := Solar.from_catalog(catalog.system(catalog_system_id))
+	var destinations := _four_landables(solar)
+	if destinations.size() < 4: return
+	var ids: Array = destinations.duplicate()
+	var campaign_ids: Dictionary = {}
+	var catalog_aliases: Dictionary = {}
+	var registry_system_id := catalog_system_id
+	for body: Dictionary in bodies:
+		var address: Dictionary = body.get("space_catalog_address", {})
+		var catalog_body_id := str(address.catalog_body_id)
+		var slot := ids.find(catalog_body_id)
+		if slot < 0: continue
+		var original: Dictionary = solar.bodies.get(catalog_body_id, {})
+		if original.is_empty(): continue
+		solar.bodies.erase(catalog_body_id)
+		var campaign_body := original.duplicate(true)
+		var is_home: bool = str(body.id) == str(contract.home_body_id)
+		campaign_body.merge({"id": body.id, "name": TranslationServer.translate("SPACE_CAMPAIGN_HOME") if is_home else str(original.name),
+			"seed": int(body.seed)}, true)
+		solar.bodies[body.id] = campaign_body
+		ids[slot] = str(body.id)
+		campaign_ids[str(body.id)] = true
+		catalog_aliases[str(body.id)] = catalog_body_id
+		if is_home or registry_system_id == catalog_system_id: registry_system_id = str(body.system_id)
+	if campaign_ids.is_empty(): return
+	var is_home_system: bool = catalog_system_id == str(contract.home_catalog_system_id)
+	var seed_value: int = int(contract.home_system_seed) if is_home_system else SpaceCatalog.system_seed(contract, catalog_system_id)
+	_register(registry_system_id, TranslationServer.translate("SPACE_CAMPAIGN_HOME_SYSTEM") if is_home_system else str(catalog.system(catalog_system_id).name),
+		solar, ids, seed_value, campaign_ids, catalog_aliases)
+
+
+func _four_landables(solar: RefCounted) -> Array[String]:
+	var planets: Array[String] = []
+	var moon := ""
+	for id: String in solar.landable_ids():
+		if solar.bodies[id].kind == "planet": planets.append(id)
+		elif moon.is_empty(): moon = id
+	if planets.size() < 3 or moon.is_empty(): return []
+	return [planets[0], planets[1], moon, planets[2]]
+
+
+func _trial_system_seed(id: String) -> int:
+	return 1 + int(id.sha256_text().substr(0, 8).hex_to_int() % 2147483646)
+
+
+func _register(id: String, title: String, solar: RefCounted, ids: Array, campaign_system_seed: int,
+		campaign_body_ids: Dictionary = {}, catalog_aliases: Dictionary = {}) -> void:
 	var list: Array[Dictionary] = []
 	var n := systems.size()
 	for i in ids.size():
@@ -83,11 +204,24 @@ func _register(id: String, title: String, solar: RefCounted, ids: Array) -> void
 		var r := float(RADII[i]) * SCALE * (1.0 if n == 0 else 0.88 + posmod(int(obj.seed), 28) * 0.01)
 		var entry := {"id":obj.id, "title":obj.name, "kind":obj.kind, "seed":obj.seed,
 			"radius":r, "center":center, "climate":2 if i == 2 else posmod(i + n * 3, 6),
-			"rings":i == 3 or (i == 1 and n == 0),"site":Vector3.UP,"nose":Vector3.FORWARD}
+			"rings":i == 3 or (i == 1 and n == 0),"site":Vector3.UP,"nose":Vector3.FORWARD,
+			"campaign_system_seed":campaign_system_seed,"planet_index":i,
+			"campaign_body_id":str(obj.id) if campaign_body_ids.has(str(obj.id)) else "",
+			"catalog_system_id":solar.catalog_id if not solar.catalog_id.is_empty() else id,
+			"catalog_body_id":str(catalog_aliases.get(str(obj.id), obj.id))}
 		entry.field = Landform.new(entry)
 		research.total+=entry.field.sites.size()
 		list.append(entry)
-	systems.append({"id":id, "title":title, "binary":solar.binary, "worlds":list})
+	systems.append({"id":id, "title":title, "binary":solar.binary, "worlds":list,
+		"campaign_system_seed":campaign_system_seed})
+
+
+func campaign_destination() -> Dictionary:
+	if sector < 0 or sector >= systems.size() or local < 0 or local >= worlds.size(): return {}
+	var world: Dictionary = worlds[local]
+	return {"system_seed": int(world.campaign_system_seed), "planet_index": int(world.planet_index),
+		"world_seed": int(world.seed), "body_id": str(world.campaign_body_id),
+		"catalog_system_id": str(world.catalog_system_id), "catalog_body_id": str(world.catalog_body_id)}
 
 func pad(index: int) -> Vector3:
 	var w := worlds[index]

@@ -36,7 +36,7 @@ class BookFrames:
 			# Declared UI fixtures select the current chapter. Only the combined
 			# campaign test covers ordinary real phase confirmation.
 			state.current_phase = phase
-			for dimensions: Vector2i in [Vector2i(800, 600), Vector2i(1280, 720)]:
+			for dimensions: Vector2i in [Vector2i(800, 600), Vector2i(1280, 720), Vector2i(1920, 1080)]:
 				for language: String in ["de", "en"]:
 					get_node("/root/LocaleManager").save_preference(language)
 					settings.display_mode = 0

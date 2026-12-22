@@ -1675,7 +1675,7 @@ msgid "PATH_SPACE_CONTROL"
 msgstr "Planned · Explore unfamiliar worlds in person."
 
 msgid "PATH_SPACE_DETAIL"
-msgstr "Later, build a spaceport, supply a ship and launch your first expedition. Space travel is still locked."
+msgstr "A first expedition flight already connects your creature to generated worlds. The spaceport, ship expansion and space era follow later."
 
 msgid "PATH_HOME_MEMBERS"
 msgstr "{count} companions and a home location are saved."
@@ -11668,7 +11668,7 @@ msgid "FLIGHT_RISE"
 msgstr "Space   Climb     Hold Ctrl   Land     X   Brake     L   Landing assist     C   Rear view"
 
 msgid "FLIGHT_NAV"
-msgstr "Tab   Next target      F   Set course      J   Next system      H   Return to Haven"
+msgstr "Tab   Next target      F   Set course      J   Next system      H   Return to %s"
 
 msgid "FLIGHT_PAD"
 msgstr "On the pad"
@@ -12011,3 +12011,45 @@ msgstr "All %d sites logged on this flight"
 
 msgid "ECHO_METERS"
 msgstr "%d m"
+
+msgid "AW_UNIVERSE_SEED"
+msgstr "Universe seed · optional"
+
+msgid "AW_UNIVERSE_RANDOM"
+msgstr "Leave blank for a new universe"
+
+msgid "AW_UNIVERSE_HELP"
+msgstr "The seed determines star systems and planets. It stays with this saved game."
+
+msgid "AW_UNIVERSE_ERROR"
+msgstr "Enter a universe seed from 1 to 2147483647, or leave the field blank."
+
+msgid "SPACE_CAMPAIGN_ENTRY"
+msgstr "Begin expedition flight"
+
+msgid "SPACE_CAMPAIGN_ENTRY_HELP"
+msgstr "Your creature, home and discoveries travel with you. This flight does not change the current era."
+
+msgid "SPACE_CAMPAIGN_HOME"
+msgstr "Homeworld"
+
+msgid "SPACE_CAMPAIGN_HOME_SYSTEM"
+msgstr "Home system"
+
+msgid "SPACE_CAMPAIGN_PREPARE"
+msgstr "Preparing your expedition flight …"
+
+msgid "SPACE_CAMPAIGN_RETURNING"
+msgstr "Your creature is returning to the homeworld …"
+
+msgid "SPACE_CAMPAIGN_LANDING"
+msgstr "Connecting the landing to your spherical campaign …"
+
+msgid "SPACE_CAMPAIGN_ROUTE_BUSY"
+msgstr "Wait until the village and its routes are ready for departure."
+
+msgid "SPACE_CAMPAIGN_START_FAILED"
+msgstr "The expedition flight could not be opened. Your departure point remains safe."
+
+msgid "SPACE_CAMPAIGN_UNMAPPED"
+msgstr "This older travel location is not yet linked to the space catalog. Return home and begin the expedition flight there."

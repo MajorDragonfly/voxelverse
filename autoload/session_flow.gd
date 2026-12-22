@@ -1,6 +1,7 @@
 extends Node
 
 const Text = preload("res://core/localization/ui_text.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 signal menu_error(message: String)
 signal world_started
 signal startup_phase_changed(snapshot: Dictionary)
@@ -8,6 +9,7 @@ signal startup_phase_changed(snapshot: Dictionary)
 const Style = preload("res://ui/frontend/menu_style.gd")
 const TITLE_SCENE: String = "res://ui/frontend/main_menu.tscn"
 const SPHERE_SCENE: String = "res://main/spherical_campaign.tscn"
+const CAMPAIGN_FLIGHT_SCENE: String = "res://space/testflight/test_flight.tscn"
 const WORLD_SCENE: String = SPHERE_SCENE
 # Retained only for historical regression scenes; public entry never selects it.
 const LEGACY_TEST_SCENE: String = "res://core/diagnostics/legacy_world.tscn"
@@ -250,6 +252,103 @@ func travel_to_planet(system_seed: int, planet_index: int, world_seed: int, body
 	await _request_world()
 	return true
 
+
+func begin_campaign_flight() -> bool:
+	var scene := get_tree().current_scene
+	if _shutting_down or loading or scene == null or scene.scene_file_path != SPHERE_SCENE: return false
+	managed = true
+	var saves: Node = get_node("/root/SaveGameService")
+	if not campaign_flight_departure_problem().is_empty():
+		pause_open = true
+		get_tree().paused = true
+		_show_pause("ExpeditionFlight")
+		_message.text = Text.text("SPACE_CAMPAIGN_UNMAPPED")
+		return false
+	var previous_mode: int = scene.process_mode
+	var previous_autosave: bool = saves.autosave_enabled
+	_show_loading(Text.text("SPACE_CAMPAIGN_PREPARE"))
+	get_tree().paused = true
+	saves.autosave_enabled = false
+	var controller: Node = get_tree().get_first_node_in_group(&"tribe_controller")
+	var navigation_ready: bool = controller == null or not controller._active or await controller.finish_navigation_for_departure()
+	if not navigation_ready:
+		saves.last_error = Text.text("SPACE_CAMPAIGN_ROUTE_BUSY")
+	if not navigation_ready or not await saves.prepare_body_departure(controller):
+		scene.process_mode = previous_mode
+		saves.autosave_enabled = previous_autosave
+		loading = false
+		_preparing_world = false
+		pause_open = true
+		get_tree().paused = true
+		_show_pause("ExpeditionFlight")
+		_message.text = saves.last_error
+		return false
+	scene.process_mode = Node.PROCESS_MODE_DISABLED
+	pause_open = false
+	get_tree().paused = false
+	await _release_world()
+	loading = false
+	_preparing_world = false
+	_layer.hide()
+	if get_tree().change_scene_to_file(CAMPAIGN_FLIGHT_SCENE) != OK:
+		_show_loading(Text.text("SPACE_CAMPAIGN_RETURNING"))
+		if saves.rollback_body_transfer(): await _request_world()
+		else: await _fail_loading(Text.text("SPACE_CAMPAIGN_START_FAILED"))
+		return false
+	return true
+
+
+func campaign_flight_departure_problem() -> String:
+	var address: Variant = get_node("/root/GameState").get_current_body_record().get(SpaceCatalog.ADDRESS_FIELD, {})
+	return SpaceCatalog.validate_address(address)
+
+
+func land_campaign_flight(destination: Dictionary) -> bool:
+	var scene := get_tree().current_scene
+	var saves: Node = get_node("/root/SaveGameService")
+	if _shutting_down or loading or scene == null or scene.scene_file_path != CAMPAIGN_FLIGHT_SCENE or not saves.session_active:
+		return false
+	for field in ["system_seed", "planet_index", "world_seed", "body_id", "catalog_system_id", "catalog_body_id"]:
+		if not destination.has(field): return false
+	_show_loading(Text.text("SPACE_CAMPAIGN_LANDING"))
+	get_tree().paused = true
+	scene.process_mode = Node.PROCESS_MODE_DISABLED
+	if not await saves.prepare_body_target(int(destination.system_seed), int(destination.planet_index),
+		int(destination.world_seed), str(destination.body_id)):
+		scene.process_mode = Node.PROCESS_MODE_INHERIT
+		get_tree().paused = false
+		loading = false
+		_preparing_world = false
+		_layer.hide()
+		return false
+	var body: Dictionary = get_node("/root/GameState").get_current_body_record()
+	body["space_catalog_address"] = {"schema": 1,
+		"catalog_system_id": str(destination.catalog_system_id),
+		"catalog_body_id": str(destination.catalog_body_id)}
+	get_tree().paused = false
+	await _release_world()
+	await _request_world()
+	return true
+
+
+func request_campaign_flight_landing(destination: Dictionary, flight_scene: Node) -> void:
+	var source: WeakRef = weakref(flight_scene)
+	if await land_campaign_flight(destination): return
+	var active: Variant = source.get_ref()
+	if is_instance_valid(active) and active.is_inside_tree():
+		active.campaign_landing_failed()
+
+
+func cancel_campaign_flight_to_title() -> bool:
+	var saves: Node = get_node("/root/SaveGameService")
+	if not saves.session_active or saves._body_transfer.is_empty(): return false
+	if not _save(): return false
+	var checkpoint: Dictionary = saves._body_transfer.duplicate(true)
+	if not saves.rollback_body_transfer(): return false
+	if _open_title_after_save(): return true
+	saves._body_transfer = checkpoint
+	return false
+
 func _release_world() -> void:
 	var previous := get_tree().current_scene
 	if previous != null:
@@ -448,6 +547,7 @@ func _show_pause(focus_name: String = "ResumeGame") -> void:
 	Style.button(actions, "Spiel speichern", _save_from_menu, "SaveGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if get_tree().current_scene.scene_file_path == SPHERE_SCENE:
 		Style.button(actions, "AW_CHART", _show_travel, "TravelDestinations").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Style.button(actions, "SPACE_CAMPAIGN_ENTRY", begin_campaign_flight, "ExpeditionFlight").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_TITLE", return_to_title, "ReturnToTitle").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Style.button(actions, "PT17_PAUSE_QUIT", request_quit, "QuitGame").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for container: Container in [_content, help, actions]:
@@ -535,9 +635,13 @@ func _save() -> bool:
 		_message.text = "Spielstand gespeichert." if saved else "Speichern fehlgeschlagen. Dein Spiel bleibt geöffnet."
 	return saved
 
-func return_to_title() -> void:
+func return_to_title() -> bool:
 	if loading or not _save():
-		return
+		return false
+	return _open_title_after_save()
+
+
+func _open_title_after_save() -> bool:
 	get_node("/root/DisplaySettings").close_menu()
 	get_node("/root/SaveGameService").session_active = false
 	pause_open = false
@@ -548,6 +652,8 @@ func return_to_title() -> void:
 		get_node("/root/SaveGameService").session_active = true
 		toggle_pause()
 		_message.text = "Das Hauptmenü konnte nicht geöffnet werden."
+		return false
+	return true
 
 func request_quit() -> void:
 	if loading:
@@ -557,8 +663,12 @@ func request_quit() -> void:
 		return
 	var scene := get_tree().current_scene
 	if scene != null and scene.scene_file_path in [
-		"res://space/fleet/fleet_trial.tscn", "res://space/testflight/test_flight.tscn"
+		"res://space/fleet/fleet_trial.tscn", CAMPAIGN_FLIGHT_SCENE
 	]:
+		var saves := get_node("/root/SaveGameService")
+		if scene.scene_file_path == CAMPAIGN_FLIGHT_SCENE and saves.session_active:
+			if not saves.save_now(): return
+			if not saves._body_transfer.is_empty() and not saves.rollback_body_transfer(): return
 		await preload("res://core/runtime_shutdown.gd").finish(get_tree())
 		return
 	if scene != null and scene.has_method("save_lab"):

@@ -153,6 +153,7 @@ func start_new_random_world(surface_mode: String = Campaign.SURFACE_MODE) -> voi
 	current_planet_index = 0
 	_prepare_campaign(surface_mode)
 	initialize_world_seed()
+	campaign.ensure_space_catalog(system_seed, active_body_id)
 	_reset_campaign_for_new_game()
 	_rebuild_world_generator_if_available()
 
@@ -169,6 +170,7 @@ func start_world_with_seed(new_world_seed: int, surface_mode: String = Campaign.
 	current_planet_index = 0
 	_prepare_campaign(surface_mode)
 	initialize_world_seed(fixed_world_seed, true)
+	campaign.ensure_space_catalog(system_seed, active_body_id)
 	_reset_campaign_for_new_game()
 	_rebuild_world_generator_if_available()
 
@@ -324,6 +326,7 @@ func import_state(data: Dictionary, rebuild_generator: bool = true) -> bool:
 	current_phase = imported_phase
 	_system_seed_initialized = true
 	_world_seed_initialized = true
+	campaign.ensure_space_catalog(imported_system_seed, active_body_id)
 	if rebuild_generator:
 		_rebuild_world_generator_if_available()
 	world_seed_changed.emit(world_seed)

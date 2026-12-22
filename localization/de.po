@@ -1675,7 +1675,7 @@ msgid "PATH_SPACE_CONTROL"
 msgstr "Geplant · Erkunde fremde Welten selbst."
 
 msgid "PATH_SPACE_DETAIL"
-msgstr "Später baust du einen Raumhafen, versorgst ein Schiff und startest zu deiner ersten Expedition. Der Aufbruch ist noch gesperrt."
+msgstr "Ein erster Expeditionsflug verbindet deine Kreatur schon jetzt mit generierten Welten. Raumhafen, Schiffsausbau und Weltraumepoche folgen später."
 
 msgid "PATH_HOME_MEMBERS"
 msgstr "{count} eigene Gefährten und ein Heimatplatz sind gespeichert."
@@ -11668,7 +11668,7 @@ msgid "FLIGHT_RISE"
 msgstr "Leertaste   Steigen     Strg halten   Landen     X   Bremsen     L   Landehilfe     C   Rückblick"
 
 msgid "FLIGHT_NAV"
-msgstr "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach Haven"
+msgstr "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach %s"
 
 msgid "FLIGHT_PAD"
 msgstr "Am Boden"
@@ -12011,3 +12011,45 @@ msgstr "Alle %d Fundorte dieser Runde erfasst"
 
 msgid "ECHO_METERS"
 msgstr "%d m"
+
+msgid "AW_UNIVERSE_SEED"
+msgstr "Universums-Seed · optional"
+
+msgid "AW_UNIVERSE_RANDOM"
+msgstr "Leer lassen für ein neues Universum"
+
+msgid "AW_UNIVERSE_HELP"
+msgstr "Der Seed bestimmt Sonnensysteme und Planeten. Er bleibt in diesem Spielstand erhalten."
+
+msgid "AW_UNIVERSE_ERROR"
+msgstr "Bitte einen Universums-Seed von 1 bis 2147483647 eingeben oder das Feld leer lassen."
+
+msgid "SPACE_CAMPAIGN_ENTRY"
+msgstr "Expeditionsflug beginnen"
+
+msgid "SPACE_CAMPAIGN_ENTRY_HELP"
+msgstr "Deine Kreatur, Heimat und Entdeckungen reisen mit. Dieser Flug ändert die aktuelle Epoche nicht."
+
+msgid "SPACE_CAMPAIGN_HOME"
+msgstr "Heimatwelt"
+
+msgid "SPACE_CAMPAIGN_HOME_SYSTEM"
+msgstr "Heimatsystem"
+
+msgid "SPACE_CAMPAIGN_PREPARE"
+msgstr "Dein Expeditionsflug wird vorbereitet …"
+
+msgid "SPACE_CAMPAIGN_RETURNING"
+msgstr "Deine Kreatur kehrt zur Heimatwelt zurück …"
+
+msgid "SPACE_CAMPAIGN_LANDING"
+msgstr "Landung und Kugelkampagne werden verbunden …"
+
+msgid "SPACE_CAMPAIGN_ROUTE_BUSY"
+msgstr "Bitte warte, bis Dorf und Wege für die Abreise bereit sind."
+
+msgid "SPACE_CAMPAIGN_START_FAILED"
+msgstr "Der Expeditionsflug konnte nicht geöffnet werden. Dein Ausgangsort bleibt erhalten."
+
+msgid "SPACE_CAMPAIGN_UNMAPPED"
+msgstr "Dieser ältere Reiseort ist noch nicht dem Raumkatalog zugeordnet. Kehre zur Heimat zurück und starte den Expeditionsflug dort."

@@ -117,7 +117,7 @@ func _choose(index: int) -> void:
 	_resume.text=tr("LAND_PAUSE") if ground else tr("FLIGHT_BACK")
 	_tips[0].text=tr("LAND_WALK_HELP") if ground else tr("FLIGHT_MOVE")
 	_tips[1].text=tr("LAND_USE") if ground else tr("FLIGHT_RISE")
-	_tips[2].text=tr("FLIGHT_NAV")
+	_tips[2].text=tr("FLIGHT_NAV") % m.home_label()
 	_tips[2].visible=not ground
 	for i in _systems.size():
 		var s: Dictionary = m.systems[i]

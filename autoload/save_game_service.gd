@@ -19,6 +19,7 @@ const Atomic = preload("res://core/persistence/atomic_json.gd")
 const Designs = preload("res://core/persistence/design_store.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 const Campaign = preload("res://core/campaign/campaign_state.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 const GameEvent = preload("res://core/campaign/game_event.gd")
 const Modern = preload("res://world/tribe/modern_phase_handoff.gd")
 const PhaseHandoff = preload("res://core/campaign/phase_handoff.gd")
@@ -816,6 +817,9 @@ static func _validate_save(data: Dictionary) -> String:
 		return "Invalid campaign identity or version."
 	var identity_problem: String = Registry.validate(campaign)
 	if not identity_problem.is_empty(): return identity_problem
+	if campaign.has(SpaceCatalog.FIELD):
+		var catalog_problem: String = SpaceCatalog.validate(campaign[SpaceCatalog.FIELD])
+		if not catalog_problem.is_empty(): return catalog_problem
 	if campaign.schema == Campaign.SCHEMA and schema < Registry.BODY_ID_SAVE_SCHEMA: return "Body-ID index requires save 9."
 	if schema >= Registry.BODY_ID_SAVE_SCHEMA and (campaign.schema != Campaign.SCHEMA or state.get("schema") != GameModel.STATE_SCHEMA or not state.get("system_id") is String or not state.get("body_id") is String): return "Save 9 requires an explicit body and system identity."
 	if campaign.has("surface_migration") and not campaign.surface_migration is Dictionary: return "Invalid migration section."
@@ -1328,6 +1332,7 @@ static func _has_unsupported_contract(data: Dictionary) -> bool:
 	var campaign: Variant = imported_state.get("campaign", {})
 	if not campaign is Dictionary:
 		return false
+	if campaign.has(SpaceCatalog.FIELD) and SpaceCatalog.has_unsupported_contract(campaign.get(SpaceCatalog.FIELD, {})): return true
 	if Modern.unsupported(campaign): return true
 	if float(campaign.get("schema", 0)) > Campaign.SCHEMA:
 		return true
@@ -1345,6 +1350,7 @@ static func _has_unsupported_contract(data: Dictionary) -> bool:
 	if bodies is Dictionary:
 		for body in bodies.values():
 			if body is Dictionary and (Surface.unsupported(body) or Participants.unsupported_body(body)): return true
+			if body is Dictionary and body.has(SpaceCatalog.ADDRESS_FIELD) and SpaceCatalog.has_unsupported_address(body.get(SpaceCatalog.ADDRESS_FIELD, {})): return true
 			if body is Dictionary and body.has("generator_version") and body["generator_version"] != Campaign.GENERATOR_VERSION:
 				return true
 	return false

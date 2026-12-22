@@ -46,7 +46,7 @@ func _run() -> void:
 	tree.current_scene.find_child("WorldSeed", true, false).text = "invalid"
 	_click(tree.current_scene.find_child("Begin", true, false))
 	await _frames(2)
-	_expect(not flow.loading and tree.current_scene._status.text.contains("Welt-Seed"), "Invalid seed started or produced no feedback.")
+	_expect(not flow.loading and tree.current_scene._status.text.contains("Universums-Seed"), "Invalid seed started or produced no feedback.")
 	var seed_input: LineEdit = tree.current_scene.find_child("WorldSeed", true, false)
 	seed_input.select_all()
 	for character in "15838":

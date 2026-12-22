@@ -14,7 +14,7 @@ func _phase_route(phase: String) -> void:
 	var ui: CanvasLayer = get_tree().current_scene.find_child("PlayerProgression", true, false)
 	_expect(ui != null, "Combined campaign lacks the development book")
 	if ui == null: return
-	for dimensions: Vector2i in [Vector2i(800, 600), Vector2i(1280, 720)]:
+	for dimensions: Vector2i in [Vector2i(800, 600), Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		for language: String in ["de", "en"]:
 			get_node("/root/LocaleManager").save_preference(language)
 			settings.display_mode = 0
@@ -116,6 +116,13 @@ func _book_route(ui: CanvasLayer, phase: String, language: String, dimensions: V
 		_expect(button.get_theme_font_size("font_size") * pixel_scale >= 13.0, "Chapter text falls below 13 physical pixels")
 		if chapter in ["medieval", "modern"]:
 			_expect(ui._development._epochs[2 if chapter == "medieval" else 3].action.disabled, "Future chapter enabled a transition")
+		if chapter == "space":
+			var launch: Button = ui._development._space_flight
+			launch.grab_focus()
+			await _frames(3)
+			_expect(launch.visible and not launch.disabled and launch.has_focus(), "Campaign flight action is not reachable")
+			_expect(detail.get_global_rect().encloses(launch.get_global_rect()), "Campaign flight action is clipped")
+			_expect(launch.icon != null and not launch.text.is_empty() and not launch.text.contains("SPACE_"), "Campaign flight action lacks the shared symbol or translation")
 		var filename := "%s-%s-%dx%d-book-%s" % [phase, language, dimensions.x, dimensions.y, chapter]
 		await _picture(filename, dimensions)
 		cases.append({"phase": phase, "language": language, "size": [dimensions.x, dimensions.y], "ui_scale": settings.ui_scale, "chapter": chapter, "viewport": str(viewport_size), "minimum_text_pixels": minimum_pixels})
