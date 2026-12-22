@@ -91,8 +91,13 @@ class BookProbe:
 							_expect(nav_visible, "Compulsory navigation scroll: " + str(record))
 							_expect(record.title_visible_at_top, "Selected chapter starts below viewport: " + str(record))
 							_expect(clipped_navigation.is_empty(), "Chapter status ellipsized: " + str(record))
-							if chapter in ["medieval", "modern", "space"]:
+							if chapter in ["medieval", "modern"]:
 								_expect(button.text.contains(ui.Text.text("SKILLS_LOCKED")), "Future navigation lacks an explicit lock state")
+							if chapter == "space":
+								_expect(ui._development._space_flight != null and not ui._development._space_flight.disabled,
+									"Campaign flight action is not reachable")
+								_expect(ui._development._space_flight.text == ui.Text.text("SPACE_CAMPAIGN_ENTRY"),
+									"Campaign flight action is not localized")
 							if chapter == "tribe" and not get_node("/root/ProgressionService").get_development_path().transition.available:
 								_expect(ui._development._stage_labels[chapter].status.text == ui.Text.text("SKILLS_LOCKED"), "Blocked tribe shown as playable")
 							if chapter == "tribe" and dimensions.x >= 1280:

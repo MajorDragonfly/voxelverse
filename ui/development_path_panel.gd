@@ -359,6 +359,11 @@ func _layout() -> void:
 	if _goals_toggle != null:
 		_set_font_size(_goals_toggle, maxi(roundi(13 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
 		_set_minimum_height(_goals_toggle, maxf(38 * scale, 30.0 / pixel_scale))
+	if _space_flight != null:
+		_set_font_size(_space_flight, maxi(roundi(23 * scale), ceili(MIN_CHAPTER_PIXELS / pixel_scale)))
+		# Keep the scaled minimum on whole layout pixels. Fractional heights can
+		# extend the button a subpixel beyond its VBox panel after canvas scaling.
+		_set_minimum_height(_space_flight, floorf(maxf(56 * scale, 44.0 / pixel_scale)))
 	_scale_labels(self, scale, ceili(MIN_TEXT_PIXELS / pixel_scale))
 
 
