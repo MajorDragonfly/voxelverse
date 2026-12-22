@@ -37,6 +37,7 @@ var _slot := 0
 var _course := -1
 var to_land := Vector3.ZERO
 var walk := Walker.new()
+var research := preload("res://space/testflight/expedition.gd").new()
 var helm := Manual.new()
 var axis := Basis.IDENTITY
 var pin := Vector3.UP
@@ -84,6 +85,7 @@ func _register(id: String, title: String, solar: RefCounted, ids: Array) -> void
 			"radius":r, "center":center, "climate":2 if i == 2 else posmod(i + n * 3, 6),
 			"rings":i == 3 or (i == 1 and n == 0),"site":Vector3.UP,"nose":Vector3.FORWARD}
 		entry.field = Landform.new(entry)
+		research.total+=entry.field.sites.size()
 		list.append(entry)
 	systems.append({"id":id, "title":title, "binary":solar.binary, "worlds":list})
 
@@ -144,12 +146,22 @@ func survey() -> bool:
 	pin = worlds[local].site
 	if _origin_mode=="pilot" and pos.distance_to(approach(local))>2:
 		pin = (pos-worlds[local].center).normalized()
+	var goal := research.tracked(worlds[local])
+	if not goal.is_empty(): pin=goal.landing
 	return true
+
+# Only the optional chart moves a pin off a physical landmark.
+# The manual pilot can hover over it and steer to either side.
+func chart_landing(d: Vector3) -> Vector3:
+	var w := worlds[local]
+	var item := research.nearest(w,d)
+	if d.distance_to(item.up)*w.radius < research.WINGS: return item.landing
+	return d
 
 func confirm() -> bool:
 	if mode!="survey": return false
 	mode = _origin_mode
-	return land(pin)
+	return land(chart_landing(pin))
 
 func land(selected := Vector3.ZERO) -> bool:
 	if mode not in ["pad","pilot","course"] or not near_port(): return false

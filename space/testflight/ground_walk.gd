@@ -80,7 +80,7 @@ func move(dt: float, stick: Vector2, axis: float, fast: bool, mouse: Vector2, ho
 	elapsed += dt
 	var rotation := clampf(mouse.x,-0.65,0.65)
 	frame = frame.rotated(up,-rotation).orthonormalized()
-	pitch = clampf(pitch - mouse.y + stick.y*dt*1.25,-1.03,0.37)
+	pitch = clampf(pitch - mouse.y + stick.y*dt*1.25,-1.03,0.94)
 	var input := Vector2(stick.x,axis).limit_length()
 	var wish := frame.x*input.x-frame.z*input.y
 	var pace := (8.4 if fast else 4.1) * (0.53 if wet else 1.0)

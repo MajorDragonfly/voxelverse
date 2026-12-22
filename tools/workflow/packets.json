@@ -2,6 +2,50 @@
   "schema": 1,
   "packets": [
     {
+      "id": "SPACE-SIGNALS",
+      "title": "Leuchtspuren im Testflug",
+      "goal": "Im Tiefflug oder zu Fuß feste Fundorte erkunden und die Beobachtungen auf allen 16 Welten der laufenden Testrunde im Feldbuch sammeln.",
+      "write_groups": [
+        "space",
+        "frontend",
+        "localization",
+        "acceptance"
+      ],
+      "files": [
+        "localization/catalog.json",
+        "localization/de.po",
+        "localization/en.po",
+        "space/testflight/expedition.gd",
+        "space/testflight/field_book.gd",
+        "space/testflight/field_suit.gd",
+        "space/testflight/flight_hud.gd",
+        "space/testflight/flight_model.gd",
+        "space/testflight/flight_view.gd",
+        "space/testflight/ground_walk.gd",
+        "space/testflight/habitat.gd",
+        "space/testflight/horizon_props.gd",
+        "space/testflight/landform.gd",
+        "space/testflight/landing_clearance.gd",
+        "space/testflight/signal_site.gd",
+        "space/testflight/test_flight.gd",
+        "tests/signals_test.gd",
+        "tools/validation/contracts.json"
+      ],
+      "read": [
+        "docs/MODULE_CONTRACTS.md",
+        "art/UI_DESIGN_CODE.md",
+        "art/STYLE_GUIDE.md",
+        "world/space/planet_surface.gd",
+        "world/space/cube_sphere.gd"
+      ],
+      "contracts": [
+        "campaign",
+        "frontend_locale"
+      ],
+      "acceptance": "Körperfeste Fundorte und freie Anflugbereiche auf allen Welten prüfen. Zu Fuß und im Wasser untersuchen, Messung unterbrechen und Einträge nur einmal vergeben. Auf der Flugkarte und im Feldbuch pausieren, fremde Seiten lesen und auf der aktuellen Welt eine Peilung wählen. Manuell fliegen, optional neben dem Signal landen, System wechseln und mit erhaltenem Feldbuch zurückkehren. Bei einem neuen Testflug leer starten.",
+      "limits": "Drei feste Fundorte pro Welt und sechs animierte Formen. Die Peilung steuert das Schiff nicht. Das Feldbuch gilt für die aktuelle Testrunde und verändert keine Kampagne."
+    },
+    {
       "id": "SPACE-ATMOSPHERE",
       "title": "Manueller Atmosphärenflug",
       "goal": "Vom Orbit direkt über die Landschaft fliegen und das Standardschiff von Hand aufsetzen. Die optionale Landehilfe bleibt erreichbar.",

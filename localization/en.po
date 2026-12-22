@@ -11906,3 +11906,108 @@ msgstr "Vertical %+.1f m/s   ·   Speed %.1f m/s"
 
 msgid "AIR_THRUST"
 msgstr "W / S   Adjust"
+
+msgid "ECHO_BOOK"
+msgstr "Field journal"
+
+msgid "ECHO_LOG"
+msgstr "B   Journal"
+
+msgid "ECHO_CLOSE"
+msgstr "B   Back"
+
+msgid "ECHO_SCOPE"
+msgstr "This flight   ·   %d/%d"
+
+msgid "ECHO_GUIDE"
+msgstr "Select a site, then fly there or press L for the landing chart."
+
+msgid "ECHO_AWAY"
+msgstr "Open the star chart with M. Track sites once you arrive."
+
+msgid "ECHO_SIGNAL"
+msgstr "Signal %d"
+
+msgid "ECHO_LOCATION"
+msgstr "%s   ·   %s"
+
+msgid "ECHO_SCAN"
+msgstr "Hold R   Examine"
+
+msgid "ECHO_PING"
+msgstr "R   Locate"
+
+msgid "ECHO_OFF"
+msgstr "R   Stop tracking"
+
+msgid "ECHO_LOGGED"
+msgstr "%s   ·   %d/3 on %s"
+
+msgid "ECHO_AIM"
+msgstr "Track"
+
+msgid "ECHO_AIMED"
+msgstr "Untrack"
+
+msgid "ECHO_VISIT"
+msgstr "Local only"
+
+msgid "ECHO_SAFE"
+msgstr "L or Enter   Land by signal"
+
+msgid "ECHO_LAND"
+msgstr "L   Approach site"
+
+msgid "ECHO_LANDED"
+msgstr "By the outpost"
+
+msgid "ECHO_LOW"
+msgstr "Visible on a low pass"
+
+msgid "ECHO_FAR"
+msgstr "Southern hemisphere"
+
+msgid "ECHO_BLOOM"
+msgstr "Sun chalice"
+
+msgid "ECHO_BLOOM_NOTE"
+msgstr "The flower opens in time with the scanner pulses."
+
+msgid "ECHO_VENT"
+msgstr "Ember vents"
+
+msgid "ECHO_VENT_NOTE"
+msgstr "Glowing gas surges up through the chimney."
+
+msgid "ECHO_HARP"
+msgstr "Lunar harp"
+
+msgid "ECHO_HARP_NOTE"
+msgstr "Shards orbit freely inside the fractured stone ring."
+
+msgid "ECHO_FROST"
+msgstr "Frost fan"
+
+msgid "ECHO_FROST_NOTE"
+msgstr "Ice crystals hover in a halo above the spires."
+
+msgid "ECHO_SAIL"
+msgstr "Wind sails"
+
+msgid "ECHO_SAIL_NOTE"
+msgstr "The rose sails turn around a common core."
+
+msgid "ECHO_TIDE"
+msgstr "Tide crown"
+
+msgid "ECHO_TIDE_NOTE"
+msgstr "A small shoal circles the glowing coral."
+
+msgid "ECHO_DONE"
+msgstr "%s   ·   All three sites on %s logged"
+
+msgid "ECHO_ALL"
+msgstr "All %d sites logged on this flight"
+
+msgid "ECHO_METERS"
+msgstr "%d m"

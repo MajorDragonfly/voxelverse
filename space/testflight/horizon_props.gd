@@ -74,6 +74,7 @@ func _fill(tile: Vector2i, r: float) -> void:
 			if chance>0.53: continue
 			var d:=Cube.vector(Cube.direction(_face,(x+_rng.randf_range(-.4,.4))*Layout.STEP/r,
 				(y+_rng.randf_range(-.4,.4))*Layout.STEP/r))
+			if field.reserved(d): continue
 			var v: float=field.value(d)
 			var kind:=Layout.large_kind(field.dry,climate,v,chance,30.0)
 			if kind<0 or kind>3: continue

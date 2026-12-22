@@ -16,6 +16,9 @@ var arms: Array[Node3D] = []
 var elbows: Array[Node3D] = []
 var _pace := 0.0
 var _swim := 0.0
+var _tool := 0.0
+var _rays := Node3D.new()
+var _emitter: Node3D
 
 func _pivot(parent: Node3D, at: Vector3) -> Node3D:
 	var joint := Node3D.new()
@@ -48,6 +51,30 @@ func _ready() -> void:
 		_limbs(side)
 	b.bake(torso)
 	led.bake(torso,true)
+	_emitter=_pivot(elbows[1],Vector3(0.07,-0.27,0.14))
+	var device := Batch.new()
+	device.block(Vector3.ZERO,Vector3(.126,.255,.128),INK)
+	device.block(Vector3(0,0,.065),Vector3(.092,.183,.034),ORANGE)
+	device.bake(_emitter)
+	var lens := Batch.new()
+	lens.block(Vector3(0,-.132,0),Vector3(.102,.022,.097),Hull.LIGHT)
+	lens.bake(_emitter,true)
+	add_child(_rays)
+	_rays.hide()
+	var beams := Batch.new()
+	for i in 28:
+		var s := .012 if i%4 else .033
+		beams.block(Vector3(0,0,-(i+.5)/28.0),Vector3(s,s,.026),Color("8efff6"))
+	beams.bake(_rays,true)
+
+func trace(hit: Vector3, progress: float) -> void:
+	if progress<.09: return
+	var origin := _emitter.to_global(Vector3(0,-.139,0))
+	var ray := hit-origin
+	if ray.length()<.1: return
+	var b := Basis.looking_at(ray.normalized(),global_basis.y)
+	_rays.global_transform=Transform3D(Basis(b.x,b.y,b.z*ray.length()),origin)
+	_rays.show()
 
 func _helmet() -> void:
 	torso.add_child(helmet)
@@ -107,7 +134,9 @@ func _limbs(s: int) -> void:
 	b.block(Vector3(0,-0.103,-0.041),Vector3(0.266,0.068,0.399),INK)
 	b.bake(boot)
 
-func pose(w: RefCounted, dt: float) -> void:
+func pose(w: RefCounted, dt: float, scan := 0.0) -> void:
+	_rays.hide()
+	_tool=move_toward(_tool,1.0 if scan>0 else 0.0,dt*5.7)
 	_pace = lerpf(_pace,clampf(w.speed.length()/5.7,0,1),1.0-exp(-dt*12.0))
 	_swim = move_toward(_swim,1.0 if w.wet else 0.0,dt*4.2)
 	var airborne: float = smoothstep(0.01,0.27,w.lift)
@@ -129,5 +158,10 @@ func pose(w: RefCounted, dt: float) -> void:
 		boots[i].rotation.x=knee-upper
 		arms[i].rotation=Vector3(-0.21-s*cycle*sway*0.60,0,s*(0.115+0.44*airborne+_swim*(0.84+0.51*sin(phase))))
 		elbows[i].rotation.x=0.29+0.47*sway
+	if _tool>0:
+		torso.rotation.y-=0.18*_tool
+		helmet.rotation.x+=_tool*scan*.22
+		arms[1].rotation=arms[1].rotation.lerp(Vector3(1.05+scan*.47,-.25,.27),_tool)
+		elbows[1].rotation.x=lerpf(elbows[1].rotation.x,.65,_tool)
 	basis = w.frame*Basis(Vector3.UP,w.turn)*Basis(Vector3.RIGHT,-_swim*(0.28+0.47*_pace))
 	position = w.foot-w.up*_swim*(0.98-0.18*_pace+0.046*sin(w.elapsed*3.1))
