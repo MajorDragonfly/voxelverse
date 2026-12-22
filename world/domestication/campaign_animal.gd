@@ -19,6 +19,10 @@ var ecological_role: String
 var maximum_health: float
 var current_health: float
 var is_dead: bool = false
+## Wildlife can sense dead neighbors. A domestic death stays in its own
+## registry and has no harvestable wild carcass or second food reward.
+var carcass_food_remaining: float:
+	get: return 0.0
 var status: String = ""
 var steer_distance: float = 1.1
 var _visual_root: Node3D
@@ -97,6 +101,9 @@ func _physics_process(delta: float) -> void:
 	var record: Dictionary = runtime.controller.record(object_id)
 	if record.is_empty(): return
 	apply_record(record)
+	if runtime.tribe.get("riding") != null and runtime.tribe.riding.owns(object_id):
+		_expression_context = runtime.tribe.riding.expression(self)
+		return
 	if is_instance_valid(runtime.tribe.field_plow) and runtime.tribe.field_plow.owns_animal(object_id):
 		return
 	if is_dead:
@@ -202,6 +209,12 @@ func plow_rear_direction() -> Vector3:
 	return _preview.global_basis.z.slide(up_direction).normalized()
 
 func plow_drive(target: Vector3, delta: float, speed: float, facing: Vector3, direct_cut: bool = false) -> bool:
+	return _drive(target, delta, speed, facing, direct_cut, false)
+
+func ride_drive(target: Vector3, delta: float, speed: float, facing: Vector3) -> bool:
+	return _drive(target, delta, speed, facing, true, true)
+
+func _drive(target: Vector3, delta: float, speed: float, facing: Vector3, direct_cut: bool, riding: bool) -> bool:
 	if is_dead or not runtime.is_active() or not runtime.animal_is_near(object_id): return false
 	Space.orient(self)
 	if Steering.ground(self, global_position).is_empty():
@@ -234,6 +247,10 @@ func plow_drive(target: Vector3, delta: float, speed: float, facing: Vector3, di
 	_preview.set_motion("walk" if not direction.is_zero_approx() else "idle")
 	_preview.set_locomotion_speed(velocity.slide(up_direction).length(), maxf(speed, 0.01))
 	status = "Weg blockiert" if not arrived and direction.is_zero_approx() else "Pflügt"
-	runtime.controller.record_position(object_id, Space.encode(self, global_position))
+	if riding:
+		status = preload("res://core/localization/ui_text.gd").text("RIDE_ORDER")
+		runtime.controller.ride_position(object_id, Space.encode(self, global_position))
+	else:
+		runtime.controller.record_position(object_id, Space.encode(self, global_position))
 	runtime.sources[object_id]["heading"] = _visual_root.rotation.y
 	return arrived

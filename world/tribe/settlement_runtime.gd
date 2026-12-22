@@ -16,6 +16,7 @@ func _ready() -> void:
 	controller.panel.add_settlements(self)
 
 func founding_reason() -> String:
+	if controller.is_active() and controller.village().has("saddle_trip"): return Text.text("RIDE_BUSY")
 	if busy or not controller.is_active(): return Text.text("SETTLEMENT_NOT_READY")
 	if controller.body().get("surface_mode") != Collection.Home.Cube.MODE: return Text.text("SETTLEMENT_SPHERE_REQUIRED")
 	if Collection.ids(controller.body()).size() >= Collection.MAX_SETTLEMENTS: return Text.text("SETTLEMENT_LIMIT")
@@ -79,6 +80,7 @@ func select(id: String) -> bool:
 	var body: Dictionary = controller.body()
 	if not body.has("settlements") or id not in Collection.ids(body): return false
 	if id == Collection.selected_id(body): return true
+	if controller.village().has("saddle_trip"): return _message(Text.text("RIDE_BUSY"))
 	busy = true
 	get_tree().paused = true
 	if not await controller.finish_navigation_for_departure(): return _end(Text.text("SETTLEMENT_ROUTES_PENDING"))

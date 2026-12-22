@@ -84,10 +84,37 @@ func order_at(point: Vector2) -> String:
 		if _hotspots[kind].has_point(point): return kind
 	return ""
 
+func _ride_preview() -> void:
+	var preview: Dictionary = controller.riding.aim_preview
+	var bounds := get_viewport_rect().size / _scale
+	_tag(Vector2(bounds.x*0.5,bounds.y-43.0),Text.text("RIDE_AIM"),"",Layout.MINT)
+	if preview.is_empty(): return
+	var path: PackedVector3Array = preview.path
+	var at := _at(preview.goal)
+	var tint: Color = Color("ff946c") if path.is_empty() else Layout.MINT
+	var caption := Text.text("RIDE_INVALID")
+	if path.size():
+		var length := 0.0
+		var point: Vector3 = preview.start
+		for next: Vector3 in path:
+			length += point.distance_to(next)
+			draw_line(_at(point),_at(next),INK,6.0,true)
+			draw_line(_at(point),_at(next),tint,2.0,true)
+			draw_rect(Rect2(_at(point)-Vector2.ONE*3.0,Vector2.ONE*6.0),tint)
+			point = next
+		caption = Text.format_text("RIDE_TARGET",{"meters":ceili(length)})
+	draw_arc(at,14,0,TAU,8,INK,7.0,true)
+	draw_arc(at,14,0,TAU,8,tint,3.0,true)
+	_tag(at-Vector2(0,39),caption,"",tint)
+
 func _draw() -> void:
 	_hotspots.clear()
 	if not is_instance_valid(_camera) or not controller._active or not is_instance_valid(controller._visuals): return
 	Layout.marker_obstacles(self, _used)
+	if controller.riding.lens.active: return
+	if controller.placement == "ride":
+		_ride_preview()
+		return
 	if feedback_time > 0.0:
 		for id in route_ids: _route(id)
 	var receipt_y := 0.0

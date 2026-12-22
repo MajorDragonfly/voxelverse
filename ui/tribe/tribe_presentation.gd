@@ -3,6 +3,7 @@ extends RefCounted
 ## domain owners publish structured codes; unknown diagnostics remain literal.
 const Text = preload("res://core/localization/ui_text.gd")
 const ORDERS := {
+	"ride":"RIDE_ORDER",
 	"local_footpath": "PATH_BUILD_NEXT",
 	"field_plow": "PLOW_TITLE",
 	"flint": "TRIBE_ORDER_FLINT",
@@ -64,6 +65,7 @@ const RESOURCES := {
 	"eggs": "TRIBE_RESOURCE_EGGS"
 }
 const ACTIVITIES := {
+	"ride":"RIDE_ORDER",
 	"local_footpath": "PATH_ACTIVITY",
 	"field_plow": "PLOW_BUILD",
 	"wait": "TRIBE_ACTIVITY_WAIT",

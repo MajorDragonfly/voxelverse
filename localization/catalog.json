@@ -19121,6 +19121,211 @@
       "key": "WILD_STRETCH",
       "de": "Streckt sich vor dem Aufbruch",
       "en": "Stretches before setting off"
+    },
+    {
+      "key": "RIDE_CLOSE",
+      "de": "Mitreiten",
+      "en": "Ride along"
+    },
+    {
+      "key": "RIDE_NEAR",
+      "de": "Wähle ein Ziel und begleite den Ritt mit der Nahkamera.",
+      "en": "Choose a destination and watch the ride up close."
+    },
+    {
+      "key": "RIDE_ORDER",
+      "de": "Reiten",
+      "en": "Ride"
+    },
+    {
+      "key": "RIDE_AIM",
+      "de": "Reitziel wählen · bis 18 m vom Lager · Esc zurück",
+      "en": "Choose a destination · within 18 m of camp · Esc to cancel"
+    },
+    {
+      "key": "RIDE_NO_SPACE",
+      "de": "Neben dem Tier fehlt ein freier Platz.",
+      "en": "Leave a clear space beside the animal."
+    },
+    {
+      "key": "RIDE_SAVE",
+      "de": "Speichern fehlgeschlagen. Der vorige Auftrag bleibt bestehen.",
+      "en": "Save failed. The previous order is still active."
+    },
+    {
+      "key": "RIDE_INVALID",
+      "de": "Wähle freien, trockenen Boden in Reichweite.",
+      "en": "Choose reachable dry ground."
+    },
+    {
+      "key": "RIDE_BUSY",
+      "de": "Beende zuerst den laufenden Ritt.",
+      "en": "Finish the active ride first."
+    },
+    {
+      "key": "RIDE_REST",
+      "de": "Dein Tier braucht Ruhe und mindestens 50 % Gesundheit.",
+      "en": "Your animal needs calm and at least 50% health."
+    },
+    {
+      "key": "RIDE_NEEDS",
+      "de": "Versorge den Bewohner mit Nahrung und Wasser.",
+      "en": "Give the resident food and water."
+    },
+    {
+      "key": "RIDE_RESIDENT",
+      "de": "Wähle einen einzelnen freien Bewohner aus.",
+      "en": "Select one idle resident."
+    },
+    {
+      "key": "RIDE_MOUNT",
+      "de": "Zum Reiten brauchst du ein eigenes Tier mit freiem Rücken.",
+      "en": "Choose an owned riding animal with a free back."
+    },
+    {
+      "key": "RIDE_RESERVED",
+      "de": "Löse zuerst die Bindung an Arbeit, Gehege oder Betreuer.",
+      "en": "Release the current work, pen or handler assignment."
+    },
+    {
+      "key": "RIDE_APPROACH",
+      "de": "Geht zum Tier",
+      "en": "Approaching the animal"
+    },
+    {
+      "key": "RIDE_MOUNTING",
+      "de": "Steigt auf",
+      "en": "Mounting"
+    },
+    {
+      "key": "RIDE_TRAVEL",
+      "de": "Unterwegs",
+      "en": "Riding"
+    },
+    {
+      "key": "RIDE_DOWN",
+      "de": "Steigt ab",
+      "en": "Dismounting"
+    },
+    {
+      "key": "RIDE_DONE",
+      "de": "Ziel erreicht. Der Bewohner ist abgestiegen.",
+      "en": "Arrived. The resident has dismounted."
+    },
+    {
+      "key": "RIDE_CANCELLED",
+      "de": "Zielwahl abgebrochen.",
+      "en": "Destination selection cancelled."
+    },
+    {
+      "key": "RIDE_STOPPED",
+      "de": "Ritt abgebrochen",
+      "en": "Ride cancelled"
+    },
+    {
+      "key": "RIDE_STOP",
+      "de": "Absteigen",
+      "en": "Dismount"
+    },
+    {
+      "key": "RIDE_FOLLOW",
+      "de": "Nahkamera",
+      "en": "Follow camera"
+    },
+    {
+      "key": "RIDE_FREE",
+      "de": "Kamera lösen",
+      "en": "Free camera"
+    },
+    {
+      "key": "RIDE_BLOCK",
+      "de": "Sucht sicheren Boden",
+      "en": "Looking for safe ground"
+    },
+    {
+      "key": "RIDE_TARGET",
+      "de": "Reitziel · {meters} m",
+      "en": "Destination · {meters} m"
+    },
+    {
+      "key": "RIDE_READY",
+      "de": "Wähle „Reiten“ und klicke dann auf den Zielort.",
+      "en": "Select Ride, then click a destination."
+    },
+    {
+      "key": "RIDE_STATE",
+      "de": "{name} · {phase} · noch {meters} m",
+      "en": "{name} · {phase} · {meters} m left"
+    },
+    {
+      "key": "RIDE_APPROACH_PET",
+      "de": "Zum Tier",
+      "en": "Approach"
+    },
+    {
+      "key": "RIDE_OFFER",
+      "de": "Füttern / Zähmen · 1 Nahrung",
+      "en": "Feed / tame · 1 food"
+    },
+    {
+      "key": "RIDE_CANCEL",
+      "de": "Abbrechen",
+      "en": "Cancel"
+    },
+    {
+      "key": "RIDE_HEEL",
+      "de": "Folgen",
+      "en": "Follow"
+    },
+    {
+      "key": "RIDE_WAIT",
+      "de": "Warten",
+      "en": "Wait"
+    },
+    {
+      "key": "RIDE_HOME",
+      "de": "Heimkehr",
+      "en": "Return home"
+    },
+    {
+      "key": "RIDE_ABANDON",
+      "de": "Zähmung aufgeben",
+      "en": "Abandon taming"
+    },
+    {
+      "key": "RIDE_OWNED",
+      "de": "eigenes Tier",
+      "en": "owned animal"
+    },
+    {
+      "key": "RIDE_DEAD",
+      "de": "verstorben",
+      "en": "deceased"
+    },
+    {
+      "key": "RIDE_WILD",
+      "de": "wild / Zähmung",
+      "en": "wild / taming"
+    },
+    {
+      "key": "RIDE_NONE",
+      "de": "Keine Tiere in der geladenen Dorfumgebung.",
+      "en": "No animals nearby."
+    },
+    {
+      "key": "RIDE_HANDLER",
+      "de": "Betreuer · {name}",
+      "en": "Handler · {name}"
+    },
+    {
+      "key": "RIDE_PICK",
+      "de": "Bewohner auswählen",
+      "en": "Select a resident"
+    },
+    {
+      "key": "RIDE_TRUST",
+      "de": "Vertrauen {amount} %",
+      "en": "Trust {amount}%"
     }
   ]
 }

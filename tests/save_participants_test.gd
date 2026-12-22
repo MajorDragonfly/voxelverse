@@ -115,6 +115,9 @@ func _run() -> void:
 	var future_progression: Dictionary = expected.duplicate(true)
 	future_progression.progression.schema = 999
 	_protect(future_progression, expected, "future progression")
+	var future_trip: Dictionary = expected.duplicate(true)
+	BodyRegistry.active(future_trip.game_state).tribe.saddle_trip = {"schema": 2, "future_route": [1, 2]}
+	_protect(future_trip, expected, "future saddle trip")
 	var future_housing: Dictionary = expected.duplicate(true)
 	# A newer nested receipt is authoritative future data, even when an older
 	# otherwise valid campaign backup is available.

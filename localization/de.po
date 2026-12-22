@@ -11471,3 +11471,126 @@ msgstr "Zuckt vor den Spritzern zurück"
 
 msgid "WILD_STRETCH"
 msgstr "Streckt sich vor dem Aufbruch"
+
+msgid "RIDE_CLOSE"
+msgstr "Mitreiten"
+
+msgid "RIDE_NEAR"
+msgstr "Wähle ein Ziel und begleite den Ritt mit der Nahkamera."
+
+msgid "RIDE_ORDER"
+msgstr "Reiten"
+
+msgid "RIDE_AIM"
+msgstr "Reitziel wählen · bis 18 m vom Lager · Esc zurück"
+
+msgid "RIDE_NO_SPACE"
+msgstr "Neben dem Tier fehlt ein freier Platz."
+
+msgid "RIDE_SAVE"
+msgstr "Speichern fehlgeschlagen. Der vorige Auftrag bleibt bestehen."
+
+msgid "RIDE_INVALID"
+msgstr "Wähle freien, trockenen Boden in Reichweite."
+
+msgid "RIDE_BUSY"
+msgstr "Beende zuerst den laufenden Ritt."
+
+msgid "RIDE_REST"
+msgstr "Dein Tier braucht Ruhe und mindestens 50 % Gesundheit."
+
+msgid "RIDE_NEEDS"
+msgstr "Versorge den Bewohner mit Nahrung und Wasser."
+
+msgid "RIDE_RESIDENT"
+msgstr "Wähle einen einzelnen freien Bewohner aus."
+
+msgid "RIDE_MOUNT"
+msgstr "Zum Reiten brauchst du ein eigenes Tier mit freiem Rücken."
+
+msgid "RIDE_RESERVED"
+msgstr "Löse zuerst die Bindung an Arbeit, Gehege oder Betreuer."
+
+msgid "RIDE_APPROACH"
+msgstr "Geht zum Tier"
+
+msgid "RIDE_MOUNTING"
+msgstr "Steigt auf"
+
+msgid "RIDE_TRAVEL"
+msgstr "Unterwegs"
+
+msgid "RIDE_DOWN"
+msgstr "Steigt ab"
+
+msgid "RIDE_DONE"
+msgstr "Ziel erreicht. Der Bewohner ist abgestiegen."
+
+msgid "RIDE_CANCELLED"
+msgstr "Zielwahl abgebrochen."
+
+msgid "RIDE_STOPPED"
+msgstr "Ritt abgebrochen"
+
+msgid "RIDE_STOP"
+msgstr "Absteigen"
+
+msgid "RIDE_FOLLOW"
+msgstr "Nahkamera"
+
+msgid "RIDE_FREE"
+msgstr "Kamera lösen"
+
+msgid "RIDE_BLOCK"
+msgstr "Sucht sicheren Boden"
+
+msgid "RIDE_TARGET"
+msgstr "Reitziel · {meters} m"
+
+msgid "RIDE_READY"
+msgstr "Wähle „Reiten“ und klicke dann auf den Zielort."
+
+msgid "RIDE_STATE"
+msgstr "{name} · {phase} · noch {meters} m"
+
+msgid "RIDE_APPROACH_PET"
+msgstr "Zum Tier"
+
+msgid "RIDE_OFFER"
+msgstr "Füttern / Zähmen · 1 Nahrung"
+
+msgid "RIDE_CANCEL"
+msgstr "Abbrechen"
+
+msgid "RIDE_HEEL"
+msgstr "Folgen"
+
+msgid "RIDE_WAIT"
+msgstr "Warten"
+
+msgid "RIDE_HOME"
+msgstr "Heimkehr"
+
+msgid "RIDE_ABANDON"
+msgstr "Zähmung aufgeben"
+
+msgid "RIDE_OWNED"
+msgstr "eigenes Tier"
+
+msgid "RIDE_DEAD"
+msgstr "verstorben"
+
+msgid "RIDE_WILD"
+msgstr "wild / Zähmung"
+
+msgid "RIDE_NONE"
+msgstr "Keine Tiere in der geladenen Dorfumgebung."
+
+msgid "RIDE_HANDLER"
+msgstr "Betreuer · {name}"
+
+msgid "RIDE_PICK"
+msgstr "Bewohner auswählen"
+
+msgid "RIDE_TRUST"
+msgstr "Vertrauen {amount} %"
