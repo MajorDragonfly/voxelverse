@@ -12,6 +12,7 @@ const MODES := {"align":"LAND_ORBIT","pad":"FLIGHT_PAD", "ascend":"FLIGHT_ASCEND
 	"course":"FLIGHT_COURSE", "descend":"FLIGHT_DESCEND", "jump":"FLIGHT_JUMP"}
 var m: RefCounted
 var camera: Camera3D
+var book := preload("res://space/testflight/field_book.gd").new()
 var chart := CenterContainer.new()
 var _systems: Array[Button] = []
 var _sites: Array[Button] = []
@@ -38,10 +39,13 @@ func setup(model: RefCounted, lens: Camera3D) -> void:
 	chart.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	chart.hide()
 	_build_chart()
+	add_child(book)
+	book.setup(m)
 	get_node("/root/LocaleManager").language_changed.connect(_refresh_locale)
 
 func _refresh_locale(_locale: String) -> void:
 	if chart.visible: _choose(_selection)
+	if book.visible: book.change(0)
 	queue_redraw()
 
 func _button(parent: Node, action: Callable, id: String, key := "") -> Button:
@@ -154,17 +158,18 @@ func _text(at: Vector2, width: float, msg: String, sz: int, tint: Color, align :
 
 func _draw() -> void:
 	if not is_instance_valid(camera) or m == null: return
-	if chart.visible:
+	if chart.visible or book.visible:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(D.INK,0.64))
 		return
 	if m.mode=="survey":
 		_picker()
 		return
+	if m.mode in ["pad","pilot","walk"] and m.near_port(): _bearing()
 	if m.mode=="walk":
 		_walker()
 		return
 	if m.mode == "jump": _jump()
-	elif m.mode=="course" or (m.mode=="pilot" and (m.height(m.local)>170 or not m.near_port())): _marker()
+	elif m.mode=="course" or (m.mode=="pilot" and (not m.near_port() or (m.height(m.local)>170 and not _marked()))): _marker()
 	var body: Dictionary = m.worlds[m.local]
 	var system: Dictionary = m.systems[m.sector]
 	var mode := tr(MODES[m.mode])
@@ -236,7 +241,9 @@ func _approach(body: Dictionary, x: float, width: float, altitude: float) -> voi
 func _footer(_here: String) -> void:
 	var hints: Array[String] = []
 	match m.mode:
-		"pad": hints = [tr("LAND_EXIT"),tr("FLIGHT_START"),tr("LAND_SPOT"),tr("FLIGHT_FLY"),tr("FLIGHT_NEXT")]
+		"pad":
+			hints=[tr("LAND_EXIT"),tr("FLIGHT_START"),tr("LAND_SPOT") if not _marked() else tr("ECHO_LAND"),tr("FLIGHT_FLY"),tr("FLIGHT_NEXT")]
+			_tools(hints)
 		"align": hints = [tr("LAND_ORBIT")]
 		"ascend": hints = [tr("FLIGHT_LIFTING"),tr("FLIGHT_STOP") if m.route_queued() else tr("AIR_PILOT")]
 		"descend": hints = [tr("FLIGHT_GEAR")]
@@ -260,6 +267,7 @@ func _footer(_here: String) -> void:
 				var inward: bool=m.forward().dot((m.pos-m.worlds[m.local].center).normalized())< -0.3
 				hints=[tr("AIR_MANUAL") if inward else tr("AIR_CRUISE"),tr("AIR_APPROACH"),tr("AIR_AUTO")]
 				if m.target!=m.local: hints.append(tr("FLIGHT_FLY"))
+			if m.near_port(): _tools(hints)
 	hints.append(tr("FLIGHT_MAP"))
 	_strip("    /    ".join(hints))
 
@@ -323,7 +331,7 @@ func _picker() -> void:
 	draw_style_box(_bar,Rect2(x,22,322,98))
 	_text(Vector2(x+20,58),282,tr("LAND_PICK"),23,D.ACCENT)
 	_text(Vector2(x+20,94),282,_distance_label(tr("LAND_SCALE") % (w.radius*0.002)),19,D.MUTED)
-	var target: Vector3 = w.center+w.field.point(d)
+	var target: Vector3 = w.center+w.field.point(m.chart_landing(d))
 	var point := camera.unproject_position(target)
 	var dist := maxf(1.0,size.y/830.0)
 	for i in 4:
@@ -337,7 +345,8 @@ func _picker() -> void:
 	draw_circle(point,4.0*dist,D.INK)
 	draw_circle(point,2.4*dist,D.TEXT)
 	var action := tr("LAND_SEA") if w.field.water(d) else tr("LAND_GO")
-	if m._origin_mode=="pad" and w.site.distance_to(d)*w.radius<1.0: action=tr("LAND_KEEP")
+	if d!=m.chart_landing(d) or (_marked() and m.research.tracked(w).landing==d): action=tr("ECHO_SAFE")
+	if m._origin_mode=="pad" and w.site.distance_to(m.chart_landing(d))*w.radius<1.0: action=tr("LAND_KEEP")
 	_strip(tr("LAND_SET"),144.0,D.MUTED)
 	_strip(action+"      /      "+tr("LAND_ESCAPE"),80.0,D.ACCENT)
 
@@ -361,6 +370,7 @@ func _walker() -> void:
 	else: draw_circle(tip,6,D.SOCIAL)
 	if walk.recall>0:
 		draw_arc(tip,24,-PI*0.5,TAU*walk.recall/walk.RETURN_TIME-PI*0.5,48,D.SOCIAL,4.0,true)
+	if m.research.progress>0 or (m.research.echo>0 and not _marked()): return
 	var hints: Array[String] = []
 	if _warn>0 and not walk.can_board(): hints.append(tr("LAND_NEAR"))
 	else:
@@ -368,5 +378,86 @@ func _walker() -> void:
 		hints.append(tr("LAND_SWIM") if walk.wet else tr("LAND_STEPS"))
 		if not walk.wet: hints.append(tr("LAND_RUN"))
 		if not walk.can_board(): hints.append(tr("LAND_RECALL"))
+		_tools(hints)
 	hints.append(tr("FLIGHT_MAP"))
 	_strip("    /    ".join(hints))
+
+func _marked() -> bool:
+	return not m.research.tracked(m.worlds[m.local]).is_empty()
+
+func _tools(hints: Array[String]) -> void:
+	if m.research.in_reach(m).is_empty():
+		hints.append(tr("ECHO_OFF" if _marked() else "ECHO_PING"))
+	elif m.research.progress==0: hints.append(tr("ECHO_SCAN"))
+	hints.append(tr("ECHO_LOG"))
+
+func _bearing() -> void:
+	var w: Dictionary = m.worlds[m.local]
+	var logbook: RefCounted = m.research
+	var up: Vector3 = logbook.location(m)
+	var pending: Dictionary = logbook.in_reach(m)
+	if m.mode=="walk" and logbook.echo>0.0 and not _marked():
+		for site: Dictionary in w.field.sites:
+			if logbook.last!=site.id: continue
+			var title := tr("ECHO_"+site.kind)
+			var found: int = logbook.count(w)
+			var msg := tr("ECHO_LOGGED") % [title,found,w.title]
+			if found==3: msg=tr("ECHO_DONE") % [title,w.title]
+			if logbook.records.size()==logbook.total: msg=tr("ECHO_ALL") % logbook.total
+			_strip(msg+"    /    "+tr("ECHO_LOG"),84,D.SOCIAL)
+			return
+	var item: Dictionary = pending if not pending.is_empty() else logbook.tracked(w)
+	if item.is_empty():
+		if m.mode!="walk" or logbook.muted==w.id: return
+		item=logbook.nearest(w,up,true)
+		if item.is_empty() or logbook.distance(w,up,item)>72: return
+	var d: float = logbook.distance(w,up,item)
+	if not pending.is_empty():
+		var percent := roundi(logbook.progress*100)
+		if percent>0:
+			_strip(tr("ECHO_SCAN")+"    %d %%" % percent,84,D.SOCIAL)
+			var bar := Rect2(size.x*.5-108,size.y-36,216,4)
+			draw_rect(bar,D.INK)
+			bar.size.x*=logbook.progress
+			draw_rect(bar,D.SOCIAL)
+		return
+	# A short tangent along the great circle gives the heading even when
+	# the actual site is hidden beyond the far limb.
+	var p: Vector3 = w.center+item.base+item.up*2.7
+	if d>300:
+		var tangent: Vector3=item.up.slide(up).normalized()
+		var base: Vector3 = w.center+m.walk.foot if m.mode=="walk" else m.pos
+		p=base+tangent*300
+	var local := camera.to_local(p)
+	var mid := size*.5
+	var arrow := Vector2(local.x,-local.y)
+	if local.z>=0: arrow=Vector2(1 if local.x>=0 else -1,0)
+	var screen := camera.unproject_position(p) if local.z< -0.01 else mid+arrow.normalized()*size.x
+	var bounds := Rect2(95,150,size.x-190,size.y-314)
+	var point := screen.clamp(bounds.position,bounds.end)
+	var caption := tr("ECHO_METERS") % ceili(d) if d<1000 else _distance_label("%.2f km" % (d*.001))
+	var ink := D.SOCIAL
+	# Keep the visor and the pilot's landing brackets readable.
+	if absf(point.x-mid.x)<size.x*.097 and point.y>size.y*.396 and point.y<size.y*.81:
+		var side := 1.0 if point.x>=mid.x else -1.0
+		if m.mode=="walk": side=1
+		var offset_x := maxf(size.x*.124,120)
+		var pin := Vector2(mid.x+side*offset_x,point.y)
+		var start := Vector2(mid.x+side*size.x*.054,point.y)
+		draw_line(start,pin,D.INK,4,true)
+		draw_line(start,pin,ink,1.8,true)
+		screen=pin
+		point=pin
+	if point.distance_to(screen)>0.5:
+		var dir := (screen-point).normalized()
+		var arm := dir.orthogonal()
+		for pen in [7,3]:
+			draw_polyline(PackedVector2Array([point+arm*9,point+dir*11,point-arm*9]),D.INK if pen==7 else ink,pen,true)
+	else:
+		draw_circle(point,9,D.INK)
+		draw_arc(point,8,0,TAU,24,ink,3,true)
+		draw_circle(point,2.7,D.TEXT)
+	var offset := 33 if point.y<mid.y else -33
+	var box := Rect2(point+Vector2(-54,offset-18),Vector2(108,36))
+	draw_style_box(_bar,box)
+	_text(box.position+Vector2(7,24),94,caption,17,ink,HORIZONTAL_ALIGNMENT_CENTER)

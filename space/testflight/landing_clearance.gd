@@ -42,6 +42,7 @@ func _sample(w: Dictionary, up: Vector3) -> void:
 			var gap:=d.distance_to(up)*r
 			var prev:=d.distance_to(_station)*r
 			if gap>30 or d.distance_to(Vector3.UP)*r<10.7 or prev<7.2: continue
+			if _field.reserved(d): continue
 			var value: float=_field.value(d)
 			var kind:=large_kind(_field.dry,w.climate,value,chance,prev)
 			if kind<0: continue
@@ -51,6 +52,8 @@ func _sample(w: Dictionary, up: Vector3) -> void:
 			var span: float=[2.5,2.7,1.48,1.0,0.0,4.7,1.3][kind]
 			var tall: float=[7.3,6.8,2.7,3.8,0.0,12.6,1.4][kind]
 			_add(d*r,2.92+span*scale,_field.height(d,value)+tall*scale)
+	for item: Dictionary in _field.sites:
+		_add(item.up*r,_field.Expedition.WINGS,item.base.length()-r+_field.Expedition.HEIGHT)
 	# Outpost lights flank the north apron.
 	for sign_x in [-1,1]:
 		_add(Vector3(6.6*sign_x,r,-3.6),3.1,_field.station+2.65)

@@ -19846,6 +19846,181 @@
       "key": "AIR_THRUST",
       "de": "W / S   Versetzen",
       "en": "W / S   Adjust"
+    },
+    {
+      "key": "ECHO_BOOK",
+      "de": "Feldbuch",
+      "en": "Field journal"
+    },
+    {
+      "key": "ECHO_LOG",
+      "de": "B   Feldbuch",
+      "en": "B   Journal"
+    },
+    {
+      "key": "ECHO_CLOSE",
+      "de": "B   Zurück",
+      "en": "B   Back"
+    },
+    {
+      "key": "ECHO_SCOPE",
+      "de": "Diese Runde   ·   %d/%d",
+      "en": "This flight   ·   %d/%d"
+    },
+    {
+      "key": "ECHO_GUIDE",
+      "de": "Fundort wählen, dann selbst hinfliegen oder mit L die Landehilfe öffnen.",
+      "en": "Select a site, then fly there or press L for the landing chart."
+    },
+    {
+      "key": "ECHO_AWAY",
+      "de": "Über M erreichst du die Flugkarte. Peilungen sind vor Ort verfügbar.",
+      "en": "Open the star chart with M. Track sites once you arrive."
+    },
+    {
+      "key": "ECHO_SIGNAL",
+      "de": "Signal %d",
+      "en": "Signal %d"
+    },
+    {
+      "key": "ECHO_LOCATION",
+      "de": "%s   ·   %s",
+      "en": "%s   ·   %s"
+    },
+    {
+      "key": "ECHO_SCAN",
+      "de": "R halten   Untersuchen",
+      "en": "Hold R   Examine"
+    },
+    {
+      "key": "ECHO_PING",
+      "de": "R   Orten",
+      "en": "R   Locate"
+    },
+    {
+      "key": "ECHO_OFF",
+      "de": "R   Peilung aus",
+      "en": "R   Stop tracking"
+    },
+    {
+      "key": "ECHO_LOGGED",
+      "de": "%s   ·   %d/3 auf %s",
+      "en": "%s   ·   %d/3 on %s"
+    },
+    {
+      "key": "ECHO_AIM",
+      "de": "Anpeilen",
+      "en": "Track"
+    },
+    {
+      "key": "ECHO_AIMED",
+      "de": "Peilung aus",
+      "en": "Untrack"
+    },
+    {
+      "key": "ECHO_VISIT",
+      "de": "Vor Ort",
+      "en": "Local only"
+    },
+    {
+      "key": "ECHO_SAFE",
+      "de": "L oder Enter   Neben dem Signal landen",
+      "en": "L or Enter   Land by signal"
+    },
+    {
+      "key": "ECHO_LAND",
+      "de": "L   Zum Signal",
+      "en": "L   Approach site"
+    },
+    {
+      "key": "ECHO_LANDED",
+      "de": "An der Station",
+      "en": "By the outpost"
+    },
+    {
+      "key": "ECHO_LOW",
+      "de": "Im Tiefflug sichtbar",
+      "en": "Visible on a low pass"
+    },
+    {
+      "key": "ECHO_FAR",
+      "de": "Südhalbkugel",
+      "en": "Southern hemisphere"
+    },
+    {
+      "key": "ECHO_BLOOM",
+      "de": "Sonnenkelch",
+      "en": "Sun chalice"
+    },
+    {
+      "key": "ECHO_BLOOM_NOTE",
+      "de": "Die Blütenkrone öffnet sich im Takt der Messpulse.",
+      "en": "The flower opens in time with the scanner pulses."
+    },
+    {
+      "key": "ECHO_VENT",
+      "de": "Glutschlot",
+      "en": "Ember vents"
+    },
+    {
+      "key": "ECHO_VENT_NOTE",
+      "de": "Im Inneren steigt glühendes Gas in Schüben auf.",
+      "en": "Glowing gas surges up through the chimney."
+    },
+    {
+      "key": "ECHO_HARP",
+      "de": "Mondharfe",
+      "en": "Lunar harp"
+    },
+    {
+      "key": "ECHO_HARP_NOTE",
+      "de": "Die Splitter kreisen frei im gebrochenen Steinring.",
+      "en": "Shards orbit freely inside the fractured stone ring."
+    },
+    {
+      "key": "ECHO_FROST",
+      "de": "Eisfächer",
+      "en": "Frost fan"
+    },
+    {
+      "key": "ECHO_FROST_NOTE",
+      "de": "Über den Spitzen schwebt ein Kranz aus Eiskristallen.",
+      "en": "Ice crystals hover in a halo above the spires."
+    },
+    {
+      "key": "ECHO_SAIL",
+      "de": "Windsegel",
+      "en": "Wind sails"
+    },
+    {
+      "key": "ECHO_SAIL_NOTE",
+      "de": "Die rosafarbenen Segel drehen sich um einen Kern.",
+      "en": "The rose sails turn around a common core."
+    },
+    {
+      "key": "ECHO_TIDE",
+      "de": "Gezeitenkrone",
+      "en": "Tide crown"
+    },
+    {
+      "key": "ECHO_TIDE_NOTE",
+      "de": "Ein kleiner Schwarm zieht über den Leuchtkorallen seine Kreise.",
+      "en": "A small shoal circles the glowing coral."
+    },
+    {
+      "key": "ECHO_DONE",
+      "de": "%s   ·   Alle drei Fundorte auf %s erfasst",
+      "en": "%s   ·   All three sites on %s logged"
+    },
+    {
+      "key": "ECHO_ALL",
+      "de": "Alle %d Fundorte dieser Runde erfasst",
+      "en": "All %d sites logged on this flight"
+    },
+    {
+      "key": "ECHO_METERS",
+      "de": "%d m",
+      "en": "%d m"
     }
   ]
 }

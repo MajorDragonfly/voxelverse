@@ -2,6 +2,8 @@ extends RefCounted
 ## One continuous field shared by orbit, landing, terrain tiles and boots.
 const Surface = preload("res://world/space/planet_surface.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
+const Expedition = preload("res://space/testflight/expedition.gd")
+var sites: Array[Dictionary] = []
 const SEA := 0.486
 var radius: float
 var station: float
@@ -23,6 +25,16 @@ func _init(body: Dictionary) -> void:
 	detail.fractal_octaves = 2
 	detail.frequency = 0.024
 	station = maxf(2.7,(value(Vector3.UP)-(0.22 if dry else SEA))*radius*0.061+7)
+
+	sites = Expedition.populate(self,body)
+
+func reserved(d: Vector3) -> bool:
+	for item: Dictionary in sites:
+		if d.distance_to(item.up)*radius<26: return true
+	# Keep the short trail out of the outpost clear for new pilots.
+	if d.y>0.999 and d.z<=0 and d.z*radius> -42.0:
+		return absf((d.x-0.466*d.z)*radius-4.25)<4.8
+	return false
 
 func value(d: Vector3) -> float:
 	var macro: float = surface.height_at(d)/80.0

@@ -1,5 +1,8 @@
 extends Node3D
 const World = preload("res://space/testflight/flight_world.gd")
+const Landmark = preload("res://space/testflight/signal_site.gd")
+var signals := Node3D.new()
+var _signal_world := ""
 const Ship = preload("res://space/testflight/falcon.gd")
 const AirEffects = preload("res://space/testflight/entry_effects.gd")
 const SkyShader = preload("res://space/testflight/deep_sky.gdshader")
@@ -31,6 +34,7 @@ var _rear := 0.0
 var air := 1.0
 
 func _ready() -> void:
+	add_child(signals)
 	var space := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
@@ -101,6 +105,7 @@ func _open(m: RefCounted) -> void:
 
 func _set_map(m: RefCounted, on: bool) -> void:
 	_chart = on
+	signals.visible=not on
 	ship.visible = not on
 	for i in m.worlds.size():
 		var w := _group.get_child(i)
@@ -163,9 +168,30 @@ func _terrain(m: RefCounted, distance: float, up: Vector3) -> void:
 	_detailed=m.local
 	_group.get_child(m.local).refine(focus,w.site,m.walk,distance>245.0)
 
+func _landmarks(m: RefCounted, w: Dictionary, up: Vector3, dt: float) -> void:
+	var research: RefCounted = m.research
+	if _signal_world!=w.id:
+		_signal_world=w.id
+		for old in signals.get_children():
+			signals.remove_child(old)
+			old.queue_free()
+		signals.position=w.center
+		for item: Dictionary in w.field.sites:
+			var site := Landmark.new()
+			signals.add_child(site)
+			site.setup(item,research.records.has(item.id))
+	for site in signals.get_children():
+		var id: String = site.item.id
+		var distance: float = site.item.up.distance_to(up)*w.radius
+		site.visible=distance<2600
+		if distance>700: continue
+		var scan: float=research.progress if id==research._reading else 0
+		var pulse: float=maxf(0,research.echo-3.2) if id==research.last else 0
+		site.tick(dt,research.records.has(id),scan,pulse)
+
 func _explore(m: RefCounted, dt: float, w: Dictionary) -> void:
 	var walker: RefCounted = m.walk
-	astronaut.pose(walker,dt)
+	astronaut.pose(walker,dt,m.research.progress)
 	astronaut.position += w.center
 	var aim: Vector3 = walker.frame*Vector3(0,sin(walker.pitch),-cos(walker.pitch))
 	var pivot: Vector3 = walker.foot+walker.up*(0.68 if walker.wet else 1.43)
@@ -186,8 +212,11 @@ func _explore(m: RefCounted, dt: float, w: Dictionary) -> void:
 	var min_altitude: float = w.field.height(eye.normalized())+w.radius+0.55
 	if eye.length()<min_altitude: eye=eye.normalized()*min_altitude
 	camera.position=w.center+eye
-	camera.look_at(w.center+pivot+aim*2.9,walker.up)
-	camera.fov=lerpf(camera.fov,62.0+walker.speed.length()*0.52,1.0-exp(-dt*7.0))
+	# Leave room for tall crowns when the camera foot hits the ground.
+	var rise := maxf(0.0,walker.pitch-0.18)*2.7
+	camera.look_at(w.center+pivot+aim*2.9+walker.up*rise,walker.up)
+	var wide := smoothstep(.08,.51,walker.pitch)*10.0
+	camera.fov=lerpf(camera.fov,62.0+wide+walker.speed.length()*0.52,1.0-exp(-dt*7.0))
 	camera.near=0.073
 
 func frame(m: RefCounted, dt: float) -> void:
@@ -205,6 +234,7 @@ func frame(m: RefCounted, dt: float) -> void:
 	var up: Vector3 = (m.pos-local.center).normalized()
 	if mode=="walk": up=m.walk.up
 	_terrain(m,height,up)
+	_landmarks(m,local,up,dt)
 	for i in m.worlds.size():
 		if i==m.local or (_group.get_child(i).clouds.size()>0 and _group.get_child(i).clouds[0].visible):
 			_group.get_child(i).set_altitude(height if i==m.local else 100000.0,false)
@@ -243,6 +273,11 @@ func frame(m: RefCounted, dt: float) -> void:
 		_walk_distance=5.45
 	if _walking:
 		_explore(m,dt,local)
+		if m.research.progress>0:
+			var item: Dictionary = m.research.in_reach(m)
+			if not item.is_empty():
+				var hit: Vector3 = local.center+item.base+item.up*(0.76+10.0*m.research.progress)
+				astronaut.trace(hit,m.research.progress)
 		return
 	# Open the frame beside the hull as the target moves over the horizon.
 	var track := smoothstep(56.0*m.SCALE,202.0*m.SCALE,speed) if mode == "course" else 0.0

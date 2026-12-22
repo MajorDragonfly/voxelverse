@@ -29,6 +29,7 @@ func _ready() -> void:
 	hud.resume.connect(_toggle_chart)
 	hud.return_to_title.connect(_leave)
 	hud.destination.connect(_route)
+	hud.book.close.connect(_toggle_book)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if "--test-flight" in OS.get_cmdline_user_args():
 		print("TEST_FLIGHT_READY ", model.worlds[model.local].id, " systems=", model.systems.size())
@@ -43,7 +44,21 @@ func _leave() -> void:
 	view.entry.stop()
 	get_tree().change_scene_to_file("res://ui/frontend/main_menu.tscn")
 
+func _toggle_book() -> void:
+	_mouse=Vector2.ZERO
+	model.research.reset_reading()
+	if hud.book.visible:
+		hud.book.hide()
+		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	else:
+		hud.book.open()
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	view.engine.stream_paused=hud.book.visible or model.mode=="walk"
+	view.entry.pause(view.engine.stream_paused)
+	hud.queue_redraw()
+
 func _toggle_chart() -> void:
+	model.research.reset_reading()
 	_mouse = Vector2.ZERO
 	if hud.chart.visible:
 		hud.chart.hide()
@@ -111,6 +126,15 @@ func _survey_input(event: InputEvent) -> void:
 
 func _input(event: InputEvent) -> void:
 	if _leaving or get_tree().paused or get_node("/root/DisplaySettings").is_menu_open(): return
+	if hud.book.visible:
+		if event is InputEventKey and event.pressed and not event.echo:
+			match event.physical_keycode if event.physical_keycode else event.keycode:
+				KEY_B,KEY_ESCAPE: _toggle_book()
+				KEY_A,KEY_LEFT: hud.book.change(-1)
+				KEY_D,KEY_RIGHT: hud.book.change(1)
+				_: return
+			get_viewport().set_input_as_handled()
+		return
 	if model.mode=="survey":
 		_survey_input(event)
 		return
@@ -124,7 +148,12 @@ func _input(event: InputEvent) -> void:
 		_toggle_chart()
 	elif hud.chart.visible:
 		return
+	elif key==KEY_B and model.mode in ["pad","pilot","walk"]:
+		_toggle_book()
+	elif key==KEY_R:
+		model.research.ping(model)
 	elif key==KEY_E:
+		model.research.reset_reading()
 		if not model.board() and model.mode=="walk": hud.need_ship()
 		else: _last_beat=0
 		_mouse=Vector2.ZERO
@@ -151,7 +180,7 @@ func _key(k: Key) -> float:
 	return 1.0 if Input.is_physical_key_pressed(k) else 0.0
 
 func _physics_process(dt: float) -> void:
-	if _leaving or hud.chart.visible: return
+	if _leaving or hud.chart.visible or hud.book.visible: return
 	var stick := Vector2(clampf(_key(KEY_D)-_key(KEY_A)+_key(KEY_RIGHT)-_key(KEY_LEFT),-1,1),
 		_key(KEY_UP)-_key(KEY_DOWN))
 	var thrust := _key(KEY_W)-_key(KEY_S)
@@ -166,6 +195,11 @@ func _physics_process(dt: float) -> void:
 		_mouse.x+=(_key(KEY_RIGHT)-_key(KEY_LEFT))*dt*2.1
 		model.walk.move(dt,Vector2(_key(KEY_D)-_key(KEY_A),stick.y),thrust,
 			Input.is_physical_key_pressed(KEY_SHIFT),_mouse,Input.is_physical_key_pressed(KEY_H))
+		var first := model.research.progress==0
+		if model.research.step(model,dt,Input.is_physical_key_pressed(KEY_R)):
+			get_node("/root/AudioManager").play_ui(&"discovery")
+		elif first and model.research.progress>0:
+			get_node("/root/AudioManager").play_ui(&"scan_acquire")
 		_footfalls()
 		_mouse=Vector2.ZERO
 		view.frame(model,dt)
@@ -176,6 +210,7 @@ func _physics_process(dt: float) -> void:
 	if model.mode == "course" and (brake or thrust or stick or lift):
 		model.cancel()
 	var piloting:=model.mode=="pilot"
+	model.research.step(model,dt,false)
 	model.advance(dt, stick, thrust, lift, Input.is_physical_key_pressed(KEY_SHIFT), brake, _mouse)
 	if piloting and model.mode=="pad":
 		var w:=model.worlds[model.local]

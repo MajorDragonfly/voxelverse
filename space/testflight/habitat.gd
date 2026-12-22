@@ -54,6 +54,9 @@ func refresh(focus: Vector3, vessel: Vector3, walk: RefCounted, high: bool) -> v
 		var loc := Cube.from_direction("",[focus.x,focus.y,focus.z])
 		_cells(loc,Clearance.STEP,17,false)
 		_cells(loc,3.3,15,true)
+		for item: Dictionary in field.sites:
+			var p: Vector3 = item.up*field.radius
+			obstacles.append(Vector4(p.x,p.y,p.z,field.Expedition.CORE))
 		for i in streams.size():
 			var stream := streams[i]
 			var xs: Array = rows[i]
@@ -76,6 +79,7 @@ func _cells(loc: Dictionary, spacing: float, half: int, small: bool) -> void:
 			var here := dir.distance_to(parked)*r
 			if dist>(48.0 if small else 157.0) or dir.distance_to(Vector3.UP)*r<10.7: continue
 			if here<(3.6 if small else 7.2): continue
+			if not small and field.reserved(dir): continue
 			var value: float = field.value(dir)
 			var wet: bool = value < 0.486 and not field.dry
 			var kind := 2
