@@ -39,6 +39,7 @@ void sky() {
 	float elevation=dot(d,zenith);
 	float fog=clamp(air*1.1,0.,1.);
 	vec3 atmosphere=mix(dusk, vec3(0.04,0.30,0.55),smoothstep(-0.035,0.62,elevation));
+	atmosphere+=vec3(.11,.34,.49)*exp(-abs(elevation+.045)*7.)*(1.-air);
 	col=mix(col,atmosphere,fog*(0.99-0.43*max(elevation,0.0)));
 	vec3 local_dir = mix(d,transpose(sun_frame)*d, fog);
 	float s=length(local_dir-normalize(vec3(0.64,0.34,-1.0)));

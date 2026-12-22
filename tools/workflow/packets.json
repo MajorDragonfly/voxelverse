@@ -2,6 +2,52 @@
   "schema": 1,
   "packets": [
     {
+      "id": "SPACE-ATMOSPHERE",
+      "title": "Manueller Atmosphärenflug",
+      "goal": "Vom Orbit direkt über die Landschaft fliegen und das Standardschiff von Hand aufsetzen. Die optionale Landehilfe bleibt erreichbar.",
+      "write_groups": [
+        "space",
+        "frontend",
+        "localization",
+        "acceptance"
+      ],
+      "files": [
+        "localization/catalog.json",
+        "localization/de.po",
+        "localization/en.po",
+        "space/testflight/air_layer.gdshader",
+        "space/testflight/atmospheric_flight.gd",
+        "space/testflight/deep_sky.gdshader",
+        "space/testflight/entry_effects.gd",
+        "space/testflight/flight_hud.gd",
+        "space/testflight/flight_model.gd",
+        "space/testflight/flight_view.gd",
+        "space/testflight/flight_world.gd",
+        "space/testflight/foothills.gdshader",
+        "space/testflight/ground_patch.gd",
+        "space/testflight/habitat.gd",
+        "space/testflight/horizon.gdshader",
+        "space/testflight/horizon_props.gd",
+        "space/testflight/landing_clearance.gd",
+        "space/testflight/test_flight.gd",
+        "tests/atmosphere_test.gd",
+        "tools/validation/contracts.json"
+      ],
+      "read": [
+        "docs/MODULE_CONTRACTS.md",
+        "art/UI_DESIGN_CODE.md",
+        "art/STYLE_GUIDE.md",
+        "world/space/planet_surface.gd",
+        "world/space/cube_sphere.gd"
+      ],
+      "contracts": [
+        "campaign",
+        "frontend_locale"
+      ],
+      "acceptance": "Echter Steuereingriff, Wolkendurchflug, Abbremsen, Schweben und Durchstarten. Bodenkontakt ohne Ortswahl, Wasser, Hindernis, Pol, Rückseite und Würfelkante bei verschiedenen Simulationsschritten prüfen. Aus- und Einsteigen, Systemwechsel, Landehilfe, Pause und Rückkehr zum Titel erhalten.",
+      "limits": "Separater Testflug mit festen Bahnpunkten. Die Anflughilfe ist optional. Landegestell und Triebwerksregelung begrenzen die Sinkrate. Kein Kampagnenspielstand und kein Schiffseditor."
+    },
+    {
       "id": "SPACE-LANDFALL",
       "title": "Freie Landung und Erkundung",
       "goal": "Den Landeort auf der drehbaren Kugel selbst auswählen, aussteigen, die Umgebung zu Fuß oder schwimmend erkunden und am Schiff wieder abheben.",

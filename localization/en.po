@@ -11662,10 +11662,10 @@ msgid "FLIGHT_BACK"
 msgstr "Resume flight"
 
 msgid "FLIGHT_MOVE"
-msgstr "W / S   Forward / reverse      A / D   Turn      Mouse or arrows   Steer      Shift   Boost"
+msgstr "W / S   Forward / reverse     A / D   Turn     Mouse or arrows   Steer     Shift   Boost"
 
 msgid "FLIGHT_RISE"
-msgstr "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Landing site"
+msgstr "Space   Climb     Hold Ctrl   Land     X   Brake     L   Landing assist     C   Rear view"
 
 msgid "FLIGHT_NAV"
 msgstr "Tab   Next target      F   Set course      J   Next system      H   Return to Haven"
@@ -11704,7 +11704,7 @@ msgid "FLIGHT_FLY"
 msgstr "F   Set course"
 
 msgid "FLIGHT_LAND"
-msgstr "L   Landing site on %s"
+msgstr "L   Landing assist on %s"
 
 msgid "FLIGHT_STOP"
 msgstr "X   Cancel course"
@@ -11794,7 +11794,7 @@ msgid "LAND_WALK_MAP"
 msgstr "Board the ship to plot a route"
 
 msgid "LAND_SPOT"
-msgstr "L   Landing site"
+msgstr "L   Landing assist"
 
 msgid "LAND_SET"
 msgstr "Click   Select site     /     Drag   Rotate     /     Wheel   Zoom"
@@ -11840,3 +11840,69 @@ msgstr "Aboard"
 
 msgid "LAND_SURVEY_LABEL"
 msgstr "Landing site"
+
+msgid "AIR_ENTRY"
+msgstr "Entry"
+
+msgid "AIR_GLIDE"
+msgstr "Low flight"
+
+msgid "AIR_FLOAT"
+msgstr "Hover"
+
+msgid "AIR_DESCENT"
+msgstr "Descent"
+
+msgid "AIR_CLIMB"
+msgstr "Climb"
+
+msgid "AIR_PRECISION"
+msgstr "%.1f m/s   ·   Height %.1f m"
+
+msgid "AIR_DESCEND_KEY"
+msgstr "Hold Ctrl   Land"
+
+msgid "AIR_MANUAL"
+msgstr "W   Fly in"
+
+msgid "AIR_BRAKE"
+msgstr "X   Brake"
+
+msgid "AIR_CRUISE"
+msgstr "W / S   Thrust"
+
+msgid "AIR_CLEAR"
+msgstr "Ground clear"
+
+msgid "AIR_WATER"
+msgstr "Water landing"
+
+msgid "AIR_BLOCK"
+msgstr "Obstruction"
+
+msgid "AIR_MOVE"
+msgstr "W / S   Reposition"
+
+msgid "AIR_APPROACH"
+msgstr "Ctrl   Descend"
+
+msgid "AIR_RELEASE"
+msgstr "Release Ctrl   Hover"
+
+msgid "AIR_UP"
+msgstr "Space   Climb"
+
+msgid "AIR_PILOT"
+msgstr "Hold Space   Fly manually"
+
+msgid "AIR_AUTO"
+msgstr "L   Landing assist"
+
+msgid "AIR_TOUCH"
+msgstr "Touchdown"
+
+msgid "AIR_RATES"
+msgstr "Vertical %+.1f m/s   ·   Speed %.1f m/s"
+
+msgid "AIR_THRUST"
+msgstr "W / S   Adjust"

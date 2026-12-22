@@ -164,18 +164,30 @@ func _draw() -> void:
 		_walker()
 		return
 	if m.mode == "jump": _jump()
-	elif m.mode in ["pilot","course"]: _marker()
+	elif m.mode=="course" or (m.mode=="pilot" and (m.height(m.local)>170 or not m.near_port())): _marker()
 	var body: Dictionary = m.worlds[m.local]
 	var system: Dictionary = m.systems[m.sector]
 	var mode := tr(MODES[m.mode])
+	var near: bool=m.mode=="pilot" and m.near_port()
+	var altitude: float=maxf(0,m.height(m.local)-0.905)
+	if near:
+		if m.helm.heat>0.065: mode=tr("AIR_ENTRY")
+		elif m.helm.vertical>1: mode=tr("AIR_CLIMB")
+		elif m.helm.lowering and m.helm.vertical<0: mode=tr("AIR_DESCENT")
+		elif altitude<165: mode=tr("AIR_FLOAT") if m.helm.drift<0.7 else tr("AIR_GLIDE")
 	var width := minf(398, size.x*0.39)
 	draw_style_box(_panel,Rect2(24,22,width,98))
 	draw_texture_rect(_ship,Rect2(45,34,36,36),false)
 	_text(Vector2(102,58),width-96,system.title+"  /  "+body.title,23,D.TEXT)
 	var stats := tr("FLIGHT_STATUS") % [roundi(m.velocity.length()),maxi(0,roundi(m.height(m.local)-0.905))]
+	if near and altitude<30: stats=_distance_label(tr("AIR_PRECISION") % [m.velocity.length(),altitude])
 	_text(Vector2(44,94),width-40,mode+"   ·   "+stats,19,D.SOCIAL)
 	var x := size.x-width-24.0
 	draw_style_box(_bar,Rect2(x,22,width,98))
+	if near and altitude<165:
+		_approach(body,x,width,altitude)
+		_footer(body.title)
+		return
 	draw_texture_rect(_space,Rect2(x+18,34,36,36),false)
 	_text(Vector2(x+76,58),width-94,tr("FLIGHT_TARGET")+"   "+m.route_label(),22,D.ACCENT)
 	var range_m := roundi(m.pos.distance_to(m.pad(m.target)))
@@ -187,23 +199,67 @@ func _draw() -> void:
 	_text(Vector2(x+20,94),width-40,_distance_label(detail),19,D.MUTED)
 	_footer(body.title)
 
-func _footer(here: String) -> void:
+func _approach(body: Dictionary, x: float, width: float, altitude: float) -> void:
+	var up: Vector3=(m.pos-body.center).normalized()
+	var scanning: bool=altitude>33.5 or m.helm.drift>25.0
+	var color:=D.DANGER if m.helm.blocked and not scanning else D.SOCIAL
+	var wet: bool=body.field.water(up)
+	var title:=tr("AIR_WATER") if wet else tr("AIR_CLEAR")
+	if scanning: title=tr(body.field.zone(up))
+	elif m.helm.blocked: title=tr("AIR_BLOCK")
+	elif m.helm.lowering and altitude<1.6: title=tr("AIR_TOUCH")
+	draw_texture_rect(_ship,Rect2(x+18,34,36,36),false)
+	_text(Vector2(x+76,58),width-94,title,22,color)
+	var climb: float=m.helm.vertical if absf(m.helm.vertical)>=0.05 else 0.0
+	var rates:=tr("AIR_RATES") % [climb,m.helm.drift]
+	_text(Vector2(x+20,94),width-40,_distance_label(rates),19,D.MUTED)
+	if scanning: return
+	# These brackets follow the actual terrain under the craft. They
+	# never select a site or steer the ship.
+	var frame: Basis=body.field.floor_frame(up,m.forward())
+	var surface: Vector3=body.center+body.field.point(up)
+	var alpha:=1.0-smoothstep(18,33.5,altitude)
+	for i in 4:
+		var a: Vector3=frame.x*(1 if i%2 else -1)
+		var b: Vector3=frame.z*(1 if i<2 else -1)
+		var corner:=surface+(a+b)*3.42
+		var line:=PackedVector2Array()
+		for p: Vector3 in [corner-a*1.35,corner,corner-b*1.35]:
+			if camera.is_position_behind(p): break
+			var screen:=camera.unproject_position(p)
+			if screen.y<130 or screen.y>size.y-92: break
+			line.append(screen)
+		if line.size()==3:
+			draw_polyline(line,Color(D.INK,alpha*.9),6,true)
+			draw_polyline(line,Color(color,alpha),2.6,true)
+
+func _footer(_here: String) -> void:
 	var hints: Array[String] = []
 	match m.mode:
 		"pad": hints = [tr("LAND_EXIT"),tr("FLIGHT_START"),tr("LAND_SPOT"),tr("FLIGHT_FLY"),tr("FLIGHT_NEXT")]
 		"align": hints = [tr("LAND_ORBIT")]
-		"ascend": hints = [tr("FLIGHT_LIFTING"),tr("FLIGHT_STOP") if m.route_queued() else tr("FLIGHT_FLY")]
+		"ascend": hints = [tr("FLIGHT_LIFTING"),tr("FLIGHT_STOP") if m.route_queued() else tr("AIR_PILOT")]
 		"descend": hints = [tr("FLIGHT_GEAR")]
 		"jump": hints = [tr("FLIGHT_SHIFT") % m.route_label()]
 		"course": hints = [tr("FLIGHT_STOP")]
 		"pilot":
 			if m.safety > 0.0: hints.append(tr("FLIGHT_LIMIT"))
 			elif _warn > 0.0: hints.append(tr("FLIGHT_FAR"))
+			elif not m.near_port():
+				hints=[tr("FLIGHT_STEER"),tr("FLIGHT_FLY"),tr("AIR_BRAKE"),tr("FLIGHT_NEXT")]
+			elif m.height(m.local)<166:
+				var obstruction: bool=m.helm.blocked and m.helm.drift<=25 and m.height(m.local)<34.4
+				if obstruction: hints.append(tr("AIR_MOVE"))
+				elif m.helm.lowering: hints.append(tr("AIR_RELEASE"))
+				else: hints.append(tr("AIR_DESCEND_KEY"))
+				if not obstruction: hints.append(tr("AIR_THRUST") if m.height(m.local)<22 else tr("AIR_BRAKE"))
+				hints.append(tr("AIR_UP"))
+			elif m.helm.lowering or m.helm.heat>0.1:
+				hints=[tr("AIR_CRUISE"),tr("AIR_APPROACH"),tr("AIR_UP"),tr("AIR_BRAKE")]
 			else:
-				if m.target != m.local or not m.near_port(): hints.append(tr("FLIGHT_FLY"))
-				if m.near_port(): hints.append(tr("FLIGHT_LAND") % here)
-				else: hints.append(tr("FLIGHT_STEER"))
-				hints.append(tr("FLIGHT_NEXT"))
+				var inward: bool=m.forward().dot((m.pos-m.worlds[m.local].center).normalized())< -0.3
+				hints=[tr("AIR_MANUAL") if inward else tr("AIR_CRUISE"),tr("AIR_APPROACH"),tr("AIR_AUTO")]
+				if m.target!=m.local: hints.append(tr("FLIGHT_FLY"))
 	hints.append(tr("FLIGHT_MAP"))
 	_strip("    /    ".join(hints))
 

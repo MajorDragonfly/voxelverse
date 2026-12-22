@@ -11662,10 +11662,10 @@ msgid "FLIGHT_BACK"
 msgstr "Weiterfliegen"
 
 msgid "FLIGHT_MOVE"
-msgstr "W / S   Vor / zurück      A / D   Drehen      Maus oder Pfeiltasten   Steuern      Umschalt   Schub"
+msgstr "W / S   Vor / zurück     A / D   Drehen     Maus oder Pfeile   Steuern     Umschalt   Schub"
 
 msgid "FLIGHT_RISE"
-msgstr "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landepunkt"
+msgstr "Leertaste   Steigen     Strg halten   Landen     X   Bremsen     L   Landehilfe     C   Rückblick"
 
 msgid "FLIGHT_NAV"
 msgstr "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach Haven"
@@ -11704,7 +11704,7 @@ msgid "FLIGHT_FLY"
 msgstr "F   Anflug"
 
 msgid "FLIGHT_LAND"
-msgstr "L   Landeort auf %s"
+msgstr "L   Landehilfe auf %s"
 
 msgid "FLIGHT_STOP"
 msgstr "X   Autopilot aus"
@@ -11794,7 +11794,7 @@ msgid "LAND_WALK_MAP"
 msgstr "Zur Zielwahl ins Schiff einsteigen"
 
 msgid "LAND_SPOT"
-msgstr "L   Landepunkt"
+msgstr "L   Landehilfe"
 
 msgid "LAND_SET"
 msgstr "Klicken   Ort wählen     /     Ziehen   Drehen     /     Mausrad   Zoom"
@@ -11840,3 +11840,69 @@ msgstr "An Bord"
 
 msgid "LAND_SURVEY_LABEL"
 msgstr "Zielort"
+
+msgid "AIR_ENTRY"
+msgstr "Eintritt"
+
+msgid "AIR_GLIDE"
+msgstr "Tiefflug"
+
+msgid "AIR_FLOAT"
+msgstr "Schweben"
+
+msgid "AIR_DESCENT"
+msgstr "Sinkflug"
+
+msgid "AIR_CLIMB"
+msgstr "Steigflug"
+
+msgid "AIR_PRECISION"
+msgstr "%.1f m/s   ·   Höhe %.1f m"
+
+msgid "AIR_DESCEND_KEY"
+msgstr "Strg halten   Landen"
+
+msgid "AIR_MANUAL"
+msgstr "W   Eintauchen"
+
+msgid "AIR_BRAKE"
+msgstr "X   Bremsen"
+
+msgid "AIR_CRUISE"
+msgstr "W / S   Schub"
+
+msgid "AIR_CLEAR"
+msgstr "Boden frei"
+
+msgid "AIR_WATER"
+msgstr "Wasserlandung"
+
+msgid "AIR_BLOCK"
+msgstr "Hindernis"
+
+msgid "AIR_MOVE"
+msgstr "W / S   Platz suchen"
+
+msgid "AIR_APPROACH"
+msgstr "Strg   Sinken"
+
+msgid "AIR_RELEASE"
+msgstr "Strg loslassen   Schweben"
+
+msgid "AIR_UP"
+msgstr "Leertaste   Steigen"
+
+msgid "AIR_PILOT"
+msgstr "Leertaste halten   Selbst fliegen"
+
+msgid "AIR_AUTO"
+msgstr "L   Landehilfe"
+
+msgid "AIR_TOUCH"
+msgstr "Aufsetzen"
+
+msgid "AIR_RATES"
+msgstr "Vertikal %+.1f m/s   ·   Fahrt %.1f m/s"
+
+msgid "AIR_THRUST"
+msgstr "W / S   Versetzen"

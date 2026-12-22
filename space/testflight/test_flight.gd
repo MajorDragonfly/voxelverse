@@ -39,6 +39,7 @@ func _leave() -> void:
 	if _leaving: return
 	_leaving = true
 	view.engine.stop()
+	view.entry.pause(true)
 	get_tree().change_scene_to_file("res://ui/frontend/main_menu.tscn")
 
 func _toggle_chart() -> void:
@@ -50,6 +51,7 @@ func _toggle_chart() -> void:
 		hud.open_chart()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	view.engine.stream_paused = hud.chart.visible or model.mode=="walk"
+	view.entry.pause(view.engine.stream_paused)
 	hud.queue_redraw()
 
 func _route(system: int, index: int) -> void:
@@ -172,7 +174,12 @@ func _physics_process(dt: float) -> void:
 	var brake := Input.is_physical_key_pressed(KEY_X)
 	if model.mode == "course" and (brake or thrust or stick or lift):
 		model.cancel()
+	var piloting:=model.mode=="pilot"
 	model.advance(dt, stick, thrust, lift, Input.is_physical_key_pressed(KEY_SHIFT), brake, _mouse)
+	if piloting and model.mode=="pad":
+		var w:=model.worlds[model.local]
+		var contact:=&"water_surface" if w.field.water(w.site) else &"land"
+		get_node("/root/AudioManager").play_world(contact,model.pos,-2.0,0.82,view.ship.get_instance_id())
 	_mouse = Vector2.ZERO
 	view.look_back = Input.is_physical_key_pressed(KEY_C)
 	view.frame(model, dt)
