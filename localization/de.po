@@ -12050,3 +12050,6 @@ msgstr "Bitte warte, bis Dorf und Wege für die Abreise bereit sind."
 
 msgid "SPACE_CAMPAIGN_START_FAILED"
 msgstr "Der Expeditionsflug konnte nicht geöffnet werden. Dein Ausgangsort bleibt erhalten."
+
+msgid "SPACE_CAMPAIGN_UNMAPPED"
+msgstr "Dieser ältere Reiseort ist noch nicht dem Raumkatalog zugeordnet. Kehre zur Heimat zurück und starte den Expeditionsflug dort."

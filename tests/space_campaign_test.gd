@@ -4,6 +4,8 @@ const Contract = preload("res://core/campaign/space_catalog_contract.gd")
 const Model = preload("res://space/testflight/flight_model.gd")
 const Atomic = preload("res://core/persistence/atomic_json.gd")
 const FIXTURE := "user://space_campaign_restart.json"
+const FLIGHT_SCENE := "res://space/testflight/test_flight.tscn"
+const SPHERE_SCENE := "res://main/spherical_campaign.tscn"
 var failures: Array[String] = []
 var checks := 0
 
@@ -19,6 +21,9 @@ func _run() -> void:
 	if "--space-campaign-reopen" in OS.get_cmdline_user_args():
 		_reopen(saves, state)
 		return
+	if "--space-campaign-input-landing" in OS.get_cmdline_user_args():
+		await _input_landing(saves, state)
+		return
 	var path: String = saves.create_slot("Space campaign A", 10435)
 	_expect(not path.is_empty(), "Public new game did not create a slot.")
 	var home: Dictionary = state.get_current_body_record()
@@ -29,9 +34,24 @@ func _run() -> void:
 	_expect(contract.universe_seed == "10435" and contract.home_body_id == home.id, "New game did not bind its universe to the real homeworld.")
 	var model := Model.new(contract, home, home)
 	_expect(model.systems.size() == 4 and model.worlds[0].campaign_body_id == home.id, "Campaign flight does not start at the real homeworld.")
+	_same_home_system(model, contract, home)
+	var unmapped: Dictionary = home.duplicate(true)
+	unmapped.id = "legacy-unmapped-body"
+	unmapped.erase(Contract.ADDRESS_FIELD)
+	var unmapped_model := Model.new(contract, unmapped, home)
+	_expect(unmapped_model.campaign_problem == "unmapped_departure" and unmapped_model.systems.is_empty(), "Unmapped departure silently fell back to the homeworld chart.")
+	var original_address: Variant = home.get(Contract.ADDRESS_FIELD)
+	home.erase(Contract.ADDRESS_FIELD)
+	_expect(not root.get_node("SessionFlow").campaign_flight_departure_problem().is_empty(), "Session flow did not expose the unmapped departure state.")
+	home[Contract.ADDRESS_FIELD] = original_address
 	var fingerprint := _fingerprint(model)
 	var target: Dictionary = model.systems[1].worlds[0]
 	_expect(await saves.prepare_body_departure(null), "Campaign departure was not durably prepared.")
+	var transfer_before := JSON.stringify(saves._body_transfer)
+	saves._write_blocked = true
+	_expect(not root.get_node("SessionFlow").cancel_campaign_flight_to_title() and JSON.stringify(saves._body_transfer) == transfer_before,
+		"Failed cancellation save consumed the retryable body-transfer checkpoint.")
+	saves._write_blocked = false
 	_expect(await saves.prepare_body_target(int(target.campaign_system_seed), int(target.planet_index), int(target.seed)), "Generated destination was not accepted by the campaign travel contract.")
 	var visited: Dictionary = state.get_current_body_record()
 	visited["space_catalog_address"] = {"schema": 1, "catalog_system_id": target.catalog_system_id,
@@ -54,6 +74,10 @@ func _run() -> void:
 	var args := PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--space-campaign-reopen"])
 	var code := OS.execute(OS.get_executable_path(), args, output, true)
 	_expect(code == 0 and "SPACE_CAMPAIGN_REOPEN_PASSED" in str(output), "Fresh process did not recover the same campaign universe: " + str(output))
+	output.clear()
+	args = PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--space-campaign-input-landing"])
+	code = OS.execute(OS.get_executable_path(), args, output, true)
+	_expect(code == 0 and "SPACE_CAMPAIGN_INPUT_LANDING_PASSED" in str(output), "KEY_E campaign landing did not survive outbound and return scene removal: " + str(output))
 	var second: String = saves.create_slot("Space campaign B", 20435)
 	_expect(not second.is_empty(), "Second new game was not created.")
 	var second_contract: Dictionary = state.campaign.data.get(Contract.FIELD, {})
@@ -75,8 +99,122 @@ func _reopen(saves: Node, state: Node) -> void:
 	var ok: bool = contract.universe_seed == expected.universe_seed and _fingerprint(model) == expected.fingerprint
 	ok = ok and state.active_body_id == expected.home_body_id and state.campaign.data.bodies.has(expected.visited_body_id)
 	ok = ok and state.campaign.data.player_species_id == expected.species_id and state.campaign.data.player_object_id == expected.object_id
+	ok = ok and _future_catalog_guard(saves, state, str(expected.path), "schema", Contract.SCHEMA + 1)
+	ok = ok and _future_catalog_guard(saves, state, str(expected.path), "catalog_version", "galaxy_catalog_v999")
 	print("SPACE_CAMPAIGN_REOPEN_PASSED" if ok else "SPACE_CAMPAIGN_REOPEN_FAILED")
 	quit(0 if ok else 1)
+
+
+func _input_landing(saves: Node, state: Node) -> void:
+	var path: String = str(saves.create_slot("Input landing", 30435))
+	var home_id := str(state.active_body_id)
+	var species_id := str(state.campaign.data.player_species_id)
+	var ok: bool = not path.is_empty() and bool(await saves.prepare_body_departure(null))
+	if ok:
+		ok = change_scene_to_file(FLIGHT_SCENE) == OK
+	if ok:
+		await scene_changed
+		await process_frame
+		var flight: Node = current_scene
+		var target_system := 1 if flight.model.systems.size() > 1 else 0
+		flight.model.sector = target_system
+		flight.model.worlds = flight.model.systems[target_system].worlds
+		flight.model.local = 0
+		flight.model.target = 0
+		flight.model.mode = "pad"
+		flight.model.pos = flight.model.pad(0)
+		_tap_input(KEY_E)
+		ok = await _wait_for_campaign_world(saves)
+	var visited_id := str(state.active_body_id)
+	ok = ok and visited_id != home_id and str(state.campaign.data.player_species_id) == species_id
+	if ok:
+		ok = await saves.prepare_body_departure(null)
+		if ok: ok = change_scene_to_file(FLIGHT_SCENE) == OK
+	if ok:
+		await scene_changed
+		await process_frame
+		var return_flight: Node = current_scene
+		var found := false
+		for system_index: int in return_flight.model.systems.size():
+			for world_index: int in return_flight.model.systems[system_index].worlds.size():
+				if str(return_flight.model.systems[system_index].worlds[world_index].campaign_body_id) != home_id: continue
+				return_flight.model.sector = system_index
+				return_flight.model.worlds = return_flight.model.systems[system_index].worlds
+				return_flight.model.local = world_index
+				return_flight.model.target = world_index
+				return_flight.model.mode = "pad"
+				return_flight.model.pos = return_flight.model.pad(world_index)
+				found = true
+				break
+			if found: break
+		ok = found
+		if ok:
+			_tap_input(KEY_E)
+			ok = await _wait_for_campaign_world(saves)
+	ok = ok and str(state.active_body_id) == home_id and state.campaign.data.bodies.has(visited_id)
+	ok = ok and str(state.campaign.data.player_species_id) == species_id and saves._body_transfer.is_empty()
+	print("SPACE_CAMPAIGN_INPUT_LANDING_PASSED" if ok else "SPACE_CAMPAIGN_INPUT_LANDING_FAILED")
+	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if ok else 1)
+
+
+func _tap_input(key: Key) -> void:
+	var pressed := InputEventKey.new()
+	pressed.physical_keycode = key
+	pressed.keycode = key
+	pressed.pressed = true
+	Input.parse_input_event(pressed)
+	Input.flush_buffered_events()
+	var released := pressed.duplicate()
+	released.pressed = false
+	Input.parse_input_event(released)
+	Input.flush_buffered_events()
+
+
+func _wait_for_campaign_world(saves: Node) -> bool:
+	for _frame in 7200:
+		await process_frame
+		if current_scene != null and current_scene.scene_file_path == SPHERE_SCENE and not root.get_node("SessionFlow").loading and saves._body_transfer.is_empty():
+			return true
+	return false
+
+
+func _same_home_system(model: RefCounted, contract: Dictionary, home: Dictionary) -> void:
+	var sibling: Dictionary = home.duplicate(true)
+	sibling.id = "campaign-home-sibling"
+	sibling.name = "Sibling"
+	var other: Dictionary = model.worlds[1]
+	sibling.seed = int(other.seed)
+	sibling[Contract.ADDRESS_FIELD] = {"schema": Contract.SCHEMA,
+		"catalog_system_id": str(contract.home_catalog_system_id),
+		"catalog_body_id": str(other.catalog_body_id)}
+	var joined := Model.new(contract, sibling, home)
+	var matching_systems := 0
+	var ids: Dictionary = {}
+	for system: Dictionary in joined.systems:
+		if system.worlds.any(func(world: Dictionary) -> bool: return str(world.catalog_system_id) == str(contract.home_catalog_system_id)):
+			matching_systems += 1
+			_expect(int(system.campaign_system_seed) == int(contract.home_system_seed), "Home-system sibling changed the stable home seed.")
+			for world: Dictionary in system.worlds:
+				_expect(int(world.campaign_system_seed) == int(contract.home_system_seed), "Home-system world received a derived duplicate seed.")
+				if not str(world.campaign_body_id).is_empty(): ids[str(world.campaign_body_id)] = int(ids.get(str(world.campaign_body_id), 0)) + 1
+	_expect(matching_systems == 1, "Home system was registered more than once for two campaign bodies.")
+	_expect(ids.get(str(home.id), 0) == 1 and ids.get(str(sibling.id), 0) == 1, "Home and sibling campaign bodies were not mapped exactly once.")
+
+
+func _future_catalog_guard(saves: Node, state: Node, path: String, field: String, value: Variant) -> bool:
+	var current: Dictionary = saves._read_save(path)
+	var future: Dictionary = current.duplicate(true)
+	future.game_state.campaign[Contract.FIELD][field] = value
+	var live_before := JSON.stringify(state.export_state())
+	if Atomic.write(path + ".bak", current, false) != OK or Atomic.write(path, future, false) != OK: return false
+	var primary_bytes := FileAccess.get_file_as_bytes(path)
+	var backup_bytes := FileAccess.get_file_as_bytes(path + ".bak")
+	var protected: bool = saves._has_unsupported_contract(future) and not saves.load_now(path) and not saves.save_now(path)
+	protected = protected and FileAccess.get_file_as_bytes(path) == primary_bytes and FileAccess.get_file_as_bytes(path + ".bak") == backup_bytes
+	protected = protected and JSON.stringify(state.export_state()) == live_before
+	if Atomic.write(path, current, false) != OK: return false
+	saves._write_blocked = false
+	return protected and saves.load_now(path)
 
 
 func _fingerprint(model: RefCounted) -> String:

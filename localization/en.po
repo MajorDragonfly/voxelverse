@@ -12050,3 +12050,6 @@ msgstr "Wait until the village and its routes are ready for departure."
 
 msgid "SPACE_CAMPAIGN_START_FAILED"
 msgstr "The expedition flight could not be opened. Your departure point remains safe."
+
+msgid "SPACE_CAMPAIGN_UNMAPPED"
+msgstr "This older travel location is not yet linked to the space catalog. Return home and begin the expedition flight there."

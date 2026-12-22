@@ -53,6 +53,18 @@ static func validate(value: Variant) -> String:
 	return ""
 
 
+static func has_unsupported_contract(value: Variant) -> bool:
+	if not value is Dictionary or value.is_empty():
+		return false
+	return value.get("schema") != SCHEMA or value.get("catalog_version") != Catalog.VERSION
+
+
+static func has_unsupported_address(value: Variant) -> bool:
+	if not value is Dictionary or value.is_empty():
+		return false
+	return value.get("schema") != SCHEMA
+
+
 static func _whole_number_in_range(value: Variant, minimum: int, maximum: int) -> bool:
 	# JSON represents every number as a float after a save/restart round-trip.
 	if not value is int and not value is float:

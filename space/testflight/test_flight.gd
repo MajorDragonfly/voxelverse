@@ -51,22 +51,26 @@ func _exit_tree() -> void:
 func _leave() -> void:
 	if _leaving: return
 	_leaving = true
+	if _campaign_mode:
+		if not get_node("/root/SessionFlow").cancel_campaign_flight_to_title() and is_inside_tree():
+			_leaving = false
+		return
 	view.engine.stop()
 	view.entry.stop()
-	if _campaign_mode:
-		get_node("/root/SessionFlow").cancel_campaign_flight_to_title()
-		return
 	get_tree().change_scene_to_file("res://ui/frontend/main_menu.tscn")
 
 
 func _land_campaign() -> void:
+	if not _leaving or not _campaign_mode or model.mode != "pad": return
+	if not await get_node("/root/SessionFlow").land_campaign_flight(model.campaign_destination()):
+		if is_inside_tree(): _leaving = false
+
+
+func _request_campaign_landing() -> void:
 	if _leaving or not _campaign_mode or model.mode != "pad": return
 	_leaving = true
-	view.engine.stop()
-	view.entry.stop()
-	if not await get_node("/root/SessionFlow").land_campaign_flight(model.campaign_destination()):
-		_leaving = false
-		view.engine.play()
+	get_viewport().set_input_as_handled()
+	call_deferred("_land_campaign")
 
 func _toggle_book() -> void:
 	_mouse=Vector2.ZERO
@@ -179,7 +183,9 @@ func _input(event: InputEvent) -> void:
 	elif key==KEY_E:
 		model.research.reset_reading()
 		if _campaign_mode and model.mode=="pad":
-			_land_campaign()
+			_mouse=Vector2.ZERO
+			_request_campaign_landing()
+			return
 		elif not model.board() and model.mode=="walk": hud.need_ship()
 		else: _last_beat=0
 		_mouse=Vector2.ZERO

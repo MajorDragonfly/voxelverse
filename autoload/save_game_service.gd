@@ -1332,6 +1332,7 @@ static func _has_unsupported_contract(data: Dictionary) -> bool:
 	var campaign: Variant = imported_state.get("campaign", {})
 	if not campaign is Dictionary:
 		return false
+	if campaign.has(SpaceCatalog.FIELD) and SpaceCatalog.has_unsupported_contract(campaign.get(SpaceCatalog.FIELD, {})): return true
 	if Modern.unsupported(campaign): return true
 	if float(campaign.get("schema", 0)) > Campaign.SCHEMA:
 		return true
@@ -1349,6 +1350,7 @@ static func _has_unsupported_contract(data: Dictionary) -> bool:
 	if bodies is Dictionary:
 		for body in bodies.values():
 			if body is Dictionary and (Surface.unsupported(body) or Participants.unsupported_body(body)): return true
+			if body is Dictionary and body.has(SpaceCatalog.ADDRESS_FIELD) and SpaceCatalog.has_unsupported_address(body.get(SpaceCatalog.ADDRESS_FIELD, {})): return true
 			if body is Dictionary and body.has("generator_version") and body["generator_version"] != Campaign.GENERATOR_VERSION:
 				return true
 	return false

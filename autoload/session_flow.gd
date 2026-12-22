@@ -1,6 +1,7 @@
 extends Node
 
 const Text = preload("res://core/localization/ui_text.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 signal menu_error(message: String)
 signal world_started
 signal startup_phase_changed(snapshot: Dictionary)
@@ -257,6 +258,12 @@ func begin_campaign_flight() -> bool:
 	if _shutting_down or loading or scene == null or scene.scene_file_path != SPHERE_SCENE: return false
 	managed = true
 	var saves: Node = get_node("/root/SaveGameService")
+	if not campaign_flight_departure_problem().is_empty():
+		pause_open = true
+		get_tree().paused = true
+		_show_pause("ExpeditionFlight")
+		_message.text = Text.text("SPACE_CAMPAIGN_UNMAPPED")
+		return false
 	var previous_mode: int = scene.process_mode
 	var previous_autosave: bool = saves.autosave_enabled
 	_show_loading(Text.text("SPACE_CAMPAIGN_PREPARE"))
@@ -291,6 +298,11 @@ func begin_campaign_flight() -> bool:
 	return true
 
 
+func campaign_flight_departure_problem() -> String:
+	var address: Variant = get_node("/root/GameState").get_current_body_record().get(SpaceCatalog.ADDRESS_FIELD, {})
+	return SpaceCatalog.validate_address(address)
+
+
 func land_campaign_flight(destination: Dictionary) -> bool:
 	var scene := get_tree().current_scene
 	var saves: Node = get_node("/root/SaveGameService")
@@ -322,9 +334,9 @@ func land_campaign_flight(destination: Dictionary) -> bool:
 func cancel_campaign_flight_to_title() -> bool:
 	var saves: Node = get_node("/root/SaveGameService")
 	if not saves.session_active or saves._body_transfer.is_empty(): return false
+	if not _save(): return false
 	if not saves.rollback_body_transfer(): return false
-	return_to_title()
-	return true
+	return _open_title_after_save()
 
 func _release_world() -> void:
 	var previous := get_tree().current_scene
@@ -612,9 +624,13 @@ func _save() -> bool:
 		_message.text = "Spielstand gespeichert." if saved else "Speichern fehlgeschlagen. Dein Spiel bleibt geöffnet."
 	return saved
 
-func return_to_title() -> void:
+func return_to_title() -> bool:
 	if loading or not _save():
-		return
+		return false
+	return _open_title_after_save()
+
+
+func _open_title_after_save() -> bool:
 	get_node("/root/DisplaySettings").close_menu()
 	get_node("/root/SaveGameService").session_active = false
 	pause_open = false
@@ -625,6 +641,8 @@ func return_to_title() -> void:
 		get_node("/root/SaveGameService").session_active = true
 		toggle_pause()
 		_message.text = "Das Hauptmenü konnte nicht geöffnet werden."
+		return false
+	return true
 
 func request_quit() -> void:
 	if loading:

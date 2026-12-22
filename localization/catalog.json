@@ -20086,6 +20086,11 @@
       "key": "SPACE_CAMPAIGN_START_FAILED",
       "de": "Der Expeditionsflug konnte nicht geöffnet werden. Dein Ausgangsort bleibt erhalten.",
       "en": "The expedition flight could not be opened. Your departure point remains safe."
+    },
+    {
+      "key": "SPACE_CAMPAIGN_UNMAPPED",
+      "de": "Dieser ältere Reiseort ist noch nicht dem Raumkatalog zugeordnet. Kehre zur Heimat zurück und starte den Expeditionsflug dort.",
+      "en": "This older travel location is not yet linked to the space catalog. Return home and begin the expedition flight there."
     }
   ]
 }
