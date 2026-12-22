@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 788,
+  "revision": 789,
   "paused": false,
   "intake_since_utc": "2026-12-22T17:50:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/space-campaign-20261222",
       "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
-      "head_sha": "147ba83c43e7e78f58f2f4ebe7f827339efad73e",
+      "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
       "pr": 365,
-      "checkpoint": "SPACE-CAMPAIGN Head 147ba83 bleibt unverändert. Dashboard, Desktop-Export, Environment-Render, Frontend und öffentliche Kampagnenregression sind grün; Windows-Artefakt 17581383965 ist erzeugt. Godot-Versuch 1 hatte genau einen nicht reproduzierten Ausreißer in living_creatures_world_test (mehrere Nester nach öffentlichem Start); direkter Gegenlauf am identischen Tree bestand mit vier Nestern und erfolgreichem Neustart. Nur der fehlgeschlagene Shard läuft als Versuch 2.",
+      "checkpoint": "SPACE-CAMPAIGN Coroutine-Leakfix steht auf festem Head 3c40bbd: Der langlebige SessionFlow wartet nun auf die Landetransaktion; die freigegebene Flugszene hält keinen GDScriptFunctionState mehr. Fehler-Retry verwendet nur eine WeakRef auf ein noch gültiges Flugfenster; der aufgeschobene KEY_E-Eingabepfad bleibt erhalten. Godot 4.6.3 lokal: space_campaign 32 einschließlich Verbose-Kindprozess ohne FunctionState-Leak, Testflug 224 und Save-Teilnehmer/Futureguards grün.",
       "blocker": null,
-      "updated_at": "2026-12-22T19:08:33.000Z",
+      "updated_at": "2026-12-22T19:33:42.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,13 +48,12 @@
       "milestone": "M8 · Reisevertrag und Weltraumanschluss",
       "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447/artifacts/17581383965"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
       ],
       "stages": [
         {
@@ -5914,46 +5913,46 @@
       "merge_sha": null,
       "current_official_runs": [
         {
-          "id": 51135377520,
+          "id": 51150199502,
           "name": "Project dashboard",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
         },
         {
-          "id": 51135377450,
-          "name": "Public campaign regression review",
-          "status": "pending",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450"
-        },
-        {
-          "id": 51135377420,
-          "name": "Environment render validation",
+          "id": 51150199523,
+          "name": "Desktop export validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523"
         },
         {
-          "id": 51135377368,
+          "id": 51150199519,
           "name": "Godot validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519"
         },
         {
-          "id": 51135377447,
-          "name": "Desktop export validation",
-          "status": "pending",
+          "id": 51150199184,
+          "name": "Environment render validation",
+          "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184"
         },
         {
-          "id": 51135377257,
+          "id": 51150199744,
           "name": "Voxelverse frontend review",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
+        },
+        {
+          "id": 51150199295,
+          "name": "Public campaign regression review",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
         }
       ],
       "ci_failure_history": [
@@ -7623,7 +7622,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-22T19:08:33.000Z",
+      "checks_observed_at": "2026-12-22T19:33:42.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8267,7 +8266,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "92fd642e05d23e1a8d16b9f97501983157734f68",
+      "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
       "main_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
       "pr_url": null,
@@ -12108,7 +12107,7 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
         }
       ],
-      "observed_at": "2026-12-22T19:08:33.000Z",
+      "observed_at": "2026-12-22T19:33:42.000Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12121,130 +12120,129 @@
         "requested_basis_sha": "fba463c982602521ecefe3e4ea69c550a2c2cc70",
         "stage_goal": "SPACE-CAMPAIGN · Neues Spiel erzeugt einen eigenen reproduzierbaren Universums-Seed; Kampagnenwelt und eigene Spezies werden an den manuellen Raumflug übergeben.",
         "test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
-        "head_sha": "147ba83c43e7e78f58f2f4ebe7f827339efad73e",
-        "tree_sha": "92fd642e05d23e1a8d16b9f97501983157734f68",
+        "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
+        "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
         "pr": 365,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/365",
-        "checkpoint": "SPACE-CAMPAIGN Head 147ba83 bleibt unverändert. Dashboard, Desktop-Export, Environment-Render, Frontend und öffentliche Kampagnenregression sind grün; Windows-Artefakt 17581383965 ist erzeugt. Godot-Versuch 1 hatte genau einen nicht reproduzierten Ausreißer in living_creatures_world_test (mehrere Nester nach öffentlichem Start); direkter Gegenlauf am identischen Tree bestand mit vier Nestern und erfolgreichem Neustart. Nur der fehlgeschlagene Shard läuft als Versuch 2.",
-        "next_step": "Gezielten Godot-Shard-Wiederholungslauf übernehmen; bei Erfolg Review-Threads am exakten Head 147ba83 auflösen, exakt mergen und das Windows-x64-Artefakt freigeben.",
+        "checkpoint": "SPACE-CAMPAIGN Coroutine-Leakfix steht auf festem Head 3c40bbd: Der langlebige SessionFlow wartet nun auf die Landetransaktion; die freigegebene Flugszene hält keinen GDScriptFunctionState mehr. Fehler-Retry verwendet nur eine WeakRef auf ein noch gültiges Flugfenster; der aufgeschobene KEY_E-Eingabepfad bleibt erhalten. Godot 4.6.3 lokal: space_campaign 32 einschließlich Verbose-Kindprozess ohne FunctionState-Leak, Testflug 224 und Save-Teilnehmer/Futureguards grün.",
+        "next_step": "Neue vier Pflichtgates, Frontend- und Kampagnen-Review am festen Head 3c40bbd übernehmen; danach offenen Coroutine-Thread auflösen, exakt mergen und ein Windows-x64-Artefakt aus genau diesem Head freigeben.",
         "checks": [
           {
-            "id": 51135377520,
+            "id": 51150199502,
             "name": "Project dashboard",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
           },
           {
-            "id": 51135377450,
-            "name": "Public campaign regression review",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450"
-          },
-          {
-            "id": 51135377420,
-            "name": "Environment render validation",
+            "id": 51150199523,
+            "name": "Desktop export validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523"
           },
           {
-            "id": 51135377368,
+            "id": 51150199519,
             "name": "Godot validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519"
           },
           {
-            "id": 51135377447,
-            "name": "Desktop export validation",
-            "status": "pending",
+            "id": 51150199184,
+            "name": "Environment render validation",
+            "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184"
           },
           {
-            "id": 51135377257,
+            "id": 51150199744,
             "name": "Voxelverse frontend review",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
+          },
+          {
+            "id": 51150199295,
+            "name": "Public campaign regression review",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
           }
         ],
         "current_official_runs": [
           {
-            "id": 51135377520,
+            "id": 51150199502,
             "name": "Project dashboard",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
           },
           {
-            "id": 51135377450,
-            "name": "Public campaign regression review",
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450"
-          },
-          {
-            "id": 51135377420,
-            "name": "Environment render validation",
+            "id": 51150199523,
+            "name": "Desktop export validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523"
           },
           {
-            "id": 51135377368,
+            "id": 51150199519,
             "name": "Godot validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519"
           },
           {
-            "id": 51135377447,
-            "name": "Desktop export validation",
-            "status": "pending",
+            "id": 51150199184,
+            "name": "Environment render validation",
+            "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184"
           },
           {
-            "id": 51135377257,
+            "id": 51150199744,
             "name": "Voxelverse frontend review",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
+          },
+          {
+            "id": 51150199295,
+            "name": "Public campaign regression review",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
           }
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377520",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377420",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377257",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377450",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447/artifacts/17581383965"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199523",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199519",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199184",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
         ],
-        "checks_observed_at": "2026-12-22T19:08:33.000Z",
-        "observed_at": "2026-12-22T19:08:33.000Z",
+        "checks_observed_at": "2026-12-22T19:33:42.000Z",
+        "observed_at": "2026-12-22T19:33:42.000Z",
         "ci_snapshot": {
           "Project dashboard": "queued",
           "Desktop export validation": "pending",
           "Godot validation": "pending",
           "Environment render validation": "queued"
         },
-        "review_threads": 0,
+        "review_threads": 1,
         "local_validation": {
           "engine": "4.6.3.stable.official.7d41c59c4",
-          "head_sha": "147ba83c43e7e78f58f2f4ebe7f827339efad73e",
-          "tree_sha": "92fd642e05d23e1a8d16b9f97501983157734f68",
+          "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
+          "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
           "tests": [
-            "space_campaign_test 32 checks",
+            "space_campaign_test 32 checks + verbose child process",
             "test_flight_test 224 checks",
-            "localization catalog 4015 messages / 2 languages",
+            "save_participants_test",
             "git diff --check"
           ],
-          "result": "Aktiver Körper, gespeicherte Heimatzielkoordinaten, tatsächliche KEY_H-Eingabe im Kindprozess, dynamischer DE/EN-Heimatname sowie Hin-/Rückflug, Speichern, Neustart und Fortsetzung grün.",
-          "ui": "Die Kartenhilfe nutzt weiter Pixelrahmen, Farbrollen, Schrift und Bedienelemente aus ui/design; der Text ersetzt nur Haven durch die vorhandene Heimatbezeichnung. Separate native Ziel-PC-Abnahme bleibt offen."
+          "result": "Hin-/Rücklandung über echte KEY_E-Eingabe, SessionFlow-eigene Coroutine, Speichern, Neustart und Fortsetzung grün; Kindprozess meldet keinen GDScriptFunctionState-Leak.",
+          "ui": "Keine sichtbare Änderung; bestehende ui/design-Bausteine und die zuvor grün geprüfte DE/EN-Matrix bleiben unverändert."
         },
         "frontend_fix": {
           "failed_run": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51099837623",
@@ -12305,7 +12303,7 @@
           "sha256": "d31b76df2619db6d366d663bc3a01f5daf3f81dce275cc1cfd4a9bf5fdc138a6",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377447/artifacts/17581383965",
           "expires_at": "2027-01-05T00:00:00Z",
-          "status": "validated_pending_merge"
+          "status": "stale_predecessor_head_147ba83"
         },
         "godot_retry": {
           "run": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51135377368",
@@ -12314,6 +12312,12 @@
           "first_failure": "Public spherical campaign did not stream multiple nests",
           "direct_retest": "passed; nests=4; restart retained resident group",
           "status": "queued"
+        },
+        "coroutine_fix": {
+          "review_thread": "PRRT_kwDOS4-9cs7HveWM",
+          "status": "waiting_ci",
+          "implementation": "SessionFlow owns await; flight scene receives failure callback through WeakRef only",
+          "test": "verbose outbound+return KEY_E child process contains no GDScriptFunctionState"
         }
       }
     }
@@ -12394,7 +12398,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T19:08:33.000Z",
+  "updated_at": "2026-12-22T19:33:42.000Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
