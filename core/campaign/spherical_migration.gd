@@ -8,6 +8,7 @@ const Blueprint = preload("res://creatures/editor/creature_assembly_blueprint_v7
 const Places = preload("res://core/campaign/spherical_place_migration.gd")
 const Registry = preload("res://core/campaign/body_registry.gd")
 const Atomic = preload("res://core/persistence/atomic_json.gd")
+const SpaceCatalog = preload("res://core/campaign/space_catalog_contract.gd")
 const SCHEMA: int = 1
 const MAX_SOURCE_BYTES: int = 16 * 1024 * 1024
 
@@ -33,7 +34,8 @@ static func blockers(source: Dictionary) -> Array[String]:
 		# intentional: adding a consumer requires an explicit migration adapter.
 		for field in body:
 			if field not in ["id", "system_id", "seed", "generator_version", "surface_mode", "exploration_atlas", "weather_climate",
-					"home_group", "tribe", "tribal_neighbor", "domesticated_animals", "fauna_catalog", "wildlife_foraging", "wildlife_drinking", "legacy_population"]:
+					"home_group", "tribe", "tribal_neighbor", "domesticated_animals", "fauna_catalog", "wildlife_foraging", "wildlife_drinking", "legacy_population",
+					SpaceCatalog.ADDRESS_FIELD]:
 				result.append(id + "/" + str(field) + ": unbekannte Körperdaten; Übernahme muss ausdrücklich geprüft werden.")
 	for key in source.get(Registry.regions_field(source), {}):
 		var record: Variant = source[Registry.regions_field(source)][key]
