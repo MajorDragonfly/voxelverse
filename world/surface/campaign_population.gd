@@ -68,6 +68,7 @@ class ResidentPlan extends RefCounted:
 	var cell: Dictionary
 	var point: Dictionary
 	var role: String
+	var settled := false
 	var seed_value: int
 	var blueprint: Dictionary
 	func build() -> void:
@@ -545,8 +546,11 @@ func _generate(cell: Dictionary, background: bool = false) -> void:
 	if posmod(seed_value, 16) == 1: role = "scavenger"
 	# Decide before freezing the design. Existing residents, friendships
 	# and colony addresses stay intact, including in pre-update saves.
-	if _roaming and role == "predator" and _arrival_zone(point): role = "grazer"
 	var plan := ResidentPlan.new()
+	# A grazing herd on the move has no nest. Keep the designated family
+	# sites around the landing settled, even if all local rolls favour herds.
+	plan.settled = _roaming and _arrival_zone(point)
+	if plan.settled and role == "predator": role = "grazer"
 	plan.cell = cell.duplicate()
 	plan.point = _place_value(point)
 	plan.seed_value = seed_value
@@ -576,7 +580,7 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 		"species_seed": seed_value, "individual_seed": individual, "role": plan.role, "blueprint": blueprint})
 	if Colony.nest_site(cell, int(descriptor.seed)):
 		var founder: Dictionary = storage.record(id)
-		if not founder.is_empty() and Colony.migratory(seed_value, plan.role):
+		if not founder.is_empty() and not plan.settled and Colony.migratory(seed_value, plan.role):
 			founder["herd_route"] = Route.initial()
 		Colony.ensure(self, region, founder)
 	var food: Dictionary = adapter.offset(point, adapter.frame_at(point).x * 5.0)

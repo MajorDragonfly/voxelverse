@@ -38,6 +38,7 @@ func _run() -> void:
 	for record: Dictionary in population.records.values():
 		if not record.has("catalog_species_id") and population._arrival_zone(record.home):
 			_expect(record.role != "predator", "New hostile family appeared inside arrival clearance")
+			_expect(not record.has("herd_route"), "A new arrival nest became a wandering herd")
 	for id: String in population.distant.views:
 		var view: Node3D = population.distant.views[id]
 		_expect(not population.animals.has(id) and not view.is_in_group(&"wildlife") and not view is CollisionObject3D, "Visual animal duplicated an actor or a scan target")
