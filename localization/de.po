@@ -11618,3 +11618,123 @@ msgstr "Bewohner auswählen"
 
 msgid "RIDE_TRUST"
 msgstr "Vertrauen {amount} %"
+
+msgid "FLIGHT_ENTRY"
+msgstr "Testflug ins All"
+
+msgid "FLIGHT_CHART"
+msgstr "Flugkarte"
+
+msgid "FLIGHT_PAUSED"
+msgstr "Flug pausiert · Ziel wählen oder weiterfliegen"
+
+msgid "FLIGHT_SYSTEM"
+msgstr "Sonnensystem"
+
+msgid "FLIGHT_BINARY"
+msgstr "Doppelstern"
+
+msgid "FLIGHT_WORLDS"
+msgstr "Landeplätze"
+
+msgid "FLIGHT_PLANET"
+msgstr "Planet"
+
+msgid "FLIGHT_MOON"
+msgstr "Mond"
+
+msgid "FLIGHT_HERE"
+msgstr "Hier gelandet"
+
+msgid "FLIGHT_VISITED"
+msgstr "Besucht"
+
+msgid "FLIGHT_COURSE_TO"
+msgstr "Anfliegen"
+
+msgid "FLIGHT_JUMP_TO"
+msgstr "Springen"
+
+msgid "FLIGHT_TITLE"
+msgstr "Hauptmenü"
+
+msgid "FLIGHT_BACK"
+msgstr "Weiterfliegen"
+
+msgid "FLIGHT_MOVE"
+msgstr "W / S   Vor / zurück      A / D   Drehen      Maus oder Pfeiltasten   Steuern      Umschalt   Schub"
+
+msgid "FLIGHT_RISE"
+msgstr "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landen"
+
+msgid "FLIGHT_NAV"
+msgstr "Tab   Ziel wechseln      F   Anflug      J   Nächstes System      H   Zurück nach Haven"
+
+msgid "FLIGHT_PAD"
+msgstr "Am Boden"
+
+msgid "FLIGHT_ASCEND"
+msgstr "Steigflug"
+
+msgid "FLIGHT_DESCEND"
+msgstr "Landeanflug"
+
+msgid "FLIGHT_PILOT"
+msgstr "Freier Flug"
+
+msgid "FLIGHT_COURSE"
+msgstr "Autopilot"
+
+msgid "FLIGHT_JUMP"
+msgstr "Systemsprung"
+
+msgid "FLIGHT_TARGET"
+msgstr "Ziel"
+
+msgid "FLIGHT_DIST"
+msgstr "%d m entfernt"
+
+msgid "FLIGHT_STATUS"
+msgstr "%d m/s   ·   Höhe %d m"
+
+msgid "FLIGHT_START"
+msgstr "Leertaste   Abheben"
+
+msgid "FLIGHT_FLY"
+msgstr "F   Anflug"
+
+msgid "FLIGHT_LAND"
+msgstr "L   Landen auf %s"
+
+msgid "FLIGHT_STOP"
+msgstr "X   Autopilot aus"
+
+msgid "FLIGHT_STEER"
+msgstr "W / S   Schub"
+
+msgid "FLIGHT_NEXT"
+msgstr "J   Systemsprung"
+
+msgid "FLIGHT_MAP"
+msgstr "M   Flugkarte"
+
+msgid "FLIGHT_LIFTING"
+msgstr "Fahrwerk fährt ein"
+
+msgid "FLIGHT_GEAR"
+msgstr "Automatische Landung"
+
+msgid "FLIGHT_SHIFT"
+msgstr "Sprung nach %s"
+
+msgid "FLIGHT_LIMIT"
+msgstr "Schutzbremse aktiv"
+
+msgid "FLIGHT_FAR"
+msgstr "Näher an einen Planeten fliegen oder mit F anfliegen"
+
+msgid "FLIGHT_BUSY"
+msgstr "Nach dem Manöver kannst du ein Ziel wählen."
+
+msgid "FLIGHT_CYCLE"
+msgstr "Tab   Ziel wechseln"

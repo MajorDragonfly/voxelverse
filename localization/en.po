@@ -11618,3 +11618,123 @@ msgstr "Select a resident"
 
 msgid "RIDE_TRUST"
 msgstr "Trust {amount}%"
+
+msgid "FLIGHT_ENTRY"
+msgstr "Space test flight"
+
+msgid "FLIGHT_CHART"
+msgstr "Flight chart"
+
+msgid "FLIGHT_PAUSED"
+msgstr "Paused · Choose a destination or resume"
+
+msgid "FLIGHT_SYSTEM"
+msgstr "Star system"
+
+msgid "FLIGHT_BINARY"
+msgstr "Binary star"
+
+msgid "FLIGHT_WORLDS"
+msgstr "Landing sites"
+
+msgid "FLIGHT_PLANET"
+msgstr "Planet"
+
+msgid "FLIGHT_MOON"
+msgstr "Moon"
+
+msgid "FLIGHT_HERE"
+msgstr "Landed here"
+
+msgid "FLIGHT_VISITED"
+msgstr "Visited"
+
+msgid "FLIGHT_COURSE_TO"
+msgstr "Set course"
+
+msgid "FLIGHT_JUMP_TO"
+msgstr "Jump"
+
+msgid "FLIGHT_TITLE"
+msgstr "Main menu"
+
+msgid "FLIGHT_BACK"
+msgstr "Resume flight"
+
+msgid "FLIGHT_MOVE"
+msgstr "W / S   Forward / reverse      A / D   Turn      Mouse or arrows   Steer      Shift   Boost"
+
+msgid "FLIGHT_RISE"
+msgstr "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Land"
+
+msgid "FLIGHT_NAV"
+msgstr "Tab   Next target      F   Set course      J   Next system      H   Return to Haven"
+
+msgid "FLIGHT_PAD"
+msgstr "On the pad"
+
+msgid "FLIGHT_ASCEND"
+msgstr "Ascending"
+
+msgid "FLIGHT_DESCEND"
+msgstr "Descending"
+
+msgid "FLIGHT_PILOT"
+msgstr "Free flight"
+
+msgid "FLIGHT_COURSE"
+msgstr "Autopilot"
+
+msgid "FLIGHT_JUMP"
+msgstr "System jump"
+
+msgid "FLIGHT_TARGET"
+msgstr "Target"
+
+msgid "FLIGHT_DIST"
+msgstr "%d m away"
+
+msgid "FLIGHT_STATUS"
+msgstr "%d m/s   ·   Altitude %d m"
+
+msgid "FLIGHT_START"
+msgstr "Space   Take off"
+
+msgid "FLIGHT_FLY"
+msgstr "F   Set course"
+
+msgid "FLIGHT_LAND"
+msgstr "L   Land on %s"
+
+msgid "FLIGHT_STOP"
+msgstr "X   Cancel course"
+
+msgid "FLIGHT_STEER"
+msgstr "W / S   Thrust"
+
+msgid "FLIGHT_NEXT"
+msgstr "J   Jump system"
+
+msgid "FLIGHT_MAP"
+msgstr "M   Chart"
+
+msgid "FLIGHT_LIFTING"
+msgstr "Retracting gear"
+
+msgid "FLIGHT_GEAR"
+msgstr "Automatic landing"
+
+msgid "FLIGHT_SHIFT"
+msgstr "Jump to %s"
+
+msgid "FLIGHT_LIMIT"
+msgstr "Safety brake engaged"
+
+msgid "FLIGHT_FAR"
+msgstr "Move closer to a planet or press F to set course"
+
+msgid "FLIGHT_BUSY"
+msgstr "You can choose a destination after the manoeuvre."
+
+msgid "FLIGHT_CYCLE"
+msgstr "Tab   Next target"

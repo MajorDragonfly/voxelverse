@@ -45,6 +45,9 @@ func _ready() -> void:
 	_show_home()
 	_flow.menu_error.connect(_show_error)
 	get_node("/root/LocaleManager").language_changed.connect(_language_changed)
+	if "--test-flight" in OS.get_cmdline_user_args() and not get_tree().has_meta("flight_consumed"):
+		get_tree().set_meta("flight_consumed", true)
+		_start_flight.call_deferred()
 	if "--pause-menu-smoke" in OS.get_cmdline_user_args() and not get_tree().has_meta("pause_menu_consumed"):
 		get_tree().set_meta("pause_menu_consumed", true)
 		get_tree().root.add_child.call_deferred(load("res://core/diagnostics/pause_menu_probe.gd").new())
@@ -122,13 +125,15 @@ func _layout() -> void:
 	_wordmark.size = Vector2(minf(size.x - inset * 2, width * 1.19), minf(116, size.y * 0.13))
 	_wordmark.position = Vector2(inset, maxf(22.0, size.y * 0.113))
 	var form := _page == "new"
+	var small_title := _page == "home" and size.y < 800
+	if small_title: _wordmark.position.y = maxf(18.0, size.y * 0.06)
 	if form:
 		_wordmark.size = Vector2(width, clampf(size.y * 0.095, 36.0, 84.0))
 		_wordmark.position.y = clampf((size.y - 620.0) * 0.24, 16.0, 164.0)
-	var gap := 16.0 if form else clampf(size.y * 0.055, 12, 72)
+	var gap := 16.0 if form or small_title else clampf(size.y * 0.055, 12, 72)
 	_menu_frame.position = Vector2(inset, _wordmark.position.y + _wordmark.size.y + gap)
 	_footer.visible = not form or size.y >= 660
-	var bottom := (66.0 if _footer.visible else 16.0) if form else 82.0
+	var bottom := (66.0 if _footer.visible else 16.0) if form else (56.0 if small_title else 82.0)
 	var available := maxf(120.0, size.y - _menu_frame.position.y - bottom)
 	_menu_frame.size = Vector2(width, minf(available, 528.0) if form else available)
 	_planet_art.visible = true
@@ -154,7 +159,7 @@ func _action(parent: Node, text: String, action: Callable, id: String, symbol: S
 	button.custom_minimum_size.y = 42 if small else 52
 	button.add_theme_font_size_override("font_size", 16 if small else 21)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var auxiliary := id in ["TribalPlaytest", "FleetTrial"]
+	var auxiliary := id in ["TribalPlaytest", "FleetTrial", "TestFlight"]
 	var on_title := _page == "home"
 	var extent := 24 if auxiliary else (40 if primary else 32) if on_title else 24
 	if Plates.PLATES.has(symbol):
@@ -228,6 +233,7 @@ func _show_home() -> void:
 	_action(_body, "Steuerung", _show_help, "Controls", "controls", false, true)
 	_action(_body, "Beenden", func(): _flow.request_quit(), "Quit", "quit", false, true)
 	_body.add_child(HSeparator.new())
+	_action(_body, "FLIGHT_ENTRY", _start_flight, "TestFlight", "space", false, true)
 	var development_row := HBoxContainer.new()
 	development_row.add_theme_constant_override("separation", 8)
 	_body.add_child(development_row)
@@ -306,6 +312,9 @@ func _show_new() -> void:
 	begin.size_flags_stretch_ratio = 1.7
 	_action(_new_actions, "Zurück", _show_home, "Back", "back", false, true)
 	_title_input.grab_focus()
+
+func _start_flight() -> void:
+	get_tree().change_scene_to_file("res://space/testflight/test_flight.tscn")
 
 func _show_tribal_test() -> void:
 	_clear("tribal_test")
