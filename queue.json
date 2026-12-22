@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 790,
+  "revision": 791,
   "paused": false,
-  "intake_since_utc": "2026-12-22T17:50:00.000Z",
+  "intake_since_utc": "2026-12-22T19:37:46.753Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
       "pr": 365,
-      "checkpoint": "SPACE-CAMPAIGN Coroutine-Leakfix steht auf festem Head 3c40bbd: Der langlebige SessionFlow wartet nun auf die Landetransaktion; die freigegebene Flugszene hält keinen GDScriptFunctionState mehr. Fehler-Retry verwendet nur eine WeakRef auf ein noch gültiges Flugfenster; der aufgeschobene KEY_E-Eingabepfad bleibt erhalten. Godot 4.6.3 lokal: space_campaign 32 einschließlich Verbose-Kindprozess ohne FunctionState-Leak, Testflug 224 und Save-Teilnehmer/Futureguards grün.",
+      "checkpoint": "Die Eingabe über E wurde auf 3c40bbd mit absichtlich abgebrochener erster Landung, erneutem Versuch, Heimkehr, Speichern und Neustart unter Godot 4.6.3 geprüft. Der Spielstand blieb beim Abbruch intakt. Keine verwaisten Funktionszustände. Die sechs laufenden Prüfungen und den neuen Windows-Export übernehmen.",
       "blocker": null,
-      "updated_at": "2026-12-22T19:35:04.000Z",
+      "updated_at": "2026-12-22T19:37:47.200Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -12124,7 +12124,7 @@
         "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
         "pr": 365,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/365",
-        "checkpoint": "SPACE-CAMPAIGN Coroutine-Leakfix steht auf festem Head 3c40bbd: Der langlebige SessionFlow wartet nun auf die Landetransaktion; die freigegebene Flugszene hält keinen GDScriptFunctionState mehr. Fehler-Retry verwendet nur eine WeakRef auf ein noch gültiges Flugfenster; der aufgeschobene KEY_E-Eingabepfad bleibt erhalten. Godot 4.6.3 lokal: space_campaign 32 einschließlich Verbose-Kindprozess ohne FunctionState-Leak, Testflug 224 und Save-Teilnehmer/Futureguards grün.",
+        "checkpoint": "Die Eingabe über E wurde auf 3c40bbd mit absichtlich abgebrochener erster Landung, erneutem Versuch, Heimkehr, Speichern und Neustart unter Godot 4.6.3 geprüft. Der Spielstand blieb beim Abbruch intakt. Keine verwaisten Funktionszustände. Die sechs laufenden Prüfungen und den neuen Windows-Export übernehmen.",
         "next_step": "Neue vier Pflichtgates, Frontend- und Kampagnen-Review am festen Head 3c40bbd übernehmen; danach offenen Coroutine-Thread auflösen, exakt mergen und ein Windows-x64-Artefakt aus genau diesem Head freigeben.",
         "checks": [
           {
@@ -12311,13 +12311,20 @@
           "failed_test": "living_creatures_world_test",
           "first_failure": "Public spherical campaign did not stream multiple nests",
           "direct_retest": "passed; nests=4; restart retained resident group",
-          "status": "queued"
+          "status": "passed_on_predecessor_147ba83"
         },
         "coroutine_fix": {
           "review_thread": "PRRT_kwDOS4-9cs7HveWM",
           "status": "waiting_ci",
           "implementation": "SessionFlow owns await; flight scene receives failure callback through WeakRef only",
-          "test": "verbose outbound+return KEY_E child process contains no GDScriptFunctionState"
+          "test": "verbose outbound+return KEY_E child process contains no GDScriptFunctionState",
+          "runtime_retest": {
+            "at": "2026-12-22T19:37:47.200Z",
+            "verified_runtime_blobs": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
+            "seed": 10435,
+            "lifecycle": "interrupted arrival, retry via E, moon, H, home, save, reopen, clean exit",
+            "passed": true
+          }
         },
         "worker_handoff": {
           "at": "2026-12-22T19:35:04.000Z",
@@ -12379,33 +12386,33 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "voxelverse-20261222-1509-space-campaign-root-474d0ddc",
+    "owner": "voxelverse-20261222-1937-flight-release-029f0664cb19",
     "last_handoff_at": "2026-12-22T11:17:18.347Z",
-    "updated_at": "2026-12-22T18:09:00.000Z",
+    "updated_at": "2026-12-22T19:37:47.200Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T17:50:00.000Z",
+      "started": "2026-12-22T19:37:46.753Z",
       "received": 2,
-      "eligible": 1,
-      "applied": 1,
-      "comment_id": 7958196710
+      "eligible": 0,
+      "applied": 0
     },
     "handoff": {
-      "at": "2026-12-22T18:09:00.000Z",
+      "at": "2026-12-22T19:37:47.200Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "SPACE-CAMPAIGN",
-      "next_step": "Aktuelle vier Pflichtgates, Frontend-Review und alle Review-Threads am festen Head 3dab0ba übernehmen; bei Erfolg exakt mergen und Windows-x64-ZIP aus diesem Stand bereitstellen.",
+      "next_step": "Neue vier Pflichtgates, Frontend- und Kampagnen-Review am festen Head 3c40bbd übernehmen; danach offenen Coroutine-Thread auflösen, exakt mergen und ein Windows-x64-Artefakt aus genau diesem Head freigeben.",
       "main": "aa26048b8d11c567e9400afa03e9b9c1a4cad9a1",
       "active_pr": 365,
       "branch": "agent/space-campaign-20261222",
-      "head_sha": "3dab0ba90513c0a87a2494cae621f211101ba402",
+      "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
+      "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T19:35:04.000Z",
+  "updated_at": "2026-12-22T19:37:47.200Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
