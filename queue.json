@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 789,
+  "revision": 790,
   "paused": false,
   "intake_since_utc": "2026-12-22T17:50:00.000Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 365,
       "checkpoint": "SPACE-CAMPAIGN Coroutine-Leakfix steht auf festem Head 3c40bbd: Der langlebige SessionFlow wartet nun auf die Landetransaktion; die freigegebene Flugszene hält keinen GDScriptFunctionState mehr. Fehler-Retry verwendet nur eine WeakRef auf ein noch gültiges Flugfenster; der aufgeschobene KEY_E-Eingabepfad bleibt erhalten. Godot 4.6.3 lokal: space_campaign 32 einschließlich Verbose-Kindprozess ohne FunctionState-Leak, Testflug 224 und Save-Teilnehmer/Futureguards grün.",
       "blocker": null,
-      "updated_at": "2026-12-22T19:33:42.000Z",
+      "updated_at": "2026-12-22T19:35:04.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5915,8 +5915,8 @@
         {
           "id": 51150199502,
           "name": "Project dashboard",
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
         },
         {
@@ -5943,7 +5943,7 @@
         {
           "id": 51150199744,
           "name": "Voxelverse frontend review",
-          "status": "queued",
+          "status": "in_progress",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
         },
@@ -7622,7 +7622,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-22T19:33:42.000Z",
+      "checks_observed_at": "2026-12-22T19:35:04.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -12107,7 +12107,7 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51043215939"
         }
       ],
-      "observed_at": "2026-12-22T19:33:42.000Z",
+      "observed_at": "2026-12-22T19:35:04.000Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12130,8 +12130,8 @@
           {
             "id": 51150199502,
             "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
           },
           {
@@ -12158,7 +12158,7 @@
           {
             "id": 51150199744,
             "name": "Voxelverse frontend review",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
           },
@@ -12174,8 +12174,8 @@
           {
             "id": 51150199502,
             "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199502"
           },
           {
@@ -12202,7 +12202,7 @@
           {
             "id": 51150199744,
             "name": "Voxelverse frontend review",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744"
           },
@@ -12222,8 +12222,8 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199744",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51150199295"
         ],
-        "checks_observed_at": "2026-12-22T19:33:42.000Z",
-        "observed_at": "2026-12-22T19:33:42.000Z",
+        "checks_observed_at": "2026-12-22T19:35:04.000Z",
+        "observed_at": "2026-12-22T19:35:04.000Z",
         "ci_snapshot": {
           "Project dashboard": "queued",
           "Desktop export validation": "pending",
@@ -12318,6 +12318,13 @@
           "status": "waiting_ci",
           "implementation": "SessionFlow owns await; flight scene receives failure callback through WeakRef only",
           "test": "verbose outbound+return KEY_E child process contains no GDScriptFunctionState"
+        },
+        "worker_handoff": {
+          "at": "2026-12-22T19:35:04.000Z",
+          "head_sha": "3c40bbd96a98b934422b3c750a68164e1cd7693a",
+          "tree_sha": "c34264a88fe3ac06907e116732923ee817b9db03",
+          "status": "waiting_ci",
+          "next": "Use only runs 51150199502/523/519/184/744/295 for head 3c40bbd. After all green, confirm thread PRRT_kwDOS4-9cs7HveWM, resolve it, exact-head merge PR #365, verify main, then publish the Windows artifact from the same head."
         }
       }
     }
@@ -12398,7 +12405,7 @@
       "needs_merge": true
     }
   },
-  "updated_at": "2026-12-22T19:33:42.000Z",
+  "updated_at": "2026-12-22T19:35:04.000Z",
   "current_milestone": {
     "id": "CREATURE-AWAKENING",
     "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
