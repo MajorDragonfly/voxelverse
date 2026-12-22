@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 99,
-  "owner": "voxelverse-20261222-1937-flight-release-029f0664cb19",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-22T19:37:47.200Z",
-  "updated_at": "2026-12-22T20:22:51.437Z",
-  "expires_at": "2026-12-22T21:12:47.200Z",
-  "renewed_at": "2026-12-22T19:37:47.200Z",
-  "base_tree_sha": "c09775edd1d016209c26ff95ade64d59ebe71af8"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-22T20:23:10.135Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "52717f85e9d82c60d0f3712795511f3568ba0ccc"
 }
