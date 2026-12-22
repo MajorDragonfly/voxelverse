@@ -134,6 +134,15 @@ func run(tree: SceneTree, player: Node3D, capture: String = "") -> Dictionary:
 	_check(_scanner.target == null and _scanner.ratio() == 0.0, "Completely occluded visual animal was scanned")
 	measurements.append({"case": "full_occlusion", "query_ms": _scanner.last_query_usec / 1000.0, "rays": _scanner.last_scan_rays})
 	await _record("Full wall occlusion / scan is blocked")
+	# Terrain and irregular rocks use triangle colliders. Unlike a solid
+	# BoxShape3D, this cannot use the eight-corner early-out.
+	collision.shape = box.create_trimesh_shape()
+	await _settle()
+	_scanner._physics_process(1.0 / 30.0)
+	_check(_scanner.target == null and _scanner.ratio() == 0.0, "Scanner saw through a terrain mesh")
+	_check(_scanner.last_scan_rays <= 100, "Hidden triangle fan issued unbounded visibility queries")
+	measurements.append({"case": "mesh_occlusion", "query_ms": _scanner.last_query_usec / 1000.0, "rays": _scanner.last_scan_rays})
+	collision.shape = shape
 	shape.size = Vector3(0.05, 6, 0.4)
 	box.size = shape.size
 	await _settle()

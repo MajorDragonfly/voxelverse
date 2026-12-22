@@ -38,15 +38,24 @@ void fragment() {
 	float forest=smoothstep(.518,.563,h)*(1.-smoothstep(.648,.744,h));
 	soil=mix(soil,hills,forest*near_field*smoothstep(.27,.98,COLOR.g+soil_noise*.47)*.65);
 	soil*=1.+near_field*(.22*soil_noise+.10*moss)+close_up*.18*grain;
-	vec3 water=mix(deep,shallows,smoothstep(.345,.49,h+soil_noise*.025*near_field));
-	float surf=1.-smoothstep(.0008,.0048,abs(h-.485));
-	float wave=sin(dot(p,vec3(.69,.31,.89))+TIME*1.52+moss*2.3);
-	float chop=sin(dot(p,vec3(-.72,.55,.49))+TIME+soil_noise*4.6);
-	float ripple=(wave*.55+chop*.45)*(1.-smoothstep(80.,315.,dist));
-	water*=.90+.10*ripple+near_field*soil_noise*.19;
-	water+=vec3(.27,.43,.45)*smoothstep(.81,1.,ripple)*close_up;
-	vec3 ground=mix(water,soil,land);
-	ground=mix(ground,vec3(.72,.91,.93),surf*(.46+.21*ripple)*near_field*(1.-dry));
+	vec3 ground=soil;
+	if (dry<.5 && h<.502) {
+		// Swells follow the shore. Advect short crests through a slower
+		// noise field rather than crossing two regular planes of waves.
+		float swell=stones(p*.066+vec3(TIME*.116,0.,TIME*.064));
+		float wind=stones(p*vec3(.21,.13,.48)+vec3(3.2,-4.8,TIME*.57)+swell);
+		float light=smoothstep(.355,.489,h+soil_noise*.025*near_field);
+		vec3 water=mix(deep,shallows,light);
+		float ripple=(swell-.5)*.37+(wind-.5)*.2;
+		float detail=1.-smoothstep(124.,530.,dist);
+		water*=.94+detail*ripple+near_field*soil_noise*.22;
+		water+=vec3(.23,.48,.53)*smoothstep(.76,.91,wind+soil_noise*.18)*detail;
+		ground=mix(water,soil,land);
+		float wash=.00095*sin(TIME*1.4+5.*swell)+.0023*(wind-.5);
+		float surf=1.-smoothstep(.00035,.00375,abs(h-.486+wash));
+		float breaker=1.-smoothstep(.0002,.0014,abs(h-.479+wash*.9));
+		ground=mix(ground,vec3(.77,.94,.96),near_field*(surf*.72+breaker*.37*smoothstep(.31,.67,swell)));
+	}
 	NORMAL=normalize(mix(mat3(VIEW_MATRIX)*radial,NORMAL,land));
 	float fog=smoothstep(68.,1770.,dist)*(0.91-0.73*dry)*(1.-overhead);
 	float orbit=max(overhead*overhead,1.-near_field);

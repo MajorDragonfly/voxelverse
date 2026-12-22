@@ -40,7 +40,7 @@ func _ready() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = Sky.new()
 	env.sky.process_mode = Sky.PROCESS_MODE_REALTIME
-	env.sky.radiance_size = Sky.RADIANCE_SIZE_32
+	env.sky.radiance_size = Sky.RADIANCE_SIZE_256
 	sky_mat.shader = SkyShader
 	env.sky.sky_material = sky_mat
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -229,6 +229,9 @@ func frame(m: RefCounted, dt: float) -> void:
 		_globe_map(m,local)
 		return
 	camera.near=1.25 if mode == "pilot" else 0.12
+	# Keep contact shadows under the trees during a low pass. Only the
+	# detailed groves cast them, with a tighter range on foot.
+	sun.directional_shadow_max_distance = 245.0 if mode=="pilot" and height<245.0 else 57.0
 	air = 1.0-smoothstep(6.0,0.107*local.radius,height)
 	if local.kind == "moon": air *= 0.065
 	var up: Vector3 = (m.pos-local.center).normalized()

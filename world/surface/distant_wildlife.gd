@@ -17,7 +17,7 @@ func _init() -> void:
 	_mat.roughness = 0.9
 
 
-func sync(host: Node, wanted: Dictionary, owned: Dictionary) -> void:
+func sync(host: Node, wanted: Dictionary, owned: Dictionary, arriving := false) -> void:
 	var visible: Array[Dictionary] = []
 	var eye: Vector3 = host.player.global_position
 	for key: String in wanted:
@@ -28,7 +28,7 @@ func sync(host: Node, wanted: Dictionary, owned: Dictionary) -> void:
 			var distance := point.distance_squared_to(eye)
 			if distance > RANGE * RANGE: continue
 			# Never introduce a new visual-only target under the reticle.
-			if distance < 20.0 * 20.0 and not views.has(record.id): continue
+			if not views.has(record.id) and distance < (36.0 if arriving else 400.0): continue
 			visible.append({"record":record, "point":point, "distance":distance})
 	visible.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
 	var keep := {}

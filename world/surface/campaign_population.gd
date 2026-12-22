@@ -42,6 +42,8 @@ var nests: Dictionary = {}
 var nest_views: Dictionary = {}
 var distant := preload("res://world/surface/distant_wildlife.gd").new()
 var _exchange := ""
+var _arrival_steps := 0
+var _arrival_settled := 0
 var records: Dictionary = {}
 var adapter: RefCounted
 var player: CharacterBody3D
@@ -128,7 +130,11 @@ func _ready() -> void:
 	add_to_group(&"campaign_surface_population")
 
 func _process(delta: float) -> void:
-	if not storage_error.is_empty() or get_node("/root/SessionFlow").loading or not get_parent().world_initialized: return
+	if not storage_error.is_empty(): return
+	if get_node("/root/SessionFlow").loading:
+		if not get_parent().world_initialized and _arrival_settled < 16 and _arrival_steps < 96: _prepare_arrival()
+		return
+	if not get_parent().world_initialized: return
 	var started: int = Time.get_ticks_usec()
 	# A detached save already captured the active population this frame.
 	# Let the next frame handle any due model upload or population update.
@@ -170,6 +176,32 @@ func _process(delta: float) -> void:
 		_tick()
 		if not storage.store.last_error.is_empty(): _storage_failed()
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
+
+# Use otherwise idle loading frames, with no delay to releasing the player.
+# Only prepare the closest pages and their appearance. No actors, damage,
+# scan hitboxes, habitat replacements or live simulation before arrival.
+func _prepare_arrival() -> void:
+	if Engine.get_process_frames() == _checkpoint_frame: return
+	if adapter.terrain.heavy_stream_frame == Engine.get_process_frames(): return
+	if _resident != null and not WorkerThreadPool.is_task_completed(_resident.task): return
+	_arrival_steps += 1
+	_timer = 0.0
+	if _nest_job.receive(): return
+	var observer: Dictionary = player.location()
+	var wanted: Dictionary = Model.Cells.nearby(descriptor, observer)
+	storage.pin(wanted.keys())
+	var ready := 0
+	for key: String in wanted:
+		if storage.loaded_region(key).get("generated", false): ready += 1
+	if ready < 8 or _resident != null:
+		_stream_regions(wanted, observer)
+	else:
+		_arrival_settled += 1
+	if not storage.store.last_error.is_empty():
+		_storage_failed()
+		return
+	_sync_nests(wanted, true)
+
 
 func _tick() -> void:
 	var started := Time.get_ticks_usec()
@@ -233,7 +265,11 @@ func _tick() -> void:
 		for record: Dictionary in region.objects.values():
 			if animals.has(record.id) or owned.has(record.id): continue
 			var distance: float = adapter.to_local(record.location).distance_squared_to(player.global_position)
-			if full and not record.has("catalog_species_id") and distance > 42.0 * 42.0: continue
+			# Do not request a distant catalog animal just retired for an
+			# approaching group. It stays visible with its frozen identity.
+			if full:
+				var entry_distance := 33.0 if record.has("catalog_species_id") else 42.0
+				if distance > entry_distance * entry_distance: continue
 			if distance < ACTIVE_DISTANCE * ACTIVE_DISTANCE:
 				candidates.append(record)
 				distances[record.id] = distance
@@ -307,21 +343,23 @@ func _look_ahead(observer: Dictionary) -> Dictionary:
 	return Cube.from_direction(descriptor.id, [origin[0] + lead.x, origin[1] + lead.y, origin[2] + lead.z])
 
 
-# Protect interactions, unique catalog actors and the scan radius. Leave a
+# Protect interactions, nearby catalog actors and the scan radius. Leave a
 # gap between promotion and retirement so a turn cannot churn two herds.
 func _approach_candidates(candidates: Array[Dictionary], distances: Dictionary) -> String:
 	if candidates.is_empty(): return ""
 	var release := ""
-	var far := maxf(34.0, player.inspection_radius + 4.0)
+	var far := maxf(25.0, player.inspection_radius + 4.0)
 	for id: String in animals:
 		var actor: Node3D = animals[id]
-		if not actor.catalog_species.is_empty(): continue
 		var distance := actor.global_position.distance_to(player.global_position)
+		if not actor.catalog_species.is_empty():
+			if distance <= 46.0: continue
+			distance -= 12.0
 		if distance > far:
 			release = id
 			far = distance
 	if release.is_empty(): return ""
-	var limit := minf(42.0, far - 14.0)
+	var limit := minf(42.0, far - 6.0)
 	var eligible: Array[Dictionary] = []
 	for record: Dictionary in candidates:
 		if record.has("catalog_species_id") or record.get("encounter", {}).get("dead", false): continue
@@ -712,6 +750,8 @@ func _remove(collection: Dictionary, id: String) -> void:
 
 func _loaded(_path: String) -> void:
 	_site_songs.clear()
+	_arrival_steps = 0
+	_arrival_settled = 0
 	_exchange = ""
 	distant.clear()
 	_cancel_resident()
@@ -801,7 +841,7 @@ func _prepare_scan(actor: Node3D) -> void:
 	if scanner != null: scanner.prepare_actor(actor)
 
 
-func _sync_nests(wanted: Dictionary) -> void:
+func _sync_nests(wanted: Dictionary, arriving := false) -> void:
 	var nearby: Array[Dictionary] = []
 	var retained := {}
 	var eye := player.global_position
@@ -816,8 +856,8 @@ func _sync_nests(wanted: Dictionary) -> void:
 	_retire_nest_views(retained)
 	nearby.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
 	_stream_nest_views(nearby)
-	_update_nest_scans(nearby)
-	distant.sync(self, wanted, body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}))
+	if not arriving: _update_nest_scans(nearby)
+	distant.sync(self, wanted, body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}), arriving)
 
 
 func _retire_nest_views(retained: Dictionary) -> void:

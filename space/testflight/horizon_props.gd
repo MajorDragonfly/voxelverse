@@ -22,9 +22,17 @@ func setup(body: Dictionary, colors: Array) -> void:
 	climate=body.climate
 	shader.shader=Horizon
 	shader.set_shader_parameter("mist",Color(colors[6]))
-	for kind in range(1,4):
+	for kind in range(4):
 		var b:=Batch.new()
-		if kind==1:
+		if kind==0:
+			var leaf := Color(colors[4])
+			var tips := Color(colors[3])
+			if climate==3: leaf = leaf.lerp(Color("e5faff"),.6)
+			b.block(Vector3(0,-1.3,0),Vector3(.88,8.5,.88),Color("674936"))
+			for j in 4:
+				var width := 4.12-.94*j
+				b.block(Vector3(0,2.77+1.31*j,0),Vector3(width,1.63,width),leaf.lerp(tips,.09+.105*j))
+		elif kind==1:
 			var tone:=Color(colors[4])
 			b.block(Vector3(0,-1.3,0),Vector3(1.0,9.,1.0),Color("674936"))
 			var tip := tone.lerp(Color(colors[3]),.38)
@@ -75,7 +83,7 @@ func _fill(tile: Vector2i, r: float) -> void:
 	var group:=Node3D.new()
 	add_child(group)
 	_tiles[tile]=group
-	var spots: Array=[[],[],[]]
+	var spots: Array=[[],[],[],[]]
 	for j in SIDE:
 		for i in SIDE:
 			var x:=tile.x*SIDE+i
@@ -92,7 +100,7 @@ func _fill(tile: Vector2i, r: float) -> void:
 			var s:=_rng.randf_range(.64,1.43)
 			if kind==2 and chance>.32: s*=.58
 			var frame:=Cube.frame(d).rotated(d,_rng.randf()*TAU).scaled(Vector3.ONE*s)
-			spots[maxi(0,kind-1)].append(Transform3D(frame,d*(r+field.height(d,v)-.23*s)))
+			spots[kind].append(Transform3D(frame,d*(r+field.height(d,v)-.23*s)))
 	for i in spots.size():
 		if spots[i].is_empty(): continue
 		var draw:=MultiMeshInstance3D.new()
