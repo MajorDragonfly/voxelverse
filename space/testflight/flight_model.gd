@@ -3,6 +3,7 @@ extends RefCounted
 ## linear scale. Every body keeps an independent landing direction in this run.
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Landform = preload("res://space/testflight/landform.gd")
+const Manual = preload("res://space/testflight/atmospheric_flight.gd")
 const Walker = preload("res://space/testflight/ground_walk.gd")
 const SCALE := 64.0
 const Solar = preload("res://world/space/celestial_system.gd")
@@ -36,6 +37,7 @@ var _slot := 0
 var _course := -1
 var to_land := Vector3.ZERO
 var walk := Walker.new()
+var helm := Manual.new()
 var axis := Basis.IDENTITY
 var pin := Vector3.UP
 var _origin_mode := "pilot"
@@ -80,7 +82,7 @@ func _register(id: String, title: String, solar: RefCounted, ids: Array) -> void
 		var r := float(RADII[i]) * SCALE * (1.0 if n == 0 else 0.88 + posmod(int(obj.seed), 28) * 0.01)
 		var entry := {"id":obj.id, "title":obj.name, "kind":obj.kind, "seed":obj.seed,
 			"radius":r, "center":center, "climate":2 if i == 2 else posmod(i + n * 3, 6),
-			"rings":i == 3 or (i == 1 and n == 0),"site":Vector3.UP}
+			"rings":i == 3 or (i == 1 and n == 0),"site":Vector3.UP,"nose":Vector3.FORWARD}
 		entry.field = Landform.new(entry)
 		list.append(entry)
 	systems.append({"id":id, "title":title, "binary":solar.binary, "worlds":list})
@@ -90,7 +92,7 @@ func pad(index: int) -> Vector3:
 	return w.center+w.field.point(w.site,0.905)
 
 func site_frame(index: int) -> Basis:
-	return Cube.frame(worlds[index].site)
+	return Cube.frame(worlds[index].site,worlds[index].nose)
 
 func approach(index: int) -> Vector3:
 	var r := float(worlds[index].radius)
@@ -117,6 +119,22 @@ func board() -> bool:
 		mode = "pad"
 		return true
 	return false
+
+func touchdown(up: Vector3) -> void:
+	var w:=worlds[local]
+	w.site=up
+	w.nose=-Cube.frame(up,forward()).z
+	axis=site_frame(local)
+	pos=pad(local)
+	velocity=Vector3.ZERO
+	yaw=0
+	pitch=0
+	bank=0
+	clock=0
+	safety=0
+	mode="pad"
+	stamps[w.id]=true
+	if target==local: select_next()
 
 func survey() -> bool:
 	if mode not in ["pad","pilot","course"] or not near_port(): return false
@@ -151,6 +169,7 @@ func land(selected := Vector3.ZERO) -> bool:
 func _start_arc(d: Vector3) -> void:
 	target = local
 	_slot = local
+	if worlds[local].site!=d: worlds[local].nose=Vector3.FORWARD
 	worlds[local].site = d
 	velocity = Vector3.ZERO
 	var w := worlds[local]
@@ -329,14 +348,14 @@ func _fly_route(dt: float) -> void:
 	velocity = direction * minf(dist / dt, move_toward(velocity.length(), speed, 108.0 * SCALE * dt))
 	pos += velocity * dt
 
-func _clearance() -> void:
+func _clearance(manual := false) -> void:
 	var best := INF
 	for i in worlds.size():
 		var h := height(i)
 		if h < best:
 			local = i
 			best = h
-		if h < FLOOR:
+		if h < FLOOR and not manual:
 			var normal: Vector3 = (pos - worlds[i].center).normalized()
 			pos += normal*(FLOOR-h)
 			velocity = velocity.slide(normal)
@@ -391,6 +410,13 @@ func advance(dt: float, stick := Vector2.ZERO, thrust := 0.0, lift := 0.0, boost
 	var old_yaw := yaw
 	clock += dt
 	safety = maxf(0.0, safety - dt)
+	if mode!="pilot": helm.reset()
+	# A tap keeps the long launch. Holding lift or steering lets the pilot
+	# take control as soon as the landing struts leave the ground.
+	if mode=="ascend" and not route_queued() and clock>=0.32 and (lift!=0 or thrust!=0 or stick!=Vector2.ZERO or brake):
+		mode="pilot"
+		velocity=velocity.limit_length(12.0)
+		clock=0
 	match mode:
 		"ascend", "descend": _vertical(dt)
 		"jump": _warp()
@@ -399,18 +425,7 @@ func advance(dt: float, stick := Vector2.ZERO, thrust := 0.0, lift := 0.0, boost
 			_fly_route(dt)
 			if mode != "descend": _clearance()
 		"pilot":
-			yaw += stick.x * dt * 1.68 + clampf(mouse.x,-0.65,0.65)
-			pitch = clampf(pitch + stick.y * dt * 1.32 - clampf(mouse.y,-0.65,0.65), -1.39, 1.39)
-			var scale := lerpf(1.0,SCALE,smoothstep(0,1600,height(local)))
-			var speed := (238.0 if boost else 86.0)*scale
-			var desired := (forward() * thrust + axis.y * lift).limit_length() * speed
-			# Entering denser air must not leave the brake stuck at the slower
-			# surface setting with several km/s remaining from free space.
-			var decel := maxf(360.0*scale,sqrt(velocity.length()*146000.0))
-			var accel := maxf(scale*154.0,velocity.length()*2.2)
-			velocity = velocity.move_toward(Vector3.ZERO if brake else desired,dt*(decel if brake else accel))
-			velocity = velocity.limit_length(1.34*scale*238.0)
-			pos += velocity * dt
-			_clearance()
+			helm.fly(self,dt,stick,thrust,lift,boost,brake,mouse)
+			if mode=="pilot": _clearance(true)
 	var roll := clampf(angle_difference(old_yaw, yaw) / dt * -0.27, -0.66, 0.66)
-	bank = lerpf(bank, roll, 1.0 - exp(-dt * 4.5))
+	bank = lerpf(bank, roll, 1.0 - exp(-dt * 4.5)) if mode!="pad" else 0.0

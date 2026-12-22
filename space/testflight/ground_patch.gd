@@ -34,14 +34,14 @@ func setup(body: Dictionary, colors: Array) -> void:
 func refresh(focus: Vector3, vessel: Vector3, walk: RefCounted, high: bool) -> void:
 	var r: float = field.radius
 	var gap := up.distance_to(focus)*r
-	var urgent := gap>145.0
+	var urgent := gap>(410.0 if high else 145.0)
 	if _next==null and gap>(110.0 if high else 24.0) or (urgent and _center.distance_to(focus)*r>140):
 		_next=Batch.new()
 		_center=focus
 		_axis=Cube.frame(focus)
 		_row=0
 	if _next!=null:
-		var count := SIDE if urgent else 6
+		var count := SIDE if urgent else (10 if high else 7)
 		for i in count:
 			_build_row(r)
 			_row+=1

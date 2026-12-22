@@ -3,6 +3,8 @@ extends Node3D
 ## A few instanced meshes cover the moving neighbourhood. Only sturdy objects
 ## in walking range enter the collision list.
 const Batch = preload("res://space/testflight/voxel_batch.gd")
+const Horizon = preload("res://space/testflight/horizon_props.gd")
+const Clearance = preload("res://space/testflight/landing_clearance.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 var field: RefCounted
 var climate: int
@@ -14,8 +16,13 @@ var rng := RandomNumberGenerator.new()
 var rows: Array = []
 var obstacles: Array[Vector4] = []
 var _dense := false
+var _far := Horizon.new()
+var _close := Node3D.new()
 
 func setup(body: Dictionary, colors: Array) -> void:
+	add_child(_far)
+	add_child(_close)
+	_far.setup(body,colors)
 	field=body.field
 	climate=body.climate
 	shades=colors
@@ -28,12 +35,15 @@ func setup(body: Dictionary, colors: Array) -> void:
 		stream.mesh=source.mesh
 		draw.material_override=source.material_override
 		draw.multimesh=stream
-		add_child(draw)
+		_close.add_child(draw)
 		source.free()
 		streams.append(stream)
 		rows.append([])
 
 func refresh(focus: Vector3, vessel: Vector3, walk: RefCounted, high: bool) -> void:
+	if not visible: return
+	_far.update(focus,high)
+	_close.visible=not high
 	if high: return
 	if not _dense or focus.distance_to(last)*field.radius>18 or parked!=vessel:
 		_dense = true
@@ -42,7 +52,7 @@ func refresh(focus: Vector3, vessel: Vector3, walk: RefCounted, high: bool) -> v
 		obstacles.clear()
 		for row: Array in rows: row.clear()
 		var loc := Cube.from_direction("",[focus.x,focus.y,focus.z])
-		_cells(loc,10.6,17,false)
+		_cells(loc,Clearance.STEP,17,false)
 		_cells(loc,3.3,15,true)
 		for i in streams.size():
 			var stream := streams[i]
@@ -70,22 +80,17 @@ func _cells(loc: Dictionary, spacing: float, half: int, small: bool) -> void:
 			var wet: bool = value < 0.486 and not field.dry
 			var kind := 2
 			var scale := rng.randf_range(0.64,1.43)
-			if wet:
-				if chance>0.042 or small: continue
-				kind = 6
-				scale *= 0.66
-			elif small:
+			if small:
+				if wet: continue
 				if field.dry or value>0.72 or chance<0.109:
 					kind=2 if chance>0.067 else 3
 					scale *= 0.16
 				else: kind=4
-			elif chance<0.009 and here>16.0 and dist>10.0:
-				kind = 5
-			elif value>0.724 or value<0.518 or climate in [1,2,4] or chance>0.405:
-				kind=3 if chance<0.132 else 2
-				if chance>0.32: scale*=0.58
 			else:
-				kind=0 if chance>0.174 else 1
+				kind=Clearance.large_kind(field.dry,climate,value,chance,here)
+				if kind<0: continue
+				if kind==6: scale*=0.66
+				elif kind==2 and chance>0.32: scale*=0.58
 			var basis := Cube.frame(dir).rotated(dir,rng.randf()*TAU).scaled(Vector3.ONE*scale)
 			var pos: Vector3 = dir*(r+field.height(dir,value)-(0.069 if small else 0.23)*scale)
 			rows[kind].append(Transform3D(basis,pos))

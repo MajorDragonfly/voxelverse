@@ -4,6 +4,7 @@ extends Node3D
 const Batch = preload("res://space/testflight/voxel_batch.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Ground = preload("res://space/testflight/ground_patch.gd")
+const AirLayer = preload("res://space/testflight/air_layer.gdshader")
 const Land = preload("res://space/testflight/world_shell.gdshader")
 const N := 84
 const BIOMES := [
@@ -23,6 +24,7 @@ var skin := ShaderMaterial.new()
 var terrain: Node3D
 var dust_band: MeshInstance3D
 var station: Node3D
+var clouds: Array[MeshInstance3D] = []
 
 func build(body: Dictionary) -> void:
 	model = body
@@ -36,6 +38,35 @@ func build(body: Dictionary) -> void:
 	_globe()
 	if body.rings: _rings()
 	_outpost()
+
+func set_altitude(h: float, chart: bool) -> void:
+	var r: float=model.radius
+	# The outer globe and local surface converge in colour as their
+	# resolutions trade places. Keep distinct cloud heights on the approach.
+	var strength:=1.0-smoothstep(0.19*r,0.28*r,h)
+	if chart or model.kind=="moon": strength=0
+	if strength>0 and clouds.is_empty():
+		for j in 2:
+			var layer:=MeshInstance3D.new()
+			var shape:=SphereMesh.new()
+			shape.radius=r*(1.053+0.019*j)
+			shape.height=shape.radius*2.0
+			shape.radial_segments=128
+			shape.rings=80
+			var mat:=ShaderMaterial.new()
+			mat.shader=AirLayer
+			mat.set_shader_parameter("tint",Color(shades[6]))
+			mat.set_shader_parameter("layer",float(j))
+			layer.mesh=shape
+			layer.material_override=mat
+			layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(layer)
+			clouds.append(layer)
+	for layer in clouds:
+		layer.visible=strength>0
+		layer.material_override.set_shader_parameter("opacity",strength)
+	skin.set_shader_parameter("clouds",(0.93-0.8*strength) if model.kind!="moon" else 0.0)
+	if terrain!=null: terrain.material.set_shader_parameter("overhead",smoothstep(95,1240,h) if not chart else 0.0)
 
 func refine(focus: Vector3, vessel: Vector3, walk: RefCounted, high: bool) -> void:
 	if terrain==null:
@@ -56,6 +87,7 @@ func selecting(on: bool) -> void:
 	if dust_band: dust_band.visible = not on
 	skin.set_shader_parameter("chart",1.0 if on else 0.0)
 	station.visible = not on
+	if on: set_altitude(0.0,true)
 	if terrain!=null: terrain.visible = not on
 	skin.set_shader_parameter("detailed",1.0 if not on and terrain!=null else 0.0)
 

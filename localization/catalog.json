@@ -19439,13 +19439,13 @@
     },
     {
       "key": "FLIGHT_MOVE",
-      "de": "W / S   Vor / zurück      A / D   Drehen      Maus oder Pfeiltasten   Steuern      Umschalt   Schub",
-      "en": "W / S   Forward / reverse      A / D   Turn      Mouse or arrows   Steer      Shift   Boost"
+      "de": "W / S   Vor / zurück     A / D   Drehen     Maus oder Pfeile   Steuern     Umschalt   Schub",
+      "en": "W / S   Forward / reverse     A / D   Turn     Mouse or arrows   Steer     Shift   Boost"
     },
     {
       "key": "FLIGHT_RISE",
-      "de": "Leertaste / Strg   Steigen / sinken      C   Rückblick      X   Bremsen      L   Landepunkt",
-      "en": "Space / Ctrl   Rise / descend      C   Rear view      X   Brake      L   Landing site"
+      "de": "Leertaste   Steigen     Strg halten   Landen     X   Bremsen     L   Landehilfe     C   Rückblick",
+      "en": "Space   Climb     Hold Ctrl   Land     X   Brake     L   Landing assist     C   Rear view"
     },
     {
       "key": "FLIGHT_NAV",
@@ -19509,8 +19509,8 @@
     },
     {
       "key": "FLIGHT_LAND",
-      "de": "L   Landeort auf %s",
-      "en": "L   Landing site on %s"
+      "de": "L   Landehilfe auf %s",
+      "en": "L   Landing assist on %s"
     },
     {
       "key": "FLIGHT_STOP",
@@ -19659,8 +19659,8 @@
     },
     {
       "key": "LAND_SPOT",
-      "de": "L   Landepunkt",
-      "en": "L   Landing site"
+      "de": "L   Landehilfe",
+      "en": "L   Landing assist"
     },
     {
       "key": "LAND_SET",
@@ -19736,6 +19736,116 @@
       "key": "LAND_SURVEY_LABEL",
       "de": "Zielort",
       "en": "Landing site"
+    },
+    {
+      "key": "AIR_ENTRY",
+      "de": "Eintritt",
+      "en": "Entry"
+    },
+    {
+      "key": "AIR_GLIDE",
+      "de": "Tiefflug",
+      "en": "Low flight"
+    },
+    {
+      "key": "AIR_FLOAT",
+      "de": "Schweben",
+      "en": "Hover"
+    },
+    {
+      "key": "AIR_DESCENT",
+      "de": "Sinkflug",
+      "en": "Descent"
+    },
+    {
+      "key": "AIR_CLIMB",
+      "de": "Steigflug",
+      "en": "Climb"
+    },
+    {
+      "key": "AIR_PRECISION",
+      "de": "%.1f m/s   ·   Höhe %.1f m",
+      "en": "%.1f m/s   ·   Height %.1f m"
+    },
+    {
+      "key": "AIR_DESCEND_KEY",
+      "de": "Strg halten   Landen",
+      "en": "Hold Ctrl   Land"
+    },
+    {
+      "key": "AIR_MANUAL",
+      "de": "W   Eintauchen",
+      "en": "W   Fly in"
+    },
+    {
+      "key": "AIR_BRAKE",
+      "de": "X   Bremsen",
+      "en": "X   Brake"
+    },
+    {
+      "key": "AIR_CRUISE",
+      "de": "W / S   Schub",
+      "en": "W / S   Thrust"
+    },
+    {
+      "key": "AIR_CLEAR",
+      "de": "Boden frei",
+      "en": "Ground clear"
+    },
+    {
+      "key": "AIR_WATER",
+      "de": "Wasserlandung",
+      "en": "Water landing"
+    },
+    {
+      "key": "AIR_BLOCK",
+      "de": "Hindernis",
+      "en": "Obstruction"
+    },
+    {
+      "key": "AIR_MOVE",
+      "de": "W / S   Platz suchen",
+      "en": "W / S   Reposition"
+    },
+    {
+      "key": "AIR_APPROACH",
+      "de": "Strg   Sinken",
+      "en": "Ctrl   Descend"
+    },
+    {
+      "key": "AIR_RELEASE",
+      "de": "Strg loslassen   Schweben",
+      "en": "Release Ctrl   Hover"
+    },
+    {
+      "key": "AIR_UP",
+      "de": "Leertaste   Steigen",
+      "en": "Space   Climb"
+    },
+    {
+      "key": "AIR_PILOT",
+      "de": "Leertaste halten   Selbst fliegen",
+      "en": "Hold Space   Fly manually"
+    },
+    {
+      "key": "AIR_AUTO",
+      "de": "L   Landehilfe",
+      "en": "L   Landing assist"
+    },
+    {
+      "key": "AIR_TOUCH",
+      "de": "Aufsetzen",
+      "en": "Touchdown"
+    },
+    {
+      "key": "AIR_RATES",
+      "de": "Vertikal %+.1f m/s   ·   Fahrt %.1f m/s",
+      "en": "Vertical %+.1f m/s   ·   Speed %.1f m/s"
+    },
+    {
+      "key": "AIR_THRUST",
+      "de": "W / S   Versetzen",
+      "en": "W / S   Adjust"
     }
   ]
 }

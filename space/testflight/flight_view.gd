@@ -1,11 +1,14 @@
 extends Node3D
 const World = preload("res://space/testflight/flight_world.gd")
 const Ship = preload("res://space/testflight/falcon.gd")
+const AirEffects = preload("res://space/testflight/entry_effects.gd")
 const SkyShader = preload("res://space/testflight/deep_sky.gdshader")
 const Suit = preload("res://space/testflight/field_suit.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
 const HUES := ["6858cd", "346bad", "904f9b", "249e98"]
 var ship := Ship.new()
+var entry := AirEffects.new()
+var _landing_view := 0.0
 var astronaut := Suit.new()
 var sun := DirectionalLight3D.new()
 var chart_basis := Basis.IDENTITY
@@ -49,6 +52,7 @@ func _ready() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 57.0
 	add_child(ship)
+	add_child(entry)
 	add_child(astronaut)
 	astronaut.hide()
 	add_child(camera)
@@ -111,6 +115,7 @@ func _set_map(m: RefCounted, on: bool) -> void:
 	else:
 		_bearing=m.forward()
 	engine.stream_paused = on
+	entry.pause(on)
 
 func rotate_globe(delta: Vector2) -> void:
 	var gain := minf(1,zoom)*0.0043
@@ -200,6 +205,9 @@ func frame(m: RefCounted, dt: float) -> void:
 	var up: Vector3 = (m.pos-local.center).normalized()
 	if mode=="walk": up=m.walk.up
 	_terrain(m,height,up)
+	for i in m.worlds.size():
+		if i==m.local or (_group.get_child(i).clouds.size()>0 and _group.get_child(i).clouds[0].visible):
+			_group.get_child(i).set_altitude(height if i==m.local else 100000.0,false)
 	var light_frame := Cube.frame(up)
 	var to_sun := light_frame*Vector3(0.65,0.84,-0.46).normalized()
 	sun.basis=Basis.looking_at(-to_sun,up)
@@ -213,20 +221,25 @@ func frame(m: RefCounted, dt: float) -> void:
 	var power := clampf(speed/202.0,0.0,1.0)
 	var warp := sin(PI*clampf(m.clock/m.JUMP,0.0,1.0)) if mode == "jump" else 0.0
 	var lift := smoothstep(0.0,0.52,m.clock) if mode in ["ascend","descend"] else 0.0
+	if mode=="pilot":
+		lift=(1.0-smoothstep(18,55,height))*lerpf(.43,.88,smoothstep(0.,13.,m.helm.vertical))
 	_power = lerpf(_power,maxf(power, maxf(0.65*lift,warp)),1.0-exp(-dt*7.0))
 	engine.pitch_scale = 0.77+0.69*_power+warp*0.68
 	engine.volume_db = lerpf(-36.0,-13.0,_power)
 	var direction: Vector3 = m.forward()
 	var vertical: Vector3 = m.axis.y
-	ship.basis = Basis.looking_at(direction,vertical) * Basis(Vector3.BACK,m.bank)
-	if mode in ["walk","pad","ascend","descend"] and height<9.0:
-		ship.basis=ship.basis.slerp(local.field.floor_frame(local.site,direction),1.0-smoothstep(1.0,9.0,height))
-	ship.floats.visible=height<3.2 and local.field.water(local.site)
-	ship.burn(dt,0.0 if mode=="walk" else 0.12+power*0.98+warp*1.52, lift*(1.0-smoothstep(3.0,40.0,height)),1.0-smoothstep(4.0,15.0,height))
+	ship.basis = Basis.looking_at(direction,vertical) * Basis(Vector3.BACK,m.bank*smoothstep(1.1,10.0,height))
+	var below: Vector3=up if mode=="pilot" else local.site
+	if mode in ["walk","pad","ascend","descend","pilot"] and height<9.0:
+		ship.basis=ship.basis.slerp(local.field.floor_frame(below,direction),1.0-smoothstep(1.0,9.0,height))
+	ship.floats.visible=height<3.2 and local.field.water(below)
+	ship.burn(dt,0.0 if mode in ["walk","pad"] else 0.12+power*0.98+warp*1.52, lift*(1.0-smoothstep(3.0,40.0,height)),1.0-smoothstep(4.0,15.0,height))
+	entry.update(m,ship,below,air,height,dt)
 	if _walking!=(mode=="walk"):
 		_walking=mode=="walk"
 		astronaut.visible=_walking
 		engine.stream_paused=_walking
+		entry.pause(_walking)
 		_walk_distance=5.45
 	if _walking:
 		_explore(m,dt,local)
@@ -242,6 +255,18 @@ func frame(m: RefCounted, dt: float) -> void:
 	if mode == "ascend" or mode == "descend":
 		var u: float = m.clock/m.LAUNCH if mode == "ascend" else 1.0-m.clock/m.DESCENT
 		desired = m.axis*Vector3(0,-0.93*sin(PI*u)-0.43*smoothstep(0.0,1.0,u),-1).normalized()
+	# Tilt the chase view over the landing feet, independently of the nose.
+	# Let go of descent to look back towards the horizon during a low pass.
+	var low_pass:=0.0
+	if mode=="pilot" and not look_back:
+		var low:=1.0-smoothstep(21.,115.,height)
+		low_pass=low*lerpf(.37,.96,1.0-smoothstep(4.,38.,m.helm.drift))
+		if m.helm.lowering: low_pass=maxf(low_pass,1.0-smoothstep(35.,160.,height))
+	_landing_view=lerpf(_landing_view,low_pass,1.0-exp(-dt*3.1))
+	if _landing_view>.005:
+		var flat:=direction.slide(vertical).normalized()
+		var angle:=0.72*_landing_view
+		if desired.dot(vertical)>-sin(angle): desired=flat*cos(angle)-vertical*sin(angle)
 	_rear = move_toward(_rear,1.0 if look_back and mode == "pilot" else 0.0,dt*1.9)
 	if _rear > 0.0:
 		desired = desired.rotated(vertical,PI*smoothstep(0.0,1.0,_rear))
@@ -251,7 +276,7 @@ func frame(m: RefCounted, dt: float) -> void:
 	_bearing = _bearing.slerp(desired,1.0-exp(-dt*7.0)).normalized()
 	if absf(_bearing.dot(vertical))>0.996: _bearing = desired
 	var side_up := vertical.slide(_bearing).normalized()
-	_range = lerpf(_range,10.4+power*1.1,1.0-exp(-dt*3.0))
+	_range = lerpf(_range,10.4+power*1.1+_landing_view*3.7,1.0-exp(-dt*3.0))
 	var shoulder := _bearing.cross(side_up)*_tracking
 	camera.position = m.pos - _bearing*_range + side_up*3.12 - shoulder*4.8
 	# Keep the chase camera above terrain during manual low passes.
@@ -260,5 +285,6 @@ func frame(m: RefCounted, dt: float) -> void:
 		var floor_r: float = local.radius+local.field.height(rel.normalized())+4.0
 		if rel.length() < floor_r:
 			camera.position = local.center + rel.normalized()*floor_r
-	camera.look_at(m.pos + side_up*(1.28+0.74*_tracking) + _bearing*2.7 - shoulder*2.14,vertical)
+	var landing_bias:=minf(4.8,maxf(0.0,height)*0.43)*_landing_view
+	camera.look_at(m.pos + side_up*(1.28+0.74*_tracking-landing_bias) + _bearing*2.7 - shoulder*2.14,vertical)
 	camera.fov = lerpf(camera.fov,57.0+power*10.0+warp*26.0,1.0-exp(-dt*4.4))
