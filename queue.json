@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 811,
+  "revision": 812,
   "paused": false,
-  "intake_since_utc": "2026-12-23T11:02:05.663Z",
+  "intake_since_utc": "2026-12-23T11:12:53.484Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-nest-echo-20261223",
       "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-      "head_sha": "a6bfbb245c373285200a8c781a652d19c6b52a8b",
-      "pr": null,
-      "checkpoint": "Liederbuch, Nestchor, KI und Begegnungshinweise DE und EN. Direkte Spielprobe mit Godot 4.6.3 zeigt bei 12 m nun Entfernung, bei 3 m beginnt das Lied.",
+      "head_sha": "1f65009500636be2b3ef982331e9d30fb3dc857e",
+      "pr": 368,
+      "checkpoint": "Auf 12 m kommt das Tier tatsächlich näher. Drei Freundschaften und die ersten Auftritte, Fehlversuch, Abbruch, Speicherfehler, späterer Neustart und Boni geprüft. Alle acht ausgewählten Tests und die separate Kugelprobe bestanden.",
       "blocker": null,
-      "updated_at": "2026-12-23T11:02:05.663Z",
+      "updated_at": "2026-12-23T11:12:53.484Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,14 +48,10 @@
       "milestone": "Kreaturenphase und frühes Stammeslager · Spieltests und Entwicklungsablauf",
       "stage_goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954311",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954292",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954445",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954180"
       ],
       "stages": [
         {
@@ -2243,7 +2239,7 @@
           ]
         }
       ],
-      "next_step": "Echte Bewegungsprobe, Chor mit Koru und Lumi, Speichergrenzen, Neustart und Bildbelege prüfen.",
+      "next_step": "Prüfungen und Exporte von #368 bis zum Abschluss verfolgen. Ansichten in DE und EN bei 1280 × 720 und 1920 × 1080 vergleichen. Review und aktuellen Tree prüfen, integrieren und Win64 ausliefern.",
       "stage_test_case": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
       "stage_testcase": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
       "common_integration": {
@@ -8247,9 +8243,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "ebe010258943ed1f39efc90b0099099717bd1a92",
+      "tree_sha": "365e535b972e524621c46f9eb1a45d789d67b97f",
       "main_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-      "candidate_tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
+      "candidate_tree": "365e535b972e524621c46f9eb1a45d789d67b97f",
       "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
@@ -11395,9 +11391,9 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "cbe66a6cae75c322b68063286ce59a5d9b1d382b",
-      "merge_test_sha": "57966aba83a2482a8a5d9e4fc3154515364f1d6b",
-      "validation_command": "python3 tools/validate_godot.py --changed-since cd198e0a291d23ff8ab7630eb09578b6bf69b100 --plan --summary, vollständiger GitHub-Prüflauf und Vergleich der Testergebnisse mit dem Register.",
+      "local_commit": "8ab0f4738afc2d5f149db05a55b8f2b0f92f5db9",
+      "merge_test_sha": "fe48d337d9483ebd6da964d157d92b9bdf707da1",
+      "validation_command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests nest_chorus_test home_group_localization_test wildlife_social_play_test creature_instincts_test wildlife_ai_test creature_walk_test living_companion_test r32_11_friendship_test",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
         "stage": "SPACE-TESTFLIGHT",
@@ -12048,63 +12044,35 @@
       },
       "checks": [
         {
-          "name": "Environment render validation",
-          "id": 51305419998,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998"
-        },
-        {
           "name": "Project dashboard",
-          "id": 51305419940,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940"
-        },
-        {
-          "name": "Planet diversity V9",
-          "id": 51305419832,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832"
-        },
-        {
-          "name": "Modular assembly validation",
-          "id": 51305419845,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845"
-        },
-        {
-          "name": "Performance route diagnostics",
-          "id": 51305419947,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947"
-        },
-        {
-          "name": "INT30 feature review",
-          "id": 51305419944,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944"
-        },
-        {
-          "name": "Desktop export validation",
-          "id": 51305420039,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039"
+          "id": 51317954311,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954311"
         },
         {
           "name": "Godot validation",
-          "id": 51305419806,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
+          "id": 51317954292,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954292"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 51317954445,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954445"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51317954180,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954180"
         }
       ],
-      "observed_at": "2026-12-23T10:39:58.191Z",
+      "observed_at": "2026-12-23T11:12:36.196Z",
       "review_threads": [],
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12686,10 +12654,43 @@
         "basis": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
         "branch": "agent/creature-nest-echo-20261223",
         "candidate": {
-          "head": "a6bfbb245c373285200a8c781a652d19c6b52a8b",
-          "tree": "ebe010258943ed1f39efc90b0099099717bd1a92"
+          "head": "1f65009500636be2b3ef982331e9d30fb3dc857e",
+          "tree": "365e535b972e524621c46f9eb1a45d789d67b97f"
         },
-        "stage_status": "in_progress"
+        "stage_status": "waiting_ci",
+        "pr": 368,
+        "checks": [
+          {
+            "name": "Project dashboard",
+            "id": 51317954311,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954311"
+          },
+          {
+            "name": "Godot validation",
+            "id": 51317954292,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954292"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 51317954445,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954445"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51317954180,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954180"
+          }
+        ],
+        "local_tests_passed": 8,
+        "spherical_15838": "Frische Kampagne und kontrollierter Besucher. Duett 001, Windlied mit beiden Bewohnern, Phase 0, Editor, Rückkehr und lokale Wiederbelebung erfolgreich."
       }
     }
   ],
@@ -12741,39 +12742,41 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T11:02:05.663Z",
-    "updated_at": "2026-12-23T11:02:05.663Z",
+    "last_handoff_at": "2026-12-23T11:12:53.484Z",
+    "updated_at": "2026-12-23T11:12:53.484Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T11:02:05.663Z",
-      "received": 1,
+      "started": "2026-12-23T11:12:53.484Z",
+      "received": 2,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T11:02:05.663Z",
+      "at": "2026-12-23T11:12:53.484Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "CREATURE-NEST-ECHO",
-      "next_step": "Echte Bewegungsprobe, Chor mit Koru und Lumi, Speichergrenzen, Neustart und Bildbelege prüfen.",
+      "next_step": "Prüfungen und Exporte von #368 bis zum Abschluss verfolgen. Ansichten in DE und EN bei 1280 × 720 und 1920 × 1080 vergleichen. Review und aktuellen Tree prüfen, integrieren und Win64 ausliefern.",
       "main": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "branch": "agent/creature-nest-echo-20261223",
-      "head_sha": "a6bfbb245c373285200a8c781a652d19c6b52a8b",
-      "active_pr": null,
-      "needs_merge": false,
-      "stage_status": "in_progress"
+      "head_sha": "1f65009500636be2b3ef982331e9d30fb3dc857e",
+      "active_pr": 368,
+      "needs_merge": true,
+      "stage_status": "waiting_ci",
+      "tree_sha": "365e535b972e524621c46f9eb1a45d789d67b97f",
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954311",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954292",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954445",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51317954180"
+      ]
     }
   },
-  "updated_at": "2026-12-23T11:02:05.663Z",
-  "current_milestone": {
-    "id": "CREATURE-NEST-ECHO",
-    "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
-    "test": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
-    "status": "in_progress"
-  }
+  "updated_at": "2026-12-23T11:12:53.484Z",
+  "current_milestone": "Kreaturenphase · Nestchor · PR #368 in Prüfung"
 }
