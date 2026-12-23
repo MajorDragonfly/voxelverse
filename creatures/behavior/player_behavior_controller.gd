@@ -12,6 +12,8 @@ const FriendCallSigns = preload("res://ui/friend_call_signs.gd")
 var chorus := preload("res://creatures/behavior/nest_chorus.gd").new()
 var _called: WeakRef
 var _answer_left := 0.0
+var _invitation_left := 0.0
+var _invitation := false
 var echo_game := preload("res://creatures/behavior/friend_echo.gd").new()
 var outing := preload("res://creatures/behavior/friend_walk.gd").new()
 var expedition := preload("res://creatures/behavior/herd_expedition.gd").new()
@@ -82,7 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.alt_pressed and not event.meta_pressed and event.pressed and not event.echo:
 		if chorus.playing() and key in [KEY_F, KEY_C, KEY_V, KEY_H, KEY_X, KEY_B]:
 			match key:
-				KEY_F: chorus.reply(event.shift_pressed)
+				KEY_F: friend_action(event.shift_pressed)
 				KEY_C: chorus.next_song()
 				KEY_V: chorus.finish()
 			_hud_timer = 0.0
@@ -182,7 +184,10 @@ func call_distance() -> float:
 	return 18.0 * (1.0+_path_bonus(0)) * player.get_behavior_multiplier("call_reach") * bonus
 
 func start_chorus() -> bool:
-	if not _active() or player.inspection_mode_enabled or echo_game.playing() or not outing.tag_phase.is_empty(): return false
+	if not _active() or player.inspection_mode_enabled or echo_game.playing(): return false
+	if not outing.tag_phase.is_empty():
+		player.show_gameplay_message(Text.text("TAG_STOP"))
+		return false
 	if not chorus.begin(): return false
 	_hud_timer = 0.0
 	_called = null
@@ -224,7 +229,7 @@ func sing_to(target: Node3D) -> void:
 
 func sprint_factor(delta: float, requested: bool) -> float:
 	if stamina >= 24.0: _winded = false
-	if not requested or _winded or not _active() or player.inspection_mode_enabled or echo_game.playing() or _guard_left > 0.0 or delta <= 0.0: return 1.0
+	if not requested or _winded or chorus.playing() or not _active() or player.inspection_mode_enabled or echo_game.playing() or _guard_left > 0.0 or delta <= 0.0: return 1.0
 	var drain: float = 21.0 * delta * (1.0-_path_bonus(3)) * (2.0 - player.get_behavior_multiplier("sprint_saving"))
 	if chorus.active_song == "WIND": drain *= 0.6
 	if stamina < drain:
@@ -276,6 +281,9 @@ func walk_action() -> void:
 func friend_action(playful: bool) -> void:
 	if not _active() or player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	_hud_timer = 0.0
+	if chorus.playing():
+		chorus.reply(playful)
+		return
 	if trail.note(playful): return
 	if echo_game.playing():
 		echo_game.reply(player, playful)
@@ -305,6 +313,8 @@ func _process(delta: float) -> void:
 	if active:
 		var dt: float = get_node("/root/GameState").simulation_delta(delta)
 		_answer_left = maxf(0.0, _answer_left - dt)
+		if _answer_left <= 0.0: _called = null
+		_invitation_left = maxf(0.0, _invitation_left - dt)
 		chorus.advance(dt)
 		_guard_left = maxf(0.0, _guard_left - dt)
 		_guard_cooldown = maxf(0.0, _guard_cooldown - dt)
@@ -349,6 +359,8 @@ func find_target() -> Node:
 
 func clear_outing() -> void:
 	chorus.clear()
+	_invitation_left = 0.0
+	_invitation = false
 	_called = null
 	_answer_left = 0.0
 	expedition.reset(true)
@@ -368,6 +380,7 @@ func clear_outing() -> void:
 
 
 func struck_by(animal: Node3D) -> void:
+	chorus.finish()
 	outing.finish()
 	echo_game.finish()
 	if is_instance_valid(animal) and get_node("/root/ProgressionService").creature_talent("creature.aggression.counter"):
@@ -385,6 +398,7 @@ func damage_factor(target: Node) -> float:
 
 
 func bite_landed(target: Node) -> void:
+	chorus.finish()
 	if expedition.joined and target.get("route") == expedition.route: expedition.reset()
 	echo_game.finish()
 	if _matches(target, _attacker, _counter_left): _counter_left = 0.0
@@ -447,6 +461,32 @@ func attack_windows(target: Node) -> Dictionary:
 	return windows
 
 
+func _field_hint() -> String:
+	var guidance := _answer_hint()
+	if not guidance.is_empty(): return guidance
+	if chorus.seconds > 0.0:
+		return Text.format_text("CHORUS_TIME", {"song":Text.text("CHORUS_" + chorus.active_song), "s":ceili(chorus.seconds)})
+	guidance = chorus.hint()
+	if not guidance.is_empty(): return guidance
+	if echo_game.tailwind > 0.0:
+		return Text.format_text("ECHO_TAILWIND", {"time":ceili(echo_game.tailwind)})
+	return ""
+
+
+func _can_invite() -> bool:
+	# A slow, narrow look ahead only while learning the first call. The actual
+	# key press always reacquires a live target with the usual line of sight.
+	if not chorus.service.nest_songs.is_empty() or _call_left > 0.0 or not player.has_method("_find_wildlife_target"): return false
+	if _invitation_left <= 0.0:
+		_invitation_left = 0.75
+		var candidate: Node3D = player._find_wildlife_target(call_distance(), 42.0, true, null)
+		_invitation = false
+		if is_instance_valid(candidate) and not candidate.is_queued_for_deletion() and not candidate.is_dead and candidate.has_node("SocialBehavior") and candidate.get("wild_rank") != "beast":
+			var record: Dictionary = candidate.get_node("SocialBehavior").entry()
+			_invitation = not record.is_empty() and not record.player_harmed and record.relation != "hostile" and candidate._threat_timer <= 0.0
+	return _invitation
+
+
 func _refresh_hud() -> void:
 	if _hud == null:
 		return
@@ -456,8 +496,7 @@ func _refresh_hud() -> void:
 	if not echo_game.playing() and not outing.active() and expedition.enabled and not expedition.task.is_empty():
 		var field := {"field":expedition.panel()}
 		if _counter_left > 0.0 or _chain_left > 0.0: field["windows"] = attack_windows(find_target())
-		if echo_game.tailwind > 0.0:
-			field["effect"] = Text.format_text("ECHO_TAILWIND", {"time": ceili(echo_game.tailwind)})
+		field["effect"] = _field_hint()
 		_hud.present(stamina, {}, {}, field)
 		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
@@ -467,16 +506,9 @@ func _refresh_hud() -> void:
 	var tag_hint := ""
 	if walk_hint and (target == null or target == outing.companion):
 		tag_hint = Text.text("TAG_START")
-	var effect := ""
-	if echo_game.tailwind > 0.0:
-		effect = Text.format_text("ECHO_TAILWIND", {"time": ceili(echo_game.tailwind)})
-	if not echo_game.playing():
-		if chorus.seconds > 0.0:
-			effect = Text.format_text("CHORUS_TIME", {"song":Text.text("CHORUS_" + chorus.active_song), "s":ceili(chorus.seconds)})
-		elif target == null or _called != null:
-			var guidance := _answer_hint()
-			if guidance.is_empty(): guidance = chorus.hint()
-			if not guidance.is_empty(): effect = guidance
+	var effect := "" if echo_game.playing() else _field_hint()
+	if target == null and effect.is_empty() and not outing.active() and not expedition.invite and _can_invite():
+		effect = Text.text("CHORUS_CALL_HELP")
 	if outing.active() and not outing.tag_phase.is_empty():
 		var task := Text.format_text("TAG_" + outing.tag_phase.to_upper(), {"time": ceili(outing.tag_left)})
 		_hud.present(stamina, {}, {}, {"task": task, "walk": walk_hint, "tag": Text.text("TAG_STOP")})
@@ -505,6 +537,8 @@ func _refresh_hud() -> void:
 		context.threat = context.threat or target.get_expression_context().get("intent","rest") in ["flee","alert","chase"]
 		if not outing.active() and not context.far and not context.threat and not echo_game.playing() and target.has_method("can_join_walk") and target.can_join_walk():
 			walk_hint = Text.text("WALK_INVITE" if get_node("/root/ProgressionService").creature_talent(outing.WELCOME) else "WALK_NEED")
+	if not context.far and not context.threat and not context.greeting and not echo_game.playing():
+			context["duet"] = chorus.friend_hint(target)
 	context.rank = target.get("wild_rank")
 	context.tag = tag_hint
 	context.walk = walk_hint

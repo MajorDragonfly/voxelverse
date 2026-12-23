@@ -272,6 +272,7 @@
         "tribal_progression_world_test",
         "skills_localization_test",
         "living_companion_test",
+        "nest_chorus_test",
         "int30_medieval_technology_test",
         "r32_13_book_test"
       ]
@@ -534,6 +535,7 @@
       "tests": [
         "r32_11_friendship_test",
         "living_companion_test",
+        "nest_chorus_test",
         "creature_instincts_test",
         "creature_walk_test"
       ],
@@ -542,8 +544,8 @@
         "world/home_group/*",
         "core/progression/*"
       ],
-      "scope": "Freundschaft, Begleiter, Talente und Streifzug.",
-      "limits": "Das Zusammenspiel von Ruf, Vertrauen und Fähigkeit am Nest im regulären Spielweg beurteilen."
+      "scope": "Ruf, Vertrauen, Duette, Nestchor, Begleiter, Talente und Streifzug.",
+      "limits": "Wege, Auffindbarkeit und Spielgefühl zusätzlich auf einem frei erkundeten Planeten beurteilen."
     },
     {
       "id": "campaign_flight",

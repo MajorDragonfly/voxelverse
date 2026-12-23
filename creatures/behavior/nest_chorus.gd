@@ -9,7 +9,7 @@ const DURATION := 120.0
 const REPLY := 10.0
 const STEP := 0.72
 signal note_played(source: Node3D, high: bool)
-var player: CharacterBody3D
+var player: Node3D
 var service: Node
 var slot := 0
 var active_song := ""
@@ -24,7 +24,7 @@ var _home: Node
 var _actors: Array[Node3D] = []
 var _mistake := false
 
-func setup(actor: CharacterBody3D) -> void:
+func setup(actor: Node3D) -> void:
 	player = actor
 	service = player.get_node("/root/ProgressionService")
 
@@ -59,6 +59,14 @@ func remember(friend: Node3D, melody: Array) -> void:
 		slot = Book.SONGS.find(result)
 		_hint = 14.0
 		player.show_gameplay_message(Text.format_text("CHORUS_LEARNED", {"song":_title(slot)}), 4.0)
+
+func friend_hint(animal: Node3D) -> String:
+	if not animal.has_method("get_campaign_identity"): return ""
+	var index := Book.index_of(service.nest_songs, animal.get_campaign_identity().get("object_id",""))
+	if index >= 0:
+		return Text.format_text("CHORUS_KNOWN", {"song":_title(index)})
+	return Text.text("CHORUS_DUET") if service.nest_songs.size() < Book.SONGS.size() else ""
+
 
 func _group() -> Node:
 	var group: Node = player.get_tree().get_first_node_in_group(&"home_group_controller")
@@ -129,7 +137,7 @@ func advance(dt: float) -> void:
 	seconds = maxf(seconds - dt, 0.0)
 	if seconds == 0.0: active_song = ""
 	if not playing(): return
-	if player.inspection_mode_enabled or not _available():
+	if player.inspection_mode_enabled or player.is_dead or not _available():
 		finish()
 		player.show_gameplay_message(Text.text("CHORUS_BREAK"))
 		return

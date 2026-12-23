@@ -20169,7 +20169,7 @@
     },
     {
       "key": "CHORUS_FOUND",
-      "de": "N  ·  Gründet ein Heimatnest zum Singen",
+      "de": "N  ·  Gründe ein Heimatnest zum Singen",
       "en": "N  ·  Set up a home nest to sing together"
     },
     {
@@ -20241,6 +20241,41 @@
       "key": "CHORUS_STOP",
       "de": "V  ·  Beenden",
       "en": "V  ·  Stop"
+    },
+    {
+      "key": "CHORUS_CALL_HELP",
+      "de": "C  ·  Tier rufen und auf die Antwort achten",
+      "en": "C  ·  Call the animal and listen for a reply"
+    },
+    {
+      "key": "CHORUS_DUET",
+      "de": "Duett für den Nestchor",
+      "en": "Duet for the nest chorus"
+    },
+    {
+      "key": "CHORUS_KNOWN",
+      "de": "Duett  ·  {song} gelernt",
+      "en": "Duet  ·  {song} learned"
+    },
+    {
+      "key": "CHORUS_FIRST",
+      "de": "Nestchor  ·  Ruf ein Tier mit C. Sing mit V, bis ihr Freunde seid, und dann ein Duett. Bring das Lied mit nach Hause.",
+      "en": "Nest chorus  ·  Call an animal with C. Sing with V until you’re friends, then perform a duet. Bring the song home."
+    },
+    {
+      "key": "CHORUS_ALBUM",
+      "de": "Nestchor  ·  {won}/{total} am Nest gesungen\n{list}",
+      "en": "Nest chorus  ·  {won}/{total} sung at home\n{list}"
+    },
+    {
+      "key": "CHORUS_GUIDE",
+      "de": "Am Nest mit beiden Gefährten Strg + V drücken. Ein anderer Freund kann dir das nächste Lied beibringen.",
+      "en": "Press Ctrl + V at the nest with both companions. Make another friend to learn the next song."
+    },
+    {
+      "key": "CHORUS_ALL",
+      "de": "Strg + V am Nest  ·  Mit C das Lied wechseln. Nur das zuletzt gesungene Lied wirkt.",
+      "en": "Ctrl + V at the nest  ·  Use C to switch songs. Only the last song you perform stays active."
     }
   ]
 }

@@ -87,7 +87,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           export VK_ICD_FILENAMES="$(python -c 'from pathlib import Path; paths = sorted(Path("/usr/share/vulkan/icd.d").glob("lvp_icd*.json")); assert len(paths) == 1, paths; print(paths[0])')"
-          xvfb-run -a -s '-screen 0 1280x720x24' python tools/review_spherical_campaign.py --godot "${{ steps.engine.outputs.godot }}" --renderer ${{ matrix.renderer }} --output "${{ runner.temp }}/spherical-campaign-review"
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/review_spherical_campaign.py --godot "${{ steps.engine.outputs.godot }}" --renderer ${{ matrix.renderer }} --output "${{ runner.temp }}/spherical-campaign-review"
       - name: Upload shared spherical campaign captures
         if: always() && matrix.review == 'spherical_campaign'
         uses: actions/upload-artifact@v4

@@ -12100,7 +12100,7 @@ msgid "CHORUS_PLAYED"
 msgstr "{song} klingt für zwei Minuten nach."
 
 msgid "CHORUS_FOUND"
-msgstr "N  ·  Gründet ein Heimatnest zum Singen"
+msgstr "N  ·  Gründe ein Heimatnest zum Singen"
 
 msgid "CHORUS_START"
 msgstr "Strg + V  ·  Am Nest singen"
@@ -12143,3 +12143,24 @@ msgstr "C  ·  Wiederholen"
 
 msgid "CHORUS_STOP"
 msgstr "V  ·  Beenden"
+
+msgid "CHORUS_CALL_HELP"
+msgstr "C  ·  Tier rufen und auf die Antwort achten"
+
+msgid "CHORUS_DUET"
+msgstr "Duett für den Nestchor"
+
+msgid "CHORUS_KNOWN"
+msgstr "Duett  ·  {song} gelernt"
+
+msgid "CHORUS_FIRST"
+msgstr "Nestchor  ·  Ruf ein Tier mit C. Sing mit V, bis ihr Freunde seid, und dann ein Duett. Bring das Lied mit nach Hause."
+
+msgid "CHORUS_ALBUM"
+msgstr "Nestchor  ·  {won}/{total} am Nest gesungen\n{list}"
+
+msgid "CHORUS_GUIDE"
+msgstr "Am Nest mit beiden Gefährten Strg + V drücken. Ein anderer Freund kann dir das nächste Lied beibringen."
+
+msgid "CHORUS_ALL"
+msgstr "Strg + V am Nest  ·  Mit C das Lied wechseln. Nur das zuletzt gesungene Lied wirkt."

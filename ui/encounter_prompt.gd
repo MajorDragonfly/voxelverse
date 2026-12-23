@@ -79,6 +79,9 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 			view.action = _caption("GREET")
 			view.extra_key = "F"
 			view.extra = Text.text("ECHO_START")
+			if not str(context.get("duet", "")).is_empty():
+				view.extra_key = "V"
+				view.extra = context.duet
 	else:
 		view.label += " · " + _caption(MOODS[status.temperament])
 		if not status.ready:
@@ -308,6 +311,8 @@ func _draw_chorus(cue: Dictionary) -> void:
 	var color := CORAL if cue.mistake else (GOLD if cue.listening else Layout.MINT)
 	var title := str(cue.song) + "   " + str(cue.slot) + "/" + str(cue.count)
 	draw_texture_rect(Plates.icon("farcall"),Rect2(Vector2(13,9)*_scale,Vector2.ONE*23*_scale),false)
+	if cue.mastered:
+		draw_rect(Rect2(Vector2(29,25)*_scale,Vector2(7,7)*_scale),Layout.MINT)
 	_line(title,44,19,17,INK,162)
 	_line(turn,210,19,15,color,141,HORIZONTAL_ALIGNMENT_RIGHT)
 	_line(cue.effect,16,41,14,GOLD,335)

@@ -53,6 +53,7 @@ func _run() -> void:
 		await _finish()
 		return
 	await _until(func() -> bool: return home.actors.size() == 2, 10000)
+	await preload("res://core/diagnostics/nest_chorus_review.gd").new().run(self,home,capture)
 	var identity: String = state.campaign.data.id
 	var original_home: Dictionary = state.get_current_body_record().home_group.duplicate(true)
 	var away: Dictionary = scene.adapter.offset(home_location, scene.adapter.frame_at(home_location) * Vector3(12.0, 0, 0))

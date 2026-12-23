@@ -1,6 +1,6 @@
 extends RefCounted
 ## A completed wild song uses the same durable trust gates as a gesture.
-## Friendly duets grant only a temporary tailwind.
+## A duet gives temporary tailwind and passes its notes to the player.
 signal duet_completed
 signal friend_song(animal: Node3D, melody: Array)
 signal note_played(source: Node3D, high: bool)

@@ -12143,3 +12143,24 @@ msgstr "C  ·  Repeat"
 
 msgid "CHORUS_STOP"
 msgstr "V  ·  Stop"
+
+msgid "CHORUS_CALL_HELP"
+msgstr "C  ·  Call the animal and listen for a reply"
+
+msgid "CHORUS_DUET"
+msgstr "Duet for the nest chorus"
+
+msgid "CHORUS_KNOWN"
+msgstr "Duet  ·  {song} learned"
+
+msgid "CHORUS_FIRST"
+msgstr "Nest chorus  ·  Call an animal with C. Sing with V until you’re friends, then perform a duet. Bring the song home."
+
+msgid "CHORUS_ALBUM"
+msgstr "Nest chorus  ·  {won}/{total} sung at home\n{list}"
+
+msgid "CHORUS_GUIDE"
+msgstr "Press Ctrl + V at the nest with both companions. Make another friend to learn the next song."
+
+msgid "CHORUS_ALL"
+msgstr "Ctrl + V at the nest  ·  Use C to switch songs. Only the last song you perform stays active."
