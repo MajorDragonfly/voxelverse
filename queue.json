@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 802,
+  "revision": 803,
   "paused": false,
-  "intake_since_utc": "2026-12-23T09:54:28.603Z",
+  "intake_since_utc": "2026-12-23T10:06:32.449Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/dev-fast-playtest-20261223",
       "basis_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
-      "head_sha": "39935daf771a2e85fa9d28be7eaa759de28d7073",
+      "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
       "pr": null,
-      "checkpoint": "24 GitHub-Archive von drei main-Ständen geprüft. Medianprofil 352/352, 8 Gruppen und 5 Szenarien eingerichtet. 102 lokale Werkzeugtests im Teilcheckout erfolgreich. Tageslauf und 20-Minuten-Übergabe festgelegt. Gesamtabnahme folgt.",
+      "checkpoint": "DEV-FAST-PLAYTEST auf eigenem Branch gesichert. 132 lokale Werkzeugtests bestanden, 352/352 Quelltests mit Zeiten, beide Nesttests am Gruppenanfang. Spiel- und Grafikabnahme des Kandidaten ausstehend.",
       "blocker": null,
-      "updated_at": "2026-12-23T09:54:28.603Z",
+      "updated_at": "2026-12-23T10:06:32.449Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2215,7 +2215,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "Messung mit und ohne Scan und bewegte Küstenaufnahme umsetzen, Spieltest und Integration prüfen.",
+      "next_step": "Einen fertigen PR öffnen, vier Pflichtprüfungen, Messroute, Filme und Exportprotokolle am unveränderten Stand prüfen.",
       "stage_test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "stage_testcase": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "common_integration": {
@@ -12447,7 +12447,15 @@
           51193226002,
           51160505130,
           51092668314
-        ]
+        ],
+        "candidate": {
+          "head": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
+          "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
+          "local": "cbe66a6cae75c322b68063286ce59a5d9b1d382b"
+        },
+        "stage_status": "ready_for_ci",
+        "local_tools_passed": 132,
+        "linux_trial_parallel_seconds": 349.825
       },
       "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7"
     }
@@ -12503,31 +12511,33 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T09:54:28.603Z",
-    "updated_at": "2026-12-23T09:54:28.603Z",
+    "last_handoff_at": "2026-12-23T10:06:32.449Z",
+    "updated_at": "2026-12-23T10:06:32.449Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T09:54:28.603Z",
+      "started": "2026-12-23T10:06:32.449Z",
       "received": 0,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T09:54:28.603Z",
+      "at": "2026-12-23T10:06:32.449Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "DEV-FAST-PLAYTEST",
-      "next_step": "Messung mit und ohne Scan und bewegte Küstenaufnahme umsetzen, Spieltest und Integration prüfen.",
+      "next_step": "Einen fertigen PR öffnen, vier Pflichtprüfungen, Messroute, Filme und Exportprotokolle am unveränderten Stand prüfen.",
       "main": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "branch": "agent/dev-fast-playtest-20261223",
-      "head_sha": "39935daf771a2e85fa9d28be7eaa759de28d7073",
+      "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
       "active_pr": null,
-      "needs_merge": false
+      "needs_merge": true,
+      "stage_status": "ready_for_ci",
+      "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3"
     }
   },
-  "updated_at": "2026-12-23T09:54:28.603Z",
+  "updated_at": "2026-12-23T10:06:32.449Z",
   "current_milestone": {
     "id": "DEV-FAST-PLAYTEST",
     "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
