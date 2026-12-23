@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 818,
+  "revision": 819,
   "paused": false,
-  "intake_since_utc": "2026-12-23T12:18:53.569Z",
+  "intake_since_utc": "2026-12-23T12:31:49.102Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/early-watering-hole-20261223",
       "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "head_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+      "head_sha": "ad4cb2e2e874bdb77743b535b9d97d43b0b7fd7a",
       "pr": null,
-      "checkpoint": "Auftrag aus #137 nach dem Nestchor aufgenommen, Basis main verifiziert.",
+      "checkpoint": "Quellpfad mit Ufermerkpunkt, Blattgefäßen, Rückkehr und einmaligem Wasservorrat im ersten Stamm. Kugelwelt bis zum echten Teilen und die zweite Siedlung lokal geprüft. Ausbau- und Bildprüfungen folgen.",
       "blocker": null,
-      "updated_at": "2026-12-23T12:18:53.569Z",
+      "updated_at": "2026-12-23T12:31:49.102Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2261,7 +2261,7 @@
           ]
         }
       ],
-      "next_step": "Vorhandene Ausflüge, Wasserstelle, Rückkehr und frühe Wasserversorgung prüfen. Fehlende Spielhandlungen umsetzen.",
+      "next_step": "Rückkehr und Wegweiser im Spiel filmen, Wachstum bis zum Neustart prüfen, gezielte Tests, dann PR und volle Abnahme.",
       "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -8265,9 +8265,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
+      "tree_sha": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4",
       "main_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "candidate_tree": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
+      "candidate_tree": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4",
       "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
@@ -10312,7 +10312,12 @@
         "received_at": "2026-12-23T12:18:53.569Z",
         "basis": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
         "branch": "agent/early-watering-hole-20261223",
-        "stage_status": "in_progress"
+        "stage_status": "in_progress",
+        "candidate": {
+          "head": "ad4cb2e2e874bdb77743b535b9d97d43b0b7fd7a",
+          "tree": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4"
+        },
+        "checkpoint": "Quellpfad mit Ufermerkpunkt, Blattgefäßen, Rückkehr und einmaligem Wasservorrat im ersten Stamm. Kugelwelt bis zum echten Teilen und die zweite Siedlung lokal geprüft. Ausbau- und Bildprüfungen folgen."
       },
       "creature_awakening": {
         "pr": 349,
@@ -13011,30 +13016,32 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-watering-hole-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T12:18:53.569Z",
-    "updated_at": "2026-12-23T12:18:53.569Z",
+    "last_handoff_at": "2026-12-23T12:31:49.102Z",
+    "updated_at": "2026-12-23T12:31:49.102Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T12:18:53.569Z",
-      "received": 2,
-      "eligible": 1,
-      "applied": 1
+      "started": "2026-12-23T12:31:49.102Z",
+      "received": 1,
+      "eligible": 0,
+      "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T12:18:53.569Z",
+      "at": "2026-12-23T12:31:49.102Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "EARLY-WATERING-HOLE",
-      "next_step": "Vorhandene Ausflüge, Wasserstelle, Rückkehr und frühe Wasserversorgung prüfen. Fehlende Spielhandlungen umsetzen.",
+      "next_step": "Rückkehr und Wegweiser im Spiel filmen, Wachstum bis zum Neustart prüfen, gezielte Tests, dann PR und volle Abnahme.",
       "main": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "branch": "agent/early-watering-hole-20261223",
-      "head_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+      "head_sha": "ad4cb2e2e874bdb77743b535b9d97d43b0b7fd7a",
       "active_pr": null,
-      "needs_merge": false
+      "needs_merge": false,
+      "tree_sha": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4",
+      "stage_status": "in_progress"
     }
   },
-  "updated_at": "2026-12-23T12:18:53.569Z",
+  "updated_at": "2026-12-23T12:31:49.102Z",
   "current_milestone": "Kreaturenphase · gemeinsame Wasserstelle und frühes Lager"
 }
