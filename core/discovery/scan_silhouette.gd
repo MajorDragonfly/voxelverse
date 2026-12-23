@@ -477,6 +477,11 @@ func _accept_contact(contact: Dictionary, accept: Callable) -> bool:
 	return state != 0
 
 func world_bounds(candidate: Node3D) -> AABB:
+	# During one scanner query _ray_parts already owns the exact pose snapshot
+	# used by contacts and occlusion. Reuse it instead of traversing every mesh
+	# and rebuilding every animated batch bound a second time.
+	if _query_active:
+		return _ray_parts(candidate).bounds
 	var bounds: AABB
 	var first: bool = true
 	for reference: WeakRef in _visual_nodes(candidate):
