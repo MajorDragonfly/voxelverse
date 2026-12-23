@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 829,
+  "revision": 830,
   "paused": false,
   "intake_since_utc": "2026-12-23T15:11:14.441Z",
   "next_task_number": 8,
@@ -34,25 +34,20 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/early-watering-hole-20261223",
-      "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "head_sha": "66c650ec723efb8e5c2e60e557e9fa0c5bd40bdc",
-      "pr": 369,
-      "checkpoint": "Quellpfad #369 auf main 5d41b1d verifiziert. Am See 3 gefüllte Blätter und 0 im Nest nach dem Laden und Warten. Nach Ankunft 3, nach Teilen 2. Zwei Portionen beim bestätigten Wechsel im separaten Wachstumstest. 62 Lieferungen bis sechs Bewohner, Kaltstart mit bestehenden Identitäten. Alle vier Pflichtprüfungen, 68 von 68 Jobs grün. 353 von 353 registrierten Tests genau einmal in acht Gruppen und 27 Laufzeitprüfungen. Windows und Linux je 42 Prüfungen mit isoliertem Neustart. Je 16 echte Ansichten DE/EN bei 1280 × 720 und 1920 × 1080 sowie 96 Bewegungsbilder in Forward+ und Kompatibilität.",
+      "branch": "agent/creature-chorus-homecoming-20261223",
+      "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+      "head_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+      "pr": null,
+      "checkpoint": "Quellpfad #369 ist auf main 5d41b1d integriert. Die nächste belegte Lücke liegt zwischen gelerntem Lied und Einsatz am Nest: Die Distanzführung endet nach 14 Sekunden und fehlt nach Neustart, obwohl das ungemasterte Lied gespeichert ist. Bestehende Prüfungen überbrücken den Rückweg durch Positionswechsel.",
       "blocker": null,
-      "updated_at": "2026-12-23T14:17:38.357Z",
+      "updated_at": "2026-12-23T15:15:15.818Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager",
-      "stage_goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-      "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638058",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638037",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638135",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638075"
-      ],
+      "milestone": "M4 Kreaturenphase · Sozialweg zum Nest",
+      "stage_goal": "CREATURE-CHORUS-HOMECOMING: Nach dem Anlocken und Vertrauensaufbau bleibt die Heimkehrführung für ein gelerntes, noch nicht eingesetztes Nestlied über 14 Sekunden und nach Speichern/Neustart sichtbar. Am Nest kann der Spieler die Fähigkeit mit beiden Gefährten einsetzen; danach endet die Führung.",
+      "validation_links": [],
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
@@ -2278,6 +2273,18 @@
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638135",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638075"
           ]
+        },
+        {
+          "id": "CREATURE-CHORUS-HOMECOMING",
+          "status": "in_progress",
+          "goal": "CREATURE-CHORUS-HOMECOMING: Nach dem Anlocken und Vertrauensaufbau bleibt die Heimkehrführung für ein gelerntes, noch nicht eingesetztes Nestlied über 14 Sekunden und nach Speichern/Neustart sichtbar. Am Nest kann der Spieler die Fähigkeit mit beiden Gefährten einsetzen; danach endet die Führung.",
+          "branch": "agent/creature-chorus-homecoming-20261223",
+          "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+          "head_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+          "pr": null,
+          "validation": "Noch ungeprüft. Belegte Ausgangslücke: CHORUS_DISTANCE nur 14 s; ungemastertes Lied bleibt nach Neustart ohne Heimkehrhinweis.",
+          "next": "Im bestehenden Nestchor-Zustand eine dauerhafte Heimkehrführung aus ungemasterten nest_songs ableiten, ohne neues Save-Schema. Zuerst encounter_archive_test und living_creatures_world_test; danach nest_chorus_test mit >20 s, Speichern/Neustart, Rückweg, Strg+V und Ende des Hinweises. Sichtfolge DE/EN 720p/1080p und Bewegung prüfen.",
+          "blocker": null
         }
       ],
       "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Im nächsten Spielabschnitt das Wiedersehen mit einem befreundeten Wildtier auf einem Streifzug mit Koru und Lumi prüfen. Vorhandenes Verhalten, Reaktionen auf Gefahr und den Weg zurück zum Nest zuerst im regulären Spiel testen und die nächste Lücke anhand der Spielprobe auswählen. Spätere Wirtschaft bleibt nachrangig. Ziel-PC und Langzeitspiel offen.",
@@ -13196,7 +13203,8 @@
         },
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
-      }
+      },
+      "next": "Im bestehenden Nestchor-Zustand eine dauerhafte Heimkehrführung aus ungemasterten nest_songs ableiten, ohne neues Save-Schema. Zuerst encounter_archive_test und living_creatures_world_test; danach nest_chorus_test mit >20 s, Speichern/Neustart, Rückweg, Strg+V und Ende des Hinweises. Sichtfolge DE/EN 720p/1080p und Bewegung prüfen."
     }
   ],
   "last_reported_revision": 432,
