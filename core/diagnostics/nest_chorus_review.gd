@@ -35,6 +35,9 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 	await tree.process_frame
 	review._expect(ok and service.nest_songs.size() == 1, "Radial friendship did not yield a melody")
 	if ok and service.nest_songs.size() == 1 and home.actors.size() == 2:
+		# The learned toast is intentionally transient. Clear it before switching
+		# locales so the persistent objective is the only captured instruction.
+		player._update_message(5.0)
 		await _homecoming(home, capture)
 		var people: Array = home.actors.values()
 		var middle: Vector3 = (people[0].global_position + people[1].global_position) * 0.5
@@ -66,10 +69,13 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 
 func _homecoming(home: Node, capture: bool) -> void:
 	var origin: Vector3 = player.global_position
-	# Stay just outside the nest radius so both renderers keep the objective in
-	# the authored home clearing instead of framing a streamed tree up close.
-	player.global_position = Space.offset(player, origin, Vector3(0,0,7.5))
+	# Stay just outside the nest radius on the open side of the authored
+	# clearing. The opposite edge is occupied by a streamed tree whose close
+	# geometry can cover the right side of the GL frame.
+	player.global_position = Space.offset(player, origin, Vector3(0,0,-7.5))
 	Space.orient(player)
+	player.global_basis = Cube.frame(player.up_direction, home.home_position()-player.global_position)
+	player.camera_pivot.rotation = Vector3(-0.21,0,0)
 	await tree.physics_frame
 	await tree.process_frame
 	controls._refresh_hud()
