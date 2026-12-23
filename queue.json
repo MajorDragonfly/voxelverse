@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 849,
+  "revision": 850,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
       "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
       "pr": 372,
-      "checkpoint": "PR #372 ist am exakten Scan-Kandidaten c0d748a/Tree 5fb85f5 geöffnet. Sechs direkte Godot-Prüfungen sind grün. Identische Seed-15838-Route bestanden: Scan-Schwenk Zyklus 0 max 25,924 ms, Zyklus 1 max 27,565 ms, jeweils 0 Frames >50 ms. Ein normaler Schwenk hatte 68,443 ms; keine allgemeine Ziel-PC-Abnahme. Vier offizielle Gates und echte Renderer-Sichtprüfung laufen.",
+      "checkpoint": "PR #372 bleibt am exakten Head c0d748a/Tree 5fb85f5. Direkte Kreaturen-, Nest- und Scan-Tests sowie Seed-15838-Route sind grün; beide Scan-Schwenks haben 0 Frames >50 ms. Project dashboard 51408465920 ist grün; Desktop 51408465747 läuft, Godot 51408465878 und Environment 51408465736 warten auf Runner. Renderer-Matrix, Win64 und Merge bleiben offen.",
       "blocker": null,
-      "updated_at": "2026-12-23T18:36:29.486Z",
+      "updated_at": "2026-12-23T18:41:12.461Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13252,7 +13252,7 @@
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
         "validation": "Godot 4.6.3 auf gemeinsamem Tree 5fb85f5: encounter_archive_test, living_creatures_world_test inklusive Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Seed-15838-Route läuft noch.",
         "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
-        "updated_at": "2026-12-23T18:36:29.486Z",
+        "updated_at": "2026-12-23T18:41:12.461Z",
         "evidence": {
           "route_output": "/tmp/scan-candidate-bounds",
           "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
@@ -13294,11 +13294,12 @@
           },
           "desktop": {
             "run": 51408465747,
-            "status": "queued"
+            "status": "in_progress"
           },
           "dashboard": {
             "run": 51408465920,
-            "status": "in_progress"
+            "status": "completed",
+            "conclusion": "success"
           }
         }
       },
