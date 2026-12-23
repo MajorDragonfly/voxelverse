@@ -148,6 +148,10 @@ func _run() -> void:
 	_expect(home.group_state().members.all(func(member: Dictionary) -> bool: return member.get("water_trip", {}).is_empty() and float(member.hydration) > 95.0), "Companions did not finish their voluntary drinks.")
 	for actor: CharacterBody3D in home.actors.values():
 		_expect(not Shore.dry_floor(actor, home.water_provider(), actor.global_position).is_empty(), "A companion entered the water instead of remaining on the dry bank.")
+	var before_save: Array = home.actors.values()
+	var before_gap: float = before_save[0].global_position.distance_to(before_save[1].global_position)
+	var before_nearest: float = minf(player.global_position.distance_to(before_save[0].global_position), player.global_position.distance_to(before_save[1].global_position))
+	_expect(before_gap > 2.0 and before_nearest > 1.0, "Companions overlapped before the shore save.")
 	await _water_views("bank", home)
 	var identities: Array = home.actors.keys()
 	_expect(saves.save_now() and saves.load_now(), "Water outing did not survive save and reload.")
@@ -241,7 +245,7 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 func _wait_at_bank(home: Node, player: CharacterBody3D, identities: Array, leaves: int) -> void:
 	# Wait past the old four-second regroup timer, including on slow frames.
 	# Use game time, not the wall time taken by the renderer.
-	var until := Engine.get_physics_frames() + ceili(4.9 * Engine.physics_ticks_per_second)
+	var until := Engine.get_physics_frames() + ceili(4.25 * Engine.physics_ticks_per_second)
 	var closest := INF
 	var gap := INF
 	while Engine.get_physics_frames() < until:
