@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 800,
+  "revision": 801,
   "paused": false,
-  "intake_since_utc": "2026-12-22T23:04:29.815Z",
+  "intake_since_utc": "2026-12-23T09:47:12.490Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/flight-and-creature-playtest-20261222",
-      "basis_sha": "324b52b21d78fe3d5216a07b656e60fa1a11ca39",
-      "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
-      "pr": 366,
-      "checkpoint": "Küstenflug #366 auf main integriert. Alle vier Pflichtprüfungen erfolgreich, keine offenen Reviews. Tiefflug über Küste und Bergland geprüft. Frühe Sichtbarkeit und feste Nestplätze im Ankunftsbereich. Bestehende Raubtiergruppe aus #365 im Spielstand erhalten. Zehn aktive Sekunden Wildtierschutz und Wiederbelebung geprüft. Scan-Median beim Schwenk von 249,30 auf 1,18 ms. Windows-Export mit 41 nativen Prüfungen, Hin- und Rückreise und Neustart erfolgreich. Ziel-PC-FPS offen.",
+      "branch": "agent/dev-fast-playtest-20261223",
+      "basis_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
+      "head_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
+      "pr": null,
+      "checkpoint": "#366 integriert. Vereinbarte Verbesserungen aus dem Entwicklungscheck aufgenommen.",
       "blocker": null,
-      "updated_at": "2026-12-22T23:04:30.208Z",
+      "updated_at": "2026-12-23T09:47:12.490Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2215,7 +2215,7 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "FLIGHT-CREATURE-PLAYTEST und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #366 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen.",
+      "next_step": "Testzeiten verifizieren, Nestprüfungen priorisieren, Spielproben und Sicherungsablauf einrichten.",
       "stage_test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "stage_testcase": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
       "common_integration": {
@@ -11536,7 +11536,7 @@
         "review_threads": 0,
         "merge_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01"
       },
-      "stage": "FLIGHT-CREATURE-PLAYTEST",
+      "stage": "DEV-FAST-PLAYTEST",
       "landfall": {
         "stage": "SPACE-LANDFALL",
         "status": "done",
@@ -12430,7 +12430,15 @@
           "arrival": "Fehler aus Lauf 51178128820 am selben Startpunkt reproduziert und behoben. Fünf statt eines scanbaren Nests. In der alten Welt bleiben das Raubtiernest in 30 m Entfernung und die drei Bewohner erhalten, neue Generation am selben Ort liefert friedliche Tiere.",
           "travel": "162 m mit aktivem Scanner, 36 Übergaben von Fernansicht zu aktiver Kreatur, Nester bis 102 m, Tiere bis 74 m. Pause, Biss, Schutzende, Respawn, fremder Mond, Heimatwelt, Neustart bestanden."
         }
-      }
+      },
+      "dev_fast_playtest": {
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · DEV-FAST-PLAYTEST · 23.12.2026\nLars beauftragt die Umsetzung des Entwicklungschecks. Den täglichen Start um 16:05 Uhr beibehalten, bei längerer Entwicklungsarbeit spätestens alle 20 Minuten einen fortsetzbaren Zwischenstand sichern. Gezielte Tests der geänderten Funktionen vorziehen, Änderungen bündeln, eine vollständige Abnahme des stabilen Stands, unabhängige Vorarbeit getrennt vom laufenden Prüfstand. Acht Testgruppen anhand gemessener Laufzeiten ausgleichen. Keine Pflichtprüfung streichen.\nSpielqualität mit wiederholbaren Szenen für Start/Wiederbelebung, Tiere und Nester, Kameradrehung mit und ohne Scan, Vergleich in Bewegung beim Tiefflug sowie Speichern, Neustart und Weiterspielen absichern. Fokus auf Kreaturenphase und frühes Stammeslager mit grober Gewichtung 40 % Spieltiefe, 25 % Performance/Stabilität, 20 % Grafik/Animation/Atmosphäre, 15 % Qualitätssicherung. Als nächste Spielprobe Anlocken, Vertrauen und Fähigkeit am Nest prüfen.\nAbnahme über belegte Testauswahl und -verteilung, Zwischenstände, wiederholbare Spieltests, vollständige Pflichtprüfungen und überprüfte Übernahme. Reale Messung auf dem Ziel-PC (#167) und tatsächlichen Spielspaß gesondert beurteilen. Bestehende anderen Arbeiten und den Gesamtauftrag erhalten.",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7987769647",
+        "received_at": "2026-12-23T09:47:12.490Z",
+        "basis": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
+        "branch": "agent/dev-fast-playtest-20261223"
+      },
+      "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7"
     }
   ],
   "last_reported_revision": 432,
@@ -12483,37 +12491,35 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
-    "last_handoff_at": "2026-12-22T20:23:10.135Z",
-    "updated_at": "2026-12-22T23:04:30.208Z",
+    "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7",
+    "last_handoff_at": "2026-12-23T09:47:12.490Z",
+    "updated_at": "2026-12-23T09:47:12.490Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-22T23:04:29.815Z",
-      "received": 0,
-      "eligible": 0,
-      "applied": 0
+      "started": "2026-12-23T09:47:12.490Z",
+      "received": 3,
+      "eligible": 1,
+      "applied": 1
     },
     "handoff": {
-      "at": "2026-12-22T23:04:23.403Z",
+      "at": "2026-12-23T09:47:12.490Z",
       "task_id": "USER-0007",
       "status": "in_progress",
-      "stage": "FLIGHT-CREATURE-PLAYTEST",
-      "stage_status": "done",
-      "next_step": "FLIGHT-CREATURE-PLAYTEST und die Win64-Ausgabe sind abgeschlossen. Den offenen Gesamtauftrag USER-0007 gemäß bestehender Roadmap ab dem integrierten Stand #366 fortführen. Zuerst neu eingegangene Vorgaben und den aktuellen Projektstand prüfen.",
+      "stage": "DEV-FAST-PLAYTEST",
+      "next_step": "Testzeiten verifizieren, Nestprüfungen priorisieren, Spielproben und Sicherungsablauf einrichten.",
       "main": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
-      "branch": "agent/flight-and-creature-playtest-20261222",
-      "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
+      "branch": "agent/dev-fast-playtest-20261223",
+      "head_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "active_pr": null,
-      "merged_pr": 366,
       "needs_merge": false
     }
   },
-  "updated_at": "2026-12-22T23:04:30.208Z",
+  "updated_at": "2026-12-23T09:47:12.490Z",
   "current_milestone": {
-    "id": "CREATURE-AWAKENING",
-    "goal": "USER-0007 · CREATURE-AWAKENING. 1. Im Kreatureneditor alle Körperteile mit Vorschau per Drag & Drop anbringen und verschieben, einfach löschen. Zum Übernehmen sind ein Mund und mindestens ein Bein nötig. Symmetrische Augen, Beine usw. nahe der Mittellinie zu genau einem mittigen Teil zusammenführen.\n2. Mit einem Ruf auch weglaufende Kreaturen aufmerksam und ansprechbar machen. Talentbaum deutlich erweitern.\n3. Bei Tod und Neugestaltung die Population in der Nähe erhalten. Ruckler beim Wechsel in den E-Modus untersuchen und verringern.\n4. Bei einem neuen Spiel zuerst eigene Kreatur bauen oder eine Vorlage wählen. Sonnensystem vorab erkunden und über den Run entscheiden können, kein Planetentransfer erforderlich.\n5. Mehr Entdeckungen, große Alphas mit sehr schwieriger Freundschaft und riesige, nie befreundbare Bestien. Gesang zum Nachspielen weiterentwickeln, zusätzliche Kampffähigkeiten und Sprint mit Ausdauer.\n6. Kurze Spielszenen zum Start und zwischen Phasen. Spätere Änderungen nur am eigenen Nest, nach Änderung sichtbar aus einem Ei schlüpfen.\n\nAbnahme im tatsächlichen Spielweg inklusive Vorlagen und freiem Entwurf, Einzelteil und Paar, gültigem Abschluss, Speichern/Laden, Rückkehr zum Nest, Tod und Populationskontinuität sowie Begegnungen und bestätigten Phasenwechseln. Bestehende Spielstände und frühere Zuständigkeiten wahren.",
-    "test": "Kreatureneditor, neuer Spielstart, Lebenszyklus, Begegnungen und Stufenwechsel in der Kugelkampagne."
+    "id": "DEV-FAST-PLAYTEST",
+    "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
+    "test": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung."
   }
 }
