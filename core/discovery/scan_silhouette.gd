@@ -477,6 +477,11 @@ func _accept_contact(contact: Dictionary, accept: Callable) -> bool:
 	return state != 0
 
 func world_bounds(candidate: Node3D) -> AABB:
+	# During one scanner query _ray_parts already owns the exact pose snapshot
+	# used by contacts and occlusion. Reuse it instead of traversing every mesh
+	# and rebuilding every animated batch bound a second time.
+	if _query_active:
+		return _ray_parts(candidate).bounds
 	var bounds: AABB
 	var first: bool = true
 	for reference: WeakRef in _visual_nodes(candidate):
@@ -493,6 +498,20 @@ func world_bounds(candidate: Node3D) -> AABB:
 		bounds = world if first else bounds.merge(world)
 		first = false
 	return bounds
+
+func overlaps_sphere(candidate: Node3D, center: Vector3, radius: float) -> bool:
+	# Use the exact current visual bounds for the cheap obstruction broad phase.
+	# A giant animal can reach into scan range while its actor origin remains
+	# outside it, and an empty streamed landmark must not enter pixel-ray work.
+	var visual: Dictionary = _ray_parts(candidate)
+	if visual.parts.is_empty(): return false
+	var bounds: AABB = visual.bounds
+	var finish: Vector3 = bounds.end
+	var closest := Vector3(
+		clampf(center.x, bounds.position.x, finish.x),
+		clampf(center.y, bounds.position.y, finish.y),
+		clampf(center.z, bounds.position.z, finish.z))
+	return center.distance_squared_to(closest) <= radius * radius
 
 func _mesh_faces(mesh: Mesh) -> PackedVector3Array:
 	return _mesh_geometry(mesh).faces
