@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 810,
+  "revision": 811,
   "paused": false,
-  "intake_since_utc": "2026-12-23T10:49:42.583Z",
+  "intake_since_utc": "2026-12-23T11:02:05.663Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/creature-nest-echo-20261223",
       "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-      "head_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "head_sha": "a6bfbb245c373285200a8c781a652d19c6b52a8b",
       "pr": null,
-      "checkpoint": "Auftrag aus #137 aufgenommen. Ausgangsstand #367. Weiterführung der Kreaturenphase.",
+      "checkpoint": "Liederbuch, Nestchor, KI und Begegnungshinweise DE und EN. Direkte Spielprobe mit Godot 4.6.3 zeigt bei 12 m nun Entfernung, bei 3 m beginnt das Lied.",
       "blocker": null,
-      "updated_at": "2026-12-23T10:49:42.583Z",
+      "updated_at": "2026-12-23T11:02:05.663Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2243,7 +2243,7 @@
           ]
         }
       ],
-      "next_step": "Ruf, Freundschaft, Begleitung, Nest und Speicherpfade prüfen, neuen Ablauf mit Tests auf eigenem Branch umsetzen.",
+      "next_step": "Echte Bewegungsprobe, Chor mit Koru und Lumi, Speichergrenzen, Neustart und Bildbelege prüfen.",
       "stage_test_case": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
       "stage_testcase": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
       "common_integration": {
@@ -8247,7 +8247,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
+      "tree_sha": "ebe010258943ed1f39efc90b0099099717bd1a92",
       "main_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "candidate_tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
       "pr_url": null,
@@ -12684,7 +12684,12 @@
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7989654645",
         "received_at": "2026-12-23T10:49:42.583Z",
         "basis": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-        "branch": "agent/creature-nest-echo-20261223"
+        "branch": "agent/creature-nest-echo-20261223",
+        "candidate": {
+          "head": "a6bfbb245c373285200a8c781a652d19c6b52a8b",
+          "tree": "ebe010258943ed1f39efc90b0099099717bd1a92"
+        },
+        "stage_status": "in_progress"
       }
     }
   ],
@@ -12739,31 +12744,32 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T10:49:42.583Z",
-    "updated_at": "2026-12-23T10:49:42.583Z",
+    "last_handoff_at": "2026-12-23T11:02:05.663Z",
+    "updated_at": "2026-12-23T11:02:05.663Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T10:49:42.583Z",
-      "received": 3,
-      "eligible": 1,
-      "applied": 1
+      "started": "2026-12-23T11:02:05.663Z",
+      "received": 1,
+      "eligible": 0,
+      "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T10:49:42.583Z",
+      "at": "2026-12-23T11:02:05.663Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "CREATURE-NEST-ECHO",
-      "next_step": "Ruf, Freundschaft, Begleitung, Nest und Speicherpfade prüfen, neuen Ablauf mit Tests auf eigenem Branch umsetzen.",
+      "next_step": "Echte Bewegungsprobe, Chor mit Koru und Lumi, Speichergrenzen, Neustart und Bildbelege prüfen.",
       "main": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "branch": "agent/creature-nest-echo-20261223",
-      "head_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "head_sha": "a6bfbb245c373285200a8c781a652d19c6b52a8b",
       "active_pr": null,
-      "needs_merge": false
+      "needs_merge": false,
+      "stage_status": "in_progress"
     }
   },
-  "updated_at": "2026-12-23T10:49:42.583Z",
+  "updated_at": "2026-12-23T11:02:05.663Z",
   "current_milestone": {
     "id": "CREATURE-NEST-ECHO",
     "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
