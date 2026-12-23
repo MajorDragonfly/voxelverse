@@ -22,7 +22,7 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 	var display := tree.root.get_node("DisplaySettings")
 	var locale := tree.root.get_node("LocaleManager")
 	var previous := [tree.root.size, display.ui_scale, locale.locale, player.global_basis,
-		player.camera_pivot.rotation.x, Input.mouse_mode, controls.is_processing()]
+		player.camera_pivot.rotation, Input.mouse_mode, controls.is_processing()]
 	if capture:
 		var args := OS.get_cmdline_user_args()
 		directory = args[args.find("--capture")+1].path_join("chorus")
@@ -38,9 +38,10 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 		var people: Array = home.actors.values()
 		var middle: Vector3 = (people[0].global_position + people[1].global_position) * 0.5
 		player.global_basis = Cube.frame(player.up_direction, middle-player.global_position)
-		player.camera_pivot.rotation.x = -0.21
+		player.camera_pivot.rotation = Vector3(-0.21,0,0)
 		await tree.physics_frame
 		await tree.physics_frame
+		_framing(home)
 		if capture: await _views(home, false)
 		controls._signs.reset()
 		if capture:
@@ -57,7 +58,7 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 			print("NEST_REVIEW ", JSON.stringify({"render":capture, "tune":service.nest_songs[0].tune, "song":choir.active_song, "phase":review.state.current_phase}))
 	controls.set_process(previous[6])
 	player.global_basis = previous[3]
-	player.camera_pivot.rotation.x = previous[4]
+	player.camera_pivot.rotation = previous[4]
 	if capture:
 		await _window(previous[0],previous[1],previous[2])
 		Input.mouse_mode = previous[5]
@@ -117,12 +118,26 @@ func _window(size: Vector2i, scale: float, language: String) -> void:
 	tree.root.get_node("LocaleManager")._apply(language)
 	for i in 3: await tree.process_frame
 
+func _framing(home: Node) -> void:
+	var lens: Camera3D = player.camera
+	var visible := Rect2(0.25,0.19,0.50,0.49)
+	var centers := []
+	for actor: CharacterBody3D in home.actors.values():
+		var world := actor.global_position + actor.up_direction*0.85
+		var point := lens.unproject_position(world) / tree.root.get_visible_rect().size
+		centers.append(point)
+		review._expect(not lens.is_position_behind(world) and visible.has_point(point),
+			"Resident outside the space between tutorial, notation and map " + str(point))
+	print("NEST_FRAMING ", centers, " distance=",lens.position.z)
+
+
 func _views(home: Node, singing: bool) -> void:
 	for size in [Vector2i(1920,1080),Vector2i(1280,720)]:
 		for language: String in ["en","de"]:
 			await _window(size,1.5 if size.x == 1920 else 1.0,language)
 			controls._refresh_hud()
 			home.panel._layout()
+			_framing(home)
 			var prompt: Control = controls._hud
 			var rect := Layout.physical_rect(prompt)
 			var screen := Rect2(Vector2.ZERO, Vector2(size))
