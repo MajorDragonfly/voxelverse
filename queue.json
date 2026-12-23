@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 850,
+  "revision": 851,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/creature-scan-sweep-20261223",
       "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
-      "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
+      "head_sha": "c3dddbaea4070eeb42705a14bc36e176150080c5",
       "pr": 372,
-      "checkpoint": "PR #372 bleibt am exakten Head c0d748a/Tree 5fb85f5. Direkte Kreaturen-, Nest- und Scan-Tests sowie Seed-15838-Route sind grün; beide Scan-Schwenks haben 0 Frames >50 ms. Project dashboard 51408465920 ist grün; Desktop 51408465747 läuft, Godot 51408465878 und Environment 51408465736 warten auf Runner. Renderer-Matrix, Win64 und Merge bleiben offen.",
+      "checkpoint": "PR #372: Review-Randfall am exakten Head c3dddba/Tree 421d1d8 behoben. Kamera und vollständige Zielbounds begrenzen jetzt alle zulässigen Kontaktstrahlen; neuer Außenkontakt-Regressionsfall grün. encounter_archive_test, living_creatures_world_test inkl. Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Review-Thread erledigt; neue vier offizielle Gates laufen.",
       "blocker": null,
-      "updated_at": "2026-12-23T18:41:12.461Z",
+      "updated_at": "2026-12-23T18:52:55.746Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13240,19 +13240,19 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Laufende Gates 51408465878, 51408465736, 51408465747 und 51408465920 übernehmen. Scan-/Nest-Sicht in Compatibility und Forward+ bei DE/EN 1280×720 und 1920×1080 prüfen; bei vier grünen Gates, aktuellem Review und exaktem Head integrieren.",
+      "next": "Identische Seed-15838-Route am c3dddba wiederholen. Danach neue Gates 51411767217, 51411767210, 51411767319 und 51411767159 übernehmen; beide Renderer DE/EN 1280×720 und 1920×1080 sowie Win64 prüfen und nur exakten grünen Head integrieren.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
         "branch": "agent/creature-scan-sweep-20261223",
         "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
-        "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
-        "tree_sha": "5fb85f5d114ce4c98a9424ceea51f011d09b633d",
+        "head_sha": "c3dddbaea4070eeb42705a14bc36e176150080c5",
+        "tree_sha": "421d1d8883c17b6d0c675436a1a19edb0a7ce730",
         "status": "waiting_ci",
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
         "validation": "Godot 4.6.3 auf gemeinsamem Tree 5fb85f5: encounter_archive_test, living_creatures_world_test inklusive Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Seed-15838-Route läuft noch.",
         "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
-        "updated_at": "2026-12-23T18:41:12.461Z",
+        "updated_at": "2026-12-23T18:52:55.746Z",
         "evidence": {
           "route_output": "/tmp/scan-candidate-bounds",
           "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
@@ -13285,22 +13285,35 @@
         },
         "gates": {
           "godot": {
-            "run": 51408465878,
-            "status": "queued"
+            "run": 51411767217,
+            "status": "pending"
           },
           "environment": {
-            "run": 51408465736,
-            "status": "queued"
+            "run": 51411767210,
+            "status": "pending"
           },
           "desktop": {
-            "run": 51408465747,
-            "status": "in_progress"
+            "run": 51411767319,
+            "status": "pending"
           },
           "dashboard": {
-            "run": 51408465920,
-            "status": "completed",
-            "conclusion": "success"
+            "run": 51411767159,
+            "status": "in_progress"
           }
+        },
+        "review": {
+          "thread": "PRRT_kwDOS4-9cs7IQjBG",
+          "resolved": true,
+          "fix": "full eligible camera-to-contact bound"
+        },
+        "direct_validation": {
+          "encounter_archive_test": true,
+          "living_creatures_world_test": true,
+          "cold_reload": true,
+          "scan_circle_test": true,
+          "creature_scan_test": true,
+          "nest_discovery_test": true,
+          "spherical_creature_test": true
         }
       },
       "homecoming_review": {
