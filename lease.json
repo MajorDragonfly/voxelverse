@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 101,
-  "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-23T09:47:12.490Z",
-  "updated_at": "2026-12-23T10:39:58.991Z",
-  "expires_at": "2026-12-23T12:29:58.991Z",
-  "renewed_at": "2026-12-23T10:39:58.991Z",
-  "base_tree_sha": "1cb2c0ff9779569dcfb56c3e010cf2120f73f59e"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-23T10:40:13.153Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "ed48b4637073085d2aa6e7ae8f64d272285e1953"
 }

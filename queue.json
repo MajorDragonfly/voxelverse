@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 808,
+  "revision": 809,
   "paused": false,
-  "intake_since_utc": "2026-12-23T10:39:58.991Z",
+  "intake_since_utc": "2026-12-23T10:40:13.153Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 367,
       "checkpoint": "DEV-FAST-PLAYTEST über PR #367 in main 8a5c22c7 integriert. Geprüfter Merge-Tree identisch mit main, alle vier Gates bestanden. Täglicher Start 16:05 Europe/Berlin. Sicherungsbeginn nach 15 Minuten, Übergabe nach höchstens 20 Minuten aktiver Entwicklung. Keine Freigabe zur Spielleistung auf dem Ziel-PC oder zum Spielspaß.",
       "blocker": null,
-      "updated_at": "2026-12-23T10:39:58.991Z",
+      "updated_at": "2026-12-23T10:40:13.153Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -12696,7 +12696,7 @@
         "gameplay_fun_verified": false,
         "graphical_walk_verified": false
       },
-      "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7"
+      "owner": null
     }
   ],
   "last_reported_revision": 432,
@@ -12749,20 +12749,20 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T10:39:58.991Z",
-    "updated_at": "2026-12-23T10:39:58.991Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-23T10:40:13.153Z",
+    "updated_at": "2026-12-23T10:40:13.153Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T10:39:58.991Z",
-      "received": 0,
+      "started": "2026-12-23T10:40:13.153Z",
+      "received": 1,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T10:39:58.991Z",
+      "at": "2026-12-23T10:40:13.153Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "DEV-FAST-PLAYTEST",
@@ -12788,7 +12788,7 @@
       }
     }
   },
-  "updated_at": "2026-12-23T10:39:58.991Z",
+  "updated_at": "2026-12-23T10:40:13.153Z",
   "current_milestone": {
     "id": "DEV-FAST-PLAYTEST",
     "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
