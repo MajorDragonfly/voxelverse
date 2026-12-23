@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 851,
+  "revision": 852,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
       "head_sha": "c3dddbaea4070eeb42705a14bc36e176150080c5",
       "pr": 372,
-      "checkpoint": "PR #372: Review-Randfall am exakten Head c3dddba/Tree 421d1d8 behoben. Kamera und vollständige Zielbounds begrenzen jetzt alle zulässigen Kontaktstrahlen; neuer Außenkontakt-Regressionsfall grün. encounter_archive_test, living_creatures_world_test inkl. Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Review-Thread erledigt; neue vier offizielle Gates laufen.",
-      "blocker": null,
-      "updated_at": "2026-12-23T18:52:55.746Z",
+      "checkpoint": "PR #372 am c3dddba/Tree 421d1d8 behebt den Review-Randfall; sechs direkte Tests inkl. Kaltstart sind grün und der Review-Thread ist erledigt. Zwei identische Performance-Gegenläufe waren funktional grün, verfehlten aber die <50-ms-Abnahme. Neue vier offizielle Gates laufen; visuelle/Win64-Prüfung kann übernommen werden, Merge bleibt bis zur Framezeit-Abgrenzung gesperrt.",
+      "blocker": "CREATURE-SCAN-SWEEP-FRAMETIME: Zwei unveränderte Seed-15838-Gegenläufe am c3dddba überschritten 50 ms im Scan-Schwenk (61,522 ms; danach 65,324/97,721 ms). Im zweiten Lauf lagen auch normale Schwenks bei 53,501/82,538 ms und Flora-Arbeit bei 59,608 ms; Scannerursache nicht belegt. Originalmetriken sind im Koordinationsarchiv gesichert. Kein dritter identischer Lauf, keine Ziel-PC-Abnahme und keine Integration vor belastbarer Abgrenzung.",
+      "updated_at": "2026-12-23T18:57:31.766Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13240,7 +13240,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Identische Seed-15838-Route am c3dddba wiederholen. Danach neue Gates 51411767217, 51411767210, 51411767319 und 51411767159 übernehmen; beide Renderer DE/EN 1280×720 und 1920×1080 sowie Win64 prüfen und nur exakten grünen Head integrieren.",
+      "next": "Neue Gates und Renderer-/Win64-Belege am exakten c3dddba übernehmen. Danach die archivierten Spike-Frames gegen normale Schwenks, Flora/Population und Scannerzeit auf geeignetem ruhigem bzw. Ziel-PC-Host abgrenzen; nur mit belegter <50-ms-Scanabnahme integrieren.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13252,7 +13252,7 @@
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
         "validation": "Godot 4.6.3 auf gemeinsamem Tree 5fb85f5: encounter_archive_test, living_creatures_world_test inklusive Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Seed-15838-Route läuft noch.",
         "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
-        "updated_at": "2026-12-23T18:52:55.746Z",
+        "updated_at": "2026-12-23T18:57:31.766Z",
         "evidence": {
           "route_output": "/tmp/scan-candidate-bounds",
           "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
@@ -13314,7 +13314,56 @@
           "creature_scan_test": true,
           "nest_discovery_test": true,
           "spherical_creature_test": true
-        }
+        },
+        "performance_blocker": {
+          "schema": 1,
+          "head_sha": "c3dddbaea4070eeb42705a14bc36e176150080c5",
+          "tree_sha": "421d1d8883c17b6d0c675436a1a19edb0a7ce730",
+          "baseline": "/tmp/scan-baseline-short",
+          "recipe": {
+            "seed": 15838,
+            "cycles": 2,
+            "walk_seconds": 4,
+            "renderer": "headless",
+            "population_readiness": true,
+            "stage_timeout_seconds": 120
+          },
+          "archive": {
+            "path": "history/USER-0007/m4-creature-scan-sweep/pr372-c3-performance-attempts.tar.gz",
+            "sha256": "6a415fa8277936b306efa120f3f2707090cd57c6c99d736649f3d865287f465e"
+          },
+          "attempts": [
+            {
+              "route_summary_sha256": "1456ac4083f4ab48c7fca219b9d41232dacd629f2e0a44f8d463d90a64319d07",
+              "performance_sha256": "394be82a282a52cf76fc0ca7a0b67b305792e8c341aa9af5802a9783c5462523",
+              "capture_sha256": "45798a0785a126909b14c4806dfec99c86592ccc5e0e73d6e7c4ba6464d9dd01",
+              "turn_normal_max_ms": [
+                60.825,
+                21.098
+              ],
+              "turn_scan_max_ms": [
+                36.941,
+                61.522
+              ]
+            },
+            {
+              "route_summary_sha256": "535d794abfc2892c76c2af2b588fbaa30635f8fed59bb7f7320c06fec2e1577f",
+              "performance_sha256": "6ead363700a5443a58cea4121cdd6f4aa1fac242696afc7b463d9b5cbe7ea0b4",
+              "capture_sha256": "3c607eff0e66475629a6137cee9b80f050fd9591bbec9102f4876e3714dd4fd3",
+              "turn_normal_max_ms": [
+                53.501,
+                82.538
+              ],
+              "turn_scan_max_ms": [
+                65.324,
+                97.721
+              ],
+              "flora_work_max_ms": 59.608
+            }
+          ],
+          "conclusion": "Both unchanged runs passed functionally but failed the stage's under-50-ms scan-turn criterion. Normal turns also exceeded 50 ms; current evidence does not isolate scan code as the source. No third identical retry and no target-PC acceptance."
+        },
+        "evidence_archive": "history/USER-0007/m4-creature-scan-sweep/pr372-c3-performance-attempts.tar.gz"
       },
       "homecoming_review": {
         "head_sha": "5b93231a67863cc8c7b5b9d3ee94acd98270a378",
