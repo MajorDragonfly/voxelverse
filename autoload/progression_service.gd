@@ -11,6 +11,8 @@ signal research_changed
 
 const Paths = preload("res://core/progression/wild_paths.gd")
 var paths := Paths.new()
+const Songbook = preload("res://core/progression/nest_songbook.gd")
+var nest_songs: Array = []
 
 const PartLibrary = preload("res://creatures/editor/creature_part_library.gd")
 const DiscoveryRecords = preload("res://core/discovery/discovery_records.gd")
@@ -55,6 +57,7 @@ func reset_for_new_game() -> void:
 	discovered_nests.clear()
 	_behavior.reset()
 	paths.restore(Paths.defaults())
+	nest_songs = []
 	_tribal.reset()
 	_encounters.reset()
 	_research = Research.defaults()
@@ -235,7 +238,7 @@ func export_state() -> Dictionary:
 	var ready: bool = _prepare_encounter_archive()
 	var encounters: Dictionary = _encounters.export_state() if ready else {}
 	_report_encounter_error()
-	return {
+	var snapshot := {
 		"schema": SAVE_SCHEMA,
 		"discovery_points": discovery_points,
 		"unlocked_parts": unlocked_parts.duplicate(true),
@@ -248,6 +251,46 @@ func export_state() -> Dictionary:
 		"research": _research.duplicate(true),
 		"wild_paths": paths.data.duplicate(true),
 	}
+	if not nest_songs.is_empty():
+		snapshot.nest_songbook = {"version": Songbook.VERSION, "songs": nest_songs.duplicate(true)}
+	return snapshot
+
+
+func learn_nest_song(friend: Node3D, notes: Array) -> String:
+	if not is_instance_valid(friend) or friend.is_queued_for_deletion() or friend.is_dead: return ""
+	if nest_songs.size() >= Songbook.SONGS.size(): return ""
+	var social := friend.get_node_or_null("SocialBehavior")
+	if social == null or social.entry().get("relation") != "ally": return ""
+	var identity: String = friend.get_campaign_identity().get("object_id", "")
+	if identity.is_empty() or Songbook.index_of(nest_songs, identity) >= 0: return ""
+	var tune := ""
+	for note in notes:
+		if note not in [0, 1]: return ""
+		tune += str(note)
+	var updated := nest_songs.duplicate(true)
+	updated.append({"friend":identity, "tune":tune, "mastered":false})
+	if not _commit_songs(updated): return "FAILED"
+	return Songbook.SONGS[nest_songs.size() - 1]
+
+
+func master_nest_song(index: int) -> bool:
+	if index < 0 or index >= nest_songs.size(): return false
+	if nest_songs[index].mastered: return true
+	var updated := nest_songs.duplicate(true)
+	updated[index].mastered = true
+	return _commit_songs(updated)
+
+
+func _commit_songs(updated: Array) -> bool:
+	if is_behavior_transaction_active() or get_node("/root/GameState").current_phase != 0: return false
+	if not Songbook.valid({"version":Songbook.VERSION, "songs":updated}): return false
+	var previous := nest_songs
+	_behavior_purchase_active = true
+	nest_songs = updated
+	var saved: bool = get_node("/root/SaveGameService").save_now()
+	if not saved: nest_songs = previous
+	_behavior_purchase_active = false
+	return saved
 
 
 func import_state(data: Dictionary) -> bool:
@@ -264,6 +307,7 @@ func import_state(data: Dictionary) -> bool:
 	var imported_encounters := Encounters.new()
 	if data.has("creature_encounters") and not imported_encounters.import_state(data["creature_encounters"]): return false
 	paths.restore(data.get("wild_paths", Paths.defaults()))
+	nest_songs = data.get("nest_songbook", {}).get("songs", []).duplicate(true)
 	_tribal.import_state(data.get("tribal", Tribal.defaults()))
 	_encounters = imported_encounters
 	if data.has("behavior"):
@@ -287,6 +331,7 @@ func import_state(data: Dictionary) -> bool:
 
 
 static func validate_state(data: Dictionary) -> String:
+	if data.has("nest_songbook") and not Songbook.valid(data.nest_songbook): return "Invalid nest songbook."
 	if data.has("wild_paths") and not Paths.validate(data.wild_paths): return "Invalid wild trail record."
 	if not BehaviorRules.is_integer(data.get("schema", 1), 1, SAVE_SCHEMA):
 		return "Unsupported progression schema."
@@ -327,7 +372,7 @@ static func validate_state(data: Dictionary) -> String:
 static func has_unsupported_contract(data: Variant) -> bool:
 	if not data is Dictionary:
 		return false
-	return Paths.future(data.get("wild_paths")) or Tribal.has_unsupported_contract(data.get("tribal", {})) or BehaviorRules.is_newer_version(data.get("schema", 1), SAVE_SCHEMA) or Behavior.has_unsupported_contract(data.get("behavior", {})) or Encounters.has_unsupported_contract(data.get("creature_encounters", {})) or Research.has_unsupported_contract(data.get("research", {}))
+	return Songbook.newer(data.get("nest_songbook")) or Paths.future(data.get("wild_paths")) or Tribal.has_unsupported_contract(data.get("tribal", {})) or BehaviorRules.is_newer_version(data.get("schema", 1), SAVE_SCHEMA) or Behavior.has_unsupported_contract(data.get("behavior", {})) or Encounters.has_unsupported_contract(data.get("creature_encounters", {})) or Research.has_unsupported_contract(data.get("research", {}))
 
 
 func get_research_settings() -> Dictionary:

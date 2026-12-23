@@ -12053,3 +12053,93 @@ msgstr "Der Expeditionsflug konnte nicht geöffnet werden. Dein Ausgangsort blei
 
 msgid "SPACE_CAMPAIGN_UNMAPPED"
 msgstr "Dieser ältere Reiseort ist noch nicht dem Raumkatalog zugeordnet. Kehre zur Heimat zurück und starte den Expeditionsflug dort."
+
+msgid "CHORUS_WIND"
+msgstr "Windlied"
+
+msgid "CHORUS_CALL"
+msgstr "Fernruf"
+
+msgid "CHORUS_GUARD"
+msgstr "Wachlied"
+
+msgid "CHORUS_USE_WIND"
+msgstr "2 Min. lang 40 % weniger Ausdauer beim Sprint"
+
+msgid "CHORUS_USE_CALL"
+msgstr "2 Min. lang 50 % mehr Rufweite"
+
+msgid "CHORUS_USE_GUARD"
+msgstr "2 Min. lang 75 % länger blocken mit B"
+
+msgid "CHORUS_FRIEND"
+msgstr "Jetzt seid ihr Freunde! Sing mit V ein Duett."
+
+msgid "CHORUS_FAILED"
+msgstr "Speichern fehlgeschlagen. Versuch es erneut."
+
+msgid "CHORUS_LEARNED"
+msgstr "{song} gelernt! Sing es mit Strg + V am Heimatnest."
+
+msgid "CHORUS_NEED_DUET"
+msgstr "Sing zuerst mit V ein Duett mit einem Freund."
+
+msgid "CHORUS_GO_HOME"
+msgstr "Geh zum Heimatnest und ruf deine Gruppe."
+
+msgid "CHORUS_GATHER"
+msgstr "Hol beide mit Umschalt + N ans Nest und warte, bis sie frei sind."
+
+msgid "CHORUS_BREAK"
+msgstr "Chor unterbrochen. Versammelt euch wieder am Nest."
+
+msgid "CHORUS_RETRY"
+msgstr "Mit Strg + V kannst du es noch einmal versuchen."
+
+msgid "CHORUS_PLAYED"
+msgstr "{song} klingt für zwei Minuten nach."
+
+msgid "CHORUS_FOUND"
+msgstr "N  ·  Gründet ein Heimatnest zum Singen"
+
+msgid "CHORUS_START"
+msgstr "Strg + V  ·  Am Nest singen"
+
+msgid "CHORUS_DISTANCE"
+msgstr "Heimatnest  ·  {m} m zum Nestchor"
+
+msgid "CHORUS_TIME"
+msgstr "{song}  ·  {s} s"
+
+msgid "CHORUS_CLOSER"
+msgstr "{m} m entfernt  ·  Geh zum Singen auf 3 m heran."
+
+msgid "CHORUS_FACE"
+msgstr "Schau das Tier an und sing mit V."
+
+msgid "CHORUS_NO_TARGET"
+msgstr "Schau ein Tier in deiner Nähe an oder ruf es mit C."
+
+msgid "CHORUS_AGAIN"
+msgstr "Noch einmal"
+
+msgid "CHORUS_LISTEN"
+msgstr "Hör zu"
+
+msgid "CHORUS_TURN"
+msgstr "Du bist dran"
+
+msgid "CHORUS_LOW"
+msgstr "F  ·  Tief"
+
+msgid "CHORUS_HIGH"
+msgstr "Umschalt + F  ·  Hoch"
+
+msgid "CHORUS_NEXT"
+msgstr "C  ·  Lied wechseln"
+
+msgid "CHORUS_REPEAT"
+msgstr "C  ·  Wiederholen"
+
+msgid "CHORUS_STOP"
+msgstr "V  ·  Beenden"

@@ -145,7 +145,18 @@ func _update_role_direction() -> void:
 	if social_owns and float(social.get("attention_remaining")) > 0.0:
 		_wander_direction = Vector3.ZERO
 		ai_state = "social"
-		_steer_remaining = 0.0
+		# Take a few physical steps on a direct invitation. Reuse the normal
+		# floor, obstacle, territory and threat guards even on a curved surface.
+		var approach: Vector3 = social.approach_heading() if social.has_method("approach_heading") else Vector3.ZERO
+		if not approach.is_zero_approx() and _intent in ["rest", "watch", "wander", "herd", "social"] \
+				and _memory <= 0.0 and _threat_timer <= 0.0 and _flat_distance(global_position, _anchor) < territory_radius - 1.5 \
+				and (not has_method("can_join_walk") or (call("can_join_walk") and get("walk") == null and get("crossing") == null)):
+			if _steer_remaining <= 0.0 or _steered.dot(approach) < 0.6:
+				_steer_remaining = STEER_INTERVAL
+				_steered = Steering.choose(self, approach, maximum_step_height, _side)
+			_wander_direction = _steered
+		else:
+			_steer_remaining = 0.0
 		return
 	# An ally can release movement control to flee a third-party attacker.
 	# Its friendship still excludes the player from potential threats.

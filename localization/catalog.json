@@ -20091,6 +20091,156 @@
       "key": "SPACE_CAMPAIGN_UNMAPPED",
       "de": "Dieser ältere Reiseort ist noch nicht dem Raumkatalog zugeordnet. Kehre zur Heimat zurück und starte den Expeditionsflug dort.",
       "en": "This older travel location is not yet linked to the space catalog. Return home and begin the expedition flight there."
+    },
+    {
+      "key": "CHORUS_WIND",
+      "de": "Windlied",
+      "en": "Wind song"
+    },
+    {
+      "key": "CHORUS_CALL",
+      "de": "Fernruf",
+      "en": "Far call"
+    },
+    {
+      "key": "CHORUS_GUARD",
+      "de": "Wachlied",
+      "en": "Watch song"
+    },
+    {
+      "key": "CHORUS_USE_WIND",
+      "de": "2 Min. lang 40 % weniger Ausdauer beim Sprint",
+      "en": "Sprinting costs 40% less stamina for 2 min"
+    },
+    {
+      "key": "CHORUS_USE_CALL",
+      "de": "2 Min. lang 50 % mehr Rufweite",
+      "en": "Calls carry 50% farther for 2 min"
+    },
+    {
+      "key": "CHORUS_USE_GUARD",
+      "de": "2 Min. lang 75 % länger blocken mit B",
+      "en": "Guard with B lasts 75% longer for 2 min"
+    },
+    {
+      "key": "CHORUS_FRIEND",
+      "de": "Jetzt seid ihr Freunde! Sing mit V ein Duett.",
+      "en": "You’re friends! Press V to sing a duet."
+    },
+    {
+      "key": "CHORUS_FAILED",
+      "de": "Speichern fehlgeschlagen. Versuch es erneut.",
+      "en": "Couldn’t save. Please try again."
+    },
+    {
+      "key": "CHORUS_LEARNED",
+      "de": "{song} gelernt! Sing es mit Strg + V am Heimatnest.",
+      "en": "You learned {song}! Sing it at home with Ctrl + V."
+    },
+    {
+      "key": "CHORUS_NEED_DUET",
+      "de": "Sing zuerst mit V ein Duett mit einem Freund.",
+      "en": "Press V to sing a duet with a friend first."
+    },
+    {
+      "key": "CHORUS_GO_HOME",
+      "de": "Geh zum Heimatnest und ruf deine Gruppe.",
+      "en": "Go to the home nest and call your group."
+    },
+    {
+      "key": "CHORUS_GATHER",
+      "de": "Hol beide mit Umschalt + N ans Nest und warte, bis sie frei sind.",
+      "en": "Call both home with Shift + N and wait until they’re free."
+    },
+    {
+      "key": "CHORUS_BREAK",
+      "de": "Chor unterbrochen. Versammelt euch wieder am Nest.",
+      "en": "Song interrupted. Gather at the nest to try again."
+    },
+    {
+      "key": "CHORUS_RETRY",
+      "de": "Mit Strg + V kannst du es noch einmal versuchen.",
+      "en": "Press Ctrl + V to try again."
+    },
+    {
+      "key": "CHORUS_PLAYED",
+      "de": "{song} klingt für zwei Minuten nach.",
+      "en": "{song} stays with you for two minutes."
+    },
+    {
+      "key": "CHORUS_FOUND",
+      "de": "N  ·  Gründet ein Heimatnest zum Singen",
+      "en": "N  ·  Set up a home nest to sing together"
+    },
+    {
+      "key": "CHORUS_START",
+      "de": "Strg + V  ·  Am Nest singen",
+      "en": "Ctrl + V  ·  Sing at the nest"
+    },
+    {
+      "key": "CHORUS_DISTANCE",
+      "de": "Heimatnest  ·  {m} m zum Nestchor",
+      "en": "Home nest  ·  {m} m to the chorus"
+    },
+    {
+      "key": "CHORUS_TIME",
+      "de": "{song}  ·  {s} s",
+      "en": "{song}  ·  {s} s"
+    },
+    {
+      "key": "CHORUS_CLOSER",
+      "de": "{m} m entfernt  ·  Geh zum Singen auf 3 m heran.",
+      "en": "{m} m away  ·  Move within 3 m to sing."
+    },
+    {
+      "key": "CHORUS_FACE",
+      "de": "Schau das Tier an und sing mit V.",
+      "en": "Face the creature and sing with V."
+    },
+    {
+      "key": "CHORUS_NO_TARGET",
+      "de": "Schau ein Tier in deiner Nähe an oder ruf es mit C.",
+      "en": "Face a nearby creature or call it with C."
+    },
+    {
+      "key": "CHORUS_AGAIN",
+      "de": "Noch einmal",
+      "en": "Once more"
+    },
+    {
+      "key": "CHORUS_LISTEN",
+      "de": "Hör zu",
+      "en": "Listen"
+    },
+    {
+      "key": "CHORUS_TURN",
+      "de": "Du bist dran",
+      "en": "Your turn"
+    },
+    {
+      "key": "CHORUS_LOW",
+      "de": "F  ·  Tief",
+      "en": "F  ·  Low"
+    },
+    {
+      "key": "CHORUS_HIGH",
+      "de": "Umschalt + F  ·  Hoch",
+      "en": "Shift + F  ·  High"
+    },
+    {
+      "key": "CHORUS_NEXT",
+      "de": "C  ·  Lied wechseln",
+      "en": "C  ·  Next song"
+    },
+    {
+      "key": "CHORUS_REPEAT",
+      "de": "C  ·  Wiederholen",
+      "en": "C  ·  Repeat"
+    },
+    {
+      "key": "CHORUS_STOP",
+      "de": "V  ·  Beenden",
+      "en": "V  ·  Stop"
     }
   ]
 }
