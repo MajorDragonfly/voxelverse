@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 815,
+  "revision": 816,
   "paused": false,
-  "intake_since_utc": "2026-12-23T11:57:22.299Z",
+  "intake_since_utc": "2026-12-23T12:15:08.278Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,25 +33,26 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/creature-nest-echo-20261223",
       "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
       "pr": 368,
-      "checkpoint": "Korrektur des ersten Scans im grafischen Frontend bestanden. Windlied in beiden Renderern aufgenommen und bei 1280 × 720 sowie 1920 × 1080 in DE und EN verglichen. 70 Bilder je Renderer. Die Tiere sind im Bild und die Antwort liegt zwischen Anleitung und Karte.",
+      "checkpoint": "PR #368 mit Nestchor übernommen. Ein Ruf zeigt Entfernungen und kann ein ruhiges Tier näherholen. Eigene Freundesmelodien dauerhaft gespeichert, aktives Lied 120 s. Auftritt, Fehlversuche, Abbruch, Speicherfehler, Neustart und Bildvergleich geprüft. Windows-ZIP und siebensekündige Vorschau bereit.",
       "blocker": null,
-      "updated_at": "2026-12-23T11:57:22.299Z",
+      "updated_at": "2026-12-23T12:15:08.278Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "Kreaturenphase und frühes Stammeslager · Spieltests und Entwicklungsablauf",
+      "milestone": "Kreaturenphase · Nestchor integriert · Spieltiefe und erstes Lager",
       "stage_goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
       ],
       "stages": [
         {
@@ -2237,11 +2238,32 @@
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
             "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
           ]
+        },
+        {
+          "id": "CREATURE-NEST-ECHO",
+          "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
+          "test": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
+          "status": "done",
+          "branch": "agent/creature-nest-echo-20261223",
+          "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+          "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
+          "pr": 368,
+          "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
+          "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+          "integrated_at": "2026-12-23T12:14:02Z",
+          "validation": "Alle vier Pflichtprüfungen und 56/56 Jobs für den integrierten Tree erfolgreich. Acht Gruppen mit 353/353 registrierten Tests, jeder genau einmal. Windows und Linux je 42 Prüfungen inklusive isoliertem Neustart sowie Nestchor im Paket. Bilder DE/EN 1280 × 720 und 1920 × 1080 plus je 70 Bilder in Forward+ und Kompatibilität.",
+          "validation_links": [
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
+            "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
+          ]
         }
       ],
-      "next_step": "Offene Quellgruppen und Desktop-Exporte abschließen. Jobdaten und Paket prüfen. Review, Übernahme, Windows-ZIP und Vorschau.",
+      "next_step": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten.",
       "stage_test_case": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
-      "stage_testcase": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
+      "stage_testcase": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5927,14 +5949,29 @@
         "id": "CREATURE-NEST-ECHO",
         "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
         "test": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
-        "status": "in_progress"
+        "status": "done",
+        "branch": "agent/creature-nest-echo-20261223",
+        "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+        "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
+        "pr": 368,
+        "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
+        "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+        "integrated_at": "2026-12-23T12:14:02Z",
+        "validation": "Alle vier Pflichtprüfungen und 56/56 Jobs für den integrierten Tree erfolgreich. Acht Gruppen mit 353/353 registrierten Tests, jeder genau einmal. Windows und Linux je 42 Prüfungen inklusive isoliertem Neustart sowie Nestchor im Paket. Bilder DE/EN 1280 × 720 und 1920 × 1080 plus je 70 Bilder in Forward+ und Kompatibilität.",
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
+        ]
       },
-      "merge_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "current_official_runs": [
-        51305419998,
-        51305419940,
-        51305420039,
-        51305419806
+        51322690698,
+        51322690666,
+        51322690609,
+        51322690747
       ],
       "ci_failure_history": [
         {
@@ -8244,7 +8281,7 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
-      "main_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "main_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "candidate_tree": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
       "pr_url": null,
       "visual_design": {
@@ -12046,16 +12083,79 @@
         {
           "name": "Godot validation",
           "id": 51322690698,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51322690666,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
         },
         {
           "name": "Desktop export validation",
           "id": 51322690609,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609"
+        },
+        {
+          "name": "Creature seat fit",
+          "id": 51322690650,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690650"
+        },
+        {
+          "name": "Creature body fit",
+          "id": 51322690737,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690737"
+        },
+        {
+          "name": "Creature studio validation",
+          "id": 51322690713,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690713"
+        },
+        {
+          "name": "Planet diversity V9",
+          "id": 51322690749,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690749"
+        },
+        {
+          "name": "Domestication D2",
+          "id": 51322690640,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690640"
+        },
+        {
+          "name": "Tribal building preview",
+          "id": 51322690527,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690527"
+        },
+        {
+          "name": "Modular assembly validation",
+          "id": 51322690607,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690607"
+        },
+        {
+          "name": "Region backup validation",
+          "id": 51322690631,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690631"
         },
         {
           "name": "Project dashboard",
@@ -12065,15 +12165,78 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
         },
         {
-          "name": "Environment render validation",
-          "id": 51322690666,
+          "name": "Creature body contract",
+          "id": 51322690614,
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690614"
+        },
+        {
+          "name": "Building editor review",
+          "id": 51322690618,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690618"
+        },
+        {
+          "name": "Domestic fauna D1",
+          "id": 51322690611,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690611"
+        },
+        {
+          "name": "Discovery journal validation",
+          "id": 51322690683,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690683"
+        },
+        {
+          "name": "Tribal tutorial",
+          "id": 51322690600,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690600"
+        },
+        {
+          "name": "Tribal camera",
+          "id": 51322690705,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690705"
+        },
+        {
+          "name": "Tribal stockpile visuals",
+          "id": 51322690649,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690649"
+        },
+        {
+          "name": "Player progression UI",
+          "id": 51322690740,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690740"
+        },
+        {
+          "name": "INT30 feature review",
+          "id": 51322690606,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690606"
+        },
+        {
+          "name": "Voxelverse frontend review",
+          "id": 51322690515,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
         }
       ],
-      "observed_at": "2026-12-23T11:57:13.131Z",
-      "review_threads": [],
+      "observed_at": "2026-12-23T12:14:00.018Z",
+      "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
         "status": "done",
@@ -12328,7 +12491,7 @@
           "no_leaks_on_exit": true
         }
       },
-      "integrated_at": "2026-12-23T10:39:26Z",
+      "integrated_at": "2026-12-23T12:14:02Z",
       "playtest_flight": {
         "stage": "FLIGHT-CREATURE-PLAYTEST",
         "status": "done",
@@ -12657,22 +12820,85 @@
           "head": "4e924944447f66778411f2794c0401d6573379f2",
           "tree": "c110c92af22ddb729b9ca8bd296087f9db47b74c"
         },
-        "stage_status": "waiting_ci",
+        "stage_status": "done",
         "pr": 368,
         "checks": [
           {
             "name": "Godot validation",
             "id": 51322690698,
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51322690666,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
           },
           {
             "name": "Desktop export validation",
             "id": 51322690609,
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609"
+          },
+          {
+            "name": "Creature seat fit",
+            "id": 51322690650,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690650"
+          },
+          {
+            "name": "Creature body fit",
+            "id": 51322690737,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690737"
+          },
+          {
+            "name": "Creature studio validation",
+            "id": 51322690713,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690713"
+          },
+          {
+            "name": "Planet diversity V9",
+            "id": 51322690749,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690749"
+          },
+          {
+            "name": "Domestication D2",
+            "id": 51322690640,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690640"
+          },
+          {
+            "name": "Tribal building preview",
+            "id": 51322690527,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690527"
+          },
+          {
+            "name": "Modular assembly validation",
+            "id": 51322690607,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690607"
+          },
+          {
+            "name": "Region backup validation",
+            "id": 51322690631,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690631"
           },
           {
             "name": "Project dashboard",
@@ -12682,11 +12908,74 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
           },
           {
-            "name": "Environment render validation",
-            "id": 51322690666,
+            "name": "Creature body contract",
+            "id": 51322690614,
             "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690614"
+          },
+          {
+            "name": "Building editor review",
+            "id": 51322690618,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690618"
+          },
+          {
+            "name": "Domestic fauna D1",
+            "id": 51322690611,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690611"
+          },
+          {
+            "name": "Discovery journal validation",
+            "id": 51322690683,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690683"
+          },
+          {
+            "name": "Tribal tutorial",
+            "id": 51322690600,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690600"
+          },
+          {
+            "name": "Tribal camera",
+            "id": 51322690705,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690705"
+          },
+          {
+            "name": "Tribal stockpile visuals",
+            "id": 51322690649,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690649"
+          },
+          {
+            "name": "Player progression UI",
+            "id": 51322690740,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690740"
+          },
+          {
+            "name": "INT30 feature review",
+            "id": 51322690606,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690606"
+          },
+          {
+            "name": "Voxelverse frontend review",
+            "id": 51322690515,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
           }
         ],
         "local_tests_passed": 8,
@@ -12704,7 +12993,26 @@
           17659781472,
           17659448764
         ],
-        "preview_audio": "Sechs Einsätze mit gemessenen Tonhöhen aus dem gleichen Windlied 001, im Video aus Projekt-WAV-Dateien nachvertont."
+        "preview_audio": "Sechs Einsätze mit gemessenen Tonhöhen aus dem gleichen Windlied 001, im Video aus Projekt-WAV-Dateien nachvertont.",
+        "checkpoint": "PR #368 mit Nestchor übernommen. Ein Ruf zeigt Entfernungen und kann ein ruhiges Tier näherholen. Eigene Freundesmelodien dauerhaft gespeichert, aktives Lied 120 s. Auftritt, Fehlversuche, Abbruch, Speicherfehler, Neustart und Bildvergleich geprüft. Windows-ZIP und siebensekündige Vorschau bereit.",
+        "integrated": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+        "merged_at": "2026-12-23T12:14:02Z",
+        "verified_tree": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
+        "verified_registered_tests": 353,
+        "verified_jobs": 56,
+        "unresolved_reviews": 0,
+        "delivery": {
+          "windows_archive": "Voxelverse-2026-12-23-Nestchor-Win64.zip",
+          "sha256": "61edb807eed4f56d3fc290f08c46312812fd420b208002b579115df9a520a85e",
+          "video": "Voxelverse-Nestchor.mp4",
+          "artifacts": {
+            "windows": 17659608755,
+            "windows_diagnostics": 17659244302,
+            "linux_diagnostics": 17659991939
+          }
+        },
+        "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
+        "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       }
     }
   ],
@@ -12756,41 +13064,45 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T11:57:22.299Z",
-    "updated_at": "2026-12-23T11:57:22.299Z",
+    "last_handoff_at": "2026-12-23T12:15:08.278Z",
+    "updated_at": "2026-12-23T12:15:08.278Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T11:57:22.299Z",
+      "started": "2026-12-23T12:15:08.278Z",
       "received": 2,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T11:57:22.299Z",
+      "at": "2026-12-23T12:15:08.278Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "stage": "CREATURE-NEST-ECHO",
-      "next_step": "Offene Quellgruppen und Desktop-Exporte abschließen. Jobdaten und Paket prüfen. Review, Übernahme, Windows-ZIP und Vorschau.",
-      "main": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "next_step": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten.",
+      "main": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "branch": "agent/creature-nest-echo-20261223",
       "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
-      "active_pr": 368,
-      "needs_merge": true,
-      "stage_status": "waiting_ci",
+      "active_pr": null,
+      "needs_merge": false,
+      "merged_pr": 368,
+      "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
+      "stage_status": "done",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
-      ]
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
+      ],
+      "delivery": "Win64 und MP4 an Lars übergeben"
     }
   },
-  "updated_at": "2026-12-23T11:57:22.299Z",
-  "current_milestone": "Kreaturenphase · Nestchor · PR #368 in Prüfung"
+  "updated_at": "2026-12-23T12:15:08.278Z",
+  "current_milestone": "Kreaturenphase · Nestchor in main · PR #368 abgeschlossen"
 }
