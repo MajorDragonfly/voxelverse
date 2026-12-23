@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 836,
+  "revision": 837,
   "paused": false,
   "intake_since_utc": "2026-12-23T15:11:14.441Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/creature-chorus-homecoming-20261223",
       "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-      "head_sha": "be859124a326db7089dd8905261d22ae2ef4dc76",
+      "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
       "pr": 370,
-      "checkpoint": "PR #370 läuft am korrigierten Head be85912 erneut durch die vier Pflichtgates. Die erste neue Bildmatrix deckte zwei Freigabefehler auf: veralteter deutscher Lerntoast im EN-Bild und ein naher GL-Baumkörper. Der Prüfstand leert nun den abgelaufenen Toast und nutzt die offene Nestseite; encounter_archive_test, living_creatures_world_test und nest_chorus_test sind lokal auf Godot 4.6.3 grün. Unabhängig ist der Scan-Kandidat fe9dd5d mit identischer Seed-15838-Route belegt: Scan-Schwenk Zyklus 0 max 36,75→25,10 ms und Zyklus 1 52,54→21,51 ms; Ziel-PC-Abnahme bleibt offen.",
+      "checkpoint": "PR #370 läuft am Head 65a185d. Die M4-Heimkehrführung bleibt nach Windlied, über 20 s sowie nach Speichern/echtem Neustart sichtbar und endet nach dem Auftritt am Nest. Der erste GL-Bildsatz am vorherigen Head be85912 bestätigte freie Nestansicht und korrekte Zieltexte, zeigte aber beim allerersten EN-1920-Bild noch nicht gesetzte obere Docks. Der Prüfstand wartet nun zwei zusätzliche Layout-Frames; nest_chorus_test ist auf Godot 4.6.3 grün. Der unabhängige Wasser-Testfehler des vorigen Gates war lokal auf identischem Head nicht reproduzierbar. Neue vier Pflichtgates laufen; visuelle Freigabe am neuen Head steht aus.",
       "blocker": null,
-      "updated_at": "2026-12-23T16:11:39.965Z",
+      "updated_at": "2026-12-23T16:30:10.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6003,10 +6003,10 @@
       },
       "merge_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
       "current_official_runs": [
-        51345638058,
-        51345638037,
-        51345638135,
-        51345638075
+        51382257490,
+        51382257522,
+        51382257628,
+        51382258066
       ],
       "ci_failure_history": [
         {
@@ -8315,7 +8315,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
+      "tree_sha": "63cb9899626698a7fdffc45e4837e587851eafb5",
       "main_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/369",
@@ -13212,7 +13212,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Die vier Pflichtgates am exakten Head be85912 übernehmen. Danach die neue Compatibility-/Forward+-Bildmatrix bei 1280×720 und 1920×1080 in DE/EN einzeln auf freie Sicht, Übersetzung, Skalierung und Hauptaktionen prüfen. Nur dann Reviews prüfen, exakt diesen Head übernehmen und main verifizieren.",
+      "next": "Die vier Pflichtgates am exakten Head 65a185d übernehmen. Danach neue Compatibility-/Forward+-Bildmatrix bei 1280×720 und 1920×1080 in DE/EN einzeln auf freie Sicht, Übersetzung, Skalierung und Hauptaktionen prüfen. Nur dann Reviews prüfen, exakt diesen Head übernehmen und main verifizieren.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13225,6 +13225,18 @@
         "validation": "Godot 4.6.3: encounter_archive_test, living_creatures_world_test und scan_circle_test grün. Der Scanner prüfte im 12-Tiere-Fall 12 nahe Okklusionskandidaten; 64 geladene Landmarken bei 48 m blieben aus der Sichtschleife. Identische gespeicherte Seed-15838-Route (--replay/--compare, 2 Zyklen): Scan-Schwenk max 36,75→25,10 ms und 52,54→21,51 ms; Frames über 50 ms 0→0 und 1→0. Keine Ziel-PC- oder Integrationsabnahme.",
         "next": "Nach Übernahme von PR #370 auf den neuen main-Head nachführen, direkte Prüfungen und identische Route wiederholen. Danach PR und vollständige Gates starten.",
         "updated_at": "2026-12-23T16:11:39.965Z"
+      },
+      "homecoming_review": {
+        "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
+        "tree_sha": "63cb9899626698a7fdffc45e4837e587851eafb5",
+        "previous_gl_artifact": {
+          "id": 17682922579,
+          "digest": "sha256:34e9c900cb2964f3237311e28b6d56233c013454cf8025275507c758662dbd19"
+        },
+        "previous_observation": "DE/EN-Zieltext und offene Nestseite korrekt. Erste EN-1920-Aufnahme vor gesetztem Docklayout verworfen; spätere Nest-, Chor- und Buchbilder vollständig eingerahmt.",
+        "correction": "Nach Sprach- und Skalierungswechsel zwei zusätzliche Layout-Frames vor der Aufnahme.",
+        "local_validation": "Godot 4.6.3 nest_chorus_test grün; Wasser-Rückkehrtest nach nicht reproduzierbarem CI-Fehler lokal grün.",
+        "visual_status": "pending_new_head"
       }
     }
   ],
@@ -13313,6 +13325,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T16:11:39.965Z",
+  "updated_at": "2026-12-23T16:30:10.000Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
