@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 847,
+  "revision": 848,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -35,12 +35,12 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "agent/creature-scan-sweep-20261223",
-      "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-      "head_sha": "f714592e89266a9b8683eba7819d36afd6254440",
+      "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
+      "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
       "pr": null,
-      "checkpoint": "Heimkehr-PR #370 ist am exakten Head 5b93231 nach vier grünen Gates integriert; main 4754325/Tree a9b3a08 bestätigt. Chor und Wasser in beiden Renderern, DE/EN 1280×720 und 1920×1080 visuell freigegeben; Win64-Artefakt 17692752889. Als nächster spielbarer Stabilitätsschritt wird der vorbereitete Scan-Schwenk-Kandidat auf diesen main-Stand nachgeführt.",
+      "checkpoint": "Scan-Schwenk-Kandidat ist auf main 4754325 nachgeführt und als Head c0d748a/Tree 5fb85f5 veröffentlicht. Godot 4.6.3: encounter_archive_test, living_creatures_world_test mit Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Identische Seed-15838-Route wird jetzt wiederholt; grafische Sichtprüfung und Ziel-PC bleiben offen.",
       "blocker": null,
-      "updated_at": "2026-12-23T18:29:56.809Z",
+      "updated_at": "2026-12-23T18:34:00.596Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13235,19 +13235,19 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Scan-Kandidat f714592 auf main 4754325 nachführen. encounter_archive_test und living_creatures_world_test zuerst, danach Scan-/Nest-/Kugeltests und identische Seed-15838-Route wiederholen; erst bei grünem gemeinsamen Tree grafische Sichtprüfung und eigener PR.",
+      "next": "Identische Headless-Seed-15838-Route mit zwei Zyklen, vier Sekunden Weg, Scan-Schwenk und Vergleich gegen /tmp/scan-baseline-short abschließen. Ergebnis sichern; bei weiter <50 ms grafische DE/EN-Sichtprüfung vorbereiten und erst danach PR öffnen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
         "branch": "agent/creature-scan-sweep-20261223",
-        "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-        "head_sha": "f714592e89266a9b8683eba7819d36afd6254440",
-        "tree_sha": "47fe119e1fd8c1e302cc10e2b3cee831cdd1f51a",
-        "status": "route_and_direct_tests_green_integration_pending",
+        "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
+        "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
+        "tree_sha": "5fb85f5d114ce4c98a9424ceea51f011d09b633d",
+        "status": "direct_tests_green_route_running",
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
-        "validation": "Godot 4.6.3 auf Tree 47fe119: scan_circle_test einschließlich 64 echter ferner Mesh-Landmarken, großem Beast und sichtbarem Kadaver-Okkluder grün; encounter_archive_test, living_creatures_world_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Identische gespeicherte Seed-15838-Headless-Route bestanden: Scan-Schwenk Zyklus 0 max 23,176 ms, Zyklus 1 max 21,742 ms, jeweils 0 Frames >50 ms. Headless-Lauf ist keine Sicht- oder Ziel-PC-Abnahme.",
+        "validation": "Godot 4.6.3 auf gemeinsamem Tree 5fb85f5: encounter_archive_test, living_creatures_world_test inklusive Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Seed-15838-Route läuft noch.",
         "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
-        "updated_at": "2026-12-23T16:53:13.784Z",
+        "updated_at": "2026-12-23T18:34:00.596Z",
         "evidence": {
           "route_output": "/tmp/scan-candidate-bounds",
           "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
@@ -13536,6 +13536,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T18:29:56.809Z",
+  "updated_at": "2026-12-23T18:34:00.596Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
