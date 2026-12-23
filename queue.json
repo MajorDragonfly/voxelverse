@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 814,
+  "revision": 815,
   "paused": false,
-  "intake_since_utc": "2026-12-23T11:37:44.878Z",
+  "intake_since_utc": "2026-12-23T11:57:22.299Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
       "pr": 368,
-      "checkpoint": "Koru und Lumi im korrigierten Bild sichtbar. Der Frontend-Test wartet auf die Veröffentlichung des echten Tiers. Gesamter Menülauf und künstlicher Verzögerungsfall nach 200 Physiktakten lokal bestanden.",
+      "checkpoint": "Korrektur des ersten Scans im grafischen Frontend bestanden. Windlied in beiden Renderern aufgenommen und bei 1280 × 720 sowie 1920 × 1080 in DE und EN verglichen. 70 Bilder je Renderer. Die Tiere sind im Bild und die Antwort liegt zwischen Anleitung und Karte.",
       "blocker": null,
-      "updated_at": "2026-12-23T11:37:44.878Z",
+      "updated_at": "2026-12-23T11:57:22.299Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "Kreaturenphase und frühes Stammeslager · Spieltests und Entwicklungsablauf",
       "stage_goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
       ],
       "stages": [
         {
@@ -2239,7 +2239,7 @@
           ]
         }
       ],
-      "next_step": "Prüfungen, Bildvergleich, Windows-Paket, Review und Übernahme für 4e92494 bis zum bestätigten Ende verfolgen.",
+      "next_step": "Offene Quellgruppen und Desktop-Exporte abschließen. Jobdaten und Paket prüfen. Review, Übernahme, Windows-ZIP und Vorschau.",
       "stage_test_case": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
       "stage_testcase": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
       "common_integration": {
@@ -12044,35 +12044,35 @@
       },
       "checks": [
         {
-          "name": "Environment render validation",
-          "id": 51322690666,
-          "status": "pending",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
-        },
-        {
           "name": "Godot validation",
           "id": 51322690698,
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698"
         },
         {
           "name": "Desktop export validation",
           "id": 51322690609,
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609"
         },
         {
           "name": "Project dashboard",
           "id": 51322690747,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51322690666,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
         }
       ],
-      "observed_at": "2026-12-23T11:37:35.227Z",
+      "observed_at": "2026-12-23T11:57:13.131Z",
       "review_threads": [],
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12661,32 +12661,32 @@
         "pr": 368,
         "checks": [
           {
-            "name": "Environment render validation",
-            "id": 51322690666,
-            "status": "pending",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
-          },
-          {
             "name": "Godot validation",
             "id": 51322690698,
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698"
           },
           {
             "name": "Desktop export validation",
             "id": 51322690609,
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609"
           },
           {
             "name": "Project dashboard",
             "id": 51322690747,
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51322690666,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
           }
         ],
         "local_tests_passed": 8,
@@ -12697,7 +12697,14 @@
         "previous_tree_frontend": "49aaffbb62b3822d73617efab44671dcf059169c",
         "frontend": "Ein grafischer Lauf endete vor dem ersten Bewohner. Isoliert verzögerten Eintrag nach 200 Physiktakten angenommen, tote Tiere und Speicherfehler ausgeschlossen. Frontend lokal 68 s erfolgreich.",
         "previous_frontend_job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51320386431/job/158541996968",
-        "framing": "Koru und Lumi bei 61 % und 39 % Bildbreite in der Sprach- und Auflösungsmatrix von 51320386395. Auf aktuellem Head erneut prüfen."
+        "framing": "Koru und Lumi bei 61 % und 39 % Bildbreite in der Sprach- und Auflösungsmatrix von 51320386395. Auf aktuellem Head erneut prüfen.",
+        "verified_comparison": "Korrektur des ersten Scans im grafischen Frontend bestanden. Windlied in beiden Renderern aufgenommen und bei 1280 × 720 sowie 1920 × 1080 in DE und EN verglichen. 70 Bilder je Renderer. Die Tiere sind im Bild und die Antwort liegt zwischen Anleitung und Karte.",
+        "frontend_success": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515",
+        "capture_artifacts": [
+          17659781472,
+          17659448764
+        ],
+        "preview_audio": "Sechs Einsätze mit gemessenen Tonhöhen aus dem gleichen Windlied 001, im Video aus Projekt-WAV-Dateien nachvertont."
       }
     }
   ],
@@ -12752,23 +12759,23 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T11:37:44.878Z",
-    "updated_at": "2026-12-23T11:37:44.878Z",
+    "last_handoff_at": "2026-12-23T11:57:22.299Z",
+    "updated_at": "2026-12-23T11:57:22.299Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T11:37:44.878Z",
+      "started": "2026-12-23T11:57:22.299Z",
       "received": 2,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T11:37:44.878Z",
+      "at": "2026-12-23T11:57:22.299Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "CREATURE-NEST-ECHO",
-      "next_step": "Prüfungen, Bildvergleich, Windows-Paket, Review und Übernahme für 4e92494 bis zum bestätigten Ende verfolgen.",
+      "next_step": "Offene Quellgruppen und Desktop-Exporte abschließen. Jobdaten und Paket prüfen. Review, Übernahme, Windows-ZIP und Vorschau.",
       "main": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "branch": "agent/creature-nest-echo-20261223",
       "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
@@ -12777,13 +12784,13 @@
       "stage_status": "waiting_ci",
       "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
       ]
     }
   },
-  "updated_at": "2026-12-23T11:37:44.878Z",
+  "updated_at": "2026-12-23T11:57:22.299Z",
   "current_milestone": "Kreaturenphase · Nestchor · PR #368 in Prüfung"
 }
