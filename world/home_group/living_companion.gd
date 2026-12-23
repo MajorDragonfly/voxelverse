@@ -48,6 +48,7 @@ var _water_source: Dictionary = {}
 var _seek_seconds := 0.0
 var _water_trip_key := ""
 var _water_sip := 0.0
+var _leave_bank := false
 
 func play_key() -> String:
 	return member_id
@@ -193,6 +194,7 @@ func take_water() -> void:
 	water_delivered()
 
 func on_nest_order(order: String) -> void:
+	_leave_bank = false
 	_water_sip = 0.0
 	_water_trip_key = ""
 	_seek_seconds = 0.0
@@ -344,7 +346,20 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	if member.get("water_load", false):
 		_stop_play("water")
 		_food_source = null
+		# Approach the nest itself before splitting into patrol positions.
+		# A flank target can send the outer carrier straight into a bay.
+		if member.order == "home": normal.target = controller.home_position()
+		var spring: Dictionary = controller.group_state().get("spring", {})
+		if not spring.is_empty() and (status_code == "blocked" or _leave_bank):
+			var bank := Space.resolve(self, spring.bank)
+			var gap := global_position.distance_to(bank)
+			_leave_bank = gap > 0.65 and gap < 4.0
+			if _leave_bank:
+				normal.target = bank
+				normal.stop_distance = 0.4
+				normal.speed = move_speed
 		return normal
+	_leave_bank = false
 	var regroup: Vector3 = target if _play_session == null else controller.player.global_position if member.order == "follow" else controller.home_position()
 	if global_position.distance_to(regroup) > (5.0 if _play_session == null else 6.0):
 		_stop_play("regroup")
@@ -433,7 +448,7 @@ func play_available() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or not is_physics_processing() or not visible or _recovering or current_health < 70.0: return false
 	if not controller.is_active() or is_instance_valid(_enemy) or is_instance_valid(_food_source): return false
 	var member: Dictionary = controller.member_record(member_id)
-	if member.is_empty() or member.order == "wait" or not member.get("water_trip", {}).is_empty(): return false
+	if member.is_empty() or member.order == "wait" or member.get("water_load", false) or not member.get("water_trip", {}).is_empty(): return false
 	if member.order == "follow" and controller.player.velocity.slide(up_direction).length_squared() > 0.36: return false
 	var anchor: Vector3 = controller.player.global_position if member.order == "follow" else controller.home_position()
 	return global_position.distance_to(anchor) < 6.0

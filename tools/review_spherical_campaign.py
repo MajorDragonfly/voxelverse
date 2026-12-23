@@ -25,6 +25,28 @@ def check_captures(output: Path) -> None:
         )
 
 
+def review_water(godot: str, renderer: str, project: Path, output: Path) -> None:
+    """Use a fresh save and an independent time step for the four short shots."""
+    output.mkdir(exist_ok=False)
+    with validation_editor(godot) as editor, tempfile.TemporaryDirectory(prefix="water-review-") as userdata:
+        with (output / "runtime.log").open("w", encoding="utf-8") as log:
+            result = subprocess.run([
+                str(editor), "--path", str(project), "--rendering-method", renderer,
+                "--audio-driver", "Dummy", "--resolution", "1280x720", "--fixed-fps", "12",
+                "--script", "res://tests/home_group_water_world_test.gd", "--", "--capture", str(output),
+            ], env=isolated_env(Path(userdata)), stdout=log, stderr=subprocess.STDOUT, timeout=600)
+    log = (output / "runtime.log").read_text(encoding="utf-8", errors="replace")
+    if result.returncode or ERROR.search(log) or "SPHERICAL_CAMPAIGN_RUNTIME_PASSED" not in log:
+        print(log, flush=True)
+        raise RuntimeError(f"Shore review failed in {output}")
+    views = {f"{view}-{locale}-{width}.png" for view in ("bank", "leaves", "nest", "route")
+             for locale in ("de", "en") for width in (1280, 1920)}
+    sequence = {f"frame-{n:03d}.jpg" for n in range(96)}
+    missing = (views | sequence) - {p.name for p in output.iterdir() if p.is_file() and p.stat().st_size}
+    if missing:
+        raise RuntimeError(f"Missing water controls or motion captures: {sorted(missing)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True)
@@ -81,6 +103,7 @@ def main():
     # Hosted images without an encoder retain every validated frame for offline comparison.
     if shutil.which("ffmpeg"):
         encode(flight, flight / "coast.mp4")
+    review_water(args.godot, args.renderer, project, output / "water")
     print(f"Spherical graphics passed in {args.renderer}: {output}")
 
 

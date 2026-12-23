@@ -260,6 +260,10 @@ func _refresh_spring(group: Dictionary) -> void:
 	if not _spring.visible: return
 	var count := int(group.get("water_store", 0))
 	var values := {"count": count, "max": Group.WATER_CAPACITY, "load": Group.carried(group)}
+	var levels: PackedStringArray = []
+	for member: Dictionary in group.members:
+		levels.append("%s %d %%" % [member.name, floori(Group.hydration(member))])
+	values.levels = "   ·   ".join(levels)
 	_reserve.text = Text.format_text("LEAF_RESERVE", values)
 	var known := group.has("spring")
 	_guide.visible = known

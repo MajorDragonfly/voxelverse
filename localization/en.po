@@ -12181,7 +12181,7 @@ msgid "LEAF_STOP"
 msgstr "Hide direction"
 
 msgid "LEAF_RESERVE"
-msgstr "Nest water {count}/{max}   ·   In transit {load}\nPress Shift + G on a dry lake or river bank to fetch water. The nest reserve goes to your first camp."
+msgstr "Nest water {count}/{max}   ·   In transit {load}   ·   {levels}\nPress Shift + G on a dry lake or river bank to fetch water. The nest reserve goes to your first camp."
 
 msgid "LEAF_BACK"
 msgstr "Water ×{count} · Home at {hour} o’clock"
@@ -12214,7 +12214,7 @@ msgid "LEAF_EMPTY"
 msgstr "The nest has run out of water."
 
 msgid "LEAF_WAIT"
-msgstr "Only a thirsty companion near you at the nest will accept water."
+msgstr "At the nest, the thirstiest companion near you will drink if their water is below 60%."
 
 msgid "LEAF_SHARED"
 msgstr "{name} drinks from your leaf."

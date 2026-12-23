@@ -32,8 +32,13 @@ static func carried(group: Dictionary) -> int:
 		total += int(member.get("water_load", false))
 	return total
 
+static func founding_water(group: Dictionary) -> int:
+	# Confirmation already requires all three carriers at the nest. A leaf
+	# that arrived just before the pause may still await the next 250 ms tick.
+	return int(group.get("water_store", 0)) + carried(group)
+
 static func reserved(group: Dictionary) -> int:
-	var total := int(group.get("water_store", 0)) + carried(group)
+	var total := founding_water(group)
 	for member: Dictionary in group.get("members", []):
 		total += int(member.get("water_trip", {}).get("fetch", false))
 	return total

@@ -33,7 +33,7 @@ static func install(campaign: Dictionary, body_id: String, handoff: Dictionary) 
 	var home: Dictionary = body["home_group"]
 	if handoff.economy.has("nest_water"): return "Das erste Lager wurde bereits versorgt."
 	var village := handoff.duplicate(true)
-	var reserve := int(home.get("water_store", 0))
+	var reserve := Model.Home.founding_water(home)
 	if reserve > 0:
 		village.economy.nest_water = reserve
 		village.stock.water += reserve

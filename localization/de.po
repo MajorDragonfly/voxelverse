@@ -12181,7 +12181,7 @@ msgid "LEAF_STOP"
 msgstr "Weg ausblenden"
 
 msgid "LEAF_RESERVE"
-msgstr "Nestwasser {count}/{max}   ·   Unterwegs {load}\nAm trockenen See- oder Flussufer mit Umschalt + G Wasser holen. Was im Nest bleibt, kommt ins erste Lager."
+msgstr "Nestwasser {count}/{max}   ·   Unterwegs {load}   ·   {levels}\nAm See oder Fluss vom trockenen Ufer aus mit Umschalt + G schöpfen. Übriges Wasser kommt ins erste Lager."
 
 msgid "LEAF_BACK"
 msgstr "Wasser ×{count} · Nest auf {hour} Uhr"
@@ -12214,7 +12214,7 @@ msgid "LEAF_EMPTY"
 msgstr "Im Nest ist kein Wasser mehr."
 
 msgid "LEAF_WAIT"
-msgstr "Nur ein durstiger Gefährte in deiner Nähe nimmt am Nest Wasser an."
+msgstr "Am Nest trinkt der durstigste Gefährte in deiner Nähe, sobald sein Wasser unter 60 % fällt."
 
 msgid "LEAF_SHARED"
 msgstr "{name} trinkt aus deinem Blatt."

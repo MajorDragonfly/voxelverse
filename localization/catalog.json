@@ -20304,8 +20304,8 @@
     },
     {
       "key": "LEAF_RESERVE",
-      "de": "Nestwasser {count}/{max}   ·   Unterwegs {load}\nAm trockenen See- oder Flussufer mit Umschalt + G Wasser holen. Was im Nest bleibt, kommt ins erste Lager.",
-      "en": "Nest water {count}/{max}   ·   In transit {load}\nPress Shift + G on a dry lake or river bank to fetch water. The nest reserve goes to your first camp."
+      "de": "Nestwasser {count}/{max}   ·   Unterwegs {load}   ·   {levels}\nAm See oder Fluss vom trockenen Ufer aus mit Umschalt + G schöpfen. Übriges Wasser kommt ins erste Lager.",
+      "en": "Nest water {count}/{max}   ·   In transit {load}   ·   {levels}\nPress Shift + G on a dry lake or river bank to fetch water. The nest reserve goes to your first camp."
     },
     {
       "key": "LEAF_BACK",
@@ -20359,8 +20359,8 @@
     },
     {
       "key": "LEAF_WAIT",
-      "de": "Nur ein durstiger Gefährte in deiner Nähe nimmt am Nest Wasser an.",
-      "en": "Only a thirsty companion near you at the nest will accept water."
+      "de": "Am Nest trinkt der durstigste Gefährte in deiner Nähe, sobald sein Wasser unter 60 % fällt.",
+      "en": "At the nest, the thirstiest companion near you will drink if their water is below 60%."
     },
     {
       "key": "LEAF_SHARED",
