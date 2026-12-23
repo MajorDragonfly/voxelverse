@@ -483,6 +483,12 @@ func _invite_to_shore(shore: Dictionary, fetch: bool) -> Dictionary:
 	var known: Dictionary = candidate.get("spring", {})
 	var changed := known.is_empty() or State.distance(known.bank, shore.bank) > 1.5
 	if changed: candidate.spring = shore.duplicate(true)
+	# A small sideways step at the same water sample must not rotate both
+	# companions' places into the lake. Only use the old frame for sampling.
+	# The player's reach and both dry landing spots are still checked live.
+	var formation := shore
+	if not changed and State.distance(known.water, shore.water) < 0.10 and State.distance(known.bank, shore.bank) < 0.85:
+		formation = known
 	var free := State.WATER_CAPACITY - before
 	if fetch and not candidate.get("water_load", false) and free > 0:
 		candidate.water_load = true
@@ -497,7 +503,7 @@ func _invite_to_shore(shore: Dictionary, fetch: bool) -> Dictionary:
 		if not pack and (State.hydration(member) >= State.DRINK_THRESHOLD or not trip.is_empty()): continue
 		if actor.global_position.distance_to(player.global_position) > 18.0: continue
 		if not trip.is_empty() and State.distance(trip.bank, shore.bank) > 3.0: continue
-		if trip.is_empty(): member.water_trip = _companion_shore(actor, shore)
+		if trip.is_empty(): member.water_trip = _companion_shore(actor, formation)
 		if pack:
 			member.water_trip.fetch = true
 			free -= 1
@@ -535,7 +541,9 @@ func _show_leaves(group: Dictionary) -> void:
 
 func _arrived(actor: CharacterBody3D) -> bool:
 	if not is_instance_valid(actor) or not actor.is_visible_in_tree() or not actor.is_on_floor(): return false
-	if actor.global_position.distance_to(home_position()) > State.NEST_RADIUS: return false
+	# The wider social radius can overlap a nearby bay. A delivery needs
+	# the same close approach as resting at the nest.
+	if actor.global_position.distance_to(home_position()) > 3.5: return false
 	var up := Space.up(self, actor.global_position)
 	return has_ground(actor.global_position) and Shore.visible(actor, actor.global_position + up * 0.7, home_position() + up * 0.7)
 

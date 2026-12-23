@@ -153,6 +153,7 @@ func _run() -> void:
 	_expect(saves.save_now() and saves.load_now(), "Water outing did not survive save and reload.")
 	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
 	_expect(home.actors.keys() == identities and home.group_state().members.all(func(member: Dictionary) -> bool: return float(member.hydration) > 95.0), "Reload lost companion identity or hydration.")
+	await _wait_at_bank(home, player, identities, 0)
 	await _fetch(home, player, identities)
 	_face_water(player,home.home_position())
 	_expect(home.issue_order("home").ok, "The group could not return to the nest after drinking.")
@@ -235,6 +236,23 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	_expect(saves.save_now() and saves.load_now(), "Could not reload on the return journey.")
 	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
 	_expect(Group.carried(home.group_state()) == 3, "Return journey did not keep all three leaves.")
+	await _wait_at_bank(home, player, identities, 3)
+
+func _wait_at_bank(home: Node, player: CharacterBody3D, identities: Array, leaves: int) -> void:
+	# Wait past the old four-second regroup timer, including on slow frames.
+	# Use game time, not the wall time taken by the renderer.
+	var until := Engine.get_physics_frames() + ceili(4.9 * Engine.physics_ticks_per_second)
+	var closest := INF
+	var gap := INF
+	while Engine.get_physics_frames() < until:
+		await tree.physics_frame
+		var left: CharacterBody3D = home.actors[identities[0]]
+		var right: CharacterBody3D = home.actors[identities[1]]
+		gap = minf(gap, left.global_position.distance_to(right.global_position))
+		closest = minf(closest, minf(left.global_position.distance_to(player.global_position), right.global_position.distance_to(player.global_position)))
+	print("WATER_WAIT leaves=", leaves, " gap=", gap, " nearest=", closest, " stored=", home.group_state().get("water_store",0))
+	_expect(gap > 2.0 and closest > 1.0, "Restoring shore positions pulled a follower through the player.")
+	_expect(Group.carried(home.group_state()) == leaves and home.group_state().get("water_store", 0) == 0, "A waiting group deposited leaves from the shore.")
 
 func _deliver(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	await _until_local(func() -> bool: return home.group_state().get("water_store", 0) >= 2, 5500)

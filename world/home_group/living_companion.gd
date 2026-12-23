@@ -49,7 +49,7 @@ var _seek_seconds := 0.0
 var _water_trip_key := ""
 var _water_sip := 0.0
 var _leave_bank := false
-var _by_water := 0.0
+var _by_water := false
 
 func play_key() -> String:
 	return member_id
@@ -79,6 +79,12 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	personality = "guardian" if index == 0 else "scout"
 	var appearance := individual_coat(blueprint, personality == "guardian")
 	super.setup(owner_node, member, appearance, index)
+	# A reload rebuilds the actors. Keep a group's existing bank positions
+	# until the player sets out again, even if a companion is still filling.
+	var spring: Dictionary = controller.group_state().get("spring", {})
+	if member.order == "follow" and not spring.is_empty() and member.get("water_trip", {}).is_empty():
+		var bank := Space.resolve(self, spring.bank)
+		_by_water = global_position.distance_to(bank) <= 3.25 and controller.player.global_position.distance_to(bank) <= 1.0
 	social_memory.restore(member, member_id)
 	_animator = get_node("AdaptiveLocomotionAnimator")
 	_preview = _visual.get_node("BlueprintCreatureVisual")
@@ -196,7 +202,7 @@ func take_water() -> void:
 
 func on_nest_order(order: String) -> void:
 	_leave_bank = false
-	_by_water = 0.0
+	_by_water = false
 	_water_sip = 0.0
 	_water_trip_key = ""
 	_seek_seconds = 0.0
@@ -254,7 +260,6 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		normal.stop_distance = 0.15 if pace > 0.6 else 0.65
 		normal.speed = minf(move_speed * 1.34, pace + maxf(0.0, gap - 0.10) * 2.9)
 	_clock += delta
-	_by_water = maxf(0.0, _by_water - delta)
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)
 	_assist_seconds = maxf(0.0, _assist_seconds - delta)
 	_play_cooldown = maxf(0.0, _play_cooldown - delta)
@@ -292,6 +297,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_stop_play("wait")
 		return normal
 	if is_instance_valid(_enemy) and member.order == "follow":
+		_by_water = false
 		_stop_play("danger")
 		_food_source = null
 		var distance: float = global_position.distance_to(_enemy.global_position)
@@ -315,6 +321,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		return _choice(global_position, false, "near_player")
 	var water: Dictionary = member.get("water_trip", {})
 	if member.order == "follow" and not water.is_empty():
+		_by_water = false
 		_stop_play("water")
 		_food_source = null
 		var key := str(hash(water))
@@ -341,7 +348,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 				if _water_sip > 0.0:
 					_water_sip = 0.0
 					if controller.finish_water_trip(member_id):
-						_by_water = 4.0
+						_by_water = true
 						_preview.play_part_action("ear_perk", 0.55)
 						audio_event.emit(&"friend")
 				else:
@@ -354,10 +361,10 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	_water_trip_key = ""
 	_water_source = {}
 	_seek_seconds = 0.0
-	if _by_water > 0.0 and member.order == "follow":
+	if _by_water and member.order == "follow":
 		if controller.player.velocity.slide(up_direction).length() < 0.36 and global_position.distance_to(controller.player.global_position) < 4.5:
 			return _choice(global_position, false, "near_player")
-		_by_water = 0.0
+		_by_water = false
 	if member.get("water_load", false):
 		_stop_play("water")
 		_food_source = null
