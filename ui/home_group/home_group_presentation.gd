@@ -3,6 +3,14 @@ extends RefCounted
 const Text = preload("res://core/localization/ui_text.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const RESULT_KEYS := {
+	"home.water_full": "LEAF_FULL",
+	"home.water_return": "LEAF_RETURN",
+	"home.water_dry_bank": "LEAF_DRY_BANK",
+	"home.water_packed": "LEAF_PACKED",
+	"home.water_stored": "LEAF_STORED",
+	"home.water_empty": "LEAF_EMPTY",
+	"home.water_wait": "LEAF_WAIT",
+	"home.water_shared": "LEAF_SHARED",
 	"home.unavailable": "HOME_UNAVAILABLE",
 	"home.flat_ground_required": "HOME_FLAT_GROUND_REQUIRED",
 	"home.dry_ground_required": "HOME_DRY_GROUND_REQUIRED",

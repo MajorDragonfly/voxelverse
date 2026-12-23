@@ -198,6 +198,10 @@ static func personal_spent(data: Dictionary, kind: String) -> int:
 		total += int(EquipmentBinding.Recipes.definition(str(item.get("recipe_id", ""))).get("inputs", {}).get(kind, 0))
 	return total
 
+static func starting_stock(data: Dictionary, kind: String) -> int:
+	if kind == "water": return int(data.economy.get("nest_water", 0))
+	return 48 if kind in ["wood", "stone"] else 0
+
 static func goods(data: Dictionary, kind: String) -> int:
 	return int(data["stock"].get(kind, 0)) + carried(data, kind)
 
@@ -341,6 +345,9 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	if e is Dictionary and e.has("freight") and not Freight.valid(e.freight): return "Ungültige Lagertransportbilanz."
 	if not e is Dictionary or int(e.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, SCHEMA]:
 		return "Ungültige Dorfwirtschaft."
+	# A finite founding receipt is independent of wells and local deposits.
+	if e.has("nest_water") and (not integer(e.nest_water, 1, Home.WATER_CAPACITY) or data.get("id") != Ids.scoped("tribe", str(data.get("home_group_id", "")), "settled")):
+		return "Ungültiger Wasservorrat aus dem Nest."
 	var local_problem: String = LocalSources.validate(data)
 	if not local_problem.is_empty(): return local_problem
 	if e.schema < 6 and (data.stock.has("flint") or e.has(LocalSources.FIELD)): return "Örtliche Quellen benötigen Wirtschaftsformat 6."
@@ -405,7 +412,8 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 			return "Ursprünglicher Arbeitsplatz besitzt bereits eine Rohstoffquelle."
 	for kind: String in INTERVALS:
 		if kind == "ore" and e.schema < 9: continue
-		if remaining(data, kind) + goods(data, kind) + personal_spent(data, kind) > (48 if kind in ["wood", "stone"] else 0) + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
+		var initial := starting_stock(data, kind)
+		if remaining(data, kind) + goods(data, kind) + personal_spent(data, kind) > initial + int(e.produced[kind]) + LocalSources.initial(data, kind) + Freight.net(data, kind): return "Rohstoff wurde vervielfacht."
 		var built: bool = e["stations"].has(STATIONS.find_key(kind))
 		if not built and (float(e["clocks"][kind]) != 0 or int(e["produced"][kind]) != 0):
 			return "Rohstoffe entstehen erst nach dem Arbeitsplatzbau."

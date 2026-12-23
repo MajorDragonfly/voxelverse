@@ -146,6 +146,15 @@ func _run() -> void:
 	_expect(not home.issue_order("follow")["ok"] and body["home_group"] == future, "Unsupported group was changed.")
 	_expect(not saves.save_now() and body["home_group"] == future and FileAccess.get_file_as_string(SAVE) == previous_bytes, "Unsupported group replaced the last compatible snapshot or was reset.")
 	body["home_group"] = saved_group
+	for value in [4, -1, 0.1, INF, true, "3"]:
+		var corrupt := saved_group.duplicate(true)
+		corrupt.water_store = value
+		_expect(Model.validation_code(corrupt, corrupt.body_id, corrupt.species_id) == "home.invalid_record", "Invalid nest water accepted.")
+	var overloaded := saved_group.duplicate(true)
+	overloaded.water_store = 2
+	overloaded.water_load = true
+	overloaded.members[0].water_load = true
+	_expect(Model.validation_code(overloaded, overloaded.body_id, overloaded.species_id) == "home.invalid_record", "Overbooked water accepted.")
 	var invalid_water := saved_group.duplicate(true)
 	invalid_water.members[0].water_trip = {"kind": "lake", "bank": invalid_water.anchor, "water": {}}
 	_expect(Model.validation_code(invalid_water, invalid_water.body_id, invalid_water.species_id) == "home.invalid_member_record", "Malformed companion water trip was accepted.")

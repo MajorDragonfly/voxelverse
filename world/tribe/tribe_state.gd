@@ -237,6 +237,8 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 	if not control_problem.is_empty(): return control_problem
 	if expanded:
 		var resource_owner: String = settlement_id if instanced and settlement_id != origin_id else str(home.id)
+		if value.economy.has("nest_water") and value.economy.nest_water != Home.founding_water(home):
+			return "Die übernommene Wassermenge stimmt nicht mit dem Nest überein."
 		var problem: String = Economy.validate(value, resource_owner)
 		if not problem.is_empty():
 			return problem

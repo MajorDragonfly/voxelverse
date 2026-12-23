@@ -14,6 +14,8 @@ const SATIETY_SECONDS := 120.0
 # A later founding still transfers each companion's actual remaining water.
 const INITIAL_HYDRATION := 100.0
 const DRINK_THRESHOLD := 60.0
+const WATER_CAPACITY := MEMBER_COUNT + 1
+const WATER_PORTION := 30.0
 const NEST_RADIUS := 6.0
 const FIRST_NAMES := ["Koru", "Lumi"]
 const ORDERS: Array[String] = ["follow", "wait", "home"]
@@ -23,6 +25,29 @@ static func fed(member: Dictionary, elapsed: float) -> bool:
 
 static func hydration(member: Dictionary) -> float:
 	return clampf(float(member.get("hydration", 100.0)), 0.0, 100.0)
+
+static func carried(group: Dictionary) -> int:
+	var total := int(group.get("water_load", false))
+	for member: Dictionary in group.get("members", []):
+		total += int(member.get("water_load", false))
+	return total
+
+static func founding_water(group: Dictionary) -> int:
+	# Confirmation already requires all three carriers at the nest. A leaf
+	# that arrived just before the pause may still await the next 250 ms tick.
+	return int(group.get("water_store", 0)) + carried(group)
+
+static func reserved(group: Dictionary) -> int:
+	var total := founding_water(group)
+	for member: Dictionary in group.get("members", []):
+		total += int(member.get("water_trip", {}).get("fetch", false))
+	return total
+
+static func _shore_valid(source: Variant, mode: String, body_id: String, anchor: Variant) -> bool:
+	if not source is Dictionary or source.get("kind") not in ["lake", "river"]: return false
+	if not place_valid(source.get("bank"), mode, body_id) or not place_valid(source.get("water"), mode, body_id): return false
+	if mode == Cube.MODE and (source.bank.radius != anchor.radius or source.water.radius != anchor.radius): return false
+	return distance(source.bank, source.water) <= 4.0
 
 static func create(body_id: String, species_id: String, position: Vector3) -> Dictionary:
 	var group_id: String = Ids.scoped("group", body_id, species_id + ":home")
@@ -118,6 +143,13 @@ static func validation_code(value: Variant, body_id: String, species_id: String)
 		return "home.invalid_record"
 	if not members is Array or members.size() != MEMBER_COUNT:
 		return "home.invalid_members"
+	# Optional on existing saves. A reserved leaf becomes cargo only at the bank.
+	var stored: Variant = value.get("water_store", 0)
+	if not (stored is int or stored is float) or not is_finite(stored) or stored < 0 or stored > WATER_CAPACITY or stored != floorf(stored):
+		return "home.invalid_record"
+	if not value.get("water_load", false) is bool: return "home.invalid_record"
+	if value.has("spring") and not _shore_valid(value.spring, mode, body_id, value.anchor):
+		return "home.invalid_record"
 	var ids: Array[String] = []
 	for i in range(members.size()):
 		var member: Variant = members[i]
@@ -137,12 +169,13 @@ static func validation_code(value: Variant, body_id: String, species_id: String)
 		if not (water is int or water is float) or not is_finite(water) or water < 0.0 or water > 100.0:
 			return "home.invalid_member_record"
 		var trip: Variant = member.get("water_trip", {})
-		if not trip is Dictionary:
+		if not member.get("water_load", false) is bool or not trip is Dictionary or not trip.get("fetch", false) is bool:
 			return "home.invalid_member_record"
 		if not trip.is_empty():
-			if trip.get("kind") not in ["lake", "river"] or not place_valid(trip.get("bank"), mode, body_id) or not place_valid(trip.get("water"), mode, body_id):
+			if not _shore_valid(trip, mode, body_id, value.anchor):
 				return "home.invalid_member_record"
-			if distance(trip.bank, trip.water) > 4.0:
+			if trip.get("fetch", false) and (member.order != "follow" or member.get("water_load", false)):
 				return "home.invalid_member_record"
 		ids.append(expected)
+	if reserved(value) > WATER_CAPACITY: return "home.invalid_record"
 	return ""

@@ -36,8 +36,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.acceptance == 'true'
     runs-on: ubuntu-latest
-    # The complete forest review uses CPU Vulkan on hosted runners.
-    timeout-minutes: ${{ matrix.review == 'environment' && matrix.renderer == 'forward_plus' && 30 || 20 }}
+    # The forest and both spherical trips use CPU Vulkan on hosted runners.
+    timeout-minutes: ${{ (matrix.review == 'environment' || matrix.review == 'spherical_campaign') && matrix.renderer == 'forward_plus' && 30 || 20 }}
     strategy:
       fail-fast: false
       matrix:

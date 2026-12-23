@@ -20276,6 +20276,101 @@
       "key": "CHORUS_ALL",
       "de": "Strg + V am Nest  ·  Mit C das Lied wechseln. Nur das zuletzt gesungene Lied wirkt.",
       "en": "Ctrl + V at the nest  ·  Use C to switch songs. Only the last song you perform stays active."
+    },
+    {
+      "key": "LEAF_FILL",
+      "de": "Schöpft Wasser",
+      "en": "Scooping water"
+    },
+    {
+      "key": "LEAF_CARRY",
+      "de": "Trägt Wasser",
+      "en": "Carrying water"
+    },
+    {
+      "key": "LEAF_TRACK",
+      "de": "Zum Ufer · {m} m",
+      "en": "Track shore · {m} m"
+    },
+    {
+      "key": "LEAF_SHARE",
+      "de": "Wasser teilen",
+      "en": "Share water"
+    },
+    {
+      "key": "LEAF_STOP",
+      "de": "Weg ausblenden",
+      "en": "Hide direction"
+    },
+    {
+      "key": "LEAF_RESERVE",
+      "de": "Nestwasser {count}/{max}   ·   Unterwegs {load}   ·   {levels}\nAm See oder Fluss vom trockenen Ufer aus mit Umschalt + G schöpfen. Übriges Wasser kommt ins erste Lager.",
+      "en": "Nest water {count}/{max}   ·   In transit {load}   ·   {levels}\nPress Shift + G on a dry lake or river bank to fetch water. The nest reserve goes to your first camp."
+    },
+    {
+      "key": "LEAF_BACK",
+      "de": "Wasser ×{count} · Nest auf {hour} Uhr",
+      "en": "Water ×{count} · Home at {hour} o’clock"
+    },
+    {
+      "key": "LEAF_AWAY",
+      "de": "Noch unterwegs mit Wasser · {count}",
+      "en": "Returning with water · {count}"
+    },
+    {
+      "key": "LEAF_WAY",
+      "de": "Ufer · {m} m · {hour} Uhr",
+      "en": "Shore · {m} m · {hour} o’clock"
+    },
+    {
+      "key": "LEAF_HINT",
+      "de": "Umschalt + G · Wasser holen",
+      "en": "Shift + G · Fetch water"
+    },
+    {
+      "key": "LEAF_FULL",
+      "de": "Alle drei Blätter im Nest sind gefüllt.",
+      "en": "All three leaves at the nest are full."
+    },
+    {
+      "key": "LEAF_RETURN",
+      "de": "Bringt eure gefüllten Blätter zurück zum Nest.",
+      "en": "Carry your full leaves back to the nest."
+    },
+    {
+      "key": "LEAF_DRY_BANK",
+      "de": "Geh ans flache, trockene Ufer eines Sees oder Flusses.",
+      "en": "Stand on a low, dry bank beside a lake or river."
+    },
+    {
+      "key": "LEAF_PACKED",
+      "de": "Dein Blatt ist voll. Warte auf deine Gefährten und kehrt zum Nest zurück.",
+      "en": "Your leaf is full. Wait for your companions and head back to the nest."
+    },
+    {
+      "key": "LEAF_STORED",
+      "de": "Wasser im Nest · {count}/{max}   ·   Mit N teilen",
+      "en": "Nest water · {count}/{max}   ·   Press N to share"
+    },
+    {
+      "key": "LEAF_EMPTY",
+      "de": "Im Nest ist kein Wasser mehr.",
+      "en": "The nest has run out of water."
+    },
+    {
+      "key": "LEAF_WAIT",
+      "de": "Am Nest trinkt der durstigste Gefährte in deiner Nähe, sobald sein Wasser unter 60 % fällt.",
+      "en": "At the nest, the thirstiest companion near you will drink if their water is below 60%."
+    },
+    {
+      "key": "LEAF_SHARED",
+      "de": "{name} trinkt aus deinem Blatt.",
+      "en": "{name} drinks from your leaf."
+    },
+    {
+      "key": "LEAF_SIP",
+      "de": "Trinkt am Nest",
+      "en": "Drinking at home"
     }
   ]
 }

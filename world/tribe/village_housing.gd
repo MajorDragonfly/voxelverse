@@ -194,7 +194,7 @@ static func validate(data: Dictionary) -> String:
 			# quantity on the same budget side, without a second source ledger.
 			# Metal comes from finished smelting batches, never a deposit clock.
 			var produced: int = Economy.Industry.metal_produced(data) if kind == "metal" else int(data.economy.produced.get(kind, 0))
-			var budget: int = (48 if kind in ["wood", "stone"] else 0) + produced + Economy.LocalSources.initial(data, kind)
+			var budget: int = Economy.starting_stock(data, kind) + produced + Economy.LocalSources.initial(data, kind)
 			if Economy.remaining(data, kind) + Economy.goods(data, kind) + Economy.personal_spent(data, kind) + int(costs[kind]) - refunded > budget + Economy.Freight.net(data, kind):
 				return "Reserviertes Baumaterial wurde zusätzlich ins Lager gebucht."
 		if float(project["progress"]) > 0 and project.get("control", {}).get("state") != "recovering" and not supplied(project):
