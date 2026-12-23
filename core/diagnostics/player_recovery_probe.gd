@@ -50,6 +50,10 @@ func _run() -> void:
 	await _until(func(): return returns == 1, 35000)
 	print("RECOVERY_STAGE: returned ", returns, " failures ", failures)
 	_expect(returns == 1 and not player.is_dead, "Radial recovery did not finish")
+	_expect(player.recovery.wildlife_grace > 0.0, "Spherical respawn did not restore wildlife grace")
+	var health_after_return: float = player.current_health
+	player.receive_wildlife_bite(15.0, null)
+	_expect(player.current_health == health_after_return, "Wildlife damaged the returned player")
 	village_panel.refresh()
 	_expect(not village_panel.entry.disabled, "Recovery did not restore the age entry")
 	_expect(Home.distance(_radius(player.location()), anchor) < 8.0, "Recovery did not use canonical home after distant rebase")
@@ -94,6 +98,10 @@ func _restart() -> void:
 	flow.resume()
 	await _until(func(): return returns == 1, 35000)
 	_expect(returns == 1 and not player.is_dead, "Fresh process failed to finish pending recovery")
+	_expect(player.recovery.wildlife_grace > 0.0, "Spherical respawn did not restore wildlife grace")
+	var health_after_return: float = player.current_health
+	player.receive_wildlife_bite(15.0, null)
+	_expect(player.current_health == health_after_return, "Wildlife damaged the returned player")
 	_expect(Home.distance(_radius(player.location()), expected.home.anchor) < 8.0, "Fresh process lost canonical home")
 	_expect(state.campaign.data.id == expected.campaign and Blueprint.load_best_available().design_id == expected.design_id, "Fresh recovery changed campaign/design identity")
 	_expect(Atomic.parse_dictionary(JSON.stringify(tree.root.get_node("ProgressionService").export_state())) == expected.progression, "Fresh recovery changed progression")

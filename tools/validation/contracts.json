@@ -487,7 +487,9 @@
       "tests": [
         "encounter_archive_test",
         "living_creatures_world_test",
+        "player_recovery_test",
         "player_recovery_world_test",
+        "spherical_campaign_runtime_test",
         "nest_discovery_test"
       ],
       "first_for": [
@@ -499,6 +501,8 @@
         "main/spherical_campaign*",
         "tests/fixtures/*population*",
         "core/diagnostics/living_creatures*",
+        "core/diagnostics/player_recovery*",
+        "core/diagnostics/spherical_campaign*",
         "tools/ci_plan.py",
         "tools/validation/*",
         "tools/validation_plan.py"
