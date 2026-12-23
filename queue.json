@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 845,
+  "revision": 846,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-chorus-homecoming-20261223",
       "basis_sha": "6ce5cc8fa90a5359f527ed7b1c151d560a4dc74c",
-      "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
+      "head_sha": "5b93231a67863cc8c7b5b9d3ee94acd98270a378",
       "pr": 370,
-      "checkpoint": "Wasserabhängigkeit PR #371 ist am exakten Head 4911e9d nach vier grünen Gates integriert; main 6ce5cc8/Tree e54f5e6 bestätigt. DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ visuell freigegeben; Win64-Artefakt 17689102349. PR #370 wird jetzt auf diesen main-Stand nachgeführt.",
+      "checkpoint": "PR #370 ist auf die integrierte Wasserbasis main 6ce5cc8 nachgeführt. Neuer exakter Head 5b93231/Tree a9b3a08. Godot 4.6.3: encounter_archive_test, living_creatures_world_test mit Kaltstart, nest_chorus_test und home_group_water_world_test grün; Wasserwerte 4,07 m Abstand, 3 am Ufer, 3 am Nest, 2 nach Teilen. Vier offizielle Gates laufen erneut.",
       "blocker": null,
-      "updated_at": "2026-12-23T17:41:08.562Z",
+      "updated_at": "2026-12-23T17:44:37.064Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -62,7 +62,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51390293416",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51390293466",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51390293368",
-        "https://github.com/MajorDragonfly/voxelverse/commit/6ce5cc8fa90a5359f527ed7b1c151d560a4dc74c"
+        "https://github.com/MajorDragonfly/voxelverse/commit/6ce5cc8fa90a5359f527ed7b1c151d560a4dc74c",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397812573",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397812629",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397813027",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397812686"
       ],
       "stages": [
         {
@@ -13230,7 +13234,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "PR #370 auf main 6ce5cc8 nachführen, direkte Nest-/Begegnungs-/Speicherprüfungen am neuen Tree ausführen, aktualisierten Head veröffentlichen und alle vier offiziellen Gates einschließlich Win64 und beide Renderer erneut belegen; danach nur exakt übernehmen.",
+      "next": "Laufende Gates 51397812573, 51397812629, 51397813027 und 51397812686 übernehmen. Aktualisierte Chor- und Wasserbilder beider Renderer sowie Win64 prüfen; Review am exakten Head abschließen und nur bei vier grünen Gates integrieren.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13257,8 +13261,8 @@
         }
       },
       "homecoming_review": {
-        "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
-        "tree_sha": "63cb9899626698a7fdffc45e4837e587851eafb5",
+        "head_sha": "5b93231a67863cc8c7b5b9d3ee94acd98270a378",
+        "tree_sha": "a9b3a08abe0f8246872f6ee1ae9a144809ee105a",
         "previous_gl_artifact": {
           "id": 17682922579,
           "digest": "sha256:34e9c900cb2964f3237311e28b6d56233c013454cf8025275507c758662dbd19"
@@ -13306,6 +13310,33 @@
             "run": 51382257490,
             "conclusion": "failure",
             "reason": "repeated home_group_water_world_test"
+          }
+        },
+        "basis_sha": "6ce5cc8fa90a5359f527ed7b1c151d560a4dc74c",
+        "status": "waiting_ci_after_water_integration",
+        "direct_validation": {
+          "encounter_archive_test": true,
+          "living_creatures_world_test": true,
+          "nest_chorus_test": true,
+          "home_group_water_world_test": true,
+          "cold_reload": true
+        },
+        "gates": {
+          "godot": {
+            "run": 51397812573,
+            "status": "in_progress"
+          },
+          "environment": {
+            "run": 51397812629,
+            "status": "queued"
+          },
+          "desktop": {
+            "run": 51397813027,
+            "status": "queued"
+          },
+          "dashboard": {
+            "run": 51397812686,
+            "status": "in_progress"
           }
         }
       },
@@ -13494,6 +13525,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T17:41:08.562Z",
+  "updated_at": "2026-12-23T17:44:37.064Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
