@@ -19,7 +19,6 @@ var listening := false
 var heard := 0
 var answered := 0
 var timer := 0.0
-var _hint := 0.0
 var _home: Node
 var _actors: Array[Node3D] = []
 var _mistake := false
@@ -44,7 +43,6 @@ func finish() -> void:
 func clear() -> void:
 	finish()
 	slot = 0
-	_hint = 0.0
 	seconds = 0.0
 	active_song = ""
 
@@ -57,7 +55,6 @@ func remember(friend: Node3D, melody: Array) -> void:
 		player.show_gameplay_message(Text.text("CHORUS_FAILED"))
 	elif not result.is_empty():
 		slot = Book.SONGS.find(result)
-		_hint = 14.0
 		player.show_gameplay_message(Text.format_text("CHORUS_LEARNED", {"song":_title(slot)}), 4.0)
 
 func friend_hint(animal: Node3D) -> String:
@@ -66,6 +63,12 @@ func friend_hint(animal: Node3D) -> String:
 	if index >= 0:
 		return Text.format_text("CHORUS_KNOWN", {"song":_title(index)})
 	return Text.text("CHORUS_DUET") if service.nest_songs.size() < Book.SONGS.size() else ""
+
+func needs_first_performance() -> bool:
+	for song: Dictionary in service.nest_songs:
+		if not bool(song.get("mastered", false)):
+			return true
+	return false
 
 
 func _group() -> Node:
@@ -104,7 +107,6 @@ func begin() -> bool:
 		player.show_gameplay_message(Text.text("CHORUS_GATHER"))
 		return false
 	_listen(0.55)
-	_hint = 0.0
 	return true
 
 func _listen(delay: float) -> void:
@@ -133,7 +135,6 @@ func _voice(singer: Node3D, high: bool) -> void:
 
 func advance(dt: float) -> void:
 	if dt <= 0.0: return
-	_hint = maxf(_hint - dt, 0.0)
 	seconds = maxf(seconds - dt, 0.0)
 	if seconds == 0.0: active_song = ""
 	if not playing(): return
@@ -177,14 +178,15 @@ func reply(high: bool) -> void:
 
 func hint() -> String:
 	if service.nest_songs.is_empty(): return ""
+	var pending := needs_first_performance()
 	var home := _group()
 	if home == null: return ""
 	if home.group_state().is_empty():
-		return Text.text("CHORUS_FOUND") if _hint > 0.0 else ""
+		return Text.text("CHORUS_FOUND") if pending else ""
 	var distance := player.global_position.distance_to(home.home_position())
 	if distance <= Home.NEST_RADIUS:
 		return Text.text("CHORUS_START") if seconds <= 0.0 else ""
-	if _hint > 0.0:
+	if pending:
 		return Text.format_text("CHORUS_DISTANCE", {"m":ceili(distance)})
 	return ""
 
