@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 837,
+  "revision": 838,
   "paused": false,
   "intake_since_utc": "2026-12-23T15:11:14.441Z",
   "next_task_number": 8,
@@ -38,9 +38,18 @@
       "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
       "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
       "pr": 370,
-      "checkpoint": "PR #370 läuft am Head 65a185d. Die M4-Heimkehrführung bleibt nach Windlied, über 20 s sowie nach Speichern/echtem Neustart sichtbar und endet nach dem Auftritt am Nest. Der erste GL-Bildsatz am vorherigen Head be85912 bestätigte freie Nestansicht und korrekte Zieltexte, zeigte aber beim allerersten EN-1920-Bild noch nicht gesetzte obere Docks. Der Prüfstand wartet nun zwei zusätzliche Layout-Frames; nest_chorus_test ist auf Godot 4.6.3 grün. Der unabhängige Wasser-Testfehler des vorigen Gates war lokal auf identischem Head nicht reproduzierbar. Neue vier Pflichtgates laufen; visuelle Freigabe am neuen Head steht aus.",
-      "blocker": null,
-      "updated_at": "2026-12-23T16:30:10.000Z",
+      "checkpoint": "PR #370 bleibt am exakten Head 65a185d unverändert. M4-Heimkehrführung und lokaler Nesttest sind grün; neue Render- und Exportgates laufen. Der offizielle Godot-Quellshard scheiterte jedoch zum zweiten Mal identisch im bestehenden home_group_water_world_test, lokal nicht reproduzierbar; gemäß Zwei-Fehler-Regel kein dritter Lauf und keine Übernahme. Unabhängig wurde der Scan-Kandidat auf f714592 sichtkorrekt nachgebessert: echte Bounds erhalten große Tiere und Kadaver als Okkluder; Scan-, Archiv- und Weltlebewesentests sind grün, Route steht aus.",
+      "blocker": {
+        "code": "unchanged_external_gate_failure_twice",
+        "stage": "CREATURE-CHORUS-HOMECOMING",
+        "evidence": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107208/job/158741519373",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257490/job/158755979212"
+        ],
+        "detail": "home_group_water_world_test schlug auf be85912 und 65a185d mit derselben ersten Fehlerfolge ab 'Restoring shore positions pulled a follower through the player' fehl. Der unveränderte Test war lokal auf Godot 4.6.3 am PR-Stand grün. Nestchor-Code/Test liegt davor und war grün. Nach zwei unveränderten CI-Fehlern kein dritter Wiederholungsversuch.",
+        "needed_action": "Bestehenden Wasser-Prüfstand unabhängig stabilisieren oder einen erfolgreichen offiziellen Godot-Gate-Lauf auf unverändertem PR-Head 65a185d belegen; erst danach darf PR #370 integriert werden."
+      },
+      "updated_at": "2026-12-23T16:45:37.329Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5651,7 +5660,15 @@
         },
         "next_step": "Reuse PR303 CI; require four current official gates and resolved review threads before merge. In parallel continue only independent USER-0007 work allowed by the single active queue task."
       },
-      "ci_failure_current": null,
+      "ci_failure_current": {
+        "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
+        "run_id": 51382257490,
+        "job_id": 158755979212,
+        "test": "home_group_water_world_test",
+        "log_sha256": "42983976a6fe00c4c7e5fdb19ecc811750e454dcb7cff66271282776146ed50d",
+        "retry": "not_permitted_after_second_unchanged_failure",
+        "observed_at": "2026-12-23T16:45:37.329Z"
+      },
       "integration_progress": {
         "pr301": {
           "head": "677e2e5553284c30ab867aca7491ff78e6009183",
@@ -13218,13 +13235,13 @@
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
         "branch": "agent/creature-scan-sweep-20261223",
         "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-        "head_sha": "fe9dd5dd54ba82b0828421cff49f77da5e8c418b",
-        "tree_sha": "537072f0747e6e8fec1feb69962eefc6cb9acb1b",
-        "status": "route_measured",
+        "head_sha": "f714592e89266a9b8683eba7819d36afd6254440",
+        "tree_sha": "47fe119e1fd8c1e302cc10e2b3cee831cdd1f51a",
+        "status": "direct_tests_green_route_pending",
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
-        "validation": "Godot 4.6.3: encounter_archive_test, living_creatures_world_test und scan_circle_test grün. Der Scanner prüfte im 12-Tiere-Fall 12 nahe Okklusionskandidaten; 64 geladene Landmarken bei 48 m blieben aus der Sichtschleife. Identische gespeicherte Seed-15838-Route (--replay/--compare, 2 Zyklen): Scan-Schwenk max 36,75→25,10 ms und 52,54→21,51 ms; Frames über 50 ms 0→0 und 1→0. Keine Ziel-PC- oder Integrationsabnahme.",
-        "next": "Nach Übernahme von PR #370 auf den neuen main-Head nachführen, direkte Prüfungen und identische Route wiederholen. Danach PR und vollständige Gates starten.",
-        "updated_at": "2026-12-23T16:11:39.965Z"
+        "validation": "Godot 4.6.3: scan_circle_test einschließlich 64 echter ferner Mesh-Landmarken, großem Beast außerhalb der früheren 4-m-Marge und sichtbarem Kadaver-Okkluder grün; encounter_archive_test und living_creatures_world_test grün. Grobschnitt nutzt aktuelle sichtbare Bounds statt fester Marge. Identische Seed-15838-Route muss auf diesem korrigierten Head erneut gemessen werden; Ziel-PC- und Integrationsabnahme fehlen.",
+        "next": "Auf Head f714592 die identische gespeicherte Seed-15838-Route erneut messen. Nach späterer Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen/Route wiederholen und erst dann eigenen PR starten.",
+        "updated_at": "2026-12-23T16:45:37.329Z"
       },
       "homecoming_review": {
         "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
@@ -13325,6 +13342,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T16:30:10.000Z",
+  "updated_at": "2026-12-23T16:45:37.329Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
