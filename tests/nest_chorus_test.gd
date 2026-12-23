@@ -15,6 +15,13 @@ func _run() -> void:
 	saves.autosave_enabled = false
 	saves._loaded_once = true
 	saves.save_path = PATH
+	if "--homecoming-restart" in OS.get_cmdline_user_args():
+		_expect(saves.load_now(), "Restart rejected the unmastered chorus")
+		var loaded := preload("res://creatures/behavior/nest_chorus.gd").new()
+		loaded.service = service
+		_expect(loaded.needs_first_performance(), "Restart lost the first-performance objective")
+		_finish()
+		return
 	if "--chorus-restart" in OS.get_cmdline_user_args():
 		_expect(saves.load_now(), "Restart rejected the saved chorus")
 		_expect(service.nest_songs.size() == 3, "Restart lost melodies")
@@ -42,7 +49,9 @@ func _run() -> void:
 	_expect(service.nest_songs.size() == 3, "Did not finish the three encounters")
 	if service.nest_songs.size() == 3:
 		_check_records()
+		await _homecoming()
 		await _perform()
+		_expect(choir.hint().is_empty(), "Mastered songs kept the homecoming guidance active")
 		await _restart()
 	await _cleanup()
 	_finish()
@@ -124,6 +133,16 @@ func _check_records() -> void:
 	_expect(not service.import_state(data) and service.nest_songs[0].tune != "120", "Malformed melody reached gameplay")
 	book.songs[0] = book.songs[1].duplicate()
 	_expect(not Songbook.valid(book), "Duplicate friend accepted")
+
+func _homecoming() -> void:
+	player.global_position = home.home_position() + Vector3(0,0,-24)
+	choir.advance(20.1)
+	var before: String = choir.hint()
+	_expect(not before.is_empty(), "Homecoming guidance expired before the first performance")
+	_expect(saves.save_now(), "Could not save an unmastered nest song")
+	var output: Array = []
+	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--homecoming-restart"], output, true)
+	_expect(code == 0 and not str(output).contains("ERROR"), "Fresh process lost the homecoming objective " + str(output).right(550))
 
 func _listen() -> void:
 	for tick in choir.tune.length()+1: choir.advance(1.05)
