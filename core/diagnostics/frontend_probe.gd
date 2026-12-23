@@ -294,12 +294,7 @@ func _exercise_first_steps(player: Node) -> void:
 		if player.is_on_floor():
 			break
 		await get_tree().physics_frame
-	var creature: Node3D
-	for frame in range(180):
-		creature = get_tree().get_first_node_in_group(&"wildlife") as Node3D
-		if creature != null:
-			break
-		await get_tree().physics_frame
+	var creature := await _scan_subject()
 	_expect(creature != null, "No real wildlife available for scanning.")
 	if creature != null:
 		var creature_home: Vector3 = creature.global_position
@@ -340,6 +335,29 @@ func _exercise_first_steps(player: Node) -> void:
 	player._gameplay_camera.rotation = Vector3.ZERO
 	_key(KEY_R)
 	await _restart_first_steps(flow)
+
+func _scan_subject() -> Node3D:
+	# Regions, skins and actor creation are published on process frames. Several
+	# physics ticks may run per frame on the software renderer. Observe real
+	# campaign residents here, then exercise the actual scan timer in physics.
+	var scene := get_tree().current_scene
+	var population: Node = scene.population
+	var started := Time.get_ticks_msec()
+	var first_frame := Engine.get_process_frames()
+	var deadline := started + (60000 if captures else 25000)
+	var subject: Node3D
+	while is_instance_valid(population) and scene == get_tree().current_scene:
+		for actor: Node3D in population.animals.values():
+			if is_instance_valid(actor) and actor.is_inside_tree() and not actor.is_queued_for_deletion() \
+					and not actor.is_dead and actor.is_in_group(&"wildlife"):
+				subject = actor
+				break
+		if subject != null or not population.storage_error.is_empty() or Time.get_ticks_msec() >= deadline: break
+		await get_tree().process_frame
+	print("FRONTEND_WILDLIFE ",JSON.stringify({"ready":subject != null,"wait_ms":Time.get_ticks_msec()-started,
+		"process_frames":Engine.get_process_frames()-first_frame}))
+	return subject
+
 
 func _press_grounded_jump(player: Node) -> bool:
 	# physics_frame is emitted before player movement. Wait for process_frame,

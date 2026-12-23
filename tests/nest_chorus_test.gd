@@ -1,0 +1,202 @@
+extends "res://tests/home_group_test.gd"
+## Play through an invitation, three individual friendships, home performances
+## and an independent process reading the same campaign. No display is needed.
+const PATH = "user://nest_chorus_test.json"
+const Songbook = preload("res://core/progression/nest_songbook.gd")
+var service: Node
+var behavior: Node
+var choir: RefCounted
+var messages: Array[String] = []
+
+func _run() -> void:
+	state = root.get_node("GameState")
+	saves = root.get_node("SaveGameService")
+	service = root.get_node("ProgressionService")
+	saves.autosave_enabled = false
+	saves._loaded_once = true
+	saves.save_path = PATH
+	if "--chorus-restart" in OS.get_cmdline_user_args():
+		_expect(saves.load_now(), "Restart rejected the saved chorus")
+		_expect(service.nest_songs.size() == 3, "Restart lost melodies")
+		for record in service.nest_songs:
+			_expect(record.mastered and not record.has("seconds"), "Restart lost a performance or kept a buff")
+		_expect(state.current_phase == 0, "Singing forced a phase transition")
+		_finish()
+		return
+	state.start_world_with_seed(15838)
+	await process_frame
+	_build_fixture()
+	await _frames(26)
+	_expect(home.establish_home().ok and home.actors.size() == 2, "Could not settle at the nest")
+	player.set_process(true)
+	player.set_physics_process(true)
+	player.position = Vector3(0,100.05,-4)
+	player.gameplay_message.connect(func(value: String): messages.append(value))
+	behavior = player.get_node("BehaviorController")
+	choir = behavior.chorus
+	await _frames(4)
+	_expect(not behavior.start_chorus() and not service.export_state().has("nest_songbook"), "Empty world invented a song")
+	for i in 3:
+		await _meet(i)
+		if service.nest_songs.size() != i+1: break
+	_expect(service.nest_songs.size() == 3, "Did not finish the three encounters")
+	if service.nest_songs.size() == 3:
+		_check_records()
+		await _perform()
+		await _restart()
+	await _cleanup()
+	_finish()
+
+func _meet(index: int) -> void:
+	var animal: CharacterBody3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
+	var seed: int = [64,11,45][index]
+	animal.configure(2771337 + seed,seed,Vector2i.ZERO,"forager")
+	animal.position = player.position + Vector3.FORWARD*(12.0 if index == 0 else 2.8)
+	scene.add_child(animal)
+	var social := animal.get_node("SocialBehavior")
+	if index > 0: animal.set_physics_process(false)
+	player._gameplay_camera.look_at(animal.global_position + Vector3.UP*0.56)
+	await _frames(3)
+	if index == 0:
+		behavior._invitation_left = 0.0
+		_expect(behavior._can_invite(), "First call remained undiscoverable")
+		var before := player.global_position.distance_to(animal.global_position)
+		_expect(behavior.call_animal(), "Ordinary forager did not answer the 12 m call")
+		messages.clear()
+		behavior.sing_to(behavior.find_target())
+		_expect(not messages.is_empty() and messages.back().contains("3 m") and not behavior.echo_game.playing(), "Out-of-reach V did not explain how to sing")
+		for tick in 60: await physics_frame
+		var after := player.global_position.distance_to(animal.global_position)
+		print("NEST_APPROACH ", before, " -> ",after, " ",animal.ai_state)
+		_expect(before - after > 0.4 and before - after < 6.0 and social.entry().trust == 0.0, "Call teleported, gave trust or failed to move")
+		animal._threat_timer = 0.2
+		_expect(not social.controls_movement() and social.approach_heading() == Vector3.ZERO, "Threat ignored")
+		animal._threat_timer = 0.0
+		animal.set_physics_process(false)
+		player.global_position = animal.global_position + Vector3.BACK*2.9
+		player._gameplay_camera.look_at(animal.global_position + Vector3.UP*0.56)
+		await _frames(2)
+	social.set_process(false)
+	for step in 3:
+		_expect(behavior.find_target() == animal, "Could not target animal after approaching")
+		behavior.sing_to(behavior.find_target())
+		if _echo().is_empty(): break
+		_expect(social.social_status().step == step+1, "Trust did not advance")
+		social._process(3.0)
+	_expect(social.entry().relation == "ally" and service.nest_songs.size() == index, "Wild challenge unlocked a duet")
+	if index == 0:
+		saves.save_path = "user://absent_nest_chorus_directory/no.json"
+		behavior.sing_to(animal)
+		_echo()
+		saves.save_path = PATH
+		_expect(service.nest_songs.is_empty(), "Failed save fabricated a song")
+	behavior.sing_to(animal)
+	var learned := _echo()
+	_expect(service.nest_songs.size() == index+1 and service.nest_songs.back().tune == learned, "Duet did not keep this friend's notes")
+	behavior.sing_to(animal)
+	_echo()
+	_expect(service.nest_songs.size() == index+1 and service.nest_songs.back().tune == learned, "Repeated friend changed the book")
+	animal.queue_free()
+	await _frames(2)
+
+func _echo() -> String:
+	var game: RefCounted = behavior.echo_game
+	_expect(game.playing(), "V did not start an in-range song")
+	if not game.playing(): return ""
+	var original: Array = game.notes.duplicate()
+	for tick in original.size()+1: game.advance(player,0.9)
+	var result := ""
+	for note in original:
+		result += str(note)
+		behavior.friend_action(note == 1)
+	return result
+
+func _check_records() -> void:
+	var data: Dictionary = service.export_state()
+	var old := data.duplicate(true)
+	old.erase("nest_songbook")
+	_expect(service.validate_state(old).is_empty(), "Pre-chorus save was rejected")
+	var book: Dictionary = data.nest_songbook
+	book.version = 2
+	_expect(service.has_unsupported_contract(data) and not service.validate_state(data).is_empty(), "Future songbook not protected")
+	book.version = 1
+	book.songs[0].tune = "120"
+	_expect(not service.import_state(data) and service.nest_songs[0].tune != "120", "Malformed melody reached gameplay")
+	book.songs[0] = book.songs[1].duplicate()
+	_expect(not Songbook.valid(book), "Duplicate friend accepted")
+
+func _listen() -> void:
+	for tick in choir.tune.length()+1: choir.advance(1.05)
+	_expect(not choir.listening and choir.heard >= 3, "Home group failed to play the duet back")
+
+func _reply() -> void:
+	for note in choir.tune: choir.reply(note == "1")
+
+func _perform() -> void:
+	_expect(not behavior.start_chorus(), "Song worked away from home")
+	player.position = Vector3(0,100.05,0)
+	await _frames(5)
+	_expect(behavior.start_chorus(), "No chorus with both residents home")
+	if not choir.playing(): return
+	behavior._refresh_hud()
+	_expect(behavior._hud.visible and behavior._hud._view.chorus.tune.is_empty(), "Opening prompt hidden or notes leaked")
+	choir.reply(false)
+	_expect(choir.answered == 0, "Input before call was counted")
+	paused = true
+	behavior._process(2.0)
+	paused = false
+	_expect(choir.heard == 0 and choir.playing(), "Paused song advanced")
+	choir.next_song()
+	_expect(choir.slot == 0, "Last song failed to wrap")
+	_listen()
+	choir.reply(choir.tune[0] != "1")
+	_expect(choir.listening and choir.answered == 0 and choir.prompt().mistake and choir.seconds == 0.0, "Incorrect answer was rewarded")
+	_listen()
+	saves.save_path = "user://absent_nest_chorus_directory/no.json"
+	_reply()
+	saves.save_path = PATH
+	_expect(not service.nest_songs[0].mastered and choir.active_song.is_empty(), "Failed save awarded mastery")
+	_expect(behavior.start_chorus(), "Missing timeout case")
+	_listen()
+	choir.advance(15.0)
+	_expect(not choir.playing() and choir.active_song.is_empty(), "Timeout manufactured a reward")
+	var voices := {}
+	choir.note_played.connect(func(source: Node3D, high: bool):
+		if source != player: voices[source.member_id] = high)
+	var reach: float = behavior.call_distance()
+	for i in 3:
+		_expect(behavior.start_chorus(), "Song could not be replayed")
+		if not choir.playing(): return
+		if i > 0: choir.next_song()
+		_listen()
+		_reply()
+		_expect(service.nest_songs[i].mastered and choir.active_song == Songbook.SONGS[i] and choir.seconds == 120.0, "Wrong effect or duration")
+		behavior.stamina = behavior.MAX_STAMINA
+		behavior.sprint_factor(1.0, true)
+		_expect(is_equal_approx(behavior.stamina,87.4 if i == 0 else 79.0), "Wind effect stacked or missing")
+		_expect(is_equal_approx(behavior.call_distance(),reach*(1.5 if i == 1 else 1.0)), "Range effect stacked or missing")
+	_expect(behavior.brace() and is_equal_approx(behavior._guard_left,1.15*1.75), "Guard effect missing")
+	_expect(voices.size() == 2 and true in voices.values() and false in voices.values(), "Only one voice reached the player")
+	choir.advance(120.1)
+	_expect(choir.active_song.is_empty(), "Expired effect stayed active")
+	behavior.start_chorus()
+	player.position.z -= 10.0
+	choir.advance(0.1)
+	_expect(not choir.playing(), "Kept singing after leaving home")
+
+func _restart() -> void:
+	player.position.z = 0.0
+	var prior: Array = service.nest_songs.duplicate(true)
+	_expect(behavior.start_chorus(), "Mastered song could not be replayed")
+	_listen()
+	_reply()
+	_expect(not choir.active_song.is_empty() and prior == service.nest_songs, "Replay changed durable progress")
+	var output: Array = []
+	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--chorus-restart"], output, true)
+	_expect(code == 0 and not str(output).contains("ERROR"), "Fresh process lost songs " + str(output).right(550))
+	_expect(saves.load_now() and service.nest_songs == prior and not choir.playing() and choir.active_song.is_empty(), "Reload changed a song or kept a buff")
+	var old: Dictionary = service.export_state()
+	old.erase("nest_songbook")
+	_expect(service.import_state(old) and service.nest_songs.is_empty(), "Missing optional field did not clear the book")
+	state.start_world_with_seed(2213)
+	_expect(service.nest_songs.is_empty(), "New world inherited prior melodies")

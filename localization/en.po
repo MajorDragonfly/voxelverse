@@ -12053,3 +12053,114 @@ msgstr "The expedition flight could not be opened. Your departure point remains 
 
 msgid "SPACE_CAMPAIGN_UNMAPPED"
 msgstr "This older travel location is not yet linked to the space catalog. Return home and begin the expedition flight there."
+
+msgid "CHORUS_WIND"
+msgstr "Wind song"
+
+msgid "CHORUS_CALL"
+msgstr "Far call"
+
+msgid "CHORUS_GUARD"
+msgstr "Watch song"
+
+msgid "CHORUS_USE_WIND"
+msgstr "Sprinting costs 40% less stamina for 2 min"
+
+msgid "CHORUS_USE_CALL"
+msgstr "Calls carry 50% farther for 2 min"
+
+msgid "CHORUS_USE_GUARD"
+msgstr "Guard with B lasts 75% longer for 2 min"
+
+msgid "CHORUS_FRIEND"
+msgstr "You’re friends! Press V to sing a duet."
+
+msgid "CHORUS_FAILED"
+msgstr "Couldn’t save. Please try again."
+
+msgid "CHORUS_LEARNED"
+msgstr "You learned {song}! Sing it at home with Ctrl + V."
+
+msgid "CHORUS_NEED_DUET"
+msgstr "Press V to sing a duet with a friend first."
+
+msgid "CHORUS_GO_HOME"
+msgstr "Go to the home nest and call your group."
+
+msgid "CHORUS_GATHER"
+msgstr "Call both home with Shift + N and wait until they’re free."
+
+msgid "CHORUS_BREAK"
+msgstr "Song interrupted. Gather at the nest to try again."
+
+msgid "CHORUS_RETRY"
+msgstr "Press Ctrl + V to try again."
+
+msgid "CHORUS_PLAYED"
+msgstr "{song} stays with you for two minutes."
+
+msgid "CHORUS_FOUND"
+msgstr "N  ·  Set up a home nest to sing together"
+
+msgid "CHORUS_START"
+msgstr "Ctrl + V  ·  Sing at the nest"
+
+msgid "CHORUS_DISTANCE"
+msgstr "Home nest  ·  {m} m to the chorus"
+
+msgid "CHORUS_TIME"
+msgstr "{song}  ·  {s} s"
+
+msgid "CHORUS_CLOSER"
+msgstr "{m} m away  ·  Move within 3 m to sing."
+
+msgid "CHORUS_FACE"
+msgstr "Face the creature and sing with V."
+
+msgid "CHORUS_NO_TARGET"
+msgstr "Face a nearby creature or call it with C."
+
+msgid "CHORUS_AGAIN"
+msgstr "Once more"
+
+msgid "CHORUS_LISTEN"
+msgstr "Listen"
+
+msgid "CHORUS_TURN"
+msgstr "Your turn"
+
+msgid "CHORUS_LOW"
+msgstr "F  ·  Low"
+
+msgid "CHORUS_HIGH"
+msgstr "Shift + F  ·  High"
+
+msgid "CHORUS_NEXT"
+msgstr "C  ·  Next song"
+
+msgid "CHORUS_REPEAT"
+msgstr "C  ·  Repeat"
+
+msgid "CHORUS_STOP"
+msgstr "V  ·  Stop"
+
+msgid "CHORUS_CALL_HELP"
+msgstr "C  ·  Call the animal and listen for a reply"
+
+msgid "CHORUS_DUET"
+msgstr "Duet for the nest chorus"
+
+msgid "CHORUS_KNOWN"
+msgstr "Duet  ·  {song} learned"
+
+msgid "CHORUS_FIRST"
+msgstr "Nest chorus  ·  Call an animal with C. Sing with V until you’re friends, then perform a duet. Bring the song home."
+
+msgid "CHORUS_ALBUM"
+msgstr "Nest chorus  ·  {won}/{total} sung at home\n{list}"
+
+msgid "CHORUS_GUIDE"
+msgstr "Press Ctrl + V at the nest with both companions. Make another friend to learn the next song."
+
+msgid "CHORUS_ALL"
+msgstr "Ctrl + V at the nest  ·  Use C to switch songs. Only the last song you perform stays active."

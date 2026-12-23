@@ -11,6 +11,7 @@ const Text = preload("res://core/localization/ui_text.gd")
 
 var creature: CharacterBody3D
 var call_range := FRIEND_RANGE
+var _invited := false
 var _answer_caller: WeakRef
 var _answer_delay := 0.0
 var _answer_reach := 0.0
@@ -70,6 +71,7 @@ func entry() -> Dictionary:
 
 
 func _restore() -> void:
+	_invited = false
 	_answer_caller = null
 	var data: Dictionary = entry()
 	if data.is_empty(): return
@@ -105,6 +107,7 @@ func can_reach(actor: Node, reach: float = FRIEND_RANGE) -> bool:
 
 func hear_call(actor: Node3D, reach: float, duration: float) -> bool:
 	if not _respond(actor, reach, duration, &"contact"): return false
+	_invited = true
 	# Only a pair already playing together answers. The second answer cannot
 	# relay the call again or grant trust, progress or control of a third animal.
 	var session: RefCounted = creature.get("_play_session")
@@ -113,6 +116,16 @@ func hear_call(actor: Node3D, reach: float, duration: float) -> bool:
 		if is_instance_valid(other) and other.play_available() and other._play_session == session:
 			other.get_node("SocialBehavior")._queue_answer(actor, reach)
 	return true
+
+func approach_heading() -> Vector3:
+	# A return call from a playmate never pulls a second animal out of its activity.
+	if not _invited or not is_instance_valid(attention_actor) or attention_remaining <= 0.0: return Vector3.ZERO
+	var toward := (attention_actor.global_position - creature.global_position).slide(creature.up_direction)
+	if toward.length() <= 2.85:
+		_invited = false
+		return Vector3.ZERO
+	return toward.normalized()
+
 
 func _queue_answer(actor: Node3D, reach: float) -> void:
 	if not can_reach(actor, reach): return
@@ -126,6 +139,7 @@ func _respond(actor: Node3D, reach: float, duration: float, sound: StringName) -
 	if creature.get("wild_rank") == "beast" or relation.is_empty() or relation.player_harmed or relation.relation == "hostile": return false
 	if creature.get_expression_context().get("intent", "") in ["alert", "chase", "unloaded"]: return false
 	_answer_caller = null
+	_invited = false
 	call_range = reach
 	attention_actor = actor
 	attention_remaining = duration
@@ -206,7 +220,7 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false, answered_s
 		creature._threat_timer = 0.0
 		creature.react_expression("friend")
 		creature.audio_event.emit(&"friend")
-		actor.show_gameplay_message("Befreundet · Beziehung gespeichert.")
+		actor.show_gameplay_message(Text.text("CHORUS_FRIEND"), 3.5)
 	else:
 		# Individual temperament changes the observation interval; Offenheit
 		# shortens it without changing the number of meaningful actions.
@@ -343,7 +357,9 @@ func controls_movement() -> bool:
 	if attention_remaining > 0.0 and (creature._threat_timer > 0.0 or (attention_actor != null and not can_reach(attention_actor, call_range))):
 		attention_remaining = 0.0
 		attention_actor = null
-	if attention_remaining <= 0.0: call_range = FRIEND_RANGE
+	if attention_remaining <= 0.0:
+		_invited = false
+		call_range = FRIEND_RANGE
 	if attention_remaining > 0.0:
 		creature._wander_direction = Vector3.ZERO
 		return true

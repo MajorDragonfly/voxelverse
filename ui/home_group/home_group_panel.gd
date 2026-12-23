@@ -31,6 +31,7 @@ var _entry: LineEdit
 var _name_error: Label
 var _editing_id := ""
 var _return_focus: Button
+var _songs: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -181,6 +182,10 @@ func _build() -> void:
 	_food.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_food.add_theme_color_override("font_color", Design.SOCIAL)
 	_overview.add_child(_food)
+	_songs = _label("",16)
+	_songs.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_songs.add_theme_color_override("font_color", Design.ACCENT)
+	_overview.add_child(_songs)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 8)
 	_overview.add_child(_list)
@@ -445,7 +450,24 @@ func _refresh_language() -> void:
 	refresh_status()
 	_layout()
 
+func _refresh_songs() -> void:
+	var book := preload("res://core/progression/nest_songbook.gd")
+	var learned: Array = get_node("/root/ProgressionService").nest_songs
+	_songs.visible = controller.problem.is_empty()
+	if learned.is_empty():
+		_songs.text = Text.text("CHORUS_FIRST")
+		return
+	var titles := PackedStringArray()
+	var performed := 0
+	for i in learned.size():
+		if learned[i].mastered: performed += 1
+		titles.append(Text.text("CHORUS_" + book.SONGS[i]))
+	_songs.text = Text.format_text("CHORUS_ALBUM", {"total":book.SONGS.size(), "won":performed, "list":" · ".join(titles)})
+	_songs.text += "\n" + Text.text("CHORUS_GUIDE" if learned.size() < book.SONGS.size() else "CHORUS_ALL")
+
+
 func _refresh_texts() -> void:
+	_refresh_songs()
 	var group: Dictionary = controller.group_state()
 	_establish.text = Text.text("HOME_ESTABLISH" if group.is_empty() else "HOME_RELOCATE")
 	_establish.disabled = not str(controller.problem).is_empty()

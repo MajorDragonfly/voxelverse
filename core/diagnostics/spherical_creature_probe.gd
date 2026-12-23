@@ -28,6 +28,7 @@ func _run() -> void:
 	var progression: Node = tree.root.get_node("ProgressionService")
 	var home_location: Dictionary = player.location()
 	var home_heading: Vector3 = player.forward
+	var rest: Basis = player.camera.basis
 	var aimed: Node3D = await _aim_at_wildlife(scene)
 	player.toggle_inspection_mode()
 	_expect(aimed != null, "Shared radial camera could not aim at actual wildlife.")
@@ -43,6 +44,9 @@ func _run() -> void:
 	await _capture("creature-and-wildlife")
 	# Home/editor acceptance keeps its original, known buildable site after
 	# the scan's independent camera/range setup.
+	# The scanner probe turns the lens directly to verify a mesh hit. Restore
+	# its mount before the next scene uses the player's normal spring arm.
+	player.camera.basis = rest
 	player.place(home_location, home_heading)
 	await tree.physics_frame
 	await tree.physics_frame
@@ -53,6 +57,7 @@ func _run() -> void:
 		await _finish()
 		return
 	await _until(func() -> bool: return home.actors.size() == 2, 10000)
+	await preload("res://core/diagnostics/nest_chorus_review.gd").new().run(self,home,capture)
 	var identity: String = state.campaign.data.id
 	var original_home: Dictionary = state.get_current_body_record().home_group.duplicate(true)
 	var away: Dictionary = scene.adapter.offset(home_location, scene.adapter.frame_at(home_location) * Vector3(12.0, 0, 0))

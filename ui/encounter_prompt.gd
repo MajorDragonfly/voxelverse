@@ -36,6 +36,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	view["windows"] = context.get("windows", {})
 	view["extra_key"] = "Shift + F"
 	view["echo"] = context.get("echo", {})
+	view["chorus"] = context.get("chorus", {})
 	if data.is_empty(): return view
 	view.trust = clampi(roundi(data.trust), 0, 100)
 	view.label = _caption(str(data.relation).to_upper())
@@ -78,6 +79,9 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 			view.action = _caption("GREET")
 			view.extra_key = "F"
 			view.extra = Text.text("ECHO_START")
+			if not str(context.get("duet", "")).is_empty():
+				view.extra_key = "V"
+				view.extra = context.duet
 	else:
 		view.label += " · " + _caption(MOODS[status.temperament])
 		if not status.ready:
@@ -97,7 +101,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	return view
 
 func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, context: Dictionary = {}) -> void:
-	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty() and not context.has("field"):
+	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty() and not context.has("field") and not context.has("chorus"):
 		hide()
 		return
 	var next := describe(data,status,context)
@@ -129,7 +133,10 @@ func _fit() -> bool:
 	if _view.effect: height += 23.0 if height else 33.0
 	if _view.stamina < 100: height += 23.0 if height else 33.0
 	var width := 220.0 if _view.trust < 0 else 320.0
-	if _view.walk: width = 320.0
+	if _view.walk or _view.effect: width = 320.0
+	if not _view.chorus.is_empty():
+		height = 142.0
+		width = 366.0
 	if not _view.field.is_empty(): width = 362.0
 	var desired := Layout.text_scale(self)
 	var bottom := screen.y - 62.0 * desired
@@ -206,6 +213,9 @@ func _window(id: String, y: float) -> void:
 func _draw() -> void:
 	if _view.is_empty(): return
 	draw_style_box(_background,Rect2(Vector2.ZERO,size))
+	if not _view.chorus.is_empty():
+		_draw_chorus(_view.chorus)
+		return
 	if not _view.field.is_empty(): _draw_field(_view.field)
 	if _view.trust >= 0:
 		var tint: Color = _view.tint
@@ -293,3 +303,34 @@ func _draw_field(field: Dictionary) -> void:
 		draw_rect(bar,REST)
 		bar.size.x *= field.ratio
 		draw_rect(bar,color)
+
+func _draw_chorus(cue: Dictionary) -> void:
+	var turn := Text.text("CHORUS_AGAIN" if cue.mistake else "CHORUS_LISTEN")
+	if not cue.singer.is_empty(): turn = cue.singer
+	if not cue.listening: turn = Text.text("CHORUS_TURN") + "  " + str(cue.seconds) + " s"
+	var color := CORAL if cue.mistake else (GOLD if cue.listening else Layout.MINT)
+	var title := str(cue.song) + "   " + str(cue.slot) + "/" + str(cue.count)
+	draw_texture_rect(Plates.icon("farcall"),Rect2(Vector2(13,9)*_scale,Vector2.ONE*23*_scale),false)
+	if cue.mastered:
+		draw_rect(Rect2(Vector2(29,25)*_scale,Vector2(7,7)*_scale),Layout.MINT)
+	_line(title,44,19,17,INK,162)
+	_line(turn,210,19,15,color,141,HORIZONTAL_ALIGNMENT_RIGHT)
+	_line(cue.effect,16,41,14,GOLD,335)
+	var stride := 332.0 / float(cue.length)
+	for i in range(cue.length):
+		var x := 17.0 + stride*i
+		var current: bool = i == (cue.heard-1 if cue.listening else cue.answered)
+		var bar := Rect2(Vector2(x,55)*_scale,Vector2(stride-4,33)*_scale)
+		draw_rect(bar, Color(color,0.22) if current else DARK)
+		var tone := REST
+		if i < cue.heard:
+			var high: bool = cue.tune[i] == "1"
+			tone = GOLD if high else Layout.MINT
+			var y := 61.0 if high else 73.0
+			draw_rect(Rect2(Vector2(x+stride*0.5-11,y)*_scale,Vector2(18,9)*_scale),tone)
+		if current: draw_rect(bar,color,false,2*_scale)
+		if i < cue.answered: draw_rect(Rect2(Vector2(x,85)*_scale,Vector2(stride-4,3)*_scale),Layout.MINT)
+	_line(Text.text("CHORUS_LOW"),16,103,15,Layout.MINT,156,HORIZONTAL_ALIGNMENT_CENTER)
+	_line(Text.text("CHORUS_HIGH"),176,103,15,GOLD,175,HORIZONTAL_ALIGNMENT_CENTER)
+	var keys := Text.text("CHORUS_NEXT" if cue.count > 1 else "CHORUS_REPEAT")
+	_line(keys + "      " + Text.text("CHORUS_STOP"),15,125,13,INK,336,HORIZONTAL_ALIGNMENT_CENTER)

@@ -149,6 +149,21 @@ func _physics_process(delta: float) -> void:
 		Text.text("LIVING_GUARDIAN" if personality == "guardian" else "LIVING_SCOUT"), status, roundi(current_health)]
 	_label.visible = global_position.distance_to(controller.player.global_position) < 22.0
 
+func can_sing() -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and not is_dead and not _recovering \
+		and not is_instance_valid(_enemy) and _animator.meal_action().is_empty() \
+		and _water_trip_key.is_empty() and not _winding and current_health > 30.0
+
+
+func sing_note(high: bool) -> void:
+	_stop_play("song")
+	_call_delay = -1.0
+	response = "answer"
+	_answer_left = ANSWER_SECONDS
+	_preview.play_part_action("ear_perk", 0.6)
+	get_node("ExpressionBehavior").react("friend" if high else "greet")
+
+
 func can_accept_offer() -> bool:
 	return current_health > 0.0 and _quiet >= 0.6 and not is_instance_valid(_enemy) and _animator.meal_action().is_empty()
 
