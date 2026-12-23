@@ -3,6 +3,9 @@ extends RefCounted
 class Obstruction extends CharacterBody3D:
 	var is_dead := false
 	func get_inspection_data() -> Dictionary: return {}
+class StretchedTarget extends CharacterBody3D:
+	var is_dead := false
+	func get_inspection_data() -> Dictionary: return {}
 var failures: Array[String] = []
 var capture := ""
 var observer: Node3D
@@ -81,6 +84,33 @@ func run(tree: SceneTree, directory: String = "") -> Array[String]:
 	_expect(scanner.get_scan_target() == animal, "Hidden foreign body occluded a visible target")
 	await _capture(tree, "hidden-foreign-geometry")
 	obstruction.queue_free(); animal.queue_free()
+	for tick in range(3): await tree.physics_frame; await tree.process_frame
+	# Eligibility follows the actor origin, while exact scan contacts follow the
+	# rendered pose. Keep foreign geometry along the full eligible contact ray,
+	# even when both the limb and blocker lie outside the origin-selection sphere.
+	var stretched := StretchedTarget.new()
+	stretched.add_to_group(&"wildlife")
+	var stretched_visual := Node3D.new(); stretched_visual.name = "SpeciesVisual"
+	var stretched_mesh := MeshInstance3D.new(); stretched_mesh.mesh = BoxMesh.new()
+	stretched_mesh.mesh.size = Vector3(1.2, 1.2, 0.35)
+	stretched_mesh.position.z = -4.0
+	stretched_visual.add_child(stretched_mesh); stretched.add_child(stretched_visual)
+	root.add_child(stretched)
+	stretched.global_position = player.global_position + Vector3(0, 0, -18.0)
+	var outer_blocker := Obstruction.new()
+	outer_blocker.add_to_group(&"wildlife")
+	var outer_visual := Node3D.new(); outer_visual.name = "SpeciesVisual"
+	var outer_mesh := MeshInstance3D.new(); outer_mesh.mesh = BoxMesh.new()
+	outer_mesh.mesh.size = Vector3(2.0, 2.0, 0.3)
+	outer_visual.add_child(outer_mesh); outer_blocker.add_child(outer_visual)
+	root.add_child(outer_blocker)
+	outer_blocker.global_position = player.global_position + Vector3(0, 0, -21.0)
+	player._gameplay_camera.look_at(stretched_mesh.global_position)
+	for tick in range(3): await tree.physics_frame; await tree.process_frame
+	_expect(scanner.get_scan_target() == null, "Foreign geometry outside the origin-selection sphere failed to occlude an eligible stretched contact")
+	outer_visual.hide()
+	_expect(scanner.get_scan_target() == stretched, "Eligible stretched contact outside the origin-selection sphere was discarded")
+	stretched.queue_free(); outer_blocker.queue_free()
 	for tick in range(3): await tree.physics_frame; await tree.process_frame
 	var nest: Node3D = preload("res://world/resources/nests/wildlife_nest.gd").new()
 	root.add_child(nest)

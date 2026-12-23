@@ -69,23 +69,42 @@ func _choose_target() -> Node3D:
 	var circle: Dictionary = _player._scan_circle()
 	var previous: Node3D = target if is_instance_valid(target) else null
 	var candidates: Array[Dictionary] = []
+	var loaded: Array[Node3D] = []
+	var seen: Dictionary = {}
+	# Every camera-to-contact segment for an eligible actor stays inside a
+	# sphere that contains the camera and that actor's complete visual bounds.
+	# Derive that sphere before filtering foreign occluders: an animated limb
+	# can be outside the origin-selection radius and still be the real contact.
+	var obstruction_radius: float = maxf(_player.inspection_radius,
+		_player.global_position.distance_to(_player._gameplay_camera.global_position))
 	for group_name: StringName in [&"wildlife", &"wildlife_nest"]:
 		for value: Node in get_tree().get_nodes_in_group(group_name):
 			var candidate := value as Node3D
 			if candidate == null or candidate.is_queued_for_deletion(): continue
+			var identity: int = candidate.get_instance_id()
+			if seen.has(identity): continue
+			seen[identity] = true
+			loaded.append(candidate)
 			var distance: float = _player.global_position.distance_to(candidate.global_position)
-			# Streamed landmarks remain loaded far beyond the scan. Use their real
-			# current visual bounds: a giant outside the radius can still occlude,
-			# while a distant mesh cannot cover a contact inside the scan volume.
-			if not silhouette.overlaps_sphere(candidate, _player.global_position, _player.inspection_radius): continue
-			_visual_obstructions.append(candidate)
 			var nest: bool = candidate.is_in_group(&"wildlife_nest")
 			if not nest and (not candidate.has_method("get_inspection_data") or bool(candidate.get("is_dead"))): continue
 			if distance > _player.inspection_radius: continue
+			var bounds: AABB = silhouette.world_bounds(candidate)
+			if bounds.size != Vector3.ZERO:
+				for index in range(8):
+					obstruction_radius = maxf(obstruction_radius,
+						_player.global_position.distance_to(bounds.get_endpoint(index)))
 			# Proximity orders visibility work; it never establishes eligibility.
 			var rank: Dictionary = _player._scan_contact(candidate, circle)
 			var score: float = float(rank.score) if not rank.is_empty() else _player._gameplay_camera.unproject_position(candidate.global_position).distance_to(circle.center) / float(circle.radius)
 			candidates.append({"target": candidate, "rank": rank, "score": score + distance * 0.001, "nest": nest})
+	# Streamed landmarks remain loaded far beyond the scan. Their exact current
+	# visual bounds enter obstruction work only when they can intersect a real
+	# eligible contact segment. The default scan sphere still retains a giant or
+	# carcass that reaches into range even when no selectable actor is present.
+	for obstruction: Node3D in loaded:
+		if silhouette.overlaps_sphere(obstruction, _player.global_position, obstruction_radius):
+			_visual_obstructions.append(obstruction)
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.score < b.score)
 	# The existing hysteresis retains the previous visible target whenever it
 	# is within 0.12 of the best visible score. Prove that case first using the
