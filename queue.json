@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 819,
+  "revision": 820,
   "paused": false,
-  "intake_since_utc": "2026-12-23T12:31:49.102Z",
+  "intake_since_utc": "2026-12-23T12:37:29.555Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/early-watering-hole-20261223",
       "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "head_sha": "ad4cb2e2e874bdb77743b535b9d97d43b0b7fd7a",
+      "head_sha": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
       "pr": null,
-      "checkpoint": "Quellpfad mit Ufermerkpunkt, Blattgefäßen, Rückkehr und einmaligem Wasservorrat im ersten Stamm. Kugelwelt bis zum echten Teilen und die zweite Siedlung lokal geprüft. Ausbau- und Bildprüfungen folgen.",
+      "checkpoint": "Quellpfad mit Uferausweichweg, getrennten Vorräten und Lagerherkunft. In der Probe mit 12 Bildern/s blieb Lumi am Ufer stehen. Nach der Wegkorrektur kam die gesamte Gruppe an. Der Durchlauf mit Hindernis, Abbruch, Speicherfehler, Teilen und Wegweiser gelang.",
       "blocker": null,
-      "updated_at": "2026-12-23T12:31:49.102Z",
+      "updated_at": "2026-12-23T12:37:29.555Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2261,7 +2261,7 @@
           ]
         }
       ],
-      "next_step": "Rückkehr und Wegweiser im Spiel filmen, Wachstum bis zum Neustart prüfen, gezielte Tests, dann PR und volle Abnahme.",
+      "next_step": "Fokussierte Prüfungen in Godot 4.6.3, Wachstum bis zu sechs Bewohnern und Neustart. Danach PR, vollständige Abnahme, beide Renderer, Windows-Paket.",
       "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -8265,9 +8265,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4",
+      "tree_sha": "760f1badd10f5bc68b270658703bb95536e6a448",
       "main_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "candidate_tree": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4",
+      "candidate_tree": "760f1badd10f5bc68b270658703bb95536e6a448",
       "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
@@ -10314,10 +10314,10 @@
         "branch": "agent/early-watering-hole-20261223",
         "stage_status": "in_progress",
         "candidate": {
-          "head": "ad4cb2e2e874bdb77743b535b9d97d43b0b7fd7a",
-          "tree": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4"
+          "head": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
+          "tree": "760f1badd10f5bc68b270658703bb95536e6a448"
         },
-        "checkpoint": "Quellpfad mit Ufermerkpunkt, Blattgefäßen, Rückkehr und einmaligem Wasservorrat im ersten Stamm. Kugelwelt bis zum echten Teilen und die zweite Siedlung lokal geprüft. Ausbau- und Bildprüfungen folgen."
+        "checkpoint": "Quellpfad mit Uferausweichweg, getrennten Vorräten und Lagerherkunft. In der Probe mit 12 Bildern/s blieb Lumi am Ufer stehen. Nach der Wegkorrektur kam die gesamte Gruppe an. Der Durchlauf mit Hindernis, Abbruch, Speicherfehler, Teilen und Wegweiser gelang."
       },
       "creature_awakening": {
         "pr": 349,
@@ -13016,32 +13016,32 @@
     "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-watering-hole-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T12:31:49.102Z",
-    "updated_at": "2026-12-23T12:31:49.102Z",
+    "last_handoff_at": "2026-12-23T12:37:29.555Z",
+    "updated_at": "2026-12-23T12:37:29.555Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T12:31:49.102Z",
+      "started": "2026-12-23T12:37:29.555Z",
       "received": 1,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T12:31:49.102Z",
+      "at": "2026-12-23T12:37:29.555Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "EARLY-WATERING-HOLE",
-      "next_step": "Rückkehr und Wegweiser im Spiel filmen, Wachstum bis zum Neustart prüfen, gezielte Tests, dann PR und volle Abnahme.",
+      "next_step": "Fokussierte Prüfungen in Godot 4.6.3, Wachstum bis zu sechs Bewohnern und Neustart. Danach PR, vollständige Abnahme, beide Renderer, Windows-Paket.",
       "main": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "branch": "agent/early-watering-hole-20261223",
-      "head_sha": "ad4cb2e2e874bdb77743b535b9d97d43b0b7fd7a",
+      "head_sha": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
       "active_pr": null,
       "needs_merge": false,
-      "tree_sha": "7679dfdd9c99d3a0d302d395dc8dd63d333f41d4",
+      "tree_sha": "760f1badd10f5bc68b270658703bb95536e6a448",
       "stage_status": "in_progress"
     }
   },
-  "updated_at": "2026-12-23T12:31:49.102Z",
+  "updated_at": "2026-12-23T12:37:29.555Z",
   "current_milestone": "Kreaturenphase · gemeinsame Wasserstelle und frühes Lager"
 }
