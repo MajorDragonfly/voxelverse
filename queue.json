@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 853,
+  "revision": 854,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "agent/creature-scan-sweep-20261223",
-      "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
-      "head_sha": "8b0163578cd953d1cd0267429bdc099b61828cf1",
-      "pr": 372,
-      "checkpoint": "PR #372 am exakten Head 8b01635/Tree 190ed55: vollständige Zielbounds werden im aktiven Scan-Pose-Cache wiederverwendet. Außenkontakt-Regressionsfall und sechs direkte Tests inkl. Kaltstart grün. Identische Seed-15838-Route grün: Scan-Schwenks 19,137/21,656 ms, jeweils 0 Frames >50 ms; normale Schwenks 35,332/21,460 ms. Frische vier offizielle Gates und exakte Renderer-/Win64-Belege laufen.",
+      "status": "in_progress",
+      "branch": null,
+      "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+      "head_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+      "pr": null,
+      "checkpoint": "M4 CREATURE-SCAN-SWEEP-FRAMETIME integriert: PR #372 Head 8b01635/Tree 190ed55 wurde nach sechs direkten Kreaturen-/Nesttests inklusive Kaltstart, Außenkontakt-Regressionsfall, Seed-15838-Schwenks 19,137/21,656 ms mit 0 Frames >50 ms, beiden Renderern DE/EN 1280×720 und 1920×1080, Win64 und vier grünen offiziellen Gates exakt als main 3bd9508 übernommen. Einziger Review-Thread erledigt. Ziel-PC-Abnahme bleibt offen. Nächste belegte Lücke: englische Vertrauensmeldungen lokalisieren und die echte Anlocken-Vertrauen-Duett-Nestlied-Sequenz sichtbar abnehmen.",
       "blocker": null,
-      "updated_at": "2026-12-23T19:11:12.678Z",
+      "updated_at": "2026-12-23T19:42:30.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M4 Kreaturenphase · Performance und Stabilität",
-      "stage_goal": "CREATURE-SCAN-SWEEP-FRAMETIME: Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
+      "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
+      "stage_goal": "CREATURE-TRUST-LOCALIZATION: Die reguläre Sequenz Anlocken, drei Vertrauensschritte mit Reaktionspause, Duett lernen und Lied am Nest in Deutsch und Englisch ohne Sprachmix spielbar und sichtbar belegen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/370",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107208",
@@ -72,7 +72,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465878",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465736",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465747",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465920"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465920",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434152",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434343",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434384",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434613",
+        "https://github.com/MajorDragonfly/voxelverse/commit/3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7"
       ],
       "stages": [
         {
@@ -2315,9 +2320,9 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Im nächsten Spielabschnitt das Wiedersehen mit einem befreundeten Wildtier auf einem Streifzug mit Koru und Lumi prüfen. Vorhandenes Verhalten, Reaktionen auf Gefahr und den Weg zurück zum Nest zuerst im regulären Spiel testen und die nächste Lücke anhand der Spielprobe auswählen. Spätere Wirtschaft bleibt nachrangig. Ziel-PC und Langzeitspiel offen.",
-      "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
-      "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+      "next_step": "Auf main 3bd9508 einen eigenen Branch für CREATURE-TRUST-LOCALIZATION starten. Direkte Verbraucher creature_social_component/encounter_prompt über gemeinsame DE/EN-Rückmeldungen führen, echte Call-/Trust-35-/Wait-/Trust-70-Ansichten ergänzen und zuerst encounter_archive_test sowie living_creatures_world_test ausführen; danach r32_11_friendship_test, creature_behavior_gameplay_test und nest_chorus_test inklusive Kaltstart.",
+      "stage_test_case": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
+      "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -6009,32 +6014,37 @@
           "review_threads_resolved": 3
         }
       },
-      "current_milestone": {
-        "id": "EARLY-WATERING-HOLE",
-        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
-        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
-        "status": "done",
-        "branch": "agent/early-watering-hole-20261223",
-        "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-        "head_sha": "66c650ec723efb8e5c2e60e557e9fa0c5bd40bdc",
-        "pr": 369,
-        "tree_sha": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
-        "merge_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-        "integrated_at": "2026-12-23T14:16:29Z",
-        "validation": "Alle vier Pflichtprüfungen, 68 von 68 Jobs grün. 353 von 353 registrierten Tests genau einmal in acht Gruppen und 27 Laufzeitprüfungen. Windows und Linux je 42 Prüfungen mit isoliertem Neustart. Je 16 echte Ansichten DE/EN bei 1280 × 720 und 1920 × 1080 sowie 96 Bewegungsbilder in Forward+ und Kompatibilität.",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638058",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638037",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638135",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638075"
-        ]
-      },
-      "merge_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+      "current_milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
+      "merge_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "current_official_runs": [
-        51382257490,
-        51382257522,
-        51382257628,
-        51382258066
+        {
+          "name": "Project dashboard",
+          "id": 51415434152,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434152"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51415434343,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434343"
+        },
+        {
+          "name": "Godot validation",
+          "id": 51415434384,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434384"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 51415434613,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434613"
+        }
       ],
       "ci_failure_history": [
         {
@@ -6131,181 +6141,41 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "Kreaturenphase und erstes Lager weiter vertiefen. Im nächsten Spielabschnitt das Wiedersehen mit einem befreundeten Wildtier auf einem Streifzug mit Koru und Lumi prüfen. Vorhandenes Verhalten, Reaktionen auf Gefahr und den Weg zurück zum Nest zuerst im regulären Spiel testen und die nächste Lücke anhand der Spielprobe auswählen. Spätere Wirtschaft bleibt nachrangig. Ziel-PC und Langzeitspiel offen.",
+      "next_playable_step": "Die vollständige Anlocken-Vertrauen-Duett-Nestlied-Sequenz in beiden Sprachen ohne deutsche Rückmeldung im englischen Spielweg.",
       "next_stage_preview": {
-        "id": "M8-ENERGY-01",
-        "branch": "feature/m8-energy-01-20261212",
-        "basis_sha": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
-        "head_sha": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-        "tree_sha": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
-        "status": "done",
-        "goal": "Einen bezahlten Windgenerator bauen und damit in einer eigenen Siedlung 30 Sekunden tatsächliche Schmelzarbeit mit ausgeglichener Erzeugungs- und Verbrauchsbilanz betreiben.",
-        "test": "Regulärer Baupfad und Save-Fehler-Rollback; nur tatsächlich angewandte Schmelzzeit; Speichern, getrennter Neustart und Fortsetzung; zweite Siedlung unverändert; keine Addition zwischen Siedlungen; Zukunftsschema abweisen.",
-        "local_validation": {
-          "engine": "4.6.3.stable.official.7d41c59c4",
-          "tests": [
-            "r33_05_local_sources_test",
-            "medieval_housing_technology_test",
-            "modern_energy_test",
-            "modern_industry_smelting_test",
-            "modern_industry_metal_tool_test",
-            "modern_industry_ore_test",
-            "settlement_collection_test",
-            "settlement_save_test",
-            "construction_control_test",
-            "workplace_instances_test",
-            "medieval_storage_technology_test",
-            "tribal_economy_current_schema_test",
-            "egg_production_contract_test",
-            "save_participants_test",
-            "r32_21_resource_area_test",
-            "localization_test",
-            "tribe_localization_test",
-            "world_motion_visual_test",
-            "r33_05_local_sources_world_test"
-          ],
-          "observations": "Regulärer Baubefehl mit radialer Oberfläche, Verbindungssuche auf Testgraph, abgewiesener Speichervorgang und Rücknahme, bezahlte Transporte, Abbruch, Speicherstand mit zwei Siedlungen, separater Prozess, 18/29,75/30/36 Sekunden, Bilanz und Zukunftsformat.",
-          "passed": 19,
-          "command": "python3 -u tools/validate_godot.py --godot godot-4.6.3 --output ../m8-final --skip-import --skip-main --tests r33_05_local_sources_test medieval_housing_technology_test modern_energy_test modern_industry_smelting_test modern_industry_metal_tool_test modern_industry_ore_test settlement_collection_test settlement_save_test construction_control_test workplace_instances_test medieval_storage_technology_test tribal_economy_current_schema_test egg_production_contract_test save_participants_test r32_21_resource_area_test localization_test tribe_localization_test world_motion_visual_test r33_05_local_sources_world_test",
-          "tree": "457ab8257b8d4366ee5b36a2b645c4b51e189130",
-          "combined": {
-            "sha": "e1245ad538edf416e6b1d2caa1957a254be7a7ee",
-            "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
-            "heads": [
-              "7301caae82f3ac47472122b309912cf28b96c293",
-              "8e9af94f920d44b61143d9db0fed00888bb4ea29",
-              "a8b3c922ea72a3c9b26d4aabcc71a26d386c29d6"
-            ]
-          },
-          "combined_tests_passed": 9,
-          "measurement": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-          "captures": [
-            "history/USER-0007/m8-energy-a8b3c92/vorher.png",
-            "history/USER-0007/m8-energy-a8b3c92/schmelzen.png",
-            "history/USER-0007/m8-energy-a8b3c92/ruhe.png",
-            "history/USER-0007/m8-energy-a8b3c92/aufsicht.png"
-          ]
-        },
-        "review_fixes": [
-          {
-            "severity": "P1",
-            "scope": "powered work duration",
-            "status": "resolved",
-            "problem": "work-rate bonus accelerated powered_seconds",
-            "repair_commit": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a"
-          }
+        "id": "CREATURE-TRUST-LOCALIZATION",
+        "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
+        "status": "ready",
+        "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+        "gap": "Der englische Vertrauensablauf gibt während echter Vertrauensschritte deutsche Fortschritts-, Warte- und Fehltexte aus; bisherige Bildmatrix deckt diese Zwischenansichten nicht ab.",
+        "acceptance": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
+        "direct_tests": [
+          "encounter_archive_test",
+          "living_creatures_world_test",
+          "r32_11_friendship_test",
+          "creature_behavior_gameplay_test",
+          "nest_chorus_test"
         ],
-        "preparation": {
-          "before": "ffc72b25cfbc0191579a34c0aa2434bbb2bbc09a",
-          "integrates": "bc6bb0558f1ccc3eaf2e7a08d9e307751858adb7",
-          "local_commit": "57c4e7e5909a2d8e4d53d17a189753d9e438b69e",
-          "tree": "16fc182dc11572c5eaaa49cdedf0a756e3e16712",
-          "passed": [
-            "modern_energy_test",
-            "modern_industry_metal_tool_test"
-          ]
-        },
-        "previous_evidence": {
-          "engine": "Godot 4.6.3",
-          "result": "12/12 focused checks success",
-          "modern_energy_log_sha256": "3064bed2e47df44097024e276bc8aab7dfd1109e2d474f0bb02d3ece0806bd7a",
-          "source_integrity": "stable",
-          "project_hygiene": "success",
-          "localization": "success",
-          "modern_energy_rate_1_25": "success; 12 progress seconds require 9.6 actual powered seconds"
-        },
-        "previous_head": "424629f4c2e117eae6711b6acd5acb5158454c1c",
-        "local_commit": "d6e78b5b5332041b409afa093fa333fc5d6778ac",
-        "updated_at": "2026-12-13T20:46:23.865Z",
-        "checkpoint": "Windkraft nach 65 erfolgreichen Checks inklusive vier Gates und Reviewprüfung integriert. Hauptzweig verifiziert.",
-        "evidence_path": "history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-        "pr": 318,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/318",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513844",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513697",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513731"
+        "save_restart": "35 % und 70 % Vertrauen samt social_response_until_ms in echtem Neustart erhalten; kein neues Speicherfeld erwartet.",
+        "visual_views": [
+          "call",
+          "trust-35",
+          "wait/refusal",
+          "trust-70",
+          "nest ability"
         ],
-        "checks_observed_at": "2026-12-13T15:55:40.861Z",
-        "current_official_runs": [
-          {
-            "id": 49126513844,
-            "name": "Project dashboard",
-            "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 49126513697,
-            "name": "Godot validation",
-            "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "id": 49126513745,
-            "name": "Environment render validation",
-            "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": 49126513731,
-            "name": "Desktop export validation",
-            "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-            "status": "completed",
-            "conclusion": "success"
-          }
+        "locales": [
+          "de",
+          "en"
         ],
-        "evidence_url": "https://github.com/MajorDragonfly/voxelverse/blob/edb92483303b9ef1afc6b5fd2578b5599725345f/history/USER-0007/m8-energy-a8b3c92/nachweis.json",
-        "next_step": "Abgeschlossen.",
-        "merge_sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
-        "merged_at": "2026-12-13T20:42:02Z",
-        "result": {
-          "n": 318,
-          "head": "978f0e04bc7edcc200a903b62a7b3ff192ca771d",
-          "tree": "7877ee5ba7a7d9c83523d4b4be975b56feeaf45d",
-          "base": "10c41a05cd1c785212e9bc926dcdeff3a669a41e",
-          "merge_preview": "9417a2fc60363fe6a7dcdc4fdec3751aac8e4764",
-          "checks": 65,
-          "gates": [
-            {
-              "name": "Godot validation gate",
-              "id": 151135262936,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513697/job/151135262936"
-            },
-            {
-              "name": "Desktop export gate",
-              "id": 151132869154,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513731/job/151132869154"
-            },
-            {
-              "name": "Environment render gate",
-              "id": 151128466036,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513745/job/151128466036"
-            },
-            {
-              "name": "Project dashboard gate",
-              "id": 151119409725,
-              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/49126513844/job/151119409725"
-            }
-          ],
-          "at": "2026-12-13T20:41:54.345Z",
-          "auto": false,
-          "rules": [],
-          "ok": {
-            "checks": true,
-            "pr": true,
-            "commit": true,
-            "tree": true,
-            "reviews": true,
-            "clean": true
-          },
-          "sha": "d6848e82641a469828a37f4c9706dde949ea7da9",
-          "merged_at": "2026-12-13T20:42:02Z",
-          "verified": true
-        }
+        "resolutions": [
+          "1280x720",
+          "1920x1080"
+        ],
+        "renderers": [
+          "gl_compatibility",
+          "forward_plus"
+        ]
       },
       "playtest_dec12": {
         "id": "PT12-SAVE-HUD",
@@ -8343,8 +8213,8 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "63cb9899626698a7fdffc45e4837e587851eafb5",
-      "main_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+      "tree_sha": "190ed552aa19d40bc8aa4d5b9a703e12c1283210",
+      "main_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/369",
       "visual_design": {
@@ -13240,7 +13110,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Gates 51415434384, 51415434343, 51415434613 und 51415434152 übernehmen; Compatibility/Forward+ DE/EN 1280×720 und 1920×1080 sowie Win64 am 8b01635 prüfen. Reviews erneut kontrollieren und nur exakten vollständig grünen Head integrieren.",
+      "next": "Auf main 3bd9508 einen eigenen Branch für CREATURE-TRUST-LOCALIZATION starten. Direkte Verbraucher creature_social_component/encounter_prompt über gemeinsame DE/EN-Rückmeldungen führen, echte Call-/Trust-35-/Wait-/Trust-70-Ansichten ergänzen und zuerst encounter_archive_test sowie living_creatures_world_test ausführen; danach r32_11_friendship_test, creature_behavior_gameplay_test und nest_chorus_test inklusive Kaltstart.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13248,11 +13118,11 @@
         "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
         "head_sha": "8b0163578cd953d1cd0267429bdc099b61828cf1",
         "tree_sha": "190ed552aa19d40bc8aa4d5b9a703e12c1283210",
-        "status": "waiting_ci",
+        "status": "integrated",
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
         "validation": "Godot 4.6.3 auf gemeinsamem Tree 5fb85f5: encounter_archive_test, living_creatures_world_test inklusive Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Seed-15838-Route läuft noch.",
         "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
-        "updated_at": "2026-12-23T19:11:12.678Z",
+        "updated_at": "2026-12-23T19:42:30.000Z",
         "evidence": {
           "route_output": "/tmp/scan-candidate-bounds",
           "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
@@ -13287,26 +13157,27 @@
           "target_pc_acceptance": false
         },
         "gates": {
-          "godot": {
-            "run": 51415434384,
-            "status": "pending"
+          "dashboard": {
+            "run": 51415434152,
+            "conclusion": "success"
           },
           "environment": {
             "run": 51415434343,
-            "status": "in_progress"
+            "conclusion": "success"
+          },
+          "godot": {
+            "run": 51415434384,
+            "conclusion": "success"
           },
           "desktop": {
             "run": 51415434613,
-            "status": "pending"
-          },
-          "dashboard": {
-            "run": 51415434152,
-            "status": "in_progress"
+            "conclusion": "success"
           }
         },
         "review": {
           "thread": "PRRT_kwDOS4-9cs7IQjBG",
           "resolved": true,
+          "head_sha": "8b0163578cd953d1cd0267429bdc099b61828cf1",
           "fix": "full eligible camera-to-contact bound"
         },
         "direct_validation": {
@@ -13319,7 +13190,41 @@
           "spherical_creature_test": true
         },
         "performance_blocker": null,
-        "evidence_archive": "history/USER-0007/m4-creature-scan-sweep/pr372-c3-performance-attempts.tar.gz"
+        "evidence_archive": "history/USER-0007/m4-creature-scan-sweep/pr372-c3-performance-attempts.tar.gz",
+        "integrated": {
+          "sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+          "tree": "190ed552aa19d40bc8aa4d5b9a703e12c1283210",
+          "merged_at": "2026-12-23T19:41:06Z"
+        },
+        "visual_validation": {
+          "status": "approved_both_renderers",
+          "locales": [
+            "de",
+            "en"
+          ],
+          "resolutions": [
+            "1280x720",
+            "1920x1080"
+          ],
+          "observation": "Compatibility und Forward+: Tier-/Nestansichten, Heimkehr, Nest, Antwort, Album sowie Wasserufer/-nest/-route einzeln geprüft; zentrale Pixelrahmen, Voxel-Symbole, Fokus, Werte und Hauptaktionen bleiben vollständig sichtbar.",
+          "artifacts": {
+            "gl": {
+              "id": 17698816761,
+              "digest": "sha256:1020b9aca700b332e6a5b4e8a7f2867453b70aa67b7a30a573896ce474912624"
+            },
+            "forward_plus": {
+              "id": 17700035422,
+              "digest": "sha256:47f8553653d486eb1e0b8cc6319510f52ebd91aeb9040fd1dd23527e05d522c8"
+            }
+          }
+        },
+        "delivery": {
+          "windows_artifact": 17699977318,
+          "windows_digest": "sha256:ec0eba542aaff33e41f758bc75801e6cadc0b8a0d60f68dc1d934fbd2426ab6a",
+          "windows_diagnostics": 17700900445,
+          "windows_diagnostics_digest": "sha256:5853705718df3324c8b4dce9d25c3e7d1c7d609ab630ca832bac4b1450e9f501"
+        },
+        "target_pc_acceptance": false
       },
       "homecoming_review": {
         "head_sha": "5b93231a67863cc8c7b5b9d3ee94acd98270a378",
