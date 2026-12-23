@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 830,
+  "revision": 831,
   "paused": false,
   "intake_since_utc": "2026-12-23T15:11:14.441Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/creature-chorus-homecoming-20261223",
       "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-      "head_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+      "head_sha": "23e9704ca8f5bd6afd7b8e37b2929018c8fcbb3a",
       "pr": null,
-      "checkpoint": "Quellpfad #369 ist auf main 5d41b1d integriert. Die nächste belegte Lücke liegt zwischen gelerntem Lied und Einsatz am Nest: Die Distanzführung endet nach 14 Sekunden und fehlt nach Neustart, obwohl das ungemasterte Lied gespeichert ist. Bestehende Prüfungen überbrücken den Rückweg durch Positionswechsel.",
+      "checkpoint": "Fortsetzbarer Kandidat 23e9704 (Tree 2a6c35c) veröffentlicht. Heimkehrhinweis wird jetzt aus jedem noch ungemasterten Nestlied abgeleitet und endet nach der ersten erfolgreichen Aufführung. nest_chorus_test mit >20 s, separatem Kaltstart, Nestfähigkeit und anschließend leerer Fernführung bestanden. Ausgangsprüfungen encounter_archive_test und living_creatures_world_test auf Basis main 5d41b1d bestanden.",
       "blocker": null,
-      "updated_at": "2026-12-23T15:15:15.818Z",
+      "updated_at": "2026-12-23T15:20:48.270Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2280,10 +2280,10 @@
           "goal": "CREATURE-CHORUS-HOMECOMING: Nach dem Anlocken und Vertrauensaufbau bleibt die Heimkehrführung für ein gelerntes, noch nicht eingesetztes Nestlied über 14 Sekunden und nach Speichern/Neustart sichtbar. Am Nest kann der Spieler die Fähigkeit mit beiden Gefährten einsetzen; danach endet die Führung.",
           "branch": "agent/creature-chorus-homecoming-20261223",
           "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-          "head_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
+          "head_sha": "23e9704ca8f5bd6afd7b8e37b2929018c8fcbb3a",
           "pr": null,
-          "validation": "Noch ungeprüft. Belegte Ausgangslücke: CHORUS_DISTANCE nur 14 s; ungemastertes Lied bleibt nach Neustart ohne Heimkehrhinweis.",
-          "next": "Im bestehenden Nestchor-Zustand eine dauerhafte Heimkehrführung aus ungemasterten nest_songs ableiten, ohne neues Save-Schema. Zuerst encounter_archive_test und living_creatures_world_test; danach nest_chorus_test mit >20 s, Speichern/Neustart, Rückweg, Strg+V und Ende des Hinweises. Sichtfolge DE/EN 720p/1080p und Bewegung prüfen.",
+          "validation": "Basis: encounter_archive_test 6,453 s und living_creatures_world_test 32,296 s grün. Kandidat: nest_chorus_test 12,008 s grün; separates Godot-4.6.3-Kaltstartkind behält ungemastertes Ziel, Hinweis bleibt >20 s und endet nach Meisterung. Sichtprüfung und vollständige Gates noch offen.",
+          "next": "Am unveränderten Kandidaten 23e9704 zuerst encounter_archive_test und living_creatures_world_test erneut ausführen, anschließend relevante direkte Verbraucher und die echte DE/EN-Sichtfolge bei 1280×720 und 1920×1080 prüfen. Danach PR und vier Pflichtgates.",
           "blocker": null
         }
       ],
@@ -13204,7 +13204,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Im bestehenden Nestchor-Zustand eine dauerhafte Heimkehrführung aus ungemasterten nest_songs ableiten, ohne neues Save-Schema. Zuerst encounter_archive_test und living_creatures_world_test; danach nest_chorus_test mit >20 s, Speichern/Neustart, Rückweg, Strg+V und Ende des Hinweises. Sichtfolge DE/EN 720p/1080p und Bewegung prüfen."
+      "next": "Am unveränderten Kandidaten 23e9704 zuerst encounter_archive_test und living_creatures_world_test erneut ausführen, anschließend relevante direkte Verbraucher und die echte DE/EN-Sichtfolge bei 1280×720 und 1920×1080 prüfen. Danach PR und vier Pflichtgates."
     }
   ],
   "last_reported_revision": 432,
