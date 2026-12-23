@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 804,
+  "revision": 805,
   "paused": false,
-  "intake_since_utc": "2026-12-23T10:07:19.461Z",
+  "intake_since_utc": "2026-12-23T10:14:20.491Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
       "pr": 367,
-      "checkpoint": "DEV-FAST-PLAYTEST in PR #367. 132 lokale Werkzeugtests bestanden, 352/352 gewichtet. Vier Pflichtprüfungen, Routendiagnose und weitere CI-Prüfungen laufen am gesicherten Stand.",
+      "checkpoint": "PR #367 in Abnahme. CI mit Godot 4.6.3, 264 Werkzeugtests und 4 weitere Python-Fälle bestanden. Beide Küstenfilme und die Messroute nach Laden ausgewertet. 49 Tier- und 13 Nest-IDs erneut im Kamerafeld. Linux-Export #366 parallel 349,825 s statt 657,219 s für beide Produktionswege. Windows-Gesamtdauer und Pflichtprüfungen noch offen.",
       "blocker": null,
-      "updated_at": "2026-12-23T10:07:19.461Z",
+      "updated_at": "2026-12-23T10:14:20.491Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -12466,6 +12466,84 @@
           "INT30 feature review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
           "Desktop export validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
           "Planet diversity V9": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832"
+        },
+        "probe_evidence": {
+          "route": {
+            "godot": "4.6.3-stable (official)",
+            "status": true,
+            "renderer": "headless",
+            "seed": 15838,
+            "dropped": [
+              0,
+              0
+            ],
+            "source": "{'changed_file_sha256': {}, 'changes': [], 'commit': '57966aba83a2482a8a5d9e4fc3154515364f1d6b', 'dirty': False, 'tree': 'd8d7bcbc17f0968b29",
+            "matched": {
+              "animals": [
+                59,
+                59,
+                49
+              ],
+              "nests": [
+                13,
+                16,
+                13
+              ]
+            },
+            "turns": [
+              [
+                0,
+                "turn_normal",
+                144,
+                3,
+                99.4
+              ],
+              [
+                0,
+                "turn_scan",
+                144,
+                0,
+                40.4
+              ],
+              [
+                1,
+                "turn_normal",
+                144,
+                0,
+                22.8
+              ],
+              [
+                1,
+                "turn_scan",
+                144,
+                2,
+                64.5
+              ]
+            ],
+            "saves": true
+          },
+          "route_artifact": 17649119606,
+          "films": {
+            "gl_compatibility": 17651306968,
+            "forward_plus": 17650164469,
+            "seed": 12345,
+            "frame_count": 45,
+            "fps": 15
+          },
+          "local_reference": {
+            "export": 17607530571,
+            "platform": "linux",
+            "engine": "4.6.3.stable.official.7d41c59c4",
+            "serial_seconds": 657.219,
+            "parallel_seconds": 349.825,
+            "all_4_passed": true
+          },
+          "integration_commit": "57966aba83a2482a8a5d9e4fc3154515364f1d6b",
+          "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3"
+        },
+        "next_playtest": {
+          "observation": "Der Ruf mit C erreicht ohne Bonus 18 m. V nutzt find_target() bis 6 m, sing_to(null) kehrt stumm zurück. Im nächsten Kreaturenpaket ein ruhiges Tier bei 12 m ins Blickfeld nehmen, C, dann sofort V und erneut aus 3 m. Erwartet werden eine eindeutige Rückmeldung bei fehlendem Ziel und ein erreichbarer Vertrauensschritt. Anschließend die Fähigkeit am Nest prüfen. Quellbeobachtung, noch keine Spielspaßabnahme.",
+          "source": "https://github.com/MajorDragonfly/voxelverse/blob/6612f902529e9e20ab335e4bbd8c8a8e6828887e/creatures/behavior/player_behavior_controller.gd"
         }
       },
       "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7"
@@ -12522,19 +12600,19 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T10:07:19.461Z",
-    "updated_at": "2026-12-23T10:07:19.461Z",
+    "last_handoff_at": "2026-12-23T10:14:20.491Z",
+    "updated_at": "2026-12-23T10:14:20.491Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T10:07:19.461Z",
-      "received": 0,
+      "started": "2026-12-23T10:14:20.491Z",
+      "received": 2,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T10:07:19.461Z",
+      "at": "2026-12-23T10:14:20.491Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "DEV-FAST-PLAYTEST",
@@ -12547,18 +12625,18 @@
       "stage_status": "waiting_ci",
       "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
       "checks": {
-        "Environment render validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
-        "Performance route diagnostics": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947",
         "Project dashboard": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
-        "Godot validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806",
-        "Modular assembly validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
         "INT30 feature review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
         "Desktop export validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
-        "Planet diversity V9": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832"
+        "Planet diversity V9": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832",
+        "Environment render validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
+        "Modular assembly validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
+        "Godot validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806",
+        "Performance route diagnostics": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947"
       }
     }
   },
-  "updated_at": "2026-12-23T10:07:19.461Z",
+  "updated_at": "2026-12-23T10:14:20.491Z",
   "current_milestone": {
     "id": "DEV-FAST-PLAYTEST",
     "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
