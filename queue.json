@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 809,
+  "revision": 810,
   "paused": false,
-  "intake_since_utc": "2026-12-23T10:40:13.153Z",
+  "intake_since_utc": "2026-12-23T10:49:42.583Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/dev-fast-playtest-20261223",
-      "basis_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
-      "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
-      "pr": 367,
-      "checkpoint": "DEV-FAST-PLAYTEST über PR #367 in main 8a5c22c7 integriert. Geprüfter Merge-Tree identisch mit main, alle vier Gates bestanden. Täglicher Start 16:05 Europe/Berlin. Sicherungsbeginn nach 15 Minuten, Übergabe nach höchstens 20 Minuten aktiver Entwicklung. Keine Freigabe zur Spielleistung auf dem Ziel-PC oder zum Spielspaß.",
+      "branch": "agent/creature-nest-echo-20261223",
+      "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "head_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+      "pr": null,
+      "checkpoint": "Auftrag aus #137 aufgenommen. Ausgangsstand #367. Weiterführung der Kreaturenphase.",
       "blocker": null,
-      "updated_at": "2026-12-23T10:40:13.153Z",
+      "updated_at": "2026-12-23T10:49:42.583Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "Kreaturenphase und frühes Stammeslager · Spieltests und Entwicklungsablauf",
-      "stage_goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
+      "stage_goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
@@ -2243,8 +2243,8 @@
           ]
         }
       ],
-      "next_step": "Kreaturenphase und erstes Lager. Im nächsten gebündelten Spielpaket ein ruhiges Tier aus 12 m mit C rufen, V sofort und erneut aus 3 m prüfen, bei fehlendem Ziel die erste unklare Rückmeldung verbessern. Vertrauen gewinnen, am Nest eine Fähigkeit einsetzen, danach speichern und im neuen Prozess weiterspielen. Die übrige Roadmap beibehalten.",
-      "stage_test_case": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
+      "next_step": "Ruf, Freundschaft, Begleitung, Nest und Speicherpfade prüfen, neuen Ablauf mit Tests auf eigenem Branch umsetzen.",
+      "stage_test_case": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
       "stage_testcase": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
       "common_integration": {
         "pr": 299,
@@ -5928,28 +5928,10 @@
         }
       },
       "current_milestone": {
-        "id": "DEV-FAST-PLAYTEST",
-        "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
-        "test": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
-        "status": "done",
-        "branch": "agent/dev-fast-playtest-20261223",
-        "basis_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
-        "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
-        "pr": 367,
-        "tree_sha": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
-        "merge_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-        "integrated_at": "2026-12-23T10:39:26Z",
-        "validation": "Alle vier Pflichtprüfungen in 30:44, 352/352 einzeln belegt. Acht Gruppen dauerten 20:25 bis 27:33. Frühe Nesttests in 2:11 und 3:38. Native Produktionswege getrennt und parallel, Windows-Exportprüfung 20:42 und Linux 16:59. Drehungen und ID-Abgleich in der Messroute sowie beide Küstenfilme bestanden. Spielspaß, grafischer Hin- und Rückweg und Ziel-PC bleiben separat.",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
-        ]
+        "id": "CREATURE-NEST-ECHO",
+        "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
+        "test": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
+        "status": "in_progress"
       },
       "merge_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "current_official_runs": [
@@ -8268,7 +8250,7 @@
       "tree_sha": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
       "main_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "candidate_tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/367",
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -11579,7 +11561,7 @@
         "review_threads": 0,
         "merge_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01"
       },
-      "stage": "DEV-FAST-PLAYTEST",
+      "stage": "CREATURE-NEST-ECHO",
       "landfall": {
         "stage": "SPACE-LANDFALL",
         "status": "done",
@@ -12696,7 +12678,14 @@
         "gameplay_fun_verified": false,
         "graphical_walk_verified": false
       },
-      "owner": null
+      "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
+      "nest_echo": {
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · CREATURE-NEST-ECHO · 23.12.2026\nLars beauftragt direkt das nächste große Paket für die Kreaturenphase. Anschluss an #367. Einen zusammenhängenden spielbaren Weg vom Anlocken über Vertrauen bis zum Einsatz einer Fähigkeit am Nest ausarbeiten. Frühere Lücke bei C aus 12 m mit anschließendem V und aus der Nähe prüfen. Bestehende individuelle Beziehungen, gesicherte Fortschritte und die Wahl, in der Kreaturenphase zu bleiben, erhalten.\nGetrennter Arbeitszweig ab 8a5c22c7e21428383c1845ceff6625a6af70f1ff. Betroffene Bereiche sind Kreaturenverhalten, Rückmeldungen, Nestinteraktion, Übersetzungen und zugehörige Proben. Abnahme über die echte Spielfolge, Speichern, Neustart, Darstellung, vollständige Pflichtprüfungen, überprüfte Übernahme und Windows-Paket. Andere Aufgaben und geschützte Stände unverändert lassen.",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7989654645",
+        "received_at": "2026-12-23T10:49:42.583Z",
+        "basis": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
+        "branch": "agent/creature-nest-echo-20261223"
+      }
     }
   ],
   "last_reported_revision": 432,
@@ -12749,51 +12738,36 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
-    "last_handoff_at": "2026-12-23T10:40:13.153Z",
-    "updated_at": "2026-12-23T10:40:13.153Z",
+    "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
+    "last_handoff_at": "2026-12-23T10:49:42.583Z",
+    "updated_at": "2026-12-23T10:49:42.583Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T10:40:13.153Z",
-      "received": 1,
-      "eligible": 0,
-      "applied": 0
+      "started": "2026-12-23T10:49:42.583Z",
+      "received": 3,
+      "eligible": 1,
+      "applied": 1
     },
     "handoff": {
-      "at": "2026-12-23T10:40:13.153Z",
+      "at": "2026-12-23T10:49:42.583Z",
       "task_id": "USER-0007",
       "status": "in_progress",
-      "stage": "DEV-FAST-PLAYTEST",
-      "next_step": "Kreaturenphase und erstes Lager. Im nächsten gebündelten Spielpaket ein ruhiges Tier aus 12 m mit C rufen, V sofort und erneut aus 3 m prüfen, bei fehlendem Ziel die erste unklare Rückmeldung verbessern. Vertrauen gewinnen, am Nest eine Fähigkeit einsetzen, danach speichern und im neuen Prozess weiterspielen. Die übrige Roadmap beibehalten.",
+      "stage": "CREATURE-NEST-ECHO",
+      "next_step": "Ruf, Freundschaft, Begleitung, Nest und Speicherpfade prüfen, neuen Ablauf mit Tests auf eigenem Branch umsetzen.",
       "main": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-      "branch": "agent/dev-fast-playtest-20261223",
-      "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
+      "branch": "agent/creature-nest-echo-20261223",
+      "head_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
       "active_pr": null,
-      "needs_merge": false,
-      "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
-      "merged_pr": 367,
-      "merge_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-      "stage_status": "done",
-      "checks": {
-        "Environment render validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
-        "Project dashboard": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
-        "Planet diversity V9": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832",
-        "Modular assembly validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
-        "Performance route diagnostics": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947",
-        "INT30 feature review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
-        "Desktop export validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
-        "Godot validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
-      }
+      "needs_merge": false
     }
   },
-  "updated_at": "2026-12-23T10:40:13.153Z",
+  "updated_at": "2026-12-23T10:49:42.583Z",
   "current_milestone": {
-    "id": "DEV-FAST-PLAYTEST",
-    "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
-    "test": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
-    "status": "done",
-    "next_step": "Kreaturenphase und erstes Lager. Im nächsten gebündelten Spielpaket ein ruhiges Tier aus 12 m mit C rufen, V sofort und erneut aus 3 m prüfen, bei fehlendem Ziel die erste unklare Rückmeldung verbessern. Vertrauen gewinnen, am Nest eine Fähigkeit einsetzen, danach speichern und im neuen Prozess weiterspielen. Die übrige Roadmap beibehalten."
+    "id": "CREATURE-NEST-ECHO",
+    "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
+    "test": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
+    "status": "in_progress"
   }
 }
