@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 822,
+  "revision": 823,
   "paused": false,
-  "intake_since_utc": "2026-12-23T13:00:32.997Z",
+  "intake_since_utc": "2026-12-23T13:10:13.104Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/early-watering-hole-20261223",
       "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "head_sha": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
+      "head_sha": "bbccea2677a3b770ef1dbc1bc6f5c5b0058d00ce",
       "pr": 369,
-      "checkpoint": "Sechs Fachprüfungen, erneuter Start nach dem sechsten Bewohner und die Kompatibilitätsaufnahmen sind erfolgreich. Bildkontrolle zeigt in der Nestaufnahme die falsche Beschriftung „Trinkt am Ufer“ und am Ufer zu wenig Abstand zwischen Trägern.",
+      "checkpoint": "Korrigierter Quellpfad #369. Sichtung des ersten GL-Laufs ergab zu wenig Abstand und falschen Trinkort. Getrennte Uferplätze und Rückmeldung am Nest umgesetzt. Der Review-Hinweis zur alleinigen Rückkehr an ein bekanntes Ufer wurde korrigiert, geprüft und aufgelöst. Alle sechs gezielten Tests auf neuem Tree bestanden.",
       "blocker": null,
-      "updated_at": "2026-12-23T13:00:32.997Z",
+      "updated_at": "2026-12-23T13:10:13.104Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,10 +48,10 @@
       "milestone": "Kreaturenphase · Nestchor integriert · Spieltiefe und erstes Lager",
       "stage_goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228177",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228174",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228294",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228254"
       ],
       "stages": [
         {
@@ -2260,7 +2260,7 @@
           ]
         }
       ],
-      "next_step": "Rückmeldung für das Teilen trennen, trockene Plätze am Ufer verteilen und Kamera auf die Gruppe richten. Weitere Erstlauf-Ergebnisse des aktuellen Heads berücksichtigen und korrigierten Stand erneut abnehmen.",
+      "next_step": "Nur den korrigierten Stand auswerten. Grafik in beiden Renderern, Windows-Kaltstart, sämtliche Prüfungen und aktuellen Zulassungsstand prüfen. Bei Freigabe übernehmen, Lauf abgeben und Spielversion mit echtem Ausschnitt liefern.",
       "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -8264,9 +8264,9 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "760f1badd10f5bc68b270658703bb95536e6a448",
+      "tree_sha": "908fa69bf969ae6051dcb7c78afa3a21a2b1df21",
       "main_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "candidate_tree": "760f1badd10f5bc68b270658703bb95536e6a448",
+      "candidate_tree": "908fa69bf969ae6051dcb7c78afa3a21a2b1df21",
       "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
@@ -10313,45 +10313,50 @@
         "branch": "agent/early-watering-hole-20261223",
         "stage_status": "waiting_ci",
         "candidate": {
-          "head": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
-          "tree": "760f1badd10f5bc68b270658703bb95536e6a448"
+          "head": "bbccea2677a3b770ef1dbc1bc6f5c5b0058d00ce",
+          "tree": "908fa69bf969ae6051dcb7c78afa3a21a2b1df21"
         },
         "checkpoint": "Quellpfad mit Uferausweichweg, getrennten Vorräten und Lagerherkunft. In der Probe mit 12 Bildern/s blieb Lumi am Ufer stehen. Nach der Wegkorrektur kam die gesamte Gruppe an. Der Durchlauf mit Hindernis, Abbruch, Speicherfehler, Teilen und Wegweiser gelang.",
         "pr": 369,
         "checks": [
           {
             "name": "Desktop export validation",
-            "id": 51334658447,
-            "status": "in_progress",
+            "id": 51340228177,
+            "status": "pending",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 51334658179,
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228177"
           },
           {
             "name": "Godot validation",
-            "id": 51334658289,
-            "status": "in_progress",
+            "id": 51340228174,
+            "status": "pending",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228174"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51340228294,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228294"
           },
           {
             "name": "Project dashboard",
-            "id": 51334658096,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096"
+            "id": 51340228254,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228254"
           }
         ],
         "local_tests_passed": 6,
         "spherical_15838": "Echter See und trockenes Ufer. Speichern vor und nach dem Schöpfen, Sichtblocker, Abbruch, Rückweg, Nestvorrat 3 → 2 nach Teilen. Zweite Siedlung ohne Gratiswasser.",
         "growth_restart": "Godot 4.6.3, tests/tribal_age_growth_test.gd mit isolierter Umgebung, danach --restart-check im neuen Prozess. 4–6 Bewohner, 62 Lieferungen, 6 Betten, Wasser und Nahrung je 24. Beide erfolgreich.",
-        "graphics_observation": "GL, 96 Frames und 16 DE/EN-Ansichten des ersten Stands ausgewertet. Frames 40 und 76 zeigen die offenen Punkte."
+        "graphics_observation": "GL, 96 Frames und 16 DE/EN-Ansichten des ersten Stands ausgewertet. Frames 40 und 76 zeigen die offenen Punkte.",
+        "first_reviewed_head": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
+        "previous_image_findings_addressed": true,
+        "review_resolution": "PRRT_kwDOS4-9cs7IGriH, erster abgelegter Auftrag nur beim Spieler, WATER_SOLO genau 1 auch beim ersten Rückbesuch am bekannten Ufer. Keine doppelte Gutschrift.",
+        "measured_bank_spacing": "4,07 m zwischen den Gefährten und 2,12 m Mindestabstand zur Spielfigur am Probenort, mit 12 Bildern/s 3,98 m und 2,09 m.",
+        "local_restart_tree_first": "760f1badd10f5bc68b270658703bb95536e6a448"
       },
       "creature_awakening": {
         "pr": 349,
@@ -11411,8 +11416,8 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "46620f29cfa5427d64b58f4501f027b14f616b47",
-      "merge_test_sha": "3683da58209cc2ba6997f328a0d3a91723110e85",
+      "local_commit": "f44b601b78b549726f1528188b22d1bad2ed1950",
+      "merge_test_sha": "1a9964f82faf8e9d3e37791b920276a90064be40",
       "validation_command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests home_group_water_world_test home_group_localization_test living_companion_test settlement_collection_test tribal_age_growth_contract_test home_group_world_test",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
@@ -12065,34 +12070,34 @@
       "checks": [
         {
           "name": "Desktop export validation",
-          "id": 51334658447,
-          "status": "in_progress",
+          "id": 51340228177,
+          "status": "pending",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447"
-        },
-        {
-          "name": "Environment render validation",
-          "id": 51334658179,
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228177"
         },
         {
           "name": "Godot validation",
-          "id": 51334658289,
-          "status": "in_progress",
+          "id": 51340228174,
+          "status": "pending",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228174"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51340228294,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228294"
         },
         {
           "name": "Project dashboard",
-          "id": 51334658096,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096"
+          "id": 51340228254,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228254"
         }
       ],
-      "observed_at": "2026-12-23T13:00:24.708Z",
+      "observed_at": "2026-12-23T13:10:01.429Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12924,38 +12929,38 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-watering-hole-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T13:00:32.997Z",
-    "updated_at": "2026-12-23T13:00:32.997Z",
+    "last_handoff_at": "2026-12-23T13:10:13.104Z",
+    "updated_at": "2026-12-23T13:10:13.104Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T13:00:32.997Z",
-      "received": 2,
+      "started": "2026-12-23T13:10:13.104Z",
+      "received": 1,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T13:00:32.997Z",
+      "at": "2026-12-23T13:10:13.104Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "EARLY-WATERING-HOLE",
-      "next_step": "Rückmeldung für das Teilen trennen, trockene Plätze am Ufer verteilen und Kamera auf die Gruppe richten. Weitere Erstlauf-Ergebnisse des aktuellen Heads berücksichtigen und korrigierten Stand erneut abnehmen.",
+      "next_step": "Nur den korrigierten Stand auswerten. Grafik in beiden Renderern, Windows-Kaltstart, sämtliche Prüfungen und aktuellen Zulassungsstand prüfen. Bei Freigabe übernehmen, Lauf abgeben und Spielversion mit echtem Ausschnitt liefern.",
       "main": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "branch": "agent/early-watering-hole-20261223",
-      "head_sha": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
+      "head_sha": "bbccea2677a3b770ef1dbc1bc6f5c5b0058d00ce",
       "active_pr": 369,
       "needs_merge": true,
       "stage_status": "waiting_ci",
-      "tree_sha": "760f1badd10f5bc68b270658703bb95536e6a448",
+      "tree_sha": "908fa69bf969ae6051dcb7c78afa3a21a2b1df21",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228177",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228174",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228294",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51340228254"
       ]
     }
   },
-  "updated_at": "2026-12-23T13:00:32.997Z",
+  "updated_at": "2026-12-23T13:10:13.104Z",
   "current_milestone": "Kreaturenphase · Quellpfad · PR #369 in Prüfung"
 }
