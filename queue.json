@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 806,
+  "revision": 807,
   "paused": false,
-  "intake_since_utc": "2026-12-23T10:33:57.464Z",
+  "intake_since_utc": "2026-12-23T10:39:01.719Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,20 +38,24 @@
       "basis_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
       "pr": 367,
-      "checkpoint": "PR #367 am aktuellen Head. Grafik, Dashboard, Desktop und Messroute bestanden. Windows-Job 20:42 und Linux-Job 16:59. Beide nutzten nachgewiesen getrennte Spielstände. Die beiden Nesttests bestanden nach 2:11 und 3:38 ab Prüfstart. Godot-Gesamtprüfung noch laufend.",
+      "checkpoint": "PR #367 bereit zur Übernahme. 38 erfolgreiche GitHub-Prüfschritte, 352 verschiedene Spieltests je einmal bestanden. Vollständige Pflichtprüfung 30:44, vorher 43:33. Keine offenen Review-Threads.",
       "blocker": null,
-      "updated_at": "2026-12-23T10:33:57.464Z",
+      "updated_at": "2026-12-23T10:39:01.719Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M8 · Reisevertrag und Weltraumanschluss",
-      "stage_goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
+      "stage_goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
       ],
       "stages": [
         {
@@ -2215,9 +2219,9 @@
           "completed_at": "2026-12-19T16:30:00.000Z"
         }
       ],
-      "next_step": "PR #367 am aktuellen Head prüfen. Bei Fehlern gezielt reparieren. Bei Erfolg, aktueller Basis und gelösten Reviews übernehmen, Nachweise zur Kreaturenphase sichern.",
-      "stage_test_case": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
-      "stage_testcase": "Neues Spiel A beginnen, Kreatur auf der Kampagnenwelt steuern, vom Boden in den Raumflug wechseln, eine andere generierte Welt besuchen, zur Heimat zurückkehren, speichern, Anwendung neu starten und dieselben Systeme, Planeten, Heimat und Spezies wiederfinden. Neues Spiel B muss einen anderen Universums-Seed erhalten.",
+      "next_step": "Unveränderte Basis, Checks und Head bestätigen, mit erwartetem Head übernehmen und main verifizieren.",
+      "stage_test_case": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
+      "stage_testcase": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5900,16 +5904,17 @@
         }
       },
       "current_milestone": {
-        "id": "FLIGHT-CREATURE-PLAYTEST",
-        "goal": "Tiefflugbild, flüssige Scans, früh sichtbare Tiere und Nester sowie sicherer Start",
-        "status": "done"
+        "id": "DEV-FAST-PLAYTEST",
+        "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
+        "test": "Gezielte Erstprüfungen, vollständige Verteilung auf acht Gruppen, reproduzierbare Spielproben und Übergabe nach höchstens 20 Minuten aktiver Entwicklung.",
+        "status": "ready_for_merge"
       },
       "merge_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "current_official_runs": [
-        51184712380,
-        51184712407,
-        51184712292,
-        51184712293
+        51305419998,
+        51305419940,
+        51305420039,
+        51305419806
       ],
       "ci_failure_history": [
         {
@@ -7578,7 +7583,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-22T23:03:22.700Z",
+      "checks_observed_at": "2026-12-23T10:39:00.921Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8224,8 +8229,8 @@
       },
       "tree_sha": "7aae616fe217572640a0f329c4d236d2f804cfdc",
       "main_sha": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
-      "candidate_tree": "7b5d7d4bdd6e3c78a8281160cf833fd1de77d39e",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/366",
+      "candidate_tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/367",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -11370,8 +11375,8 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "4f29d1eda7c589ba804c22c928265b4e42343505",
-      "merge_test_sha": "56254b103bfb8f0ac63e6fb880b0e85496386380",
+      "local_commit": "cbe66a6cae75c322b68063286ce59a5d9b1d382b",
+      "merge_test_sha": "57966aba83a2482a8a5d9e4fc3154515364f1d6b",
       "validation_command": "python3 tools/validate_godot.py --godot \"$GODOT\" --skip-main --skip-import --tests signals_test atmosphere_test test_flight_test landfall_test galaxy_catalog_test galaxy_visits_test fleet_runtime_test localization_test ui_design_preview_test audio/audio_runtime_test audio/audio_shutdown_test save_slots_test frontend_test --output ../sgfinal",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
@@ -12023,35 +12028,63 @@
       },
       "checks": [
         {
-          "name": "Project dashboard",
-          "id": 51184712380,
+          "name": "Environment render validation",
+          "id": 51305419998,
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712380"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998"
         },
         {
-          "name": "Environment render validation",
-          "id": 51184712407,
+          "name": "Project dashboard",
+          "id": 51305419940,
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712407"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940"
+        },
+        {
+          "name": "Planet diversity V9",
+          "id": 51305419832,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419832"
+        },
+        {
+          "name": "Modular assembly validation",
+          "id": 51305419845,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845"
+        },
+        {
+          "name": "Performance route diagnostics",
+          "id": 51305419947,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947"
+        },
+        {
+          "name": "INT30 feature review",
+          "id": 51305419944,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944"
         },
         {
           "name": "Desktop export validation",
-          "id": 51184712292,
+          "id": 51305420039,
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712292"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039"
         },
         {
           "name": "Godot validation",
-          "id": 51184712293,
+          "id": 51305419806,
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51184712293"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
         }
       ],
-      "observed_at": "2026-12-22T23:04:23.403Z",
+      "observed_at": "2026-12-23T10:39:00.921Z",
       "review_threads": [],
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12453,7 +12486,7 @@
           "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3",
           "local": "cbe66a6cae75c322b68063286ce59a5d9b1d382b"
         },
-        "stage_status": "waiting_ci",
+        "stage_status": "ready_for_merge",
         "local_tools_passed": 132,
         "linux_trial_parallel_seconds": 349.825,
         "pr": 367,
@@ -12584,6 +12617,34 @@
               "passed": true
             }
           ]
+        },
+        "comparison": {
+          "before": {
+            "minutes": "290.47",
+            "desktopMinutes": "57.47",
+            "wall_seconds": 2613,
+            "shards": 8,
+            "range": [
+              787,
+              2499
+            ],
+            "gates": 4,
+            "all": 26,
+            "done": 26
+          },
+          "current": {
+            "minutes": "271.42",
+            "desktopMinutes": "37.68",
+            "wall_seconds": 1844,
+            "shards": 8,
+            "range": [
+              1225,
+              1653
+            ],
+            "gates": 4,
+            "all": 26,
+            "done": 26
+          }
         }
       },
       "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7"
@@ -12640,29 +12701,29 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-dev-fast-playtest-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T10:33:57.464Z",
-    "updated_at": "2026-12-23T10:33:57.464Z",
+    "last_handoff_at": "2026-12-23T10:39:01.719Z",
+    "updated_at": "2026-12-23T10:39:01.719Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T10:33:57.464Z",
+      "started": "2026-12-23T10:39:01.719Z",
       "received": 2,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T10:33:57.464Z",
+      "at": "2026-12-23T10:39:01.719Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "DEV-FAST-PLAYTEST",
-      "next_step": "PR #367 am aktuellen Head prüfen. Bei Fehlern gezielt reparieren. Bei Erfolg, aktueller Basis und gelösten Reviews übernehmen, Nachweise zur Kreaturenphase sichern.",
+      "next_step": "Unveränderte Basis, Checks und Head bestätigen, mit erwartetem Head übernehmen und main verifizieren.",
       "main": "cd198e0a291d23ff8ab7630eb09578b6bf69b100",
       "branch": "agent/dev-fast-playtest-20261223",
       "head_sha": "6612f902529e9e20ab335e4bbd8c8a8e6828887e",
       "active_pr": 367,
       "needs_merge": true,
-      "stage_status": "waiting_ci",
+      "stage_status": "ready_for_merge",
       "checks": {
         "Environment render validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419998",
         "Project dashboard": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419940",
@@ -12670,13 +12731,13 @@
         "Modular assembly validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419845",
         "Performance route diagnostics": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419947",
         "INT30 feature review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419944",
-        "Godot validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806",
-        "Desktop export validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039"
+        "Desktop export validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305420039",
+        "Godot validation": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51305419806"
       },
       "tree": "d8d7bcbc17f0968b2910a2b39eb2fd7c56b326f3"
     }
   },
-  "updated_at": "2026-12-23T10:33:57.464Z",
+  "updated_at": "2026-12-23T10:39:01.719Z",
   "current_milestone": {
     "id": "DEV-FAST-PLAYTEST",
     "goal": "Kürzere, verlässlichere Entwicklungszyklen für die Kreaturenphase und den Kampagnenflug.",
