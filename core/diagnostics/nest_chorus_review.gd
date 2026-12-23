@@ -66,7 +66,9 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 
 func _homecoming(home: Node, capture: bool) -> void:
 	var origin: Vector3 = player.global_position
-	player.global_position = Space.offset(player, origin, Vector3(0,0,12.0))
+	# Stay just outside the nest radius so both renderers keep the objective in
+	# the authored home clearing instead of framing a streamed tree up close.
+	player.global_position = Space.offset(player, origin, Vector3(0,0,7.5))
 	Space.orient(player)
 	await tree.physics_frame
 	await tree.process_frame
