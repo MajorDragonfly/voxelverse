@@ -35,6 +35,10 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 	await tree.process_frame
 	review._expect(ok and service.nest_songs.size() == 1, "Radial friendship did not yield a melody")
 	if ok and service.nest_songs.size() == 1 and home.actors.size() == 2:
+		# The learned toast is intentionally transient. Clear it before switching
+		# locales so the persistent objective is the only captured instruction.
+		player._update_message(5.0)
+		await _homecoming(home, capture)
 		var people: Array = home.actors.values()
 		var middle: Vector3 = (people[0].global_position + people[1].global_position) * 0.5
 		player.global_basis = Cube.frame(player.up_direction, middle-player.global_position)
@@ -62,6 +66,39 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 	if capture:
 		await _window(previous[0],previous[1],previous[2])
 		Input.mouse_mode = previous[5]
+
+func _homecoming(home: Node, capture: bool) -> void:
+	var origin: Vector3 = player.global_position
+	# Stay just outside the nest radius on the open side of the authored
+	# clearing. The opposite edge is occupied by a streamed tree whose close
+	# geometry can cover the right side of the GL frame.
+	player.global_position = Space.offset(player, origin, Vector3(0,0,-7.5))
+	Space.orient(player)
+	player.global_basis = Cube.frame(player.up_direction, home.home_position()-player.global_position)
+	player.camera_pivot.rotation = Vector3(-0.21,0,0)
+	await tree.physics_frame
+	await tree.process_frame
+	controls._refresh_hud()
+	var prompt: Control = controls._hud
+	review._expect(not prompt._view.effect.is_empty(), "Unmastered song did not keep its homecoming objective")
+	if capture:
+		for size in [Vector2i(1920,1080),Vector2i(1280,720)]:
+			for language: String in ["en","de"]:
+				await _window(size,1.5 if size.x == 1920 else 1.0,language)
+				controls._refresh_hud()
+				home.panel._layout()
+				# Locale text and the scaled top docks can each schedule one
+				# deferred minimum-size layout. Capture the settled play view.
+				await tree.process_frame
+				await tree.process_frame
+				var rect := Layout.physical_rect(prompt)
+				var screen := Rect2(Vector2.ZERO, Vector2(size))
+				review._expect(prompt.visible and screen.grow(1.0).encloses(rect), "Homecoming objective missing or outside viewport")
+				await _photo("homecoming-%s-%d" % [language,size.x],size)
+	player.global_position = origin
+	Space.orient(player)
+	await tree.physics_frame
+	await tree.process_frame
 
 func _duet() -> bool:
 	target = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
