@@ -75,6 +75,11 @@ def read_contracts(project):
             errors.append(f"Duplicate scenario test: {name}")
         if (status == "pending") != (not tests):
             errors.append(f"Pending scenarios need no tests; other scenarios need evidence: {name}")
+        if "first_for" in scenario:
+            patterns = scenario["first_for"]
+            if (not tests or not isinstance(patterns, list) or not patterns
+                    or any(not isinstance(p, str) or not p or p.startswith("/") or ".." in p.split("/") for p in patterns)):
+                raise ValueError(f"Invalid early-check paths for {name}")
         errors.extend(f"Unknown scenario test: {name}: {test}" for test in tests if test not in owners)
     if errors:
         raise ValueError("\n".join(errors))

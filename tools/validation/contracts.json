@@ -482,6 +482,97 @@
   ],
   "scenarios": [
     {
+      "id": "creature_arrival",
+      "status": "partial",
+      "tests": [
+        "encounter_archive_test",
+        "living_creatures_world_test",
+        "player_recovery_world_test",
+        "nest_discovery_test"
+      ],
+      "first_for": [
+        "world/surface/*population*",
+        "world/surface/distant_wildlife*",
+        "world/resources/nests/*",
+        "creatures/ai/*",
+        "creatures/player/*recovery*",
+        "main/spherical_campaign*",
+        "tests/fixtures/*population*",
+        "core/diagnostics/living_creatures*",
+        "tools/ci_plan.py",
+        "tools/validation/*",
+        "tools/validation_plan.py"
+      ],
+      "scope": "Ankunft, Archiv, Nachladen und Identität von Nestern, Wiederbelebung und Entdeckung.",
+      "limits": "Sichtbarkeit auf dem Hin- und Rückweg und weitere Welt-Seeds separat vergleichen."
+    },
+    {
+      "id": "creature_camera",
+      "status": "partial",
+      "tests": [
+        "creature_scan_test",
+        "scan_circle_test",
+        "performance_measurement_test"
+      ],
+      "first_for": [
+        "creatures/player/*",
+        "core/discovery/*",
+        "tools/performance*",
+        "tools/profile_performance.py",
+        "tools/review_scanner*"
+      ],
+      "scope": "Zielerfassung, Sichtlinie und Auswertung der Bildzeiten.",
+      "limits": "Der Schwenk mit und ohne Scan und die Ziel-PC-Bildzeiten benötigen die Messroute."
+    },
+    {
+      "id": "creature_social",
+      "status": "partial",
+      "tests": [
+        "r32_11_friendship_test",
+        "living_companion_test",
+        "creature_instincts_test",
+        "creature_walk_test"
+      ],
+      "first_for": [
+        "creatures/behavior/*",
+        "world/home_group/*",
+        "core/progression/*"
+      ],
+      "scope": "Freundschaft, Begleiter, Talente und Streifzug.",
+      "limits": "Das Zusammenspiel von Ruf, Vertrauen und Fähigkeit am Nest im regulären Spielweg beurteilen."
+    },
+    {
+      "id": "campaign_flight",
+      "status": "partial",
+      "tests": [
+        "test_flight_test",
+        "space_campaign_test"
+      ],
+      "first_for": [
+        "space/testflight/*",
+        "tools/review_test_flight*",
+        "tools/review_spherical_campaign.py"
+      ],
+      "scope": "Manueller Flug, Kampagnenreise und Fortsetzung.",
+      "limits": "Bewegte Tiefflugaufnahmen und Grafikprüfung separat auswerten."
+    },
+    {
+      "id": "campaign_restart",
+      "status": "partial",
+      "tests": [
+        "save_slots_test",
+        "save_participants_test",
+        "spherical_campaign_runtime_test"
+      ],
+      "first_for": [
+        "core/persistence/*",
+        "core/campaign/*",
+        "autoload/*"
+      ],
+      "scope": "Speicherstände, Beteiligte und Kampagnenstart im neuen Prozess.",
+      "limits": "Eine Änderung an gemeinsamen Speicherschnittstellen erfordert zusätzlich die komplette Integration."
+    },
+    {
       "id": "same_seed_systems",
       "status": "implemented",
       "tests": [

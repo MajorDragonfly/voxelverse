@@ -86,6 +86,7 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--tests", nargs="*", help="Test basenames; omit to discover all tests")
     selection.add_argument("--contracts", nargs="+", help="Contract IDs from tools/validation/contracts.json")
+    selection.add_argument("--scenarios", nargs="+", help="Focused diagnostic by registered scenario ID, in scenario order")
     selection.add_argument("--changed-since", metavar="REF", help="Plan tests from the checkout versus this exact local Git commit, including staged/unstaged/untracked files")
     parser.add_argument("--plan", action="store_true", help="Print the --changed-since plan as JSON without starting tests or creating output")
     parser.add_argument("--summary", action="store_true", help="With --plan, print a compact summary of the same selection instead of full JSON")
@@ -107,13 +108,23 @@ def main():
             args.change_plan = build_plan(args.project, args.changed_since)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             parser.error(str(error))
-        args.tests = args.change_plan["selected_tests"]
+        args.tests = list(dict.fromkeys(args.change_plan["first_tests"] + args.change_plan["selected_tests"]))
         if args.plan:
             print(summarize_plan(args.change_plan) if args.summary else json.dumps(args.change_plan, ensure_ascii=True, indent=2))
             return 0
         if args.skip_main and args.change_plan["requires_main"] and not args.list_tests:
             parser.error("This change plan requires full main checks; inspect --plan. Use an explicit --contracts selection for a separately scoped diagnosis.")
         args.skip_main = not args.change_plan["requires_main"]
+    if args.scenarios:
+        try:
+            registry, _ = read_contracts(args.project)
+            groups = {s["id"]: s["tests"] for s in registry["scenarios"] if s["tests"]}
+            unknown = sorted(set(args.scenarios) - groups.keys())
+            if unknown:
+                parser.error("Unknown or pending scenarios: " + ", ".join(unknown))
+            args.tests = list(dict.fromkeys(t for name in args.scenarios for t in groups[name]))
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     if args.contracts is not None or args.list_tests:
         try:
             if args.contracts is not None:

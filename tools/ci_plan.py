@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from check_validation_contracts import read_contracts
-from validation_plan import build_plan, git
+from validation_plan import build_plan, first_checks, git
 
 ROOT = Path(__file__).resolve().parents[1]
 TIMING_PROFILE = Path("tools/validation/source_timings.json")
@@ -68,7 +68,7 @@ def read_timings(project):
         raise ValueError("Cannot use source timing profile: " + str(error)) from error
 
 
-def source_shards(tests, timings):
+def source_shards(tests, timings, first=()):
     """Balance eight disjoint shards, retaining every selected check exactly once."""
     if len(tests) != len(set(tests)):
         raise ValueError("Source test selection contains duplicates")
@@ -79,11 +79,15 @@ def source_shards(tests, timings):
         index = min(range(count), key=lambda i: (loads[i], i))
         shards[index]["tests"].append(name)
         loads[index] += timings.get(name, UNKNOWN_TEST_SECONDS)
+    # Stable reorder only within each bucket. Keep membership and totals exact.
+    rank = {name: index for index, name in enumerate(dict.fromkeys(first))}
+    for shard in shards:
+        shard["tests"].sort(key=lambda test: rank.get(test, len(rank)))
     return shards, [round(value, 3) for value in loads]
 
 
 def plan(project, event_name, event):
-    _, owners = read_contracts(project)
+    registry, owners = read_contracts(project)
     timings = read_timings(project)
     selection = None
     draft = False
@@ -105,12 +109,13 @@ def plan(project, event_name, event):
     # Even draft changes to shared/unknown infrastructure retain the selector's
     # full source/runtime checks. Graphics/exports wait for ready_for_review.
     runtime = full or bool(selection and selection["requires_main"])
-    shards, loads = source_shards(tests, timings)
+    first = selection["first_tests"] if selection is not None else first_checks(registry)
+    shards, loads = source_shards(tests, timings, first)
     return {"schema": 1, "mode": mode, "tests_executed": False,
             "head": git(project, "rev-parse", "HEAD").decode().strip(),
             "source": bool(tests), "runtime": runtime, "acceptance": full,
             "matrix": {"include": shards or [{"shard": 0, "tests": []}]},
-            "scheduling": {"algorithm": "largest_estimated_duration_first", "shards": len(shards),
+            "scheduling": {"first_tests": first, "algorithm": "largest_estimated_duration_first", "shards": len(shards),
                            "timing_profile": str(TIMING_PROFILE), "estimated_shard_seconds": loads,
                            "measured_tests": sum(test in timings for test in tests),
                            "unknown_test_seconds": UNKNOWN_TEST_SECONDS},
