@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 820,
+  "revision": 821,
   "paused": false,
-  "intake_since_utc": "2026-12-23T12:37:29.555Z",
+  "intake_since_utc": "2026-12-23T12:41:08.664Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/early-watering-hole-20261223",
       "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "head_sha": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
-      "pr": null,
-      "checkpoint": "Quellpfad mit Uferausweichweg, getrennten Vorräten und Lagerherkunft. In der Probe mit 12 Bildern/s blieb Lumi am Ufer stehen. Nach der Wegkorrektur kam die gesamte Gruppe an. Der Durchlauf mit Hindernis, Abbruch, Speicherfehler, Teilen und Wegweiser gelang.",
+      "pr": 369,
+      "checkpoint": "Quellpfad #369. Alle sechs gezielten Prüfungen auf sauberem identischen Tree bestanden. Lager bis sechs Bewohner und Kaltstart mit Original-IDs, Häusern und Vorräten bestanden.",
       "blocker": null,
-      "updated_at": "2026-12-23T12:37:29.555Z",
+      "updated_at": "2026-12-23T12:41:08.664Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -48,11 +48,10 @@
       "milestone": "Kreaturenphase · Nestchor integriert · Spieltiefe und erstes Lager",
       "stage_goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179"
       ],
       "stages": [
         {
@@ -2261,7 +2260,7 @@
           ]
         }
       ],
-      "next_step": "Fokussierte Prüfungen in Godot 4.6.3, Wachstum bis zu sechs Bewohnern und Neustart. Danach PR, vollständige Abnahme, beide Renderer, Windows-Paket.",
+      "next_step": "Exporte und Bildvergleich am echten Ufer in DE/EN prüfen. Alle Prüfläufe des aktuellen Heads, Review und Übernahme kontrollieren. Danach Win64 und echten Spielausschnitt liefern.",
       "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
@@ -10312,12 +10311,46 @@
         "received_at": "2026-12-23T12:18:53.569Z",
         "basis": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
         "branch": "agent/early-watering-hole-20261223",
-        "stage_status": "in_progress",
+        "stage_status": "waiting_ci",
         "candidate": {
           "head": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
           "tree": "760f1badd10f5bc68b270658703bb95536e6a448"
         },
-        "checkpoint": "Quellpfad mit Uferausweichweg, getrennten Vorräten und Lagerherkunft. In der Probe mit 12 Bildern/s blieb Lumi am Ufer stehen. Nach der Wegkorrektur kam die gesamte Gruppe an. Der Durchlauf mit Hindernis, Abbruch, Speicherfehler, Teilen und Wegweiser gelang."
+        "checkpoint": "Quellpfad mit Uferausweichweg, getrennten Vorräten und Lagerherkunft. In der Probe mit 12 Bildern/s blieb Lumi am Ufer stehen. Nach der Wegkorrektur kam die gesamte Gruppe an. Der Durchlauf mit Hindernis, Abbruch, Speicherfehler, Teilen und Wegweiser gelang.",
+        "pr": 369,
+        "checks": [
+          {
+            "name": "Godot validation",
+            "id": 51334658289,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289"
+          },
+          {
+            "name": "Project dashboard",
+            "id": 51334658096,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 51334658447,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51334658179,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179"
+          }
+        ],
+        "local_tests_passed": 6,
+        "spherical_15838": "Echter See und trockenes Ufer. Speichern vor und nach dem Schöpfen, Sichtblocker, Abbruch, Rückweg, Nestvorrat 3 → 2 nach Teilen. Zweite Siedlung ohne Gratiswasser.",
+        "growth_restart": "Godot 4.6.3, tests/tribal_age_growth_test.gd mit isolierter Umgebung, danach --restart-check im neuen Prozess. 4–6 Bewohner, 62 Lieferungen, 6 Betten, Wasser und Nahrung je 24. Beide erfolgreich."
       },
       "creature_awakening": {
         "pr": 349,
@@ -11377,9 +11410,9 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "2efbe457d3002e0dca1f798a22e0e72100f3213b",
-      "merge_test_sha": "79116d681ed558d63d4576fb56c36516c9ebcf99",
-      "validation_command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests nest_chorus_test home_group_localization_test wildlife_social_play_test creature_instincts_test wildlife_ai_test creature_walk_test living_companion_test r32_11_friendship_test",
+      "local_commit": "46620f29cfa5427d64b58f4501f027b14f616b47",
+      "merge_test_sha": "3683da58209cc2ba6997f328a0d3a91723110e85",
+      "validation_command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests home_group_water_world_test home_group_localization_test living_companion_test settlement_collection_test tribal_age_growth_contract_test home_group_world_test",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
         "stage": "SPACE-TESTFLIGHT",
@@ -12031,160 +12064,34 @@
       "checks": [
         {
           "name": "Godot validation",
-          "id": 51322690698,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698"
-        },
-        {
-          "name": "Environment render validation",
-          "id": 51322690666,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666"
-        },
-        {
-          "name": "Desktop export validation",
-          "id": 51322690609,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609"
-        },
-        {
-          "name": "Creature seat fit",
-          "id": 51322690650,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690650"
-        },
-        {
-          "name": "Creature body fit",
-          "id": 51322690737,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690737"
-        },
-        {
-          "name": "Creature studio validation",
-          "id": 51322690713,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690713"
-        },
-        {
-          "name": "Planet diversity V9",
-          "id": 51322690749,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690749"
-        },
-        {
-          "name": "Domestication D2",
-          "id": 51322690640,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690640"
-        },
-        {
-          "name": "Tribal building preview",
-          "id": 51322690527,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690527"
-        },
-        {
-          "name": "Modular assembly validation",
-          "id": 51322690607,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690607"
-        },
-        {
-          "name": "Region backup validation",
-          "id": 51322690631,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690631"
+          "id": 51334658289,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289"
         },
         {
           "name": "Project dashboard",
-          "id": 51322690747,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747"
+          "id": 51334658096,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096"
         },
         {
-          "name": "Creature body contract",
-          "id": 51322690614,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690614"
+          "name": "Desktop export validation",
+          "id": 51334658447,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447"
         },
         {
-          "name": "Building editor review",
-          "id": 51322690618,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690618"
-        },
-        {
-          "name": "Domestic fauna D1",
-          "id": 51322690611,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690611"
-        },
-        {
-          "name": "Discovery journal validation",
-          "id": 51322690683,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690683"
-        },
-        {
-          "name": "Tribal tutorial",
-          "id": 51322690600,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690600"
-        },
-        {
-          "name": "Tribal camera",
-          "id": 51322690705,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690705"
-        },
-        {
-          "name": "Tribal stockpile visuals",
-          "id": 51322690649,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690649"
-        },
-        {
-          "name": "Player progression UI",
-          "id": 51322690740,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690740"
-        },
-        {
-          "name": "INT30 feature review",
-          "id": 51322690606,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690606"
-        },
-        {
-          "name": "Voxelverse frontend review",
-          "id": 51322690515,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
+          "name": "Environment render validation",
+          "id": 51334658179,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179"
         }
       ],
-      "observed_at": "2026-12-23T12:14:00.018Z",
+      "observed_at": "2026-12-23T12:41:07.788Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -13013,35 +12920,41 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-20261223-watering-hole-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T12:37:29.555Z",
-    "updated_at": "2026-12-23T12:37:29.555Z",
+    "last_handoff_at": "2026-12-23T12:41:08.664Z",
+    "updated_at": "2026-12-23T12:41:08.664Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T12:37:29.555Z",
+      "started": "2026-12-23T12:41:08.664Z",
       "received": 1,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T12:37:29.555Z",
+      "at": "2026-12-23T12:41:08.664Z",
       "task_id": "USER-0007",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "stage": "EARLY-WATERING-HOLE",
-      "next_step": "Fokussierte Prüfungen in Godot 4.6.3, Wachstum bis zu sechs Bewohnern und Neustart. Danach PR, vollständige Abnahme, beide Renderer, Windows-Paket.",
+      "next_step": "Exporte und Bildvergleich am echten Ufer in DE/EN prüfen. Alle Prüfläufe des aktuellen Heads, Review und Übernahme kontrollieren. Danach Win64 und echten Spielausschnitt liefern.",
       "main": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "branch": "agent/early-watering-hole-20261223",
       "head_sha": "b63542a635d8fc4b315d38ba01eb8148cfac4e0b",
-      "active_pr": null,
-      "needs_merge": false,
+      "active_pr": 369,
+      "needs_merge": true,
+      "stage_status": "waiting_ci",
       "tree_sha": "760f1badd10f5bc68b270658703bb95536e6a448",
-      "stage_status": "in_progress"
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658289",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658096",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658447",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51334658179"
+      ]
     }
   },
-  "updated_at": "2026-12-23T12:37:29.555Z",
-  "current_milestone": "Kreaturenphase · gemeinsame Wasserstelle und frühes Lager"
+  "updated_at": "2026-12-23T12:41:08.664Z",
+  "current_milestone": "Kreaturenphase · Quellpfad · PR #369 in Prüfung"
 }
