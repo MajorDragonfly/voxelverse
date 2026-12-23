@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 843,
+  "revision": 844,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
       "head_sha": "4911e9d1f13cd63dea234f374c862381e52a850e",
       "pr": 371,
-      "checkpoint": "PR #371 läuft am exakten Head 4911e9d. Project dashboard 51390293372 ist grün; Godot 51390293416, Environment 51390293466 und Desktop 51390293368 laufen. Lokale Direktprüfungen bleiben grün; keine unveränderte Vollprüfung dupliziert.",
+      "checkpoint": "PR #371: Environment-Gate 51390293466 ist grün. Die Wasseransichten beider Renderer wurden in DE/EN bei 1280×720 und 1920×1080 einzeln geprüft: Uferabstand, drei Portionen am Ufer, drei im Nestdialog und zwei nach dem Teilen sind sichtbar; Fokus, Werte und Hauptaktionen bleiben vollständig im Voxelverse-Rahmen. Godot und Desktop/Win64 laufen weiter.",
       "blocker": null,
-      "updated_at": "2026-12-23T17:09:12.492Z",
+      "updated_at": "2026-12-23T17:23:46.593Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13229,7 +13229,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Laufende vier Gates übernehmen. Nach Abschluss beide Wasser-Bildmatrizen und Win64-Artefakt prüfen; bei grünem exaktem Head PR #371 integrieren, main prüfen und PR #370 auf den neuen Stand nachführen.",
+      "next": "Godot 51390293416 und Desktop 51390293368 terminal übernehmen. Bei vier grünen Gates Review-Threads und exakten Head prüfen, PR #371 integrieren und main verifizieren; danach PR #370 auf den neuen main-Stand nachführen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13314,7 +13314,7 @@
         "received_at": "2026-12-23T16:56:33.447Z",
         "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · Fortsetzung der Kreaturenphase am 23.12.2026\n\nLars beauftragt mit „Weiter machen“ die Fortsetzung nach Quellpfad #369. Zuerst den offenen Stand #370 zur Heimkehr mit dem ersten Nestlied übernehmen, sobald die gemeinsame Bearbeitung frei ist. Im Anschluss Begegnungen, Freundschaften und gemeinsame Streifzüge mit Koru und Lumi im regulären Spiel weiter vertiefen. Vorhandenes Verhalten und Heimkehr prüfen, bevor eine Lücke ausgewählt wird. Geschützte Zweige bleiben unberührt.\n\nPrüfbefund bei der Übergabe auf `65a185d887db746c5001ed591f4ecd228a7cfe66` im [Kugelwelt-Test](https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257490/job/158755979212). Beim ersten Warten sank der Abstand der Gefährten auf 0,96 m. Die zweite Warteprobe meldete bereits zwei Portionen im Nest, bei der Ankunft waren erst zwei von drei verbucht. Ursache eingrenzen und Spielverhalten sowie Prüfung stabilisieren. Nach dem Laden sollen drei Portionen am Ufer erhalten bleiben und erst am Nest gutgeschrieben werden. Nach dem Teilen müssen zwei übrig bleiben. Heimkehrhinweis bis zum ersten Auftritt, Begegnungen, Speichern und Neustart prüfen, anschließend alle Pflichtprüfungen, beide Grafikvarianten und die spielbare Windows-Version abgleichen.",
         "acceptance": "Nach dem Laden drei Portionen am Ufer erhalten; erst am Nest gutschreiben; nach dem Teilen zwei Portionen übrig. Heimkehrhinweis bis zum ersten Auftritt, Begegnungen, Speichern/Neustart, vier Pflichtgates, beide Renderer und Win64 abgleichen.",
-        "status": "waiting_ci",
+        "status": "environment_and_visuals_green_waiting_godot_desktop",
         "observed_head": "65a185d887db746c5001ed591f4ecd228a7cfe66",
         "evidence": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257490/job/158755979212",
         "candidate": {
@@ -13361,13 +13361,41 @@
           },
           "environment": {
             "run": 51390293466,
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           "desktop": {
             "run": 51390293368,
             "status": "in_progress",
             "conclusion": null
+          }
+        },
+        "visual_validation": {
+          "status": "approved_both_renderers",
+          "views": [
+            "bank",
+            "leaves",
+            "nest",
+            "route"
+          ],
+          "locales": [
+            "de",
+            "en"
+          ],
+          "resolutions": [
+            "1280x720",
+            "1920x1080"
+          ],
+          "observation": "Companions separated at shore; water x3 at shore and 3/3 in nest dialog; after-share route shows nest reserve 2. Focus, values, controls and primary actions are in bounds in central Voxelverse styling.",
+          "artifacts": {
+            "gl": {
+              "id": 17687088275,
+              "digest": "sha256:452dc6992a4ab86a98265390c6dfe63ea74d9ab98f44246abeac45d8f184cb8f"
+            },
+            "forward_plus": {
+              "id": 17687218428,
+              "digest": "sha256:09f87ac1b2b3379ed7cf8025a2316c543d3c2829561cbee2433208e5ef4a5435"
+            }
           }
         }
       }
@@ -13459,6 +13487,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T17:09:12.492Z",
+  "updated_at": "2026-12-23T17:23:46.593Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
