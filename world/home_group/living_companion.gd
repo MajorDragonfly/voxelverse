@@ -84,7 +84,12 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 	var spring: Dictionary = controller.group_state().get("spring", {})
 	if member.order == "follow" and not spring.is_empty() and member.get("water_trip", {}).is_empty():
 		var bank := Space.resolve(self, spring.bank)
-		_by_water = global_position.distance_to(bank) <= 3.25 and controller.player.global_position.distance_to(bank) <= 1.0
+		var finished_at_shore: bool = bool(member.get("water_load", false)) or State.hydration(member) > State.DRINK_THRESHOLD
+		# Separate companion places can lie on opposite sides of the player's
+		# remembered sample. Preserve those saved places while the player still
+		# waits there; a loaded return journey has already left this radius.
+		_by_water = finished_at_shore and global_position.distance_to(bank) <= Shore.REACH * 2.0 + 0.5 \
+			and controller.player.global_position.distance_to(bank) <= 1.0
 	social_memory.restore(member, member_id)
 	_animator = get_node("AdaptiveLocomotionAnimator")
 	_preview = _visual.get_node("BlueprintCreatureVisual")
@@ -342,7 +347,11 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		# If local avoidance obstructs the final approach, use only a position
 		# that independently passes the dry-floor, reach and visibility tests.
 		var at_bank := global_position.distance_to(_water_source.bank) < 0.95
-		if (at_bank or _seek_seconds > 3.0) and Shore.can_drink(self, provider, _water_source):
+		# The bounded fallback helps around a small local obstacle, but must not
+		# let both companions finish at the player's feet or at the same point.
+		# Their authored shore targets remain the preferred, unconditional path.
+		var fallback_clear := _seek_seconds > 3.0 and _fallback_shore_clear()
+		if (at_bank or fallback_clear) and Shore.can_drink(self, provider, _water_source):
 			var action := "fill" if water.get("fetch", false) and State.hydration(member) >= State.DRINK_THRESHOLD else "drink"
 			if _animator.meal_action().is_empty():
 				if _water_sip > 0.0:
@@ -416,6 +425,16 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 func _choice(target: Vector3, move: bool, activity: String, stop: float = 1.1) -> Dictionary:
 	return {"target": target, "move": move, "idle": activity, "moving": activity, "stop_distance": stop,
 		"speed": 1.5 if activity.begins_with("play_") else move_speed}
+
+func _fallback_shore_clear() -> bool:
+	if global_position.distance_to(controller.player.global_position) <= 1.15:
+		return false
+	for other: Node in controller.actors.values():
+		if other == self or not is_instance_valid(other) or other.is_queued_for_deletion():
+			continue
+		if global_position.distance_to(other.global_position) <= 2.15:
+			return false
+	return true
 
 func _sense_party(order: String) -> void:
 	# Reuse the bounded voice registry through its public attachment port.
