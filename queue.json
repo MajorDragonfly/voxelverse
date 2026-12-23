@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 817,
+  "revision": 818,
   "paused": false,
-  "intake_since_utc": "2026-12-23T12:15:25.688Z",
+  "intake_since_utc": "2026-12-23T12:18:53.569Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": "agent/creature-nest-echo-20261223",
-      "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-      "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
-      "pr": 368,
-      "checkpoint": "PR #368 mit Nestchor übernommen. Ein Ruf zeigt Entfernungen und kann ein ruhiges Tier näherholen. Eigene Freundesmelodien dauerhaft gespeichert, aktives Lied 120 s. Auftritt, Fehlversuche, Abbruch, Speicherfehler, Neustart und Bildvergleich geprüft. Windows-ZIP und siebensekündige Vorschau bereit.",
+      "branch": "agent/early-watering-hole-20261223",
+      "basis_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+      "head_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+      "pr": null,
+      "checkpoint": "Auftrag aus #137 nach dem Nestchor aufgenommen, Basis main verifiziert.",
       "blocker": null,
-      "updated_at": "2026-12-23T12:15:25.688Z",
+      "updated_at": "2026-12-23T12:18:53.569Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "Kreaturenphase · Nestchor integriert · Spieltiefe und erstes Lager",
-      "stage_goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
+      "stage_goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
@@ -2261,9 +2261,9 @@
           ]
         }
       ],
-      "next_step": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten.",
-      "stage_test_case": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
-      "stage_testcase": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
+      "next_step": "Vorhandene Ausflüge, Wasserstelle, Rückkehr und frühe Wasserversorgung prüfen. Fehlende Spielhandlungen umsetzen.",
+      "stage_test_case": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+      "stage_testcase": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -5946,25 +5946,10 @@
         }
       },
       "current_milestone": {
-        "id": "CREATURE-NEST-ECHO",
-        "goal": "Kreaturenphase erweitern. Ruf, persönliches Vertrauen und eine gemeinsame Fähigkeit am Nest im regulären Spiel verbinden.",
-        "test": "Rufen aus 12 m, V vor und nach Annäherung, Freundschaft, gemeinsame Aktion am Nest, Wiedererkennen und Fortsetzung im neuen Prozess, Grafik und Desktop-Exporte.",
-        "status": "done",
-        "branch": "agent/creature-nest-echo-20261223",
-        "basis_sha": "8a5c22c7e21428383c1845ceff6625a6af70f1ff",
-        "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
-        "pr": 368,
-        "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
-        "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-        "integrated_at": "2026-12-23T12:14:02Z",
-        "validation": "Alle vier Pflichtprüfungen und 56/56 Jobs für den integrierten Tree erfolgreich. Acht Gruppen mit 353/353 registrierten Tests, jeder genau einmal. Windows und Linux je 42 Prüfungen inklusive isoliertem Neustart sowie Nestchor im Paket. Bilder DE/EN 1280 × 720 und 1920 × 1080 plus je 70 Bilder in Forward+ und Kompatibilität.",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
-        ]
+        "id": "EARLY-WATERING-HOLE",
+        "goal": "Kreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.",
+        "test": "In der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.",
+        "status": "in_progress"
       },
       "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "current_official_runs": [
@@ -10322,53 +10307,12 @@
       "creature_basis": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
       "creature_branch": "feature/creature-awakening-20261216",
       "watering_hole": {
-        "pr": 348,
-        "url": "https://github.com/MajorDragonfly/voxelverse/pull/348",
-        "branch": "feature/early-watering-hole-20261216",
-        "head_sha": "e2e79297410bbd2b1eaae4b24d9c6de4de0f7db6",
-        "tree_sha": "8b35f8a6fa937e09bfb1b434865b9324e7194052",
-        "base": "d6b4aae6dbfc6f6efc9c342ab2f778db0f59f6eb",
-        "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654384",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654509",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654411",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/49869654498"
-        ],
-        "checkpoint": "Zwei Ufer-/Rebase-Kommentare korrigiert und gelöst, Kompilierung repariert. Auf e2e7929 Anfangshydration auf 100 zurückgesetzt. Tatsächlicher Durst wird weiter übernommen. Lokal erfolgreich inklusive home_group, home_group_water_world, tribal_age_growth_contract, tribal_economy_current_schema, epoch_research und r32_19_resident_ui mit Kaltstart. epoch_supply_world inkl. beider Neustarts und Metallrücktransport bestanden (74, 115 und 101 Prüfungen). CI neu angelaufen.",
-        "ci_snapshot": {
-          "at": "2026-12-16T19:36:40.266Z",
-          "head": "e2e79297410bbd2b1eaae4b24d9c6de4de0f7db6",
-          "gates": [
-            [
-              "Project dashboard",
-              49869654498,
-              "completed",
-              "success"
-            ],
-            [
-              "Godot validation",
-              49869654509,
-              "completed",
-              "success"
-            ],
-            [
-              "Environment render validation",
-              49869654384,
-              "completed",
-              "success"
-            ],
-            [
-              "Desktop export validation",
-              49869654411,
-              "completed",
-              "success"
-            ]
-          ]
-        },
-        "merged": true,
-        "merge_sha": "7535460877c3ba5ed2c46386df0ba461f5adef34",
-        "status": "merged",
-        "acceptance_note": "4 grüne Pflichtprüfungen und gelöste Reviewhinweise, DE/EN 720p & 1080p, wirkliche Ankunft und Trinken auf der Kugelwelt, UID für das Prüfskript in #349"
+        "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · EARLY-WATERING-HOLE · 23.12.2026\nLars beauftragt mit „und weiter“ die Fortsetzung der Kreaturenphase nach #368. Das vorgemerkte Thema ist die gemeinsame Wasserstelle. Vorhandene Funktionen zuerst prüfen und den nächsten tatsächlich fehlenden Spielabschnitt vertiefen.\n\nKreaturenphase und erstes Lager weiter vertiefen. Gemeinsame Ausflüge zur Wasserstelle mit Koru und Lumi ausarbeiten. Freiwilliges Trinken am sicheren Ufer, erkennbare Reaktionen der Gefährten und die Rückkehr zum Nest an die erste Wasserversorgung im Stamm anschließen. Späte Wirtschaft und freier Gebäudeeditor bleiben zurückgestellt.\n\nIn der Kugelwelt Begleiter mitnehmen, eine erreichbare Wasserstelle finden und trinken. Warten, Abbruch, Hindernisse, volle Sättigung und Speichern mitten im Ausflug prüfen. Nach dem Wechsel in den Stamm die Versorgung bis zum vierten Bewohner und nach einem Neustart testen. Durst und Lagervorräte getrennt halten.\n\nGrundlage f7806c433691a21cbc2041eb2fa92f8b6ba1904d, eigener Zweig agent/early-watering-hole-20261223. Die Umsetzung betrifft Heimatgruppe, Wasserinteraktion, Rückmeldungen, vorhandene Versorgung im frühen Stamm und zugehörige Proben. Echte Spielszenen, Bestandsdaten, Desktop-Exporte und die vollständigen Prüfungen einbeziehen. Geschützte Arbeiten bleiben unberührt.",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7992267874",
+        "received_at": "2026-12-23T12:18:53.569Z",
+        "basis": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
+        "branch": "agent/early-watering-hole-20261223",
+        "stage_status": "in_progress"
       },
       "creature_awakening": {
         "pr": 349,
@@ -11594,7 +11538,7 @@
         "review_threads": 0,
         "merge_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01"
       },
-      "stage": "CREATURE-NEST-ECHO",
+      "stage": "EARLY-WATERING-HOLE",
       "landfall": {
         "stage": "SPACE-LANDFALL",
         "status": "done",
@@ -12809,7 +12753,7 @@
         "gameplay_fun_verified": false,
         "graphical_walk_verified": false
       },
-      "owner": null,
+      "owner": "voxelverse-20261223-watering-hole-5158be1e5ad7",
       "nest_echo": {
         "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · CREATURE-NEST-ECHO · 23.12.2026\nLars beauftragt direkt das nächste große Paket für die Kreaturenphase. Anschluss an #367. Einen zusammenhängenden spielbaren Weg vom Anlocken über Vertrauen bis zum Einsatz einer Fähigkeit am Nest ausarbeiten. Frühere Lücke bei C aus 12 m mit anschließendem V und aus der Nähe prüfen. Bestehende individuelle Beziehungen, gesicherte Fortschritte und die Wahl, in der Kreaturenphase zu bleiben, erhalten.\nGetrennter Arbeitszweig ab 8a5c22c7e21428383c1845ceff6625a6af70f1ff. Betroffene Bereiche sind Kreaturenverhalten, Rückmeldungen, Nestinteraktion, Übersetzungen und zugehörige Proben. Abnahme über die echte Spielfolge, Speichern, Neustart, Darstellung, vollständige Pflichtprüfungen, überprüfte Übernahme und Windows-Paket. Andere Aufgaben und geschützte Stände unverändert lassen.",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7989654645",
@@ -13066,43 +13010,31 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
-    "last_handoff_at": "2026-12-23T12:15:25.688Z",
-    "updated_at": "2026-12-23T12:15:25.688Z",
+    "owner": "voxelverse-20261223-watering-hole-5158be1e5ad7",
+    "last_handoff_at": "2026-12-23T12:18:53.569Z",
+    "updated_at": "2026-12-23T12:18:53.569Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T12:15:25.688Z",
-      "received": 0,
-      "eligible": 0,
-      "applied": 0
+      "started": "2026-12-23T12:18:53.569Z",
+      "received": 2,
+      "eligible": 1,
+      "applied": 1
     },
     "handoff": {
-      "at": "2026-12-23T12:15:25.688Z",
+      "at": "2026-12-23T12:18:53.569Z",
       "task_id": "USER-0007",
       "status": "in_progress",
-      "stage": "CREATURE-NEST-ECHO",
-      "next_step": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten.",
+      "stage": "EARLY-WATERING-HOLE",
+      "next_step": "Vorhandene Ausflüge, Wasserstelle, Rückkehr und frühe Wasserversorgung prüfen. Fehlende Spielhandlungen umsetzen.",
       "main": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "branch": "agent/creature-nest-echo-20261223",
-      "head_sha": "4e924944447f66778411f2794c0401d6573379f2",
+      "branch": "agent/early-watering-hole-20261223",
+      "head_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
       "active_pr": null,
-      "needs_merge": false,
-      "merged_pr": 368,
-      "merge_sha": "f7806c433691a21cbc2041eb2fa92f8b6ba1904d",
-      "tree_sha": "c110c92af22ddb729b9ca8bd296087f9db47b74c",
-      "stage_status": "done",
-      "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690698",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690666",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690609",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690747",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51322690515"
-      ],
-      "delivery": "Win64 und MP4 an Lars übergeben"
+      "needs_merge": false
     }
   },
-  "updated_at": "2026-12-23T12:15:25.688Z",
-  "current_milestone": "Kreaturenphase · Nestchor in main · PR #368 abgeschlossen"
+  "updated_at": "2026-12-23T12:18:53.569Z",
+  "current_milestone": "Kreaturenphase · gemeinsame Wasserstelle und frühes Lager"
 }
