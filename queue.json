@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 816,
+  "revision": 817,
   "paused": false,
-  "intake_since_utc": "2026-12-23T12:15:08.278Z",
+  "intake_since_utc": "2026-12-23T12:15:25.688Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 368,
       "checkpoint": "PR #368 mit Nestchor übernommen. Ein Ruf zeigt Entfernungen und kann ein ruhiges Tier näherholen. Eigene Freundesmelodien dauerhaft gespeichert, aktives Lied 120 s. Auftritt, Fehlversuche, Abbruch, Speicherfehler, Neustart und Bildvergleich geprüft. Windows-ZIP und siebensekündige Vorschau bereit.",
       "blocker": null,
-      "updated_at": "2026-12-23T12:15:08.278Z",
+      "updated_at": "2026-12-23T12:15:25.688Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -12809,7 +12809,7 @@
         "gameplay_fun_verified": false,
         "graphical_walk_verified": false
       },
-      "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
+      "owner": null,
       "nest_echo": {
         "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · CREATURE-NEST-ECHO · 23.12.2026\nLars beauftragt direkt das nächste große Paket für die Kreaturenphase. Anschluss an #367. Einen zusammenhängenden spielbaren Weg vom Anlocken über Vertrauen bis zum Einsatz einer Fähigkeit am Nest ausarbeiten. Frühere Lücke bei C aus 12 m mit anschließendem V und aus der Nähe prüfen. Bestehende individuelle Beziehungen, gesicherte Fortschritte und die Wahl, in der Kreaturenphase zu bleiben, erhalten.\nGetrennter Arbeitszweig ab 8a5c22c7e21428383c1845ceff6625a6af70f1ff. Betroffene Bereiche sind Kreaturenverhalten, Rückmeldungen, Nestinteraktion, Übersetzungen und zugehörige Proben. Abnahme über die echte Spielfolge, Speichern, Neustart, Darstellung, vollständige Pflichtprüfungen, überprüfte Übernahme und Windows-Paket. Andere Aufgaben und geschützte Stände unverändert lassen.",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7989654645",
@@ -13066,20 +13066,20 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": "voxelverse-20261223-nest-echo-5158be1e5ad7",
-    "last_handoff_at": "2026-12-23T12:15:08.278Z",
-    "updated_at": "2026-12-23T12:15:08.278Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-23T12:15:25.688Z",
+    "updated_at": "2026-12-23T12:15:25.688Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-23T12:15:08.278Z",
-      "received": 2,
+      "started": "2026-12-23T12:15:25.688Z",
+      "received": 0,
       "eligible": 0,
       "applied": 0
     },
     "handoff": {
-      "at": "2026-12-23T12:15:08.278Z",
+      "at": "2026-12-23T12:15:25.688Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "CREATURE-NEST-ECHO",
@@ -13103,6 +13103,6 @@
       "delivery": "Win64 und MP4 an Lars übergeben"
     }
   },
-  "updated_at": "2026-12-23T12:15:08.278Z",
+  "updated_at": "2026-12-23T12:15:25.688Z",
   "current_milestone": "Kreaturenphase · Nestchor in main · PR #368 abgeschlossen"
 }
