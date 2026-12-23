@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 848,
+  "revision": 849,
   "paused": false,
   "intake_since_utc": "2026-12-23T16:54:00.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/creature-scan-sweep-20261223",
       "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
       "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
-      "pr": null,
-      "checkpoint": "Scan-Schwenk-Kandidat ist auf main 4754325 nachgeführt und als Head c0d748a/Tree 5fb85f5 veröffentlicht. Godot 4.6.3: encounter_archive_test, living_creatures_world_test mit Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Identische Seed-15838-Route wird jetzt wiederholt; grafische Sichtprüfung und Ziel-PC bleiben offen.",
+      "pr": 372,
+      "checkpoint": "PR #372 ist am exakten Scan-Kandidaten c0d748a/Tree 5fb85f5 geöffnet. Sechs direkte Godot-Prüfungen sind grün. Identische Seed-15838-Route bestanden: Scan-Schwenk Zyklus 0 max 25,924 ms, Zyklus 1 max 27,565 ms, jeweils 0 Frames >50 ms. Ein normaler Schwenk hatte 68,443 ms; keine allgemeine Ziel-PC-Abnahme. Vier offizielle Gates und echte Renderer-Sichtprüfung laufen.",
       "blocker": null,
-      "updated_at": "2026-12-23T18:34:00.596Z",
+      "updated_at": "2026-12-23T18:36:29.486Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -67,7 +67,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397812629",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397813027",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51397812686",
-        "https://github.com/MajorDragonfly/voxelverse/commit/4754325b11ac4ae98c6eb70020ba5df32832f469"
+        "https://github.com/MajorDragonfly/voxelverse/commit/4754325b11ac4ae98c6eb70020ba5df32832f469",
+        "https://github.com/MajorDragonfly/voxelverse/pull/372",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465878",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465736",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465747",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51408465920"
       ],
       "stages": [
         {
@@ -13235,7 +13240,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Identische Headless-Seed-15838-Route mit zwei Zyklen, vier Sekunden Weg, Scan-Schwenk und Vergleich gegen /tmp/scan-baseline-short abschließen. Ergebnis sichern; bei weiter <50 ms grafische DE/EN-Sichtprüfung vorbereiten und erst danach PR öffnen.",
+      "next": "Laufende Gates 51408465878, 51408465736, 51408465747 und 51408465920 übernehmen. Scan-/Nest-Sicht in Compatibility und Forward+ bei DE/EN 1280×720 und 1920×1080 prüfen; bei vier grünen Gates, aktuellem Review und exaktem Head integrieren.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13243,11 +13248,11 @@
         "basis_sha": "4754325b11ac4ae98c6eb70020ba5df32832f469",
         "head_sha": "c0d748a9b8018022a61a6462f44d3850cd07b6b2",
         "tree_sha": "5fb85f5d114ce4c98a9424ceea51f011d09b633d",
-        "status": "direct_tests_green_route_running",
+        "status": "waiting_ci",
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
         "validation": "Godot 4.6.3 auf gemeinsamem Tree 5fb85f5: encounter_archive_test, living_creatures_world_test inklusive Kaltstart, scan_circle_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Seed-15838-Route läuft noch.",
         "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
-        "updated_at": "2026-12-23T18:34:00.596Z",
+        "updated_at": "2026-12-23T18:36:29.486Z",
         "evidence": {
           "route_output": "/tmp/scan-candidate-bounds",
           "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
@@ -13258,6 +13263,42 @@
             "creature_scan_test": "a08ac9b6de918e85f865040aeb9143f5f097fbff84ca6ee8eeab2bfba103e4a1",
             "nest_discovery_test": "b5292d108b67ac847aa1e02d9d2199d7b7673a23c4fd6fc0c22cbd10fd7bbcc6",
             "spherical_creature_test": "def2c1c7b95382aee547573ddab880778ea2cedecf7668e8f35126c0cc40022d"
+          }
+        },
+        "pr": 372,
+        "route_validation": {
+          "passed": true,
+          "output": "/tmp/scan-candidate-integrated",
+          "route_summary_sha256": "675c33db204bbf5634e1ae03b21925a3e31c6083c4ef57d150e8c978f59e4fe2",
+          "performance_sha256": "e7a685ad6ea7c0a6cae267e63cde930de0c5a838deee21f9f6b936872e1cf266",
+          "capture_sha256": "5781e4e8b808423a609e323cc20831e3ab536c35f748927f95741ed944d2e303",
+          "scan_max_ms": [
+            25.924,
+            27.565
+          ],
+          "scan_frames_over_50": [
+            0,
+            0
+          ],
+          "normal_turn_max_ms": 68.443,
+          "target_pc_acceptance": false
+        },
+        "gates": {
+          "godot": {
+            "run": 51408465878,
+            "status": "queued"
+          },
+          "environment": {
+            "run": 51408465736,
+            "status": "queued"
+          },
+          "desktop": {
+            "run": 51408465747,
+            "status": "queued"
+          },
+          "dashboard": {
+            "run": 51408465920,
+            "status": "in_progress"
           }
         }
       },
@@ -13536,6 +13577,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T18:34:00.596Z",
+  "updated_at": "2026-12-23T18:36:29.486Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
