@@ -8,7 +8,7 @@ const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
 	"meal": "HOME_EATING", "decline": "HOME_SATED",
-	"seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
+	"fill": "LEAF_FILL", "seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
 	"retreating": "LIVING_RETREAT", "recovering": "LIVING_RECOVERING", "scouting": "LIVING_SCOUTING",
 	"patrolling": "LIVING_PATROLLING", "play_approach": "WILDLIFE_PLAY_APPROACH",
 	"play_greet": "WILDLIFE_PLAY_GREET", "play_play": "WILDLIFE_PLAY_ACTIVE", "play_rest": "WILDLIFE_PLAY_REST"}
@@ -135,7 +135,11 @@ func _physics_process(delta: float) -> void:
 	elif is_instance_valid(_enemy):
 		_face(_enemy, dt)
 	elif not _animator.meal_action().is_empty():
-		_face(controller.player, dt)
+		if _water_source.has("water") and _water_sip > 0.0:
+			var toward: Vector3 = global_basis.inverse() * (_water_source.water - global_position)
+			_visual.rotation.y = lerp_angle(_visual.rotation.y, atan2(-toward.x, -toward.z), minf(dt * 7.0, 1.0))
+		else:
+			_face(controller.player, dt)
 	elif status_code == "scouting" and is_instance_valid(_food_source) and velocity.slide(up_direction).length_squared() < 0.25:
 		_face(_food_source, dt)
 	elif not response.is_empty() and velocity.slide(up_direction).length_squared() < 0.25:
@@ -177,7 +181,21 @@ func respond_to_offer(accepts: bool) -> void:
 		_preview.play_part_action("ear_perk", 0.55)
 		audio_event.emit(&"friend")
 
+func water_delivered() -> void:
+	_preview.play_part_action("ear_perk", 0.7)
+	get_node("ExpressionBehavior").react("friend")
+	audio_event.emit(&"friend")
+
+func take_water() -> void:
+	_stop_play("offer")
+	_cancel_answer()
+	_animator.show_meal("drink", personality, controller.player, "water")
+	water_delivered()
+
 func on_nest_order(order: String) -> void:
+	_water_sip = 0.0
+	_water_trip_key = ""
+	_seek_seconds = 0.0
 	# May run in the paused panel. Motion and voice start on a live tick.
 	_animator.stop_meal()
 	_cancel_answer()
@@ -285,13 +303,13 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_winding = false
 		return _choice(_enemy.global_position, true, "assisting" if _assist_seconds > 0.0 else "defending", 1.3)
 	_winding = false
-	if member.order == "follow" and not response.is_empty() and not is_instance_valid(_food_source) and global_position.distance_to(controller.player.global_position) < 4.2 and controller.player.velocity.slide(up_direction).length_squared() < 0.36:
+	if member.order == "follow" and member.get("water_trip", {}).is_empty() and not response.is_empty() and not is_instance_valid(_food_source) and global_position.distance_to(controller.player.global_position) < 4.2 and controller.player.velocity.slide(up_direction).length_squared() < 0.36:
 		return _choice(global_position, false, "near_player")
 	var water: Dictionary = member.get("water_trip", {})
 	if member.order == "follow" and not water.is_empty():
 		_stop_play("water")
 		_food_source = null
-		var key := JSON.stringify(water)
+		var key := str(hash(water))
 		if key != _water_trip_key:
 			_water_trip_key = key
 			_water_sip = 0.0
@@ -306,7 +324,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 			controller.cancel_water_trip(member_id)
 			return normal
 		if Shore.can_drink(self, provider, _water_source):
-			_seek_seconds = 0.0
+			var action := "fill" if water.get("fetch", false) and State.hydration(member) >= State.DRINK_THRESHOLD else "drink"
 			if _animator.meal_action().is_empty():
 				if _water_sip > 0.0:
 					_water_sip = 0.0
@@ -314,15 +332,19 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 						_preview.play_part_action("ear_perk", 0.55)
 						audio_event.emit(&"friend")
 				else:
-					_animator.show_meal("drink", personality, null, "water")
+					_animator.show_meal(action, personality, null, "water")
 					_water_sip = 1.0
-			return _choice(global_position, false, "drink")
+			return _choice(global_position, false, action)
 		_water_sip = 0.0
 		return _choice(_water_source.bank, true, "seeking_water", 0.45)
 	_water_sip = 0.0
 	_water_trip_key = ""
 	_water_source = {}
 	_seek_seconds = 0.0
+	if member.get("water_load", false):
+		_stop_play("water")
+		_food_source = null
+		return normal
 	var regroup: Vector3 = target if _play_session == null else controller.player.global_position if member.order == "follow" else controller.home_position()
 	if global_position.distance_to(regroup) > (5.0 if _play_session == null else 6.0):
 		_stop_play("regroup")

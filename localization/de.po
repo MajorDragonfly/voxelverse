@@ -12164,3 +12164,57 @@ msgstr "Am Nest mit beiden Gefährten Strg + V drücken. Ein anderer Freund kann
 
 msgid "CHORUS_ALL"
 msgstr "Strg + V am Nest  ·  Mit C das Lied wechseln. Nur das zuletzt gesungene Lied wirkt."
+
+msgid "LEAF_FILL"
+msgstr "Schöpft Wasser"
+
+msgid "LEAF_CARRY"
+msgstr "Trägt Wasser"
+
+msgid "LEAF_TRACK"
+msgstr "Zum Ufer · {m} m"
+
+msgid "LEAF_SHARE"
+msgstr "Wasser teilen"
+
+msgid "LEAF_STOP"
+msgstr "Weg ausblenden"
+
+msgid "LEAF_RESERVE"
+msgstr "Nestwasser {count}/{max}   ·   Unterwegs {load}\nAm trockenen See- oder Flussufer mit Umschalt + G Wasser holen. Was im Nest bleibt, kommt ins erste Lager."
+
+msgid "LEAF_BACK"
+msgstr "Wasser ×{count} · Nest auf {hour} Uhr"
+
+msgid "LEAF_AWAY"
+msgstr "Noch unterwegs mit Wasser · {count}"
+
+msgid "LEAF_WAY"
+msgstr "Ufer · {m} m · {hour} Uhr"
+
+msgid "LEAF_HINT"
+msgstr "Umschalt + G · Wasser holen"
+
+msgid "LEAF_FULL"
+msgstr "Alle drei Blätter im Nest sind gefüllt."
+
+msgid "LEAF_RETURN"
+msgstr "Bringt eure gefüllten Blätter zurück zum Nest."
+
+msgid "LEAF_DRY_BANK"
+msgstr "Geh ans flache, trockene Ufer eines Sees oder Flusses."
+
+msgid "LEAF_PACKED"
+msgstr "Dein Blatt ist voll. Warte auf deine Gefährten und kehrt zum Nest zurück."
+
+msgid "LEAF_STORED"
+msgstr "Wasser im Nest · {count}/{max}   ·   Mit N teilen"
+
+msgid "LEAF_EMPTY"
+msgstr "Im Nest ist kein Wasser mehr."
+
+msgid "LEAF_WAIT"
+msgstr "Nur ein durstiger Gefährte in deiner Nähe nimmt am Nest Wasser an."
+
+msgid "LEAF_SHARED"
+msgstr "{name} trinkt aus deinem Blatt."

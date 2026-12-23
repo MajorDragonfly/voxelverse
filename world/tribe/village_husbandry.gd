@@ -213,7 +213,7 @@ static func validate(data: Dictionary) -> String:
 			stores += float(p[kind])
 		if int(h["withdrawn"][kind]) != int(h["returned"][kind]) + int(h["delivered"][kind]) + cargo or absf(float(h["delivered"][kind]) - float(h["consumed"][kind]) - stores) > 0.0001:
 			return "Tierfutter wurde verloren oder doppelt gebucht."
-		var produced: int = 48 + int(data["grown"]) if kind == "food" else int(data["economy"]["produced"]["water"])
+		var produced: int = 48 + int(data["grown"]) if kind == "food" else int(data["economy"]["produced"]["water"]) + E.starting_stock(data, kind)
 		if float(h["consumed"][kind]) + stores + E.goods(data, kind) + E.remaining(data, kind) > produced + E.Freight.net(data, kind) + 0.0001:
 			return "Tierfutter wurde zusätzlich ins Lager gebucht."
 	var handed: Dictionary = {"milk": 0, "eggs": 0}

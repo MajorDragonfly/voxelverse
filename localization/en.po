@@ -12164,3 +12164,57 @@ msgstr "Press Ctrl + V at the nest with both companions. Make another friend to 
 
 msgid "CHORUS_ALL"
 msgstr "Ctrl + V at the nest  ·  Use C to switch songs. Only the last song you perform stays active."
+
+msgid "LEAF_FILL"
+msgstr "Scooping water"
+
+msgid "LEAF_CARRY"
+msgstr "Carrying water"
+
+msgid "LEAF_TRACK"
+msgstr "Track shore · {m} m"
+
+msgid "LEAF_SHARE"
+msgstr "Share water"
+
+msgid "LEAF_STOP"
+msgstr "Hide direction"
+
+msgid "LEAF_RESERVE"
+msgstr "Nest water {count}/{max}   ·   In transit {load}\nPress Shift + G on a dry lake or river bank to fetch water. The nest reserve goes to your first camp."
+
+msgid "LEAF_BACK"
+msgstr "Water ×{count} · Home at {hour} o’clock"
+
+msgid "LEAF_AWAY"
+msgstr "Returning with water · {count}"
+
+msgid "LEAF_WAY"
+msgstr "Shore · {m} m · {hour} o’clock"
+
+msgid "LEAF_HINT"
+msgstr "Shift + G · Fetch water"
+
+msgid "LEAF_FULL"
+msgstr "All three leaves at the nest are full."
+
+msgid "LEAF_RETURN"
+msgstr "Carry your full leaves back to the nest."
+
+msgid "LEAF_DRY_BANK"
+msgstr "Stand on a low, dry bank beside a lake or river."
+
+msgid "LEAF_PACKED"
+msgstr "Your leaf is full. Wait for your companions and head back to the nest."
+
+msgid "LEAF_STORED"
+msgstr "Nest water · {count}/{max}   ·   Press N to share"
+
+msgid "LEAF_EMPTY"
+msgstr "The nest has run out of water."
+
+msgid "LEAF_WAIT"
+msgstr "Only a thirsty companion near you at the nest will accept water."
+
+msgid "LEAF_SHARED"
+msgstr "{name} drinks from your leaf."

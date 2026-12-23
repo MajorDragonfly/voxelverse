@@ -2,6 +2,7 @@ extends "res://core/diagnostics/spherical_campaign_probe.gd"
 ## The public spherical campaign, real streamed water and normal player drink
 ## interaction drive Koru and Lumi. No substitute provider or planar fallback.
 
+const Group = preload("res://world/home_group/home_group_state.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 
@@ -134,13 +135,108 @@ func _run() -> void:
 	_expect(saves.save_now() and saves.load_now(), "Water outing did not survive save and reload.")
 	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
 	_expect(home.actors.keys() == identities and home.group_state().members.all(func(member: Dictionary) -> bool: return float(member.hydration) > 95.0), "Reload lost companion identity or hydration.")
+	await _fetch(home, player, identities)
 	_expect(home.issue_order("home").ok, "The group could not return to the nest after drinking.")
 	await _until_local(func() -> bool: return home.actors.values().all(func(actor: Node) -> bool: return actor.global_position.distance_to(home.home_position()) < 5.0), 45000)
 	_expect(home.actors.values().all(func(actor: Node) -> bool: return actor.global_position.distance_to(home.home_position()) < 5.0), "Koru and Lumi did not return to the nest after the outing.")
+	await _deliver(home, player, identities)
 	if failures.is_empty(): print(JSON.stringify({"test": "home_group_water_world", "passed": true, "saw_seek": saw_seek, "saw_drink": saw_drink}))
 	flow.return_to_title()
 	await tree.scene_changed
 	await _finish()
+
+func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
+	var group: Dictionary = home.group_state()
+	_expect(group.has("spring") and Group.reserved(group) == 0, "Drinking did not learn the shore or manufactured cargo.")
+	if not group.has("spring"): return
+	_expect(home.issue_order("wait", identities[1]).ok, "Could not wait at the shore.")
+	player.current_thirst = player.maximum_thirst
+	for member: Dictionary in home.group_state().members: member.hydration = 82.0
+	var old_path: String = saves.save_path
+	saves.save_path = "user://absent-leaf-directory/save.json"
+	_expect(home.fetch_water().code == "home.save_failed" and Group.reserved(home.group_state()) == 0, "Failed write granted water or a request.")
+	saves.save_path = old_path
+	var packed: Dictionary = home.fetch_water()
+	group = home.group_state()
+	print("WATER_FILL ", packed.code, " bank=", player.global_position, " nest=", home.home_position(), " carried=", Group.carried(group), " booked=", Group.reserved(group))
+	_expect(packed.ok and Group.carried(group) == 1 and Group.reserved(group) == 2 and not group.members[1].has("water_trip"), "Waiting companion fetched remotely or a full player could not fill a leaf.")
+	_expect(home.issue_order("wait").ok and Group.reserved(home.group_state()) == 1, "Cancelling gave cargo or removed the player's portion.")
+	_expect(home.issue_order("follow").ok, "Could not resume gathering.")
+	_key(KEY_G, true)
+	group = home.group_state()
+	_expect(Group.carried(group) == 1 and Group.reserved(group) == 3 and not home.fetch_water().ok, "Shift + G did not reserve exactly one leaf per actor.")
+	if Group.reserved(group) != 3: return
+	_expect(saves.save_now() and saves.load_now(), "Could not reload while filling leaves.")
+	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
+	_expect(home.actors.keys() == identities and Group.reserved(home.group_state()) == 3, "Reload lost carriers or duplicated reservations.")
+	var filled := false
+	var deadline := Time.get_ticks_msec() + 26000
+	while Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+		filled = filled or home.actors.values().any(func(a: Node) -> bool: return a.status_code == "fill")
+		if Group.carried(home.group_state()) == 3: break
+	group = home.group_state()
+	print("WATER_LEAVES ", filled, " carried=", Group.carried(group), " booked=", Group.reserved(group), " stored=", group.get("water_store",0))
+	_expect(filled and Group.carried(group) == 3 and group.get("water_store",0) == 0, "A loaded follower did not fill a real leaf at the shore.")
+	_expect(group.members.all(func(m: Dictionary) -> bool: return m.hydration <= 82.0), "Satisfied followers drank while gathering.")
+	_expect(saves.save_now() and saves.load_now(), "Could not reload on the return journey.")
+	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
+	_expect(Group.carried(home.group_state()) == 3, "Return journey did not keep all three leaves.")
+
+func _deliver(home: Node, player: CharacterBody3D, identities: Array) -> void:
+	await _until_local(func() -> bool: return home.group_state().get("water_store", 0) >= 2, 5500)
+	_expect(int(home.group_state().get("water_store", 0)) == 2 and Group.carried(home.group_state()) == 1, "Arrival credited the remote player's leaf or lost companion water.")
+	var nest: Dictionary = home.group_state().anchor.duplicate(true)
+	nest.height += 1.0
+	player.place(nest)
+	await _until_local(func() -> bool: return home.group_state().get("water_store",0) == 3, 8000)
+	print("WATER_ARRIVAL ", home.group_state().get("water_store",0), " cargo=", Group.carried(home.group_state()))
+	_expect(home.group_state().get("water_store",0) == 3 and Group.carried(home.group_state()) == 0 and home._leaves.size() == 3, "Arrival did not deposit the last real portion.")
+	_expect(not home.fetch_water().ok and not home.offer_water().ok, "Full nest or satisfied members accepted extra water.")
+	var thirsty: Dictionary = home.member_record(identities[0])
+	thirsty.hydration = 35.0
+	await _until_local(func() -> bool: return home.actors[identities[0]].can_accept_offer(), 4000)
+	tree.root.size = Vector2i(1280,720)
+	home.panel._layout()
+	_expect(home.panel.open_panel(), "Could not open water controls.")
+	if home.panel.is_open:
+		await tree.process_frame
+		var share: Button = home.panel._share
+		_expect(share.is_visible_in_tree() and not share.disabled, "Share action not visible at the nest.")
+		var scroll: ScrollContainer = home.panel._surface.get_node("Centre/Panel/Stack/Scroll")
+		for i in 4: await tree.process_frame
+		share.grab_focus()
+		scroll.ensure_control_visible(share)
+		for i in 3: await tree.process_frame
+		var click := InputEventMouseButton.new()
+		click.position = share.get_global_transform_with_canvas() * (share.size * 0.5)
+		print("WATER_ACTION ", click.position, " viewport=",tree.root.get_visible_rect()," focus=", share.has_focus(), " scroll=",scroll.scroll_vertical)
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = true
+		tree.root.push_input(click, true)
+		click = click.duplicate()
+		click.pressed = false
+		tree.root.push_input(click, true)
+		for i in 5: await tree.process_frame
+		print("WATER_GIVE ",home.panel.is_open," stock=",home.group_state().get("water_store",0)," thirst=",home.member_record(identities[0]).hydration)
+		if home.panel.is_open: await home.panel.close_panel()
+	_expect(home.member_record(identities[0]).hydration > 63.0 and home.member_record(identities[0]).hydration <= 65.0 and home.group_state().get("water_store",0) == 2, "A real water handoff did not consume one portion for the thirsty member.")
+	_expect(not home.offer_water().ok and home.group_state().get("water_store",0) == 2, "Sharing duplicated the drink.")
+	_expect(saves.save_now() and saves.load_now(), "Nest reserve could not be saved.")
+	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
+	_expect(home.group_state().get("water_store",0) == 2 and Group.carried(home.group_state()) == 0, "Reload duplicated or erased the reserve.")
+	print("WATER_NEST ", home.group_state().get("water_store",0), " after sharing")
+
+func _key(code: Key, shift := false) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.physical_keycode = code
+	event.pressed = true
+	event.shift_pressed = shift
+	tree.root.push_input(event, true)
+	event = event.duplicate()
+	event.pressed = false
+	tree.root.push_input(event, true)
 
 func _until_local(predicate: Callable, milliseconds: int) -> void:
 	var started := Time.get_ticks_msec()

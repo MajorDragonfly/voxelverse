@@ -32,6 +32,11 @@ var _name_error: Label
 var _editing_id := ""
 var _return_focus: Button
 var _songs: Label
+var _spring: VBoxContainer
+var _reserve: Label
+var _guide: Button
+var _share: Button
+var tracking_shore := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -42,9 +47,14 @@ func _ready() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_G or event.physical_keycode == KEY_G):
-		if event.ctrl_pressed or event.alt_pressed or event.shift_pressed or event.meta_pressed: return
+		if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
 		if not controller.is_active() or controller.actors.is_empty() or not Layout.gameplay_entries_visible(self, controller.player): return
-		controller.player.show_gameplay_message(Presentation.result_text(controller.collect_portion()), 2.4)
+		if event.shift_pressed:
+			var water: Dictionary = controller.fetch_water()
+			if water.ok: tracking_shore = false
+			announce_water(water)
+		else:
+			controller.player.show_gameplay_message(Presentation.result_text(controller.collect_portion()), 2.4)
 		refresh_status()
 		get_viewport().set_input_as_handled()
 		return
@@ -182,6 +192,7 @@ func _build() -> void:
 	_food.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_food.add_theme_color_override("font_color", Design.SOCIAL)
 	_overview.add_child(_food)
+	_build_spring()
 	_songs = _label("",16)
 	_songs.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_songs.add_theme_color_override("font_color", Design.ACCENT)
@@ -203,6 +214,92 @@ func _build() -> void:
 	_close.name = "CloseHome"
 	stack.add_child(_close)
 	_surface.hide()
+
+func _build_spring() -> void:
+	_spring = VBoxContainer.new()
+	_spring.add_theme_constant_override("separation", 6)
+	_overview.add_child(_spring)
+	var summary := HBoxContainer.new()
+	summary.add_theme_constant_override("separation", 9)
+	_spring.add_child(summary)
+	summary.add_child(Fields.view("water", 27, Design.ACCENT))
+	_reserve = _label("", 16)
+	_reserve.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_reserve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	summary.add_child(_reserve)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	_spring.add_child(actions)
+	_guide = _button("LEAF_TRACK", _track_shore)
+	_guide.name = "ShoreGuide"
+	_guide.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	Symbols.apply(_guide, "pin", 19)
+	_share = _button("LEAF_SHARE", _share_water)
+	_share.name = "ShareWater"
+	_share.icon = Fields.icon("water", 20)
+	for button in [_guide, _share]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(button)
+
+func _track_shore() -> void:
+	tracking_shore = not tracking_shore
+	await close_panel()
+	refresh_status()
+
+func _share_water() -> void:
+	await close_panel()
+	if is_inside_tree() and is_instance_valid(controller) and controller.is_active():
+		announce_water(controller.offer_water())
+
+func announce_water(result: Dictionary) -> void:
+	controller.player.show_gameplay_message(Presentation.result_text(result), 2.8)
+	refresh_status()
+
+func _refresh_spring(group: Dictionary) -> void:
+	_spring.visible = _food.visible and group.get("schema") == Group.SCHEMA
+	if not _spring.visible: return
+	var count := int(group.get("water_store", 0))
+	var values := {"count": count, "max": Group.WATER_CAPACITY, "load": Group.carried(group)}
+	_reserve.text = Text.format_text("LEAF_RESERVE", values)
+	var known := group.has("spring")
+	_guide.visible = known
+	_share.visible = count > 0
+	if not known: return
+	var bank := Group.Space.resolve(self, group.spring.bank)
+	var distance: int = roundi(bank.distance_to(controller.player.global_position))
+	_guide.text = Text.text("LEAF_STOP") if tracking_shore else Text.format_text("LEAF_TRACK", {"m": distance})
+	_guide.disabled = Group.carried(group) > 0 or count >= Group.WATER_CAPACITY
+	_guide.tooltip_text = Text.text("LEAF_RETURN" if Group.carried(group) > 0 else "LEAF_FULL" if count >= Group.WATER_CAPACITY else "LEAF_HINT")
+	Trim.button(_guide, "jade" if tracking_shore else "ink")
+	_share.disabled = controller.player.global_position.distance_to(controller.home_position()) > Group.NEST_RADIUS
+	_share.tooltip_text = Text.text("HOME_TOO_FAR" if _share.disabled else "LEAF_WAIT")
+	Trim.button(_share, "ink" if _share.disabled else "jade")
+
+func _bearing(point: Vector3) -> int:
+	# Direction relative to the live camera on the local tangent plane.
+	var camera := get_viewport().get_camera_3d()
+	if camera == null: return 12
+	var delta: Vector3 = point - controller.player.global_position
+	var up := Group.Space.up(self, controller.player.global_position)
+	var forward := -camera.global_basis.z.slide(up).normalized()
+	var clock := roundi(atan2(delta.dot(forward.cross(up)), delta.dot(forward)) * 12.0 / TAU)
+	return posmod(clock - 1, 12) + 1
+
+func _water_hint(group: Dictionary) -> String:
+	if not group.has("spring"): return ""
+	var carried := Group.carried(group)
+	var home: Vector3 = controller.home_position()
+	if carried > 0:
+		if controller.player.global_position.distance_to(home) <= Group.NEST_RADIUS:
+			return Text.format_text("LEAF_AWAY", {"count": carried})
+		return Text.format_text("LEAF_BACK", {"count": carried, "hour": _bearing(home)})
+	if int(group.get("water_store", 0)) >= Group.WATER_CAPACITY: return ""
+	var bank := Group.Space.resolve(self, group.spring.bank)
+	var distance: float = bank.distance_to(controller.player.global_position)
+	if distance <= 2.4: return Text.text("LEAF_HINT")
+	if tracking_shore:
+		return Text.format_text("LEAF_WAY", {"m": roundi(distance), "hour": _bearing(bank)})
+	return ""
 
 func _build_name_form(scroll: ScrollContainer) -> void:
 	_rename = VBoxContainer.new()
@@ -411,7 +508,10 @@ func refresh_status() -> void:
 	_hud.text = Presentation.hud_text(distance, waiting, group.members.size())
 	if not _hud.visible: return
 	var count := int(group.get("portions", 0))
-	if count < Group.CAPACITY and controller.nearest_food(controller.player) != null:
+	var hint := _water_hint(group)
+	if not hint.is_empty():
+		_hud.text += "  ·  " + hint
+	elif count < Group.CAPACITY and controller.nearest_food(controller.player) != null:
 		_hud.text += "  ·  " + Text.text("HOME_GATHER")
 	elif count > 0:
 		_hud.text += "  ·  " + Text.format_text("HOME_CARRY", {"count": count, "max": Group.CAPACITY})
@@ -473,6 +573,7 @@ func _refresh_texts() -> void:
 	_establish.disabled = not str(controller.problem).is_empty()
 	_summary.text = Text.text("HOME_EMPTY" if group.is_empty() else "HOME_SUMMARY")
 	_food.visible = not group.is_empty() and controller.problem.is_empty()
+	_refresh_spring(group)
 	if _food.visible:
 		_food.text = Text.format_text("HOME_BERRIES", {"count": int(group.get("portions", 0)), "max": Group.CAPACITY})
 	if not str(controller.problem).is_empty():

@@ -8,6 +8,7 @@ const GroupPanel = preload("res://ui/home_group/home_group_panel.gd")
 const Assembly = preload("res://creatures/editor/creature_assembly_blueprint_v7.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
+const Leaf = preload("res://world/home_group/water_leaf.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
 
 var player: Node3D
@@ -28,6 +29,9 @@ var _manager: Node
 var _heading := Vector3.ZERO
 var _call_cooldown := 0.0
 var _drink_player: Node
+var _deposit_retry := 0.0
+var _leaves: Array[Node3D] = []
+var _showing_loads := false
 
 func _ready() -> void:
 	_nest = get_parent() as Node3D
@@ -84,6 +88,10 @@ func _process(delta: float) -> void:
 		_ready_for_world = true
 		_refresh_runtime()
 	if is_active():
+		_deposit_retry = maxf(0.0, _deposit_retry - 0.25)
+		if _deposit_retry <= 0.0 and _can_share() and State.carried(group_state()) > 0:
+			_store_arrivals()
+		if not actors.is_empty(): _show_leaves(group_state())
 		# Rest heals slowly, without replacing food/water or awarding behavior.
 		if not group_state().is_empty() and player.global_position.distance_to(home_position()) < 3.5:
 			if float(player.get("current_hunger")) > 25.0 and float(player.get("current_thirst")) > 25.0:
@@ -143,6 +151,13 @@ func _refresh_runtime() -> void:
 		actors[member["id"]] = actor
 
 func _clear_actors() -> void:
+	_deposit_retry = 0.0
+	for leaf in _leaves:
+		if is_instance_valid(leaf): leaf.queue_free()
+	_leaves.clear()
+	if _showing_loads and is_instance_valid(player): Leaf.carry(player, false)
+	_showing_loads = false
+	if is_instance_valid(panel): panel.tracking_shore = false
 	_heading = Vector3.ZERO
 	_call_cooldown = 0.0
 	for actor in actors.values():
@@ -392,35 +407,166 @@ func water_provider() -> Node:
 		if water != null: return water
 	return _generator
 
-func _on_freshwater_drank(point: Vector3) -> void:
-	if not is_active() or _transaction or actors.is_empty(): return
+func _safe_shore(point: Vector3) -> Dictionary:
 	var provider := water_provider()
-	if not is_instance_valid(provider): return
-	var water_data: Dictionary = Shore.freshwater(provider, point)
-	if water_data.is_empty(): return
+	if not is_instance_valid(provider) or not player.is_on_floor(): return {}
+	var fresh: Dictionary = player.reachable_drink_source(point)
+	if fresh.get("kind") not in ["lake", "river"]: return {}
+	var floor := Shore.dry_floor(player, provider, player.global_position)
+	if floor.is_empty(): return {}
+	var bank: Vector3 = floor.position
+	var up := Space.up(self, fresh.point)
+	var offset: Vector3 = bank - fresh.point
+	if offset.length() > Shore.REACH or offset.dot(up) < 0.15 or offset.dot(up) > 1.25: return {}
+	if not Shore.loaded_water(player, fresh.point) or not Shore.visible(player, bank + up * 0.65, fresh.point + up * 0.12): return {}
+	return {"bank": Space.encode(self, bank), "water": Space.encode(self, fresh.point), "kind": fresh.kind}
+
+func _on_freshwater_drank(point: Vector3) -> void:
+	if not _can_share(): return
+	var shore := _safe_shore(point)
+	if not shore.is_empty(): _invite_to_shore(shore, false)
+
+func _nearby_shore() -> Dictionary:
+	# Bounded sampling on explicit input only, including when already hydrated.
+	var group := group_state()
+	if group.has("spring"):
+		var point := Space.resolve(self, group.spring.water)
+		if player.global_position.distance_to(point) < 4.0:
+			var known := _safe_shore(point)
+			if not known.is_empty(): return known
+	var frame := Space.frame(self, player.global_position)
+	for radius: float in [2.4, 1.35, 2.85]:
+		for i in 12:
+			var angle := TAU * float(i) / 12.0
+			var candidate := _safe_shore(player.global_position + frame * Vector3(cos(angle), 0, sin(angle)) * radius)
+			if not candidate.is_empty(): return candidate
+	return {}
+
+func fetch_water() -> Dictionary:
+	if not _can_share() or Space.adapter(self) == null or not player.can_perform_action(&"drink"):
+		return _result(false, "home.unavailable", "")
+	var group := group_state()
+	if int(group.get("water_store", 0)) >= State.WATER_CAPACITY: return _result(false, "home.water_full", "")
+	if State.reserved(group) >= State.WATER_CAPACITY: return _result(false, "home.water_return", "")
+	var shore := _nearby_shore()
+	if shore.is_empty(): return _result(false, "home.water_dry_bank", "")
+	return _invite_to_shore(shore, true)
+
+func _invite_to_shore(shore: Dictionary, fetch: bool) -> Dictionary:
 	var candidate := group_state().duplicate(true)
-	var changed := false
+	var before := State.reserved(candidate)
+	var known: Dictionary = candidate.get("spring", {})
+	var changed := known.is_empty() or State.distance(known.bank, shore.bank) > 1.5
+	if changed: candidate.spring = shore.duplicate(true)
+	var free := State.WATER_CAPACITY - before
+	if fetch and not candidate.get("water_load", false) and free > 0:
+		candidate.water_load = true
+		free -= 1
 	for member: Dictionary in candidate.members:
-		if member.order != "follow" or State.hydration(member) >= State.DRINK_THRESHOLD or not member.get("water_trip", {}).is_empty(): continue
+		if member.order != "follow": continue
 		var actor: CharacterBody3D = actors.get(member.id)
-		if not is_instance_valid(actor) or not actor.visible: continue
-		var floor: Dictionary = Shore.dry_floor(actor, provider, player.global_position)
-		if floor.is_empty(): continue
-		var source: Dictionary = {"bank": floor.position, "water": water_data.point, "kind": water_data.kind}
-		var up: Vector3 = Space.up(actor, source.water)
-		var offset: Vector3 = source.bank - source.water
-		if offset.length() > Shore.REACH or offset.dot(up) < 0.15 or offset.dot(up) > 1.25: continue
-		if not Shore.valid_source(actor, provider, source) or not Shore.visible(actor, source.bank + up * 0.65, source.water + up * 0.12): continue
-		member.water_trip = {"bank": Space.encode(self, source.bank), "water": Space.encode(self, source.water), "kind": source.kind}
+		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.current_health <= 0.0: continue
+		var trip: Dictionary = member.get("water_trip", {})
+		var pack: bool = fetch and free > 0 and not member.get("water_load", false) and not trip.get("fetch", false)
+		if not pack and (State.hydration(member) >= State.DRINK_THRESHOLD or not trip.is_empty()): continue
+		if actor.global_position.distance_to(player.global_position) > 18.0: continue
+		if not trip.is_empty() and State.distance(trip.bank, shore.bank) > 1.5: continue
+		if trip.is_empty(): member.water_trip = shore.duplicate(true)
+		if pack:
+			member.water_trip.fetch = true
+			free -= 1
 		changed = true
-	if changed: _commit(candidate)
+	if fetch and State.reserved(candidate) == before: return _result(false, "home.water_return", "")
+	if not changed: return _result(false, "home.order_unavailable", "")
+	var saved := _commit(candidate)
+	if not saved.ok or not fetch: return saved
+	var animator := player.get_node_or_null("AdaptiveLocomotionAnimator")
+	if animator != null and animator.has_method("trigger_gesture"): animator.trigger_gesture("bow")
+	return _result(true, "home.water_packed", "")
+
+func _show_leaves(group: Dictionary) -> void:
+	var loaded := State.carried(group) > 0
+	if loaded or _showing_loads:
+		Leaf.carry(player, group.get("water_load", false))
+		for member: Dictionary in group.members:
+			if is_instance_valid(actors.get(member.id)):
+				Leaf.carry(actors[member.id], member.get("water_load", false))
+	_showing_loads = loaded
+	var count := int(group.get("water_store", 0))
+	while _leaves.size() > count:
+		var old: Node3D = _leaves.pop_back()
+		old.queue_free()
+	while _leaves.size() < count:
+		var angle := (float(_leaves.size()) - 1.0) * 0.40
+		var point := _nest.to_global(Vector3(sin(angle), 0.0, cos(angle)) * 1.72)
+		var floor := _floor_hit(point)
+		if floor.is_empty(): break
+		var leaf := Leaf.create(_nest)
+		leaf.position = _nest.to_local(floor.position) + Vector3.UP * 0.105
+		leaf.rotation.y = angle
+		leaf.scale = Vector3.ONE * 1.25
+		_leaves.append(leaf)
+
+func _arrived(actor: CharacterBody3D) -> bool:
+	if not is_instance_valid(actor) or not actor.is_visible_in_tree() or not actor.is_on_floor(): return false
+	if actor.global_position.distance_to(home_position()) > State.NEST_RADIUS: return false
+	var up := Space.up(self, actor.global_position)
+	return has_ground(actor.global_position) and Shore.visible(actor, actor.global_position + up * 0.7, home_position() + up * 0.7)
+
+func _store_arrivals() -> void:
+	var group := group_state()
+	var arrivals: Array[String] = []
+	for member: Dictionary in group.members:
+		if member.get("water_load", false) and _arrived(actors.get(member.id)): arrivals.append(member.id)
+	var here: bool = group.get("water_load", false) and _arrived(player)
+	if not here and arrivals.is_empty(): return
+	var candidate := group.duplicate(true)
+	if here: candidate.erase("water_load")
+	for member: Dictionary in candidate.members:
+		if member.id in arrivals: member.erase("water_load")
+	candidate.water_store = int(candidate.get("water_store", 0)) + arrivals.size() + int(here)
+	var result := _commit(candidate)
+	if result.ok:
+		for identity in arrivals: actors[identity].water_delivered()
+		result.code = "home.water_stored"
+		result.params = {"count": candidate.water_store, "max": State.WATER_CAPACITY}
+	else:
+		_deposit_retry = 5.0
+	panel.announce_water(result)
+
+func offer_water() -> Dictionary:
+	if not _can_share(): return _result(false, "home.unavailable", "")
+	var candidate := group_state().duplicate(true)
+	if int(candidate.get("water_store", 0)) <= 0: return _result(false, "home.water_empty", "")
+	var chosen := {}
+	var lowest := State.DRINK_THRESHOLD
+	for member: Dictionary in candidate.members:
+		if State.hydration(member) >= lowest or not near_nest(member.id): continue
+		var actor: Node = actors[member.id]
+		if not member.get("water_trip", {}).is_empty() or not actor.can_accept_offer() or not Steering.clear_sight(actor, player): continue
+		lowest = State.hydration(member)
+		chosen = member
+	if chosen.is_empty(): return _result(false, "home.water_wait", "")
+	candidate.water_store -= 1
+	chosen.hydration = minf(100.0, lowest + State.WATER_PORTION)
+	var result := _commit(candidate)
+	if not result.ok: return result
+	actors[chosen.id].take_water()
+	result.code = "home.water_shared"
+	result.params = {"name": chosen.name}
+	return result
 
 func finish_water_trip(identity: String) -> bool:
 	if not is_active() or _transaction: return false
 	var candidate := group_state().duplicate(true)
 	for member: Dictionary in candidate.get("members", []):
 		if member.id != identity or member.get("water_trip", {}).is_empty(): continue
-		member.hydration = 100.0
+		var actor: CharacterBody3D = actors.get(identity)
+		if not is_instance_valid(actor) or member.order != "follow" or not actor.is_visible_in_tree(): return false
+		var source := {"water": Space.resolve(self, member.water_trip.water), "bank": Space.resolve(self, member.water_trip.bank)}
+		if not Shore.valid_source(actor, water_provider(), source) or not Shore.can_drink(actor, water_provider(), source): return false
+		if member.water_trip.get("fetch", false): member.water_load = true
+		if State.hydration(member) < State.DRINK_THRESHOLD: member.hydration = 100.0
 		member.erase("water_trip")
 		return bool(_commit(candidate).ok)
 	return false

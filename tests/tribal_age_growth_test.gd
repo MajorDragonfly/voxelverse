@@ -25,7 +25,12 @@ func _run() -> void:
 	await _frames(25)
 	_expect(home.establish_home()["ok"], "Could not establish growth fixture.")
 	await _frames(20)
+	# Reuse the shore test's delivered reserve as input to the real, confirmed
+	# transition. No well, water production or member hydration comes with it.
+	home.group_state().water_store = 2
+	var prior: Dictionary = home.group_state().duplicate(true)
 	await _click(tribe.panel.entry)
+	_expect(home.group_state().water_store == 2, "Preview consumed the water before confirmation.")
 	await _click(tribe.panel.confirm)
 	await _until(func(): return tribe._active and not tribe.navigation.pending, 1200)
 	if not tribe.is_active():
@@ -36,6 +41,15 @@ func _run() -> void:
 	# Prior work supplies a finite material budget and completed workstations.
 	# All new housing materials and subsequent food/water still travel in runtime.
 	var data: Dictionary = tribe.village()
+	_expect(int(data.stock.water) == 2 and int(data.economy.get("nest_water", 0)) == 2 and int(home.group_state().water_store) == 2, "First village did not take exactly the delivered reserve.")
+	_expect(int(data.economy.drinks) == 0 and not data.economy.stations.has("well") and data.members[1].hydration <= prior.members[0].hydration, "Founding invented a well, a drink or extra hydration.")
+	var extra: Dictionary = data.duplicate(true)
+	extra.stock.water += 1
+	_expect(not Model.validate(extra, tribe.body(), state.campaign.data).is_empty(), "An extra unit of founding water passed conservation.")
+	extra.economy.nest_water = 3
+	_expect(not Model.validate(extra, tribe.body(), state.campaign.data).is_empty(), "A forged reserve exceeding actual nest water was accepted.")
+	extra.economy.nest_water = 4
+	_expect(not Model.validate(extra, tribe.body(), state.campaign.data).is_empty(), "Oversized founding receipt accepted.")
 	data["tools"] = 1
 	data["garden"] = 1
 	data["stock"]["wood"] = 24
@@ -51,6 +65,7 @@ func _run() -> void:
 	data["stock"]["fiber"] = 4
 	var original_ids: Array = data["members"].map(func(m: Dictionary) -> String: return m["id"])
 	_expect(saves.save_now() and saves.load_now(), "Prepared growth fixture did not load.")
+	_expect(int(tribe.village().stock.water) == 2 and int(tribe.village().economy.get("nest_water", 0)) == 2, "Restart duplicated or dropped nest water.")
 	await _until(func(): return tribe._active and not tribe.navigation.pending, 1200)
 	tribe.select_all()
 	var before: Dictionary = tribe.village().duplicate(true)

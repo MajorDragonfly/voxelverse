@@ -50,12 +50,12 @@ func apply(actor: CharacterBody3D, preview: Node3D, parts: Array[Node3D], dt: fl
 		start(actor, pending, _role, null, _next_food)
 	var t := elapsed / duration
 	var shy := kind == "decline"
-	var sip := kind == "drink"
+	var sip := kind in ["drink", "fill"]
 	var scout := _role == "scout"
 	var contact := 0.30 if _delivery else 0.20
 	var weight := sin(PI * t)
 	var bite := smoothstep(contact - 0.09, contact + 0.07, t) * (1.0 - smoothstep(0.65, 0.87, t))
-	var beat := sin(TAU * (t - contact) * (3.0 if sip else 8.0 if scout else 6.0))
+	var beat := 0.0 if kind == "fill" else sin(TAU * (t - contact) * (3.0 if sip else 8.0 if scout else 6.0))
 	var thanks := smoothstep(0.68, 0.76, t) * (1.0 - smoothstep(0.9, 1.0, t))
 	var nod := sin((t - 0.70) * TAU * (6.0 if scout else 3.4)) * thanks
 	var tilt := (0.25 if sip else 0.16) * bite
@@ -110,7 +110,7 @@ func _prepare_prop(actor: Node3D, food: String) -> void:
 		actor.add_child(_prop)
 	_prop.hide()
 	var colors := ["cd2640", "ec4851", "9f1d3d", "619f3e", "b3cf56"]
-	if kind == "drink": colors = ["348ed8", "5acfec", "59b4f4", "bbfaff", "eaffff"]
+	if kind in ["drink", "fill"]: colors = ["348ed8", "5acfec", "59b4f4", "bbfaff", "eaffff"]
 	elif food == "eggs" or food == "milk": colors = ["dda961", "eac085", "c88e54", "fff0cf", "fffcde"]
 	var points := [Vector3(-0.09, 0, 0), Vector3(0.08, 0.02, 0), Vector3(0, -0.085, 0.09), Vector3(-0.06, 0.115, 0), Vector3(0.045, 0.15, 0)]
 	for i in points.size():
