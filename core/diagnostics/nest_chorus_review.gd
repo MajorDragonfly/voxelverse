@@ -87,6 +87,10 @@ func _homecoming(home: Node, capture: bool) -> void:
 				await _window(size,1.5 if size.x == 1920 else 1.0,language)
 				controls._refresh_hud()
 				home.panel._layout()
+				# Locale text and the scaled top docks can each schedule one
+				# deferred minimum-size layout. Capture the settled play view.
+				await tree.process_frame
+				await tree.process_frame
 				var rect := Layout.physical_rect(prompt)
 				var screen := Rect2(Vector2.ZERO, Vector2(size))
 				review._expect(prompt.visible and screen.grow(1.0).encloses(rect), "Homecoming objective missing or outside viewport")
