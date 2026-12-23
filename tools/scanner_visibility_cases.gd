@@ -194,11 +194,20 @@ func run(tree: SceneTree, player: Node3D, capture: String = "") -> Dictionary:
 	# Twelve loaded animals exercise selection cost; this is an isolated scene,
 	# not a whole-campaign/target-PC FPS claim.
 	var crowd: Array[Node3D] = []
+	var distant_loaded: Array[Node3D] = []
 	_camera.fov = original_fov
 	for index in range(12):
 		var animal: Node3D = _animal(2771337, 950 + index)
 		animal.global_position = player.global_position + Vector3((index % 3 - 1) * 0.4, 0, -5.0 - index * 0.15)
 		crowd.append(animal)
+	# The campaign streams animal and nest landmarks much farther than the scan
+	# can reach. They must not enter every visible-triangle occlusion pass.
+	for index in range(64):
+		var landmark := Node3D.new()
+		landmark.add_to_group(&"wildlife_nest")
+		_tree.root.add_child(landmark)
+		landmark.global_position = player.global_position + Vector3(index % 8 - 4, 0, -48.0 - index / 8)
+		distant_loaded.append(landmark)
 	_camera.look_at(player.global_position + Vector3(0, 0.6, -5))
 	await _settle()
 	_scanner.reset()
@@ -218,9 +227,11 @@ func run(tree: SceneTree, player: Node3D, capture: String = "") -> Dictionary:
 			frame_intervals.append((now - started) / 1000.0)
 		started = now
 	_check(_scanner.target != null, "Twelve nearby rendered animals lost every scan target")
-	measurements.append({"case": "twelve_animals", "cold_query_ms": cold_crowd_ms, "query_ms": _stats(crowd_queries), "frame_interval_ms": _stats(frame_intervals), "process_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, "physics_ms": Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, "draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), "note": "Warm isolated scene; frame intervals include software renderer and shared-host contention, no PNG writes."})
+	_check(_scanner.last_obstruction_candidates == crowd.size(), "Distant streamed landmarks entered scan occlusion: %d" % _scanner.last_obstruction_candidates)
+	measurements.append({"case": "twelve_animals", "cold_query_ms": cold_crowd_ms, "query_ms": _stats(crowd_queries), "frame_interval_ms": _stats(frame_intervals), "obstruction_candidates": _scanner.last_obstruction_candidates, "distant_landmarks": distant_loaded.size(), "process_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, "physics_ms": Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, "draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), "note": "Warm isolated scene; frame intervals include software renderer and shared-host contention, no PNG writes."})
 	await _record("Twelve nearby animals / warm frame sample")
 	for animal: Node3D in crowd: animal.queue_free()
+	for landmark: Node3D in distant_loaded: landmark.queue_free()
 	if _title != null: _title.queue_free()
 	_scanner.reset()
 	_tree.root.size = original_size

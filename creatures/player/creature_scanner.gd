@@ -6,11 +6,13 @@ const Silhouette = preload("res://core/discovery/scan_silhouette.gd")
 # A rock, another animal or a terrain triangle is not a convex box.
 # Thousands of adjacent hidden triangles must not each fire a physics query.
 const HIDDEN_CONTACTS := 24
+const OCCLUSION_MARGIN := 4.0
 var tracker := Tracker.new()
 var silhouette := Silhouette.new()
 var target_pixel := Vector2.ZERO
 var last_query_usec: int = 0
 var last_scan_rays: int = 0
+var last_obstruction_candidates: int = 0
 var _fully_occluded: Dictionary = {}
 var _visual_obstructions: Array[Node3D] = []
 var target: Node3D
@@ -55,6 +57,7 @@ func get_scan_target() -> Node3D:
 	if is_instance_valid(_player) and is_instance_valid(_player._gameplay_camera):
 		silhouette.begin_query(_player._gameplay_camera)
 	var result: Node3D = _choose_target()
+	last_obstruction_candidates = _visual_obstructions.size()
 	silhouette.end_query()
 	# No strong actor references survive a query or hold unloaded colonies alive.
 	_visual_obstructions.clear()
@@ -71,11 +74,14 @@ func _choose_target() -> Node3D:
 		for value: Node in get_tree().get_nodes_in_group(group_name):
 			var candidate := value as Node3D
 			if candidate == null or candidate.is_queued_for_deletion(): continue
-			_visual_obstructions.append(candidate)
 			var distance: float = _player.global_position.distance_to(candidate.global_position)
-			if distance > _player.inspection_radius: continue
+			# Streamed landmarks remain loaded far beyond the 20 m scan. Only a
+			# body whose centre is near that volume can cover a contact inside it.
+			if distance > _player.inspection_radius + OCCLUSION_MARGIN: continue
 			var nest: bool = candidate.is_in_group(&"wildlife_nest")
 			if not nest and (not candidate.has_method("get_inspection_data") or bool(candidate.get("is_dead"))): continue
+			_visual_obstructions.append(candidate)
+			if distance > _player.inspection_radius: continue
 			# Proximity orders visibility work; it never establishes eligibility.
 			var rank: Dictionary = _player._scan_contact(candidate, circle)
 			var score: float = float(rank.score) if not rank.is_empty() else _player._gameplay_camera.unproject_position(candidate.global_position).distance_to(circle.center) / float(circle.radius)
