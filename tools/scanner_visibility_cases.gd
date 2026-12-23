@@ -190,6 +190,37 @@ func run(tree: SceneTree, player: Node3D, capture: String = "") -> Dictionary:
 	first.queue_free()
 	second.queue_free()
 	await _settle()
+	# A dead visible actor remains an occluder even though it cannot be selected.
+	var carcass: Node3D = _animal(2771337, 940)
+	var living: Node3D = _animal(2871448, 941)
+	carcass.is_dead = true
+	carcass.global_position = player.global_position + Vector3(-1.4, 0, -4.5)
+	living.global_position = player.global_position + Vector3(0, 0, -5.5)
+	_camera.look_at(living.global_position + Vector3.UP * 0.56)
+	await _settle()
+	_scanner.get_scan_target()
+	_check(_scanner.last_obstruction_candidates == 2, "A visible carcass was removed from scan occlusion")
+	carcass.queue_free()
+	living.queue_free()
+	await _settle()
+	# Giant visual geometry may reach the scan sphere while its actor origin is
+	# more than four metres beyond the selection radius.
+	var giant: Node3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
+	giant.wild_rank = "beast"
+	giant.configure(2771337, 942, Vector2i.ZERO, "predator")
+	_tree.root.add_child(giant)
+	giant.set_physics_process(false)
+	giant._preview.set_process(false)
+	var initial_bounds: AABB = _scanner.silhouette.world_bounds(giant)
+	var reach: float = maxf(initial_bounds.size.x, initial_bounds.size.z) * 0.5
+	giant.global_position = player.global_position + Vector3(0, 0, -float(player.inspection_radius) - reach + 0.4)
+	await _settle()
+	var giant_distance := player.global_position.distance_to(giant.global_position)
+	_check(giant_distance > float(player.inspection_radius) + 4.0, "Giant case did not exceed the rejected fixed margin")
+	_scanner.get_scan_target()
+	_check(_scanner.last_obstruction_candidates == 1, "Giant visual bounds entering scan range were discarded")
+	giant.queue_free()
+	await _settle()
 	# Warm native frame sample without alignment work or screenshot writes.
 	# Twelve loaded animals exercise selection cost; this is an isolated scene,
 	# not a whole-campaign/target-PC FPS claim.
@@ -205,6 +236,9 @@ func run(tree: SceneTree, player: Node3D, capture: String = "") -> Dictionary:
 	for index in range(64):
 		var landmark := Node3D.new()
 		landmark.add_to_group(&"wildlife_nest")
+		var landmark_mesh := MeshInstance3D.new()
+		landmark_mesh.mesh = BoxMesh.new()
+		landmark.add_child(landmark_mesh)
 		_tree.root.add_child(landmark)
 		landmark.global_position = player.global_position + Vector3(index % 8 - 4, 0, -48.0 - index / 8)
 		distant_loaded.append(landmark)

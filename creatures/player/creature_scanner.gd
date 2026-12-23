@@ -6,7 +6,6 @@ const Silhouette = preload("res://core/discovery/scan_silhouette.gd")
 # A rock, another animal or a terrain triangle is not a convex box.
 # Thousands of adjacent hidden triangles must not each fire a physics query.
 const HIDDEN_CONTACTS := 24
-const OCCLUSION_MARGIN := 4.0
 var tracker := Tracker.new()
 var silhouette := Silhouette.new()
 var target_pixel := Vector2.ZERO
@@ -75,12 +74,13 @@ func _choose_target() -> Node3D:
 			var candidate := value as Node3D
 			if candidate == null or candidate.is_queued_for_deletion(): continue
 			var distance: float = _player.global_position.distance_to(candidate.global_position)
-			# Streamed landmarks remain loaded far beyond the 20 m scan. Only a
-			# body whose centre is near that volume can cover a contact inside it.
-			if distance > _player.inspection_radius + OCCLUSION_MARGIN: continue
+			# Streamed landmarks remain loaded far beyond the scan. Use their real
+			# current visual bounds: a giant outside the radius can still occlude,
+			# while a distant mesh cannot cover a contact inside the scan volume.
+			if not silhouette.overlaps_sphere(candidate, _player.global_position, _player.inspection_radius): continue
+			_visual_obstructions.append(candidate)
 			var nest: bool = candidate.is_in_group(&"wildlife_nest")
 			if not nest and (not candidate.has_method("get_inspection_data") or bool(candidate.get("is_dead"))): continue
-			_visual_obstructions.append(candidate)
 			if distance > _player.inspection_radius: continue
 			# Proximity orders visibility work; it never establishes eligibility.
 			var rank: Dictionary = _player._scan_contact(candidate, circle)
