@@ -411,15 +411,40 @@ func _safe_shore(point: Vector3) -> Dictionary:
 	var provider := water_provider()
 	if not is_instance_valid(provider) or not player.is_on_floor(): return {}
 	var fresh: Dictionary = player.reachable_drink_source(point)
+	return _shore_at(player, player.global_position, fresh, provider)
+
+func _shore_at(actor: CharacterBody3D, at: Vector3, fresh: Dictionary, provider: Node) -> Dictionary:
 	if fresh.get("kind") not in ["lake", "river"]: return {}
-	var floor := Shore.dry_floor(player, provider, player.global_position)
+	var floor := Shore.dry_floor(actor, provider, at)
 	if floor.is_empty(): return {}
 	var bank: Vector3 = floor.position
 	var up := Space.up(self, fresh.point)
 	var offset: Vector3 = bank - fresh.point
 	if offset.length() > Shore.REACH or offset.dot(up) < 0.15 or offset.dot(up) > 1.25: return {}
-	if not Shore.loaded_water(player, fresh.point) or not Shore.visible(player, bank + up * 0.65, fresh.point + up * 0.12): return {}
+	if not Shore.loaded_water(actor, fresh.point) or not Shore.visible(actor, bank + up * 0.65, fresh.point + up * 0.12): return {}
 	return {"bank": Space.encode(self, bank), "water": Space.encode(self, fresh.point), "kind": fresh.kind}
+
+func _companion_shore(actor: CharacterBody3D, shore: Dictionary) -> Dictionary:
+	# Two short lateral probes once per invitation. Keep the known safe bank
+	# as fallback on narrow bends. All final reach checks still run in person.
+	var bank := Space.resolve(self, shore.bank)
+	var water := Space.resolve(self, shore.water)
+	var up := Space.up(self, bank)
+	var side := (water - bank).cross(up).normalized() * (-1.0 if actor.personality == "guardian" else 1.0)
+	var provider := water_provider()
+	for width: float in [2.05, 1.55]:
+		var place := bank + side * width
+		var point := water + side * width
+		if not Space.ground_ready(self, place) or not Space.ground_ready(self, point): continue
+		var fresh := Shore.freshwater(provider, point)
+		if fresh.get("kind") != shore.kind: continue
+		var spot := _shore_at(actor, place, fresh, provider)
+		if spot.is_empty(): continue
+		var feet := Space.resolve(self, spot.bank)
+		if not _dry(feet) or not _clear_space(feet + up * 0.8): continue
+		if not Shore.visible(actor, bank + up * 0.65, feet + up * 0.65): continue
+		return spot
+	return shore.duplicate(true)
 
 func _on_freshwater_drank(point: Vector3) -> void:
 	if not _can_share(): return
@@ -461,6 +486,7 @@ func _invite_to_shore(shore: Dictionary, fetch: bool) -> Dictionary:
 	var free := State.WATER_CAPACITY - before
 	if fetch and not candidate.get("water_load", false) and free > 0:
 		candidate.water_load = true
+		changed = true
 		free -= 1
 	for member: Dictionary in candidate.members:
 		if member.order != "follow": continue
@@ -470,8 +496,8 @@ func _invite_to_shore(shore: Dictionary, fetch: bool) -> Dictionary:
 		var pack: bool = fetch and free > 0 and not member.get("water_load", false) and not trip.get("fetch", false)
 		if not pack and (State.hydration(member) >= State.DRINK_THRESHOLD or not trip.is_empty()): continue
 		if actor.global_position.distance_to(player.global_position) > 18.0: continue
-		if not trip.is_empty() and State.distance(trip.bank, shore.bank) > 1.5: continue
-		if trip.is_empty(): member.water_trip = shore.duplicate(true)
+		if not trip.is_empty() and State.distance(trip.bank, shore.bank) > 3.0: continue
+		if trip.is_empty(): member.water_trip = _companion_shore(actor, shore)
 		if pack:
 			member.water_trip.fetch = true
 			free -= 1

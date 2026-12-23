@@ -20366,6 +20366,11 @@
       "key": "LEAF_SHARED",
       "de": "{name} trinkt aus deinem Blatt.",
       "en": "{name} drinks from your leaf."
+    },
+    {
+      "key": "LEAF_SIP",
+      "de": "Trinkt am Nest",
+      "en": "Drinking at home"
     }
   ]
 }

@@ -118,7 +118,7 @@ func _run() -> void:
 	if not _output.is_empty():
 		await _set_view(Vector2i(1280,720),"de",home)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		_face_water(player, source.water, 0.6)
+		_face_water(player, source.water, 0.14)
 	for member: Dictionary in home.group_state().members: member.hydration = 45.0
 	player.current_thirst = 20.0
 	var before_thirst: float = player.current_thirst
@@ -126,6 +126,11 @@ func _run() -> void:
 	await tree.process_frame
 	_expect(player.current_thirst > before_thirst, "The actual spherical player interaction did not drink freshwater.")
 	_expect(home.group_state().members.any(func(member: Dictionary) -> bool: return not member.get("water_trip", {}).is_empty()), "A real player drink did not invite thirsty followers to the shore.")
+	var banks: Array = home.group_state().members.map(func(m: Dictionary): return m.get("water_trip", {}).get("bank"))
+	if banks[0] != null and banks[1] != null:
+		var spacing := Group.distance(banks[0], banks[1])
+		print("WATER_BANKS ", spacing)
+		_expect(spacing > 3.0, "Wide lake sent both followers to the same bank spot.")
 	var saw_seek := false
 	var saw_drink := false
 	var captured := false
@@ -164,7 +169,7 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	var group: Dictionary = home.group_state()
 	_expect(group.has("spring") and Group.reserved(group) == 0, "Drinking did not learn the shore or manufactured cargo.")
 	if not group.has("spring"): return
-	_expect(home.issue_order("wait", identities[1]).ok, "Could not wait at the shore.")
+	_expect(home.issue_order("wait").ok, "Could not wait at the shore.")
 	player.current_thirst = player.maximum_thirst
 	for member: Dictionary in home.group_state().members: member.hydration = 82.0
 	# A wall across the line from this bank to the saved sample must
@@ -188,6 +193,12 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	saves.save_path = "user://absent-leaf-directory/save.json"
 	_expect(home.fetch_water().code == "home.save_failed" and Group.reserved(home.group_state()) == 0, "Failed write granted water or a request.")
 	saves.save_path = old_path
+	var solo: Dictionary = home.fetch_water()
+	group = home.group_state()
+	_expect(solo.ok and group.get("water_load",false) and Group.reserved(group) == 1, "Known shore failed with both companions waiting.")
+	_expect(not home.fetch_water().ok and Group.reserved(home.group_state()) == 1, "Solo return visit doubled the carried portion.")
+	print("WATER_SOLO ", solo.code, " booked=", Group.reserved(group))
+	_expect(home.issue_order("follow", identities[0]).ok, "Could not invite just one carrier.")
 	var packed: Dictionary = home.fetch_water()
 	group = home.group_state()
 	print("WATER_FILL ", packed.code, " bank=", player.global_position, " nest=", home.home_position(), " carried=", Group.carried(group), " booked=", Group.reserved(group))
@@ -200,7 +211,7 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	if Group.reserved(group) != 3: return
 	_expect(saves.save_now() and saves.load_now(), "Could not reload while filling leaves.")
 	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
-	_face_water(player, Space.resolve(self, home.group_state().spring.water), -0.75)
+	_face_water(player, Space.resolve(self, home.group_state().spring.water), -0.16)
 	_expect(home.actors.keys() == identities and Group.reserved(home.group_state()) == 3, "Reload lost carriers or duplicated reservations.")
 	var filled := false
 	var deadline := Time.get_ticks_msec() + (26000 if _output.is_empty() else 120000)
@@ -211,6 +222,12 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 			await _sequence("fill", 24)
 		if Group.carried(home.group_state()) == 3: break
 	group = home.group_state()
+	var left: CharacterBody3D = home.actors[identities[0]]
+	var right: CharacterBody3D = home.actors[identities[1]]
+	var gap := left.global_position.distance_to(right.global_position)
+	var center := minf(player.global_position.distance_to(left.global_position), player.global_position.distance_to(right.global_position))
+	print("WATER_SPACE ", gap, " nearest=",center)
+	_expect(gap > 2.0 and center > 1.0, "Carriers overlapped at the lake.")
 	print("WATER_LEAVES ", filled, " carried=", Group.carried(group), " booked=", Group.reserved(group), " stored=", group.get("water_store",0))
 	_expect(filled and Group.carried(group) == 3 and group.get("water_store",0) == 0, "A loaded follower did not fill a real leaf at the shore.")
 	_expect(group.members.all(func(m: Dictionary) -> bool: return m.hydration <= 82.0), "Satisfied followers drank while gathering.")
@@ -232,7 +249,7 @@ func _deliver(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	var thirsty: Dictionary = home.member_record(identities[0])
 	thirsty.hydration = 35.0
 	await _until_local(func() -> bool: return home.actors[identities[0]].can_accept_offer() and home.near_nest(identities[0]), 4000)
-	_face_water(player,home.actors[identities[0]].global_position)
+	_face_water(player,home.actors[identities[0]].global_position, 0.9)
 	tree.root.size = Vector2i(1280,720)
 	home.panel._layout()
 	_expect(home.panel.open_panel(), "Could not open water controls.")
@@ -259,6 +276,8 @@ func _deliver(home: Node, player: CharacterBody3D, identities: Array) -> void:
 		print("WATER_GIVE ",home.panel.is_open," stock=",home.group_state().get("water_store",0)," thirst=",home.member_record(identities[0]).hydration)
 		_expect(not home.panel.is_open, "Share button did not close the panel")
 		if home.panel.is_open: await home.panel.close_panel()
+		await _until_local(func() -> bool: return home.actors[identities[0]].status_code == "nest_drink", 1200)
+		_expect(home.actors[identities[0]].status_code == "nest_drink", "The nest handoff was labelled as a shore visit.")
 		await _sequence("share", 24)
 	_expect(home.member_record(identities[0]).hydration > 63.0 and home.member_record(identities[0]).hydration <= 65.0 and home.group_state().get("water_store",0) == 2, "A real water handoff did not consume one portion for the thirsty member.")
 	_expect(not home.offer_water().ok and home.group_state().get("water_store",0) == 2, "Sharing duplicated the drink.")

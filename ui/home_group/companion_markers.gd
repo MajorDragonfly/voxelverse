@@ -79,7 +79,7 @@ func _draw() -> void:
 		if loaded and actor.status_code in ["near_player", "following", "returning", "waiting", "at_home"]:
 			detail = Text.text("LEAF_CARRY")
 			answering = true
-		if actor.status_code in ["fill", "meal", "decline", "scouting", "seeking_water", "drink"]:
+		if actor.status_code in ["fill", "nest_drink", "meal", "decline", "scouting", "seeking_water", "drink"]:
 			detail = Text.text(actor.ACTIVITY_KEYS[actor.status_code])
 			answering = true
 		var width := minf(246.0, maxf(font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + pixels + 28, font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x + 22))
@@ -91,7 +91,7 @@ func _draw() -> void:
 		draw_style_box(_signal if answering else _card, rect)
 		var base := Vector2(rect.get_center().x, rect.end.y)
 		draw_colored_polygon(PackedVector2Array([base + Vector2(-4, 0), base + Vector2(4, 0), base + Vector2(0, 5)]), tone)
-		var water_activity: bool = loaded or actor.status_code in ["seeking_water", "drink", "fill"]
+		var water_activity: bool = loaded or actor.status_code in ["seeking_water", "drink", "fill", "nest_drink"]
 		var icon: Texture2D = Fields.icon("water", pixels + 2) if water_activity else Icons.texture(Presentation.role_icon(actor.personality), tone, 40)
 		draw_texture_rect(icon, Rect2(rect.position + Vector2(8, 6), Vector2.ONE * (pixels + 2)), false)
 		var baseline := rect.position + Vector2(pixels + 15, roundf((pixels + 14 + font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5))

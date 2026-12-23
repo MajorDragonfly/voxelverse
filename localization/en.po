@@ -12218,3 +12218,6 @@ msgstr "At the nest, the thirstiest companion near you will drink if their water
 
 msgid "LEAF_SHARED"
 msgstr "{name} drinks from your leaf."
+
+msgid "LEAF_SIP"
+msgstr "Drinking at home"

@@ -7,7 +7,7 @@ const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
-	"meal": "HOME_EATING", "decline": "HOME_SATED",
+	"meal": "HOME_EATING", "decline": "HOME_SATED", "nest_drink": "LEAF_SIP",
 	"fill": "LEAF_FILL", "seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
 	"retreating": "LIVING_RETREAT", "recovering": "LIVING_RECOVERING", "scouting": "LIVING_SCOUTING",
 	"patrolling": "LIVING_PATROLLING", "play_approach": "WILDLIFE_PLAY_APPROACH",
@@ -49,6 +49,7 @@ var _seek_seconds := 0.0
 var _water_trip_key := ""
 var _water_sip := 0.0
 var _leave_bank := false
+var _by_water := 0.0
 
 func play_key() -> String:
 	return member_id
@@ -195,6 +196,7 @@ func take_water() -> void:
 
 func on_nest_order(order: String) -> void:
 	_leave_bank = false
+	_by_water = 0.0
 	_water_sip = 0.0
 	_water_trip_key = ""
 	_seek_seconds = 0.0
@@ -252,6 +254,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		normal.stop_distance = 0.15 if pace > 0.6 else 0.65
 		normal.speed = minf(move_speed * 1.34, pace + maxf(0.0, gap - 0.10) * 2.9)
 	_clock += delta
+	_by_water = maxf(0.0, _by_water - delta)
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)
 	_assist_seconds = maxf(0.0, _assist_seconds - delta)
 	_play_cooldown = maxf(0.0, _play_cooldown - delta)
@@ -271,7 +274,10 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	if is_instance_valid(_enemy) and (_enemy.is_dead or _enemy.is_queued_for_deletion()): _enemy = null
 	_quiet = 0.0 if is_instance_valid(_enemy) else _quiet + delta
 	if is_instance_valid(_enemy): _animator.stop_meal()
-	if not _animator.meal_action().is_empty(): return _choice(global_position, false, _animator.meal_action())
+	var meal := _animator.meal_action()
+	if not meal.is_empty():
+		var at_nest: bool = meal == "drink" and member.get("water_trip", {}).is_empty()
+		return _choice(global_position, false, "nest_drink" if at_nest else meal)
 	_social_response(delta, member.order)
 	if _recovering:
 		_stop_play("hurt")
@@ -325,12 +331,17 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 			_seek_seconds = 0.0
 			controller.cancel_water_trip(member_id)
 			return normal
-		if Shore.can_drink(self, provider, _water_source):
+		# Walk to our own place on wide banks before starting the gesture.
+		# If local avoidance obstructs the final approach, use only a position
+		# that independently passes the dry-floor, reach and visibility tests.
+		var at_bank := global_position.distance_to(_water_source.bank) < 0.95
+		if (at_bank or _seek_seconds > 3.0) and Shore.can_drink(self, provider, _water_source):
 			var action := "fill" if water.get("fetch", false) and State.hydration(member) >= State.DRINK_THRESHOLD else "drink"
 			if _animator.meal_action().is_empty():
 				if _water_sip > 0.0:
 					_water_sip = 0.0
 					if controller.finish_water_trip(member_id):
+						_by_water = 4.0
 						_preview.play_part_action("ear_perk", 0.55)
 						audio_event.emit(&"friend")
 				else:
@@ -343,6 +354,10 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	_water_trip_key = ""
 	_water_source = {}
 	_seek_seconds = 0.0
+	if _by_water > 0.0 and member.order == "follow":
+		if controller.player.velocity.slide(up_direction).length() < 0.36 and global_position.distance_to(controller.player.global_position) < 4.5:
+			return _choice(global_position, false, "near_player")
+		_by_water = 0.0
 	if member.get("water_load", false):
 		_stop_play("water")
 		_food_source = null
