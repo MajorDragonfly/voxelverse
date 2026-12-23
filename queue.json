@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 833,
+  "revision": 834,
   "paused": false,
   "intake_since_utc": "2026-12-23T15:11:14.441Z",
   "next_task_number": 8,
@@ -36,18 +36,21 @@
       "status": "waiting_ci",
       "branch": "agent/creature-chorus-homecoming-20261223",
       "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-      "head_sha": "c3f2ccc8b28e33e0c88616438f2fa9bb4e38f337",
+      "head_sha": "0ac8190004ec8188b57c1d533309089aca8888a0",
       "pr": 370,
-      "checkpoint": "PR #370 auf Kandidat c3f2ccc/Tree f0d9a85 eröffnet. Die Spiellogik, Kaltstart- und direkten Verbraucherprüfungen sind lokal mit Godot 4.6.3 grün. Lokaler Grafikstart war mangels Display vor der Szene blockiert; der PR fordert deshalb vier zusätzliche echte Heimkehransichten im vorgesehenen Environment-Render-Gate.",
+      "checkpoint": "PR #370 auf 0ac8190 aktualisiert. Spiellogik, echter Kaltstart und direkte Verbraucher sind grün. Der erste Grafiklauf war technisch grün; die Bildsichtung fand in Forward+ bei 12 m einen nahen Baumstamm vor der rechten Bildhälfte. Die reproduzierbare Heimkehransicht steht nun bei 7,5 m knapp außerhalb des Nestradius im freien Rand der Heimatlichtung. Neue vier Pflichtgates und acht DE/EN-Heimkehrbilder sind abzuwarten.",
       "blocker": null,
-      "updated_at": "2026-12-23T15:26:06.358Z",
+      "updated_at": "2026-12-23T15:46:15.545Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M4 Kreaturenphase · Sozialweg zum Nest",
       "stage_goal": "CREATURE-CHORUS-HOMECOMING: Nach dem Anlocken und Vertrauensaufbau bleibt die Heimkehrführung für ein gelerntes, noch nicht eingesetztes Nestlied über 14 Sekunden und nach Speichern/Neustart sichtbar. Am Nest kann der Spieler die Fähigkeit mit beiden Gefährten einsetzen; danach endet die Führung.",
-      "validation_links": [],
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/pull/370",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51368456270"
+      ],
       "stages": [
         {
           "id": "M6-M7-FLINT-TRANSPORT",
@@ -2280,11 +2283,13 @@
           "goal": "CREATURE-CHORUS-HOMECOMING: Nach dem Anlocken und Vertrauensaufbau bleibt die Heimkehrführung für ein gelerntes, noch nicht eingesetztes Nestlied über 14 Sekunden und nach Speichern/Neustart sichtbar. Am Nest kann der Spieler die Fähigkeit mit beiden Gefährten einsetzen; danach endet die Führung.",
           "branch": "agent/creature-chorus-homecoming-20261223",
           "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
-          "head_sha": "c3f2ccc8b28e33e0c88616438f2fa9bb4e38f337",
+          "head_sha": "0ac8190004ec8188b57c1d533309089aca8888a0",
           "pr": 370,
-          "validation": "Godot 4.6.3: nest_chorus_test 12,008 s; post-change encounter_archive 7,657 s, living_creatures_world 34,828 s, r32_11_friendship 9,344 s, living_companion 36,422 s, creature_instincts 7,496 s, creature_walk 7,190 s, spherical_creature 25,257 s. Alle grün. Renderabnahme läuft als Nächstes. PR #370 offen; vier vollständige Pflichtgates und Bildsichtung laufen.",
-          "next": "Laufende CI auf PR #370 übernehmen. Vier Pflichtgates, aktuellen Head, Branch-Aktualität und Review-Threads prüfen. Neue Heimkehrbilder DE/EN 1280×720 und 1920×1080 aus dem Grafik-Gate tatsächlich sichten; konkrete Fehler am selben Kandidaten beheben, danach übernehmen und main verifizieren.",
-          "blocker": null
+          "validation": "Lokale Godot-4.6.3-Prüfungen grün: encounter_archive_test, living_creatures_world_test, nest_chorus_test mit separatem Kaltstart sowie Friendship-, Companion-, Instincts-, Walk- und Spherical-Creature-Verbraucher. Erste Compatibility-Bilder sauber; erste Forward+-Bilder technisch gültig, aber wegen naher Baumverdeckung verworfen und Aufnahmeabstand korrigiert.",
+          "next": "Die neu gestarteten vier Pflichtgates am exakten Head 0ac8190 übernehmen. Heimkehrbilder in Compatibility und Forward+ bei 1280×720 und 1920×1080 auf freie Sicht, Übersetzung, Skalierung und erreichbare Hauptaktionen prüfen. Danach Reviews prüfen, exakt diesen Head übernehmen und main verifizieren.",
+          "blocker": null,
+          "tested_tree": "47417165ec819bb62c7dc85d7e13581469676f54",
+          "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
       "next_step": "Kreaturenphase und erstes Lager weiter vertiefen. Im nächsten Spielabschnitt das Wiedersehen mit einem befreundeten Wildtier auf einem Streifzug mit Koru und Lumi prüfen. Vorhandenes Verhalten, Reaktionen auf Gefahr und den Weg zurück zum Nest zuerst im regulären Spiel testen und die nächste Lücke anhand der Spielprobe auswählen. Spätere Wirtschaft bleibt nachrangig. Ziel-PC und Langzeitspiel offen.",
@@ -13204,7 +13209,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Laufende CI auf PR #370 übernehmen. Vier Pflichtgates, aktuellen Head, Branch-Aktualität und Review-Threads prüfen. Neue Heimkehrbilder DE/EN 1280×720 und 1920×1080 aus dem Grafik-Gate tatsächlich sichten; konkrete Fehler am selben Kandidaten beheben, danach übernehmen und main verifizieren."
+      "next": "Die neu gestarteten vier Pflichtgates am exakten Head 0ac8190 übernehmen. Heimkehrbilder in Compatibility und Forward+ bei 1280×720 und 1920×1080 auf freie Sicht, Übersetzung, Skalierung und erreichbare Hauptaktionen prüfen. Danach Reviews prüfen, exakt diesen Head übernehmen und main verifizieren."
     }
   ],
   "last_reported_revision": 432,
@@ -13292,6 +13297,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T14:17:38.357Z",
+  "updated_at": "2026-12-23T15:46:15.545Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
