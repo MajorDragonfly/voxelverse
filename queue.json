@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 838,
+  "revision": 839,
   "paused": false,
   "intake_since_utc": "2026-12-23T15:11:14.441Z",
   "next_task_number": 8,
@@ -38,18 +38,19 @@
       "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
       "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
       "pr": 370,
-      "checkpoint": "PR #370 bleibt am exakten Head 65a185d unverändert. M4-Heimkehrführung und lokaler Nesttest sind grün; neue Render- und Exportgates laufen. Der offizielle Godot-Quellshard scheiterte jedoch zum zweiten Mal identisch im bestehenden home_group_water_world_test, lokal nicht reproduzierbar; gemäß Zwei-Fehler-Regel kein dritter Lauf und keine Übernahme. Unabhängig wurde der Scan-Kandidat auf f714592 sichtkorrekt nachgebessert: echte Bounds erhalten große Tiere und Kadaver als Okkluder; Scan-, Archiv- und Weltlebewesentests sind grün, Route steht aus.",
+      "checkpoint": "PR #370 bleibt am exakten Head 65a185d offen. Die M4-Heimkehrführung ist lokal einschließlich Kaltstart grün; die acht echten Heimkehrbilder beider Renderer in DE/EN bei 1280×720 und 1920×1080 sind einzeln sichtgeprüft, vollständig eingerahmt und stilgerecht. Das Environment-Gate scheiterte erst nach den Choraufnahmen am 600-s-Timeout des bestehenden Wasser-Prüfstands; Godot hatte denselben Wasserfehler bereits zweimal. Keine weitere unveränderte Wiederholung und keine Übernahme. Der korrigierte Scan-Kandidat f714592 hat jetzt die identische Seed-15838-Route und alle direkten Scanner-Verbraucher bestanden.",
       "blocker": {
         "code": "unchanged_external_gate_failure_twice",
         "stage": "CREATURE-CHORUS-HOMECOMING",
         "evidence": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107208/job/158741519373",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257490/job/158755979212"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257490/job/158755979212",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257522/job/158755488990"
         ],
-        "detail": "home_group_water_world_test schlug auf be85912 und 65a185d mit derselben ersten Fehlerfolge ab 'Restoring shore positions pulled a follower through the player' fehl. Der unveränderte Test war lokal auf Godot 4.6.3 am PR-Stand grün. Nestchor-Code/Test liegt davor und war grün. Nach zwei unveränderten CI-Fehlern kein dritter Wiederholungsversuch.",
-        "needed_action": "Bestehenden Wasser-Prüfstand unabhängig stabilisieren oder einen erfolgreichen offiziellen Godot-Gate-Lauf auf unverändertem PR-Head 65a185d belegen; erst danach darf PR #370 integriert werden."
+        "detail": "home_group_water_world_test schlug in zwei Godot-Quellshards auf be85912 und 65a185d mit derselben ersten Fehlerfolge ab 'Restoring shore positions pulled a follower through the player' fehl. Auf 65a185d beendete zusätzlich die Forward+-Bildprobe erst nach vollständig erzeugter Chor-Matrix den Wasser-Capture nach 600 s per Timeout. Der unveränderte Test war lokal auf Godot 4.6.3 am PR-Stand grün. Nestchor-Code, Kaltstarttest und beide Chor-Bildmatrizen sind grün. Nach zwei unveränderten Quellfehlern kein dritter Wiederholungsversuch.",
+        "needed_action": "Bestehenden Wasser-Prüfstand unabhängig stabilisieren oder einen erfolgreichen vollständigen offiziellen Godot- und Environment-Gate-Lauf auf unverändertem PR-Head 65a185d belegen; erst danach darf PR #370 integriert werden."
       },
-      "updated_at": "2026-12-23T16:45:37.329Z",
+      "updated_at": "2026-12-23T16:53:13.784Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7958196710",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -61,7 +62,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107208",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107403",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107169",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107495"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107495",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257490",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257522",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382257628",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51382258066"
       ],
       "stages": [
         {
@@ -13229,7 +13234,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Die vier Pflichtgates am exakten Head 65a185d übernehmen. Danach neue Compatibility-/Forward+-Bildmatrix bei 1280×720 und 1920×1080 in DE/EN einzeln auf freie Sicht, Übersetzung, Skalierung und Hauptaktionen prüfen. Nur dann Reviews prüfen, exakt diesen Head übernehmen und main verifizieren.",
+      "next": "Laufende Desktop- und Godot-Jobs am unveränderten PR-Head terminal übernehmen und deren Originalbelege sichern. PR #370 wegen des wiederholten Wasser-Blockers nicht integrieren. Bestehenden Wasser-Prüfstand in einem unabhängigen Paket stabilisieren; danach vier offizielle Gates am exakten Nestchor-Head belegen. Den Scan-Kandidaten erst nach dieser Integration auf neuen main nachführen und grafisch/Ziel-PC prüfen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13237,11 +13242,23 @@
         "basis_sha": "5d41b1d0445d04bddc7dbf55d2ad4905649f6ca4",
         "head_sha": "f714592e89266a9b8683eba7819d36afd6254440",
         "tree_sha": "47fe119e1fd8c1e302cc10e2b3cee831cdd1f51a",
-        "status": "direct_tests_green_route_pending",
+        "status": "route_and_direct_tests_green_integration_pending",
         "goal": "Geladene Tiere und Nester außerhalb des Scanvolumens nicht mehr in jede Sichtdreieck-Okklusionsprüfung aufnehmen; identischen 360°-Schwenk mit Seed 15838 unter 50 ms bringen, ohne Sicht- oder Entdeckungsfehler.",
-        "validation": "Godot 4.6.3: scan_circle_test einschließlich 64 echter ferner Mesh-Landmarken, großem Beast außerhalb der früheren 4-m-Marge und sichtbarem Kadaver-Okkluder grün; encounter_archive_test und living_creatures_world_test grün. Grobschnitt nutzt aktuelle sichtbare Bounds statt fester Marge. Identische Seed-15838-Route muss auf diesem korrigierten Head erneut gemessen werden; Ziel-PC- und Integrationsabnahme fehlen.",
-        "next": "Auf Head f714592 die identische gespeicherte Seed-15838-Route erneut messen. Nach späterer Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen/Route wiederholen und erst dann eigenen PR starten.",
-        "updated_at": "2026-12-23T16:45:37.329Z"
+        "validation": "Godot 4.6.3 auf Tree 47fe119: scan_circle_test einschließlich 64 echter ferner Mesh-Landmarken, großem Beast und sichtbarem Kadaver-Okkluder grün; encounter_archive_test, living_creatures_world_test, creature_scan_test, nest_discovery_test und spherical_creature_test grün. Identische gespeicherte Seed-15838-Headless-Route bestanden: Scan-Schwenk Zyklus 0 max 23,176 ms, Zyklus 1 max 21,742 ms, jeweils 0 Frames >50 ms. Headless-Lauf ist keine Sicht- oder Ziel-PC-Abnahme.",
+        "next": "Nach Übernahme von PR #370 auf neuen main nachführen, direkte Prüfungen und Seed-15838-Route wiederholen; danach echte grafische Scan-Sichtprüfung und Ziel-PC-Messung, erst dann eigener PR.",
+        "updated_at": "2026-12-23T16:53:13.784Z",
+        "evidence": {
+          "route_output": "/tmp/scan-candidate-bounds",
+          "route_summary_sha256": "2634a71acfd7c306ed62f70fd32ac9ec052a59e20e58014be921196717b45834",
+          "performance_sha256": "09f03617aa89e9503d3762a14f34457e2a6730670a05d3ebb0ecfe62f2ad7ab3",
+          "capture_sha256": "3568b010bef508eb17dd39fc27d99259706843895744a66a19975acaaf972411",
+          "target_pc_acceptance": false,
+          "direct_logs": {
+            "creature_scan_test": "a08ac9b6de918e85f865040aeb9143f5f097fbff84ca6ee8eeab2bfba103e4a1",
+            "nest_discovery_test": "b5292d108b67ac847aa1e02d9d2199d7b7673a23c4fd6fc0c22cbd10fd7bbcc6",
+            "spherical_creature_test": "def2c1c7b95382aee547573ddab880778ea2cedecf7668e8f35126c0cc40022d"
+          }
+        }
       },
       "homecoming_review": {
         "head_sha": "65a185d887db746c5001ed591f4ecd228a7cfe66",
@@ -13253,7 +13270,23 @@
         "previous_observation": "DE/EN-Zieltext und offene Nestseite korrekt. Erste EN-1920-Aufnahme vor gesetztem Docklayout verworfen; spätere Nest-, Chor- und Buchbilder vollständig eingerahmt.",
         "correction": "Nach Sprach- und Skalierungswechsel zwei zusätzliche Layout-Frames vor der Aufnahme.",
         "local_validation": "Godot 4.6.3 nest_chorus_test grün; Wasser-Rückkehrtest nach nicht reproduzierbarem CI-Fehler lokal grün.",
-        "visual_status": "pending_new_head"
+        "visual_status": "approved_both_renderers",
+        "visual_observation": "Compatibility und Forward+: DE/EN bei 1280×720 und 1920×1080 einzeln geprüft; Zieltext vollständig, offene Nestseite, Fokus/Status/Hauptaktionen im Bild, keine alte Lernmeldung, EN-1920-Docks nach Layoutkorrektur vollständig. Gelegentliche Speichern-Meldung ist regulärer Spielzustand.",
+        "artifacts": {
+          "gl": {
+            "id": 17683129620,
+            "digest": "sha256:6383141d053001060a0c18085b639e79a40abb165b15d76c7dc04d7c90ae27c1"
+          },
+          "forward_plus": {
+            "id": 17684332953,
+            "digest": "sha256:b9fe73aab1b76dd67f3decdaeb46de212253e41061733cd82d074143b306980b"
+          }
+        },
+        "environment_failure": {
+          "run": 51382257522,
+          "job": 158755488990,
+          "reason": "home_group_water_world_test capture timeout after 600 seconds; chorus images already complete"
+        }
       }
     }
   ],
@@ -13342,6 +13375,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T16:45:37.329Z",
+  "updated_at": "2026-12-23T16:53:13.784Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
