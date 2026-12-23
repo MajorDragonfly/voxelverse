@@ -46,6 +46,26 @@ class RouteReportTest(unittest.TestCase):
             self.assertEqual(report["comparison"][0]["baseline_spikes_over_ms"]["100"], 1)
             self.assertIn("| 0 | walk_return |", (new / "summary.md").read_text())
 
+    def test_two_complete_turns_preserve_tails_and_first_camera_entries(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            capture = self._capture(folder)
+            capture["recipe"].update(scan_sweep_frames=2.0, cycles=1.0)
+            capture["population_0"] = {"events": [{"kind": "animals"}, {"kind": "camera_entry", "id": "fox", "entity": "animals", "stage": "walk_return", "distance_m": 47.0}],
+                                       "dropped_events": 0}
+            with (folder / "frames.csv").open("a") as out:
+                out.write("0,turn_normal,3000000,16\n0,turn_normal,3020000,20\n0,turn_scan,3036000,16\n")
+            with self.assertRaisesRegex(ValueError, "Incomplete 360-degree"):
+                write_route_summary(folder, capture)
+            with (folder / "frames.csv").open("a") as out:
+                out.write("0,turn_scan,3100000,64\n")
+            report = write_route_summary(folder, capture)
+            by_stage = {row["stage"]: row for row in report["routes"]}
+            self.assertEqual(by_stage["turn_scan"]["spikes_over_ms"]["50"], 1)
+            self.assertEqual(by_stage["turn_normal"]["spikes_over_ms"]["50"], 0)
+            self.assertEqual(report["camera_entries"][0]["entries"], [{"kind": "camera_entry", "id": "fox", "entity": "animals", "stage": "walk_return", "distance_m": 47.0}])
+            self.assertFalse(report["target_pc_acceptance"])
+
     def test_rejects_different_planet_face(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

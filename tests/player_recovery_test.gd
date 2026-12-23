@@ -42,6 +42,24 @@ func _run() -> void:
 	player.respawned.connect(func(): returns += 1)
 	await physics_frame
 	await process_frame
+	# Advance the real timer deterministically to both sides of the boundary.
+	player.recovery.begin_arrival()
+	var arrival_health: float = player.current_health
+	paused = true
+	player.recovery.advance(1.0)
+	paused = false
+	root.get_node("SessionFlow").loading = true
+	player.recovery.advance(1.0)
+	root.get_node("SessionFlow").loading = false
+	check(is_equal_approx(player.recovery.wildlife_grace, 10.0), "Loading or pause spent wildlife grace")
+	for second in 10:
+		player.recovery.advance(0.99)
+		player.receive_wildlife_bite(15.0, null)
+		check(player.wildlife_protected() and player.current_health == arrival_health, "Wildlife bite during arrival")
+		player.recovery.advance(0.01)
+	check(is_zero_approx(player.recovery.wildlife_grace), "Wildlife grace outlasted ten seconds")
+	player.recovery.advance(0.001)
+	check(not player.wildlife_protected(), "Wildlife grace never ended")
 	var living: Dictionary = player.export_runtime_state()
 	player.toggle_inspection_mode()
 	player.receive_damage(100000)
@@ -88,7 +106,8 @@ func _run() -> void:
 	var target := Target.new()
 	scene.add_child(target)
 	target.position = player.position + Vector3(0, 0, -1)
-	check(player.perform_bite_on_target(target) and target.attacks == 1 and not player.recovery.protected(), "Successful attack retained invulnerability")
+	player.recovery.begin_arrival()
+	check(player.perform_bite_on_target(target) and target.attacks == 1 and not player.wildlife_protected(), "Successful attack retained invulnerability")
 	target.queue_free()
 	obstruction.queue_free()
 	await physics_frame

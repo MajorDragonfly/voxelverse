@@ -8,7 +8,7 @@ Freigegeben durch Lars am 16.09.2026. Der konkrete Arbeitsrahmen steht in
 | Stand | Quelltests | Runtime | Grafik / native Exporte |
 |---|---|---|---|
 | Entwurfs-PR | Vorhandene Vertragsauswahl anhand des tatsächlichen Merge-Trees | Bei gemeinsamem/unbekanntem Pfad vollständig | Bei Fertigmeldung |
-| Fertiger Code-PR | Vollständig, bis zu vier disjunkte Shards | Vollständig | Beide Renderer / Linux und Windows |
+| Fertiger Code-PR | Vollständig, bis zu acht disjunkte Gruppen | Vollständig | Beide Renderer / Linux und Windows |
 | Reiner Dokumentations-PR | Struktur, Hygiene, Werkzeugfälle, Dashboard | Explizit nicht nötig | Explizit nicht nötig |
 | main / manueller Lauf | Vollständig | Vollständig | Vollständig |
 
@@ -25,7 +25,7 @@ nicht schon beim Fertigmelden die vier für einen Merge erforderlichen Gates erf
 Render-Jobs verwenden den bestehenden Editor-Cache ohne Desktop-Exportvorlagen.
 Die vollständigen Vorlagen bleiben für tatsächliche Exporte vorhanden.
 
-Die vier Quelltestjobs werden nach den gemessenen Laufzeiten in
+Die acht Quelltestjobs werden nach den gemessenen Laufzeiten in
 `tools/validation/source_timings.json` ausgeglichen. Jede ausgewählte Prüfung
 läuft genau einmal; neue Tests erhalten ein konservatives Planungsgewicht von
 900 Sekunden. Das Gewicht ändert keinen Timeout. Der Plan zeigt seine geschätzten
@@ -38,6 +38,96 @@ Basis. Der Integrationschat bündelt abgeschlossene Lieferungen zu einem aktuell
 Merge-Tree und startet dessen vollständige Abnahme einmal. Bei unveränderten
 Quellen und laufendem CI keine zweite lokale Vollsuite starten. Nach erfolgreichen
 Gates ist die nächste Aktion die Übernahme oder eine konkrete Fehlerdiagnose.
+
+## Vom Spielproblem zur geprüften Änderung
+
+Den Tageslauf um 16:05 Uhr (Europe/Berlin) beibehalten. Nach 15 Minuten aktiver
+Arbeit die Sicherung beginnen, spätestens nach 20 Minuten sowie vor langen
+Prüfungen den Stand auf dem eigenen Branch sichern. Basis, Head, ausgeführte
+Tests, offene Risiken und den nächsten Schritt nach dem unten beschriebenen
+Queue-Verfahren festhalten. Der Tageslauf übernimmt das selbst. Während einer
+externen Prüfung nur geänderte Zwischenstände sichern. Unabhängige Vorarbeit
+getrennt halten, damit die laufende Prüfung ihren Stand behält.
+
+Für die Kreaturenphase und den ersten Stamm sind 40 % Spieltiefe, 25 % Leistung
+und Stabilität, 20 % Grafik, Animation und Atmosphäre sowie 15 % Qualitätssicherung
+ein Richtwert über mehrere Pakete. Zu jeder Änderung ein erkennbares Spielerziel
+und einen reproduzierbaren Fehler oder ein beobachtbares Erfolgskriterium festlegen.
+
+### Kurze Prüfung vor der Integration
+
+`python3 tools/validate_godot.py --changed-since BASIS_SHA --plan --summary` nennt die
+ersten betroffenen Tests. Für die engste passende Probe beispielsweise
+`python3 tools/validate_godot.py --scenarios creature_arrival creature_camera --skip-main`
+verwenden. Bei gleichem Importstand ist `--skip-import` möglich. Die Zuordnung in
+`tools/validation/contracts.json` bestimmt die Reihenfolge innerhalb der acht
+Gruppen. Sie ändert weder die Vollständigkeit noch die Abnahmekriterien.
+Die beiden früher späten Nestfehler werden bei passenden Änderungen vorgezogen.
+
+| Szenario | Nachweis | Ergänzende Spielprobe |
+|---|---|---|
+| `creature_arrival` | Welt 15838, Neuerstellung 23757, Bisse bis 9,99 s, Schutzende nach 10 s, Rückkehr auch im neuen Prozess | Weitere Welten wählen, ohne Angriff starten und die Umgebung beobachten |
+| `creature_camera` | Zielwahl, Sichtlinie und Auswertung | In beiden Richtungen laufen und beim Schwenk Hänger zählen |
+| `creature_social` | Freundschaft, Begleiter und Talente | Einen neuen Spieler ohne Hilfe ein Tier anlocken, Vertrauen gewinnen und am Nest eine Fähigkeit einsetzen lassen. Erste unklare Handlung festhalten und überarbeiten |
+| `campaign_flight` | Flugsteuerung, Kampagnenreise und Fortsetzung | Vergleich der bewegten Küste bei identischen Einstellungen |
+| `campaign_restart` | Speichern, neuer Prozess und Weiterspielen | Ort, Tiere, Fortschritt und aktive Aufgabe vor und nach dem Laden vergleichen |
+
+### Messung und sichtbare Wirkung trennen
+
+Mit Godot 4.6.3 auf demselben Rechner, gleicher Auflösung, Welt und Grafikstufe
+einen Ausgangslauf und dann die Änderung messen. Die Ausgabeordner müssen neu
+sein und außerhalb des Projekts liegen.
+
+```sh
+python3 tools/profile_performance.py --renderer forward_plus --cycles 2 --walk-seconds 600 --population-readiness --output ../vorher
+python3 tools/profile_performance.py --renderer forward_plus --cycles 2 --walk-seconds 600 --population-readiness --replay ../vorher --compare ../vorher --output ../nachher
+```
+
+Jeder Durchgang dreht die echte Kamera zweimal um 360 Grad mit jeweils 144 Bildern.
+Nach dem Laden wechselt die Reihenfolge von normal und Scan. In `summary.md`
+Bildzeiten p95/p99 und Hänger über 50 ms für beide Zustände und beide Wege
+prüfen. `--no-scan-sweep` dient alten Messreihen. Vergleiche mit anderer Route
+oder anderem Rechner werden abgelehnt. Die kurze CI-Route belegt die Messfunktion.
+Der lange Lauf auf dem Windows-Zielrechner bleibt eine eigene Abnahme.
+
+Für Sichtprüfung und Wiedererkennung eine kurze Strecke separat aufnehmen.
+
+```sh
+python3 tools/profile_performance.py --renderer forward_plus --cycles 2 --walk-seconds 12 --output ../strecke
+python3 tools/profile_performance.py --renderer forward_plus --cycles 2 --walk-seconds 12 --film-walk --replay ../strecke --route-from ../strecke --output ../sicht
+```
+
+`capture.json` hält Bilder mit Zeitpunkt, Richtung und Durchgang fest.
+`route-summary.json` nennt die erste Distanz im Kamerabereich und identische
+Tier- und Nest-IDs auf dem Rückweg sowie nach dem Laden. Verdeckung durch
+Gelände und Zeitpunkt des sichtbaren Erscheinens im Film prüfen. Ein fehlender
+Treffer allein belegt keinen Verlust im Spielstand. Die Aufnahme kann
+Bildzeiten verändern. Mit FFmpeg entsteht `walk/approach.mp4`, sonst liegen
+die Einzelbilder zur Sichtprüfung vor.
+
+Die Grafikprüfung legt unter `flight/` je Renderer zwei Standbilder und eine
+drei Sekunden lange Pilotensequenz mit 45 Bildern ab. Auf springende Küsten,
+plötzlich sichtbare Bäume und den Horizont achten. Mit FFmpeg erzeugt
+`python3 tools/flight_clip.py NEU/flight vergleich.mp4 --previous ALT/flight`
+den alten Flug links und den neuen rechts. Die Aufnahme prüft Prüfsummen,
+Welt-Seed, Route und Renderer. Ein erster Film ist die Basis für spätere Vergleiche.
+
+### Laufzeiten pflegen
+
+`python3 tools/refresh_source_timings.py ../historie/runs.json` bildet je Test
+den Median aus bis zu drei vollständigen erfolgreichen Hauptläufen. Das JSON
+enthält eine Liste mit dem jüngsten Lauf zuerst. Jeder Eintrag enthält
+`run_id`, `head_sha`, `tree`, `conclusion` (`success`), `event` (`push`),
+`branch` (`main`) und `artifacts` mit `id`, `name`, `job_id`, `digest`
+(`sha256:…`). Die acht unveränderten Archive je Lauf liegen daneben als
+`<id>.zip`. Bei fehlenden Ergebnissen oder gemischten Quellen bleibt die
+bisherige Datei erhalten. Die Planzeiten sind Schätzungen ohne Rüstzeiten.
+
+Der Desktop-Lauf erprobt `--parallel-production` für Milch und Eier mit demselben
+Export. Beide Wege haben eigene Daten, Protokolle, Zeitlimits und Erfolgsmarker.
+Erst ein nachgewiesener Neustart im isolierten Datenordner erlaubt Parallelbetrieb.
+Andernfalls bleiben beide Wege nacheinander aktiv. Für den Vergleich die Option
+weglassen. Dauer, Fehler und belegte Runner-Minuten gemeinsam auswerten.
 
 ## GitHub einmalig einrichten
 

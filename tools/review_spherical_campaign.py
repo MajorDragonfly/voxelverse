@@ -1,9 +1,11 @@
 """Capture the real spherical creature/editor/water flow in a graphical session."""
 import argparse
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 
+from flight_clip import encode, record
 from validation_support import isolated_env, validation_editor
 from validate_godot import ERROR
 
@@ -52,8 +54,9 @@ def main():
         raise RuntimeError(f"Spherical graphical acceptance failed; inspect {output / 'runtime.log'}")
     check_captures(output)
     flight = output / "flight"
-    flight.mkdir(exist_ok=True)
+    flight.mkdir(exist_ok=False)
     with validation_editor(args.godot) as editor, tempfile.TemporaryDirectory(prefix="flight-review-") as userdata:
+        engine = subprocess.check_output([str(editor), "--version"], text=True, timeout=30).strip()
         run = subprocess.run([
             str(editor), "--path", str(project), "--rendering-method", args.renderer,
             "--audio-driver", "Dummy", "--resolution", "1280x720",
@@ -65,6 +68,13 @@ def main():
     if run.returncode or ERROR.search(run.stdout) or "FLIGHT_RENDER_PASSED" not in run.stdout or frames != {"coast.png", "upland.png"}:
         print(run.stdout, flush=True)
         raise RuntimeError(f"Flight graphical acceptance failed; inspect {flight / 'runtime.log'}")
+    seeds = [int(line.split()[1]) for line in run.stdout.splitlines() if line.startswith("FLIGHT_REVIEW_SEED ")]
+    if len(seeds) != 1:
+        raise RuntimeError("Missing or ambiguous trial seed")
+    record(flight, args.renderer, seeds[0], engine)
+    # Hosted images without an encoder retain every validated frame for offline comparison.
+    if shutil.which("ffmpeg"):
+        encode(flight, flight / "coast.mp4")
     print(f"Spherical graphics passed in {args.renderer}: {output}")
 
 

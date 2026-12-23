@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build and exercise a release package outside the source project directory."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import threading
 import hashlib
 import json
 import os
@@ -21,6 +23,28 @@ PRESETS = {"linux": ("Linux Desktop", "voxelverse.x86_64"),
            "windows": ("Windows Desktop", "voxelverse.exe")}
 
 
+def check_production(run, executable, package, root, logs, *, parallel):
+    """Both campaigns read the same package and own separate userdata and logs."""
+    def probe(name, extra, marker):
+        command = [str(executable), "--headless", "--verbose", "--", "--sphere-gameplay-smoke", *extra]
+        run(name, command, package, isolated_env(root / (name + "-userdata")), timeout=900)
+        if marker not in (logs / (name + ".log")).read_text(encoding="utf-8"):
+            raise RuntimeError(f"Native executable did not complete {name} acceptance.")
+
+    probes = [("packaged_spherical_gameplay", [], "SPHERICAL_GAMEPLAY_PASSED"),
+              ("packaged_spherical_egg_production", ["--egg-production"], "SPHERICAL_EGG_PRODUCTION_PASSED")]
+    started = time.monotonic()
+    if parallel:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(probe, *args) for args in probes]
+            for job in jobs:
+                job.result()
+    else:
+        for args in probes:
+            probe(*args)
+    return {"parallel": parallel, "wall_seconds": round(time.monotonic() - started, 3)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True)
@@ -28,6 +52,8 @@ def main():
     parser.add_argument("--platform", choices=PRESETS, default="windows" if os.name == "nt" else "linux")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--skip-import", action="store_true")
+    parser.add_argument("--parallel-production", action="store_true",
+                        help="Measure the two isolated production journeys concurrently on this host")
     args = parser.parse_args()
     try:
         return validate(args)
@@ -62,8 +88,12 @@ def validate(args):
             raise RuntimeError(f"Export source changed or became unavailable: {phase}")
         return observation
 
+    # SourceRun maintains a shared file cache and ordered observation journal.
+    journal = threading.Lock()
+
     def run(name, command, cwd, env=None, timeout=120):
-        observe("before_" + name)
+        with journal:
+            observe("before_" + name)
         started = time.monotonic()
         try:
             process = subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
@@ -81,14 +111,15 @@ def validate(args):
         failed = status != 0 or ERROR.search(text) is not None
         log_path = logs / f"{name}.log"
         log_path.write_text(text, encoding="utf-8")
-        observation = source_run.observe(name)
-        result = {"name": name, "process_passed": not failed, "passed": not failed and not source_run.blocked,
-                  "exit_code": status, "seconds": round(time.monotonic() - started, 3),
-                  "command": command, "source_status": observation["status"],
-                  "source_sha256": observation["source"].get("source_sha256"),
-                  "log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest()}
-        results.append(result)
-        print(json.dumps(result), flush=True)
+        with journal:
+            observation = source_run.observe(name)
+            result = {"name": name, "process_passed": not failed, "passed": not failed and not source_run.blocked,
+                      "exit_code": status, "seconds": round(time.monotonic() - started, 3),
+                      "command": command, "source_status": observation["status"],
+                      "source_sha256": observation["source"].get("source_sha256"),
+                      "log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest()}
+            results.append(result)
+            print(json.dumps(result), flush=True)
         if not result["passed"]:
             print(text[-12000:], flush=True)
             raise RuntimeError(f"Export validation failed: {name}")
@@ -146,18 +177,20 @@ def validate(args):
             for name, flag, marker, timeout in [
                 ("pause_menu", "--pause-menu-smoke", "PAUSE_MENU_PASSED", 240),
                 ("spherical_creature", "--sphere-creature-smoke", "SPHERICAL_CREATURE_PASSED", 180),
-                ("spherical_gameplay", "--sphere-gameplay-smoke", "SPHERICAL_GAMEPLAY_PASSED", 900),
                 ("body_travel", "--body-travel-smoke", "BODY_TRAVEL_PASSED", 420),
             ]:
                 run(f"packaged_{name}", [str(executable), "--headless", "--verbose", "--", flag],
                     package, isolated_env(root / f"{name}-userdata"), timeout=timeout)
                 if marker not in (logs / f"packaged_{name}.log").read_text():
                     raise RuntimeError(f"Native executable did not complete {name} acceptance.")
-            run("packaged_spherical_egg_production", [str(executable), "--headless", "--verbose", "--",
-                                                       "--sphere-gameplay-smoke", "--egg-production"],
-                package, isolated_env(root / "egg-production-userdata"), timeout=900)
-            if "SPHERICAL_EGG_PRODUCTION_PASSED" not in (logs / "packaged_spherical_egg_production.log").read_text():
-                raise RuntimeError("Native executable did not complete real egg transport, meal and restart acceptance.")
+            # Require physical evidence that the native executable honored the
+            # private appdata root before allowing two games to run together.
+            requested = getattr(args, "parallel_production", False)
+            isolated = any(p.is_file() for p in (root / "sphere-userdata").rglob("sphere_campaign_restart.json"))
+            summary["production"] = check_production(
+                run, executable, package, root, logs, parallel=requested and isolated)
+            summary["production"].update(requested=requested, isolated_restart_verified=isolated)
+            print("PRODUCTION_TIMING", json.dumps(summary["production"]), flush=True)
             # Official 4.6.3 release templates disable --script. Keep that intact:
             # use the editor to instrument the exact release PCK, after starting
             # the untouched release executable above. Neither sees source files.

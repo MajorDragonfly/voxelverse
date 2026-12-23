@@ -118,6 +118,11 @@ func _run() -> void:
 		var intro := tree.current_scene.get_node_or_null("ChapterShot")
 		_expect(intro != null, "New game did not hatch")
 		if intro != null: intro.finish()
+		var hatchling: CharacterBody3D = tree.current_scene.player
+		var starting_health: float = hatchling.current_health
+		_expect(hatchling.wildlife_protected(), "New campaign 23757 started without wildlife grace")
+		hatchling.receive_wildlife_bite(15.0, null)
+		_expect(hatchling.current_health == starting_health, "Wildlife damaged the new hatchling")
 		_expect(landing_frames >= 2, "Landing blocked the loading sky during terrain assembly.")
 		_expect(tree.root.disable_3d == previous_3d, "Arrival changed the viewport 3D setting.")
 		var flora_start: int = Time.get_ticks_msec()

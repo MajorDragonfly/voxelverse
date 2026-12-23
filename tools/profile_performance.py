@@ -30,6 +30,9 @@ def main():
     parser.add_argument("--mode", choices=["route", "saves", "developed", "startup"], default="route")
     parser.add_argument("--production", choices=["milk", "eggs"], default="milk", help="Developed profile's real production chain")
     parser.add_argument("--compare", type=Path, help="Compare a route or developed report with the same recipe/hardware")
+    parser.add_argument("--film-walk", action="store_true",
+                        help="Separate graphical review of both directions and reload, up to 30 s outward. No timing comparison")
+    parser.add_argument("--no-scan-sweep", action="store_true", help="Replay a legacy route without the paired camera turns")
     parser.add_argument("--population-readiness", action="store_true", help="Route-only R32-02 readiness observations; identical instrumentation required before/after")
     parser.add_argument("--replay", type=Path, help="Prior route/startup report directory: reuse its exact initial save and immutable region blobs")
     parser.add_argument("--route-from", type=Path, help="Route capture directory: follow its first outward breadcrumbs in both cycles, instead of time-based headings")
@@ -49,6 +52,9 @@ def main():
         parser.error("Developed profiles use the existing seed 15838 scenario; --replay belongs to route mode")
     if args.compare and args.mode not in ("route", "developed"):
         parser.error("--compare requires --mode route or developed")
+    if args.film_walk and (args.mode != "route" or args.renderer == "headless" or args.walk_seconds > 30
+                           or args.no_scan_sweep or args.compare or args.cycles != 2):
+        parser.error("--film-walk requires a graphical two-cycle route up to 30 s with turns and no timing comparison")
     if args.population_readiness and args.mode != "route":
         parser.error("--population-readiness requires route mode")
     if args.route_from and (args.mode != "route" or not args.replay):
@@ -65,7 +71,7 @@ def main():
     output = args.output.expanduser().resolve() if args.output else Path(tempfile.mkdtemp(prefix="voxelverse-performance-"))
     if output.is_relative_to(project):
         parser.error("Performance reports must be outside the source project")
-    if any((output / name).exists() for name in ("performance.json", "capture.json", "engine.log", "frames.csv", "process-memory.json", "fixture", "summary.md", "route-summary.json", "startup-fixture.json", "startup-progress.json", "prepare.log")) or list(output.glob("cycle_*-*.json")):
+    if any((output / name).exists() for name in ("performance.json", "capture.json", "engine.log", "frames.csv", "process-memory.json", "fixture", "summary.md", "route-summary.json", "startup-fixture.json", "startup-progress.json", "prepare.log", "walk")) or list(output.glob("cycle_*-*.json")):
         parser.error("Choose a new output directory to preserve earlier measurements")
     output.mkdir(parents=True, exist_ok=True)
     recipe = {"protocol": 2, "mode": args.mode, "seed": args.seed, "cycles": args.cycles,
@@ -73,6 +79,11 @@ def main():
               "stage_timeout_seconds": args.stage_timeout, "resolution": args.size, "renderer": args.renderer}
     if args.mode == "route":
         recipe["steering"] = "local_collision_v2"
+        if not args.no_scan_sweep:
+            recipe["scan_sweep_frames"] = 144
+        if args.film_walk:
+            recipe["film_walk"] = True
+            (output / "walk").mkdir()
         if args.population_readiness:
             recipe["population_readiness"] = "r32_02_observed_v1"
     if args.mode == "developed":
@@ -138,6 +149,8 @@ def main():
             if args.mode == "developed":
                 command[-1:] = ["--performance-config", str(config_path)]
             timeout = args.cycles * (4 * args.stage_timeout + 3 * args.walk_seconds + 2 * args.settle_frames / args.frame_cap) + 60
+            if "scan_sweep_frames" in recipe:
+                timeout += args.cycles * (60 + 2 * recipe["scan_sweep_frames"] / args.frame_cap)
             if args.mode == "developed":
                 timeout = args.cycles * 1000 + 60
             log_path = output / "engine.log"

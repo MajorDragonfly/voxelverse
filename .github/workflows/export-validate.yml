@@ -73,6 +73,7 @@ jobs:
       - name: Export and validate outside the source checkout
         run: >-
           python tools/validate_export.py
+          --parallel-production
           --godot "${{ runner.temp }}/godot-export-toolchain/editor/${{ matrix.editor }}"
           --platform ${{ matrix.platform }}
           --output "${{ runner.temp }}/voxelverse-export"

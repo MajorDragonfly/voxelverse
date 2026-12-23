@@ -48,6 +48,11 @@ freie Aufgabe; bei leerer Liste ruht die Entwicklung. Echte Blockaden dokumentie
 und nur davon unabhängige Aufgaben fortsetzen. Ablauf, atomarer Leasewechsel und
 Auftragseingang: [Aufgabenwarteschlange](docs/DEVELOPMENT_WORKFLOW.md#aufgabenwarteschlange).
 
+Nach 15 Minuten aktiver Entwicklung die Sicherung beginnen. Spätestens nach
+20 Minuten sowie vor langen Prüfungen den fortsetzbaren Code auf dem eigenen
+Branch und die Übergabe in der Queue sichern. Den stabilen Prüfstand während
+der Abnahme unverändert lassen. Unabhängige Vorarbeit separat bündeln.
+
 ## Einstieg und Fortsetzung
 
 Kompakter Paketstart: `python3 tools/work_context.py next --live --limit 3`.
@@ -114,6 +119,11 @@ prüft direkte Rahmenüberschreibungen. Die Godot-Tests `ui_design_preview_test`
 und `editor_localization_test` prüfen gemeinsame Komponenten und die Werkstatt.
 
 ## Einmal gezielt prüfen
+
+Zuerst den betroffenen Spielablauf prüfen. Der Änderungsplan nennt die ersten
+Tests. Mit `--scenarios creature_arrival --skip-main` lässt sich etwa die Ankunft
+gezielt prüfen. [Spielproben und Messungen](docs/DEVELOPMENT_WORKFLOW.md#vom-spielproblem-zur-geprüften-änderung)
+beschreibt die Wiederholungen, Vergleichsfilme und Grenzen der Belege.
 
 - Verwende `tools/validation/contracts.json` als einzige Testzuordnung. Neue
   Godot-Tests genau einmal dort registrieren. `--contracts` wählt vorhandene Tests,

@@ -5,10 +5,13 @@ import json
 import math
 from pathlib import Path
 import statistics
+import shutil
+import subprocess
 
 
 THRESHOLDS_MS = (33.0, 50.0, 100.0)
 ROUTE_STAGES = ("walk_outward", "walk_return")
+TURN_STAGES = ("turn_normal", "turn_scan")
 
 
 def _percentile(values, fraction):
@@ -20,12 +23,21 @@ def _percentile(values, fraction):
 
 def summarize(directory, capture):
     samples = {}
+    sweep_frames = capture["recipe"].get("scan_sweep_frames")
+    stages = ROUTE_STAGES + TURN_STAGES if sweep_frames else ROUTE_STAGES
     with (directory / "frames.csv").open(newline="", encoding="utf-8") as source:
         for row in csv.DictReader(source):
-            if row["stage"] not in ROUTE_STAGES or not row["frame_ms"]:
+            if row["stage"] not in stages or not row["frame_ms"]:
                 continue
             key = (int(row["cycle"]), row["stage"])
             samples.setdefault(key, []).append((int(row["tick_us"]), float(row["frame_ms"])))
+    if sweep_frames:
+        for cycle in range(int(capture["recipe"]["cycles"])):
+            for name in TURN_STAGES:
+                if len(samples.get((cycle, name), [])) != sweep_frames:
+                    raise ValueError(f"Incomplete 360-degree turn in cycle {cycle}: {name}")
+            if any(not samples.get((cycle, name)) for name in ROUTE_STAGES):
+                raise ValueError(f"Incomplete walking route in cycle {cycle}")
     result = []
     for (cycle, stage), frames in sorted(samples.items()):
         values = [value for _, value in frames]
@@ -58,6 +70,37 @@ def _walking_start(capture):
     return outcomes[0]["breadcrumbs"][0]
 
 
+def reobserved(groups):
+    """Report actual ID overlap. An absent wanderer alone cannot prove a save bug."""
+    matches = []
+    for group in groups:
+        for kind in ("animals", "nests"):
+            def seen(entries, stage):
+                return {e["id"] for e in entries if e["entity"] == kind and e["stage"] == stage}
+            outward, returning = [seen(group["entries"], stage) for stage in ROUTE_STAGES]
+            first = {e["id"] for e in groups[0]["entries"] if e["entity"] == kind}
+            matches.append({"cycle": group["cycle"], "entity": kind,
+                            "both_directions": sorted(outward & returning),
+                            "again_after_reload": sorted(first & (outward | returning)) if group["cycle"] else None})
+    return matches
+
+
+def walk_movie(directory, pictures):
+    for cycle in (0, 1):
+        for stage in ROUTE_STAGES:
+            if not any(row["cycle"] == cycle and row["stage"] == stage for row in pictures):
+                raise ValueError(f"Missing walk pictures for {cycle} {stage}")
+    for i, row in enumerate(pictures):
+        if row["file"] != f"walk/{i:04}.jpg" or not (directory / row["file"]).is_file():
+            raise ValueError("Incomplete walk image sequence")
+    if shutil.which("ffmpeg"):
+        subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-n", "-framerate", "10",
+                        "-start_number", "0", "-i", str(directory / "walk" / "%04d.jpg"),
+                        "-frames:v", str(len(pictures)), "-c:v", "libx264", "-threads", "2",
+                        "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", str(directory / "walk" / "approach.mp4")], check=True)
+
+
 def write_route_summary(directory, capture, compare=None):
     rows = summarize(directory, capture)
     baseline = None
@@ -78,6 +121,19 @@ def write_route_summary(directory, capture, compare=None):
     result = {"protocol": 1, "source": capture.get("source"), "target_pc_acceptance": False,
               "notes": "Wall-clock process-frame intervals; scene-lifetime maxima do not prove same-frame causality. First/reloaded cycles and outward/return routes are separate.",
               "routes": rows}
+    if capture["recipe"].get("scan_sweep_frames"):
+        result["camera_entries"] = [
+            {"cycle": cycle, "dropped_events": population["dropped_events"],
+             "entries": [e for e in population["events"] if e["kind"] == "camera_entry"]}
+            for cycle in range(int(capture["recipe"]["cycles"]))
+            for population in [capture[f"population_{cycle}"]]]
+        result["reobserved"] = reobserved(result["camera_entries"])
+        result["camera_limit"] = "First frustum entry by ID and direction. Occlusion and visible pixels require a visual check."
+    if capture["recipe"].get("film_walk"):
+        if compare is not None:
+            raise ValueError("Walk recordings cannot be used for timing comparisons")
+        walk_movie(directory, capture["pictures"])
+        result["notes"] = "Visual review only. Image capture affects timings. Playback at 10 fps, timestamps in capture.json."
     if baseline is not None:
         result["comparison"] = [{"cycle": new["cycle"], "stage": new["stage"],
                                   "baseline_p95_ms": old["p95_ms"], "current_p95_ms": new["p95_ms"],
@@ -96,6 +152,24 @@ def write_route_summary(directory, capture, compare=None):
         lines.append(f'| {row["cycle"]} | {row["stage"]} | {row["frames"]} | {row["p50_ms"]:.1f} | '
                      f'{row["p95_ms"]:.1f} | {row["p99_ms"]:.1f} | {row["max_ms"]:.1f} | '
                      f'{counts["33"]} | {counts["50"]} | {counts["100"]} |')
+    if capture["recipe"].get("film_walk"):
+        lines.insert(2, result["notes"])
+    if "camera_entries" in result:
+        lines.extend(["", result["camera_limit"], ""])
+        for group in result["camera_entries"]:
+            for stage in ROUTE_STAGES:
+                for kind in ("animals", "nests"):
+                    values = [e["distance_m"] for e in group["entries"]
+                              if e["entity"] == kind and e["stage"] == stage]
+                    if values:
+                        lines.append(f'{group["cycle"]} {stage} {kind}: {len(values)} first entries, '
+                                     f'{min(values):.1f} to {max(values):.1f} m.')
+            if group["dropped_events"]:
+                lines.append(f'Incomplete event log: {group["dropped_events"]} dropped.')
+        for entry in result["reobserved"]:
+            count = entry["again_after_reload"]
+            again = f', {len(count)} seen again after reload' if count is not None else ""
+            lines.append(f'{entry["cycle"]} {entry["entity"]}: {len(entry["both_directions"])} seen both ways{again}.')
     if baseline is not None:
         lines += ["", "Comparison uses the same recipe, host, renderer, start address and planet;"
                   " inspect the raw frames and fixture before attributing a change.", ""]

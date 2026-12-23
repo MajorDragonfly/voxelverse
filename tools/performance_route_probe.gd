@@ -20,6 +20,7 @@ var samples: Dictionary = {}
 var started: int
 var last_tick: int
 var next_snapshot: int = 0
+var next_picture: int = 0
 var stage: String
 var cycle: int = -1
 var headless: bool
@@ -92,6 +93,9 @@ func _run() -> void:
 		_begin("settle")
 		await _settle()
 		_end()
+		if recipe.has("scan_sweep_frames"):
+			await _paired_turns(player)
+			if not failures.is_empty(): break
 		_begin("walk_outward")
 		await _walk_outward(player)
 		_end()
@@ -156,6 +160,33 @@ func _is_world() -> bool:
 	return current_scene != null and current_scene.scene_file_path == Surface.SCENE \
 		and is_instance_valid(current_scene.player) and is_instance_valid(current_scene.terrain) \
 		and is_instance_valid(current_scene.flora) and is_instance_valid(current_scene.population)
+
+func _paired_turns(player: CharacterBody3D) -> void:
+	# Two matched rotations in the running campaign. Reverse the order on reload
+	# to expose warm-up bias. No manual physics calls, teleports or paused AI.
+	var pivot: Node3D = player.camera_pivot
+	var scanner: Node = player.get_node("CreatureScanner")
+	var start_rotation := pivot.rotation
+	var previous_mode := Input.mouse_mode
+	var initial_scan: bool = player.inspection_mode_enabled
+	var frames: int = int(recipe.scan_sweep_frames)
+	if not headless: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	for enabled: bool in ([false, true] if cycle % 2 == 0 else [true, false]):
+		pivot.rotation = start_rotation
+		_begin("turn_scan" if enabled else "turn_normal")
+		if player.inspection_mode_enabled != enabled: player.toggle_inspection_mode()
+		for index in range(frames):
+			pivot.rotation.y = start_rotation.y + TAU * float(index + 1) / float(frames)
+			await _tick()
+			if player.is_dead or scanner.active() != enabled or not scanner.is_physics_processing():
+				failures.append("Scanner state changed during the paired turn.")
+				break
+		_end()
+		if not failures.is_empty(): break
+	pivot.rotation = start_rotation
+	if player.inspection_mode_enabled != initial_scan: player.toggle_inspection_mode()
+	if not headless: Input.mouse_mode = previous_mode
+
 
 func _walk_outward(player: CharacterBody3D) -> void:
 	if config.has("fixed_route"):
@@ -322,6 +353,20 @@ func _tick() -> void:
 	raw.store_csv_line(row)
 	if _is_world() and not flow.loading:
 		population_recorder.sample(current_scene.population, now)
+		if recipe.has("scan_sweep_frames") and stage in ["walk_outward", "walk_return"]:
+			population_recorder.sample_camera(current_scene.population, stage, now)
+			if recipe.has("film_walk") and now >= next_picture:
+				next_picture = now + 100000
+				if not report.has("pictures"): report.pictures = []
+				if report.pictures.size() >= 2400:
+					if failures.is_empty(): failures.append("Walk picture budget exceeded")
+				else:
+					var path := "walk/%04d.jpg" % report.pictures.size()
+					var image := root.get_texture().get_image()
+					if image == null or image.is_empty() or image.save_jpg(str(config.output).path_join(path), 0.88) != OK:
+						if failures.is_empty(): failures.append("Could not save walk frame")
+					else:
+						report.pictures.append({"file":path, "cycle":cycle, "stage":stage, "tick_us":now})
 	if now >= next_snapshot:
 		var snapshot: Dictionary = _world_snapshot()
 		snapshot.merge(Stats.process_memory())
@@ -370,6 +415,7 @@ func _begin(label: String) -> void:
 	for key in ["frame_ms", "process_monitor_ms", "physics_monitor_ms", "render_cpu_ms", "render_gpu_ms", "draw_calls"]: samples[key] = []
 	started = Time.get_ticks_usec()
 	last_tick = started
+	next_picture = 0
 
 func _end() -> void:
 	var value: Dictionary = {"stage": stage, "cycle": cycle, "elapsed_ms": (Time.get_ticks_usec() - started) / 1000.0}

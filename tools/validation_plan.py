@@ -103,6 +103,16 @@ def read_rules(project, contracts):
     return rules
 
 
+def first_checks(registry, paths=None):
+    """Prioritize relevant registered scenarios. Main has no PR diff and uses all of them."""
+    result = []
+    for case in registry["scenarios"]:
+        patterns = case.get("first_for", [])
+        if patterns and (paths is None or any(fnmatchcase(p, pattern) for p in paths for pattern in patterns)):
+            result.extend(case["tests"])
+    return list(dict.fromkeys(result))
+
+
 def select_changes(changes, registry, owners, rules):
     by_id = {c["id"]: c["tests"] for c in registry["contracts"]}
     selected, chosen_contracts, decisions = set(), set(), []
@@ -143,7 +153,16 @@ def select_changes(changes, registry, owners, rules):
     if full:
         chosen_contracts = set(by_id)
         selected = set(owners)
-    return {"scope": "full" if full else "targeted" if selected else "documentation" if changes else "unchanged",
+    direct = [test for decision in decisions for test in decision["direct_tests"]]
+    relevant = first_checks(registry, [row["path"] for row in decisions if row["reason"] != "documentation_only"])
+    # Extend a narrow selection only with explicit consumers. Never drop the
+    # conservative selection when the affected code spans several domains.
+    first = list(dict.fromkeys(relevant + direct))
+    if full and not first:
+        first = first_checks(registry)
+    selected.update(first)
+    chosen_contracts.update(owners[test] for test in first)
+    return {"first_tests": first, "scope": "full" if full else "targeted" if selected else "documentation" if changes else "unchanged",
             "requires_main": full, "contracts": sorted(chosen_contracts), "selected_tests": sorted(selected),
             "registered_test_count": len(owners), "selected_test_count": len(selected), "decisions": decisions}
 
@@ -170,6 +189,7 @@ def summarize_plan(plan):
         shown += f" (+{len(contracts) - 8} more; see full JSON plan)"
     # Aggregate path decisions instead of printing thousands of paths/test names.
     # Preserve the exact source IDs and the reason for widening to a full suite.
+    first = plan.get("first_tests", [])
     return "\n".join([
         "VALIDATION PLAN — no tests executed",
         f"Base: {source['base_commit']}",
@@ -178,6 +198,7 @@ def summarize_plan(plan):
         f"Changed paths: {len(source['changes'])}",
         f"Scope: {plan['scope']}",
         f"Selected tests: {plan['selected_test_count']}/{plan['registered_test_count']}",
+        "First checks: " + (", ".join(first[:5]) or "none") + (" ..." if len(first) > 5 else ""),
         f"Main/runtime checks required: {'yes' if plan['requires_main'] else 'no'}",
         f"Contracts: {shown}",
         "Reasons: " + (", ".join(f"{key}={count}" for key, count in sorted(reasons.items())) or "unchanged"),
