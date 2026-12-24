@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 855,
+  "revision": 856,
   "paused": false,
   "intake_since_utc": "2026-12-24T15:09:09.553Z",
   "next_task_number": 8,
@@ -34,13 +34,13 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
-      "branch": null,
+      "branch": "agent/m4-trust-feedback-20261224",
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
-      "head_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+      "head_sha": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
       "pr": null,
-      "checkpoint": "M4 CREATURE-SCAN-SWEEP-FRAMETIME integriert: PR #372 Head 8b01635/Tree 190ed55 wurde nach sechs direkten Kreaturen-/Nesttests inklusive Kaltstart, Außenkontakt-Regressionsfall, Seed-15838-Schwenks 19,137/21,656 ms mit 0 Frames >50 ms, beiden Renderern DE/EN 1280×720 und 1920×1080, Win64 und vier grünen offiziellen Gates exakt als main 3bd9508 übernommen. Einziger Review-Thread erledigt. Ziel-PC-Abnahme bleibt offen. Nächste belegte Lücke: englische Vertrauensmeldungen lokalisieren und die echte Anlocken-Vertrauen-Duett-Nestlied-Sequenz sichtbar abnehmen.",
+      "checkpoint": "M4: Deutsche und englische Rückmeldungen zu 35/70 % Vertrauen, Wartezeit und Ablehnung im Spielcode umgesetzt; Toast weicht dem Begegnungsfeld aus. Katalogprüfung und Python-Syntax grün. Spiel-, Kaltstart- und Sichtprüfung noch offen. Arbeitsstand veröffentlicht.",
       "blocker": null,
-      "updated_at": "2026-12-23T19:42:30.000Z",
+      "updated_at": "2026-12-24T15:14:36.725Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2320,7 +2320,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Auf main 3bd9508 einen eigenen Branch für CREATURE-TRUST-LOCALIZATION starten. Direkte Verbraucher creature_social_component/encounter_prompt über gemeinsame DE/EN-Rückmeldungen führen, echte Call-/Trust-35-/Wait-/Trust-70-Ansichten ergänzen und zuerst encounter_archive_test sowie living_creatures_world_test ausführen; danach r32_11_friendship_test, creature_behavior_gameplay_test und nest_chorus_test inklusive Kaltstart.",
+      "next_step": "PR für die vorhandenen GitHub-Prüfungen öffnen. Zuerst direkte Tier-/Nest-, Vertrauens-/Neustarttests und zusammenhängende Nestchorfolge aus den CI-Belegen prüfen; danach tatsächliche DE/EN-Ansichten in beiden Auflösungen und Renderern, vier Gates, Win64 und Review prüfen.",
       "stage_test_case": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -8213,10 +8213,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "190ed552aa19d40bc8aa4d5b9a703e12c1283210",
+      "tree_sha": "ce969c82717cf51877a44bddf87b5d0153498351",
       "main_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/369",
+      "pr_url": null,
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -12905,7 +12905,7 @@
         "gameplay_fun_verified": false,
         "graphical_walk_verified": false
       },
-      "owner": null,
+      "owner": "voxelverse-20261224-151002-iwpuyci1",
       "nest_echo": {
         "request": "<!-- voxelverse-task-request:v1 -->\nUSER-0007 · CREATURE-NEST-ECHO · 23.12.2026\nLars beauftragt direkt das nächste große Paket für die Kreaturenphase. Anschluss an #367. Einen zusammenhängenden spielbaren Weg vom Anlocken über Vertrauen bis zum Einsatz einer Fähigkeit am Nest ausarbeiten. Frühere Lücke bei C aus 12 m mit anschließendem V und aus der Nähe prüfen. Bestehende individuelle Beziehungen, gesicherte Fortschritte und die Wahl, in der Kreaturenphase zu bleiben, erhalten.\nGetrennter Arbeitszweig ab 8a5c22c7e21428383c1845ceff6625a6af70f1ff. Betroffene Bereiche sind Kreaturenverhalten, Rückmeldungen, Nestinteraktion, Übersetzungen und zugehörige Proben. Abnahme über die echte Spielfolge, Speichern, Neustart, Darstellung, vollständige Pflichtprüfungen, überprüfte Übernahme und Windows-Paket. Andere Aufgaben und geschützte Stände unverändert lassen.",
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7989654645",
@@ -13412,6 +13412,17 @@
           "tree": "e54f5e63e8ccd3afa7b616a536874a14da68e246",
           "merged_at": "2026-12-23T17:39:46Z"
         }
+      },
+      "trust_localization": {
+        "branch": "agent/m4-trust-feedback-20261224",
+        "base": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+        "head": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
+        "tree": "ce969c82717cf51877a44bddf87b5d0153498351",
+        "stage": "CREATURE-TRUST-LOCALIZATION",
+        "catalog": "LOCALIZATION_CATALOG_PASSED: 4081 messages, 2 languages",
+        "python_capture_script_syntax": "passed",
+        "game_validation": "pending",
+        "target_pc_acceptance": false
       }
     }
   ],
