@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 857,
+  "revision": 858,
   "paused": false,
   "intake_since_utc": "2026-12-24T15:09:09.553Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "head_sha": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
       "pr": 373,
-      "checkpoint": "M4: Deutsche und englische Rückmeldungen zu 35/70 % Vertrauen, Wartezeit und Ablehnung im Spielcode umgesetzt; Toast weicht dem Begegnungsfeld aus. Katalogprüfung und Python-Syntax grün. Spiel-, Kaltstart- und Sichtprüfung noch offen. Arbeitsstand veröffentlicht.",
+      "checkpoint": "M4: Deutsche und englische Rückmeldungen zu 35/70 % Vertrauen, Wartezeit und Ablehnung im Spielcode umgesetzt; Toast weicht dem Begegnungsfeld aus. Katalogprüfung und Python-Syntax grün. Spiel-, Kaltstart- und Sichtprüfung noch offen. Arbeitsstand veröffentlicht. Unabhängige M4-Vorarbeit zur Fundwahl auf Streifzügen auf eigenem Branch veröffentlicht, ungeprüft; #373 bleibt der aktive Kandidat.",
       "blocker": null,
-      "updated_at": "2026-12-24T15:15:12.548Z",
+      "updated_at": "2026-12-24T15:16:56.128Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -82,7 +82,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923",
+        "https://github.com/MajorDragonfly/voxelverse/commit/c133fd150ebbbe5e75f35d92f3ded83d2288f820"
       ],
       "stages": [
         {
@@ -13460,6 +13461,17 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
           }
         ]
+      },
+      "reachable_walk_preparation": {
+        "branch": "agent/m4-walk-reachable-find-20261224",
+        "base": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+        "head": "c133fd150ebbbe5e75f35d92f3ded83d2288f820",
+        "tree": "88077a31cdd8e64dc61fe60594ee3abbd91f4aa5",
+        "status": "prepared_unverified",
+        "milestone": "M4 Kreaturenphase · Streifzug mit einem Wildtierfreund",
+        "goal": "Auf dem Streifzug zeigt der Wildtierfreund den nächsten sichtbaren, im Heimradius liegenden Fund, auch wenn ein näherer Busch verdeckt ist oder direkt beim Spieler steht.",
+        "acceptance": "Normaler Streifzug mit freigeschaltetem Spürsinn. Ein naher Busch steht beim Spieler, ein zweiter näherer hinter realer Kollision, der gültige weiter frei rechts. Freund zeigt und verfolgt nur den gültigen Fund; keine automatischen Scans oder Belohnungen. Tier-/Nesttests zuerst, danach creature_walk_test und Sichtnachweis der vorhandenen Fundanzeige.",
+        "next": "Nach #373 die Basis auf aktuelles main bringen, den Gegenfall und die direkten Tier-/Nesttests unter Godot 4.6.3 ausführen, beide Sprachen/Größen am bestehenden Fundhinweis prüfen und erst dann gemeinsam liefern."
       }
     }
   ],
