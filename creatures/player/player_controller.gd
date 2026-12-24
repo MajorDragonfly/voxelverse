@@ -13,6 +13,9 @@ const DEHYDRATION_DAMAGE_INTERVAL: float = 1.0
 const STEP_CAMERA_FOLLOW_RATE: float = 9.0
 const STEP_CAMERA_MAX_FRAME_TIME: float = 1.0 / 30.0
 const Space = preload("res://world/surface/gameplay_space.gd")
+const HudLayout = preload("res://ui/hud_layout.gd")
+const MESSAGE_BOTTOM := -86.0
+const MESSAGE_HEIGHT := 40.0
 
 @export_category("Movement")
 @export var move_speed: float = 5.0
@@ -545,6 +548,7 @@ func show_gameplay_message(text: String, duration: float = 3.0) -> void:
 	_message_label.text = text
 	_message_label.visible = true
 	_message_timer = maxf(duration, 0.2)
+	_place_gameplay_message()
 	gameplay_message.emit(text)
 
 
@@ -657,9 +661,9 @@ func _create_message_label() -> void:
 	_message_label.name = "GameplayMessage"
 	_message_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_message_label.offset_left = -320.0
-	_message_label.offset_top = -126.0
+	_message_label.offset_top = MESSAGE_BOTTOM - MESSAGE_HEIGHT
 	_message_label.offset_right = 320.0
-	_message_label.offset_bottom = -86.0
+	_message_label.offset_bottom = MESSAGE_BOTTOM
 	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message_label.add_theme_font_size_override("font_size", 18)
@@ -667,9 +671,22 @@ func _create_message_label() -> void:
 	_message_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
 	_message_label.add_theme_constant_override("shadow_offset_x", 2)
 	_message_label.add_theme_constant_override("shadow_offset_y", 2)
-	_message_label.add_theme_stylebox_override("normal", preload("res://ui/hud_layout.gd").surface(10, 6))
+	_message_label.add_theme_stylebox_override("normal", HudLayout.surface(10, 6))
 	_message_label.visible = false
 	hud.add_child(_message_label)
+
+
+func _place_gameplay_message() -> void:
+	var bottom := MESSAGE_BOTTOM
+	var card := hud.get_node_or_null("BehaviorActions") as Control
+	if is_instance_valid(card) and card.is_visible_in_tree() and card.size.y > 0.0:
+		# Both controls use the same canvas. Keep transient feedback clear of
+		# the encounter controls, even when the card grows at larger UI scales.
+		var bounds := HudLayout.physical_rect(card)
+		bottom = minf(bottom, (bounds.position.y - HudLayout.GAP - HudLayout.screen_size(card).y) * HudLayout.canvas_scale(card))
+	if not is_equal_approx(_message_label.offset_bottom, bottom):
+		_message_label.offset_top = bottom - MESSAGE_HEIGHT
+		_message_label.offset_bottom = bottom
 
 
 func _update_message(delta: float) -> void:
@@ -678,3 +695,5 @@ func _update_message(delta: float) -> void:
 	_message_timer -= delta
 	if _message_timer <= 0.0:
 		_message_label.visible = false
+	else:
+		_place_gameplay_message()

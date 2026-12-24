@@ -76,7 +76,8 @@ def main():
         raise RuntimeError(f"Spherical graphical acceptance failed; inspect {output / 'runtime.log'}")
     check_captures(output)
     chorus = output / "chorus"
-    views = {f"{view}-{locale}-{width}.png" for view in ("homecoming", "nest", "reply", "album")
+    views = {f"{view}-{locale}-{width}.png" for view in ("call", "trust-35", "trust-wait", "trust-refused", "trust-70",
+                                                       "homecoming", "nest", "reply", "album")
              for locale in ("de", "en") for width in (1280, 1920)}
     sequence = {f"frame-{n:03d}.jpg" for n in range(70)}
     if not (views | sequence) <= {p.name for p in chorus.glob("*") if p.is_file() and p.stat().st_size}:
