@@ -76,8 +76,23 @@ func _run() -> void:
 	behavior.walk_action()
 	_expect(signs.is_empty() and outing.active(), "Paused trip advanced or ended")
 	paused = false
+	var underfoot := Fruit.new()
+	root.add_child(underfoot)
+	underfoot.add_to_group(&"berry_bush")
+	underfoot.position = wildlife.position + Vector3.BACK
+	var hidden := Fruit.new()
+	root.add_child(hidden)
+	hidden.add_to_group(&"berry_bush")
+	hidden.position = wildlife.position + Vector3.LEFT * 3.5
+	var scent_wall := _box(wildlife.position + Vector3(-2,1,0), Vector3(0.25,3,1.5))
+	await physics_frame
 	outing.advance(1.0, false)
-	_expect(signs == ["nectar"] and outing.signal_target == fruit and wildlife._desired_heading().x > 0.8, "Friend did not indicate ripe fruit")
+	_expect(signs == ["nectar"] and outing.signal_target == fruit and wildlife._desired_heading().x > 0.8, "Closer hidden or underfoot fruit hid a valid find")
+	underfoot.queue_free()
+	hidden.queue_free()
+	scent_wall.queue_free()
+	await physics_frame
+	await physics_frame
 	fruit.ripe = false
 	outing.advance(1.0, false)
 	_expect(outing.signal_target == null, "Friend pursued spent fruit")

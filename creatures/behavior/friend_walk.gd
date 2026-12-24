@@ -195,11 +195,8 @@ func _sniff() -> void:
 	for group: String in ["wildlife_nest", "berry_bush"]:
 		var nest := group == "wildlife_nest"
 		if not progression.creature_talent("creature.exploration.trail" if nest else "creature.exploration.scent"): continue
-		var point := Scent.nearest(companion, group, progression, FIND_RANGE, _reported)
-		if point == null or companion.outside_walk_range(point.global_position): continue
-		# The leader stands beside the companion during an outing and must not
-		# block the companion's scent or trail ray at its origin.
-		if leader.global_position.distance_to(point.global_position) < 3.0 or not Sight.clear_sight(companion, point, leader): continue
+		var point := Scent.nearest(companion, group, progression, FIND_RANGE, _reported, _can_point_at)
+		if point == null: continue
 		_reported[point.get_instance_id()] = true
 		signal_group = group
 		signal_target = point
@@ -210,6 +207,14 @@ func _sniff() -> void:
 		found.emit(companion, "trail" if nest else "nectar")
 		leader.show_gameplay_message(Text.text("WALK_NEST" if nest else "WALK_BERRIES"), 2.6)
 		return
+
+func _can_point_at(point: Node3D) -> bool:
+	# The leader can already find plants underfoot. A friend only points at a
+	# distinct target it can safely approach and see.
+	return not companion.outside_walk_range(point.global_position) \
+		and leader.global_position.distance_squared_to(point.global_position) >= 9.0 \
+		and Sight.clear_sight(companion, point, leader)
+
 
 func heading() -> Vector3:
 	# A flank slot in the player's tangent frame. Recompute from the actors
