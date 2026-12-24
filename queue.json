@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 856,
+  "revision": 857,
   "paused": false,
   "intake_since_utc": "2026-12-24T15:09:09.553Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/m4-trust-feedback-20261224",
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "head_sha": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
-      "pr": null,
+      "pr": 373,
       "checkpoint": "M4: Deutsche und englische Rückmeldungen zu 35/70 % Vertrauen, Wartezeit und Ablehnung im Spielcode umgesetzt; Toast weicht dem Begegnungsfeld aus. Katalogprüfung und Python-Syntax grün. Spiel-, Kaltstart- und Sichtprüfung noch offen. Arbeitsstand veröffentlicht.",
       "blocker": null,
-      "updated_at": "2026-12-24T15:14:36.725Z",
+      "updated_at": "2026-12-24T15:15:12.548Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -77,7 +77,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434343",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434384",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434613",
-        "https://github.com/MajorDragonfly/voxelverse/commit/3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7"
+        "https://github.com/MajorDragonfly/voxelverse/commit/3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+        "https://github.com/MajorDragonfly/voxelverse/pull/373",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
       ],
       "stages": [
         {
@@ -6018,32 +6023,32 @@
       "merge_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "current_official_runs": [
         {
-          "name": "Project dashboard",
-          "id": 51415434152,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434152"
-        },
-        {
           "name": "Environment render validation",
-          "id": 51415434343,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434343"
+          "id": 51612580845,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845"
         },
         {
           "name": "Godot validation",
-          "id": 51415434384,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434384"
+          "id": 51612581078,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078"
+        },
+        {
+          "name": "Project dashboard",
+          "id": 51612580878,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878"
         },
         {
           "name": "Desktop export validation",
-          "id": 51415434613,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51415434613"
+          "id": 51612580923,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
         }
       ],
       "ci_failure_history": [
@@ -8216,7 +8221,7 @@
       "tree_sha": "ce969c82717cf51877a44bddf87b5d0153498351",
       "main_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
-      "pr_url": null,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/373",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -13422,7 +13427,39 @@
         "catalog": "LOCALIZATION_CATALOG_PASSED: 4081 messages, 2 languages",
         "python_capture_script_syntax": "passed",
         "game_validation": "pending",
-        "target_pc_acceptance": false
+        "target_pc_acceptance": false,
+        "pr": 373,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/373",
+        "gates": [
+          {
+            "name": "Environment render validation",
+            "id": 51612580845,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845"
+          },
+          {
+            "name": "Godot validation",
+            "id": 51612581078,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078"
+          },
+          {
+            "name": "Project dashboard",
+            "id": 51612580878,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 51612580923,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
+          }
+        ]
       }
     }
   ],
