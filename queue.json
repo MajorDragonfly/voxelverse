@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 880,
+  "revision": 881,
   "paused": false,
   "intake_since_utc": "2026-12-25T21:08:42.453Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 373,
       "checkpoint": "M4 #373 69976cf auf 3bd9508. Korrektur des gemeinsamen Zeitbudgets nach reproduzierten 600-s-Abbrüchen bei #373 und #374. #375 090816e Spürsinn aus Streifzug-Vorarbeit mit Suchwahl, Warten, echter Mahlzeit und Sichtschutz. 13 gezielte Tests, 16 HUD-Bilder und beide Ressourcenjobs grün. Kombinierte Windows-Spielprobe mit #374 und Spielcode von #373 erstellt. 8 Quell- und 10 Linux-Datenprüfungen grün. Vollabnahmen und native Prüfung offen. Keine Übernahme in main.",
       "blocker": null,
-      "updated_at": "2026-12-25T21:32:53.788Z",
+      "updated_at": "2026-12-25T21:37:09.753Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2347,7 +2347,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt.",
+      "next_step": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt. Danach #376 mit Knie- und Ellenbogensteuerung aktualisieren. Die Spielprobe Gelenke enthält die Spieländerungen aus #373 bis #376. Werkstatt und Sitz bestanden, vollständige Abnahme ausstehend.",
       "stage_test_case": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -13137,7 +13137,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt.",
+      "next": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt. Danach #376 mit Knie- und Ellenbogensteuerung aktualisieren. Die Spielprobe Gelenke enthält die Spieländerungen aus #373 bis #376. Werkstatt und Sitz bestanden, vollständige Abnahme ausstehend.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13777,15 +13777,58 @@
         "status": "waiting_ci",
         "goal": "Knie und Ellenbogen im aktiven Kreatureneditor einstellen. Vorschau und Spielbewegung an den Bauplan binden.",
         "acceptance": "Tatsächliche Werkstatt, Spiegelung, gespeicherte Gelenkwerte, Bewegung und Regressionen. Eigener Fachzweig, #259 bleibt unverändert.",
-        "updated_at": "2026-12-25T21:32:53.788Z",
+        "updated_at": "2026-12-25T21:37:09.753Z",
         "head": "4f9470d4ea122b9b971cc2966464d61450d6484d",
         "tree": "ebbae361279353c7e1c3539a7a65134e9e35c008",
         "local_head": "af26158d62eec09a22a6c771800a3a3b25cdd0e2",
-        "stage": "local_and_ci_acceptance",
-        "next": "720p-Überlappung und starre Anbauten korrigiert, Sitztest bestanden. Aktualisierte Werkstattbilder und Bewegung, finale Projekttests und Spielpaket kontrollieren.",
+        "stage": "delivered_playtest_waiting_ci",
+        "next": "Nach den Vorgängern #376 auf aktuelle Basis bringen und gemeinsame Katalogänderungen erhalten. Alle vier Pflichtprüfungen, Werkstatt, Sitz, aktuellen Merge-Stand und Reviews kontrollieren. Kein Vorgriff auf Windows-Abnahme.",
         "pr": 376,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/376",
-        "checks": [],
+        "checks": [
+          {
+            "name": "Creature studio validation",
+            "status": "completed",
+            "conclusion": "success",
+            "id": 51851128309,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51851128309"
+          },
+          {
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "id": 51851128258,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51851128258"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "id": 51851128176,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51851128176"
+          },
+          {
+            "name": "Desktop export validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 51851128094,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51851128094"
+          },
+          {
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "id": 51851128198,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51851128198"
+          },
+          {
+            "name": "Creature seat fit",
+            "status": "completed",
+            "conclusion": "success",
+            "id": 51851128196,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51851128196"
+          }
+        ],
         "combined": {
           "head": "cc59724e65ce05b5e256843b1cb1fc008ea12bd7",
           "tree": "657c1dbf29e3020dc97e5b9883ee7ce428e878d6",
@@ -13795,7 +13838,68 @@
             375
           ]
         },
-        "previous_review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51850580414"
+        "previous_review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51850580414",
+        "merge_test_sha": "ef61595623575e7fe99be0b8ed9f8a8a46fbb9eb",
+        "code": "Goldene Griffe und J, Beugung in Grad und drei Haltungen, V7 und Spiegelung, Segmentlängen, Bodenabgleich und Handbewegung mit Ellenbogen. Starre Anbauten behalten ihre bisherige Bewegung.",
+        "proof": {
+          "engine": "4.6.3 Linux headless",
+          "focused": [
+            "creature_joint_studio_test",
+            "creature_studio_test",
+            "creature_parts_studio_test",
+            "creature_editor_v7_runtime_test",
+            "creature_builder_v7_test",
+            "runtime_geometry_batch_test",
+            "creature_hand_provider_test",
+            "creature_foot_provider_test",
+            "creature_animal_feet_test",
+            "creature_body_contract_test",
+            "creature_body_fit_test",
+            "creature_animation_continuity_test",
+            "creature_part_articulation_test",
+            "creature_design_library_test",
+            "creature_expression_test",
+            "creature_ear_family_test",
+            "editor_localization_test",
+            "creature_seat_fit_test",
+            "creature_v5_smoke_test"
+          ],
+          "combined": [
+            "creature_joint_studio_test",
+            "creature_body_contract_test",
+            "creature_animation_continuity_test",
+            "creature_hand_provider_test",
+            "creature_walk_test",
+            "r32_11_friendship_test",
+            "creature_scan_test",
+            "scan_circle_test",
+            "nest_discovery_test",
+            "wild_paths_world_test",
+            "surface_distance_test",
+            "spherical_creature_test",
+            "creature_seat_fit_test"
+          ],
+          "pck": [
+            "joints",
+            "15838",
+            "63352",
+            "23757",
+            "walk",
+            "finds",
+            "main",
+            "scan",
+            "distance",
+            "world",
+            "campaign"
+          ],
+          "compatibility": "V7 aus Spürsinn als Testentwurf gespeichert, in Gelenke bearbeitet, im neuen Prozess mit 63° an beiden Seiten geladen. Originaldatei unverändert.",
+          "render": "22 Werkstattbilder einschließlich DE und EN bei 1280×720 und 1920×1080 sowie 148 Bewegungsbilder geprüft. Sitzprobe und Werkstatt-CI bestanden.",
+          "limitations": "Gesamtprüfung, natives Windows und Ziel-PC offen. Sofortiges Freigeben im ausführlichen Editor-Test meldete einen StringName process_frame, nach vier Frames im Exporttest nicht reproduziert.",
+          "pack": "Voxelverse-2026-12-25-Gelenke-Win64.zip",
+          "sha256": "18eeb1aa07a6fe37e2392f29c9996d83ea9d9c15483772366c3380a340b26e19",
+          "review": "Voxelverse-Gelenke.mp4",
+          "native_windows": false
+        }
       }
     }
   ],
@@ -13885,6 +13989,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T21:32:53.788Z",
+  "updated_at": "2026-12-25T21:37:09.753Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
