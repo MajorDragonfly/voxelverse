@@ -37,6 +37,22 @@ func _run() -> void:
 	_check(scanner.get_scan_target() == nest, "Nest did not use the same drawn circle")
 	_check(player.get_scan_target() == nest, "Public player scan getter bypassed the production scanner")
 	_check(player.get_scan_target_pixel() == scanner.target_pixel, "Public player scan contact differs from the HUD contact")
+	# Two loaded nests, one on either side. An instant reversal must change
+	# the eligible set synchronously, without a render tick or a respawn.
+	var other := Nest.new()
+	root.add_child(other)
+	var camera: Camera3D = player._gameplay_camera
+	var saved_view := camera.global_transform
+	other.global_position = camera.global_position + camera.global_basis.z * 7.0 - Vector3.UP * 0.45
+	other.setup({"id": "rear-nest", "name": "Waldläufer", "seed": 41}, {}, "grassland")
+	for expected: Node3D in [nest, other, nest]:
+		camera.look_at(expected.global_position + Vector3.UP * 0.45)
+		_check(scanner.get_scan_target() == expected, "A rapid camera turn kept a stale nest")
+		_check(scanner.last_obstruction_candidates == 2 and scanner.last_reticle_obstructions == 1,
+			"Off-camera nest entered pixel occlusion or left the simulation")
+		_check(scanner._visual_obstructions.is_empty(), "Completed scan kept a reference to a nest")
+	other.free()
+	camera.global_transform = saved_view
 	nest.global_position = player.global_position + Vector3(0, 0, 4)
 	await _frames()
 	_check(scanner.get_scan_target() == null, "Nest behind the camera was scanned")

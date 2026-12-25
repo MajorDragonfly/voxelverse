@@ -130,11 +130,12 @@ func contacts(camera: Camera3D, candidate: Node3D, circle: Dictionary, accept: C
 		elif node is MultiMeshInstance3D and node.multimesh != null and node.multimesh.mesh != null:
 			var batch: MultiMesh = node.multimesh
 			var mesh: Mesh = batch.mesh
-			# Runtime pose changes individual transforms. Its static custom_aabb
-			# is a renderer bound, not proof that an animated foot/lid is absent.
+			# Only producers with an explicit pose or envelope contract can
+			# reject before resolving a dynamic batch's current transforms.
 			var count: int = batch.instance_count if batch.visible_instance_count < 0 else batch.visible_instance_count
 			if count == 0: continue
 			if node.has_meta("scan_pose") and not _overlaps(camera, node.global_transform * batch.custom_aabb, circle): continue
+			if node.has_meta("scan_envelope") and not _overlaps(camera, node.global_transform * node.get_meta("scan_envelope"), circle): continue
 			var layout: Dictionary = _batch_layout(node, count, mesh)
 			if not _overlaps(camera, node.global_transform * layout.bounds, circle): continue
 			if layout.tree.is_empty():
@@ -202,8 +203,9 @@ func _ray_parts(candidate: Node3D) -> Dictionary:
 			var count: int = batch.instance_count if batch.visible_instance_count < 0 else batch.visible_instance_count
 			if count == 0: continue
 			if node.has_meta("scan_pose"):
-				# This bound is authored from these exact boxes, unlike dynamic lids.
 				part = {"mesh": batch.mesh, "bounds": batch.custom_aabb, "pending": node, "count": count}
+			elif node.has_meta("scan_envelope"):
+				part = {"mesh": batch.mesh, "bounds": node.get_meta("scan_envelope"), "pending": node, "count": count}
 			else:
 				var layout: Dictionary = _batch_layout(node, count, batch.mesh)
 				part = {"mesh": batch.mesh, "bounds": layout.bounds, "layout": layout}
@@ -476,11 +478,10 @@ func _accept_contact(contact: Dictionary, accept: Callable) -> bool:
 	if state > 0: _accepted = contact
 	return state != 0
 
-func world_bounds(candidate: Node3D) -> AABB:
-	# During one scanner query _ray_parts already owns the exact pose snapshot
-	# used by contacts and occlusion. Reuse it instead of traversing every mesh
-	# and rebuilding every animated batch bound a second time.
-	if _query_active:
+func world_bounds(candidate: Node3D, broad_only := false) -> AABB:
+	# Don't allocate ray parts or invert every limb transform just to reject
+	# a distant or off-axis animal. Only the exact path may prove a hit.
+	if _query_active and not broad_only:
 		return _ray_parts(candidate).bounds
 	var bounds: AABB
 	var first: bool = true
@@ -492,20 +493,24 @@ func world_bounds(candidate: Node3D) -> AABB:
 		elif node is MultiMeshInstance3D and node.multimesh != null and node.multimesh.mesh != null:
 			var count: int = node.multimesh.instance_count if node.multimesh.visible_instance_count < 0 else node.multimesh.visible_instance_count
 			if count == 0: continue
-			local = _batch_layout(node, count, node.multimesh.mesh).bounds
+			if broad_only and node.has_meta("scan_pose"):
+				local = node.multimesh.custom_aabb
+			elif broad_only and node.has_meta("scan_envelope"):
+				local = node.get_meta("scan_envelope")
+			else:
+				# Unknown dynamic batches can move beyond their renderer AABB.
+				local = _batch_layout(node, count, node.multimesh.mesh).bounds
 		else: continue
 		var world: AABB = node.global_transform * local
 		bounds = world if first else bounds.merge(world)
 		first = false
 	return bounds
 
-func overlaps_sphere(candidate: Node3D, center: Vector3, radius: float) -> bool:
-	# Use the exact current visual bounds for the cheap obstruction broad phase.
-	# A giant animal can reach into scan range while its actor origin remains
-	# outside it, and an empty streamed landmark must not enter pixel-ray work.
-	var visual: Dictionary = _ray_parts(candidate)
-	if visual.parts.is_empty(): return false
-	var bounds: AABB = visual.bounds
+func bounds_in_reticle(camera: Camera3D, bounds: AABB, circle: Dictionary) -> bool:
+	return _overlaps(camera, bounds, circle)
+
+
+static func overlaps_sphere(bounds: AABB, center: Vector3, radius: float) -> bool:
 	var finish: Vector3 = bounds.end
 	var closest := Vector3(
 		clampf(center.x, bounds.position.x, finish.x),

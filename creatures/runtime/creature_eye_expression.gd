@@ -38,6 +38,9 @@ static func prepare(root: Node3D, prefix: String, color: Color, blueprint: Dicti
 		lid.multimesh.custom_aabb = AABB(
 			Vector3(bounds.position.x - padding, white.get_center().y - white.size.y * 0.56, bounds.position.z - padding),
 			Vector3(bounds.size.x + padding * 2.0, white.size.y * 1.12, white.end.z - bounds.position.z + padding))
+		# _pose_eye keeps every column in this envelope, including the
+		# minimum thickness of a closed strip. Only for broad rejection.
+		lid.set_meta("scan_envelope", lid.multimesh.custom_aabb.grow(0.00001))
 		record[id] = lid
 		var buffer := PackedFloat32Array()
 		buffer.resize(LID_COLUMNS * 12)
