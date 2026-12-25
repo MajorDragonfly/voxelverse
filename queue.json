@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 860,
+  "revision": 861,
   "paused": false,
   "intake_since_utc": "2026-12-25T15:09:34.264Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "head_sha": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
       "pr": 373,
-      "checkpoint": "M4 #373, Head b334361, Basis 3bd9508: Anlocken und Vertrauensaufbau erhalten DE/EN-Rückmeldungen. Der Toast sitzt bei sichtbarer Begegnungskarte darüber. Katalogprüfung (4.081 Meldungen), Syntax des Aufnahmeskripts, CI-Vertragsprüfung und Dashboard grün. Spieltests einschließlich beider Neustartstufen, echte DE/EN-Ansichten bei 1280×720 und 1920×1080, Spielspaß, Win64 und Ziel-PC sind noch nicht abgenommen. Keine Integration behauptet. Ungeprüfte Vorarbeit Streifzug auf separatem Branch c133fd1 gesichert.",
+      "checkpoint": "PR #373: Godot, Desktop und Dashboard grün am b334361, beide Kugelaufnahmen mit Layoutkollision rot. Produktionsquelle und Originalaufnahmen belegen konkurrierende Toast-Platzierung; behebe den mehrfachen Geometrie-Besitzer ohne Änderung der Spielregeln.",
       "blocker": null,
-      "updated_at": "2026-12-24T15:17:44.622Z",
+      "updated_at": "2026-12-25T15:11:54.216Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13467,7 +13467,24 @@
         },
         "visual_status": "pending",
         "win64_status": "pending",
-        "integrated": false
+        "integrated": false,
+        "first_visual_failure": {
+          "head": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
+          "run": 51612580845,
+          "jobs": [
+            159528440579,
+            159528440867
+          ],
+          "original_logs": [
+            "history/USER-0007/m4-trust-feedback/pr373-b334361-gl.log",
+            "history/USER-0007/m4-trust-feedback/pr373-b334361-forward.log"
+          ],
+          "artifacts": [
+            17780550641,
+            17780665226
+          ],
+          "finding": "PlayerController and HUDPresentation both wrote GameplayMessage geometry; captured image and pre-layout assertion could disagree. Remove competing placement and measure the rendered frame."
+        }
       },
       "reachable_walk_preparation": {
         "branch": "agent/m4-walk-reachable-find-20261224",

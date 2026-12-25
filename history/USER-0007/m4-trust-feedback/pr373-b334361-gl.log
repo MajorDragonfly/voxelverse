@@ -1,0 +1,431 @@
+﻿2026-12-24T15:20:46.3279647Z Current runner version: '2.338.2'
+2026-12-24T15:20:46.3298322Z ##[group]Runner Image Provisioner
+2026-12-24T15:20:46.3299134Z Hosted Compute Agent
+2026-12-24T15:20:46.3299505Z Version: 20261207.648
+2026-12-24T15:20:46.3299896Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T15:20:46.3300427Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T15:20:46.3300861Z Worker ID: {a23e37ad-d892-4750-b9aa-dac3947e53b0}
+2026-12-24T15:20:46.3301401Z Region: southcentralus
+2026-12-24T15:20:46.3301783Z Cloud: Azure
+2026-12-24T15:20:46.3302130Z ##[endgroup]
+2026-12-24T15:20:46.3303241Z ##[group]Operating System
+2026-12-24T15:20:46.3303623Z Ubuntu
+2026-12-24T15:20:46.3303980Z 26.04.1
+2026-12-24T15:20:46.3304349Z LTS
+2026-12-24T15:20:46.3304666Z ##[endgroup]
+2026-12-24T15:20:46.3305030Z ##[group]Runner Image
+2026-12-24T15:20:46.3305481Z Image: ubuntu-26.04
+2026-12-24T15:20:46.3305829Z Version: 20261214.36.1
+2026-12-24T15:20:46.3306654Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T15:20:46.3307583Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T15:20:46.3308259Z ##[endgroup]
+2026-12-24T15:20:46.3309082Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T15:20:46.3310388Z Contents: read
+2026-12-24T15:20:46.3310798Z Metadata: read
+2026-12-24T15:20:46.3311209Z ##[endgroup]
+2026-12-24T15:20:46.3312659Z Secret source: Actions
+2026-12-24T15:20:46.3313291Z Cache mode: write
+2026-12-24T15:20:46.3313750Z Prepare workflow directory
+2026-12-24T15:20:46.3576962Z Prepare all required actions
+2026-12-24T15:20:46.3623064Z Getting action download info
+2026-12-24T15:20:46.6771931Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T15:20:46.7694094Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-24T15:20:46.9073325Z Complete job name: capture (gl_compatibility, spherical_campaign)
+2026-12-24T15:20:46.9703805Z ##[group]Run actions/checkout@v4
+2026-12-24T15:20:46.9704266Z with:
+2026-12-24T15:20:46.9704530Z   repository: MajorDragonfly/voxelverse
+2026-12-24T15:20:46.9706735Z   token: ***
+2026-12-24T15:20:46.9706980Z   ssh-strict: true
+2026-12-24T15:20:46.9707229Z   ssh-user: git
+2026-12-24T15:20:46.9707491Z   persist-credentials: true
+2026-12-24T15:20:46.9707767Z   clean: true
+2026-12-24T15:20:46.9708024Z   sparse-checkout-cone-mode: true
+2026-12-24T15:20:46.9708323Z   fetch-depth: 1
+2026-12-24T15:20:46.9708771Z   fetch-tags: false
+2026-12-24T15:20:46.9709099Z   show-progress: true
+2026-12-24T15:20:46.9709359Z   lfs: false
+2026-12-24T15:20:46.9709606Z   submodules: false
+2026-12-24T15:20:46.9709868Z   set-safe-directory: true
+2026-12-24T15:20:46.9710160Z   allow-unsafe-pr-checkout: false
+2026-12-24T15:20:46.9710565Z ##[endgroup]
+2026-12-24T15:20:47.0489551Z Syncing repository: MajorDragonfly/voxelverse
+2026-12-24T15:20:47.0491523Z ##[group]Getting Git version info
+2026-12-24T15:20:47.0492213Z Working directory is '/home/runner/work/voxelverse/voxelverse'
+2026-12-24T15:20:47.0493178Z [command]/usr/bin/git version
+2026-12-24T15:20:47.0507824Z git version 2.56.1
+2026-12-24T15:20:47.0523514Z ##[endgroup]
+2026-12-24T15:20:47.0535751Z Temporarily overriding HOME='/home/runner/work/_temp/ea62a597-4b24-4fc4-8329-36a838fca0ec' before making global git config changes
+2026-12-24T15:20:47.0537049Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T15:20:47.0539914Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/voxelverse/voxelverse
+2026-12-24T15:20:47.0601190Z Deleting the contents of '/home/runner/work/voxelverse/voxelverse'
+2026-12-24T15:20:47.0604767Z ##[group]Initializing the repository
+2026-12-24T15:20:47.0609096Z [command]/usr/bin/git init /home/runner/work/voxelverse/voxelverse
+2026-12-24T15:20:47.0714163Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T15:20:47.0715225Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T15:20:47.0716105Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T15:20:47.0716561Z hint: call:
+2026-12-24T15:20:47.0716845Z hint:
+2026-12-24T15:20:47.0717176Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T15:20:47.0717668Z hint:
+2026-12-24T15:20:47.0718210Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T15:20:47.0719038Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T15:20:47.0719495Z hint:
+2026-12-24T15:20:47.0719765Z hint: 	git branch -m <name>
+2026-12-24T15:20:47.0720040Z hint:
+2026-12-24T15:20:47.0720513Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T15:20:47.0721642Z Initialized empty Git repository in /home/runner/work/voxelverse/voxelverse/.git/
+2026-12-24T15:20:47.0737798Z [command]/usr/bin/git remote add origin https://github.com/MajorDragonfly/voxelverse
+2026-12-24T15:20:47.0799894Z ##[endgroup]
+2026-12-24T15:20:47.0800523Z ##[group]Disabling automatic garbage collection
+2026-12-24T15:20:47.0800955Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T15:20:47.0854042Z ##[endgroup]
+2026-12-24T15:20:47.0854520Z ##[group]Setting up auth
+2026-12-24T15:20:47.0952071Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T15:20:47.0955006Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T15:20:47.1323720Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T15:20:47.1354231Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T15:20:47.1595864Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T15:20:47.1625406Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T15:20:47.1858360Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T15:20:47.1895223Z ##[endgroup]
+2026-12-24T15:20:47.1896004Z ##[group]Fetching the repository
+2026-12-24T15:20:47.1903016Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +256790613f882668d2b1dfb53310d6b84e2612a6:refs/remotes/pull/373/merge
+2026-12-24T15:20:49.2000925Z From https://github.com/MajorDragonfly/voxelverse
+2026-12-24T15:20:49.2002267Z  * [new ref]         256790613f882668d2b1dfb53310d6b84e2612a6 -> pull/373/merge
+2026-12-24T15:20:49.2004780Z ##[endgroup]
+2026-12-24T15:20:49.2005715Z ##[group]Determining the checkout info
+2026-12-24T15:20:49.2006856Z ##[endgroup]
+2026-12-24T15:20:49.2016376Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T15:20:49.2056381Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T15:20:49.2109092Z ##[group]Checking out the ref
+2026-12-24T15:20:49.2110888Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/373/merge
+2026-12-24T15:20:49.5539860Z Note: switching to 'refs/remotes/pull/373/merge'.
+2026-12-24T15:20:49.5540221Z 
+2026-12-24T15:20:49.5540441Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T15:20:49.5540862Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T15:20:49.5541253Z state without impacting any branches by switching back to a branch.
+2026-12-24T15:20:49.5541478Z 
+2026-12-24T15:20:49.5541679Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T15:20:49.5542061Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T15:20:49.5542315Z 
+2026-12-24T15:20:49.5542730Z   git switch -c <new-branch-name>
+2026-12-24T15:20:49.5542869Z 
+2026-12-24T15:20:49.5543008Z Or undo this operation with:
+2026-12-24T15:20:49.5543171Z 
+2026-12-24T15:20:49.5543265Z   git switch -
+2026-12-24T15:20:49.5543401Z 
+2026-12-24T15:20:49.5543640Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T15:20:49.5543868Z 
+2026-12-24T15:20:49.5544132Z HEAD is now at 2567906 Merge b3343612ac147fcba5779fe6b0efc49d9da74ff1 into 3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7
+2026-12-24T15:20:49.5569265Z ##[endgroup]
+2026-12-24T15:20:49.5612420Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T15:20:49.5636557Z 256790613f882668d2b1dfb53310d6b84e2612a6
+2026-12-24T15:20:49.5875314Z Prepare all required actions
+2026-12-24T15:20:49.5875889Z Getting action download info
+2026-12-24T15:20:49.7764790Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-24T15:20:49.8523550Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-24T15:20:49.9628287Z ##[group]Run ./.github/actions/setup-godot-editor
+2026-12-24T15:20:49.9628513Z ##[endgroup]
+2026-12-24T15:20:49.9666875Z ##[start-action display=Run actions/setup-python@v5;id=engine.__actions_setup-python]
+2026-12-24T15:20:49.9729269Z ##[group]Run actions/setup-python@v5
+2026-12-24T15:20:49.9729452Z with:
+2026-12-24T15:20:49.9729579Z   python-version: 3.12
+2026-12-24T15:20:49.9729713Z   check-latest: false
+2026-12-24T15:20:49.9730909Z   token: ***
+2026-12-24T15:20:49.9731040Z   update-environment: true
+2026-12-24T15:20:49.9731197Z   allow-prereleases: false
+2026-12-24T15:20:49.9731336Z   freethreaded: false
+2026-12-24T15:20:49.9731525Z ##[endgroup]
+2026-12-24T15:20:50.0672901Z ##[group]Installed versions
+2026-12-24T15:20:50.0783406Z (node:2107) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T15:20:50.0784165Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T15:20:50.0784899Z Successfully set up CPython (3.12.16)
+2026-12-24T15:20:50.0785626Z ##[endgroup]
+2026-12-24T15:20:50.0859660Z ##[end-action id=engine.__actions_setup-python;outcome=success;conclusion=success;duration_ms=119]
+2026-12-24T15:20:50.0861997Z ##[start-action display=Run actions/cache@v4;id=engine.__actions_cache]
+2026-12-24T15:20:50.1409271Z ##[group]Run actions/cache@v4
+2026-12-24T15:20:50.1409459Z with:
+2026-12-24T15:20:50.1409626Z   path: /home/runner/work/_temp/godot-editor-toolchain/*.zip
+2026-12-24T15:20:50.1409945Z   key: godot-editor-Linux-X64-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-24T15:20:50.1410249Z   enableCrossOsArchive: false
+2026-12-24T15:20:50.1410404Z   fail-on-cache-miss: false
+2026-12-24T15:20:50.1410550Z   lookup-only: false
+2026-12-24T15:20:50.1410682Z   save-always: false
+2026-12-24T15:20:50.1410804Z env:
+2026-12-24T15:20:50.1410958Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:50.1411253Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-24T15:20:50.1411499Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:50.1411717Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:50.1411935Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:50.1412153Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-24T15:20:50.1412346Z ##[endgroup]
+2026-12-24T15:20:50.2187018Z (node:2127) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T15:20:50.2187644Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T15:20:50.3743651Z Cache hit for: godot-editor-Linux-X64-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-24T15:20:50.3823323Z (node:2127) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-24T15:20:51.3638918Z Received 71777733 of 71777733 (100.0%), 84.5 MBs/sec
+2026-12-24T15:20:51.3639714Z Cache Size: ~68 MB (71777733 B)
+2026-12-24T15:20:51.3733548Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d1bd2d64-61f8-440b-9696-d51d5b3e05cb/cache.tzst -P -C /home/runner/work/voxelverse/voxelverse --use-compress-program unzstd
+2026-12-24T15:20:51.4449786Z Cache restored successfully
+2026-12-24T15:20:51.4536269Z Cache restored from key: godot-editor-Linux-X64-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-24T15:20:51.4626799Z ##[end-action id=engine.__actions_cache;outcome=success;conclusion=success;duration_ms=1376]
+2026-12-24T15:20:51.4630508Z ##[start-action display=Verify and install editor only;id=engine.install]
+2026-12-24T15:20:51.5540562Z ##[group]Run python tools/install_godot.py --directory "$RUNNER_TEMP/godot-editor-toolchain" --platform linux --editor-only
+2026-12-24T15:20:51.5541153Z [36;1mpython tools/install_godot.py --directory "$RUNNER_TEMP/godot-editor-toolchain" --platform linux --editor-only[0m
+2026-12-24T15:20:51.5541475Z [36;1mpython - <<'PY'[0m
+2026-12-24T15:20:51.5541622Z [36;1mimport json, os[0m
+2026-12-24T15:20:51.5541772Z [36;1mfrom pathlib import Path[0m
+2026-12-24T15:20:51.5542082Z [36;1mmetadata = json.loads((Path(os.environ['RUNNER_TEMP']) / 'godot-editor-toolchain/editor-toolchain.json').read_text())[0m
+2026-12-24T15:20:51.5542471Z [36;1mwith open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:[0m
+2026-12-24T15:20:51.5542734Z [36;1m    output.write('godot=' + metadata['editor'] + '\n')[0m
+2026-12-24T15:20:51.5542933Z [36;1mPY[0m
+2026-12-24T15:20:51.5622739Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T15:20:51.5622965Z env:
+2026-12-24T15:20:51.5623143Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:51.5623407Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-24T15:20:51.5623669Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:51.5623898Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:51.5624129Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:51.5624361Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-24T15:20:51.5624563Z ##[endgroup]
+2026-12-24T15:20:52.7441470Z {"version": "4.6.3", "editor": "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64", "templates": null}
+2026-12-24T15:20:52.7737154Z ##[end-action id=engine.install;outcome=success;conclusion=success;duration_ms=1310]
+2026-12-24T15:20:52.7835442Z ##[group]Run sudo apt-get update -qq
+2026-12-24T15:20:52.7835685Z [36;1msudo apt-get update -qq[0m
+2026-12-24T15:20:52.7835972Z [36;1msudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers[0m
+2026-12-24T15:20:52.7869377Z shell: /usr/bin/bash -e {0}
+2026-12-24T15:20:52.7869557Z env:
+2026-12-24T15:20:52.7869728Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:52.7869988Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-24T15:20:52.7870234Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:52.7870462Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:52.7870692Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:20:52.7870919Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-24T15:20:52.7871113Z ##[endgroup]
+2026-12-24T15:20:56.1733197Z Reading package lists...
+2026-12-24T15:20:56.3492947Z Building dependency tree...
+2026-12-24T15:20:56.3498562Z Reading state information...
+2026-12-24T15:20:56.3799450Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-24T15:20:56.3799728Z xauth is already the newest version (1:1.1.2-1.1build1).
+2026-12-24T15:20:56.3799947Z xauth set to manually installed.
+2026-12-24T15:20:56.3800594Z libgl1-mesa-dri is already the newest version (26.2.4-1ubuntu1~26.04.1).
+2026-12-24T15:20:56.3800826Z libgl1-mesa-dri set to manually installed.
+2026-12-24T15:20:56.4311228Z Solving dependencies...
+2026-12-24T15:20:56.5069935Z The following additional packages will be installed:
+2026-12-24T15:20:56.5079409Z   libdisplay-info3
+2026-12-24T15:20:56.5255985Z The following NEW packages will be installed:
+2026-12-24T15:20:56.5264821Z   libdisplay-info3 mesa-vulkan-drivers
+2026-12-24T15:20:56.5447052Z 0 upgraded, 2 newly installed, 0 to remove and 104 not upgraded.
+2026-12-24T15:20:56.5447453Z Need to get 23.2 MB of archives.
+2026-12-24T15:20:56.5447717Z After this operation, 140 MB of additional disk space will be used.
+2026-12-24T15:20:56.5447971Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-24T15:20:56.5694242Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libdisplay-info3 amd64 0.3.0-1 [87.6 kB]
+2026-12-24T15:20:56.5715035Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-vulkan-drivers amd64 26.2.4-1ubuntu1~26.04.1 [23.1 MB]
+2026-12-24T15:20:57.2639625Z Fetched 23.2 MB in 0s (47.8 MB/s)
+2026-12-24T15:20:57.2820948Z Selecting previously unselected package libdisplay-info3:amd64.
+2026-12-24T15:20:57.3029056Z (Reading database ... 
+2026-12-24T15:20:57.3029314Z (Reading database ... 5%
+2026-12-24T15:20:57.4137087Z (Reading database ... 10%
+2026-12-24T15:20:57.4137324Z (Reading database ... 15%
+2026-12-24T15:20:57.4137600Z (Reading database ... 20%
+2026-12-24T15:20:57.4137770Z (Reading database ... 25%
+2026-12-24T15:20:57.4137905Z (Reading database ... 30%
+2026-12-24T15:20:57.4138078Z (Reading database ... 35%
+2026-12-24T15:20:57.4138212Z (Reading database ... 40%
+2026-12-24T15:20:57.4138343Z (Reading database ... 45%
+2026-12-24T15:20:57.4138474Z (Reading database ... 50%
+2026-12-24T15:20:57.4138775Z (Reading database ... 55%
+2026-12-24T15:20:57.5138130Z (Reading database ... 60%
+2026-12-24T15:20:57.5388076Z (Reading database ... 65%
+2026-12-24T15:20:57.5609014Z (Reading database ... 70%
+2026-12-24T15:20:57.5834446Z (Reading database ... 75%
+2026-12-24T15:20:57.7132170Z (Reading database ... 80%
+2026-12-24T15:20:57.8597170Z (Reading database ... 85%
+2026-12-24T15:20:58.0643435Z (Reading database ... 90%
+2026-12-24T15:20:58.2170967Z (Reading database ... 95%
+2026-12-24T15:20:58.2171316Z (Reading database ... 100%
+2026-12-24T15:20:58.2171654Z (Reading database ... 214874 files and directories currently installed.)
+2026-12-24T15:20:58.2212101Z Preparing to unpack .../libdisplay-info3_0.3.0-1_amd64v3.deb ...
+2026-12-24T15:20:58.2236413Z Unpacking libdisplay-info3:amd64 (0.3.0-1) ...
+2026-12-24T15:20:58.2480269Z Selecting previously unselected package mesa-vulkan-drivers:amd64.
+2026-12-24T15:20:58.2593509Z Preparing to unpack .../mesa-vulkan-drivers_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-24T15:20:58.2601294Z Unpacking mesa-vulkan-drivers:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-24T15:20:59.1236544Z Setting up libdisplay-info3:amd64 (0.3.0-1) ...
+2026-12-24T15:20:59.1255542Z Setting up mesa-vulkan-drivers:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-24T15:20:59.1275039Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+2026-12-24T15:20:59.8093399Z 
+2026-12-24T15:20:59.8094197Z Running kernel seems to be up-to-date.
+2026-12-24T15:20:59.8094415Z 
+2026-12-24T15:20:59.8094487Z Restarting services...
+2026-12-24T15:20:59.8174069Z 
+2026-12-24T15:20:59.8174736Z Service restarts being deferred:
+2026-12-24T15:20:59.8177280Z  systemctl restart hosted-compute-agent.service
+2026-12-24T15:20:59.8177532Z 
+2026-12-24T15:20:59.8178884Z No containers need to be restarted.
+2026-12-24T15:20:59.8179059Z 
+2026-12-24T15:20:59.8179360Z No user sessions are running outdated binaries.
+2026-12-24T15:20:59.8179599Z 
+2026-12-24T15:20:59.8179865Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-24T15:21:00.7758921Z ##[group]Run python tools/validate_godot.py --godot "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64" --tests environment_production_test --skip-main --output "/home/runner/work/_temp/render-import"
+2026-12-24T15:21:00.7760075Z [36;1mpython tools/validate_godot.py --godot "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64" --tests environment_production_test --skip-main --output "/home/runner/work/_temp/render-import"[0m
+2026-12-24T15:21:00.7792031Z shell: /usr/bin/bash -e {0}
+2026-12-24T15:21:00.7792183Z env:
+2026-12-24T15:21:00.7792341Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:00.7792591Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-24T15:21:00.7792833Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:00.7793049Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:00.7793305Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:00.7793525Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-24T15:21:00.7793724Z ##[endgroup]
+2026-12-24T15:21:01.5397079Z Validation output: /home/runner/work/_temp/render-import
+2026-12-24T15:21:02.5098010Z {"name": "source_contracts", "kind": "source_contract", "passed": true, "exit_code": 0, "seconds": 0.566, "command": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/python", "/home/runner/work/voxelverse/voxelverse/tools/check_validation_contracts.py", "--project", "/home/runner/work/voxelverse/voxelverse", "--output", "/home/runner/work/_temp/render-import/contracts.json"], "log_sha256": "58831612484d0ac0510b93bb0fe27ae42ed129923c29f4c3243d917ed655c22a", "process_passed": true, "source_sha256": "669276c1a99f26986ce8fb05c346deb14b8d92c8e2a6aa91ac99bf2068a8b5aa", "source_status": "unchanged"}
+2026-12-24T15:21:11.7845511Z {"name": "import", "kind": "editor_import", "passed": true, "exit_code": 0, "seconds": 9.095, "command": ["/tmp/voxelverse-validation-editor-gez_tgk3/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--import"], "log_sha256": "fb0f6a9839f7d8e63b11ff907069097fc77977e572a90bc17c9db733fe1b3f43", "process_passed": true, "source_sha256": "669276c1a99f26986ce8fb05c346deb14b8d92c8e2a6aa91ac99bf2068a8b5aa", "source_status": "import_preparation"}
+2026-12-24T15:21:17.2674489Z {"name": "art_sources", "kind": "source_contract", "passed": true, "exit_code": 0, "seconds": 5.327, "command": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/python", "/home/runner/work/voxelverse/voxelverse/tools/art/export_benchmark_source.py", "--check"], "log_sha256": "ae5fe8836438d88b2176412ce878175e97f029dd39110b23f545c139ad493d80", "process_passed": true, "source_sha256": "669276c1a99f26986ce8fb05c346deb14b8d92c8e2a6aa91ac99bf2068a8b5aa", "source_status": "unchanged"}
+2026-12-24T15:21:21.6996273Z {"name": "environment_production_test", "kind": "headless_godot", "passed": true, "exit_code": 0, "seconds": 4.277, "command": ["/tmp/voxelverse-validation-editor-gez_tgk3/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--verbose", "--path", "/home/runner/work/voxelverse/voxelverse", "--script", "res://tests/environment_production_test.gd"], "log_sha256": "feba251b764e6cbcdfbd1be0dfa84d0de91c17b8e2b2deaa3f7420da853c1717", "contract": "terrain_art", "process_passed": true, "source_sha256": "669276c1a99f26986ce8fb05c346deb14b8d92c8e2a6aa91ac99bf2068a8b5aa", "source_status": "unchanged"}
+2026-12-24T15:21:22.0060067Z {"name": "source_integrity", "kind": "source_provenance", "passed": true, "status": "prepared", "reusable_source": true}
+2026-12-24T15:21:22.0342039Z ##[group]Run export VK_ICD_FILENAMES="$(python -c 'from pathlib import Path; paths = sorted(Path("/usr/share/vulkan/icd.d").glob("lvp_icd*.json")); assert len(paths) == 1, paths; print(paths[0])')"
+2026-12-24T15:21:22.0342772Z [36;1mexport VK_ICD_FILENAMES="$(python -c 'from pathlib import Path; paths = sorted(Path("/usr/share/vulkan/icd.d").glob("lvp_icd*.json")); assert len(paths) == 1, paths; print(paths[0])')"[0m
+2026-12-24T15:21:22.0343802Z [36;1mxvfb-run -a -s '-screen 0 1920x1080x24' python tools/review_spherical_campaign.py --godot "/home/runner/work/_temp/godot-editor-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64" --renderer gl_compatibility --output "/home/runner/work/_temp/spherical-campaign-review"[0m
+2026-12-24T15:21:22.0376560Z shell: /usr/bin/bash -e {0}
+2026-12-24T15:21:22.0376715Z env:
+2026-12-24T15:21:22.0376886Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:22.0377188Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-24T15:21:22.0377445Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:22.0377678Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:22.0377911Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:21:22.0378142Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-24T15:21:22.0378344Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-24T15:21:22.0378489Z ##[endgroup]
+2026-12-24T15:26:45.0311676Z Traceback (most recent call last):
+2026-12-24T15:26:45.0317364Z   File "/home/runner/work/voxelverse/voxelverse/tools/review_spherical_campaign.py", line 112, in <module>
+2026-12-24T15:26:45.0317693Z     main()
+2026-12-24T15:26:45.0317929Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-12-24T15:26:45.0318332Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-12-24T15:26:45.0318888Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-12-24T15:26:45.0319298Z OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-24T15:26:45.0319644Z 
+2026-12-24T15:26:45.0322062Z SPHERE_LOAD {"error":"","loading":false,"milliseconds":38937,"scene":"res://main/spherical_campaign.tscn","startup":{"context":{"body_id":"body_ae861dcdf1d4a529f3bc285d4ac8bdcc","resource_cached":false,"scene":"res://main/spherical_campaign.tscn","seed":15838},"error":"","last_phase":"arrival","schema":1,"segments":[{"completed":true,"duration_ms":624.433,"phase":"prepare_state","start_ms":0.0},{"completed":true,"duration_ms":24.928,"phase":"state_settle","start_ms":624.433},{"completed":true,"duration_ms":2775.013,"phase":"threaded_load","start_ms":649.361},{"completed":true,"duration_ms":0.372,"phase":"scene_instantiation","start_ms":3424.374},{"completed":true,"duration_ms":19.171,"phase":"scene_ready","start_ms":3424.746},{"completed":true,"duration_ms":29588.012,"phase":"start_terrain","start_ms":3443.917},{"completed":true,"duration_ms":0.369,"phase":"arrival","start_ms":33031.929}],"sequence":1,"status":"ready","total_ms":33032.298}}
+2026-12-24T15:26:45.0323900Z SPHERE_WILDLIFE {"actors":2,"wait_ms":29954}
+2026-12-24T15:26:45.0324140Z NEST_FRAMING [(0.61064, 0.511008), (0.389361, 0.51101)] distance=7.19999980926514
+2026-12-24T15:26:45.0324415Z NEST_FRAMING [(0.61064, 0.511008), (0.389361, 0.51101)] distance=7.19999980926514
+2026-12-24T15:26:45.0324688Z NEST_FRAMING [(0.61064, 0.511008), (0.389361, 0.51101)] distance=7.19999980926514
+2026-12-24T15:26:45.0324947Z NEST_FRAMING [(0.61064, 0.511008), (0.389361, 0.51101)] distance=7.19999980926514
+2026-12-24T15:26:45.0325200Z NEST_FRAMING [(0.61064, 0.511008), (0.389361, 0.51101)] distance=7.19999980926514
+2026-12-24T15:26:45.0325462Z NEST_FRAMING [(0.610639, 0.511008), (0.38936, 0.51101)] distance=7.19999980926514
+2026-12-24T15:26:45.0325727Z NEST_FRAMING [(0.610639, 0.511008), (0.38936, 0.511009)] distance=7.19999980926514
+2026-12-24T15:26:45.0326291Z NEST_FRAMING [(0.610639, 0.511008), (0.38936, 0.511009)] distance=7.19999980926514
+2026-12-24T15:26:45.0326556Z NEST_FRAMING [(0.610639, 0.511008), (0.38936, 0.511009)] distance=7.19999980926514
+2026-12-24T15:26:45.0326814Z NEST_REVIEW {"phase":0,"render":true,"song":"WIND","tune":"001"}
+2026-12-24T15:26:45.0327190Z Creature Editor V3 ready. Save path: user://creature_editor_blueprint.json
+2026-12-24T15:26:45.0327618Z Creature Editor V4 ready. Editable spine and body length enabled.
+2026-12-24T15:26:45.0328202Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-wait
+2026-12-24T15:26:45.0328698Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0329053Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0329448Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0329776Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0330198Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-refused
+2026-12-24T15:26:45.0330538Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0330801Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0331168Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0331512Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0331892Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-70
+2026-12-24T15:26:45.0332217Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0332570Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0346249Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0346676Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0347079Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-35
+2026-12-24T15:26:45.0347467Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0347765Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0348097Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0348465Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0348998Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-wait
+2026-12-24T15:26:45.0349387Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0349690Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0350015Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0350399Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0350830Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-refused
+2026-12-24T15:26:45.0351253Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0351571Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0351919Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0352325Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0352760Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-70
+2026-12-24T15:26:45.0353170Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0353483Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0353855Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0354219Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0354576Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-refused
+2026-12-24T15:26:45.0354839Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0355233Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0355452Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0355688Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0355955Z ERROR: Encounter feedback is clipped or covers the encounter actions: trust-refused
+2026-12-24T15:26:45.0356211Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-24T15:26:45.0356515Z    GDScript backtrace (most recent call first):
+2026-12-24T15:26:45.0356726Z        [0] _finish (res://core/diagnostics/spherical_creature_probe.gd:257)
+2026-12-24T15:26:45.0357026Z        [1] _run (res://core/diagnostics/spherical_creature_probe.gd:141)
+2026-12-24T15:26:45.0357203Z 
+2026-12-24T15:26:45.0357459Z   File "/home/runner/work/voxelverse/voxelverse/tools/review_spherical_campaign.py", line 76, in main
+2026-12-24T15:26:45.0357880Z     raise RuntimeError(f"Spherical graphical acceptance failed; inspect {output / 'runtime.log'}")
+2026-12-24T15:26:45.0358293Z RuntimeError: Spherical graphical acceptance failed; inspect /home/runner/work/_temp/spherical-campaign-review/runtime.log
+2026-12-24T15:26:45.0417929Z ##[error]Process completed with exit code 1.
+2026-12-24T15:26:45.0476307Z ##[group]Run actions/upload-artifact@v4
+2026-12-24T15:26:45.0476479Z with:
+2026-12-24T15:26:45.0476652Z   name: spherical-campaign-review-gl_compatibility-pull_request
+2026-12-24T15:26:45.0476895Z   path: /home/runner/work/_temp/spherical-campaign-review
+2026-12-24T15:26:45.0477097Z   retention-days: 14
+2026-12-24T15:26:45.0477234Z   if-no-files-found: warn
+2026-12-24T15:26:45.0477372Z   compression-level: 6
+2026-12-24T15:26:45.0477504Z   overwrite: false
+2026-12-24T15:26:45.0477638Z   include-hidden-files: false
+2026-12-24T15:26:45.0477778Z env:
+2026-12-24T15:26:45.0477941Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:26:45.0478181Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-24T15:26:45.0478429Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:26:45.0478854Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:26:45.0479105Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-24T15:26:45.0479327Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-24T15:26:45.0479512Z ##[endgroup]
+2026-12-24T15:26:45.1618317Z (node:2712) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T15:26:45.1618917Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T15:26:45.1733287Z With the provided path, there will be 112 files uploaded
+2026-12-24T15:26:45.1736809Z Artifact name is valid!
+2026-12-24T15:26:45.1737094Z Root directory input is valid!
+2026-12-24T15:26:45.4707464Z Beginning upload of artifact content to blob storage
+2026-12-24T15:26:45.6790935Z (node:2712) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-24T15:26:46.2008023Z Uploaded bytes 8388608
+2026-12-24T15:26:46.3955159Z Uploaded bytes 16777216
+2026-12-24T15:26:46.4442878Z Uploaded bytes 25165824
+2026-12-24T15:26:46.5953893Z Uploaded bytes 33554432
+2026-12-24T15:26:46.6289527Z Uploaded bytes 41943040
+2026-12-24T15:26:46.8764776Z Uploaded bytes 50331648
+2026-12-24T15:26:47.0116563Z Uploaded bytes 58720256
+2026-12-24T15:26:47.1992517Z Uploaded bytes 67108864
+2026-12-24T15:26:47.4322648Z Uploaded bytes 75497472
+2026-12-24T15:26:47.5979864Z Uploaded bytes 80655680
+2026-12-24T15:26:47.6485070Z Finished uploading artifact content to blob storage!
+2026-12-24T15:26:47.6486887Z SHA256 digest of uploaded artifact zip is a717bc5c3919807b7695f40c11c6062239264b679f1340908f1f78fd2005d247
+2026-12-24T15:26:47.6488378Z Finalizing artifact upload
+2026-12-24T15:26:47.9947319Z Artifact spherical-campaign-review-gl_compatibility-pull_request.zip successfully finalized. Artifact ID 17780550641
+2026-12-24T15:26:47.9948954Z Artifact spherical-campaign-review-gl_compatibility-pull_request has been successfully uploaded! Final size is 80655680 bytes. Artifact ID is 17780550641
+2026-12-24T15:26:47.9953896Z Artifact download URL: https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845/artifacts/17780550641
+2026-12-24T15:26:48.0182355Z Post job cleanup.
+2026-12-24T15:26:48.0185406Z ##[start-action display=Run actions/cache@v4;id=__9cefcce4-70a0-4c83-ae62-d94696b07b5c.__actions_cache]
+2026-12-24T15:26:48.0187470Z ##[end-action id=__9cefcce4-70a0-4c83-ae62-d94696b07b5c.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T15:26:48.0188884Z ##[start-action display=Run actions/setup-python@v5;id=__9cefcce4-70a0-4c83-ae62-d94696b07b5c.__actions_setup-python]
+2026-12-24T15:26:48.0190108Z ##[end-action id=__9cefcce4-70a0-4c83-ae62-d94696b07b5c.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T15:26:48.0233378Z Post job cleanup.
+2026-12-24T15:26:48.0898210Z [command]/usr/bin/git version
+2026-12-24T15:26:48.0950943Z git version 2.56.1
+2026-12-24T15:26:48.0980536Z Temporarily overriding HOME='/home/runner/work/_temp/5132d680-2d25-40f4-afcf-657c0cf93478' before making global git config changes
+2026-12-24T15:26:48.0989454Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T15:26:48.0995126Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/voxelverse/voxelverse
+2026-12-24T15:26:48.1039349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T15:26:48.1071470Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T15:26:48.1430519Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T15:26:48.1464230Z http.https://github.com/.extraheader
+2026-12-24T15:26:48.1472380Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T15:26:48.1513569Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T15:26:48.1810075Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T15:26:48.1858512Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T15:26:48.2231920Z Cleaning up orphan processes
+2026-12-24T15:26:48.2505395Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
