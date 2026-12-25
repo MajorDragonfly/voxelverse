@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
 
 from flight_clip import encode, record
 from validation_support import isolated_env, validation_editor
@@ -25,7 +26,19 @@ def check_captures(output: Path) -> None:
         )
 
 
-def review_water(godot: str, renderer: str, project: Path, output: Path) -> None:
+def capture_timeout(renderer: str, started: float) -> int:
+    # Software Vulkan can spend over 600 s on either the encounter or
+    # the return to shore. Share 27 minutes across the three sequential
+    # passes, leaving the rest of the 30-minute job for setup and upload.
+    if renderer != "forward_plus":
+        return 600
+    remaining = int(27 * 60 - (time.monotonic() - started))
+    if remaining <= 0:
+        raise TimeoutError("Spherical render budget exhausted before the next capture")
+    return min(900, remaining)
+
+
+def review_water(godot: str, renderer: str, project: Path, output: Path, timeout: int) -> None:
     """Use a fresh save and an independent time step for the four short shots."""
     output.mkdir(exist_ok=False)
     with validation_editor(godot) as editor, tempfile.TemporaryDirectory(prefix="water-review-") as userdata:
@@ -34,7 +47,7 @@ def review_water(godot: str, renderer: str, project: Path, output: Path) -> None
                 str(editor), "--path", str(project), "--rendering-method", renderer,
                 "--audio-driver", "Dummy", "--resolution", "1280x720", "--fixed-fps", "12",
                 "--script", "res://tests/home_group_water_world_test.gd", "--", "--capture", str(output),
-            ], env=isolated_env(Path(userdata)), stdout=log, stderr=subprocess.STDOUT, timeout=600)
+            ], env=isolated_env(Path(userdata)), stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
     log = (output / "runtime.log").read_text(encoding="utf-8", errors="replace")
     if result.returncode or ERROR.search(log) or "SPHERICAL_CAMPAIGN_RUNTIME_PASSED" not in log:
         print(log, flush=True)
@@ -56,6 +69,8 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     project = Path(__file__).resolve().parents[1]
+    started = time.monotonic()
+    timeout = capture_timeout(args.renderer, started)
     with validation_editor(args.godot) as editor, tempfile.TemporaryDirectory(prefix="sphere-review-") as userdata:
         try:
             result = subprocess.run([
@@ -63,12 +78,12 @@ def main():
                 "--audio-driver", "Dummy", "--resolution", "1280x720",
                 "--script", "res://tests/spherical_creature_test.gd", "--", "--capture", str(output),
             ], env=isolated_env(Path(userdata)), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                text=True, encoding="utf-8", errors="replace", timeout=600)
+                text=True, encoding="utf-8", errors="replace", timeout=timeout)
         except subprocess.TimeoutExpired as error:
             log = error.stdout or b""
             if isinstance(log, bytes):
                 log = log.decode("utf-8", "replace")
-            (output / "runtime.log").write_text(log + "\nSPHERE_REVIEW_TIMEOUT: 600 seconds\n", encoding="utf-8")
+            (output / "runtime.log").write_text(log + f"\nSPHERE_REVIEW_TIMEOUT: {timeout} seconds\n", encoding="utf-8")
             raise
     (output / "runtime.log").write_text(result.stdout, encoding="utf-8")
     if result.returncode or ERROR.search(result.stdout) or "SPHERICAL_CREATURE_PASSED" not in result.stdout:
@@ -104,7 +119,9 @@ def main():
     # Hosted images without an encoder retain every validated frame for offline comparison.
     if shutil.which("ffmpeg"):
         encode(flight, flight / "coast.mp4")
-    review_water(args.godot, args.renderer, project, output / "water")
+    water_timeout = capture_timeout(args.renderer, started)
+    print(f"Shore review in {args.renderer} with {water_timeout} seconds available", flush=True)
+    review_water(args.godot, args.renderer, project, output / "water", water_timeout)
     print(f"Spherical graphics passed in {args.renderer}: {output}")
 
 
