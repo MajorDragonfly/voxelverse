@@ -1,5 +1,6 @@
 extends "res://tests/creature_behavior_gameplay_test.gd"
 ## Real friend, terrain collision and ordinary movement. No permanent pet.
+const OutingSight = preload("res://creatures/ai/wildlife_steering.gd")
 class Fruit extends Node3D:
 	var ripe := true
 	func has_food_available() -> bool: return ripe
@@ -86,6 +87,13 @@ func _run() -> void:
 	hidden.position = wildlife.position + Vector3.LEFT * 3.5
 	var scent_wall := _box(wildlife.position + Vector3(-2,1,0), Vector3(0.25,3,1.5))
 	await physics_frame
+	await physics_frame
+	_expect(wildlife.position.distance_to(underfoot.position) < wildlife.position.distance_to(fruit.position)
+		and player.position.distance_to(underfoot.position) < 3.0, "Underfoot fruit fixture is not nearer and already within reach")
+	_expect(wildlife.position.distance_to(hidden.position) < wildlife.position.distance_to(fruit.position)
+		and player.position.distance_to(hidden.position) >= 3.0
+		and not OutingSight.clear_sight(wildlife, hidden, player)
+		and OutingSight.clear_sight(wildlife, fruit, player), "Expected a nearer occluded bush and a clear alternate")
 	outing.advance(1.0, false)
 	_expect(signs == ["nectar"] and outing.signal_target == fruit and wildlife._desired_heading().x > 0.8, "Closer hidden or underfoot fruit hid a valid find")
 	underfoot.queue_free()
@@ -100,12 +108,29 @@ func _run() -> void:
 	root.add_child(nest)
 	nest.add_to_group(&"wildlife_nest")
 	nest.position = wildlife.position + Vector3.LEFT * 6.0
+	var hidden_nest := Den.new()
+	hidden_nest.colony.id = "hidden_walk_den"
+	root.add_child(hidden_nest)
+	hidden_nest.add_to_group(&"wildlife_nest")
+	hidden_nest.position = wildlife.position + Vector3.RIGHT * 3.5
+	var nest_wall := _box(wildlife.position + Vector3(2,1,0), Vector3(0.25,3,1.5))
+	await physics_frame
+	await physics_frame
+	_expect(wildlife.position.distance_to(hidden_nest.position) < wildlife.position.distance_to(nest.position)
+		and player.position.distance_to(hidden_nest.position) >= 3.0
+		and not OutingSight.clear_sight(wildlife, hidden_nest, player)
+		and OutingSight.clear_sight(wildlife, nest, player), "Expected a nearer occluded nest and a clear alternate")
 	_expect(progression.register_nest_scan("prior_den",body,seed_value), "Nest fixture missing")
 	_expect(progression.purchase_behavior_node("creature.exploration.trail").ok, "Missing nest talent")
 	outing.advance(1.0, true)
 	_expect(signs.size() == 1, "Find interrupted a duet")
 	outing.advance(1.0, false)
 	_expect(signs == ["nectar","trail"] and outing.signal_target == nest and not progression.has_nest_scan("walk_den",body,seed_value), "Friend silently scanned a nest or missed it")
+	_expect(not progression.has_nest_scan("hidden_walk_den", body, seed_value), "Occluded nest was silently scanned")
+	hidden_nest.queue_free()
+	nest_wall.queue_free()
+	await physics_frame
+	await physics_frame
 	_expect(_earned("exploration") == 5 and _earned("social") == 3, "Outing printed extra rewards")
 	progression.register_nest_scan("walk_den",body,seed_value)
 	outing.advance(1.0, false)
