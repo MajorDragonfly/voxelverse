@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 861,
+  "revision": 862,
   "paused": false,
   "intake_since_utc": "2026-12-25T15:09:34.264Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/m4-trust-feedback-20261224",
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
-      "head_sha": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
+      "head_sha": "1f05eae89b1575d29b9ea564d4fe70a115696431",
       "pr": 373,
-      "checkpoint": "PR #373: Godot, Desktop und Dashboard grün am b334361, beide Kugelaufnahmen mit Layoutkollision rot. Produktionsquelle und Originalaufnahmen belegen konkurrierende Toast-Platzierung; behebe den mehrfachen Geometrie-Besitzer ohne Änderung der Spielregeln.",
+      "checkpoint": "M4 #373: Doppeltes Toast-Layout entfernt; das gemeinsame HUD platziert die Rückmeldung, geprüft wird die tatsächlich gerenderte Position. Gesunde Testtiere zeigen in allen Varianten den Vertrauenswert und die Warteaktion statt Hilfe bei Verletzung. Alter Head bestand Tierarchiv, Ruf/Nestchor und Kaltstarts bei 35/70 %, Grafik fehlgeschlagen. Korrigierter Head wartet auf neue Prüfungen.",
       "blocker": null,
-      "updated_at": "2026-12-25T15:11:54.216Z",
+      "updated_at": "2026-12-25T15:12:49.704Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -83,7 +83,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923",
-        "https://github.com/MajorDragonfly/voxelverse/commit/c133fd150ebbbe5e75f35d92f3ded83d2288f820"
+        "https://github.com/MajorDragonfly/voxelverse/commit/c133fd150ebbbe5e75f35d92f3ded83d2288f820",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875",
+        "https://github.com/MajorDragonfly/voxelverse/commit/1f05eae89b1575d29b9ea564d4fe70a115696431"
       ],
       "stages": [
         {
@@ -2326,7 +2331,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "PR #373 auf aktuellem Head b334361 und Basis 3bd9508 fortsetzen. Die registrierten CI-Originale zuerst auf encounter_archive_test, living_creatures_world_test, creature_behavior_gameplay_test, r32_11_friendship_test und nest_chorus_test prüfen. DE/EN 1280×720 und 1920×1080 auf beiden Renderern für Ruf, 35/70 %, Wartezeit, Ablehnung, Duett und Nestlied sichten. Exact-Head Gates, Win64, offene Review-Threads und main prüfen, bevor gemergt wird. Danach c133fd1 als getrennten Streifzug-Kandidaten nachführen und gezielt prüfen.",
+      "next_step": "Am exakt korrigierten Head #373 die direkten Tier-/Nesttests und Neustarts lesen, echte Ruf-/Vertrauensansichten mit Wartezustand und Nestablauf in DE/EN 1280×720 und 1920×1080 auf GL und Forward+ sichten. Vier Gates, Win64, Basis und Reviews prüfen und sicher integrieren. Danach die vorbereitete Fundwahl im Streifzug fortsetzen.",
       "stage_test_case": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -6024,32 +6029,32 @@
       "merge_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "current_official_runs": [
         {
-          "name": "Environment render validation",
-          "id": 51612580845,
+          "name": "Project dashboard",
+          "id": 51805199886,
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845"
-        },
-        {
-          "name": "Project dashboard",
-          "id": 51612580878,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
         },
         {
           "name": "Godot validation",
-          "id": 51612581078,
+          "id": 51805199922,
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 51805199866,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
         },
         {
           "name": "Desktop export validation",
-          "id": 51612580923,
-          "status": "in_progress",
+          "id": 51805199875,
+          "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
         }
       ],
       "ci_failure_history": [
@@ -8219,7 +8224,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "ce969c82717cf51877a44bddf87b5d0153498351",
+      "tree_sha": "0a24ee9ff5caa8cd0c3af9f1168ad10b76cf03e3",
       "main_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/373",
@@ -13422,8 +13427,8 @@
       "trust_localization": {
         "branch": "agent/m4-trust-feedback-20261224",
         "base": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
-        "head": "b3343612ac147fcba5779fe6b0efc49d9da74ff1",
-        "tree": "ce969c82717cf51877a44bddf87b5d0153498351",
+        "head": "1f05eae89b1575d29b9ea564d4fe70a115696431",
+        "tree": "0a24ee9ff5caa8cd0c3af9f1168ad10b76cf03e3",
         "stage": "CREATURE-TRUST-LOCALIZATION",
         "catalog": "LOCALIZATION_CATALOG_PASSED: 4081 messages, 2 languages",
         "python_capture_script_syntax": "passed",
@@ -13433,32 +13438,32 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/373",
         "gates": [
           {
-            "name": "Environment render validation",
-            "id": 51612580845,
+            "name": "Project dashboard",
+            "id": 51805199886,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580845"
-          },
-          {
-            "name": "Project dashboard",
-            "id": 51612580878,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580878"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
           },
           {
             "name": "Godot validation",
-            "id": 51612581078,
+            "id": 51805199922,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612581078"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 51805199866,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
           },
           {
             "name": "Desktop export validation",
-            "id": 51612580923,
-            "status": "in_progress",
+            "id": 51805199875,
+            "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51612580923"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
           }
         ],
         "contracts_job": {
