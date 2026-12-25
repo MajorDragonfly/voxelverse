@@ -11,6 +11,12 @@ const VISIBLE_RADIUS: float = 256.0
 const MAX_ANCHOR_DRIFT: float = 64.0
 const RADIUS: float = VISIBLE_RADIUS + MAX_ANCHOR_DRIFT
 const MAX_CELLS: int = 2048
+# A single species can span the whole 640 m cover. Split only large, dense
+# sets and bound the extra one-per-frame publications during a recenter.
+const MAX_DRAW_BATCHES := 48
+const EXTRA_DRAW_BATCHES := 16
+const MIN_SPLIT_COUNT := 48
+const MIN_SPLIT_SPAN := 160.0
 var body: Dictionary
 var focus: Dictionary
 var exclusions: Array[Dictionary] = []
@@ -91,13 +97,13 @@ func run() -> void:
 		var offset: Vector3 = Cube.local_position(placement.anchor, anchor)
 		for batch: Dictionary in placement.batches:
 			var key: String = batch.species.species_id
-			if not batches.has(key):
-				batches[key] = {"asset_id": batch.asset_id, "species": batch.species, "transforms": [], "custom": []}
 			for i in range(batch.transforms.size()):
 				var transform: Transform3D = batch.transforms[i]
 				transform.origin += offset
 				if transform.origin.length() > RADIUS: continue
 				if Placement.reserved(transform.origin, batch.get("secondary", false), clearings): continue
+				if not batches.has(key):
+					batches[key] = {"asset_id": batch.asset_id, "species": batch.species, "transforms": [], "custom": []}
 				var shade: Color = batch.custom[i]
 				# Blue selects a canonical cell in the published ownership texture.
 				batches[key].transforms.append(transform)
@@ -105,7 +111,57 @@ func run() -> void:
 				# Add the texel-centre offset in the shader, after decoding.
 				batches[key].custom.append(Color(shade.r, shade.g, float(index) / MAX_CELLS, 1.0))
 				instances += 1
-	for batch: Dictionary in batches.values():
+	var draws := spatial_batches(batches.values())
+	for batch: Dictionary in draws:
 		batch["buffer"] = Buffer.pack(batch.transforms, batch.custom)
-	result = {"focus": focus, "anchor": anchor, "cell_ids": ids, "slots": slots, "batches": batches.values(), "instances": instances}
+	result = {"focus": focus, "anchor": anchor, "cell_ids": ids, "slots": slots, "batches": draws, "instances": instances}
 	elapsed_usec = Time.get_ticks_usec() - started
+
+
+static func spatial_batches(draws: Array) -> Array:
+	# Work entirely in the anchor's 3D space, including at the poles and
+	# across cube seams. Camera turns never rebuild or upload a buffer.
+	var limit := mini(MAX_DRAW_BATCHES, draws.size() + EXTRA_DRAW_BATCHES)
+	var boxes: Array[AABB] = []
+	for draw: Dictionary in draws:
+		boxes.append(_root_bounds(draw.transforms))
+	while draws.size() < limit:
+		var best := -1
+		var best_cost := 0.0
+		for i in draws.size():
+			var span := boxes[i].get_longest_axis_size()
+			var count: int = draws[i].transforms.size()
+			if span < MIN_SPLIT_SPAN or count < MIN_SPLIT_COUNT: continue
+			if count * span > best_cost:
+				best_cost = count * span
+				best = i
+		if best < 0: break
+		# Thirds isolate the central strip. Four broad quadrants would often
+		# all overlap a camera near the origin even when facing straight ahead.
+		var source: Dictionary = draws[best]
+		var axis := boxes[best].get_longest_axis_index()
+		var low := boxes[best].position[axis]
+		var divisions := mini(3, limit - draws.size() + 1)
+		var factor := divisions / boxes[best].size[axis]
+		var strips: Array[Dictionary] = []
+		for i in divisions:
+			strips.append({"asset_id": source.asset_id, "species": source.species, "transforms": [], "custom": []})
+		for i in source.transforms.size():
+			var pose: Transform3D = source.transforms[i]
+			var slot := clampi(floori((pose.origin[axis] - low) * factor), 0, divisions - 1)
+			strips[slot].transforms.append(pose)
+			strips[slot].custom.append(source.custom[i])
+		draws.remove_at(best)
+		boxes.remove_at(best)
+		for strip in strips:
+			if strip.transforms.is_empty(): continue
+			draws.append(strip)
+			boxes.append(_root_bounds(strip.transforms))
+	return draws
+
+
+static func _root_bounds(poses: Array) -> AABB:
+	if poses.size() < MIN_SPLIT_COUNT: return AABB()
+	var bounds := AABB(poses[0].origin, Vector3.ZERO)
+	for pose: Transform3D in poses: bounds = bounds.expand(pose.origin)
+	return bounds

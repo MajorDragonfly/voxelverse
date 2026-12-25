@@ -93,6 +93,7 @@ func _begin(data: Dictionary) -> void:
 	holder.position = Cube.local_position(data.anchor, adapter.terrain.origin)
 	data["node"] = holder
 	data["next_batch"] = 0
+	data["materials"] = {}
 	data["ownership"] = ImageTexture.create_from_image(Image.create(Job.MAX_CELLS, 1, false, Image.FORMAT_R8))
 	data["near_coverage"] = {}
 	_staging = data
@@ -110,20 +111,24 @@ func _publish_step() -> void:
 		mesh.transform_format = MultiMesh.TRANSFORM_3D
 		mesh.use_custom_data = true
 		mesh.mesh = Assets.get_mesh(batch.asset_id, 2, batch.species.geometry_variant)
+		# Godot can reject this entire group per camera. Include rotated and
+		# scaled crowns, even if the corresponding roots are outside the view.
+		mesh.custom_aabb = draw_bounds(mesh.mesh.get_aabb(), batch.transforms)
 		mesh.instance_count = batch.transforms.size()
 		mesh.buffer = batch.buffer
 		batch.erase("buffer")
 		var visual := MultiMeshInstance3D.new()
 		visual.multimesh = mesh
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var material := ShaderMaterial.new()
-		material.shader = SceneryShader
-		material.set_shader_parameter("planet_palette", Slots.create_texture(batch.species.palette))
-		material.set_shader_parameter("nearby_ownership", _staging.ownership)
-		# Proxy scenery is beyond the near motion budget. Its geometry remains
-		# stable while the nearby authored meshes carry the weather response.
-		material.set_shader_parameter("wind_strength", 0.0)
-		visual.material_override = material
+		var species_id: String = batch.species.species_id
+		if not _staging.materials.has(species_id):
+			var material := ShaderMaterial.new()
+			material.shader = SceneryShader
+			material.set_shader_parameter("planet_palette", Slots.create_texture(batch.species.palette))
+			material.set_shader_parameter("nearby_ownership", _staging.ownership)
+			material.set_shader_parameter("wind_strength", 0.0)
+			_staging.materials[species_id] = material
+		visual.material_override = _staging.materials[species_id]
 		_staging.node.add_child(visual)
 		_staging.next_batch += 1
 	else:
@@ -135,6 +140,13 @@ func _publish_step() -> void:
 		generation_complete = true
 	last_publish_units = 1
 	max_publish_ms = maxf(max_publish_ms, (Time.get_ticks_usec() - started) / 1000.0)
+
+
+static func draw_bounds(local: AABB, poses: Array) -> AABB:
+	var bounds: AABB = poses[0] * local
+	for i in range(1, poses.size()):
+		bounds = bounds.merge(poses[i] * local)
+	return bounds.grow(0.01)
 
 
 func _update_ownership(data: Dictionary, force: bool = false) -> void:
