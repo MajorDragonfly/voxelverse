@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 876,
+  "revision": 877,
   "paused": false,
   "intake_since_utc": "2026-12-25T21:08:42.453Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 373,
       "checkpoint": "M4 #373 69976cf auf 3bd9508. Korrektur des gemeinsamen Zeitbudgets nach reproduzierten 600-s-Abbrüchen bei #373 und #374. #375 090816e Spürsinn aus Streifzug-Vorarbeit mit Suchwahl, Warten, echter Mahlzeit und Sichtschutz. 13 gezielte Tests, 16 HUD-Bilder und beide Ressourcenjobs grün. Kombinierte Windows-Spielprobe mit #374 und Spielcode von #373 erstellt. 8 Quell- und 10 Linux-Datenprüfungen grün. Vollabnahmen und native Prüfung offen. Keine Übernahme in main.",
       "blocker": null,
-      "updated_at": "2026-12-25T21:09:05.597Z",
+      "updated_at": "2026-12-25T21:20:26.264Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13777,7 +13777,12 @@
         "status": "in_progress",
         "goal": "Knie und Ellenbogen im aktiven Kreatureneditor einstellen. Vorschau und Spielbewegung an den Bauplan binden.",
         "acceptance": "Tatsächliche Werkstatt, Spiegelung, gespeicherte Gelenkwerte, Bewegung und Regressionen. Eigener Fachzweig, #259 bleibt unverändert.",
-        "updated_at": "2026-12-25T21:09:05.597Z"
+        "updated_at": "2026-12-25T21:20:26.264Z",
+        "head": "f72c6f9f0f4fa5f4c3e822879fa935af22d07e62",
+        "tree": "49194d28f8e6df48f8e3266f9da29677b5d4a100",
+        "local_head": "8eee0a09eb6666925f6577935ba755be3831bff7",
+        "stage": "local_acceptance",
+        "next": "Gezielte Werkstatt-, Animations- und Körpertests, eigener PR, kombinierter Windows-Spieltest mit #373–#375."
       }
     }
   ],
@@ -13867,6 +13872,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T21:09:05.597Z",
+  "updated_at": "2026-12-25T21:20:26.264Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
