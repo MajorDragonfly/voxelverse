@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 863,
+  "revision": 864,
   "paused": false,
   "intake_since_utc": "2026-12-25T15:09:34.264Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "head_sha": "1f05eae89b1575d29b9ea564d4fe70a115696431",
       "pr": 373,
-      "checkpoint": "M4 #373: Doppeltes Toast-Layout entfernt; das gemeinsame HUD platziert die Rückmeldung, geprüft wird die tatsächlich gerenderte Position. Gesunde Testtiere zeigen in allen Varianten den Vertrauenswert und die Warteaktion statt Hilfe bei Verletzung. Alter Head bestand Tierarchiv, Ruf/Nestchor und Kaltstarts bei 35/70 %, Grafik fehlgeschlagen. Korrigierter Head wartet auf neue Prüfungen.",
+      "checkpoint": "M4 #373, Head 1f05eae/Basis 3bd9508: gemeinsames HUD ist alleiniger Besitzer der Toastposition. Bildtest misst die gespeicherte Ansicht; gesunde Testtiere zeigen 35/70 % und die Warteaktion statt Hilfe bei Verletzung. Altes b334361: fünf direkte Prüfungen einschließlich echtem Neustart bei beiden Vertrauensstufen grün; beide Kugelaufnahmen rot, Originale gesichert. Neuer Head: Dashboard und CI-Vertragsprüfung grün, Godot, Grafik und Desktop offen. Nicht in main integriert. Streifzug-Gegenproben für verdeckten Busch und Nest getrennt auf b519669 gesichert; ungeprüft.",
       "blocker": null,
-      "updated_at": "2026-12-25T15:14:15.304Z",
+      "updated_at": "2026-12-25T15:16:52.931Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6032,16 +6032,9 @@
         {
           "name": "Project dashboard",
           "id": 51805199886,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
-        },
-        {
-          "name": "Godot validation",
-          "id": 51805199922,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
         },
         {
           "name": "Environment render validation",
@@ -6051,9 +6044,16 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
         },
         {
+          "name": "Godot validation",
+          "id": 51805199922,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+        },
+        {
           "name": "Desktop export validation",
           "id": 51805199875,
-          "status": "queued",
+          "status": "in_progress",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
         }
@@ -13122,7 +13122,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "PR #373 auf aktuellem Head b334361 und Basis 3bd9508 fortsetzen. Die registrierten CI-Originale zuerst auf encounter_archive_test, living_creatures_world_test, creature_behavior_gameplay_test, r32_11_friendship_test und nest_chorus_test prüfen. DE/EN 1280×720 und 1920×1080 auf beiden Renderern für Ruf, 35/70 %, Wartezeit, Ablehnung, Duett und Nestlied sichten. Exact-Head Gates, Win64, offene Review-Threads und main prüfen, bevor gemergt wird. Danach c133fd1 als getrennten Streifzug-Kandidaten nachführen und gezielt prüfen.",
+      "next": "Am exakt korrigierten Head #373 die direkten Tier-/Nesttests und Neustarts lesen, echte Ruf-/Vertrauensansichten mit Wartezustand und Nestablauf in DE/EN 1280×720 und 1920×1080 auf GL und Forward+ sichten. Vier Gates, Win64, Basis und Reviews prüfen und sicher integrieren. Danach die vorbereitete Fundwahl im Streifzug fortsetzen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13441,16 +13441,9 @@
           {
             "name": "Project dashboard",
             "id": 51805199886,
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
-          },
-          {
-            "name": "Godot validation",
-            "id": 51805199922,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
           },
           {
             "name": "Environment render validation",
@@ -13460,9 +13453,16 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
           },
           {
+            "name": "Godot validation",
+            "id": 51805199922,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+          },
+          {
             "name": "Desktop export validation",
             "id": 51805199875,
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
           }
@@ -13489,7 +13489,11 @@
             17780550641,
             17780665226
           ],
-          "finding": "PlayerController and HUDPresentation both wrote GameplayMessage geometry; captured image and pre-layout assertion could disagree. Remove competing placement and measure the rendered frame."
+          "finding": "PlayerController and HUDPresentation both wrote GameplayMessage geometry; captured image and pre-layout assertion could disagree. Remove competing placement and measure the rendered frame.",
+          "digests": {
+            "gl": "sha256:a717bc5c3919807b7695f40c11c6062239264b679f1340908f1f78fd2005d247",
+            "forward": "sha256:c6969d8df797c813917cdbcf9ce5cd30d04c12c7bd1352ca1edf55ed6216929e"
+          }
         },
         "first_head_functional_artifacts": [
           17780178324,
