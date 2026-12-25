@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 869,
+  "revision": 870,
   "paused": false,
   "intake_since_utc": "2026-12-25T20:15:17.685Z",
   "next_task_number": 8,
@@ -13669,6 +13669,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T20:31:19.603Z",
+  "updated_at": "2026-12-25T20:31:29.963Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
