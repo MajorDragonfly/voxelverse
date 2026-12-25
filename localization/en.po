@@ -10069,7 +10069,7 @@ msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME"
 msgstr "Keen nose"
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION"
-msgstr "While inspecting, a red scent trail points to the nearest ripe berry bush within 32 metres."
+msgstr "Inspect to see a red scent trail to ripe berries within 32 m. On walks, your friend leads you to nearby bushes."
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME"
 msgstr "Juicy berries"
@@ -10087,7 +10087,7 @@ msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME"
 msgstr "Nest trail"
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION"
-msgstr "While inspecting, a golden trail points to the nearest unscanned nest up to 64 metres away."
+msgstr "Inspect to see a golden trail to unscanned nests within 64 m. On walks, your friend points out nearby nests."
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME"
 msgstr "Fieldcraft"
@@ -10135,10 +10135,25 @@ msgid "WALK_BYE"
 msgstr "Your friend is heading home."
 
 msgid "WALK_NEST"
-msgstr "Your friend spotted a new nest. Scan it!"
+msgstr "Follow your friend to the nest and scan it."
 
 msgid "WALK_BERRIES"
-msgstr "Your friend found ripe berries."
+msgstr "Your friend found ripe berries. Follow them!"
+
+msgid "WALK_SEARCH_KEYS"
+msgstr "Ctrl + H"
+
+msgid "WALK_AUTO"
+msgstr "Switch search · Automatic"
+
+msgid "WALK_FRUIT_ONLY"
+msgstr "Switch search · Berries only"
+
+msgid "WALK_NEST_ONLY"
+msgstr "Switch search · Nests only"
+
+msgid "WALK_HEEL"
+msgstr "Search off · Stay with me"
 
 msgid "WALK_INVITE"
 msgstr "Explore together"

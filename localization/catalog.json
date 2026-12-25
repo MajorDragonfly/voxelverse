@@ -16784,8 +16784,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION",
-      "de": "Beim Untersuchen weist eine rote Duftspur zum nächsten reifen Beerenbusch im Umkreis von 32 Metern.",
-      "en": "While inspecting, a red scent trail points to the nearest ripe berry bush within 32 metres."
+      "de": "Die rote Duftspur zeigt beim Untersuchen reife Beeren bis 32 m an. Auf Streifzügen führt dich dein Freund zu nahen Büschen.",
+      "en": "Inspect to see a red scent trail to ripe berries within 32 m. On walks, your friend leads you to nearby bushes."
     },
     {
       "key": "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME",
@@ -16814,8 +16814,8 @@
     },
     {
       "key": "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION",
-      "de": "Beim Untersuchen führt dich eine goldene Spur zum nächsten unerforschten Nest in bis zu 64 Metern Entfernung.",
-      "en": "While inspecting, a golden trail points to the nearest unscanned nest up to 64 metres away."
+      "de": "Die goldene Spur zeigt beim Untersuchen unbekannte Nester bis 64 m an. Auf Streifzügen spürt dein Freund nahe Nester auf.",
+      "en": "Inspect to see a golden trail to unscanned nests within 64 m. On walks, your friend points out nearby nests."
     },
     {
       "key": "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME",
@@ -16894,13 +16894,38 @@
     },
     {
       "key": "WALK_NEST",
-      "de": "Dein Freund zeigt dir ein neues Nest. Scanne es!",
-      "en": "Your friend spotted a new nest. Scan it!"
+      "de": "Folge deinem Freund zum Nest und scanne es.",
+      "en": "Follow your friend to the nest and scan it."
     },
     {
       "key": "WALK_BERRIES",
-      "de": "Dein Freund hat reife Beeren entdeckt.",
-      "en": "Your friend found ripe berries."
+      "de": "Dein Freund hat reife Beeren entdeckt. Folge ihm!",
+      "en": "Your friend found ripe berries. Follow them!"
+    },
+    {
+      "key": "WALK_SEARCH_KEYS",
+      "de": "Strg + H",
+      "en": "Ctrl + H"
+    },
+    {
+      "key": "WALK_AUTO",
+      "de": "Suche wechseln · Automatisch",
+      "en": "Switch search · Automatic"
+    },
+    {
+      "key": "WALK_FRUIT_ONLY",
+      "de": "Suche wechseln · Nur Beeren",
+      "en": "Switch search · Berries only"
+    },
+    {
+      "key": "WALK_NEST_ONLY",
+      "de": "Suche wechseln · Nur Nester",
+      "en": "Switch search · Nests only"
+    },
+    {
+      "key": "WALK_HEEL",
+      "de": "Suche aus · Bleib bei mir",
+      "en": "Search off · Stay with me"
     },
     {
       "key": "WALK_INVITE",

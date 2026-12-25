@@ -56,7 +56,6 @@ func _ready() -> void:
 	chorus.note_played.connect(_signs.call_at)
 	echo_game.friend_song.connect(chorus.remember)
 	outing.tag_won.connect(func() -> void: stamina = MAX_STAMINA)
-	outing.found.connect(_signs.find_at)
 	player.get_node("HUD").add_child(_hud)
 	_refresh_hud()
 
@@ -92,6 +91,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if key == KEY_V and event.ctrl_pressed and not event.shift_pressed and not echo_game.playing():
 			start_chorus()
+			get_viewport().set_input_as_handled()
+			return
+		if key == KEY_H and event.ctrl_pressed and not event.shift_pressed and outing.active():
+			search_action()
 			get_viewport().set_input_as_handled()
 			return
 	if key==KEY_C and event.pressed and not event.echo and event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed and expedition.joined and not echo_game.playing():
@@ -278,6 +281,13 @@ func walk_action() -> void:
 		player.show_gameplay_message(Text.text(outing.invite(player, find_target())), 2.4)
 
 
+func search_action() -> void:
+	if not _active() or player.inspection_mode_enabled or echo_game.playing() or chorus.playing(): return
+	if get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
+	outing.cycle_search()
+	_hud_timer = 0.0
+
+
 func friend_action(playful: bool) -> void:
 	if not _active() or player.inspection_mode_enabled or get_node("/root/GameState").simulation_delta(1.0) <= 0.0: return
 	_hud_timer = 0.0
@@ -327,7 +337,7 @@ func _process(delta: float) -> void:
 		_signs.advance(dt)
 		echo_game.advance(player, dt)
 		outing.advance(dt, echo_game.playing() or chorus.playing())
-		_signs.track_tag(outing)
+		_signs.track_outing(outing)
 		_counter_left = maxf(0.0, _counter_left - dt)
 		_chain_left = maxf(0.0, _chain_left - dt)
 		if not player.inspection_mode_enabled and _hud.visible:
@@ -501,8 +511,10 @@ func _refresh_hud() -> void:
 		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
 	var walk_hint := ""
+	var search_hint := ""
 	if outing.active() and not echo_game.playing():
 		walk_hint = Text.text("WALK_BACK")
+		search_hint = outing.search_hint()
 	var tag_hint := ""
 	if walk_hint and (target == null or target == outing.companion):
 		tag_hint = Text.text("TAG_START")
@@ -517,7 +529,7 @@ func _refresh_hud() -> void:
 		if expedition.invite and not outing.active() and effect.is_empty():
 			_hud.present(stamina,{}, {}, {"field":expedition.panel()})
 			return
-		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint, "tag": tag_hint})
+		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint, "tag": tag_hint, "search": search_hint})
 		return
 	var social: Node = target.get_node("SocialBehavior")
 	var data: Dictionary = social.entry()
@@ -542,4 +554,5 @@ func _refresh_hud() -> void:
 	context.rank = target.get("wild_rank")
 	context.tag = tag_hint
 	context.walk = walk_hint
+	context.search = search_hint
 	_hud.present(stamina, data, social.social_status(data), context)
