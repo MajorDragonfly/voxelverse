@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 872,
+  "revision": 873,
   "paused": false,
   "intake_since_utc": "2026-12-25T20:33:01.164Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 373,
       "checkpoint": "M4 #373, Head 1f05eae/Basis 3bd9508: gemeinsames HUD ist alleiniger Besitzer der Toastposition. Bildtest misst die gespeicherte Ansicht; gesunde Testtiere zeigen 35/70 % und die Warteaktion statt Hilfe bei Verletzung. Altes b334361: fünf direkte Prüfungen einschließlich echtem Neustart bei beiden Vertrauensstufen grün; beide Kugelaufnahmen rot, Originale gesichert. Neuer Head: Dashboard und CI-Vertragsprüfung grün, Godot, Grafik und Desktop offen. Nicht in main integriert. Streifzug-Gegenproben für verdeckten Busch und Nest getrennt auf b519669 gesichert; ungeprüft.",
       "blocker": null,
-      "updated_at": "2026-12-25T20:33:16.708Z",
+      "updated_at": "2026-12-25T20:45:00.710Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13588,9 +13588,16 @@
         "branch": "agent/m4-friend-trail-20261225",
         "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
         "status": "in_progress",
-        "goal": "Kreaturenphase nach Fernsicht bei gemeinsamen Streifzügen weiterentwickeln. Vorarbeit b519669 fortsetzen.",
-        "acceptance": "Spielbare Tierbegleitung mit realen Entscheidungen bei Funden und Gegenfällen für verdeckte Ziele, laufende Vorarbeiten erhalten.",
-        "updated_at": "2026-12-25T20:33:16.708Z"
+        "goal": "Spürsinn. Auf Streifzügen zwischen automatischer, Beeren-, Nest- und ausgeschalteter Suche wechseln. Begleiter wartet, zeigt den Fund und überlässt Verzehr und Scan dem Spieler.",
+        "acceptance": "Shift+H und Ctrl+H mit echten Fähigkeiten, realer Bewegung, Warten, Abbruch, Sichtbarrieren und Revier. HUD DE/EN 1280 und 1920. Kein neuer automatischer Scan oder Verbrauch.",
+        "updated_at": "2026-12-25T20:45:00.710Z",
+        "head": "090816e8b834e7c9cf3803f4afe22f9da1775b24",
+        "tree": "b6158e71189c70e481675a06ccf25e81e0f3beed",
+        "local_head": "5cd39acac194c2d40b77bfbf68a6f02d991411e0",
+        "prep": "b519669e415eb9504220e3aae1860cdc6eec84bf",
+        "stage": "local_acceptance",
+        "checks": "Projektstruktur, Prüfverträge und Katalog 4076/2 grün. Plan 353/353 + Main, noch keine Vollabnahme. Lokale Vorprobe Warten und echte Beerenmahlzeit bestanden.",
+        "next": "Direkte Tests creature_walk_test creature_instincts_test r32_11_friendship_test creature_behavior_gameplay_test nest_discovery_test creature_scan_test wild_paths_test nest_chorus_test herd_expedition_test hud_layout_test creature_expression_test living_companion_test wildlife_foraging_test auf Originaltree, PR gegen main, Fernsicht vom #374 für separaten Win64-Spieltest integrieren, Artwork und vier Gates lesen. #373 nur laufende Forward+ Wiederholung 51805199866 nach 600s Timeout."
       }
     }
   ],
@@ -13680,6 +13687,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T20:33:16.708Z",
+  "updated_at": "2026-12-25T20:45:00.710Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
