@@ -248,6 +248,7 @@ func _build_ui() -> void:
 	_stage_caption.offset_top = 104
 	_stage_caption.offset_bottom = 136
 	_stage_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stage_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_stage_caption.add_theme_font_size_override("font_size", 17)
 	_stage_caption.add_theme_color_override("font_color", Design.MUTED)
 	_ui_root.add_child(_stage_caption)
@@ -1142,6 +1143,10 @@ func _clear_control_children(parent: Control) -> void:
 func _set_mode(mode: String) -> void:
 	_end_gesture()
 	_studio_mode = mode
+	if _status_key == "EDITOR_TOOL_JOINT_HINT" and mode != "parts":
+		_set_builder_status("EDITOR_COURSE_HELP" if mode == "test" else "EDITOR_HELP_" + mode.to_upper())
+	elif _status_key == "EDITOR_COURSE_HELP" and mode != "test":
+		_set_builder_status("EDITOR_HELP_" + mode.to_upper())
 	_browse_all = mode == "parts"
 	_right_panel.get_child(0).scroll_vertical = 0
 	_inspector_open = false
@@ -2094,6 +2099,8 @@ func _refresh_workshop_copy() -> void:
 	if not selected.is_empty() and _studio_mode == "parts":
 		var id := str(selected.get("end_part_id" if _editing_terminal else "part_id", ""))
 		_selection_label.text = EditorText.part(PartLibrary.get_part(id)) if not id.is_empty() else EditorText.text("EDITOR_FOOT" if str(selected.get("category", "")) == "legs" else "EDITOR_HAND")
+		if not _editing_terminal and selected.category in ["arms", "legs"] and _stage_caption != null:
+			_stage_caption.text = _selection_label.text + "   ·   " + EditorText.text("EDITOR_TOOL_JOINT")
 	for index in mini(_part_list.item_count, blueprint.get("parts", []).size()):
 		var placement: Dictionary = blueprint["parts"][index]
 		var definition: Dictionary = PartLibrary.get_part(str(placement.get("part_id", "")))

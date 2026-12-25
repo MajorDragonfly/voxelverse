@@ -6148,9 +6148,39 @@
       "en": "Joint · J"
     },
     {
+      "key": "EDITOR_BEND_KNEE",
+      "de": "Knie · Beugung %d°",
+      "en": "Knee · Bend %d°"
+    },
+    {
+      "key": "EDITOR_BEND_ELBOW",
+      "de": "Ellenbogen · Beugung %d°",
+      "en": "Elbow · Bend %d°"
+    },
+    {
+      "key": "EDITOR_BEND_FRONT",
+      "de": "Vorn",
+      "en": "Front"
+    },
+    {
+      "key": "EDITOR_BEND_STRAIGHT",
+      "de": "Gerade",
+      "en": "Straight"
+    },
+    {
+      "key": "EDITOR_BEND_BACK",
+      "de": "Hinten",
+      "en": "Back"
+    },
+    {
+      "key": "EDITOR_DRAG_SNAP",
+      "de": "Umschalt · Raster     Esc · Abbrechen",
+      "en": "Shift · Snap     Esc · Cancel"
+    },
+    {
       "key": "EDITOR_JOINT_HELP",
-      "de": "Gelenkpunkt ziehen · Umschalt: Raster",
-      "en": "Drag joint point · Shift: snap"
+      "de": "Zieh den goldenen Ring am Körper. Halte Umschalt für das Raster.",
+      "en": "Drag the gold ring on the creature. Hold Shift to snap."
     },
     {
       "key": "EDITOR_JOINT_UPPER",
@@ -6189,8 +6219,8 @@
     },
     {
       "key": "EDITOR_TOOL_JOINT_HINT",
-      "de": "Goldenen Gelenkpunkt oder Achsen ziehen · Rechts: Segmentlängen.",
-      "en": "Drag the gold joint point or axes · Properties: segment lengths."
+      "de": "Zieh am Ring oder stelle den Winkel ein. Im Test siehst du die Bewegung.",
+      "en": "Drag the ring or adjust the angle. Switch to Test to see it move."
     },
     {
       "key": "EDITOR_EDIT_CANCELLED",

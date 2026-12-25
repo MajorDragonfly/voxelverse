@@ -39,6 +39,7 @@ static func configure(root: Node3D, upper: MeshInstance3D, lower: MeshInstance3D
 		"foot_basis": foot_basis, "width": width, "sculpt_rig": true}
 	record["authored_upper_length"] = maxf(knee.position.length(), 0.025)
 	record["authored_lower_length"] = maxf(ankle.distance_to(knee.position), 0.025)
+	record["authored_sole_y"] = record.rest_ankle_preview.y + offset
 	var axis: Vector3 = ankle.normalized()
 	var pole: Vector3 = knee.position - axis * knee.position.dot(axis)
 	if pole.length_squared() < 0.000001:
@@ -46,6 +47,28 @@ static func configure(root: Node3D, upper: MeshInstance3D, lower: MeshInstance3D
 	record["pole"] = pole.normalized()
 	root.set_meta("sculpt_limb_rig", record)
 	remesh(record, ankle)
+	if str(root.get_meta("creature_part_category", "")) == "arms":
+		# Rotating this pivot carries both the lower mesh and the entire
+		# hand socket. A straight elbow still has an authored bend plane.
+		var hinge := Vector3(record.pole).cross(axis)
+		record["hinge"] = hinge.normalized() if hinge.length_squared() > 0.000001 else Vector3.RIGHT
+		record["rest_flex"] = knee.position.angle_to(socket.position)
+
+
+static func swing_arm(root: Node3D, phase: float, movement: float, run: float, time: float) -> float:
+	var side: float = root.get_meta("creature_part_side", 1.0)
+	var cycle := phase + (PI if side < 0.0 else 0.0)
+	# Shoulder counterbalances the supporting foot. The forearm follows
+	# slightly later. Always sample from rest so scrubbing cannot drift.
+	var shoulder := -cos(cycle - 0.24) * lerpf(0.30, 0.53, run) * movement
+	var rig: Dictionary = root.get_meta("sculpt_limb_rig")
+	var rest: float = rig.rest_flex
+	var wave := -cos(cycle - 0.65)
+	var idle := deg_to_rad(1.6) * sin(time * 2.0 + 0.28 * side)
+	var flex := deg_to_rad(lerpf(6.0, 20.0, run) + lerpf(13.0, 21.0, run) * wave)
+	var change := clampf(lerpf(idle, flex, movement), -rest, maxf(0.0, deg_to_rad(142.0) - rest))
+	rig.knee.quaternion = Quaternion(rig.hinge, change)
+	return shoulder
 
 
 static func remesh(record: Dictionary, ankle: Vector3) -> void:
@@ -53,7 +76,15 @@ static func remesh(record: Dictionary, ankle: Vector3) -> void:
 	var root: Node3D = record["root"]
 	var upper_length: float = record["authored_upper_length"]
 	var lower_length: float = record["authored_lower_length"]
-	var stretch: float = _reach_scale(ankle.length(), upper_length, lower_length)
+	# Authored collinear segments must stay straight in edit mode. The
+	# soft reach margin is only needed for moving terrain contacts.
+	var stretch := 1.0
+	if record.get("custom_reach", 0.0) > 0.05 and ankle.length() > 0.05:
+		# A shorter pair still meets the common ground. Scale both segments
+		# together so the chosen angle survives the initial ground fit.
+		stretch = ankle.length() / record.custom_reach
+	elif ankle.length() > upper_length + lower_length + 0.00001 or ankle.length() < absf(upper_length - lower_length):
+		stretch = _reach_scale(ankle.length(), upper_length, lower_length)
 	upper_length *= stretch
 	lower_length *= stretch
 	knee.position = _knee_point(ankle, upper_length, lower_length, record["pole"])
@@ -65,12 +96,34 @@ static func remesh(record: Dictionary, ankle: Vector3) -> void:
 	record["upper_length"] = upper_length
 	record["lower_length"] = lower_length
 	record["rest_ankle"] = ankle
+	var slack := 1.0 - ankle.length() / (upper_length + lower_length)
+	record["soft_reach"] = lerpf(0.009, 0.105, smoothstep(0.0, 0.075, slack))
 	record["rest_ankle_preview"] = root.transform * ankle
 	_set_bone(upper, Vector3.ZERO, knee.position, 1.0)
 	_set_bone(lower, Vector3.ZERO, ankle - knee.position, 1.0)
 	record["joint"].position = knee.position
 	record["socket"].position = ankle - knee.position
 	record["rest_contact_preview"] = root.transform * (ankle + record["socket"].basis * record["foot"].position)
+
+
+# While dragging, transform the existing meshes. Rebuild exact voxel caps
+# and ground all pairs together only when the editor commits the gesture.
+static func preview_shape(record: Dictionary, pivot: Vector3, end: Vector3, ground: float) -> void:
+	if is_finite(ground) and end.length() > 0.05:
+		var root: Node3D = record.root
+		var point := root.transform * end
+		if point.y + record.sole_offset > ground:
+			point.y = ground - record.sole_offset
+			var fitted := root.transform.affine_inverse() * point
+			var stretch := fitted.length() / end.length()
+			var pole := pivot.slide(end.normalized())
+			pivot = _knee_point(fitted, pivot.length() * stretch, (end - pivot).length() * stretch, pole)
+			end = fitted
+	record.knee.position = pivot
+	record.joint.position = pivot
+	record.socket.position = end - pivot
+	_set_bone(record.upper, Vector3.ZERO, pivot, maxf(0.001, pivot.length() / record.upper_length))
+	_set_bone(record.lower, Vector3.ZERO, end - pivot, maxf(0.001, (end - pivot).length() / record.lower_length))
 
 
 static func level_legs(preview: Node3D, body_bottom: float) -> float:
@@ -103,15 +156,16 @@ static func pose(record: Dictionary, ankle_world: Vector3, dynamic := false) -> 
 	var second: float = record["lower_length"]
 	# Small reach changes (breathing, terrain) preserve the contact rather
 	# than lifting an entire leg. Large authoring changes rebuild the mesh.
-	var stretch: float = _reach_scale(distance, first, second)
+	var stretch: float = 1.0 if not dynamic and ankle.is_equal_approx(record.rest_ankle) else _reach_scale(distance, first, second)
 	if dynamic:
 		# The exact two-link solution has an infinite derivative at full
 		# extension. Begin a small, smooth stretch before the knee locks.
 		# Keep the endpoint exact and the authored rest lengths immutable.
 		var excess := distance / (first + second) - 1.0
-		if excess > -0.105:
-			var u := excess + 0.105
-			stretch = 1.0 + u * u / (u + 0.105)
+		var margin: float = record.soft_reach
+		if excess > -margin:
+			var u := excess + margin
+			stretch = 1.0 + u * u / (u + margin)
 	first *= stretch
 	second *= stretch
 	var knee_position: Vector3 = _knee_point(ankle, first, second, record["pole"])
