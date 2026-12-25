@@ -380,7 +380,7 @@ func _input(event: InputEvent) -> void:
 
 func _end_gesture() -> void:
 	_bend_drag.clear()
-	var open_joint: bool = _gizmo != null and _tool_mode == "move" and _gizmo.get("drag").get("mode", "") == "joint"
+	var open_joint: bool = _gizmo != null and (_tool_mode == "move" or not _inspector_open) and _gizmo.get("drag").get("mode", "") == "joint"
 	if _gizmo != null:
 		_gizmo.call("finish")
 	super._end_gesture()

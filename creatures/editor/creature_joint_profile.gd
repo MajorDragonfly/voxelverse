@@ -87,7 +87,8 @@ static func layout(ankle: Vector3, id: String, data: Variant, side: float) -> Di
 	var reference: Vector3 = ankle * 0.5 + bend + offset
 	var knee: Vector3 = reference * float(profile["upper"])
 	var end: Vector3 = knee + (ankle - reference) * float(profile["lower"])
-	return {"knee": knee, "ankle": end, "reference_length": length}
+	return {"knee": knee, "ankle": end, "reference_length": length,
+		"custom_bend": not Vector3(profile.offset).is_zero_approx()}
 
 
 static func _number(value: Variant, fallback: float) -> float:

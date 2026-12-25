@@ -35,6 +35,9 @@ def main():
     names = ["round_body", "grazer_parts", "upright_paint", "crawler_test",
              "spike_symmetry", "hand_controls", "four_leg_feet", "scales_surface", "fur_surface",
              "rotate_handles", "joint_controls", "elbow_controls", "slope_walk", "steps_run"]
+    views = {f"{joint}_{lang}_{width}": (width, width * 9 // 16)
+             for joint in ("elbow", "knee") for lang in ("de", "en") for width in (1280, 1920)}
+    names.extend(views)
     for name in names:
         path = output / f"{name}.png"
         data = path.read_bytes()
@@ -43,11 +46,20 @@ def main():
         width, height = struct.unpack(">II", data[16:24])
         if width < 1280 or height < 720:
             raise RuntimeError(f"Unexpected review resolution: {width}x{height}")
+        if name in views and (width, height) != views[name]:
+            raise RuntimeError(f"Wrong viewport for {name}: {width}x{height}")
         images.append({"file": path.name, "width": width, "height": height,
                        "sha256": hashlib.sha256(data).hexdigest()})
     if len({image["sha256"] for image in images}) != len(names):
         raise RuntimeError("Workshop modes produced duplicate screenshots.")
-    result = {"renderer": args.renderer, "screenshots": images, "runtime_errors": 0}
+    frames = [(output / "movement" / f"frame-{i:03d}.jpg").read_bytes() for i in range(148)]
+    if not all(data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9") for data in frames):
+        raise RuntimeError("Incomplete limb motion capture")
+    for start, end in [(0, 30), (30, 60), (60, 104), (104, 148)]:
+        if len(set(frames[start:end])) < 20:
+            raise RuntimeError(f"Frozen limb sequence starting at {start}")
+    result = {"renderer": args.renderer, "screenshots": images, "runtime_errors": 0,
+              "motion": {"frames": len(frames), "fps": 20}}
     (output / "review.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
 

@@ -302,6 +302,8 @@ static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Di
 		_terminal(socket, resolved.geometry_id, boot if socks > 0.0 else skin, claw, resolved.geometry_revision)
 	var rotation: Vector3 = Blueprint._as_vector3(placement.get("end_rotation", Vector3.ZERO)) * Vector3(1, float(root.get_meta("creature_part_side", 1.0)), float(root.get_meta("creature_part_side", 1.0)))
 	Rig.configure(root, upper, lower, knee, joint, socket, width, rotation * PI / 180.0)
+	if layout.custom_bend:
+		root.get_meta("sculpt_limb_rig").custom_reach = ankle.length()
 	root.set_meta("joint_reference_length", layout["reference_length"])
 
 

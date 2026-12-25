@@ -72,6 +72,12 @@ func _check_authoring() -> void:
 			var a: Vector3 = records[index]["knee"].global_position
 			var b: Vector3 = records[index + 1]["knee"].global_position
 			_expect((a * Vector3(-1, 1, 1)).distance_to(b) < 0.0002, "Authored knee pair lost reflection after rotated attachment.")
+			var rig: Dictionary = records[index]
+			var part: Dictionary = blueprint.parts[rig.root.get_meta("creature_part_index")]
+			var axis := JointProfile.rest_vector(part.part_id, Blueprint.get_part_shape(part))
+			var wanted := absf(JointProfile.bend_frame(axis, part.part_id, part.joint).angle)
+			var fitted := rad_to_deg(Vector3(rig.knee.position).angle_to(rig.socket.position))
+			_expect(absf(wanted - fitted) < 0.08, "Ground alignment flattened a customised %s knee: %.2f -> %.2f" % [part.part_id, wanted, fitted])
 		for mode: String in ["idle", "walk", "run"]:
 			preview.set_motion(mode)
 			preview.set_process(false)

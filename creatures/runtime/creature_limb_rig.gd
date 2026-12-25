@@ -39,6 +39,7 @@ static func configure(root: Node3D, upper: MeshInstance3D, lower: MeshInstance3D
 		"foot_basis": foot_basis, "width": width, "sculpt_rig": true}
 	record["authored_upper_length"] = maxf(knee.position.length(), 0.025)
 	record["authored_lower_length"] = maxf(ankle.distance_to(knee.position), 0.025)
+	record["authored_sole_y"] = record.rest_ankle_preview.y + offset
 	var axis: Vector3 = ankle.normalized()
 	var pole: Vector3 = knee.position - axis * knee.position.dot(axis)
 	if pole.length_squared() < 0.000001:
@@ -79,7 +80,11 @@ static func remesh(record: Dictionary, ankle: Vector3) -> void:
 	# Authored collinear segments must stay straight in edit mode. The
 	# soft reach margin is only needed for moving terrain contacts.
 	var stretch := 1.0
-	if ankle.length() > upper_length + lower_length + 0.00001 or ankle.length() < absf(upper_length - lower_length):
+	if record.get("custom_reach", 0.0) > 0.05 and ankle.length() > 0.05:
+		# A shorter pair still meets the common ground. Scale both segments
+		# together so the chosen angle survives the initial ground fit.
+		stretch = ankle.length() / record.custom_reach
+	elif ankle.length() > upper_length + lower_length + 0.00001 or ankle.length() < absf(upper_length - lower_length):
 		stretch = _reach_scale(ankle.length(), upper_length, lower_length)
 	upper_length *= stretch
 	lower_length *= stretch
@@ -104,7 +109,17 @@ static func remesh(record: Dictionary, ankle: Vector3) -> void:
 
 # While dragging, transform the existing meshes. Rebuild exact voxel caps
 # and ground all pairs together only when the editor commits the gesture.
-static func preview_shape(record: Dictionary, pivot: Vector3, end: Vector3) -> void:
+static func preview_shape(record: Dictionary, pivot: Vector3, end: Vector3, ground: float) -> void:
+	if is_finite(ground) and end.length() > 0.05:
+		var root: Node3D = record.root
+		var point := root.transform * end
+		if point.y + record.sole_offset > ground:
+			point.y = ground - record.sole_offset
+			var fitted := root.transform.affine_inverse() * point
+			var stretch := fitted.length() / end.length()
+			var pole := pivot.slide(end.normalized())
+			pivot = _knee_point(fitted, pivot.length() * stretch, (end - pivot).length() * stretch, pole)
+			end = fitted
 	record.knee.position = pivot
 	record.joint.position = pivot
 	record.socket.position = end - pivot

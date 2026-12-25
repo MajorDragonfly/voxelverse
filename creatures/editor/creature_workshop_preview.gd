@@ -48,6 +48,13 @@ func joint_in_place(index: int) -> bool:
 	if motion_mode != "edit" or index < 0 or index >= blueprint.parts.size(): return false
 	var part: Dictionary = blueprint.parts[index]
 	var shape := Blueprint.get_part_shape(part)
+	var ground := INF
+	if part.category == "legs":
+		ground = get_node("BodyV4/SculptedSkin").mesh.get_aabb().position.y - 0.08
+		for node in get_children():
+			if node.get_meta("creature_part_index", -1) == index: continue
+			if node.get_meta("creature_part_category", "") == "legs" and node.has_meta("sculpt_limb_rig"):
+				ground = minf(ground, node.get_meta("sculpt_limb_rig").authored_sole_y)
 	var count := 0
 	for node in get_children():
 		if node.get_meta("creature_part_index", -1) != index: continue
@@ -55,7 +62,7 @@ func joint_in_place(index: int) -> bool:
 		var side: float = node.get_meta("creature_part_side")
 		var ankle := Blueprint.JointProfile.rest_vector(part.part_id, shape, side)
 		var pose := Blueprint.JointProfile.layout(ankle, part.part_id, part.joint, side)
-		LimbRig.preview_shape(node.get_meta("sculpt_limb_rig"), pose.knee, pose.ankle)
+		LimbRig.preview_shape(node.get_meta("sculpt_limb_rig"), pose.knee, pose.ankle, ground if pose.custom_bend else INF)
 		count += 1
 	if count == 0: return false
 	transient = true
