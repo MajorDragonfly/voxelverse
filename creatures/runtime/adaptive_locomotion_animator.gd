@@ -408,8 +408,11 @@ func _animate_non_leg_parts() -> void:
 		var target_rotation: Vector3 = base_rotation
 		match category:
 			"arms":
-				var run := smoothstep(0.45, 1.0, _movement_blend)
-				target_rotation.x += LimbRig.swing_arm(part_root, _phase, _movement_blend, run, _idle_time)
+				if part_root.has_meta("sculpt_limb_rig"):
+					var run := smoothstep(0.45, 1.0, _movement_blend)
+					target_rotation.x += LimbRig.swing_arm(part_root, _phase, _movement_blend, run, _idle_time)
+				else:
+					target_rotation.x -= deg_to_rad(stride_degrees * 0.60) * sin(_phase + (0.0 if side >= 0.0 else PI)) * _movement_blend
 			"tail":
 				target_rotation.y += deg_to_rad(tail_swing_degrees) * (sin(_idle_time * 2.5) * 0.35 + sin(_phase - 0.5) * _movement_blend * 0.65)
 				target_rotation.y += deg_to_rad(19.0) * _turn_lean

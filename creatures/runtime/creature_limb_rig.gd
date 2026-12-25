@@ -61,7 +61,6 @@ static func swing_arm(root: Node3D, phase: float, movement: float, run: float, t
 	# Shoulder counterbalances the supporting foot. The forearm follows
 	# slightly later. Always sample from rest so scrubbing cannot drift.
 	var shoulder := -cos(cycle - 0.24) * lerpf(0.30, 0.53, run) * movement
-	if not root.has_meta("sculpt_limb_rig"): return shoulder
 	var rig: Dictionary = root.get_meta("sculpt_limb_rig")
 	var rest: float = rig.rest_flex
 	var wave := -cos(cycle - 0.65)

@@ -194,7 +194,12 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 		if category == "tail":
 			node.rotation.y += sin(time * 2.5) * 0.20
 		elif category == "arms":
-			node.rotation.x += LimbRig.swing_arm(node, phase, moving, settings.run_blend, time)
+			if node.has_meta("sculpt_limb_rig"):
+				node.rotation.x += LimbRig.swing_arm(node, phase, moving, settings.run_blend, time)
+			else:
+				# Keep the original one-piece swing on rigid attachments.
+				var side: float = node.get_meta("creature_part_side", 1.0)
+				node.rotation.x += sin(phase + side * PI * 0.5) * 0.32 * moving
 		elif category in ["mouth", "head", "eyes"]:
 			node.rotation.x += sin(time * 1.8) * 0.025
 	ExpressionPose.apply(_preview, _parts, expression_pose)

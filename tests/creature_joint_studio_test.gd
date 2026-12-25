@@ -354,6 +354,8 @@ func _check_arm_tool(editor: Node) -> void:
 		for frame in 4: await process_frame
 		var title: Label = editor.get("_bend_title")
 		_expect(title.text.begins_with("Elbow" if language == "en" else "Ellenbogen"), "Elbow title did not change language")
+		var caption: Label = editor.get("_stage_caption")
+		_expect(caption.text.contains("J") and not caption.get_global_rect().intersects(editor.get("_right_panel").get_global_rect()), "Stage tip overlaps joint inspector")
 	var before := JSON.stringify(design)
 	await _drag(editor, "joint", -1, true)
 	_expect(JSON.stringify(editor.get("blueprint")) == before, "Cancelling changed the elbow")
@@ -361,6 +363,9 @@ func _check_arm_tool(editor: Node) -> void:
 	_expect(editor.get("_tool_mode") == "joint" and JSON.stringify(editor.get("blueprint")) != before, "Elbow shortcut did not move the joint")
 	editor.call("_undo_edit")
 	_expect(JSON.stringify(editor.get("blueprint")) == before, "Undo lost the initial elbow")
+	editor.call("_choose_tool", "joint")
+	editor.call("_set_mode", "test")
+	_expect(editor.get("_status_key") == "EDITOR_COURSE_HELP", "Joint instructions leaked into the motion course")
 
 
 func _ray(course: Node3D, local_point: Vector3) -> Dictionary:
