@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 874,
+  "revision": 875,
   "paused": false,
   "intake_since_utc": "2026-12-25T20:33:01.164Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/m4-trust-feedback-20261224",
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
-      "head_sha": "1f05eae89b1575d29b9ea564d4fe70a115696431",
+      "head_sha": "69976cf85b4d7343866f03a93b736ef002ea916d",
       "pr": 373,
-      "checkpoint": "M4 #373, Head 1f05eae/Basis 3bd9508: gemeinsames HUD ist alleiniger Besitzer der Toastposition. Bildtest misst die gespeicherte Ansicht; gesunde Testtiere zeigen 35/70 % und die Warteaktion statt Hilfe bei Verletzung. Altes b334361: fünf direkte Prüfungen einschließlich echtem Neustart bei beiden Vertrauensstufen grün; beide Kugelaufnahmen rot, Originale gesichert. Neuer Head: Dashboard und CI-Vertragsprüfung grün, Godot, Grafik und Desktop offen. Nicht in main integriert. Streifzug-Gegenproben für verdeckten Busch und Nest getrennt auf b519669 gesichert; ungeprüft.",
+      "checkpoint": "M4 #373 69976cf auf 3bd9508. Korrektur des gemeinsamen Zeitbudgets nach reproduzierten 600-s-Abbrüchen bei #373 und #374. #375 090816e Spürsinn aus Streifzug-Vorarbeit mit Suchwahl, Warten, echter Mahlzeit und Sichtschutz. 13 gezielte Tests, 16 HUD-Bilder und beide Ressourcenjobs grün. Kombinierte Windows-Spielprobe mit #374 und Spielcode von #373 erstellt. 8 Quell- und 10 Linux-Datenprüfungen grün. Vollabnahmen und native Prüfung offen. Keine Übernahme in main.",
       "blocker": null,
-      "updated_at": "2026-12-25T20:50:37.969Z",
+      "updated_at": "2026-12-25T20:54:32.354Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -89,7 +89,22 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875",
         "https://github.com/MajorDragonfly/voxelverse/commit/1f05eae89b1575d29b9ea564d4fe70a115696431",
-        "https://github.com/MajorDragonfly/voxelverse/commit/b519669e415eb9504220e3aae1860cdc6eec84bf"
+        "https://github.com/MajorDragonfly/voxelverse/commit/b519669e415eb9504220e3aae1860cdc6eec84bf",
+        "https://github.com/MajorDragonfly/voxelverse/commit/69976cf85b4d7343866f03a93b736ef002ea916d",
+        "https://github.com/MajorDragonfly/voxelverse/pull/374",
+        "https://github.com/MajorDragonfly/voxelverse/pull/375",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331126",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331078",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331174",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331097",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257997",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257946",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257988",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257941",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639847",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639747",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639788",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639738"
       ],
       "stages": [
         {
@@ -2332,7 +2347,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Am exakt korrigierten Head #373 die direkten Tier-/Nesttests und Neustarts lesen, echte Ruf-/Vertrauensansichten mit Wartezustand und Nestablauf in DE/EN 1280×720 und 1920×1080 auf GL und Forward+ sichten. Vier Gates, Win64, Basis und Reviews prüfen und sicher integrieren. Danach die vorbereitete Fundwahl im Streifzug fortsetzen. Unabhängig von #373 den aktuellen Test-Merge von #374 und die vier Pflichtprüfungen, die Landschaftsaufnahmen sowie Reviews kontrollieren. Bei geänderter Basis nur den betroffenen Branch aktualisieren und die Abnahme auf dem neuen Stand abwarten. Die zusätzliche Veröffentlichung von bis zu 16 Gruppen und den Ausreißer auf dem Rückweg bei #167 prüfen.",
+      "next_step": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt.",
       "stage_test_case": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -6031,31 +6046,31 @@
       "current_official_runs": [
         {
           "name": "Project dashboard",
-          "id": 51805199886,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
-        },
-        {
-          "name": "Environment render validation",
-          "id": 51805199866,
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
-        },
-        {
-          "name": "Godot validation",
-          "id": 51805199922,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+          "id": 51846331126,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331126"
         },
         {
           "name": "Desktop export validation",
-          "id": 51805199875,
-          "status": "in_progress",
+          "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
+          "id": 51846331078,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331078"
+        },
+        {
+          "name": "Environment render validation",
+          "status": "queued",
+          "conclusion": null,
+          "id": 51846331174,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331174"
+        },
+        {
+          "name": "Godot validation",
+          "status": "queued",
+          "conclusion": null,
+          "id": 51846331097,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331097"
         }
       ],
       "ci_failure_history": [
@@ -8225,7 +8240,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "0a24ee9ff5caa8cd0c3af9f1168ad10b76cf03e3",
+      "tree_sha": "438d5da6d439a377a1dc072dd16f3b2ed28c82d2",
       "main_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/373",
@@ -11536,8 +11551,8 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "4edbc512546640f2d62cc46bda34e1dc7c519099",
-      "merge_test_sha": "c930323599ab2357e4bbeb1df0677a8cb48ebea6",
+      "local_commit": "b9235017686850e7db05ee28a9878c7c397574d1",
+      "merge_test_sha": "53901064898b29ebeeb88119153f2f8ae7610be6",
       "validation_command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests home_group_water_world_test home_group_localization_test living_companion_test settlement_collection_test tribal_age_growth_contract_test home_group_world_test",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
@@ -12343,7 +12358,7 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51345638075"
         }
       ],
-      "observed_at": "2026-12-23T14:16:26.947Z",
+      "observed_at": "2026-12-25T20:54:32.354Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -13122,7 +13137,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Am exakt korrigierten Head #373 die direkten Tier-/Nesttests und Neustarts lesen, echte Ruf-/Vertrauensansichten mit Wartezustand und Nestablauf in DE/EN 1280×720 und 1920×1080 auf GL und Forward+ sichten. Vier Gates, Win64, Basis und Reviews prüfen und sicher integrieren. Danach die vorbereitete Fundwahl im Streifzug fortsetzen. Unabhängig von #373 den aktuellen Test-Merge von #374 und die vier Pflichtprüfungen, die Landschaftsaufnahmen sowie Reviews kontrollieren. Bei geänderter Basis nur den betroffenen Branch aktualisieren und die Abnahme auf dem neuen Stand abwarten. Die zusätzliche Veröffentlichung von bis zu 16 Gruppen und den Ausreißer auf dem Rückweg bei #167 prüfen.",
+      "next": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13428,8 +13443,8 @@
       "trust_localization": {
         "branch": "agent/m4-trust-feedback-20261224",
         "base": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
-        "head": "1f05eae89b1575d29b9ea564d4fe70a115696431",
-        "tree": "0a24ee9ff5caa8cd0c3af9f1168ad10b76cf03e3",
+        "head": "69976cf85b4d7343866f03a93b736ef002ea916d",
+        "tree": "438d5da6d439a377a1dc072dd16f3b2ed28c82d2",
         "stage": "CREATURE-TRUST-LOCALIZATION",
         "catalog": "LOCALIZATION_CATALOG_PASSED: 4081 messages, 2 languages",
         "python_capture_script_syntax": "passed",
@@ -13440,31 +13455,31 @@
         "gates": [
           {
             "name": "Project dashboard",
-            "id": 51805199886,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 51805199866,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
-          },
-          {
-            "name": "Godot validation",
-            "id": 51805199922,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+            "id": 51846331126,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331126"
           },
           {
             "name": "Desktop export validation",
-            "id": 51805199875,
-            "status": "in_progress",
+            "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
+            "id": 51846331078,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331078"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "id": 51846331174,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331174"
+          },
+          {
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "id": 51846331097,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51846331097"
           }
         ],
         "contracts_job": {
@@ -13508,18 +13523,67 @@
           "creature_behavior_gameplay": true,
           "friendship_restart_35_and_70": true,
           "nest_chorus": true
-        }
+        },
+        "prior_render": {
+          "head": "1f05eae89b1575d29b9ea564d4fe70a115696431",
+          "tree": "0a24ee9ff5caa8cd0c3af9f1168ad10b76cf03e3",
+          "gates": [
+            {
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success",
+              "id": 51805199886,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199886"
+            },
+            {
+              "name": "Desktop export validation",
+              "status": "completed",
+              "conclusion": "success",
+              "id": 51805199875,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199875"
+            },
+            {
+              "name": "Godot validation",
+              "status": "completed",
+              "conclusion": "success",
+              "id": 51805199922,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199922"
+            },
+            {
+              "name": "Environment render validation",
+              "status": "completed",
+              "conclusion": "failure",
+              "id": 51805199866,
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51805199866"
+            }
+          ],
+          "jobs": [
+            160157408665,
+            160282621975
+          ],
+          "artifacts": [
+            17856393723,
+            17856706922,
+            17871348827
+          ],
+          "review": "GL alle 36 und Forward+ 32 echte Ansichten DE/EN 1280 und 1920 gesichtet. Ruf, Warteaktion 35/70, Ablehnung, Heimkehr und Nest ohne Überdeckung. Auf Forward+ 70/70 Chorframes, Album vor Zeitlimit von 600 s noch offen. Godot, Desktop und Dashboard erfolgreich."
+        },
+        "local_head": "b9235017686850e7db05ee28a9878c7c397574d1",
+        "merge_test_sha": "53901064898b29ebeeb88119153f2f8ae7610be6",
+        "ci_fix": "Forward+ teilt das Zeitbudget des vorhandenen 30-Minuten-Jobs. Nur tools/review_spherical_campaign.py, alle Prüfschritte bleiben. Syntax, Vertrag, Katalog, Struktur, Grenzwerte und Replay GL inklusive abgewiesener fehlender Aufnahme grün.",
+        "updated_at": "2026-12-25T20:54:32.354Z"
       },
       "reachable_walk_preparation": {
         "branch": "agent/m4-walk-reachable-find-20261224",
         "base": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
         "head": "b519669e415eb9504220e3aae1860cdc6eec84bf",
         "tree": "bce31bafe5cce901951df30da7f92b560938c801",
-        "status": "prepared_unverified",
+        "status": "implemented_in_pr",
         "milestone": "M4 Kreaturenphase · Streifzug mit einem Wildtierfreund",
         "goal": "Auf dem Streifzug zeigt der Wildtierfreund den nächsten sichtbaren, im Heimradius liegenden Fund, auch wenn ein näherer Busch verdeckt ist oder direkt beim Spieler steht.",
         "acceptance": "Spürsinn während normaler Streifzüge: Prüfe pro Fundtyp reale Sichtbarriere und näheren abgewiesenen Kandidaten. Der Freund wählt sichtbaren Fund innerhalb seines Heimradius, ohne Scan oder Belohnung. Gelände-Navigierbarkeit und Spielspaß sind davon getrennt.",
-        "next": "Nach #373 die Basis auf aktuelles main bringen, den Gegenfall und die direkten Tier-/Nesttests unter Godot 4.6.3 ausführen, beide Sprachen/Größen am bestehenden Fundhinweis prüfen und erst dann gemeinsam liefern."
+        "next": "In FRIEND-TRAIL auf main 3bd9508 eingebunden. Getestet. Siehe friend_trail und PR #375.",
+        "continued_in": 375
       },
       "camera_culling": {
         "package": "CAMERA-CULLING",
@@ -13530,12 +13594,12 @@
         "status": "waiting_ci",
         "goal": "Kameraabhängige Optimierung wie im Videobeispiel prüfen und bei Eignung umsetzen, sonst Kampagne fortsetzen.",
         "acceptance": "Weniger Arbeit außerhalb des Bildes nachweisen, Wendungen, Bildränder und Scan prüfen, Reichweite, Kollisionen und Simulation erhalten.",
-        "updated_at": "2026-12-25T20:31:19.603Z",
+        "updated_at": "2026-12-25T20:54:32.354Z",
         "head_sha": "fe90537bb551da073ed40cabae1669ea65957b2f",
         "tree_sha": "f2a9f80bbf568e5c2fb19634541649e6546b4f48",
         "local_sha": "b07732a2ca9aee5688f40f411a1ec148a2b9d5a9",
         "checkpoint": "M4 #374 · CAMERA-CULLING auf fe90537. Linux, Godot 4.6.3, sauberer geprüfter Git-Baum f2a9f80. Elf gezielte Tests, davon vier zu Scans, Blick und Nest, sowie acht Prüfungen am Win64-Datenpaket grün. Drei Vergleichsläufe je Stand mit 720 Abfragen, 270 Treffern und durchgängig identischer Ziel-, Pixel- und Strahlfolge. Typische Abfrage 2,081 → 0,902 ms. 24 Kamerawinkel mit 1.337 unveränderten Instanzen, 32.088 → 18.754 Sichtkandidaten bei 12 → 28 Gruppen. Keine FPS- oder Windows-Freigabe. Kampagnenvergleich mit Laden und jeweils 2×144 Bildern je Kameramodus bestanden. In der neuen Version 4 Scan-Drehungen bis 26,9 ms ohne Grafikausgabe. Ein Ausschlag von 131,8 ms auf dem Rückweg war bei Wiederholung nicht reproduzierbar. Dashboard grün, drei weitere Pflichtprüfungen laufen.",
-        "next": "Unabhängig von #373 den aktuellen Test-Merge von #374 und die vier Pflichtprüfungen, die Landschaftsaufnahmen sowie Reviews kontrollieren. Bei geänderter Basis nur den betroffenen Branch aktualisieren und die Abnahme auf dem neuen Stand abwarten. Die zusätzliche Veröffentlichung von bis zu 16 Gruppen und den Ausreißer auf dem Rückweg bei #167 prüfen.",
+        "next": "Gemeinsame Zeitkorrektur aus #373 übernehmen, sobald main aktuell. Erneute Abnahme. Veröffentlichung von bis zu 16 Gruppen und Ausreißer auf dem Rückweg bei #167 prüfen.",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/pull/374",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257997",
@@ -13550,28 +13614,32 @@
         "route": "Auf der laufenden Kugelkampagne mit demselben Ausgangsspielstand (15838, jeweils zwei Durchgänge mit Laden, Drehungen, Hin- und Rückweg) waren der Basislauf und beide Wiederholungen erfolgreich. Vier Drehungen im Scanmodus mit je 144 Bildern unter der neuen Version hatten maximal 26,9 ms pro Bild ohne Grafikausgabe. Beim Hin- und Rückweg fiel einmal ein 131,8-ms-Bild auf. Die Wiederholung erreichte auf den Rückwegen maximal 26,5 ms. Die Ursache des Ausreißers ist ungeklärt. Der Ablauf mit 60er-Begrenzung belegt keinen allgemeinen FPS-Gewinn.\n\n`python3 tools/profile_performance.py --mode route --seed 15838 --walk-seconds 6 --cycles 2 --renderer headless --population-readiness --stage-timeout 80` mit eigener Ausgabe je Stand, für beide Folgeläufe zusätzlich `--replay BASIS --compare BASIS`.",
         "observed_runs": [
           {
-            "id": 51843257997,
             "name": "Project dashboard",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "id": 51843257997,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257997"
           },
           {
-            "id": 51843257946,
             "name": "Desktop export validation",
             "status": "in_progress",
-            "conclusion": null
+            "conclusion": null,
+            "id": 51843257946,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257946"
           },
           {
-            "id": 51843257941,
-            "name": "Environment render validation",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "id": 51843257988,
             "name": "Godot validation",
             "status": "in_progress",
-            "conclusion": null
+            "conclusion": null,
+            "id": 51843257988,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257988"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "failure",
+            "id": 51843257941,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51843257941"
           }
         ],
         "open_reviews": 0,
@@ -13579,6 +13647,15 @@
           "file": "Voxelverse-2026-12-25-Fernsicht-Win64.zip",
           "zip_sha256": "6602ccd52b456493a2b1912eab5463c381e2a8325e55b2205ba26dc6e2e1f753",
           "windows_native_test": false
+        },
+        "render_review": {
+          "job": 160278794535,
+          "artifacts": [
+            17871605444,
+            17871323492,
+            17872395447
+          ],
+          "result": "GL und Forward+ Wald, Küste, Ferngruppen 23757 gesichtet. Nur der Forward+-Wassertest nach 600 s abgebrochen, 72/96 Bewegungsbilder, 12/16 Ansichten, WATER_ARRIVAL 3 cargo=0."
         }
       },
       "friend_trail": {
@@ -13590,14 +13667,14 @@
         "status": "waiting_ci",
         "goal": "Spürsinn. Auf Streifzügen zwischen automatischer, Beeren-, Nest- und ausgeschalteter Suche wechseln. Begleiter wartet, zeigt den Fund und überlässt Verzehr und Scan dem Spieler.",
         "acceptance": "Shift+H und Ctrl+H mit echten Fähigkeiten, realer Bewegung, Warten, Abbruch, Sichtbarrieren und Revier. HUD DE/EN 1280 und 1920. Kein neuer automatischer Scan oder Verbrauch.",
-        "updated_at": "2026-12-25T20:50:37.969Z",
+        "updated_at": "2026-12-25T20:54:32.354Z",
         "head": "090816e8b834e7c9cf3803f4afe22f9da1775b24",
         "tree": "b6158e71189c70e481675a06ccf25e81e0f3beed",
         "local_head": "5cd39acac194c2d40b77bfbf68a6f02d991411e0",
         "prep": "b519669e415eb9504220e3aae1860cdc6eec84bf",
         "stage": "published",
         "checks": "sauberer Quellstand 5cd39acac194c2d40b77bfbf68a6f02d991411e0 identischer Git-Tree, Godot 4.6.3 Linux headless, isolierte Daten, alle 13 direkten Tests sowie Struktur, Katalog, Verträge grün. Bewegungsprobe mit Drehung, Pause und Mahlzeit. DE/EN 1280/1920 und 100/150 % geometrisch geprüft.",
-        "next": "Bilder der Funde und vier Gates aus #375 lesen. Gemeinsame Zeitlimits der älteren PRs #373 und #374 zuerst auf #373 beheben, während #375 unverändert geprüft wird. #373 Job 160282621975 und #374 Job 160278794535 nach je 600 s im Forward+-Prozess abgebrochen, bisherige Bilder beibehalten.",
+        "next": "Nach #373 und #374 auf dann aktueller Basis vier vollständige Gates neu prüfen. Native Win64-Spielprobe bleibt separat.",
         "pr": 375,
         "url": "https://github.com/MajorDragonfly/voxelverse/pull/375",
         "gates": [
@@ -13616,18 +13693,18 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639747"
           },
           {
-            "name": "Desktop export validation",
-            "status": "queued",
-            "conclusion": null,
-            "id": 51845639738,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639738"
-          },
-          {
             "name": "Godot validation",
             "status": "queued",
             "conclusion": null,
             "id": 51845639788,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639788"
+          },
+          {
+            "name": "Desktop export validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 51845639738,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51845639738"
           }
         ],
         "tests": [
@@ -13668,6 +13745,27 @@
           ],
           "release_pck_linux_passed": 10,
           "native_windows": false
+        },
+        "review_threads": 0,
+        "merge_test_sha": "fdc9df5dbba8079270071f04c24cb67863d2a9e6",
+        "visual_review": {
+          "jobs": [
+            160286443279,
+            160286443270
+          ],
+          "artifacts": [
+            {
+              "id": 17872201747,
+              "name": "resource-review-gl_compatibility-pull_request",
+              "digest": "sha256:2bbdeaffdac31abc90de1ea8d2e5f319a8cb8f4ae76c85411b0083a1a7da4a40"
+            },
+            {
+              "id": 17871294962,
+              "name": "resource-review-forward_plus-pull_request",
+              "digest": "sha256:61047addd17cfac4a4381e3b06442f241bd8d18606504c119471c046b527b6cb"
+            }
+          ],
+          "result": "Beide Ressourcenprüfungen erfolgreich, alle 16 Szenen des Spiel-HUD manuell gesichtet. Strg+H, Zeichen, Beeren und Nester auf isolierter Fläche. DE/EN 1280x720 und 1920x1080 mit 100 bzw. 150 %. Oberer Hinweis kommt vom vorbereitenden Scan prior_den."
         }
       }
     }
@@ -13758,6 +13856,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T20:50:37.969Z",
+  "updated_at": "2026-12-25T20:54:32.354Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
