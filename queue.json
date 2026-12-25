@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 865,
+  "revision": 866,
   "paused": false,
-  "intake_since_utc": "2026-12-25T15:09:34.264Z",
+  "intake_since_utc": "2026-12-25T20:15:17.685Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -40,7 +40,7 @@
       "pr": 373,
       "checkpoint": "M4 #373, Head 1f05eae/Basis 3bd9508: gemeinsames HUD ist alleiniger Besitzer der Toastposition. Bildtest misst die gespeicherte Ansicht; gesunde Testtiere zeigen 35/70 % und die Warteaktion statt Hilfe bei Verletzung. Altes b334361: fünf direkte Prüfungen einschließlich echtem Neustart bei beiden Vertrauensstufen grün; beide Kugelaufnahmen rot, Originale gesichert. Neuer Head: Dashboard und CI-Vertragsprüfung grün, Godot, Grafik und Desktop offen. Nicht in main integriert. Streifzug-Gegenproben für verdeckten Busch und Nest getrennt auf b519669 gesichert; ungeprüft.",
       "blocker": null,
-      "updated_at": "2026-12-25T15:16:52.931Z",
+      "updated_at": "2026-12-25T20:16:02.053Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13520,6 +13520,17 @@
         "goal": "Auf dem Streifzug zeigt der Wildtierfreund den nächsten sichtbaren, im Heimradius liegenden Fund, auch wenn ein näherer Busch verdeckt ist oder direkt beim Spieler steht.",
         "acceptance": "Spürsinn während normaler Streifzüge: Prüfe pro Fundtyp reale Sichtbarriere und näheren abgewiesenen Kandidaten. Der Freund wählt sichtbaren Fund innerhalb seines Heimradius, ohne Scan oder Belohnung. Gelände-Navigierbarkeit und Spielspaß sind davon getrennt.",
         "next": "Nach #373 die Basis auf aktuelles main bringen, den Gegenfall und die direkten Tier-/Nesttests unter Godot 4.6.3 ausführen, beide Sprachen/Größen am bestehenden Fundhinweis prüfen und erst dann gemeinsam liefern."
+      },
+      "camera_culling": {
+        "package": "CAMERA-CULLING",
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8075461015",
+        "source_comment_id": 8075461015,
+        "branch": "agent/m4-camera-culling-20261225",
+        "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
+        "status": "in_progress",
+        "goal": "Kameraabhängige Optimierung wie im Videobeispiel prüfen und bei Eignung umsetzen, sonst Kampagne fortsetzen.",
+        "acceptance": "Weniger Arbeit außerhalb des Bildes nachweisen, Wendungen, Bildränder und Scan prüfen, Reichweite, Kollisionen und Simulation erhalten.",
+        "updated_at": "2026-12-25T20:16:02.053Z"
       }
     }
   ],
@@ -13609,6 +13620,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T20:15:43.661Z",
+  "updated_at": "2026-12-25T20:16:02.053Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
