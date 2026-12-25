@@ -44,6 +44,24 @@ func reshape_in_place() -> bool:
 	return true
 
 
+func joint_in_place(index: int) -> bool:
+	if motion_mode != "edit" or index < 0 or index >= blueprint.parts.size(): return false
+	var part: Dictionary = blueprint.parts[index]
+	var shape := Blueprint.get_part_shape(part)
+	var count := 0
+	for node in get_children():
+		if node.get_meta("creature_part_index", -1) != index: continue
+		if not node.has_meta("sculpt_limb_rig") or node.get_meta("creature_part_uid") != part.uid: return false
+		var side: float = node.get_meta("creature_part_side")
+		var ankle := Blueprint.JointProfile.rest_vector(part.part_id, shape, side)
+		var pose := Blueprint.JointProfile.layout(ankle, part.part_id, part.joint, side)
+		LimbRig.preview_shape(node.get_meta("sculpt_limb_rig"), pose.knee, pose.ankle)
+		count += 1
+	if count == 0: return false
+	transient = true
+	return true
+
+
 func transform_in_place(index: int) -> bool:
 	if motion_mode != "edit" or index < 0 or index >= blueprint.parts.size(): return false
 	var part: Dictionary = blueprint.parts[index]

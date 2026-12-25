@@ -5,6 +5,7 @@ const Surface = preload("res://creatures/editor/creature_sculpt_surface.gd")
 const Blueprint = preload("res://creatures/editor/creature_blueprint.gd")
 const SkinStyle = preload("res://creatures/editor/creature_skin_style.gd")
 const Rig = preload("res://creatures/runtime/creature_limb_rig.gd")
+const JointProfile = preload("res://creatures/editor/creature_joint_profile.gd")
 const FinGeometry = preload("res://creatures/editor/creature_fin_geometry.gd")
 const EarGeometry = preload("res://creatures/editor/creature_ear_geometry.gd")
 const WingGeometry = preload("res://creatures/editor/creature_wing_geometry.gd")
@@ -246,11 +247,11 @@ static func _eye(root: Node3D, position: Vector3, size: Vector3, blueprint: Dict
 
 static func _limb(root: Node3D, id: String, placement: Dictionary, blueprint: Dictionary, palette: Array[Color], natural: bool) -> void:
 	var shape: Vector3 = Blueprint.get_part_shape(placement)
-	var length: float = {"legs_stubby": 0.43, "legs_walker": 0.64, "legs_sprinter": 0.85, "legs_spider": 0.68, "legs_hoof": 0.77, "arms_grasping": 0.52, "arms_climber": 0.77, "arms_claws": 0.60}.get(id, 0.62)
-	length *= shape.y
+	var side: float = root.get_meta("creature_part_side", 1.0)
+	var ankle := JointProfile.rest_vector(id, shape, side)
+	var length := -ankle.y
 	var width: float = (0.22 if id == "legs_stubby" else 0.15) * shape.x
-	var ankle := Vector3((0.36 if id == "legs_spider" else 0.0) * shape.x * float(root.get_meta("creature_part_side", 1.0)), -length, -0.055 * shape.z)
-	var layout: Dictionary = preload("res://creatures/editor/creature_joint_profile.gd").layout(ankle, id, placement.get("joint", {}), float(root.get_meta("creature_part_side", 1.0)))
+	var layout: Dictionary = JointProfile.layout(ankle, id, placement.get("joint", {}), side)
 	ankle = layout["ankle"]
 	var default_end: String = Revisions.default_terminal(id, str(placement["category"]))
 	var end_id: String = str(placement.get("end_part_id", ""))

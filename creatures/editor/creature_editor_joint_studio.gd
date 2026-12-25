@@ -9,6 +9,9 @@ var _gizmo_side: float = 1.0
 var _tool_buttons: Dictionary = {}
 var _joint_controls: VBoxContainer
 var _joint_fields: Dictionary = {}
+var _bend: HSlider
+var _bend_title: Label
+var _bend_drag: Dictionary = {}
 var _course: Node3D
 var _course_choice: String = "flat"
 var _course_paused: bool = false
@@ -52,6 +55,24 @@ func _build_part_controls() -> void:
 	_joint_controls.name = "JointSettings"
 	_part_controls.add_child(_joint_controls)
 	_part_controls.move_child(_joint_controls, 2)
+	_bend_title = _label(_joint_controls, "", 16)
+	_bend_title.add_theme_color_override("font_color", Color("ffcd83"))
+	_bend = HSlider.new()
+	_bend.name = "JointBend"
+	_bend.custom_minimum_size.y = 28
+	_bend.step = 1
+	_bend.drag_started.connect(_begin_bend)
+	_bend.drag_ended.connect(func(_changed: bool) -> void: _end_gesture())
+	_bend.value_changed.connect(_change_bend)
+	_joint_controls.add_child(_bend)
+	var presets := HBoxContainer.new()
+	_joint_controls.add_child(presets)
+	for entry in [[-55, "EDITOR_BEND_FRONT"], [0, "EDITOR_BEND_STRAIGHT"], [55, "EDITOR_BEND_BACK"]]:
+		var preset := _button(presets, entry[1], _change_bend.bind(entry[0], true))
+		preset.name = "Bend_%d" % entry[0]
+		preset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		preset.custom_minimum_size.y = 32
+		preset.add_theme_font_size_override("font_size", 12)
 	_label(_joint_controls, "EDITOR_JOINT_HELP", 12)
 	for field in ["upper", "lower"]:
 		var row := HBoxContainer.new()
@@ -103,10 +124,77 @@ func _refresh_design_controls() -> void:
 		_tool_buttons[key].set_pressed_no_signal(_tool_mode == key)
 		_tool_buttons[key].disabled = (key == "joint" and (not limb or _editing_terminal)) or (key == "move" and _editing_terminal)
 	var joint: Dictionary = JointProfile.read(part.get("joint", {}))
+	if _joint_controls.visible:
+		_sync_bend(part)
 	for field in ["upper", "lower"]:
 		_joint_fields[field].set_value_no_signal(float(joint[field]) * 100.0)
 	for axis in range(3):
 		_joint_fields["offset_%d" % axis].set_value_no_signal(Vector3(joint["offset"])[axis] * 100.0)
+
+
+func _bend_frame(part: Dictionary) -> Dictionary:
+	var axis := JointProfile.rest_vector(part.part_id, Blueprint.get_part_shape(part))
+	return JointProfile.bend_frame(axis, part.part_id, part.get("joint", {}))
+
+
+func _sync_bend(part: Dictionary) -> void:
+	var frame := _bend_frame(part)
+	var limits := _bend_drag if not _bend_drag.is_empty() else frame
+	_bend.set_block_signals(true)
+	_bend.min_value = limits.min
+	_bend.max_value = limits.max
+	_bend.value = roundf(frame.angle)
+	_bend.set_block_signals(false)
+	var key := "EDITOR_BEND_ELBOW" if part.category == "arms" else "EDITOR_BEND_KNEE"
+	EditorText.bind(_bend_title, "text", EditorText.formatted(key, [roundi(frame.angle)]))
+
+
+func _begin_bend() -> void:
+	_begin_gesture()
+	_bend_drag = _bend_frame(Blueprint.get_part_placement(blueprint, selected_part_index))
+
+
+func _change_bend(value: float, preset := false) -> void:
+	if _syncing_ui or not _joint_controls.is_visible_in_tree() or _editing_terminal: return
+	var part := Blueprint.get_part_placement(blueprint, selected_part_index)
+	if part.get("category", "") not in ["arms", "legs"]: return
+	var frame := _bend_drag if not _bend_drag.is_empty() else _bend_frame(part)
+	if preset:
+		# Presets also recover a conventional bend plane after a sideways drag.
+		var axis := JointProfile.rest_vector(part.part_id, Blueprint.get_part_shape(part))
+		frame = JointProfile.bend_frame(axis, part.part_id, {})
+	var joint := JointProfile.read(part.get("joint", {}))
+	var offset := JointProfile.bend_offset(frame, value)
+	if Vector3(joint.offset).is_equal_approx(offset): return
+	_record_before_edit("EDITOR_TOOL_JOINT", preset)
+	joint.offset = offset
+	part.joint = joint
+	_refresh_joint_edit()
+
+
+func _refresh_joint_edit() -> void:
+	if _gesture and _preview.joint_in_place(selected_part_index):
+		_syncing_ui = true
+		_refresh_design_controls()
+		_syncing_ui = false
+		return
+	_refresh_preview()
+	_refresh_stats_panel()
+
+
+func _reveal_bend() -> void:
+	if _studio_mode != "parts" or _tool_mode != "joint": return
+	if not _inspector_open:
+		_toggle_workshop_pane()
+		# Selection can still have a layout pass in flight. Opening this
+		# panel must also work on the first frame after picking a limb.
+		_right_panel.show()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if _joint_controls.is_visible_in_tree():
+		_queue_workshop_layout()
+		var scroll: ScrollContainer = _inspector.get_parent()
+		scroll.scroll_vertical = roundi(_joint_controls.global_position.y - _inspector.global_position.y) - 6
 
 
 func _choose_tool(mode: String) -> void:
@@ -120,6 +208,7 @@ func _choose_tool(mode: String) -> void:
 	if _gizmo != null:
 		_gizmo.set("mode", mode)
 	_refresh_stats_panel()
+	if mode == "joint": _reveal_bend()
 	_set_builder_status({"move": "EDITOR_TOOL_MOVE_HINT", "rotate": "EDITOR_TOOL_ROTATE_HINT", "scale": "EDITOR_TOOL_SCALE_HINT", "joint": "EDITOR_TOOL_JOINT_HINT"}.get(mode, ""))
 
 
@@ -165,8 +254,7 @@ func _change_joint_field(value: float, field: String, axis: int) -> void:
 	else:
 		joint[field] = value / 100.0
 	part["joint"] = JointProfile.read(joint)
-	_refresh_preview()
-	_refresh_stats_panel()
+	_refresh_joint_edit()
 
 
 func _reset_joint() -> void:
@@ -202,7 +290,10 @@ func _gizmo_context(mode: String) -> Dictionary:
 		target = rig["socket"]
 	var side: float = target_root.get_meta("creature_part_side", 1.0)
 	var angles: Vector3 = Blueprint._as_vector3(part.get("end_rotation" if _editing_terminal else "rotation", Vector3.ZERO)) * Vector3(1, side, side)
-	return {"origin": target.global_position, "basis": (_preview.global_basis if mode == "move" else (target_root.global_basis if mode == "joint" else target.global_basis)).orthonormalized(),
+	var chain := PackedVector3Array()
+	if mode in ["joint", "move"] and not rig.is_empty() and not _editing_terminal:
+		chain = PackedVector3Array([target_root.global_position, rig.knee.global_position, rig.socket.global_position])
+	return {"origin": target.global_position, "chain": chain, "basis": (_preview.global_basis if mode == "move" else (target_root.global_basis if mode == "joint" else target.global_basis)).orthonormalized(),
 		"frame": target_root.global_transform, "side": side, "local_basis": Basis.from_euler(angles * PI / 180.0),
 		"reference_length": target_root.get_meta("joint_reference_length", 1.0)}
 
@@ -244,10 +335,11 @@ func _apply_gizmo_drag(data: Dictionary, amount: float, delta: Vector2) -> void:
 		if axis >= 0:
 			world_delta = Basis(context["basis"])[axis] * amount * float(data["unit"]) * 82.0
 		var local: Vector3 = Transform3D(context["frame"]).basis.inverse() * world_delta
-		joint["offset"] = Vector3(joint["offset"]) + local * Vector3(context["side"], 1, 1) / maxf(float(context["reference_length"]) * float(joint["upper"]), 0.05)
+		var offset := local * Vector3(context["side"], 1, 1) / maxf(float(context["reference_length"]) * float(joint["upper"]), 0.05)
+		if axis < 0 and data.get("snap", false): offset = offset.snapped(Vector3.ONE * 0.05)
+		joint["offset"] = Vector3(joint["offset"]) + offset
 		part["joint"] = JointProfile.read(joint)
-	_refresh_preview()
-	_refresh_stats_panel()
+	_refresh_joint_edit()
 
 
 func _cancel_gizmo_drag(data: Dictionary) -> void:
@@ -287,9 +379,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _end_gesture() -> void:
+	_bend_drag.clear()
+	var open_joint: bool = _gizmo != null and _tool_mode == "move" and _gizmo.get("drag").get("mode", "") == "joint"
 	if _gizmo != null:
 		_gizmo.call("finish")
 	super._end_gesture()
+	if open_joint: _choose_tool("joint")
 
 
 func _handle_key(event: InputEventKey) -> void:

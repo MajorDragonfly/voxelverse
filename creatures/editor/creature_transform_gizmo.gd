@@ -4,6 +4,7 @@ var editor: Node
 var mode: String = "move"
 var drag: Dictionary = {}
 var hovered: Dictionary = {}
+const EditorText = preload("res://creatures/editor/creature_editor_text.gd")
 const COLORS: Array[Color] = [Color("ff8981"), Color("b2eba6"), Color("8ac7ff")]
 
 
@@ -43,6 +44,14 @@ func handles() -> Array[Dictionary]:
 		result.append({"axis": axis, "points": points, "center": center, "context": context, "unit": unit})
 	if mode in ["scale", "joint"]:
 		result.append({"axis": -1, "points": PackedVector2Array([center]), "center": center, "context": context, "unit": unit})
+	elif mode == "move" and not context.chain.is_empty():
+		# Give the selected limb a direct entry point without changing the
+		# camera (opening the inspector reframes the model) mid-drag.
+		var pivot: Vector3 = context.chain[1]
+		var point := camera.unproject_position(pivot) - global_position
+		if not camera.is_position_behind(pivot) and point.distance_to(center) > 14.0:
+			var scale_at_pivot := unit * camera.global_position.distance_to(pivot) / maxf(camera.global_position.distance_to(origin), 0.001)
+			result.append({"axis": -1, "points": PackedVector2Array([point]), "center": point, "context": context, "unit": scale_at_pivot})
 	return result
 
 
@@ -51,6 +60,8 @@ func hit_test(point: Vector2) -> Dictionary:
 	var distance: float = 11.0
 	for handle in handles():
 		var points: PackedVector2Array = handle["points"]
+		if points.size() == 1 and mode in ["move", "joint"] and point.distance_to(points[0]) <= 10.0:
+			return handle
 		var candidate: float = point.distance_to(points[0]) if points.size() == 1 else INF
 		for index in range(points.size() - 1):
 			candidate = minf(candidate, point.distance_to(Geometry2D.get_closest_point_to_segment(point, points[index], points[index + 1])))
@@ -66,7 +77,7 @@ func begin(point: Vector2) -> bool:
 		return false
 	drag = handle.duplicate(true)
 	drag["start"] = point
-	drag["mode"] = mode
+	drag["mode"] = "joint" if mode == "move" and handle.axis == -1 else mode
 	drag["blueprint"] = editor.get("blueprint").duplicate(true)
 	drag["index"] = editor.get("selected_part_index")
 	drag["terminal"] = editor.get("_editing_terminal")
@@ -83,6 +94,7 @@ func motion(point: Vector2, snap: bool) -> bool:
 		hovered = hit_test(point)
 		return false
 	var delta: Vector2 = point - Vector2(drag["start"])
+	drag["snap"] = snap
 	var amount: float = 0.0
 	if mode == "rotate":
 		var angle: float = _ring_angle(point, drag)
@@ -123,7 +135,20 @@ func _ring_angle(point: Vector2, handle: Dictionary) -> float:
 
 
 func _draw() -> void:
-	for handle in handles():
+	var visible_handles := handles()
+	for handle in visible_handles:
+		if handle.axis != -1 or mode not in ["joint", "move"]: continue
+		var camera: Camera3D = editor.get("_camera")
+		var chain := PackedVector2Array()
+		for p: Vector3 in handle.context.chain:
+			chain.append(camera.unproject_position(p) - global_position)
+		var gold := Color("ffd88c", 1.0 if mode == "joint" else 0.65)
+		draw_polyline(chain, Color("112932", 0.78), 5.0, true)
+		draw_polyline(chain, gold, 2.0, true)
+		for i in [0, 2]:
+			draw_circle(chain[i], 4.5, Color("112932"))
+			draw_circle(chain[i], 3.0, gold)
+	for handle in visible_handles:
 		var axis: int = handle["axis"]
 		var color: Color = COLORS[axis] if axis >= 0 else Color("ffd88c")
 		var active: bool = int(drag.get("axis", -99)) == axis or int(hovered.get("axis", -99)) == axis
@@ -131,6 +156,15 @@ func _draw() -> void:
 		if active:
 			color = Color.WHITE
 		if points.size() == 1:
+			if mode in ["joint", "move"]:
+				draw_circle(points[0], 11.0, Color("112932"), true, -1.0, true)
+				draw_circle(points[0], 9.0, color, false, 2.0, true)
+				draw_circle(points[0], 6.0 if active else 4.5, color, true, -1.0, true)
+				if mode == "move" and drag.is_empty():
+					var pos := points[0] + Vector2(13, 5)
+					draw_string_outline(ThemeDB.fallback_font, pos, "J", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color("112932"))
+					draw_string(ThemeDB.fallback_font, pos, "J", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, color)
+				continue
 			draw_rect(Rect2(points[0] - Vector2.ONE * 6, Vector2.ONE * 12), Color("193c42"))
 			draw_rect(Rect2(points[0] - Vector2.ONE * 6, Vector2.ONE * 12), color, false, 2)
 			continue
@@ -145,5 +179,10 @@ func _draw() -> void:
 				draw_colored_polygon(PackedVector2Array([end + direction * 5, end - direction * 9 + direction.orthogonal() * 6, end - direction * 9 - direction.orthogonal() * 6]), color)
 			draw_string(ThemeDB.fallback_font, end + Vector2(8, -8), ["X", "Y", "Z"][axis], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, color)
 	if not drag.is_empty():
-		var value: String = "%+.0f°" % rad_to_deg(float(drag.get("angle", 0))) if mode == "rotate" else "Ziehen · Umschalt: Raster · Esc: Abbrechen"
+		var value: String = "%+.0f°" % rad_to_deg(float(drag.get("angle", 0))) if mode == "rotate" else EditorText.text("EDITOR_DRAG_SNAP")
+		if drag.mode == "joint":
+			var part: Dictionary = editor.get("blueprint").parts[drag.index]
+			var frame: Dictionary = editor.call("_bend_frame", part)
+			value = EditorText.text("EDITOR_BEND_ELBOW" if part.category == "arms" else "EDITOR_BEND_KNEE") % roundi(frame.angle)
+		draw_string_outline(ThemeDB.fallback_font, Vector2(drag["center"]) + Vector2(-80, 108), value, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color("112932"))
 		draw_string(ThemeDB.fallback_font, Vector2(drag["center"]) + Vector2(-80, 108), value, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)

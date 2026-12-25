@@ -106,10 +106,19 @@ func _capture_joints(editor: Node, output: String) -> void:
 	editor.call("_choose_tool", "joint")
 	editor.call("_change_joint_field", 140.0, "upper", -1)
 	editor.call("_change_joint_field", 85.0, "lower", -1)
-	editor.call("_change_joint_field", 22.0, "offset", 2)
-	var scroll: ScrollContainer = editor.get("_inspector").get_parent()
-	scroll.ensure_control_visible(editor.find_child("JointSettings", true, false))
+	editor.call("_change_bend", -55.0, true)
+	editor.call("_set_view", 3)
 	await _shot(output, "joint_controls")
+	for i in editor.blueprint.parts.size():
+		if editor.blueprint.parts[i].category != "arms": continue
+		editor.call("_select_part_by_index", i)
+		editor.call("_choose_tool", "joint")
+		editor.call("_change_bend", 72.0)
+		editor.call("_set_view", 2)
+		editor.set("_gizmo_side", -1.0)
+		await _shot(output, "elbow_controls")
+		break
+	editor.call("_set_view", 3)
 	editor.call("_set_mode", "test")
 	for entry in [["slope", "walk"], ["steps", "run"]]:
 		editor.call("_choose_course", entry[0])

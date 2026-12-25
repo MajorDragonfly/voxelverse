@@ -98,6 +98,8 @@ func reset() -> void:
 			part["node"].position = part["position"]
 			part["node"].rotation = part["rotation"]
 			part["node"].scale = part["scale"]
+			if part.node.get_meta("creature_part_category", "") == "arms" and part.node.has_meta("sculpt_limb_rig"):
+				part.node.get_meta("sculpt_limb_rig").knee.quaternion = Quaternion.IDENTITY
 	for leg in _legs:
 		leg.erase("live_contact_offset")
 		leg.erase("supporting")
@@ -189,11 +191,10 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 		node.rotation = part["rotation"]
 		node.scale = part["scale"]
 		var category: String = str(node.get_meta("creature_part_category", ""))
-		var side: float = float(node.get_meta("creature_part_side", 1.0))
 		if category == "tail":
 			node.rotation.y += sin(time * 2.5) * 0.20
 		elif category == "arms":
-			node.rotation.x += sin(phase + side * PI * 0.5) * 0.32 * moving
+			node.rotation.x += LimbRig.swing_arm(node, phase, moving, settings.run_blend, time)
 		elif category in ["mouth", "head", "eyes"]:
 			node.rotation.x += sin(time * 1.8) * 0.025
 	ExpressionPose.apply(_preview, _parts, expression_pose)
