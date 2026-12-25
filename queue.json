@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 878,
+  "revision": 879,
   "paused": false,
   "intake_since_utc": "2026-12-25T21:08:42.453Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 373,
       "checkpoint": "M4 #373 69976cf auf 3bd9508. Korrektur des gemeinsamen Zeitbudgets nach reproduzierten 600-s-Abbrüchen bei #373 und #374. #375 090816e Spürsinn aus Streifzug-Vorarbeit mit Suchwahl, Warten, echter Mahlzeit und Sichtschutz. 13 gezielte Tests, 16 HUD-Bilder und beide Ressourcenjobs grün. Kombinierte Windows-Spielprobe mit #374 und Spielcode von #373 erstellt. 8 Quell- und 10 Linux-Datenprüfungen grün. Vollabnahmen und native Prüfung offen. Keine Übernahme in main.",
       "blocker": null,
-      "updated_at": "2026-12-25T21:21:25.411Z",
+      "updated_at": "2026-12-25T21:28:12.700Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -13777,51 +13777,15 @@
         "status": "waiting_ci",
         "goal": "Knie und Ellenbogen im aktiven Kreatureneditor einstellen. Vorschau und Spielbewegung an den Bauplan binden.",
         "acceptance": "Tatsächliche Werkstatt, Spiegelung, gespeicherte Gelenkwerte, Bewegung und Regressionen. Eigener Fachzweig, #259 bleibt unverändert.",
-        "updated_at": "2026-12-25T21:21:25.411Z",
-        "head": "f72c6f9f0f4fa5f4c3e822879fa935af22d07e62",
-        "tree": "49194d28f8e6df48f8e3266f9da29677b5d4a100",
-        "local_head": "8eee0a09eb6666925f6577935ba755be3831bff7",
+        "updated_at": "2026-12-25T21:28:12.700Z",
+        "head": "305a3ce3ad8d8d02eade093289d802f9a4279b7c",
+        "tree": "b3d022e26539a61d12b9486c3b9f46717b158c13",
+        "local_head": "c3aa2a82716761a13fd22630aa74692411671236",
         "stage": "local_and_ci_acceptance",
-        "next": "Werkstatt- und Bewegungstests, Windows-Export und kombinierte PCK prüfen. Abnahme in #376 beobachten.",
+        "next": "Nach Korrektur der Bodenausrichtung die Winkel am Modell nachmessen, DE/EN 720p und 1080p und Bewegungssequenz prüfen. Aktualisierten Win64-Export mit #373–375 testen.",
         "pr": 376,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/376",
-        "checks": [
-          {
-            "name": "Creature studio validation",
-            "status": "queued",
-            "conclusion": null,
-            "id": 51849730050,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51849730050"
-          },
-          {
-            "name": "Godot validation",
-            "status": "queued",
-            "conclusion": null,
-            "id": 51849730357,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51849730357"
-          },
-          {
-            "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
-            "id": 51849730097,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51849730097"
-          },
-          {
-            "name": "Desktop export validation",
-            "status": "queued",
-            "conclusion": null,
-            "id": 51849730009,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51849730009"
-          },
-          {
-            "name": "Environment render validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "id": 51849730013,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51849730013"
-          }
-        ],
+        "checks": [],
         "combined": {
           "head": "7fe147ed7dc241f7cbdc684693657f521d5b7f6c",
           "tree": "0226f75a90d99316f49081c6fb76d505ac62dc97",
@@ -13830,7 +13794,8 @@
             374,
             375
           ]
-        }
+        },
+        "previous_review": "https://github.com/MajorDragonfly/voxelverse/actions/runs/51849730050"
       }
     }
   ],
@@ -13920,6 +13885,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T21:21:25.411Z",
+  "updated_at": "2026-12-25T21:28:12.700Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
