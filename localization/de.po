@@ -10069,7 +10069,7 @@ msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME"
 msgstr "Witterung"
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION"
-msgstr "Beim Untersuchen weist eine rote Duftspur zum nächsten reifen Beerenbusch im Umkreis von 32 Metern."
+msgstr "Die rote Duftspur zeigt beim Untersuchen reife Beeren bis 32 m an. Auf Streifzügen führt dich dein Freund zu nahen Büschen."
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME"
 msgstr "Saftbeeren"
@@ -10087,7 +10087,7 @@ msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME"
 msgstr "Nestspur"
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION"
-msgstr "Beim Untersuchen führt dich eine goldene Spur zum nächsten unerforschten Nest in bis zu 64 Metern Entfernung."
+msgstr "Die goldene Spur zeigt beim Untersuchen unbekannte Nester bis 64 m an. Auf Streifzügen spürt dein Freund nahe Nester auf."
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME"
 msgstr "Feldkunde"
@@ -10135,10 +10135,25 @@ msgid "WALK_BYE"
 msgstr "Dein Freund verabschiedet sich."
 
 msgid "WALK_NEST"
-msgstr "Dein Freund zeigt dir ein neues Nest. Scanne es!"
+msgstr "Folge deinem Freund zum Nest und scanne es."
 
 msgid "WALK_BERRIES"
-msgstr "Dein Freund hat reife Beeren entdeckt."
+msgstr "Dein Freund hat reife Beeren entdeckt. Folge ihm!"
+
+msgid "WALK_SEARCH_KEYS"
+msgstr "Strg + H"
+
+msgid "WALK_AUTO"
+msgstr "Suche wechseln · Automatisch"
+
+msgid "WALK_FRUIT_ONLY"
+msgstr "Suche wechseln · Nur Beeren"
+
+msgid "WALK_NEST_ONLY"
+msgstr "Suche wechseln · Nur Nester"
+
+msgid "WALK_HEEL"
+msgstr "Suche aus · Bleib bei mir"
 
 msgid "WALK_INVITE"
 msgstr "Zusammen losziehen"

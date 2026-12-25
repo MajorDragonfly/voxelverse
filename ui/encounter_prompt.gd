@@ -33,6 +33,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	view["field"] = context.get("field", {})
 	view["tag"] = context.get("tag", "")
 	view["walk"] = context.get("walk", "")
+	view["search"] = context.get("search", "")
 	view["windows"] = context.get("windows", {})
 	view["extra_key"] = "Shift + F"
 	view["echo"] = context.get("echo", {})
@@ -127,6 +128,7 @@ func _fit() -> bool:
 	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
 	if not _view.field.is_empty(): height += 69.0
 	if _view.walk: height += 25.0 if height else 34.0
+	if _view.search: height += 25.0
 	if _view.task: height += 28.0
 	if _view.tag: height += 25.0
 	height += 25.0 * _view.windows.size()
@@ -245,6 +247,9 @@ func _draw() -> void:
 		top += 28.0
 	if _view.walk:
 		_action(Text.text("WALK_KEYS"), _view.walk, top)
+		top += 25.0
+	if _view.search:
+		_action(Text.text("WALK_SEARCH_KEYS"), _view.search, top)
 		top += 25.0
 	if _view.tag:
 		_action(Text.text("TAG_KEYS"), _view.tag, top)
