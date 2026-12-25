@@ -113,7 +113,7 @@ func _trust_views() -> void:
 			await _window(size, 1.5 if size.x == 1920 else 1.0, language)
 			var sample := (0 if size.x == 1280 else 2) + (0 if language == "de" else 1)
 			var animal: CharacterBody3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
-			animal.configure(2771500 + sample, 67 + sample * 3, Vector2i.ZERO, "forager")
+			animal.configure(2771500 + sample, 67 + sample * 15, Vector2i.ZERO, "forager")
 			animal.position = Space.offset(player, player.global_position, Vector3(0,0,-2.5))
 			tree.current_scene.add_child(animal)
 			Space.orient(animal)
@@ -124,6 +124,7 @@ func _trust_views() -> void:
 			player.camera_pivot.rotation = Vector3(-0.21,0,0)
 			await tree.physics_frame
 			await tree.process_frame
+			review._expect(float(social.entry().get("health_ratio", 0.0)) == 1.0, "Trust review requires a healthy visitor")
 			var aimed: bool = controls.find_target() == animal
 			review._expect(aimed, "Trust review could not target the staged animal")
 			if aimed:
@@ -161,17 +162,27 @@ func _trust_views() -> void:
 
 func _trust_photo(view: String, language: String, size: Vector2i, expected: String) -> void:
 	controls._refresh_hud()
-	player._place_gameplay_message()
-	await tree.process_frame
+	# HUDPresentation owns the toast geometry and responds to the card's
+	# pending minimum-size and visibility changes. Measure the rendered frame
+	# that we actually save, rather than a pre-layout Control rectangle.
+	await _photo("%s-%s-%d" % [view, language, size.x], size)
 	var toast: Label = player._message_label
 	var card: Control = controls._hud
 	var area := Layout.physical_rect(toast)
-	review._expect(toast.visible and card.visible and not expected.is_empty() and expected in toast.text,
+	var card_area := Layout.physical_rect(card)
+	var screen := Rect2(Vector2.ZERO, Vector2(size)).grow(1.0)
+	if view.begins_with("trust-"):
+		var amount := 70 if view == "trust-70" else 35
+		review._expect(card._view.get("trust") == amount
+			and str(card._view.get("action", "")).begins_with(Text.text("ENCOUNTER_PROMPT_WAIT")),
+			"Incorrect trust value or wait state: " + view + " " + language)
+	review._expect(toast.is_visible_in_tree() and card.is_visible_in_tree()
+		and not expected.is_empty() and expected in toast.text,
 		"Missing encounter feedback: " + view + " " + language + " " + toast.text)
-	review._expect(Rect2(Vector2.ZERO, Vector2(size)).grow(1.0).encloses(area)
-		and not area.intersects(Layout.physical_rect(card)),
-		"Encounter feedback is clipped or covers the encounter actions: " + view)
-	await _photo("%s-%s-%d" % [view, language, size.x], size)
+	review._expect(screen.encloses(area) and screen.encloses(card_area)
+		and not area.intersects(card_area),
+		"Encounter feedback is clipped or covers the encounter actions: %s %s %s toast=%s card=%s"
+		% [view, language, size, area, card_area])
 
 
 func _duet() -> bool:
