@@ -3687,8 +3687,26 @@ msgstr "Scale · R"
 msgid "EDITOR_TOOL_JOINT"
 msgstr "Joint · J"
 
+msgid "EDITOR_BEND_KNEE"
+msgstr "Knee · Bend %d°"
+
+msgid "EDITOR_BEND_ELBOW"
+msgstr "Elbow · Bend %d°"
+
+msgid "EDITOR_BEND_FRONT"
+msgstr "Front"
+
+msgid "EDITOR_BEND_STRAIGHT"
+msgstr "Straight"
+
+msgid "EDITOR_BEND_BACK"
+msgstr "Back"
+
+msgid "EDITOR_DRAG_SNAP"
+msgstr "Shift · Snap     Esc · Cancel"
+
 msgid "EDITOR_JOINT_HELP"
-msgstr "Drag joint point · Shift: snap"
+msgstr "Drag the gold ring on the creature. Hold Shift to snap."
 
 msgid "EDITOR_JOINT_UPPER"
 msgstr "Upper segment"
@@ -3712,7 +3730,7 @@ msgid "EDITOR_TOOL_SCALE_HINT"
 msgstr "Drag a square: change proportions · Center: overall size."
 
 msgid "EDITOR_TOOL_JOINT_HINT"
-msgstr "Drag the gold joint point or axes · Properties: segment lengths."
+msgstr "Drag the ring or adjust the angle. Switch to Test to see it move."
 
 msgid "EDITOR_EDIT_CANCELLED"
 msgstr "Edit cancelled."

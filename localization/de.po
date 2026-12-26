@@ -3687,8 +3687,26 @@ msgstr "Größe · R"
 msgid "EDITOR_TOOL_JOINT"
 msgstr "Gelenk · J"
 
+msgid "EDITOR_BEND_KNEE"
+msgstr "Knie · Beugung %d°"
+
+msgid "EDITOR_BEND_ELBOW"
+msgstr "Ellenbogen · Beugung %d°"
+
+msgid "EDITOR_BEND_FRONT"
+msgstr "Vorn"
+
+msgid "EDITOR_BEND_STRAIGHT"
+msgstr "Gerade"
+
+msgid "EDITOR_BEND_BACK"
+msgstr "Hinten"
+
+msgid "EDITOR_DRAG_SNAP"
+msgstr "Umschalt · Raster     Esc · Abbrechen"
+
 msgid "EDITOR_JOINT_HELP"
-msgstr "Gelenkpunkt ziehen · Umschalt: Raster"
+msgstr "Zieh den goldenen Ring am Körper. Halte Umschalt für das Raster."
 
 msgid "EDITOR_JOINT_UPPER"
 msgstr "Oberes Segment"
@@ -3712,7 +3730,7 @@ msgid "EDITOR_TOOL_SCALE_HINT"
 msgstr "Quadrat ziehen: Proportion ändern · Mitte: Gesamtgröße."
 
 msgid "EDITOR_TOOL_JOINT_HINT"
-msgstr "Goldenen Gelenkpunkt oder Achsen ziehen · Rechts: Segmentlängen."
+msgstr "Zieh am Ring oder stelle den Winkel ein. Im Test siehst du die Bewegung."
 
 msgid "EDITOR_EDIT_CANCELLED"
 msgstr "Bearbeitung abgebrochen."
