@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 896,
+  "revision": 897,
   "paused": false,
   "intake_since_utc": "2026-12-26T23:02:45.986Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/m4-friend-rejoin-20261226",
       "basis_sha": "b894a0752367d6db3443563cc68e9d90b5d6ff4e",
       "head_sha": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
       "pr": 378,
-      "checkpoint": "M4-PIXEL-DAYLIGHT auf dem Spielstand von #379. Vor der Integration die beiden fehlgeschlagenen Godot-Läufe zu #378 und #379 klären.",
+      "checkpoint": "M4-PIXEL-DAYLIGHT in #380 auf #379. Erste Material- und Atmosphärentests bestanden. Rendervergleich und Windows-Testpaket in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-26T23:03:33.219Z",
+      "updated_at": "2026-12-26T23:10:39.019Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2383,7 +2383,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "M4-PIXEL-DAYLIGHT auf dem Spielstand von #379. Vor der Integration die beiden fehlgeschlagenen Godot-Läufe zu #378 und #379 klären.",
+      "next_step": "Prüfungen von #378 (Zeitlimit beim Ufertest, fehlgeschlagene Jobs erneut gestartet), #379 (korrigierter Jagdtest) und #380 (Grafik) auswerten. Auf aktueller Basis nacheinander integrieren.",
       "stage_test_case": "Seed 12345, Tier 11, rechts um die Felskante abbiegen. Alte Richtung ohne Sicht, normale Bodenprüfung, nach Kontakt denselben Fund ohne neue Belohnung anzeigen. Neue Barriere, Pause, Ursprung, Verschwinden, Distanz, Bedrohung und Laden prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14402,12 +14402,12 @@
         "base_tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
         "branch": "agent/m4-grounded-live-wildlife-20261226",
         "status": "waiting_ci",
-        "updated_at": "2026-12-26T22:15:43.204Z",
+        "updated_at": "2026-12-26T23:10:39.019Z",
         "goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
         "acceptance": "Vertikal und horizontal ziehen, Gelenke bearbeiten und stehen. Entfernte Tiere mit Modell und Gang beim Kameraschwenk, Übergabe in die Nähe ohne Dopplung oder Positionssprung, Pause und Herkunft prüfen.",
-        "head": "c5f7045e78fca9073d3ef5b18e0a2075591110aa",
-        "tree": "83f81f5c8b6aed98b3b09aad8c5db82dadbfca92",
-        "local": "130fadbdaadc0f16ecdad2779129c3c7f6530b4c",
+        "head": "f0359675bb6717769a817655f471e6d4ba6ff928",
+        "tree": "52dc410d4147359a240f394211d66083a97b324d",
+        "local": "7ff8a6d5e265a31a35117cecfd075a1c9c16a535",
         "paths": [
           "creatures/editor/creature_editor.gd",
           "creatures/editor/creature_editor_joint_studio.gd",
@@ -14597,20 +14597,51 @@
             "max_distance_m": 65.12
           }
         ],
-        "next_step": "Nach Integration von #378 für main vollständig prüfen. Der Entwurfsplan ist keine Vollabnahme. Auf dem Ziel-PC Kamera schwenken und Höhenkorrektur bei Annäherung beobachten."
+        "next_step": "Nach Integration von #378 für main vollständig prüfen. Der Entwurfsplan ist keine Vollabnahme. Auf dem Ziel-PC Kamera schwenken und Höhenkorrektur bei Annäherung beobachten.",
+        "fixture_correction": "Alte Fernfigur beim absichtlichen Ortswechsel im Jagdtest abmelden. Fehler auf c5f7045 lokal reproduziert, auf f035967 mit Fressen, Entladen und Neustart bestanden. Produktionsverhalten unverändert.",
+        "latest_ci": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616652"
       },
       "pixel_daylight": {
         "packet": "M4-PIXEL-DAYLIGHT",
         "source_comment_id": 8105704435,
         "source_index": 0,
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8105704435",
-        "base": "c5f7045e78fca9073d3ef5b18e0a2075591110aa",
-        "base_tree": "83f81f5c8b6aed98b3b09aad8c5db82dadbfca92",
+        "base": "f0359675bb6717769a817655f471e6d4ba6ff928",
+        "base_tree": "52dc410d4147359a240f394211d66083a97b324d",
         "branch": "agent/m4-pixel-daylight-20261227",
-        "status": "in_progress",
-        "updated_at": "2026-12-26T23:03:33.219Z",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-26T23:10:39.019Z",
         "goal": "Gewohntes Design beibehalten, Tiefe durch Pixel auf Voxeloberflächen ergänzen und Shader 01 „Klares Tageslicht“ umsetzen.",
-        "acceptance": "Pixel am Objekt verankern, feine Strukturen in der Ferne beruhigen. Klarer Tag, farbige Fernstaffelung, plastische Schatten. Modelle, Wetter und Nacht erhalten. Im Spiel prüfen und Win64 bereitstellen."
+        "acceptance": "Pixel am Objekt verankern, feine Strukturen in der Ferne beruhigen. Klarer Tag, farbige Fernstaffelung, plastische Schatten. Modelle, Wetter und Nacht erhalten. Im Spiel prüfen und Win64 bereitstellen.",
+        "head": "4329714386b46e707c8b754125cd5b11f733e68a",
+        "tree": "fab79efa2b498d7feb589f4375ce4a5d1ac3f999",
+        "local": "df78481af14d6ad306f99806b3781cf4d107e28b",
+        "paths": [
+          "assets/catalog/planet_surface_detail.gdshaderinc",
+          "creatures/editor/creature_skin_style.gd",
+          "creatures/runtime/wildlife_spine.gdshader",
+          "tests/campaign_atmosphere_test.gd",
+          "tests/creature_parts_studio_test.gd",
+          "tools/review_light_balance.gd",
+          "tools/review_light_balance.py",
+          "world/surface/visuals/home_meadow.gdshader",
+          "world/surface/visuals/living_ground.gdshader",
+          "world/surface/visuals/verge.gdshader",
+          "world/visuals/atmosphere/campaign_atmosphere.gd",
+          "world/visuals/atmosphere/campaign_sky.gdshader",
+          "world/visuals/voxel/pixel_relief.gdshaderinc",
+          "world/visuals/voxel/pixel_relief.gdshaderinc.uid"
+        ],
+        "pr": 380,
+        "validation_links": [
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892189",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892160",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892194",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892210",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892172",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892318",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892444"
+        ]
       }
     }
   ],
@@ -14662,11 +14693,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "in_progress",
+    "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "voxelverse-daylight-1798326200900",
     "last_handoff_at": "2026-12-26T22:15:43.204Z",
-    "updated_at": "2026-12-26T23:03:33.219Z",
+    "updated_at": "2026-12-26T23:10:39.019Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -14678,11 +14709,11 @@
       "completed_at": "2026-12-26T23:03:33.219Z"
     },
     "handoff": {
-      "at": "2026-12-26T22:15:43.204Z",
+      "at": "2026-12-26T23:10:39.019Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-FRIEND-REJOIN",
-      "next_step": "Bei #378 am Head 2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee die vier vollständigen Prüfungen auswerten, Bilder beider Renderer, Basis, Reviews und Merge-Tree prüfen. Wenn erfolgreich mit erwartetem Head integrieren. Danach #379 auf main nachziehen und den aktuellen Merge-Stand vor der Vollprüfung sicherstellen. Bitte den Werkstattvergleich, den Schwenk bzw. Übergang und die Startwelten weiterverwenden. Ziel-PC, Bildrate und längerer Spieltest bleiben offen.",
+      "next_step": "Prüfungen von #378 (Zeitlimit beim Ufertest, fehlgeschlagene Jobs erneut gestartet), #379 (korrigierter Jagdtest) und #380 (Grafik) auswerten. Auf aktueller Basis nacheinander integrieren.",
       "main": "b894a0752367d6db3443563cc68e9d90b5d6ff4e",
       "branch": "agent/m4-friend-rejoin-20261226",
       "head_sha": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
@@ -14702,8 +14733,8 @@
       "following_draft": {
         "pr": 379,
         "branch": "agent/m4-grounded-live-wildlife-20261226",
-        "head_sha": "c5f7045e78fca9073d3ef5b18e0a2075591110aa",
-        "tree_sha": "83f81f5c8b6aed98b3b09aad8c5db82dadbfca92",
+        "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
+        "tree_sha": "52dc410d4147359a240f394211d66083a97b324d",
         "base": "agent/m4-friend-rejoin-20261226",
         "packet": "M4-GROUND-LIVE",
         "status": "draft_after_378",
@@ -14726,9 +14757,16 @@
           "native_windows_test": false,
           "target_pc": false
         }
+      },
+      "daylight": {
+        "pr": 380,
+        "head_sha": "4329714386b46e707c8b754125cd5b11f733e68a",
+        "tree_sha": "fab79efa2b498d7feb589f4375ce4a5d1ac3f999",
+        "branch": "agent/m4-pixel-daylight-20261227",
+        "status": "waiting_ci"
       }
     }
   },
-  "updated_at": "2026-12-26T23:03:33.219Z",
+  "updated_at": "2026-12-26T23:10:39.019Z",
   "current_milestone": "M4 · Pixel auf Voxeloberflächen und klares Tageslicht"
 }
