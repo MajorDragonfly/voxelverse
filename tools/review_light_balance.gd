@@ -52,6 +52,9 @@ func _run() -> void:
 	for child in scene.get_children():
 		if child != air and child != camera: child.process_mode = Node.PROCESS_MODE_DISABLED
 	var noon := Vector3(0.35, 0.82, 0.44).normalized()
+	# A near reading of the starter's coat and the ground, at the same
+	# exposure and sun direction as the distant views.
+	await _capture("coat-noon", Vector3(9.35, 1.12, 5.55), Vector3(7, 0.76, 4), noon)
 	await _capture("slope-noon", Vector3(15, 10, 21), Vector3(8, 3, -12), noon)
 	await _capture("forest-noon", Vector3(-15, 4, 13), Vector3(-16, 3, -15), noon)
 	await _capture("horizon-noon", Vector3(0, 8, 20), Vector3(0, 20, -250), noon)
@@ -109,7 +112,7 @@ func _fixture() -> void:
 	for at: Vector3 in [Vector3(7, 0, 4), Vector3(-14, 0, -5)]:
 		var creature := Preview.new()
 		scene.add_child(creature)
-		creature.set_editor_state(Assembly.create_default(), -1, -1, false)
+		creature.set_editor_state(Assembly.create_starter() if at.x > 0 else Assembly.create_default(), -1, -1, false)
 		creature.position = at
 		if creature.has_meta("ground_y"): creature.position.y = -float(creature.get_meta("ground_y"))
 

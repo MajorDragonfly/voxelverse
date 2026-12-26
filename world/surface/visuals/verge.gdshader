@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert;
 
+#include "res://world/visuals/voxel/pixel_relief.gdshaderinc"
 uniform vec3 walker;
 uniform vec3 wake;
 uniform vec3 home;
@@ -16,6 +17,7 @@ uniform float growth[64];
 varying flat float coverage;
 uniform vec4 clearings[8];
 
+varying vec3 blade_position;
 varying vec3 pigment;
 varying float light;
 
@@ -25,6 +27,7 @@ vec3 palette(vec3 color) {
 }
 
 void vertex() {
+	blade_position = VERTEX;
 	vec3 root = MODEL_MATRIX[3].xyz;
 	float distance_to_view = distance(root, CAMERA_POSITION_WORLD);
 	// Full-height silhouettes. Thin the stand one clump at a time
@@ -121,13 +124,15 @@ void vertex() {
 }
 
 void fragment() {
+	float relief = insects ? 0.0 : voxel_pixel_relief(blade_position * 64.0);
 	if (coverage < 1.0) {
 		ivec2 pixel = ivec2(FRAGCOORD.xy) % 4;
 		const float bayer[16] = float[16](0.0,8.0,2.0,10.0,12.0,4.0,14.0,6.0,3.0,11.0,1.0,9.0,15.0,7.0,13.0,5.0);
 		if (coverage * 16.0 <= bayer[pixel.y * 4 + pixel.x] + 0.5) { discard; }
 	}
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
-	ALBEDO = pigment;
+	// Attach to the unbent blade. Suppress subpixel detail before discard.
+	ALBEDO = pigment * (1.0 + relief * (OUTPUT_IS_SRGB ? 0.055 : 0.11));
 	EMISSION = pigment * light;
 	ROUGHNESS = 0.94;
 	SPECULAR = 0.08;

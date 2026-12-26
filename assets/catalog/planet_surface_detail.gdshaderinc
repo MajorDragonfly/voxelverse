@@ -1,3 +1,4 @@
+#include "res://world/visuals/voxel/pixel_relief.gdshaderinc"
 // Shared by the near asset and the distant scenery handoff. The atlas keeps
 // the authored hue; only the darkest painted faces are brought closer to the
 // base tone so a face is not darkened twice by paint and real lighting.
@@ -109,5 +110,12 @@ vec3 planet_surface_color(vec2 atlas_uv, vec3 surface_position) {
 			* smoothstep(-0.3, 0.55, chip - seam);
 		color = mix(color, planet_slot(2.0, atlas_uv.y), moss * 0.44 * foliage_pigment_strength);
 	}
+	// Shared by moving foliage and the complementary scenery handoff.
+	// Keep the coarse species grain. The finer cells only read up close.
+	bool bark = slot >= 4.0 && slot <= 6.0;
+	bool stone = slot >= 12.0 && slot <= 14.0;
+	float contrast = bark ? 0.19 : (stone ? 0.22 : 0.145 * foliage_pigment_strength);
+	vec3 pitch = bark ? vec3(32.0, 16.0, 32.0) : vec3(32.0);
+	grain += voxel_pixel_relief(surface_position * pitch) * contrast * (OUTPUT_IS_SRGB ? 0.5 : 1.0);
 	return color * (1.0 + grain);
 }

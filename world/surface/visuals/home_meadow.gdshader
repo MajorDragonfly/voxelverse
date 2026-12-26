@@ -1,14 +1,17 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert;
 
+#include "res://world/visuals/voxel/pixel_relief.gdshaderinc"
 uniform vec3 walker = vec3(0.0, -10000.0, 0.0);
 uniform float wind_strength = 0.0;
 uniform float wind_speed = 0.0;
 uniform float motion_time = 0.0;
 uniform vec2 wind_direction = vec2(1.0, 0.0);
 
+varying vec3 blade_position;
 varying vec3 pigment;
 void vertex() {
+	blade_position = VERTEX;
 	// Authored roots stay fixed. All petals on one stalk use the same bend.
 	float phase = INSTANCE_CUSTOM.g * 6.2831853;
 	float wave = sin(phase + motion_time * wind_speed * 1.65);
@@ -29,9 +32,11 @@ void vertex() {
 }
 
 void fragment() {
+	float relief = voxel_pixel_relief(blade_position * 64.0);
 	// The two faces of a blade share one upward-facing canopy normal.
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
-	ALBEDO = pigment;
+	// Attach to the unbent blade. Suppress subpixel detail before discard.
+	ALBEDO = pigment * (1.0 + relief * (OUTPUT_IS_SRGB ? 0.055 : 0.11));
 	ROUGHNESS = 0.94;
 	SPECULAR = 0.08;
 }

@@ -38,7 +38,8 @@ static func apply(material: StandardMaterial3D, blueprint: Dictionary) -> void:
 	material.uv1_triplanar = true
 	material.uv1_triplanar_sharpness = 8.0
 	material.uv1_scale = Vector3.ONE * 3.0 * clampf(float(appearance.get("skin_scale", 1.0)), 0.4, 2.5)
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	# Sharp texels up close, averaged levels on receding limbs and bodies.
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 
 
 static func texture(kind: String, strength: float) -> ImageTexture:
@@ -66,7 +67,14 @@ static func texture(kind: String, strength: float) -> ImageTexture:
 					mark = 0.20 * grain + (0.24 if posmod(x * 3 + y * 5, 23) == 0 else 0.0)
 				"chitin":
 					mark = 0.50 if y % 16 < 2 or posmod(x + (y / 16) * 8, 16) < 1 else 0.05 * grain
-			image.set_pixel(x, y, Color.WHITE.darkened(mark * strength))
+			# Broken two-pixel seams rather than uniform dark threads.
+			# Keep the highlight on the upper edge and leave unmarked
+			# areas smooth. No pattern on eyes or the explicit smooth skin.
+			var chip := posmod((x >> 1) * 11 + (y >> 1) * 7 + (x >> 1) * (y >> 1) * 3, 17)
+			if chip < 5:
+				mark += 0.16 if y % 2 == 1 else -0.13
+			image.set_pixel(x, y, Color.WHITE.darkened(clampf(mark, 0.0, 1.0) * strength))
+	image.generate_mipmaps()
 	var result: ImageTexture = ImageTexture.create_from_image(image)
 	result.take_over_path(path)
 	return result
