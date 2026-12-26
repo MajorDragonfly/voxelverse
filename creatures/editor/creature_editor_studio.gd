@@ -1976,12 +1976,23 @@ func _frame_creature() -> void:
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * Blueprint.get_body_scale(blueprint)
 	shape.z *= SpineProfile.get_body_length_scale(blueprint)
 	var radius: float = maxf(shape.z * 0.65, maxf(shape.x, shape.y) * 1.5)
-	var available: float = maxf(0.25, (get_viewport().get_visible_rect().size.x - (_left_panel.size.x if _left_panel.visible else 0.0) - _right_inset()) / get_viewport().get_visible_rect().size.x)
+	var screen := get_viewport().get_visible_rect().size
+	var free_width := screen.x - (_left_panel.size.x if _left_panel.visible else 0.0) - _right_inset()
+	var available := maxf(0.25, free_width / screen.x)
 	var bounds := _geometry_bounds(_preview)
 	# Reserve space above the head for the profile handles and the hint.
 	# High necks otherwise start underneath the caption.
-	var vertical: float = maxf(0.15, (_left_panel.size.y - 36.0) / get_viewport().get_visible_rect().size.y)
-	var distance: float = maxf(radius / sqrt(available), bounds.size.y * 0.62 / vertical) / tan(deg_to_rad(_camera.fov * 0.5))
+	var vertical := maxf(0.15, (_left_panel.size.y - 36.0) / screen.y)
+	var tangent := tan(deg_to_rad(_camera.fov * 0.5))
+	var distance := maxf(radius / sqrt(available), bounds.size.y * 0.62 / vertical) / tangent
+	# Include the ends of an asymmetric tail, muzzle and wings as the
+	# turntable rotates. Reserve the panel gutters and a small inner margin.
+	# Compute this only on fit, so orbiting never changes the chosen zoom.
+	if bounds.has_volume():
+		var extent := bounds.position.abs().max(bounds.end.abs())
+		var reach := Vector2(extent.x, extent.z).length()
+		var half_angle := atan(tangent * maxf(160.0, free_width - 60.0) / screen.y)
+		distance = maxf(distance, reach / sin(half_angle))
 	_focus_y = bounds.get_center().y + 0.14 if bounds.has_volume() else 0.05
 	_camera.position = Vector3(0, _focus_y + 1.25, clampf(distance, 5.6, 24.0))
 	_camera.look_at(Vector3(0, _focus_y, 0))

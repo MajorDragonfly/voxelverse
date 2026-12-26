@@ -161,7 +161,22 @@ func _capture_orbit(editor: Node, output: String) -> void:
 				button.pressed = false
 				editor.handle_canvas_input(button)
 				await _shot(output, "stance_%s_%s_%d" % ["high" if dy > 0 else "low", language, width])
+				_check_side_clearance(editor)
 	editor._frame_creature()
+
+
+func _check_side_clearance(editor: Node) -> void:
+	var left: float = editor._left_panel.get_global_rect().end.x
+	var right: float = editor._right_panel.get_global_rect().position.x
+	var margin := right - left
+	for part: MeshInstance3D in editor._preview.find_children("*", "MeshInstance3D", true, false):
+		if not part.is_visible_in_tree() or part.mesh == null: continue
+		var bounds := part.mesh.get_aabb()
+		for corner in 8:
+			var screen: Vector2 = editor._camera.unproject_position(part.to_global(bounds.get_endpoint(corner)))
+			margin = minf(margin, minf(screen.x - left, right - screen.x))
+	if margin < 4.0: push_error("Workshop side panel clips the fitted model")
+	print("Workshop side clearance in pixels ", snappedf(margin, 0.1))
 
 
 # Use the actual angle slider and the test-course motion sampler. Keeping
