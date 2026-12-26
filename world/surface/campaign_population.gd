@@ -191,6 +191,11 @@ func _process(delta: float) -> void:
 		distant.prepare(self)
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
 
+func preparing_arrival() -> bool:
+	if not _roaming or not storage_error.is_empty(): return false
+	return (_arrival_settled == 0 and _arrival_steps < 96) or distant.pending()
+
+
 # Use otherwise idle loading frames to prepare the region and its appearance.
 # No actors, damage, scan hitboxes or habitat replacement before arrival.
 func _prepare_arrival() -> void:

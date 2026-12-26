@@ -151,7 +151,9 @@ func sync(host: Node, wanted: Dictionary, owned: Dictionary, arriving := false) 
 			if host.animals.has(record.id) or owned.has(record.id) or record.get("encounter", {}).get("dead", false): continue
 			var point: Vector3 = host.adapter.to_local(record.location)
 			var dist := point.distance_squared_to(eye)
-			if arriving and dist < 36.0: continue
+			# The old six-metre exclusion hid visible residents right in
+			# front of the player. Reserve just the arrival capsule.
+			if arriving and dist < 1.5 * 1.5: continue
 			# The loaded window is the range. On crowded legacy saves prioritise
 			# the camera before distance, including limbs near the screen edge.
 			var priority := dist if _inside(planes, point, 3.0) else dist + 1000000.0
@@ -168,13 +170,8 @@ func sync(host: Node, wanted: Dictionary, owned: Dictionary, arriving := false) 
 		if not keep.has(id): remove(id)
 
 
-func visible_pending(host: Node) -> bool:
-	var camera: Camera3D = host.get_viewport().get_camera_3d()
-	if camera == null: return false
-	if _assembly != null and camera.is_position_in_frustum(host.adapter.to_local(_source.location)): return true
-	for row: Dictionary in _waiting:
-		if camera.is_position_in_frustum(host.adapter.to_local(row.location)): return true
-	return false
+func pending() -> bool:
+	return _assembly != null or not _waiting.is_empty()
 
 
 func prepare(host: Node, loading := false) -> void:
@@ -182,7 +179,7 @@ func prepare(host: Node, loading := false) -> void:
 	_prepare_one(host, deadline)
 	# Behind the loading screen drain inexpensive cached parts together.
 	# Never wait for a worker or monopolise a live frame.
-	while loading and Time.get_ticks_usec() < deadline and (_assembly != null or not _waiting.is_empty()):
+	while loading and Time.get_ticks_usec() < deadline and pending():
 		if _skin.worker_busy() or views.size() >= MAX_VIEWS: break
 		_prepare_one(host, deadline)
 
