@@ -229,6 +229,7 @@ func _run() -> void:
 	nest.queue_free()
 	social._process(2.0)
 	await _corner_checks(outing)
+	await _overshoot_checks(outing)
 	floor_body.queue_free()
 	await _dispose_wildlife()
 	outing.advance(0.3,false)
@@ -302,6 +303,35 @@ func _corner_checks(outing: RefCounted) -> void:
 	behavior._process(0.31)
 	_expect(outing.active() and not outing.showing_find() and outing.signal_target == null, "Restored a vanished find")
 	print("WALK_CORNER ", {"regained_tick":regained, "travel_m":travel, "repeat_reports":signs.size()-reports})
+
+func _overshoot_checks(outing: RefCounted) -> void:
+	# Replay the separation from a wider turn. The animal has passed
+	# the opening by the time its next sight check detects the rock.
+	var origin: Vector3 = wildlife.position
+	var rock := _box(origin + Vector3(5,1.3,3), Vector3(6,3,0.65))
+	wildlife._anchor = origin
+	player.position = origin + Vector3.BACK * 7.2
+	await physics_frame
+	await physics_frame
+	for tick in 4: outing.advance(0.31, false)
+	wildlife.position = origin + Vector3(0.5,0,1.1)
+	player.position.x += 3.0
+	_expect(OutingSight.clear_sight(wildlife, player), "Missing approach before the wide turn")
+	outing.advance(0.31, false)
+	wildlife.position = origin + Vector3(2.9,0,2.1)
+	player.position.x += 4.0
+	outing.advance(0.31, false)
+	_expect(not OutingSight.clear_sight(wildlife, player) and outing.heading().x < -0.7,
+		"Friend did not retrace its own approach after passing the corner")
+	wildlife.set_physics_process(true)
+	for tick in 190:
+		await physics_frame
+		outing.advance(1.0 / 60.0, false)
+		if not outing.active() or outing._clear: break
+	wildlife.set_physics_process(false)
+	_expect(outing.active() and OutingSight.clear_sight(wildlife, player) and wildlife.is_on_floor(),
+		"Friend could not regain sight after backtracking")
+	rock.queue_free()
 
 func _guide_checks(outing: RefCounted, body: String, seed_value: int) -> void:
 	var bush: Node3D = load("res://world/resources/plants/berry_bush.tscn").instantiate()

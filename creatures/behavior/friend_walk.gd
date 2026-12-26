@@ -17,6 +17,8 @@ const RESUME_GAP := 3.2
 const GUIDE_TIME := 18.0
 const STALL_TIME := 3.0
 const LEASH := 15.0
+const SIGHT_SAMPLES := 4
+const TURN_REACHED := 0.65
 const TAG_GAP := 5.0
 const TAG_TOUCH := 2.45
 const TAG_SECONDS := 30.0
@@ -41,7 +43,9 @@ var _side := 1.0
 var _out_of_sight := 0.0
 var _moving := false
 var _clear := true
-var _last_seen := Vector3.ZERO
+var _leader_path: Array[Vector3] = []
+var _own_path: Array[Vector3] = []
+var _turn := Vector3.ZERO
 var _can_rejoin := false
 var pace := 1.0
 
@@ -81,7 +85,7 @@ func finish(message := "", home := false) -> void:
 	search_mode = "auto"
 	_skipped.clear()
 	_clear = true
-	_can_rejoin = false
+	_forget_turn()
 	_sniff_in = 0.65
 	_look_in = 0.0
 	_out_of_sight = 0.0
@@ -89,7 +93,48 @@ func finish(message := "", home := false) -> void:
 	_reported.clear()
 
 func shift_origin(shift: Vector3) -> void:
-	if _can_rejoin: _last_seen += shift
+	for i in _leader_path.size():
+		_leader_path[i] += shift
+		_own_path[i] += shift
+	if _can_rejoin: _turn += shift
+
+func _forget_turn() -> void:
+	_leader_path.clear()
+	_own_path.clear()
+	_can_rejoin = false
+
+func _observe_turn() -> void:
+	# A maximum of four paired samples, on the ordinary sight clock only.
+	# Drop all old waypoints as soon as the pair has reunited.
+	if _out_of_sight > 0.0: _forget_turn()
+	if _leader_path.size() == SIGHT_SAMPLES:
+		_leader_path.pop_front()
+		_own_path.pop_front()
+	_leader_path.append(leader.global_position)
+	_own_path.append(companion.global_position)
+
+func _choose_turn() -> void:
+	_can_rejoin = false
+	if _leader_path.is_empty(): return
+	# A sight ray can just graze a bend that the animal cannot squeeze
+	# past. Prefer the latest observed approach with space for its body.
+	for i in range(_leader_path.size() - 1, -1, -1):
+		var point := _leader_path[i]
+		var motion := (point - companion.global_position).slide(companion.up_direction)
+		if motion.length_squared() <= TURN_REACHED * TURN_REACHED:
+			_forget_turn()
+			return
+		if companion.outside_walk_range(point) or companion.test_move(companion.global_transform, motion): continue
+		if not Sight.clear_point(companion, point, leader): continue
+		_turn = point
+		_can_rejoin = true
+		return
+	# We may already have passed the corner. Retrace at most one second
+	# of our own steps and check again on the next sight tick.
+	var back := _own_path[0]
+	if companion.global_position.distance_squared_to(back) > 1.0 and not companion.outside_walk_range(back) and Sight.clear_point(companion, back, leader):
+		_turn = back
+		_can_rejoin = true
 
 func _clear_find() -> void:
 	signal_target = null
@@ -149,16 +194,14 @@ func advance(dt: float, playing: bool) -> void:
 		return
 	_look_in -= dt
 	var check_sight := _look_in <= 0.0
-	if playing or not tag_phase.is_empty(): _can_rejoin = false
+	var following := not playing and tag_phase.is_empty()
+	if not following and not _leader_path.is_empty(): _forget_turn()
 	if check_sight:
 		_look_in = 0.25
 		_clear = Sight.clear_sight(companion, leader)
-		if _clear:
-			_can_rejoin = not playing and tag_phase.is_empty()
-			_last_seen = leader.global_position
-		elif _can_rejoin:
-			# A newly placed obstacle can hide the old approach too.
-			_can_rejoin = not companion.outside_walk_range(_last_seen) and Sight.clear_point(companion, _last_seen, leader)
+		if following:
+			if _clear: _observe_turn()
+			else: _choose_turn()
 	_out_of_sight = 0.0 if _clear else _out_of_sight + dt
 	if _out_of_sight > 3.0:
 		finish("WALK_LOST", true)
@@ -186,7 +229,7 @@ func toggle_tag() -> void:
 		leader.show_gameplay_message(Text.text("WALK_NEAR"), 1.8)
 		return
 	_clear_find()
-	_can_rejoin = false
+	_forget_turn()
 	tag_left = TAG_SECONDS
 	tag_phase = "lead"
 	_gesture("bow")
@@ -338,11 +381,11 @@ func _guide(dt: float, distance: float, check_sight: bool) -> void:
 		if _stalled >= STALL_TIME: _clear_find()
 
 func _rejoin_heading() -> Vector3:
-	# Only the last observed position is known around a bend. Feed a
+	# Only previously observed points are known around a bend. Feed a
 	# direction to ordinary floor/step steering, never a new transform.
 	if not _can_rejoin: return Vector3.ZERO
-	var delta := (_last_seen - companion.global_position).slide(companion.up_direction)
-	if delta.length_squared() <= 0.65 * 0.65:
+	var delta := (_turn - companion.global_position).slide(companion.up_direction)
+	if delta.length_squared() <= TURN_REACHED * TURN_REACHED:
 		_can_rejoin = false
 		return Vector3.ZERO
 	pace = clampf(delta.length() / maxf(companion._move_speed, 0.5), 0.85, 1.65)
