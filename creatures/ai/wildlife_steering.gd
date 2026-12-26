@@ -9,7 +9,10 @@ static func ground(actor: CharacterBody3D, point: Vector3) -> Dictionary:
 static func clear_sight(actor: CharacterBody3D, target: Node3D, extra_exclude: CollisionObject3D = null) -> bool:
 	if not is_instance_valid(target) or not target.is_inside_tree():
 		return false
-	var ray := PhysicsRayQueryParameters3D.create(actor.global_position + Space.up(actor, actor.global_position) * 0.65, target.global_position + Space.up(actor, target.global_position) * 0.65, 1 | 2)
+	return clear_point(actor, target.global_position, target, extra_exclude)
+
+static func clear_point(actor: CharacterBody3D, point: Vector3, target: Node3D = null, extra_exclude: CollisionObject3D = null) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(actor.global_position + Space.up(actor, actor.global_position) * 0.65, point + Space.up(actor, point) * 0.65, 1 | 2)
 	var excluded: Array[RID] = [actor.get_rid()]
 	if target is CollisionObject3D:
 		excluded.append(target.get_rid())

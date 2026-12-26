@@ -588,6 +588,7 @@ func surface_origin_shifted(shift: Vector3) -> void:
 	super.surface_origin_shifted(shift)
 	herd.shift_origin(shift)
 	if crossing != null: crossing.shift(self, shift)
+	if walk != null: walk.shift_origin(shift)
 
 func _call_nest(attacker: Node3D) -> void:
 	if colony_id.is_empty() or _alarm_cooldown > 0.0 or not is_instance_valid(attacker): return
