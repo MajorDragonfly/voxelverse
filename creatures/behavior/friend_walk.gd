@@ -41,6 +41,8 @@ var _side := 1.0
 var _out_of_sight := 0.0
 var _moving := false
 var _clear := true
+var _last_seen := Vector3.ZERO
+var _can_rejoin := false
 var pace := 1.0
 
 func active() -> bool:
@@ -79,11 +81,15 @@ func finish(message := "", home := false) -> void:
 	search_mode = "auto"
 	_skipped.clear()
 	_clear = true
+	_can_rejoin = false
 	_sniff_in = 0.65
 	_look_in = 0.0
 	_out_of_sight = 0.0
 	pace = 1.0
 	_reported.clear()
+
+func shift_origin(shift: Vector3) -> void:
+	if _can_rejoin: _last_seen += shift
 
 func _clear_find() -> void:
 	signal_target = null
@@ -143,9 +149,16 @@ func advance(dt: float, playing: bool) -> void:
 		return
 	_look_in -= dt
 	var check_sight := _look_in <= 0.0
+	if playing or not tag_phase.is_empty(): _can_rejoin = false
 	if check_sight:
 		_look_in = 0.25
 		_clear = Sight.clear_sight(companion, leader)
+		if _clear:
+			_can_rejoin = not playing and tag_phase.is_empty()
+			_last_seen = leader.global_position
+		elif _can_rejoin:
+			# A newly placed obstacle can hide the old approach too.
+			_can_rejoin = not companion.outside_walk_range(_last_seen) and Sight.clear_point(companion, _last_seen, leader)
 	_out_of_sight = 0.0 if _clear else _out_of_sight + dt
 	if _out_of_sight > 3.0:
 		finish("WALK_LOST", true)
@@ -154,13 +167,13 @@ func advance(dt: float, playing: bool) -> void:
 		_advance_tag(distance, dt)
 		return
 	_sniff_in -= dt
-	if playing or not _clear or distance > 8.5 or search_mode == "heel":
+	if playing or distance > 8.5 or search_mode == "heel":
 		if not signal_group.is_empty(): _clear_find()
 		return
 	if not signal_group.is_empty():
 		_guide(dt, distance, check_sight)
 		return
-	if distance > 6.5 or _sniff_in > 0.0 or leader.inspection_mode_enabled: return
+	if not _clear or distance > 6.5 or _sniff_in > 0.0 or leader.inspection_mode_enabled: return
 	_sniff_in = 0.65
 	_sniff()
 
@@ -173,6 +186,7 @@ func toggle_tag() -> void:
 		leader.show_gameplay_message(Text.text("WALK_NEAR"), 1.8)
 		return
 	_clear_find()
+	_can_rejoin = false
 	tag_left = TAG_SECONDS
 	tag_phase = "lead"
 	_gesture("bow")
@@ -279,6 +293,9 @@ func showing_find() -> bool:
 
 func _guide(dt: float, distance: float, check_sight: bool) -> void:
 	guide_left -= dt
+	# Keep the original deadline. The first clear sight tick rechecks
+	# the same find before its sign can return, without a second event.
+	if not _clear and guide_left > 0.0 and is_instance_valid(signal_target): return
 	if not showing_find() or guide_left <= 0.0:
 		_clear_find()
 		return
@@ -320,10 +337,22 @@ func _guide(dt: float, distance: float, check_sight: bool) -> void:
 		_stalled += dt
 		if _stalled >= STALL_TIME: _clear_find()
 
+func _rejoin_heading() -> Vector3:
+	# Only the last observed position is known around a bend. Feed a
+	# direction to ordinary floor/step steering, never a new transform.
+	if not _can_rejoin: return Vector3.ZERO
+	var delta := (_last_seen - companion.global_position).slide(companion.up_direction)
+	if delta.length_squared() <= 0.65 * 0.65:
+		_can_rejoin = false
+		return Vector3.ZERO
+	pace = clampf(delta.length() / maxf(companion._move_speed, 0.5), 0.85, 1.65)
+	return delta.normalized()
+
 func heading() -> Vector3:
 	# A flank slot in the player's tangent frame. Recompute from the actors
 	# every tick so a spherical origin shift never leaves a stale waypoint.
-	if not is_instance_valid(leader) or not _clear: return Vector3.ZERO
+	if not is_instance_valid(leader): return Vector3.ZERO
+	if not _clear: return _rejoin_heading()
 	if not tag_phase.is_empty(): return _tag_heading()
 	if waiting: return Vector3.ZERO
 	var pointing := showing_find()

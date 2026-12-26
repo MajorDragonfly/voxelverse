@@ -227,6 +227,8 @@ func _run() -> void:
 	_expect(outing.invite(player,wildlife) == "WALK_HELLO", "Last invitation failed")
 	fruit.queue_free()
 	nest.queue_free()
+	social._process(2.0)
+	await _corner_checks(outing)
 	floor_body.queue_free()
 	await _dispose_wildlife()
 	outing.advance(0.3,false)
@@ -235,6 +237,71 @@ func _run() -> void:
 	await process_frame
 	if failures.is_empty(): print("CREATURE_WALK_OK ", {"travel": moved,"signs":signs})
 	await _finish()
+
+func _corner_checks(outing: RefCounted) -> void:
+	# A visible bend, then a right turn behind a rock. Hold the animal
+	# only while setting up the separation. It must regain sight on foot.
+	var origin: Vector3 = wildlife.position
+	wildlife._anchor = origin
+	var rock := _box(origin + Vector3(5,1.3,3), Vector3(6,3,0.6))
+	var fruit := Fruit.new()
+	root.add_child(fruit)
+	fruit.add_to_group(&"berry_bush")
+	fruit.position = origin + Vector3(-5,0,4)
+	player.position = origin + Vector3.BACK * 5.2
+	player.camera_pivot.rotation = Vector3.ZERO
+	await physics_frame
+	await physics_frame
+	behavior._process(0.7)
+	var reports := signs.size()
+	_expect(OutingSight.clear_sight(wildlife, player) and outing.signal_target == fruit, "No visible turn or find")
+	Input.action_press("move_right")
+	for tick in 90:
+		await physics_frame
+		if player.position.x - origin.x >= 5.0: break
+	Input.action_release("move_right")
+	await physics_frame
+	behavior._process(0.31)
+	_expect(not OutingSight.clear_sight(wildlife, player) and not behavior._signs.visible, "Rock did not hide the trail")
+	var heading: Vector3 = outing.heading()
+	_expect(heading.z > 0.96 and outing.looking_at() == null, "Tracked hidden player instead of last visible turn")
+	var shift := Vector3(32,0,-12)
+	wildlife.position += shift
+	wildlife.surface_origin_shifted(shift)
+	_expect(outing.heading().is_equal_approx(heading), "Surface rebase moved the remembered turn")
+	wildlife.position -= shift
+	wildlife.surface_origin_shifted(-shift)
+	paused = true
+	behavior._process(4.0)
+	paused = false
+	_expect(outing.active() and outing.heading().is_equal_approx(heading), "Pause spent the reunion window")
+	wildlife.set_physics_process(true)
+	var regained := -1
+	for tick in 210:
+		await physics_frame
+		behavior._process(1.0 / 60.0)
+		if not outing.active(): break
+		if outing.showing_find() and OutingSight.clear_sight(wildlife, player):
+			regained = tick
+			break
+	wildlife.set_physics_process(false)
+	var travel: float = wildlife.position.distance_to(origin)
+	_expect(regained >= 0 and travel > 1.0 and wildlife.is_on_floor(), "Friend did not round the rock on foot")
+	_expect(outing.signal_target == fruit and signs.size() == reports and behavior._signs.visible, "Resumed find lost or paid twice")
+	# A second obstacle now closes the observed approach itself.
+	var barrier := _box(wildlife.position.lerp(player.position, 0.5), Vector3(0.3,4,8))
+	await physics_frame
+	await physics_frame
+	behavior._process(0.31)
+	_expect(outing.active() and outing.heading().is_zero_approx(), "Followed a newly blocked approach")
+	fruit.queue_free()
+	barrier.queue_free()
+	rock.queue_free()
+	await physics_frame
+	await physics_frame
+	behavior._process(0.31)
+	_expect(outing.active() and not outing.showing_find() and outing.signal_target == null, "Restored a vanished find")
+	print("WALK_CORNER ", {"regained_tick":regained, "travel_m":travel, "repeat_reports":signs.size()-reports})
 
 func _guide_checks(outing: RefCounted, body: String, seed_value: int) -> void:
 	var bush: Node3D = load("res://world/resources/plants/berry_bush.tscn").instantiate()
