@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 898,
+  "revision": 899,
   "paused": false,
   "intake_since_utc": "2026-12-26T23:02:45.986Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "Wiedersehen #378 verifiziert auf main, #379 auf main umgestellt. #380 mit 5 Quelltests, 14 PCK-Proben, 9 Licht- und 15 Bodenpaaren je Renderer erfolgreich. Win64-Archiv erstellt.",
+      "checkpoint": "Wiedersehen #378 in main verifiziert. #379 als Entwurf mit Ziel main und laufender Prüfung des korrigierten Jagdtests. #380, Windows-Testpaket, echtes Bild am See und Vergleich mit sechs Bildpaaren bereitgestellt. Boden- und Lichtprüfungen in Forward+ und GL bestanden. Weitere offizielle Läufe offen.",
       "blocker": null,
-      "updated_at": "2026-12-26T23:19:22.581Z",
+      "updated_at": "2026-12-26T23:34:38.956Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2394,7 +2394,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Prüfmerge 64686e8b hat noch 2f85ff1c als Parent. Nach Prüfung des Jagdtests mit dem inhaltsgleichen main 03993f0 synchronisieren, Eltern prüfen und Vollprüfung auf main starten. Parallel laufende Grafik-, Desktop- und Quellprüfungen von #380 auswerten. Grafiklieferung erst nach #379 auf main integrieren.",
+      "next_step": "Lauf 52022616652 für #379 auswerten. Prüfmerge 64686e8b hat noch 2f85ff1c als Parent. Nach Prüfung des Jagdtests mit dem inhaltsgleichen main 03993f0 synchronisieren, Eltern prüfen und Vollprüfung auf main starten. Bestehende Läufe von #380 auf 4329714 weiterverwenden und prüfen. Erst nach #379 auf main umstellen, dann aktuellen Prüfmerge und alle vier Gates verifizieren. Bei geändertem Inhalt den Export erneuern.",
       "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -12279,7 +12279,7 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302894"
         }
       ],
-      "observed_at": "2026-12-26T22:15:43.204Z",
+      "observed_at": "2026-12-26T23:34:38.956Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -14418,7 +14418,7 @@
         "base_tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
         "branch": "agent/m4-grounded-live-wildlife-20261226",
         "status": "waiting_ci",
-        "updated_at": "2026-12-26T23:19:22.581Z",
+        "updated_at": "2026-12-26T23:34:38.956Z",
         "goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
         "acceptance": "Vertikal und horizontal ziehen, Gelenke bearbeiten und stehen. Entfernte Tiere mit Modell und Gang beim Kameraschwenk, Übergabe in die Nähe ohne Dopplung oder Positionssprung, Pause und Herkunft prüfen.",
         "head": "f0359675bb6717769a817655f471e6d4ba6ff928",
@@ -14518,7 +14518,7 @@
         "base_branch": "main",
         "integration_base": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
         "merge_test_sha": "64686e8b847b7babf67df0f315370b36396c3fc9",
-        "observed_at": "2026-12-26T22:15:43.204Z",
+        "observed_at": "2026-12-26T23:34:38.956Z",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/pull/379",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52015384307",
@@ -14630,7 +14630,7 @@
         "base_tree": "52dc410d4147359a240f394211d66083a97b324d",
         "branch": "agent/m4-pixel-daylight-20261227",
         "status": "waiting_ci",
-        "updated_at": "2026-12-26T23:19:22.581Z",
+        "updated_at": "2026-12-26T23:34:38.956Z",
         "goal": "Gewohntes Design beibehalten, Tiefe durch Pixel auf Voxeloberflächen ergänzen und Shader 01 „Klares Tageslicht“ umsetzen.",
         "acceptance": "Pixel am Objekt verankern, feine Strukturen in der Ferne beruhigen. Klarer Tag, farbige Fernstaffelung, plastische Schatten. Modelle, Wetter und Nacht erhalten. Im Spiel prüfen und Win64 bereitstellen.",
         "head": "4329714386b46e707c8b754125cd5b11f733e68a",
@@ -14680,7 +14680,26 @@
           ],
           "light_pairs_per_renderer": 9,
           "ground_pairs_per_renderer": 15,
-          "passed": true
+          "passed": true,
+          "campaign_gl": {
+            "run": 52022892194,
+            "artifact": 17942043365,
+            "passed": true,
+            "screen": "water/bank-de-1920.png",
+            "languages": [
+              "de",
+              "en"
+            ],
+            "sizes": [
+              "1280x720",
+              "1920x1080"
+            ],
+            "before_pr": 378,
+            "after_pr": 380
+          },
+          "studio": 52022892444,
+          "ground_all_far_png_identical": true,
+          "ground_all_near_png_changed": true
         },
         "delivery": {
           "windows": "Voxelverse-2026-12-27-Klares-Tageslicht-Win64.zip",
@@ -14690,7 +14709,12 @@
           "runtime": "Unveränderte separate Godot-4.6.3-EXE aus Lebendige Fernsicht, neuer Windows-Desktop-PCK",
           "native_windows_test": false,
           "target_pc": false,
-          "linux_headless_pck_tests": 14
+          "linux_headless_pck_tests": 14,
+          "comparison": "Voxelverse-Tageslichtvergleich.html",
+          "comparison_sha256": "502ee0319fd01c31d22a6b0e1a15495b96f524ac8223b8eff998135aa0ff1349",
+          "screen": "Voxelverse-Klares-Tageslicht.png",
+          "screen_sha256": "fbefc300e6d523242f894a035b7059be7243e232d1ab8682bcb9685d71552334",
+          "state": "Testpaket, Bild und interaktiver Vergleich mit sechs Bildpaaren geprüft und gesichert."
         },
         "sweep": [
           {
@@ -14739,27 +14763,34 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892318"
           },
           {
-            "name": "Environment render validation",
-            "id": 52022892194,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892194"
-          },
-          {
-            "name": "Godot validation",
-            "id": 52022892210,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892210"
-          },
-          {
             "name": "Desktop export validation",
             "id": 52022892172,
             "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892172"
+          },
+          {
+            "name": "Godot validation",
+            "id": 52022892210,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892210"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 52022892194,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892194"
           }
-        ]
+        ],
+        "observed_at": "2026-12-26T23:34:38.956Z",
+        "merge_test_sha": "648904e0c7279fa96cd32b7eecc91ce985e6494a",
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/380",
+        "base_branch": "agent/m4-grounded-live-wildlife-20261226",
+        "draft": false,
+        "checkpoint": "Einzelne helle und dunkle Pixelpaare an Voxeloberflächen und gemusterten Kreaturen. Bestehende Formen bleiben. Tageslicht hängt von Sonne, Atmosphäre, Wolken und Niederschlag ab. 5 lokale Tests, 14 PCK-Proben, Licht- und Materialvergleiche in beiden Renderern bestanden. Bei allen 10 Bodenpaaren aus der Nähe Unterschiede, bei allen 10 Fernpaaren bytegleiche Bilder. Keine Ziel-PC-Messung.",
+        "next_step": "Bestehende Läufe von #380 auf 4329714 weiterverwenden und prüfen. Erst nach #379 auf main umstellen, dann aktuellen Prüfmerge und alle vier Gates verifizieren. Bei geändertem Inhalt den Export erneuern."
       }
     }
   ],
@@ -14813,9 +14844,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "voxelverse-daylight-1798326200900",
-    "last_handoff_at": "2026-12-26T22:15:43.204Z",
-    "updated_at": "2026-12-26T23:19:22.581Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-26T23:34:38.956Z",
+    "updated_at": "2026-12-26T23:34:38.956Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -14827,11 +14858,11 @@
       "completed_at": "2026-12-26T23:03:33.219Z"
     },
     "handoff": {
-      "at": "2026-12-26T23:19:22.581Z",
+      "at": "2026-12-26T23:34:38.956Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-GROUND-LIVE",
-      "next_step": "Prüfmerge 64686e8b hat noch 2f85ff1c als Parent. Nach Prüfung des Jagdtests mit dem inhaltsgleichen main 03993f0 synchronisieren, Eltern prüfen und Vollprüfung auf main starten. Parallel laufende Grafik-, Desktop- und Quellprüfungen von #380 auswerten. Grafiklieferung erst nach #379 auf main integrieren.",
+      "next_step": "Lauf 52022616652 für #379 auswerten. Prüfmerge 64686e8b hat noch 2f85ff1c als Parent. Nach Prüfung des Jagdtests mit dem inhaltsgleichen main 03993f0 synchronisieren, Eltern prüfen und Vollprüfung auf main starten. Bestehende Läufe von #380 auf 4329714 weiterverwenden und prüfen. Erst nach #379 auf main umstellen, dann aktuellen Prüfmerge und alle vier Gates verifizieren. Bei geändertem Inhalt den Export erneuern.",
       "main": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "branch": "agent/m4-grounded-live-wildlife-20261226",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
@@ -14877,8 +14908,14 @@
           "runtime": "Unveränderte separate Godot-4.6.3-EXE aus Lebendige Fernsicht, neuer Windows-Desktop-PCK",
           "native_windows_test": false,
           "target_pc": false,
-          "linux_headless_pck_tests": 14
-        }
+          "linux_headless_pck_tests": 14,
+          "comparison": "Voxelverse-Tageslichtvergleich.html",
+          "comparison_sha256": "502ee0319fd01c31d22a6b0e1a15495b96f524ac8223b8eff998135aa0ff1349",
+          "screen": "Voxelverse-Klares-Tageslicht.png",
+          "screen_sha256": "fbefc300e6d523242f894a035b7059be7243e232d1ab8682bcb9685d71552334",
+          "state": "Testpaket, Bild und interaktiver Vergleich mit sechs Bildpaaren geprüft und gesichert."
+        },
+        "next_step": "Bestehende Läufe von #380 auf 4329714 weiterverwenden und prüfen. Erst nach #379 auf main umstellen, dann aktuellen Prüfmerge und alle vier Gates verifizieren. Bei geändertem Inhalt den Export erneuern."
       },
       "delivery": {
         "windows": "Voxelverse-2026-12-26-Lebendige-Fernsicht-Win64.zip",
@@ -14892,6 +14929,6 @@
       }
     }
   },
-  "updated_at": "2026-12-26T23:19:22.581Z",
+  "updated_at": "2026-12-26T23:34:38.956Z",
   "current_milestone": "M4 · Pixel auf Voxeloberflächen und klares Tageslicht"
 }
