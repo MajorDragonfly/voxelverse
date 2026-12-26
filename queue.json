@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 882,
+  "revision": 883,
   "paused": false,
   "intake_since_utc": "2026-12-26T15:09:43.633Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "head_sha": "69976cf85b4d7343866f03a93b736ef002ea916d",
       "pr": 373,
-      "checkpoint": "M4 #373 69976cf auf 3bd9508. Korrektur des gemeinsamen Zeitbudgets nach reproduzierten 600-s-Abbrüchen bei #373 und #374. #375 090816e Spürsinn aus Streifzug-Vorarbeit mit Suchwahl, Warten, echter Mahlzeit und Sichtschutz. 13 gezielte Tests, 16 HUD-Bilder und beide Ressourcenjobs grün. Kombinierte Windows-Spielprobe mit #374 und Spielcode von #373 erstellt. 8 Quell- und 10 Linux-Datenprüfungen grün. Vollabnahmen und native Prüfung offen. Keine Übernahme in main.",
+      "checkpoint": "M4 #373: Grafik in beiden Renderern, Windows-Export und Dashboard auf 69976cf grün. Unveränderte Stammesprüfung meldet beim Laden wiederholte fertige Arbeit; Originale gesichert. Ein gezielter Gegenlauf der fehlgeschlagenen Godot-Prüfgruppe wird versucht. Folge-PRs #374–#376: Forward+-Wasseraufnahme jeweils am alten 600-s-Rahmen abgebrochen, Originale gesichert.",
       "blocker": null,
-      "updated_at": "2026-12-25T21:37:09.753Z",
+      "updated_at": "2026-12-26T15:11:05.607Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2347,7 +2347,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Zuerst #373 auf 69976cf prüfen. Forward+ braucht Kugelkampagne, 36 Begegnungsbilder, alle 70 Chorframes, Flug sowie 96 Wasserframes und 16 Ansichten. Vier Gates, aktuelle Basis, Merge-Tree und Reviews am jeweils exakten Stand vor Übernahme prüfen. Nach Integration #374 auf main mit gemeinsamem Zeitrahmen bringen, Forward+-Wasser und übrige Gates lesen. Dann #375 aktualisieren und nach allen Gates integrieren. Gemeinsamen Lokalisierungskatalog aus #373 und #375 erhalten, keine doppelten Einträge. Gameplay der drei Stände im Spürsinn-Windows-Paket kombiniert, noch keine native Freigabe. Referenz-PC #167 bleibt getrennt. Danach #376 mit Knie- und Ellenbogensteuerung aktualisieren. Die Spielprobe Gelenke enthält die Spieländerungen aus #373 bis #376. Werkstatt und Sitz bestanden, vollständige Abnahme ausstehend.",
+      "next_step": "Exakten Bildnachweis #373 auf 69976cf sichten; gezielten Godot-Gegenlauf lesen. Übernahme nur mit vier grünen Gates, geprüftem Merge-Tree und erledigten Reviews. Anschließend #374–#376 in ihrer Abhängigkeit aktualisieren.",
       "stage_test_case": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -13571,7 +13571,14 @@
         "local_head": "b9235017686850e7db05ee28a9878c7c397574d1",
         "merge_test_sha": "53901064898b29ebeeb88119153f2f8ae7610be6",
         "ci_fix": "Forward+ teilt das Zeitbudget des vorhandenen 30-Minuten-Jobs. Nur tools/review_spherical_campaign.py, alle Prüfschritte bleiben. Syntax, Vertrag, Katalog, Struktur, Grenzwerte und Replay GL inklusive abgewiesener fehlender Aufnahme grün.",
-        "updated_at": "2026-12-25T20:54:32.354Z"
+        "updated_at": "2026-12-25T20:54:32.354Z",
+        "first_tribal_failure": {
+          "head": "69976cf85b4d7343866f03a93b736ef002ea916d",
+          "run": 51846331097,
+          "job": 160289302628,
+          "log": "history/USER-0007/m4-20261226/pr373-160289302628.log",
+          "finding": "Completed work repeated on load; noch keine Ursache oder Spielregression belegt."
+        }
       },
       "reachable_walk_preparation": {
         "branch": "agent/m4-walk-reachable-find-20261224",
@@ -13656,6 +13663,10 @@
             17872395447
           ],
           "result": "GL und Forward+ Wald, Küste, Ferngruppen 23757 gesichtet. Nur der Forward+-Wassertest nach 600 s abgebrochen, 72/96 Bewegungsbilder, 12/16 Ansichten, WATER_ARRIVAL 3 cargo=0."
+        },
+        "forward_water_failure": {
+          "finding": "forward_plus home_group_water_world_test.gd: alter Timeout 600 s",
+          "log": "history/USER-0007/m4-20261226/pr374-160278794535.log"
         }
       },
       "friend_trail": {
@@ -13766,6 +13777,10 @@
             }
           ],
           "result": "Beide Ressourcenprüfungen erfolgreich, alle 16 Szenen des Spiel-HUD manuell gesichtet. Strg+H, Zeichen, Beeren und Nester auf isolierter Fläche. DE/EN 1280x720 und 1920x1080 mit 100 bzw. 150 %. Oberer Hinweis kommt vom vorbereitenden Scan prior_den."
+        },
+        "forward_water_failure": {
+          "finding": "forward_plus home_group_water_world_test.gd: alter Timeout 600 s",
+          "log": "history/USER-0007/m4-20261226/pr375-160286443313.log"
         }
       },
       "limb_controls": {
@@ -13899,6 +13914,10 @@
           "sha256": "18eeb1aa07a6fe37e2392f29c9996d83ea9d9c15483772366c3380a340b26e19",
           "review": "Voxelverse-Gelenke.mp4",
           "native_windows": false
+        },
+        "forward_water_failure": {
+          "finding": "forward_plus home_group_water_world_test.gd: alter Timeout 600 s",
+          "log": "history/USER-0007/m4-20261226/pr376-160304323488.log"
         }
       }
     }
