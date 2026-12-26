@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 891,
+  "revision": 892,
   "paused": false,
   "intake_since_utc": "2026-12-26T21:35:41.766Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "in_progress",
       "branch": "agent/m4-friend-rejoin-20261226",
       "basis_sha": "b894a0752367d6db3443563cc68e9d90b5d6ff4e",
-      "head_sha": "2820364d6b006f399e07688f3344cde83cc87f68",
+      "head_sha": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
       "pr": 378,
-      "checkpoint": "#377 in main. #378 ist auf main ausgerichtet und zur Prüfung freigegeben. M4-GROUND-LIVE als Korrektur von USER-0007 begonnen. Editorstand 537c6ea gesichert.",
+      "checkpoint": "#377 in main. #378 hat nach veraltetem GitHub-Prüfmerge die integrierte Basis mit identischem Tree übernommen. Neue vollständige Abnahme läuft. #379 als eigenständige Korrektur mit Bodenkontakt, vollständigen Ferntieren und Tests gesichert.",
       "blocker": null,
-      "updated_at": "2026-12-26T21:43:54.132Z",
+      "updated_at": "2026-12-26T21:57:19.447Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -128,7 +128,12 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52012472228",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52012472515",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52012472249",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52012472230"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52012472230",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302886",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302894",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302892",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302883",
+        "https://github.com/MajorDragonfly/voxelverse/pull/379"
       ],
       "stages": [
         {
@@ -2371,7 +2376,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "M4-GROUND-LIVE auf 537c6ea fortsetzen. Vollständige Wildtiere, Gang, Schwenk und Übergabe prüfen. #378 als Voraussetzung nach erfolgreicher vollständiger CI am neuen Merge-Stand integrieren.",
+      "next_step": "Fachstand #379 prüfen, Sichtvergleich und Win64-Testversion bereitstellen. #378 nur mit bestätigter Vollprüfung integrieren, anschließend #379 auf aktuelle Basis nachziehen und vollständig prüfen.",
       "stage_test_case": "Seed 12345, Tier 11, rechts um die Felskante abbiegen. Alte Richtung ohne Sicht, normale Bodenprüfung, nach Kontakt denselben Fund ohne neue Belohnung anzeigen. Neue Barriere, Pause, Ursprung, Verschwinden, Distanz, Bedrohung und Laden prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -8267,7 +8272,7 @@
       "tree_sha": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
       "main_sha": "b894a0752367d6db3443563cc68e9d90b5d6ff4e",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/377",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/378",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -11576,7 +11581,7 @@
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
       "local_commit": "b9235017686850e7db05ee28a9878c7c397574d1",
-      "merge_test_sha": "a86fc4fd0f87086201645ec41f06ac0347cf9f92",
+      "merge_test_sha": "c80838c9c2d7e9a1416aeef46b8612b8a3748e06",
       "validation_command": "python3 tools/validate_godot.py --godot <Godot 4.6.3> --skip-main --skip-import --tests home_group_water_world_test home_group_localization_test living_companion_test settlement_collection_test tribal_age_growth_contract_test home_group_world_test",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
@@ -12375,7 +12380,7 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52004336640"
         }
       ],
-      "observed_at": "2026-12-26T20:56:52.056Z",
+      "observed_at": "2026-12-26T21:57:19.447Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -13154,7 +13159,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "M4-GROUND-LIVE auf 537c6ea fortsetzen. Vollständige Wildtiere, Gang, Schwenk und Übergabe prüfen. #378 als Voraussetzung nach erfolgreicher vollständiger CI am neuen Merge-Stand integrieren.",
+      "next": "Fachstand #379 prüfen, Sichtvergleich und Win64-Testversion bereitstellen. #378 nur mit bestätigter Vollprüfung integrieren, anschließend #379 auf aktuelle Basis nachziehen und vollständig prüfen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -14508,20 +14513,34 @@
         "base": "2820364d6b006f399e07688f3344cde83cc87f68",
         "base_tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
         "branch": "agent/m4-grounded-live-wildlife-20261226",
-        "status": "wildlife_in_progress",
-        "updated_at": "2026-12-26T21:43:54.132Z",
+        "status": "focused_tests",
+        "updated_at": "2026-12-26T21:57:19.447Z",
         "goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
         "acceptance": "Vertikal und horizontal ziehen, Gelenke bearbeiten und stehen. Entfernte Tiere mit Modell und Gang beim Kameraschwenk, Übergabe in die Nähe ohne Dopplung oder Positionssprung, Pause und Herkunft prüfen.",
-        "head": "537c6ea3c04163d35ad5b20ed3287d52a64e5916",
-        "tree": "2b0605c6f0dfd16293d20e34afa79c61faebc850",
-        "local": "4595e89a8ba98b367d35444520af396b246f7c35",
+        "head": "b511896e5243a54c25dabdef762df45a841509b2",
+        "tree": "87c5fd4b030bad0eb912063ea3254dd22e54ddce",
+        "local": "0569a971086625020888f3f9aee39ea78e40a3ce",
         "paths": [
           "creatures/editor/creature_editor.gd",
           "creatures/editor/creature_editor_joint_studio.gd",
           "creatures/editor/creature_editor_studio.gd",
           "creatures/editor/creature_workshop_preview.gd",
           "creatures/runtime/creature_limb_rig.gd",
-          "tests/creature_studio_test.gd"
+          "tests/creature_studio_test.gd",
+          "core/diagnostics/living_creatures_probe.gd",
+          "creatures/editor/creature_ear_geometry.gd",
+          "creatures/editor/creature_part_geometry.gd",
+          "creatures/editor/creature_surface_appendage.gd",
+          "creatures/runtime/creature_runtime_preview.gd",
+          "creatures/runtime/creature_sculpt_motion.gd",
+          "creatures/wildlife/procedural_wildlife_v7.gd",
+          "main/spherical_campaign.gd",
+          "tests/surface_population_budget_test.gd",
+          "tools/capture_creature_studio.gd",
+          "tools/review_creature_studio.py",
+          "world/surface/campaign_population.gd",
+          "world/surface/distant_wildlife.gd",
+          "world/surface/wildlife_skin_job.gd"
         ],
         "editor": {
           "head": "537c6ea3c04163d35ad5b20ed3287d52a64e5916",
@@ -14539,7 +14558,11 @@
           "base": "2820364d6b006f399e07688f3344cde83cc87f68"
         },
         "editor_checks": "creature_studio_test creature_joint_studio_test creature_parts_studio_test creature_animation_continuity_test creature_seat_fit_test editor_localization_test",
-        "checkpoint": "Sechs Editor- und Animationstests grün. Einzelprüfung 0,2038 m Abstand vorher und 0,0000 m nach Korrektur. Alte Fernansicht bei Seed 15838 nach 500 Frames mit 7 sichtbaren Platzhaltern für 21 Tiere im Sichtkegel. Jetzt vollständige Modelle und Bewegung mit Übergang in die Nahsimulation ergänzen."
+        "checkpoint": "Vollständiger Modellaufbau, Gang, Schwenk und Übergabe. Vorprüfung Seed 15838 bei Ankunft 26/26, Schwenks 22/22, 6/6, 6/6, 10/10 mit Fuß- und Körperbewegung. Drei Welt- und Budgetprüfungen erfolgreich. Fachstand zur Endprüfung stabil.",
+        "previous": "537c6ea3c04163d35ad5b20ed3287d52a64e5916",
+        "dependency_head": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
+        "pr": 379,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/379"
       }
     }
   ],
@@ -14642,6 +14665,6 @@
       }
     }
   },
-  "updated_at": "2026-12-26T21:43:54.132Z",
+  "updated_at": "2026-12-26T21:57:19.447Z",
   "current_milestone": "M4 · Kreaturenphase · Körper auf der Bühne ausrichten und bewegte Wildtiere in der Ferne darstellen."
 }
