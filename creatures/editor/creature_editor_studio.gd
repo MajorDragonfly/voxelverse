@@ -77,6 +77,7 @@ var _status_message: Dictionary = {}
 var _fit_frame_key: Array = []
 var _view_tools: HBoxContainer
 var _focus_y := 0.05
+var _framed_elevation := 10.0
 var _shortcuts: GridContainer
 var _catalogue: VBoxContainer
 var _catalogue_scroll: ScrollContainer
@@ -1630,8 +1631,9 @@ func handle_canvas_input(event: InputEvent) -> void:
 			event = event.duplicate()
 			event.relative = distance
 		if _orbiting:
-			_preview_pivot.rotation.y += event.relative.x * 0.008
-			_preview_pivot.rotation.x = clampf(_preview_pivot.rotation.x - event.relative.y * 0.005, -0.5, 0.5)
+			var yaw := wrapf(_preview_pivot.rotation.y + event.relative.x * 0.008, -PI, PI)
+			_preview_pivot.rotation = Vector3(0, yaw, 0)
+			_rotate_preview_x(rad_to_deg(event.relative.y * 0.005))
 			_canvas.queue_redraw()
 		elif _drag_spine >= 0:
 			_drag_body_point(event)
@@ -1954,6 +1956,7 @@ func _fingerprint() -> String:
 func _set_view(index: int) -> void:
 	_end_gesture()
 	_preview_pivot.rotation_degrees = Vector3(0, [180.0, 90.0, 132.0][index - 1], 0)
+	_rotate_preview_x(_framed_elevation + _camera.rotation_degrees.x)
 	_canvas.queue_redraw()
 
 
@@ -1982,6 +1985,7 @@ func _frame_creature() -> void:
 	_focus_y = bounds.get_center().y + 0.14 if bounds.has_volume() else 0.05
 	_camera.position = Vector3(0, _focus_y + 1.25, clampf(distance, 5.6, 24.0))
 	_camera.look_at(Vector3(0, _focus_y, 0))
+	_framed_elevation = -_camera.rotation_degrees.x
 	_center_workshop_camera()
 	if is_instance_valid(_canvas): _canvas.queue_redraw()
 

@@ -1246,16 +1246,15 @@ func _rotate_preview_y(rotation_degrees_delta: float) -> void:
 
 
 func _rotate_preview_x(rotation_degrees_delta: float) -> void:
-	if _preview_pivot == null:
-		return
-
-	_preview_pivot.rotation_degrees.x = clampf(
-		_preview_pivot.rotation_degrees.x + rotation_degrees_delta,
-		-35.0,
-		35.0
-	)
-
-	_refresh_stats_panel()
+	# The turntable only spins about its vertical axis. Orbit the camera
+	# around its current sight line at the centre of the stage, so zoom,
+	# tall designs and the test course keep their own focal point.
+	if not is_instance_valid(_camera) or _camera.basis.z.z <= 0.001: return
+	var radius := _camera.position.z / _camera.basis.z.z
+	var focus := _camera.position - _camera.basis.z * radius
+	var angle := clampf(-_camera.rotation.x + deg_to_rad(rotation_degrees_delta), deg_to_rad(3.0), deg_to_rad(56.0))
+	_camera.rotation = Vector3(-angle, 0, 0)
+	_camera.position = focus + _camera.basis.z * radius
 
 
 func _get_preview_y_rotation() -> float:

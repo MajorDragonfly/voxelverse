@@ -48,13 +48,8 @@ func joint_in_place(index: int) -> bool:
 	if motion_mode != "edit" or index < 0 or index >= blueprint.parts.size(): return false
 	var part: Dictionary = blueprint.parts[index]
 	var shape := Blueprint.get_part_shape(part)
-	var ground := INF
-	if part.category == "legs":
-		ground = get_node("BodyV4/SculptedSkin").mesh.get_aabb().position.y - 0.08
-		for node in get_children():
-			if node.get_meta("creature_part_index", -1) == index: continue
-			if node.get_meta("creature_part_category", "") == "legs" and node.has_meta("sculpt_limb_rig"):
-				ground = minf(ground, node.get_meta("sculpt_limb_rig").authored_sole_y)
+	# Keep every sole on the current stage until the exact rebuild on release.
+	var ground: float = get_meta("ground_y", INF) if part.category == "legs" else INF
 	var count := 0
 	for node in get_children():
 		if node.get_meta("creature_part_index", -1) != index: continue
@@ -62,7 +57,7 @@ func joint_in_place(index: int) -> bool:
 		var side: float = node.get_meta("creature_part_side")
 		var ankle := Blueprint.JointProfile.rest_vector(part.part_id, shape, side)
 		var pose := Blueprint.JointProfile.layout(ankle, part.part_id, part.joint, side)
-		LimbRig.preview_shape(node.get_meta("sculpt_limb_rig"), pose.knee, pose.ankle, ground if pose.custom_bend else INF)
+		LimbRig.preview_shape(node.get_meta("sculpt_limb_rig"), pose.knee, pose.ankle, ground)
 		count += 1
 	if count == 0: return false
 	transient = true
@@ -83,6 +78,13 @@ func transform_in_place(index: int) -> bool:
 		node.position = Vector3(absf(point.x) * side, point.y, point.z) if paired else point
 		node.rotation_degrees = angles * Vector3(1, side, side)
 		node.scale = Vector3.ONE * float(part.get("scale", 1.0))
+		if part.category == "legs" and node.has_meta("sculpt_limb_rig") and has_meta("ground_y"):
+			var rig: Dictionary = node.get_meta("sculpt_limb_rig")
+			var contact: Vector3 = node.transform * rig.rest_ankle
+			contact.y = get_meta("ground_y")
+			var yaw_change: float = node.rotation.y - rig.base_rotation.y
+			var facing := global_basis * Basis(Vector3.UP, yaw_change)
+			LimbRig.plant(rig, to_global(contact), global_basis.y, facing)
 		count += 1
 	# Switching between one and two sides requires a real scene rebuild.
 	if count != (2 if paired else 1): return false

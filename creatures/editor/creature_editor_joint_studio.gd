@@ -494,4 +494,6 @@ func _frame_creature() -> void:
 	if _studio_mode == "test" and _course_choice != "flat" and is_instance_valid(_course):
 		var length: float = _course.get("course_length")
 		_camera.position = Vector3(0, length * 0.52, length * 1.4)
-		_camera.look_at(Vector3(0, -0.3, 0))
+		_focus_y = -0.3
+		_camera.look_at(Vector3(0, _focus_y, 0))
+		_framed_elevation = -_camera.rotation_degrees.x
