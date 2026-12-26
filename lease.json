@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 112,
-  "owner": "voxelverse-ground-live-1798320963190",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-26T21:36:14.653Z",
-  "updated_at": "2026-12-26T22:11:00.036Z",
-  "expires_at": "2026-12-26T23:26:14.653Z",
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-26T22:15:43.204Z",
+  "expires_at": null,
   "renewed_at": null,
-  "base_tree_sha": "0136c462524ee4846180fad5e269476d78cf7eac"
+  "base_tree_sha": "16f9128c2ec8f56cce9976f1f00dde6636e772ce"
 }
