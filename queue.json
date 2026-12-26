@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 889,
+  "revision": 890,
   "paused": false,
-  "intake_since_utc": "2026-12-26T20:56:52.056Z",
+  "intake_since_utc": "2026-12-26T21:35:41.766Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "integration/m4-expedition-20261226",
       "basis_sha": "fcf91975352f3d955c70dab0cd89f0f035fe7210",
       "head_sha": "0b44c97effa6c5848befd7d99d5744b188231115",
       "pr": 377,
-      "checkpoint": "#373 mit vier erfolgreichen Pflichtprüfungen übernommen. #377 prüft Fernsicht, Spürsinn und Gelenke am aktuellen main. Werkstatt, Sitz und Dashboard grün. Getrenntes Folgepaket #378 als Entwurf mit 21 gezielten Tests, 11 Paketprüfungen und sechs kontrollierten Laufwegen gesichert.",
+      "checkpoint": "Korrektur aus #137 auf Wiedersehen entwickeln. Grüne Integrationsprüfung #377 verifizieren und #378 bei unverändertem Baum auf main prüfen.",
       "blocker": null,
-      "updated_at": "2026-12-26T20:57:07.442Z",
+      "updated_at": "2026-12-26T21:36:14.653Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2364,7 +2364,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Zuerst #377 am aktuellen Head auswerten. Pflichtprüfungen, Bilder beider Renderer, Abhängigkeiten, Reviews, main und exakten Merge-Tree kontrollieren. Bei Grün mit erwartetem Head übernehmen und Ergebnis sowie #374 bis #376 verifizieren. Danach #378 auf main ausrichten und erst nach vollständiger Prüfung als eigenen Schritt integrieren. Vorhandene Läufe weiterverwenden. Ziel-PC und Langzeitspiel getrennt offenhalten.",
+      "next_step": "Korrektur aus #137 auf Wiedersehen entwickeln. Grüne Integrationsprüfung #377 verifizieren und #378 bei unverändertem Baum auf main prüfen.",
       "stage_test_case": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14454,6 +14454,19 @@
           }
         ],
         "observed_at": "2026-12-26T20:56:52.056Z"
+      },
+      "ground_live": {
+        "packet": "M4-GROUND-LIVE",
+        "source_comment_id": 8103833409,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8103833409",
+        "base": "2820364d6b006f399e07688f3344cde83cc87f68",
+        "base_tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
+        "branch": "agent/m4-grounded-live-wildlife-20261226",
+        "status": "in_progress",
+        "updated_at": "2026-12-26T21:36:14.653Z",
+        "goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
+        "acceptance": "Vertikal und horizontal ziehen, Gelenke bearbeiten und stehen. Entfernte Tiere mit Modell und Gang beim Kameraschwenk, Übergabe in die Nähe ohne Dopplung oder Positionssprung, Pause und Herkunft prüfen."
       }
     }
   ],
@@ -14505,9 +14518,9 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "voxelverse-ground-live-1798320963190",
     "last_handoff_at": "2026-12-26T20:57:07.442Z",
     "updated_at": "2026-12-26T20:57:07.442Z",
     "last_projection_revision": 538,
@@ -14556,6 +14569,6 @@
       }
     }
   },
-  "updated_at": "2026-12-26T20:57:07.442Z",
+  "updated_at": "2026-12-26T21:36:14.653Z",
   "current_milestone": "M4 · Kreaturenphase · Vertrauen integriert, Fernsicht, Spürsinn und Gelenke in gemeinsamer Prüfung. Wiedersehen als geprüfte Spielprobe vorbereitet."
 }
