@@ -5,6 +5,7 @@ extends RefCounted
 const Cube = preload("res://world/space/cube_sphere.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Layout = preload("res://ui/hud_layout.gd")
+const Text = preload("res://core/localization/ui_text.gd")
 const FRAMES := 70
 var tree: SceneTree
 var controls: Node
@@ -30,6 +31,7 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 		locale._apply("de")
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	controls.set_process(false)
+	if capture: await _trust_views()
 	var ok := await _duet()
 	if is_instance_valid(target): target.queue_free()
 	await tree.process_frame
@@ -99,6 +101,89 @@ func _homecoming(home: Node, capture: bool) -> void:
 	Space.orient(player)
 	await tree.physics_frame
 	await tree.process_frame
+
+func _trust_views() -> void:
+	# Use an independent animal per setting so the language is already active
+	# when the real key generates the message. Do not earn an extra song.
+	var start_basis := player.global_basis
+	var start_rotation: Vector3 = player.camera_pivot.rotation
+	var call_left: float = controls._call_left
+	for size in [Vector2i(1280,720), Vector2i(1920,1080)]:
+		for language: String in ["de", "en"]:
+			await _window(size, 1.5 if size.x == 1920 else 1.0, language)
+			var sample := (0 if size.x == 1280 else 2) + (0 if language == "de" else 1)
+			var animal: CharacterBody3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
+			animal.configure(2771500 + sample, 67 + sample * 15, Vector2i.ZERO, "forager")
+			animal.position = Space.offset(player, player.global_position, Vector3(0,0,-2.5))
+			tree.current_scene.add_child(animal)
+			Space.orient(animal)
+			animal.set_physics_process(false)
+			var social := animal.get_node("SocialBehavior")
+			social.set_process(false)
+			player.global_basis = Cube.frame(player.up_direction, animal.global_position - player.global_position)
+			player.camera_pivot.rotation = Vector3(-0.21,0,0)
+			await tree.physics_frame
+			await tree.process_frame
+			review._expect(float(social.entry().get("health_ratio", 0.0)) == 1.0, "Trust review requires a healthy visitor")
+			var aimed: bool = controls.find_target() == animal
+			review._expect(aimed, "Trust review could not target the staged animal")
+			if aimed:
+				controls._call_left = 0.0
+				_key(KEY_C)
+				review._expect(social.attention_actor == player and social.entry().trust == 0.0,
+					"Call did not reach the animal or changed trust")
+				await _trust_photo("call", language, size, Text.text("AW_LISTEN"))
+				_key(KEY_F)
+				review._expect(social.entry().trust == 35.0, "Watch action did not build 35 percent trust")
+				await _trust_photo("trust-35", language, size, Text.format_text("ENCOUNTER_PROMPT_TRUST", {"amount": 35}))
+				_key(KEY_F)
+				review._expect(social.entry().trust == 35.0, "Repeated input skipped the response")
+				await _trust_photo("trust-wait", language, size, Text.text("ENCOUNTER_TRUST_WAIT"))
+				social._process(social.response_remaining + 0.01)
+				_key(KEY_F, true)
+				review._expect(social.entry().trust == 35.0 and social.response_remaining > 0.0, "Rushed play did not cause a refusal")
+				await _trust_photo("trust-refused", language, size, Text.text("ENCOUNTER_TRUST_REFUSED"))
+				social._process(social.response_remaining + 0.01)
+				# The paused fixture does not tick wildlife physics during captures.
+				animal._threat_timer = 0.0
+				animal._threat = null
+				_key(KEY_F)
+				review._expect(social.entry().trust == 70.0, "Calm retry did not build 70 percent trust")
+				await _trust_photo("trust-70", language, size, Text.format_text("ENCOUNTER_PROMPT_TRUST", {"amount": 70}))
+			animal.queue_free()
+			await tree.process_frame
+	controls._call_left = call_left
+	controls._called = null
+	controls._answer_left = 0.0
+	controls._signs.reset()
+	player.global_basis = start_basis
+	player.camera_pivot.rotation = start_rotation
+
+
+func _trust_photo(view: String, language: String, size: Vector2i, expected: String) -> void:
+	controls._refresh_hud()
+	# HUDPresentation owns the toast geometry and responds to the card's
+	# pending minimum-size and visibility changes. Measure the rendered frame
+	# that we actually save, rather than a pre-layout Control rectangle.
+	await _photo("%s-%s-%d" % [view, language, size.x], size)
+	var toast: Label = player._message_label
+	var card: Control = controls._hud
+	var area := Layout.physical_rect(toast)
+	var card_area := Layout.physical_rect(card)
+	var screen := Rect2(Vector2.ZERO, Vector2(size)).grow(1.0)
+	if view.begins_with("trust-"):
+		var amount := 70 if view == "trust-70" else 35
+		review._expect(card._view.get("trust") == amount
+			and str(card._view.get("action", "")).begins_with(Text.text("ENCOUNTER_PROMPT_WAIT")),
+			"Incorrect trust value or wait state: " + view + " " + language)
+	review._expect(toast.is_visible_in_tree() and card.is_visible_in_tree()
+		and not expected.is_empty() and expected in toast.text,
+		"Missing encounter feedback: " + view + " " + language + " " + toast.text)
+	review._expect(screen.encloses(area) and screen.encloses(card_area)
+		and not area.intersects(card_area),
+		"Encounter feedback is clipped or covers the encounter actions: %s %s %s toast=%s card=%s"
+		% [view, language, size, area, card_area])
+
 
 func _duet() -> bool:
 	target = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()

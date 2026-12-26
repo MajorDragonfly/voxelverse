@@ -21,12 +21,14 @@ func _run() -> void:
 	behavior = player.get_node("BehaviorController")
 	behavior.set_process(false)
 	await process_frame
-	if "--r32-restart" in OS.get_cmdline_user_args():
+	var args := OS.get_cmdline_user_args()
+	if "--r32-restart" in args:
+		var expected := 70.0 if "--trust-70" in args else 35.0
 		_expect(saves.load_now(), "Fresh process cannot load the encounter checkpoint")
 		var social: Node = await _spawn(91)
-		_expect(social.entry().trust == 35.0 and social.entry().relation == "wild", "Restart changed the partial relationship")
+		_expect(social.entry().trust == expected and social.entry().relation == "wild", "Restart changed the partial relationship")
 		_expect(social.response_remaining > 0.0, "Fresh process erased the animal response interval")
-		_expect(not social.befriend(player).ok and social.entry().trust == 35.0, "Fresh process allowed an immediate extra trust step")
+		_expect(not social.befriend(player).ok and social.entry().trust == expected, "Fresh process allowed an immediate extra trust step")
 	else:
 		await _response_restart()
 		if "--baseline" in OS.get_cmdline_user_args():
@@ -60,6 +62,13 @@ func _response_restart() -> void:
 	social = await _spawn(91)
 	_expect(wildlife.get_campaign_identity() == identity and social.response_remaining > 0.0, "Streamed respawn discarded response or changed identity")
 	_expect(not social.befriend(player).ok and social.entry().trust == 35.0, "Streamed respawn bypassed response")
+	social._process(social.response_remaining + 0.01)
+	_expect(social.befriend(player).ok and social.entry().trust == 70.0, "Could not continue to the second trust step")
+	_expect(saves.save_now(), "Cannot save during second animal response")
+	output.clear()
+	code = OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", "res://tests/r32_11_friendship_test.gd", "--", "--r32-restart", "--trust-70"], output, true)
+	_expect(code == 0 and "".join(output).contains('"passed":true'), "Separate process lost the second trust step: " + str(output))
+	observations["restart_70"] = {"child_exit": code, "trust": social.entry().trust}
 
 func _encounter_matrix() -> void:
 	var results: Array = []

@@ -7863,6 +7863,56 @@
       "en": "Greet"
     },
     {
+      "key": "ENCOUNTER_TRUST_PAUSED",
+      "de": "Die Welt ist gerade angehalten.",
+      "en": "The world is paused."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_REACH",
+      "de": "Komm näher und halte Sichtkontakt.",
+      "en": "Move closer and keep the animal in sight."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_UNAVAILABLE",
+      "de": "Begegnungsdaten konnten nicht geladen werden.",
+      "en": "Could not load this encounter."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_ALLY",
+      "de": "Diese Kreatur ist bereits mit dir befreundet.",
+      "en": "This creature is already your friend."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_THREAT",
+      "de": "Diese Kreatur fühlt sich bedroht und lässt sich nicht befreunden.",
+      "en": "This creature feels threatened. Give it space."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_CALM",
+      "de": "Warte, bis das Tier wieder ruhig ist.",
+      "en": "Wait until the animal calms down."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_WAIT",
+      "de": "Das Tier reagiert noch. Beobachte es einen Moment.",
+      "en": "The animal is still reacting. Watch it for a moment."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen. Befreunden kann erneut versucht werden.",
+      "en": "Could not save. Try befriending the animal again."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_REFUSED",
+      "de": "Das Tier weicht zurück. Warte, bis es wieder ruhig ist.",
+      "en": "The animal backs away. Wait until it calms down."
+    },
+    {
+      "key": "ENCOUNTER_TRUST_PROGRESS",
+      "de": "{action} · {trust}",
+      "en": "{action} · {trust}"
+    },
+    {
       "key": "EXPRESSION_GREET_HINT",
       "de": "{key} · Begrüßen (nah herangehen)",
       "en": "{key} · Greet (move closer)"

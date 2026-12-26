@@ -4716,6 +4716,36 @@ msgstr "Erst selbst etwas fressen"
 msgid "ENCOUNTER_PROMPT_GREET"
 msgstr "Begrüßen"
 
+msgid "ENCOUNTER_TRUST_PAUSED"
+msgstr "Die Welt ist gerade angehalten."
+
+msgid "ENCOUNTER_TRUST_REACH"
+msgstr "Komm näher und halte Sichtkontakt."
+
+msgid "ENCOUNTER_TRUST_UNAVAILABLE"
+msgstr "Begegnungsdaten konnten nicht geladen werden."
+
+msgid "ENCOUNTER_TRUST_ALLY"
+msgstr "Diese Kreatur ist bereits mit dir befreundet."
+
+msgid "ENCOUNTER_TRUST_THREAT"
+msgstr "Diese Kreatur fühlt sich bedroht und lässt sich nicht befreunden."
+
+msgid "ENCOUNTER_TRUST_CALM"
+msgstr "Warte, bis das Tier wieder ruhig ist."
+
+msgid "ENCOUNTER_TRUST_WAIT"
+msgstr "Das Tier reagiert noch. Beobachte es einen Moment."
+
+msgid "ENCOUNTER_TRUST_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen. Befreunden kann erneut versucht werden."
+
+msgid "ENCOUNTER_TRUST_REFUSED"
+msgstr "Das Tier weicht zurück. Warte, bis es wieder ruhig ist."
+
+msgid "ENCOUNTER_TRUST_PROGRESS"
+msgstr "{action} · {trust}"
+
 msgid "EXPRESSION_GREET_HINT"
 msgstr "{key} · Begrüßen (nah herangehen)"
 

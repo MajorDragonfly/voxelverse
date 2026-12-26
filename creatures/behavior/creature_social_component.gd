@@ -2,7 +2,7 @@ extends Node
 
 const FRIEND_RANGE: float = 6.0
 const SOCIAL_TRUST: Array[float] = [35.0, 70.0, 100.0]
-const SOCIAL_ACTIONS: Array[String] = ["Ruhig beobachten", "Behutsam annähern", "Auf das Tier antworten"]
+const SOCIAL_ACTIONS: Array[String] = ["ENCOUNTER_PROMPT_OBSERVE", "ENCOUNTER_PROMPT_APPROACH", "ENCOUNTER_PROMPT_ANSWER"]
 const HELP_COST: float = 12.0
 const HELP_HEALTH: float = 0.30
 const Space = preload("res://world/surface/gameplay_space.gd")
@@ -154,9 +154,9 @@ func social_status(data: Dictionary = {}) -> Dictionary:
 	while step < SOCIAL_TRUST.size() and float(data.get("trust", 0.0)) >= SOCIAL_TRUST[step]:
 		step += 1
 	var temperament: int = posmod(creature.individual_seed, 3)
-	var action: String = SOCIAL_ACTIONS[mini(step, 2)]
-	if step == 2 and temperament == 0: action = "Spielgeste erwidern"
-	return {"step": step, "action": action, "playful": step == 2 and temperament == 0,
+	var action_key: String = SOCIAL_ACTIONS[mini(step, 2)]
+	if step == 2 and temperament == 0: action_key = "ENCOUNTER_PROMPT_PLAY"
+	return {"step": step, "action": Text.text(action_key), "playful": step == 2 and temperament == 0,
 		"temperament": ["neugierig", "vorsichtig", "zurückhaltend"][temperament],
 		"ready": response_remaining <= 0.0,
 		"response_remaining": response_remaining}
@@ -167,19 +167,19 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false, answered_s
 	if creature.get("wild_rank") == "alpha" and not answered_song: return _failure(Text.text("AW_ALPHA_SONG"))
 	# One call is one deliberate action. Frame duration can never grow trust.
 	if get_node("/root/GameState").simulation_delta(1.0) <= 0.0:
-		return _failure("Die Welt ist gerade angehalten.")
+		return _failure(Text.text("ENCOUNTER_TRUST_PAUSED"))
 	if not can_reach(actor) or not is_finite(delta) or delta <= 0.0 or delta > 0.25:
-		return _failure("Komm näher und halte Sichtkontakt.")
+		return _failure(Text.text("ENCOUNTER_TRUST_REACH"))
 	var data: Dictionary = entry()
-	if data.is_empty(): return _failure("Begegnungsdaten konnten nicht geladen werden.")
+	if data.is_empty(): return _failure(Text.text("ENCOUNTER_TRUST_UNAVAILABLE"))
 	if data["relation"] == "ally":
-		return _failure("Diese Kreatur ist bereits mit dir befreundet.")
+		return _failure(Text.text("ENCOUNTER_TRUST_ALLY"))
 	if data["relation"] == "hostile" or data["player_harmed"] or creature._threat_timer > 0.0:
-		return _failure("Diese Kreatur fühlt sich bedroht und lässt sich nicht befreunden.")
+		return _failure(Text.text("ENCOUNTER_TRUST_THREAT"))
 	if creature.get_expression_context().get("intent", "rest") in ["flee", "alert", "chase"]:
-		return _failure("Warte, bis das Tier wieder ruhig ist.")
+		return _failure(Text.text("ENCOUNTER_TRUST_CALM"))
 	if response_remaining > 0.0:
-		return _failure("Das Tier reagiert noch. Beobachte es einen Moment.")
+		return _failure(Text.text("ENCOUNTER_TRUST_WAIT"))
 	var status: Dictionary = social_status(data)
 	var step: int = status.step
 	if (step == 0 and playful) or (step == 2 and playful != status.playful) or (step == 1 and playful and status.temperament != "neugierig"):
@@ -189,12 +189,12 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false, answered_s
 		data["social_response_until_ms"] = ceili((_campaign_seconds() + 2.0) * 1000.0)
 		var refused: Dictionary = get_node("/root/ProgressionService").store_creature_encounter(data)
 		if not refused.get("ok", false):
-			return _failure("Speichern fehlgeschlagen. Befreunden kann erneut versucht werden.")
+			return _failure(Text.text("ENCOUNTER_TRUST_SAVE_FAILED"))
 		response_remaining = 2.0
 		creature._threat = actor
 		creature._threat_timer = 2.0
 		attention_remaining = 0.0
-		return _failure("Das Tier weicht zurück. Warte, bis es wieder ruhig ist.")
+		return _failure(Text.text("ENCOUNTER_TRUST_REFUSED"))
 	var multiplier: float = actor.get_behavior_multiplier("befriend_efficiency")
 	data["trust"] = maxf(float(data["trust"]), SOCIAL_TRUST[step])
 	var completed: bool = float(data["trust"]) >= 100.0
@@ -211,7 +211,7 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false, answered_s
 	var result: Dictionary = get_node("/root/ProgressionService").store_creature_encounter(
 		data, completed, "befriended" if completed else "", context)
 	if not result["ok"]:
-		return _failure("Speichern fehlgeschlagen. Befreunden kann erneut versucht werden.")
+		return _failure(Text.text("ENCOUNTER_TRUST_SAVE_FAILED"))
 	attention_actor = actor as Node3D
 	presentation_relation = str(data["relation"])
 	attention_remaining = 2.5
@@ -227,7 +227,10 @@ func befriend(actor: Node, delta: float = 0.1, playful: bool = false, answered_s
 		response_remaining = response
 		creature.react_expression("greet")
 		creature.audio_event.emit(&"contact")
-		actor.show_gameplay_message("%s · Tier %s · Reaktion abwarten (%d/3)." % [status.action, status.temperament, step + 1])
+		actor.show_gameplay_message(Text.format_text("ENCOUNTER_TRUST_PROGRESS", {
+			"action": status.action,
+			"trust": Text.format_text("ENCOUNTER_PROMPT_TRUST", {"amount": roundi(float(data["trust"]))})
+		}))
 	return {"ok": true, "completed": completed, "trust": data["trust"], "step": step + 1}
 
 

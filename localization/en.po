@@ -4716,6 +4716,36 @@ msgstr "Eat something first"
 msgid "ENCOUNTER_PROMPT_GREET"
 msgstr "Greet"
 
+msgid "ENCOUNTER_TRUST_PAUSED"
+msgstr "The world is paused."
+
+msgid "ENCOUNTER_TRUST_REACH"
+msgstr "Move closer and keep the animal in sight."
+
+msgid "ENCOUNTER_TRUST_UNAVAILABLE"
+msgstr "Could not load this encounter."
+
+msgid "ENCOUNTER_TRUST_ALLY"
+msgstr "This creature is already your friend."
+
+msgid "ENCOUNTER_TRUST_THREAT"
+msgstr "This creature feels threatened. Give it space."
+
+msgid "ENCOUNTER_TRUST_CALM"
+msgstr "Wait until the animal calms down."
+
+msgid "ENCOUNTER_TRUST_WAIT"
+msgstr "The animal is still reacting. Watch it for a moment."
+
+msgid "ENCOUNTER_TRUST_SAVE_FAILED"
+msgstr "Could not save. Try befriending the animal again."
+
+msgid "ENCOUNTER_TRUST_REFUSED"
+msgstr "The animal backs away. Wait until it calms down."
+
+msgid "ENCOUNTER_TRUST_PROGRESS"
+msgstr "{action} · {trust}"
+
 msgid "EXPRESSION_GREET_HINT"
 msgstr "{key} · Greet (move closer)"
 
