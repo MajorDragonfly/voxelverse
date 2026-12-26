@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 895,
+  "revision": 896,
   "paused": false,
-  "intake_since_utc": "2026-12-26T22:15:11.174Z",
+  "intake_since_utc": "2026-12-26T23:02:45.986Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/m4-friend-rejoin-20261226",
       "basis_sha": "b894a0752367d6db3443563cc68e9d90b5d6ff4e",
       "head_sha": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
       "pr": 378,
-      "checkpoint": "#377 in main. #378 nach Basis-Synchronisierung mit gleichem Tree in Vollprüfung. #379 als Folgeschritt auf c5f7045e78fca9073d3ef5b18e0a2075591110aa gesichert. Win64-Testversion und Modellvergleich mit Werkstattansichten bereitgestellt. Finaler Tree 83f81f5c8b6aed98b3b09aad8c5db82dadbfca92. 21 gezielte Tests, 14 PCK-Prüfungen plus zwei Gebietswechsel erfolgreich. Ankunft 29/29, 16/16 und 17/17 bereits geladene Fernkörper im Sichtfeld. Schwenks bis 112,91 m mit Gang und Fußbewegung. Werkstatt 2/4/6 Beine, Bildvergleich 720p und 1080p DE/EN, mind. 35,9 px seitlicher Abstand. Nachgenerierte Katalogtiere können kurz nachladen. Bei 10 erzwungenen Übergaben einmal 35,8 cm Bodenkorrektur, sonst unter 3 cm. Native Windows- und Ziel-PC-Abnahme bleiben offen.",
+      "checkpoint": "M4-PIXEL-DAYLIGHT auf dem Spielstand von #379. Vor der Integration die beiden fehlgeschlagenen Godot-Läufe zu #378 und #379 klären.",
       "blocker": null,
-      "updated_at": "2026-12-26T22:15:43.204Z",
+      "updated_at": "2026-12-26T23:03:33.219Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2383,7 +2383,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Bei #378 am Head 2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee die vier vollständigen Prüfungen auswerten, Bilder beider Renderer, Basis, Reviews und Merge-Tree prüfen. Wenn erfolgreich mit erwartetem Head integrieren. Danach #379 auf main nachziehen und den aktuellen Merge-Stand vor der Vollprüfung sicherstellen. Bitte den Werkstattvergleich, den Schwenk bzw. Übergang und die Startwelten weiterverwenden. Ziel-PC, Bildrate und längerer Spieltest bleiben offen.",
+      "next_step": "M4-PIXEL-DAYLIGHT auf dem Spielstand von #379. Vor der Integration die beiden fehlgeschlagenen Godot-Läufe zu #378 und #379 klären.",
       "stage_test_case": "Seed 12345, Tier 11, rechts um die Felskante abbiegen. Alte Richtung ohne Sicht, normale Bodenprüfung, nach Kontakt denselben Fund ohne neue Belohnung anzeigen. Neue Barriere, Pause, Ursprung, Verschwinden, Distanz, Bedrohung und Laden prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14598,6 +14598,19 @@
           }
         ],
         "next_step": "Nach Integration von #378 für main vollständig prüfen. Der Entwurfsplan ist keine Vollabnahme. Auf dem Ziel-PC Kamera schwenken und Höhenkorrektur bei Annäherung beobachten."
+      },
+      "pixel_daylight": {
+        "packet": "M4-PIXEL-DAYLIGHT",
+        "source_comment_id": 8105704435,
+        "source_index": 0,
+        "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8105704435",
+        "base": "c5f7045e78fca9073d3ef5b18e0a2075591110aa",
+        "base_tree": "83f81f5c8b6aed98b3b09aad8c5db82dadbfca92",
+        "branch": "agent/m4-pixel-daylight-20261227",
+        "status": "in_progress",
+        "updated_at": "2026-12-26T23:03:33.219Z",
+        "goal": "Gewohntes Design beibehalten, Tiefe durch Pixel auf Voxeloberflächen ergänzen und Shader 01 „Klares Tageslicht“ umsetzen.",
+        "acceptance": "Pixel am Objekt verankern, feine Strukturen in der Ferne beruhigen. Klarer Tag, farbige Fernstaffelung, plastische Schatten. Modelle, Wetter und Nacht erhalten. Im Spiel prüfen und Win64 bereitstellen."
       }
     }
   ],
@@ -14649,20 +14662,20 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "voxelverse-daylight-1798326200900",
     "last_handoff_at": "2026-12-26T22:15:43.204Z",
-    "updated_at": "2026-12-26T22:15:43.204Z",
+    "updated_at": "2026-12-26T23:03:33.219Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-26T21:35:41.766Z",
+      "started": "2026-12-26T23:02:45.986Z",
       "received": 1,
-      "eligible": 0,
-      "applied": 0,
-      "completed_at": "2026-12-26T22:15:11.174Z"
+      "eligible": 1,
+      "applied": 1,
+      "completed_at": "2026-12-26T23:03:33.219Z"
     },
     "handoff": {
       "at": "2026-12-26T22:15:43.204Z",
@@ -14716,6 +14729,6 @@
       }
     }
   },
-  "updated_at": "2026-12-26T22:15:43.204Z",
-  "current_milestone": "M4 · Kreaturenphase · Körper auf der Bühne ausrichten und bewegte Wildtiere in der Ferne darstellen."
+  "updated_at": "2026-12-26T23:03:33.219Z",
+  "current_milestone": "M4 · Pixel auf Voxeloberflächen und klares Tageslicht"
 }
