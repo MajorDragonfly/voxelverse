@@ -75,6 +75,8 @@ func _families() -> void:
 func _check_eye(eye: Dictionary, opening: float) -> void:
 	var upper: AABB = _lid_bounds(eye.upper)
 	var lower: AABB = _lid_bounds(eye.lower)
+	check(eye.upper.get_meta("scan_envelope").encloses(upper), "Upper lid left its scan envelope")
+	check(eye.lower.get_meta("scan_envelope").encloses(lower), "Lower lid left its scan envelope")
 	var mesh: AABB = eye.upper.multimesh.mesh.get_aabb()
 	for index in range(eye.upper.multimesh.instance_count):
 		var top: AABB = _instance_pose(eye.upper.multimesh, index) * mesh

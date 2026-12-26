@@ -3687,8 +3687,26 @@ msgstr "Größe · R"
 msgid "EDITOR_TOOL_JOINT"
 msgstr "Gelenk · J"
 
+msgid "EDITOR_BEND_KNEE"
+msgstr "Knie · Beugung %d°"
+
+msgid "EDITOR_BEND_ELBOW"
+msgstr "Ellenbogen · Beugung %d°"
+
+msgid "EDITOR_BEND_FRONT"
+msgstr "Vorn"
+
+msgid "EDITOR_BEND_STRAIGHT"
+msgstr "Gerade"
+
+msgid "EDITOR_BEND_BACK"
+msgstr "Hinten"
+
+msgid "EDITOR_DRAG_SNAP"
+msgstr "Umschalt · Raster     Esc · Abbrechen"
+
 msgid "EDITOR_JOINT_HELP"
-msgstr "Gelenkpunkt ziehen · Umschalt: Raster"
+msgstr "Zieh den goldenen Ring am Körper. Halte Umschalt für das Raster."
 
 msgid "EDITOR_JOINT_UPPER"
 msgstr "Oberes Segment"
@@ -3712,7 +3730,7 @@ msgid "EDITOR_TOOL_SCALE_HINT"
 msgstr "Quadrat ziehen: Proportion ändern · Mitte: Gesamtgröße."
 
 msgid "EDITOR_TOOL_JOINT_HINT"
-msgstr "Goldenen Gelenkpunkt oder Achsen ziehen · Rechts: Segmentlängen."
+msgstr "Zieh am Ring oder stelle den Winkel ein. Im Test siehst du die Bewegung."
 
 msgid "EDITOR_EDIT_CANCELLED"
 msgstr "Bearbeitung abgebrochen."
@@ -10099,7 +10117,7 @@ msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_NAME"
 msgstr "Witterung"
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_SCENT_DESCRIPTION"
-msgstr "Beim Untersuchen weist eine rote Duftspur zum nächsten reifen Beerenbusch im Umkreis von 32 Metern."
+msgstr "Die rote Duftspur zeigt beim Untersuchen reife Beeren bis 32 m an. Auf Streifzügen führt dich dein Freund zu nahen Büschen."
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_NECTAR_NAME"
 msgstr "Saftbeeren"
@@ -10117,7 +10135,7 @@ msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_NAME"
 msgstr "Nestspur"
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_TRAIL_DESCRIPTION"
-msgstr "Beim Untersuchen führt dich eine goldene Spur zum nächsten unerforschten Nest in bis zu 64 Metern Entfernung."
+msgstr "Die goldene Spur zeigt beim Untersuchen unbekannte Nester bis 64 m an. Auf Streifzügen spürt dein Freund nahe Nester auf."
 
 msgid "SKILLS_NODE_CREATURE_EXPLORATION_FOCUS_NAME"
 msgstr "Feldkunde"
@@ -10165,10 +10183,25 @@ msgid "WALK_BYE"
 msgstr "Dein Freund verabschiedet sich."
 
 msgid "WALK_NEST"
-msgstr "Dein Freund zeigt dir ein neues Nest. Scanne es!"
+msgstr "Folge deinem Freund zum Nest und scanne es."
 
 msgid "WALK_BERRIES"
-msgstr "Dein Freund hat reife Beeren entdeckt."
+msgstr "Dein Freund hat reife Beeren entdeckt. Folge ihm!"
+
+msgid "WALK_SEARCH_KEYS"
+msgstr "Strg + H"
+
+msgid "WALK_AUTO"
+msgstr "Suche wechseln · Automatisch"
+
+msgid "WALK_FRUIT_ONLY"
+msgstr "Suche wechseln · Nur Beeren"
+
+msgid "WALK_NEST_ONLY"
+msgstr "Suche wechseln · Nur Nester"
+
+msgid "WALK_HEEL"
+msgstr "Suche aus · Bleib bei mir"
 
 msgid "WALK_INVITE"
 msgstr "Zusammen losziehen"

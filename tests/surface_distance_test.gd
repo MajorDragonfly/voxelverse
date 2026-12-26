@@ -5,6 +5,7 @@ const Factory = preload("res://world/surface/planet_surface_factory.gd")
 const Layout = preload("res://world/planet_lab/planet_tile_layout.gd")
 const Patch = preload("res://world/planet_lab/planet_patch_mesh.gd")
 const Job = preload("res://world/surface/surface_scenery_job.gd")
+const Scenery = preload("res://world/surface/surface_distant_scenery.gd")
 var failures: Array[String] = []
 var checks: int = 0
 
@@ -98,6 +99,7 @@ func _run() -> void:
 			maximum_error = maxf(maximum_error, nearest)
 	_expect(maximum_error < 0.002, "Approaching a distant tree changes its position or shape")
 	_expect(distant > 20, "No actual trees, bushes or rocks populate the 150–224 metre ring")
+	_check_camera_turn(job.result)
 	print("SURFACE_DISTANCE ", JSON.stringify({"checks": checks, "max_cells": max_cells, "instances": job.result.instances,
 		"distant_instances": distant, "batches": job.result.batches.size(), "worker_ms": job.elapsed_usec / 1000.0, "near_far_error_m": maximum_error,
 		"max_top_normal_error": max_top_normal_error}))
@@ -119,6 +121,61 @@ func _run() -> void:
 	for failure in failures: push_error(failure)
 	print("SURFACE_DISTANCE_PASSED ", failures.is_empty())
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_camera_turn(data: Dictionary) -> void:
+	var original := {}
+	var draws := []
+	var instance_count := 0
+	for batch: Dictionary in data.batches:
+		var count: int = batch.transforms.size()
+		_expect(count > 0 and batch.custom.size() == count and batch.buffer.size() == count * 16,
+			"Spatial split detached an instance from its packed attributes")
+		instance_count += count
+		var mesh := Scenery.Assets.get_mesh(batch.asset_id, 2, batch.species.geometry_variant)
+		var local := mesh.get_aabb()
+		var bounds := Scenery.draw_bounds(local, batch.transforms)
+		var items: Array[AABB] = []
+		for pose: Transform3D in batch.transforms:
+			var item := pose * local
+			_expect(bounds.encloses(item), "Spatial batch clips a scaled or rotated mesh")
+			items.append(item)
+		draws.append({"bounds": bounds, "items": items})
+		var id: String = batch.species.species_id
+		if not original.has(id): original[id] = {"bounds": bounds, "count": 0}
+		original[id].bounds = original[id].bounds.merge(bounds)
+		original[id].count += count
+	_expect(instance_count == data.instances and draws.size() <= Job.MAX_DRAW_BATCHES
+		and draws.size() <= original.size() + Job.EXTRA_DRAW_BATCHES, "Instance or publication budget changed")
+	var focus: Dictionary = data.focus
+	var frame := Cube.frame(Cube.vector(Cube.direction(focus.face, focus.u, focus.v)))
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.fov = 66.0
+	camera.position = frame.y * 1.5
+	var before := 0
+	var after := 0
+	for i in 24:
+		camera.look_at(camera.position + frame * Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 24.0), frame.y)
+		var planes := camera.get_frustum()
+		for draw: Dictionary in original.values():
+			if _in_view(draw.bounds, planes): before += draw.count
+		for draw: Dictionary in draws:
+			if _in_view(draw.bounds, planes):
+				after += draw.items.size()
+			else:
+				for item: AABB in draw.items:
+					_expect(not _in_view(item, planes), "A camera turn rejected a potentially visible crown")
+	_expect(after < before and after > 0, "Spatial batching did not remove work on a full turn")
+	print("SCENERY_TURN ", JSON.stringify({"views": 24, "species": original.size(), "groups": draws.size(),
+		"instance_candidates_before": before, "instance_candidates_after": after}))
+	camera.free()
+
+
+func _in_view(bounds: AABB, planes: Array[Plane]) -> bool:
+	for plane: Plane in planes:
+		if plane.distance_to(bounds.get_center()) > plane.normal.abs().dot(bounds.size * 0.5): return false
+	return true
+
 
 func _check_stands(body: Dictionary, surface: RefCounted) -> void:
 	var zones: Array[Dictionary] = [{"point": Vector3.ZERO, "radius": 4.0}]

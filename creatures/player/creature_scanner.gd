@@ -12,8 +12,9 @@ var target_pixel := Vector2.ZERO
 var last_query_usec: int = 0
 var last_scan_rays: int = 0
 var last_obstruction_candidates: int = 0
+var last_reticle_obstructions: int = 0
 var _fully_occluded: Dictionary = {}
-var _visual_obstructions: Array[Node3D] = []
+var _visual_obstructions: Dictionary[Node3D, AABB] = {}
 var target: Node3D
 var known: bool = false
 var _player: Node
@@ -56,7 +57,7 @@ func get_scan_target() -> Node3D:
 	if is_instance_valid(_player) and is_instance_valid(_player._gameplay_camera):
 		silhouette.begin_query(_player._gameplay_camera)
 	var result: Node3D = _choose_target()
-	last_obstruction_candidates = _visual_obstructions.size()
+	last_reticle_obstructions = _visual_obstructions.size()
 	silhouette.end_query()
 	# No strong actor references survive a query or hold unloaded colonies alive.
 	_visual_obstructions.clear()
@@ -65,12 +66,12 @@ func get_scan_target() -> Node3D:
 
 func _choose_target() -> Node3D:
 	_visual_obstructions.clear()
+	last_obstruction_candidates = 0
 	if not is_instance_valid(_player) or not is_instance_valid(_player._gameplay_camera): return null
 	var circle: Dictionary = _player._scan_circle()
 	var previous: Node3D = target if is_instance_valid(target) else null
 	var candidates: Array[Dictionary] = []
-	var loaded: Array[Node3D] = []
-	var seen: Dictionary = {}
+	var loaded: Dictionary[Node3D, AABB] = {}
 	# Every camera-to-contact segment for an eligible actor stays inside a
 	# sphere that contains the camera and that actor's complete visual bounds.
 	# Derive that sphere before filtering foreign occluders: an animated limb
@@ -81,30 +82,31 @@ func _choose_target() -> Node3D:
 		for value: Node in get_tree().get_nodes_in_group(group_name):
 			var candidate := value as Node3D
 			if candidate == null or candidate.is_queued_for_deletion(): continue
-			var identity: int = candidate.get_instance_id()
-			if seen.has(identity): continue
-			seen[identity] = true
-			loaded.append(candidate)
+			if loaded.has(candidate): continue
+			var bounds := silhouette.world_bounds(candidate, true)
+			if bounds.size == Vector3.ZERO: continue
+			loaded[candidate] = bounds
 			var distance: float = _player.global_position.distance_to(candidate.global_position)
 			var nest: bool = candidate.is_in_group(&"wildlife_nest")
 			if not nest and (not candidate.has_method("get_inspection_data") or bool(candidate.get("is_dead"))): continue
 			if distance > _player.inspection_radius: continue
-			var bounds: AABB = silhouette.world_bounds(candidate)
-			if bounds.size != Vector3.ZERO:
-				for index in range(8):
-					obstruction_radius = maxf(obstruction_radius,
-						_player.global_position.distance_to(bounds.get_endpoint(index)))
+			# A separated box cannot touch the disc or any ray through it.
+			# Check the current pose before capsule projection and ranking.
+			if not silhouette.bounds_in_reticle(_player._gameplay_camera, bounds, circle): continue
+			var far_corner: Vector3 = (bounds.get_center() - _player.global_position).abs() + bounds.size * 0.5
+			obstruction_radius = maxf(obstruction_radius, far_corner.length())
 			# Proximity orders visibility work; it never establishes eligibility.
 			var rank: Dictionary = _player._scan_contact(candidate, circle)
 			var score: float = float(rank.score) if not rank.is_empty() else _player._gameplay_camera.unproject_position(candidate.global_position).distance_to(circle.center) / float(circle.radius)
 			candidates.append({"target": candidate, "rank": rank, "score": score + distance * 0.001, "nest": nest})
-	# Streamed landmarks remain loaded far beyond the scan. Their exact current
-	# visual bounds enter obstruction work only when they can intersect a real
-	# eligible contact segment. The default scan sphere still retains a giant or
-	# carcass that reaches into range even when no selectable actor is present.
+	# Keep the range and the reticle stages distinct. A giant or a carcass
+	# can still occlude the contact despite being ineligible for selection.
 	for obstruction: Node3D in loaded:
-		if silhouette.overlaps_sphere(obstruction, _player.global_position, obstruction_radius):
-			_visual_obstructions.append(obstruction)
+		var bounds := loaded[obstruction]
+		if not Silhouette.overlaps_sphere(bounds, _player.global_position, obstruction_radius): continue
+		last_obstruction_candidates += 1
+		if silhouette.bounds_in_reticle(_player._gameplay_camera, bounds, circle):
+			_visual_obstructions[obstruction] = bounds
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.score < b.score)
 	# The existing hysteresis retains the previous visible target whenever it
 	# is within 0.12 of the best visible score. Prove that case first using the
@@ -144,7 +146,6 @@ func _choose_target() -> Node3D:
 func _visible_contact(entry: Dictionary, circle: Dictionary) -> Dictionary:
 	var candidate: Node3D = entry.target
 	var camera: Camera3D = _player._gameplay_camera
-	if not silhouette.within_reticle(camera, candidate, circle): return {}
 	for offset: Vector2 in [Vector2.ZERO, Vector2(0.9, 0), Vector2(-0.9, 0), Vector2(0, 0.9), Vector2(0, -0.9)]:
 		var direct: Dictionary = silhouette.ray_contact(camera, candidate, circle.center + offset * float(circle.radius), circle)
 		if not direct.is_empty() and _mesh_visible(candidate, direct):
@@ -213,6 +214,7 @@ func _mesh_visible(candidate: Node3D, contact: Dictionary) -> bool:
 		# A physics miss therefore cannot prove that this pixel is unobstructed.
 		for obstruction: Node3D in _visual_obstructions:
 			if obstruction == candidate or checked.has(obstruction.get_instance_id()): continue
+			if _visual_obstructions[obstruction].intersects_segment(origin, contact.point) == null: continue
 			if silhouette.occludes(camera, obstruction, contact.pixel, contact.point): return false
 		return true
 	# A solid convex box that covers every corner of the actual visual bounds

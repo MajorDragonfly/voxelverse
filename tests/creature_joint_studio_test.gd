@@ -7,6 +7,7 @@ const Anatomy = preload("res://creatures/editor/creature_anatomy.gd")
 const Preview = preload("res://creatures/runtime/creature_runtime_preview.gd")
 const Gait = preload("res://creatures/runtime/creature_gait_profile.gd")
 const Course = preload("res://creatures/editor/creature_test_course.gd")
+const Animator = preload("res://creatures/runtime/adaptive_locomotion_animator.gd")
 var failures: Array[String] = []
 
 
@@ -16,12 +17,14 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_check_authoring()
+	_check_angles()
+	_check_elbows()
 	await _check_course_geometry()
 	await _check_direct_inputs()
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("Creature joint studio passed: native rotation/scale/joint handles, one gesture per undo, cancel/redo preservation, V7 joint roundtrip, 2/4/6-leg gait, physical ramps/steps, pause/restart and intact designs.")
+		print("Creature joint studio passed: direct rings, signed bends, elbow swing, native rotation/scale/joint handles, gesture undo, cancel/redo, V7 roundtrip, 2/4/6-leg gait, physical ramps/steps, pause/restart and intact designs.")
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
 
 
@@ -69,6 +72,12 @@ func _check_authoring() -> void:
 			var a: Vector3 = records[index]["knee"].global_position
 			var b: Vector3 = records[index + 1]["knee"].global_position
 			_expect((a * Vector3(-1, 1, 1)).distance_to(b) < 0.0002, "Authored knee pair lost reflection after rotated attachment.")
+			var rig: Dictionary = records[index]
+			var part: Dictionary = blueprint.parts[rig.root.get_meta("creature_part_index")]
+			var axis := JointProfile.rest_vector(part.part_id, Blueprint.get_part_shape(part))
+			var wanted := absf(JointProfile.bend_frame(axis, part.part_id, part.joint).angle)
+			var fitted := rad_to_deg(Vector3(rig.knee.position).angle_to(rig.socket.position))
+			_expect(absf(wanted - fitted) < 0.08, "Ground alignment flattened a customised %s knee: %.2f -> %.2f" % [part.part_id, wanted, fitted])
 		for mode: String in ["idle", "walk", "run"]:
 			preview.set_motion(mode)
 			preview.set_process(false)
@@ -109,6 +118,80 @@ func _check_authoring() -> void:
 	long_preview.free()
 
 
+func _check_angles() -> void:
+	for id: String in ["arms_grasping", "arms_climber", "arms_claws", "legs_walker", "legs_stubby", "legs_hoof", "legs_sprinter", "legs_spider"]:
+		var shape := Vector3(1.2, 0.9, 1.15)
+		var axis := JointProfile.rest_vector(id, shape)
+		var joint := {"upper": 1.55, "lower": 0.72, "offset": Vector3(0.06, 0.02, -0.02)}
+		var frame := JointProfile.bend_frame(axis, id, joint)
+		for angle: float in [frame.min, -50, 0, 50, frame.max]:
+			joint.offset = JointProfile.bend_offset(frame, angle)
+			var encoded := JointProfile.encode(joint)
+			var restored := JointProfile.bend_frame(axis, id, encoded)
+			_expect(absf(restored.angle - angle) < 0.01, "Bend %s %d did not survive roundtrip: %.3f" % [id, angle, restored.angle])
+			var right := JointProfile.layout(axis, id, encoded, 1.0)
+			var left := JointProfile.layout(JointProfile.rest_vector(id, shape, -1.0), id, encoded, -1.0)
+			_expect((right.knee * Vector3(-1, 1, 1)).is_equal_approx(left.knee), "Reflected bend lost symmetry: " + id)
+			var actual := rad_to_deg(Vector3(left.knee).angle_to(left.ankle - left.knee))
+			_expect(absf(actual - absf(angle)) < 0.01, "Signed bend changed with limb proportions: " + id)
+
+
+func _check_elbows() -> void:
+	var design := _design(1)
+	var index := Blueprint.add_part(design, "arms_grasping")
+	Anatomy.reset_all_anchors(design)
+	var part: Dictionary = design.parts[index]
+	part.rotation = Vector3(15, -12, 8)
+	part.end_rotation = Vector3(-21, 14, 11)
+	part.joint = {"upper": 1.4, "lower": 0.8, "offset": Vector3(0.09, -0.06, 0.015)}
+	var preview := _preview(design)
+	var before := JSON.stringify(design)
+	var animator := Animator.new()
+	for child in preview.get_children():
+		if child.get_meta("creature_part_index", -1) == index:
+			animator._part_roots.append(child)
+			animator._store_base_transform(child)
+	_expect(animator._part_roots.size() == 2, "Missing arm pair")
+	var walk_span := 0.0
+	for mode: String in ["walk", "run"]:
+		preview.set_motion(mode)
+		preview.set_process(false)
+		var settings := Gait.parameters(preview._motion._profile, mode == "run")
+		var low := INF
+		var high := -INF
+		for i in 24:
+			var phase := i * TAU / 24.0
+			preview._motion.sample(mode, phase / settings.cadence)
+			var swings: Array[float] = []
+			for arm in animator._part_roots:
+				var rig: Dictionary = arm.get_meta("sculpt_limb_rig")
+				var upper: Vector3 = rig.knee.position
+				var lower: Vector3 = rig.knee.basis * rig.socket.position
+				var flex := rad_to_deg(upper.angle_to(lower))
+				low = minf(low, flex)
+				high = maxf(high, flex)
+				swings.append(flex)
+				_expect(absf(lower.length() - rig.lower_length) < 0.0001 and absf(upper.length() - rig.upper_length) < 0.0001, "Elbow stretched a segment")
+				_expect(arm.to_local(rig.socket.global_position).distance_to(upper + lower) < 0.0002, "Hand detached from elbow")
+				rig.knee.set_meta("sampled", rig.knee.basis)
+			if i == 0 and swings.size() == 2: _expect(absf(swings[0] - swings[1]) > 12.0, "Elbows did not alternate")
+			if mode == "run":
+				animator._phase = phase
+				animator._movement_blend = 1.0
+				animator._animate_non_leg_parts()
+				for arm in animator._part_roots:
+					var hinge: Node3D = arm.get_meta("sculpt_limb_rig").knee
+					_expect(hinge.basis.is_equal_approx(hinge.get_meta("sampled")), "Player and preview elbow poses disagree")
+		if mode == "walk": walk_span = high - low
+		else: _expect(walk_span > 20.0 and high - low > walk_span + 10.0, "Running did not increase elbow excursion")
+	preview.set_motion("edit")
+	for arm in animator._part_roots:
+		_expect(arm.get_meta("sculpt_limb_rig").knee.basis.is_equal_approx(Basis.IDENTITY), "Elbow retained animated pose in edit mode")
+	_expect(JSON.stringify(design) == before, "Swing modified saved elbow settings")
+	animator.free()
+	preview.free()
+
+
 func _check_course_geometry() -> void:
 	var course := Course.new()
 	root.add_child(course)
@@ -132,6 +215,39 @@ func _check_direct_inputs() -> void:
 	editor.call("_select_part_by_index", 2)
 	var original_rotation: Vector3 = editor.get("blueprint")["parts"][2]["rotation"]
 	var history: RefCounted = editor.get("_history")
+	var gizmo: Control = editor.get("_gizmo")
+	var ring := Vector2.INF
+	for handle in gizmo.call("handles"):
+		if handle.axis == -1: ring = handle.center
+	_expect(ring.is_finite(), "Selected leg has no direct gold ring")
+	if ring.is_finite():
+		var before := JSON.stringify(editor.get("blueprint"))
+		await _click(ring)
+		for frame in 5: await process_frame
+		var slider: HSlider = editor.find_child("JointBend", true, false)
+		var scroll: ScrollContainer = editor.get("_inspector").get_parent()
+		_expect(slider.is_visible_in_tree() and scroll.get_global_rect().encloses(slider.get_global_rect()), "Clicking the ring did not reveal the bend slider")
+		_expect(JSON.stringify(editor.get("blueprint")) == before, "Opening the ring changed the design")
+		var undo_before: int = history.get("_undo_stack").size()
+		var slider_rect := slider.get_global_rect()
+		var start := slider_rect.get_center() - Vector2.RIGHT * slider_rect.size.x * 0.28
+		await _mouse_button(start, true)
+		for step in 4:
+			var motion := InputEventMouseMotion.new()
+			motion.relative = Vector2.RIGHT * 18
+			motion.position = start + motion.relative * (step + 1)
+			motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+			root.push_input(motion, true)
+			await process_frame
+		_expect(editor.get("_preview").transient, "Slider rebuilt the preview during a drag")
+		await _mouse_button(start + Vector2.RIGHT * 72, false)
+		_expect(not editor.get("_preview").transient and history.get("_undo_stack").size() == undo_before + 1, "Bend drag should commit exactly once")
+		editor.call("_undo_edit")
+		_expect(JSON.stringify(editor.get("blueprint")) == before, "Bend undo lost the original design")
+		for degrees in [-55, 0, 55]:
+			await _click(editor.find_child("Bend_%d" % degrees, true, false).get_global_rect().get_center())
+			_expect(absf(slider.value - degrees) < 0.1, "Native bend shortcut failed for %d" % degrees)
+		editor.call("_reset_joint")
 	var undo_count: int = history.get("_undo_stack").size()
 	await _drag(editor, "rotate", 1, false)
 	_expect(Blueprint._as_vector3(editor.get("blueprint")["parts"][2]["rotation"]).distance_to(original_rotation) > 5, "Native ring drag did not rotate the selected limb.")
@@ -205,8 +321,51 @@ func _check_direct_inputs() -> void:
 	_expect(before_test == JSON.stringify(editor.get("blueprint")), "Test-course posing modified the authored design.")
 	editor.call("_set_mode", "parts")
 	_expect(editor.get("_preview").position.is_equal_approx(Vector3.ZERO) and editor.get_node("SculptingPlinth").visible, "Leaving the course did not restore the authoring workbench.")
+	await _check_arm_tool(editor)
 	editor.free()
 	await process_frame
+
+
+func _check_arm_tool(editor: Node) -> void:
+	root.content_scale_size = Vector2i.ZERO
+	root.size = Vector2i(1280, 720)
+	var design := _design(1)
+	var index := Blueprint.add_part(design, "arms_grasping")
+	Anatomy.reset_all_anchors(design)
+	Assembly.normalize(design)
+	editor.AttachmentNormalizerV7.normalize(design)
+	editor.set("blueprint", design)
+	editor.call("_refresh_preview")
+	editor.call("_select_part_by_index", index)
+	editor.call("_choose_tool", "move")
+	editor.call("_set_view", 2)
+	if editor.get("_inspector_open"): editor.call("_toggle_workshop_pane")
+	for frame in 6: await process_frame
+	var key := InputEventKey.new()
+	key.keycode = KEY_J
+	key.pressed = true
+	root.push_input(key, true)
+	for frame in 6: await process_frame
+	var slider: HSlider = editor.get("_bend")
+	var scroll: ScrollContainer = editor.get("_inspector").get_parent()
+	_expect(slider.is_visible_in_tree() and scroll.get_global_rect().encloses(slider.get_global_rect()), "J did not reveal the elbow controls at 720p")
+	for language in ["en", "de"]:
+		root.get_node("LocaleManager")._apply(language)
+		for frame in 4: await process_frame
+		var title: Label = editor.get("_bend_title")
+		_expect(title.text.begins_with("Elbow" if language == "en" else "Ellenbogen"), "Elbow title did not change language")
+		var caption: Label = editor.get("_stage_caption")
+		_expect(caption.text.contains("J") and not caption.get_global_rect().intersects(editor.get("_right_panel").get_global_rect()), "Stage tip overlaps joint inspector")
+	var before := JSON.stringify(design)
+	await _drag(editor, "joint", -1, true)
+	_expect(JSON.stringify(editor.get("blueprint")) == before, "Cancelling changed the elbow")
+	await _drag(editor, "move", -1, false)
+	_expect(editor.get("_tool_mode") == "joint" and JSON.stringify(editor.get("blueprint")) != before, "Elbow shortcut did not move the joint")
+	editor.call("_undo_edit")
+	_expect(JSON.stringify(editor.get("blueprint")) == before, "Undo lost the initial elbow")
+	editor.call("_choose_tool", "joint")
+	editor.call("_set_mode", "test")
+	_expect(editor.get("_status_key") == "EDITOR_COURSE_HELP", "Joint instructions leaked into the motion course")
 
 
 func _ray(course: Node3D, local_point: Vector3) -> Dictionary:
