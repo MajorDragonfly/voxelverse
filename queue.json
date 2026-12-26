@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 884,
+  "revision": 885,
   "paused": false,
-  "intake_since_utc": "2026-12-26T15:09:43.633Z",
+  "intake_since_utc": "2026-12-26T20:25:44.611Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "3bd950839dd45ecfe7bf8fbe2cb8fa184ff7f3a7",
       "head_sha": "69976cf85b4d7343866f03a93b736ef002ea916d",
       "pr": 373,
-      "checkpoint": "M4 #373, 69976cf: Anlocken, Vertrauen bis 100 %, Kaltstarts bei 35/70 % und Nestchor direkt grün. Beide Sprach- und Auflösungsmatrizen in Compatibility und Forward+ gesichtet; Renderer, Desktop/Win64 und Dashboard grün. Godot-Lauf 51846331097 wartet nach einem Fehler beim Laden von Stammesarbeit auf gezielten Gegenlauf 160670424650. Originale im Archiv. Kein Merge. Folgepakete #374–#376 auf separatem Vorschauzweig in Reihenfolge zusammengeführt; gemeinsame Kataloge grün, keine Spielabnahme des Vorschauzweigs.",
+      "checkpoint": "M4 #373, Gegenlauf 160670424650 und alle vier Pflichtprüfungen erfolgreich. Vor Übernahme Prüfbaum und Review-Status bestätigen.",
       "blocker": null,
-      "updated_at": "2026-12-26T15:14:27.159Z",
+      "updated_at": "2026-12-26T20:26:53.160Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2349,7 +2349,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Gegenlauf 160670424650 am gleichen Head #373 übernehmen. Wenn das Fehlerbild erneut auftritt, exakte Stammesspeicherwerte direkt nach Load und vor live weiterlaufender Simulation auseinanderhalten; Originale sichern. Bei vier grünen Gates aktuellen main/Ref/Review-Threads vor erwartungsgebundenem Merge prüfen. Danach #374, #375 und #376 nacheinander auf tatsächliches main nachziehen; mit den Vorschau-Trees abgleichen und aktuelle komplette Gates/Sicht-/Win64-Nachweise verlangen. Physische Ziel-PC- und Spielspaßprüfung bleiben offen.",
+      "next_step": "Vertrauen übernehmen, danach die zusammengeführte Folge Fernsicht, Spürsinn und Gelenke mit den Vorschau-Bäumen abgleichen, Funktions- und Grafikprüfungen am aktuellen Stand.",
       "stage_test_case": "M4: Anlocken bei 12 m, 35/70/100 % Vertrauen, echter Neustart bei 35/70 %, Nestfähigkeit; beide Renderer und DE/EN bei 1280×720 und 1920×1080; gemeinsames Pflichtgate für die integrierte Kugelkampagne.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -13635,8 +13635,9 @@
           "run": 51846331097,
           "attempt": 2,
           "job": 160670424650,
-          "status": "in_progress",
-          "reason": "first failure only; inherited tribal test"
+          "status": "completed",
+          "reason": "first failure only; inherited tribal test",
+          "conclusion": "success"
         },
         "merge_test": {
           "sha": "53901064898b29ebeeb88119153f2f8ae7610be6",
@@ -14066,9 +14067,9 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "in_progress",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "voxelverse-20261226-2026-oor6p4ou",
     "last_handoff_at": "2026-12-23T14:17:38.357Z",
-    "updated_at": "2026-12-23T14:17:38.357Z",
+    "updated_at": "2026-12-26T20:26:53.160Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -14102,6 +14103,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T21:37:09.753Z",
+  "updated_at": "2026-12-26T20:26:53.160Z",
   "current_milestone": "Kreaturenphase · Quellpfad integriert · Begegnungen und erstes Lager"
 }
