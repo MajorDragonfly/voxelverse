@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 887,
+  "revision": 888,
   "paused": false,
   "intake_since_utc": "2026-12-26T20:25:44.611Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "fcf91975352f3d955c70dab0cd89f0f035fe7210",
       "head_sha": "0b44c97effa6c5848befd7d99d5744b188231115",
       "pr": 377,
-      "checkpoint": "Vertrauen in main. #377 prüft Fernsicht, Spürsinn und Gelenke, die drei direkten Tests lokal grün. Zusätzlich auf eigenem Zweig bei 103b4f6 Wiederanschluss für Streifzüge umgesetzt, abschließende Abnahme offen.",
+      "checkpoint": "Vertrauen integriert. #377 läuft, Werkstatt, Sitz und Dashboard grün. Getrenntes M4-Paket für Wiederanschluss an Felskurven als 2820364 gesichert. Gegenprobe mit sechs Läufen und Paketprüfung in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-26T20:37:08.523Z",
+      "updated_at": "2026-12-26T20:44:32.011Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -115,7 +115,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52004336590",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52004336640",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52004336577",
-        "https://github.com/MajorDragonfly/voxelverse/commit/103b4f62bd8dc954f5e656917a1f3122885af302"
+        "https://github.com/MajorDragonfly/voxelverse/commit/103b4f62bd8dc954f5e656917a1f3122885af302",
+        "https://github.com/MajorDragonfly/voxelverse/commit/2820364d6b006f399e07688f3344cde83cc87f68"
       ],
       "stages": [
         {
@@ -2358,7 +2359,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Gates und Bilder von #377 prüfen. Unabhängig die Fortsetzung M4-FRIEND-REJOIN auf 103b4f6 mit echten Tests und gepackten Spieldaten abnehmen, nach #377 zur Integration führen.",
+      "next_step": "Gemeinsame Integration #377 mit allen Prüfungen und Sichtbelegen übernehmen, sofern fertig und freigegeben. Folgepaket auf 2820364 prüfen und erst nach dieser Integration übernehmen.",
       "stage_test_case": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "stage_testcase": "Mit C aus realer Entfernung anlocken, auf 3 m herangehen, bei 35/70 % speichern und echt neu starten, drei Vertrauensschritte samt Warte-/Ablehnungszustand abschließen, Duett lernen und am Nest einsetzen; DE/EN 1280×720 und 1920×1080 in Compatibility und Forward+ prüfen.",
       "common_integration": {
@@ -14210,14 +14211,16 @@
         "started_at": "2026-12-26T20:29:38.057Z",
         "status": "waiting_ci",
         "order": "Originalköpfe #374–#376 auf tatsächlichem main nach #373 nacheinander als Eltern übernommen. Pro Schritt identischer Tree zur Vorabzusammenführung. Vorschauzweig nicht zur Übernahme vorgesehen.",
-        "catalog": "Alle 4092 Einträge mit ihren jeweiligen Quellen verglichen. Überlappungen nur in localization/."
+        "catalog": "Alle 4092 Einträge mit ihren jeweiligen Quellen verglichen. Überlappungen nur in localization/.",
+        "studio_check": "17934556971, geprüft auf a929cd0 / 9089768. 22 Ansichten, Knie und Ellenbogen in DE und EN bei 1280×720 und 1920×1080 gesichtet, 148 Bewegungsbilder stichprobenartig verglichen. Werkstatt und Sitz-CI grün.",
+        "updated_at": "2026-12-26T20:44:32.011Z"
       },
       "rejoin": {
-        "head": "103b4f62bd8dc954f5e656917a1f3122885af302",
-        "tree": "89554e96d43f01416fa620d27a541835e84adfb8",
+        "head": "2820364d6b006f399e07688f3344cde83cc87f68",
+        "tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
         "base": "0b44c97effa6c5848befd7d99d5744b188231115",
         "branch": "agent/m4-friend-rejoin-20261226",
-        "local_head": "4647fea55f8e4f94cdcbf6bbbb5c6c537a35c4fa",
+        "local_head": "0d645c18513840ef70197909e4c6c38acbd18fd8",
         "paths": [
           "creatures/ai/living_creature_brain.gd",
           "creatures/ai/wildlife_steering.gd",
@@ -14227,11 +14230,13 @@
         "packet": "M4-FRIEND-REJOIN",
         "milestone": "M4",
         "status": "focused_verification",
-        "goal": "Nach kurzem Sichtverlust beim Streifzug läuft der Freund zum zuletzt gesehenen Punkt und zeigt den weiterhin gültigen Fund wieder an.",
+        "goal": "Bei kurzem Sichtverlust den zuletzt sichtbaren begehbaren Abschnitt wiederfinden. An zu engen Ecken kurz den eigenen Weg zurückgehen. Nach dem Wiedersehen denselben noch gültigen Fund zeigen.",
         "test_case": "Seed 12345, Tier 11, rechts um die Felskante abbiegen. Alte Richtung ohne Sicht, normale Bodenprüfung, nach Kontakt denselben Fund ohne neue Belohnung anzeigen. Neue Barriere, Pause, Ursprung, Verschwinden, Distanz, Bedrohung und Laden prüfen.",
         "baseline": "Godot 4.6.3 Linux, #377: encounter_archive_test, living_creatures_world_test, creature_walk_test grün. Getrennte Kurvenprobe ohne Änderung 0 m horizontal, Ausflug endet. Erstversuch mit Änderung auf demselben Parcours 2,76 m nach 63 Ticks, Anschluss wieder da.",
-        "next_step": "Abschlussstand 103b4f6 gezielt prüfen und mit dem Windows-Paket testen. #377 stabil lassen und getrennt abnehmen.",
-        "updated_at": "2026-12-26T20:37:08.523Z"
+        "next_step": "Den endgültigen Stand 2820364 mit Godot 4.6.3, vollständigem Kurventest und real gepackten Daten nachprüfen. Gesonderte Übergabe nach #377.",
+        "updated_at": "2026-12-26T20:44:32.011Z",
+        "initial_head": "103b4f62bd8dc954f5e656917a1f3122885af302",
+        "first_check": "Sechs Läufe im Paket auf ebener Testfläche, Spieler und Begleiter gleichzeitig in Bewegung. Bei 4,8 / 6 / 7,2 m in beide Richtungen war nach 285 Ticks das Gespann bei 3/6 (Gelenke), 4/6 (103b4f6) und 6/6 (Vorabprobe mit Rückweg) aktiv. Kein Anspruch auf allgemeine Quote."
       }
     }
   ],
@@ -14287,7 +14292,7 @@
     "resume_on_new_request": true,
     "owner": "voxelverse-20261226-2026-oor6p4ou",
     "last_handoff_at": "2026-12-23T14:17:38.357Z",
-    "updated_at": "2026-12-26T20:37:08.523Z",
+    "updated_at": "2026-12-26T20:44:32.011Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -14321,6 +14326,6 @@
       ]
     }
   },
-  "updated_at": "2026-12-26T20:37:08.523Z",
+  "updated_at": "2026-12-26T20:44:32.011Z",
   "current_milestone": "M4 · Kreaturenphase · Vertrauen integriert, Fernsicht, Spürsinn und Gelenke in gemeinsamer Prüfung"
 }
