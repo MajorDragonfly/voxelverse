@@ -555,7 +555,24 @@ func _blocked_saved_animal() -> void:
 		var relocated: CharacterBody3D = population.animals[record.id]
 		relocated.set_physics_process(false)
 		_expect(relocated.global_position.distance_to(Vector3(-2, 1000.03, 0)) < 0.01, "A relocated record skipped its clear exact location")
+		var preview: Node3D = relocated._preview
+		population.distant.retire(population, record, relocated)
 		population._remove(population.animals, record.id)
+		await physics_frame
+		await process_frame
+		var walker: Node3D = population.distant.views.get(record.id)
+		_expect(walker != null, "Released actor lost its visible model")
+		if walker != null:
+			walker.global_position = Vector3(0, 1000.03, 0)
+			_expect(not population._spawn_animal(record) and walker.model == preview, "Blocked admission lost the live walker")
+			walker.global_position = Vector3(4, 1000.03, 4)
+			_expect(population._spawn_animal(record), "Clear walking position could not rejoin physics")
+			if population.animals.has(record.id):
+				var back: CharacterBody3D = population.animals[record.id]
+				back.set_physics_process(false)
+				_expect(not population.distant.views.has(record.id) and back._preview == preview and preview.is_processing(), "Admission duplicated or reset the animated body")
+				_expect(back.position.distance_to(Vector3(4, 1000.03, 4)) < 0.01 and back._anchor.is_equal_approx(Vector3(0, 1000, 0)), "Admission jumped to the saved location or moved home")
+				population._remove(population.animals, record.id)
 	record.location = [0.0, 1000.0, 0.0]
 	await physics_frame
 	await process_frame

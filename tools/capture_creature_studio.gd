@@ -45,6 +45,7 @@ func _capture() -> void:
 	metrics.close()
 	await _capture_parts(editor, output)
 	await _capture_joints(editor, output)
+	await _capture_orbit(editor, output)
 	await _capture_limb_motion(editor, output)
 	editor.free()
 	await process_frame
@@ -131,6 +132,36 @@ func _capture_joints(editor: Node, output: String) -> void:
 		var duration: float = editor.get("_course").call("duration", settings["speed"])
 		motion.call("sample", entry[1], duration * 0.5)
 		await _shot(output, "%s_%s" % entry)
+
+
+# Retain the same four-legged animal and orbit the actual camera. The two
+# heights reproduce the vertical gesture that used to pitch the turntable.
+func _capture_orbit(editor: Node, output: String) -> void:
+	editor._set_mode("body")
+	for width in [1920, 1280]:
+		root.size = Vector2i(width, width * 9 / 16)
+		root.content_scale_size = root.size
+		root.get_node("DisplaySettings").ui_scale = 1.25 if width == 1920 else 1.0
+		for language in ["en", "de"]:
+			root.get_node("LocaleManager")._apply(language)
+			for i in 4: await process_frame
+			editor._frame_creature()
+			editor._set_view(2)
+			for dy in [100, -190]:
+				var button := InputEventMouseButton.new()
+				button.button_index = MOUSE_BUTTON_RIGHT
+				button.pressed = true
+				button.position = Vector2(220, 180)
+				editor.handle_canvas_input(button)
+				var drag := InputEventMouseMotion.new()
+				drag.button_mask = MOUSE_BUTTON_MASK_RIGHT
+				drag.relative = Vector2(0, dy)
+				drag.position = button.position + drag.relative
+				editor.handle_canvas_input(drag)
+				button.pressed = false
+				editor.handle_canvas_input(button)
+				await _shot(output, "stance_%s_%s_%d" % ["high" if dy > 0 else "low", language, width])
+	editor._frame_creature()
 
 
 # Use the actual angle slider and the test-course motion sampler. Keeping

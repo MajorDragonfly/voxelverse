@@ -159,6 +159,12 @@ func _process(_delta: float) -> void:
 		if _arrival_deadline == 0: _arrival_deadline = now + 850
 		if now < _arrival_deadline and not _arrival_verge.near_cover_ready(): return
 		_arrival_verge = null
+	# Allow the initial view to finish, with a hard limit shared with the
+	# verge gate. Off-camera residents never delay control.
+	if _owns_loading_view and population._roaming:
+		var now := Time.get_ticks_msec()
+		if _arrival_deadline == 0: _arrival_deadline = now + 850
+		if now < _arrival_deadline + 1050 and population.distant.visible_pending(population): return
 	# Apply after the restored transform and the loading gate. Do not hand out
 	# a repeatable immunity window when reloading in the middle of a hunt.
 	var current: Dictionary = get_node("/root/GameState").get_current_body_record()

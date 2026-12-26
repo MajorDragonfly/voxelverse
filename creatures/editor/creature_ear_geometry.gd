@@ -50,9 +50,26 @@ static func legacy_voxels(id: String, revision: int = 1) -> Array:
 
 static func meshes(id: String, skin: Color, accent: Color, shape: Vector3 = Vector3.ONE, side: float = 1, revision: int = 1) -> Array[ArrayMesh]:
 	if Catalog.get_profile(id, revision).is_empty() or not shape.is_finite() or shape.x < 0.4 or shape.y < 0.4 or shape.z < 0.4 or shape.x > 2.5 or shape.y > 2.5 or shape.z > 2.5: return []
-	var key: String = "%s:%s:%s:%s:%s" % [id, skin, accent, var_to_str(shape), side < 0]
+	var key := cache_key(id, skin, accent, shape, side)
 	if _cache.has(key): return _cache[key]
-	var surfaces: Array[ArrayMesh] = Raster.build(RECIPES[id], skin, accent, shape, side)
+	return publish(key, Raster.surface_data(RECIPES[id], skin, accent, shape, side))
+
+
+static func cache_key(id: String, skin: Color, accent: Color, shape: Vector3, side: float) -> String:
+	return "%s:%s:%s:%s:%s" % [id, skin, accent, var_to_str(shape), side < 0]
+
+
+static func capture(requests: Dictionary, id: String, skin: Color, accent: Color, shape: Vector3) -> void:
+	if not RECIPES.has(id): return
+	for side: float in [1.0, -1.0]:
+		var key := cache_key(id, skin, accent, shape, side)
+		if _cache.has(key): continue
+		requests[key] = {"recipe":RECIPES[id], "skin":skin, "accent":accent, "shape":shape, "side":side}
+
+
+static func publish(key: String, data: Array[Dictionary]) -> Array[ArrayMesh]:
+	if _cache.has(key): return _cache[key]
+	var surfaces := Raster.materialize(data)
 	if _cache.size() >= CACHE_LIMIT: _cache.erase(_cache.keys()[0])
 	_cache[key] = surfaces
 	return surfaces

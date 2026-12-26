@@ -117,6 +117,34 @@ static func collision_geometry(species: Dictionary = {}) -> Dictionary:
 	return {"radius": maxf(0.34, size * 0.72), "height": height, "center": height * 0.5}
 
 
+static func individual_size(species: int, individual: int, catalog: Dictionary, rank: String, low := 0.42, high := 0.72) -> float:
+	if not rank.is_empty(): return RANKS[rank].size_factor
+	if not catalog.is_empty(): return float(catalog.visual_scale)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = individual + species * 31
+	return rng.randf_range(low, high)
+
+
+# Both sides of the simulation boundary use one frozen design and the same
+# full runtime mesh, coat, sockets, articulated limbs and sole clearance.
+static func build_visual(parent: Node3D, design: Dictionary, rank: String, size: float, floor_offset: float, prepared: Node3D = null) -> Node3D:
+	var visual := Node3D.new()
+	visual.name = "SpeciesVisual"
+	parent.add_child(visual)
+	var model: Node3D = prepared if prepared != null else RuntimePreview.new()
+	model.name = "ModularWildlifeCreature"
+	model.scale = Vector3.ONE * size
+	model.position = Vector3(0, 0.72 * size, 0)
+	model.blueprint = design
+	model.juvenile = rank == "young"
+	model.build_part_pickers = false
+	visual.add_child(model)
+	if model.has_meta("ground_y"):
+		model.position.y = floor_offset - float(model.get_meta("ground_y")) * size + 0.015
+	model.set_motion("idle")
+	return visual
+
+
 func _build_species() -> void:
 	if not frozen_blueprint.is_empty():
 		blueprint = frozen_blueprint.duplicate(true)
@@ -126,39 +154,20 @@ func _build_species() -> void:
 		blueprint = preload("res://world/fauna/domestication/domestication_contract.gd").decode(catalog_species["blueprint"])
 	ecological_role = SpeciesFactory.get_role(blueprint)
 	add_to_group(StringName("wildlife_%s" % ecological_role))
-	_visual_root = Node3D.new()
-	_visual_root.name = "SpeciesVisual"
-	add_child(_visual_root)
-	_preview = RuntimePreview.new()
-	_preview.name = "ModularWildlifeCreature"
-	var size_random := RandomNumberGenerator.new()
-	size_random.seed = individual_seed + species_seed * 31
-	var individual_scale: float = size_random.randf_range(
-		visual_scale_min,
-		visual_scale_max
-	)
-	if not catalog_species.is_empty():
-		individual_scale = float(catalog_species["visual_scale"])
 	if not wild_rank.is_empty():
-		individual_scale = RANKS[wild_rank].size_factor
 		predator_attack_damage *= RANKS[wild_rank].power
-	_preview.scale = Vector3.ONE * individual_scale
-	_preview.position = Vector3(0.0, 0.72 * individual_scale, 0.0)
-	# The preview's _ready() already rebuilds its blueprint. Supply the frozen
-	# species before entering the tree so it does not first construct and then
-	# discard a full default body in the same spawn frame.
-	_preview.blueprint = blueprint
-	_preview.juvenile = wild_rank == "young"
-	# The animal has its own gameplay capsule. Only editors pick individual parts.
-	_preview.build_part_pickers = false
-	_visual_root.add_child(_preview)
-	if _preview.has_meta("ground_y"):
-		var collision_floor: float = 0.0
+	if _visual_root == null:
+		var size := individual_size(species_seed, individual_seed, catalog_species, wild_rank, visual_scale_min, visual_scale_max)
+		var collision_floor := 0.0
 		var collider := get_node_or_null("CollisionShape3D") as CollisionShape3D
 		if collider != null and collider.shape is CapsuleShape3D:
 			collision_floor = collider.position.y - collider.shape.height * 0.5
-		_preview.position.y = collision_floor - float(_preview.get_meta("ground_y")) * individual_scale + 0.015
-	_preview.call("set_motion", "idle")
+		_visual_root = build_visual(self, blueprint, wild_rank, size, collision_floor)
+	else:
+		# Keep the already visible limbs, stride clock and facing on admission.
+		_visual_root.reparent(self, false)
+	_preview = _visual_root.get_node("ModularWildlifeCreature")
+	_preview.set_process(true)
 	_disable_collisions(_preview)
 	var stats: Dictionary = Blueprint.calculate_stats(blueprint)
 	_move_speed = clampf(

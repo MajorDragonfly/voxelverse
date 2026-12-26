@@ -39,13 +39,21 @@ func _run() -> void:
 		if not record.has("catalog_species_id") and population._arrival_zone(record.home):
 			_expect(record.role != "predator", "New hostile family appeared inside arrival clearance")
 			_expect(not record.has("herd_route"), "A new arrival nest became a wandering herd")
+	await _until(func() -> bool: return population.distant.views.size() >= 4, 12000)
+	_expect(not population.distant.views.is_empty(), "No distant residents to inspect")
 	for id: String in population.distant.views:
 		var view: Node3D = population.distant.views[id]
 		_expect(not population.animals.has(id) and not view.is_in_group(&"wildlife") and not view is CollisionObject3D, "Visual animal duplicated an actor or a scan target")
+		var skin := view.get_node_or_null("SpeciesVisual/ModularWildlifeCreature/BodyV4/SculptedSkin") as MeshInstance3D
+		_expect(skin != null and skin.mesh != null and skin.is_visible_in_tree(), "Missing distant sculpted body")
+		_expect(view.find_children("*", "CollisionObject3D", true, false).is_empty(), "Distant body has gameplay collision")
+	_check_distant_gait(population)
+	var resting := _poses(population)
 	_expect(population.distant.views.size() <= population.distant.MAX_VIEWS, "Distant herd budget exceeded")
 	var paused_counts: Array = [population.animals.keys(), population.plants.keys(), population.nests.keys(), population._generation_cursor]
 	flow.toggle_pause()
 	for frame in range(20): await tree.process_frame
+	_expect(_poses(population) == resting, "Distant translation or gait changed while paused")
 	_expect(paused_counts == [population.animals.keys(), population.plants.keys(), population.nests.keys(), population._generation_cursor], "Paused population generated or published objects")
 	flow.toggle_pause()
 	for nest: Node3D in population.nests.values():
@@ -59,8 +67,15 @@ func _run() -> void:
 	# Origin changes are presentation changes, never canonical nest relocation.
 	var before: Dictionary = {}
 	for id: String in population.nests: before[id] = Space.encode(self, population.nests[id].global_position)
+	var offsets := {}
+	for id: String in population.distant.views:
+		var resident: Node3D = population.distant.views[id]
+		offsets[id] = resident.global_position - resident.home
 	var origin: Array = scene.terrain.origin.duplicate()
 	scene.terrain.rebase([origin[0] + 32.0, origin[1] - 12.0, origin[2] + 24.0])
+	for id: String in offsets:
+		var resident: Node3D = population.distant.views[id]
+		_expect((resident.global_position - resident.home).distance_to(offsets[id]) < 0.002, "Origin shift displaced distant route")
 	for id: String in before:
 		var after: Dictionary = Space.encode(self, population.nests[id].global_position)
 		_expect(preload("res://world/home_group/home_group_state.gd").distance(before[id], after) < 0.02, "Origin shift moved a nest on the planet")
@@ -84,6 +99,38 @@ func _run() -> void:
 		await tree.scene_changed
 	_stage("living_creatures_complete")
 	await _finish()
+
+func _poses(population: Node) -> Dictionary:
+	var result := {}
+	for id: String in population.distant.views:
+		var resident: Node3D = population.distant.views[id]
+		result[id] = [resident.global_transform, resident.model._motion_time]
+	return result
+
+
+func _check_distant_gait(population: Node) -> void:
+	var camera := get_viewport().get_camera_3d()
+	var initial := camera.global_transform
+	var checked := 0
+	var moving := 0
+	for view: Node3D in population.distant.views.values():
+		var marker := view.find_child("RuntimeFootContact", true, false) as Node3D
+		if marker == null or camera.global_position.distance_to(view.global_position) < 24.0: continue
+		var point := view.global_position
+		var sole: Vector3 = view.model.to_local(marker.global_position)
+		var up := Space.up(view, point)
+		camera.look_at(point, up)
+		var stride := 0.0
+		for i in 24:
+			population.distant.advance(population, 1.0 / 60.0)
+			stride = maxf(stride, sole.distance_to(view.model.to_local(marker.global_position)))
+		checked += 1
+		if point.distance_to(view.global_position) > 0.04 and stride > 0.01: moving += 1
+		if moving >= 2 or checked >= 6: break
+	camera.global_transform = initial
+	_expect(moving > 0, "Camera turn found no full-body movement with articulated footsteps")
+	print("LIVING_DISTANT_GAIT ", JSON.stringify({"checked":checked, "moving":moving, "residents":population.distant.views.size()}))
+
 
 func _until(predicate: Callable, milliseconds: int) -> void:
 	var started: int = Time.get_ticks_msec()

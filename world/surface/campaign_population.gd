@@ -141,10 +141,13 @@ func _process(delta: float) -> void:
 		_exchange = ""
 	_roaming = creature_phase
 	if get_node("/root/SessionFlow").loading:
-		if _roaming and not get_parent().world_initialized and _arrival_settled < 16 and _arrival_steps < 96: _prepare_arrival()
+		if _roaming and not get_parent().world_initialized:
+			if _arrival_settled < 16 and _arrival_steps < 96: _prepare_arrival()
+			elif adapter.terrain.heavy_stream_frame != Engine.get_process_frames(): distant.prepare(self, true)
 		return
 	if not get_parent().world_initialized: return
 	var started: int = Time.get_ticks_usec()
+	if _roaming: distant.advance(self, delta)
 	# A detached save already captured the active population this frame.
 	# Let the next frame handle any due model upload or population update.
 	if Engine.get_process_frames() == _checkpoint_frame:
@@ -184,14 +187,16 @@ func _process(delta: float) -> void:
 		_timer = 0.10 if _roaming and player.velocity.length_squared() > 1.0 else 0.25
 		_tick()
 		if not storage.store.last_error.is_empty(): _storage_failed()
+	elif _roaming:
+		distant.prepare(self)
 	max_frame_work_ms = maxf(max_frame_work_ms, (Time.get_ticks_usec() - started) / 1000.0)
 
-# Use otherwise idle loading frames, with no delay to releasing the player.
-# Only prepare the closest pages and their appearance. No actors, damage,
-# scan hitboxes, habitat replacements or live simulation before arrival.
+# Use otherwise idle loading frames to prepare the region and its appearance.
+# No actors, damage, scan hitboxes or habitat replacement before arrival.
 func _prepare_arrival() -> void:
 	if Engine.get_process_frames() == _checkpoint_frame: return
 	if adapter.terrain.heavy_stream_frame == Engine.get_process_frames(): return
+	distant.prepare(self, true)
 	if _resident != null and not WorkerThreadPool.is_task_completed(_resident.task): return
 	_arrival_steps += 1
 	_timer = 0.0
@@ -202,7 +207,7 @@ func _prepare_arrival() -> void:
 	var ready := 0
 	for key: String in wanted:
 		if storage.loaded_region(key).get("generated", false): ready += 1
-	if ready < 8 or _resident != null:
+	if ready < wanted.size() or _resident != null:
 		_stream_regions(wanted, observer)
 	else:
 		_arrival_settled += 1
@@ -256,9 +261,10 @@ func _tick() -> void:
 		return
 	for id in animals.keys():
 		if not is_instance_valid(animals[id]): animals.erase(id); continue
-		if animals[id].global_position.distance_to(player.global_position) > ACTIVE_DISTANCE + 12.0 or _reserved(id):
-			_capture_one(id)
-			_remove(animals, id)
+		var distance: float = animals[id].global_position.distance_to(player.global_position)
+		var lost_floor := _roaming and distance > 28.0 and not Space.ground_ready(self, animals[id].global_position)
+		if distance > ACTIVE_DISTANCE + 12.0 or lost_floor or _reserved(id):
+			_retire_animal(id)
 	for id in plants.keys():
 		if not is_instance_valid(plants[id]): plants.erase(id); continue
 		if plants[id].global_position.distance_to(player.global_position) > ACTIVE_DISTANCE + 12.0: _remove(plants, id)
@@ -456,8 +462,7 @@ func _prioritize_catalog(candidates: Array[Dictionary], distances: Dictionary = 
 	# animal or duplicate through the existing capture/streaming path.
 	var released := _catalog_release_id(represented)
 	if released.is_empty(): return
-	_capture_one(released)
-	_remove(animals, released)
+	_retire_animal(released)
 	# A cursor from a previous region must not refill the slot with a duplicate.
 	_animal_cursor = 0
 
@@ -610,21 +615,29 @@ func _spawn_animal(record: Dictionary) -> bool:
 	var encounter: Dictionary = record.get("encounter", {})
 	if encounter.get("dead", false) and float(encounter.get("carcass_food", 0.0)) <= 0: return false
 	var species: Dictionary = Catalog.species_for(body().fauna_catalog, str(record.get("catalog_species_id", "")))
-	var frozen: Dictionary = Encoding.decode(record.blueprint)
-	if _skin_job != null and not _skin_job.request(frozen):
-		_awaiting_skin = true
-		return false
 	var rank := wild_rank(record)
 	var footprint: Dictionary = species if rank.is_empty() else {"visual_scale": Wildlife.RANKS[rank].size_factor}
-	var point: Vector3 = _restore_position(record, footprint) if not encounter.get("dead", false) else _spawn_position(Space.resolve(self, record.location), footprint)
+	var walker: Node3D = distant.views.get(record.id) if not encounter.get("dead", false) else null
+	var reuse: bool = walker != null and walker.rank == rank and (species.is_empty() or Evidence.approved(species))
+	var point: Vector3
+	if walker != null:
+		# Do not snap a visible walker back to its saved site. If its present
+		# footprint is occupied, keep walking until the capsule really fits.
+		point = _spawn_position(walker.global_position, footprint, {}, true)
+		if not point.is_finite(): return false
+	var frozen: Dictionary = Encoding.decode(record.blueprint)
+	if not reuse and _skin_job != null and not _skin_job.request(frozen):
+		_awaiting_skin = true
+		return false
+	if walker == null:
+		point = _restore_position(record, footprint) if not encounter.get("dead", false) else _spawn_position(Space.resolve(self, record.location), footprint)
 	_record_spawn_stage("position", stage_started)
 	if not point.is_finite(): return false
 	# Keep the distant actor until the incoming ordinary animal has a skin,
 	# a free capsule and a live ground hit. Never transiently exceed the cap.
 	if animals.size() >= MAX_ANIMALS:
 		if not animals.has(_exchange) or not species.is_empty(): return false
-		_capture_one(_exchange)
-		_remove(animals, _exchange)
+		_retire_animal(_exchange)
 		_exchange = ""
 	stage_started = Time.get_ticks_usec()
 	var actor: CharacterBody3D = preload("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
@@ -632,6 +645,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	actor.wild_rank = rank
 	actor.supplied_identity = record.identity.duplicate(true)
 	actor.frozen_blueprint = frozen
+	if reuse: actor._visual_root = walker.visual
 	_record_spawn_stage("configure", stage_started)
 	stage_started = Time.get_ticks_usec()
 	actor.colony_id = str(record.get("colony_id", ""))
@@ -738,6 +752,13 @@ func _spawn_plant(record: Dictionary) -> bool:
 
 	preload("res://world/surface/herd_clearing.gd").place(bush, record.food_key)
 	return true
+
+func _retire_animal(id: String) -> void:
+	_capture_one(id)
+	if _roaming and records.has(id):
+		distant.retire(self, records[id], animals[id])
+	_remove(animals, id)
+
 
 func _capture_one(id: String) -> void:
 	if not is_instance_valid(animals.get(id)) or not records.has(id): return
