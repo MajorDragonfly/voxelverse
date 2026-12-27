@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 114,
-  "owner": "m4-adaptive-motion-20261227-0bb9c985",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-27T13:19:53.650Z",
-  "updated_at": "2026-12-27T13:33:56.901Z",
-  "expires_at": "2026-12-27T15:08:56.901Z",
-  "renewed_at": "2026-12-27T13:33:56.901Z",
-  "base_tree_sha": "b77808f2d83e9e2db51ac2844ffb35f5a6546e0e"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-27T13:45:04.649Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "82ace29b62f796cfe179d0f2cc4e3b7e7712dc6a"
 }

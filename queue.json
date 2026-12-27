@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 901,
+  "revision": 902,
   "paused": false,
   "intake_since_utc": "2026-12-27T13:18:27.000Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/m4-grounded-live-wildlife-20261226",
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "M4-ADAPTIVE-MOTION #381 auf #380. Schritte für 1–10 Beine und Greifen mit 0/2/4 Armen, Unterbrechung und Tierantwort am Lieferstand geprüft. Bildabgleich und Win64-Testversion in Arbeit.",
+      "checkpoint": "M4-ADAPTIVE-MOTION #381 baut auf #380 auf. Kreaturen wählen die Greifhand, führen die Beere ans Maul und bewegen die Armgruppen passend zum Körper. Beinzahl, Trittfolge und Standdauer sind aufeinander abgestimmt. 1–10 Beine und 0/2/4 Arme geprüft. 17 lokale Proben am exportierten Datenpaket unter Linux und 20 Bildvergleiche in 720p und 1080p bestanden. Win64-Testversion und Bewegungsvorschau erstellt. 1 von 4 Pflichtprüfungen am aktuellen Stand von #381 bestanden. Die übrigen laufen noch. #379 bleibt Entwurf. Der native Spieltest auf dem Windows-Zielrechner steht aus.",
       "blocker": null,
-      "updated_at": "2026-12-27T13:33:56.901Z",
+      "updated_at": "2026-12-27T13:45:04.649Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -14801,8 +14801,8 @@
         "source_comment_id": 8121250276,
         "source_index": 0,
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8121250276",
-        "status": "in_progress",
-        "updated_at": "2026-12-27T13:33:56.901Z",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-27T13:45:04.649Z",
         "goal": "Kreaturenbewegungen des Videos prüfen und auf individuell gebaute Voxelverse-Körper übertragen.",
         "acceptance": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
         "head": "77cf1041ea7bb0919277437113269ff19c7b64d3",
@@ -14832,24 +14832,24 @@
           "world/home_group/companion_animator.gd",
           "world/visuals/scenery/resource_visual_factory.gd"
         ],
-        "checkpoint": "M4-ADAPTIVE-MOTION #381 auf #380. Schritte für 1–10 Beine und Greifen mit 0/2/4 Armen, Unterbrechung und Tierantwort am Lieferstand geprüft. Bildabgleich und Win64-Testversion in Arbeit.",
+        "checkpoint": "M4-ADAPTIVE-MOTION #381 baut auf #380 auf. Kreaturen wählen die Greifhand, führen die Beere ans Maul und bewegen die Armgruppen passend zum Körper. Beinzahl, Trittfolge und Standdauer sind aufeinander abgestimmt. 1–10 Beine und 0/2/4 Arme geprüft. 17 lokale Proben am exportierten Datenpaket unter Linux und 20 Bildvergleiche in 720p und 1080p bestanden. Win64-Testversion und Bewegungsvorschau erstellt. 1 von 4 Pflichtprüfungen am aktuellen Stand von #381 bestanden. Die übrigen laufen noch. #379 bleibt Entwurf. Der native Spieltest auf dem Windows-Zielrechner steht aus.",
         "next_step": "Prüfungen von #381 beobachten. Erst #379 und #380 integrieren, anschließend #381 auf main umstellen und alle Pflichtprüfungen am aktuellen Stand verifizieren.",
         "validation_links": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270092",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269977",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270004",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269989",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269991",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269894",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269967",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269920",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269890",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269992",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270028",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269899",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269954",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269940",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269905"
         ],
         "previous_required_runs": [
           {
@@ -14898,7 +14898,122 @@
               ]
             ]
           }
-        ]
+        ],
+        "official_gates": [
+          {
+            "name": "Godot validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 52116270004,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270004"
+          },
+          {
+            "name": "Desktop export validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 52116269989,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269989"
+          },
+          {
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "id": 52116269991,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269991"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 52116269954,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269954"
+          }
+        ],
+        "observed_at": "2026-12-27T13:45:04.123Z",
+        "merge_test_sha": "9d5c6a38faaa3f654919c7dbff0524f899c0cba7",
+        "source_checks": [
+          "creature_reach_test",
+          "check_validation_contracts.py",
+          "check_project_hygiene.py",
+          "git diff --check"
+        ],
+        "render_checks": {
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "renderer": "gl_compatibility, Mesa llvmpipe",
+          "before": "4329714386b46e707c8b754125cd5b11f733e68a",
+          "after": "77cf1041ea7bb0919277437113269ff19c7b64d3",
+          "samples": [
+            "berry_0043",
+            "berry_0054",
+            "social_0020",
+            "social_0091",
+            "walk_0023"
+          ],
+          "sizes": [
+            [
+              1280,
+              720
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "locales": [
+            "de",
+            "en"
+          ],
+          "pairs": 20,
+          "differing_pairs": 20,
+          "locale_variance": false,
+          "staged_preview": true
+        },
+        "delivery": {
+          "windows": "Voxelverse-2026-12-27-Greifen-und-Gehen-Win64.zip",
+          "bytes": 47231212,
+          "sha256": "daf25ab385f1f8c055fc014867c5991861f0e424c4455a92d86fbff41bc52998",
+          "pck_sha256": "6417a7750ba155c925287ba4b909a66e086e819ba9245e6d554ac240985dcb31",
+          "runtime_sha256": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+          "runtime": "Voxelverse-2026-12-27-Klares-Tageslicht-Win64.zip",
+          "linux_headless_pck_tests": 17,
+          "native_windows_playtest": false,
+          "target_pc": false,
+          "video": "Voxelverse-Greifen-und-Gehen.mp4",
+          "video_sha256": "f9cce30d3eb1c775b7429c8d517fd97793f3601e83663b3797068aed9c9704eb",
+          "video_bytes": 13600378,
+          "video_duration_seconds": 12.266666666666667,
+          "video_frames": 368,
+          "checks": {
+            "pck_godot_linux_headless_passed": [
+              "export_runtime_probe_15838",
+              "export_runtime_probe_23757",
+              "export_runtime_probe_63352",
+              "behavior_skill_tree_test",
+              "body_identity_test",
+              "creature_behavior_gameplay_test",
+              "creature_builder_v7_test",
+              "creature_joint_studio_test",
+              "creature_parts_studio_test",
+              "creature_reach_test",
+              "creature_scan_test",
+              "main",
+              "modular_assembly_framework_test",
+              "resource_visuals_test",
+              "tribal_age_supply_test",
+              "wildlife_foraging_test",
+              "player_berry_bush_two_interactions"
+            ],
+            "berry_bush_interaction": {
+              "held_frames": 12,
+              "hunger_after_two_interactions": 45,
+              "max_gap": 0.00000799613553681411,
+              "pass": true,
+              "stock_after": 0
+            },
+            "windows_native_playtest": false,
+            "target_pc_performance_test": false
+          }
+        }
       }
     }
   ],
@@ -15037,6 +15152,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T13:33:56.901Z",
+  "updated_at": "2026-12-27T13:45:04.649Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
