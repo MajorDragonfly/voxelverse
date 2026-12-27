@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 912,
+  "revision": 913,
   "paused": false,
   "intake_since_utc": "2026-12-27T15:14:21.388Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "a7833288851a921dabb755b900711a244fc06c20",
       "pr": 379,
-      "checkpoint": "M4-PLANETENFAUNA auf #382 mit korrigierter Jagdprobe. Planeteneigene Tier- und Bestienformen ohne höhere Dichte oder Eingriff in Spielstände.",
+      "checkpoint": "M4-PLANETENFAUNA #383 auf #382. 3.268 Körperprüfungen und Kolonieneustart in der Vorprüfung bestanden. Bildvergleich, Kampagne und Win64-Paket in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-27T15:15:19.478Z",
+      "updated_at": "2026-12-27T15:26:34.926Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2402,7 +2402,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Planetenabhängige Formen und Varianten erzeugen und mit den drei Referenzplaneten vergleichen. #379, #380, #381 und #382 in Reihenfolge erhalten.",
+      "next_step": "Godot-Kampagnentests, feste Drei-Planeten-Stichprobe, Bildvergleich, Video und Win64-Paket prüfen. #379 → #380 → #381 → #382 beachten.",
       "stage_test_case": "Vertikale und horizontale Bewegung und Gelenke mit bestehender Werkstatt; DE/EN 720p und 1080p. Ankunft, Kamerawechsel/Scan und Übergabe an dieselbe Kreatur ohne Leerbild, physische Begrenzung oder Speicherverhalten zu ändern.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -15240,9 +15240,30 @@
         "goal": "Eigenständige Tiere und Bestien pro Planet bei gleichbleibender optischer Qualität, Seltenheit und Dichte.",
         "acceptance": "Die 13 bisherigen Grundformen dienen als anatomische Basis. Planetenspezifische Arten mit deutlich eigenen Silhouetten, unterschiedlichen Köpfen und Schnauzen, passenden Kombinationen aus zwei, vier, sechs oder acht Beinen, Hörnern, Geweihen, Panzern, Rückenkämmen und Fellzeichnungen. Klima, Schwerkraft und Lebensraum sollen sich im Körperbau und den Farben widerspiegeln. Majestätische und furchteinflößende Bestien erhalten ebenfalls planetenspezifische Gestalten. Die niedrige Begegnungsdichte und Seltenheit aus #382 beibehalten.\n\nAbnahme anhand derselben drei Planeten 15838, 23757 und 63352 in einer Kampagne. Sichtbare Unterschiede jenseits der Färbung, stimmige Laufanimationen und konsistente Formen aus der Ferne, bei Annäherung, bei der Rückkehr und nach dem Laden. Nutztiere und eigene Entwürfe schützen. Mit vergleichbaren Spielaufnahmen und spielbarer Win64-Testversion liefern. Abhängigkeiten der laufenden Integration beachten.",
         "status": "in_progress",
-        "updated_at": "2026-12-27T15:15:19.478Z",
-        "checkpoint": "M4-PLANETENFAUNA auf #382 mit korrigierter Jagdprobe. Planeteneigene Tier- und Bestienformen ohne höhere Dichte oder Eingriff in Spielstände.",
-        "next_step": "Planetenabhängige Formen und Varianten erzeugen und mit den drei Referenzplaneten vergleichen. #379, #380, #381 und #382 in Reihenfolge erhalten."
+        "updated_at": "2026-12-27T15:26:34.926Z",
+        "checkpoint": "M4-PLANETENFAUNA #383 auf #382. 3.268 Körperprüfungen und Kolonieneustart in der Vorprüfung bestanden. Bildvergleich, Kampagne und Win64-Paket in Arbeit.",
+        "next_step": "Godot-Kampagnentests, feste Drei-Planeten-Stichprobe, Bildvergleich, Video und Win64-Paket prüfen. #379 → #380 → #381 → #382 beachten.",
+        "head": "28d3953308f1939018af1b372cb53ea9b4511b6d",
+        "tree": "ea8fced7bb30c09c18565ccd6b2fd8c58637b278",
+        "local": "30bf2552620e12bd053e08a050d5ed2ebaac952f",
+        "paths": [
+          "creatures/editor/creature_part_geometry.gd",
+          "creatures/editor/creature_sculpt_surface.gd",
+          "creatures/wildlife/planet_fauna.gd",
+          "creatures/wildlife/planet_fauna.gd.uid",
+          "creatures/wildlife/procedural_wildlife_v7.gd",
+          "creatures/wildlife/species_appearance.gd",
+          "creatures/wildlife/wild_land_forms.gd",
+          "tests/species_appearance_test.gd",
+          "tests/wildlife_colony_test.gd",
+          "world/surface/campaign_population.gd",
+          "world/surface/distant_wildlife.gd"
+        ],
+        "head_sha": "28d3953308f1939018af1b372cb53ea9b4511b6d",
+        "pr": 383,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/383",
+        "validation_links": [],
+        "validation_plan": "python3 tools/validate_godot.py --changed-since faeb197067942af2c6613e1beb2388aca0e03bf8 --plan --summary"
       }
     }
   ],
@@ -15381,6 +15402,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T15:15:19.478Z",
+  "updated_at": "2026-12-27T15:26:34.926Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
