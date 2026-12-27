@@ -639,9 +639,13 @@ static func wild_rank(record: Dictionary) -> String:
 # Only plain values cross into the skin worker. No additions to the save.
 func wild_origin(record: Dictionary) -> Dictionary:
 	if record.has("catalog_species_id"): return {}
-	var home: Dictionary = record.get("home", {})
+	# Cartesian saves have no birth coordinates on the sphere. Preserve
+	# their existing design instead of assigning the current planet.
+	var home: Variant = record.get("home")
+	if not home is Dictionary or not home.has_all(["face", "u", "v", "height"]): return {}
+	if not descriptor.has_all(["id", "seed"]): return {}
 	var biome := "grassland"
-	if not home.is_empty() and adapter is SurfaceAdapter:
+	if adapter is SurfaceAdapter:
 		var surface: RefCounted = adapter.terrain.surface
 		if surface.has_method("fields"):
 			var field: Dictionary = surface.fields(Cube.direction(home.face, home.u, home.v), home.height)
