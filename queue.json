@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 904,
+  "revision": 905,
   "paused": false,
   "intake_since_utc": "2026-12-27T13:57:31.033Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "M4-WILD-REALMS. 13 eigene Tierformen und zwei Bestien. Eine von vier Landzellen hat ein Wildtiergebiet, Alphas bei 1/7 der Geschwisterplätze, Bestien bei 1/40 der Einzeltiere. Sechs Vergleichsrouten mit 328 trockenen Messpunkten. 1.087 Erscheinungsprüfungen und Geh- und Haltungsproben bestanden. Kampagnentests laufen.",
+      "checkpoint": "M4-WILD-REALMS #382 auf #381. Eigene Körper für 13 Landtierformen und zwei Bestien. 565 → 124 unterschiedliche Tiere im Umfeld identischer trockener Messpunkte auf sechs Strecken. Echte Kampagnenproben für Belegung, Wiederladen und Jagd bestanden. Grafikvergleich und Windows-Testversion in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-27T14:10:40.320Z",
+      "updated_at": "2026-12-27T14:13:02.749Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2394,7 +2394,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Kampagne und Speichern, gestaffelte Fern- und Nahmodelle, Formvergleich und Testpaket prüfen. PR auf #381.",
+      "next_step": "Bildvergleich, restliche lokale Kampagnentests, Win64-Datenpaket und visuelle Vorschau abschließen. Integrationskette #379 → #380 → #381 → #382 beachten.",
       "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -15049,9 +15049,9 @@
         "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
         "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
         "status": "in_progress",
-        "updated_at": "2026-12-27T14:10:40.320Z",
-        "checkpoint": "M4-WILD-REALMS. 13 eigene Tierformen und zwei Bestien. Eine von vier Landzellen hat ein Wildtiergebiet, Alphas bei 1/7 der Geschwisterplätze, Bestien bei 1/40 der Einzeltiere. Sechs Vergleichsrouten mit 328 trockenen Messpunkten. 1.087 Erscheinungsprüfungen und Geh- und Haltungsproben bestanden. Kampagnentests laufen.",
-        "next_step": "Kampagne und Speichern, gestaffelte Fern- und Nahmodelle, Formvergleich und Testpaket prüfen. PR auf #381.",
+        "updated_at": "2026-12-27T14:13:02.749Z",
+        "checkpoint": "M4-WILD-REALMS #382 auf #381. Eigene Körper für 13 Landtierformen und zwei Bestien. 565 → 124 unterschiedliche Tiere im Umfeld identischer trockener Messpunkte auf sechs Strecken. Echte Kampagnenproben für Belegung, Wiederladen und Jagd bestanden. Grafikvergleich und Windows-Testversion in Arbeit.",
+        "next_step": "Bildvergleich, restliche lokale Kampagnentests, Win64-Datenpaket und visuelle Vorschau abschließen. Integrationskette #379 → #380 → #381 → #382 beachten.",
         "local": "bf33a8e25f709c2a870dbec893e19b459291364b",
         "head": "c215169c3f502d063eddfc0d5fd708c9dd7f1d09",
         "tree": "5fbe14f754ebb37ad99baec713d03f630bcc9a7d",
@@ -15069,8 +15069,23 @@
           "world/surface/wildlife_colony.gd"
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/commit/c215169c3f502d063eddfc0d5fd708c9dd7f1d09"
-        ]
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939995",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939961",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939960",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120940051",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939955",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939968",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939941",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939922",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120940022",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939906",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939946",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939927",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939896",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939953"
+        ],
+        "pr": 382,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382"
       }
     }
   ],
@@ -15209,6 +15224,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T14:10:40.320Z",
+  "updated_at": "2026-12-27T14:13:02.749Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
