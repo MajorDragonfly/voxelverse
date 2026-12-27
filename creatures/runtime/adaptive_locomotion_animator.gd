@@ -234,26 +234,9 @@ func _build_leg_records() -> void:
 		return float(a.get_meta("creature_part_side", 1.0)) < float(b.get_meta("creature_part_side", 1.0))
 	)
 
-	var positive_rank: int = 0
-	var negative_rank: int = 0
 	for leg in legs:
-		if not is_instance_valid(leg):
-			continue
-		var side: float = float(leg.get_meta("creature_part_side", 1.0))
-		var longitudinal_rank: int = positive_rank
-		var side_bit: int = 0
-		if side < 0.0:
-			longitudinal_rank = negative_rank
-			side_bit = 1
-			negative_rank += 1
-		else:
-			positive_rank += 1
-		var gait_phase: float = Gait.phase_offset(legs.size(), longitudinal_rank, side)
-		var rig: Dictionary = _create_runtime_leg_rig(leg)
-		rig["phase_offset"] = gait_phase
-		rig["side"] = side
-		rig["rank"] = longitudinal_rank
-		_leg_records.append(rig)
+		_leg_records.append(_create_runtime_leg_rig(leg))
+	Gait.schedule(_leg_records)
 
 
 func _create_runtime_leg_rig(leg: Node3D) -> Dictionary:
@@ -470,14 +453,14 @@ func _animate_adaptive_legs(delta: float) -> void:
 		if bool(record.get("sculpt_rig", false)):
 			leg.rotation = base_rotation
 			leg.position = base_position
-			var step: Dictionary = Gait.sample(settings, gait_phase, _movement_blend)
+			var step: Dictionary = Gait.sample(settings, gait_phase, _movement_blend, record)
 			record["lift"] = step["lift"]
 			record["roll"] = step.roll
 			record["swing"] = step["swing"]
 			# Grounding offsets reset on a ledge. Keep the pending footfall
 			# until this leg actually hits the floor again.
 			if step["swing"]: record["await_contact"] = true
-			record["swing_progress"] = clampf((float(step["u"]) - float(settings["duty"])) / (1.0 - float(settings["duty"])), 0, 1)
+			record["swing_progress"] = clampf((float(step["u"]) - float(step.duty)) / (1.0 - float(step.duty)), 0, 1)
 			record["step_height"] = float(settings["lift"]) * _preview.global_basis.y.length()
 			var offset: Vector3 = step.offset
 			var point: Vector3 = record["rest_contact_preview"] + Vector3.UP * offset.y - travel * offset.z

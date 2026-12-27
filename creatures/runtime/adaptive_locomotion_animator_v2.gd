@@ -1,5 +1,9 @@
 extends "res://creatures/runtime/adaptive_locomotion_animator.gd"
 
+const Reach = preload("res://creatures/runtime/creature_reach.gd")
+const Pickup = preload("res://creatures/runtime/berry_pickup.gd")
+var _pickup: Pickup
+
 @export_category("Attack Animation")
 @export_range(0.08, 0.60, 0.01) var bite_duration: float = 0.42
 @export_range(0.02, 0.60, 0.01) var bite_lunge_distance: float = 0.32
@@ -20,12 +24,41 @@ func trigger_bite(target: Node3D = null) -> void:
 
 func trigger_gesture(action: String, target: Node3D = null) -> void:
 	if _gesture == "bite" and _remaining > 0.0 and action != "bite": return
+	if _pickup != null: _pickup.cancel()
 	_duration = {"bite": maxf(0.40, bite_duration), "eat": 0.95, "greet": 0.78, "bow": 1.0, "cheer": 1.15}[action]
 	_remaining = _duration
 	_gesture = action
 	_focus = weakref(target) if is_instance_valid(target) else null
 	if is_instance_valid(_preview):
+		if action == "eat" and is_instance_valid(target):
+			if _pickup == null: _pickup = Pickup.new()
+			_pickup.start(_preview, _part_roots, target)
 		_preview.play_part_action("ear_perk" if action in ["greet", "bow", "cheer"] else action, _duration)
+
+
+func _clear_binding() -> void:
+	if _pickup != null: _pickup.cancel()
+	super._clear_binding()
+
+
+func _bind_runtime_visual() -> void:
+	if _pickup != null: _pickup.cancel()
+	super._bind_runtime_visual()
+
+
+func _animate_non_leg_parts() -> void:
+	super._animate_non_leg_parts()
+	if _gesture.is_empty(): return
+	var t := 1.0 - _remaining / _duration
+	if _gesture == "eat" and _pickup != null:
+		_pickup.apply(t)
+	elif _gesture in ["greet", "cheer", "bow"]:
+		var ranks := Vector2i.ZERO
+		for part in _part_roots:
+			if is_instance_valid(part) and part.get_meta("creature_part_category") == "arms":
+				var row := 0 if float(part.get_meta("creature_part_side", 1.0)) < 0.0 else 1
+				Reach.gesture(part, _gesture, t, ranks[row])
+				ranks[row] += 1
 
 
 # Compose each gesture with the complete skin and its sockets before planting
@@ -69,5 +102,6 @@ func _animate_body(delta: float) -> void:
 	_preview.position += _shift
 	_preview.rotation.x += _bend
 	if _remaining <= 0.0:
+		if _pickup != null: _pickup.cancel()
 		_gesture = ""
 		_focus = null

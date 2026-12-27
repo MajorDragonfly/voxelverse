@@ -49,15 +49,9 @@ func bind(preview: Node3D) -> void:
 			legs.append(part["node"])
 	legs.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.position.z < b.position.z)
 	var animator := Animator.new()
-	var ranks: Dictionary = {1: 0, -1: 0}
 	for leg in legs:
-		var side: int = 1 if float(leg.get_meta("creature_part_side", 1.0)) > 0.0 else -1
-		var record: Dictionary = animator._create_runtime_leg_rig(leg)
-		record["turn_group"] = (int(ranks[side]) + (1 if side < 0 else 0)) % 2
-		if int(ranks[side]) == 0: record["fore_side"] = side
-		record["phase"] = Gait.phase_offset(legs.size(), int(ranks[side]), side)
-		ranks[side] += 1
-		_legs.append(record)
+		_legs.append(animator._create_runtime_leg_rig(leg))
+	Gait.schedule(_legs)
 	animator.free()
 	_profile = Gait.build(_legs)
 	_stride_span = _profile.stride
@@ -99,7 +93,9 @@ func reset() -> void:
 			part["node"].rotation = part["rotation"]
 			part["node"].scale = part["scale"]
 			if part.node.get_meta("creature_part_category", "") == "arms" and part.node.has_meta("sculpt_limb_rig"):
-				part.node.get_meta("sculpt_limb_rig").knee.quaternion = Quaternion.IDENTITY
+				var arm: Dictionary = part.node.get_meta("sculpt_limb_rig")
+				arm.knee.quaternion = Quaternion.IDENTITY
+				LimbRig.reset_wrist(arm)
 	for leg in _legs:
 		leg.erase("live_contact_offset")
 		leg.erase("supporting")
@@ -221,9 +217,9 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 	for leg in _legs:
 		if not is_instance_valid(leg["root"]):
 			continue
-		var stride: float = phase + float(leg["phase"])
+		var stride: float = phase + float(leg["phase_offset"])
 		if bool(leg.get("sculpt_rig", false)):
-			var step: Dictionary = Gait.sample(settings, stride, moving)
+			var step: Dictionary = Gait.sample(settings, stride, moving, leg)
 			var target: Vector3 = leg["rest_contact_preview"] + step["offset"]
 			target.y += _flight * 0.31
 			if _spine != null and not training:
@@ -256,7 +252,7 @@ func _pose(time: float, moving: float, settings: Dictionary, phase: float, conta
 				normal_world = (parent_frame.basis * foot["normal"]).normalized()
 			if not training and contact_delta > 0.0:
 				if _spine != null:
-					contact_world = _support(leg, step, settings.duty, grounded, continuous, contact_world, normal_world, world_reference.origin, travel, contact_delta)
+					contact_world = _support(leg, step, step.duty, grounded, continuous, contact_world, normal_world, world_reference.origin, travel, contact_delta)
 				contact_world = _continuous_contact(leg, contact_world, normal_world, world_reference, contact_delta)
 			else:
 				leg.erase("live_contact_offset")
@@ -276,11 +272,11 @@ func _course_foot(leg: Dictionary, step: Dictionary, settings: Dictionary, time:
 	if moving > 0:
 		var period: float = TAU / float(settings["cadence"])
 		var landing_time: float = time - float(step["u"]) * period
-		var from: Vector3 = rest + _course.call("route", landing_time, settings["speed"]) + Vector3.FORWARD * float(settings["stride"])
+		var from: Vector3 = rest + _course.call("route", landing_time, settings["speed"]) + Vector3.FORWARD * float(step.stride)
 		target = from
 		if bool(step["swing"]):
-			var to: Vector3 = rest + _course.call("route", landing_time + period, settings["speed"]) + Vector3.FORWARD * float(settings["stride"])
-			var swing_time: float = (float(step["u"]) - float(settings["duty"])) / (1.0 - float(settings["duty"]))
+			var to: Vector3 = rest + _course.call("route", landing_time + period, settings["speed"]) + Vector3.FORWARD * float(step.stride)
+			var swing_time: float = (float(step["u"]) - float(step.duty)) / (1.0 - float(step.duty))
 			target = from.lerp(to, smoothstep(0, 1, swing_time))
 			var origin_surface: Dictionary = _course.call("surface", from)
 			var landing_surface: Dictionary = _course.call("surface", to)

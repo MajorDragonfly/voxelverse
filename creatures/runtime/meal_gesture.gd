@@ -1,6 +1,10 @@
 extends RefCounted
 ## An additive pose for one committed meal. The animator resets attachment
 ## frames every tick. Remove only our own body offset before the next gait.
+const Reach = preload("res://creatures/runtime/creature_reach.gd")
+var _hand: Dictionary = {}
+var _recipient: Node3D
+var _catch_point := Vector3.ZERO
 var kind := ""
 var elapsed := 0.0
 var duration := 0.0
@@ -19,6 +23,7 @@ func start(actor: CharacterBody3D, action: String, role: String, giver: Node3D, 
 		_next = action
 		_next_food = food
 		return
+	_release()
 	kind = action
 	_role = role
 	elapsed = 0.0
@@ -28,7 +33,13 @@ func start(actor: CharacterBody3D, action: String, role: String, giver: Node3D, 
 		_origin = actor.to_local(giver.global_position + giver.global_basis.y * 1.0)
 	if kind != "decline": _prepare_prop(actor, food)
 
+func _release() -> void:
+	if is_instance_valid(_recipient): _recipient.set_hand_hold(null, 0.0)
+	_recipient = null
+	_hand = {}
+
 func cancel() -> void:
+	_release()
 	kind = ""
 	_next = ""
 	if is_instance_valid(_prop): _prop.hide()
@@ -83,6 +94,16 @@ func apply(actor: CharacterBody3D, preview: Node3D, parts: Array[Node3D], dt: fl
 	if shy or not is_instance_valid(_prop): return
 	var position := actor.to_local(muzzle)
 	if _delivery:
+		if not sip and _recipient == null:
+			_choose_receiver(actor, preview, parts, muzzle)
+		if not _hand.is_empty() and is_instance_valid(_hand.root):
+			var lift := smoothstep(contact, 0.55, t)
+			var reach_weight := smoothstep(0.03, contact, t) * (1.0 - smoothstep(0.55, 0.79, t))
+			var goal := _catch_point.lerp(preview.to_local(muzzle), lift)
+			Reach.aim(_hand, goal, reach_weight)
+			var grip := smoothstep(contact - 0.04, contact + 0.03, t) * (1.0 - smoothstep(0.45, 0.56, t))
+			preview.set_hand_hold(_hand.socket, grip)
+			position = actor.to_local(Reach.position(_hand)).lerp(position, smoothstep(0.43, 0.55, t))
 		var flight := minf(1.0, t / contact)
 		position = _origin.lerp(position, flight) + Vector3.UP * 3.4 * flight * (1.0 - flight)
 	else:
@@ -92,6 +113,25 @@ func apply(actor: CharacterBody3D, preview: Node3D, parts: Array[Node3D], dt: fl
 	var size := smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(contact + 0.08, 0.77, t))
 	_prop.scale = Vector3.ONE * maxf(0.001, size)
 	_prop.visible = size > 0.01
+
+# Intercept a shared portion on the giver's side, then bring it to the
+# mouth. No grasper (or a sip) keeps the original direct transfer.
+func _choose_receiver(actor: Node3D, preview: Node3D, parts: Array[Node3D], muzzle: Vector3) -> void:
+	_recipient = preview
+	var source := preview.to_local(actor.to_global(_origin))
+	var lip := preview.to_local(muzzle)
+	var best := INF
+	for part in parts:
+		var arm := Reach.hand(part)
+		if arm.is_empty(): continue
+		var cost := part.position.distance_to(source) + Reach.miss(arm, lip)
+		if cost < best:
+			best = cost
+			_hand = arm
+			var towards := (source - part.position).normalized()
+			var direction := (lip - part.position).normalized() + towards + Vector3.DOWN * 0.44
+			_catch_point = part.position + direction.normalized() * Reach.radius(arm) * 0.88
+
 
 func _prepare_prop(actor: Node3D, food: String) -> void:
 	if not is_instance_valid(_prop):

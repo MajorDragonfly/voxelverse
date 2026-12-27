@@ -16,6 +16,9 @@ static func articulation(id: String, revision: int = 1) -> Array[Dictionary]:
 			_joint(["Pincer-1"], Vector3(-0.10, -0.09, 0), -24.0),
 			_joint(["Pincer1"], Vector3(0.10, -0.09, 0), 24.0),
 		]
+	if id in ["hands_grasp", "hands_claws"]:
+		return [{"channel": "grip", "prefixes": ["Finger", "Nail"],
+			"pivot": Vector3(0, -0.12, 0), "axis": Vector3.RIGHT, "degrees": 34.0}]
 	return []
 
 

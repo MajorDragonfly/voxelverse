@@ -206,6 +206,10 @@ func set_articulation_pose(mouth: float, grip: float) -> void:
 	_articulation.set_pose(mouth, grip)
 
 
+func set_hand_hold(socket: Node3D, amount: float) -> void:
+	_articulation.set_hold(socket, amount)
+
+
 func reset_part_actions() -> void:
 	_articulation.reset()
 	set_process(motion_mode != "edit")
