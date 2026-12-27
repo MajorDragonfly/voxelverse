@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 117,
-  "owner": "m4-planetenfauna-20261227-0bb9c985",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-27T15:14:37.409Z",
-  "updated_at": "2026-12-27T15:34:26.200Z",
-  "expires_at": "2026-12-27T17:24:26.200Z",
-  "renewed_at": "2026-12-27T15:34:26.200Z",
-  "base_tree_sha": "b77adff6c1f0995cd7ab27561ec24e5666e05708"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-27T15:47:02.834Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "f6f4c0709a2c8c135fc62f2f5d93463e2b1c4494"
 }
