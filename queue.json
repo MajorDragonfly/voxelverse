@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 910,
+  "revision": 911,
   "paused": false,
   "intake_since_utc": "2026-12-27T15:09:02.529Z",
   "next_task_number": 8,
@@ -15357,6 +15357,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T14:26:00.440Z",
+  "updated_at": "2026-12-27T15:14:37.409Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
